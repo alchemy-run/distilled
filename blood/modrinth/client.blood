@@ -47,14 +47,19 @@ pub fn Config.base(config: Config) -> str {
     "https://api.modrinth.com/v2"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/description", "/message"]
+    code_at: ["/error", "/code"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("user-agent", "distilled.cloud-modrinth")],
-        message_at: ["/description", "/message"],
-        code_at: ["/error", "/code"],
+        
     }
     if config.api_key is .Some(v) {
         distilled.set_header(mut to, "authorization", "${v.expose()}")

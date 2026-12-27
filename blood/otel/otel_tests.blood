@@ -3,11 +3,11 @@ namespace distilled.otel.tests
 @derive(std.Json)
 struct Thing { id: str }
 
-fn read(f: distilled.Failure) -> distilled.Match { distilled.Match { id: 1, name: "Server", transient: f.status() >= 500 } }
+const DEMO: Vec<distilled.Api> = [.{ system: "demo", response_headers: [("x-request-id", "demo.request_id")], rules: [.{ id: 1, name: "Server", when: [.StatusFrom(500)], transient: true }] }]
+const GET: Vec<distilled.Spec> = [.{ api: DEMO, name: "Demo.Get", method: "Demo/Get", attributes: [("demo.id", .Str("7"))] }]
 
 fn call(target: str) needs { distilled.Runtime } fails { http.ClientError } {
-    let op = distilled.Operation { name: "Demo.Get", method: "Demo/Get", system: "demo", attributes: [("demo.id", .Str("7"))], response_headers: [("x-request-id", "demo.request_id")] }
-    let _ = distilled.execute(op, distilled.Endpoint { base_url: "https://api.demo.com" }, distilled.Call { method: .Get, target: target.clone() }, { f => read(f) }, { r, m => distilled.json_body<Thing>(r, m) })?
+    if distilled.call(GET, distilled.Endpoint { base_url: "https://api.demo.com" }, distilled.Call { method: .Get, target: target.clone() }, distilled.About {})? is .Got(got) { let _ = got.json<Thing>()? }
 }
 
 test "one span covers every attempt, and requests carry it" {

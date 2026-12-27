@@ -97,17 +97,21 @@ pub fn Config.base(config: Config) -> str {
     "https://api.github.com"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/message"]
+    code_at: ["/errors/0/code"]
+    reset_header: "x-ratelimit-reset",
+        throttled_wait_ms: .Some(60_000)
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
     let config = Credentials.resolve()?
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("accept", "application/vnd.github+json"), ("x-github-api-version", "2022-11-28"), ("user-agent", "distilled.cloud-github")],
-        message_at: ["/message"],
         public_headers: ["accept"],
-        code_at: ["/errors/0/code"],
-        reset_header: "x-ratelimit-reset",
-        throttled_wait_ms: .Some(60_000),
     }
     match config.auth {
         .Token(token) => { distilled.set_header(mut to, "authorization", "Bearer ${token.expose()}") }

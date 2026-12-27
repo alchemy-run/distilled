@@ -4,25 +4,28 @@ namespace distilled.tests
 @derive(std.Json)
 struct Thing { id: str }
 
-fn op() -> distilled.Operation { distilled.Operation { name: "Demo.Get", method: "Demo/Get", system: "demo" } }
+/// 503 and 429 are worth another try, except a 429 that says the quota is spent.
+const DEMO: Vec<distilled.Api> = [.{ system: "demo", rules: [
+    .{ id: 1, name: "Quota", rank: 3, when: [.BodyIs { at: "/name", is: "quota" }] }
+    .{ id: 2, name: "TooMany", rank: 2, when: [.Status(429)], transient: true, throttling: true }
+    .{ id: 3, name: "Server", when: [.StatusFrom(500)], transient: true }
+] }]
+const GET: Vec<distilled.Spec> = [.{ api: DEMO, name: "Demo.Get", method: "Demo/Get" }]
+const SAYS_SO: Vec<distilled.Spec> = [.{ api: [.{ system: "demo", rules: [.{ id: 1, name: "Quota", when: [.BodyIs { at: "/name", is: "quota" }] }], dialect: distilled.Dialect { fails_when: .Is { at: "/success", is: "false" } } }], name: "Demo.Get", method: "Demo/Get" }]
 fn to() -> distilled.Endpoint { distilled.Endpoint { base_url: "https://api.demo.com", headers: [("x-api-key", "k")] } }
 fn get(target: str) -> distilled.Call { distilled.Call { method: .Get, target: target.clone() } }
 
-/// 503 and 429 are worth another try, except a 429 that says the quota is spent.
-fn read(f: distilled.Failure) -> distilled.Match {
-    if f.body_is("/name", "quota") { return distilled.Match { id: 1, name: "Quota" } }
-    if f.status() == 429 { return distilled.Match { id: 2, name: "TooMany", transient: true, throttling: true } }
-    if f.status() >= 500 { return distilled.Match { id: 3, name: "Server", transient: true } }
-    distilled.Match { id: 0, name: "Unknown" }
-}
-
 /// The id of the thing at `target`, or the name of the error.
 fn run(target: str) -> str needs { distilled.Runtime } {
-    let out = try { distilled.execute(op(), to(), get(target), { f => read(f) }, { r, m => distilled.json_body<Thing>(r, m) })? } catch {
-        http.ClientError.Request { .. } => return "transport"
-        http.ClientError.Response { .. } => return "parse"
+    try {
+        match move distilled.call(GET, to(), get(target), distilled.About {})? {
+            .Got(got) => got.json<Thing>()?.id.clone()
+            .Failed { found, .. } => found.name.clone()
+        }
+    } catch {
+        http.ClientError.Request { .. } => "transport"
+        http.ClientError.Response { .. } => "parse"
     }
-    match out { .Done(t) => t.id.clone(), .Failed { found, .. } => found.name.clone() }
 }
 
 test "a transient failure is retried twice, then raised" {
@@ -73,8 +76,7 @@ test "a body that is not its type fails the call, and strict refuses undeclared 
 test "an API that reports failure under a 200 fails the call" {
     provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
         http.ClientStubCtrl.on_get("/a", 200, "{\"success\":false,\"name\":\"quota\"}")
-        let at = distilled.Endpoint { fails_when: .Is { at: "/success", is: "false" }, ..to() }
-        let out = distilled.execute(op(), at, get("/a"), { f => read(f) }, { r, m => distilled.json_body<Thing>(r, m) })?
+        let out = distilled.call(SAYS_SO, to(), get("/a"), distilled.About {})?
         assert out is .Failed { found, .. } && found.name == "Quota"
     }
 }
@@ -108,7 +110,7 @@ fn collect(body: str, framing: distilled.Framing, chunk: u64) -> Vec<str> needs 
     http.ClientStubCtrl.on_get("/s", 200, body)
     let ids: Vec<str> = []
     try {
-        let _ = distilled.stream<Thing>(op(), to(), get("/s"), { f => read(f) }, framing, { move t => ids.push(t.id.clone()) })?
+        let _ = distilled.stream<Thing>(GET, to(), get("/s"), distilled.About {}, framing, { move t => ids.push(t.id.clone()) })?
     } catch {
         distilled.StreamFailed { event, .. } => ids.push("failed $event")
         http.ClientError.Request { .. } | http.ClientError.Response { .. } => ids.push("parse")

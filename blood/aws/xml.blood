@@ -5,114 +5,139 @@ namespace aws
 /// The response's XML is not the type it should be.
 pub struct BadXml { pub at: str }
 
-/// A type read from an element's value, as `distilled.parse_xml` gives it.
-pub trait FromXml { fn read(v: std.json.Value) -> Self from {} fails { BadXml } }
+/// A type read from the element at `at` of a document.
+pub trait FromXml { fn read(d: distilled.Xml, at: u64) -> Self from {} fails { BadXml } }
 
 /// A type written as an element's content.
 pub trait ToXml { fn write(x: Self, mut out: str) }
 
 /// A type written as form fields under `name`.
-pub trait Query { fn push(x: Self, name: str, mut out: Vec<(str, str)>) }
+pub trait Query { fn push(x: Self, name: str, mut out: str) }
 
-priv fn text_of(v: std.json.Value) -> str fails { BadXml } {
-    if v.as_str() is .Some(s) { return s.clone() }
-    // An element with attributes keeps its text beside them.
-    if v.get_view("#text") is .Some(t) && t.as_str() is .Some(s) { return s.clone() }
-    fail BadXml { at: "" }
+priv fn text_of(d: distilled.Xml, at: u64) -> str fails { BadXml } {
+    let .Some(text) = d.words(at) else { fail BadXml { at: "" } }
+    text
 }
 
-impl FromXml for str { fn read(v: std.json.Value) -> Self fails { BadXml } { text_of(v)? } }
+impl FromXml for str { fn read(d: distilled.Xml, at: u64) -> Self fails { BadXml } { text_of(d, at)? } }
 impl FromXml for i64 {
-    fn read(v: std.json.Value) -> Self fails { BadXml } {
-        let text = text_of(v)?
+    fn read(d: distilled.Xml, at: u64) -> Self fails { BadXml } {
+        let text = text_of(d, at)?
         try { std.num.parse_i64(text.trim())? } catch { std.Malformed { .. } | std.Overflow { .. } => fail BadXml { at: "" } }
     }
 }
 impl FromXml for f64 {
-    fn read(v: std.json.Value) -> Self fails { BadXml } {
-        let text = text_of(v)?
+    fn read(d: distilled.Xml, at: u64) -> Self fails { BadXml } {
+        let text = text_of(d, at)?
         try { std.num.parse_f64(text.trim())? } catch { std.Malformed { .. } => fail BadXml { at: "" } }
     }
 }
-impl FromXml for bool { fn read(v: std.json.Value) -> Self fails { BadXml } { text_of(v)?.trim() == "true" } }
-impl FromXml for distilled.Secret { fn read(v: std.json.Value) -> Self fails { BadXml } { distilled.Secret.new(text_of(v)?) } }
+impl FromXml for bool { fn read(d: distilled.Xml, at: u64) -> Self fails { BadXml } { text_of(d, at)?.trim() == "true" } }
+impl FromXml for distilled.Secret { fn read(d: distilled.Xml, at: u64) -> Self fails { BadXml } { distilled.Secret.new(text_of(d, at)?) } }
 impl FromXml for distilled.Blob {
-    fn read(v: std.json.Value) -> Self fails { BadXml } {
-        let text = text_of(v)?
+    fn read(d: distilled.Xml, at: u64) -> Self fails { BadXml } {
+        let text = text_of(d, at)?
         try { distilled.Blob.from_base64(text)? } catch { std.Malformed { .. } => fail BadXml { at: "" } }
     }
 }
+impl FromXml for std.json.Value { fn read(d: distilled.Xml, at: u64) -> Self fails { BadXml } { d.value(at) } }
 /// A body that is there is a value: an absent one never gets here.
-impl<T: FromXml> FromXml for Option<T> { fn read(v: std.json.Value) -> Self fails { BadXml } { .Some(FromXml.read<T>(v)?) } }
+impl<T: FromXml> FromXml for Option<T> { fn read(d: distilled.Xml, at: u64) -> Self fails { BadXml } { .Some(FromXml.read<T>(d, at)?) } }
 impl<T: FromXml> FromXml for distilled.Boxed<T> {
-    fn read(v: std.json.Value) -> Self fails { BadXml } { distilled.Boxed.of(FromXml.read<T>(v)?) }
+    fn read(d: distilled.Xml, at: u64) -> Self fails { BadXml } { distilled.Boxed.of(FromXml.read<T>(d, at)?) }
 }
 
-pub fn child(v: std.json.Value, name: str) -> Option<std.json.Value> {
-    let .Some(found) = v.get_view(name) else { return .None }
-    // A child that may appear once, repeated: the first.
-    if found.is_array() { children(v, name).get_cloned(0) } else { .Some(found.to_owned()) }
+/// The element `c`, which is `name`.
+priv fn read_child<T: FromXml>(d: distilled.Xml, c: u64, name: str) -> T fails { BadXml } {
+    try { FromXml.read<T>(d, c)? } catch { BadXml { at } => fail BadXml { at: "$name/$at" } }
 }
 
-/// The child elements `name`, however many there are.
-pub fn children(v: std.json.Value, name: str) -> Vec<std.json.Value> {
-    let .Some(found) = v.get_view(name) else { return [] }
-    if !found.is_array() { return [found.to_owned()] }
-    let out: Vec<std.json.Value> = []
-    for i in 0..found.len() { if found.at_view(i) is .Some(e) { out.push(e.to_owned()) } }
-    out
+pub fn read_need<T: FromXml>(d: distilled.Xml, at: u64, name: str) -> T fails { BadXml } {
+    let c = d.find(at, name)
+    if c == 0 { fail BadXml { at: name.clone() } }
+    read_child<T>(d, c, name)?
 }
 
-pub fn read_need<T: FromXml>(v: std.json.Value, name: str) -> T fails { BadXml } {
-    let .Some(c) = child(v, name) else { fail BadXml { at: name.clone() } }
-    try { FromXml.read<T>(c)? } catch { BadXml { at } => fail BadXml { at: "$name/$at" } }
-}
-
-pub fn read_opt<T: FromXml>(v: std.json.Value, name: str) -> Option<T> fails { BadXml } {
-    let .Some(c) = child(v, name) else { return .None }
-    .Some(try { FromXml.read<T>(c)? } catch { BadXml { at } => fail BadXml { at: "$name/$at" } })
+pub fn read_opt<T: FromXml>(d: distilled.Xml, at: u64, name: str) -> Option<T> fails { BadXml } {
+    let c = d.find(at, name)
+    if c == 0 { .None } else { .Some(read_child<T>(d, c, name)?) }
 }
 
 /// The list at `name`, each item an `item` element, or the repeated `name` itself when `item` is "".
-pub fn read_list<T: FromXml>(v: std.json.Value, name: str, item: str) -> Option<Vec<T>> fails { BadXml } {
-    let found: Vec<std.json.Value> = if item == "" { children(v, name) } else {
-        let .Some(holder) = child(v, name) else { return .None }
-        children(holder, item)
-    }
-    if item == "" && found.len() == 0 { return .None }
+pub fn read_list<T: FromXml>(d: distilled.Xml, at: u64, name: str, item: str) -> Option<Vec<T>> fails { BadXml } {
+    let first = d.find(at, name)
+    if first == 0 { return .None }
+    let holder = if item == "" { at } else { first }
+    let each: view str = if item == "" { name } else { item }
+    let c = d.find(holder, each)
     let out: Vec<T> = []
-    for e in found { out.push(try { FromXml.read<T>(e)? } catch { BadXml { at } => fail BadXml { at: "$name/$at" } }) }
+    while c != 0 { out.push(read_child<T>(d, c, name)?); c = d.find(holder, each, c) }
     .Some(out)
 }
 
 /// The map at `name`, each entry an `entry` element, or the repeated `name` itself when it is "".
-pub fn read_map<T: FromXml>(v: std.json.Value, name: str, entry: str, key: str, value: str) -> Option<Map<str, T>> fails { BadXml } {
-    let found: Vec<std.json.Value> = if entry == "" { children(v, name) } else {
-        let .Some(holder) = child(v, name) else { return .None }
-        children(holder, entry)
-    }
-    if entry == "" && found.len() == 0 { return .None }
+pub fn read_map<T: FromXml>(d: distilled.Xml, at: u64, name: str, entry: str, key: str, value: str) -> Option<Map<str, T>> fails { BadXml } {
+    let first = d.find(at, name)
+    if first == 0 { return .None }
+    let holder = if entry == "" { at } else { first }
+    let each: view str = if entry == "" { name } else { entry }
+    let c = d.find(holder, each)
     let out: Map<str, T> = Map.new()
-    for e in found { out.insert(read_need<str>(e, key)?, read_need<T>(e, value)?) }
+    while c != 0 { out.insert(read_need<str>(d, c, key)?, read_need<T>(d, c, value)?); c = d.find(holder, each, c) }
     .Some(out)
 }
 
-/// The root element's value, then the child at each step of `path`. A step that is not there
-/// leaves an empty element: an operation with nothing to return sends none.
-pub fn body_value(res: http.ClientResponse, path: Vec<str>) -> std.json.Value fails { distilled.XmlError } {
-    let document = distilled.parse_xml(std.text.from_utf8_lossy(res.bytes()))?
-    let at: std.json.Value = distilled.xml_root(document)
-    for step in path { at = child(at, step) ?? .Str("") }
-    at
+/// Reads the element at the end of `path` below the root. A step that is not there leaves an empty
+/// element: an operation with nothing to return sends none.
+pub fn xml_body<T: FromXml>(res: http.ClientResponse, path: Vec<str>) -> T fails { http.ClientError } {
+    try {
+        let d = distilled.Xml.parse(res.body)?
+        let at = d.root()
+        for step in path { if at != 0 { at = d.find(at, step) } }
+        // The document itself is as empty as an element that is not there.
+        if at == 0 { let none = distilled.Xml.parse("<None/>")?; return FromXml.read<T>(none, none.root())? }
+        FromXml.read<T>(d, at)?
+    } catch {
+        distilled.XmlError { message, .. } => fail distilled.undecodable(res, message)
+        BadXml { at } => fail distilled.undecodable(res, "the response's $at is not what it should be")
+    }
 }
 
-pub fn xml_body<T: FromXml>(res: http.ClientResponse, path: Vec<str>) -> Result<T, http.ClientError> {
-    try {
-        let v = body_value(res, path)?
-        .Ok(FromXml.read<T>(v)?)
-    } catch {
-        distilled.XmlError { message, .. } => .Err(distilled.undecodable(res, message))
-        BadXml { at } => .Err(distilled.undecodable(res, "the response's $at is not what it should be"))
+/// A response that is one element, which is the one member of `T` itself.
+pub fn xml_unwrapped<T: FromXml>(res: http.ClientResponse) -> T fails { http.ClientError } {
+    try { FromXml.read<T>(distilled.Xml.parse(res.body)?, 0)? } catch {
+        distilled.XmlError { message, .. } => fail distilled.undecodable(res, message)
+        BadXml { at } => fail distilled.undecodable(res, "the response's $at is not what it should be")
+    }
+}
+
+/// An event of a stream, whose XML has come as the JSON of it.
+pub fn from_event<T: FromXml>(event: std.json.Value) -> T fails { distilled.StreamFailed } {
+    let text: str = "<Event>"
+    push_element(mut text, event)
+    text.push("</Event>")
+    try { let d = distilled.Xml.parse(text)?; FromXml.read<T>(d, d.root())? } catch {
+        distilled.XmlError { message, .. } => fail distilled.StreamFailed { event: "", data: message }
+        BadXml { at } => fail distilled.StreamFailed { event: "", data: at }
+    }
+}
+
+priv fn push_element(mut out: str, v: std.json.Value) {
+    match v {
+        .Null => {}
+        .Str { value } => out.push(distilled.escape_xml(value))
+        .Object { keys, values } => for i in 0..keys.len() {
+            if keys[i].starts_with("@_") { continue }
+            if keys[i] == "#text" { push_element(mut out, values[i]); continue }
+            let each: Vec<std.json.Value> = []
+            if values[i] is .List { items } { for j in 0..items.len() { each.push(items[j].clone()) } } else { each.push(values[i].clone()) }
+            for one in each {
+                out.push("<${keys[i]}>")
+                push_element(mut out, one)
+                out.push("</${keys[i]}>")
+            }
+        }
+        _ => out.push(std.json.Value.encode(v))
     }
 }
 
@@ -145,19 +170,6 @@ pub fn write_attribute(mut out: str, name: str, value: str) {
     out.push("\x01$ns $name=\"${distilled.escape_xml(value)}\"\x01")
 }
 
-/// A response that is one element, which is the member `name` itself.
-pub fn xml_unwrapped<T: FromXml>(res: http.ClientResponse, name: str) -> Result<T, http.ClientError> {
-    try {
-        let root = body_value(res, [])?
-        let holder = std.json.object()
-        holder.push(name, root)
-        .Ok(FromXml.read<T>(holder.finish())?)
-    } catch {
-        distilled.XmlError { message, .. } => .Err(distilled.undecodable(res, message))
-        BadXml { at } => .Err(distilled.undecodable(res, "the response's $at is not what it should be"))
-    }
-}
-
 pub fn write_list<T: ToXml>(mut out: str, name: str, item: str, xs: Vec<T>) {
     if item != "" { out.push("<$name>") }
     for x in xs { write<T>(mut out, if item == "" { name } else { item }, x) }
@@ -177,44 +189,40 @@ pub fn write_map<T: ToXml>(mut out: str, name: str, entry: str, key: str, value:
     out.push(if entry == "" { inner } else { "<$name>$inner</$name>" })
 }
 
-impl Query for str { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.clone())) } }
-impl Query for i64 { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), "${x}")) } }
-impl Query for f64 { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), distilled.num_text(x))) } }
-impl Query for bool { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), if x { "true" } else { "false" })) } }
-impl Query for distilled.Secret { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), "${x.expose()}")) } }
-impl Query for distilled.Blob { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_base64())) } }
-impl<T: Query> Query for distilled.Boxed<T> { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { Query.push<T>(x.get(), name, mut out) } }
+/// One field of the form.
+pub fn put_field(mut out: str, name: str, value: str) {
+    out.push("&")
+    std.enc.push_percent(mut out, name, .Component)
+    out.push("=")
+    std.enc.push_percent(mut out, value, .Component)
+}
+
+impl Query for str { fn push(x: Self, name: str, mut out: str) { put_field(mut out, name, x) } }
+impl Query for i64 { fn push(x: Self, name: str, mut out: str) { put_field(mut out, name, "${x}") } }
+impl Query for f64 { fn push(x: Self, name: str, mut out: str) { put_field(mut out, name, distilled.num_text(x)) } }
+impl Query for bool { fn push(x: Self, name: str, mut out: str) { put_field(mut out, name, if x { "true" } else { "false" }) } }
+impl Query for distilled.Secret { fn push(x: Self, name: str, mut out: str) { put_field(mut out, name, x.expose()) } }
+impl Query for distilled.Blob { fn push(x: Self, name: str, mut out: str) { put_field(mut out, name, x.to_base64()) } }
+impl<T: Query> Query for distilled.Boxed<T> { fn push(x: Self, name: str, mut out: str) { Query.push<T>(x.get(), name, mut out) } }
 
 /// A member's field name under `prefix`.
 pub fn under(prefix: str, name: str) -> str { if prefix == "" { name.clone() } else { "$prefix.$name" } }
 
 /// `name.member.1`, or `name.1` when `item` is "". The Query protocol sends an empty list as an
 /// empty `name`; EC2 sends nothing.
-pub fn push_list<T: Query>(xs: Vec<T>, name: str, item: str, say_empty: bool, mut out: Vec<(str, str)>) {
-    if xs.len() == 0 && say_empty { out.push((name.clone(), "")) }
+pub fn push_list<T: Query>(xs: Vec<T>, name: str, item: str, say_empty: bool, mut out: str) {
+    if xs.len() == 0 { if say_empty { put_field(mut out, name, "") }; return }
     let base = if item == "" { name.clone() } else { "$name.$item" }
     for i in 0..xs.len() { Query.push<T>(xs[i], "$base.${i + 1}", mut out) }
 }
 
 /// `name.entry.1.key`, or `name.1.key` when `entry` is "".
-pub fn push_map<T: Query>(xs: Map<str, T>, name: str, entry: str, key: str, value: str, mut out: Vec<(str, str)>) {
+pub fn push_map<T: Query>(xs: Map<str, T>, name: str, entry: str, key: str, value: str, mut out: str) {
     let base = if entry == "" { name.clone() } else { "$name.$entry" }
-    let i: u64 = 1
-    for k in xs.keys_view() {
-        out.push(("$base.${i}.$key", k.clone()))
-        if xs.get_view(k) is .Some(x) { Query.push<T>(x, "$base.${i}.$value", mut out) }
-        i += 1
+    let keys = xs.keys_view()
+    let values = xs.values_view()
+    for i in 0..keys.len {
+        put_field(mut out, "$base.${i + 1}.$key", keys[i])
+        Query.push<T>(values[i], "$base.${i + 1}.$value", mut out)
     }
-}
-
-/// The body of a Query or EC2 call.
-pub fn form(action: str, version: str, fields: Vec<(str, str)>) -> http.ClientBody {
-    let data: str = "Action=$action&Version=$version"
-    for f in fields {
-        data.push("&")
-        std.enc.push_percent(mut data, f.0, .Component)
-        data.push("=")
-        std.enc.push_percent(mut data, f.1, .Component)
-    }
-    http.ClientBody.Text { data }
 }

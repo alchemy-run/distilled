@@ -53,6 +53,10 @@ pub layer Sandbox.Scoped(move scope: SandboxTokenScope): Sandbox needs { distill
 
 priv fn patch_of<T: std.Clone>(value: Option<T>) -> std.FieldPatch<T> { match value { .Some(v) => .Set { value: v.clone() }, .None => .Unchanged } }
 
+priv const MINT_API: Vec<distilled.Api> = [.{ system: "daytona-v2-api", rules: API_RULES, dialect: WORDS }]
+
+priv const MINT_FOR_SANDBOX: Vec<distilled.Spec> = [.{ api: MINT_API, name: "DaytonaV2.MintSandboxAccessToken", method: "Sandboxes/MintSandboxAccessToken", attributes: [("url.template", .Str("/sandboxes/{sandbox_id}/access-token"))], hidden_in: [], hidden_out: ["access_token"] }]
+
 /// An empty token says that the deployment mints none.
 priv fn mint_for_sandbox(scope: SandboxTokenScope) -> distilled.Token needs { distilled.Runtime, Credentials } fails { distilled.CredentialsError } {
     let failed = "the access token of sandbox ${scope.sandbox_id}"
@@ -61,14 +65,14 @@ priv fn mint_for_sandbox(scope: SandboxTokenScope) -> distilled.Token needs { di
     target.push("/access-token")
     let body = sandboxes.MintSandboxAccessTokenRequest { operations: patch_of(scope.operations), ports: patch_of(scope.ports), ttl_seconds: patch_of(scope.ttl_seconds) }
     let call = distilled.Call { method: http.Method.Post, target, body: .Json { data: std.json.encode(body) } }
-    let op = distilled.Operation { name: "DaytonaV2.MintSandboxAccessToken", method: "Sandboxes/MintSandboxAccessToken", system: "daytona-v2-api", attributes: [("url.template", .Str("/sandboxes/{sandbox_id}/access-token"))] }
-    if distilled.Telemetry.verbose() { op.tell([("sandbox_id", .Str(scope.sandbox_id.clone()))], [], ["access_token"], []) }
+    let about = distilled.About {}
+    if distilled.Telemetry.verbose() { about.told = [("sandbox_id", .Str(scope.sandbox_id.clone()))] }
     let to = endpoint()?
-    let sent = try { distilled.execute(op, to, call, { f => api_match(f) }, { res, _mode => distilled.json_body<sandboxes.SandboxAccessToken>(res, .AdditionalProperties) })? } catch {
+    let sent = try { distilled.call(MINT_FOR_SANDBOX, to, move call, move about)? } catch {
         e => fail distilled.CredentialsError { message: "$failed could not be minted: $e" }
     }
     let minted = match move sent {
-        .Done(minted) => minted
+        .Got(got) => try { got.json<sandboxes.SandboxAccessToken>()? } catch { e => fail distilled.CredentialsError { message: "$failed could not be minted: $e" } }
         .Failed { failure, .. } => {
             let status = failure.status()
             if status == 405 || status == 501 { return distilled.Token { secret: distilled.Secret.new(""), refresh_at_ms: std.i64.MAX } }

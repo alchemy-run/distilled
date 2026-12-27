@@ -44,15 +44,20 @@ pub fn Config.base(config: Config) -> str {
     "https://api.polar.sh"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/detail", "/error"]
+    code_at: ["/error"]
+    words: .Listed { place: .Instead, between: "; ", lists: [distilled.Listed { at: "/detail", kept_as: .List, name: "/loc", text: ["/msg"] }] }
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("authorization", "Bearer ${config.api_key.expose()}"), ("polar-version", "2027-01")],
-        message_at: ["/detail", "/error"],
-        code_at: ["/error"],
-        words: .Listed { place: .Instead, between: "; ", lists: [distilled.Listed { at: "/detail", kept_as: .List, name: "/loc", text: ["/msg"] }] },
+        
     }
     distilled.add_headers(mut to, config.headers)
     to

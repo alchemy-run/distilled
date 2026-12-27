@@ -133,43 +133,58 @@ pub fn rate_limit_ms(value: str) -> Option<u64> {
 /// The retry policy of every call in scope, and the budget it draws from.
 pub shareable service Retry {
     fn backoff() -> Backoff
-    /// Takes one retry's cost from `host`'s budget: the cost, or `None` when it can't pay.
-    fn withdraw(host: str, throttling: bool) -> Option<u64>
+    /// Takes one retry's cost from the budget of `url`'s host: the cost, or `None` when it can't pay.
+    fn withdraw(url: str, throttling: bool) -> Option<u64>
     /// Adds what a success earns, and gives back the `cost` of the retry that brought it.
-    fn succeeded(host: str, cost: u64)
+    fn succeeded(url: str, cost: u64)
 }
 
 /// A budget per host, after the AWS SDKs' retry quota: 500 tokens at most, a transient retry
 /// costs 14, a throttling one 5, and a success earns 1. A host starts with 100, not 500: many
 /// short-lived clients that each start full would together keep a failing service down.
-pub struct Budgets { priv tokens: Map<str, u64> = Map.new() }
+pub struct Budgets { priv hosts: Vec<Budget> = [], priv places: Map<str, u64> = Map.new(), priv last: u64 = 0 }
+
+priv struct Budget { name: str, tokens: u64 }
 
 const BUDGET_START: u64 = 100
 const BUDGET_MAX: u64 = 500
 const TRANSIENT_COST: u64 = 14
 const THROTTLING_COST: u64 = 5
 
-pub fn Budgets.withdraw(mut b: Budgets, host: str, throttling: bool) -> Option<u64> {
-    let left = b.tokens.lookup(host) ?? BUDGET_START
+pub fn Budgets.withdraw(mut b: Budgets, url: str, throttling: bool) -> Option<u64> {
+    let i = b.of(url)
     let cost = if throttling { THROTTLING_COST } else { TRANSIENT_COST }
-    if left < cost { return .None }
-    b.tokens.insert(host.clone(), left - cost)
+    if b.hosts[i].tokens < cost { return .None }
+    b.hosts[i].tokens -= cost
     .Some(cost)
 }
 
-pub fn Budgets.succeeded(mut b: Budgets, host: str, cost: u64) {
-    let left = b.tokens.lookup(host) ?? BUDGET_START
-    b.tokens.insert(host.clone(), std.num.min(BUDGET_MAX, left + std.num.max(cost, 1)))
+pub fn Budgets.succeeded(mut b: Budgets, url: str, cost: u64) {
+    let i = b.of(url)
+    b.hosts[i].tokens = std.num.min(BUDGET_MAX, b.hosts[i].tokens + std.num.max(cost, 1))
+}
+
+/// The place of the host of `url`, which has a budget from now on. A program calls few hosts, and
+/// mostly the one it called last.
+priv fn Budgets.of(mut b: Budgets, url: str) -> u64 {
+    let (from, to) = authority(url)
+    let name = if from >= to { "" } else { url[from..to] }
+    if b.last < b.hosts.len() && b.hosts[b.last].name == name { return b.last }
+    if b.places.index_of_str_opt(name) is .Some(at) { b.last = b.places.values_view()[at]; return b.last }
+    b.last = b.hosts.len()
+    b.places.insert("$name", b.last)
+    b.hosts.push(Budget { name: "$name", tokens: BUDGET_START })
+    b.last
 }
 
 /// Retries under `backoff`, with budgets that live as long as the layer.
 pub layer Retry.Of(backoff: Backoff): Retry {
     let budgets: std.sync.Shared<std.sync.Mutex<Budgets>> = std.sync.Shared.new_mutex(Budgets {})
     fn backoff() -> Backoff { backoff }
-    fn withdraw(host: str, throttling: bool) -> Option<u64> {
-        std.sync.Shared.with_mutex(budgets, { mut b => b.withdraw(host, throttling) })
+    fn withdraw(url: str, throttling: bool) -> Option<u64> {
+        std.sync.Shared.with_mutex(budgets, { mut b => b.withdraw(url, throttling) })
     }
-    fn succeeded(host: str, cost: u64) {
-        std.sync.Shared.with_mutex(budgets, { mut b => b.succeeded(host, cost) })
+    fn succeeded(url: str, cost: u64) {
+        std.sync.Shared.with_mutex(budgets, { mut b => b.succeeded(url, cost) })
     }
 }

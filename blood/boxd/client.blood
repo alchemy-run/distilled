@@ -25,6 +25,9 @@ pub layer Credentials.Of(move config: Config): Credentials {
     fn resolve() -> Config { config.clone() }
 }
 
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {}
+
 /// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()

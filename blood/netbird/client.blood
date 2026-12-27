@@ -47,14 +47,19 @@ pub fn Config.base(config: Config) -> str {
     "https://api.netbird.io"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/message", "/error"]
+    code_at: ["/code"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("authorization", "Token ${config.api_token.expose()}")],
-        message_at: ["/message", "/error"],
-        code_at: ["/code"],
+        
     }
     distilled.add_headers(mut to, config.headers)
     to

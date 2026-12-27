@@ -3,15 +3,17 @@ namespace aws.opensearchmemory
 
 /// Where the service is in the caller's region.
 pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {
-    aws.json_rpc(aws.endpoint_at("osm", "https://osm.{region}.api.aws", "{region}")?)
+    let config = aws.Credentials.resolve()?
+    let at = config.aws_region.clone()
+    aws.endpoint_of(move config, "osm", .{ url: "https://osm.${at}.api.aws" })
 }
 
 /// Where a call goes, by what it names: the service's own rules.
 pub fn endpoint_for(space_id: Option<str>) -> distilled.Endpoint needs { aws.Credentials } fails { distilled.InvalidInput, distilled.CredentialsError } {
     let config = aws.Credentials.resolve()?
-    if config.endpoint_url is .Some(_) { return aws.json_rpc(aws.endpoint_of(move config, "osm", aws.rules.Place { url: "" })) }
+    if config.endpoint_url is .Some(_) { return aws.endpoint_of(move config, "osm", aws.rules.Place { url: "" }) }
     let place = place_of(config.aws_region, space_id)?
-    aws.json_rpc(aws.endpoint_of(move config, "osm", move place))
+    aws.endpoint_of(move config, "osm", move place)
 }
 
 /// AWS's rules for this service's endpoints.

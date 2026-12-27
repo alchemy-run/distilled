@@ -34,16 +34,13 @@ pub layer Credentials.Of(move config: Config): Credentials {
 /// Where requests go, and how the API words a failure.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } { endpoint_at("https://resource-manager.api.stackit.cloud") }
 
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect { no_accept: true, message_at: ["/message"], code_at: ["/code", "/error"] }
+
 /// [[endpoint]], for operations of the product at `place`: its host without the region.
 pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
-    distilled.Endpoint {
-        base_url: config.api_base_url ?? in_region(place, config.r#region),
-        headers: [("authorization", "Bearer ${config.service_account_token.expose()}")],
-        no_accept: true,
-        message_at: ["/message"],
-        code_at: ["/code", "/error"],
-    }
+    distilled.Endpoint { base_url: config.api_base_url ?? in_region(place, config.r#region), headers: [("authorization", "Bearer ${config.service_account_token.expose()}")] }
 }
 
 /// `https://dns.api.stackit.cloud` is `https://dns.api.eu01.stackit.cloud` in `eu01`, and a

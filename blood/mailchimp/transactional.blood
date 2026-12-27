@@ -24,11 +24,11 @@ pub layer TransactionalCredentials.Of(move config: TransactionalConfig): Transac
     fn resolve() -> TransactionalConfig { config.clone() }
 }
 
+/// How the API words a failure.
+pub const TRANSACTIONAL_WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/message", "/name"], code_at: ["/code"], words: .Named, only_when: .Is { at: "/status", is: "\"error\"" } }
+
 /// Serves `MailchimpTransactionalProtocol`.
 pub fn transactional_endpoint() -> distilled.Endpoint needs { TransactionalCredentials } {
     let config = TransactionalCredentials.resolve()
-    distilled.Endpoint {
-        base_url: config.base_url, body_fields: [("key", config.api_key)],
-        message_at: ["/message", "/name"], code_at: ["/code"], words: .Named, only_when: .Is { at: "/status", is: "\"error\"" },
-    }
+    distilled.Endpoint { base_url: config.base_url, body_fields: [("key", config.api_key)] }
 }

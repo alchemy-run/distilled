@@ -63,29 +63,38 @@ priv fn is_form(headers: Vec<(str, str)>) -> bool {
 
 /// The values beside a body with the body's own members, or the body alone when it is no object.
 priv fn beside(told: Vec<(str, std.json.Value)>, body: std.json.Value) -> std.json.Value {
-    if told.len() == 0 { return body.clone() }
     let out = std.json.object()
-    for t in told { out.push(t.0, t.1.clone()) }
+    let said = false
+    for t in told { if !t.1.is_null() { said = true; out.push(t.0, t.1.clone()) } }
+    if !said { return body.clone() }
     if body is .Object { keys, .. } {
         for i in 0u64..keys.len() { if body.get_view(keys[i]) is .Some(v) { out.push(keys[i], v.clone()) } }
     } else if !body.is_null() { out.push("body", body.clone()) }
     out.finish()
 }
 
-/// `op` with the input of `call`, for a layer that shows it.
-pub fn Operation.sending(op: Operation, call: Call) -> Operation needs { Telemetry } {
-    let out = op.clone()
-    if !Telemetry.verbose() { return out }
+/// The input of a call as a log shows it, and the names its answer hides: the operation's own, and
+/// what a GraphQL query calls them.
+priv fn shown_input(spec: Spec, about: About, call: Call) -> (str, Vec<str>) {
     let body: std.json.Value = match call.body {
         .Empty => .Null
         .Json { data } => body_value(data, data.len())
         .Text { data } => if is_form(call.headers) { form_value(data) } else { body_value(data, data.len()) }
         .Bytes { data } => .Str("<${data.len()} bytes>")
     }
-    let query = text_at(body, "/query") ?? ""
-    for alias in aliases_of(query, op.hidden_out) { out.hidden_out.push(alias.clone()) }
-    out.input = std.json.Value.encode(redacted(beside(op.told, body), op.hidden_in))
-    out
+    let hidden = spec.hidden_out.clone()
+    for alias in aliases_of(text_at(body, "/query") ?? "", spec.hidden_out) { hidden.push(alias.clone()) }
+    (std.json.Value.encode(redacted(beside(about.told, body), spec.hidden_in)), hidden)
+}
+
+/// What a call says outside its body, as a log shows it.
+priv fn told_input(spec: Spec, about: About) -> str { std.json.Value.encode(redacted(beside(about.told, .Null), spec.hidden_in)) }
+
+/// The answer of a call as a log shows it.
+priv fn shown_output(spec: Spec, headers: http.ClientHeaders, body: str, hidden: Vec<str>) -> str {
+    let told: Vec<(str, std.json.Value)> = []
+    for h in spec.headers_out { if headers.get(h.1) is .Some(v) { told.push((h.0.clone(), .Str(v.clone()))) } }
+    std.json.Value.encode(redacted(beside(told, body_value(body, body.len())), hidden))
 }
 
 priv fn is_word(b: u8) -> bool { b >= 97 && b <= 122 || b >= 65 && b <= 90 || b >= 48 && b <= 57 || b == 95 }
@@ -105,25 +114,6 @@ priv fn aliases_of(query: str, names: Vec<str>) -> Vec<str> {
         if start < before.len() { out.push(parts[i - 1].trim()[start..].clone()) }
     }
     out
-}
-
-/// `op` with what it answered.
-pub fn Operation.answered(op: Operation, res: Response) -> Operation needs { Telemetry } {
-    let out = op.clone()
-    if !Telemetry.verbose() { return out }
-    let told: Vec<(str, std.json.Value)> = []
-    for h in op.headers_out { if res.headers.get(h.1) is .Some(v) { told.push((h.0.clone(), .Str(v.clone()))) } }
-    out.output = std.json.Value.encode(redacted(beside(told, body_value(res.body, res.body.len())), op.hidden_out))
-    out
-}
-
-/// What generated code says of a call for a layer that shows it.
-pub fn Operation.tell(mut op: Operation, told: Vec<(str, std.json.Value)>, hidden_in: Vec<str>, hidden_out: Vec<str>, headers_out: Vec<(str, str)>) {
-    for t in told { if !t.1.is_null() { op.told.push(t.clone()) } }
-    op.hidden_in = hidden_in.clone()
-    op.hidden_out = hidden_out.clone()
-    op.headers_out = headers_out.clone()
-    op.input = std.json.Value.encode(redacted(beside(op.told, .Null), op.hidden_in))
 }
 
 /// A secret that generated code tells of: that it is given, and nothing else.

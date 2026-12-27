@@ -1,0 +1,119 @@
+/// Which typed error a failure is, as data: each operation and each API has a list of rules in
+/// read-only memory, and one function reads them all.
+namespace distilled
+
+/// What a rule asks of a failure.
+pub enum Test {
+    /// The code, without what AWS puts around it: see [[Failure.code_name]].
+    CodeName(str)
+    /// The code as it came.
+    CodeText(str)
+    /// The code is this number.
+    CodeIs(i64)
+    NoCode
+    /// One of the error's `details` has this code.
+    Detail(str)
+    /// The response has no such header.
+    Lacks(str)
+    Status(u16)
+    /// The status is this or more.
+    StatusFrom(u16)
+    BodyIs { at: str, is: str }
+    BodyHas { at: str, part: str }
+    BodyMatches { at: str, pattern: str }
+    /// A JSON scalar that is not text, as it is written.
+    ScalarIs { at: str, is: str }
+    HeaderIs { name: str, is: str }
+    HeaderHas { name: str, part: str }
+    HeaderMatches { name: str, pattern: str }
+    MessageIs(str)
+    MessageHas(str)
+    MessageMatches(str)
+}
+
+/// One error a call can end in, and what a failure must be to be it.
+pub struct Rule {
+    /// The generated code's own number for the error.
+    pub id: u64
+    pub name: str
+    /// How much the rule asks. Of an operation's rules and its API's, the higher is read first.
+    pub rank: u64 = 0
+    /// Every one must hold.
+    pub when: Vec<Test> = []
+    pub transient: bool = false
+    pub throttling: bool = false
+}
+
+/// Which typed error a failure is. `id` is the generated code's own number for it.
+pub struct Match {
+    pub id: u64
+    pub name: str
+    pub transient: bool = false
+    pub throttling: bool = false
+}
+
+/// The first rule that holds, by rank, and an operation's own before its API's. Each list is in
+/// order of rank.
+@inline(never)
+pub fn matched(f: Failure, own: Vec<Rule>, api: Vec<Rule>) -> Match {
+    let code: str = match f.code { .Some(c) => "${bare_code(c)}", .None => "" }
+    let i: u64 = 0
+    let j: u64 = 0
+    while i < own.len() || j < api.len() {
+        let mine = i < own.len() && (j >= api.len() || own[i].rank >= api[j].rank)
+        if mine {
+            if applies(f, code, own[i]) { return found_by(own[i]) }
+            i += 1
+        } else {
+            if applies(f, code, api[j]) { return found_by(api[j]) }
+            j += 1
+        }
+    }
+    Match { id: 0, name: "Unknown" }
+}
+
+priv fn found_by(r: Rule) -> Match { Match { id: r.id, name: r.name.clone(), transient: r.transient, throttling: r.throttling } }
+
+priv fn applies(f: Failure, code: str, rule: Rule) -> bool {
+    for t in rule.when { if !passes(f, code, t) { return false } }
+    true
+}
+
+priv fn passes(f: Failure, code: str, t: Test) -> bool {
+    match t {
+        .CodeName(want) => !(f.code is .None) && named_as(code, want)
+        .CodeText(want) => f.code is .Some(c) && c == want
+        .CodeIs(want) => f.code_is(want)
+        .NoCode => f.code is .None
+        .Detail(want) => f.has_detail(want)
+        .Lacks(name) => f.lacks_header(name)
+        .Status(n) => f.response.status == n
+        .StatusFrom(n) => f.response.status >= n
+        .BodyIs { at, is } => f.body_is(at, is)
+        .BodyHas { at, part } => f.body_has(at, part)
+        .BodyMatches { at, pattern } => f.body_matches(at, pattern)
+        .ScalarIs { at, is } => f.scalar_is(at, is)
+        .HeaderIs { name, is } => f.header_is(name, is)
+        .HeaderHas { name, part } => f.header_has(name, part)
+        .HeaderMatches { name, pattern } => f.header_matches(name, pattern)
+        .MessageIs(want) => f.message == want
+        .MessageHas(part) => f.message.contains(part)
+        .MessageMatches(pattern) => f.message_matches(pattern)
+    }
+}
+
+/// A code without the namespace and the URL AWS can put around it:
+/// `com.amazonaws.x#NoSuchThing:http://...`.
+priv fn bare_code(code: str) -> view str {
+    let hash = code.find("#") ?? code.len()
+    let start = if hash == code.len() { 0 } else { hash + 1 }
+    code[start..code.find_from(":", start) ?? code.len()]
+}
+
+/// Some services send `EntityAlreadyExists` for `EntityAlreadyExistsException`.
+priv fn named_as(found: str, want: str) -> bool {
+    found == want || (want.ends_with("Exception") && found == want[..want.len() - 9]) || (want.ends_with("Error") && found == want[..want.len() - 5])
+}
+
+/// Whether the failure's code is `want`, without what AWS puts around it.
+pub fn Failure.code_name(f: Failure, want: str) -> bool { f.code is .Some(code) && named_as(bare_code(code), want) }

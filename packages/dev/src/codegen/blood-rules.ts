@@ -34,8 +34,11 @@ export interface Partition {
 type Kind = "str" | "bool" | "arn" | "partition" | "list";
 
 /** What an expression is worth: known now, or code that says it on the call. */
+interface Known {
+  readonly known: unknown;
+}
 type Value =
-  | { readonly known: unknown }
+  | Known
   | {
       readonly kind: Kind;
       readonly code: string;
@@ -55,7 +58,7 @@ const refuse = (why: string): never => {
   throw new Error(`endpoint rules: ${why}`);
 };
 
-const isKnown = (v: Value): v is { known: unknown } => "known" in v;
+const isKnown = (v: Value): v is Known => "known" in v;
 
 const OUTPUTS: Record<string, Kind> = {
   name: "str",

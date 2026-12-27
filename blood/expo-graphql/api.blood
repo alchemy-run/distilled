@@ -86,38 +86,33 @@ impl distilled.Categorized for ApiError {
     } }
 }
 
-/// The service's errors whose matchers have 1 constraint.
-pub fn api_match_1(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.code_name("EAS_CLI_UPGRADE_REQUIRED") { return .Some(distilled.Match { id: 1, name: "EasUpgradeRequired" }) }
-    if f.code_name("VALIDATION_ERROR") { return .Some(distilled.Match { id: 2, name: "EasValidationError" }) }
-    if f.code_name("TURTLE_DEPRECATED_JOB_FORMAT") { return .Some(distilled.Match { id: 3, name: "EasDeprecatedJobFormat" }) }
-    if f.code_name("EAS_BUILD_DOWN_FOR_MAINTENANCE") { return .Some(distilled.Match { id: 4, name: "EasBuildDownForMaintenance" }) }
-    if f.code_name("EAS_BUILD_FREE_TIER_DISABLED") { return .Some(distilled.Match { id: 5, name: "EasBuildFreeTierDisabled" }) }
-    if f.code_name("EAS_BUILD_FREE_TIER_DISABLED_IOS") { return .Some(distilled.Match { id: 5, name: "EasBuildFreeTierDisabled" }) }
-    if f.code_name("EAS_BUILD_FREE_TIER_DISABLED_ANDROID") { return .Some(distilled.Match { id: 5, name: "EasBuildFreeTierDisabled" }) }
-    if f.code_name("EAS_BUILD_FREE_TIER_LIMIT_EXCEEDED") { return .Some(distilled.Match { id: 6, name: "EasBuildFreeTierLimitExceeded" }) }
-    if f.code_name("EAS_BUILD_FREE_TIER_IOS_LIMIT_EXCEEDED") { return .Some(distilled.Match { id: 6, name: "EasBuildFreeTierLimitExceeded" }) }
-    if f.code_name("EAS_BUILD_FREE_TIER_ANDROID_LIMIT_EXCEEDED") { return .Some(distilled.Match { id: 6, name: "EasBuildFreeTierLimitExceeded" }) }
-    if f.code_name("EAS_BUILD_TOO_MANY_PENDING_BUILDS") { return .Some(distilled.Match { id: 7, name: "EasBuildTooManyPendingBuilds", throttling: true }) }
-    if f.code_name("EAS_BUILD_RESOURCE_CLASS_NOT_AVAILABLE_IN_FREE_TIER") { return .Some(distilled.Match { id: 8, name: "EasBuildResourceClassNotAvailableInFreeTier" }) }
-    if f.code_name("EAS_BUILD_LEGACY_RESOURCE_CLASS_NOT_AVAILABLE") { return .Some(distilled.Match { id: 9, name: "EasBuildLegacyResourceClassNotAvailable" }) }
-    if f.code_name("CHANNEL_ALREADY_EXISTS") { return .Some(distilled.Match { id: 10, name: "EasChannelAlreadyExists" }) }
-    if f.code_name("UNAUTHORIZED_ERROR") { return .Some(distilled.Match { id: 11, name: "EasUnauthorizedOperation" }) }
-    if f.code_name("EXPERIENCE_NOT_FOUND") { return .Some(distilled.Match { id: 12, name: "EasExperienceNotFound" }) }
-    if f.code_name("APP_NO_DEV_DOMAIN_NAME") { return .Some(distilled.Match { id: 13, name: "EasAppNoDevDomainName" }) }
-    if f.code_name("DEV_DOMAIN_NAME_TAKEN") { return .Some(distilled.Match { id: 14, name: "EasDevDomainNameTaken" }) }
-    .None
-}
+/// The errors any operation can return, by rank.
+pub const API_RULES: Vec<distilled.Rule> = [
+    .{ id: 1, name: "EasUpgradeRequired", rank: 1, when: [.CodeName("EAS_CLI_UPGRADE_REQUIRED")] }
+    .{ id: 2, name: "EasValidationError", rank: 1, when: [.CodeName("VALIDATION_ERROR")] }
+    .{ id: 3, name: "EasDeprecatedJobFormat", rank: 1, when: [.CodeName("TURTLE_DEPRECATED_JOB_FORMAT")] }
+    .{ id: 4, name: "EasBuildDownForMaintenance", rank: 1, when: [.CodeName("EAS_BUILD_DOWN_FOR_MAINTENANCE")] }
+    .{ id: 5, name: "EasBuildFreeTierDisabled", rank: 1, when: [.CodeName("EAS_BUILD_FREE_TIER_DISABLED")] }
+    .{ id: 5, name: "EasBuildFreeTierDisabled", rank: 1, when: [.CodeName("EAS_BUILD_FREE_TIER_DISABLED_IOS")] }
+    .{ id: 5, name: "EasBuildFreeTierDisabled", rank: 1, when: [.CodeName("EAS_BUILD_FREE_TIER_DISABLED_ANDROID")] }
+    .{ id: 6, name: "EasBuildFreeTierLimitExceeded", rank: 1, when: [.CodeName("EAS_BUILD_FREE_TIER_LIMIT_EXCEEDED")] }
+    .{ id: 6, name: "EasBuildFreeTierLimitExceeded", rank: 1, when: [.CodeName("EAS_BUILD_FREE_TIER_IOS_LIMIT_EXCEEDED")] }
+    .{ id: 6, name: "EasBuildFreeTierLimitExceeded", rank: 1, when: [.CodeName("EAS_BUILD_FREE_TIER_ANDROID_LIMIT_EXCEEDED")] }
+    .{ id: 7, name: "EasBuildTooManyPendingBuilds", rank: 1, when: [.CodeName("EAS_BUILD_TOO_MANY_PENDING_BUILDS")], throttling: true }
+    .{ id: 8, name: "EasBuildResourceClassNotAvailableInFreeTier", rank: 1, when: [.CodeName("EAS_BUILD_RESOURCE_CLASS_NOT_AVAILABLE_IN_FREE_TIER")] }
+    .{ id: 9, name: "EasBuildLegacyResourceClassNotAvailable", rank: 1, when: [.CodeName("EAS_BUILD_LEGACY_RESOURCE_CLASS_NOT_AVAILABLE")] }
+    .{ id: 10, name: "EasChannelAlreadyExists", rank: 1, when: [.CodeName("CHANNEL_ALREADY_EXISTS")] }
+    .{ id: 11, name: "EasUnauthorizedOperation", rank: 1, when: [.CodeName("UNAUTHORIZED_ERROR")] }
+    .{ id: 12, name: "EasExperienceNotFound", rank: 1, when: [.CodeName("EXPERIENCE_NOT_FOUND")] }
+    .{ id: 13, name: "EasAppNoDevDomainName", rank: 1, when: [.CodeName("APP_NO_DEV_DOMAIN_NAME")] }
+    .{ id: 14, name: "EasDevDomainNameTaken", rank: 1, when: [.CodeName("DEV_DOMAIN_NAME_TAKEN")] }
+    .{ id: 0, name: "UnknownExpoPushError", when: [.Status(501)] }
+    .{ id: 0, name: "UnknownExpoPushError", when: [.Status(505)] }
+    .{ id: 0, name: "InternalServerError", when: [.StatusFrom(500)], transient: true }
+    .{ id: 0, name: "UnknownExpoPushError" }
+]
 
-/// Which of the service's errors a failure is.
-pub fn api_match(f: distilled.Failure) -> distilled.Match {
-    if api_match_1(f) is .Some(m) { return m.clone() }
-    if f.status() is 501 | 505 { return distilled.Match { id: 0, name: "UnknownExpoPushError" } }
-    if f.status() >= 500 { return distilled.Match { id: 0, name: "InternalServerError", transient: true } }
-    distilled.Match { id: 0, name: "UnknownExpoPushError" }
-}
-
-/// The error [[api_match]] numbered `id`.
+/// The error numbered `id` in [[API_RULES]].
 pub fn api_error(id: u64, f: distilled.Failure) -> ApiError {
     let message = f.message.clone()
     let code = f.code.clone()

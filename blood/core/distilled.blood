@@ -193,7 +193,7 @@ priv fn holders(pointers: Vec<str>) -> Vec<str> {
 }
 
 /// Reads a failed response, with its message and code where `from` says they are.
-pub fn Failure.of(res: http.ClientResponse, from: Endpoint) -> Failure {
+pub fn Failure.of(res: http.ClientResponse, from: Dialect) -> Failure {
     let body: str = std.text.from_utf8_lossy(res.bytes())
     let json: Option<std.json.Value> = if body.trim().starts_with("<") && from.xml_is_text { .None } else if body.trim().starts_with("<") {
         // An XML error reads as the value of its root element.
@@ -259,7 +259,7 @@ priv fn list_items(page: str) -> Vec<(str, str)> {
 }
 
 /// The pointers of a message that count in this body.
-priv fn counted(body: std.json.Value, from: Endpoint, pointers: Vec<str>) -> Vec<str> {
+priv fn counted(body: std.json.Value, from: Dialect, pointers: Vec<str>) -> Vec<str> {
     if from.only_with.len() == 0 && from.not_with.len() == 0 { return pointers.clone() }
     let out: Vec<str> = []
     for at in pointers {
@@ -272,14 +272,14 @@ priv fn counted(body: std.json.Value, from: Endpoint, pointers: Vec<str>) -> Vec
 }
 
 /// The errors of a body as JSON: a list, or a list of the one there is. "" for an empty list.
-priv fn errors_of(body: std.json.Value, from: Endpoint) -> Option<str> {
+priv fn errors_of(body: std.json.Value, from: Dialect) -> Option<str> {
     if from.errors_at != "" && value_at(body, from.errors_at) is .Some(v) && v.is_array() { return .Some(if v.len() == 0 { "" } else { std.json.Value.encode(v) }) }
     if from.error_at != "" && value_at(body, from.error_at) is .Some(v) && (v.is_array() || v.is_object()) { return .Some("[${std.json.Value.encode(v)}]") }
     .None
 }
 
 /// The message of a body that says it in parts, whose own is `said`.
-priv fn listed(body: std.json.Value, said: Option<str>, lists: Vec<Listed>, place: Place, between: str, from: Endpoint) -> Option<str> {
+priv fn listed(body: std.json.Value, said: Option<str>, lists: Vec<Listed>, place: Place, between: str, from: Dialect) -> Option<str> {
     let parts: Vec<str> = []
     for list in lists { if value_at(body, list.at) is .Some(v) { push_listed(v, list, mut parts) } }
     if parts.len() == 0 { return if said is .None && place is .Otherwise { last } { first_at(body, counted(body, from, last)) } else { said.clone() } }
@@ -391,18 +391,6 @@ pub fn Failure.header_matches(f: Failure, name: str, pattern: str) -> bool { f.r
 /// Whether `text` matches the regular expression `pattern`.
 pub fn matches(text: str, pattern: str) -> bool {
     match (try regex.Matcher.compile(pattern, regex.CompileOptions {})) { .Ok(m) => regex.is_match(m, text), .Err(_) => false }
-}
-
-/// Whether the failure's code is `want`, without the namespace and the URL AWS can put around it:
-/// `com.amazonaws.x#NoSuchThing:http://...`.
-pub fn Failure.code_name(f: Failure, want: str) -> bool {
-    let .Some(code) = f.code else { return false }
-    let hash = code.find("#") ?? code.len()
-    let start = if hash == code.len() { 0 } else { hash + 1 }
-    let end = code.find_from(":", start) ?? code.len()
-    let found = code[start..end]
-    // Some services send `EntityAlreadyExists` for `EntityAlreadyExistsException`.
-    found == want || (want.ends_with("Exception") && found == want[..want.len() - 9]) || (want.ends_with("Error") && found == want[..want.len() - 5])
 }
 
 /// Whether one of the error's `details` has the code `want`.

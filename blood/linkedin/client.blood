@@ -53,14 +53,19 @@ pub fn Config.base(config: Config) -> str {
     "https://api.linkedin.com"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/message", "/error_description", "/error"]
+    code_at: ["/code", "/error"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("authorization", "Bearer ${config.access_token.expose()}"), ("linkedin-version", "202611"), ("x-restli-protocol-version", "2.0.0")],
-        message_at: ["/message", "/error_description", "/error"],
-        code_at: ["/code", "/error"],
+        
     }
     if config.api_version is .Some(v) {
         distilled.set_header(mut to, "linkedin-version", "${v}")

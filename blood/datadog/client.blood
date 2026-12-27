@@ -57,14 +57,19 @@ pub fn Config.base(config: Config) -> str {
     "https://api.datadoghq.com"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/errors/0/detail", "/errors/0/title", "/errors/0", "/message"]
+    code_at: ["/errors/0/code", "/errors/0/status", "/code"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("dd-api-key", "${config.api_key.expose()}")],
-        message_at: ["/errors/0/detail", "/errors/0/title", "/errors/0", "/message"],
-        code_at: ["/errors/0/code", "/errors/0/status", "/code"],
+        
     }
     if config.app_key is .Some(v) {
         distilled.set_header(mut to, "dd-application-key", "${v.expose()}")

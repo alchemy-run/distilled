@@ -47,16 +47,21 @@ pub fn Config.base(config: Config) -> str {
     "https://slack.com/api"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/response_metadata/messages/0", "/errors/0", "/error"]
+    code_at: ["/error"]
+    no_accept: true
+    fails_when: .Is { at: "/ok", is: "false" }
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("authorization", "Bearer ${config.bot_token.expose()}")],
-        no_accept: true,
-        message_at: ["/response_metadata/messages/0", "/errors/0", "/error"],
-        code_at: ["/error"],
-        fails_when: .Is { at: "/ok", is: "false" },
+        
     }
     distilled.add_headers(mut to, config.headers)
     to

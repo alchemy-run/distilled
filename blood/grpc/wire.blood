@@ -5,11 +5,11 @@ namespace distilled.grpc
 priv fn seen(headers: http.ClientHeaders, status: u16) -> Option<distilled.Response> { .Some(distilled.Response { status, headers: headers.clone(), body: "" }) }
 
 /// The headers of a native call's answer that something here reads.
-priv fn native_seen(op: distilled.Operation, channel: grpc.Channel, receiver: grpc.CallReceiver) -> Option<distilled.Response> {
+priv fn native_seen(op: Vec<distilled.Spec>, channel: grpc.Channel, receiver: grpc.CallReceiver) -> Option<distilled.Response> {
     let .Some(meta) = grpc.Channel.headers(channel, receiver) else { return .None }
     let headers = http.ClientHeaders.new()
     let names: Vec<str> = ["retry-after"]
-    for h in op.response_headers { names.push(h.0.clone()) }
+    for h in op[0].api[0].response_headers { names.push(h.0.clone()) }
     for name in names { if meta.get(name) is .Some(v) { headers.set(name, v) ?? () } }
     seen(headers, 200)
 }
@@ -21,13 +21,13 @@ priv linear enum Reply {
 }
 
 /// Sends `bytes`. Fails with the call's status when it is already known.
-priv fn open(op: distilled.Operation, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, trace: distilled.Trace, mut answered: Option<distilled.Response>) -> Reply
+priv fn open(op: Vec<distilled.Spec>, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, trace: distilled.Trace, mut answered: Option<distilled.Response>) -> Reply
     needs { Runtime } fails { grpc.Status } {
     if options.wire == .Web { return .Web { messages: web_exchange(op, to, path, bytes, options, trace, mut answered)?, at: 0 } }
     let limits = grpc.EnvelopeLimits { max_recv_message_bytes: options.max_message_bytes, max_send_message_bytes: std.num.max(4_194_304, bytes.len()) }
     let meta = grpc.Metadata.new()
     for h in to.headers { meta.append(std.text.lower(h.0), h.1)? }
-    if trace.header(op.propagation) is .Some(h) { meta.append(std.text.lower(h.0), h.1)? }
+    if trace.header(op[0].api[0].propagation) is .Some(h) { meta.append(std.text.lower(h.0), h.1)? }
     let opts = grpc.CallOptions { metadata: meta }
     if options.timeout_ms is .Some(ms) { opts.deadline = .Timeout { ns: std.u64.saturating_mul(ms, 1_000_000) } }
     let channel = if to.base_url.starts_with("unix:") { open_unix("${to.base_url[5..]}", limits)? } else { grpc.Channel.open(channel_config(to.base_url, options, limits)?)? }
@@ -42,7 +42,7 @@ priv fn open(op: distilled.Operation, to: distilled.Endpoint, path: str, bytes: 
 
 /// The reply, and its next message: `None` once the call has succeeded, or its status when it
 /// has failed.
-priv fn next(op: distilled.Operation, move r: Reply, mut answered: Option<distilled.Response>) -> (Reply, Result<Option<Vec<u8>>, grpc.Status>) needs { Runtime } {
+priv fn next(op: Vec<distilled.Spec>, move r: Reply, mut answered: Option<distilled.Response>) -> (Reply, Result<Option<Vec<u8>>, grpc.Status>) needs { Runtime } {
     match move r {
         .Native { channel, receiver } => {
             let got: Result<Option<Vec<u8>>, grpc.Status> = try grpc.Channel.recv(mut channel, receiver)
@@ -50,8 +50,8 @@ priv fn next(op: distilled.Operation, move r: Reply, mut answered: Option<distil
             (.Native { channel, receiver }, got)
         }
         .Web { messages, at } => {
-            let got = messages.get_cloned(at)
-            (.Web { messages, at: at + 1 }, .Ok(got))
+            let got: Option<Vec<u8>> = if at < messages.len() { .Some(std.mem.take(mut messages[at])) } else { .None }
+            (.Web { messages: move messages, at: at + 1 }, .Ok(move got))
         }
     }
 }
@@ -84,7 +84,7 @@ pub fn timeout_header(ms: u64) -> str {
 }
 
 /// One gRPC-Web call: its messages, once its trailer frame says it succeeded.
-priv fn web_exchange(op: distilled.Operation, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, trace: distilled.Trace, mut answered: Option<distilled.Response>) -> Vec<Vec<u8>>
+priv fn web_exchange(op: Vec<distilled.Spec>, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, trace: distilled.Trace, mut answered: Option<distilled.Response>) -> Vec<Vec<u8>>
     needs { http.Client } fails { grpc.Status } {
     let framed: Vec<u8> = [0]
     for shift in [24u64, 16, 8, 0] { framed.push(((bytes.len() >> shift) & 255).to_u8()) }
@@ -92,7 +92,7 @@ priv fn web_exchange(op: distilled.Operation, to: distilled.Endpoint, path: str,
     let res = try {
         let req = http.ClientRequest { method: .Post, url: "${to.base_url}$path", body: .Bytes { data: framed } }
         for h in to.headers { req.headers.set(h.0, h.1)? }
-        if trace.header(op.propagation) is .Some(h) { req.headers.set(h.0, h.1)? }
+        if trace.header(op[0].api[0].propagation) is .Some(h) { req.headers.set(h.0, h.1)? }
         req.headers.set("content-type", "application/grpc-web+proto")?
         req.headers.set("x-grpc-web", "1")?
         if options.timeout_ms is .Some(ms) {

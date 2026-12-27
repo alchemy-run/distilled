@@ -55,14 +55,19 @@ pub fn Config.base(config: Config) -> str {
     "https://sandbox.plaid.com"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/error_message", "/message"]
+    code_at: ["/error_code", "/code"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("plaid-client-id", "${config.client_id}"), ("plaid-secret", "${config.secret.expose()}"), ("plaid-version", "2020-09-14")],
-        message_at: ["/error_message", "/message"],
-        code_at: ["/error_code", "/code"],
+        
     }
     if config.version is .Some(v) {
         distilled.set_header(mut to, "plaid-version", "${v}")

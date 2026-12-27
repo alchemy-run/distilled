@@ -103,7 +103,13 @@ pub fn Config.base(config: Config) -> str {
     "https://adviser.api.cloud.yandex.net"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/message", "/error"]
+    code_at: ["/code"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
     endpoint_from(Credentials.resolve()?)
 }
@@ -120,8 +126,7 @@ priv fn endpoint_from(config: Config) -> distilled.Endpoint {
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [],
-        message_at: ["/message", "/error"],
-        code_at: ["/code"],
+        
     }
     match config.auth {
         .IamToken(iam_token) => { distilled.set_header(mut to, "authorization", "Bearer ${iam_token.expose()}") }

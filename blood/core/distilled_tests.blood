@@ -1,7 +1,7 @@
 namespace distilled
 
 priv fn failure(status: u16, body: str) -> Failure {
-    Failure.of(http.ClientResponse { status, body: std.bytes.of_str(body) }, Endpoint { base_url: "" })
+    Failure.of(http.ClientResponse { status, body: std.bytes.of_str(body) }, Dialect {})
 }
 
 test "a failure reads its message and body by pointer" {

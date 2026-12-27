@@ -32,6 +32,14 @@ pub layer Credentials.Of(move config: Config): Credentials {
     fn resolve() -> Config { config.clone() }
 }
 
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/Response/Error/Message"]
+    code_at: ["/Response/Error/Code"]
+    result_at: "/Response"
+    fails_when: .Present("/Response/Error")
+}
+
 /// The endpoint of the product `place`, such as `cvm`.
 pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
@@ -39,12 +47,8 @@ pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } {
     if config.default_region is .Some(r) { headers.push(("X-TC-Region", r.clone())) }
     if config.session_token is .Some(t) { headers.push(("X-TC-Token", "${t.expose()}")) }
     distilled.Endpoint {
-        base_url: "https://$place.${config.root_domain}",
-        headers,
-        message_at: ["/Response/Error/Message"],
-        code_at: ["/Response/Error/Code"],
-        result_at: "/Response",
-        fails_when: .Present("/Response/Error"),
-        sign: .Tc3(distilled.Tc3 { secret_id: config.secret_id, secret_key: config.secret_key, signing_name: place.clone() }),
+        base_url: "https://$place.${config.root_domain}"
+        headers
+        sign: .Tc3(distilled.Tc3 { secret_id: config.secret_id, secret_key: config.secret_key, signing_name: place.clone() })
     }
 }

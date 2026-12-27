@@ -74,7 +74,10 @@ pub layer Credentials.Of(move config: Config): Credentials {
     fn resolve() -> Config { config.clone() }
 }
 
-priv fn at(url: str) -> distilled.Endpoint { distilled.Endpoint { base_url: distilled.trim_slashes(url), message_at: ["/message", "/error"] } }
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/message", "/error"] }
+
+priv fn at(url: str) -> distilled.Endpoint { distilled.Endpoint { base_url: distilled.trim_slashes(url) } }
 
 /// The Gamma API.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } { at(Credentials.resolve().gamma_url) }

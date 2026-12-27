@@ -1,5 +1,8 @@
 /// Questrade's login server, where a refresh token is redeemed.
 namespace questrade
 
+/// How the API words a failure.
+pub const PUBLIC_WORDS: distilled.Dialect = distilled.Dialect {}
+
 /// Serves `QuestradePublicProtocol`.
 pub fn public_endpoint() -> distilled.Endpoint { distilled.Endpoint { base_url: "https://login.questrade.com" } }

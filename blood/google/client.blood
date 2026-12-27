@@ -390,22 +390,27 @@ priv fn impersonated(url: str, path: str) -> str fails { distilled.ConfigError }
 
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } { endpoint_at("https://www.googleapis.com/")? }
 
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/error/message", "/error/errors/0/message"]
+    code_at: ["/error/code"]
+    fails_when: .Operation
+    bare_status: true
+    no_accept: true
+}
+
 /// [[endpoint_at]], for a call that takes no credentials: nothing is signed in for it.
 pub fn endpoint_at_unsigned(place: str) -> distilled.Endpoint {
-    distilled.Endpoint {
-        base_url: distilled.trim_slashes(place), headers: [], query: [("alt", distilled.Secret.new("json"))],
-        message_at: ["/error/message", "/error/errors/0/message"], code_at: ["/error/code"], fails_when: .Operation, bare_status: true, no_accept: true,
-    }
+    distilled.Endpoint { base_url: distilled.trim_slashes(place), headers: [], query: [("alt", distilled.Secret.new("json"))] }
 }
 
 /// A service's endpoint: `place` is its base URL.
 pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
     let config = Credentials.resolve()?
     let to = distilled.Endpoint {
-        base_url: distilled.trim_slashes(place), headers: [("authorization", "Bearer ${config.access_token.expose()}")],
-        message_at: ["/error/message", "/error/errors/0/message"], code_at: ["/error/code"], fails_when: .Operation, bare_status: true, no_accept: true,
-        // Some services answer in Atom unless asked.
-        query: [("alt", distilled.Secret.new("json"))],
+        base_url: distilled.trim_slashes(place)
+        headers: [("authorization", "Bearer ${config.access_token.expose()}")]
+        query: [("alt", distilled.Secret.new("json"))]
     }
     if config.settings.quota_project is .Some(p) { distilled.set_header(mut to, "x-goog-user-project", p) }
     if config.settings.endpoint is .Some(own) {

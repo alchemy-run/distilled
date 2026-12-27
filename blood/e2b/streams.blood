@@ -39,6 +39,8 @@ pub struct EventError { pub message: str }
 
 impl distilled.Categorized for EventError { fn has(x: Self, category: distilled.Category) -> bool { category is .Parse } }
 
+priv const ENVD_API: Vec<distilled.Api> = [.{ system: "e2b-api", rules: API_RULES, dialect: ENVD_WORDS }]
+
 priv fn envd_stream(method: str, request: str, username: Option<str>, max_message_bytes: u64, f: (std.json.Value) -> () fails E)
     needs { distilled.Runtime, SandboxConnection } fails { ApiError, distilled.InvalidInput, distilled.StreamFailed, http.ClientError, E } {
     let to = envd_endpoint()?
@@ -49,9 +51,10 @@ priv fn envd_stream(method: str, request: str, username: Option<str>, max_messag
         // A command can be silent for as long as it runs.
         timeout: http.ClientTimeout { connect_ms: 10_000, headers_ms: 300_000, total_ms: 0, idle_ms: 0 },
     }
-    let op = distilled.Operation { name: "E2b.$method", method: method.clone(), system: "e2b-api", attributes: [("url.template", .Str("/$method"))] }
-    if distilled.Telemetry.verbose() { op.tell([("username", distilled.told(username)), ("request", std.json.Value.parse(request) ?? .Null)], ["envs"], [], []) }
-    match move distilled.stream<std.json.Value>(op, to, call, { failure => api_match(failure) }, .Connect, { move message => f(message)? })? {
+    let about = distilled.About {}
+    if distilled.Telemetry.verbose() { about.told = [("username", distilled.told(username)), ("request", std.json.Value.parse(request) ?? .Null)] }
+    let op: Vec<distilled.Spec> = [distilled.Spec { api: ENVD_API, name: "E2b.$method", method: method.clone(), attributes: [("url.template", .Str("/$method"))], hidden_in: ["envs"], hidden_out: [] }]
+    match move distilled.stream<std.json.Value>(op, to, move call, move about, .Connect, { move message => f(message)? })? {
         .Done(_) => {}
         .Failed { failure, found } => fail api_error(found.id, failure)
     }

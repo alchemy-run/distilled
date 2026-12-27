@@ -80,13 +80,16 @@ pub layer Credentials.Of(move config: Config): Credentials {
     fn keep_nonce(nonce: str) { std.sync.Shared.with_mutex(memory, { mut m => m.nonce = .Some(nonce.clone()) }) }
 }
 
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/detail", "/type"], code_at: ["/type"], hide_text: true, problems_only: true }
+
 /// How the CA words a failure. Where a call goes is the directory's to say, or the caller's.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
     let config = Credentials.resolve()
     if !config.directory_url.starts_with("https://") && !config.directory_url.starts_with("http://") {
         fail distilled.CredentialsError { message: "the ACME directory is not a URL" }
     }
-    distilled.Endpoint { base_url: "", message_at: ["/detail", "/type"], code_at: ["/type"], hide_text: true, problems_only: true }
+    distilled.Endpoint { base_url: "" }
 }
 
 priv fn jose_error(message: str) -> distilled.CredentialsError { distilled.CredentialsError { message: message.clone() } }
@@ -227,18 +230,18 @@ priv fn with_headers(res: http.ClientResponse, target: str) -> http.ClientRespon
 
 /// Sends a call the way ACME does. A nonce the CA refuses is traded for the one it answers with,
 /// twice at most.
-pub fn send<T>(op: distilled.Operation, to: distilled.Endpoint, call: distilled.Call, read: (distilled.Failure) -> distilled.Match, decode: (http.ClientResponse, distilled.Mode) -> Result<T, http.ClientError>) -> distilled.Outcome<T>
+pub fn send(op: Vec<distilled.Spec>, to: distilled.Endpoint, move call: distilled.Call, move about: distilled.About) -> distilled.Answer
     needs { distilled.Runtime, Credentials } fails { http.ClientError, distilled.CredentialsError } {
     let config = Credentials.resolve()
     let target = call.target.clone()
     if target == "/directory" {
         let plain = distilled.Call { method: .Get, target: "", accept: "application/json" }
-        return distilled.execute(op, at_url(to, config.directory_url), plain, { f => read(f) }, { res, mode => decode(res, mode) })?
+        return distilled.call(op, at_url(to, config.directory_url), move plain, move about)?
     }
     let known = directory_of(config.directory_url)?
     if target == "/newNonce" {
         let head = distilled.Call { method: .Head, target: "", accept: "" }
-        return distilled.execute(op, at_url(to, known.new_nonce), head, { f => read(f) }, { res, mode => decode(with_headers(res, target), mode) })?
+        return told_whole(distilled.call(op, at_url(to, known.new_nonce), move head, move about)?, target)
     }
     let url: str = match target {
         "/newAccount" => known.new_account.clone()
@@ -263,18 +266,23 @@ pub fn send<T>(op: distilled.Operation, to: distilled.Endpoint, call: distilled.
             method: .Post, target: "", accept: "application/json, application/pem-certificate-chain", headers: [("Content-Type", "application/jose+json")],
             body: http.ClientBody.Text { data: signed(account, url, nonce, kid, payload)? },
         }
-        let fresh: Option<str> = .None
-        let got = distilled.execute(op, place, one, { f => read(f) }, { res, mode => fresh = res.header("replay-nonce"); decode(with_headers(res, target), mode) })?
-        if got is .Failed { failure, .. } {
-            fresh = failure.response.headers.get("replay-nonce")
-            // The nonce of a refusal is for this request alone.
-            if failure.code == .Some("urn:ietf:params:acme:error:badNonce") {
-                if tries < 2 && fresh is .Some(next) { continue(tries + 1, next.clone()) }
-                break got
-            }
+        let got = distilled.call(op, place, move one, about.clone())?
+        let fresh: Option<str> = match got { .Got(answer) => answer.response.header("replay-nonce"), .Failed { failure, .. } => failure.response.headers.get("replay-nonce") }
+        // The nonce of a refusal is for this request alone.
+        if got is .Failed { failure, .. } && failure.code == .Some("urn:ietf:params:acme:error:badNonce") {
+            if tries < 2 && fresh is .Some(next) { continue(tries + 1, next.clone()) }
+            break got
         }
         if fresh is .Some(next) && next != "" { Credentials.keep_nonce(next) }
-        break got
+        break told_whole(got, target)
+    }
+}
+
+/// An answer with what its headers say in its body.
+priv fn told_whole(move answer: distilled.Answer, target: str) -> distilled.Answer {
+    match move answer {
+        .Got(got) => { let whole = with_headers(got.response, target); .Got(distilled.Got.via(move got, move whole)) }
+        failed => failed
     }
 }
 

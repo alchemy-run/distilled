@@ -111,14 +111,19 @@ pub fn Config.base(config: Config) -> str {
     "https://api.anthropic.com"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/error/message"]
+    code_at: ["/error/type"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
     let config = Credentials.resolve()?
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("anthropic-version", "2026-10-21")],
-        message_at: ["/error/message"],
-        code_at: ["/error/type"],
+        
     }
     match config.auth {
         .ApiKey(api_key) => { distilled.set_header(mut to, "x-api-key", "${api_key.expose()}") }

@@ -24,14 +24,15 @@ pub layer Credentials.Of(move config: Config): Credentials {
 
 priv fn trimmed(url: str) -> str { std.text.strip_suffix(url, "/") ?? url.clone() }
 
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/errors/0/message", "/message"]
+    code_at: ["/errors/0/extensions/errorCode", "/errors/0/extensions/code"]
+    fails_when: .GraphQL { service: "EAS" }
+}
+
 /// Where requests go. A response with `errors` is a failure, whatever its status.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
-    distilled.Endpoint {
-        base_url: trimmed(config.api_base_url),
-        headers: [("authorization", "Bearer ${config.token.expose()}")],
-        message_at: ["/errors/0/message", "/message"],
-        code_at: ["/errors/0/extensions/errorCode", "/errors/0/extensions/code"],
-        fails_when: .GraphQL { service: "EAS" },
-    }
+    distilled.Endpoint { base_url: trimmed(config.api_base_url), headers: [("authorization", "Bearer ${config.token.expose()}")] }
 }

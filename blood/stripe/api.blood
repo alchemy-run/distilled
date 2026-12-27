@@ -94,45 +94,34 @@ impl distilled.Categorized for ApiError {
     } }
 }
 
-/// The service's errors whose matchers have 3 constraints.
-pub fn api_match_3(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.body_is("/error/type", "card_error") { return .Some(distilled.Match { id: 13, name: "CardError" }) }
-    if f.body_is("/error/type", "idempotency_error") { return .Some(distilled.Match { id: 14, name: "IdempotencyError" }) }
-    if f.body_is("/error/type", "invalid_request_error") { return .Some(distilled.Match { id: 15, name: "InvalidRequestError" }) }
-    if f.body_is("/error/type", "api_error") { return .Some(distilled.Match { id: 16, name: "ApiError", transient: true }) }
-    .None
-}
+/// The errors any operation can return, by rank.
+pub const API_RULES: Vec<distilled.Rule> = [
+    .{ id: 13, name: "CardError", rank: 3, when: [.BodyIs { at: "/error/type", is: "card_error" }] }
+    .{ id: 14, name: "IdempotencyError", rank: 3, when: [.BodyIs { at: "/error/type", is: "idempotency_error" }] }
+    .{ id: 15, name: "InvalidRequestError", rank: 3, when: [.BodyIs { at: "/error/type", is: "invalid_request_error" }] }
+    .{ id: 16, name: "ApiError", rank: 3, when: [.BodyIs { at: "/error/type", is: "api_error" }], transient: true }
+    .{ id: 17, name: "PaymentError", rank: 2, when: [.Status(402), .BodyMatches { at: "/error/type", pattern: "." }] }
+    .{ id: 18, name: "ExternalDependencyFailed", rank: 2, when: [.Status(424), .BodyMatches { at: "/error/type", pattern: "." }], transient: true }
+    .{ id: 1, name: "Unauthorized", rank: 2, when: [.Status(401), .BodyMatches { at: "/error/type", pattern: "." }] }
+    .{ id: 2, name: "Forbidden", rank: 2, when: [.Status(403), .BodyMatches { at: "/error/type", pattern: "." }] }
+    .{ id: 3, name: "NotFound", rank: 2, when: [.Status(404), .BodyMatches { at: "/error/type", pattern: "." }] }
+    .{ id: 4, name: "BadRequest", rank: 2, when: [.Status(400), .BodyMatches { at: "/error/type", pattern: "." }] }
+    .{ id: 5, name: "Conflict", rank: 2, when: [.Status(409), .BodyMatches { at: "/error/type", pattern: "." }] }
+    .{ id: 6, name: "UnprocessableEntity", rank: 2, when: [.Status(422), .BodyMatches { at: "/error/type", pattern: "." }] }
+    .{ id: 7, name: "TooManyRequests", rank: 2, when: [.Status(429), .BodyMatches { at: "/error/type", pattern: "." }], transient: true, throttling: true }
+    .{ id: 8, name: "Locked", rank: 2, when: [.Status(423), .BodyMatches { at: "/error/type", pattern: "." }], transient: true }
+    .{ id: 9, name: "InternalServerError", rank: 2, when: [.Status(500), .BodyMatches { at: "/error/type", pattern: "." }], transient: true }
+    .{ id: 10, name: "BadGateway", rank: 2, when: [.Status(502), .BodyMatches { at: "/error/type", pattern: "." }], transient: true }
+    .{ id: 11, name: "ServiceUnavailable", rank: 2, when: [.Status(503), .BodyMatches { at: "/error/type", pattern: "." }], transient: true }
+    .{ id: 12, name: "GatewayTimeout", rank: 2, when: [.Status(408), .BodyMatches { at: "/error/type", pattern: "." }], transient: true }
+    .{ id: 12, name: "GatewayTimeout", rank: 2, when: [.Status(504), .BodyMatches { at: "/error/type", pattern: "." }], transient: true }
+    .{ id: 0, name: "UnknownStripeError", when: [.Status(501)] }
+    .{ id: 0, name: "UnknownStripeError", when: [.Status(505)] }
+    .{ id: 9, name: "InternalServerError", when: [.StatusFrom(500)], transient: true }
+    .{ id: 0, name: "UnknownStripeError" }
+]
 
-/// The service's errors whose matchers have 2 constraints.
-pub fn api_match_2(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.status() == 402 && f.body_matches("/error/type", ".") { return .Some(distilled.Match { id: 17, name: "PaymentError" }) }
-    if f.status() == 424 && f.body_matches("/error/type", ".") { return .Some(distilled.Match { id: 18, name: "ExternalDependencyFailed", transient: true }) }
-    if f.status() == 401 && f.body_matches("/error/type", ".") { return .Some(distilled.Match { id: 1, name: "Unauthorized" }) }
-    if f.status() == 403 && f.body_matches("/error/type", ".") { return .Some(distilled.Match { id: 2, name: "Forbidden" }) }
-    if f.status() == 404 && f.body_matches("/error/type", ".") { return .Some(distilled.Match { id: 3, name: "NotFound" }) }
-    if f.status() == 400 && f.body_matches("/error/type", ".") { return .Some(distilled.Match { id: 4, name: "BadRequest" }) }
-    if f.status() == 409 && f.body_matches("/error/type", ".") { return .Some(distilled.Match { id: 5, name: "Conflict" }) }
-    if f.status() == 422 && f.body_matches("/error/type", ".") { return .Some(distilled.Match { id: 6, name: "UnprocessableEntity" }) }
-    if f.status() == 429 && f.body_matches("/error/type", ".") { return .Some(distilled.Match { id: 7, name: "TooManyRequests", transient: true, throttling: true }) }
-    if f.status() == 423 && f.body_matches("/error/type", ".") { return .Some(distilled.Match { id: 8, name: "Locked", transient: true }) }
-    if f.status() == 500 && f.body_matches("/error/type", ".") { return .Some(distilled.Match { id: 9, name: "InternalServerError", transient: true }) }
-    if f.status() == 502 && f.body_matches("/error/type", ".") { return .Some(distilled.Match { id: 10, name: "BadGateway", transient: true }) }
-    if f.status() == 503 && f.body_matches("/error/type", ".") { return .Some(distilled.Match { id: 11, name: "ServiceUnavailable", transient: true }) }
-    if f.status() == 408 && f.body_matches("/error/type", ".") { return .Some(distilled.Match { id: 12, name: "GatewayTimeout", transient: true }) }
-    if f.status() == 504 && f.body_matches("/error/type", ".") { return .Some(distilled.Match { id: 12, name: "GatewayTimeout", transient: true }) }
-    .None
-}
-
-/// Which of the service's errors a failure is.
-pub fn api_match(f: distilled.Failure) -> distilled.Match {
-    if api_match_3(f) is .Some(m) { return m.clone() }
-    if api_match_2(f) is .Some(m) { return m.clone() }
-    if f.status() is 501 | 505 { return distilled.Match { id: 0, name: "UnknownStripeError" } }
-    if f.status() >= 500 { return distilled.Match { id: 9, name: "InternalServerError", transient: true } }
-    distilled.Match { id: 0, name: "UnknownStripeError" }
-}
-
-/// The error [[api_match]] numbered `id`.
+/// The error numbered `id` in [[API_RULES]].
 pub fn api_error(id: u64, f: distilled.Failure) -> ApiError {
     let message = f.message.clone()
     let code = f.code.clone()

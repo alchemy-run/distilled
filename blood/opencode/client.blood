@@ -47,14 +47,19 @@ pub fn Config.base(config: Config) -> str {
     "http://127.0.0.1:4096"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/message", "/error"]
+    code_at: ["/code"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [],
-        message_at: ["/message", "/error"],
-        code_at: ["/code"],
+        
     }
     if config.server_password is .Some(v) {
         distilled.set_header(mut to, "authorization", "Basic ${std.enc.base64_str("opencode:${v.expose()}", .Standard)}")

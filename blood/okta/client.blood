@@ -50,14 +50,19 @@ pub fn Config.base(config: Config) -> str {
     "${config.org_url}"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/errorSummary", "/message"]
+    code_at: ["/errorCode", "/code"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("authorization", "SSWS ${config.api_token.expose()}")],
-        message_at: ["/errorSummary", "/message"],
-        code_at: ["/errorCode", "/code"],
+        
     }
     if config.auth_scheme == .Some("Bearer") {
         distilled.set_header(mut to, "authorization", "Bearer ${config.api_token.expose()}")

@@ -3,23 +3,24 @@ namespace aws.signin
 
 /// Where the service is in the caller's region.
 pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {
-    let at = aws.current_region()?
-    if at.starts_with("us-gov-") || at == "aws-us-gov-global" { return aws.json(aws.endpoint_at("signin", "https://{region}.signin.amazonaws-us-gov.com", "{region}")?) }
-    if at.starts_with("cn-") || at == "aws-cn-global" { return aws.json(aws.endpoint_at("signin", "https://{region}.signin.amazonaws.cn", "{region}")?) }
-    if at.starts_with("us-iso-") || at == "aws-iso-global" { return aws.json(aws.endpoint_at("signin", "https://{region}.signin.c2shome.ic.gov", "{region}")?) }
-    if at.starts_with("us-isob-") || at == "aws-iso-b-global" { return aws.json(aws.endpoint_at("signin", "https://{region}.signin.sc2shome.sgov.gov", "{region}")?) }
-    if at.starts_with("us-isof-") || at == "aws-iso-f-global" { return aws.json(aws.endpoint_at("signin", "https://{region}.signin.csphome.hci.ic.gov", "{region}")?) }
-    if at.starts_with("eu-isoe-") || at == "aws-iso-e-global" { return aws.json(aws.endpoint_at("signin", "https://{region}.signin.csphome.adc-e.uk", "{region}")?) }
-    if at.starts_with("eusc-") || at == "aws-eusc-global" { return aws.json(aws.endpoint_at("signin", "https://{region}.signin.amazonaws-eusc.eu", "{region}")?) }
-    aws.json(aws.endpoint_at("signin", "https://{region}.signin.aws.amazon.com", "{region}")?)
+    let config = aws.Credentials.resolve()?
+    let at = config.aws_region.clone()
+    if at.starts_with("us-gov-") || at == "aws-us-gov-global" { return aws.endpoint_of(move config, "signin", .{ url: "https://${at}.signin.amazonaws-us-gov.com" }) }
+    if at.starts_with("cn-") || at == "aws-cn-global" { return aws.endpoint_of(move config, "signin", .{ url: "https://${at}.signin.amazonaws.cn" }) }
+    if at.starts_with("us-iso-") || at == "aws-iso-global" { return aws.endpoint_of(move config, "signin", .{ url: "https://${at}.signin.c2shome.ic.gov" }) }
+    if at.starts_with("us-isob-") || at == "aws-iso-b-global" { return aws.endpoint_of(move config, "signin", .{ url: "https://${at}.signin.sc2shome.sgov.gov" }) }
+    if at.starts_with("us-isof-") || at == "aws-iso-f-global" { return aws.endpoint_of(move config, "signin", .{ url: "https://${at}.signin.csphome.hci.ic.gov" }) }
+    if at.starts_with("eu-isoe-") || at == "aws-iso-e-global" { return aws.endpoint_of(move config, "signin", .{ url: "https://${at}.signin.csphome.adc-e.uk" }) }
+    if at.starts_with("eusc-") || at == "aws-eusc-global" { return aws.endpoint_of(move config, "signin", .{ url: "https://${at}.signin.amazonaws-eusc.eu" }) }
+    aws.endpoint_of(move config, "signin", .{ url: "https://${at}.signin.aws.amazon.com" })
 }
 
 /// Where a call goes, by what it names: the service's own rules.
 pub fn endpoint_for(is_control_plane: Option<bool>, is_o_auth_endpoint: Option<bool>) -> distilled.Endpoint needs { aws.Credentials } fails { distilled.InvalidInput, distilled.CredentialsError } {
     let config = aws.Credentials.resolve()?
-    if config.endpoint_url is .Some(_) { return aws.json(aws.endpoint_of(move config, "signin", aws.rules.Place { url: "" })) }
+    if config.endpoint_url is .Some(_) { return aws.endpoint_of(move config, "signin", aws.rules.Place { url: "" }) }
     let place = place_of(config.aws_region, is_control_plane, is_o_auth_endpoint)?
-    aws.json(aws.endpoint_of(move config, "signin", move place))
+    aws.endpoint_of(move config, "signin", move place)
 }
 
 /// AWS's rules for this service's endpoints.

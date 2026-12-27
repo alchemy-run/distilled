@@ -22,6 +22,9 @@ pub layer SandboxConnection.Of(move config: SandboxConfig): SandboxConnection {
     fn resolve() -> SandboxConfig { config.clone() }
 }
 
+/// How the API words a failure.
+pub const ENVD_WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/message", "/error"], code_at: ["/code"], header_is_user: true }
+
 /// Serves `EnvdProtocol`.
 pub fn envd_endpoint() -> distilled.Endpoint needs { SandboxConnection } fails { distilled.InvalidInput } {
     let box = SandboxConnection.resolve()
@@ -31,10 +34,8 @@ pub fn envd_endpoint() -> distilled.Endpoint needs { SandboxConnection } fails {
     let shared = box.domain == "e2b.app"
     if !shared { distilled.check_host_label("sandbox_id", label)? }
     let to = distilled.Endpoint {
-        base_url: if shared { "https://sandbox.${box.domain}" } else { "https://$label.${box.domain}" },
-        headers: [("e2b-sandbox-id", box.sandbox_id.clone()), ("e2b-sandbox-port", "${box.port}"), ("connect-protocol-version", "1")],
-        message_at: ["/message", "/error"], code_at: ["/code"],
-        header_is_user: true,
+        base_url: if shared { "https://sandbox.${box.domain}" } else { "https://$label.${box.domain}" }
+        headers: [("e2b-sandbox-id", box.sandbox_id.clone()), ("e2b-sandbox-port", "${box.port}"), ("connect-protocol-version", "1")]
     }
     if box.access_token is .Some(token) { distilled.set_header(mut to, "x-access-token", "${token.expose()}") }
     if box.run_as is .Some(user) { distilled.set_header(mut to, "authorization", distilled.basic_auth(user, "")) }
@@ -56,12 +57,12 @@ pub layer VolumeConnection.Of(move config: VolumeConfig): VolumeConnection {
     fn resolve() -> VolumeConfig { config.clone() }
 }
 
+/// How the API words a failure.
+pub const VOLUME_WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/message", "/error"], code_at: ["/code"] }
+
 /// Serves `VolumeContentProtocol`.
 pub fn volume_endpoint() -> distilled.Endpoint needs { VolumeConnection } fails { distilled.InvalidInput } {
     let volume = VolumeConnection.resolve()
     distilled.check_host_label("domain", volume.domain, true)?
-    distilled.Endpoint {
-        base_url: "https://api.${volume.domain}", headers: [("authorization", "Bearer ${volume.token.expose()}")],
-        message_at: ["/message", "/error"], code_at: ["/code"],
-    }
+    distilled.Endpoint { base_url: "https://api.${volume.domain}", headers: [("authorization", "Bearer ${volume.token.expose()}")] }
 }

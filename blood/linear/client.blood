@@ -28,15 +28,15 @@ pub layer Credentials.Of(move config: Config): Credentials {
     fn resolve() -> Config { config.clone() }
 }
 
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/errors/0/message"], code_at: ["/errors/0/extensions/code"], fails_when: .GraphQL { service: "Linear" } }
+
 /// Where requests go. A response with `errors` is a failure, whatever its status.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let token = "${config.token.expose()}"
     distilled.Endpoint {
-        base_url: config.api_base_url.clone(),
-        headers: [("accept", "application/graphql-response+json, application/json"), ("authorization", if config.oauth { "Bearer $token" } else { token })],
-        message_at: ["/errors/0/message"],
-        code_at: ["/errors/0/extensions/code"],
-        fails_when: .GraphQL { service: "Linear" },
+        base_url: config.api_base_url.clone()
+        headers: [("accept", "application/graphql-response+json, application/json"), ("authorization", if config.oauth { "Bearer $token" } else { token })]
     }
 }

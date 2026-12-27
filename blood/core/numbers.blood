@@ -40,9 +40,40 @@ priv fn zeros(n: i64) -> str {
     out
 }
 
+/// Whether a number of the JSON `b` can be written otherwise: `1.0`, `1e3`. Text can look like one.
+/// It reads eight bytes at a time, for this is asked of whole bodies.
+@overflow(wrap)
+priv fn has_shaped_number(b: [u8]) -> bool {
+    let i: u64 = 0
+    while i + 8 <= b.len {
+        let w = std.bytes.load_u64_le(b, i)
+        // The high bit of each byte that is a digit, a point, a `0`, an `e`.
+        let d = w ^ 0x3030303030303030
+        let digits = ((d & 0x7f7f7f7f7f7f7f7f) + 0x7676767676767676 | d | 0x7f7f7f7f7f7f7f7f) ^ 0xffffffffffffffff
+        let points = no_bits(w ^ 0x2e2e2e2e2e2e2e2e)
+        let es = no_bits((w | 0x2020202020202020) ^ 0x6565656565656565)
+        if (digits << 8) & es != 0 || (points << 8) & no_bits(d) != 0 { return true }
+        // The last byte is the next word's first, so no pair is missed.
+        i += 7
+    }
+    let before: u8 = 0
+    while i < b.len {
+        let c = b[i]
+        if (c | 32) == 'e' && before - '0' < 10 || c == '0' && before == '.' { return true }
+        before = c
+        i += 1
+    }
+    false
+}
+
+/// The high bit of each byte of `x` that is 0.
+@overflow(wrap)
+@inline(always)
+priv fn no_bits(x: u64) -> u64 { ((x & 0x7f7f7f7f7f7f7f7f) + 0x7f7f7f7f7f7f7f7f | x | 0x7f7f7f7f7f7f7f7f) ^ 0xffffffffffffffff }
+
 /// JSON with its numbers that way.
 pub fn plain_numbers(move json: str) -> str {
-    if !json.contains(".0") && !json.contains("e") { return json }
+    if !has_shaped_number(json) { return json }
     let out: str = ""
     let kept: u64 = 0
     let i: u64 = 0

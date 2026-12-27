@@ -910,400 +910,377 @@ impl distilled.Categorized for ApiError {
     } }
 }
 
-/// The service's errors whose matchers have 9 constraints.
-pub fn api_match_9(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.code == .Some("409") && f.message.contains("is still updating its spec") { return .Some(distilled.Match { id: 90, name: "ManagedHsmPoolUpdating" }) }
-    if f.code == .Some("409") && f.message.contains("Pools with ongoing updates cannot be") { return .Some(distilled.Match { id: 90, name: "ManagedHsmPoolUpdating" }) }
-    if f.code == .Some("409") && f.message.contains("The version of update object should be") { return .Some(distilled.Match { id: 90, name: "ManagedHsmPoolUpdating" }) }
-    if f.code == .Some("409") && f.message.contains("requested to be deleted is already being deleted") { return .Some(distilled.Match { id: 91, name: "ManagedHsmAlreadyBeingDeleted" }) }
-    if f.message.contains("enable the setting 'AllowKeyManagementOperationsThroughARM'") { return .Some(distilled.Match { id: 92, name: "ManagedHsmArmKeyManagementDisabled" }) }
-    if f.message.contains("not onboard to hypernet") { return .Some(distilled.Match { id: 93, name: "HypernetNotOnboarded" }) }
-    if f.message.contains("Sequence contains no matching element") { return .Some(distilled.Match { id: 94, name: "NetAppVolumeGroupNotReadable", transient: true }) }
-    if f.code == .Some("ResourceQuotaExceeded") && f.message.contains("networkConnections cannot be created") { return .Some(distilled.Match { id: 95, name: "DevCenterNetworkConnectionQuotaExceeded" }) }
-    if f.code == .Some("InvalidCreateAttestationRequest") && f.message.contains("No compliance data was found") { return .Some(distilled.Match { id: 96, name: "AttestationComplianceDataNotFound" }) }
-    if f.message.contains("wasn't recognized by Microsoft Fabric") { return .Some(distilled.Match { id: 97, name: "PowerBITenantNotSignedUp" }) }
-    if f.message.contains("All provided principals must be existing, user or service principals") { return .Some(distilled.Match { id: 98, name: "FabricCapacityPrincipalNotFound" }) }
-    if f.message.contains("must not exceed the regional quota for the subscription") { return .Some(distilled.Match { id: 99, name: "FabricCapacityQuotaExceeded" }) }
-    if f.code == .Some("InvalidRequest") && f.message.contains("ServiceGroup name not found") { return .Some(distilled.Match { id: 50, name: "ServiceGroupNameNotFound" }) }
-    if f.message.contains("Cannot remove all SenderUsernames") { return .Some(distilled.Match { id: 100, name: "SenderUsernameLastRemaining" }) }
-    if f.code == .Some("Conflict") && f.message.contains("Cannot create a new shared private link resource for replicas") { return .Some(distilled.Match { id: 101, name: "SignalRReplicaLinkNotReplicated" }) }
-    if f.code == .Some("InvalidParameter") && f.message.contains("is not found or is inaccessible") { return .Some(distilled.Match { id: 102, name: "AmlFilesystemContainerInaccessible" }) }
-    if f.message.contains("Referenced custom certificate") { return .Some(distilled.Match { id: 103, name: "SignalRCustomCertificateNotFound" }) }
-    if f.code == .Some("Conflict") && f.message.contains("The resource SKU does not support") { return .Some(distilled.Match { id: 104, name: "SignalRSkuFeatureNotSupported" }) }
-    if f.message.contains("is transitioning at this time") { return .Some(distilled.Match { id: 105, name: "ApiManagementServiceTransitioning" }) }
-    if f.message.contains("Anomalies are not supported for workspace") { return .Some(distilled.Match { id: 106, name: "SentinelAnomaliesNotSupported" }) }
-    if f.message.contains("Failed to pull machine information from provider with a HttpRequestException") { return .Some(distilled.Match { id: 107, name: "GuestConfigurationMachineInfoUnavailable" }) }
-    if f.message.contains("Failed to pull machine information from provider") { return .Some(distilled.Match { id: 108, name: "GuestConfigurationMachineLookupFailed" }) }
-    if f.message.contains("Request to the agent service failed") { return .Some(distilled.Match { id: 109, name: "GuestConfigurationAgentServiceFailed" }) }
-    if f.message.contains("Rules Actions API has been deprecated") { return .Some(distilled.Match { id: 110, name: "SentinelRuleActionsDeprecated" }) }
-    if f.message.contains("Unauthorized access due to bad credentials") { return .Some(distilled.Match { id: 111, name: "SentinelRepositoryAccessDenied" }) }
-    if f.code == .Some("401") && f.message.contains("unauthorized request") { return .Some(distilled.Match { id: 112, name: "DevHubGitHubNotAuthorized" }) }
-    if f.code == .Some("Unauthorized") && f.message.contains("without additional quota") { return .Some(distilled.Match { id: 38, name: "QuotaExceeded" }) }
-    if f.code == .Some("429") && f.message.contains("App Service Plan Create operation is throttled") { return .Some(distilled.Match { id: 113, name: "AppServicePlanCreateThrottled", transient: true, throttling: true }) }
-    if f.message.contains("Cannot acquire exclusive lock to create or update this server farm") { return .Some(distilled.Match { id: 114, name: "ServerFarmLocked", transient: true, throttling: true }) }
-    if f.message.contains("ESU enrollment is not available") { return .Some(distilled.Match { id: 115, name: "HybridComputeEsuNotAvailable" }) }
-    if f.message.contains("Reached the maximum number of Synapse workspaces") { return .Some(distilled.Match { id: 116, name: "SynapseWorkspaceQuotaExceeded" }) }
-    if f.message.contains("Client Ip address :") { return .Some(distilled.Match { id: 117, name: "SynapseClientIpNotAllowed" }) }
-    if f.message.contains("Cannot modify this web hosting plan because another operation is in progress") { return .Some(distilled.Match { id: 118, name: "WebOperationInProgress", transient: true, throttling: true }) }
-    if f.message.contains("Cannot modify this webspace because another operation is in progress") { return .Some(distilled.Match { id: 118, name: "WebOperationInProgress", transient: true, throttling: true }) }
-    if f.message.contains("Cannot modify this site because another operation is in progress") { return .Some(distilled.Match { id: 118, name: "WebOperationInProgress", transient: true, throttling: true }) }
-    if f.message.contains("Invalid state transition from Activating to") { return .Some(distilled.Match { id: 105, name: "ApiManagementServiceTransitioning" }) }
-    if f.message.contains("No available instances to satisfy this request") { return .Some(distilled.Match { id: 119, name: "WebCapacityUnavailable", transient: true, throttling: true }) }
-    if f.message.contains("errorcode: IH409304") { return .Some(distilled.Match { id: 120, name: "IotOperationInProgress", transient: true, throttling: true }) }
-    if f.message.contains("There is already an operation in progress which requires exclusive lock") { return .Some(distilled.Match { id: 121, name: "CosmosDBOperationInProgress", transient: true, throttling: true }) }
-    if f.message.contains("because another operation is in progress. Please retry the operation") { return .Some(distilled.Match { id: 122, name: "ContainerAppsOperationInProgress", transient: true, throttling: true }) }
-    if f.message.contains("Creation of new Azure Data Share accounts is no longer supported") { return .Some(distilled.Match { id: 123, name: "DataShareAccountCreationRetired" }) }
-    if f.message.contains("Pool quota for the account has been reached") { return .Some(distilled.Match { id: 124, name: "BatchPoolQuotaReached" }) }
-    if f.message.contains("already been resolved from platform side") { return .Some(distilled.Match { id: 125, name: "AdvisorRecommendationResolved" }) }
-    if f.message.contains("does not match the current ETag value") { return .Some(distilled.Match { id: 34, name: "PreconditionFailed" }) }
-    if f.code == .Some("ResourceNotFound") && f.message.contains("did not have proper uri path format") { return .Some(distilled.Match { id: 126, name: "ApiManagementRouteNotSupported" }) }
-    if f.message.contains("throttling policy 'PerSubEmailTemplateWrites'") { return .Some(distilled.Match { id: 127, name: "ApiManagementEmailTemplateWritesNotAllowed" }) }
-    if f.message.contains("Operation disallowed by throttling policy") { return .Some(distilled.Match { id: 39, name: "RequestRateLimitExceeded", transient: true, throttling: true }) }
-    if f.message.contains("DSCP Configuration is currently not supported") { return .Some(distilled.Match { id: 128, name: "NetworkFeatureNotSupported" }) }
-    if f.message.contains("cannot contain more than 0 address prefix sets") { return .Some(distilled.Match { id: 128, name: "NetworkFeatureNotSupported" }) }
-    if f.message.contains("is not registered for feature:") { return .Some(distilled.Match { id: 129, name: "SubscriptionFeatureNotRegistered" }) }
-    if f.message.contains("is not registered for feature Microsoft.") { return .Some(distilled.Match { id: 129, name: "SubscriptionFeatureNotRegistered" }) }
-    if f.message.contains("AFEC flag is not registered") { return .Some(distilled.Match { id: 129, name: "SubscriptionFeatureNotRegistered" }) }
-    if f.message.contains("in Updating state from previous operation") { return .Some(distilled.Match { id: 65, name: "NetworkOperationInProgress" }) }
-    if f.message.contains("Previous request in-progress") { return .Some(distilled.Match { id: 65, name: "NetworkOperationInProgress" }) }
-    if f.message.contains("default NVA connection created implicitly cannot be deleted") { return .Some(distilled.Match { id: 130, name: "NvaDefaultConnectionUndeletable" }) }
-    if f.message.contains("public IP addresses for this subscription in this region") { return .Some(distilled.Match { id: 38, name: "QuotaExceeded" }) }
-    if f.message.contains("Application Group available only for Dedicated and Premium") { return .Some(distilled.Match { id: 76, name: "EventHubApplicationGroupNotSupported" }) }
-    if f.message.contains("cannot be deleted until at least 4 hours after its created time") { return .Some(distilled.Match { id: 131, name: "EventHubClusterDeleteTooSoon" }) }
-    if f.message.contains("because another operation or internal maintenance is in progress") { return .Some(distilled.Match { id: 132, name: "TrafficCollectorOperationInProgress" }) }
-    if f.message.contains("given the Azure Virtual Desktop service permissions") { return .Some(distilled.Match { id: 133, name: "AvdServicePrincipalAccessDenied" }) }
-    if f.message.contains("Only one account is allowed for your subscription per Region") { return .Some(distilled.Match { id: 134, name: "AutomationAccountRegionLimit" }) }
-    if f.message.contains("subscriptions cannot create accounts in this location") { return .Some(distilled.Match { id: 135, name: "AutomationLocationNotAllowed" }) }
-    if f.message.contains("SourceControl securityToken is invalid") { return .Some(distilled.Match { id: 136, name: "AutomationSourceControlTokenInvalid" }) }
-    if f.message.contains("does not allow changes to GeoBackup policy") { return .Some(distilled.Match { id: 137, name: "SynapseGeoBackupNotAllowed" }) }
-    if f.code == .Some("BadRequest") && f.message.contains("as it is still being provisioned") { return .Some(distilled.Match { id: 138, name: "SearchSharedPrivateLinkBusy" }) }
-    if f.message.contains("IP Access Rules security policy feature is not enabled") { return .Some(distilled.Match { id: 139, name: "AgcIpAccessRulesNotEnabled" }) }
-    if f.message.contains("record pointing from") { return .Some(distilled.Match { id: 140, name: "HostNameVerificationFailed" }) }
-    if f.message.contains("does not support slots") { return .Some(distilled.Match { id: 141, name: "WebAppSlotsNotSupported" }) }
-    if f.message.contains("Adding a Public Certificate failed because it would exceed") { return .Some(distilled.Match { id: 142, name: "WebPublicCertificateNotAllowedOnTier" }) }
-    if f.message.contains("The requested method is not implemented.") { return .Some(distilled.Match { id: 143, name: "WebMethodNotImplemented" }) }
-    if f.message.contains("is not allowed to create or update the serverfarm") { return .Some(distilled.Match { id: 144, name: "ServerFarmCreateNotAllowed" }) }
-    if f.message.contains("User failed validation to purchase resources") { return .Some(distilled.Match { id: 145, name: "MarketplacePurchaseValidationFailed" }) }
-    if f.message.contains("Encryption scope is not supported") { return .Some(distilled.Match { id: 146, name: "CognitiveServicesEncryptionScopeNotSupported" }) }
-    if f.message.contains("required permissions to read and approve private endpoint connections") { return .Some(distilled.Match { id: 147, name: "CognitiveServicesPrivateEndpointApprovalForbidden" }) }
-    if f.code == .Some("UserError") && f.message.contains("is in conflicting state") { return .Some(distilled.Match { id: 148, name: "CognitiveServicesOutboundRuleConflictingState" }) }
-    if f.message.contains("Missing dependent resources in workspace json") { return .Some(distilled.Match { id: 149, name: "MachineLearningWorkspaceMissingDependencies" }) }
-    if f.message.contains("AI hub still has associated AI projects") { return .Some(distilled.Match { id: 150, name: "MachineLearningHubHasProjects" }) }
-    if f.message.contains("The requested model azureml://") { return .Some(distilled.Match { id: 151, name: "MachineLearningModelNotAvailable" }) }
-    if f.message.contains("is already running on marketplace subscription") { return .Some(distilled.Match { id: 152, name: "MachineLearningOperationInProgress" }) }
-    if f.message.contains("already in progress. Use Azure-AsyncOperation") { return .Some(distilled.Match { id: 153, name: "SqlOperationInProgress" }) }
-    if f.code == .Some("BadRequest") && f.message.contains("Registration is already in progress") { return .Some(distilled.Match { id: 154, name: "BackupContainerRegistrationInProgress" }) }
-    if f.message.contains("The operation cannot be performed on the appliance") { return .Some(distilled.Match { id: 155, name: "DatabricksApplianceBusy" }) }
-    if f.code == .Some("InvalidResourceOperation") && f.message.contains("storageAccounts/storageTaskAssignments") { return .Some(distilled.Match { id: 156, name: "StorageTaskAssignmentOperationInProgress" }) }
-    if f.code == .Some("InvalidResourceOperation") && f.message.contains("Microsoft.Kubernetes/connectedClusters/") { return .Some(distilled.Match { id: 157, name: "ConnectedClusterOperationInProgress" }) }
-    if f.message.contains("error in trying to get cluster extension config") { return .Some(distilled.Match { id: 158, name: "CustomLocationClusterExtensionNotFound" }) }
-    if f.code == .Some("InvalidResourceOperation") && f.message.contains("'DELETE'") { return .Some(distilled.Match { id: 159, name: "DeleteOperationInProgress" }) }
-    if f.code == .Some("InvalidResourceOperation") && f.message.contains("is active/in-progress") { return .Some(distilled.Match { id: 160, name: "HybridNetworkOperationInProgress", transient: true, throttling: true }) }
-    if f.code == .Some("InvalidResourceOperation") && f.message.contains("is being provisioned with state") { return .Some(distilled.Match { id: 160, name: "HybridNetworkOperationInProgress", transient: true, throttling: true }) }
-    if f.message.contains("An invalid value was given for the server key name") { return .Some(distilled.Match { id: 161, name: "SqlServerKeyNameInvalid" }) }
-    if f.code == .Some("InvalidMaintenanceWindowSelection") && f.message.contains("maintenance window") { return .Some(distilled.Match { id: 162, name: "SqlMaintenanceWindowInvalid" }) }
-    if f.code == .Some("InvalidManagedServerAADOnlyAuthNoAADAdminPropertyName") && f.message.contains("AAD Admin") { return .Some(distilled.Match { id: 163, name: "SqlManagedInstanceEntraAdminRequired" }) }
-    if f.message.contains("aka.ms/azureskunotavailable") { return .Some(distilled.Match { id: 81, name: "SkuNotAvailable" }) }
-    if f.code == .Some("OperationNotAllowed") && f.message.contains("exceeding approved") { return .Some(distilled.Match { id: 38, name: "QuotaExceeded" }) }
-    if f.code == .Some("InvalidParameter") && f.message.contains("might be considered faulted") { return .Some(distilled.Match { id: 164, name: "LinkedStorageAccountFaulted" }) }
-    if f.message.contains("Unauthorized to access Geneva Metrics account") { return .Some(distilled.Match { id: 165, name: "MetricsContainerNotReady", transient: true }) }
-    if f.message.contains("The custom location was not found") { return .Some(distilled.Match { id: 166, name: "CustomLocationNotFound" }) }
-    if f.message.contains("Site already present on the same scope") { return .Some(distilled.Match { id: 167, name: "EdgeSiteScopeTaken" }) }
-    if f.message.contains("Validation failed: Context /subscriptions/") { return .Some(distilled.Match { id: 168, name: "EdgeContextAlreadyExists" }) }
-    if f.message.contains("are missing in context resource") { return .Some(distilled.Match { id: 169, name: "EdgeContextCapabilityMissing" }) }
-    if f.message.contains("No solution template or config template found with name or unique identifier") { return .Some(distilled.Match { id: 170, name: "EdgeTemplateNotResolved" }) }
-    if f.message.contains("Operations on Agent Space are not allowed for tenant") { return .Some(distilled.Match { id: 171, name: "AgentSpaceNotAllowed" }) }
-    if f.message.contains("Free Trial and Student account is forbidden for Azure Frontdoor") { return .Some(distilled.Match { id: 172, name: "FrontDoorFreeTrialForbidden" }) }
-    if f.message.contains("The number of profiles created exceeds quota") { return .Some(distilled.Match { id: 173, name: "FrontDoorProfileQuotaExceeded" }) }
-    if f.message.contains("at least one enabled origin is created under the origin group") { return .Some(distilled.Match { id: 174, name: "AfdOriginGroupNotReady" }) }
-    if f.message.contains("Cannot disable or delete the last origin when the origin group") { return .Some(distilled.Match { id: 175, name: "AfdLastOriginInUse" }) }
-    if f.message.contains("Artifact Signing is not available for free, trial or sponsored") { return .Some(distilled.Match { id: 176, name: "CodeSigningSubscriptionNotSupported" }) }
-    if f.message.contains("SaaS Purchase Payment Check Failed") { return .Some(distilled.Match { id: 177, name: "MarketplacePurchaseNotEligible" }) }
-    if f.message.contains("Cannot complete signup. Reason: Email already exists") { return .Some(distilled.Match { id: 178, name: "ConfluentEmailAlreadyExists" }) }
-    if f.message.contains("Both UPN and Email claims are missing in the ARM signed token") { return .Some(distilled.Match { id: 179, name: "ConfluentUserTokenRequired" }) }
-    if f.code == .Some("ResourceCreationFailed") && f.message.contains("ResourceCreationFailed: Bad Request") { return .Some(distilled.Match { id: 180, name: "DatadogMonitorCreationFailed" }) }
-    if f.message.contains("is not supported in this group") { return .Some(distilled.Match { id: 181, name: "MigrateAssessmentTypeNotSupported" }) }
-    if f.message.contains("VCenter name '") { return .Some(distilled.Match { id: 182, name: "MigrateVcenterNotFound" }) }
-    if f.message.contains("Run as account Id '") { return .Some(distilled.Match { id: 183, name: "MigrateRunAsAccountInvalid" }) }
-    if f.message.contains("The Gateway is a transitioning state") { return .Some(distilled.Match { id: 184, name: "HybridComputeGatewayTransitioning" }) }
-    if f.message.contains("The Hybrid Compute machine is not connected to Azure") { return .Some(distilled.Match { id: 185, name: "ArcMachineNotConnected" }) }
-    if f.code == .Some("InvalidExtendedLocation") && f.message.contains("does not exist") { return .Some(distilled.Match { id: 166, name: "CustomLocationNotFound" }) }
-    if f.message.contains("does not have 'Microsoft.ExtendedLocation/customLocation/read'") { return .Some(distilled.Match { id: 166, name: "CustomLocationNotFound" }) }
-    if f.message.contains("has an invalid extended location '<null>'") { return .Some(distilled.Match { id: 186, name: "ScVmmVmInstanceMissing" }) }
-    if f.message.contains("Arc Machine id is null cannot validate OS Sku") { return .Some(distilled.Match { id: 187, name: "AzureLocalArcMachineRequired" }) }
-    if f.message.contains("which is not supported for deployment.Supported SKUs") { return .Some(distilled.Match { id: 187, name: "AzureLocalArcMachineRequired" }) }
-    if f.message.contains("PeerAsn is not approved for the subscription") { return .Some(distilled.Match { id: 188, name: "PeeringPeerAsnNotApproved" }) }
-    if f.message.contains("Prefix key is invalid") { return .Some(distilled.Match { id: 189, name: "PeeringServicePrefixKeyInvalid" }) }
-    if f.message.contains("Prefix validation failed") { return .Some(distilled.Match { id: 190, name: "PeeringServicePrefixValidationFailed" }) }
-    if f.message.contains("Provisioning new Azure Cosmos DB for PostgreSQL clusters is no longer supported") { return .Some(distilled.Match { id: 191, name: "CosmosPostgresProvisioningRetired" }) }
-    if f.message.contains("does not have cores left to create resource") { return .Some(distilled.Match { id: 192, name: "HDInsightCoresQuotaExceeded" }) }
-    if f.code == .Some("InvalidParameter") && f.message.contains("is restricted in region") { return .Some(distilled.Match { id: 193, name: "RedHatOpenShiftVmSkuRestricted" }) }
-    if f.message.contains("Resource quota of cores exceeded") { return .Some(distilled.Match { id: 194, name: "RedHatOpenShiftCoresQuotaExceeded" }) }
-    if f.message.contains("Azure Cache for Redis is retiring") { return .Some(distilled.Match { id: 195, name: "RedisCacheRetiring" }) }
-    if f.message.contains("The operation was not allowed because the subscription is not in a state to support it") { return .Some(distilled.Match { id: 196, name: "AutomanageSubscriptionNotSupported" }) }
-    if f.message.contains("Relationship lifecycle callbacks are not enabled") { return .Some(distilled.Match { id: 197, name: "RelationshipCallbacksNotEnabled" }) }
-    if f.message.contains("connection resource with id") { return .Some(distilled.Match { id: 198, name: "BotConnectionNotFound" }) }
-    if f.message.contains("ConnectionSettingConverters") { return .Some(distilled.Match { id: 199, name: "BotConnectionDeleteInProgress" }) }
-    if f.message.contains("You are not allowed to create a pipeline") { return .Some(distilled.Match { id: 200, name: "DataTransferPipelineNotAllowed" }) }
-    if f.message.contains("A connection with ID") { return .Some(distilled.Match { id: 201, name: "DataTransferConnectionAlreadyExists" }) }
-    if f.message.contains("Connection has not been approved yet") { return .Some(distilled.Match { id: 202, name: "DataTransferConnectionNotApproved" }) }
-    if f.message.contains("IotDpsState: Transitioning") { return .Some(distilled.Match { id: 203, name: "IotDpsStateTransitioning" }) }
-    if f.code == .Some("BadRequest") && f.message.contains("is in the process of being created") { return .Some(distilled.Match { id: 204, name: "CosmosAccountBeingCreated" }) }
-    if f.message.contains("failed to resolve registry") { return .Some(distilled.Match { id: 205, name: "ContainerRegistryNotResolvable" }) }
-    if f.message.contains("isn't registered with the service") { return .Some(distilled.Match { id: 206, name: "SiteRecoveryVaultNotRegistered" }) }
-    if f.message.contains("There are no servers registered to the Azure Site Recovery vault") { return .Some(distilled.Match { id: 207, name: "SiteRecoveryNoRegisteredServers" }) }
-    if f.code == .Some("BadRequest") && f.message.contains("Failed to start operation. Verify input and try operation again") { return .Some(distilled.Match { id: 208, name: "SiteRecoveryOperationNotStarted" }) }
-    if f.code == .Some("InvalidParameter") && f.message.contains("Cluster must have at least one active primary node type") { return .Some(distilled.Match { id: 209, name: "ServiceFabricPrimaryNodeTypeRequired" }) }
-    if f.message.contains("as ManagedByTenantId") { return .Some(distilled.Match { id: 210, name: "LighthouseManagedByTenantNotAllowed" }) }
-    if f.message.contains("is not valid tenant") { return .Some(distilled.Match { id: 211, name: "LighthouseManagedByTenantInvalid" }) }
-    if f.message.contains("contains invalid principal object identifiers") { return .Some(distilled.Match { id: 212, name: "LighthouseInvalidPrincipal" }) }
-    if f.message.contains("Could not validate Microsoft Entra ID role") { return .Some(distilled.Match { id: 213, name: "MongoClusterPrincipalNotFound" }) }
-    if f.message.contains("does not have SQL IaaS extension installed") { return .Some(distilled.Match { id: 214, name: "SqlVirtualMachineExtensionMissing" }) }
-    if f.message.contains("SQL vulnerability assessment results are not available yet") { return .Some(distilled.Match { id: 215, name: "SqlVulnerabilityAssessmentResultsNotReady" }) }
-    if f.message.contains("was previously deleted and cannot be restored") { return .Some(distilled.Match { id: 216, name: "MachineLearningAssetVersionDeleted" }) }
-    if f.message.contains("Customer signup is not complete") { return .Some(distilled.Match { id: 217, name: "ConnectedCacheIspSignupIncomplete" }) }
-    if f.message.contains("A delete operation is already in progress for resource") { return .Some(distilled.Match { id: 218, name: "RedisEnterpriseDeleteInProgress" }) }
-    if f.message.contains("property in the data collaboration policy is not set or is set to false") { return .Some(distilled.Match { id: 219, name: "StorageDataCollaborationNotAllowed" }) }
-    if f.code == .Some("OperationNotAllowed") && f.message.contains("was created with higher privilege and cannot be accessed via diagnostic RunCommand") { return .Some(distilled.Match { id: 220, name: "RunCommandRequiresFullPrivilege" }) }
-    if f.message.contains("New tenant creation is disabled by Azure Fluid Relay") { return .Some(distilled.Match { id: 221, name: "FluidRelayTenantCreationDisabled" }) }
-    if f.message.contains("unable to pull image using Managed identity") { return .Some(distilled.Match { id: 222, name: "ContainerAppsImagePullDenied" }) }
-    .None
-}
+/// The errors any operation can return, by rank.
+pub const API_RULES: Vec<distilled.Rule> = [
+    .{ id: 90, name: "ManagedHsmPoolUpdating", rank: 9, when: [.CodeText("409"), .MessageHas("is still updating its spec")] }
+    .{ id: 90, name: "ManagedHsmPoolUpdating", rank: 9, when: [.CodeText("409"), .MessageHas("Pools with ongoing updates cannot be")] }
+    .{ id: 90, name: "ManagedHsmPoolUpdating", rank: 9, when: [.CodeText("409"), .MessageHas("The version of update object should be")] }
+    .{ id: 91, name: "ManagedHsmAlreadyBeingDeleted", rank: 9, when: [.CodeText("409"), .MessageHas("requested to be deleted is already being deleted")] }
+    .{ id: 92, name: "ManagedHsmArmKeyManagementDisabled", rank: 9, when: [.MessageHas("enable the setting 'AllowKeyManagementOperationsThroughARM'")] }
+    .{ id: 93, name: "HypernetNotOnboarded", rank: 9, when: [.MessageHas("not onboard to hypernet")] }
+    .{ id: 94, name: "NetAppVolumeGroupNotReadable", rank: 9, when: [.MessageHas("Sequence contains no matching element")], transient: true }
+    .{ id: 95, name: "DevCenterNetworkConnectionQuotaExceeded", rank: 9, when: [.CodeText("ResourceQuotaExceeded"), .MessageHas("networkConnections cannot be created")] }
+    .{ id: 96, name: "AttestationComplianceDataNotFound", rank: 9, when: [.CodeText("InvalidCreateAttestationRequest"), .MessageHas("No compliance data was found")] }
+    .{ id: 97, name: "PowerBITenantNotSignedUp", rank: 9, when: [.MessageHas("wasn't recognized by Microsoft Fabric")] }
+    .{ id: 98, name: "FabricCapacityPrincipalNotFound", rank: 9, when: [.MessageHas("All provided principals must be existing, user or service principals")] }
+    .{ id: 99, name: "FabricCapacityQuotaExceeded", rank: 9, when: [.MessageHas("must not exceed the regional quota for the subscription")] }
+    .{ id: 50, name: "ServiceGroupNameNotFound", rank: 9, when: [.CodeText("InvalidRequest"), .MessageHas("ServiceGroup name not found")] }
+    .{ id: 100, name: "SenderUsernameLastRemaining", rank: 9, when: [.MessageHas("Cannot remove all SenderUsernames")] }
+    .{ id: 101, name: "SignalRReplicaLinkNotReplicated", rank: 9, when: [.CodeText("Conflict"), .MessageHas("Cannot create a new shared private link resource for replicas")] }
+    .{ id: 102, name: "AmlFilesystemContainerInaccessible", rank: 9, when: [.CodeText("InvalidParameter"), .MessageHas("is not found or is inaccessible")] }
+    .{ id: 103, name: "SignalRCustomCertificateNotFound", rank: 9, when: [.MessageHas("Referenced custom certificate")] }
+    .{ id: 104, name: "SignalRSkuFeatureNotSupported", rank: 9, when: [.CodeText("Conflict"), .MessageHas("The resource SKU does not support")] }
+    .{ id: 105, name: "ApiManagementServiceTransitioning", rank: 9, when: [.MessageHas("is transitioning at this time")] }
+    .{ id: 106, name: "SentinelAnomaliesNotSupported", rank: 9, when: [.MessageHas("Anomalies are not supported for workspace")] }
+    .{ id: 107, name: "GuestConfigurationMachineInfoUnavailable", rank: 9, when: [.MessageHas("Failed to pull machine information from provider with a HttpRequestException")] }
+    .{ id: 108, name: "GuestConfigurationMachineLookupFailed", rank: 9, when: [.MessageHas("Failed to pull machine information from provider")] }
+    .{ id: 109, name: "GuestConfigurationAgentServiceFailed", rank: 9, when: [.MessageHas("Request to the agent service failed")] }
+    .{ id: 110, name: "SentinelRuleActionsDeprecated", rank: 9, when: [.MessageHas("Rules Actions API has been deprecated")] }
+    .{ id: 111, name: "SentinelRepositoryAccessDenied", rank: 9, when: [.MessageHas("Unauthorized access due to bad credentials")] }
+    .{ id: 112, name: "DevHubGitHubNotAuthorized", rank: 9, when: [.CodeText("401"), .MessageHas("unauthorized request")] }
+    .{ id: 38, name: "QuotaExceeded", rank: 9, when: [.CodeText("Unauthorized"), .MessageHas("without additional quota")] }
+    .{ id: 113, name: "AppServicePlanCreateThrottled", rank: 9, when: [.CodeText("429"), .MessageHas("App Service Plan Create operation is throttled")], transient: true, throttling: true }
+    .{ id: 114, name: "ServerFarmLocked", rank: 9, when: [.MessageHas("Cannot acquire exclusive lock to create or update this server farm")], transient: true, throttling: true }
+    .{ id: 115, name: "HybridComputeEsuNotAvailable", rank: 9, when: [.MessageHas("ESU enrollment is not available")] }
+    .{ id: 116, name: "SynapseWorkspaceQuotaExceeded", rank: 9, when: [.MessageHas("Reached the maximum number of Synapse workspaces")] }
+    .{ id: 117, name: "SynapseClientIpNotAllowed", rank: 9, when: [.MessageHas("Client Ip address :")] }
+    .{ id: 118, name: "WebOperationInProgress", rank: 9, when: [.MessageHas("Cannot modify this web hosting plan because another operation is in progress")], transient: true, throttling: true }
+    .{ id: 118, name: "WebOperationInProgress", rank: 9, when: [.MessageHas("Cannot modify this webspace because another operation is in progress")], transient: true, throttling: true }
+    .{ id: 118, name: "WebOperationInProgress", rank: 9, when: [.MessageHas("Cannot modify this site because another operation is in progress")], transient: true, throttling: true }
+    .{ id: 105, name: "ApiManagementServiceTransitioning", rank: 9, when: [.MessageHas("Invalid state transition from Activating to")] }
+    .{ id: 119, name: "WebCapacityUnavailable", rank: 9, when: [.MessageHas("No available instances to satisfy this request")], transient: true, throttling: true }
+    .{ id: 120, name: "IotOperationInProgress", rank: 9, when: [.MessageHas("errorcode: IH409304")], transient: true, throttling: true }
+    .{ id: 121, name: "CosmosDBOperationInProgress", rank: 9, when: [.MessageHas("There is already an operation in progress which requires exclusive lock")], transient: true, throttling: true }
+    .{ id: 122, name: "ContainerAppsOperationInProgress", rank: 9, when: [.MessageHas("because another operation is in progress. Please retry the operation")], transient: true, throttling: true }
+    .{ id: 123, name: "DataShareAccountCreationRetired", rank: 9, when: [.MessageHas("Creation of new Azure Data Share accounts is no longer supported")] }
+    .{ id: 124, name: "BatchPoolQuotaReached", rank: 9, when: [.MessageHas("Pool quota for the account has been reached")] }
+    .{ id: 125, name: "AdvisorRecommendationResolved", rank: 9, when: [.MessageHas("already been resolved from platform side")] }
+    .{ id: 34, name: "PreconditionFailed", rank: 9, when: [.MessageHas("does not match the current ETag value")] }
+    .{ id: 126, name: "ApiManagementRouteNotSupported", rank: 9, when: [.CodeText("ResourceNotFound"), .MessageHas("did not have proper uri path format")] }
+    .{ id: 127, name: "ApiManagementEmailTemplateWritesNotAllowed", rank: 9, when: [.MessageHas("throttling policy 'PerSubEmailTemplateWrites'")] }
+    .{ id: 39, name: "RequestRateLimitExceeded", rank: 9, when: [.MessageHas("Operation disallowed by throttling policy")], transient: true, throttling: true }
+    .{ id: 128, name: "NetworkFeatureNotSupported", rank: 9, when: [.MessageHas("DSCP Configuration is currently not supported")] }
+    .{ id: 128, name: "NetworkFeatureNotSupported", rank: 9, when: [.MessageHas("cannot contain more than 0 address prefix sets")] }
+    .{ id: 129, name: "SubscriptionFeatureNotRegistered", rank: 9, when: [.MessageHas("is not registered for feature:")] }
+    .{ id: 129, name: "SubscriptionFeatureNotRegistered", rank: 9, when: [.MessageHas("is not registered for feature Microsoft.")] }
+    .{ id: 129, name: "SubscriptionFeatureNotRegistered", rank: 9, when: [.MessageHas("AFEC flag is not registered")] }
+    .{ id: 65, name: "NetworkOperationInProgress", rank: 9, when: [.MessageHas("in Updating state from previous operation")] }
+    .{ id: 65, name: "NetworkOperationInProgress", rank: 9, when: [.MessageHas("Previous request in-progress")] }
+    .{ id: 130, name: "NvaDefaultConnectionUndeletable", rank: 9, when: [.MessageHas("default NVA connection created implicitly cannot be deleted")] }
+    .{ id: 38, name: "QuotaExceeded", rank: 9, when: [.MessageHas("public IP addresses for this subscription in this region")] }
+    .{ id: 76, name: "EventHubApplicationGroupNotSupported", rank: 9, when: [.MessageHas("Application Group available only for Dedicated and Premium")] }
+    .{ id: 131, name: "EventHubClusterDeleteTooSoon", rank: 9, when: [.MessageHas("cannot be deleted until at least 4 hours after its created time")] }
+    .{ id: 132, name: "TrafficCollectorOperationInProgress", rank: 9, when: [.MessageHas("because another operation or internal maintenance is in progress")] }
+    .{ id: 133, name: "AvdServicePrincipalAccessDenied", rank: 9, when: [.MessageHas("given the Azure Virtual Desktop service permissions")] }
+    .{ id: 134, name: "AutomationAccountRegionLimit", rank: 9, when: [.MessageHas("Only one account is allowed for your subscription per Region")] }
+    .{ id: 135, name: "AutomationLocationNotAllowed", rank: 9, when: [.MessageHas("subscriptions cannot create accounts in this location")] }
+    .{ id: 136, name: "AutomationSourceControlTokenInvalid", rank: 9, when: [.MessageHas("SourceControl securityToken is invalid")] }
+    .{ id: 137, name: "SynapseGeoBackupNotAllowed", rank: 9, when: [.MessageHas("does not allow changes to GeoBackup policy")] }
+    .{ id: 138, name: "SearchSharedPrivateLinkBusy", rank: 9, when: [.CodeText("BadRequest"), .MessageHas("as it is still being provisioned")] }
+    .{ id: 139, name: "AgcIpAccessRulesNotEnabled", rank: 9, when: [.MessageHas("IP Access Rules security policy feature is not enabled")] }
+    .{ id: 140, name: "HostNameVerificationFailed", rank: 9, when: [.MessageHas("record pointing from")] }
+    .{ id: 141, name: "WebAppSlotsNotSupported", rank: 9, when: [.MessageHas("does not support slots")] }
+    .{ id: 142, name: "WebPublicCertificateNotAllowedOnTier", rank: 9, when: [.MessageHas("Adding a Public Certificate failed because it would exceed")] }
+    .{ id: 143, name: "WebMethodNotImplemented", rank: 9, when: [.MessageHas("The requested method is not implemented.")] }
+    .{ id: 144, name: "ServerFarmCreateNotAllowed", rank: 9, when: [.MessageHas("is not allowed to create or update the serverfarm")] }
+    .{ id: 145, name: "MarketplacePurchaseValidationFailed", rank: 9, when: [.MessageHas("User failed validation to purchase resources")] }
+    .{ id: 146, name: "CognitiveServicesEncryptionScopeNotSupported", rank: 9, when: [.MessageHas("Encryption scope is not supported")] }
+    .{ id: 147, name: "CognitiveServicesPrivateEndpointApprovalForbidden", rank: 9, when: [.MessageHas("required permissions to read and approve private endpoint connections")] }
+    .{ id: 148, name: "CognitiveServicesOutboundRuleConflictingState", rank: 9, when: [.CodeText("UserError"), .MessageHas("is in conflicting state")] }
+    .{ id: 149, name: "MachineLearningWorkspaceMissingDependencies", rank: 9, when: [.MessageHas("Missing dependent resources in workspace json")] }
+    .{ id: 150, name: "MachineLearningHubHasProjects", rank: 9, when: [.MessageHas("AI hub still has associated AI projects")] }
+    .{ id: 151, name: "MachineLearningModelNotAvailable", rank: 9, when: [.MessageHas("The requested model azureml://")] }
+    .{ id: 152, name: "MachineLearningOperationInProgress", rank: 9, when: [.MessageHas("is already running on marketplace subscription")] }
+    .{ id: 153, name: "SqlOperationInProgress", rank: 9, when: [.MessageHas("already in progress. Use Azure-AsyncOperation")] }
+    .{ id: 154, name: "BackupContainerRegistrationInProgress", rank: 9, when: [.CodeText("BadRequest"), .MessageHas("Registration is already in progress")] }
+    .{ id: 155, name: "DatabricksApplianceBusy", rank: 9, when: [.MessageHas("The operation cannot be performed on the appliance")] }
+    .{ id: 156, name: "StorageTaskAssignmentOperationInProgress", rank: 9, when: [.CodeText("InvalidResourceOperation"), .MessageHas("storageAccounts/storageTaskAssignments")] }
+    .{ id: 157, name: "ConnectedClusterOperationInProgress", rank: 9, when: [.CodeText("InvalidResourceOperation"), .MessageHas("Microsoft.Kubernetes/connectedClusters/")] }
+    .{ id: 158, name: "CustomLocationClusterExtensionNotFound", rank: 9, when: [.MessageHas("error in trying to get cluster extension config")] }
+    .{ id: 159, name: "DeleteOperationInProgress", rank: 9, when: [.CodeText("InvalidResourceOperation"), .MessageHas("'DELETE'")] }
+    .{ id: 160, name: "HybridNetworkOperationInProgress", rank: 9, when: [.CodeText("InvalidResourceOperation"), .MessageHas("is active/in-progress")], transient: true, throttling: true }
+    .{ id: 160, name: "HybridNetworkOperationInProgress", rank: 9, when: [.CodeText("InvalidResourceOperation"), .MessageHas("is being provisioned with state")], transient: true, throttling: true }
+    .{ id: 161, name: "SqlServerKeyNameInvalid", rank: 9, when: [.MessageHas("An invalid value was given for the server key name")] }
+    .{ id: 162, name: "SqlMaintenanceWindowInvalid", rank: 9, when: [.CodeText("InvalidMaintenanceWindowSelection"), .MessageHas("maintenance window")] }
+    .{ id: 163, name: "SqlManagedInstanceEntraAdminRequired", rank: 9, when: [.CodeText("InvalidManagedServerAADOnlyAuthNoAADAdminPropertyName"), .MessageHas("AAD Admin")] }
+    .{ id: 81, name: "SkuNotAvailable", rank: 9, when: [.MessageHas("aka.ms/azureskunotavailable")] }
+    .{ id: 38, name: "QuotaExceeded", rank: 9, when: [.CodeText("OperationNotAllowed"), .MessageHas("exceeding approved")] }
+    .{ id: 164, name: "LinkedStorageAccountFaulted", rank: 9, when: [.CodeText("InvalidParameter"), .MessageHas("might be considered faulted")] }
+    .{ id: 165, name: "MetricsContainerNotReady", rank: 9, when: [.MessageHas("Unauthorized to access Geneva Metrics account")], transient: true }
+    .{ id: 166, name: "CustomLocationNotFound", rank: 9, when: [.MessageHas("The custom location was not found")] }
+    .{ id: 167, name: "EdgeSiteScopeTaken", rank: 9, when: [.MessageHas("Site already present on the same scope")] }
+    .{ id: 168, name: "EdgeContextAlreadyExists", rank: 9, when: [.MessageHas("Validation failed: Context /subscriptions/")] }
+    .{ id: 169, name: "EdgeContextCapabilityMissing", rank: 9, when: [.MessageHas("are missing in context resource")] }
+    .{ id: 170, name: "EdgeTemplateNotResolved", rank: 9, when: [.MessageHas("No solution template or config template found with name or unique identifier")] }
+    .{ id: 171, name: "AgentSpaceNotAllowed", rank: 9, when: [.MessageHas("Operations on Agent Space are not allowed for tenant")] }
+    .{ id: 172, name: "FrontDoorFreeTrialForbidden", rank: 9, when: [.MessageHas("Free Trial and Student account is forbidden for Azure Frontdoor")] }
+    .{ id: 173, name: "FrontDoorProfileQuotaExceeded", rank: 9, when: [.MessageHas("The number of profiles created exceeds quota")] }
+    .{ id: 174, name: "AfdOriginGroupNotReady", rank: 9, when: [.MessageHas("at least one enabled origin is created under the origin group")] }
+    .{ id: 175, name: "AfdLastOriginInUse", rank: 9, when: [.MessageHas("Cannot disable or delete the last origin when the origin group")] }
+    .{ id: 176, name: "CodeSigningSubscriptionNotSupported", rank: 9, when: [.MessageHas("Artifact Signing is not available for free, trial or sponsored")] }
+    .{ id: 177, name: "MarketplacePurchaseNotEligible", rank: 9, when: [.MessageHas("SaaS Purchase Payment Check Failed")] }
+    .{ id: 178, name: "ConfluentEmailAlreadyExists", rank: 9, when: [.MessageHas("Cannot complete signup. Reason: Email already exists")] }
+    .{ id: 179, name: "ConfluentUserTokenRequired", rank: 9, when: [.MessageHas("Both UPN and Email claims are missing in the ARM signed token")] }
+    .{ id: 180, name: "DatadogMonitorCreationFailed", rank: 9, when: [.CodeText("ResourceCreationFailed"), .MessageHas("ResourceCreationFailed: Bad Request")] }
+    .{ id: 181, name: "MigrateAssessmentTypeNotSupported", rank: 9, when: [.MessageHas("is not supported in this group")] }
+    .{ id: 182, name: "MigrateVcenterNotFound", rank: 9, when: [.MessageHas("VCenter name '")] }
+    .{ id: 183, name: "MigrateRunAsAccountInvalid", rank: 9, when: [.MessageHas("Run as account Id '")] }
+    .{ id: 184, name: "HybridComputeGatewayTransitioning", rank: 9, when: [.MessageHas("The Gateway is a transitioning state")] }
+    .{ id: 185, name: "ArcMachineNotConnected", rank: 9, when: [.MessageHas("The Hybrid Compute machine is not connected to Azure")] }
+    .{ id: 166, name: "CustomLocationNotFound", rank: 9, when: [.CodeText("InvalidExtendedLocation"), .MessageHas("does not exist")] }
+    .{ id: 166, name: "CustomLocationNotFound", rank: 9, when: [.MessageHas("does not have 'Microsoft.ExtendedLocation/customLocation/read'")] }
+    .{ id: 186, name: "ScVmmVmInstanceMissing", rank: 9, when: [.MessageHas("has an invalid extended location '<null>'")] }
+    .{ id: 187, name: "AzureLocalArcMachineRequired", rank: 9, when: [.MessageHas("Arc Machine id is null cannot validate OS Sku")] }
+    .{ id: 187, name: "AzureLocalArcMachineRequired", rank: 9, when: [.MessageHas("which is not supported for deployment.Supported SKUs")] }
+    .{ id: 188, name: "PeeringPeerAsnNotApproved", rank: 9, when: [.MessageHas("PeerAsn is not approved for the subscription")] }
+    .{ id: 189, name: "PeeringServicePrefixKeyInvalid", rank: 9, when: [.MessageHas("Prefix key is invalid")] }
+    .{ id: 190, name: "PeeringServicePrefixValidationFailed", rank: 9, when: [.MessageHas("Prefix validation failed")] }
+    .{ id: 191, name: "CosmosPostgresProvisioningRetired", rank: 9, when: [.MessageHas("Provisioning new Azure Cosmos DB for PostgreSQL clusters is no longer supported")] }
+    .{ id: 192, name: "HDInsightCoresQuotaExceeded", rank: 9, when: [.MessageHas("does not have cores left to create resource")] }
+    .{ id: 193, name: "RedHatOpenShiftVmSkuRestricted", rank: 9, when: [.CodeText("InvalidParameter"), .MessageHas("is restricted in region")] }
+    .{ id: 194, name: "RedHatOpenShiftCoresQuotaExceeded", rank: 9, when: [.MessageHas("Resource quota of cores exceeded")] }
+    .{ id: 195, name: "RedisCacheRetiring", rank: 9, when: [.MessageHas("Azure Cache for Redis is retiring")] }
+    .{ id: 196, name: "AutomanageSubscriptionNotSupported", rank: 9, when: [.MessageHas("The operation was not allowed because the subscription is not in a state to support it")] }
+    .{ id: 197, name: "RelationshipCallbacksNotEnabled", rank: 9, when: [.MessageHas("Relationship lifecycle callbacks are not enabled")] }
+    .{ id: 198, name: "BotConnectionNotFound", rank: 9, when: [.MessageHas("connection resource with id")] }
+    .{ id: 199, name: "BotConnectionDeleteInProgress", rank: 9, when: [.MessageHas("ConnectionSettingConverters")] }
+    .{ id: 200, name: "DataTransferPipelineNotAllowed", rank: 9, when: [.MessageHas("You are not allowed to create a pipeline")] }
+    .{ id: 201, name: "DataTransferConnectionAlreadyExists", rank: 9, when: [.MessageHas("A connection with ID")] }
+    .{ id: 202, name: "DataTransferConnectionNotApproved", rank: 9, when: [.MessageHas("Connection has not been approved yet")] }
+    .{ id: 203, name: "IotDpsStateTransitioning", rank: 9, when: [.MessageHas("IotDpsState: Transitioning")] }
+    .{ id: 204, name: "CosmosAccountBeingCreated", rank: 9, when: [.CodeText("BadRequest"), .MessageHas("is in the process of being created")] }
+    .{ id: 205, name: "ContainerRegistryNotResolvable", rank: 9, when: [.MessageHas("failed to resolve registry")] }
+    .{ id: 206, name: "SiteRecoveryVaultNotRegistered", rank: 9, when: [.MessageHas("isn't registered with the service")] }
+    .{ id: 207, name: "SiteRecoveryNoRegisteredServers", rank: 9, when: [.MessageHas("There are no servers registered to the Azure Site Recovery vault")] }
+    .{ id: 208, name: "SiteRecoveryOperationNotStarted", rank: 9, when: [.CodeText("BadRequest"), .MessageHas("Failed to start operation. Verify input and try operation again")] }
+    .{ id: 209, name: "ServiceFabricPrimaryNodeTypeRequired", rank: 9, when: [.CodeText("InvalidParameter"), .MessageHas("Cluster must have at least one active primary node type")] }
+    .{ id: 210, name: "LighthouseManagedByTenantNotAllowed", rank: 9, when: [.MessageHas("as ManagedByTenantId")] }
+    .{ id: 211, name: "LighthouseManagedByTenantInvalid", rank: 9, when: [.MessageHas("is not valid tenant")] }
+    .{ id: 212, name: "LighthouseInvalidPrincipal", rank: 9, when: [.MessageHas("contains invalid principal object identifiers")] }
+    .{ id: 213, name: "MongoClusterPrincipalNotFound", rank: 9, when: [.MessageHas("Could not validate Microsoft Entra ID role")] }
+    .{ id: 214, name: "SqlVirtualMachineExtensionMissing", rank: 9, when: [.MessageHas("does not have SQL IaaS extension installed")] }
+    .{ id: 215, name: "SqlVulnerabilityAssessmentResultsNotReady", rank: 9, when: [.MessageHas("SQL vulnerability assessment results are not available yet")] }
+    .{ id: 216, name: "MachineLearningAssetVersionDeleted", rank: 9, when: [.MessageHas("was previously deleted and cannot be restored")] }
+    .{ id: 217, name: "ConnectedCacheIspSignupIncomplete", rank: 9, when: [.MessageHas("Customer signup is not complete")] }
+    .{ id: 218, name: "RedisEnterpriseDeleteInProgress", rank: 9, when: [.MessageHas("A delete operation is already in progress for resource")] }
+    .{ id: 219, name: "StorageDataCollaborationNotAllowed", rank: 9, when: [.MessageHas("property in the data collaboration policy is not set or is set to false")] }
+    .{ id: 220, name: "RunCommandRequiresFullPrivilege", rank: 9, when: [.CodeText("OperationNotAllowed"), .MessageHas("was created with higher privilege and cannot be accessed via diagnostic RunCommand")] }
+    .{ id: 221, name: "FluidRelayTenantCreationDisabled", rank: 9, when: [.MessageHas("New tenant creation is disabled by Azure Fluid Relay")] }
+    .{ id: 222, name: "ContainerAppsImagePullDenied", rank: 9, when: [.MessageHas("unable to pull image using Managed identity")] }
+    .{ id: 13, name: "DevBoxTenantNotOnboarded", rank: 8, when: [.CodeText("TenantNotOnboardedToLegacy")] }
+    .{ id: 14, name: "ContainerAppsEnvironmentQuotaExceeded", rank: 8, when: [.CodeText("MaxNumberOfGlobalEnvironmentsInSubExceeded")] }
+    .{ id: 14, name: "ContainerAppsEnvironmentQuotaExceeded", rank: 8, when: [.CodeText("MaxNumberOfRegionalEnvironmentsInSubExceeded")] }
+    .{ id: 15, name: "DevCenterNotAuthorizedToGallery", rank: 8, when: [.CodeText("DevCenterIsNotAuthorizedToGallery")] }
+    .{ id: 16, name: "ResourceNotFound", rank: 8, when: [.CodeText("ResourceNotFound")] }
+    .{ id: 16, name: "ResourceNotFound", rank: 8, when: [.CodeText("GatewayConfigConnectionNotFound")] }
+    .{ id: 16, name: "ResourceNotFound", rank: 8, when: [.CodeText("ParentResourceNotFound")] }
+    .{ id: 17, name: "HttpResponsePayloadAPISpecValidationFailed", rank: 8, when: [.CodeText("HttpResponsePayloadAPISpecValidationFailed")] }
+    .{ id: 18, name: "ResourceGroupNotFound", rank: 8, when: [.CodeText("ResourceGroupNotFound")] }
+    .{ id: 19, name: "SubscriptionNotFound", rank: 8, when: [.CodeText("MissingSubscription")] }
+    .{ id: 19, name: "SubscriptionNotFound", rank: 8, when: [.CodeText("SubscriptionNotFound")] }
+    .{ id: 20, name: "AuthorizationFailed", rank: 8, when: [.CodeText("AuthorizationFailed")] }
+    .{ id: 21, name: "InvalidAuthenticationToken", rank: 8, when: [.CodeText("InvalidAuthenticationToken")] }
+    .{ id: 22, name: "InvalidAuthenticationTokenAudience", rank: 8, when: [.CodeText("InvalidAuthenticationTokenAudience")] }
+    .{ id: 23, name: "InvalidAuthenticationTokenTenant", rank: 8, when: [.CodeText("InvalidAuthenticationTokenTenant")] }
+    .{ id: 24, name: "LinkedAuthorizationFailed", rank: 8, when: [.CodeText("LinkedAuthorizationFailed")] }
+    .{ id: 25, name: "SchemaRegistryStorageAccessDenied", rank: 8, when: [.CodeText("AuthorizationPermissionMismatch")] }
+    .{ id: 26, name: "InvalidParameter", rank: 8, when: [.CodeText("InvalidParameter")] }
+    .{ id: 26, name: "InvalidParameter", rank: 8, when: [.CodeText("InvalidParameterValue")] }
+    .{ id: 26, name: "InvalidParameter", rank: 8, when: [.CodeText("ParameterOutOfRange")] }
+    .{ id: 27, name: "InvalidResourceType", rank: 8, when: [.CodeText("InvalidResourceType")] }
+    .{ id: 28, name: "InvalidResourceName", rank: 8, when: [.CodeText("InvalidResourceName")] }
+    .{ id: 28, name: "InvalidResourceName", rank: 8, when: [.CodeText("InvalidResourceNameFormat")] }
+    .{ id: 29, name: "InvalidRequestContent", rank: 8, when: [.CodeText("InvalidRequestContent")] }
+    .{ id: 30, name: "MissingRequiredProperty", rank: 8, when: [.CodeText("MissingRequiredProperty")] }
+    .{ id: 30, name: "MissingRequiredProperty", rank: 8, when: [.CodeText("PropertyRequired")] }
+    .{ id: 31, name: "InvalidPropertyValue", rank: 8, when: [.CodeText("InvalidPropertyValue")] }
+    .{ id: 31, name: "InvalidPropertyValue", rank: 8, when: [.CodeText("PropertyValueExceedsMaxLength")] }
+    .{ id: 32, name: "FeatureDisabledOnSelectedEdition", rank: 8, when: [.CodeText("FeatureDisabledOnSelectedEdition")] }
+    .{ id: 33, name: "ResourceConflict", rank: 8, when: [.CodeText("Conflict")] }
+    .{ id: 34, name: "PreconditionFailed", rank: 8, when: [.CodeText("PreconditionFailed")] }
+    .{ id: 34, name: "PreconditionFailed", rank: 8, when: [.CodeText("ConditionNotMet")] }
+    .{ id: 35, name: "OperationNotAllowed", rank: 8, when: [.CodeText("OperationNotAllowed")] }
+    .{ id: 36, name: "MissingRegistration", rank: 8, when: [.CodeText("MissingRegistrationForType")] }
+    .{ id: 36, name: "MissingRegistration", rank: 8, when: [.CodeText("MissingSubscriptionRegistration")] }
+    .{ id: 37, name: "InvalidResourceNamespace", rank: 8, when: [.CodeText("InvalidResourceNamespace")] }
+    .{ id: 38, name: "QuotaExceeded", rank: 8, when: [.CodeText("QuotaExceeded")] }
+    .{ id: 38, name: "QuotaExceeded", rank: 8, when: [.CodeText("ExceededMaxAccountCount")] }
+    .{ id: 39, name: "RequestRateLimitExceeded", rank: 8, when: [.CodeText("RequestRateLimitExceeded")], transient: true, throttling: true }
+    .{ id: 39, name: "RequestRateLimitExceeded", rank: 8, when: [.CodeText("TooManyRequests")], transient: true, throttling: true }
+    .{ id: 40, name: "LocationNotAvailable", rank: 8, when: [.CodeText("LocationNotAvailableForResourceType")] }
+    .{ id: 40, name: "LocationNotAvailable", rank: 8, when: [.CodeText("LocationNotAvailableForResourceGroup")] }
+    .{ id: 41, name: "InvalidScope", rank: 8, when: [.CodeText("InvalidResourceScope")] }
+    .{ id: 41, name: "InvalidScope", rank: 8, when: [.CodeText("ScopeNotValid")] }
+    .{ id: 42, name: "RoleAssignmentNotFound", rank: 8, when: [.CodeText("RoleAssignmentNotFound")] }
+    .{ id: 43, name: "RoleAssignmentExists", rank: 8, when: [.CodeText("RoleAssignmentExists")] }
+    .{ id: 44, name: "PrincipalNotFound", rank: 8, when: [.CodeText("PrincipalNotFound")] }
+    .{ id: 45, name: "RoleDefinitionNotFound", rank: 8, when: [.CodeText("RoleDefinitionDoesNotExist")] }
+    .{ id: 46, name: "RoleDefinitionWithSameNameExists", rank: 8, when: [.CodeText("RoleDefinitionWithSameNameExists")] }
+    .{ id: 47, name: "RoleDefinitionHasAssignments", rank: 8, when: [.CodeText("RoleDefinitionHasAssignments")] }
+    .{ id: 48, name: "ContainerNotFound", rank: 8, when: [.CodeText("ContainerNotFound")] }
+    .{ id: 49, name: "ManagementGroupNotFound", rank: 8, when: [.CodeText("ManagementGroupNotFound")] }
+    .{ id: 50, name: "ServiceGroupNameNotFound", rank: 8, when: [.CodeText("ServiceGroupNameNotFound")] }
+    .{ id: 51, name: "ShareNotFound", rank: 8, when: [.CodeText("ShareNotFound")] }
+    .{ id: 52, name: "FirewallRuleNotExist", rank: 8, when: [.CodeText("FirewallRuleNotExist")] }
+    .{ id: 53, name: "QueueNotFound", rank: 8, when: [.CodeText("QueueNotFound")] }
+    .{ id: 54, name: "ManagementPolicyNotFound", rank: 8, when: [.CodeText("ManagementPolicyNotFound")] }
+    .{ id: 55, name: "BlobInventoryPolicyNotFound", rank: 8, when: [.CodeText("BlobInventoryPolicyNotFound")] }
+    .{ id: 56, name: "AdvancedPlatformMetricsRuleNotFound", rank: 8, when: [.CodeText("AdvancedPlatformMetricsRuleNotFound")] }
+    .{ id: 57, name: "ObjectReplicationPolicyNotFound", rank: 8, when: [.CodeText("ObjectReplicationPolicyNotFound")] }
+    .{ id: 58, name: "StorageAccountAlreadyTaken", rank: 8, when: [.CodeText("StorageAccountAlreadyTaken")] }
+    .{ id: 58, name: "StorageAccountAlreadyTaken", rank: 8, when: [.CodeText("StorageAccountAlreadyExists")] }
+    .{ id: 59, name: "ResourceGroupBeingDeleted", rank: 8, when: [.CodeText("ResourceGroupBeingDeleted")] }
+    .{ id: 60, name: "PendingTransactionAlreadyExists", rank: 8, when: [.CodeText("PendingTransactionAlreadyExists")] }
+    .{ id: 61, name: "StorageAccountOperationInProgress", rank: 8, when: [.CodeText("StorageAccountOperationInProgress")] }
+    .{ id: 62, name: "DeviceUpdateOperationInProgress", rank: 8, when: [.CodeText("OperationInProgress")] }
+    .{ id: 63, name: "DeviceUpdateInstanceNotTerminal", rank: 8, when: [.CodeText("InstanceIsNotInTerminalState")] }
+    .{ id: 64, name: "ElasticJobAgentIsBusy", rank: 8, when: [.CodeText("ElasticJobAgentIsBusy")] }
+    .{ id: 65, name: "NetworkOperationInProgress", rank: 8, when: [.CodeText("AnotherOperationInProgress")] }
+    .{ id: 65, name: "NetworkOperationInProgress", rank: 8, when: [.CodeText("RetryableError")] }
+    .{ id: 66, name: "SubnetInUse", rank: 8, when: [.CodeText("InUseSubnetCannotBeDeleted")] }
+    .{ id: 66, name: "SubnetInUse", rank: 8, when: [.CodeText("InUseSubnetCannotBeUpdated")] }
+    .{ id: 67, name: "NetworkSecurityGroupInUse", rank: 8, when: [.CodeText("InUseNetworkSecurityGroupCannotBeDeleted")] }
+    .{ id: 68, name: "RouteTableInUse", rank: 8, when: [.CodeText("InUseRouteTableCannotBeDeleted")] }
+    .{ id: 69, name: "PublicIPAddressInUse", rank: 8, when: [.CodeText("PublicIPAddressCannotBeDeleted")] }
+    .{ id: 70, name: "NatGatewayInUse", rank: 8, when: [.CodeText("InUseNatGatewayCannotBeDeleted")] }
+    .{ id: 71, name: "NetworkInterfaceInUse", rank: 8, when: [.CodeText("NicInUse")] }
+    .{ id: 72, name: "CannotDeleteResource", rank: 8, when: [.CodeText("CannotDeleteResource")] }
+    .{ id: 73, name: "ConnectedCacheCustomerCacheNodesExist", rank: 8, when: [.CodeText("FailedCustomerCacheNodesExist")] }
+    .{ id: 74, name: "NetAppCreationRestricted", rank: 8, when: [.CodeText("ResourceRestriction")] }
+    .{ id: 75, name: "ApiManagementServiceNotFound", rank: 8, when: [.CodeText("ServiceNotFound")] }
+    .{ id: 76, name: "EventHubApplicationGroupNotSupported", rank: 8, when: [.CodeText("ApplicationGroupInvalidSku")] }
+    .{ id: 77, name: "CognitiveServicesRequestConflict", rank: 8, when: [.CodeText("RequestConflict")] }
+    .{ id: 78, name: "RecoveryServicesVaultOperationInProgress", rank: 8, when: [.CodeText("RSVaultUpdateErrorConflictingOperationInProgress")] }
+    .{ id: 79, name: "BackupProtectionOperationInProgress", rank: 8, when: [.CodeText("BMSUserErrorConflictingProtectionOperation")] }
+    .{ id: 80, name: "BackupConfigManagedByVaultApi", rank: 8, when: [.CodeText("BMSUserErrorSoftDeleteUseVaultApi")] }
+    .{ id: 80, name: "BackupConfigManagedByVaultApi", rank: 8, when: [.CodeText("BMSUserErrorRedundancySettingsUseVaultApi")] }
+    .{ id: 81, name: "SkuNotAvailable", rank: 8, when: [.CodeText("SkuNotAvailable")] }
+    .{ id: 82, name: "TasksOperationsNotAllowed", rank: 8, when: [.CodeText("TasksOperationsNotAllowed")] }
+    .{ id: 83, name: "DevTestLabsServiceRunnerDeprecated", rank: 8, when: [.CodeText("ServiceRunnerIsDeprecatedEnvironment")] }
+    .{ id: 83, name: "DevTestLabsServiceRunnerDeprecated", rank: 8, when: [.CodeText("ServiceRunnerIsDeprecatedVirtualMachine")] }
+    .{ id: 84, name: "BatchAccountNotEnabledForAutoStorage", rank: 8, when: [.CodeText("AccountNotEnabledForAutoStorage")] }
+    .{ id: 85, name: "DatadogMonitorCreationValidateFailed", rank: 8, when: [.CodeText("ResourceCreationValidateFailed")] }
+    .{ id: 86, name: "FederatedIdentityCredentialWriteConflict", rank: 8, when: [.CodeText("ConcurrentFederatedIdentityCredentialsWritesForSingleManagedIdentity")] }
+    .{ id: 87, name: "SqlVulnerabilityAssessmentBaselineNotFound", rank: 8, when: [.CodeText("SqlVulnerabilityAssessmentNoRuleBaseline")] }
+    .{ id: 88, name: "AppComplianceAutomationBearerFallbackDisabled", rank: 8, when: [.CodeText("BearerFallbackDisabled")] }
+    .{ id: 89, name: "WorkflowTriggerResetNotSupported", rank: 8, when: [.CodeText("WorkflowTriggerResetNotSupported")] }
+    .{ id: 13, name: "DevBoxTenantNotOnboarded", rank: 7, when: [.Detail("TenantNotOnboardedToLegacy")] }
+    .{ id: 14, name: "ContainerAppsEnvironmentQuotaExceeded", rank: 7, when: [.Detail("MaxNumberOfGlobalEnvironmentsInSubExceeded")] }
+    .{ id: 14, name: "ContainerAppsEnvironmentQuotaExceeded", rank: 7, when: [.Detail("MaxNumberOfRegionalEnvironmentsInSubExceeded")] }
+    .{ id: 15, name: "DevCenterNotAuthorizedToGallery", rank: 7, when: [.Detail("DevCenterIsNotAuthorizedToGallery")] }
+    .{ id: 16, name: "ResourceNotFound", rank: 7, when: [.Detail("ResourceNotFound")] }
+    .{ id: 16, name: "ResourceNotFound", rank: 7, when: [.Detail("GatewayConfigConnectionNotFound")] }
+    .{ id: 16, name: "ResourceNotFound", rank: 7, when: [.Detail("ParentResourceNotFound")] }
+    .{ id: 17, name: "HttpResponsePayloadAPISpecValidationFailed", rank: 7, when: [.Detail("HttpResponsePayloadAPISpecValidationFailed")] }
+    .{ id: 18, name: "ResourceGroupNotFound", rank: 7, when: [.Detail("ResourceGroupNotFound")] }
+    .{ id: 19, name: "SubscriptionNotFound", rank: 7, when: [.Detail("MissingSubscription")] }
+    .{ id: 19, name: "SubscriptionNotFound", rank: 7, when: [.Detail("SubscriptionNotFound")] }
+    .{ id: 20, name: "AuthorizationFailed", rank: 7, when: [.Detail("AuthorizationFailed")] }
+    .{ id: 21, name: "InvalidAuthenticationToken", rank: 7, when: [.Detail("InvalidAuthenticationToken")] }
+    .{ id: 22, name: "InvalidAuthenticationTokenAudience", rank: 7, when: [.Detail("InvalidAuthenticationTokenAudience")] }
+    .{ id: 23, name: "InvalidAuthenticationTokenTenant", rank: 7, when: [.Detail("InvalidAuthenticationTokenTenant")] }
+    .{ id: 24, name: "LinkedAuthorizationFailed", rank: 7, when: [.Detail("LinkedAuthorizationFailed")] }
+    .{ id: 25, name: "SchemaRegistryStorageAccessDenied", rank: 7, when: [.Detail("AuthorizationPermissionMismatch")] }
+    .{ id: 26, name: "InvalidParameter", rank: 7, when: [.Detail("InvalidParameter")] }
+    .{ id: 26, name: "InvalidParameter", rank: 7, when: [.Detail("InvalidParameterValue")] }
+    .{ id: 26, name: "InvalidParameter", rank: 7, when: [.Detail("ParameterOutOfRange")] }
+    .{ id: 27, name: "InvalidResourceType", rank: 7, when: [.Detail("InvalidResourceType")] }
+    .{ id: 28, name: "InvalidResourceName", rank: 7, when: [.Detail("InvalidResourceName")] }
+    .{ id: 28, name: "InvalidResourceName", rank: 7, when: [.Detail("InvalidResourceNameFormat")] }
+    .{ id: 29, name: "InvalidRequestContent", rank: 7, when: [.Detail("InvalidRequestContent")] }
+    .{ id: 30, name: "MissingRequiredProperty", rank: 7, when: [.Detail("MissingRequiredProperty")] }
+    .{ id: 30, name: "MissingRequiredProperty", rank: 7, when: [.Detail("PropertyRequired")] }
+    .{ id: 31, name: "InvalidPropertyValue", rank: 7, when: [.Detail("InvalidPropertyValue")] }
+    .{ id: 31, name: "InvalidPropertyValue", rank: 7, when: [.Detail("PropertyValueExceedsMaxLength")] }
+    .{ id: 32, name: "FeatureDisabledOnSelectedEdition", rank: 7, when: [.Detail("FeatureDisabledOnSelectedEdition")] }
+    .{ id: 33, name: "ResourceConflict", rank: 7, when: [.Detail("Conflict")] }
+    .{ id: 34, name: "PreconditionFailed", rank: 7, when: [.Detail("PreconditionFailed")] }
+    .{ id: 34, name: "PreconditionFailed", rank: 7, when: [.Detail("ConditionNotMet")] }
+    .{ id: 35, name: "OperationNotAllowed", rank: 7, when: [.Detail("OperationNotAllowed")] }
+    .{ id: 36, name: "MissingRegistration", rank: 7, when: [.Detail("MissingRegistrationForType")] }
+    .{ id: 36, name: "MissingRegistration", rank: 7, when: [.Detail("MissingSubscriptionRegistration")] }
+    .{ id: 37, name: "InvalidResourceNamespace", rank: 7, when: [.Detail("InvalidResourceNamespace")] }
+    .{ id: 38, name: "QuotaExceeded", rank: 7, when: [.Detail("QuotaExceeded")] }
+    .{ id: 38, name: "QuotaExceeded", rank: 7, when: [.Detail("ExceededMaxAccountCount")] }
+    .{ id: 39, name: "RequestRateLimitExceeded", rank: 7, when: [.Detail("RequestRateLimitExceeded")], transient: true, throttling: true }
+    .{ id: 39, name: "RequestRateLimitExceeded", rank: 7, when: [.Detail("TooManyRequests")], transient: true, throttling: true }
+    .{ id: 40, name: "LocationNotAvailable", rank: 7, when: [.Detail("LocationNotAvailableForResourceType")] }
+    .{ id: 40, name: "LocationNotAvailable", rank: 7, when: [.Detail("LocationNotAvailableForResourceGroup")] }
+    .{ id: 41, name: "InvalidScope", rank: 7, when: [.Detail("InvalidResourceScope")] }
+    .{ id: 41, name: "InvalidScope", rank: 7, when: [.Detail("ScopeNotValid")] }
+    .{ id: 42, name: "RoleAssignmentNotFound", rank: 7, when: [.Detail("RoleAssignmentNotFound")] }
+    .{ id: 43, name: "RoleAssignmentExists", rank: 7, when: [.Detail("RoleAssignmentExists")] }
+    .{ id: 44, name: "PrincipalNotFound", rank: 7, when: [.Detail("PrincipalNotFound")] }
+    .{ id: 45, name: "RoleDefinitionNotFound", rank: 7, when: [.Detail("RoleDefinitionDoesNotExist")] }
+    .{ id: 46, name: "RoleDefinitionWithSameNameExists", rank: 7, when: [.Detail("RoleDefinitionWithSameNameExists")] }
+    .{ id: 47, name: "RoleDefinitionHasAssignments", rank: 7, when: [.Detail("RoleDefinitionHasAssignments")] }
+    .{ id: 48, name: "ContainerNotFound", rank: 7, when: [.Detail("ContainerNotFound")] }
+    .{ id: 49, name: "ManagementGroupNotFound", rank: 7, when: [.Detail("ManagementGroupNotFound")] }
+    .{ id: 50, name: "ServiceGroupNameNotFound", rank: 7, when: [.Detail("ServiceGroupNameNotFound")] }
+    .{ id: 51, name: "ShareNotFound", rank: 7, when: [.Detail("ShareNotFound")] }
+    .{ id: 52, name: "FirewallRuleNotExist", rank: 7, when: [.Detail("FirewallRuleNotExist")] }
+    .{ id: 53, name: "QueueNotFound", rank: 7, when: [.Detail("QueueNotFound")] }
+    .{ id: 54, name: "ManagementPolicyNotFound", rank: 7, when: [.Detail("ManagementPolicyNotFound")] }
+    .{ id: 55, name: "BlobInventoryPolicyNotFound", rank: 7, when: [.Detail("BlobInventoryPolicyNotFound")] }
+    .{ id: 56, name: "AdvancedPlatformMetricsRuleNotFound", rank: 7, when: [.Detail("AdvancedPlatformMetricsRuleNotFound")] }
+    .{ id: 57, name: "ObjectReplicationPolicyNotFound", rank: 7, when: [.Detail("ObjectReplicationPolicyNotFound")] }
+    .{ id: 58, name: "StorageAccountAlreadyTaken", rank: 7, when: [.Detail("StorageAccountAlreadyTaken")] }
+    .{ id: 58, name: "StorageAccountAlreadyTaken", rank: 7, when: [.Detail("StorageAccountAlreadyExists")] }
+    .{ id: 59, name: "ResourceGroupBeingDeleted", rank: 7, when: [.Detail("ResourceGroupBeingDeleted")] }
+    .{ id: 60, name: "PendingTransactionAlreadyExists", rank: 7, when: [.Detail("PendingTransactionAlreadyExists")] }
+    .{ id: 61, name: "StorageAccountOperationInProgress", rank: 7, when: [.Detail("StorageAccountOperationInProgress")] }
+    .{ id: 62, name: "DeviceUpdateOperationInProgress", rank: 7, when: [.Detail("OperationInProgress")] }
+    .{ id: 63, name: "DeviceUpdateInstanceNotTerminal", rank: 7, when: [.Detail("InstanceIsNotInTerminalState")] }
+    .{ id: 64, name: "ElasticJobAgentIsBusy", rank: 7, when: [.Detail("ElasticJobAgentIsBusy")] }
+    .{ id: 65, name: "NetworkOperationInProgress", rank: 7, when: [.Detail("AnotherOperationInProgress")] }
+    .{ id: 65, name: "NetworkOperationInProgress", rank: 7, when: [.Detail("RetryableError")] }
+    .{ id: 66, name: "SubnetInUse", rank: 7, when: [.Detail("InUseSubnetCannotBeDeleted")] }
+    .{ id: 66, name: "SubnetInUse", rank: 7, when: [.Detail("InUseSubnetCannotBeUpdated")] }
+    .{ id: 67, name: "NetworkSecurityGroupInUse", rank: 7, when: [.Detail("InUseNetworkSecurityGroupCannotBeDeleted")] }
+    .{ id: 68, name: "RouteTableInUse", rank: 7, when: [.Detail("InUseRouteTableCannotBeDeleted")] }
+    .{ id: 69, name: "PublicIPAddressInUse", rank: 7, when: [.Detail("PublicIPAddressCannotBeDeleted")] }
+    .{ id: 70, name: "NatGatewayInUse", rank: 7, when: [.Detail("InUseNatGatewayCannotBeDeleted")] }
+    .{ id: 71, name: "NetworkInterfaceInUse", rank: 7, when: [.Detail("NicInUse")] }
+    .{ id: 72, name: "CannotDeleteResource", rank: 7, when: [.Detail("CannotDeleteResource")] }
+    .{ id: 73, name: "ConnectedCacheCustomerCacheNodesExist", rank: 7, when: [.Detail("FailedCustomerCacheNodesExist")] }
+    .{ id: 74, name: "NetAppCreationRestricted", rank: 7, when: [.Detail("ResourceRestriction")] }
+    .{ id: 75, name: "ApiManagementServiceNotFound", rank: 7, when: [.Detail("ServiceNotFound")] }
+    .{ id: 76, name: "EventHubApplicationGroupNotSupported", rank: 7, when: [.Detail("ApplicationGroupInvalidSku")] }
+    .{ id: 77, name: "CognitiveServicesRequestConflict", rank: 7, when: [.Detail("RequestConflict")] }
+    .{ id: 78, name: "RecoveryServicesVaultOperationInProgress", rank: 7, when: [.Detail("RSVaultUpdateErrorConflictingOperationInProgress")] }
+    .{ id: 79, name: "BackupProtectionOperationInProgress", rank: 7, when: [.Detail("BMSUserErrorConflictingProtectionOperation")] }
+    .{ id: 80, name: "BackupConfigManagedByVaultApi", rank: 7, when: [.Detail("BMSUserErrorSoftDeleteUseVaultApi")] }
+    .{ id: 80, name: "BackupConfigManagedByVaultApi", rank: 7, when: [.Detail("BMSUserErrorRedundancySettingsUseVaultApi")] }
+    .{ id: 81, name: "SkuNotAvailable", rank: 7, when: [.Detail("SkuNotAvailable")] }
+    .{ id: 82, name: "TasksOperationsNotAllowed", rank: 7, when: [.Detail("TasksOperationsNotAllowed")] }
+    .{ id: 83, name: "DevTestLabsServiceRunnerDeprecated", rank: 7, when: [.Detail("ServiceRunnerIsDeprecatedEnvironment")] }
+    .{ id: 83, name: "DevTestLabsServiceRunnerDeprecated", rank: 7, when: [.Detail("ServiceRunnerIsDeprecatedVirtualMachine")] }
+    .{ id: 84, name: "BatchAccountNotEnabledForAutoStorage", rank: 7, when: [.Detail("AccountNotEnabledForAutoStorage")] }
+    .{ id: 85, name: "DatadogMonitorCreationValidateFailed", rank: 7, when: [.Detail("ResourceCreationValidateFailed")] }
+    .{ id: 86, name: "FederatedIdentityCredentialWriteConflict", rank: 7, when: [.Detail("ConcurrentFederatedIdentityCredentialsWritesForSingleManagedIdentity")] }
+    .{ id: 87, name: "SqlVulnerabilityAssessmentBaselineNotFound", rank: 7, when: [.Detail("SqlVulnerabilityAssessmentNoRuleBaseline")] }
+    .{ id: 88, name: "AppComplianceAutomationBearerFallbackDisabled", rank: 7, when: [.Detail("BearerFallbackDisabled")] }
+    .{ id: 89, name: "WorkflowTriggerResetNotSupported", rank: 7, when: [.Detail("WorkflowTriggerResetNotSupported")] }
+    .{ id: 1, name: "Unauthorized", rank: 1, when: [.Status(401)] }
+    .{ id: 2, name: "Forbidden", rank: 1, when: [.Status(403)] }
+    .{ id: 3, name: "NotFound", rank: 1, when: [.Status(404)] }
+    .{ id: 4, name: "BadRequest", rank: 1, when: [.Status(400)] }
+    .{ id: 5, name: "Conflict", rank: 1, when: [.Status(409)] }
+    .{ id: 6, name: "UnprocessableEntity", rank: 1, when: [.Status(422)] }
+    .{ id: 7, name: "TooManyRequests", rank: 1, when: [.Status(429)], transient: true, throttling: true }
+    .{ id: 8, name: "Locked", rank: 1, when: [.Status(423)], transient: true }
+    .{ id: 9, name: "InternalServerError", rank: 1, when: [.Status(500)], transient: true }
+    .{ id: 10, name: "BadGateway", rank: 1, when: [.Status(502)], transient: true }
+    .{ id: 11, name: "ServiceUnavailable", rank: 1, when: [.Status(503)], transient: true }
+    .{ id: 12, name: "GatewayTimeout", rank: 1, when: [.Status(408)], transient: true }
+    .{ id: 12, name: "GatewayTimeout", rank: 1, when: [.Status(504)], transient: true }
+    .{ id: 0, name: "UnknownAzureError", when: [.Status(501)] }
+    .{ id: 0, name: "UnknownAzureError", when: [.Status(505)] }
+    .{ id: 9, name: "InternalServerError", when: [.StatusFrom(500)], transient: true }
+    .{ id: 0, name: "UnknownAzureError" }
+]
 
-/// The service's errors whose matchers have 8 constraints.
-pub fn api_match_8(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.code == .Some("TenantNotOnboardedToLegacy") { return .Some(distilled.Match { id: 13, name: "DevBoxTenantNotOnboarded" }) }
-    if f.code == .Some("MaxNumberOfGlobalEnvironmentsInSubExceeded") { return .Some(distilled.Match { id: 14, name: "ContainerAppsEnvironmentQuotaExceeded" }) }
-    if f.code == .Some("MaxNumberOfRegionalEnvironmentsInSubExceeded") { return .Some(distilled.Match { id: 14, name: "ContainerAppsEnvironmentQuotaExceeded" }) }
-    if f.code == .Some("DevCenterIsNotAuthorizedToGallery") { return .Some(distilled.Match { id: 15, name: "DevCenterNotAuthorizedToGallery" }) }
-    if f.code == .Some("ResourceNotFound") { return .Some(distilled.Match { id: 16, name: "ResourceNotFound" }) }
-    if f.code == .Some("GatewayConfigConnectionNotFound") { return .Some(distilled.Match { id: 16, name: "ResourceNotFound" }) }
-    if f.code == .Some("ParentResourceNotFound") { return .Some(distilled.Match { id: 16, name: "ResourceNotFound" }) }
-    if f.code == .Some("HttpResponsePayloadAPISpecValidationFailed") { return .Some(distilled.Match { id: 17, name: "HttpResponsePayloadAPISpecValidationFailed" }) }
-    if f.code == .Some("ResourceGroupNotFound") { return .Some(distilled.Match { id: 18, name: "ResourceGroupNotFound" }) }
-    if f.code == .Some("MissingSubscription") { return .Some(distilled.Match { id: 19, name: "SubscriptionNotFound" }) }
-    if f.code == .Some("SubscriptionNotFound") { return .Some(distilled.Match { id: 19, name: "SubscriptionNotFound" }) }
-    if f.code == .Some("AuthorizationFailed") { return .Some(distilled.Match { id: 20, name: "AuthorizationFailed" }) }
-    if f.code == .Some("InvalidAuthenticationToken") { return .Some(distilled.Match { id: 21, name: "InvalidAuthenticationToken" }) }
-    if f.code == .Some("InvalidAuthenticationTokenAudience") { return .Some(distilled.Match { id: 22, name: "InvalidAuthenticationTokenAudience" }) }
-    if f.code == .Some("InvalidAuthenticationTokenTenant") { return .Some(distilled.Match { id: 23, name: "InvalidAuthenticationTokenTenant" }) }
-    if f.code == .Some("LinkedAuthorizationFailed") { return .Some(distilled.Match { id: 24, name: "LinkedAuthorizationFailed" }) }
-    if f.code == .Some("AuthorizationPermissionMismatch") { return .Some(distilled.Match { id: 25, name: "SchemaRegistryStorageAccessDenied" }) }
-    if f.code == .Some("InvalidParameter") { return .Some(distilled.Match { id: 26, name: "InvalidParameter" }) }
-    if f.code == .Some("InvalidParameterValue") { return .Some(distilled.Match { id: 26, name: "InvalidParameter" }) }
-    if f.code == .Some("ParameterOutOfRange") { return .Some(distilled.Match { id: 26, name: "InvalidParameter" }) }
-    if f.code == .Some("InvalidResourceType") { return .Some(distilled.Match { id: 27, name: "InvalidResourceType" }) }
-    if f.code == .Some("InvalidResourceName") { return .Some(distilled.Match { id: 28, name: "InvalidResourceName" }) }
-    if f.code == .Some("InvalidResourceNameFormat") { return .Some(distilled.Match { id: 28, name: "InvalidResourceName" }) }
-    if f.code == .Some("InvalidRequestContent") { return .Some(distilled.Match { id: 29, name: "InvalidRequestContent" }) }
-    if f.code == .Some("MissingRequiredProperty") { return .Some(distilled.Match { id: 30, name: "MissingRequiredProperty" }) }
-    if f.code == .Some("PropertyRequired") { return .Some(distilled.Match { id: 30, name: "MissingRequiredProperty" }) }
-    if f.code == .Some("InvalidPropertyValue") { return .Some(distilled.Match { id: 31, name: "InvalidPropertyValue" }) }
-    if f.code == .Some("PropertyValueExceedsMaxLength") { return .Some(distilled.Match { id: 31, name: "InvalidPropertyValue" }) }
-    if f.code == .Some("FeatureDisabledOnSelectedEdition") { return .Some(distilled.Match { id: 32, name: "FeatureDisabledOnSelectedEdition" }) }
-    if f.code == .Some("Conflict") { return .Some(distilled.Match { id: 33, name: "ResourceConflict" }) }
-    if f.code == .Some("PreconditionFailed") { return .Some(distilled.Match { id: 34, name: "PreconditionFailed" }) }
-    if f.code == .Some("ConditionNotMet") { return .Some(distilled.Match { id: 34, name: "PreconditionFailed" }) }
-    if f.code == .Some("OperationNotAllowed") { return .Some(distilled.Match { id: 35, name: "OperationNotAllowed" }) }
-    if f.code == .Some("MissingRegistrationForType") { return .Some(distilled.Match { id: 36, name: "MissingRegistration" }) }
-    if f.code == .Some("MissingSubscriptionRegistration") { return .Some(distilled.Match { id: 36, name: "MissingRegistration" }) }
-    if f.code == .Some("InvalidResourceNamespace") { return .Some(distilled.Match { id: 37, name: "InvalidResourceNamespace" }) }
-    if f.code == .Some("QuotaExceeded") { return .Some(distilled.Match { id: 38, name: "QuotaExceeded" }) }
-    if f.code == .Some("ExceededMaxAccountCount") { return .Some(distilled.Match { id: 38, name: "QuotaExceeded" }) }
-    if f.code == .Some("RequestRateLimitExceeded") { return .Some(distilled.Match { id: 39, name: "RequestRateLimitExceeded", transient: true, throttling: true }) }
-    if f.code == .Some("TooManyRequests") { return .Some(distilled.Match { id: 39, name: "RequestRateLimitExceeded", transient: true, throttling: true }) }
-    if f.code == .Some("LocationNotAvailableForResourceType") { return .Some(distilled.Match { id: 40, name: "LocationNotAvailable" }) }
-    if f.code == .Some("LocationNotAvailableForResourceGroup") { return .Some(distilled.Match { id: 40, name: "LocationNotAvailable" }) }
-    if f.code == .Some("InvalidResourceScope") { return .Some(distilled.Match { id: 41, name: "InvalidScope" }) }
-    if f.code == .Some("ScopeNotValid") { return .Some(distilled.Match { id: 41, name: "InvalidScope" }) }
-    if f.code == .Some("RoleAssignmentNotFound") { return .Some(distilled.Match { id: 42, name: "RoleAssignmentNotFound" }) }
-    if f.code == .Some("RoleAssignmentExists") { return .Some(distilled.Match { id: 43, name: "RoleAssignmentExists" }) }
-    if f.code == .Some("PrincipalNotFound") { return .Some(distilled.Match { id: 44, name: "PrincipalNotFound" }) }
-    if f.code == .Some("RoleDefinitionDoesNotExist") { return .Some(distilled.Match { id: 45, name: "RoleDefinitionNotFound" }) }
-    if f.code == .Some("RoleDefinitionWithSameNameExists") { return .Some(distilled.Match { id: 46, name: "RoleDefinitionWithSameNameExists" }) }
-    if f.code == .Some("RoleDefinitionHasAssignments") { return .Some(distilled.Match { id: 47, name: "RoleDefinitionHasAssignments" }) }
-    if f.code == .Some("ContainerNotFound") { return .Some(distilled.Match { id: 48, name: "ContainerNotFound" }) }
-    if f.code == .Some("ManagementGroupNotFound") { return .Some(distilled.Match { id: 49, name: "ManagementGroupNotFound" }) }
-    if f.code == .Some("ServiceGroupNameNotFound") { return .Some(distilled.Match { id: 50, name: "ServiceGroupNameNotFound" }) }
-    if f.code == .Some("ShareNotFound") { return .Some(distilled.Match { id: 51, name: "ShareNotFound" }) }
-    if f.code == .Some("FirewallRuleNotExist") { return .Some(distilled.Match { id: 52, name: "FirewallRuleNotExist" }) }
-    if f.code == .Some("QueueNotFound") { return .Some(distilled.Match { id: 53, name: "QueueNotFound" }) }
-    if f.code == .Some("ManagementPolicyNotFound") { return .Some(distilled.Match { id: 54, name: "ManagementPolicyNotFound" }) }
-    if f.code == .Some("BlobInventoryPolicyNotFound") { return .Some(distilled.Match { id: 55, name: "BlobInventoryPolicyNotFound" }) }
-    if f.code == .Some("AdvancedPlatformMetricsRuleNotFound") { return .Some(distilled.Match { id: 56, name: "AdvancedPlatformMetricsRuleNotFound" }) }
-    if f.code == .Some("ObjectReplicationPolicyNotFound") { return .Some(distilled.Match { id: 57, name: "ObjectReplicationPolicyNotFound" }) }
-    if f.code == .Some("StorageAccountAlreadyTaken") { return .Some(distilled.Match { id: 58, name: "StorageAccountAlreadyTaken" }) }
-    if f.code == .Some("StorageAccountAlreadyExists") { return .Some(distilled.Match { id: 58, name: "StorageAccountAlreadyTaken" }) }
-    if f.code == .Some("ResourceGroupBeingDeleted") { return .Some(distilled.Match { id: 59, name: "ResourceGroupBeingDeleted" }) }
-    if f.code == .Some("PendingTransactionAlreadyExists") { return .Some(distilled.Match { id: 60, name: "PendingTransactionAlreadyExists" }) }
-    if f.code == .Some("StorageAccountOperationInProgress") { return .Some(distilled.Match { id: 61, name: "StorageAccountOperationInProgress" }) }
-    if f.code == .Some("OperationInProgress") { return .Some(distilled.Match { id: 62, name: "DeviceUpdateOperationInProgress" }) }
-    if f.code == .Some("InstanceIsNotInTerminalState") { return .Some(distilled.Match { id: 63, name: "DeviceUpdateInstanceNotTerminal" }) }
-    if f.code == .Some("ElasticJobAgentIsBusy") { return .Some(distilled.Match { id: 64, name: "ElasticJobAgentIsBusy" }) }
-    if f.code == .Some("AnotherOperationInProgress") { return .Some(distilled.Match { id: 65, name: "NetworkOperationInProgress" }) }
-    if f.code == .Some("RetryableError") { return .Some(distilled.Match { id: 65, name: "NetworkOperationInProgress" }) }
-    if f.code == .Some("InUseSubnetCannotBeDeleted") { return .Some(distilled.Match { id: 66, name: "SubnetInUse" }) }
-    if f.code == .Some("InUseSubnetCannotBeUpdated") { return .Some(distilled.Match { id: 66, name: "SubnetInUse" }) }
-    if f.code == .Some("InUseNetworkSecurityGroupCannotBeDeleted") { return .Some(distilled.Match { id: 67, name: "NetworkSecurityGroupInUse" }) }
-    if f.code == .Some("InUseRouteTableCannotBeDeleted") { return .Some(distilled.Match { id: 68, name: "RouteTableInUse" }) }
-    if f.code == .Some("PublicIPAddressCannotBeDeleted") { return .Some(distilled.Match { id: 69, name: "PublicIPAddressInUse" }) }
-    if f.code == .Some("InUseNatGatewayCannotBeDeleted") { return .Some(distilled.Match { id: 70, name: "NatGatewayInUse" }) }
-    if f.code == .Some("NicInUse") { return .Some(distilled.Match { id: 71, name: "NetworkInterfaceInUse" }) }
-    if f.code == .Some("CannotDeleteResource") { return .Some(distilled.Match { id: 72, name: "CannotDeleteResource" }) }
-    if f.code == .Some("FailedCustomerCacheNodesExist") { return .Some(distilled.Match { id: 73, name: "ConnectedCacheCustomerCacheNodesExist" }) }
-    if f.code == .Some("ResourceRestriction") { return .Some(distilled.Match { id: 74, name: "NetAppCreationRestricted" }) }
-    if f.code == .Some("ServiceNotFound") { return .Some(distilled.Match { id: 75, name: "ApiManagementServiceNotFound" }) }
-    if f.code == .Some("ApplicationGroupInvalidSku") { return .Some(distilled.Match { id: 76, name: "EventHubApplicationGroupNotSupported" }) }
-    if f.code == .Some("RequestConflict") { return .Some(distilled.Match { id: 77, name: "CognitiveServicesRequestConflict" }) }
-    if f.code == .Some("RSVaultUpdateErrorConflictingOperationInProgress") { return .Some(distilled.Match { id: 78, name: "RecoveryServicesVaultOperationInProgress" }) }
-    if f.code == .Some("BMSUserErrorConflictingProtectionOperation") { return .Some(distilled.Match { id: 79, name: "BackupProtectionOperationInProgress" }) }
-    if f.code == .Some("BMSUserErrorSoftDeleteUseVaultApi") { return .Some(distilled.Match { id: 80, name: "BackupConfigManagedByVaultApi" }) }
-    if f.code == .Some("BMSUserErrorRedundancySettingsUseVaultApi") { return .Some(distilled.Match { id: 80, name: "BackupConfigManagedByVaultApi" }) }
-    if f.code == .Some("SkuNotAvailable") { return .Some(distilled.Match { id: 81, name: "SkuNotAvailable" }) }
-    if f.code == .Some("TasksOperationsNotAllowed") { return .Some(distilled.Match { id: 82, name: "TasksOperationsNotAllowed" }) }
-    if f.code == .Some("ServiceRunnerIsDeprecatedEnvironment") { return .Some(distilled.Match { id: 83, name: "DevTestLabsServiceRunnerDeprecated" }) }
-    if f.code == .Some("ServiceRunnerIsDeprecatedVirtualMachine") { return .Some(distilled.Match { id: 83, name: "DevTestLabsServiceRunnerDeprecated" }) }
-    if f.code == .Some("AccountNotEnabledForAutoStorage") { return .Some(distilled.Match { id: 84, name: "BatchAccountNotEnabledForAutoStorage" }) }
-    if f.code == .Some("ResourceCreationValidateFailed") { return .Some(distilled.Match { id: 85, name: "DatadogMonitorCreationValidateFailed" }) }
-    if f.code == .Some("ConcurrentFederatedIdentityCredentialsWritesForSingleManagedIdentity") { return .Some(distilled.Match { id: 86, name: "FederatedIdentityCredentialWriteConflict" }) }
-    if f.code == .Some("SqlVulnerabilityAssessmentNoRuleBaseline") { return .Some(distilled.Match { id: 87, name: "SqlVulnerabilityAssessmentBaselineNotFound" }) }
-    if f.code == .Some("BearerFallbackDisabled") { return .Some(distilled.Match { id: 88, name: "AppComplianceAutomationBearerFallbackDisabled" }) }
-    if f.code == .Some("WorkflowTriggerResetNotSupported") { return .Some(distilled.Match { id: 89, name: "WorkflowTriggerResetNotSupported" }) }
-    .None
-}
-
-/// The service's errors whose matchers have 7 constraints.
-pub fn api_match_7(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.has_detail("TenantNotOnboardedToLegacy") { return .Some(distilled.Match { id: 13, name: "DevBoxTenantNotOnboarded" }) }
-    if f.has_detail("MaxNumberOfGlobalEnvironmentsInSubExceeded") { return .Some(distilled.Match { id: 14, name: "ContainerAppsEnvironmentQuotaExceeded" }) }
-    if f.has_detail("MaxNumberOfRegionalEnvironmentsInSubExceeded") { return .Some(distilled.Match { id: 14, name: "ContainerAppsEnvironmentQuotaExceeded" }) }
-    if f.has_detail("DevCenterIsNotAuthorizedToGallery") { return .Some(distilled.Match { id: 15, name: "DevCenterNotAuthorizedToGallery" }) }
-    if f.has_detail("ResourceNotFound") { return .Some(distilled.Match { id: 16, name: "ResourceNotFound" }) }
-    if f.has_detail("GatewayConfigConnectionNotFound") { return .Some(distilled.Match { id: 16, name: "ResourceNotFound" }) }
-    if f.has_detail("ParentResourceNotFound") { return .Some(distilled.Match { id: 16, name: "ResourceNotFound" }) }
-    if f.has_detail("HttpResponsePayloadAPISpecValidationFailed") { return .Some(distilled.Match { id: 17, name: "HttpResponsePayloadAPISpecValidationFailed" }) }
-    if f.has_detail("ResourceGroupNotFound") { return .Some(distilled.Match { id: 18, name: "ResourceGroupNotFound" }) }
-    if f.has_detail("MissingSubscription") { return .Some(distilled.Match { id: 19, name: "SubscriptionNotFound" }) }
-    if f.has_detail("SubscriptionNotFound") { return .Some(distilled.Match { id: 19, name: "SubscriptionNotFound" }) }
-    if f.has_detail("AuthorizationFailed") { return .Some(distilled.Match { id: 20, name: "AuthorizationFailed" }) }
-    if f.has_detail("InvalidAuthenticationToken") { return .Some(distilled.Match { id: 21, name: "InvalidAuthenticationToken" }) }
-    if f.has_detail("InvalidAuthenticationTokenAudience") { return .Some(distilled.Match { id: 22, name: "InvalidAuthenticationTokenAudience" }) }
-    if f.has_detail("InvalidAuthenticationTokenTenant") { return .Some(distilled.Match { id: 23, name: "InvalidAuthenticationTokenTenant" }) }
-    if f.has_detail("LinkedAuthorizationFailed") { return .Some(distilled.Match { id: 24, name: "LinkedAuthorizationFailed" }) }
-    if f.has_detail("AuthorizationPermissionMismatch") { return .Some(distilled.Match { id: 25, name: "SchemaRegistryStorageAccessDenied" }) }
-    if f.has_detail("InvalidParameter") { return .Some(distilled.Match { id: 26, name: "InvalidParameter" }) }
-    if f.has_detail("InvalidParameterValue") { return .Some(distilled.Match { id: 26, name: "InvalidParameter" }) }
-    if f.has_detail("ParameterOutOfRange") { return .Some(distilled.Match { id: 26, name: "InvalidParameter" }) }
-    if f.has_detail("InvalidResourceType") { return .Some(distilled.Match { id: 27, name: "InvalidResourceType" }) }
-    if f.has_detail("InvalidResourceName") { return .Some(distilled.Match { id: 28, name: "InvalidResourceName" }) }
-    if f.has_detail("InvalidResourceNameFormat") { return .Some(distilled.Match { id: 28, name: "InvalidResourceName" }) }
-    if f.has_detail("InvalidRequestContent") { return .Some(distilled.Match { id: 29, name: "InvalidRequestContent" }) }
-    if f.has_detail("MissingRequiredProperty") { return .Some(distilled.Match { id: 30, name: "MissingRequiredProperty" }) }
-    if f.has_detail("PropertyRequired") { return .Some(distilled.Match { id: 30, name: "MissingRequiredProperty" }) }
-    if f.has_detail("InvalidPropertyValue") { return .Some(distilled.Match { id: 31, name: "InvalidPropertyValue" }) }
-    if f.has_detail("PropertyValueExceedsMaxLength") { return .Some(distilled.Match { id: 31, name: "InvalidPropertyValue" }) }
-    if f.has_detail("FeatureDisabledOnSelectedEdition") { return .Some(distilled.Match { id: 32, name: "FeatureDisabledOnSelectedEdition" }) }
-    if f.has_detail("Conflict") { return .Some(distilled.Match { id: 33, name: "ResourceConflict" }) }
-    if f.has_detail("PreconditionFailed") { return .Some(distilled.Match { id: 34, name: "PreconditionFailed" }) }
-    if f.has_detail("ConditionNotMet") { return .Some(distilled.Match { id: 34, name: "PreconditionFailed" }) }
-    if f.has_detail("OperationNotAllowed") { return .Some(distilled.Match { id: 35, name: "OperationNotAllowed" }) }
-    if f.has_detail("MissingRegistrationForType") { return .Some(distilled.Match { id: 36, name: "MissingRegistration" }) }
-    if f.has_detail("MissingSubscriptionRegistration") { return .Some(distilled.Match { id: 36, name: "MissingRegistration" }) }
-    if f.has_detail("InvalidResourceNamespace") { return .Some(distilled.Match { id: 37, name: "InvalidResourceNamespace" }) }
-    if f.has_detail("QuotaExceeded") { return .Some(distilled.Match { id: 38, name: "QuotaExceeded" }) }
-    if f.has_detail("ExceededMaxAccountCount") { return .Some(distilled.Match { id: 38, name: "QuotaExceeded" }) }
-    if f.has_detail("RequestRateLimitExceeded") { return .Some(distilled.Match { id: 39, name: "RequestRateLimitExceeded", transient: true, throttling: true }) }
-    if f.has_detail("TooManyRequests") { return .Some(distilled.Match { id: 39, name: "RequestRateLimitExceeded", transient: true, throttling: true }) }
-    if f.has_detail("LocationNotAvailableForResourceType") { return .Some(distilled.Match { id: 40, name: "LocationNotAvailable" }) }
-    if f.has_detail("LocationNotAvailableForResourceGroup") { return .Some(distilled.Match { id: 40, name: "LocationNotAvailable" }) }
-    if f.has_detail("InvalidResourceScope") { return .Some(distilled.Match { id: 41, name: "InvalidScope" }) }
-    if f.has_detail("ScopeNotValid") { return .Some(distilled.Match { id: 41, name: "InvalidScope" }) }
-    if f.has_detail("RoleAssignmentNotFound") { return .Some(distilled.Match { id: 42, name: "RoleAssignmentNotFound" }) }
-    if f.has_detail("RoleAssignmentExists") { return .Some(distilled.Match { id: 43, name: "RoleAssignmentExists" }) }
-    if f.has_detail("PrincipalNotFound") { return .Some(distilled.Match { id: 44, name: "PrincipalNotFound" }) }
-    if f.has_detail("RoleDefinitionDoesNotExist") { return .Some(distilled.Match { id: 45, name: "RoleDefinitionNotFound" }) }
-    if f.has_detail("RoleDefinitionWithSameNameExists") { return .Some(distilled.Match { id: 46, name: "RoleDefinitionWithSameNameExists" }) }
-    if f.has_detail("RoleDefinitionHasAssignments") { return .Some(distilled.Match { id: 47, name: "RoleDefinitionHasAssignments" }) }
-    if f.has_detail("ContainerNotFound") { return .Some(distilled.Match { id: 48, name: "ContainerNotFound" }) }
-    if f.has_detail("ManagementGroupNotFound") { return .Some(distilled.Match { id: 49, name: "ManagementGroupNotFound" }) }
-    if f.has_detail("ServiceGroupNameNotFound") { return .Some(distilled.Match { id: 50, name: "ServiceGroupNameNotFound" }) }
-    if f.has_detail("ShareNotFound") { return .Some(distilled.Match { id: 51, name: "ShareNotFound" }) }
-    if f.has_detail("FirewallRuleNotExist") { return .Some(distilled.Match { id: 52, name: "FirewallRuleNotExist" }) }
-    if f.has_detail("QueueNotFound") { return .Some(distilled.Match { id: 53, name: "QueueNotFound" }) }
-    if f.has_detail("ManagementPolicyNotFound") { return .Some(distilled.Match { id: 54, name: "ManagementPolicyNotFound" }) }
-    if f.has_detail("BlobInventoryPolicyNotFound") { return .Some(distilled.Match { id: 55, name: "BlobInventoryPolicyNotFound" }) }
-    if f.has_detail("AdvancedPlatformMetricsRuleNotFound") { return .Some(distilled.Match { id: 56, name: "AdvancedPlatformMetricsRuleNotFound" }) }
-    if f.has_detail("ObjectReplicationPolicyNotFound") { return .Some(distilled.Match { id: 57, name: "ObjectReplicationPolicyNotFound" }) }
-    if f.has_detail("StorageAccountAlreadyTaken") { return .Some(distilled.Match { id: 58, name: "StorageAccountAlreadyTaken" }) }
-    if f.has_detail("StorageAccountAlreadyExists") { return .Some(distilled.Match { id: 58, name: "StorageAccountAlreadyTaken" }) }
-    if f.has_detail("ResourceGroupBeingDeleted") { return .Some(distilled.Match { id: 59, name: "ResourceGroupBeingDeleted" }) }
-    if f.has_detail("PendingTransactionAlreadyExists") { return .Some(distilled.Match { id: 60, name: "PendingTransactionAlreadyExists" }) }
-    if f.has_detail("StorageAccountOperationInProgress") { return .Some(distilled.Match { id: 61, name: "StorageAccountOperationInProgress" }) }
-    if f.has_detail("OperationInProgress") { return .Some(distilled.Match { id: 62, name: "DeviceUpdateOperationInProgress" }) }
-    if f.has_detail("InstanceIsNotInTerminalState") { return .Some(distilled.Match { id: 63, name: "DeviceUpdateInstanceNotTerminal" }) }
-    if f.has_detail("ElasticJobAgentIsBusy") { return .Some(distilled.Match { id: 64, name: "ElasticJobAgentIsBusy" }) }
-    if f.has_detail("AnotherOperationInProgress") { return .Some(distilled.Match { id: 65, name: "NetworkOperationInProgress" }) }
-    if f.has_detail("RetryableError") { return .Some(distilled.Match { id: 65, name: "NetworkOperationInProgress" }) }
-    if f.has_detail("InUseSubnetCannotBeDeleted") { return .Some(distilled.Match { id: 66, name: "SubnetInUse" }) }
-    if f.has_detail("InUseSubnetCannotBeUpdated") { return .Some(distilled.Match { id: 66, name: "SubnetInUse" }) }
-    if f.has_detail("InUseNetworkSecurityGroupCannotBeDeleted") { return .Some(distilled.Match { id: 67, name: "NetworkSecurityGroupInUse" }) }
-    if f.has_detail("InUseRouteTableCannotBeDeleted") { return .Some(distilled.Match { id: 68, name: "RouteTableInUse" }) }
-    if f.has_detail("PublicIPAddressCannotBeDeleted") { return .Some(distilled.Match { id: 69, name: "PublicIPAddressInUse" }) }
-    if f.has_detail("InUseNatGatewayCannotBeDeleted") { return .Some(distilled.Match { id: 70, name: "NatGatewayInUse" }) }
-    if f.has_detail("NicInUse") { return .Some(distilled.Match { id: 71, name: "NetworkInterfaceInUse" }) }
-    if f.has_detail("CannotDeleteResource") { return .Some(distilled.Match { id: 72, name: "CannotDeleteResource" }) }
-    if f.has_detail("FailedCustomerCacheNodesExist") { return .Some(distilled.Match { id: 73, name: "ConnectedCacheCustomerCacheNodesExist" }) }
-    if f.has_detail("ResourceRestriction") { return .Some(distilled.Match { id: 74, name: "NetAppCreationRestricted" }) }
-    if f.has_detail("ServiceNotFound") { return .Some(distilled.Match { id: 75, name: "ApiManagementServiceNotFound" }) }
-    if f.has_detail("ApplicationGroupInvalidSku") { return .Some(distilled.Match { id: 76, name: "EventHubApplicationGroupNotSupported" }) }
-    if f.has_detail("RequestConflict") { return .Some(distilled.Match { id: 77, name: "CognitiveServicesRequestConflict" }) }
-    if f.has_detail("RSVaultUpdateErrorConflictingOperationInProgress") { return .Some(distilled.Match { id: 78, name: "RecoveryServicesVaultOperationInProgress" }) }
-    if f.has_detail("BMSUserErrorConflictingProtectionOperation") { return .Some(distilled.Match { id: 79, name: "BackupProtectionOperationInProgress" }) }
-    if f.has_detail("BMSUserErrorSoftDeleteUseVaultApi") { return .Some(distilled.Match { id: 80, name: "BackupConfigManagedByVaultApi" }) }
-    if f.has_detail("BMSUserErrorRedundancySettingsUseVaultApi") { return .Some(distilled.Match { id: 80, name: "BackupConfigManagedByVaultApi" }) }
-    if f.has_detail("SkuNotAvailable") { return .Some(distilled.Match { id: 81, name: "SkuNotAvailable" }) }
-    if f.has_detail("TasksOperationsNotAllowed") { return .Some(distilled.Match { id: 82, name: "TasksOperationsNotAllowed" }) }
-    if f.has_detail("ServiceRunnerIsDeprecatedEnvironment") { return .Some(distilled.Match { id: 83, name: "DevTestLabsServiceRunnerDeprecated" }) }
-    if f.has_detail("ServiceRunnerIsDeprecatedVirtualMachine") { return .Some(distilled.Match { id: 83, name: "DevTestLabsServiceRunnerDeprecated" }) }
-    if f.has_detail("AccountNotEnabledForAutoStorage") { return .Some(distilled.Match { id: 84, name: "BatchAccountNotEnabledForAutoStorage" }) }
-    if f.has_detail("ResourceCreationValidateFailed") { return .Some(distilled.Match { id: 85, name: "DatadogMonitorCreationValidateFailed" }) }
-    if f.has_detail("ConcurrentFederatedIdentityCredentialsWritesForSingleManagedIdentity") { return .Some(distilled.Match { id: 86, name: "FederatedIdentityCredentialWriteConflict" }) }
-    if f.has_detail("SqlVulnerabilityAssessmentNoRuleBaseline") { return .Some(distilled.Match { id: 87, name: "SqlVulnerabilityAssessmentBaselineNotFound" }) }
-    if f.has_detail("BearerFallbackDisabled") { return .Some(distilled.Match { id: 88, name: "AppComplianceAutomationBearerFallbackDisabled" }) }
-    if f.has_detail("WorkflowTriggerResetNotSupported") { return .Some(distilled.Match { id: 89, name: "WorkflowTriggerResetNotSupported" }) }
-    .None
-}
-
-/// The service's errors whose matchers have 1 constraint.
-pub fn api_match_1(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.status() == 401 { return .Some(distilled.Match { id: 1, name: "Unauthorized" }) }
-    if f.status() == 403 { return .Some(distilled.Match { id: 2, name: "Forbidden" }) }
-    if f.status() == 404 { return .Some(distilled.Match { id: 3, name: "NotFound" }) }
-    if f.status() == 400 { return .Some(distilled.Match { id: 4, name: "BadRequest" }) }
-    if f.status() == 409 { return .Some(distilled.Match { id: 5, name: "Conflict" }) }
-    if f.status() == 422 { return .Some(distilled.Match { id: 6, name: "UnprocessableEntity" }) }
-    if f.status() == 429 { return .Some(distilled.Match { id: 7, name: "TooManyRequests", transient: true, throttling: true }) }
-    if f.status() == 423 { return .Some(distilled.Match { id: 8, name: "Locked", transient: true }) }
-    if f.status() == 500 { return .Some(distilled.Match { id: 9, name: "InternalServerError", transient: true }) }
-    if f.status() == 502 { return .Some(distilled.Match { id: 10, name: "BadGateway", transient: true }) }
-    if f.status() == 503 { return .Some(distilled.Match { id: 11, name: "ServiceUnavailable", transient: true }) }
-    if f.status() == 408 { return .Some(distilled.Match { id: 12, name: "GatewayTimeout", transient: true }) }
-    if f.status() == 504 { return .Some(distilled.Match { id: 12, name: "GatewayTimeout", transient: true }) }
-    .None
-}
-
-/// Which of the service's errors a failure is.
-pub fn api_match(f: distilled.Failure) -> distilled.Match {
-    if api_match_9(f) is .Some(m) { return m.clone() }
-    if api_match_8(f) is .Some(m) { return m.clone() }
-    if api_match_7(f) is .Some(m) { return m.clone() }
-    if api_match_1(f) is .Some(m) { return m.clone() }
-    if f.status() is 501 | 505 { return distilled.Match { id: 0, name: "UnknownAzureError" } }
-    if f.status() >= 500 { return distilled.Match { id: 9, name: "InternalServerError", transient: true } }
-    distilled.Match { id: 0, name: "UnknownAzureError" }
-}
-
-/// The error [[api_match]] numbered `id`.
+/// The error numbered `id` in [[API_RULES]].
 pub fn api_error(id: u64, f: distilled.Failure) -> ApiError {
     let message = f.message.clone()
     let code = f.code.clone()

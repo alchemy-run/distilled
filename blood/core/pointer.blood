@@ -1,0 +1,77 @@
+/// Reading one place of a JSON body where it lies: nothing is built of the rest of it.
+namespace distilled
+
+/// Whether `body` is one JSON value and nothing else.
+pub fn is_json(body: [u8]) -> bool {
+    let at: u64 = 0
+    if (try std.json.skip_value(body, mut at)) is .Err(_) { return false }
+    std.json.skip_ws(body, at) == body.len
+}
+
+/// Where the value at the JSON pointer `at` is in `body`, which is JSON: from, to.
+pub fn span_at(body: [u8], at: str) -> Option<(u64, u64)> { (try find_span(body, at)).ok() ?? .None }
+
+priv fn find_span(body: [u8], at: str) -> Option<(u64, u64)> fails { std.json.Bad } {
+    if at == "" {
+        let start = std.json.skip_ws(body, 0)
+        let end = start
+        std.json.skip_value(body, mut end)?
+        return .Some((start, end))
+    }
+    if at.byte(0) != '/' { return .None }
+    let end = at.find_from("/", 1) ?? at.len()
+    let .Some(start) = place_of(body, at[1..end])? else { return .None }
+    if find_span(body[start..], at[end..])? is .Some(inner) { .Some((start + inner.0, start + inner.1)) } else { .None }
+}
+
+/// Where the member or the item `step` of the value that `body` begins with is.
+priv fn place_of(body: [u8], step: str) -> Option<u64> fails { std.json.Bad } {
+    let c = std.json.Cursor.new(body)
+    match c.kind()? {
+        .Object => {
+            if !step.contains("~") { return if c.get_field(step)? is .Some(held) { .Some(held.offset()) } else { .None } }
+            let key = "$step".replace("~1", "/").replace("~0", "~")
+            if c.get_field(key)? is .Some(held) { .Some(held.offset()) } else { .None }
+        }
+        .Array => {
+            if step == "" || step.len() > 1 && step.byte(0) == '0' { return .None }
+            let .Some(i) = index_of(step) else { return .None }
+            .Some(c.index(i)?.offset())
+        }
+        _ => .None
+    }
+}
+
+priv fn index_of(step: str) -> Option<u64> { try std.num.parse_u64(step) }
+
+/// Whether a success says that it failed, for an API that answers so.
+priv fn quietly_failed(body: [u8], when: FailsWhen) -> bool {
+    if when is .Never { return false }
+    if !is_json(body) { return when is .GraphQL { .. } }
+    says_failed(body, when)
+}
+
+priv fn says_failed(body: [u8], when: FailsWhen) -> bool {
+    match when {
+        .Never => false
+        // Only one that names an error can be one.
+        .Operation => !(span_at(body, "/error") is .None) && (try std.json.Value.parse_bytes(body)).ok() is .Some(v) && fails_by(v, when)
+        .GraphQL { .. } => span_at(body, "/errors") is .Some(e) && is_list_of_some(body[e.0..e.1]) || !(span_at(body, "/data") is .Some(d) && body[d.0] == '{')
+        .Not { at, ok } => span_at(body, at) is .Some(v) && body[v.0] != 'n' && body[v.0] != '{' && body[v.0] != '[' && !is_one_of(body[v.0..v.1], ok)
+        .Unless { at, ok } => !(span_at(body, at) is .Some(v) && is_one_of(body[v.0..v.1], ok))
+        .Present(at) => span_at(body, at) is .Some(v) && body[v.0] != 'n' && !(body[v.0] == '[' && !is_list_of_some(body[v.0..v.1]))
+        .Is { at, is } => span_at(body, at) is .Some(v) && body[v.0..v.1] == std.bytes.of_str(is).view_of()
+        .Any(rules) => {
+            for rule in rules { if says_failed(body, rule) { return true } }
+            false
+        }
+    }
+}
+
+priv fn is_list_of_some(raw: [u8]) -> bool { raw[0] == '[' && raw[std.json.skip_ws(raw, 1)] != ']' }
+
+/// Whether a JSON scalar is one of `texts`: a string by what it says, another as it is written.
+priv fn is_one_of(raw: [u8], texts: Vec<str>) -> bool {
+    if raw[0] != '"' { return texts.contains(std.text.from_utf8_lossy(raw)) }
+    (try std.json.Cursor.new(raw).as_str()).ok() is .Some(said) && texts.contains(said)
+}

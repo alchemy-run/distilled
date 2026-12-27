@@ -339,13 +339,19 @@ pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } fails
     to
 }
 
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/error/message", "/error/Message", "/odata.error/message/value", "/errors/0/message", "/message", "/Message", "/Detail", "/odata.error/message"]
+    code_at: ["/error/code", "/error/Code", "/odata.error/code", "/errors/0/code", "/code", "/Code"]
+    code_header: "x-ms-error-code"
+    code_header_last: true
+    whole_message: true
+    whole_when_known: true
+    not_with: [("/message", "/errors"), ("/Message", "/errors")]
+}
+
 priv fn said_by_azure(base: str, move headers: Vec<(str, str)>) -> distilled.Endpoint {
-    distilled.Endpoint {
-        base_url: base.clone(), headers: move headers,
-        message_at: ["/error/message", "/error/Message", "/odata.error/message/value", "/errors/0/message", "/message", "/Message", "/Detail", "/odata.error/message"],
-        code_at: ["/error/code", "/error/Code", "/odata.error/code", "/errors/0/code", "/code", "/Code"],
-        code_header: "x-ms-error-code", code_header_last: true, whole_message: true, whole_when_known: true, not_with: [("/message", "/errors"), ("/Message", "/errors")],
-    }
+    distilled.Endpoint { base_url: base.clone(), headers: move headers }
 }
 
 /// The subscription a call left out: the configured one.

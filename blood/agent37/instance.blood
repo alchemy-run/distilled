@@ -17,6 +17,9 @@ pub layer Instance.Maybe(move instance_id: Option<str>): Instance { fn id() -> O
 /// No instance: every Agent API call names its own.
 pub layer Instance.PerCall: Instance { fn id() -> Option<str> { .None } }
 
+/// How the API words a failure.
+pub const AGENT_WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/error/message", "/message", "/error"], code_at: ["/error/code", "/error"] }
+
 /// Serves `Agent37AgentProtocol`.
 pub fn agent_endpoint(instance_id: Option<str>) -> distilled.Endpoint needs { Credentials, Instance } fails { distilled.ConfigError, distilled.InvalidInput } {
     let picked = if instance_id is .Some(_) { instance_id.clone() } else { Instance.id() }
@@ -24,8 +27,5 @@ pub fn agent_endpoint(instance_id: Option<str>) -> distilled.Endpoint needs { Cr
         fail distilled.ConfigError { message: "no Agent37 instance: set the call's instance_id, or provide agent37.Instance.Of(id)" }
     }
     distilled.check_host_label("instance_id", id)?
-    distilled.Endpoint {
-        base_url: "https://$id.agent37.app", headers: [("x-agent37-key", "${Credentials.resolve().api_key.expose()}")],
-        message_at: ["/error/message", "/message", "/error"], code_at: ["/error/code", "/error"],
-    }
+    distilled.Endpoint { base_url: "https://$id.agent37.app", headers: [("x-agent37-key", "${Credentials.resolve().api_key.expose()}")] }
 }

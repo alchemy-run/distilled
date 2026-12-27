@@ -51,15 +51,20 @@ pub fn Config.base(config: Config) -> str {
     "https://api.shotstack.io/edit/v1"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/errors/0/detail", "/errors/0/message", "/errors/0/title", "/error/message", "/error", "/message"]
+    code_at: ["/errors/0/title", "/errors/0/code", "/error/name", "/error/code", "/code"]
+    words: .Listed { place: .Instead, between: "; ", lists: [distilled.Listed { at: "/errors", kept_as: .List, text: ["/detail", "/message", "/title"] }] }
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("x-api-key", "${config.api_key.expose()}")],
-        message_at: ["/errors/0/detail", "/errors/0/message", "/errors/0/title", "/error/message", "/error", "/message"],
-        code_at: ["/errors/0/title", "/errors/0/code", "/error/name", "/error/code", "/code"],
-        words: .Listed { place: .Instead, between: "; ", lists: [distilled.Listed { at: "/errors", kept_as: .List, text: ["/detail", "/message", "/title"] }] },
+        
     }
     distilled.add_headers(mut to, config.headers)
     to

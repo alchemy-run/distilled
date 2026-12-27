@@ -1,7 +1,10 @@
 /// Atlas endpoints that take no access token.
 namespace mongodb_atlas
 
+/// How the API words a failure.
+pub const PUBLIC_WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/detail", "/reason", "/error_description", "/message"], code_at: ["/errorCode", "/error"] }
+
 /// Serves `MongodbAtlasPublicProtocol`.
 pub fn public_endpoint() -> distilled.Endpoint {
-    distilled.Endpoint { base_url: "https://cloud.mongodb.com", message_at: ["/detail", "/reason", "/error_description", "/message"], code_at: ["/errorCode", "/error"] }
+    distilled.Endpoint { base_url: "https://cloud.mongodb.com" }
 }

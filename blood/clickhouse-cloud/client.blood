@@ -47,16 +47,20 @@ pub fn Config.base(config: Config) -> str {
     "https://api.clickhouse.cloud"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/message", "/error"]
+    code_at: ["/code"]
+    result_at: "/result"
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("authorization", "Basic ${std.enc.base64_str("${config.api_key_id.expose()}:${config.api_key_secret.expose()}", .Standard)}")],
-        message_at: ["/message", "/error"],
         public_headers: ["authorization"],
-        code_at: ["/code"],
-        result_at: "/result",
     }
     distilled.add_headers(mut to, config.headers)
     to

@@ -38,12 +38,16 @@ pub layer Credentials.Of(move config: Config): Credentials {
     fn resolve() -> Config { config.clone() }
 }
 
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/error/message", "/message", "/error/details", "/details"]
+    words: .Listed { place: .Instead, between: "; ", lists: [distilled.Listed { at: "/error", name: "/message", text: ["/details"], bare_name: true }, distilled.Listed { at: "", name: "/message", text: ["/details"], bare_name: true }] }
+    code_at: ["/error/code", "/code"]
+}
+
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
-    let to = distilled.Endpoint {
-        base_url: distilled.trim_slashes(config.api_base_url),
-        message_at: ["/error/message", "/message", "/error/details", "/details"], words: .Listed { place: .Instead, between: "; ", lists: [distilled.Listed { at: "/error", name: "/message", text: ["/details"], bare_name: true }, distilled.Listed { at: "", name: "/message", text: ["/details"], bare_name: true }] }, code_at: ["/error/code", "/code"],
-    }
+    let to = distilled.Endpoint { base_url: distilled.trim_slashes(config.api_base_url) }
     if config.api_key is .Some(k) {
         distilled.set_header(mut to, "KALSHI-ACCESS-KEY", k.id)
         to.sign = .Header(distilled.HeaderSigner {

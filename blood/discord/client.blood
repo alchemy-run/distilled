@@ -47,14 +47,19 @@ pub fn Config.base(config: Config) -> str {
     "https://discord.com/api/v10"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/message", "/error_description", "/error"]
+    code_at: ["/code"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("authorization", "Bot ${config.bot_token.expose()}")],
-        message_at: ["/message", "/error_description", "/error"],
-        code_at: ["/code"],
+        
     }
     if config.token_type == .Some("Bearer") {
         distilled.set_header(mut to, "authorization", "Bearer ${config.bot_token.expose()}")

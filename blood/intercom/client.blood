@@ -47,14 +47,19 @@ pub fn Config.base(config: Config) -> str {
     "https://api.intercom.io"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/errors/0/message", "/message"]
+    code_at: ["/errors/0/code", "/code"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("authorization", "Bearer ${config.access_token.expose()}"), ("intercom-version", "2.16")],
-        message_at: ["/errors/0/message", "/message"],
-        code_at: ["/errors/0/code", "/code"],
+        
     }
     if config.api_version is .Some(v) {
         distilled.set_header(mut to, "intercom-version", "${v}")

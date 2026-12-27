@@ -1,5 +1,7 @@
 namespace distilled.grpc.tests
 
+const ONCE: Vec<distilled.Spec> = [.{ api: DEMO, name: "Demo.Hello", method: "Demo/Hello", retry: distilled.RetryOverride { max_attempts: .Some(1) } }]
+
 /// Answers each message with itself.
 struct Echo { priv seen: u64 = 0 }
 
@@ -34,14 +36,12 @@ test "a call goes over the Unix socket a URL names" {
         scope {
             let server: std.tasks.Task<(), std.tasks.NoError> = fork { echo_once(listener, until) }
             let there = distilled.Endpoint { base_url: "unix:$path", headers: [("x-client", "8")] }
-            let out = distilled.grpc.call<Hello, Hello>(op(), there, "/demo.Greeter/Hello", Hello { name: "sam" }, distilled.grpc.Options { timeout_ms: .Some(2_000) }, { f => read(f) })
+            let out = distilled.grpc.call<Hello, Hello>(HELLO, there, "/demo.Greeter/Hello", Hello { name: "sam" }, distilled.grpc.Options { timeout_ms: .Some(2_000) })
             assert out is .Done(h) && h.name == "sam"
             let _ = std.tasks.Task.join<(), std.tasks.NoError>(move server)
         }
         let nowhere = distilled.Endpoint { base_url: "unix:$root/none.sock" }
-        let once = op()
-        once.retry.max_attempts = .Some(1)
-        let missing = distilled.grpc.call<Hello, Hello>(once, nowhere, "/demo.Greeter/Hello", Hello { name: "sam" }, distilled.grpc.Options {}, { f => read(f) })
+        let missing = distilled.grpc.call<Hello, Hello>(ONCE, nowhere, "/demo.Greeter/Hello", Hello { name: "sam" }, distilled.grpc.Options {})
         assert missing is .Failed { found, .. } && found.name == "Unavailable"
     }
 }

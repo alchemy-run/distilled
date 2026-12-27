@@ -38,11 +38,14 @@ pub layer Credentials.Of(move config: Config): Credentials {
     fn resolve() -> Config { config.clone() }
 }
 
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/message"], code_at: ["/name"] }
+
 /// Resend's requests carry a bearer key, and its error body is `{ name, message, statusCode }`.
 ///
 /// Resend's edge refuses a request without a `User-Agent`. `http` 0.0.19 always writes its own
 /// (`blood`) and sends a second one when a request sets it (anomalyco/blood#126), so this sets none.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
-    distilled.Endpoint { base_url: config.base_url, headers: [("Authorization", "Bearer ${config.api_key.expose()}")], message_at: ["/message"], code_at: ["/name"] }
+    distilled.Endpoint { base_url: config.base_url, headers: [("Authorization", "Bearer ${config.api_key.expose()}")] }
 }

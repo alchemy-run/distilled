@@ -3,15 +3,17 @@ namespace aws.neptune_graph
 
 /// Where the service is in the caller's region.
 pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {
-    aws.json(aws.endpoint_at("neptune-graph", "https://neptune-graph.{region}.amazonaws.com", "{region}")?)
+    let config = aws.Credentials.resolve()?
+    let at = config.aws_region.clone()
+    aws.endpoint_of(move config, "neptune-graph", .{ url: "https://neptune-graph.${at}.amazonaws.com" })
 }
 
 /// Where a call goes, by what it names: the service's own rules.
 pub fn endpoint_for(api_type: Option<str>) -> distilled.Endpoint needs { aws.Credentials } fails { distilled.InvalidInput, distilled.CredentialsError } {
     let config = aws.Credentials.resolve()?
-    if config.endpoint_url is .Some(_) { return aws.json(aws.endpoint_of(move config, "neptune-graph", aws.rules.Place { url: "" })) }
+    if config.endpoint_url is .Some(_) { return aws.endpoint_of(move config, "neptune-graph", aws.rules.Place { url: "" }) }
     let place = place_of(config.aws_region, api_type)?
-    aws.json(aws.endpoint_of(move config, "neptune-graph", move place))
+    aws.endpoint_of(move config, "neptune-graph", move place)
 }
 
 /// AWS's rules for this service's endpoints.

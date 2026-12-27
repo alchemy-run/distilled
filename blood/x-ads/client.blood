@@ -34,13 +34,16 @@ pub layer Credentials.Of(move config: Config): Credentials {
     fn resolve() -> Config { config.clone() }
 }
 
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/errors/0/message", "/errors/0/details", "/message", "/error"]
+    code_at: ["/errors/0/code", "/code"]
+    reset_header: "x-account-rate-limit-reset"
+}
+
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
-    let to = distilled.Endpoint {
-        base_url: distilled.trim_slashes(config.api_base_url),
-        message_at: ["/errors/0/message", "/errors/0/details", "/message", "/error"], code_at: ["/errors/0/code", "/code"],
-        reset_header: "x-account-rate-limit-reset",
-    }
+    let to = distilled.Endpoint { base_url: distilled.trim_slashes(config.api_base_url) }
     match config.auth {
         .OAuth1(k) => { to.sign = .OAuth1(k.clone()) }
         .Bearer(token) => { distilled.set_header(mut to, "authorization", "Bearer ${token.expose()}") }

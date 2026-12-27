@@ -24,13 +24,12 @@ pub layer PlatformCredentials.Of(move config: PlatformConfig): PlatformCredentia
     fn resolve() -> PlatformConfig { config.clone() }
 }
 
+/// How the API words a failure.
+pub const PLATFORM_WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/errors/0/message", "/errors/0/long_message", "/message"], code_at: ["/errors/0/code", "/code"] }
+
 /// Serves `ClerkPlatformProtocol`.
 pub fn platform_endpoint() -> distilled.Endpoint needs { PlatformCredentials } {
     let config = PlatformCredentials.resolve()
     let base = distilled.trim_slashes(config.api_base_url)
-    distilled.Endpoint {
-        base_url: if base.ends_with("/v1") { base } else { "$base/v1" },
-        headers: [("authorization", "Bearer ${config.api_key.expose()}")],
-        message_at: ["/errors/0/message", "/errors/0/long_message", "/message"], code_at: ["/errors/0/code", "/code"],
-    }
+    distilled.Endpoint { base_url: if base.ends_with("/v1") { base } else { "$base/v1" }, headers: [("authorization", "Bearer ${config.api_key.expose()}")] }
 }

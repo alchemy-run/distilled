@@ -1,0 +1,38 @@
+namespace distilled
+
+priv fn at(body: str, pointer: str) -> str {
+    let b = std.bytes.of_str(body)
+    if span_at(b, pointer) is .Some(s) { std.text.from_utf8_lossy(b[s.0..s.1]) } else { "-" }
+}
+
+test "a pointer finds what it finds in a tree" {
+    let body = " {\"ok\":false, \"a/b\":{\"~\":[1, {\"x\":\"y\"} ,null]},\"e\":[], \"n\":null} "
+    for p in ["", "/ok", "/a~1b", "/a~1b/~0", "/a~1b/~0/0", "/a~1b/~0/1/x", "/a~1b/~0/3", "/a~1b/~0/01", "/gone", "/ok/x", "/e/0", "/n", "ok"] {
+        let tree = value_at(std.json.Value.parse(body)?, p)
+        let want: str = if tree is .Some(v) { std.json.Value.encode(v) } else { "-" }
+        let got = at(body, p)
+        let same: str = if got == "-" { got } else { std.json.Value.encode(std.json.Value.parse(got)?) }
+        if same != want { dbg("$p: $same, not $want") }
+        assert same == want
+    }
+}
+
+test "a success says it failed as its tree would" {
+    let rules: Vec<FailsWhen> = [
+        .Is { at: "/ok", is: "false" }, .Present("/errors"), .Not { at: "/code", ok: ["0", "ok"] }, .Unless { at: "/status", ok: ["ok"] }, .Operation, .GraphQL { service: "X" }
+        .Any([.Is { at: "/ok", is: "false" }, .Present("/error")])
+    ]
+    let bodies = [
+        "{\"ok\":false}", "{\"ok\":true,\"errors\":[]}", "{\"errors\":[1]}", "{\"errors\":null}", "{\"code\":0}", "{\"code\":\"ok\"}", "{\"code\":7,\"status\":\"ok\"}", "{\"code\":\"bad\"}", "{\"code\":null}", "{\"code\":{}}"
+        "{\"status\":\"no\"}", "{\"done\":true,\"error\":{\"code\":5}}", "{\"done\":true,\"response\":{}}", "{\"data\":{\"a\":1}}", "{\"data\":null}", "{\"data\":{},\"errors\":[{\"message\":\"x\"}]}", "{\"data\":{},\"errors\":[]}", "[]", "1"
+        "{\"status\":\"DONE\",\"httpErrorStatusCode\":404,\"error\":{\"errors\":[{\"code\":\"x\"}]}}",
+    ]
+    for body in bodies {
+        for rule in rules {
+            let want = fails_by(std.json.Value.parse(body)?, rule)
+            if quietly_failed(std.bytes.of_str(body), rule) != want { dbg("$body: not $want") }
+            assert quietly_failed(std.bytes.of_str(body), rule) == want
+        }
+    }
+    assert quietly_failed(std.bytes.of_str("oops"), rules[5]) && !quietly_failed(std.bytes.of_str("oops"), rules[0])
+}

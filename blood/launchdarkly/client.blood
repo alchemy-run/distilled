@@ -47,14 +47,19 @@ pub fn Config.base(config: Config) -> str {
     "https://app.launchdarkly.com"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/message", "/error"]
+    code_at: ["/code"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("authorization", "${config.access_token.expose()}"), ("ld-api-version", "20240415")],
-        message_at: ["/message", "/error"],
-        code_at: ["/code"],
+        
     }
     if config.api_version is .Some(v) {
         distilled.set_header(mut to, "ld-api-version", "${v}")

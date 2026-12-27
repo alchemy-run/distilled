@@ -50,14 +50,19 @@ pub fn Config.base(config: Config) -> str {
     "https://api.doppler.com"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/message", "/messages/0", "/error"]
+    code_at: ["/code", "/error"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("authorization", "Bearer ${config.api_key.expose()}")],
-        message_at: ["/message", "/messages/0", "/error"],
-        code_at: ["/code", "/error"],
+        
     }
     if config.token is .Some(v) {
         distilled.set_header(mut to, "authorization", "Bearer ${v.expose()}")

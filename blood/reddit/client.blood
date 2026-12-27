@@ -47,14 +47,19 @@ pub fn Config.base(config: Config) -> str {
     "https://ads-api.reddit.com/api/v3"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/error/message"]
+    code_at: ["/error/code", "/error/reason"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("authorization", "Bearer ${config.access_token.expose()}")],
-        message_at: ["/error/message"],
-        code_at: ["/error/code", "/error/reason"],
+        
     }
     if config.user_agent is .Some(v) {
         distilled.set_header(mut to, "user-agent", "${v}")

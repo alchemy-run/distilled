@@ -266,98 +266,87 @@ impl distilled.Categorized for ApiError {
     } }
 }
 
-/// The service's errors whose matchers have 5 constraints.
-pub fn api_match_5(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.body_is("/errorType", "unauthorized") { return .Some(distilled.Match { id: 1, name: "Unauthorized" }) }
-    if f.body_is("/errorType", "forbidden") { return .Some(distilled.Match { id: 2, name: "Forbidden" }) }
-    if f.body_is("/errorType", "not_found") { return .Some(distilled.Match { id: 3, name: "NotFound" }) }
-    if f.body_is("/errorType", "invalid_request") { return .Some(distilled.Match { id: 4, name: "BadRequest" }) }
-    if f.body_is("/errorType", "rate_limit_exceeded") { return .Some(distilled.Match { id: 7, name: "TooManyRequests", transient: true, throttling: true }) }
-    if f.body_is("/errorType", "internal_server_error") { return .Some(distilled.Match { id: 9, name: "InternalServerError", transient: true }) }
-    if f.body_is("/errorType", "bad_gateway") { return .Some(distilled.Match { id: 10, name: "BadGateway", transient: true }) }
-    if f.body_is("/errorType", "service_unavailable") { return .Some(distilled.Match { id: 11, name: "ServiceUnavailable", transient: true }) }
-    if f.body_is("/errorType", "payment_method_required") { return .Some(distilled.Match { id: 13, name: "PaymentRequired" }) }
-    if f.body_is("/errorType", "payment_required") { return .Some(distilled.Match { id: 13, name: "PaymentRequired" }) }
-    if f.body_is("/errorType", "idempotency_error") { return .Some(distilled.Match { id: 14, name: "IdempotencyError" }) }
-    if f.body_is("/errorType", "already_exists") { return .Some(distilled.Match { id: 15, name: "AlreadyExists" }) }
-    if f.body_is("/errorType", "faucet_limit_exceeded") { return .Some(distilled.Match { id: 16, name: "FaucetLimitExceeded" }) }
-    if f.body_is("/errorType", "invalid_sql_query") { return .Some(distilled.Match { id: 17, name: "InvalidSqlQuery" }) }
-    if f.body_is("/errorType", "invalid_signature") { return .Some(distilled.Match { id: 18, name: "InvalidSignature" }) }
-    if f.body_is("/errorType", "malformed_transaction") { return .Some(distilled.Match { id: 19, name: "MalformedTransaction" }) }
-    if f.body_is("/errorType", "settlement_failed") { return .Some(distilled.Match { id: 20, name: "SettlementFailed" }) }
-    if f.body_is("/errorType", "timed_out") { return .Some(distilled.Match { id: 21, name: "TimedOut", transient: true }) }
-    if f.body_is("/errorType", "client_closed_request") { return .Some(distilled.Match { id: 22, name: "ClientClosedRequest" }) }
-    if f.body_is("/errorType", "request_canceled") { return .Some(distilled.Match { id: 23, name: "RequestCanceled" }) }
-    if f.body_is("/errorType", "policy_violation") { return .Some(distilled.Match { id: 24, name: "PolicyViolation" }) }
-    if f.body_is("/errorType", "policy_in_use") { return .Some(distilled.Match { id: 25, name: "PolicyInUse" }) }
-    if f.body_is("/errorType", "account_limit_exceeded") { return .Some(distilled.Match { id: 26, name: "AccountLimitExceeded" }) }
-    if f.body_is("/errorType", "insufficient_balance") { return .Some(distilled.Match { id: 27, name: "InsufficientBalance" }) }
-    if f.body_is("/errorType", "account_not_ready") { return .Some(distilled.Match { id: 28, name: "AccountNotReady", transient: true }) }
-    if f.body_is("/errorType", "mfa_required") { return .Some(distilled.Match { id: 29, name: "MfaRequired" }) }
-    if f.body_is("/errorType", "mfa_already_enrolled") { return .Some(distilled.Match { id: 30, name: "MfaAlreadyEnrolled" }) }
-    if f.body_is("/errorType", "mfa_invalid_code") { return .Some(distilled.Match { id: 31, name: "MfaInvalidCode" }) }
-    if f.body_is("/errorType", "mfa_flow_expired") { return .Some(distilled.Match { id: 32, name: "MfaFlowExpired" }) }
-    if f.body_is("/errorType", "mfa_not_enrolled") { return .Some(distilled.Match { id: 33, name: "MfaNotEnrolled" }) }
-    if f.body_is("/errorType", "network_not_tradable") { return .Some(distilled.Match { id: 34, name: "NetworkNotTradable" }) }
-    if f.body_is("/errorType", "guest_permission_denied") { return .Some(distilled.Match { id: 35, name: "GuestPermissionDenied" }) }
-    if f.body_is("/errorType", "guest_region_forbidden") { return .Some(distilled.Match { id: 36, name: "GuestRegionForbidden" }) }
-    if f.body_is("/errorType", "guest_transaction_limit") { return .Some(distilled.Match { id: 37, name: "GuestTransactionLimit" }) }
-    if f.body_is("/errorType", "guest_transaction_count") { return .Some(distilled.Match { id: 38, name: "GuestTransactionCount" }) }
-    if f.body_is("/errorType", "phone_number_verification_expired") { return .Some(distilled.Match { id: 39, name: "PhoneNumberVerificationExpired" }) }
-    if f.body_is("/errorType", "document_verification_failed") { return .Some(distilled.Match { id: 40, name: "DocumentVerificationFailed" }) }
-    if f.body_is("/errorType", "recipient_allowlist_violation") { return .Some(distilled.Match { id: 41, name: "RecipientAllowlistViolation" }) }
-    if f.body_is("/errorType", "recipient_allowlist_pending") { return .Some(distilled.Match { id: 42, name: "RecipientAllowlistPending" }) }
-    if f.body_is("/errorType", "travel_rules_recipient_violation") { return .Some(distilled.Match { id: 43, name: "TravelRulesRecipientViolation" }) }
-    if f.body_is("/errorType", "travel_rules_field_missing") { return .Some(distilled.Match { id: 44, name: "TravelRulesFieldMissing" }) }
-    if f.body_is("/errorType", "source_account_invalid") { return .Some(distilled.Match { id: 45, name: "SourceAccountInvalid" }) }
-    if f.body_is("/errorType", "target_account_invalid") { return .Some(distilled.Match { id: 46, name: "TargetAccountInvalid" }) }
-    if f.body_is("/errorType", "source_account_not_found") { return .Some(distilled.Match { id: 47, name: "SourceAccountNotFound" }) }
-    if f.body_is("/errorType", "target_account_not_found") { return .Some(distilled.Match { id: 48, name: "TargetAccountNotFound" }) }
-    if f.body_is("/errorType", "source_asset_not_supported") { return .Some(distilled.Match { id: 49, name: "SourceAssetNotSupported" }) }
-    if f.body_is("/errorType", "target_asset_not_supported") { return .Some(distilled.Match { id: 50, name: "TargetAssetNotSupported" }) }
-    if f.body_is("/errorType", "transfer_asset_not_supported") { return .Some(distilled.Match { id: 51, name: "TransferAssetNotSupported" }) }
-    if f.body_is("/errorType", "asset_mismatch") { return .Some(distilled.Match { id: 52, name: "AssetMismatch" }) }
-    if f.body_is("/errorType", "target_email_invalid") { return .Some(distilled.Match { id: 53, name: "TargetEmailInvalid" }) }
-    if f.body_is("/errorType", "target_onchain_address_invalid") { return .Some(distilled.Match { id: 54, name: "TargetOnchainAddressInvalid" }) }
-    if f.body_is("/errorType", "transfer_amount_invalid") { return .Some(distilled.Match { id: 55, name: "TransferAmountInvalid" }) }
-    if f.body_is("/errorType", "metadata_too_many_entries") { return .Some(distilled.Match { id: 56, name: "MetadataTooManyEntries" }) }
-    if f.body_is("/errorType", "metadata_key_too_long") { return .Some(distilled.Match { id: 57, name: "MetadataKeyTooLong" }) }
-    if f.body_is("/errorType", "metadata_value_too_long") { return .Some(distilled.Match { id: 58, name: "MetadataValueTooLong" }) }
-    if f.body_is("/errorType", "order_quote_expired") { return .Some(distilled.Match { id: 59, name: "OrderQuoteExpired" }) }
-    if f.body_is("/errorType", "order_already_filled") { return .Some(distilled.Match { id: 60, name: "OrderAlreadyFilled" }) }
-    if f.body_is("/errorType", "order_already_canceled") { return .Some(distilled.Match { id: 61, name: "OrderAlreadyCanceled" }) }
-    .None
-}
+/// The errors any operation can return, by rank.
+pub const API_RULES: Vec<distilled.Rule> = [
+    .{ id: 1, name: "Unauthorized", rank: 5, when: [.BodyIs { at: "/errorType", is: "unauthorized" }] }
+    .{ id: 2, name: "Forbidden", rank: 5, when: [.BodyIs { at: "/errorType", is: "forbidden" }] }
+    .{ id: 3, name: "NotFound", rank: 5, when: [.BodyIs { at: "/errorType", is: "not_found" }] }
+    .{ id: 4, name: "BadRequest", rank: 5, when: [.BodyIs { at: "/errorType", is: "invalid_request" }] }
+    .{ id: 7, name: "TooManyRequests", rank: 5, when: [.BodyIs { at: "/errorType", is: "rate_limit_exceeded" }], transient: true, throttling: true }
+    .{ id: 9, name: "InternalServerError", rank: 5, when: [.BodyIs { at: "/errorType", is: "internal_server_error" }], transient: true }
+    .{ id: 10, name: "BadGateway", rank: 5, when: [.BodyIs { at: "/errorType", is: "bad_gateway" }], transient: true }
+    .{ id: 11, name: "ServiceUnavailable", rank: 5, when: [.BodyIs { at: "/errorType", is: "service_unavailable" }], transient: true }
+    .{ id: 13, name: "PaymentRequired", rank: 5, when: [.BodyIs { at: "/errorType", is: "payment_method_required" }] }
+    .{ id: 13, name: "PaymentRequired", rank: 5, when: [.BodyIs { at: "/errorType", is: "payment_required" }] }
+    .{ id: 14, name: "IdempotencyError", rank: 5, when: [.BodyIs { at: "/errorType", is: "idempotency_error" }] }
+    .{ id: 15, name: "AlreadyExists", rank: 5, when: [.BodyIs { at: "/errorType", is: "already_exists" }] }
+    .{ id: 16, name: "FaucetLimitExceeded", rank: 5, when: [.BodyIs { at: "/errorType", is: "faucet_limit_exceeded" }] }
+    .{ id: 17, name: "InvalidSqlQuery", rank: 5, when: [.BodyIs { at: "/errorType", is: "invalid_sql_query" }] }
+    .{ id: 18, name: "InvalidSignature", rank: 5, when: [.BodyIs { at: "/errorType", is: "invalid_signature" }] }
+    .{ id: 19, name: "MalformedTransaction", rank: 5, when: [.BodyIs { at: "/errorType", is: "malformed_transaction" }] }
+    .{ id: 20, name: "SettlementFailed", rank: 5, when: [.BodyIs { at: "/errorType", is: "settlement_failed" }] }
+    .{ id: 21, name: "TimedOut", rank: 5, when: [.BodyIs { at: "/errorType", is: "timed_out" }], transient: true }
+    .{ id: 22, name: "ClientClosedRequest", rank: 5, when: [.BodyIs { at: "/errorType", is: "client_closed_request" }] }
+    .{ id: 23, name: "RequestCanceled", rank: 5, when: [.BodyIs { at: "/errorType", is: "request_canceled" }] }
+    .{ id: 24, name: "PolicyViolation", rank: 5, when: [.BodyIs { at: "/errorType", is: "policy_violation" }] }
+    .{ id: 25, name: "PolicyInUse", rank: 5, when: [.BodyIs { at: "/errorType", is: "policy_in_use" }] }
+    .{ id: 26, name: "AccountLimitExceeded", rank: 5, when: [.BodyIs { at: "/errorType", is: "account_limit_exceeded" }] }
+    .{ id: 27, name: "InsufficientBalance", rank: 5, when: [.BodyIs { at: "/errorType", is: "insufficient_balance" }] }
+    .{ id: 28, name: "AccountNotReady", rank: 5, when: [.BodyIs { at: "/errorType", is: "account_not_ready" }], transient: true }
+    .{ id: 29, name: "MfaRequired", rank: 5, when: [.BodyIs { at: "/errorType", is: "mfa_required" }] }
+    .{ id: 30, name: "MfaAlreadyEnrolled", rank: 5, when: [.BodyIs { at: "/errorType", is: "mfa_already_enrolled" }] }
+    .{ id: 31, name: "MfaInvalidCode", rank: 5, when: [.BodyIs { at: "/errorType", is: "mfa_invalid_code" }] }
+    .{ id: 32, name: "MfaFlowExpired", rank: 5, when: [.BodyIs { at: "/errorType", is: "mfa_flow_expired" }] }
+    .{ id: 33, name: "MfaNotEnrolled", rank: 5, when: [.BodyIs { at: "/errorType", is: "mfa_not_enrolled" }] }
+    .{ id: 34, name: "NetworkNotTradable", rank: 5, when: [.BodyIs { at: "/errorType", is: "network_not_tradable" }] }
+    .{ id: 35, name: "GuestPermissionDenied", rank: 5, when: [.BodyIs { at: "/errorType", is: "guest_permission_denied" }] }
+    .{ id: 36, name: "GuestRegionForbidden", rank: 5, when: [.BodyIs { at: "/errorType", is: "guest_region_forbidden" }] }
+    .{ id: 37, name: "GuestTransactionLimit", rank: 5, when: [.BodyIs { at: "/errorType", is: "guest_transaction_limit" }] }
+    .{ id: 38, name: "GuestTransactionCount", rank: 5, when: [.BodyIs { at: "/errorType", is: "guest_transaction_count" }] }
+    .{ id: 39, name: "PhoneNumberVerificationExpired", rank: 5, when: [.BodyIs { at: "/errorType", is: "phone_number_verification_expired" }] }
+    .{ id: 40, name: "DocumentVerificationFailed", rank: 5, when: [.BodyIs { at: "/errorType", is: "document_verification_failed" }] }
+    .{ id: 41, name: "RecipientAllowlistViolation", rank: 5, when: [.BodyIs { at: "/errorType", is: "recipient_allowlist_violation" }] }
+    .{ id: 42, name: "RecipientAllowlistPending", rank: 5, when: [.BodyIs { at: "/errorType", is: "recipient_allowlist_pending" }] }
+    .{ id: 43, name: "TravelRulesRecipientViolation", rank: 5, when: [.BodyIs { at: "/errorType", is: "travel_rules_recipient_violation" }] }
+    .{ id: 44, name: "TravelRulesFieldMissing", rank: 5, when: [.BodyIs { at: "/errorType", is: "travel_rules_field_missing" }] }
+    .{ id: 45, name: "SourceAccountInvalid", rank: 5, when: [.BodyIs { at: "/errorType", is: "source_account_invalid" }] }
+    .{ id: 46, name: "TargetAccountInvalid", rank: 5, when: [.BodyIs { at: "/errorType", is: "target_account_invalid" }] }
+    .{ id: 47, name: "SourceAccountNotFound", rank: 5, when: [.BodyIs { at: "/errorType", is: "source_account_not_found" }] }
+    .{ id: 48, name: "TargetAccountNotFound", rank: 5, when: [.BodyIs { at: "/errorType", is: "target_account_not_found" }] }
+    .{ id: 49, name: "SourceAssetNotSupported", rank: 5, when: [.BodyIs { at: "/errorType", is: "source_asset_not_supported" }] }
+    .{ id: 50, name: "TargetAssetNotSupported", rank: 5, when: [.BodyIs { at: "/errorType", is: "target_asset_not_supported" }] }
+    .{ id: 51, name: "TransferAssetNotSupported", rank: 5, when: [.BodyIs { at: "/errorType", is: "transfer_asset_not_supported" }] }
+    .{ id: 52, name: "AssetMismatch", rank: 5, when: [.BodyIs { at: "/errorType", is: "asset_mismatch" }] }
+    .{ id: 53, name: "TargetEmailInvalid", rank: 5, when: [.BodyIs { at: "/errorType", is: "target_email_invalid" }] }
+    .{ id: 54, name: "TargetOnchainAddressInvalid", rank: 5, when: [.BodyIs { at: "/errorType", is: "target_onchain_address_invalid" }] }
+    .{ id: 55, name: "TransferAmountInvalid", rank: 5, when: [.BodyIs { at: "/errorType", is: "transfer_amount_invalid" }] }
+    .{ id: 56, name: "MetadataTooManyEntries", rank: 5, when: [.BodyIs { at: "/errorType", is: "metadata_too_many_entries" }] }
+    .{ id: 57, name: "MetadataKeyTooLong", rank: 5, when: [.BodyIs { at: "/errorType", is: "metadata_key_too_long" }] }
+    .{ id: 58, name: "MetadataValueTooLong", rank: 5, when: [.BodyIs { at: "/errorType", is: "metadata_value_too_long" }] }
+    .{ id: 59, name: "OrderQuoteExpired", rank: 5, when: [.BodyIs { at: "/errorType", is: "order_quote_expired" }] }
+    .{ id: 60, name: "OrderAlreadyFilled", rank: 5, when: [.BodyIs { at: "/errorType", is: "order_already_filled" }] }
+    .{ id: 61, name: "OrderAlreadyCanceled", rank: 5, when: [.BodyIs { at: "/errorType", is: "order_already_canceled" }] }
+    .{ id: 13, name: "PaymentRequired", rank: 1, when: [.Status(402)] }
+    .{ id: 1, name: "Unauthorized", rank: 1, when: [.Status(401)] }
+    .{ id: 2, name: "Forbidden", rank: 1, when: [.Status(403)] }
+    .{ id: 3, name: "NotFound", rank: 1, when: [.Status(404)] }
+    .{ id: 4, name: "BadRequest", rank: 1, when: [.Status(400)] }
+    .{ id: 5, name: "Conflict", rank: 1, when: [.Status(409)] }
+    .{ id: 6, name: "UnprocessableEntity", rank: 1, when: [.Status(422)] }
+    .{ id: 7, name: "TooManyRequests", rank: 1, when: [.Status(429)], transient: true, throttling: true }
+    .{ id: 8, name: "Locked", rank: 1, when: [.Status(423)], transient: true }
+    .{ id: 9, name: "InternalServerError", rank: 1, when: [.Status(500)], transient: true }
+    .{ id: 10, name: "BadGateway", rank: 1, when: [.Status(502)], transient: true }
+    .{ id: 11, name: "ServiceUnavailable", rank: 1, when: [.Status(503)], transient: true }
+    .{ id: 12, name: "GatewayTimeout", rank: 1, when: [.Status(408)], transient: true }
+    .{ id: 12, name: "GatewayTimeout", rank: 1, when: [.Status(504)], transient: true }
+    .{ id: 0, name: "UnknownCoinbaseError", when: [.Status(501)] }
+    .{ id: 0, name: "UnknownCoinbaseError", when: [.Status(505)] }
+    .{ id: 9, name: "InternalServerError", when: [.StatusFrom(500)], transient: true }
+    .{ id: 0, name: "UnknownCoinbaseError" }
+]
 
-/// The service's errors whose matchers have 1 constraint.
-pub fn api_match_1(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.status() == 402 { return .Some(distilled.Match { id: 13, name: "PaymentRequired" }) }
-    if f.status() == 401 { return .Some(distilled.Match { id: 1, name: "Unauthorized" }) }
-    if f.status() == 403 { return .Some(distilled.Match { id: 2, name: "Forbidden" }) }
-    if f.status() == 404 { return .Some(distilled.Match { id: 3, name: "NotFound" }) }
-    if f.status() == 400 { return .Some(distilled.Match { id: 4, name: "BadRequest" }) }
-    if f.status() == 409 { return .Some(distilled.Match { id: 5, name: "Conflict" }) }
-    if f.status() == 422 { return .Some(distilled.Match { id: 6, name: "UnprocessableEntity" }) }
-    if f.status() == 429 { return .Some(distilled.Match { id: 7, name: "TooManyRequests", transient: true, throttling: true }) }
-    if f.status() == 423 { return .Some(distilled.Match { id: 8, name: "Locked", transient: true }) }
-    if f.status() == 500 { return .Some(distilled.Match { id: 9, name: "InternalServerError", transient: true }) }
-    if f.status() == 502 { return .Some(distilled.Match { id: 10, name: "BadGateway", transient: true }) }
-    if f.status() == 503 { return .Some(distilled.Match { id: 11, name: "ServiceUnavailable", transient: true }) }
-    if f.status() == 408 { return .Some(distilled.Match { id: 12, name: "GatewayTimeout", transient: true }) }
-    if f.status() == 504 { return .Some(distilled.Match { id: 12, name: "GatewayTimeout", transient: true }) }
-    .None
-}
-
-/// Which of the service's errors a failure is.
-pub fn api_match(f: distilled.Failure) -> distilled.Match {
-    if api_match_5(f) is .Some(m) { return m.clone() }
-    if api_match_1(f) is .Some(m) { return m.clone() }
-    if f.status() is 501 | 505 { return distilled.Match { id: 0, name: "UnknownCoinbaseError" } }
-    if f.status() >= 500 { return distilled.Match { id: 9, name: "InternalServerError", transient: true } }
-    distilled.Match { id: 0, name: "UnknownCoinbaseError" }
-}
-
-/// The error [[api_match]] numbered `id`.
+/// The error numbered `id` in [[API_RULES]].
 pub fn api_error(id: u64, f: distilled.Failure) -> ApiError {
     let message = f.message.clone()
     let code = f.code.clone()

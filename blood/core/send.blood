@@ -59,8 +59,21 @@ priv fn without_credentials(move e: http.ClientError) -> http.ClientError {
 
 /// Opens `req`, following redirects.
 pub fn open(req: http.ClientRequest) -> http.OpenedResponse needs { http.Client } fails { http.ClientError } {
-    let current = req.clone()
-    loop (hops: u64 = 0) {
+    let opened = try { http.Client.open(req)? } catch { e => fail without_credentials(move e) }
+    let (status, headers, body) = http.OpenedResponse.into_parts(move opened)
+    if status < 300 || status >= 400 { return http.OpenedResponse.new(status, move headers, move body) }
+    followed(req, status, move headers, move body)?
+}
+
+/// The answer that a redirect leads to.
+priv fn followed(req: http.ClientRequest, status: u16, move headers: http.ClientHeaders, move body: http.BodyHandle) -> http.OpenedResponse needs { http.Client } fails { http.ClientError } {
+    let first = next_hop(req, status, headers.get("location"))
+    let current = match move first {
+        .None => return http.OpenedResponse.new(status, move headers, move body)
+        .Some(hop) => hop
+    }
+    http.Client.close_body_quiet(move body)
+    loop (hops: u64 = 1) {
         let opened = try { http.Client.open(current)? } catch { e => fail without_credentials(move e) }
         let (status, headers, body) = http.OpenedResponse.into_parts(move opened)
         let next: Option<http.ClientRequest> = if hops < MAX_REDIRECTS { next_hop(current, status, headers.get("location")) } else { .None }
@@ -94,8 +107,9 @@ priv fn read_all(move opened: http.OpenedResponse, req: http.ClientRequest) -> h
                 kind: .BodyTooLarge { seen, max: req.max_response_bytes },
             }
         }
-        out.push_bytes(chunk.data)
-        if chunk.done { break }
+        let done = chunk.done
+        if out.len() == 0 { out = move chunk.data } else { out.push_bytes(chunk.data) }
+        if done { break }
     }
     http.ClientResponse { status, headers, body: out, method: req.method, url: req.url.clone() }
 }

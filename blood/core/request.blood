@@ -72,31 +72,62 @@ pub fn push_query_value(mut target: str, name: str, value: std.json.Value, style
     for p in pairs(name, value, style) { push_query(mut target, p.0, p.1) }
 }
 
-/// An `application/x-www-form-urlencoded` body of a JSON object, nested keys in brackets.
-pub fn form_body(value: std.json.Value) -> str {
-    let out: str = ""
-    for p in pairs("", value, .Brackets) {
-        if out != "" { out.push("&") }
-        std.enc.push_percent(mut out, p.0, .Form)
-        out.push("=")
-        std.enc.push_percent(mut out, p.1, .Form)
-    }
+/// An `application/x-www-form-urlencoded` body of the JSON object `json`, nested keys in brackets.
+pub fn form_body(json: str) -> str {
+    let out: str = std.text.with_capacity(json.len() + 32)
+    let c = std.json.Cursor.new(json)
+    let _: Option<()> = try push_form(mut out, "", c)
     out
 }
 
-/// A form body whose lists are joined with commas, and whose other nested values are JSON.
-pub fn flat_form_body(value: std.json.Value) -> str {
-    let out: str = ""
-    if value is .Object { keys, values } {
-        for i in 0..keys.len() {
-            if values[i] is .Null { continue }
-            if out != "" { out.push("&") }
-            std.enc.push_percent(mut out, keys[i], .Form)
-            out.push("=")
-            std.enc.push_percent(mut out, flat_text(values[i]), .Form)
+/// Appends the pairs of the value at `c`, whose name is `name`. Nulls are left out.
+priv fn push_form(mut out: str, name: str, c: std.json.Cursor) fails { std.json.Bad } {
+    let at = c
+    match c.kind()? {
+        .Null => {}
+        .Object => while at.next_field()? is .Some(f) {
+            let key = f.key_str()?
+            push_form(mut out, if name == "" { key } else { "$name[$key]" }, f.value)?
+        }
+        .Array => {
+            let i: u64 = 0
+            while at.next_elem()? is .Some(e) { push_form(mut out, "$name[${i}]", e)?; i += 1 }
+        }
+        .Str => {
+            begin_pair(mut out, name)
+            std.enc.push_percent(mut out, c.as_str()?, .Form)
+        }
+        _ => {
+            begin_pair(mut out, name)
+            std.enc.push_percent_bytes(mut out, c.raw()?, .Form)
         }
     }
+}
+
+priv fn begin_pair(mut out: str, name: str) {
+    if out != "" { out.push("&") }
+    std.enc.push_percent(mut out, name, .Form)
+    out.push("=")
+}
+
+/// A form body whose lists are joined with commas, and whose other nested values are JSON.
+pub fn flat_form_body(json: str) -> str {
+    let out: str = std.text.with_capacity(json.len() + 32)
+    let _: Option<()> = try push_flat_form(mut out, std.json.Cursor.new(json))
     out
+}
+
+priv fn push_flat_form(mut out: str, c: std.json.Cursor) fails { std.json.Bad } {
+    let at = c
+    while at.next_field()? is .Some(f) {
+        if f.value.kind()? is .Null { continue }
+        begin_pair(mut out, f.key_str()?)
+        match f.value.kind()? {
+            .Str => std.enc.push_percent(mut out, f.value.as_str()?, .Form)
+            .Array | .Object => std.enc.push_percent(mut out, flat_text(std.json.Value.parse_bytes(f.value.raw()?)?), .Form)
+            _ => std.enc.push_percent_bytes(mut out, f.value.raw()?, .Form)
+        }
+    }
 }
 
 /// A list of scalars joined with commas, text as it is, and anything else as JSON.

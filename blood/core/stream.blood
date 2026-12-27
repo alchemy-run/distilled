@@ -48,60 +48,143 @@ priv fn frame_of(e: http.SseEvent, o: SseOptions) -> Frame {
     if o.last.contains(e.event) { .Last(text) } else { .Item(text) }
 }
 
-/// A streamed call up to its response: open, or failed.
-priv linear enum Begun {
-    /// `facts` is what a span that isn't finished yet has recorded.
-    Open { opened: http.OpenedResponse, trace: Trace, facts: Vec<(str, Attr)> }
+/// A streamed call that was answered: its body is read as it arrives.
+pub linear struct Stream {
+    priv body: http.BodyHandle
+    priv head: http.ClientResponse
+    priv max: u64
+    priv ended: bool = false
+    /// The span, when the call is recorded, and what it has to say so far.
+    priv span: Vec<Span>
+    priv part: Trace = Trace {}
+    priv items: u64 = 0
+    priv bytes: u64 = 0
+    priv began_ns: u64 = 0
+    /// What has arrived and is not read: from `at` on.
+    priv held: Vec<u8> = []
+    priv at: u64 = 0
+    priv parser: http.SseParser = http.SseParser.new()
+    priv exec: ExecFrames = ExecFrames {}
+    priv ready: Vec<str> = []
+}
+
+/// How opening a stream ended.
+pub linear enum Opened {
+    Open { stream: Stream }
     Failed { failure: Failure, found: Match }
 }
 
-/// Sends a call whose body is read as it arrives. Its span covers the call up to the response:
-/// the reader decides how long the rest takes.
-priv fn begin(op: Operation, to: Endpoint, call: Call, read: (Failure) -> Match) -> Begun needs { Runtime } fails { http.ClientError } {
-    let op = op.sending(call)
-    let trace = span_of(op)
-    let record = Record {}
-    try {
-        let req = request_of(op, to, call, trace)?
-        match move attempts(op, trace, req, to, false, mut record, read)? {
-            .Failed { failure, found } => {
-                Telemetry.finish(trace, op, finished(record), .Some(found.name.clone()))
-                .Failed { failure, found }
-            }
-            .Open { opened } => {
-                let facts = finished(record)
-                if !op.until_read { Telemetry.finish(trace, op, facts, .None) }
-                .Open { opened, trace: trace.clone(), facts }
-            }
-            .Whole { .. } => fail http.ClientError.Request { method: call.method, url: without_query(req.url), kind: .Cancelled }
+/// What comes next in a stream.
+priv enum Next {
+    Item(str)
+    End
+    Failed { failure: Failure, found: Match }
+}
+
+/// One try of a call whose body is read as it arrives.
+priv linear enum Begun {
+    Open { opened: http.OpenedResponse }
+    Failed { failure: Failure, found: Match }
+    Broken(http.ClientError)
+}
+
+priv fn begin_stream(spec: Spec, api: Api, to: Endpoint, mut req: http.ClientRequest, mut span: Vec<Span>, n: u64) -> Begun needs { Runtime } {
+    if !Telemetry.records() {
+        let ready = try made_ready(to, mut req)
+        return match move ready {
+            .Err(e) => .Broken(e)
+            .Ok(.Some(own)) => begun(spec, api, to, own, try open(own))
+            .Ok(.None) => begun(spec, api, to, req, try open(req))
         }
-    } catch {
-        e => {
-            Telemetry.finish(trace, op, finished(record), .Some(transport_name(e)))
-            fail without_credentials(move e)
+    }
+    let part = begin_try(mut span, req, n)
+    let ready = try signed_within(api, span[0].trace, part.0, req, to)
+    let out: Begun = match move ready {
+        .Err(e) => .Broken(e)
+        .Ok(own) => begun(spec, api, to, req, try open_noting(own, api, mut span))
+    }
+    let error: Option<str> = if out is .Failed { found, .. } { .Some(found.name.clone()) } else if out is .Broken(e) { .Some(transport_name(e)) } else { .None }
+    end_try(span, req, part, error, out is .Broken(_))
+    out
+}
+
+/// A success stays open. The body of a failure is read to say which one it is.
+priv fn begun(spec: Spec, api: Api, to: Endpoint, req: http.ClientRequest, move opened: Result<http.OpenedResponse, http.ClientError>) -> Begun needs { Runtime } {
+    let o = match move opened { .Ok(o) => o, .Err(e) => return .Broken(e) }
+    let (status, headers, body) = http.OpenedResponse.into_parts(move o)
+    let same = http.OpenedResponse.new(status, move headers, move body)
+    if status >= 200 && status < 300 { return .Open { opened: move same } }
+    let read = try settled(spec, api, to, req, move same)
+    match move read {
+        .Ok(.Failed { failure, found }) => .Failed { failure, found }
+        .Ok(.Whole { response, .. }) => .Broken(undecodable(response, "a stream answered with neither a success nor a failure"))
+        .Err(e) => .Broken(e)
+    }
+}
+
+/// Sends a call whose body is read as it arrives. Retries apply until the response begins; after
+/// that a broken stream is the caller's to resume.
+@inline(never)
+pub fn open_stream(op: Vec<Spec>, to: Endpoint, move call: Call, move about: About) -> Opened needs { Runtime } fails { http.ClientError } {
+    let span: Vec<Span> = if Telemetry.records() { [spanned(op[0], op[0].api[0], call, move about)] } else { [] }
+    let began_ns: u64 = if Telemetry.records() { std.sys.Clock.now() } else { 0 }
+    let max = call.max_response_bytes
+    let made = try request_of(op[0], to, move call, op[0].api[0].dialect, if Telemetry.records() { span[0].trace.header(op[0].api[0].propagation) } else { .None })
+    let req = match move made { .Ok(r) => r, .Err(e) => { failed_span(span, transport_name(e)); fail without_credentials(move e) } }
+    let tries = Tries {}
+    if Telemetry.records() { describe(mut span, op[0], op[0].api[0], to, req) }
+    loop {
+        let begun = begin_stream(op[0], op[0].api[0], to, mut req, mut span, tries.n)
+        match move begun {
+            .Open { opened } => {
+                Retry.succeeded(req.url, tries.spent)
+                let part = Trace {}
+                if Telemetry.records() {
+                    if op[0].until_read { part = Telemetry.enter(span[0].trace, "distilled.read_stream", [("distilled.stream.member", .Str(op[0].stream_member.clone()))]) }
+                    else { Telemetry.finish(span[0].trace, span[0].op, finished(span[0].record), .None) }
+                }
+                let (status, headers, body) = http.OpenedResponse.into_parts(move opened)
+                let head = http.ClientResponse { status, headers, method: req.method, url: req.url.clone() }
+                return .Open { stream: Stream { body: move body, head, max, span: move span, part, began_ns } }
+            }
+            .Failed { failure, found } => {
+                let verdict = judged(found, if found.transient { hint_of(failure, found, op[0].api[0].dialect, std.sys.Clock.wall()) } else { Hint {} })
+                if !tries.again(op[0].retry, req.url, mut span, verdict) {
+                    failed_span(span, found.name)
+                    return .Failed { failure, found }
+                }
+            }
+            .Broken(e) => {
+                if !tries.again(op[0].retry, req.url, mut span, Verdict { transient: is_transient(e), name: transport_name(e) }) {
+                    failed_span(span, transport_name(e))
+                    fail without_credentials(move e)
+                }
+            }
         }
     }
 }
 
-/// The reading of a stream that its call's span lasts for.
-priv struct Reading { part: Trace, items: u64 = 0, bytes: u64 = 0 }
-
-priv fn reading_of(op: Operation, trace: Trace) -> Reading needs { Telemetry } {
-    Reading { part: if op.until_read { Telemetry.enter(trace, "distilled.read_stream", [("distilled.stream.member", .Str(op.stream_member.clone()))]) } else { Trace {} } }
+priv fn failed_span(span: Vec<Span>, name: str) needs { Telemetry } {
+    if Telemetry.records() { Telemetry.finish(span[0].trace, span[0].op, finished(span[0].record), .Some(name.clone())) }
 }
 
-/// Ends a span that lasts until its stream does.
-priv fn read_to(op: Operation, trace: Trace, facts: Vec<(str, Attr)>, reading: Reading, error: Option<str>) needs { Telemetry } {
-    if !op.until_read { return }
-    let read: Vec<(str, Attr)> = [("distilled.stream.items", .Int(reading.items.to_i64()))]
-    if reading.bytes > 0 { read.push(("distilled.stream.bytes", .Int(reading.bytes.to_i64()))) }
-    Telemetry.leave(reading.part, "distilled.read_stream", read, error)
-    Telemetry.finish(trace, op, facts, error)
+/// Ends the span of a stream that lasts until it is read.
+@inline(never)
+priv fn read_to(spec: Spec, mut s: Stream, error: Option<str>) needs { Telemetry } {
+    if !spec.until_read || s.span.len() == 0 { return }
+    let read: Vec<(str, Attr)> = [("distilled.stream.items", .Int(s.items.to_i64()))]
+    if s.bytes > 0 { read.push(("distilled.stream.bytes", .Int(s.bytes.to_i64()))) }
+    Telemetry.leave(s.part, "distilled.read_stream", read, error)
+    Telemetry.finish(s.span[0].trace, s.span[0].op, finished(s.span[0].record), error)
+}
+
+pub fn Stream.close(move s: Stream) needs { http.Client } {
+    let Stream { body, .. } = move s
+    http.Client.close_body_quiet(move body)
 }
 
 /// What an item of a stream tells its span.
-priv fn note_item(op: Operation, mut facts: Vec<(str, Attr)>, text: str, began_ns: u64) needs { std.sys.Clock } {
-    if !op.until_read { return }
+priv fn note_item(op: Spec, mut facts: Vec<(str, Attr)>, text: str, began_ns: u64) needs { std.sys.Clock } {
     if op.first_item is .Some(name) {
         let known = false
         for f in facts { if f.0 == name { known = true } }
@@ -112,100 +195,116 @@ priv fn note_item(op: Operation, mut facts: Vec<(str, Attr)>, text: str, began_n
     for rule in op.item_facts { push_fact(mut facts, rule.name, value, rule.at, rule.how) }
 }
 
-/// Runs a streaming operation, calling `f` with each item as it arrives. The connection closes
-/// when the stream ends or `f` fails, so failing is how a reader stops early. Retries apply until
-/// the response begins; after that a broken stream is the caller's to resume.
-pub fn stream<T: std.Json>(op: Operation, to: Endpoint, call: Call, read: (Failure) -> Match, framing: Framing, f: (move T) -> () fails E) -> Outcome<http.ClientHeaders>
-    needs { Runtime } fails { http.ClientError, StreamFailed, E } {
-    let framed = call.clone()
-    framed.accept = framing.media_type()
-    let began_ns = std.sys.Clock.now()
-    let (opened, trace, facts) = match move begin(op, to, framed, read)? {
-        .Failed { failure, found } => return .Failed { failure, found }
-        .Open { opened, trace, facts } => (opened, trace, facts)
-    }
-    let reading = reading_of(op, trace)
-    errdefer read_to(op, trace, facts, reading, .Some("_OTHER"))
-    let (status, headers, body) = http.OpenedResponse.into_parts(move opened)
-    defer http.Client.close_body_quiet(move body)
-    let head = http.ClientResponse { status, headers, method: call.method, url: "${to.base_url}${call.target}" }
-    let parser = http.SseParser.new()
-    let line = std.bytes.Bytes.new()
-    let pending: Vec<u8> = []
-    let exec = ExecFrames {}
+/// More of the body, after what is held of it.
+priv fn Stream.fill(mut s: Stream) needs { http.Client } fails { http.ClientError } {
+    let chunk = try { http.Client.read_body(mut s.body, http.CLIENT_READ_CHUNK_BYTES)? } catch { e => fail without_credentials(move e) }
+    s.ended = chunk.done
+    if s.at >= s.held.len() { s.held = move chunk.data; s.at = 0; return }
+    if s.at > 0 { s.held = s.held[s.at..].to_vec(); s.at = 0 }
+    s.held.push_bytes(chunk.data)
+}
+
+/// The next item, as JSON text.
+@inline(never)
+priv fn Stream.step(mut s: Stream, spec: Spec, framing: Framing) -> Next needs { http.Client, Telemetry, std.sys.Clock } fails { http.ClientError, StreamFailed } {
     loop {
-        let chunk = try { http.Client.read_body(mut body, http.CLIENT_READ_CHUNK_BYTES)? } catch { e => fail without_credentials(move e) }
-        match framing {
-            .Sse(options) => {
-                let at: u64 = 0
-                loop {
-                    let event = try { parser.step(chunk.data, mut at)? } catch { http.BadReply { .. } => fail undecodable(head, "malformed event stream") }
-                    let .Some(e) = event else { break }
-                    match frame_of(e, options) {
-                        .Skip => {}
-                        .End => { read_to(op, trace, facts, reading, .None); return .Done(head.headers.clone()) }
-                        .Failure(why) => fail why
-                        .Item(text) => { reading.items += 1; note_item(op, mut facts, text, began_ns); f(item<T>(head, text)?)? }
-                        .Last(text) => { reading.items += 1; note_item(op, mut facts, text, began_ns); f(item<T>(head, text)?)?; read_to(op, trace, facts, reading, .None); return .Done(head.headers.clone()) }
-                    }
-                }
+        if move s.held_step(spec, framing)? is .Some(next) {
+            if next is .Item(text) {
+                s.items += 1
+                if Telemetry.records() && spec.until_read { note_item(spec, mut s.span[0].record.attributes, text, s.began_ns) }
             }
-            .EventStream(options) => {
-                pending.push_bytes(chunk.data)
-                let at: u64 = 0
-                loop {
-                    let got = try { read_message(pending[at..])? } catch { BadMessage { why } => fail undecodable(head, "a message of the stream can't be read: $why") }
-                    let .Some((message, size)) = got else { break }
-                    at += size
-                    match event_frame(message, options) {
-                        .Failure(why) => fail why
-                        .Item(text) | .Last(text) => { reading.items += 1; note_item(op, mut facts, text, began_ns); f(item<T>(head, text)?)? }
-                        .End | .Skip => {}
-                    }
-                }
-                if at > 0 { pending = pending[at..].to_vec() }
-            }
-            .Connect => {
-                pending.push_bytes(chunk.data)
-                let at: u64 = 0
-                while pending.len() - at >= 5 {
-                    let size = (pending[at + 1].to_u64() << 24) | (pending[at + 2].to_u64() << 16) | (pending[at + 3].to_u64() << 8) | pending[at + 4].to_u64()
-                    if size > call.max_response_bytes { fail undecodable(head, "a message of $size bytes is over the limit of ${call.max_response_bytes}") }
-                    if pending.len() - at < 5 + size { break }
-                    let text = std.text.from_utf8_lossy(pending[at + 5..at + 5 + size])
-                    let last = (pending[at] & 2) != 0
-                    at += 5 + size
-                    if !last { f(item<T>(head, text)?)?; continue }
-                    let end = std.json.Value.parse(text) ?? .Null
-                    if value_at(end, "/error") is .Some(_) {
-                        let code = text_at(end, "/error/code") ?? "unknown"
-                        let failure = Failure.new(connect_status(code), text_at(end, "/error/message") ?? code, code, head.headers.clone(), end)
-                        let found = read(failure)
-                        return .Failed { failure, found }
-                    }
-                    read_to(op, trace, facts, reading, .None)
-                    return .Done(head.headers.clone())
-                }
-                if at > 0 { pending = pending[at..].to_vec() }
-            }
-            .Exec => {
-                for text in exec_items(mut exec, chunk.data) { f(item<T>(head, text)?)? }
-            }
-            .Ndjson => {
-                for b in chunk.data {
-                    if b != '\n' { line.push_byte(b); continue }
-                    let text = std.text.from_utf8_lossy(line.view_of())
-                    line.clear()
-                    if text.trim() != "" { f(item<T>(head, text)?)? }
-                }
+            return next
+        }
+        if s.ended { break }
+        s.fill()?
+    }
+    // The last line of a text can lack its end.
+    if framing is .Ndjson && s.at < s.held.len() {
+        let rest = std.text.from_utf8_lossy(s.held[s.at..])
+        s.at = s.held.len()
+        if rest.trim() != "" { return .Item(rest) }
+    }
+    .End
+}
+
+/// The next item of what is held, or `None` when it is not all there.
+priv fn Stream.held_step(mut s: Stream, spec: Spec, framing: Framing) -> Option<Next> fails { http.ClientError, StreamFailed } {
+    match framing {
+        .Sse(options) => loop {
+            let event = try { s.parser.step(s.held, mut s.at)? } catch { http.BadReply { .. } => fail undecodable(s.head, "malformed event stream") }
+            let .Some(e) = event else { break .None }
+            match frame_of(e, options) {
+                .Skip => {}
+                .End => break .Some(.End)
+                .Failure(why) => fail why
+                .Item(text) => break .Some(.Item(text))
+                .Last(text) => { s.ended = true; s.held = []; s.at = 0; break .Some(.Item(text)) }
             }
         }
-        if chunk.done { break }
+        .EventStream(options) => loop {
+            let got = try { read_message(s.held[s.at..])? } catch { BadMessage { why } => fail undecodable(s.head, "a message of the stream can't be read: $why") }
+            let .Some((message, size)) = got else { break .None }
+            s.at += size
+            match event_frame(message, options) {
+                .Failure(why) => fail why
+                .Item(text) | .Last(text) => break .Some(.Item(text))
+                .End | .Skip => {}
+            }
+        }
+        .Connect => {
+            let at = s.at
+            if s.held.len() - at < 5 { return .None }
+            let size = (s.held[at + 1].to_u64() << 24) | (s.held[at + 2].to_u64() << 16) | (s.held[at + 3].to_u64() << 8) | s.held[at + 4].to_u64()
+            if size > s.max { fail undecodable(s.head, "a message of $size bytes is over the limit of ${s.max}") }
+            if s.held.len() - at < 5 + size { return .None }
+            let text = std.text.from_utf8_lossy(s.held[at + 5..at + 5 + size])
+            s.at = at + 5 + size
+            if (s.held[at] & 2) == 0 { return .Some(.Item(text)) }
+            let end = std.json.Value.parse(text) ?? .Null
+            if value_at(end, "/error") is .None { return .Some(.End) }
+            let code = text_at(end, "/error/code") ?? "unknown"
+            let failure = Failure.new(connect_status(code), text_at(end, "/error/message") ?? code, code, s.head.headers.clone(), end)
+            let found = error_of(spec, failure)
+            .Some(.Failed { failure, found })
+        }
+        .Exec => {
+            if s.ready.len() == 0 && s.at < s.held.len() {
+                s.ready = exec_items(mut s.exec, s.held[s.at..])
+                s.ready.reverse()
+                s.at = s.held.len()
+            }
+            if s.ready.len() == 0 { .None } else { .Some(.Item(s.ready.pop() ?? "")) }
+        }
+        .Ndjson => loop {
+            let end = s.at
+            while end < s.held.len() && s.held[end] != '\n' { end += 1 }
+            if end >= s.held.len() { break .None }
+            let text = std.text.from_utf8_lossy(s.held[s.at..end])
+            s.at = end + 1
+            if text.trim() != "" { break .Some(.Item(text)) }
+        }
     }
-    let rest = std.text.from_utf8_lossy(line.view_of())
-    if rest.trim() != "" { f(item<T>(head, rest)?)? }
-    read_to(op, trace, facts, reading, .None)
-    .Done(head.headers.clone())
+}
+
+/// Runs a streaming operation, calling `f` with each item as it arrives. The connection closes
+/// when the stream ends or `f` fails, so failing is how a reader stops early.
+@inline(always)
+pub fn stream<T: std.Json>(op: Vec<Spec>, to: Endpoint, move call: Call, move about: About, framing: Framing, f: (move T) -> () fails E) -> Outcome<http.ClientHeaders>
+    needs { Runtime } fails { http.ClientError, StreamFailed, E } {
+    call.accept = framing.media_type()
+    let s = match move open_stream(op, to, move call, move about)? {
+        .Failed { failure, found } => return .Failed { failure, found }
+        .Open { stream } => move stream
+    }
+    defer Stream.close(move s)
+    errdefer { read_to(op[0], mut s, .Some("_OTHER")) }
+    loop {
+        match s.step(op[0], framing)? {
+            .Item(text) => f(item<T>(s.head, text)?)?
+            .End => { read_to(op[0], mut s, .None); break .Done(s.head.headers.clone()) }
+            .Failed { failure, found } => { read_to(op[0], mut s, .Some(found.name.clone())); break .Failed { failure, found } }
+        }
+    }
 }
 
 /// Where a reader of exec frames is.
@@ -266,26 +365,35 @@ priv fn item<T: std.Json>(head: http.ClientResponse, text: str) -> T fails { htt
     try { std.json.decode<T>(text)? } catch { std.json.Bad { .. } => fail undecodable(head, "a frame of the stream is not the item it should be") }
 }
 
-/// Downloads a binary response, calling `f` with each chunk as it arrives. Returns the
-/// response's headers.
-pub fn download(op: Operation, to: Endpoint, call: Call, read: (Failure) -> Match, f: ([u8]) -> () fails E) -> Outcome<http.ClientHeaders>
-    needs { Runtime } fails { http.ClientError, E } {
-    match move begin(op, to, call, read)? {
-        .Failed { failure, found } => .Failed { failure, found }
-        .Open { opened, trace, facts } => {
-            let (_, headers, body) = http.OpenedResponse.into_parts(move opened)
-            defer http.Client.close_body_quiet(move body)
-            let reading = reading_of(op, trace)
-            errdefer read_to(op, trace, facts, reading, .Some("_OTHER"))
-            loop {
-                let chunk = try { http.Client.read_body(mut body, http.CLIENT_READ_CHUNK_BYTES)? } catch { e => fail without_credentials(move e) }
-                if chunk.data.len() > 0 { reading.items += 1; reading.bytes += chunk.data.len(); f(chunk.data)? }
-                if chunk.done { break }
-            }
-            read_to(op, trace, facts, reading, .None)
-            .Done(headers)
+/// The next bytes of a body, or `None` at its end.
+@inline(never)
+priv fn Stream.chunk(mut s: Stream) -> Option<Vec<u8>> needs { http.Client } fails { http.ClientError } {
+    while !s.ended {
+        let chunk = try { http.Client.read_body(mut s.body, http.CLIENT_READ_CHUNK_BYTES)? } catch { e => fail without_credentials(move e) }
+        s.ended = chunk.done
+        if chunk.data.len() > 0 {
+            s.items += 1
+            s.bytes += chunk.data.len()
+            return .Some(move chunk.data)
         }
     }
+    .None
+}
+
+/// Downloads a binary response, calling `f` with each chunk as it arrives. Returns the
+/// response's headers.
+@inline(always)
+pub fn download(op: Vec<Spec>, to: Endpoint, move call: Call, move about: About, f: ([u8]) -> () fails E) -> Outcome<http.ClientHeaders>
+    needs { Runtime } fails { http.ClientError, E } {
+    let s = match move open_stream(op, to, move call, move about)? {
+        .Failed { failure, found } => return .Failed { failure, found }
+        .Open { stream } => move stream
+    }
+    defer Stream.close(move s)
+    errdefer { read_to(op[0], mut s, .Some("_OTHER")) }
+    while s.chunk()? is .Some(bytes) { f(bytes)? }
+    read_to(op[0], mut s, .None)
+    .Done(s.head.headers.clone())
 }
 
 /// The HTTP status Connect gives each of its codes.

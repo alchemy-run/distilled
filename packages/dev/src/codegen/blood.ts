@@ -106,6 +106,8 @@ export interface BloodTarget {
   readonly endpointFails?: readonly string[];
   /** Why an operation can't be called with the service's client, though the others can. */
   readonly blockedOperation?: (name: string) => string | undefined;
+  /** The constants of the package that say how a failure is worded, by name. */
+  readonly words?: ReadonlySet<string>;
   /** Why no operation of the service can be called with the package's client. */
   readonly blocked?: string | undefined;
   /** Runs a set of AWS's endpoint rules for a region: undefined where they refuse it. */
@@ -219,16 +221,16 @@ export const generateGrpc = (root: string, d: ProtoDescriptors): BloodGrpc => {
     messages,
     methods: d.methods,
     schema: file(root, [
-      `priv const FIELDS: [(u32, str, distilled.grpc.Kind, u32, bool, u32, distilled.grpc.Kind); ${fields.length}] = [`,
+      "priv const FIELDS: Vec<(u32, str, distilled.grpc.Kind, u32, bool, u32, distilled.grpc.Kind)> = [",
       ...fields,
       "]",
-      `priv const MESSAGES: [(u64, u64); ${spans.length}] = [`,
+      "priv const MESSAGES: Vec<(u64, u64)> = [",
       ...wrap(spans),
       "]",
-      `priv const VALUES: [(str, i32); ${values.length}] = [`,
+      "priv const VALUES: Vec<(str, i32)> = [",
       ...values,
       "]",
-      `priv const ENUMS: [(u64, u64); ${valueSpans.length}] = [`,
+      "priv const ENUMS: Vec<(u64, u64)> = [",
       ...wrap(valueSpans),
       "]",
       "",
@@ -517,8 +519,8 @@ const specificity = (m: BloodMatcher): number =>
     Object.keys(m.body ?? {}).length +
     Object.keys(m.headers ?? {}).length;
 
-/** A matcher as a Blood condition on the failure `f`. */
-const condition = (m: BloodMatcher): string => {
+/** What a matcher asks, each a `distilled.Test`. */
+const testsOf = (m: BloodMatcher): string[] => {
   const text = (
     want: Exclude<ErrorMatcher["message"], undefined>,
     is: (s: string) => string,
@@ -532,35 +534,34 @@ const condition = (m: BloodMatcher): string => {
           ...(want.matches !== undefined ? [matches(str(want.matches))] : []),
         ];
   const parts: string[] = [];
-  if (m.codeName !== undefined) parts.push(`f.code_name(${str(m.codeName)})`);
-  if (m.codeIs !== undefined) parts.push(`f.code == .Some(${str(m.codeIs)})`);
-  if (m.detail !== undefined) parts.push(`f.has_detail(${str(m.detail)})`);
-  if (m.codeless) parts.push("f.code is .None");
-  if (m.lacks !== undefined) parts.push(`f.lacks_header(${str(m.lacks)})`);
-  if (m.code !== undefined) parts.push(`f.code_is(${m.code})`);
-
-  if (m.status !== undefined) parts.push(`f.status() == ${m.status}`);
+  if (m.codeName !== undefined) parts.push(`.CodeName(${str(m.codeName)})`);
+  if (m.codeIs !== undefined) parts.push(`.CodeText(${str(m.codeIs)})`);
+  if (m.detail !== undefined) parts.push(`.Detail(${str(m.detail)})`);
+  if (m.codeless) parts.push(".NoCode");
+  if (m.lacks !== undefined) parts.push(`.Lacks(${str(m.lacks)})`);
+  if (m.code !== undefined) parts.push(`.CodeIs(${m.code})`);
+  if (m.status !== undefined) parts.push(`.Status(${m.status})`);
   for (const [pointer, want] of Object.entries(m.body ?? {})) {
     const at = str(pointer);
     if (typeof want === "string" || (want !== null && typeof want === "object")) {
       parts.push(
         ...text(
           want,
-          (s) => `f.body_is(${at}, ${s})`,
-          (s) => `f.body_has(${at}, ${s})`,
-          (s) => `f.body_matches(${at}, ${s})`,
+          (s) => `.BodyIs { at: ${at}, is: ${s} }`,
+          (s) => `.BodyHas { at: ${at}, part: ${s} }`,
+          (s) => `.BodyMatches { at: ${at}, pattern: ${s} }`,
         ),
       );
-    } else parts.push(`f.scalar_is(${at}, ${str(String(want))})`);
+    } else parts.push(`.ScalarIs { at: ${at}, is: ${str(String(want))} }`);
   }
   for (const [name, want] of Object.entries(m.headers ?? {})) {
     const at = str(name);
     parts.push(
       ...text(
         want,
-        (s) => `f.header_is(${at}, ${s})`,
-        (s) => `f.header_has(${at}, ${s})`,
-        (s) => `f.header_matches(${at}, ${s})`,
+        (s) => `.HeaderIs { name: ${at}, is: ${s} }`,
+        (s) => `.HeaderHas { name: ${at}, part: ${s} }`,
+        (s) => `.HeaderMatches { name: ${at}, pattern: ${s} }`,
       ),
     );
   }
@@ -568,38 +569,58 @@ const condition = (m: BloodMatcher): string => {
     parts.push(
       ...text(
         m.message,
-        (s) => `f.message == ${s}`,
-        (s) => `f.message.contains(${s})`,
-        (s) => `f.message_matches(${s})`,
+        (s) => `.MessageIs(${s})`,
+        (s) => `.MessageHas(${s})`,
+        (s) => `.MessageMatches(${s})`,
       ),
     );
   }
   if (parts.length === 0) refuse("a matcher with no constraint");
-  return parts.join(" && ");
+  return parts;
 };
 
 interface Rule {
-  readonly when: string;
+  readonly tests: readonly string[];
   readonly tier: number;
   readonly order: number;
-  /** The `distilled.Match` it makes. */
-  readonly match: string;
+  readonly id: number;
+  readonly name: string;
+  readonly transient: boolean;
+  readonly throttling: boolean;
 }
 const rulesOf = (
   e: Pick<BloodServiceError, "name" | "matchers" | "transient" | "throttling">,
   id: number,
 ): Rule[] =>
   e.matchers.map((m) => ({
-    when: condition(m),
+    tests: testsOf(m),
     tier: specificity(m),
     order: m.order ?? 0,
-    match: `distilled.Match { id: ${id}, name: ${str(e.name)}${e.transient ? ", transient: true" : ""}${e.throttling ? ", throttling: true" : ""} }`,
+    id,
+    name: e.name,
+    transient: e.transient === true,
+    throttling: e.throttling === true,
   }));
 
-// Ids: 0 is Unknown, the service's errors count from 1, an operation's own from 1000.
-const tiersOf = (errors: readonly BloodServiceError[]): number[] =>
-  [...new Set(errors.flatMap((e) => e.matchers.map(specificity)))].sort((a, b) => b - a);
+/** Rules by rank, as a list of `distilled.Rule`. */
+const emitRules = (rules: readonly Rule[]): string[] => {
+  const sorted = rules.toSorted((a, b) => b.tier - a.tier || a.order - b.order);
+  const codes = new Set<string>();
+  return sorted.flatMap((r) => {
+    if (!Number.isInteger(r.tier)) throw new Error(`Error: a rule of rank ${r.tier}`);
+    // `X` is what `XException` already takes.
+    const code = r.tests.length === 1 ? /^\.CodeName\("(.*)"\)$/.exec(r.tests[0])?.[1] : undefined;
+    if (code !== undefined) {
+      if ([`${code}Exception`, `${code}Error`].some((c) => codes.has(`${r.id} ${c}`))) return [];
+      codes.add(`${r.id} ${code}`);
+    }
+    return [
+      `    .{ id: ${r.id}, name: ${str(r.name)}, rank: ${r.tier}, when: [${r.tests.join(", ")}]${r.transient ? ", transient: true" : ""}${r.throttling ? ", throttling: true" : ""} }`,
+    ];
+  });
+};
 
+// Ids: 0 is Unknown, the service's errors count from 1, an operation's own from 1000.
 const file = (namespace: string, lines: readonly string[]): string =>
   `${[
     "// AUTO-GENERATED by pnpm generate:blood. Do not edit.",
@@ -627,7 +648,6 @@ export const generateApiErrors = (
     throttling: false,
   };
   const rules = [...rulesOf(none, 0), ...serviceErrors.flatMap((e, i) => rulesOf(e, i + 1))];
-  const tiers = tiersOf([...serviceErrors, none]);
   const internal = serviceErrors.findIndex((e) => e.name === "InternalServerError") + 1;
   // AWS's own name for a front end that answers for a service: a 5xx without a code.
   const codeless =
@@ -666,35 +686,25 @@ export const generateApiErrors = (
     "    } }",
     "}",
     "",
-    ...tiers.flatMap((tier) => [
-      `/// The service's errors whose matchers have ${tier} constraint${tier === 1 ? "" : "s"}.`,
-      `pub fn api_match_${tier}(f: distilled.Failure) -> Option<distilled.Match> {`,
-      ...rules
-        .filter((r) => r.tier === tier)
-        .sort((a, b) => a.order - b.order)
-        .map((r) => `    if ${r.when} { return .Some(${r.match}) }`),
-      "    .None",
-      "}",
-      "",
-    ]),
-    "/// Which of the service's errors a failure is.",
-    "pub fn api_match(f: distilled.Failure) -> distilled.Match {",
-    ...tiers.map((t) => `    if api_match_${t}(f) is .Some(m) { return m.clone() }`),
+    "/// The errors any operation can return, by rank.",
+    "pub const API_RULES: Vec<distilled.Rule> = [",
+    ...emitRules(rules),
     ...(codeless > 0
       ? [
-          `    if f.status() >= 500 && f.code is .None { return distilled.Match { id: ${codeless}, name: "InternalError", transient: true } }`,
+          `    .{ id: ${codeless}, name: "InternalError", when: [.StatusFrom(500), .NoCode], transient: true }`,
         ]
       : [
           // Any other 5xx is the server's, and worth another try. 501 and 505 say it never can be.
-          `    if f.status() is 501 | 505 { return distilled.Match { id: 0, name: ${str(unknownName)} } }`,
+          `    .{ id: 0, name: ${str(unknownName)}, when: [.Status(501)] }`,
+          `    .{ id: 0, name: ${str(unknownName)}, when: [.Status(505)] }`,
           internal > 0
-            ? `    if f.status() >= 500 { return distilled.Match { id: ${internal}, name: "InternalServerError", transient: ${serviceErrors[internal - 1].transient} } }`
-            : '    if f.status() >= 500 { return distilled.Match { id: 0, name: "InternalServerError", transient: true } }',
+            ? `    .{ id: ${internal}, name: "InternalServerError", when: [.StatusFrom(500)], transient: ${serviceErrors[internal - 1].transient === true} }`
+            : '    .{ id: 0, name: "InternalServerError", when: [.StatusFrom(500)], transient: true }',
         ]),
-    `    distilled.Match { id: 0, name: ${str(unknownName)} }`,
-    "}",
+    `    .{ id: 0, name: ${str(unknownName)} }`,
+    "]",
     "",
-    "/// The error [[api_match]] numbered `id`.",
+    "/// The error numbered `id` in [[API_RULES]].",
     "pub fn api_error(id: u64, f: distilled.Failure) -> ApiError {",
     "    let message = f.message.clone()",
     "    let code = f.code.clone()",
@@ -747,9 +757,9 @@ interface Field {
 
 /** How a body that is text is read, by the type it is read as. */
 const TEXT_BODIES: Readonly<Record<string, string>> = {
-  str: "text_body",
-  "Option<str>": "optional_text_body",
-  "distilled.Secret": "secret_text_body",
+  str: "text",
+  "Option<str>": "optional_text",
+  "distilled.Secret": "secret_text",
 };
 
 const typeOf = (f: Field): string =>
@@ -829,26 +839,29 @@ const awsService = (shapes: ShapeMap): AwsService | undefined => {
   };
 };
 
-/** An endpoint as the service signs and encodes. */
-const wrapped = (aws: AwsService, place: string): string => {
-  const reader = {
-    restJson1: "json",
-    awsJson1_0: "json_rpc",
-    awsJson1_1: "json_rpc",
-    awsQuery: "query",
-    ec2Query: "ec2",
-    restXml: "rest_xml",
-    rpcv2Cbor: "cbor",
-  }[aws.protocol];
-  const at = `aws.${reader}(${place})`;
-  if (aws.auth !== "sigv4") return `aws.${aws.auth}(${at})${aws.auth === "bearer" ? "?" : ""}`;
-  // These two check the signature by a hash they are sent.
-  if (aws.sdkId === "Glacier") return `aws.glacier(${at}, ${str(aws.version)})`;
-  if (aws.sdkId === "S3 Control") return `aws.hashed(${at})`;
-  if (aws.sdkId === "API Gateway") return `aws.plain_json(${at})`;
-  return at;
-};
+/** How the service words a failure, by its protocol. */
+const awsWords = (aws: AwsService): string =>
+  `aws.${
+    {
+      restJson1: "JSON",
+      awsJson1_0: "JSON_RPC",
+      awsJson1_1: "JSON_RPC",
+      awsQuery: "QUERY",
+      ec2Query: "EC2",
+      restXml: "REST_XML",
+      rpcv2Cbor: "CBOR",
+    }[aws.protocol]
+  }`;
 
+/** An endpoint as the service signs. */
+const wrapped = (aws: AwsService, place: string): string => {
+  if (aws.auth !== "sigv4") return `aws.${aws.auth}(${place})${aws.auth === "bearer" ? "?" : ""}`;
+  // These two check the signature by a hash they are sent.
+  if (aws.sdkId === "Glacier") return `aws.glacier(${place}, ${str(aws.version)})`;
+  if (aws.sdkId === "S3 Control") return `aws.hashed(${place})`;
+  if (aws.sdkId === "API Gateway") return `aws.plain_json(${place})`;
+  return place;
+};
 /** A service's endpoint rules, when its operations tell them more than a region. */
 const rulesFor = (shapes: ShapeMap, traits: Traits): CompiledRules | undefined => {
   const set = traits["smithy.rules#endpointRuleSet"];
@@ -922,7 +935,11 @@ const awsEndpoint = (
   };
   const call = (key: string): string => {
     const [url, signing, name] = JSON.parse(key) as [string, string, string];
-    return wrapped(aws, `aws.endpoint_at(${str(name)}, ${str(url)}, ${str(signing)})?`);
+    const text = (t: string) => str(t).replaceAll("{region}", "${at}");
+    return wrapped(
+      aws,
+      `aws.endpoint_of(move config, ${str(name)}, .{ url: ${text(url)}${signing === "{region}" ? "" : `, signing_region: .Some(${text(signing)})`} })`,
+    );
   };
   const partitionOf = (region: string): string =>
     PARTITIONS.slice(1).find((p) => region.startsWith(p.start) || region === p.global)?.start ?? "";
@@ -966,7 +983,8 @@ const awsEndpoint = (
   return file(namespace, [
     "/// Where the service is in the caller's region.",
     "pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {",
-    ...(text.length > 1 ? ["    let at = aws.current_region()?"] : []),
+    "    let config = aws.Credentials.resolve()?",
+    "    let at = config.aws_region.clone()",
     ...text,
     "}",
     ...(rules
@@ -1068,7 +1086,6 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
   const shapes: ShapeMap = model.shapes;
   const omitted: Omission[] = [];
   const q = (name: string): string => `${target.root}.${name}`;
-  const serviceTiers = tiersOf(target.serviceErrors);
   const serviceTraits: Traits =
     (Object.values(shapes) as any[]).find((s) => s?.type === "service")?.traits ?? {};
   let aws: AwsService | undefined;
@@ -1484,7 +1501,21 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       ? `w.field_patch(${str(f.wire)}, ${value})`
       : f.kind === "option" && !f.required
         ? `w.field_opt(${str(f.wire)}, ${value})`
-        : `w.field(${str(f.wire)}, ${value})`;
+        : // Text is written straight into the body, and anything else by way of its type.
+          `w.field${f.inner === "str" && f.kind === "plain" ? "_str" : ""}(${str(f.wire)}, ${value})`;
+
+  /** Whether a value of the shape can hold a number that is not whole, which JSON spells its way. */
+  const fractional = (id: string): boolean =>
+    [...reachableFrom(shapes, [id])].some((x) => {
+      const type = shapes[x]?.type ?? local(x).toLowerCase();
+      return (
+        /^(float|double|bigdecimal|document|number|any)$/.test(type) || /f64|Value/.test(typeRef(x))
+      );
+    });
+  const finish = (fields: readonly Field[]): string =>
+    fields.some((f) => fractional(f.target))
+      ? "distilled.finish(move w)"
+      : "std.json.Writer.finish(move w)";
 
   const hasBytes = (type: string): boolean => type.includes("Vec<u8>") || type === "distilled.File";
 
@@ -1539,13 +1570,13 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     const s = spelling(f);
     if (s === undefined) {
       return f.kind === "plain"
-        ? `aws.read_need<${f.inner}>(v, ${w})?`
-        : `aws.read_opt<${f.inner}>(v, ${w})?`;
+        ? `aws.read_need<${f.inner}>(d, at, ${w})?`
+        : `aws.read_opt<${f.inner}>(d, at, ${w})?`;
     }
     const read =
       "item" in s
-        ? `aws.read_list<${s.element}>(v, ${w}, ${str(s.item)})?`
-        : `aws.read_map<${s.element}>(v, ${w}, ${str(s.entry)}, ${str(s.key)}, ${str(s.value)})?`;
+        ? `aws.read_list<${s.element}>(d, at, ${w}, ${str(s.item)})?`
+        : `aws.read_map<${s.element}>(d, at, ${w}, ${str(s.entry)}, ${str(s.key)}, ${str(s.value)})?`;
     return f.kind === "plain" ? `${read} ?? ${"item" in s ? "[]" : "Map.new()"}` : read;
   };
   /** Statements that write `value` with `each`. */
@@ -1602,7 +1633,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
             ]
           : [
               `impl aws.Query for ${name} {`,
-              "    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {",
+              "    fn push(x: Self, name: str, mut out: str) {",
               ...inBody.map((f) => `        ${pushQuery(f, "x", "name")}`),
             ]),
         "    }",
@@ -1614,7 +1645,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     if (fromOutputs.has(id) && !fields.some((f) => f.binding === "payload")) {
       out.push(
         `impl aws.FromXml for ${name} {`,
-        "    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {",
+        "    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {",
         `        ${name} {`,
         ...inBody.map((f) => `            ${f.name}: ${readXml(f)},`),
         "        }",
@@ -1630,13 +1661,13 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       ? aws!.protocol === "restXml"
         ? [`impl aws.ToXml for ${name} { fn write(x: Self, mut out: str) { ${write} } }`, ""]
         : [
-            `impl aws.Query for ${name} { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }`,
+            `impl aws.Query for ${name} { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }`,
             "",
           ]
       : []),
     ...(fromOutputs.has(id)
       ? [
-          `impl aws.FromXml for ${name} { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ${read} } }`,
+          `impl aws.FromXml for ${name} { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ${read} } }`,
           "",
         ]
       : []),
@@ -1742,7 +1773,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         ? xmlText(
             name,
             "out.push(distilled.escape_xml(x.to_str()))",
-            `${name}.from_str(aws.FromXml.read<str>(v)?)`,
+            `${name}.from_str(aws.FromXml.read<str>(d, at)?)`,
             id,
           )
         : []),
@@ -1822,7 +1853,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
             rest ? `impl aws.ToXml for ${name} {` : `impl aws.Query for ${name} {`,
             rest
               ? "    fn write(x: Self, mut out: str) { match x {"
-              : "    fn push(x: Self, name: str, mut out: Vec<(str, str)>) { match x {",
+              : "    fn push(x: Self, name: str, mut out: str) { match x {",
             ...cases.map(
               (c) =>
                 `        .${c.variant}(v) => ${rest ? writeValue(c.field, "v") : pushValue(c.field, "v", "name")}`,
@@ -1836,11 +1867,11 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       ...(fromOutputs.has(id)
         ? [
             `impl aws.FromXml for ${name} {`,
-            "    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {",
+            "    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {",
             ...cases.map(
               (c) => `        if ${readXml(c.field)} is .Some(x) { return .${c.variant}(x) }`,
             ),
-            `        .${other}(v.clone())`,
+            `        .${other}(d.value(at))`,
             "    }",
             "}",
             "",
@@ -2264,6 +2295,8 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
   };
 
   const functions = new Names();
+  /** The constants of a service, whose names its types share. */
+  const specNames = new Names(["API", "XML", "RULES"]);
   /** The function that walks each operation's pages. */
   const walks = new Map<string, string>();
   /** Operations that can fail for reasons of their own, before they are sent. */
@@ -2305,31 +2338,46 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
 
   /** The service's facts, once an operation has shown them. */
   let described: any;
+  /** The constants that say what the service's operations share, by how their failures are worded. */
+  const apis = new Map<string, string>();
+  const apiFor = (place: string): string => {
+    // `slack.public_endpoint()` answers in `slack.PUBLIC_WORDS`.
+    const [, fn] = /[a-z_0-9]+\.([a-z_0-9]*?)_?endpoint(?:_[a-z_]+)?\(/.exec(place) ?? [];
+    const own = fn ? `${fn.toUpperCase()}_WORDS` : undefined;
+    const words = aws ? awsWords(aws) : own && target.words?.has(own) ? q(own) : q("WORDS");
+    let name = apis.get(words);
+    if (name === undefined) {
+      name = apis.size === 0 ? "API" : `${own ? own.replace(/_WORDS$/, "") : "OTHER"}_API`;
+      apis.set(words, name);
+    }
+    return name;
+  };
   /** What every operation of the service records and sends, whatever is called. */
   const describe = (): string[] => {
-    if (described === undefined) return [];
     const pairs = (of: Record<string, unknown> | undefined): string =>
       Object.entries(of ?? {})
         .map(([from, to]) => `(${str(from)}, ${str(String(to))})`)
         .join(", ");
     const seen = new Set<string>();
-    const headers = ((described.responseHeaders ?? []) as any[]).filter(
+    const headers = ((described?.responseHeaders ?? []) as any[]).filter(
       (h) => !seen.has(h.header) && seen.add(h.header),
     );
-    return [
-      "/// What each operation of the service records of an answer, and how it sends its span on.",
-      "priv fn described(move op: distilled.Operation) -> distilled.Operation {",
-      ...(described.propagation === "w3c"
+    return [...apis].flatMap(([words, name]) => [
+      "/// What the operations share: how their spans are sent on, the errors any of them can return,",
+      "/// and how a failure is worded.",
+      `priv const ${name}: Vec<distilled.Api> = [.{`,
+      `    system: ${str(described?.system ?? target.system)}`,
+      ...(described === undefined || described.propagation === "w3c"
         ? []
-        : [`    op.propagation = .${described.propagation === "xray" ? "Xray" : "Off"}`]),
+        : [`    propagation: .${described.propagation === "xray" ? "Xray" : "Off"}`]),
       ...(headers.length
         ? [
-            `    op.response_headers = [${headers.map((h) => `(${str(h.header)}, ${str(h.name)})`).join(", ")}]`,
+            `    response_headers: [${headers.map((h) => `(${str(h.header)}, ${str(h.name)})`).join(", ")}]`,
           ]
         : []),
-      ...(described.hosts?.length
+      ...(described?.hosts?.length
         ? [
-            `    op.hosts = [${(described.hosts as any[])
+            `    hosts: [${(described.hosts as any[])
               .map(
                 (h) =>
                   `distilled.HostRule { suffix: ${str(h.suffix)}${h.hostLabel ? `, host_label: .Some(${str(h.hostLabel)})` : ""}${h.copy ? `, copies: [${pairs(h.copy)}]` : ""}${
@@ -2343,10 +2391,11 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
               .join(", ")}]`,
           ]
         : []),
-      "    op",
-      "}",
+      `    rules: ${q("API_RULES")}`,
+      `    dialect: ${words}`,
+      "}]",
       "",
-    ];
+    ]);
   };
 
   /** Whether what a member holds is a secret, whatever its type. */
@@ -2400,15 +2449,15 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     return names;
   };
   /** What a debug log can show of a call that its body doesn't say, and what it must not. */
-  const tellLines = (
+  const tellOf = (
     op: OpEntry,
     fields: readonly Field[],
     output: string,
     /** Whether the body won't have said a member: it is sent elsewhere, later, or not at all. */
     unsaid: (f: Field) => boolean,
-  ): string[] => {
+  ): { told: string[]; facts: string[] } => {
     const beside = new Set<Binding>(["label", "query", "header", "host", "prefix", "params"]);
-    const pairs = fields
+    const told = fields
       .filter((f) => beside.has(f.binding) || unsaid(f))
       .map((f) => {
         const at = `req.${f.name}`;
@@ -2434,10 +2483,14 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     const sent = hiddenNames(io.get(op.id)!.input);
     const graphql: BloodGraphQL | undefined = traitOf(op.def.traits ?? {}, "graphql");
     const answered = graphql?.secrets ?? hiddenNames(output);
-    const list = (names: readonly string[]): string => `[${names.join(", ")}]`;
-    return [
-      `    if distilled.Telemetry.verbose() { op.tell(${list(pairs)}, ${list(sent.map(str))}, ${list(answered.map(str))}, ${list(headers)}) }`,
-    ];
+    return {
+      told,
+      facts: [
+        `hidden_in: [${sent.map(str).join(", ")}]`,
+        `hidden_out: [${answered.map(str).join(", ")}]`,
+        ...(headers.length ? [`headers_out: [${headers.join(", ")}]`] : []),
+      ],
+    };
   };
 
   const emitOperation = (op: OpEntry): string[] => {
@@ -2849,10 +2902,10 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     if (aws?.protocol === "awsQuery" || aws?.protocol === "ec2Query") {
       say('"application/x-www-form-urlencoded"');
       bodyLines.push(
-        "    let out: Vec<(str, str)> = []",
+        `    let out: str = ${str(`Action=${local(op.id)}&Version=${aws.version}`)}`,
         ...bodyFields.map((f) => `    ${pushQuery(f, "req", "")}`),
       );
-      bodyExpr = `aws.form(${str(local(op.id))}, ${str(aws.version)}, out)`;
+      bodyExpr = "http.ClientBody.Text { data: out }";
     } else if (
       aws?.protocol === "restXml" &&
       (bodyFields.length || (payload && payload.inner !== "Vec<u8>" && payload.inner !== "str"))
@@ -2894,10 +2947,10 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       } else {
         bodyLines.push(
           "    let w = std.json.Writer.new()",
-          "    w.object { w =>",
-          ...bodyFields.map((f) => `        ${writeField(f, `req.${f.name}`)}`),
-          "    }",
-          "    let data = distilled.finish(move w)",
+          "    w.begin_object()",
+          ...bodyFields.map((f) => `    ${writeField(f, `req.${f.name}`)}`),
+          "    w.end_object()",
+          `    let data = ${finish(bodyFields)}`,
         );
       }
       bodyExpr = `azure.xml_document(${str(http.xmlRoot)}, ${str(kind)}, data, XML${item ? `, ${str(String(item))}` : ""})`;
@@ -2971,9 +3024,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           say('"application/x-www-form-urlencoded"');
           bodyLines.push(
             '    let data: str = ""',
-            ...present(payload, (v) => [
-              `    data = distilled.form_body(distilled.to_value(${v}))`,
-            ]),
+            ...present(payload, (v) => [`    data = distilled.form_body(distilled.encode(${v}))`]),
           );
           bodyExpr = "http.ClientBody.Text { data }";
         } else if (bytes) {
@@ -3022,29 +3073,25 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       }
       bodyLines.push(
         "    let w = std.json.Writer.new()",
-        "    w.object { w =>",
-        ...bodyFields.map((f) =>
+        "    w.begin_object()",
+        ...bodyFields.flatMap((f) =>
           has(f.traits, "family")
             ? present(f, (v) => [
                 `    for key in ${v}.keys_view() { if ${v}.get_view(key) is .Some(value) { w.field(key, value) } }`,
               ])
-                .map((l) => `    ${l}`)
-                .join("\n")
             : tokens.includes(f)
-              ? `        w.field_str(${str(f.wire)}, token)`
+              ? [`    w.field_str(${str(f.wire)}, token)`]
               : target.wire?.digits && f.inner === "bool"
-                ? present(f, (v) => [`w.field(${str(f.wire)}, distilled.digit(${v}))`])
-                    .map((l) => `    ${l}`)
-                    .join("\n")
-                : `        ${writeField(f, `req.${f.name}`)}`,
+                ? present(f, (v) => [`    w.field(${str(f.wire)}, distilled.digit(${v}))`])
+                : [`    ${writeField(f, `req.${f.name}`)}`],
         ),
-        "    }",
-        "    let data = distilled.finish(move w)",
+        "    w.end_object()",
+        `    let data = ${finish(bodyFields)}`,
         ...(payload ? present(payload, (v) => [`    data = distilled.encode(${v})`]) : []),
       );
       if (form) {
         say('"application/x-www-form-urlencoded"');
-        bodyExpr = `http.ClientBody.Text { data: distilled.${target.wire?.flat ? "flat_" : ""}form_body(std.json.Value.parse(data) ?? .Null) }`;
+        bodyExpr = `http.ClientBody.Text { data: distilled.${target.wire?.flat ? "flat_" : ""}form_body(data) }`;
       } else {
         if (mediaType) say(str(mediaType));
         bodyExpr =
@@ -3116,16 +3163,16 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       refuse("bytes inside a JSON response");
     const reader: string[] = [];
     let outType: string;
-    let decode: string;
     const readHeaders = (into: string): string[] =>
       outHeaders.map((f) => {
-        if (f.binding === "code") return `    ${into}.${f.name} = .Some(res.status.to_i64())`;
+        if (f.binding === "code")
+          return `    ${into}.${f.name} = .Some(got.response.status.to_i64())`;
         if (f.binding === "prefix") {
           if (f.inner !== "Map<str, str>") refuse(`prefixed headers of type ${f.inner}`);
-          const all = `distilled.prefixed_headers(res, ${str(String(traitOf(f.traits, "httpPrefixHeaders")))})`;
+          const all = `distilled.prefixed_headers(got.response, ${str(String(traitOf(f.traits, "httpPrefixHeaders")))})`;
           return `    ${into}.${f.name} = ${f.kind === "plain" ? all : `.Some(${all})`}`;
         }
-        const value = `res.header(${str(f.wire)})`;
+        const value = `got.response.header(${str(f.wire)})`;
         if (f.inner === "str") return `    ${into}.${f.name} = ${value}`;
         if (f.inner === "i64") return `    ${into}.${f.name} = distilled.header_int(${value})`;
         if (f.inner === "bool")
@@ -3143,55 +3190,52 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         return refuse(`a response header of type ${f.inner}`);
       });
     const steps = aws?.protocol === "awsQuery" ? [`${local(op.id)}Result`] : [];
+    const response = "got.response";
+    /** What reads the answer as a `type`, or fails. */
     const bodyOf = (type: string): string =>
       xml && type !== "str"
         ? has(traits, "s3UnwrappedXmlOutput")
-          ? `aws.xml_unwrapped<${type}>(res, ${str(outBody[0].wire)})`
-          : `aws.xml_body<${type}>(res, [${steps.map(str).join(", ")}])`
+          ? `aws.xml_unwrapped<${type}>(${response})`
+          : `aws.xml_body<${type}>(${response}, [${steps.map(str).join(", ")}])`
         : type === "str" && target.root === "daytona_v2"
-          ? "try res.text()"
+          ? `${response}.text()`
           : TEXT_BODIES[type]
-            ? `distilled.${TEXT_BODIES[type]}(res)`
+            ? `got.${TEXT_BODIES[type]}()`
             : http.storage === true
-              ? `distilled.json_body<${type}>(azure.from_xml(res, ${str(
+              ? `distilled.Got.of(azure.from_xml(${response}, ${str(
                   xmlKind(outPayload ? outPayload.target : output),
-                )}, XML), mode)`
-              : `distilled.json_body<${type}>(res, mode)`;
+                )}, XML)).read<${type}>()`
+              : `got.read<${type}>()`;
+    /** What a success is read with. It fails with `http.ClientError`, or is empty for no answer. */
+    let read = "";
     if (download || events) {
       outType = "http.ClientHeaders";
-      decode = "";
     } else if (out.length === 0) {
       outType = "()";
-      decode = "{ _, _ => .Ok(()) }";
     } else if (outPayload && outHeaders.length === 0) {
       outType = typeOf(outPayload);
-      decode = `{ res, mode => ${bodyOf(outType)} }`;
+      read = bodyOf(outType);
     } else if (outHeaders.length === 0) {
       outType = typeName(output);
-      decode = `{ res, mode => ${bodyOf(outType)} }`;
+      read = bodyOf(outType);
     } else {
       outType = typeName(output);
       const fn = functions.take(`${name}_read`);
       reader.push(
-        `priv fn ${fn}(res: http.ClientResponse, mode: distilled.Mode) -> Result<${outType}, http.ClientError> {`,
-        ...(outPayload
-          ? [
-              `    let body: Result<${typeOf(outPayload)}, http.ClientError> = ${bodyOf(typeOf(outPayload))}`,
-              `    let value = match move body { .Ok(v) => ${outType} { ${outPayload.name}: v }, .Err(e) => return .Err(e) }`,
-            ]
-          : outBody.length
-            ? [
-                // The headers are not in the body, so strict mode reads the body as open.
-                `    let body: Result<${outType}, http.ClientError> = ${bodyOf(outType)}`,
-                "    let value = match move body { .Ok(v) => v, .Err(e) => return .Err(e) }",
-              ]
-            : [`    let value = ${outType} {}`]),
+        `priv fn ${fn}(got: distilled.Got) -> ${outType} needs { distilled.Validation } fails { http.ClientError } {`,
+        `    let value = ${
+          outPayload
+            ? `${outType} { ${outPayload.name}: ${bodyOf(typeOf(outPayload))}? }`
+            : outBody.length
+              ? `${bodyOf(outType)}?`
+              : `${outType} {}`
+        }`,
         ...readHeaders("value"),
-        "    .Ok(value)",
+        "    value",
         "}",
         "",
       );
-      decode = `{ res, mode => ${fn}(res, mode) }`;
+      read = `${fn}(got)`;
     }
 
     // ---- Which error a failure is, decided once ----
@@ -3208,7 +3252,10 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
             traitOf(traits, "graphql")
               ? {
                   ...r,
-                  when: `f.body_is("/errors/0/path/0", ${str(traitOf(traits, "graphql").field)}) && ${r.when}`,
+                  tests: [
+                    `.BodyIs { at: "/errors/0/path/0", is: ${str(traitOf(traits, "graphql").field)} }`,
+                    ...r.tests,
+                  ],
                 }
               : r,
           ),
@@ -3228,26 +3275,6 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       for (const [i, e] of target.serviceErrors.entries()) say(e, i + 1, e.status);
       own.push(...[...byStatus.values()].flatMap((rules) => (rules.length === 1 ? rules : [])));
     }
-    const matching: string[] = [];
-    let matchFn = q("api_match");
-    if (own.length) {
-      matchFn = functions.take(`${name}_match`);
-      const last = Math.min(...own.map((r) => r.tier));
-      const tiers = [...new Set([...own.map((r) => r.tier), ...serviceTiers])]
-        .filter((t) => t >= last)
-        .sort((a, b) => b - a);
-      matching.push(`priv fn ${matchFn}(f: distilled.Failure) -> distilled.Match {`);
-      for (const tier of tiers) {
-        for (const r of own.filter((r) => r.tier === tier)) {
-          matching.push(`    if ${r.when} { return ${r.match} }`);
-        }
-        if (serviceTiers.includes(tier) && tier !== last) {
-          matching.push(`    if ${q(`api_match_${tier}`)}(f) is .Some(m) { return m.clone() }`);
-        }
-      }
-      matching.push(`    ${q("api_match")}(f)`, "}", "");
-    }
-
     // ---- The call ----
     const telemetry = traitOf(traits, "operation") ?? {};
     const service =
@@ -3270,10 +3297,10 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       .filter(([, value]) => value !== null)
       .map(([name, value]) => `(${str(name)}, ${attr(value)})`);
     /** The lines that record what a member says of a call, from its value `v`. */
-    const factLines = (f: Field, rule: any, v: string): string[] => {
+    const factLines = (f: Field, rule: any, v: string, into = "about.facts"): string[] => {
       if (f.inner === "distilled.Secret" || f.inner.includes("Vec<u8>")) return [];
       const set = (value: string): string[] => [
-        `    distilled.set_fact(mut facts, ${str(rule.name)}, ${value})`,
+        `    distilled.set_fact(mut ${into}, ${str(rule.name)}, ${value})`,
       ];
       const isEnum = shapes[f.target]?.type === "enum";
       const words = f.inner === "str" ? `${v}.clone()` : isEnum ? `${v}.to_str()` : undefined;
@@ -3291,7 +3318,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       }
       const at = rule.field ? `/${String(rule.field).replaceAll(".", "/")}` : "";
       return [
-        `    distilled.push_fact(mut facts, ${str(rule.name)}, distilled.to_value(${v}), ${str(at)}, .${upperFirst(rule.transform ?? "plain")})`,
+        `    distilled.push_fact(mut ${into}, ${str(rule.name)}, distilled.to_value(${v}), ${str(at)}, .${upperFirst(rule.transform ?? "plain")})`,
       ];
     };
     const factRules = (f: Field): any[] => traitOf(f.traits, "attributes") ?? [];
@@ -3312,8 +3339,6 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           return lines.length ? present(f, () => lines) : [];
         }),
     );
-    const factual = told.length > 0 || telemetry.nameTemplate !== undefined;
-    const attributes = [...stated, ...inline];
     if (service) described = service;
     const policy = traitOf(traits, "policy");
     const override = policy
@@ -3321,29 +3346,58 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           .map(([k, v]) => `${snake(k)}: .Some(${k === "factor" ? Number(v).toFixed(2) : v})`)
           .join(", ")} }`
       : "";
-    const spanName = str(telemetry.name ?? `${upperFirst(target.root)}.${local(op.id)}`);
     const streamed = telemetry.stream;
-    const operation = `${service ? "described(" : ""}distilled.Operation { ${[
-      `name: ${telemetry.nameTemplate ? `distilled.span_name(${str(telemetry.nameTemplate)}, facts) ?? ${spanName}` : spanName}`,
-      `method: ${str(telemetry.method ?? `${upperFirst(target.root)}/${local(op.id)}`)}`,
-      `system: ${str(service?.system ?? target.system)}`,
+    const graphql: BloodGraphQL | undefined = traitOf(traits, "graphql");
+    if (graphql) {
+      outType = graphql.result;
+      read = `got.read<${outType}>()`;
+    }
+    const carrying = telemetry.inject !== undefined || telemetry.extract !== undefined;
+    const { told: shown, facts: secrets } = tellOf(
+      op,
+      fields,
+      output,
+      (f) => carrying || f === nextLink || special?.params.includes(plainName(f)) === true,
+    );
+    const limits = { ...policy, ...(graphql?.mutation ? { maxAttempts: 1 } : {}) };
+    /** What is known of the operation before it is called. */
+    const SPEC = specNames.take(plainName({ name } as Field).toUpperCase());
+    const constant = [
+      `priv const ${SPEC}: Vec<distilled.Spec> = [.{`,
+      "    api: @API@",
+      `    name: ${str(telemetry.name ?? `${upperFirst(target.root)}.${local(op.id)}`)}`,
+      `    method: ${str(telemetry.method ?? `${upperFirst(target.root)}/${local(op.id)}`)}`,
+      ...(telemetry.nameTemplate ? [`    name_template: ${str(telemetry.nameTemplate)}`] : []),
       ...(telemetry.kind && telemetry.kind !== "client"
-        ? [`kind: .${upperFirst(telemetry.kind)}`]
+        ? [`    kind: .${upperFirst(telemetry.kind)}`]
         : []),
-      `attributes: ${factual ? "facts" : `[${attributes.join(", ")}]`}`,
+      ...(stated.length ? [`    attributes: [${stated.join(", ")}]`] : []),
       ...(telemetry.copy
         ? [
-            `copies: [${Object.entries(telemetry.copy)
+            `    copies: [${Object.entries(telemetry.copy)
               .map(([from, to]) => `(${str(from)}, ${str(String(to))})`)
               .join(", ")}]`,
           ]
         : []),
+      ...(own.length ? ["    rules: [", ...emitRules(own).map((l) => `    ${l}`), "    ]"] : []),
+      ...(Object.keys(limits).length
+        ? [
+            `    retry: distilled.RetryOverride { ${Object.entries(limits)
+              .map(([k, v]) => `${snake(k)}: .Some(${k === "factor" ? Number(v).toFixed(2) : v})`)
+              .join(", ")} }`,
+          ]
+        : []),
+      ...(target.wholeBody?.(local(op.id))
+        ? ['    result_at: .Some("")']
+        : graphql
+          ? [`    result_at: .Some(${str(`/data/${graphql.field}`)})`]
+          : []),
       ...(streamed
         ? [
-            "until_read: true",
-            ...(streamed.member ? [`stream_member: ${str(streamed.member)}`] : []),
-            ...(streamed.firstChunk ? [`first_item: .Some(${str(streamed.firstChunk)})`] : []),
-            `item_facts: [${Object.entries<any[]>(streamed.events ?? {})
+            "    until_read: true",
+            ...(streamed.member ? [`    stream_member: ${str(streamed.member)}`] : []),
+            ...(streamed.firstChunk ? [`    first_item: .Some(${str(streamed.firstChunk)})`] : []),
+            `    item_facts: [${Object.entries<any[]>(streamed.events ?? {})
               .flatMap(([event, rules]) =>
                 rules.map(
                   (rule) =>
@@ -3353,10 +3407,24 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
               .join(", ")}]`,
           ]
         : []),
-    ].join(", ")}${override} }${service ? ")" : ""}`;
-    const facts = factual
-      ? [`    let facts: Vec<(str, distilled.Attr)> = [${attributes.join(", ")}]`, ...told]
-      : [];
+      ...secrets.map((l) => `    ${l}`),
+      "}]",
+      "",
+    ];
+    /** What only the call knows of itself, put together when someone records it. */
+    const tells: string[] = [
+      ...(inline.length ? [`    about.facts = [${inline.join(", ")}]`] : []),
+      ...told,
+      ...(shown.length
+        ? [`    if distilled.Telemetry.verbose() { about.told = [${shown.join(", ")}] }`]
+        : []),
+    ];
+    const about = [
+      "    let about = distilled.About {}",
+      ...(tells.length
+        ? ["    if distilled.Telemetry.records() {", ...tells.map((l) => `    ${l}`), "    }"]
+        : []),
+    ];
     // ---- Messages that carry the span ----
     const carried = telemetry.inject ?? telemetry.extract;
     const carrier = carried
@@ -3420,24 +3488,23 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         `req.${system.name} = .Some(kinds)`,
       );
     }
+    /** Where the call's messages carry its span, that begins before they are made. */
     const begins = injected.length
       ? [
-          ...facts,
-          `    let op = ${operation}`,
-          ...tellLines(op, fields, output, () => true),
-          "    let trace = distilled.Telemetry.start(op)",
-          "    op.begun = .Some(trace.clone())",
-          "    let req = req.clone()",
-          "    if trace.id != 0 {",
-          ...injected.map((l) => `        ${l}`),
-          "    }",
+          "    if about.begun is .None && distilled.Telemetry.records() {",
+          ...tells.map((l) => `    ${l}`),
+          `        let trace = distilled.begin_span(${SPEC}, mut about)`,
+          "        let req = req.clone()",
+          "        if trace.id != 0 {",
+          ...injected.map((l) => `            ${l}`),
+          "        }",
         ]
       : [];
     // ---- What the result says ----
     const noted = fieldsOf(output).flatMap((f) =>
       factRules(f).flatMap((rule) => {
         const plain = f.kind === "plain";
-        const lines = factLines(f, rule, plain ? `value.${f.name}` : "v");
+        const lines = factLines(f, rule, plain ? `value.${f.name}` : "v", "facts");
         if (lines.length === 0) return [];
         return plain
           ? lines
@@ -3461,17 +3528,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         "    }",
       );
     }
-    const noting =
-      noted.length > 0 && !target.send
-        ? [
-            "{ trace, value =>",
-            "        let facts: Vec<(str, distilled.Attr)> = []",
-            ...noted.map((l) => `    ${l}`),
-            "        facts",
-            "    }",
-          ].join("\n")
-        : undefined;
-    const hasHeaders = headerLines.length > 0;
+    const noting = noted.length > 0 && !target.send ? noted : undefined;
     // AWS and Tencent name none; a download or text can be of any type.
     const accept: string =
       aws?.protocol === "rpcv2Cbor"
@@ -3481,13 +3538,6 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           : target.root === "azure"
             ? (http.accept ?? "application/json")
             : (http.accept ?? (download || outType in TEXT_BODIES ? "*/*" : "application/json"));
-    const call = [
-      `method: http.Method.${method}`,
-      "target",
-      ...(hasHeaders || zipped ? ["headers"] : []),
-      ...(bodyExpr ? ["body: content"] : []),
-      ...(accept === "application/json" ? [] : [`accept: ${str(accept)}`]),
-    ].join(", ");
     const labelled =
       labels.length > 0 ||
       plane !== undefined ||
@@ -3504,7 +3554,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         return p.name in statics ? `.Some(${JSON.stringify(statics[p.name].value)})` : ".None";
       const value = `req.${f.name}`;
       if (f.kind === "patch" || !["str", "bool"].includes(f.inner))
-        refuse(`a ${f.type} that says where a call goes`);
+        refuse(`a ${f.inner} that says where a call goes`);
       return f.kind === "option" ? value : `.Some(${value}${f.inner === "str" ? ".clone()" : ""})`;
     });
     const routed = says.some((x) => x !== ".None");
@@ -3529,12 +3579,8 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
                 : at !== undefined
                   ? `${to("endpoint_at")}(${str(String(at).replace(/\/$/, ""))})${target.endpointFails?.length ? "?" : ""}`
                   : `${to("endpoint")}()${target.endpointFails?.length ? "?" : ""}`;
-    const graphql: BloodGraphQL | undefined = traitOf(traits, "graphql");
-    if (graphql) {
-      outType = graphql.result;
-      decode = `{ res, mode => distilled.json_body<${outType}>(res, mode) }`;
-    }
-    const endpointExpr = "to";
+    // Its API is known by the endpoint it is sent to.
+    constant[1] = `    api: ${apiFor(target.grpc && anonymous ? `${q("public_endpoint")}()` : place)}`;
     /** Whether the body is streamed, so that its signature leaves it out. */
     const unsigned =
       aws !== undefined &&
@@ -3557,20 +3603,27 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         : undefined;
     if (file && !upload) refuse("a file without a place to upload it");
     const ownToken = fields.find((f) => f.wire === target.tokenMember && f.kind === "option");
-    const tells = tellLines(
-      op,
-      fields,
-      output,
-      (f) => f === nextLink || special?.params.includes(plainName(f)) === true,
+    // The headers every call of the operation sends are its constant's, up to one that is not.
+    const fixed = headerLines.map(
+      (l) => /^ {4}headers\.push\((\("(?:[^"\\]|\\.)*", "(?:[^"\\$]|\\.)*"\))\)$/.exec(l)?.[1],
     );
+    const always = fixed.includes(undefined) ? fixed.slice(0, fixed.indexOf(undefined)) : fixed;
+    headerLines.splice(0, always.length);
+    if (always.length) constant.splice(4, 0, `    headers: [${always.join(", ")}]`);
+    const hasHeaders = headerLines.length > 0;
+    const call = [
+      `method: http.Method.${method}`,
+      "target",
+      ...(hasHeaders || zipped ? ["headers"] : []),
+      ...(bodyExpr ? ["body: content"] : []),
+      ...(accept === "application/json" ? [] : [`accept: ${str(accept)}`]),
+    ].join(", ");
     const setup = [
       ...planeLines,
       `    let to = ${anonymous && !plane ? `distilled.anonymous(${target.signsIn ? place.replace(/\b(endpoint(?:_at)?)\((.*)\)\?$/, "$1_unsigned($2)") : place})` : ownToken ? place.replace("endpoint()", `endpoint_with(req.${ownToken.name})`) : place}`,
       ...(target.tokenMember && !fields.some((f) => f.wire === target.tokenMember)
         ? ["    to.query = []"]
         : []),
-      ...(target.wholeBody?.(local(op.id)) ? ['    to.result_at = ""'] : []),
-      ...(graphql ? [`    to.result_at = ${str(`/data/${graphql.field}`)}`] : []),
       ...(unsigned
         ? [
             unsigned.kind === "plain"
@@ -3580,7 +3633,6 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         : []),
       ...hostLines,
       ...body,
-      ...begins,
       ...(routed && placedLabels.length
         ? [
             `    let _ = ${placedLabels.map((f) => `aws.rules.drop_label(mut target, to.base_url, req.${f.name})`).join(" || ")}`,
@@ -3604,8 +3656,6 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
             `    if req.${nextLink.name} is .Some(url) { call = distilled.follow_link(mut to, call, url, ${http.apiVersion === undefined || http.apiVersionHeader !== undefined ? '""' : str(`api-version=${http.apiVersion}`)})? }`,
           ]
         : []),
-      ...(begins.length ? [] : [...facts, `    let op = ${operation}`, ...tells]),
-      ...(graphql?.mutation ? ["    op.retry.max_attempts = .Some(1)"] : []),
     ];
     const raise = own.length
       ? [
@@ -3633,8 +3683,83 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       `    fails { ${[...fails, ...extra].join(", ")} } {`,
     ];
     const reqType = typeName(input);
-    const about = doc(traits["smithy.api#documentation"]);
-    const read = `{ f => ${matchFn}(f) }`;
+    const about_ = doc(traits["smithy.api#documentation"]);
+    /** The last lines of a function that sends the call. */
+    const settle = (type: string, value: string, pre: string[] = []): string[] =>
+      type === "()"
+        ? ["        .Got(got) => got.nothing()"]
+        : noting && pre.length === 0
+          ? [
+              "        .Got(got) => {",
+              `            let value = try ${value}`,
+              "            let facts: Vec<(str, distilled.Attr)> = []",
+              "            if distilled.Telemetry.records() && value is .Ok(value) {",
+              ...(noting.some((l) => l.includes("(trace,"))
+                ? ["                let trace = got.trace()"]
+                : []),
+              ...noting.map((l) => `            ${l}`),
+              "            }",
+              `            got.noted<${type}>(move value, facts)?`,
+              "        }",
+            ]
+          : [`        .Got(got) => ${asJson(type, value)}`];
+    const asJson = (type: string, value: string): string =>
+      value === `got.read<${type}>()`
+        ? `got.json<${type}>()?`
+        : `got.ended<${type}>(try ${value})?`;
+    /** A function that sends the call. One whose messages carry a span is in two parts: what it is
+     * called with, and then what is sent. */
+    const sends = (
+      fnName: string,
+      vis: string,
+      generics: string,
+      type: string,
+      notes: readonly string[],
+      lines: readonly string[],
+    ): string[] => {
+      if (!begins.length)
+        return [
+          ...notes,
+          `${vis} fn ${fnName}${generics}(req: ${reqType}) -> ${type}`,
+          ...effects(),
+          ...about,
+          ...lines,
+          "}",
+          "",
+        ];
+      const inner = functions.take(`${fnName}_carrying`);
+      return [
+        ...notes,
+        `${vis} fn ${fnName}${generics}(req: ${reqType}) -> ${type}`,
+        ...effects(),
+        "    let about = distilled.About {}",
+        ...begins,
+        `        return ${inner}(req, move about)?`,
+        "    }",
+        `    ${inner}(req, move about)?`,
+        "}",
+        "",
+        `priv fn ${inner}${generics}(req: ${reqType}, move about: distilled.About) -> ${type}`,
+        ...effects(),
+        ...lines,
+        "}",
+        "",
+      ];
+    };
+    /** The same for a function that calls the caller's: it cannot be handed on, so it is in one. */
+    const carried_in_place = begins.length
+      ? [
+          "    let about = distilled.About {}",
+          "    let req = req.clone()",
+          "    if distilled.Telemetry.records() {",
+          ...tells.map((l) => `    ${l}`),
+          `        let trace = distilled.begin_span(${SPEC}, mut about)`,
+          "        if trace.id != 0 {",
+          ...injected.map((l) => `            ${l}`),
+          "        }",
+          "    }",
+        ]
+      : about;
 
     /** How the frames of a stream become its items. */
     const framingOf = (mediaType: string | undefined): string => {
@@ -3667,10 +3792,10 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       if (method[2]) callbacks.add(op.id);
       // An empty message still reads as an object.
       const decoded = type === "()" ? "std.json.Value" : type;
-      const call = `op, to, target, ${bodyExpr ? "data" : '"{}"'}, ${ids.join(", ")}, ${q("options")}(), ${read}`;
+      const call = `${SPEC}, to, target, ${bodyExpr ? "data" : '"{}"'}, ${ids.join(", ")}, ${q("options")}(), move about`;
       return [
-        ...matching,
-        ...about,
+        ...constant,
+        ...about_,
         ...(method[2]
           ? [
               "/// Calls `f` with each message as it arrives.",
@@ -3679,11 +3804,10 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           : [`pub fn ${name}(req: ${reqType}) -> ${type}`]),
         `    needs { distilled.grpc.Runtime${credentials && `, ${credentials}`} }`,
         `    fails { ${[...fails.filter((f) => f !== "http.ClientError" && f !== "distilled.InvalidInput"), "distilled.InvalidInput"].join(", ")} } {`,
+        ...about,
         `    let to = ${anonymous ? `${q("public_endpoint")}()${target.endpointFails?.length ? "?" : ""}` : place}`,
         ...body,
         ...bodyLines,
-        ...facts,
-        `    let op = ${operation}`,
         method[2]
           ? `    match move distilled.grpc.json_stream<${q("Schema")}, ${decoded}>(${call}, { move item => f(move item) })? {`
           : `    match move distilled.grpc.json_call<${q("Schema")}, ${decoded}>(${call})? {`,
@@ -3708,19 +3832,18 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       });
       const framing = `.EventStream(distilled.EventStreamOptions { payloads: [${payloads.join(", ")}] })`;
       const each = xml
-        ? "{ move v => f(try { aws.FromXml.read<" +
-          type +
-          '>(v)? } catch { aws.BadXml { at } => fail distilled.StreamFailed { event: "", data: at } })? }'
+        ? `{ move v => f(aws.from_event<${type}>(v)?)? }`
         : "{ move item => f(move item)? }";
       return [
-        ...matching,
-        ...about,
+        ...constant,
+        ...about_,
         "/// Calls `f` with each event as it arrives, and returns the response's headers. `f` stops the",
         "/// stream by failing.",
         `pub fn ${name}(req: ${reqType}, f: (move ${type}) -> () fails E) -> http.ClientHeaders`,
         ...effects(["distilled.StreamFailed", "E"]),
+        ...carried_in_place,
         ...setup,
-        `    match move distilled.stream<${xml ? "std.json.Value" : type}>(op, ${endpointExpr}, call, ${read}, ${framing}, ${each})? {`,
+        `    match move distilled.stream<${xml ? "std.json.Value" : type}>(${SPEC}, to, move call, move about, ${framing}, ${each})? {`,
         "        .Done(headers) => headers",
         ...raise,
         "    }",
@@ -3736,13 +3859,14 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       callbacks.add(op.id);
       const framing = framingOf(streaming.mediaType);
       return [
-        ...matching,
-        ...about,
+        ...constant,
+        ...about_,
         "/// Calls `f` with each item as it arrives. `f` stops the stream by failing.",
         `pub fn ${name}(req: ${reqType}, f: (move ${item}) -> () fails E)`,
         ...effects(["distilled.StreamFailed", "E"]),
+        ...carried_in_place,
         ...setup,
-        `    match move distilled.stream<${item}>(op, ${endpointExpr}, call, ${read}, ${framing}, { move item => f(move item)? })? {`,
+        `    match move distilled.stream<${item}>(${SPEC}, to, move call, move about, ${framing}, { move item => f(move item)? })? {`,
         "        .Done(_) => {}",
         ...raise,
         "    }",
@@ -3754,13 +3878,14 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       callbacks.add(op.id);
       downloads.add(op.id);
       return [
-        ...matching,
-        ...about,
+        ...constant,
+        ...about_,
         "/// Calls `f` with each chunk of the body as it arrives, and returns the response's headers.",
         `pub fn ${name}(req: ${reqType}, f: ([u8]) -> () fails E) -> http.ClientHeaders`,
         ...effects(["E"]),
+        ...carried_in_place,
         ...setup,
-        `    match move distilled.download(op, ${endpointExpr}, call, ${read}, { chunk => f(chunk)? })? {`,
+        `    match move distilled.download(${SPEC}, to, move call, move about, { chunk => f(chunk)? })? {`,
         "        .Done(headers) => headers",
         ...raise,
         "    }",
@@ -3774,48 +3899,48 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     const strategy = target.strategyOf?.(local(op.id));
     const about_page = strategy === "cloudflarePaginate" && paginated?.mode === "page";
     const linked = paginated?.mode === "link" || info || about_page;
-    const fn = (
-      fnName: string,
-      vis: string,
-      type: string,
-      decoding: string,
-      note: string[],
-    ): string[] => [
-      ...note,
-      `${vis} fn ${fnName}${graphql?.generic ? "<T: distilled.graphql.Selection + std.Json>" : ""}(req: ${reqType}) -> ${type}`,
-      ...effects(),
-      ...setup,
-      noting && !linked
-        ? `    match move distilled.execute_noting(op, ${endpointExpr}, call, ${read}, ${decoding}, ${noting})? {`
-        : `    match move ${target.send ?? "distilled.execute"}(op, ${endpointExpr}, call, ${read}, ${decoding})? {`,
-      "        .Done(value) => value",
-      ...raise,
-      "    }",
-      "}",
-      "",
-    ];
-    const lines = [...matching, ...reader];
+    const generics = graphql?.generic ? "<T: distilled.graphql.Selection + std.Json>" : "";
+    const sent = `    match move ${target.send ?? "distilled.call"}(${SPEC}, to, move call, move about)? {`;
+    const lines = [...constant, ...reader];
     let fetch = name;
     if (linked) {
       fetch = functions.take(`${name}_linked`);
       const pair = `(${outType}, Option<str>)`;
-      const inner = decode.replace(/^\{ res, mode => | \}$/g, "");
-      const via = functions.take(`${name}_link`);
       lines.push(
-        `priv fn ${via}(res: http.ClientResponse, mode: distilled.Mode) -> Result<${pair}, http.ClientError> {`,
-        `    let body: Result<${outType}, http.ClientError> = ${inner}`,
-        `    match move body { .Ok(v) => .Ok((v, res.header(${str(info || about_page ? "x-distilled-result-info" : "link")}))), .Err(e) => .Err(e) }`,
-        "}",
-        "",
-        ...fn(fetch, "priv", pair, `{ res, mode => ${via}(res, mode) }`, []),
-        ...about,
+        ...sends(
+          fetch,
+          "priv",
+          generics,
+          pair,
+          [],
+          [
+            ...setup,
+            sent,
+            "        .Got(got) => {",
+            `            let link = got.response.header(${str(info || about_page ? "x-distilled-result-info" : "link")})`,
+            `            (${asJson(outType, read)}, link)`,
+            "        }",
+            ...raise,
+            "    }",
+          ],
+        ),
+        ...about_,
         `pub fn ${name}(req: ${reqType}) -> ${outType}`,
         ...effects(),
         `    ${fetch}(req)?.0`,
         "}",
         "",
       );
-    } else lines.push(...fn(name, "pub", outType, decode, about));
+    } else
+      lines.push(
+        ...sends(name, "pub", generics, outType, about_, [
+          ...setup,
+          sent,
+          ...settle(outType, read),
+          ...raise,
+          "    }",
+        ]),
+      );
     if (file && http.media?.resumable === true) {
       // The setup of the call, with the session's request in place of the file's.
       const from = setup.findIndex((l) => l.includes("distilled.media_call("));
@@ -3828,31 +3953,38 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         opens.splice(from + 1, 1);
         opens.splice(from - 1, 1);
       }
-      const settle = (done: string): string[] => [
-        `        .Done(value) => ${done}`,
-        ...raise,
-        "    }",
-        "}",
-        "",
-      ];
-      const read1 = decode
-        .replace(/^\{ (res|_), (mode|_) => /, "{ $1 => ")
-        .replaceAll("mode", "distilled.Mode.AdditionalProperties");
       lines.push(
         `/// Opens a session to upload the file of \`${name}\` in chunks, and returns its URL. The file in`,
         "/// `req` is not read.",
         `pub fn ${functions.take(`${name}_open`)}(req: ${reqType}, file: distilled.SessionFile) -> distilled.Secret`,
         ...effects(),
+        ...about,
         ...opens,
-        `    match move distilled.execute(op, to, call, ${read}, { res, _ => distilled.opened_session(res) })? {`,
-        ...settle("value"),
+        `    match move distilled.call(${SPEC}, to, move call, move about)? {`,
+        "        .Got(got) => got.ended<distilled.Secret>(distilled.opened_session(got.response))?",
+        ...raise,
+        "    }",
+        "}",
+        "",
         `/// Sends a chunk to a session \`${name}_open\` opened, or with no bytes asks what it has.`,
         `pub fn ${functions.take(`${name}_send`)}(session: distilled.Secret, chunk: distilled.Chunk) -> distilled.Progress<${outType}>`,
         `    needs { distilled.Runtime${credentials && `, ${credentials}`} }`,
         `    fails { ${fails.filter((f) => f !== "distilled.InvalidInput" && f !== "std.os.Errno").join(", ")} } {`,
         `    let to = ${place}`,
-        `    match move distilled.send_chunk<${outType}>(to, session, chunk, ${read}, ${read1})? {`,
-        ...settle("value"),
+        `    match move distilled.send_chunk(${SPEC}, to, session, chunk)? {`,
+        "        .Incomplete { next } => .Incomplete { next }",
+        ...(outType === "()"
+          ? ["        .Whole { .. } => .Complete(())"]
+          : [
+              "        .Whole { response } => {",
+              "            let got = distilled.Got.of(move response)",
+              `            .Complete(${read}?)`,
+              "        }",
+            ]),
+        ...raise,
+        "    }",
+        "}",
+        "",
       );
     }
     if (streamWhen) {
@@ -3876,8 +4008,9 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         ...effects(["distilled.StreamFailed", "E"]),
         "    let req = req.clone()",
         ...ask,
+        ...about,
         ...setup,
-        `    match move distilled.stream<${item}>(op, ${endpointExpr}, call, ${read}, ${framingOf(undefined)}, { move item => f(move item)? })? {`,
+        `    match move distilled.stream<${item}>(${SPEC}, to, move call, move about, ${framingOf(undefined)}, { move item => f(move item)? })? {`,
         "        .Done(_) => {}",
         ...raise,
         "    }",
@@ -4712,7 +4845,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     types: file(target.namespace, types),
     errors: file(target.namespace, errors),
     operations: file(target.namespace, [
-      ...(operations.length ? describe() : []),
+      ...describe(),
       ...(Object.keys(xmlTable).length
         ? [
             "/// How the types of this service's XML bodies are spelled: see `azure.xml_document`.",

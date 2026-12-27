@@ -18,11 +18,16 @@ pub layer Credentials.Of(move config: Config): Credentials {
     fn resolve() -> Config { config.clone() }
 }
 
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/error/reason", "/message", "/error"]
+    only_with: [("/error/reason", "/error/kind")]
+    code_at: ["/code"]
+    words: .Kinded
+}
+
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
-    distilled.Endpoint {
-        base_url: distilled.trim_slashes(Credentials.resolve().url), message_at: ["/error/reason", "/message", "/error"], only_with: [("/error/reason", "/error/kind")], code_at: ["/code"],
-        words: .Kinded,
-    }
+    distilled.Endpoint { base_url: distilled.trim_slashes(Credentials.resolve().url) }
 }
 
 /// [[endpoint]], for operations served from the base URL `place`.

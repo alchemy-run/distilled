@@ -15,7 +15,7 @@ pub struct AbortEnvironmentUpdateResponse {
 }
 
 impl aws.FromXml for AbortEnvironmentUpdateResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AbortEnvironmentUpdateResponse {
         }
     }
@@ -30,7 +30,7 @@ pub enum ActionHistoryStatus {
     Other(str)
 }
 
-impl aws.FromXml for ActionHistoryStatus { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ActionHistoryStatus.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ActionHistoryStatus { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ActionHistoryStatus.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum ActionStatus {
@@ -42,9 +42,9 @@ pub enum ActionStatus {
     Other(str)
 }
 
-impl aws.Query for ActionStatus { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for ActionStatus { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for ActionStatus { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ActionStatus.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ActionStatus { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ActionStatus.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum ActionType {
@@ -55,7 +55,7 @@ pub enum ActionType {
     Other(str)
 }
 
-impl aws.FromXml for ActionType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ActionType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ActionType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ActionType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum AmiArchitecture {
@@ -65,7 +65,7 @@ pub enum AmiArchitecture {
     Other(str)
 }
 
-impl aws.FromXml for AmiArchitecture { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { AmiArchitecture.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for AmiArchitecture { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { AmiArchitecture.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Describes the properties of an application.</p>
 pub struct ApplicationDescription {
@@ -88,16 +88,16 @@ pub struct ApplicationDescription {
 }
 
 impl aws.FromXml for ApplicationDescription {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ApplicationDescription {
-            application_arn: aws.read_opt<str>(v, "ApplicationArn")?,
-            application_name: aws.read_opt<str>(v, "ApplicationName")?,
-            description: aws.read_opt<str>(v, "Description")?,
-            date_created: aws.read_opt<str>(v, "DateCreated")?,
-            date_updated: aws.read_opt<str>(v, "DateUpdated")?,
-            versions: aws.read_list<str>(v, "Versions", "member")?,
-            configuration_templates: aws.read_list<str>(v, "ConfigurationTemplates", "member")?,
-            resource_lifecycle_config: aws.read_opt<ApplicationResourceLifecycleConfig>(v, "ResourceLifecycleConfig")?,
+            application_arn: aws.read_opt<str>(d, at, "ApplicationArn")?,
+            application_name: aws.read_opt<str>(d, at, "ApplicationName")?,
+            description: aws.read_opt<str>(d, at, "Description")?,
+            date_created: aws.read_opt<str>(d, at, "DateCreated")?,
+            date_updated: aws.read_opt<str>(d, at, "DateUpdated")?,
+            versions: aws.read_list<str>(d, at, "Versions", "member")?,
+            configuration_templates: aws.read_list<str>(d, at, "ConfigurationTemplates", "member")?,
+            resource_lifecycle_config: aws.read_opt<ApplicationResourceLifecycleConfig>(d, at, "ResourceLifecycleConfig")?,
         }
     }
 }
@@ -109,9 +109,9 @@ pub struct ApplicationDescriptionMessage {
 }
 
 impl aws.FromXml for ApplicationDescriptionMessage {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ApplicationDescriptionMessage {
-            application: aws.read_opt<ApplicationDescription>(v, "Application")?,
+            application: aws.read_opt<ApplicationDescription>(d, at, "Application")?,
         }
     }
 }
@@ -123,9 +123,9 @@ pub struct ApplicationDescriptionsMessage {
 }
 
 impl aws.FromXml for ApplicationDescriptionsMessage {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ApplicationDescriptionsMessage {
-            applications: aws.read_list<ApplicationDescription>(v, "Applications", "member")?,
+            applications: aws.read_list<ApplicationDescription>(d, at, "Applications", "member")?,
         }
     }
 }
@@ -148,12 +148,12 @@ pub struct ApplicationMetrics {
 }
 
 impl aws.FromXml for ApplicationMetrics {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ApplicationMetrics {
-            duration: aws.read_opt<i64>(v, "Duration")?,
-            request_count: aws.read_opt<i64>(v, "RequestCount")?,
-            status_codes: aws.read_opt<StatusCodes>(v, "StatusCodes")?,
-            latency: aws.read_opt<Latency>(v, "Latency")?,
+            duration: aws.read_opt<i64>(d, at, "Duration")?,
+            request_count: aws.read_opt<i64>(d, at, "RequestCount")?,
+            status_codes: aws.read_opt<StatusCodes>(d, at, "StatusCodes")?,
+            latency: aws.read_opt<Latency>(d, at, "Latency")?,
         }
     }
 }
@@ -177,17 +177,17 @@ pub struct ApplicationResourceLifecycleConfig {
 }
 
 impl aws.Query for ApplicationResourceLifecycleConfig {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.service_role is .Some(v) { aws.Query.push<str>(v, aws.under(name, "ServiceRole"), mut out) }
         if x.version_lifecycle_config is .Some(v) { aws.Query.push<ApplicationVersionLifecycleConfig>(v, aws.under(name, "VersionLifecycleConfig"), mut out) }
     }
 }
 
 impl aws.FromXml for ApplicationResourceLifecycleConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ApplicationResourceLifecycleConfig {
-            service_role: aws.read_opt<str>(v, "ServiceRole")?,
-            version_lifecycle_config: aws.read_opt<ApplicationVersionLifecycleConfig>(v, "VersionLifecycleConfig")?,
+            service_role: aws.read_opt<str>(d, at, "ServiceRole")?,
+            version_lifecycle_config: aws.read_opt<ApplicationVersionLifecycleConfig>(d, at, "VersionLifecycleConfig")?,
         }
     }
 }
@@ -200,10 +200,10 @@ pub struct ApplicationResourceLifecycleDescriptionMessage {
 }
 
 impl aws.FromXml for ApplicationResourceLifecycleDescriptionMessage {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ApplicationResourceLifecycleDescriptionMessage {
-            application_name: aws.read_opt<str>(v, "ApplicationName")?,
-            resource_lifecycle_config: aws.read_opt<ApplicationResourceLifecycleConfig>(v, "ResourceLifecycleConfig")?,
+            application_name: aws.read_opt<str>(d, at, "ApplicationName")?,
+            resource_lifecycle_config: aws.read_opt<ApplicationResourceLifecycleConfig>(d, at, "ResourceLifecycleConfig")?,
         }
     }
 }
@@ -259,21 +259,21 @@ pub struct ApplicationVersionDescription {
 }
 
 impl aws.FromXml for ApplicationVersionDescription {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ApplicationVersionDescription {
-            application_version_arn: aws.read_opt<str>(v, "ApplicationVersionArn")?,
-            application_name: aws.read_opt<str>(v, "ApplicationName")?,
-            description: aws.read_opt<str>(v, "Description")?,
-            version_label: aws.read_opt<str>(v, "VersionLabel")?,
-            source_build_information: aws.read_opt<SourceBuildInformation>(v, "SourceBuildInformation")?,
-            build_arn: aws.read_opt<str>(v, "BuildArn")?,
-            source_bundle: aws.read_opt<S3Location>(v, "SourceBundle")?,
-            image_source: aws.read_opt<ImageSource>(v, "ImageSource")?,
-            image_build_configuration: aws.read_opt<ImageBuildConfiguration>(v, "ImageBuildConfiguration")?,
-            process: aws.read_opt<bool>(v, "Process")?,
-            date_created: aws.read_opt<str>(v, "DateCreated")?,
-            date_updated: aws.read_opt<str>(v, "DateUpdated")?,
-            status: aws.read_opt<ApplicationVersionStatus>(v, "Status")?,
+            application_version_arn: aws.read_opt<str>(d, at, "ApplicationVersionArn")?,
+            application_name: aws.read_opt<str>(d, at, "ApplicationName")?,
+            description: aws.read_opt<str>(d, at, "Description")?,
+            version_label: aws.read_opt<str>(d, at, "VersionLabel")?,
+            source_build_information: aws.read_opt<SourceBuildInformation>(d, at, "SourceBuildInformation")?,
+            build_arn: aws.read_opt<str>(d, at, "BuildArn")?,
+            source_bundle: aws.read_opt<S3Location>(d, at, "SourceBundle")?,
+            image_source: aws.read_opt<ImageSource>(d, at, "ImageSource")?,
+            image_build_configuration: aws.read_opt<ImageBuildConfiguration>(d, at, "ImageBuildConfiguration")?,
+            process: aws.read_opt<bool>(d, at, "Process")?,
+            date_created: aws.read_opt<str>(d, at, "DateCreated")?,
+            date_updated: aws.read_opt<str>(d, at, "DateUpdated")?,
+            status: aws.read_opt<ApplicationVersionStatus>(d, at, "Status")?,
         }
     }
 }
@@ -285,9 +285,9 @@ pub struct ApplicationVersionDescriptionMessage {
 }
 
 impl aws.FromXml for ApplicationVersionDescriptionMessage {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ApplicationVersionDescriptionMessage {
-            application_version: aws.read_opt<ApplicationVersionDescription>(v, "ApplicationVersion")?,
+            application_version: aws.read_opt<ApplicationVersionDescription>(d, at, "ApplicationVersion")?,
         }
     }
 }
@@ -303,10 +303,10 @@ pub struct ApplicationVersionDescriptionsMessage {
 }
 
 impl aws.FromXml for ApplicationVersionDescriptionsMessage {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ApplicationVersionDescriptionsMessage {
-            application_versions: aws.read_list<ApplicationVersionDescription>(v, "ApplicationVersions", "member")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            application_versions: aws.read_list<ApplicationVersionDescription>(d, at, "ApplicationVersions", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -326,17 +326,17 @@ pub struct ApplicationVersionLifecycleConfig {
 }
 
 impl aws.Query for ApplicationVersionLifecycleConfig {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.max_count_rule is .Some(v) { aws.Query.push<MaxCountRule>(v, aws.under(name, "MaxCountRule"), mut out) }
         if x.max_age_rule is .Some(v) { aws.Query.push<MaxAgeRule>(v, aws.under(name, "MaxAgeRule"), mut out) }
     }
 }
 
 impl aws.FromXml for ApplicationVersionLifecycleConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ApplicationVersionLifecycleConfig {
-            max_count_rule: aws.read_opt<MaxCountRule>(v, "MaxCountRule")?,
-            max_age_rule: aws.read_opt<MaxAgeRule>(v, "MaxAgeRule")?,
+            max_count_rule: aws.read_opt<MaxCountRule>(d, at, "MaxCountRule")?,
+            max_age_rule: aws.read_opt<MaxAgeRule>(d, at, "MaxAgeRule")?,
         }
     }
 }
@@ -352,7 +352,7 @@ pub enum ApplicationVersionStatus {
     Other(str)
 }
 
-impl aws.FromXml for ApplicationVersionStatus { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ApplicationVersionStatus.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ApplicationVersionStatus { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ApplicationVersionStatus.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Request to execute a scheduled managed action immediately.</p>
 pub struct ApplyEnvironmentManagedActionRequest {
@@ -377,12 +377,12 @@ pub struct ApplyEnvironmentManagedActionResult {
 }
 
 impl aws.FromXml for ApplyEnvironmentManagedActionResult {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ApplyEnvironmentManagedActionResult {
-            action_id: aws.read_opt<str>(v, "ActionId")?,
-            action_description: aws.read_opt<str>(v, "ActionDescription")?,
-            action_type: aws.read_opt<ActionType>(v, "ActionType")?,
-            status: aws.read_opt<str>(v, "Status")?,
+            action_id: aws.read_opt<str>(d, at, "ActionId")?,
+            action_description: aws.read_opt<str>(d, at, "ActionDescription")?,
+            action_type: aws.read_opt<ActionType>(d, at, "ActionType")?,
+            status: aws.read_opt<str>(d, at, "Status")?,
         }
     }
 }
@@ -395,9 +395,9 @@ pub enum ArchitectureType {
     Other(str)
 }
 
-impl aws.Query for ArchitectureType { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for ArchitectureType { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for ArchitectureType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ArchitectureType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ArchitectureType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ArchitectureType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Request to add or change the operations role used by an environment.</p>
 pub struct AssociateEnvironmentOperationsRoleMessage {
@@ -412,7 +412,7 @@ pub struct AssociateEnvironmentOperationsRoleResponse {
 }
 
 impl aws.FromXml for AssociateEnvironmentOperationsRoleResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AssociateEnvironmentOperationsRoleResponse {
         }
     }
@@ -425,9 +425,9 @@ pub struct AutoScalingGroup {
 }
 
 impl aws.FromXml for AutoScalingGroup {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AutoScalingGroup {
-            name: aws.read_opt<str>(v, "Name")?,
+            name: aws.read_opt<str>(d, at, "Name")?,
         }
     }
 }
@@ -459,7 +459,7 @@ pub struct BuildConfiguration {
 }
 
 impl aws.Query for BuildConfiguration {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.artifact_name is .Some(v) { aws.Query.push<str>(v, aws.under(name, "ArtifactName"), mut out) }
         aws.Query.push<str>(x.code_build_service_role, aws.under(name, "CodeBuildServiceRole"), mut out)
         if x.compute_type is .Some(v) { aws.Query.push<ComputeType>(v, aws.under(name, "ComputeType"), mut out) }
@@ -475,9 +475,9 @@ pub struct Builder {
 }
 
 impl aws.FromXml for Builder {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Builder {
-            arn: aws.read_opt<str>(v, "ARN")?,
+            arn: aws.read_opt<str>(d, at, "ARN")?,
         }
     }
 }
@@ -500,10 +500,10 @@ pub struct CheckDNSAvailabilityResultMessage {
 }
 
 impl aws.FromXml for CheckDNSAvailabilityResultMessage {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CheckDNSAvailabilityResultMessage {
-            available: aws.read_opt<bool>(v, "Available")?,
-            fully_qualified_cname: aws.read_opt<str>(v, "FullyQualifiedCNAME")?,
+            available: aws.read_opt<bool>(d, at, "Available")?,
+            fully_qualified_cname: aws.read_opt<str>(d, at, "FullyQualifiedCNAME")?,
         }
     }
 }
@@ -515,9 +515,9 @@ pub struct Cluster {
 }
 
 impl aws.FromXml for Cluster {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Cluster {
-            cluster_arn: aws.read_opt<str>(v, "ClusterArn")?,
+            cluster_arn: aws.read_opt<str>(d, at, "ClusterArn")?,
         }
     }
 }
@@ -548,9 +548,9 @@ pub enum ComputeType {
     Other(str)
 }
 
-impl aws.Query for ComputeType { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for ComputeType { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for ComputeType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ComputeType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ComputeType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ComputeType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum ConfigurationDeploymentStatus {
@@ -561,7 +561,7 @@ pub enum ConfigurationDeploymentStatus {
     Other(str)
 }
 
-impl aws.FromXml for ConfigurationDeploymentStatus { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ConfigurationDeploymentStatus.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ConfigurationDeploymentStatus { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ConfigurationDeploymentStatus.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Describes the possible values for a configuration option.</p>
 pub struct ConfigurationOptionDescription {
@@ -612,19 +612,19 @@ pub struct ConfigurationOptionDescription {
 }
 
 impl aws.FromXml for ConfigurationOptionDescription {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ConfigurationOptionDescription {
-            r#namespace: aws.read_opt<str>(v, "Namespace")?,
-            name: aws.read_opt<str>(v, "Name")?,
-            default_value: aws.read_opt<str>(v, "DefaultValue")?,
-            change_severity: aws.read_opt<str>(v, "ChangeSeverity")?,
-            user_defined: aws.read_opt<bool>(v, "UserDefined")?,
-            value_type: aws.read_opt<ConfigurationOptionValueType>(v, "ValueType")?,
-            value_options: aws.read_list<str>(v, "ValueOptions", "member")?,
-            min_value: aws.read_opt<i64>(v, "MinValue")?,
-            max_value: aws.read_opt<i64>(v, "MaxValue")?,
-            max_length: aws.read_opt<i64>(v, "MaxLength")?,
-            regex: aws.read_opt<OptionRestrictionRegex>(v, "Regex")?,
+            r#namespace: aws.read_opt<str>(d, at, "Namespace")?,
+            name: aws.read_opt<str>(d, at, "Name")?,
+            default_value: aws.read_opt<str>(d, at, "DefaultValue")?,
+            change_severity: aws.read_opt<str>(d, at, "ChangeSeverity")?,
+            user_defined: aws.read_opt<bool>(d, at, "UserDefined")?,
+            value_type: aws.read_opt<ConfigurationOptionValueType>(d, at, "ValueType")?,
+            value_options: aws.read_list<str>(d, at, "ValueOptions", "member")?,
+            min_value: aws.read_opt<i64>(d, at, "MinValue")?,
+            max_value: aws.read_opt<i64>(d, at, "MaxValue")?,
+            max_length: aws.read_opt<i64>(d, at, "MaxLength")?,
+            regex: aws.read_opt<OptionRestrictionRegex>(d, at, "Regex")?,
         }
     }
 }
@@ -640,11 +640,11 @@ pub struct ConfigurationOptionsDescription {
 }
 
 impl aws.FromXml for ConfigurationOptionsDescription {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ConfigurationOptionsDescription {
-            solution_stack_name: aws.read_opt<str>(v, "SolutionStackName")?,
-            platform_arn: aws.read_opt<str>(v, "PlatformArn")?,
-            options: aws.read_list<ConfigurationOptionDescription>(v, "Options", "member")?,
+            solution_stack_name: aws.read_opt<str>(d, at, "SolutionStackName")?,
+            platform_arn: aws.read_opt<str>(d, at, "PlatformArn")?,
+            options: aws.read_list<ConfigurationOptionDescription>(d, at, "Options", "member")?,
         }
     }
 }
@@ -667,7 +667,7 @@ pub struct ConfigurationOptionSetting {
 }
 
 impl aws.Query for ConfigurationOptionSetting {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.resource_name is .Some(v) { aws.Query.push<str>(v, aws.under(name, "ResourceName"), mut out) }
         if x.r#namespace is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Namespace"), mut out) }
         if x.option_name is .Some(v) { aws.Query.push<str>(v, aws.under(name, "OptionName"), mut out) }
@@ -676,12 +676,12 @@ impl aws.Query for ConfigurationOptionSetting {
 }
 
 impl aws.FromXml for ConfigurationOptionSetting {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ConfigurationOptionSetting {
-            resource_name: aws.read_opt<str>(v, "ResourceName")?,
-            r#namespace: aws.read_opt<str>(v, "Namespace")?,
-            option_name: aws.read_opt<str>(v, "OptionName")?,
-            value: aws.read_opt<str>(v, "Value")?,
+            resource_name: aws.read_opt<str>(d, at, "ResourceName")?,
+            r#namespace: aws.read_opt<str>(d, at, "Namespace")?,
+            option_name: aws.read_opt<str>(d, at, "OptionName")?,
+            value: aws.read_opt<str>(d, at, "Value")?,
         }
     }
 }
@@ -694,7 +694,7 @@ pub enum ConfigurationOptionValueType {
     Other(str)
 }
 
-impl aws.FromXml for ConfigurationOptionValueType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ConfigurationOptionValueType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ConfigurationOptionValueType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ConfigurationOptionValueType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Describes the settings for a configuration set.</p>
 pub struct ConfigurationSettingsDescription {
@@ -730,18 +730,18 @@ pub struct ConfigurationSettingsDescription {
 }
 
 impl aws.FromXml for ConfigurationSettingsDescription {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ConfigurationSettingsDescription {
-            solution_stack_name: aws.read_opt<str>(v, "SolutionStackName")?,
-            platform_arn: aws.read_opt<str>(v, "PlatformArn")?,
-            application_name: aws.read_opt<str>(v, "ApplicationName")?,
-            template_name: aws.read_opt<str>(v, "TemplateName")?,
-            description: aws.read_opt<str>(v, "Description")?,
-            environment_name: aws.read_opt<str>(v, "EnvironmentName")?,
-            deployment_status: aws.read_opt<ConfigurationDeploymentStatus>(v, "DeploymentStatus")?,
-            date_created: aws.read_opt<str>(v, "DateCreated")?,
-            date_updated: aws.read_opt<str>(v, "DateUpdated")?,
-            option_settings: aws.read_list<ConfigurationOptionSetting>(v, "OptionSettings", "member")?,
+            solution_stack_name: aws.read_opt<str>(d, at, "SolutionStackName")?,
+            platform_arn: aws.read_opt<str>(d, at, "PlatformArn")?,
+            application_name: aws.read_opt<str>(d, at, "ApplicationName")?,
+            template_name: aws.read_opt<str>(d, at, "TemplateName")?,
+            description: aws.read_opt<str>(d, at, "Description")?,
+            environment_name: aws.read_opt<str>(d, at, "EnvironmentName")?,
+            deployment_status: aws.read_opt<ConfigurationDeploymentStatus>(d, at, "DeploymentStatus")?,
+            date_created: aws.read_opt<str>(d, at, "DateCreated")?,
+            date_updated: aws.read_opt<str>(d, at, "DateUpdated")?,
+            option_settings: aws.read_list<ConfigurationOptionSetting>(d, at, "OptionSettings", "member")?,
         }
     }
 }
@@ -753,9 +753,9 @@ pub struct ConfigurationSettingsDescriptions {
 }
 
 impl aws.FromXml for ConfigurationSettingsDescriptions {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ConfigurationSettingsDescriptions {
-            configuration_settings: aws.read_list<ConfigurationSettingsDescription>(v, "ConfigurationSettings", "member")?,
+            configuration_settings: aws.read_list<ConfigurationSettingsDescription>(d, at, "ConfigurationSettings", "member")?,
         }
     }
 }
@@ -767,9 +767,9 @@ pub struct ConfigurationSettingsValidationMessages {
 }
 
 impl aws.FromXml for ConfigurationSettingsValidationMessages {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ConfigurationSettingsValidationMessages {
-            messages: aws.read_list<ValidationMessage>(v, "Messages", "member")?,
+            messages: aws.read_list<ValidationMessage>(d, at, "Messages", "member")?,
         }
     }
 }
@@ -803,16 +803,16 @@ pub struct CPUUtilization {
 }
 
 impl aws.FromXml for CPUUtilization {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CPUUtilization {
-            user: aws.read_opt<f64>(v, "User")?,
-            nice: aws.read_opt<f64>(v, "Nice")?,
-            system: aws.read_opt<f64>(v, "System")?,
-            idle: aws.read_opt<f64>(v, "Idle")?,
-            io_wait: aws.read_opt<f64>(v, "IOWait")?,
-            irq: aws.read_opt<f64>(v, "IRQ")?,
-            soft_irq: aws.read_opt<f64>(v, "SoftIRQ")?,
-            privileged: aws.read_opt<f64>(v, "Privileged")?,
+            user: aws.read_opt<f64>(d, at, "User")?,
+            nice: aws.read_opt<f64>(d, at, "Nice")?,
+            system: aws.read_opt<f64>(d, at, "System")?,
+            idle: aws.read_opt<f64>(d, at, "Idle")?,
+            io_wait: aws.read_opt<f64>(d, at, "IOWait")?,
+            irq: aws.read_opt<f64>(d, at, "IRQ")?,
+            soft_irq: aws.read_opt<f64>(d, at, "SoftIRQ")?,
+            privileged: aws.read_opt<f64>(d, at, "Privileged")?,
         }
     }
 }
@@ -1039,10 +1039,10 @@ pub struct CreatePlatformVersionResult {
 }
 
 impl aws.FromXml for CreatePlatformVersionResult {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreatePlatformVersionResult {
-            platform_summary: aws.read_opt<PlatformSummary>(v, "PlatformSummary")?,
-            builder: aws.read_opt<Builder>(v, "Builder")?,
+            platform_summary: aws.read_opt<PlatformSummary>(d, at, "PlatformSummary")?,
+            builder: aws.read_opt<Builder>(d, at, "Builder")?,
         }
     }
 }
@@ -1057,9 +1057,9 @@ pub struct CreateStorageLocationResultMessage {
 }
 
 impl aws.FromXml for CreateStorageLocationResultMessage {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateStorageLocationResultMessage {
-            s3_bucket: aws.read_opt<str>(v, "S3Bucket")?,
+            s3_bucket: aws.read_opt<str>(d, at, "S3Bucket")?,
         }
     }
 }
@@ -1073,10 +1073,10 @@ pub struct CustomAmi {
 }
 
 impl aws.FromXml for CustomAmi {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CustomAmi {
-            virtualization_type: aws.read_opt<str>(v, "VirtualizationType")?,
-            image_id: aws.read_opt<str>(v, "ImageId")?,
+            virtualization_type: aws.read_opt<str>(d, at, "VirtualizationType")?,
+            image_id: aws.read_opt<str>(d, at, "ImageId")?,
         }
     }
 }
@@ -1091,10 +1091,10 @@ pub struct DefaultAmi {
 }
 
 impl aws.FromXml for DefaultAmi {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DefaultAmi {
-            architecture: aws.read_opt<AmiArchitecture>(v, "Architecture")?,
-            image_id: aws.read_opt<str>(v, "ImageId")?,
+            architecture: aws.read_opt<AmiArchitecture>(d, at, "Architecture")?,
+            image_id: aws.read_opt<str>(d, at, "ImageId")?,
         }
     }
 }
@@ -1112,7 +1112,7 @@ pub struct DeleteApplicationResponse {
 }
 
 impl aws.FromXml for DeleteApplicationResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteApplicationResponse {
         }
     }
@@ -1134,7 +1134,7 @@ pub struct DeleteApplicationVersionResponse {
 }
 
 impl aws.FromXml for DeleteApplicationVersionResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteApplicationVersionResponse {
         }
     }
@@ -1152,7 +1152,7 @@ pub struct DeleteConfigurationTemplateResponse {
 }
 
 impl aws.FromXml for DeleteConfigurationTemplateResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteConfigurationTemplateResponse {
         }
     }
@@ -1170,7 +1170,7 @@ pub struct DeleteEnvironmentConfigurationResponse {
 }
 
 impl aws.FromXml for DeleteEnvironmentConfigurationResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteEnvironmentConfigurationResponse {
         }
     }
@@ -1187,9 +1187,9 @@ pub struct DeletePlatformVersionResult {
 }
 
 impl aws.FromXml for DeletePlatformVersionResult {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeletePlatformVersionResult {
-            platform_summary: aws.read_opt<PlatformSummary>(v, "PlatformSummary")?,
+            platform_summary: aws.read_opt<PlatformSummary>(d, at, "PlatformSummary")?,
         }
     }
 }
@@ -1211,12 +1211,12 @@ pub struct Deployment {
 }
 
 impl aws.FromXml for Deployment {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Deployment {
-            version_label: aws.read_opt<str>(v, "VersionLabel")?,
-            deployment_id: aws.read_opt<i64>(v, "DeploymentId")?,
-            status: aws.read_opt<str>(v, "Status")?,
-            deployment_time: aws.read_opt<str>(v, "DeploymentTime")?,
+            version_label: aws.read_opt<str>(d, at, "VersionLabel")?,
+            deployment_id: aws.read_opt<i64>(d, at, "DeploymentId")?,
+            status: aws.read_opt<str>(d, at, "Status")?,
+            deployment_time: aws.read_opt<str>(d, at, "DeploymentTime")?,
         }
     }
 }
@@ -1231,9 +1231,9 @@ pub struct DescribeAccountAttributesResult {
 }
 
 impl aws.FromXml for DescribeAccountAttributesResult {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeAccountAttributesResult {
-            resource_quotas: aws.read_opt<ResourceQuotas>(v, "ResourceQuotas")?,
+            resource_quotas: aws.read_opt<ResourceQuotas>(d, at, "ResourceQuotas")?,
         }
     }
 }
@@ -1338,16 +1338,16 @@ pub struct DescribeEnvironmentHealthResult {
 }
 
 impl aws.FromXml for DescribeEnvironmentHealthResult {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeEnvironmentHealthResult {
-            environment_name: aws.read_opt<str>(v, "EnvironmentName")?,
-            health_status: aws.read_opt<str>(v, "HealthStatus")?,
-            status: aws.read_opt<EnvironmentHealth>(v, "Status")?,
-            color: aws.read_opt<str>(v, "Color")?,
-            causes: aws.read_list<str>(v, "Causes", "member")?,
-            application_metrics: aws.read_opt<ApplicationMetrics>(v, "ApplicationMetrics")?,
-            instances_health: aws.read_opt<InstanceHealthSummary>(v, "InstancesHealth")?,
-            refreshed_at: aws.read_opt<str>(v, "RefreshedAt")?,
+            environment_name: aws.read_opt<str>(d, at, "EnvironmentName")?,
+            health_status: aws.read_opt<str>(d, at, "HealthStatus")?,
+            status: aws.read_opt<EnvironmentHealth>(d, at, "Status")?,
+            color: aws.read_opt<str>(d, at, "Color")?,
+            causes: aws.read_list<str>(d, at, "Causes", "member")?,
+            application_metrics: aws.read_opt<ApplicationMetrics>(d, at, "ApplicationMetrics")?,
+            instances_health: aws.read_opt<InstanceHealthSummary>(d, at, "InstancesHealth")?,
+            refreshed_at: aws.read_opt<str>(d, at, "RefreshedAt")?,
         }
     }
 }
@@ -1374,10 +1374,10 @@ pub struct DescribeEnvironmentManagedActionHistoryResult {
 }
 
 impl aws.FromXml for DescribeEnvironmentManagedActionHistoryResult {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeEnvironmentManagedActionHistoryResult {
-            managed_action_history_items: aws.read_list<ManagedActionHistoryItem>(v, "ManagedActionHistoryItems", "member")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            managed_action_history_items: aws.read_list<ManagedActionHistoryItem>(d, at, "ManagedActionHistoryItems", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -1399,9 +1399,9 @@ pub struct DescribeEnvironmentManagedActionsResult {
 }
 
 impl aws.FromXml for DescribeEnvironmentManagedActionsResult {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeEnvironmentManagedActionsResult {
-            managed_actions: aws.read_list<ManagedAction>(v, "ManagedActions", "member")?,
+            managed_actions: aws.read_list<ManagedAction>(d, at, "ManagedActions", "member")?,
         }
     }
 }
@@ -1516,11 +1516,11 @@ pub struct DescribeInstancesHealthResult {
 }
 
 impl aws.FromXml for DescribeInstancesHealthResult {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeInstancesHealthResult {
-            instance_health_list: aws.read_list<SingleInstanceHealth>(v, "InstanceHealthList", "member")?,
-            refreshed_at: aws.read_opt<str>(v, "RefreshedAt")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            instance_health_list: aws.read_list<SingleInstanceHealth>(d, at, "InstanceHealthList", "member")?,
+            refreshed_at: aws.read_opt<str>(d, at, "RefreshedAt")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -1536,9 +1536,9 @@ pub struct DescribePlatformVersionResult {
 }
 
 impl aws.FromXml for DescribePlatformVersionResult {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribePlatformVersionResult {
-            platform_description: aws.read_opt<PlatformDescription>(v, "PlatformDescription")?,
+            platform_description: aws.read_opt<PlatformDescription>(d, at, "PlatformDescription")?,
         }
     }
 }
@@ -1553,7 +1553,7 @@ pub struct DisassociateEnvironmentOperationsRoleResponse {
 }
 
 impl aws.FromXml for DisassociateEnvironmentOperationsRoleResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DisassociateEnvironmentOperationsRoleResponse {
         }
     }
@@ -1638,29 +1638,29 @@ pub struct EnvironmentDescription {
 }
 
 impl aws.FromXml for EnvironmentDescription {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         EnvironmentDescription {
-            environment_name: aws.read_opt<str>(v, "EnvironmentName")?,
-            environment_id: aws.read_opt<str>(v, "EnvironmentId")?,
-            application_name: aws.read_opt<str>(v, "ApplicationName")?,
-            version_label: aws.read_opt<str>(v, "VersionLabel")?,
-            solution_stack_name: aws.read_opt<str>(v, "SolutionStackName")?,
-            platform_arn: aws.read_opt<str>(v, "PlatformArn")?,
-            template_name: aws.read_opt<str>(v, "TemplateName")?,
-            description: aws.read_opt<str>(v, "Description")?,
-            endpoint_url: aws.read_opt<str>(v, "EndpointURL")?,
-            cname: aws.read_opt<str>(v, "CNAME")?,
-            date_created: aws.read_opt<str>(v, "DateCreated")?,
-            date_updated: aws.read_opt<str>(v, "DateUpdated")?,
-            status: aws.read_opt<EnvironmentStatus>(v, "Status")?,
-            abortable_operation_in_progress: aws.read_opt<bool>(v, "AbortableOperationInProgress")?,
-            health: aws.read_opt<EnvironmentHealth>(v, "Health")?,
-            health_status: aws.read_opt<EnvironmentHealthStatus>(v, "HealthStatus")?,
-            resources: aws.read_opt<EnvironmentResourcesDescription>(v, "Resources")?,
-            tier: aws.read_opt<EnvironmentTier>(v, "Tier")?,
-            environment_links: aws.read_list<EnvironmentLink>(v, "EnvironmentLinks", "member")?,
-            environment_arn: aws.read_opt<str>(v, "EnvironmentArn")?,
-            operations_role: aws.read_opt<str>(v, "OperationsRole")?,
+            environment_name: aws.read_opt<str>(d, at, "EnvironmentName")?,
+            environment_id: aws.read_opt<str>(d, at, "EnvironmentId")?,
+            application_name: aws.read_opt<str>(d, at, "ApplicationName")?,
+            version_label: aws.read_opt<str>(d, at, "VersionLabel")?,
+            solution_stack_name: aws.read_opt<str>(d, at, "SolutionStackName")?,
+            platform_arn: aws.read_opt<str>(d, at, "PlatformArn")?,
+            template_name: aws.read_opt<str>(d, at, "TemplateName")?,
+            description: aws.read_opt<str>(d, at, "Description")?,
+            endpoint_url: aws.read_opt<str>(d, at, "EndpointURL")?,
+            cname: aws.read_opt<str>(d, at, "CNAME")?,
+            date_created: aws.read_opt<str>(d, at, "DateCreated")?,
+            date_updated: aws.read_opt<str>(d, at, "DateUpdated")?,
+            status: aws.read_opt<EnvironmentStatus>(d, at, "Status")?,
+            abortable_operation_in_progress: aws.read_opt<bool>(d, at, "AbortableOperationInProgress")?,
+            health: aws.read_opt<EnvironmentHealth>(d, at, "Health")?,
+            health_status: aws.read_opt<EnvironmentHealthStatus>(d, at, "HealthStatus")?,
+            resources: aws.read_opt<EnvironmentResourcesDescription>(d, at, "Resources")?,
+            tier: aws.read_opt<EnvironmentTier>(d, at, "Tier")?,
+            environment_links: aws.read_list<EnvironmentLink>(d, at, "EnvironmentLinks", "member")?,
+            environment_arn: aws.read_opt<str>(d, at, "EnvironmentArn")?,
+            operations_role: aws.read_opt<str>(d, at, "OperationsRole")?,
         }
     }
 }
@@ -1675,10 +1675,10 @@ pub struct EnvironmentDescriptionsMessage {
 }
 
 impl aws.FromXml for EnvironmentDescriptionsMessage {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         EnvironmentDescriptionsMessage {
-            environments: aws.read_list<EnvironmentDescription>(v, "Environments", "member")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            environments: aws.read_list<EnvironmentDescription>(d, at, "Environments", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -1693,7 +1693,7 @@ pub enum EnvironmentHealth {
     Other(str)
 }
 
-impl aws.FromXml for EnvironmentHealth { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { EnvironmentHealth.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for EnvironmentHealth { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { EnvironmentHealth.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum EnvironmentHealthAttribute {
@@ -1709,7 +1709,7 @@ pub enum EnvironmentHealthAttribute {
     Other(str)
 }
 
-impl aws.Query for EnvironmentHealthAttribute { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for EnvironmentHealthAttribute { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum EnvironmentHealthStatus {
@@ -1726,7 +1726,7 @@ pub enum EnvironmentHealthStatus {
     Other(str)
 }
 
-impl aws.FromXml for EnvironmentHealthStatus { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { EnvironmentHealthStatus.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for EnvironmentHealthStatus { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { EnvironmentHealthStatus.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>The information retrieved from the Amazon EC2 instances.</p>
 pub struct EnvironmentInfoDescription {
@@ -1743,12 +1743,12 @@ pub struct EnvironmentInfoDescription {
 }
 
 impl aws.FromXml for EnvironmentInfoDescription {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         EnvironmentInfoDescription {
-            info_type: aws.read_opt<EnvironmentInfoType>(v, "InfoType")?,
-            ec2_instance_id: aws.read_opt<str>(v, "Ec2InstanceId")?,
-            sample_timestamp: aws.read_opt<str>(v, "SampleTimestamp")?,
-            message: aws.read_opt<str>(v, "Message")?,
+            info_type: aws.read_opt<EnvironmentInfoType>(d, at, "InfoType")?,
+            ec2_instance_id: aws.read_opt<str>(d, at, "Ec2InstanceId")?,
+            sample_timestamp: aws.read_opt<str>(d, at, "SampleTimestamp")?,
+            message: aws.read_opt<str>(d, at, "Message")?,
         }
     }
 }
@@ -1762,9 +1762,9 @@ pub enum EnvironmentInfoType {
     Other(str)
 }
 
-impl aws.Query for EnvironmentInfoType { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for EnvironmentInfoType { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for EnvironmentInfoType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { EnvironmentInfoType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for EnvironmentInfoType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { EnvironmentInfoType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>A link to another environment, defined in the environment's manifest. Links provide
 /// connection information in system properties that can be used to connect to another environment
@@ -1779,10 +1779,10 @@ pub struct EnvironmentLink {
 }
 
 impl aws.FromXml for EnvironmentLink {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         EnvironmentLink {
-            link_name: aws.read_opt<str>(v, "LinkName")?,
-            environment_name: aws.read_opt<str>(v, "EnvironmentName")?,
+            link_name: aws.read_opt<str>(d, at, "LinkName")?,
+            environment_name: aws.read_opt<str>(d, at, "EnvironmentName")?,
         }
     }
 }
@@ -1812,17 +1812,17 @@ pub struct EnvironmentResourceDescription {
 }
 
 impl aws.FromXml for EnvironmentResourceDescription {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         EnvironmentResourceDescription {
-            environment_name: aws.read_opt<str>(v, "EnvironmentName")?,
-            auto_scaling_groups: aws.read_list<AutoScalingGroup>(v, "AutoScalingGroups", "member")?,
-            cluster: aws.read_opt<Cluster>(v, "Cluster")?,
-            instances: aws.read_list<Instance>(v, "Instances", "member")?,
-            launch_configurations: aws.read_list<LaunchConfiguration>(v, "LaunchConfigurations", "member")?,
-            launch_templates: aws.read_list<LaunchTemplate>(v, "LaunchTemplates", "member")?,
-            load_balancers: aws.read_list<LoadBalancer>(v, "LoadBalancers", "member")?,
-            triggers: aws.read_list<Trigger>(v, "Triggers", "member")?,
-            queues: aws.read_list<Queue>(v, "Queues", "member")?,
+            environment_name: aws.read_opt<str>(d, at, "EnvironmentName")?,
+            auto_scaling_groups: aws.read_list<AutoScalingGroup>(d, at, "AutoScalingGroups", "member")?,
+            cluster: aws.read_opt<Cluster>(d, at, "Cluster")?,
+            instances: aws.read_list<Instance>(d, at, "Instances", "member")?,
+            launch_configurations: aws.read_list<LaunchConfiguration>(d, at, "LaunchConfigurations", "member")?,
+            launch_templates: aws.read_list<LaunchTemplate>(d, at, "LaunchTemplates", "member")?,
+            load_balancers: aws.read_list<LoadBalancer>(d, at, "LoadBalancers", "member")?,
+            triggers: aws.read_list<Trigger>(d, at, "Triggers", "member")?,
+            queues: aws.read_list<Queue>(d, at, "Queues", "member")?,
         }
     }
 }
@@ -1834,9 +1834,9 @@ pub struct EnvironmentResourceDescriptionsMessage {
 }
 
 impl aws.FromXml for EnvironmentResourceDescriptionsMessage {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         EnvironmentResourceDescriptionsMessage {
-            environment_resources: aws.read_opt<EnvironmentResourceDescription>(v, "EnvironmentResources")?,
+            environment_resources: aws.read_opt<EnvironmentResourceDescription>(d, at, "EnvironmentResources")?,
         }
     }
 }
@@ -1849,9 +1849,9 @@ pub struct EnvironmentResourcesDescription {
 }
 
 impl aws.FromXml for EnvironmentResourcesDescription {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         EnvironmentResourcesDescription {
-            load_balancer: aws.read_opt<LoadBalancerDescription>(v, "LoadBalancer")?,
+            load_balancer: aws.read_opt<LoadBalancerDescription>(d, at, "LoadBalancer")?,
         }
     }
 }
@@ -1870,7 +1870,7 @@ pub enum EnvironmentStatus {
     Other(str)
 }
 
-impl aws.FromXml for EnvironmentStatus { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { EnvironmentStatus.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for EnvironmentStatus { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { EnvironmentStatus.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Describes the properties of an environment tier</p>
 pub struct EnvironmentTier {
@@ -1893,7 +1893,7 @@ pub struct EnvironmentTier {
 }
 
 impl aws.Query for EnvironmentTier {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.name is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Name"), mut out) }
         if x.r#type is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Type"), mut out) }
         if x.version is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Version"), mut out) }
@@ -1901,11 +1901,11 @@ impl aws.Query for EnvironmentTier {
 }
 
 impl aws.FromXml for EnvironmentTier {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         EnvironmentTier {
-            name: aws.read_opt<str>(v, "Name")?,
-            r#type: aws.read_opt<str>(v, "Type")?,
-            version: aws.read_opt<str>(v, "Version")?,
+            name: aws.read_opt<str>(d, at, "Name")?,
+            r#type: aws.read_opt<str>(d, at, "Type")?,
+            version: aws.read_opt<str>(d, at, "Version")?,
         }
     }
 }
@@ -1933,17 +1933,17 @@ pub struct EventDescription {
 }
 
 impl aws.FromXml for EventDescription {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         EventDescription {
-            event_date: aws.read_opt<str>(v, "EventDate")?,
-            message: aws.read_opt<str>(v, "Message")?,
-            application_name: aws.read_opt<str>(v, "ApplicationName")?,
-            version_label: aws.read_opt<str>(v, "VersionLabel")?,
-            template_name: aws.read_opt<str>(v, "TemplateName")?,
-            environment_name: aws.read_opt<str>(v, "EnvironmentName")?,
-            platform_arn: aws.read_opt<str>(v, "PlatformArn")?,
-            request_id: aws.read_opt<str>(v, "RequestId")?,
-            severity: aws.read_opt<EventSeverity>(v, "Severity")?,
+            event_date: aws.read_opt<str>(d, at, "EventDate")?,
+            message: aws.read_opt<str>(d, at, "Message")?,
+            application_name: aws.read_opt<str>(d, at, "ApplicationName")?,
+            version_label: aws.read_opt<str>(d, at, "VersionLabel")?,
+            template_name: aws.read_opt<str>(d, at, "TemplateName")?,
+            environment_name: aws.read_opt<str>(d, at, "EnvironmentName")?,
+            platform_arn: aws.read_opt<str>(d, at, "PlatformArn")?,
+            request_id: aws.read_opt<str>(d, at, "RequestId")?,
+            severity: aws.read_opt<EventSeverity>(d, at, "Severity")?,
         }
     }
 }
@@ -1958,10 +1958,10 @@ pub struct EventDescriptionsMessage {
 }
 
 impl aws.FromXml for EventDescriptionsMessage {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         EventDescriptionsMessage {
-            events: aws.read_list<EventDescription>(v, "Events", "member")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            events: aws.read_list<EventDescription>(d, at, "Events", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -1978,9 +1978,9 @@ pub enum EventSeverity {
     Other(str)
 }
 
-impl aws.Query for EventSeverity { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for EventSeverity { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for EventSeverity { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { EventSeverity.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for EventSeverity { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { EventSeverity.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum FailureType {
@@ -1995,7 +1995,7 @@ pub enum FailureType {
     Other(str)
 }
 
-impl aws.FromXml for FailureType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { FailureType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for FailureType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { FailureType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Settings that Elastic Beanstalk uses to build a container image from the source bundle of an
 /// application version.</p>
@@ -2040,7 +2040,7 @@ pub struct ImageBuildConfiguration {
 }
 
 impl aws.Query for ImageBuildConfiguration {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.r#type is .Some(v) { aws.Query.push<ImageBuildType>(v, aws.under(name, "Type"), mut out) }
         if x.dockerfile_location is .Some(v) { aws.Query.push<str>(v, aws.under(name, "DockerfileLocation"), mut out) }
         if x.buildpack is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Buildpack"), mut out) }
@@ -2052,15 +2052,15 @@ impl aws.Query for ImageBuildConfiguration {
 }
 
 impl aws.FromXml for ImageBuildConfiguration {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ImageBuildConfiguration {
-            r#type: aws.read_opt<ImageBuildType>(v, "Type")?,
-            dockerfile_location: aws.read_opt<str>(v, "DockerfileLocation")?,
-            buildpack: aws.read_opt<str>(v, "Buildpack")?,
-            architecture: aws.read_opt<ArchitectureType>(v, "Architecture")?,
-            code_build_service_role: aws.read_opt<str>(v, "CodeBuildServiceRole")?,
-            compute_type: aws.read_opt<ComputeType>(v, "ComputeType")?,
-            timeout_in_minutes: aws.read_opt<i64>(v, "TimeoutInMinutes")?,
+            r#type: aws.read_opt<ImageBuildType>(d, at, "Type")?,
+            dockerfile_location: aws.read_opt<str>(d, at, "DockerfileLocation")?,
+            buildpack: aws.read_opt<str>(d, at, "Buildpack")?,
+            architecture: aws.read_opt<ArchitectureType>(d, at, "Architecture")?,
+            code_build_service_role: aws.read_opt<str>(d, at, "CodeBuildServiceRole")?,
+            compute_type: aws.read_opt<ComputeType>(d, at, "ComputeType")?,
+            timeout_in_minutes: aws.read_opt<i64>(d, at, "TimeoutInMinutes")?,
         }
     }
 }
@@ -2073,9 +2073,9 @@ pub enum ImageBuildType {
     Other(str)
 }
 
-impl aws.Query for ImageBuildType { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for ImageBuildType { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for ImageBuildType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ImageBuildType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ImageBuildType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ImageBuildType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>The source of the container image for an application version: an image that you built and
 /// pushed to a container registry yourself, or settings for Elastic Beanstalk to build one from
@@ -2095,7 +2095,7 @@ pub struct ImageConfiguration {
 }
 
 impl aws.Query for ImageConfiguration {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.source is .Some(v) { aws.Query.push<ImageSource>(v, aws.under(name, "Source"), mut out) }
         if x.build is .Some(v) { aws.Query.push<ImageBuildConfiguration>(v, aws.under(name, "Build"), mut out) }
     }
@@ -2110,15 +2110,15 @@ pub struct ImageSource {
 }
 
 impl aws.Query for ImageSource {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.uri is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Uri"), mut out) }
     }
 }
 
 impl aws.FromXml for ImageSource {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ImageSource {
-            uri: aws.read_opt<str>(v, "Uri")?,
+            uri: aws.read_opt<str>(d, at, "Uri")?,
         }
     }
 }
@@ -2130,9 +2130,9 @@ pub struct Instance {
 }
 
 impl aws.FromXml for Instance {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Instance {
-            id: aws.read_opt<str>(v, "Id")?,
+            id: aws.read_opt<str>(d, at, "Id")?,
         }
     }
 }
@@ -2166,16 +2166,16 @@ pub struct InstanceHealthSummary {
 }
 
 impl aws.FromXml for InstanceHealthSummary {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         InstanceHealthSummary {
-            no_data: aws.read_opt<i64>(v, "NoData")?,
-            unknown: aws.read_opt<i64>(v, "Unknown")?,
-            pending: aws.read_opt<i64>(v, "Pending")?,
-            ok: aws.read_opt<i64>(v, "Ok")?,
-            info: aws.read_opt<i64>(v, "Info")?,
-            warning: aws.read_opt<i64>(v, "Warning")?,
-            degraded: aws.read_opt<i64>(v, "Degraded")?,
-            severe: aws.read_opt<i64>(v, "Severe")?,
+            no_data: aws.read_opt<i64>(d, at, "NoData")?,
+            unknown: aws.read_opt<i64>(d, at, "Unknown")?,
+            pending: aws.read_opt<i64>(d, at, "Pending")?,
+            ok: aws.read_opt<i64>(d, at, "Ok")?,
+            info: aws.read_opt<i64>(d, at, "Info")?,
+            warning: aws.read_opt<i64>(d, at, "Warning")?,
+            degraded: aws.read_opt<i64>(d, at, "Degraded")?,
+            severe: aws.read_opt<i64>(d, at, "Severe")?,
         }
     }
 }
@@ -2197,7 +2197,7 @@ pub enum InstancesHealthAttribute {
     Other(str)
 }
 
-impl aws.Query for InstancesHealthAttribute { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for InstancesHealthAttribute { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
 /// <p>Represents the average latency for the slowest X percent of requests over the last 10
 /// seconds.</p>
@@ -2221,16 +2221,16 @@ pub struct Latency {
 }
 
 impl aws.FromXml for Latency {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Latency {
-            p999: aws.read_opt<f64>(v, "P999")?,
-            p99: aws.read_opt<f64>(v, "P99")?,
-            p95: aws.read_opt<f64>(v, "P95")?,
-            p90: aws.read_opt<f64>(v, "P90")?,
-            p85: aws.read_opt<f64>(v, "P85")?,
-            p75: aws.read_opt<f64>(v, "P75")?,
-            p50: aws.read_opt<f64>(v, "P50")?,
-            p10: aws.read_opt<f64>(v, "P10")?,
+            p999: aws.read_opt<f64>(d, at, "P999")?,
+            p99: aws.read_opt<f64>(d, at, "P99")?,
+            p95: aws.read_opt<f64>(d, at, "P95")?,
+            p90: aws.read_opt<f64>(d, at, "P90")?,
+            p85: aws.read_opt<f64>(d, at, "P85")?,
+            p75: aws.read_opt<f64>(d, at, "P75")?,
+            p50: aws.read_opt<f64>(d, at, "P50")?,
+            p10: aws.read_opt<f64>(d, at, "P10")?,
         }
     }
 }
@@ -2242,9 +2242,9 @@ pub struct LaunchConfiguration {
 }
 
 impl aws.FromXml for LaunchConfiguration {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LaunchConfiguration {
-            name: aws.read_opt<str>(v, "Name")?,
+            name: aws.read_opt<str>(d, at, "Name")?,
         }
     }
 }
@@ -2256,9 +2256,9 @@ pub struct LaunchTemplate {
 }
 
 impl aws.FromXml for LaunchTemplate {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LaunchTemplate {
-            id: aws.read_opt<str>(v, "Id")?,
+            id: aws.read_opt<str>(d, at, "Id")?,
         }
     }
 }
@@ -2275,10 +2275,10 @@ pub struct ListAvailableSolutionStacksResultMessage {
 }
 
 impl aws.FromXml for ListAvailableSolutionStacksResultMessage {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListAvailableSolutionStacksResultMessage {
-            solution_stacks: aws.read_list<str>(v, "SolutionStacks", "member")?,
-            solution_stack_details: aws.read_list<SolutionStackDescription>(v, "SolutionStackDetails", "member")?,
+            solution_stacks: aws.read_list<str>(d, at, "SolutionStacks", "member")?,
+            solution_stack_details: aws.read_list<SolutionStackDescription>(d, at, "SolutionStackDetails", "member")?,
         }
     }
 }
@@ -2292,10 +2292,10 @@ pub struct Listener {
 }
 
 impl aws.FromXml for Listener {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Listener {
-            protocol: aws.read_opt<str>(v, "Protocol")?,
-            port: aws.read_opt<i64>(v, "Port")?,
+            protocol: aws.read_opt<str>(d, at, "Protocol")?,
+            port: aws.read_opt<i64>(d, at, "Port")?,
         }
     }
 }
@@ -2340,10 +2340,10 @@ pub struct ListPlatformBranchesResult {
 }
 
 impl aws.FromXml for ListPlatformBranchesResult {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListPlatformBranchesResult {
-            platform_branch_summary_list: aws.read_list<PlatformBranchSummary>(v, "PlatformBranchSummaryList", "member")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            platform_branch_summary_list: aws.read_list<PlatformBranchSummary>(d, at, "PlatformBranchSummaryList", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -2371,10 +2371,10 @@ pub struct ListPlatformVersionsResult {
 }
 
 impl aws.FromXml for ListPlatformVersionsResult {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListPlatformVersionsResult {
-            platform_summary_list: aws.read_list<PlatformSummary>(v, "PlatformSummaryList", "member")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            platform_summary_list: aws.read_list<PlatformSummary>(d, at, "PlatformSummaryList", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -2392,9 +2392,9 @@ pub struct LoadBalancer {
 }
 
 impl aws.FromXml for LoadBalancer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LoadBalancer {
-            name: aws.read_opt<str>(v, "Name")?,
+            name: aws.read_opt<str>(d, at, "Name")?,
         }
     }
 }
@@ -2410,11 +2410,11 @@ pub struct LoadBalancerDescription {
 }
 
 impl aws.FromXml for LoadBalancerDescription {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LoadBalancerDescription {
-            load_balancer_name: aws.read_opt<str>(v, "LoadBalancerName")?,
-            domain: aws.read_opt<str>(v, "Domain")?,
-            listeners: aws.read_list<Listener>(v, "Listeners", "member")?,
+            load_balancer_name: aws.read_opt<str>(d, at, "LoadBalancerName")?,
+            domain: aws.read_opt<str>(d, at, "Domain")?,
+            listeners: aws.read_list<Listener>(d, at, "Listeners", "member")?,
         }
     }
 }
@@ -2435,13 +2435,13 @@ pub struct ManagedAction {
 }
 
 impl aws.FromXml for ManagedAction {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ManagedAction {
-            action_id: aws.read_opt<str>(v, "ActionId")?,
-            action_description: aws.read_opt<str>(v, "ActionDescription")?,
-            action_type: aws.read_opt<ActionType>(v, "ActionType")?,
-            status: aws.read_opt<ActionStatus>(v, "Status")?,
-            window_start_time: aws.read_opt<str>(v, "WindowStartTime")?,
+            action_id: aws.read_opt<str>(d, at, "ActionId")?,
+            action_description: aws.read_opt<str>(d, at, "ActionDescription")?,
+            action_type: aws.read_opt<ActionType>(d, at, "ActionType")?,
+            status: aws.read_opt<ActionStatus>(d, at, "Status")?,
+            window_start_time: aws.read_opt<str>(d, at, "WindowStartTime")?,
         }
     }
 }
@@ -2467,16 +2467,16 @@ pub struct ManagedActionHistoryItem {
 }
 
 impl aws.FromXml for ManagedActionHistoryItem {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ManagedActionHistoryItem {
-            action_id: aws.read_opt<str>(v, "ActionId")?,
-            action_type: aws.read_opt<ActionType>(v, "ActionType")?,
-            action_description: aws.read_opt<str>(v, "ActionDescription")?,
-            failure_type: aws.read_opt<FailureType>(v, "FailureType")?,
-            status: aws.read_opt<ActionHistoryStatus>(v, "Status")?,
-            failure_description: aws.read_opt<str>(v, "FailureDescription")?,
-            executed_time: aws.read_opt<str>(v, "ExecutedTime")?,
-            finished_time: aws.read_opt<str>(v, "FinishedTime")?,
+            action_id: aws.read_opt<str>(d, at, "ActionId")?,
+            action_type: aws.read_opt<ActionType>(d, at, "ActionType")?,
+            action_description: aws.read_opt<str>(d, at, "ActionDescription")?,
+            failure_type: aws.read_opt<FailureType>(d, at, "FailureType")?,
+            status: aws.read_opt<ActionHistoryStatus>(d, at, "Status")?,
+            failure_description: aws.read_opt<str>(d, at, "FailureDescription")?,
+            executed_time: aws.read_opt<str>(d, at, "ExecutedTime")?,
+            finished_time: aws.read_opt<str>(d, at, "FinishedTime")?,
         }
     }
 }
@@ -2493,7 +2493,7 @@ pub struct MaxAgeRule {
 }
 
 impl aws.Query for MaxAgeRule {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<bool>(x.enabled, aws.under(name, "Enabled"), mut out)
         if x.max_age_in_days is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "MaxAgeInDays"), mut out) }
         if x.delete_source_from_s3 is .Some(v) { aws.Query.push<bool>(v, aws.under(name, "DeleteSourceFromS3"), mut out) }
@@ -2501,11 +2501,11 @@ impl aws.Query for MaxAgeRule {
 }
 
 impl aws.FromXml for MaxAgeRule {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         MaxAgeRule {
-            enabled: aws.read_need<bool>(v, "Enabled")?,
-            max_age_in_days: aws.read_opt<i64>(v, "MaxAgeInDays")?,
-            delete_source_from_s3: aws.read_opt<bool>(v, "DeleteSourceFromS3")?,
+            enabled: aws.read_need<bool>(d, at, "Enabled")?,
+            max_age_in_days: aws.read_opt<i64>(d, at, "MaxAgeInDays")?,
+            delete_source_from_s3: aws.read_opt<bool>(d, at, "DeleteSourceFromS3")?,
         }
     }
 }
@@ -2523,7 +2523,7 @@ pub struct MaxCountRule {
 }
 
 impl aws.Query for MaxCountRule {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<bool>(x.enabled, aws.under(name, "Enabled"), mut out)
         if x.max_count is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "MaxCount"), mut out) }
         if x.delete_source_from_s3 is .Some(v) { aws.Query.push<bool>(v, aws.under(name, "DeleteSourceFromS3"), mut out) }
@@ -2531,11 +2531,11 @@ impl aws.Query for MaxCountRule {
 }
 
 impl aws.FromXml for MaxCountRule {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         MaxCountRule {
-            enabled: aws.read_need<bool>(v, "Enabled")?,
-            max_count: aws.read_opt<i64>(v, "MaxCount")?,
-            delete_source_from_s3: aws.read_opt<bool>(v, "DeleteSourceFromS3")?,
+            enabled: aws.read_need<bool>(d, at, "Enabled")?,
+            max_count: aws.read_opt<i64>(d, at, "MaxCount")?,
+            delete_source_from_s3: aws.read_opt<bool>(d, at, "DeleteSourceFromS3")?,
         }
     }
 }
@@ -2550,10 +2550,10 @@ pub struct OptionRestrictionRegex {
 }
 
 impl aws.FromXml for OptionRestrictionRegex {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         OptionRestrictionRegex {
-            pattern: aws.read_opt<str>(v, "Pattern")?,
-            label: aws.read_opt<str>(v, "Label")?,
+            pattern: aws.read_opt<str>(d, at, "Pattern")?,
+            label: aws.read_opt<str>(d, at, "Label")?,
         }
     }
 }
@@ -2569,7 +2569,7 @@ pub struct OptionSpecification {
 }
 
 impl aws.Query for OptionSpecification {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.resource_name is .Some(v) { aws.Query.push<str>(v, aws.under(name, "ResourceName"), mut out) }
         if x.r#namespace is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Namespace"), mut out) }
         if x.option_name is .Some(v) { aws.Query.push<str>(v, aws.under(name, "OptionName"), mut out) }
@@ -2598,13 +2598,13 @@ pub struct PlatformBranchSummary {
 }
 
 impl aws.FromXml for PlatformBranchSummary {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PlatformBranchSummary {
-            platform_name: aws.read_opt<str>(v, "PlatformName")?,
-            branch_name: aws.read_opt<str>(v, "BranchName")?,
-            lifecycle_state: aws.read_opt<str>(v, "LifecycleState")?,
-            branch_order: aws.read_opt<i64>(v, "BranchOrder")?,
-            supported_tier_list: aws.read_list<str>(v, "SupportedTierList", "member")?,
+            platform_name: aws.read_opt<str>(d, at, "PlatformName")?,
+            branch_name: aws.read_opt<str>(d, at, "BranchName")?,
+            lifecycle_state: aws.read_opt<str>(d, at, "LifecycleState")?,
+            branch_order: aws.read_opt<i64>(d, at, "BranchOrder")?,
+            supported_tier_list: aws.read_list<str>(d, at, "SupportedTierList", "member")?,
         }
     }
 }
@@ -2670,30 +2670,30 @@ pub struct PlatformDescription {
 }
 
 impl aws.FromXml for PlatformDescription {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PlatformDescription {
-            platform_arn: aws.read_opt<str>(v, "PlatformArn")?,
-            platform_owner: aws.read_opt<str>(v, "PlatformOwner")?,
-            platform_name: aws.read_opt<str>(v, "PlatformName")?,
-            platform_version: aws.read_opt<str>(v, "PlatformVersion")?,
-            solution_stack_name: aws.read_opt<str>(v, "SolutionStackName")?,
-            platform_status: aws.read_opt<PlatformStatus>(v, "PlatformStatus")?,
-            date_created: aws.read_opt<str>(v, "DateCreated")?,
-            date_updated: aws.read_opt<str>(v, "DateUpdated")?,
-            platform_category: aws.read_opt<str>(v, "PlatformCategory")?,
-            description: aws.read_opt<str>(v, "Description")?,
-            maintainer: aws.read_opt<str>(v, "Maintainer")?,
-            operating_system_name: aws.read_opt<str>(v, "OperatingSystemName")?,
-            operating_system_version: aws.read_opt<str>(v, "OperatingSystemVersion")?,
-            programming_languages: aws.read_list<PlatformProgrammingLanguage>(v, "ProgrammingLanguages", "member")?,
-            frameworks: aws.read_list<PlatformFramework>(v, "Frameworks", "member")?,
-            custom_ami_list: aws.read_list<CustomAmi>(v, "CustomAmiList", "member")?,
-            default_ami_list: aws.read_list<DefaultAmi>(v, "DefaultAmiList", "member")?,
-            supported_tier_list: aws.read_list<str>(v, "SupportedTierList", "member")?,
-            supported_addon_list: aws.read_list<str>(v, "SupportedAddonList", "member")?,
-            platform_lifecycle_state: aws.read_opt<str>(v, "PlatformLifecycleState")?,
-            platform_branch_name: aws.read_opt<str>(v, "PlatformBranchName")?,
-            platform_branch_lifecycle_state: aws.read_opt<str>(v, "PlatformBranchLifecycleState")?,
+            platform_arn: aws.read_opt<str>(d, at, "PlatformArn")?,
+            platform_owner: aws.read_opt<str>(d, at, "PlatformOwner")?,
+            platform_name: aws.read_opt<str>(d, at, "PlatformName")?,
+            platform_version: aws.read_opt<str>(d, at, "PlatformVersion")?,
+            solution_stack_name: aws.read_opt<str>(d, at, "SolutionStackName")?,
+            platform_status: aws.read_opt<PlatformStatus>(d, at, "PlatformStatus")?,
+            date_created: aws.read_opt<str>(d, at, "DateCreated")?,
+            date_updated: aws.read_opt<str>(d, at, "DateUpdated")?,
+            platform_category: aws.read_opt<str>(d, at, "PlatformCategory")?,
+            description: aws.read_opt<str>(d, at, "Description")?,
+            maintainer: aws.read_opt<str>(d, at, "Maintainer")?,
+            operating_system_name: aws.read_opt<str>(d, at, "OperatingSystemName")?,
+            operating_system_version: aws.read_opt<str>(d, at, "OperatingSystemVersion")?,
+            programming_languages: aws.read_list<PlatformProgrammingLanguage>(d, at, "ProgrammingLanguages", "member")?,
+            frameworks: aws.read_list<PlatformFramework>(d, at, "Frameworks", "member")?,
+            custom_ami_list: aws.read_list<CustomAmi>(d, at, "CustomAmiList", "member")?,
+            default_ami_list: aws.read_list<DefaultAmi>(d, at, "DefaultAmiList", "member")?,
+            supported_tier_list: aws.read_list<str>(d, at, "SupportedTierList", "member")?,
+            supported_addon_list: aws.read_list<str>(d, at, "SupportedAddonList", "member")?,
+            platform_lifecycle_state: aws.read_opt<str>(d, at, "PlatformLifecycleState")?,
+            platform_branch_name: aws.read_opt<str>(d, at, "PlatformBranchName")?,
+            platform_branch_lifecycle_state: aws.read_opt<str>(d, at, "PlatformBranchLifecycleState")?,
         }
     }
 }
@@ -2726,7 +2726,7 @@ pub struct PlatformFilter {
 }
 
 impl aws.Query for PlatformFilter {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.r#type is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Type"), mut out) }
         if x.operator is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Operator"), mut out) }
         if x.values is .Some(v) { aws.push_list<str>(v, aws.under(name, "Values"), "member", true, mut out) }
@@ -2742,10 +2742,10 @@ pub struct PlatformFramework {
 }
 
 impl aws.FromXml for PlatformFramework {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PlatformFramework {
-            name: aws.read_opt<str>(v, "Name")?,
-            version: aws.read_opt<str>(v, "Version")?,
+            name: aws.read_opt<str>(d, at, "Name")?,
+            version: aws.read_opt<str>(d, at, "Version")?,
         }
     }
 }
@@ -2759,10 +2759,10 @@ pub struct PlatformProgrammingLanguage {
 }
 
 impl aws.FromXml for PlatformProgrammingLanguage {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PlatformProgrammingLanguage {
-            name: aws.read_opt<str>(v, "Name")?,
-            version: aws.read_opt<str>(v, "Version")?,
+            name: aws.read_opt<str>(d, at, "Name")?,
+            version: aws.read_opt<str>(d, at, "Version")?,
         }
     }
 }
@@ -2778,7 +2778,7 @@ pub enum PlatformStatus {
     Other(str)
 }
 
-impl aws.FromXml for PlatformStatus { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { PlatformStatus.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for PlatformStatus { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { PlatformStatus.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Summary information about a platform version.</p>
 pub struct PlatformSummary {
@@ -2814,20 +2814,20 @@ pub struct PlatformSummary {
 }
 
 impl aws.FromXml for PlatformSummary {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PlatformSummary {
-            platform_arn: aws.read_opt<str>(v, "PlatformArn")?,
-            platform_owner: aws.read_opt<str>(v, "PlatformOwner")?,
-            platform_status: aws.read_opt<PlatformStatus>(v, "PlatformStatus")?,
-            platform_category: aws.read_opt<str>(v, "PlatformCategory")?,
-            operating_system_name: aws.read_opt<str>(v, "OperatingSystemName")?,
-            operating_system_version: aws.read_opt<str>(v, "OperatingSystemVersion")?,
-            supported_tier_list: aws.read_list<str>(v, "SupportedTierList", "member")?,
-            supported_addon_list: aws.read_list<str>(v, "SupportedAddonList", "member")?,
-            platform_lifecycle_state: aws.read_opt<str>(v, "PlatformLifecycleState")?,
-            platform_version: aws.read_opt<str>(v, "PlatformVersion")?,
-            platform_branch_name: aws.read_opt<str>(v, "PlatformBranchName")?,
-            platform_branch_lifecycle_state: aws.read_opt<str>(v, "PlatformBranchLifecycleState")?,
+            platform_arn: aws.read_opt<str>(d, at, "PlatformArn")?,
+            platform_owner: aws.read_opt<str>(d, at, "PlatformOwner")?,
+            platform_status: aws.read_opt<PlatformStatus>(d, at, "PlatformStatus")?,
+            platform_category: aws.read_opt<str>(d, at, "PlatformCategory")?,
+            operating_system_name: aws.read_opt<str>(d, at, "OperatingSystemName")?,
+            operating_system_version: aws.read_opt<str>(d, at, "OperatingSystemVersion")?,
+            supported_tier_list: aws.read_list<str>(d, at, "SupportedTierList", "member")?,
+            supported_addon_list: aws.read_list<str>(d, at, "SupportedAddonList", "member")?,
+            platform_lifecycle_state: aws.read_opt<str>(d, at, "PlatformLifecycleState")?,
+            platform_version: aws.read_opt<str>(d, at, "PlatformVersion")?,
+            platform_branch_name: aws.read_opt<str>(d, at, "PlatformBranchName")?,
+            platform_branch_lifecycle_state: aws.read_opt<str>(d, at, "PlatformBranchLifecycleState")?,
         }
     }
 }
@@ -2841,10 +2841,10 @@ pub struct Queue {
 }
 
 impl aws.FromXml for Queue {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Queue {
-            name: aws.read_opt<str>(v, "Name")?,
-            url: aws.read_opt<str>(v, "URL")?,
+            name: aws.read_opt<str>(d, at, "Name")?,
+            url: aws.read_opt<str>(d, at, "URL")?,
         }
     }
 }
@@ -2865,7 +2865,7 @@ pub struct RebuildEnvironmentResponse {
 }
 
 impl aws.FromXml for RebuildEnvironmentResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         RebuildEnvironmentResponse {
         }
     }
@@ -2894,7 +2894,7 @@ pub struct RequestEnvironmentInfoResponse {
 }
 
 impl aws.FromXml for RequestEnvironmentInfoResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         RequestEnvironmentInfoResponse {
         }
     }
@@ -2909,9 +2909,9 @@ pub struct ResourceQuota {
 }
 
 impl aws.FromXml for ResourceQuota {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ResourceQuota {
-            maximum: aws.read_opt<i64>(v, "Maximum")?,
+            maximum: aws.read_opt<i64>(d, at, "Maximum")?,
         }
     }
 }
@@ -2932,13 +2932,13 @@ pub struct ResourceQuotas {
 }
 
 impl aws.FromXml for ResourceQuotas {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ResourceQuotas {
-            application_quota: aws.read_opt<ResourceQuota>(v, "ApplicationQuota")?,
-            application_version_quota: aws.read_opt<ResourceQuota>(v, "ApplicationVersionQuota")?,
-            environment_quota: aws.read_opt<ResourceQuota>(v, "EnvironmentQuota")?,
-            configuration_template_quota: aws.read_opt<ResourceQuota>(v, "ConfigurationTemplateQuota")?,
-            custom_platform_quota: aws.read_opt<ResourceQuota>(v, "CustomPlatformQuota")?,
+            application_quota: aws.read_opt<ResourceQuota>(d, at, "ApplicationQuota")?,
+            application_version_quota: aws.read_opt<ResourceQuota>(d, at, "ApplicationVersionQuota")?,
+            environment_quota: aws.read_opt<ResourceQuota>(d, at, "EnvironmentQuota")?,
+            configuration_template_quota: aws.read_opt<ResourceQuota>(d, at, "ConfigurationTemplateQuota")?,
+            custom_platform_quota: aws.read_opt<ResourceQuota>(d, at, "CustomPlatformQuota")?,
         }
     }
 }
@@ -2951,10 +2951,10 @@ pub struct ResourceTagsDescriptionMessage {
 }
 
 impl aws.FromXml for ResourceTagsDescriptionMessage {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ResourceTagsDescriptionMessage {
-            resource_arn: aws.read_opt<str>(v, "ResourceArn")?,
-            resource_tags: aws.read_list<Tag>(v, "ResourceTags", "member")?,
+            resource_arn: aws.read_opt<str>(d, at, "ResourceArn")?,
+            resource_tags: aws.read_list<Tag>(d, at, "ResourceTags", "member")?,
         }
     }
 }
@@ -2975,7 +2975,7 @@ pub struct RestartAppServerResponse {
 }
 
 impl aws.FromXml for RestartAppServerResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         RestartAppServerResponse {
         }
     }
@@ -3004,9 +3004,9 @@ pub struct RetrieveEnvironmentInfoResultMessage {
 }
 
 impl aws.FromXml for RetrieveEnvironmentInfoResultMessage {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         RetrieveEnvironmentInfoResultMessage {
-            environment_info: aws.read_list<EnvironmentInfoDescription>(v, "EnvironmentInfo", "member")?,
+            environment_info: aws.read_list<EnvironmentInfoDescription>(d, at, "EnvironmentInfo", "member")?,
         }
     }
 }
@@ -3020,17 +3020,17 @@ pub struct S3Location {
 }
 
 impl aws.Query for S3Location {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.s3_bucket is .Some(v) { aws.Query.push<str>(v, aws.under(name, "S3Bucket"), mut out) }
         if x.s3_key is .Some(v) { aws.Query.push<str>(v, aws.under(name, "S3Key"), mut out) }
     }
 }
 
 impl aws.FromXml for S3Location {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         S3Location {
-            s3_bucket: aws.read_opt<str>(v, "S3Bucket")?,
-            s3_key: aws.read_opt<str>(v, "S3Key")?,
+            s3_bucket: aws.read_opt<str>(d, at, "S3Bucket")?,
+            s3_key: aws.read_opt<str>(d, at, "S3Key")?,
         }
     }
 }
@@ -3056,7 +3056,7 @@ pub struct SearchFilter {
 }
 
 impl aws.Query for SearchFilter {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.attribute is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Attribute"), mut out) }
         if x.operator is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Operator"), mut out) }
         if x.values is .Some(v) { aws.push_list<str>(v, aws.under(name, "Values"), "member", true, mut out) }
@@ -3095,18 +3095,18 @@ pub struct SingleInstanceHealth {
 }
 
 impl aws.FromXml for SingleInstanceHealth {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SingleInstanceHealth {
-            instance_id: aws.read_opt<str>(v, "InstanceId")?,
-            health_status: aws.read_opt<str>(v, "HealthStatus")?,
-            color: aws.read_opt<str>(v, "Color")?,
-            causes: aws.read_list<str>(v, "Causes", "member")?,
-            launched_at: aws.read_opt<str>(v, "LaunchedAt")?,
-            application_metrics: aws.read_opt<ApplicationMetrics>(v, "ApplicationMetrics")?,
-            system: aws.read_opt<SystemStatus>(v, "System")?,
-            deployment: aws.read_opt<Deployment>(v, "Deployment")?,
-            availability_zone: aws.read_opt<str>(v, "AvailabilityZone")?,
-            instance_type: aws.read_opt<str>(v, "InstanceType")?,
+            instance_id: aws.read_opt<str>(d, at, "InstanceId")?,
+            health_status: aws.read_opt<str>(d, at, "HealthStatus")?,
+            color: aws.read_opt<str>(d, at, "Color")?,
+            causes: aws.read_list<str>(d, at, "Causes", "member")?,
+            launched_at: aws.read_opt<str>(d, at, "LaunchedAt")?,
+            application_metrics: aws.read_opt<ApplicationMetrics>(d, at, "ApplicationMetrics")?,
+            system: aws.read_opt<SystemStatus>(d, at, "System")?,
+            deployment: aws.read_opt<Deployment>(d, at, "Deployment")?,
+            availability_zone: aws.read_opt<str>(d, at, "AvailabilityZone")?,
+            instance_type: aws.read_opt<str>(d, at, "InstanceType")?,
         }
     }
 }
@@ -3120,10 +3120,10 @@ pub struct SolutionStackDescription {
 }
 
 impl aws.FromXml for SolutionStackDescription {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SolutionStackDescription {
-            solution_stack_name: aws.read_opt<str>(v, "SolutionStackName")?,
-            permitted_file_types: aws.read_list<str>(v, "PermittedFileTypes", "member")?,
+            solution_stack_name: aws.read_opt<str>(d, at, "SolutionStackName")?,
+            permitted_file_types: aws.read_list<str>(d, at, "PermittedFileTypes", "member")?,
         }
     }
 }
@@ -3146,7 +3146,7 @@ pub struct SourceBuildInformation {
 }
 
 impl aws.Query for SourceBuildInformation {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<SourceType>(x.source_type, aws.under(name, "SourceType"), mut out)
         aws.Query.push<SourceRepository>(x.source_repository, aws.under(name, "SourceRepository"), mut out)
         aws.Query.push<str>(x.source_location, aws.under(name, "SourceLocation"), mut out)
@@ -3154,11 +3154,11 @@ impl aws.Query for SourceBuildInformation {
 }
 
 impl aws.FromXml for SourceBuildInformation {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SourceBuildInformation {
-            source_type: aws.read_need<SourceType>(v, "SourceType")?,
-            source_repository: aws.read_need<SourceRepository>(v, "SourceRepository")?,
-            source_location: aws.read_need<str>(v, "SourceLocation")?,
+            source_type: aws.read_need<SourceType>(d, at, "SourceType")?,
+            source_repository: aws.read_need<SourceRepository>(d, at, "SourceRepository")?,
+            source_location: aws.read_need<str>(d, at, "SourceLocation")?,
         }
     }
 }
@@ -3172,7 +3172,7 @@ pub struct SourceConfiguration {
 }
 
 impl aws.Query for SourceConfiguration {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.application_name is .Some(v) { aws.Query.push<str>(v, aws.under(name, "ApplicationName"), mut out) }
         if x.template_name is .Some(v) { aws.Query.push<str>(v, aws.under(name, "TemplateName"), mut out) }
     }
@@ -3186,9 +3186,9 @@ pub enum SourceRepository {
     Other(str)
 }
 
-impl aws.Query for SourceRepository { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for SourceRepository { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for SourceRepository { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { SourceRepository.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for SourceRepository { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { SourceRepository.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum SourceType {
@@ -3198,9 +3198,9 @@ pub enum SourceType {
     Other(str)
 }
 
-impl aws.Query for SourceType { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for SourceType { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for SourceType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { SourceType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for SourceType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { SourceType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Represents the percentage of requests over the last 10 seconds that resulted in each type of
 /// status code response. For more information, see <a
@@ -3221,12 +3221,12 @@ pub struct StatusCodes {
 }
 
 impl aws.FromXml for StatusCodes {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         StatusCodes {
-            status2xx: aws.read_opt<i64>(v, "Status2xx")?,
-            status3xx: aws.read_opt<i64>(v, "Status3xx")?,
-            status4xx: aws.read_opt<i64>(v, "Status4xx")?,
-            status5xx: aws.read_opt<i64>(v, "Status5xx")?,
+            status2xx: aws.read_opt<i64>(d, at, "Status2xx")?,
+            status3xx: aws.read_opt<i64>(d, at, "Status3xx")?,
+            status4xx: aws.read_opt<i64>(d, at, "Status4xx")?,
+            status5xx: aws.read_opt<i64>(d, at, "Status5xx")?,
         }
     }
 }
@@ -3259,7 +3259,7 @@ pub struct SwapEnvironmentCNAMEsResponse {
 }
 
 impl aws.FromXml for SwapEnvironmentCNAMEsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SwapEnvironmentCNAMEsResponse {
         }
     }
@@ -3277,10 +3277,10 @@ pub struct SystemStatus {
 }
 
 impl aws.FromXml for SystemStatus {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SystemStatus {
-            cpu_utilization: aws.read_opt<CPUUtilization>(v, "CPUUtilization")?,
-            load_average: aws.read_list<f64>(v, "LoadAverage", "member")?,
+            cpu_utilization: aws.read_opt<CPUUtilization>(d, at, "CPUUtilization")?,
+            load_average: aws.read_list<f64>(d, at, "LoadAverage", "member")?,
         }
     }
 }
@@ -3294,17 +3294,17 @@ pub struct Tag {
 }
 
 impl aws.Query for Tag {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.key is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Key"), mut out) }
         if x.value is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Value"), mut out) }
     }
 }
 
 impl aws.FromXml for Tag {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Tag {
-            key: aws.read_opt<str>(v, "Key")?,
-            value: aws.read_opt<str>(v, "Value")?,
+            key: aws.read_opt<str>(d, at, "Key")?,
+            value: aws.read_opt<str>(d, at, "Value")?,
         }
     }
 }
@@ -3341,9 +3341,9 @@ pub struct Trigger {
 }
 
 impl aws.FromXml for Trigger {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Trigger {
-            name: aws.read_opt<str>(v, "Name")?,
+            name: aws.read_opt<str>(d, at, "Name")?,
         }
     }
 }
@@ -3465,7 +3465,7 @@ pub struct UpdateTagsForResourceResponse {
 }
 
 impl aws.FromXml for UpdateTagsForResourceResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         UpdateTagsForResourceResponse {
         }
     }
@@ -3502,12 +3502,12 @@ pub struct ValidationMessage {
 }
 
 impl aws.FromXml for ValidationMessage {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ValidationMessage {
-            message: aws.read_opt<str>(v, "Message")?,
-            severity: aws.read_opt<ValidationSeverity>(v, "Severity")?,
-            r#namespace: aws.read_opt<str>(v, "Namespace")?,
-            option_name: aws.read_opt<str>(v, "OptionName")?,
+            message: aws.read_opt<str>(d, at, "Message")?,
+            severity: aws.read_opt<ValidationSeverity>(d, at, "Severity")?,
+            r#namespace: aws.read_opt<str>(d, at, "Namespace")?,
+            option_name: aws.read_opt<str>(d, at, "OptionName")?,
         }
     }
 }
@@ -3520,4 +3520,4 @@ pub enum ValidationSeverity {
     Other(str)
 }
 
-impl aws.FromXml for ValidationSeverity { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ValidationSeverity.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ValidationSeverity { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ValidationSeverity.from_str(aws.FromXml.read<str>(d, at)?) } }

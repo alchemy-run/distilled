@@ -8,7 +8,7 @@ fn asked() -> Vec<str> needs { distilled.Runtime, http.ClientStubCtrl, Credentia
 }
 
 test "a call that takes no credentials needs none, and signs nothing in" {
-    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Retry.Off, distilled.Telemetry.Off, distilled.Validation.Open, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Retry.Off, distilled.Telemetry.Off, distilled.Validation.Open, distilled.SigningKeys.Derived, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
         let alone = provide { Credentials.Of(Config.signed_out()) } { asked() }
         assert alone.len() == 1 && alone[0].ends_with("/oauth/token -")
         let config = Config.signed_out()

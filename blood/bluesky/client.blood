@@ -104,8 +104,11 @@ pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } fails
     to
 }
 
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/message", "/error"], code_at: ["/error"] }
+
 priv fn at(s: Session, usual: Option<str>) -> distilled.Endpoint {
-    let to = distilled.Endpoint { base_url: distilled.trim_slashes(s.url), message_at: ["/message", "/error"], code_at: ["/error"] }
+    let to = distilled.Endpoint { base_url: distilled.trim_slashes(s.url) }
     if s.access_jwt is .Some(token) { distilled.set_header(mut to, "authorization", "Bearer ${token.expose()}") }
     let proxy = if s.proxy is .None { usual } else { s.proxy }
     if proxy is .Some(name) { distilled.set_header(mut to, "atproto-proxy", name) }

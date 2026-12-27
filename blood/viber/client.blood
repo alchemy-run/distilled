@@ -44,16 +44,21 @@ pub fn Config.base(config: Config) -> str {
     "https://chatapi.viber.com/pa"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/status_message", "/message", "/error"]
+    code_at: ["/code"]
+    fails_when: .Not { at: "/status", ok: ["0"] }
+    only_with: [("/status_message", "/status")]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("x-viber-auth-token", "${config.auth_token.expose()}")],
-        message_at: ["/status_message", "/message", "/error"],
-        code_at: ["/code"],
-        fails_when: .Not { at: "/status", ok: ["0"] },
-        only_with: [("/status_message", "/status")],
+        
     }
     distilled.add_headers(mut to, config.headers)
     to

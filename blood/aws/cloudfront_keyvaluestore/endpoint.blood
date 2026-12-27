@@ -3,15 +3,17 @@ namespace aws.cloudfront_keyvaluestore
 
 /// Where the service is in the caller's region.
 pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {
-    aws.json(aws.endpoint_at("cloudfront-keyvaluestore", "https://cloudfront-keyvaluestore.{region}.amazonaws.com", "{region}")?)
+    let config = aws.Credentials.resolve()?
+    let at = config.aws_region.clone()
+    aws.endpoint_of(move config, "cloudfront-keyvaluestore", .{ url: "https://cloudfront-keyvaluestore.${at}.amazonaws.com" })
 }
 
 /// Where a call goes, by what it names: the service's own rules.
 pub fn endpoint_for(kvs_arn: Option<str>) -> distilled.Endpoint needs { aws.Credentials } fails { distilled.InvalidInput, distilled.CredentialsError } {
     let config = aws.Credentials.resolve()?
-    if config.endpoint_url is .Some(_) { return aws.json(aws.endpoint_of(move config, "cloudfront-keyvaluestore", aws.rules.Place { url: "" })) }
+    if config.endpoint_url is .Some(_) { return aws.endpoint_of(move config, "cloudfront-keyvaluestore", aws.rules.Place { url: "" }) }
     let place = place_of(config.aws_region, kvs_arn)?
-    aws.json(aws.endpoint_of(move config, "cloudfront-keyvaluestore", move place))
+    aws.endpoint_of(move config, "cloudfront-keyvaluestore", move place)
 }
 
 /// AWS's rules for this service's endpoints.

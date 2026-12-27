@@ -47,14 +47,19 @@ pub fn Config.base(config: Config) -> str {
     "${distilled.address(config.api_base_url, ".chronosphere.io")}"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/message", "/error"]
+    code_at: ["/code"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("api-token", "${config.api_token.expose()}"), ("authorization", "Bearer ${config.api_token.expose()}")],
-        message_at: ["/message", "/error"],
-        code_at: ["/code"],
+        
     }
     if config.actor is .Some(v) {
         distilled.set_header(mut to, "chronosphere-actor", "${v}")

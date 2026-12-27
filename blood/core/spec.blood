@@ -1,0 +1,175 @@
+/// What generated code says of an operation and of its API before any call is made. Both are
+/// constants, and each is a list of one: the list is a pointer to it in read-only memory, where the
+/// struct itself would be copied for every function it is given to.
+namespace distilled
+
+/// One operation.
+pub struct Spec {
+    /// The API it is one of.
+    pub api: Vec<Api>
+    /// Span name, such as `Resend.GetEmail`.
+    pub name: str
+    /// `rpc.method`, such as `Resend/GetEmail`.
+    pub method: str
+    /// A span name with what the call says in it: `send {messaging.destination.name}`.
+    pub name_template: str = ""
+    pub kind: SpanKind = .Client
+    /// Attributes every call has.
+    pub attributes: Vec<(str, Attr)> = []
+    /// Attributes recorded under a second name: from, to.
+    pub copies: Vec<(str, str)> = []
+    /// Headers every call of it sends. A call's own win.
+    pub headers: Vec<(str, str)> = []
+    /// The errors that are this operation's own, by rank.
+    pub rules: Vec<Rule> = []
+    /// Numbers over the retry policy in scope.
+    pub retry: RetryOverride = RetryOverride {}
+    /// Where the result is, when not where the API's others are.
+    pub result_at: Option<str> = .None
+    /// The span lasts until a stream has been read, and not just until the response begins.
+    pub until_read: bool = false
+    /// Gets the seconds from the span's start to a stream's first item.
+    pub first_item: Option<str> = .None
+    /// The output member a stream is, for the span of its reading.
+    pub stream_member: str = ""
+    /// Attributes read from a stream's items.
+    pub item_facts: Vec<ItemFact> = []
+    /// The members, at any depth, that hold a secret: of the input, then of the output. `*` is all,
+    /// and what an operation that says nothing of its secrets has.
+    pub hidden_in: Vec<str> = ["*"]
+    pub hidden_out: Vec<str> = ["*"]
+    /// The members of the output that are headers: the member, then the header.
+    pub headers_out: Vec<(str, str)> = []
+}
+
+/// What the operations of an API share.
+pub struct Api {
+    /// `rpc.system.name`
+    pub system: str
+    pub propagation: Propagation = .W3c
+    /// Response headers recorded as attributes: header, attribute. An `http.response.header.*`
+    /// one is a list, as the conventions have it.
+    pub response_headers: Vec<(str, str)> = []
+    /// What the host of a request says of it: a service that others speak too.
+    pub hosts: Vec<HostRule> = []
+    /// The errors any operation can return, by rank.
+    pub rules: Vec<Rule> = []
+    pub dialect: Dialect = Dialect {}
+}
+
+/// How an API speaks: what wraps a request, and how it words a failure.
+pub struct Dialect {
+    /// JSON pointers of the message and the code in an error body, the first that holds one. "" is
+    /// the whole body.
+    pub message_at: Vec<str> = ["/message", "/error"]
+    pub code_at: Vec<str> = ["/code"]
+    /// Whether a number there is not a code.
+    pub text_codes: bool = false
+    /// Whether a message that is a list is its texts with commas, and not no message.
+    pub list_messages: bool = false
+    /// Whether a failure's XML is only text, for an API that speaks JSON.
+    pub xml_is_text: bool = false
+    /// Pointers of `message_at` that count only beside another: `/errorMessage` with `/errorType`.
+    pub only_with: Vec<(str, str)> = []
+    /// Pointers of `message_at` that don't count beside another: `/message` with a list of `/errors`.
+    pub not_with: Vec<(str, str)> = []
+    /// The list of errors that `whole_message` says in place of the body, when it has one.
+    pub errors_at: str = ""
+    /// The one error, a value with members, that it says as a list when there is no such list.
+    pub error_at: str = ""
+    /// Whether only an RFC 9457 `application/problem+json` body says anything.
+    pub problems_only: bool = false
+    /// Whether `whole_message` leaves out a 5xx that has no class of its own.
+    pub whole_when_known: bool = false
+    /// Whether a failure without a code is one that can't be read, whatever its status.
+    pub needs_code: bool = false
+    /// The codes of failures without a body, by status. Any other 5xx is an `InternalError`.
+    pub empty_codes: Vec<(u16, str)> = []
+    /// Whether an HTML page can list its error: `<li>Code: SlowDown</li>`.
+    pub html_items: bool = false
+    /// Whether a body that is not JSON is left out of the message.
+    pub hide_text: bool = false
+    /// What a message has besides the text at `message_at`.
+    pub words: Words = .Plain
+    /// What a body has when it words a failure this way. The message and the code of another are
+    /// not read.
+    pub only_when: FailsWhen = .Never
+    /// Whether a page of HTML is.
+    pub hide_html: bool = false
+    /// The response header that names the error, when the API sends one.
+    pub code_header: str = ""
+    /// Whether that header is read only when the body has no code.
+    pub code_header_last: bool = false
+    /// Whether a JSON body without a message is the message, up to a thousand bytes of it.
+    pub whole_message: bool = false
+    /// The pointer of the result, for an API that wraps every success in an envelope.
+    pub result_at: str = ""
+    /// What makes a 2xx response a failure, for an API that reports errors under a 200.
+    pub fails_when: FailsWhen = .Never
+    /// Whether requests name no `Accept` of their own.
+    pub no_accept: bool = false
+    /// Whether bodies are CBOR, which is read as JSON.
+    pub cbor: bool = false
+    /// Whether a failure that says nothing is worded as its status alone.
+    pub bare_status: bool = false
+    /// What a call is wrapped in.
+    pub wrap: Wrap = .None
+    /// Whether an `authorization` header a call sets is a user name, sent as HTTP basic auth
+    /// without a password.
+    pub header_is_user: bool = false
+    /// Whether a list can come back as one JSON value per line.
+    pub json_lines: bool = false
+    /// Where a failure says how many seconds to wait, when not in `Retry-After`: a pointer into
+    /// its body, or a header that holds the second its rate limit resets.
+    pub wait_at: str = ""
+    pub reset_header: str = ""
+    /// How long to wait out a rate limit that says nothing of it.
+    pub throttled_wait_ms: Option<u64> = .None
+    /// What a message says when any failure is worth another try, as a regular expression.
+    pub transient_when: str = ""
+}
+
+/// What only the call knows of itself, for spans and logs. Generated code fills it when
+/// [[Telemetry.records]] says that someone reads it.
+pub struct About {
+    /// Attributes read from the input. Never a secret.
+    pub facts: Vec<(str, Attr)> = []
+    /// What a request says outside its body, for a layer that is [[Telemetry.verbose]].
+    pub told: Vec<(str, std.json.Value)> = []
+    /// The span, when the call's messages carry it and it had to begin before they were made.
+    pub begun: Option<Trace> = .None
+}
+
+/// A call as telemetry layers see it.
+pub struct Operation {
+    /// Span name, such as `Resend.GetEmail`.
+    pub name: str
+    /// `rpc.method`, such as `Resend/GetEmail`.
+    pub method: str
+    /// `rpc.system.name`
+    pub system: str
+    pub kind: SpanKind = .Client
+    /// Fixed attributes, then those read from the input. Never a secret.
+    pub attributes: Vec<(str, Attr)> = []
+    /// For a layer that is [[Telemetry.verbose]]: the input and the output as JSON, whose secrets
+    /// read `<redacted>`.
+    pub input: str = ""
+    pub output: str = ""
+}
+
+/// The call of `spec` that `about` tells of.
+pub fn operation_of(spec: Spec, about: About) -> Operation {
+    let attributes = spec.attributes.clone()
+    for f in about.facts { set_fact(mut attributes, f.0, f.1) }
+    let named: Option<str> = if spec.name_template == "" { .None } else { span_name(spec.name_template, attributes) }
+    Operation { name: named ?? spec.name.clone(), method: spec.method.clone(), system: spec.api[0].system.clone(), kind: spec.kind, attributes }
+}
+
+/// Begins the span of a call whose messages carry it.
+pub fn begin_span(op: Vec<Spec>, mut about: About) -> Trace needs { Telemetry } {
+    let call = operation_of(op[0], about)
+    if Telemetry.verbose() { call.input = told_input(op[0], about) }
+    let trace = Telemetry.start(call)
+    about.begun = .Some(trace.clone())
+    trace
+}

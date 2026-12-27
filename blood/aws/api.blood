@@ -98,38 +98,32 @@ impl distilled.Categorized for ApiError {
     } }
 }
 
-/// The service's errors whose matchers have 5 constraints.
-pub fn api_match_5(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.code_name("AccessDeniedException") { return .Some(distilled.Match { id: 1, name: "AccessDeniedException" }) }
-    if f.code_name("ExpiredTokenException") { return .Some(distilled.Match { id: 2, name: "ExpiredTokenException" }) }
-    if f.code_name("IncompleteSignature") { return .Some(distilled.Match { id: 3, name: "IncompleteSignature" }) }
-    if f.code_name("InternalError") { return .Some(distilled.Match { id: 4, name: "InternalError", transient: true }) }
-    if f.code_name("InternalFailure") { return .Some(distilled.Match { id: 5, name: "InternalFailure", transient: true }) }
-    if f.code_name("MalformedHttpRequestException") { return .Some(distilled.Match { id: 6, name: "MalformedHttpRequestException" }) }
-    if f.code_name("NotAuthorized") { return .Some(distilled.Match { id: 7, name: "NotAuthorized" }) }
-    if f.code_name("OperationAborted") { return .Some(distilled.Match { id: 8, name: "OperationAborted" }) }
-    if f.code_name("OptInRequired") { return .Some(distilled.Match { id: 9, name: "OptInRequired" }) }
-    if f.code_name("RequestAbortedException") { return .Some(distilled.Match { id: 10, name: "RequestAbortedException" }) }
-    if f.code_name("RequestEntityTooLargeException") { return .Some(distilled.Match { id: 11, name: "RequestEntityTooLargeException" }) }
-    if f.code_name("RequestExpired") { return .Some(distilled.Match { id: 12, name: "RequestExpired" }) }
-    if f.code_name("RequestTimeoutException") { return .Some(distilled.Match { id: 13, name: "RequestTimeoutException", transient: true }) }
-    if f.code_name("ServiceUnavailable") { return .Some(distilled.Match { id: 14, name: "ServiceUnavailable", transient: true }) }
-    if f.code_name("ThrottlingException") { return .Some(distilled.Match { id: 15, name: "ThrottlingException", transient: true, throttling: true }) }
-    if f.code_name("UnknownOperationException") { return .Some(distilled.Match { id: 16, name: "UnknownOperationException" }) }
-    if f.code_name("UnrecognizedClientException") { return .Some(distilled.Match { id: 17, name: "UnrecognizedClientException" }) }
-    if f.code_name("ValidationError") { return .Some(distilled.Match { id: 18, name: "ValidationError" }) }
-    if f.code_name("ValidationException") { return .Some(distilled.Match { id: 19, name: "ValidationException" }) }
-    .None
-}
+/// The errors any operation can return, by rank.
+pub const API_RULES: Vec<distilled.Rule> = [
+    .{ id: 1, name: "AccessDeniedException", rank: 5, when: [.CodeName("AccessDeniedException")] }
+    .{ id: 2, name: "ExpiredTokenException", rank: 5, when: [.CodeName("ExpiredTokenException")] }
+    .{ id: 3, name: "IncompleteSignature", rank: 5, when: [.CodeName("IncompleteSignature")] }
+    .{ id: 4, name: "InternalError", rank: 5, when: [.CodeName("InternalError")], transient: true }
+    .{ id: 5, name: "InternalFailure", rank: 5, when: [.CodeName("InternalFailure")], transient: true }
+    .{ id: 6, name: "MalformedHttpRequestException", rank: 5, when: [.CodeName("MalformedHttpRequestException")] }
+    .{ id: 7, name: "NotAuthorized", rank: 5, when: [.CodeName("NotAuthorized")] }
+    .{ id: 8, name: "OperationAborted", rank: 5, when: [.CodeName("OperationAborted")] }
+    .{ id: 9, name: "OptInRequired", rank: 5, when: [.CodeName("OptInRequired")] }
+    .{ id: 10, name: "RequestAbortedException", rank: 5, when: [.CodeName("RequestAbortedException")] }
+    .{ id: 11, name: "RequestEntityTooLargeException", rank: 5, when: [.CodeName("RequestEntityTooLargeException")] }
+    .{ id: 12, name: "RequestExpired", rank: 5, when: [.CodeName("RequestExpired")] }
+    .{ id: 13, name: "RequestTimeoutException", rank: 5, when: [.CodeName("RequestTimeoutException")], transient: true }
+    .{ id: 14, name: "ServiceUnavailable", rank: 5, when: [.CodeName("ServiceUnavailable")], transient: true }
+    .{ id: 15, name: "ThrottlingException", rank: 5, when: [.CodeName("ThrottlingException")], transient: true, throttling: true }
+    .{ id: 16, name: "UnknownOperationException", rank: 5, when: [.CodeName("UnknownOperationException")] }
+    .{ id: 17, name: "UnrecognizedClientException", rank: 5, when: [.CodeName("UnrecognizedClientException")] }
+    .{ id: 18, name: "ValidationError", rank: 5, when: [.CodeName("ValidationError")] }
+    .{ id: 19, name: "ValidationException", rank: 5, when: [.CodeName("ValidationException")] }
+    .{ id: 4, name: "InternalError", when: [.StatusFrom(500), .NoCode], transient: true }
+    .{ id: 0, name: "Unknown" }
+]
 
-/// Which of the service's errors a failure is.
-pub fn api_match(f: distilled.Failure) -> distilled.Match {
-    if api_match_5(f) is .Some(m) { return m.clone() }
-    if f.status() >= 500 && f.code is .None { return distilled.Match { id: 4, name: "InternalError", transient: true } }
-    distilled.Match { id: 0, name: "Unknown" }
-}
-
-/// The error [[api_match]] numbered `id`.
+/// The error numbered `id` in [[API_RULES]].
 pub fn api_error(id: u64, f: distilled.Failure) -> ApiError {
     let message = f.message.clone()
     let code = f.code.clone()

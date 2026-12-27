@@ -50,25 +50,20 @@ impl distilled.Categorized for ApiError {
     } }
 }
 
-/// The service's errors whose matchers have 1 constraint.
-pub fn api_match_1(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.code_name("NOT_FOUND") { return .Some(distilled.Match { id: 1, name: "GitHubNotFound" }) }
-    if f.code_name("FORBIDDEN") { return .Some(distilled.Match { id: 2, name: "GitHubForbidden" }) }
-    if f.code_name("UNPROCESSABLE") { return .Some(distilled.Match { id: 3, name: "GitHubUnprocessable" }) }
-    if f.code_name("RATE_LIMITED") { return .Some(distilled.Match { id: 4, name: "GitHubRateLimited", transient: true, throttling: true }) }
-    if f.code_name("INTERNAL") { return .Some(distilled.Match { id: 5, name: "GitHubInternalError", transient: true }) }
-    .None
-}
+/// The errors any operation can return, by rank.
+pub const API_RULES: Vec<distilled.Rule> = [
+    .{ id: 1, name: "GitHubNotFound", rank: 1, when: [.CodeName("NOT_FOUND")] }
+    .{ id: 2, name: "GitHubForbidden", rank: 1, when: [.CodeName("FORBIDDEN")] }
+    .{ id: 3, name: "GitHubUnprocessable", rank: 1, when: [.CodeName("UNPROCESSABLE")] }
+    .{ id: 4, name: "GitHubRateLimited", rank: 1, when: [.CodeName("RATE_LIMITED")], transient: true, throttling: true }
+    .{ id: 5, name: "GitHubInternalError", rank: 1, when: [.CodeName("INTERNAL")], transient: true }
+    .{ id: 0, name: "UnknownGithubError", when: [.Status(501)] }
+    .{ id: 0, name: "UnknownGithubError", when: [.Status(505)] }
+    .{ id: 0, name: "InternalServerError", when: [.StatusFrom(500)], transient: true }
+    .{ id: 0, name: "UnknownGithubError" }
+]
 
-/// Which of the service's errors a failure is.
-pub fn api_match(f: distilled.Failure) -> distilled.Match {
-    if api_match_1(f) is .Some(m) { return m.clone() }
-    if f.status() is 501 | 505 { return distilled.Match { id: 0, name: "UnknownGithubError" } }
-    if f.status() >= 500 { return distilled.Match { id: 0, name: "InternalServerError", transient: true } }
-    distilled.Match { id: 0, name: "UnknownGithubError" }
-}
-
-/// The error [[api_match]] numbered `id`.
+/// The error numbered `id` in [[API_RULES]].
 pub fn api_error(id: u64, f: distilled.Failure) -> ApiError {
     let message = f.message.clone()
     let code = f.code.clone()

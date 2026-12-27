@@ -103,32 +103,37 @@ pub fn document<T: Selection>(kind: Kind, name: str, variables: Vec<Variable>) -
 @derive(std.Json)
 priv struct Envelope<T> { data: T }
 
-/// Posts the document for `T` and returns its data. Errors in the response fail the call, and
-/// `read`, an SDK's `api_match`, names each.
+/// Posts the document for `T` and returns its data. Errors in the response fail the call, and the
+/// rules of `api` name each.
 /// A query retries as any call does. A mutation never does: an error can follow a side effect
 /// that already happened.
-pub fn call<T: Selection + std.Json>(service: distilled.Operation, to: distilled.Endpoint, path: str, kind: Kind, name: str, variables: Vec<Variable>, read: (distilled.Failure) -> distilled.Match) -> distilled.Outcome<T>
+pub fn call<T: Selection + std.Json>(api: Vec<distilled.Api>, to: distilled.Endpoint, path: str, kind: Kind, name: str, variables: Vec<Variable>) -> distilled.Outcome<T>
     needs { distilled.Runtime } fails { http.ClientError } {
     let values = std.json.object()
     for v in variables { values.push(v.name, v.value.clone()) }
-    let w = std.json.Writer.new()
-    w.object { w =>
-        w.field_str("query", document<T>(kind, name, variables))
-        w.field("variables", values.finish())
-        w.field_str("operationName", name)
-    }
-    let post = distilled.Call { method: .Post, target: path.clone(), body: http.ClientBody.Json { data: distilled.finish(move w) } }
-    let op = service.clone()
-    op.name = "${service.system}.$name"
-    op.method = "${service.system}/$name"
-    op.attributes.push(("graphql.operation.type", .Str(if kind == .Query { "query" } else { "mutation" })))
-    op.attributes.push(("graphql.operation.name", .Str(name.clone())))
-    if kind == .Mutation { op.retry.max_attempts = .Some(1) }
-    let outcome = distilled.execute(op, to, post, { f => read(f) }, { res, mode => distilled.json_body<Envelope<T>>(res, mode) })?
-    match move outcome {
-        .Done(envelope) => .Done(envelope.data)
+    let op = [distilled.Spec {
+        api: api.clone(), name: "${api[0].system}.$name", method: "${api[0].system}/$name",
+        attributes: [("graphql.operation.type", .Str(if kind == .Query { "query" } else { "mutation" })), ("graphql.operation.name", .Str(name.clone()))],
+        retry: distilled.RetryOverride { max_attempts: if kind == .Mutation { .Some(1) } else { .None } },
+    }].to_vec()
+    let post = posted(path, document<T>(kind, name, variables), std.json.Value.encode(values.finish()), name)
+    match move distilled.call(op, to, move post, distilled.About {})? {
+        .Got(got) => .Done(got.json<Envelope<T>>()?.data)
         .Failed { failure, found } => .Failed { failure, found }
     }
+}
+
+/// The request of a document, whose variables are a JSON object.
+priv fn posted(path: str, query: str, variables: str, name: str) -> distilled.Call {
+    let out: str = std.text.with_capacity(query.len() + variables.len() + name.len() + 64)
+    out.push("{\"query\":")
+    out.push(std.json.encode(query))
+    out.push(",\"variables\":")
+    out.push(if variables == "" { "{}" } else { variables })
+    out.push(",\"operationName\":")
+    out.push(std.json.encode(name))
+    out.push("}")
+    distilled.Call { method: .Post, target: path.clone(), body: http.ClientBody.Json { data: out } }
 }
 
 /// A connection said there is another page, and gave no new cursor to ask for it with.
@@ -162,15 +167,12 @@ impl<T: Selection> Selection for Connection<T> {
 
 impl<T: std.Json> std.Json for Connection<T> {
     fn to_json(x: Self, mut out: [u8], mut at: u64) {
-        let w = std.json.Writer.new()
-        w.object { w =>
-            w.field("nodes", x.nodes)
-            w.field_object("pageInfo") { w =>
-                w.field_bool("hasNextPage", x.page_info.has_next_page)
-                w.field("endCursor", x.page_info.end_cursor)
-            }
-        }
-        std.json.put_raw_or_null(mut out, mut at, std.json.Writer.finish(move w))
+        let first = true
+        std.json.put(mut out, mut at, "{")
+        distilled.put_member<Vec<T>>("nodes", x.nodes, mut first, mut out, mut at)
+        std.json.put(mut out, mut at, if x.page_info.has_next_page { ",\"pageInfo\":{\"hasNextPage\":true,\"endCursor\":" } else { ",\"pageInfo\":{\"hasNextPage\":false,\"endCursor\":" })
+        std.Json.to_json<Option<str>>(x.page_info.end_cursor, mut out, mut at)
+        std.json.put(mut out, mut at, "}}")
     }
     fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Self fails { std.json.Bad } {
         let raw = std.json.raw_value_at(bytes, mut at, depth)?
@@ -196,13 +198,7 @@ pub fn request<T: Selection>(head: str, root: str, name: str, target: str, varia
     let query: str = "$head { $root"
     Selection.select<T>(mut query)
     query.push(" }")
-    let w = std.json.Writer.new()
-    w.object { w =>
-        w.field_str("query", query)
-        w.field("variables", std.json.Value.parse(variables) ?? std.json.object().finish())
-        w.field_str("operationName", name)
-    }
-    distilled.Call { method: .Post, target: target.clone(), body: http.ClientBody.Json { data: distilled.finish(move w) } }
+    posted(target, query, variables, name)
 }
 
 /// A connection of a schema that pages by edges alone. Its nodes are read out of the edges.

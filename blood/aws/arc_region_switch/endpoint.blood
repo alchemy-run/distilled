@@ -3,22 +3,23 @@ namespace aws.arc_region_switch
 
 /// Where the service is in the caller's region.
 pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {
-    let at = aws.current_region()?
-    if at.starts_with("cn-") || at == "aws-cn-global" { return aws.json_rpc(aws.endpoint_at("arc-region-switch", "https://arc-region-switch.{region}.api.amazonwebservices.com.cn", "{region}")?) }
-    if at.starts_with("us-iso-") || at == "aws-iso-global" { return aws.json_rpc(aws.endpoint_at("arc-region-switch", "https://arc-region-switch.{region}.api.aws.ic.gov", "{region}")?) }
-    if at.starts_with("us-isob-") || at == "aws-iso-b-global" { return aws.json_rpc(aws.endpoint_at("arc-region-switch", "https://arc-region-switch.{region}.api.aws.scloud", "{region}")?) }
-    if at.starts_with("us-isof-") || at == "aws-iso-f-global" { return aws.json_rpc(aws.endpoint_at("arc-region-switch", "https://arc-region-switch.{region}.api.aws.hci.ic.gov", "{region}")?) }
-    if at.starts_with("eu-isoe-") || at == "aws-iso-e-global" { return aws.json_rpc(aws.endpoint_at("arc-region-switch", "https://arc-region-switch.{region}.api.cloud-aws.adc-e.uk", "{region}")?) }
-    if at.starts_with("eusc-") || at == "aws-eusc-global" { return aws.json_rpc(aws.endpoint_at("arc-region-switch", "https://arc-region-switch.{region}.api.amazonwebservices.eu", "{region}")?) }
-    aws.json_rpc(aws.endpoint_at("arc-region-switch", "https://arc-region-switch.{region}.api.aws", "{region}")?)
+    let config = aws.Credentials.resolve()?
+    let at = config.aws_region.clone()
+    if at.starts_with("cn-") || at == "aws-cn-global" { return aws.endpoint_of(move config, "arc-region-switch", .{ url: "https://arc-region-switch.${at}.api.amazonwebservices.com.cn" }) }
+    if at.starts_with("us-iso-") || at == "aws-iso-global" { return aws.endpoint_of(move config, "arc-region-switch", .{ url: "https://arc-region-switch.${at}.api.aws.ic.gov" }) }
+    if at.starts_with("us-isob-") || at == "aws-iso-b-global" { return aws.endpoint_of(move config, "arc-region-switch", .{ url: "https://arc-region-switch.${at}.api.aws.scloud" }) }
+    if at.starts_with("us-isof-") || at == "aws-iso-f-global" { return aws.endpoint_of(move config, "arc-region-switch", .{ url: "https://arc-region-switch.${at}.api.aws.hci.ic.gov" }) }
+    if at.starts_with("eu-isoe-") || at == "aws-iso-e-global" { return aws.endpoint_of(move config, "arc-region-switch", .{ url: "https://arc-region-switch.${at}.api.cloud-aws.adc-e.uk" }) }
+    if at.starts_with("eusc-") || at == "aws-eusc-global" { return aws.endpoint_of(move config, "arc-region-switch", .{ url: "https://arc-region-switch.${at}.api.amazonwebservices.eu" }) }
+    aws.endpoint_of(move config, "arc-region-switch", .{ url: "https://arc-region-switch.${at}.api.aws" })
 }
 
 /// Where a call goes, by what it names: the service's own rules.
 pub fn endpoint_for(use_control_plane_endpoint: Option<bool>) -> distilled.Endpoint needs { aws.Credentials } fails { distilled.InvalidInput, distilled.CredentialsError } {
     let config = aws.Credentials.resolve()?
-    if config.endpoint_url is .Some(_) { return aws.json_rpc(aws.endpoint_of(move config, "arc-region-switch", aws.rules.Place { url: "" })) }
+    if config.endpoint_url is .Some(_) { return aws.endpoint_of(move config, "arc-region-switch", aws.rules.Place { url: "" }) }
     let place = place_of(config.aws_region, use_control_plane_endpoint)?
-    aws.json_rpc(aws.endpoint_of(move config, "arc-region-switch", move place))
+    aws.endpoint_of(move config, "arc-region-switch", move place)
 }
 
 /// AWS's rules for this service's endpoints.

@@ -74,51 +74,40 @@ impl distilled.Categorized for ApiError {
     } }
 }
 
-/// The service's errors whose matchers have 3 constraints.
-pub fn api_match_3(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.scalar_is("/code", "40102") { return .Some(distilled.Match { id: 1, name: "Unauthorized" }) }
-    if f.scalar_is("/code", "40104") { return .Some(distilled.Match { id: 1, name: "Unauthorized" }) }
-    if f.scalar_is("/code", "40105") { return .Some(distilled.Match { id: 1, name: "Unauthorized" }) }
-    if f.scalar_is("/code", "40016") { return .Some(distilled.Match { id: 7, name: "TooManyRequests", transient: true, throttling: true }) }
-    if f.scalar_is("/code", "40100") { return .Some(distilled.Match { id: 7, name: "TooManyRequests", transient: true, throttling: true }) }
-    if f.scalar_is("/code", "40132") { return .Some(distilled.Match { id: 7, name: "TooManyRequests", transient: true, throttling: true }) }
-    if f.scalar_is("/code", "40133") { return .Some(distilled.Match { id: 7, name: "TooManyRequests", transient: true, throttling: true }) }
-    if f.scalar_is("/code", "50000") { return .Some(distilled.Match { id: 9, name: "InternalServerError", transient: true }) }
-    if f.scalar_is("/code", "50002") { return .Some(distilled.Match { id: 9, name: "InternalServerError", transient: true }) }
-    if f.scalar_is("/code", "51305") { return .Some(distilled.Match { id: 9, name: "InternalServerError", transient: true }) }
-    if f.scalar_is("/code", "60001") { return .Some(distilled.Match { id: 11, name: "ServiceUnavailable", transient: true }) }
-    .None
-}
+/// The errors any operation can return, by rank.
+pub const API_RULES: Vec<distilled.Rule> = [
+    .{ id: 1, name: "Unauthorized", rank: 3, when: [.ScalarIs { at: "/code", is: "40102" }] }
+    .{ id: 1, name: "Unauthorized", rank: 3, when: [.ScalarIs { at: "/code", is: "40104" }] }
+    .{ id: 1, name: "Unauthorized", rank: 3, when: [.ScalarIs { at: "/code", is: "40105" }] }
+    .{ id: 7, name: "TooManyRequests", rank: 3, when: [.ScalarIs { at: "/code", is: "40016" }], transient: true, throttling: true }
+    .{ id: 7, name: "TooManyRequests", rank: 3, when: [.ScalarIs { at: "/code", is: "40100" }], transient: true, throttling: true }
+    .{ id: 7, name: "TooManyRequests", rank: 3, when: [.ScalarIs { at: "/code", is: "40132" }], transient: true, throttling: true }
+    .{ id: 7, name: "TooManyRequests", rank: 3, when: [.ScalarIs { at: "/code", is: "40133" }], transient: true, throttling: true }
+    .{ id: 9, name: "InternalServerError", rank: 3, when: [.ScalarIs { at: "/code", is: "50000" }], transient: true }
+    .{ id: 9, name: "InternalServerError", rank: 3, when: [.ScalarIs { at: "/code", is: "50002" }], transient: true }
+    .{ id: 9, name: "InternalServerError", rank: 3, when: [.ScalarIs { at: "/code", is: "51305" }], transient: true }
+    .{ id: 11, name: "ServiceUnavailable", rank: 3, when: [.ScalarIs { at: "/code", is: "60001" }], transient: true }
+    .{ id: 13, name: "TiktokBusinessError", rank: 1, when: [.Status(200)] }
+    .{ id: 1, name: "Unauthorized", rank: 1, when: [.Status(401)] }
+    .{ id: 2, name: "Forbidden", rank: 1, when: [.Status(403)] }
+    .{ id: 3, name: "NotFound", rank: 1, when: [.Status(404)] }
+    .{ id: 4, name: "BadRequest", rank: 1, when: [.Status(400)] }
+    .{ id: 5, name: "Conflict", rank: 1, when: [.Status(409)] }
+    .{ id: 6, name: "UnprocessableEntity", rank: 1, when: [.Status(422)] }
+    .{ id: 7, name: "TooManyRequests", rank: 1, when: [.Status(429)], transient: true, throttling: true }
+    .{ id: 8, name: "Locked", rank: 1, when: [.Status(423)], transient: true }
+    .{ id: 9, name: "InternalServerError", rank: 1, when: [.Status(500)], transient: true }
+    .{ id: 10, name: "BadGateway", rank: 1, when: [.Status(502)], transient: true }
+    .{ id: 11, name: "ServiceUnavailable", rank: 1, when: [.Status(503)], transient: true }
+    .{ id: 12, name: "GatewayTimeout", rank: 1, when: [.Status(408)], transient: true }
+    .{ id: 12, name: "GatewayTimeout", rank: 1, when: [.Status(504)], transient: true }
+    .{ id: 0, name: "UnknownTiktokBusinessError", when: [.Status(501)] }
+    .{ id: 0, name: "UnknownTiktokBusinessError", when: [.Status(505)] }
+    .{ id: 9, name: "InternalServerError", when: [.StatusFrom(500)], transient: true }
+    .{ id: 0, name: "UnknownTiktokBusinessError" }
+]
 
-/// The service's errors whose matchers have 1 constraint.
-pub fn api_match_1(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.status() == 200 { return .Some(distilled.Match { id: 13, name: "TiktokBusinessError" }) }
-    if f.status() == 401 { return .Some(distilled.Match { id: 1, name: "Unauthorized" }) }
-    if f.status() == 403 { return .Some(distilled.Match { id: 2, name: "Forbidden" }) }
-    if f.status() == 404 { return .Some(distilled.Match { id: 3, name: "NotFound" }) }
-    if f.status() == 400 { return .Some(distilled.Match { id: 4, name: "BadRequest" }) }
-    if f.status() == 409 { return .Some(distilled.Match { id: 5, name: "Conflict" }) }
-    if f.status() == 422 { return .Some(distilled.Match { id: 6, name: "UnprocessableEntity" }) }
-    if f.status() == 429 { return .Some(distilled.Match { id: 7, name: "TooManyRequests", transient: true, throttling: true }) }
-    if f.status() == 423 { return .Some(distilled.Match { id: 8, name: "Locked", transient: true }) }
-    if f.status() == 500 { return .Some(distilled.Match { id: 9, name: "InternalServerError", transient: true }) }
-    if f.status() == 502 { return .Some(distilled.Match { id: 10, name: "BadGateway", transient: true }) }
-    if f.status() == 503 { return .Some(distilled.Match { id: 11, name: "ServiceUnavailable", transient: true }) }
-    if f.status() == 408 { return .Some(distilled.Match { id: 12, name: "GatewayTimeout", transient: true }) }
-    if f.status() == 504 { return .Some(distilled.Match { id: 12, name: "GatewayTimeout", transient: true }) }
-    .None
-}
-
-/// Which of the service's errors a failure is.
-pub fn api_match(f: distilled.Failure) -> distilled.Match {
-    if api_match_3(f) is .Some(m) { return m.clone() }
-    if api_match_1(f) is .Some(m) { return m.clone() }
-    if f.status() is 501 | 505 { return distilled.Match { id: 0, name: "UnknownTiktokBusinessError" } }
-    if f.status() >= 500 { return distilled.Match { id: 9, name: "InternalServerError", transient: true } }
-    distilled.Match { id: 0, name: "UnknownTiktokBusinessError" }
-}
-
-/// The error [[api_match]] numbered `id`.
+/// The error numbered `id` in [[API_RULES]].
 pub fn api_error(id: u64, f: distilled.Failure) -> ApiError {
     let message = f.message.clone()
     let code = f.code.clone()

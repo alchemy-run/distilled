@@ -50,26 +50,21 @@ impl distilled.Categorized for ApiError {
     } }
 }
 
-/// The service's errors whose matchers have 1 constraint.
-pub fn api_match_1(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.code_name("UNAUTHENTICATED") { return .Some(distilled.Match { id: 1, name: "HashnodeUnauthenticated" }) }
-    if f.code_name("FORBIDDEN") { return .Some(distilled.Match { id: 2, name: "HashnodeForbidden" }) }
-    if f.code_name("NOT_FOUND") { return .Some(distilled.Match { id: 3, name: "HashnodeNotFound" }) }
-    if f.code_name("BAD_USER_INPUT") { return .Some(distilled.Match { id: 4, name: "HashnodeBadUserInput" }) }
-    if f.code_name("GRAPHQL_VALIDATION_FAILED") { return .Some(distilled.Match { id: 4, name: "HashnodeBadUserInput" }) }
-    if f.code_name("INTERNAL_SERVER_ERROR") { return .Some(distilled.Match { id: 5, name: "HashnodeInternalError" }) }
-    .None
-}
+/// The errors any operation can return, by rank.
+pub const API_RULES: Vec<distilled.Rule> = [
+    .{ id: 1, name: "HashnodeUnauthenticated", rank: 1, when: [.CodeName("UNAUTHENTICATED")] }
+    .{ id: 2, name: "HashnodeForbidden", rank: 1, when: [.CodeName("FORBIDDEN")] }
+    .{ id: 3, name: "HashnodeNotFound", rank: 1, when: [.CodeName("NOT_FOUND")] }
+    .{ id: 4, name: "HashnodeBadUserInput", rank: 1, when: [.CodeName("BAD_USER_INPUT")] }
+    .{ id: 4, name: "HashnodeBadUserInput", rank: 1, when: [.CodeName("GRAPHQL_VALIDATION_FAILED")] }
+    .{ id: 5, name: "HashnodeInternalError", rank: 1, when: [.CodeName("INTERNAL_SERVER_ERROR")] }
+    .{ id: 0, name: "Unknown", when: [.Status(501)] }
+    .{ id: 0, name: "Unknown", when: [.Status(505)] }
+    .{ id: 0, name: "InternalServerError", when: [.StatusFrom(500)], transient: true }
+    .{ id: 0, name: "Unknown" }
+]
 
-/// Which of the service's errors a failure is.
-pub fn api_match(f: distilled.Failure) -> distilled.Match {
-    if api_match_1(f) is .Some(m) { return m.clone() }
-    if f.status() is 501 | 505 { return distilled.Match { id: 0, name: "Unknown" } }
-    if f.status() >= 500 { return distilled.Match { id: 0, name: "InternalServerError", transient: true } }
-    distilled.Match { id: 0, name: "Unknown" }
-}
-
-/// The error [[api_match]] numbered `id`.
+/// The error numbered `id` in [[API_RULES]].
 pub fn api_error(id: u64, f: distilled.Failure) -> ApiError {
     let message = f.message.clone()
     let code = f.code.clone()

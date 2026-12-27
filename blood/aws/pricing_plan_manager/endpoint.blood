@@ -3,5 +3,7 @@ namespace aws.pricing_plan_manager
 
 /// Where the service is in the caller's region.
 pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {
-    aws.json(aws.endpoint_at("pricingplanmanager", "https://pricingplanmanager.us-east-1.api.aws", "us-east-1")?)
+    let config = aws.Credentials.resolve()?
+    let at = config.aws_region.clone()
+    aws.endpoint_of(move config, "pricingplanmanager", .{ url: "https://pricingplanmanager.us-east-1.api.aws", signing_region: .Some("us-east-1") })
 }

@@ -9,12 +9,12 @@ pub struct Attribute {
 }
 
 impl aws.FromXml for Attribute {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Attribute {
-            name: aws.read_need<str>(v, "Name")?,
-            alternate_name_encoding: aws.read_opt<str>(v, "AlternateNameEncoding")?,
-            value: aws.read_need<str>(v, "Value")?,
-            alternate_value_encoding: aws.read_opt<str>(v, "AlternateValueEncoding")?,
+            name: aws.read_need<str>(d, at, "Name")?,
+            alternate_name_encoding: aws.read_opt<str>(d, at, "AlternateNameEncoding")?,
+            value: aws.read_need<str>(d, at, "Value")?,
+            alternate_value_encoding: aws.read_opt<str>(d, at, "AlternateValueEncoding")?,
         }
     }
 }
@@ -28,7 +28,7 @@ pub struct BatchDeleteAttributesResponse {
 }
 
 impl aws.FromXml for BatchDeleteAttributesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         BatchDeleteAttributesResponse {
         }
     }
@@ -43,7 +43,7 @@ pub struct BatchPutAttributesResponse {
 }
 
 impl aws.FromXml for BatchPutAttributesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         BatchPutAttributesResponse {
         }
     }
@@ -57,7 +57,7 @@ pub struct CreateDomainResponse {
 }
 
 impl aws.FromXml for CreateDomainResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateDomainResponse {
         }
     }
@@ -69,7 +69,7 @@ pub struct DeletableAttribute {
 }
 
 impl aws.Query for DeletableAttribute {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.name, aws.under(name, "Name"), mut out)
         if x.value is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Value"), mut out) }
     }
@@ -81,7 +81,7 @@ pub struct DeletableItem {
 }
 
 impl aws.Query for DeletableItem {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.item_name, aws.under(name, "ItemName"), mut out)
         if x.attributes is .Some(v) { aws.push_list<DeletableAttribute>(v, aws.under(name, "Attribute"), "", true, mut out) }
     }
@@ -98,7 +98,7 @@ pub struct DeleteAttributesResponse {
 }
 
 impl aws.FromXml for DeleteAttributesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteAttributesResponse {
         }
     }
@@ -112,7 +112,7 @@ pub struct DeleteDomainResponse {
 }
 
 impl aws.FromXml for DeleteDomainResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteDomainResponse {
         }
     }
@@ -133,15 +133,15 @@ pub struct DomainMetadataResponse {
 }
 
 impl aws.FromXml for DomainMetadataResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DomainMetadataResponse {
-            item_count: aws.read_opt<i64>(v, "ItemCount")?,
-            item_names_size_bytes: aws.read_opt<i64>(v, "ItemNamesSizeBytes")?,
-            attribute_name_count: aws.read_opt<i64>(v, "AttributeNameCount")?,
-            attribute_names_size_bytes: aws.read_opt<i64>(v, "AttributeNamesSizeBytes")?,
-            attribute_value_count: aws.read_opt<i64>(v, "AttributeValueCount")?,
-            attribute_values_size_bytes: aws.read_opt<i64>(v, "AttributeValuesSizeBytes")?,
-            timestamp: aws.read_opt<i64>(v, "Timestamp")?,
+            item_count: aws.read_opt<i64>(d, at, "ItemCount")?,
+            item_names_size_bytes: aws.read_opt<i64>(d, at, "ItemNamesSizeBytes")?,
+            attribute_name_count: aws.read_opt<i64>(d, at, "AttributeNameCount")?,
+            attribute_names_size_bytes: aws.read_opt<i64>(d, at, "AttributeNamesSizeBytes")?,
+            attribute_value_count: aws.read_opt<i64>(d, at, "AttributeValueCount")?,
+            attribute_values_size_bytes: aws.read_opt<i64>(d, at, "AttributeValuesSizeBytes")?,
+            timestamp: aws.read_opt<i64>(d, at, "Timestamp")?,
         }
     }
 }
@@ -158,9 +158,9 @@ pub struct GetAttributesResponse {
 }
 
 impl aws.FromXml for GetAttributesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetAttributesResponse {
-            attributes: aws.read_list<Attribute>(v, "Attribute", "")?,
+            attributes: aws.read_list<Attribute>(d, at, "Attribute", "")?,
         }
     }
 }
@@ -172,11 +172,11 @@ pub struct Item {
 }
 
 impl aws.FromXml for Item {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Item {
-            name: aws.read_need<str>(v, "Name")?,
-            alternate_name_encoding: aws.read_opt<str>(v, "AlternateNameEncoding")?,
-            attributes: aws.read_list<Attribute>(v, "Attribute", "")?,
+            name: aws.read_need<str>(d, at, "Name")?,
+            alternate_name_encoding: aws.read_opt<str>(d, at, "AlternateNameEncoding")?,
+            attributes: aws.read_list<Attribute>(d, at, "Attribute", "")?,
         }
     }
 }
@@ -192,10 +192,10 @@ pub struct ListDomainsResponse {
 }
 
 impl aws.FromXml for ListDomainsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListDomainsResponse {
-            domain_names: aws.read_list<str>(v, "DomainName", "")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            domain_names: aws.read_list<str>(d, at, "DomainName", "")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -211,7 +211,7 @@ pub struct PutAttributesResponse {
 }
 
 impl aws.FromXml for PutAttributesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PutAttributesResponse {
         }
     }
@@ -224,7 +224,7 @@ pub struct ReplaceableAttribute {
 }
 
 impl aws.Query for ReplaceableAttribute {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.name, aws.under(name, "Name"), mut out)
         aws.Query.push<str>(x.value, aws.under(name, "Value"), mut out)
         if x.replace is .Some(v) { aws.Query.push<bool>(v, aws.under(name, "Replace"), mut out) }
@@ -237,7 +237,7 @@ pub struct ReplaceableItem {
 }
 
 impl aws.Query for ReplaceableItem {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.item_name, aws.under(name, "ItemName"), mut out)
         aws.push_list<ReplaceableAttribute>(x.attributes, aws.under(name, "Attribute"), "", true, mut out)
     }
@@ -255,10 +255,10 @@ pub struct SelectResponse {
 }
 
 impl aws.FromXml for SelectResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SelectResponse {
-            items: aws.read_list<Item>(v, "Item", "")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            items: aws.read_list<Item>(d, at, "Item", "")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -270,7 +270,7 @@ pub struct UpdateCondition {
 }
 
 impl aws.Query for UpdateCondition {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.name is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Name"), mut out) }
         if x.value is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Value"), mut out) }
         if x.exists is .Some(v) { aws.Query.push<bool>(v, aws.under(name, "Exists"), mut out) }

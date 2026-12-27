@@ -3,22 +3,23 @@ namespace aws.sesv2
 
 /// Where the service is in the caller's region.
 pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {
-    let at = aws.current_region()?
-    if at.starts_with("cn-") || at == "aws-cn-global" { return aws.json(aws.endpoint_at("ses", "https://email.{region}.amazonaws.com.cn", "{region}")?) }
-    if at.starts_with("us-iso-") || at == "aws-iso-global" { return aws.json(aws.endpoint_at("ses", "https://email.{region}.c2s.ic.gov", "{region}")?) }
-    if at.starts_with("us-isob-") || at == "aws-iso-b-global" { return aws.json(aws.endpoint_at("ses", "https://email.{region}.sc2s.sgov.gov", "{region}")?) }
-    if at.starts_with("us-isof-") || at == "aws-iso-f-global" { return aws.json(aws.endpoint_at("ses", "https://email.{region}.csp.hci.ic.gov", "{region}")?) }
-    if at.starts_with("eu-isoe-") || at == "aws-iso-e-global" { return aws.json(aws.endpoint_at("ses", "https://email.{region}.cloud.adc-e.uk", "{region}")?) }
-    if at.starts_with("eusc-") || at == "aws-eusc-global" { return aws.json(aws.endpoint_at("ses", "https://email.{region}.amazonaws.eu", "{region}")?) }
-    aws.json(aws.endpoint_at("ses", "https://email.{region}.amazonaws.com", "{region}")?)
+    let config = aws.Credentials.resolve()?
+    let at = config.aws_region.clone()
+    if at.starts_with("cn-") || at == "aws-cn-global" { return aws.endpoint_of(move config, "ses", .{ url: "https://email.${at}.amazonaws.com.cn" }) }
+    if at.starts_with("us-iso-") || at == "aws-iso-global" { return aws.endpoint_of(move config, "ses", .{ url: "https://email.${at}.c2s.ic.gov" }) }
+    if at.starts_with("us-isob-") || at == "aws-iso-b-global" { return aws.endpoint_of(move config, "ses", .{ url: "https://email.${at}.sc2s.sgov.gov" }) }
+    if at.starts_with("us-isof-") || at == "aws-iso-f-global" { return aws.endpoint_of(move config, "ses", .{ url: "https://email.${at}.csp.hci.ic.gov" }) }
+    if at.starts_with("eu-isoe-") || at == "aws-iso-e-global" { return aws.endpoint_of(move config, "ses", .{ url: "https://email.${at}.cloud.adc-e.uk" }) }
+    if at.starts_with("eusc-") || at == "aws-eusc-global" { return aws.endpoint_of(move config, "ses", .{ url: "https://email.${at}.amazonaws.eu" }) }
+    aws.endpoint_of(move config, "ses", .{ url: "https://email.${at}.amazonaws.com" })
 }
 
 /// Where a call goes, by what it names: the service's own rules.
 pub fn endpoint_for(endpoint_id: Option<str>) -> distilled.Endpoint needs { aws.Credentials } fails { distilled.InvalidInput, distilled.CredentialsError } {
     let config = aws.Credentials.resolve()?
-    if config.endpoint_url is .Some(_) { return aws.json(aws.endpoint_of(move config, "ses", aws.rules.Place { url: "" })) }
+    if config.endpoint_url is .Some(_) { return aws.endpoint_of(move config, "ses", aws.rules.Place { url: "" }) }
     let place = place_of(config.aws_region, endpoint_id)?
-    aws.json(aws.endpoint_of(move config, "ses", move place))
+    aws.endpoint_of(move config, "ses", move place)
 }
 
 /// AWS's rules for this service's endpoints.

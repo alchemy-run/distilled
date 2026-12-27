@@ -13,3 +13,15 @@ test "whole numbers in JSON have no point, and text is left alone" {
     assert plain_numbers("[2.0]") == "[2]"
     assert plain_numbers("7.0") == "7"
 }
+
+test "a number to respell is found wherever it is" {
+    for pad in 0u64..20 {
+        let before = " ".repeat(pad)
+        for t in ["[1.0]", "[-20.0,1]", "[1e3]", "[1E+3,2]", "{\"a\":[0.10,3.0]}", "[1e21]"] {
+            let text = "$before$t"
+            assert has_shaped_number(text)
+            assert has_shaped_number("$text                 ")
+        }
+        for t in ["[1,20,300]", "{\"exe\":\"e\",\"n\":1.5}", "[0.5,10,9.25]", "\"a.b e5\"", "[true,false,null]", "[\"é\u{10ffff}0\"]"] { assert !has_shaped_number("$before$t") }
+    }
+}

@@ -100,7 +100,13 @@ pub fn Config.base(config: Config) -> str {
     "https://cloud.mongodb.com"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/detail", "/reason", "/error_description"]
+    code_at: ["/errorCode"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
     endpoint_from(Credentials.resolve()?)
 }
@@ -117,9 +123,7 @@ priv fn endpoint_from(config: Config) -> distilled.Endpoint {
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("accept", "application/vnd.atlas.2023-01-01+json")],
-        message_at: ["/detail", "/reason", "/error_description"],
         public_headers: ["accept"],
-        code_at: ["/errorCode"],
     }
     match config.auth {
         .AccessToken(access_token) => { distilled.set_header(mut to, "authorization", "Bearer ${access_token.expose()}") }

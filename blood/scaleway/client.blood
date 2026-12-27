@@ -61,16 +61,21 @@ pub fn Config.base(config: Config) -> str {
     "https://api.scaleway.com"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/message", "/help_message"]
+    code_at: ["/type"]
+    no_accept: true
+    words: .Listed { place: .Within, between: "; ", lists: [distilled.Listed { at: "/details", name: "/argument_name", text: ["/help_message", "/reason"] }] }
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("x-auth-token", "${config.secret_key.expose()}")],
-        no_accept: true,
-        message_at: ["/message", "/help_message"],
-        code_at: ["/type"],
-        words: .Listed { place: .Within, between: "; ", lists: [distilled.Listed { at: "/details", name: "/argument_name", text: ["/help_message", "/reason"] }] },
+        
     }
     distilled.add_headers(mut to, config.headers)
     to

@@ -35,6 +35,11 @@ priv struct FailedPart {
     path: Option<str> = .None
 }
 
+/// What the calls to a sandbox share.
+priv const TOOLBOX_API: Vec<distilled.Api> = [.{ system: "daytona-api", rules: API_RULES, dialect: WORDS }]
+
+priv const UPLOAD_FILES: Vec<distilled.Spec> = [.{ api: TOOLBOX_API, name: "Daytona.uploadFiles", method: "FileSystem/UploadFiles", attributes: [("url.template", .Str("/files/bulk-upload"))], hidden_in: [], hidden_out: [] }]
+
 /// Uploads files, replacing the ones that are there. Returns what was written.
 pub fn upload_files(files: Vec<UploadEntry>) -> Vec<UploadedFile>
     needs { distilled.Runtime, Credentials, Sandbox }
@@ -47,10 +52,10 @@ pub fn upload_files(files: Vec<UploadEntry>) -> Vec<UploadedFile>
         form.push_file("files[$i].file", distilled.File { name: files[i].path.clone(), data: files[i].content.clone() })
     }
     let call = distilled.Call { method: http.Method.Post, target: "/files/bulk-upload", headers: [("Content-Type", form.content_type())], body: distilled.Multipart.finish(move form) }
-    let op = distilled.Operation { name: "Daytona.uploadFiles", method: "FileSystem/UploadFiles", system: "daytona-api", attributes: [("url.template", .Str("/files/bulk-upload"))] }
-    if distilled.Telemetry.verbose() { op.tell([("paths", distilled.to_value(told))], [], [], []) }
-    match move distilled.execute(op, toolbox_endpoint(), call, { f => api_match(f) }, { res, mode => distilled.json_body<Uploaded>(res, mode) })? {
-        .Done(done) => done.files ?? []
+    let about = distilled.About {}
+    if distilled.Telemetry.verbose() { about.told = [("paths", distilled.to_value(told))] }
+    match move distilled.call(UPLOAD_FILES, toolbox_endpoint(), move call, move about)? {
+        .Got(got) => got.json<Uploaded>()?.files ?? []
         .Failed { failure, found } => fail api_error(found.id, failure)
     }
 }
@@ -58,15 +63,16 @@ pub fn upload_files(files: Vec<UploadEntry>) -> Vec<UploadedFile>
 @derive(std.Json)
 priv struct Paths { paths: Vec<str> }
 
+priv const DOWNLOAD_FILES: Vec<distilled.Spec> = [.{ api: TOOLBOX_API, name: "Daytona.downloadFiles", method: "FileSystem/DownloadFiles", attributes: [("url.template", .Str("/files/bulk-download"))], hidden_in: [], hidden_out: [] }]
+
 /// Downloads files. A path that can't be read is one of `errors`, and doesn't fail the call.
 pub fn download_files(paths: Vec<str>) -> Downloaded
     needs { distilled.Runtime, Credentials, Sandbox }
     fails { ApiError, http.ClientError } {
     let call = distilled.Call { method: http.Method.Post, target: "/files/bulk-download", accept: "", body: .Json { data: std.json.encode(Paths { paths: paths.clone() }) } }
-    let op = distilled.Operation { name: "Daytona.downloadFiles", method: "FileSystem/DownloadFiles", system: "daytona-api", attributes: [("url.template", .Str("/files/bulk-download"))] }
-    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
-    match move distilled.execute(op, toolbox_endpoint(), call, { f => api_match(f) }, { res, _mode => try downloaded(res) })? {
-        .Done(done) => done
+    let about = distilled.About {}
+    match move distilled.call(DOWNLOAD_FILES, toolbox_endpoint(), move call, move about)? {
+        .Got(got) => got.ended<Downloaded>(try downloaded(got.response))?
         .Failed { failure, found } => fail api_error(found.id, failure)
     }
 }

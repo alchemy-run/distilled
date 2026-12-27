@@ -13,17 +13,17 @@ pub struct AcceleratorCountRequest {
 }
 
 impl aws.Query for AcceleratorCountRequest {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.min is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "Min"), mut out) }
         if x.max is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "Max"), mut out) }
     }
 }
 
 impl aws.FromXml for AcceleratorCountRequest {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AcceleratorCountRequest {
-            min: aws.read_opt<i64>(v, "Min")?,
-            max: aws.read_opt<i64>(v, "Max")?,
+            min: aws.read_opt<i64>(d, at, "Min")?,
+            max: aws.read_opt<i64>(d, at, "Max")?,
         }
     }
 }
@@ -38,9 +38,9 @@ pub enum AcceleratorManufacturer {
     Other(str)
 }
 
-impl aws.Query for AcceleratorManufacturer { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for AcceleratorManufacturer { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for AcceleratorManufacturer { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { AcceleratorManufacturer.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for AcceleratorManufacturer { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { AcceleratorManufacturer.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum AcceleratorName {
@@ -55,9 +55,9 @@ pub enum AcceleratorName {
     Other(str)
 }
 
-impl aws.Query for AcceleratorName { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for AcceleratorName { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for AcceleratorName { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { AcceleratorName.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for AcceleratorName { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { AcceleratorName.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Specifies the minimum and maximum for the <code>AcceleratorTotalMemoryMiB</code> object when
 /// you specify <a
@@ -71,17 +71,17 @@ pub struct AcceleratorTotalMemoryMiBRequest {
 }
 
 impl aws.Query for AcceleratorTotalMemoryMiBRequest {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.min is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "Min"), mut out) }
         if x.max is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "Max"), mut out) }
     }
 }
 
 impl aws.FromXml for AcceleratorTotalMemoryMiBRequest {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AcceleratorTotalMemoryMiBRequest {
-            min: aws.read_opt<i64>(v, "Min")?,
-            max: aws.read_opt<i64>(v, "Max")?,
+            min: aws.read_opt<i64>(d, at, "Min")?,
+            max: aws.read_opt<i64>(d, at, "Max")?,
         }
     }
 }
@@ -95,9 +95,9 @@ pub enum AcceleratorType {
     Other(str)
 }
 
-impl aws.Query for AcceleratorType { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for AcceleratorType { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for AcceleratorType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { AcceleratorType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for AcceleratorType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { AcceleratorType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p> Describes an account setting for Amazon EC2 Auto Scaling. Account settings control how
 /// certain features behave for your account. Some settings can be enforced after a specified date,
@@ -129,14 +129,14 @@ pub struct AccountSetting {
 }
 
 impl aws.FromXml for AccountSetting {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AccountSetting {
-            name: aws.read_opt<str>(v, "Name")?,
-            value: aws.read_opt<str>(v, "Value")?,
-            enforcement_type: aws.read_opt<str>(v, "EnforcementType")?,
-            enforcement_date: aws.read_opt<str>(v, "EnforcementDate")?,
-            default_value: aws.read_opt<str>(v, "DefaultValue")?,
-            enforced_value: aws.read_opt<str>(v, "EnforcedValue")?,
+            name: aws.read_opt<str>(d, at, "Name")?,
+            value: aws.read_opt<str>(d, at, "Value")?,
+            enforcement_type: aws.read_opt<str>(d, at, "EnforcementType")?,
+            enforcement_date: aws.read_opt<str>(d, at, "EnforcementDate")?,
+            default_value: aws.read_opt<str>(d, at, "DefaultValue")?,
+            enforced_value: aws.read_opt<str>(d, at, "EnforcedValue")?,
         }
     }
 }
@@ -153,10 +153,10 @@ pub struct ActivitiesType {
 }
 
 impl aws.FromXml for ActivitiesType {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ActivitiesType {
-            activities: aws.read_list<Activity>(v, "Activities", "member")? ?? [],
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            activities: aws.read_list<Activity>(d, at, "Activities", "member")? ?? [],
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -192,20 +192,20 @@ pub struct Activity {
 }
 
 impl aws.FromXml for Activity {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Activity {
-            activity_id: aws.read_need<str>(v, "ActivityId")?,
-            auto_scaling_group_name: aws.read_need<str>(v, "AutoScalingGroupName")?,
-            description: aws.read_opt<str>(v, "Description")?,
-            cause: aws.read_need<str>(v, "Cause")?,
-            start_time: aws.read_need<str>(v, "StartTime")?,
-            end_time: aws.read_opt<str>(v, "EndTime")?,
-            status_code: aws.read_need<ScalingActivityStatusCode>(v, "StatusCode")?,
-            status_message: aws.read_opt<str>(v, "StatusMessage")?,
-            progress: aws.read_opt<i64>(v, "Progress")?,
-            details: aws.read_opt<str>(v, "Details")?,
-            auto_scaling_group_state: aws.read_opt<str>(v, "AutoScalingGroupState")?,
-            auto_scaling_group_arn: aws.read_opt<str>(v, "AutoScalingGroupARN")?,
+            activity_id: aws.read_need<str>(d, at, "ActivityId")?,
+            auto_scaling_group_name: aws.read_need<str>(d, at, "AutoScalingGroupName")?,
+            description: aws.read_opt<str>(d, at, "Description")?,
+            cause: aws.read_need<str>(d, at, "Cause")?,
+            start_time: aws.read_need<str>(d, at, "StartTime")?,
+            end_time: aws.read_opt<str>(d, at, "EndTime")?,
+            status_code: aws.read_need<ScalingActivityStatusCode>(d, at, "StatusCode")?,
+            status_message: aws.read_opt<str>(d, at, "StatusMessage")?,
+            progress: aws.read_opt<i64>(d, at, "Progress")?,
+            details: aws.read_opt<str>(d, at, "Details")?,
+            auto_scaling_group_state: aws.read_opt<str>(d, at, "AutoScalingGroupState")?,
+            auto_scaling_group_arn: aws.read_opt<str>(d, at, "AutoScalingGroupARN")?,
         }
     }
 }
@@ -219,10 +219,10 @@ pub struct ActivityType {
 }
 
 impl aws.FromXml for ActivityType {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ActivityType {
-            activity: aws.read_opt<Activity>(v, "Activity")?,
-            activities: aws.read_list<Activity>(v, "Activities", "member")?,
+            activity: aws.read_opt<Activity>(d, at, "Activity")?,
+            activities: aws.read_list<Activity>(d, at, "Activities", "member")?,
         }
     }
 }
@@ -235,9 +235,9 @@ pub struct AdjustmentType {
 }
 
 impl aws.FromXml for AdjustmentType {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AdjustmentType {
-            adjustment_type: aws.read_opt<str>(v, "AdjustmentType")?,
+            adjustment_type: aws.read_opt<str>(d, at, "AdjustmentType")?,
         }
     }
 }
@@ -251,10 +251,10 @@ pub struct Alarm {
 }
 
 impl aws.FromXml for Alarm {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Alarm {
-            alarm_name: aws.read_opt<str>(v, "AlarmName")?,
-            alarm_arn: aws.read_opt<str>(v, "AlarmARN")?,
+            alarm_name: aws.read_opt<str>(d, at, "AlarmName")?,
+            alarm_arn: aws.read_opt<str>(d, at, "AlarmARN")?,
         }
     }
 }
@@ -267,15 +267,15 @@ pub struct AlarmSpecification {
 }
 
 impl aws.Query for AlarmSpecification {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.alarms is .Some(v) { aws.push_list<str>(v, aws.under(name, "Alarms"), "member", true, mut out) }
     }
 }
 
 impl aws.FromXml for AlarmSpecification {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AlarmSpecification {
-            alarms: aws.read_list<str>(v, "Alarms", "member")?,
+            alarms: aws.read_list<str>(d, at, "Alarms", "member")?,
         }
     }
 }
@@ -291,7 +291,7 @@ pub struct AttachInstancesResponse {
 }
 
 impl aws.FromXml for AttachInstancesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AttachInstancesResponse {
         }
     }
@@ -301,7 +301,7 @@ pub struct AttachLoadBalancersResultType {
 }
 
 impl aws.FromXml for AttachLoadBalancersResultType {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AttachLoadBalancersResultType {
         }
     }
@@ -318,7 +318,7 @@ pub struct AttachLoadBalancerTargetGroupsResultType {
 }
 
 impl aws.FromXml for AttachLoadBalancerTargetGroupsResultType {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AttachLoadBalancerTargetGroupsResultType {
         }
     }
@@ -338,7 +338,7 @@ pub struct AttachTrafficSourcesResultType {
 }
 
 impl aws.FromXml for AttachTrafficSourcesResultType {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AttachTrafficSourcesResultType {
         }
     }
@@ -462,50 +462,50 @@ pub struct AutoScalingGroup {
 }
 
 impl aws.FromXml for AutoScalingGroup {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AutoScalingGroup {
-            auto_scaling_group_name: aws.read_need<str>(v, "AutoScalingGroupName")?,
-            auto_scaling_group_arn: aws.read_opt<str>(v, "AutoScalingGroupARN")?,
-            launch_configuration_name: aws.read_opt<str>(v, "LaunchConfigurationName")?,
-            launch_template: aws.read_opt<LaunchTemplateSpecification>(v, "LaunchTemplate")?,
-            mixed_instances_policy: aws.read_opt<MixedInstancesPolicy>(v, "MixedInstancesPolicy")?,
-            min_size: aws.read_need<i64>(v, "MinSize")?,
-            max_size: aws.read_need<i64>(v, "MaxSize")?,
-            desired_capacity: aws.read_need<i64>(v, "DesiredCapacity")?,
-            predicted_capacity: aws.read_opt<i64>(v, "PredictedCapacity")?,
-            default_cooldown: aws.read_need<i64>(v, "DefaultCooldown")?,
-            availability_zones: aws.read_list<str>(v, "AvailabilityZones", "member")? ?? [],
-            availability_zone_ids: aws.read_list<str>(v, "AvailabilityZoneIds", "member")?,
-            load_balancer_names: aws.read_list<str>(v, "LoadBalancerNames", "member")?,
-            target_group_ar_ns: aws.read_list<str>(v, "TargetGroupARNs", "member")?,
-            health_check_type: aws.read_need<str>(v, "HealthCheckType")?,
-            health_check_grace_period: aws.read_opt<i64>(v, "HealthCheckGracePeriod")?,
-            instances: aws.read_list<Instance>(v, "Instances", "member")?,
-            created_time: aws.read_need<str>(v, "CreatedTime")?,
-            suspended_processes: aws.read_list<SuspendedProcess>(v, "SuspendedProcesses", "member")?,
-            placement_group: aws.read_opt<str>(v, "PlacementGroup")?,
-            vpc_zone_identifier: aws.read_opt<str>(v, "VPCZoneIdentifier")?,
-            enabled_metrics: aws.read_list<EnabledMetric>(v, "EnabledMetrics", "member")?,
-            status: aws.read_opt<str>(v, "Status")?,
-            tags: aws.read_list<TagDescription>(v, "Tags", "member")?,
-            termination_policies: aws.read_list<str>(v, "TerminationPolicies", "member")?,
-            new_instances_protected_from_scale_in: aws.read_opt<bool>(v, "NewInstancesProtectedFromScaleIn")?,
-            service_linked_role_arn: aws.read_opt<str>(v, "ServiceLinkedRoleARN")?,
-            max_instance_lifetime: aws.read_opt<i64>(v, "MaxInstanceLifetime")?,
-            capacity_rebalance: aws.read_opt<bool>(v, "CapacityRebalance")?,
-            warm_pool_configuration: aws.read_opt<WarmPoolConfiguration>(v, "WarmPoolConfiguration")?,
-            warm_pool_size: aws.read_opt<i64>(v, "WarmPoolSize")?,
-            context: aws.read_opt<str>(v, "Context")?,
-            desired_capacity_type: aws.read_opt<str>(v, "DesiredCapacityType")?,
-            default_instance_warmup: aws.read_opt<i64>(v, "DefaultInstanceWarmup")?,
-            traffic_sources: aws.read_list<TrafficSourceIdentifier>(v, "TrafficSources", "member")?,
-            instance_maintenance_policy: aws.read_opt<InstanceMaintenancePolicy>(v, "InstanceMaintenancePolicy")?,
-            deletion_protection: aws.read_opt<DeletionProtection>(v, "DeletionProtection")?,
-            availability_zone_distribution: aws.read_opt<AvailabilityZoneDistribution>(v, "AvailabilityZoneDistribution")?,
-            availability_zone_impairment_policy: aws.read_opt<AvailabilityZoneImpairmentPolicy>(v, "AvailabilityZoneImpairmentPolicy")?,
-            capacity_reservation_specification: aws.read_opt<CapacityReservationSpecification>(v, "CapacityReservationSpecification")?,
-            instance_lifecycle_policy: aws.read_opt<InstanceLifecyclePolicy>(v, "InstanceLifecyclePolicy")?,
-            operator: aws.read_opt<Operator>(v, "Operator")?,
+            auto_scaling_group_name: aws.read_need<str>(d, at, "AutoScalingGroupName")?,
+            auto_scaling_group_arn: aws.read_opt<str>(d, at, "AutoScalingGroupARN")?,
+            launch_configuration_name: aws.read_opt<str>(d, at, "LaunchConfigurationName")?,
+            launch_template: aws.read_opt<LaunchTemplateSpecification>(d, at, "LaunchTemplate")?,
+            mixed_instances_policy: aws.read_opt<MixedInstancesPolicy>(d, at, "MixedInstancesPolicy")?,
+            min_size: aws.read_need<i64>(d, at, "MinSize")?,
+            max_size: aws.read_need<i64>(d, at, "MaxSize")?,
+            desired_capacity: aws.read_need<i64>(d, at, "DesiredCapacity")?,
+            predicted_capacity: aws.read_opt<i64>(d, at, "PredictedCapacity")?,
+            default_cooldown: aws.read_need<i64>(d, at, "DefaultCooldown")?,
+            availability_zones: aws.read_list<str>(d, at, "AvailabilityZones", "member")? ?? [],
+            availability_zone_ids: aws.read_list<str>(d, at, "AvailabilityZoneIds", "member")?,
+            load_balancer_names: aws.read_list<str>(d, at, "LoadBalancerNames", "member")?,
+            target_group_ar_ns: aws.read_list<str>(d, at, "TargetGroupARNs", "member")?,
+            health_check_type: aws.read_need<str>(d, at, "HealthCheckType")?,
+            health_check_grace_period: aws.read_opt<i64>(d, at, "HealthCheckGracePeriod")?,
+            instances: aws.read_list<Instance>(d, at, "Instances", "member")?,
+            created_time: aws.read_need<str>(d, at, "CreatedTime")?,
+            suspended_processes: aws.read_list<SuspendedProcess>(d, at, "SuspendedProcesses", "member")?,
+            placement_group: aws.read_opt<str>(d, at, "PlacementGroup")?,
+            vpc_zone_identifier: aws.read_opt<str>(d, at, "VPCZoneIdentifier")?,
+            enabled_metrics: aws.read_list<EnabledMetric>(d, at, "EnabledMetrics", "member")?,
+            status: aws.read_opt<str>(d, at, "Status")?,
+            tags: aws.read_list<TagDescription>(d, at, "Tags", "member")?,
+            termination_policies: aws.read_list<str>(d, at, "TerminationPolicies", "member")?,
+            new_instances_protected_from_scale_in: aws.read_opt<bool>(d, at, "NewInstancesProtectedFromScaleIn")?,
+            service_linked_role_arn: aws.read_opt<str>(d, at, "ServiceLinkedRoleARN")?,
+            max_instance_lifetime: aws.read_opt<i64>(d, at, "MaxInstanceLifetime")?,
+            capacity_rebalance: aws.read_opt<bool>(d, at, "CapacityRebalance")?,
+            warm_pool_configuration: aws.read_opt<WarmPoolConfiguration>(d, at, "WarmPoolConfiguration")?,
+            warm_pool_size: aws.read_opt<i64>(d, at, "WarmPoolSize")?,
+            context: aws.read_opt<str>(d, at, "Context")?,
+            desired_capacity_type: aws.read_opt<str>(d, at, "DesiredCapacityType")?,
+            default_instance_warmup: aws.read_opt<i64>(d, at, "DefaultInstanceWarmup")?,
+            traffic_sources: aws.read_list<TrafficSourceIdentifier>(d, at, "TrafficSources", "member")?,
+            instance_maintenance_policy: aws.read_opt<InstanceMaintenancePolicy>(d, at, "InstanceMaintenancePolicy")?,
+            deletion_protection: aws.read_opt<DeletionProtection>(d, at, "DeletionProtection")?,
+            availability_zone_distribution: aws.read_opt<AvailabilityZoneDistribution>(d, at, "AvailabilityZoneDistribution")?,
+            availability_zone_impairment_policy: aws.read_opt<AvailabilityZoneImpairmentPolicy>(d, at, "AvailabilityZoneImpairmentPolicy")?,
+            capacity_reservation_specification: aws.read_opt<CapacityReservationSpecification>(d, at, "CapacityReservationSpecification")?,
+            instance_lifecycle_policy: aws.read_opt<InstanceLifecyclePolicy>(d, at, "InstanceLifecyclePolicy")?,
+            operator: aws.read_opt<Operator>(d, at, "Operator")?,
         }
     }
 }
@@ -545,10 +545,10 @@ pub struct AutoScalingGroupsType {
 }
 
 impl aws.FromXml for AutoScalingGroupsType {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AutoScalingGroupsType {
-            auto_scaling_groups: aws.read_list<AutoScalingGroup>(v, "AutoScalingGroups", "member")? ?? [],
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            auto_scaling_groups: aws.read_list<AutoScalingGroup>(d, at, "AutoScalingGroups", "member")? ?? [],
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -610,20 +610,20 @@ pub struct AutoScalingInstanceDetails {
 }
 
 impl aws.FromXml for AutoScalingInstanceDetails {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AutoScalingInstanceDetails {
-            instance_id: aws.read_need<str>(v, "InstanceId")?,
-            instance_type: aws.read_opt<str>(v, "InstanceType")?,
-            auto_scaling_group_name: aws.read_need<str>(v, "AutoScalingGroupName")?,
-            availability_zone: aws.read_need<str>(v, "AvailabilityZone")?,
-            availability_zone_id: aws.read_opt<str>(v, "AvailabilityZoneId")?,
-            lifecycle_state: aws.read_need<str>(v, "LifecycleState")?,
-            health_status: aws.read_need<str>(v, "HealthStatus")?,
-            launch_configuration_name: aws.read_opt<str>(v, "LaunchConfigurationName")?,
-            launch_template: aws.read_opt<LaunchTemplateSpecification>(v, "LaunchTemplate")?,
-            image_id: aws.read_opt<str>(v, "ImageId")?,
-            protected_from_scale_in: aws.read_need<bool>(v, "ProtectedFromScaleIn")?,
-            weighted_capacity: aws.read_opt<str>(v, "WeightedCapacity")?,
+            instance_id: aws.read_need<str>(d, at, "InstanceId")?,
+            instance_type: aws.read_opt<str>(d, at, "InstanceType")?,
+            auto_scaling_group_name: aws.read_need<str>(d, at, "AutoScalingGroupName")?,
+            availability_zone: aws.read_need<str>(d, at, "AvailabilityZone")?,
+            availability_zone_id: aws.read_opt<str>(d, at, "AvailabilityZoneId")?,
+            lifecycle_state: aws.read_need<str>(d, at, "LifecycleState")?,
+            health_status: aws.read_need<str>(d, at, "HealthStatus")?,
+            launch_configuration_name: aws.read_opt<str>(d, at, "LaunchConfigurationName")?,
+            launch_template: aws.read_opt<LaunchTemplateSpecification>(d, at, "LaunchTemplate")?,
+            image_id: aws.read_opt<str>(d, at, "ImageId")?,
+            protected_from_scale_in: aws.read_need<bool>(d, at, "ProtectedFromScaleIn")?,
+            weighted_capacity: aws.read_opt<str>(d, at, "WeightedCapacity")?,
         }
     }
 }
@@ -639,10 +639,10 @@ pub struct AutoScalingInstancesType {
 }
 
 impl aws.FromXml for AutoScalingInstancesType {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AutoScalingInstancesType {
-            auto_scaling_instances: aws.read_list<AutoScalingInstanceDetails>(v, "AutoScalingInstances", "member")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            auto_scaling_instances: aws.read_list<AutoScalingInstanceDetails>(d, at, "AutoScalingInstances", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -662,15 +662,15 @@ pub struct AvailabilityZoneDistribution {
 }
 
 impl aws.Query for AvailabilityZoneDistribution {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.capacity_distribution_strategy is .Some(v) { aws.Query.push<CapacityDistributionStrategy>(v, aws.under(name, "CapacityDistributionStrategy"), mut out) }
     }
 }
 
 impl aws.FromXml for AvailabilityZoneDistribution {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AvailabilityZoneDistribution {
-            capacity_distribution_strategy: aws.read_opt<CapacityDistributionStrategy>(v, "CapacityDistributionStrategy")?,
+            capacity_distribution_strategy: aws.read_opt<CapacityDistributionStrategy>(d, at, "CapacityDistributionStrategy")?,
         }
     }
 }
@@ -690,17 +690,17 @@ pub struct AvailabilityZoneImpairmentPolicy {
 }
 
 impl aws.Query for AvailabilityZoneImpairmentPolicy {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.zonal_shift_enabled is .Some(v) { aws.Query.push<bool>(v, aws.under(name, "ZonalShiftEnabled"), mut out) }
         if x.impaired_zone_health_check_behavior is .Some(v) { aws.Query.push<ImpairedZoneHealthCheckBehavior>(v, aws.under(name, "ImpairedZoneHealthCheckBehavior"), mut out) }
     }
 }
 
 impl aws.FromXml for AvailabilityZoneImpairmentPolicy {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AvailabilityZoneImpairmentPolicy {
-            zonal_shift_enabled: aws.read_opt<bool>(v, "ZonalShiftEnabled")?,
-            impaired_zone_health_check_behavior: aws.read_opt<ImpairedZoneHealthCheckBehavior>(v, "ImpairedZoneHealthCheckBehavior")?,
+            zonal_shift_enabled: aws.read_opt<bool>(d, at, "ZonalShiftEnabled")?,
+            impaired_zone_health_check_behavior: aws.read_opt<ImpairedZoneHealthCheckBehavior>(d, at, "ImpairedZoneHealthCheckBehavior")?,
         }
     }
 }
@@ -714,9 +714,9 @@ pub enum BareMetal {
     Other(str)
 }
 
-impl aws.Query for BareMetal { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for BareMetal { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for BareMetal { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { BareMetal.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for BareMetal { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { BareMetal.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Specifies the minimum and maximum for the <code>BaselineEbsBandwidthMbps</code> object when
 /// you specify <a
@@ -730,17 +730,17 @@ pub struct BaselineEbsBandwidthMbpsRequest {
 }
 
 impl aws.Query for BaselineEbsBandwidthMbpsRequest {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.min is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "Min"), mut out) }
         if x.max is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "Max"), mut out) }
     }
 }
 
 impl aws.FromXml for BaselineEbsBandwidthMbpsRequest {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         BaselineEbsBandwidthMbpsRequest {
-            min: aws.read_opt<i64>(v, "Min")?,
-            max: aws.read_opt<i64>(v, "Max")?,
+            min: aws.read_opt<i64>(d, at, "Min")?,
+            max: aws.read_opt<i64>(d, at, "Max")?,
         }
     }
 }
@@ -759,15 +759,15 @@ pub struct BaselinePerformanceFactorsRequest {
 }
 
 impl aws.Query for BaselinePerformanceFactorsRequest {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.cpu is .Some(v) { aws.Query.push<CpuPerformanceFactorRequest>(v, aws.under(name, "Cpu"), mut out) }
     }
 }
 
 impl aws.FromXml for BaselinePerformanceFactorsRequest {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         BaselinePerformanceFactorsRequest {
-            cpu: aws.read_opt<CpuPerformanceFactorRequest>(v, "Cpu")?,
+            cpu: aws.read_opt<CpuPerformanceFactorRequest>(d, at, "Cpu")?,
         }
     }
 }
@@ -779,9 +779,9 @@ pub struct BatchDeleteScheduledActionAnswer {
 }
 
 impl aws.FromXml for BatchDeleteScheduledActionAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         BatchDeleteScheduledActionAnswer {
-            failed_scheduled_actions: aws.read_list<FailedScheduledUpdateGroupActionRequest>(v, "FailedScheduledActions", "member")?,
+            failed_scheduled_actions: aws.read_list<FailedScheduledUpdateGroupActionRequest>(d, at, "FailedScheduledActions", "member")?,
         }
     }
 }
@@ -800,9 +800,9 @@ pub struct BatchPutScheduledUpdateGroupActionAnswer {
 }
 
 impl aws.FromXml for BatchPutScheduledUpdateGroupActionAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         BatchPutScheduledUpdateGroupActionAnswer {
-            failed_scheduled_update_group_actions: aws.read_list<FailedScheduledUpdateGroupActionRequest>(v, "FailedScheduledUpdateGroupActions", "member")?,
+            failed_scheduled_update_group_actions: aws.read_list<FailedScheduledUpdateGroupActionRequest>(d, at, "FailedScheduledUpdateGroupActions", "member")?,
         }
     }
 }
@@ -838,7 +838,7 @@ pub struct BlockDeviceMapping {
 }
 
 impl aws.Query for BlockDeviceMapping {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.virtual_name is .Some(v) { aws.Query.push<str>(v, aws.under(name, "VirtualName"), mut out) }
         aws.Query.push<str>(x.device_name, aws.under(name, "DeviceName"), mut out)
         if x.ebs is .Some(v) { aws.Query.push<Ebs>(v, aws.under(name, "Ebs"), mut out) }
@@ -847,12 +847,12 @@ impl aws.Query for BlockDeviceMapping {
 }
 
 impl aws.FromXml for BlockDeviceMapping {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         BlockDeviceMapping {
-            virtual_name: aws.read_opt<str>(v, "VirtualName")?,
-            device_name: aws.read_need<str>(v, "DeviceName")?,
-            ebs: aws.read_opt<Ebs>(v, "Ebs")?,
-            no_device: aws.read_opt<bool>(v, "NoDevice")?,
+            virtual_name: aws.read_opt<str>(d, at, "VirtualName")?,
+            device_name: aws.read_need<str>(d, at, "DeviceName")?,
+            ebs: aws.read_opt<Ebs>(d, at, "Ebs")?,
+            no_device: aws.read_opt<bool>(d, at, "NoDevice")?,
         }
     }
 }
@@ -866,9 +866,9 @@ pub enum BurstablePerformance {
     Other(str)
 }
 
-impl aws.Query for BurstablePerformance { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for BurstablePerformance { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for BurstablePerformance { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { BurstablePerformance.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for BurstablePerformance { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { BurstablePerformance.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 pub struct CancelInstanceRefreshAnswer {
     /// <p>The instance refresh ID associated with the request. This is the unique ID assigned to
@@ -877,9 +877,9 @@ pub struct CancelInstanceRefreshAnswer {
 }
 
 impl aws.FromXml for CancelInstanceRefreshAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CancelInstanceRefreshAnswer {
-            instance_refresh_id: aws.read_opt<str>(v, "InstanceRefreshId")?,
+            instance_refresh_id: aws.read_opt<str>(d, at, "InstanceRefreshId")?,
         }
     }
 }
@@ -903,9 +903,9 @@ pub enum CapacityDistributionStrategy {
     Other(str)
 }
 
-impl aws.Query for CapacityDistributionStrategy { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for CapacityDistributionStrategy { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for CapacityDistributionStrategy { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { CapacityDistributionStrategy.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for CapacityDistributionStrategy { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { CapacityDistributionStrategy.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>A <code>GetPredictiveScalingForecast</code> call returns the capacity forecast for a
 /// predictive scaling policy. This structure includes the data points for that capacity forecast,
@@ -918,10 +918,10 @@ pub struct CapacityForecast {
 }
 
 impl aws.FromXml for CapacityForecast {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CapacityForecast {
-            timestamps: aws.read_list<str>(v, "Timestamps", "member")? ?? [],
-            values: aws.read_list<f64>(v, "Values", "member")? ?? [],
+            timestamps: aws.read_list<str>(d, at, "Timestamps", "member")? ?? [],
+            values: aws.read_list<f64>(d, at, "Values", "member")? ?? [],
         }
     }
 }
@@ -936,9 +936,9 @@ pub enum CapacityReservationPreference {
     Other(str)
 }
 
-impl aws.Query for CapacityReservationPreference { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for CapacityReservationPreference { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for CapacityReservationPreference { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { CapacityReservationPreference.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for CapacityReservationPreference { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { CapacityReservationPreference.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p> Describes the Capacity Reservation preference and targeting options. If you specify
 /// <code>open</code> or <code>none</code> for <code>CapacityReservationPreference</code>, do not
@@ -960,17 +960,17 @@ pub struct CapacityReservationSpecification {
 }
 
 impl aws.Query for CapacityReservationSpecification {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.capacity_reservation_preference is .Some(v) { aws.Query.push<CapacityReservationPreference>(v, aws.under(name, "CapacityReservationPreference"), mut out) }
         if x.capacity_reservation_target is .Some(v) { aws.Query.push<CapacityReservationTarget>(v, aws.under(name, "CapacityReservationTarget"), mut out) }
     }
 }
 
 impl aws.FromXml for CapacityReservationSpecification {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CapacityReservationSpecification {
-            capacity_reservation_preference: aws.read_opt<CapacityReservationPreference>(v, "CapacityReservationPreference")?,
-            capacity_reservation_target: aws.read_opt<CapacityReservationTarget>(v, "CapacityReservationTarget")?,
+            capacity_reservation_preference: aws.read_opt<CapacityReservationPreference>(d, at, "CapacityReservationPreference")?,
+            capacity_reservation_target: aws.read_opt<CapacityReservationTarget>(d, at, "CapacityReservationTarget")?,
         }
     }
 }
@@ -985,17 +985,17 @@ pub struct CapacityReservationTarget {
 }
 
 impl aws.Query for CapacityReservationTarget {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.capacity_reservation_ids is .Some(v) { aws.push_list<str>(v, aws.under(name, "CapacityReservationIds"), "member", true, mut out) }
         if x.capacity_reservation_resource_group_arns is .Some(v) { aws.push_list<str>(v, aws.under(name, "CapacityReservationResourceGroupArns"), "member", true, mut out) }
     }
 }
 
 impl aws.FromXml for CapacityReservationTarget {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CapacityReservationTarget {
-            capacity_reservation_ids: aws.read_list<str>(v, "CapacityReservationIds", "member")?,
-            capacity_reservation_resource_group_arns: aws.read_list<str>(v, "CapacityReservationResourceGroupArns", "member")?,
+            capacity_reservation_ids: aws.read_list<str>(d, at, "CapacityReservationIds", "member")?,
+            capacity_reservation_resource_group_arns: aws.read_list<str>(d, at, "CapacityReservationResourceGroupArns", "member")?,
         }
     }
 }
@@ -1004,7 +1004,7 @@ pub struct CompleteLifecycleActionAnswer {
 }
 
 impl aws.FromXml for CompleteLifecycleActionAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CompleteLifecycleActionAnswer {
         }
     }
@@ -1036,9 +1036,9 @@ pub enum CpuManufacturer {
     Other(str)
 }
 
-impl aws.Query for CpuManufacturer { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for CpuManufacturer { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for CpuManufacturer { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { CpuManufacturer.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for CpuManufacturer { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { CpuManufacturer.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p> The CPU performance to consider, using an instance family as the baseline reference. </p>
 pub struct CpuPerformanceFactorRequest {
@@ -1051,15 +1051,15 @@ pub struct CpuPerformanceFactorRequest {
 }
 
 impl aws.Query for CpuPerformanceFactorRequest {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.references is .Some(v) { aws.push_list<PerformanceFactorReferenceRequest>(v, aws.under(name, "Reference"), "item", true, mut out) }
     }
 }
 
 impl aws.FromXml for CpuPerformanceFactorRequest {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CpuPerformanceFactorRequest {
-            references: aws.read_list<PerformanceFactorReferenceRequest>(v, "Reference", "item")?,
+            references: aws.read_list<PerformanceFactorReferenceRequest>(d, at, "Reference", "item")?,
         }
     }
 }
@@ -1068,7 +1068,7 @@ pub struct CreateAutoScalingGroupResponse {
 }
 
 impl aws.FromXml for CreateAutoScalingGroupResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateAutoScalingGroupResponse {
         }
     }
@@ -1313,7 +1313,7 @@ pub struct CreateLaunchConfigurationResponse {
 }
 
 impl aws.FromXml for CreateLaunchConfigurationResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateLaunchConfigurationResponse {
         }
     }
@@ -1448,7 +1448,7 @@ pub struct CreateOrUpdateTagsResponse {
 }
 
 impl aws.FromXml for CreateOrUpdateTagsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateOrUpdateTagsResponse {
         }
     }
@@ -1507,7 +1507,7 @@ pub struct CustomizedMetricSpecification {
 }
 
 impl aws.Query for CustomizedMetricSpecification {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.metric_name is .Some(v) { aws.Query.push<str>(v, aws.under(name, "MetricName"), mut out) }
         if x.r#namespace is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Namespace"), mut out) }
         if x.dimensions is .Some(v) { aws.push_list<MetricDimension>(v, aws.under(name, "Dimensions"), "member", true, mut out) }
@@ -1519,15 +1519,15 @@ impl aws.Query for CustomizedMetricSpecification {
 }
 
 impl aws.FromXml for CustomizedMetricSpecification {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CustomizedMetricSpecification {
-            metric_name: aws.read_opt<str>(v, "MetricName")?,
-            r#namespace: aws.read_opt<str>(v, "Namespace")?,
-            dimensions: aws.read_list<MetricDimension>(v, "Dimensions", "member")?,
-            statistic: aws.read_opt<MetricStatistic>(v, "Statistic")?,
-            unit: aws.read_opt<str>(v, "Unit")?,
-            period: aws.read_opt<i64>(v, "Period")?,
-            metrics: aws.read_list<TargetTrackingMetricDataQuery>(v, "Metrics", "member")?,
+            metric_name: aws.read_opt<str>(d, at, "MetricName")?,
+            r#namespace: aws.read_opt<str>(d, at, "Namespace")?,
+            dimensions: aws.read_list<MetricDimension>(d, at, "Dimensions", "member")?,
+            statistic: aws.read_opt<MetricStatistic>(d, at, "Statistic")?,
+            unit: aws.read_opt<str>(d, at, "Unit")?,
+            period: aws.read_opt<i64>(d, at, "Period")?,
+            metrics: aws.read_list<TargetTrackingMetricDataQuery>(d, at, "Metrics", "member")?,
         }
     }
 }
@@ -1536,7 +1536,7 @@ pub struct DeleteAutoScalingGroupResponse {
 }
 
 impl aws.FromXml for DeleteAutoScalingGroupResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteAutoScalingGroupResponse {
         }
     }
@@ -1555,7 +1555,7 @@ pub struct DeleteLaunchConfigurationResponse {
 }
 
 impl aws.FromXml for DeleteLaunchConfigurationResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteLaunchConfigurationResponse {
         }
     }
@@ -1565,7 +1565,7 @@ pub struct DeleteLifecycleHookAnswer {
 }
 
 impl aws.FromXml for DeleteLifecycleHookAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteLifecycleHookAnswer {
         }
     }
@@ -1582,7 +1582,7 @@ pub struct DeleteNotificationConfigurationResponse {
 }
 
 impl aws.FromXml for DeleteNotificationConfigurationResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteNotificationConfigurationResponse {
         }
     }
@@ -1599,7 +1599,7 @@ pub struct DeletePolicyResponse {
 }
 
 impl aws.FromXml for DeletePolicyResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeletePolicyResponse {
         }
     }
@@ -1616,7 +1616,7 @@ pub struct DeleteScheduledActionResponse {
 }
 
 impl aws.FromXml for DeleteScheduledActionResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteScheduledActionResponse {
         }
     }
@@ -1633,7 +1633,7 @@ pub struct DeleteTagsResponse {
 }
 
 impl aws.FromXml for DeleteTagsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteTagsResponse {
         }
     }
@@ -1648,7 +1648,7 @@ pub struct DeleteWarmPoolAnswer {
 }
 
 impl aws.FromXml for DeleteWarmPoolAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteWarmPoolAnswer {
         }
     }
@@ -1672,9 +1672,9 @@ pub enum DeletionProtection {
     Other(str)
 }
 
-impl aws.Query for DeletionProtection { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for DeletionProtection { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for DeletionProtection { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { DeletionProtection.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for DeletionProtection { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { DeletionProtection.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 pub struct DescribeAccountLimitsAnswer {
     /// <p>The maximum number of groups allowed for your account. The default is 200 groups per
@@ -1690,12 +1690,12 @@ pub struct DescribeAccountLimitsAnswer {
 }
 
 impl aws.FromXml for DescribeAccountLimitsAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeAccountLimitsAnswer {
-            max_number_of_auto_scaling_groups: aws.read_opt<i64>(v, "MaxNumberOfAutoScalingGroups")?,
-            max_number_of_launch_configurations: aws.read_opt<i64>(v, "MaxNumberOfLaunchConfigurations")?,
-            number_of_auto_scaling_groups: aws.read_opt<i64>(v, "NumberOfAutoScalingGroups")?,
-            number_of_launch_configurations: aws.read_opt<i64>(v, "NumberOfLaunchConfigurations")?,
+            max_number_of_auto_scaling_groups: aws.read_opt<i64>(d, at, "MaxNumberOfAutoScalingGroups")?,
+            max_number_of_launch_configurations: aws.read_opt<i64>(d, at, "MaxNumberOfLaunchConfigurations")?,
+            number_of_auto_scaling_groups: aws.read_opt<i64>(d, at, "NumberOfAutoScalingGroups")?,
+            number_of_launch_configurations: aws.read_opt<i64>(d, at, "NumberOfLaunchConfigurations")?,
         }
     }
 }
@@ -1714,10 +1714,10 @@ pub struct DescribeAccountSettingsAnswer {
 }
 
 impl aws.FromXml for DescribeAccountSettingsAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeAccountSettingsAnswer {
-            settings: aws.read_list<AccountSetting>(v, "Settings", "member")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            settings: aws.read_list<AccountSetting>(d, at, "Settings", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -1740,9 +1740,9 @@ pub struct DescribeAdjustmentTypesAnswer {
 }
 
 impl aws.FromXml for DescribeAdjustmentTypesAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeAdjustmentTypesAnswer {
-            adjustment_types: aws.read_list<AdjustmentType>(v, "AdjustmentTypes", "member")?,
+            adjustment_types: aws.read_list<AdjustmentType>(d, at, "AdjustmentTypes", "member")?,
         }
     }
 }
@@ -1775,9 +1775,9 @@ pub struct DescribeAutoScalingNotificationTypesAnswer {
 }
 
 impl aws.FromXml for DescribeAutoScalingNotificationTypesAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeAutoScalingNotificationTypesAnswer {
-            auto_scaling_notification_types: aws.read_list<str>(v, "AutoScalingNotificationTypes", "member")?,
+            auto_scaling_notification_types: aws.read_list<str>(d, at, "AutoScalingNotificationTypes", "member")?,
         }
     }
 }
@@ -1797,10 +1797,10 @@ pub struct DescribeInstanceRefreshesAnswer {
 }
 
 impl aws.FromXml for DescribeInstanceRefreshesAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeInstanceRefreshesAnswer {
-            instance_refreshes: aws.read_list<InstanceRefresh>(v, "InstanceRefreshes", "member")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            instance_refreshes: aws.read_list<InstanceRefresh>(d, at, "InstanceRefreshes", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -1824,9 +1824,9 @@ pub struct DescribeLifecycleHooksAnswer {
 }
 
 impl aws.FromXml for DescribeLifecycleHooksAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeLifecycleHooksAnswer {
-            lifecycle_hooks: aws.read_list<LifecycleHook>(v, "LifecycleHooks", "member")?,
+            lifecycle_hooks: aws.read_list<LifecycleHook>(d, at, "LifecycleHooks", "member")?,
         }
     }
 }
@@ -1845,9 +1845,9 @@ pub struct DescribeLifecycleHookTypesAnswer {
 }
 
 impl aws.FromXml for DescribeLifecycleHookTypesAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeLifecycleHookTypesAnswer {
-            lifecycle_hook_types: aws.read_list<str>(v, "LifecycleHookTypes", "member")?,
+            lifecycle_hook_types: aws.read_list<str>(d, at, "LifecycleHookTypes", "member")?,
         }
     }
 }
@@ -1877,10 +1877,10 @@ pub struct DescribeLoadBalancersResponse {
 }
 
 impl aws.FromXml for DescribeLoadBalancersResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeLoadBalancersResponse {
-            load_balancers: aws.read_list<LoadBalancerState>(v, "LoadBalancers", "member")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            load_balancers: aws.read_list<LoadBalancerState>(d, at, "LoadBalancers", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -1907,10 +1907,10 @@ pub struct DescribeLoadBalancerTargetGroupsResponse {
 }
 
 impl aws.FromXml for DescribeLoadBalancerTargetGroupsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeLoadBalancerTargetGroupsResponse {
-            load_balancer_target_groups: aws.read_list<LoadBalancerTargetGroupState>(v, "LoadBalancerTargetGroups", "member")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            load_balancer_target_groups: aws.read_list<LoadBalancerTargetGroupState>(d, at, "LoadBalancerTargetGroups", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -1923,10 +1923,10 @@ pub struct DescribeMetricCollectionTypesAnswer {
 }
 
 impl aws.FromXml for DescribeMetricCollectionTypesAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeMetricCollectionTypesAnswer {
-            metrics: aws.read_list<MetricCollectionType>(v, "Metrics", "member")?,
-            granularities: aws.read_list<MetricGranularityType>(v, "Granularities", "member")?,
+            metrics: aws.read_list<MetricCollectionType>(d, at, "Metrics", "member")?,
+            granularities: aws.read_list<MetricGranularityType>(d, at, "Granularities", "member")?,
         }
     }
 }
@@ -1945,10 +1945,10 @@ pub struct DescribeNotificationConfigurationsAnswer {
 }
 
 impl aws.FromXml for DescribeNotificationConfigurationsAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeNotificationConfigurationsAnswer {
-            notification_configurations: aws.read_list<NotificationConfiguration>(v, "NotificationConfigurations", "member")? ?? [],
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            notification_configurations: aws.read_list<NotificationConfiguration>(d, at, "NotificationConfigurations", "member")? ?? [],
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -2104,9 +2104,9 @@ pub struct DescribeTerminationPolicyTypesAnswer {
 }
 
 impl aws.FromXml for DescribeTerminationPolicyTypesAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeTerminationPolicyTypesAnswer {
-            termination_policy_types: aws.read_list<str>(v, "TerminationPolicyTypes", "member")?,
+            termination_policy_types: aws.read_list<str>(d, at, "TerminationPolicyTypes", "member")?,
         }
     }
 }
@@ -2142,10 +2142,10 @@ pub struct DescribeTrafficSourcesResponse {
 }
 
 impl aws.FromXml for DescribeTrafficSourcesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeTrafficSourcesResponse {
-            traffic_sources: aws.read_list<TrafficSourceState>(v, "TrafficSources", "member")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            traffic_sources: aws.read_list<TrafficSourceState>(d, at, "TrafficSources", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -2163,11 +2163,11 @@ pub struct DescribeWarmPoolAnswer {
 }
 
 impl aws.FromXml for DescribeWarmPoolAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeWarmPoolAnswer {
-            warm_pool_configuration: aws.read_opt<WarmPoolConfiguration>(v, "WarmPoolConfiguration")?,
-            instances: aws.read_list<Instance>(v, "Instances", "member")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            warm_pool_configuration: aws.read_opt<WarmPoolConfiguration>(d, at, "WarmPoolConfiguration")?,
+            instances: aws.read_list<Instance>(d, at, "Instances", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -2205,17 +2205,17 @@ pub struct DesiredConfiguration {
 }
 
 impl aws.Query for DesiredConfiguration {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.launch_template is .Some(v) { aws.Query.push<LaunchTemplateSpecification>(v, aws.under(name, "LaunchTemplate"), mut out) }
         if x.mixed_instances_policy is .Some(v) { aws.Query.push<MixedInstancesPolicy>(v, aws.under(name, "MixedInstancesPolicy"), mut out) }
     }
 }
 
 impl aws.FromXml for DesiredConfiguration {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DesiredConfiguration {
-            launch_template: aws.read_opt<LaunchTemplateSpecification>(v, "LaunchTemplate")?,
-            mixed_instances_policy: aws.read_opt<MixedInstancesPolicy>(v, "MixedInstancesPolicy")?,
+            launch_template: aws.read_opt<LaunchTemplateSpecification>(d, at, "LaunchTemplate")?,
+            mixed_instances_policy: aws.read_opt<MixedInstancesPolicy>(d, at, "MixedInstancesPolicy")?,
         }
     }
 }
@@ -2226,9 +2226,9 @@ pub struct DetachInstancesAnswer {
 }
 
 impl aws.FromXml for DetachInstancesAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DetachInstancesAnswer {
-            activities: aws.read_list<Activity>(v, "Activities", "member")?,
+            activities: aws.read_list<Activity>(d, at, "Activities", "member")?,
         }
     }
 }
@@ -2247,7 +2247,7 @@ pub struct DetachLoadBalancersResultType {
 }
 
 impl aws.FromXml for DetachLoadBalancersResultType {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DetachLoadBalancersResultType {
         }
     }
@@ -2264,7 +2264,7 @@ pub struct DetachLoadBalancerTargetGroupsResultType {
 }
 
 impl aws.FromXml for DetachLoadBalancerTargetGroupsResultType {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DetachLoadBalancerTargetGroupsResultType {
         }
     }
@@ -2282,7 +2282,7 @@ pub struct DetachTrafficSourcesResultType {
 }
 
 impl aws.FromXml for DetachTrafficSourcesResultType {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DetachTrafficSourcesResultType {
         }
     }
@@ -2326,7 +2326,7 @@ pub struct DisableMetricsCollectionResponse {
 }
 
 impl aws.FromXml for DisableMetricsCollectionResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DisableMetricsCollectionResponse {
         }
     }
@@ -2348,15 +2348,15 @@ pub struct DistributionSegment {
 }
 
 impl aws.Query for DistributionSegment {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.target_capacity_types is .Some(v) { aws.push_list<TargetCapacityType>(v, aws.under(name, "TargetCapacityTypes"), "member", true, mut out) }
     }
 }
 
 impl aws.FromXml for DistributionSegment {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DistributionSegment {
-            target_capacity_types: aws.read_list<TargetCapacityType>(v, "TargetCapacityTypes", "member")?,
+            target_capacity_types: aws.read_list<TargetCapacityType>(d, at, "TargetCapacityTypes", "member")?,
         }
     }
 }
@@ -2418,7 +2418,7 @@ pub struct Ebs {
 }
 
 impl aws.Query for Ebs {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.snapshot_id is .Some(v) { aws.Query.push<str>(v, aws.under(name, "SnapshotId"), mut out) }
         if x.volume_size is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "VolumeSize"), mut out) }
         if x.volume_type is .Some(v) { aws.Query.push<str>(v, aws.under(name, "VolumeType"), mut out) }
@@ -2430,15 +2430,15 @@ impl aws.Query for Ebs {
 }
 
 impl aws.FromXml for Ebs {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Ebs {
-            snapshot_id: aws.read_opt<str>(v, "SnapshotId")?,
-            volume_size: aws.read_opt<i64>(v, "VolumeSize")?,
-            volume_type: aws.read_opt<str>(v, "VolumeType")?,
-            delete_on_termination: aws.read_opt<bool>(v, "DeleteOnTermination")?,
-            iops: aws.read_opt<i64>(v, "Iops")?,
-            encrypted: aws.read_opt<bool>(v, "Encrypted")?,
-            throughput: aws.read_opt<i64>(v, "Throughput")?,
+            snapshot_id: aws.read_opt<str>(d, at, "SnapshotId")?,
+            volume_size: aws.read_opt<i64>(d, at, "VolumeSize")?,
+            volume_type: aws.read_opt<str>(d, at, "VolumeType")?,
+            delete_on_termination: aws.read_opt<bool>(d, at, "DeleteOnTermination")?,
+            iops: aws.read_opt<i64>(d, at, "Iops")?,
+            encrypted: aws.read_opt<bool>(d, at, "Encrypted")?,
+            throughput: aws.read_opt<i64>(d, at, "Throughput")?,
         }
     }
 }
@@ -2469,10 +2469,10 @@ pub struct EnabledMetric {
 }
 
 impl aws.FromXml for EnabledMetric {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         EnabledMetric {
-            metric: aws.read_opt<str>(v, "Metric")?,
-            granularity: aws.read_opt<str>(v, "Granularity")?,
+            metric: aws.read_opt<str>(d, at, "Metric")?,
+            granularity: aws.read_opt<str>(d, at, "Granularity")?,
         }
     }
 }
@@ -2511,7 +2511,7 @@ pub struct EnableMetricsCollectionResponse {
 }
 
 impl aws.FromXml for EnableMetricsCollectionResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         EnableMetricsCollectionResponse {
         }
     }
@@ -2523,9 +2523,9 @@ pub struct EnterStandbyAnswer {
 }
 
 impl aws.FromXml for EnterStandbyAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         EnterStandbyAnswer {
-            activities: aws.read_list<Activity>(v, "Activities", "member")?,
+            activities: aws.read_list<Activity>(d, at, "Activities", "member")?,
         }
     }
 }
@@ -2544,7 +2544,7 @@ pub struct ExecutePolicyResponse {
 }
 
 impl aws.FromXml for ExecutePolicyResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ExecutePolicyResponse {
         }
     }
@@ -2581,9 +2581,9 @@ pub struct ExitStandbyAnswer {
 }
 
 impl aws.FromXml for ExitStandbyAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ExitStandbyAnswer {
-            activities: aws.read_list<Activity>(v, "Activities", "member")?,
+            activities: aws.read_list<Activity>(d, at, "Activities", "member")?,
         }
     }
 }
@@ -2606,11 +2606,11 @@ pub struct FailedScheduledUpdateGroupActionRequest {
 }
 
 impl aws.FromXml for FailedScheduledUpdateGroupActionRequest {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         FailedScheduledUpdateGroupActionRequest {
-            scheduled_action_name: aws.read_need<str>(v, "ScheduledActionName")?,
-            error_code: aws.read_opt<str>(v, "ErrorCode")?,
-            error_message: aws.read_opt<str>(v, "ErrorMessage")?,
+            scheduled_action_name: aws.read_need<str>(d, at, "ScheduledActionName")?,
+            error_code: aws.read_opt<str>(d, at, "ErrorCode")?,
+            error_message: aws.read_opt<str>(d, at, "ErrorMessage")?,
         }
     }
 }
@@ -2677,7 +2677,7 @@ pub struct Filter {
 }
 
 impl aws.Query for Filter {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.name is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Name"), mut out) }
         if x.values is .Some(v) { aws.push_list<str>(v, aws.under(name, "Values"), "member", true, mut out) }
     }
@@ -2693,11 +2693,11 @@ pub struct GetPredictiveScalingForecastAnswer {
 }
 
 impl aws.FromXml for GetPredictiveScalingForecastAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetPredictiveScalingForecastAnswer {
-            load_forecast: aws.read_list<LoadForecast>(v, "LoadForecast", "member")? ?? [],
-            capacity_forecast: aws.read_need<CapacityForecast>(v, "CapacityForecast")?,
-            update_time: aws.read_need<str>(v, "UpdateTime")?,
+            load_forecast: aws.read_list<LoadForecast>(d, at, "LoadForecast", "member")? ?? [],
+            capacity_forecast: aws.read_need<CapacityForecast>(d, at, "CapacityForecast")?,
+            update_time: aws.read_need<str>(d, at, "UpdateTime")?,
         }
     }
 }
@@ -2726,9 +2726,9 @@ pub enum ImpairedZoneHealthCheckBehavior {
     Other(str)
 }
 
-impl aws.Query for ImpairedZoneHealthCheckBehavior { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for ImpairedZoneHealthCheckBehavior { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for ImpairedZoneHealthCheckBehavior { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ImpairedZoneHealthCheckBehavior.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ImpairedZoneHealthCheckBehavior { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ImpairedZoneHealthCheckBehavior.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Describes an EC2 instance.</p>
 pub struct Instance {
@@ -2772,19 +2772,19 @@ pub struct Instance {
 }
 
 impl aws.FromXml for Instance {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Instance {
-            instance_id: aws.read_need<str>(v, "InstanceId")?,
-            instance_type: aws.read_opt<str>(v, "InstanceType")?,
-            availability_zone: aws.read_need<str>(v, "AvailabilityZone")?,
-            availability_zone_id: aws.read_opt<str>(v, "AvailabilityZoneId")?,
-            lifecycle_state: aws.read_need<LifecycleState>(v, "LifecycleState")?,
-            health_status: aws.read_need<str>(v, "HealthStatus")?,
-            launch_configuration_name: aws.read_opt<str>(v, "LaunchConfigurationName")?,
-            launch_template: aws.read_opt<LaunchTemplateSpecification>(v, "LaunchTemplate")?,
-            image_id: aws.read_opt<str>(v, "ImageId")?,
-            protected_from_scale_in: aws.read_need<bool>(v, "ProtectedFromScaleIn")?,
-            weighted_capacity: aws.read_opt<str>(v, "WeightedCapacity")?,
+            instance_id: aws.read_need<str>(d, at, "InstanceId")?,
+            instance_type: aws.read_opt<str>(d, at, "InstanceType")?,
+            availability_zone: aws.read_need<str>(d, at, "AvailabilityZone")?,
+            availability_zone_id: aws.read_opt<str>(d, at, "AvailabilityZoneId")?,
+            lifecycle_state: aws.read_need<LifecycleState>(d, at, "LifecycleState")?,
+            health_status: aws.read_need<str>(d, at, "HealthStatus")?,
+            launch_configuration_name: aws.read_opt<str>(d, at, "LaunchConfigurationName")?,
+            launch_template: aws.read_opt<LaunchTemplateSpecification>(d, at, "LaunchTemplate")?,
+            image_id: aws.read_opt<str>(d, at, "ImageId")?,
+            protected_from_scale_in: aws.read_need<bool>(d, at, "ProtectedFromScaleIn")?,
+            weighted_capacity: aws.read_opt<str>(d, at, "WeightedCapacity")?,
         }
     }
 }
@@ -2806,14 +2806,14 @@ pub struct InstanceCollection {
 }
 
 impl aws.FromXml for InstanceCollection {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         InstanceCollection {
-            instance_type: aws.read_opt<str>(v, "InstanceType")?,
-            market_type: aws.read_opt<str>(v, "MarketType")?,
-            subnet_id: aws.read_opt<str>(v, "SubnetId")?,
-            availability_zone: aws.read_opt<str>(v, "AvailabilityZone")?,
-            availability_zone_id: aws.read_opt<str>(v, "AvailabilityZoneId")?,
-            instance_ids: aws.read_list<str>(v, "InstanceIds", "member")?,
+            instance_type: aws.read_opt<str>(d, at, "InstanceType")?,
+            market_type: aws.read_opt<str>(d, at, "MarketType")?,
+            subnet_id: aws.read_opt<str>(d, at, "SubnetId")?,
+            availability_zone: aws.read_opt<str>(d, at, "AvailabilityZone")?,
+            availability_zone_id: aws.read_opt<str>(d, at, "AvailabilityZoneId")?,
+            instance_ids: aws.read_list<str>(d, at, "InstanceIds", "member")?,
         }
     }
 }
@@ -2826,9 +2826,9 @@ pub enum InstanceGeneration {
     Other(str)
 }
 
-impl aws.Query for InstanceGeneration { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for InstanceGeneration { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for InstanceGeneration { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { InstanceGeneration.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for InstanceGeneration { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { InstanceGeneration.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p> The instance lifecycle policy for the Auto Scaling group. This policy controls instance
 /// behavior when an instance transitions through its lifecycle states. Configure retention triggers
@@ -2846,15 +2846,15 @@ pub struct InstanceLifecyclePolicy {
 }
 
 impl aws.Query for InstanceLifecyclePolicy {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.retention_triggers is .Some(v) { aws.Query.push<RetentionTriggers>(v, aws.under(name, "RetentionTriggers"), mut out) }
     }
 }
 
 impl aws.FromXml for InstanceLifecyclePolicy {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         InstanceLifecyclePolicy {
-            retention_triggers: aws.read_opt<RetentionTriggers>(v, "RetentionTriggers")?,
+            retention_triggers: aws.read_opt<RetentionTriggers>(d, at, "RetentionTriggers")?,
         }
     }
 }
@@ -2879,17 +2879,17 @@ pub struct InstanceMaintenancePolicy {
 }
 
 impl aws.Query for InstanceMaintenancePolicy {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.min_healthy_percentage is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "MinHealthyPercentage"), mut out) }
         if x.max_healthy_percentage is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "MaxHealthyPercentage"), mut out) }
     }
 }
 
 impl aws.FromXml for InstanceMaintenancePolicy {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         InstanceMaintenancePolicy {
-            min_healthy_percentage: aws.read_opt<i64>(v, "MinHealthyPercentage")?,
-            max_healthy_percentage: aws.read_opt<i64>(v, "MaxHealthyPercentage")?,
+            min_healthy_percentage: aws.read_opt<i64>(d, at, "MinHealthyPercentage")?,
+            max_healthy_percentage: aws.read_opt<i64>(d, at, "MaxHealthyPercentage")?,
         }
     }
 }
@@ -2902,9 +2902,9 @@ pub enum InstanceMetadataEndpointState {
     Other(str)
 }
 
-impl aws.Query for InstanceMetadataEndpointState { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for InstanceMetadataEndpointState { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for InstanceMetadataEndpointState { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { InstanceMetadataEndpointState.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for InstanceMetadataEndpointState { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { InstanceMetadataEndpointState.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum InstanceMetadataHttpTokensState {
@@ -2914,9 +2914,9 @@ pub enum InstanceMetadataHttpTokensState {
     Other(str)
 }
 
-impl aws.Query for InstanceMetadataHttpTokensState { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for InstanceMetadataHttpTokensState { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for InstanceMetadataHttpTokensState { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { InstanceMetadataHttpTokensState.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for InstanceMetadataHttpTokensState { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { InstanceMetadataHttpTokensState.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>The metadata options for the instances. For more information, see <a
 /// href="https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-launch-config.html#launch-configurations-imds">Configure
@@ -2943,7 +2943,7 @@ pub struct InstanceMetadataOptions {
 }
 
 impl aws.Query for InstanceMetadataOptions {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.http_tokens is .Some(v) { aws.Query.push<InstanceMetadataHttpTokensState>(v, aws.under(name, "HttpTokens"), mut out) }
         if x.http_put_response_hop_limit is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "HttpPutResponseHopLimit"), mut out) }
         if x.http_endpoint is .Some(v) { aws.Query.push<InstanceMetadataEndpointState>(v, aws.under(name, "HttpEndpoint"), mut out) }
@@ -2951,11 +2951,11 @@ impl aws.Query for InstanceMetadataOptions {
 }
 
 impl aws.FromXml for InstanceMetadataOptions {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         InstanceMetadataOptions {
-            http_tokens: aws.read_opt<InstanceMetadataHttpTokensState>(v, "HttpTokens")?,
-            http_put_response_hop_limit: aws.read_opt<i64>(v, "HttpPutResponseHopLimit")?,
-            http_endpoint: aws.read_opt<InstanceMetadataEndpointState>(v, "HttpEndpoint")?,
+            http_tokens: aws.read_opt<InstanceMetadataHttpTokensState>(d, at, "HttpTokens")?,
+            http_put_response_hop_limit: aws.read_opt<i64>(d, at, "HttpPutResponseHopLimit")?,
+            http_endpoint: aws.read_opt<InstanceMetadataEndpointState>(d, at, "HttpEndpoint")?,
         }
     }
 }
@@ -2968,15 +2968,15 @@ pub struct InstanceMonitoring {
 }
 
 impl aws.Query for InstanceMonitoring {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.enabled is .Some(v) { aws.Query.push<bool>(v, aws.under(name, "Enabled"), mut out) }
     }
 }
 
 impl aws.FromXml for InstanceMonitoring {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         InstanceMonitoring {
-            enabled: aws.read_opt<bool>(v, "Enabled")?,
+            enabled: aws.read_opt<bool>(d, at, "Enabled")?,
         }
     }
 }
@@ -3037,21 +3037,21 @@ pub struct InstanceRefresh {
 }
 
 impl aws.FromXml for InstanceRefresh {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         InstanceRefresh {
-            instance_refresh_id: aws.read_opt<str>(v, "InstanceRefreshId")?,
-            auto_scaling_group_name: aws.read_opt<str>(v, "AutoScalingGroupName")?,
-            status: aws.read_opt<InstanceRefreshStatus>(v, "Status")?,
-            status_reason: aws.read_opt<str>(v, "StatusReason")?,
-            start_time: aws.read_opt<str>(v, "StartTime")?,
-            end_time: aws.read_opt<str>(v, "EndTime")?,
-            percentage_complete: aws.read_opt<i64>(v, "PercentageComplete")?,
-            instances_to_update: aws.read_opt<i64>(v, "InstancesToUpdate")?,
-            progress_details: aws.read_opt<InstanceRefreshProgressDetails>(v, "ProgressDetails")?,
-            preferences: aws.read_opt<RefreshPreferences>(v, "Preferences")?,
-            desired_configuration: aws.read_opt<DesiredConfiguration>(v, "DesiredConfiguration")?,
-            rollback_details: aws.read_opt<RollbackDetails>(v, "RollbackDetails")?,
-            strategy: aws.read_opt<RefreshStrategy>(v, "Strategy")?,
+            instance_refresh_id: aws.read_opt<str>(d, at, "InstanceRefreshId")?,
+            auto_scaling_group_name: aws.read_opt<str>(d, at, "AutoScalingGroupName")?,
+            status: aws.read_opt<InstanceRefreshStatus>(d, at, "Status")?,
+            status_reason: aws.read_opt<str>(d, at, "StatusReason")?,
+            start_time: aws.read_opt<str>(d, at, "StartTime")?,
+            end_time: aws.read_opt<str>(d, at, "EndTime")?,
+            percentage_complete: aws.read_opt<i64>(d, at, "PercentageComplete")?,
+            instances_to_update: aws.read_opt<i64>(d, at, "InstancesToUpdate")?,
+            progress_details: aws.read_opt<InstanceRefreshProgressDetails>(d, at, "ProgressDetails")?,
+            preferences: aws.read_opt<RefreshPreferences>(d, at, "Preferences")?,
+            desired_configuration: aws.read_opt<DesiredConfiguration>(d, at, "DesiredConfiguration")?,
+            rollback_details: aws.read_opt<RollbackDetails>(d, at, "RollbackDetails")?,
+            strategy: aws.read_opt<RefreshStrategy>(d, at, "Strategy")?,
         }
     }
 }
@@ -3068,10 +3068,10 @@ pub struct InstanceRefreshLivePoolProgress {
 }
 
 impl aws.FromXml for InstanceRefreshLivePoolProgress {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         InstanceRefreshLivePoolProgress {
-            percentage_complete: aws.read_opt<i64>(v, "PercentageComplete")?,
-            instances_to_update: aws.read_opt<i64>(v, "InstancesToUpdate")?,
+            percentage_complete: aws.read_opt<i64>(d, at, "PercentageComplete")?,
+            instances_to_update: aws.read_opt<i64>(d, at, "InstancesToUpdate")?,
         }
     }
 }
@@ -3087,10 +3087,10 @@ pub struct InstanceRefreshProgressDetails {
 }
 
 impl aws.FromXml for InstanceRefreshProgressDetails {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         InstanceRefreshProgressDetails {
-            live_pool_progress: aws.read_opt<InstanceRefreshLivePoolProgress>(v, "LivePoolProgress")?,
-            warm_pool_progress: aws.read_opt<InstanceRefreshWarmPoolProgress>(v, "WarmPoolProgress")?,
+            live_pool_progress: aws.read_opt<InstanceRefreshLivePoolProgress>(d, at, "LivePoolProgress")?,
+            warm_pool_progress: aws.read_opt<InstanceRefreshWarmPoolProgress>(d, at, "WarmPoolProgress")?,
         }
     }
 }
@@ -3111,7 +3111,7 @@ pub enum InstanceRefreshStatus {
     Other(str)
 }
 
-impl aws.FromXml for InstanceRefreshStatus { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { InstanceRefreshStatus.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for InstanceRefreshStatus { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { InstanceRefreshStatus.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Reports progress on replacing instances that are in the warm pool.</p>
 pub struct InstanceRefreshWarmPoolProgress {
@@ -3125,10 +3125,10 @@ pub struct InstanceRefreshWarmPoolProgress {
 }
 
 impl aws.FromXml for InstanceRefreshWarmPoolProgress {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         InstanceRefreshWarmPoolProgress {
-            percentage_complete: aws.read_opt<i64>(v, "PercentageComplete")?,
-            instances_to_update: aws.read_opt<i64>(v, "InstancesToUpdate")?,
+            percentage_complete: aws.read_opt<i64>(d, at, "PercentageComplete")?,
+            instances_to_update: aws.read_opt<i64>(d, at, "InstancesToUpdate")?,
         }
     }
 }
@@ -3329,7 +3329,7 @@ pub struct InstanceRequirements {
 }
 
 impl aws.Query for InstanceRequirements {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<VCpuCountRequest>(x.v_cpu_count, aws.under(name, "VCpuCount"), mut out)
         aws.Query.push<MemoryMiBRequest>(x.memory_mi_b, aws.under(name, "MemoryMiB"), mut out)
         if x.cpu_manufacturers is .Some(v) { aws.push_list<CpuManufacturer>(v, aws.under(name, "CpuManufacturers"), "member", true, mut out) }
@@ -3359,33 +3359,33 @@ impl aws.Query for InstanceRequirements {
 }
 
 impl aws.FromXml for InstanceRequirements {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         InstanceRequirements {
-            v_cpu_count: aws.read_need<VCpuCountRequest>(v, "VCpuCount")?,
-            memory_mi_b: aws.read_need<MemoryMiBRequest>(v, "MemoryMiB")?,
-            cpu_manufacturers: aws.read_list<CpuManufacturer>(v, "CpuManufacturers", "member")?,
-            memory_gi_b_per_v_cpu: aws.read_opt<MemoryGiBPerVCpuRequest>(v, "MemoryGiBPerVCpu")?,
-            excluded_instance_types: aws.read_list<str>(v, "ExcludedInstanceTypes", "member")?,
-            instance_generations: aws.read_list<InstanceGeneration>(v, "InstanceGenerations", "member")?,
-            spot_max_price_percentage_over_lowest_price: aws.read_opt<i64>(v, "SpotMaxPricePercentageOverLowestPrice")?,
-            max_spot_price_as_percentage_of_optimal_on_demand_price: aws.read_opt<i64>(v, "MaxSpotPriceAsPercentageOfOptimalOnDemandPrice")?,
-            on_demand_max_price_percentage_over_lowest_price: aws.read_opt<i64>(v, "OnDemandMaxPricePercentageOverLowestPrice")?,
-            bare_metal: aws.read_opt<BareMetal>(v, "BareMetal")?,
-            burstable_performance: aws.read_opt<BurstablePerformance>(v, "BurstablePerformance")?,
-            require_hibernate_support: aws.read_opt<bool>(v, "RequireHibernateSupport")?,
-            network_interface_count: aws.read_opt<NetworkInterfaceCountRequest>(v, "NetworkInterfaceCount")?,
-            local_storage: aws.read_opt<LocalStorage>(v, "LocalStorage")?,
-            local_storage_types: aws.read_list<LocalStorageType>(v, "LocalStorageTypes", "member")?,
-            total_local_storage_gb: aws.read_opt<TotalLocalStorageGBRequest>(v, "TotalLocalStorageGB")?,
-            baseline_ebs_bandwidth_mbps: aws.read_opt<BaselineEbsBandwidthMbpsRequest>(v, "BaselineEbsBandwidthMbps")?,
-            accelerator_types: aws.read_list<AcceleratorType>(v, "AcceleratorTypes", "member")?,
-            accelerator_count: aws.read_opt<AcceleratorCountRequest>(v, "AcceleratorCount")?,
-            accelerator_manufacturers: aws.read_list<AcceleratorManufacturer>(v, "AcceleratorManufacturers", "member")?,
-            accelerator_names: aws.read_list<AcceleratorName>(v, "AcceleratorNames", "member")?,
-            accelerator_total_memory_mi_b: aws.read_opt<AcceleratorTotalMemoryMiBRequest>(v, "AcceleratorTotalMemoryMiB")?,
-            network_bandwidth_gbps: aws.read_opt<NetworkBandwidthGbpsRequest>(v, "NetworkBandwidthGbps")?,
-            allowed_instance_types: aws.read_list<str>(v, "AllowedInstanceTypes", "member")?,
-            baseline_performance_factors: aws.read_opt<BaselinePerformanceFactorsRequest>(v, "BaselinePerformanceFactors")?,
+            v_cpu_count: aws.read_need<VCpuCountRequest>(d, at, "VCpuCount")?,
+            memory_mi_b: aws.read_need<MemoryMiBRequest>(d, at, "MemoryMiB")?,
+            cpu_manufacturers: aws.read_list<CpuManufacturer>(d, at, "CpuManufacturers", "member")?,
+            memory_gi_b_per_v_cpu: aws.read_opt<MemoryGiBPerVCpuRequest>(d, at, "MemoryGiBPerVCpu")?,
+            excluded_instance_types: aws.read_list<str>(d, at, "ExcludedInstanceTypes", "member")?,
+            instance_generations: aws.read_list<InstanceGeneration>(d, at, "InstanceGenerations", "member")?,
+            spot_max_price_percentage_over_lowest_price: aws.read_opt<i64>(d, at, "SpotMaxPricePercentageOverLowestPrice")?,
+            max_spot_price_as_percentage_of_optimal_on_demand_price: aws.read_opt<i64>(d, at, "MaxSpotPriceAsPercentageOfOptimalOnDemandPrice")?,
+            on_demand_max_price_percentage_over_lowest_price: aws.read_opt<i64>(d, at, "OnDemandMaxPricePercentageOverLowestPrice")?,
+            bare_metal: aws.read_opt<BareMetal>(d, at, "BareMetal")?,
+            burstable_performance: aws.read_opt<BurstablePerformance>(d, at, "BurstablePerformance")?,
+            require_hibernate_support: aws.read_opt<bool>(d, at, "RequireHibernateSupport")?,
+            network_interface_count: aws.read_opt<NetworkInterfaceCountRequest>(d, at, "NetworkInterfaceCount")?,
+            local_storage: aws.read_opt<LocalStorage>(d, at, "LocalStorage")?,
+            local_storage_types: aws.read_list<LocalStorageType>(d, at, "LocalStorageTypes", "member")?,
+            total_local_storage_gb: aws.read_opt<TotalLocalStorageGBRequest>(d, at, "TotalLocalStorageGB")?,
+            baseline_ebs_bandwidth_mbps: aws.read_opt<BaselineEbsBandwidthMbpsRequest>(d, at, "BaselineEbsBandwidthMbps")?,
+            accelerator_types: aws.read_list<AcceleratorType>(d, at, "AcceleratorTypes", "member")?,
+            accelerator_count: aws.read_opt<AcceleratorCountRequest>(d, at, "AcceleratorCount")?,
+            accelerator_manufacturers: aws.read_list<AcceleratorManufacturer>(d, at, "AcceleratorManufacturers", "member")?,
+            accelerator_names: aws.read_list<AcceleratorName>(d, at, "AcceleratorNames", "member")?,
+            accelerator_total_memory_mi_b: aws.read_opt<AcceleratorTotalMemoryMiBRequest>(d, at, "AcceleratorTotalMemoryMiB")?,
+            network_bandwidth_gbps: aws.read_opt<NetworkBandwidthGbpsRequest>(d, at, "NetworkBandwidthGbps")?,
+            allowed_instance_types: aws.read_list<str>(d, at, "AllowedInstanceTypes", "member")?,
+            baseline_performance_factors: aws.read_opt<BaselinePerformanceFactorsRequest>(d, at, "BaselinePerformanceFactors")?,
         }
     }
 }
@@ -3400,15 +3400,15 @@ pub struct InstanceReusePolicy {
 }
 
 impl aws.Query for InstanceReusePolicy {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.reuse_on_scale_in is .Some(v) { aws.Query.push<bool>(v, aws.under(name, "ReuseOnScaleIn"), mut out) }
     }
 }
 
 impl aws.FromXml for InstanceReusePolicy {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         InstanceReusePolicy {
-            reuse_on_scale_in: aws.read_opt<bool>(v, "ReuseOnScaleIn")?,
+            reuse_on_scale_in: aws.read_opt<bool>(d, at, "ReuseOnScaleIn")?,
         }
     }
 }
@@ -3492,7 +3492,7 @@ pub struct InstancesDistribution {
 }
 
 impl aws.Query for InstancesDistribution {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.on_demand_allocation_strategy is .Some(v) { aws.Query.push<str>(v, aws.under(name, "OnDemandAllocationStrategy"), mut out) }
         if x.on_demand_base_capacity is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "OnDemandBaseCapacity"), mut out) }
         if x.on_demand_percentage_above_base_capacity is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "OnDemandPercentageAboveBaseCapacity"), mut out) }
@@ -3504,15 +3504,15 @@ impl aws.Query for InstancesDistribution {
 }
 
 impl aws.FromXml for InstancesDistribution {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         InstancesDistribution {
-            on_demand_allocation_strategy: aws.read_opt<str>(v, "OnDemandAllocationStrategy")?,
-            on_demand_base_capacity: aws.read_opt<i64>(v, "OnDemandBaseCapacity")?,
-            on_demand_percentage_above_base_capacity: aws.read_opt<i64>(v, "OnDemandPercentageAboveBaseCapacity")?,
-            spot_allocation_strategy: aws.read_opt<str>(v, "SpotAllocationStrategy")?,
-            spot_instance_pools: aws.read_opt<i64>(v, "SpotInstancePools")?,
-            spot_max_price: aws.read_opt<str>(v, "SpotMaxPrice")?,
-            distribution_segments: aws.read_list<DistributionSegment>(v, "DistributionSegments", "member")?,
+            on_demand_allocation_strategy: aws.read_opt<str>(d, at, "OnDemandAllocationStrategy")?,
+            on_demand_base_capacity: aws.read_opt<i64>(d, at, "OnDemandBaseCapacity")?,
+            on_demand_percentage_above_base_capacity: aws.read_opt<i64>(d, at, "OnDemandPercentageAboveBaseCapacity")?,
+            spot_allocation_strategy: aws.read_opt<str>(d, at, "SpotAllocationStrategy")?,
+            spot_instance_pools: aws.read_opt<i64>(d, at, "SpotInstancePools")?,
+            spot_max_price: aws.read_opt<str>(d, at, "SpotMaxPrice")?,
+            distribution_segments: aws.read_list<DistributionSegment>(d, at, "DistributionSegments", "member")?,
         }
     }
 }
@@ -3611,28 +3611,28 @@ pub struct LaunchConfiguration {
 }
 
 impl aws.FromXml for LaunchConfiguration {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LaunchConfiguration {
-            launch_configuration_name: aws.read_need<str>(v, "LaunchConfigurationName")?,
-            launch_configuration_arn: aws.read_opt<str>(v, "LaunchConfigurationARN")?,
-            image_id: aws.read_need<str>(v, "ImageId")?,
-            key_name: aws.read_opt<str>(v, "KeyName")?,
-            security_groups: aws.read_list<str>(v, "SecurityGroups", "member")?,
-            classic_link_vpc_id: aws.read_opt<str>(v, "ClassicLinkVPCId")?,
-            classic_link_vpc_security_groups: aws.read_list<str>(v, "ClassicLinkVPCSecurityGroups", "member")?,
-            user_data: aws.read_opt<str>(v, "UserData")?,
-            instance_type: aws.read_need<str>(v, "InstanceType")?,
-            kernel_id: aws.read_opt<str>(v, "KernelId")?,
-            ramdisk_id: aws.read_opt<str>(v, "RamdiskId")?,
-            block_device_mappings: aws.read_list<BlockDeviceMapping>(v, "BlockDeviceMappings", "member")?,
-            instance_monitoring: aws.read_opt<InstanceMonitoring>(v, "InstanceMonitoring")?,
-            spot_price: aws.read_opt<str>(v, "SpotPrice")?,
-            iam_instance_profile: aws.read_opt<str>(v, "IamInstanceProfile")?,
-            created_time: aws.read_need<str>(v, "CreatedTime")?,
-            ebs_optimized: aws.read_opt<bool>(v, "EbsOptimized")?,
-            associate_public_ip_address: aws.read_opt<bool>(v, "AssociatePublicIpAddress")?,
-            placement_tenancy: aws.read_opt<str>(v, "PlacementTenancy")?,
-            metadata_options: aws.read_opt<InstanceMetadataOptions>(v, "MetadataOptions")?,
+            launch_configuration_name: aws.read_need<str>(d, at, "LaunchConfigurationName")?,
+            launch_configuration_arn: aws.read_opt<str>(d, at, "LaunchConfigurationARN")?,
+            image_id: aws.read_need<str>(d, at, "ImageId")?,
+            key_name: aws.read_opt<str>(d, at, "KeyName")?,
+            security_groups: aws.read_list<str>(d, at, "SecurityGroups", "member")?,
+            classic_link_vpc_id: aws.read_opt<str>(d, at, "ClassicLinkVPCId")?,
+            classic_link_vpc_security_groups: aws.read_list<str>(d, at, "ClassicLinkVPCSecurityGroups", "member")?,
+            user_data: aws.read_opt<str>(d, at, "UserData")?,
+            instance_type: aws.read_need<str>(d, at, "InstanceType")?,
+            kernel_id: aws.read_opt<str>(d, at, "KernelId")?,
+            ramdisk_id: aws.read_opt<str>(d, at, "RamdiskId")?,
+            block_device_mappings: aws.read_list<BlockDeviceMapping>(d, at, "BlockDeviceMappings", "member")?,
+            instance_monitoring: aws.read_opt<InstanceMonitoring>(d, at, "InstanceMonitoring")?,
+            spot_price: aws.read_opt<str>(d, at, "SpotPrice")?,
+            iam_instance_profile: aws.read_opt<str>(d, at, "IamInstanceProfile")?,
+            created_time: aws.read_need<str>(d, at, "CreatedTime")?,
+            ebs_optimized: aws.read_opt<bool>(d, at, "EbsOptimized")?,
+            associate_public_ip_address: aws.read_opt<bool>(d, at, "AssociatePublicIpAddress")?,
+            placement_tenancy: aws.read_opt<str>(d, at, "PlacementTenancy")?,
+            metadata_options: aws.read_opt<InstanceMetadataOptions>(d, at, "MetadataOptions")?,
         }
     }
 }
@@ -3665,10 +3665,10 @@ pub struct LaunchConfigurationsType {
 }
 
 impl aws.FromXml for LaunchConfigurationsType {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LaunchConfigurationsType {
-            launch_configurations: aws.read_list<LaunchConfiguration>(v, "LaunchConfigurations", "member")? ?? [],
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            launch_configurations: aws.read_list<LaunchConfiguration>(d, at, "LaunchConfigurations", "member")? ?? [],
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -3694,15 +3694,15 @@ pub struct LaunchInstancesError {
 }
 
 impl aws.FromXml for LaunchInstancesError {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LaunchInstancesError {
-            instance_type: aws.read_opt<str>(v, "InstanceType")?,
-            market_type: aws.read_opt<str>(v, "MarketType")?,
-            subnet_id: aws.read_opt<str>(v, "SubnetId")?,
-            availability_zone: aws.read_opt<str>(v, "AvailabilityZone")?,
-            availability_zone_id: aws.read_opt<str>(v, "AvailabilityZoneId")?,
-            error_code: aws.read_opt<str>(v, "ErrorCode")?,
-            error_message: aws.read_opt<str>(v, "ErrorMessage")?,
+            instance_type: aws.read_opt<str>(d, at, "InstanceType")?,
+            market_type: aws.read_opt<str>(d, at, "MarketType")?,
+            subnet_id: aws.read_opt<str>(d, at, "SubnetId")?,
+            availability_zone: aws.read_opt<str>(d, at, "AvailabilityZone")?,
+            availability_zone_id: aws.read_opt<str>(d, at, "AvailabilityZoneId")?,
+            error_code: aws.read_opt<str>(d, at, "ErrorCode")?,
+            error_message: aws.read_opt<str>(d, at, "ErrorMessage")?,
         }
     }
 }
@@ -3749,12 +3749,12 @@ pub struct LaunchInstancesResult {
 }
 
 impl aws.FromXml for LaunchInstancesResult {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LaunchInstancesResult {
-            auto_scaling_group_name: aws.read_opt<str>(v, "AutoScalingGroupName")?,
-            client_token: aws.read_opt<str>(v, "ClientToken")?,
-            instances: aws.read_list<InstanceCollection>(v, "Instances", "member")?,
-            errors: aws.read_list<LaunchInstancesError>(v, "Errors", "member")?,
+            auto_scaling_group_name: aws.read_opt<str>(d, at, "AutoScalingGroupName")?,
+            client_token: aws.read_opt<str>(d, at, "ClientToken")?,
+            instances: aws.read_list<InstanceCollection>(d, at, "Instances", "member")?,
+            errors: aws.read_list<LaunchInstancesError>(d, at, "Errors", "member")?,
         }
     }
 }
@@ -3769,17 +3769,17 @@ pub struct LaunchTemplate {
 }
 
 impl aws.Query for LaunchTemplate {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.launch_template_specification is .Some(v) { aws.Query.push<LaunchTemplateSpecification>(v, aws.under(name, "LaunchTemplateSpecification"), mut out) }
         if x.overrides is .Some(v) { aws.push_list<LaunchTemplateOverrides>(v, aws.under(name, "Overrides"), "member", true, mut out) }
     }
 }
 
 impl aws.FromXml for LaunchTemplate {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LaunchTemplate {
-            launch_template_specification: aws.read_opt<LaunchTemplateSpecification>(v, "LaunchTemplateSpecification")?,
-            overrides: aws.read_list<LaunchTemplateOverrides>(v, "Overrides", "member")?,
+            launch_template_specification: aws.read_opt<LaunchTemplateSpecification>(d, at, "LaunchTemplateSpecification")?,
+            overrides: aws.read_list<LaunchTemplateOverrides>(d, at, "Overrides", "member")?,
         }
     }
 }
@@ -3852,7 +3852,7 @@ pub struct LaunchTemplateOverrides {
 }
 
 impl aws.Query for LaunchTemplateOverrides {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.instance_type is .Some(v) { aws.Query.push<str>(v, aws.under(name, "InstanceType"), mut out) }
         if x.weighted_capacity is .Some(v) { aws.Query.push<str>(v, aws.under(name, "WeightedCapacity"), mut out) }
         if x.launch_template_specification is .Some(v) { aws.Query.push<LaunchTemplateSpecification>(v, aws.under(name, "LaunchTemplateSpecification"), mut out) }
@@ -3862,13 +3862,13 @@ impl aws.Query for LaunchTemplateOverrides {
 }
 
 impl aws.FromXml for LaunchTemplateOverrides {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LaunchTemplateOverrides {
-            instance_type: aws.read_opt<str>(v, "InstanceType")?,
-            weighted_capacity: aws.read_opt<str>(v, "WeightedCapacity")?,
-            launch_template_specification: aws.read_opt<LaunchTemplateSpecification>(v, "LaunchTemplateSpecification")?,
-            instance_requirements: aws.read_opt<InstanceRequirements>(v, "InstanceRequirements")?,
-            image_id: aws.read_opt<str>(v, "ImageId")?,
+            instance_type: aws.read_opt<str>(d, at, "InstanceType")?,
+            weighted_capacity: aws.read_opt<str>(d, at, "WeightedCapacity")?,
+            launch_template_specification: aws.read_opt<LaunchTemplateSpecification>(d, at, "LaunchTemplateSpecification")?,
+            instance_requirements: aws.read_opt<InstanceRequirements>(d, at, "InstanceRequirements")?,
+            image_id: aws.read_opt<str>(d, at, "ImageId")?,
         }
     }
 }
@@ -3905,7 +3905,7 @@ pub struct LaunchTemplateSpecification {
 }
 
 impl aws.Query for LaunchTemplateSpecification {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.launch_template_id is .Some(v) { aws.Query.push<str>(v, aws.under(name, "LaunchTemplateId"), mut out) }
         if x.launch_template_name is .Some(v) { aws.Query.push<str>(v, aws.under(name, "LaunchTemplateName"), mut out) }
         if x.version is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Version"), mut out) }
@@ -3913,11 +3913,11 @@ impl aws.Query for LaunchTemplateSpecification {
 }
 
 impl aws.FromXml for LaunchTemplateSpecification {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LaunchTemplateSpecification {
-            launch_template_id: aws.read_opt<str>(v, "LaunchTemplateId")?,
-            launch_template_name: aws.read_opt<str>(v, "LaunchTemplateName")?,
-            version: aws.read_opt<str>(v, "Version")?,
+            launch_template_id: aws.read_opt<str>(d, at, "LaunchTemplateId")?,
+            launch_template_name: aws.read_opt<str>(d, at, "LaunchTemplateName")?,
+            version: aws.read_opt<str>(d, at, "Version")?,
         }
     }
 }
@@ -3958,17 +3958,17 @@ pub struct LifecycleHook {
 }
 
 impl aws.FromXml for LifecycleHook {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LifecycleHook {
-            lifecycle_hook_name: aws.read_opt<str>(v, "LifecycleHookName")?,
-            auto_scaling_group_name: aws.read_opt<str>(v, "AutoScalingGroupName")?,
-            lifecycle_transition: aws.read_opt<str>(v, "LifecycleTransition")?,
-            notification_target_arn: aws.read_opt<str>(v, "NotificationTargetARN")?,
-            role_arn: aws.read_opt<str>(v, "RoleARN")?,
-            notification_metadata: aws.read_opt<str>(v, "NotificationMetadata")?,
-            heartbeat_timeout: aws.read_opt<i64>(v, "HeartbeatTimeout")?,
-            global_timeout: aws.read_opt<i64>(v, "GlobalTimeout")?,
-            default_result: aws.read_opt<str>(v, "DefaultResult")?,
+            lifecycle_hook_name: aws.read_opt<str>(d, at, "LifecycleHookName")?,
+            auto_scaling_group_name: aws.read_opt<str>(d, at, "AutoScalingGroupName")?,
+            lifecycle_transition: aws.read_opt<str>(d, at, "LifecycleTransition")?,
+            notification_target_arn: aws.read_opt<str>(d, at, "NotificationTargetARN")?,
+            role_arn: aws.read_opt<str>(d, at, "RoleARN")?,
+            notification_metadata: aws.read_opt<str>(d, at, "NotificationMetadata")?,
+            heartbeat_timeout: aws.read_opt<i64>(d, at, "HeartbeatTimeout")?,
+            global_timeout: aws.read_opt<i64>(d, at, "GlobalTimeout")?,
+            default_result: aws.read_opt<str>(d, at, "DefaultResult")?,
         }
     }
 }
@@ -4011,7 +4011,7 @@ pub struct LifecycleHookSpecification {
 }
 
 impl aws.Query for LifecycleHookSpecification {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.lifecycle_hook_name, aws.under(name, "LifecycleHookName"), mut out)
         aws.Query.push<str>(x.lifecycle_transition, aws.under(name, "LifecycleTransition"), mut out)
         if x.notification_metadata is .Some(v) { aws.Query.push<str>(v, aws.under(name, "NotificationMetadata"), mut out) }
@@ -4058,7 +4058,7 @@ pub enum LifecycleState {
     Other(str)
 }
 
-impl aws.FromXml for LifecycleState { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { LifecycleState.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for LifecycleState { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { LifecycleState.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Describes the state of a Classic Load Balancer.</p>
 pub struct LoadBalancerState {
@@ -4080,10 +4080,10 @@ pub struct LoadBalancerState {
 }
 
 impl aws.FromXml for LoadBalancerState {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LoadBalancerState {
-            load_balancer_name: aws.read_opt<str>(v, "LoadBalancerName")?,
-            state: aws.read_opt<str>(v, "State")?,
+            load_balancer_name: aws.read_opt<str>(d, at, "LoadBalancerName")?,
+            state: aws.read_opt<str>(d, at, "State")?,
         }
     }
 }
@@ -4108,10 +4108,10 @@ pub struct LoadBalancerTargetGroupState {
 }
 
 impl aws.FromXml for LoadBalancerTargetGroupState {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LoadBalancerTargetGroupState {
-            load_balancer_target_group_arn: aws.read_opt<str>(v, "LoadBalancerTargetGroupARN")?,
-            state: aws.read_opt<str>(v, "State")?,
+            load_balancer_target_group_arn: aws.read_opt<str>(d, at, "LoadBalancerTargetGroupARN")?,
+            state: aws.read_opt<str>(d, at, "State")?,
         }
     }
 }
@@ -4129,11 +4129,11 @@ pub struct LoadForecast {
 }
 
 impl aws.FromXml for LoadForecast {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LoadForecast {
-            timestamps: aws.read_list<str>(v, "Timestamps", "member")? ?? [],
-            values: aws.read_list<f64>(v, "Values", "member")? ?? [],
-            metric_specification: aws.read_need<PredictiveScalingMetricSpecification>(v, "MetricSpecification")?,
+            timestamps: aws.read_list<str>(d, at, "Timestamps", "member")? ?? [],
+            values: aws.read_list<f64>(d, at, "Values", "member")? ?? [],
+            metric_specification: aws.read_need<PredictiveScalingMetricSpecification>(d, at, "MetricSpecification")?,
         }
     }
 }
@@ -4147,9 +4147,9 @@ pub enum LocalStorage {
     Other(str)
 }
 
-impl aws.Query for LocalStorage { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for LocalStorage { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for LocalStorage { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { LocalStorage.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for LocalStorage { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { LocalStorage.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum LocalStorageType {
@@ -4159,9 +4159,9 @@ pub enum LocalStorageType {
     Other(str)
 }
 
-impl aws.Query for LocalStorageType { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for LocalStorageType { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for LocalStorageType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { LocalStorageType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for LocalStorageType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { LocalStorageType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Specifies the minimum and maximum for the <code>MemoryGiBPerVCpu</code> object when you
 /// specify <a
@@ -4175,17 +4175,17 @@ pub struct MemoryGiBPerVCpuRequest {
 }
 
 impl aws.Query for MemoryGiBPerVCpuRequest {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.min is .Some(v) { aws.Query.push<f64>(v, aws.under(name, "Min"), mut out) }
         if x.max is .Some(v) { aws.Query.push<f64>(v, aws.under(name, "Max"), mut out) }
     }
 }
 
 impl aws.FromXml for MemoryGiBPerVCpuRequest {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         MemoryGiBPerVCpuRequest {
-            min: aws.read_opt<f64>(v, "Min")?,
-            max: aws.read_opt<f64>(v, "Max")?,
+            min: aws.read_opt<f64>(d, at, "Min")?,
+            max: aws.read_opt<f64>(d, at, "Max")?,
         }
     }
 }
@@ -4201,17 +4201,17 @@ pub struct MemoryMiBRequest {
 }
 
 impl aws.Query for MemoryMiBRequest {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<i64>(x.min, aws.under(name, "Min"), mut out)
         if x.max is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "Max"), mut out) }
     }
 }
 
 impl aws.FromXml for MemoryMiBRequest {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         MemoryMiBRequest {
-            min: aws.read_need<i64>(v, "Min")?,
-            max: aws.read_opt<i64>(v, "Max")?,
+            min: aws.read_need<i64>(d, at, "Min")?,
+            max: aws.read_opt<i64>(d, at, "Max")?,
         }
     }
 }
@@ -4235,7 +4235,7 @@ pub struct Metric {
 }
 
 impl aws.Query for Metric {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.r#namespace, aws.under(name, "Namespace"), mut out)
         aws.Query.push<str>(x.metric_name, aws.under(name, "MetricName"), mut out)
         if x.dimensions is .Some(v) { aws.push_list<MetricDimension>(v, aws.under(name, "Dimensions"), "member", true, mut out) }
@@ -4243,11 +4243,11 @@ impl aws.Query for Metric {
 }
 
 impl aws.FromXml for Metric {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Metric {
-            r#namespace: aws.read_need<str>(v, "Namespace")?,
-            metric_name: aws.read_need<str>(v, "MetricName")?,
-            dimensions: aws.read_list<MetricDimension>(v, "Dimensions", "member")?,
+            r#namespace: aws.read_need<str>(d, at, "Namespace")?,
+            metric_name: aws.read_need<str>(d, at, "MetricName")?,
+            dimensions: aws.read_list<MetricDimension>(d, at, "Dimensions", "member")?,
         }
     }
 }
@@ -4273,9 +4273,9 @@ pub struct MetricCollectionType {
 }
 
 impl aws.FromXml for MetricCollectionType {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         MetricCollectionType {
-            metric: aws.read_opt<str>(v, "Metric")?,
+            metric: aws.read_opt<str>(d, at, "Metric")?,
         }
     }
 }
@@ -4319,7 +4319,7 @@ pub struct MetricDataQuery {
 }
 
 impl aws.Query for MetricDataQuery {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.id, aws.under(name, "Id"), mut out)
         if x.expression is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Expression"), mut out) }
         if x.metric_stat is .Some(v) { aws.Query.push<MetricStat>(v, aws.under(name, "MetricStat"), mut out) }
@@ -4329,13 +4329,13 @@ impl aws.Query for MetricDataQuery {
 }
 
 impl aws.FromXml for MetricDataQuery {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         MetricDataQuery {
-            id: aws.read_need<str>(v, "Id")?,
-            expression: aws.read_opt<str>(v, "Expression")?,
-            metric_stat: aws.read_opt<MetricStat>(v, "MetricStat")?,
-            label: aws.read_opt<str>(v, "Label")?,
-            return_data: aws.read_opt<bool>(v, "ReturnData")?,
+            id: aws.read_need<str>(d, at, "Id")?,
+            expression: aws.read_opt<str>(d, at, "Expression")?,
+            metric_stat: aws.read_opt<MetricStat>(d, at, "MetricStat")?,
+            label: aws.read_opt<str>(d, at, "Label")?,
+            return_data: aws.read_opt<bool>(d, at, "ReturnData")?,
         }
     }
 }
@@ -4349,17 +4349,17 @@ pub struct MetricDimension {
 }
 
 impl aws.Query for MetricDimension {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.name, aws.under(name, "Name"), mut out)
         aws.Query.push<str>(x.value, aws.under(name, "Value"), mut out)
     }
 }
 
 impl aws.FromXml for MetricDimension {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         MetricDimension {
-            name: aws.read_need<str>(v, "Name")?,
-            value: aws.read_need<str>(v, "Value")?,
+            name: aws.read_need<str>(d, at, "Name")?,
+            value: aws.read_need<str>(d, at, "Value")?,
         }
     }
 }
@@ -4371,9 +4371,9 @@ pub struct MetricGranularityType {
 }
 
 impl aws.FromXml for MetricGranularityType {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         MetricGranularityType {
-            granularity: aws.read_opt<str>(v, "Granularity")?,
+            granularity: aws.read_opt<str>(d, at, "Granularity")?,
         }
     }
 }
@@ -4403,7 +4403,7 @@ pub struct MetricStat {
 }
 
 impl aws.Query for MetricStat {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<Metric>(x.metric, aws.under(name, "Metric"), mut out)
         aws.Query.push<str>(x.stat, aws.under(name, "Stat"), mut out)
         if x.unit is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Unit"), mut out) }
@@ -4411,11 +4411,11 @@ impl aws.Query for MetricStat {
 }
 
 impl aws.FromXml for MetricStat {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         MetricStat {
-            metric: aws.read_need<Metric>(v, "Metric")?,
-            stat: aws.read_need<str>(v, "Stat")?,
-            unit: aws.read_opt<str>(v, "Unit")?,
+            metric: aws.read_need<Metric>(d, at, "Metric")?,
+            stat: aws.read_need<str>(d, at, "Stat")?,
+            unit: aws.read_opt<str>(d, at, "Unit")?,
         }
     }
 }
@@ -4431,9 +4431,9 @@ pub enum MetricStatistic {
     Other(str)
 }
 
-impl aws.Query for MetricStatistic { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for MetricStatistic { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for MetricStatistic { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { MetricStatistic.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for MetricStatistic { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { MetricStatistic.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum MetricType {
@@ -4446,9 +4446,9 @@ pub enum MetricType {
     Other(str)
 }
 
-impl aws.Query for MetricType { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for MetricType { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for MetricType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { MetricType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for MetricType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { MetricType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Use this structure to launch multiple instance types and configure how capacity is
 /// distributed across On-Demand, Spot, and supported Capacity Reservation types within a single
@@ -4470,17 +4470,17 @@ pub struct MixedInstancesPolicy {
 }
 
 impl aws.Query for MixedInstancesPolicy {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.launch_template is .Some(v) { aws.Query.push<LaunchTemplate>(v, aws.under(name, "LaunchTemplate"), mut out) }
         if x.instances_distribution is .Some(v) { aws.Query.push<InstancesDistribution>(v, aws.under(name, "InstancesDistribution"), mut out) }
     }
 }
 
 impl aws.FromXml for MixedInstancesPolicy {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         MixedInstancesPolicy {
-            launch_template: aws.read_opt<LaunchTemplate>(v, "LaunchTemplate")?,
-            instances_distribution: aws.read_opt<InstancesDistribution>(v, "InstancesDistribution")?,
+            launch_template: aws.read_opt<LaunchTemplate>(d, at, "LaunchTemplate")?,
+            instances_distribution: aws.read_opt<InstancesDistribution>(d, at, "InstancesDistribution")?,
         }
     }
 }
@@ -4502,17 +4502,17 @@ pub struct NetworkBandwidthGbpsRequest {
 }
 
 impl aws.Query for NetworkBandwidthGbpsRequest {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.min is .Some(v) { aws.Query.push<f64>(v, aws.under(name, "Min"), mut out) }
         if x.max is .Some(v) { aws.Query.push<f64>(v, aws.under(name, "Max"), mut out) }
     }
 }
 
 impl aws.FromXml for NetworkBandwidthGbpsRequest {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         NetworkBandwidthGbpsRequest {
-            min: aws.read_opt<f64>(v, "Min")?,
-            max: aws.read_opt<f64>(v, "Max")?,
+            min: aws.read_opt<f64>(d, at, "Min")?,
+            max: aws.read_opt<f64>(d, at, "Max")?,
         }
     }
 }
@@ -4529,17 +4529,17 @@ pub struct NetworkInterfaceCountRequest {
 }
 
 impl aws.Query for NetworkInterfaceCountRequest {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.min is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "Min"), mut out) }
         if x.max is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "Max"), mut out) }
     }
 }
 
 impl aws.FromXml for NetworkInterfaceCountRequest {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         NetworkInterfaceCountRequest {
-            min: aws.read_opt<i64>(v, "Min")?,
-            max: aws.read_opt<i64>(v, "Max")?,
+            min: aws.read_opt<i64>(d, at, "Min")?,
+            max: aws.read_opt<i64>(d, at, "Max")?,
         }
     }
 }
@@ -4560,11 +4560,11 @@ pub struct NotificationConfiguration {
 }
 
 impl aws.FromXml for NotificationConfiguration {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         NotificationConfiguration {
-            auto_scaling_group_name: aws.read_opt<str>(v, "AutoScalingGroupName")?,
-            topic_arn: aws.read_opt<str>(v, "TopicARN")?,
-            notification_type: aws.read_opt<str>(v, "NotificationType")?,
+            auto_scaling_group_name: aws.read_opt<str>(d, at, "AutoScalingGroupName")?,
+            topic_arn: aws.read_opt<str>(d, at, "TopicARN")?,
+            notification_type: aws.read_opt<str>(d, at, "NotificationType")?,
         }
     }
 }
@@ -4578,15 +4578,15 @@ pub struct Operator {
 }
 
 impl aws.Query for Operator {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.principal, aws.under(name, "Principal"), mut out)
     }
 }
 
 impl aws.FromXml for Operator {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Operator {
-            principal: aws.read_need<str>(v, "Principal")?,
+            principal: aws.read_need<str>(d, at, "Principal")?,
         }
     }
 }
@@ -4618,15 +4618,15 @@ pub struct PerformanceFactorReferenceRequest {
 }
 
 impl aws.Query for PerformanceFactorReferenceRequest {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.instance_family is .Some(v) { aws.Query.push<str>(v, aws.under(name, "InstanceFamily"), mut out) }
     }
 }
 
 impl aws.FromXml for PerformanceFactorReferenceRequest {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PerformanceFactorReferenceRequest {
-            instance_family: aws.read_opt<str>(v, "InstanceFamily")?,
+            instance_family: aws.read_opt<str>(d, at, "InstanceFamily")?,
         }
     }
 }
@@ -4642,10 +4642,10 @@ pub struct PoliciesType {
 }
 
 impl aws.FromXml for PoliciesType {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PoliciesType {
-            scaling_policies: aws.read_list<ScalingPolicy>(v, "ScalingPolicies", "member")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            scaling_policies: aws.read_list<ScalingPolicy>(d, at, "ScalingPolicies", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -4659,10 +4659,10 @@ pub struct PolicyARNType {
 }
 
 impl aws.FromXml for PolicyARNType {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PolicyARNType {
-            policy_arn: aws.read_opt<str>(v, "PolicyARN")?,
-            alarms: aws.read_list<Alarm>(v, "Alarms", "member")?,
+            policy_arn: aws.read_opt<str>(d, at, "PolicyARN")?,
+            alarms: aws.read_list<Alarm>(d, at, "Alarms", "member")?,
         }
     }
 }
@@ -4677,9 +4677,9 @@ pub enum PredefinedLoadMetricType {
     Other(str)
 }
 
-impl aws.Query for PredefinedLoadMetricType { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for PredefinedLoadMetricType { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for PredefinedLoadMetricType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { PredefinedLoadMetricType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for PredefinedLoadMetricType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { PredefinedLoadMetricType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum PredefinedMetricPairType {
@@ -4691,9 +4691,9 @@ pub enum PredefinedMetricPairType {
     Other(str)
 }
 
-impl aws.Query for PredefinedMetricPairType { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for PredefinedMetricPairType { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for PredefinedMetricPairType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { PredefinedMetricPairType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for PredefinedMetricPairType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { PredefinedMetricPairType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Represents a predefined metric for a target tracking scaling policy to use with Amazon EC2
 /// Auto Scaling.</p>
@@ -4731,17 +4731,17 @@ pub struct PredefinedMetricSpecification {
 }
 
 impl aws.Query for PredefinedMetricSpecification {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<MetricType>(x.predefined_metric_type, aws.under(name, "PredefinedMetricType"), mut out)
         if x.resource_label is .Some(v) { aws.Query.push<str>(v, aws.under(name, "ResourceLabel"), mut out) }
     }
 }
 
 impl aws.FromXml for PredefinedMetricSpecification {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PredefinedMetricSpecification {
-            predefined_metric_type: aws.read_need<MetricType>(v, "PredefinedMetricType")?,
-            resource_label: aws.read_opt<str>(v, "ResourceLabel")?,
+            predefined_metric_type: aws.read_need<MetricType>(d, at, "PredefinedMetricType")?,
+            resource_label: aws.read_opt<str>(d, at, "ResourceLabel")?,
         }
     }
 }
@@ -4756,9 +4756,9 @@ pub enum PredefinedScalingMetricType {
     Other(str)
 }
 
-impl aws.Query for PredefinedScalingMetricType { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for PredefinedScalingMetricType { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for PredefinedScalingMetricType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { PredefinedScalingMetricType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for PredefinedScalingMetricType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { PredefinedScalingMetricType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Represents a predictive scaling policy configuration to use with Amazon EC2 Auto Scaling.</p>
 pub struct PredictiveScalingConfiguration {
@@ -4805,7 +4805,7 @@ pub struct PredictiveScalingConfiguration {
 }
 
 impl aws.Query for PredictiveScalingConfiguration {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.push_list<PredictiveScalingMetricSpecification>(x.metric_specifications, aws.under(name, "MetricSpecifications"), "member", true, mut out)
         if x.mode is .Some(v) { aws.Query.push<PredictiveScalingMode>(v, aws.under(name, "Mode"), mut out) }
         if x.scheduling_buffer_time is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "SchedulingBufferTime"), mut out) }
@@ -4815,13 +4815,13 @@ impl aws.Query for PredictiveScalingConfiguration {
 }
 
 impl aws.FromXml for PredictiveScalingConfiguration {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PredictiveScalingConfiguration {
-            metric_specifications: aws.read_list<PredictiveScalingMetricSpecification>(v, "MetricSpecifications", "member")? ?? [],
-            mode: aws.read_opt<PredictiveScalingMode>(v, "Mode")?,
-            scheduling_buffer_time: aws.read_opt<i64>(v, "SchedulingBufferTime")?,
-            max_capacity_breach_behavior: aws.read_opt<PredictiveScalingMaxCapacityBreachBehavior>(v, "MaxCapacityBreachBehavior")?,
-            max_capacity_buffer: aws.read_opt<i64>(v, "MaxCapacityBuffer")?,
+            metric_specifications: aws.read_list<PredictiveScalingMetricSpecification>(d, at, "MetricSpecifications", "member")? ?? [],
+            mode: aws.read_opt<PredictiveScalingMode>(d, at, "Mode")?,
+            scheduling_buffer_time: aws.read_opt<i64>(d, at, "SchedulingBufferTime")?,
+            max_capacity_breach_behavior: aws.read_opt<PredictiveScalingMaxCapacityBreachBehavior>(d, at, "MaxCapacityBreachBehavior")?,
+            max_capacity_buffer: aws.read_opt<i64>(d, at, "MaxCapacityBuffer")?,
         }
     }
 }
@@ -4835,15 +4835,15 @@ pub struct PredictiveScalingCustomizedCapacityMetric {
 }
 
 impl aws.Query for PredictiveScalingCustomizedCapacityMetric {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.push_list<MetricDataQuery>(x.metric_data_queries, aws.under(name, "MetricDataQueries"), "member", true, mut out)
     }
 }
 
 impl aws.FromXml for PredictiveScalingCustomizedCapacityMetric {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PredictiveScalingCustomizedCapacityMetric {
-            metric_data_queries: aws.read_list<MetricDataQuery>(v, "MetricDataQueries", "member")? ?? [],
+            metric_data_queries: aws.read_list<MetricDataQuery>(d, at, "MetricDataQueries", "member")? ?? [],
         }
     }
 }
@@ -4857,15 +4857,15 @@ pub struct PredictiveScalingCustomizedLoadMetric {
 }
 
 impl aws.Query for PredictiveScalingCustomizedLoadMetric {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.push_list<MetricDataQuery>(x.metric_data_queries, aws.under(name, "MetricDataQueries"), "member", true, mut out)
     }
 }
 
 impl aws.FromXml for PredictiveScalingCustomizedLoadMetric {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PredictiveScalingCustomizedLoadMetric {
-            metric_data_queries: aws.read_list<MetricDataQuery>(v, "MetricDataQueries", "member")? ?? [],
+            metric_data_queries: aws.read_list<MetricDataQuery>(d, at, "MetricDataQueries", "member")? ?? [],
         }
     }
 }
@@ -4879,15 +4879,15 @@ pub struct PredictiveScalingCustomizedScalingMetric {
 }
 
 impl aws.Query for PredictiveScalingCustomizedScalingMetric {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.push_list<MetricDataQuery>(x.metric_data_queries, aws.under(name, "MetricDataQueries"), "member", true, mut out)
     }
 }
 
 impl aws.FromXml for PredictiveScalingCustomizedScalingMetric {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PredictiveScalingCustomizedScalingMetric {
-            metric_data_queries: aws.read_list<MetricDataQuery>(v, "MetricDataQueries", "member")? ?? [],
+            metric_data_queries: aws.read_list<MetricDataQuery>(d, at, "MetricDataQueries", "member")? ?? [],
         }
     }
 }
@@ -4900,9 +4900,9 @@ pub enum PredictiveScalingMaxCapacityBreachBehavior {
     Other(str)
 }
 
-impl aws.Query for PredictiveScalingMaxCapacityBreachBehavior { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for PredictiveScalingMaxCapacityBreachBehavior { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for PredictiveScalingMaxCapacityBreachBehavior { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { PredictiveScalingMaxCapacityBreachBehavior.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for PredictiveScalingMaxCapacityBreachBehavior { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { PredictiveScalingMaxCapacityBreachBehavior.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>This structure specifies the metrics and target utilization settings for a predictive scaling
 /// policy. </p> <p>You must specify either a metric pair, or a load metric and a scaling metric
@@ -4953,7 +4953,7 @@ pub struct PredictiveScalingMetricSpecification {
 }
 
 impl aws.Query for PredictiveScalingMetricSpecification {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<f64>(x.target_value, aws.under(name, "TargetValue"), mut out)
         if x.predefined_metric_pair_specification is .Some(v) { aws.Query.push<PredictiveScalingPredefinedMetricPair>(v, aws.under(name, "PredefinedMetricPairSpecification"), mut out) }
         if x.predefined_scaling_metric_specification is .Some(v) { aws.Query.push<PredictiveScalingPredefinedScalingMetric>(v, aws.under(name, "PredefinedScalingMetricSpecification"), mut out) }
@@ -4965,15 +4965,15 @@ impl aws.Query for PredictiveScalingMetricSpecification {
 }
 
 impl aws.FromXml for PredictiveScalingMetricSpecification {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PredictiveScalingMetricSpecification {
-            target_value: aws.read_need<f64>(v, "TargetValue")?,
-            predefined_metric_pair_specification: aws.read_opt<PredictiveScalingPredefinedMetricPair>(v, "PredefinedMetricPairSpecification")?,
-            predefined_scaling_metric_specification: aws.read_opt<PredictiveScalingPredefinedScalingMetric>(v, "PredefinedScalingMetricSpecification")?,
-            predefined_load_metric_specification: aws.read_opt<PredictiveScalingPredefinedLoadMetric>(v, "PredefinedLoadMetricSpecification")?,
-            customized_scaling_metric_specification: aws.read_opt<PredictiveScalingCustomizedScalingMetric>(v, "CustomizedScalingMetricSpecification")?,
-            customized_load_metric_specification: aws.read_opt<PredictiveScalingCustomizedLoadMetric>(v, "CustomizedLoadMetricSpecification")?,
-            customized_capacity_metric_specification: aws.read_opt<PredictiveScalingCustomizedCapacityMetric>(v, "CustomizedCapacityMetricSpecification")?,
+            target_value: aws.read_need<f64>(d, at, "TargetValue")?,
+            predefined_metric_pair_specification: aws.read_opt<PredictiveScalingPredefinedMetricPair>(d, at, "PredefinedMetricPairSpecification")?,
+            predefined_scaling_metric_specification: aws.read_opt<PredictiveScalingPredefinedScalingMetric>(d, at, "PredefinedScalingMetricSpecification")?,
+            predefined_load_metric_specification: aws.read_opt<PredictiveScalingPredefinedLoadMetric>(d, at, "PredefinedLoadMetricSpecification")?,
+            customized_scaling_metric_specification: aws.read_opt<PredictiveScalingCustomizedScalingMetric>(d, at, "CustomizedScalingMetricSpecification")?,
+            customized_load_metric_specification: aws.read_opt<PredictiveScalingCustomizedLoadMetric>(d, at, "CustomizedLoadMetricSpecification")?,
+            customized_capacity_metric_specification: aws.read_opt<PredictiveScalingCustomizedCapacityMetric>(d, at, "CustomizedCapacityMetricSpecification")?,
         }
     }
 }
@@ -4986,9 +4986,9 @@ pub enum PredictiveScalingMode {
     Other(str)
 }
 
-impl aws.Query for PredictiveScalingMode { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for PredictiveScalingMode { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for PredictiveScalingMode { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { PredictiveScalingMode.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for PredictiveScalingMode { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { PredictiveScalingMode.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Describes a load metric for a predictive scaling policy.</p> <p>When returned in the output
 /// of <code>DescribePolicies</code>, it indicates that a predictive scaling policy uses
@@ -5015,17 +5015,17 @@ pub struct PredictiveScalingPredefinedLoadMetric {
 }
 
 impl aws.Query for PredictiveScalingPredefinedLoadMetric {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<PredefinedLoadMetricType>(x.predefined_metric_type, aws.under(name, "PredefinedMetricType"), mut out)
         if x.resource_label is .Some(v) { aws.Query.push<str>(v, aws.under(name, "ResourceLabel"), mut out) }
     }
 }
 
 impl aws.FromXml for PredictiveScalingPredefinedLoadMetric {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PredictiveScalingPredefinedLoadMetric {
-            predefined_metric_type: aws.read_need<PredefinedLoadMetricType>(v, "PredefinedMetricType")?,
-            resource_label: aws.read_opt<str>(v, "ResourceLabel")?,
+            predefined_metric_type: aws.read_need<PredefinedLoadMetricType>(d, at, "PredefinedMetricType")?,
+            resource_label: aws.read_opt<str>(d, at, "ResourceLabel")?,
         }
     }
 }
@@ -5056,17 +5056,17 @@ pub struct PredictiveScalingPredefinedMetricPair {
 }
 
 impl aws.Query for PredictiveScalingPredefinedMetricPair {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<PredefinedMetricPairType>(x.predefined_metric_type, aws.under(name, "PredefinedMetricType"), mut out)
         if x.resource_label is .Some(v) { aws.Query.push<str>(v, aws.under(name, "ResourceLabel"), mut out) }
     }
 }
 
 impl aws.FromXml for PredictiveScalingPredefinedMetricPair {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PredictiveScalingPredefinedMetricPair {
-            predefined_metric_type: aws.read_need<PredefinedMetricPairType>(v, "PredefinedMetricType")?,
-            resource_label: aws.read_opt<str>(v, "ResourceLabel")?,
+            predefined_metric_type: aws.read_need<PredefinedMetricPairType>(d, at, "PredefinedMetricType")?,
+            resource_label: aws.read_opt<str>(d, at, "ResourceLabel")?,
         }
     }
 }
@@ -5096,17 +5096,17 @@ pub struct PredictiveScalingPredefinedScalingMetric {
 }
 
 impl aws.Query for PredictiveScalingPredefinedScalingMetric {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<PredefinedScalingMetricType>(x.predefined_metric_type, aws.under(name, "PredefinedMetricType"), mut out)
         if x.resource_label is .Some(v) { aws.Query.push<str>(v, aws.under(name, "ResourceLabel"), mut out) }
     }
 }
 
 impl aws.FromXml for PredictiveScalingPredefinedScalingMetric {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PredictiveScalingPredefinedScalingMetric {
-            predefined_metric_type: aws.read_need<PredefinedScalingMetricType>(v, "PredefinedMetricType")?,
-            resource_label: aws.read_opt<str>(v, "ResourceLabel")?,
+            predefined_metric_type: aws.read_need<PredefinedScalingMetricType>(d, at, "PredefinedMetricType")?,
+            resource_label: aws.read_opt<str>(d, at, "ResourceLabel")?,
         }
     }
 }
@@ -5117,9 +5117,9 @@ pub struct ProcessesType {
 }
 
 impl aws.FromXml for ProcessesType {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ProcessesType {
-            processes: aws.read_list<ProcessType>(v, "Processes", "member")?,
+            processes: aws.read_list<ProcessType>(d, at, "Processes", "member")?,
         }
     }
 }
@@ -5138,9 +5138,9 @@ pub struct ProcessType {
 }
 
 impl aws.FromXml for ProcessType {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ProcessType {
-            process_name: aws.read_need<str>(v, "ProcessName")?,
+            process_name: aws.read_need<str>(d, at, "ProcessName")?,
         }
     }
 }
@@ -5149,7 +5149,7 @@ pub struct PutAccountSettingAnswer {
 }
 
 impl aws.FromXml for PutAccountSettingAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PutAccountSettingAnswer {
         }
     }
@@ -5167,7 +5167,7 @@ pub struct PutLifecycleHookAnswer {
 }
 
 impl aws.FromXml for PutLifecycleHookAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PutLifecycleHookAnswer {
         }
     }
@@ -5216,7 +5216,7 @@ pub struct PutNotificationConfigurationResponse {
 }
 
 impl aws.FromXml for PutNotificationConfigurationResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PutNotificationConfigurationResponse {
         }
     }
@@ -5330,7 +5330,7 @@ pub struct PutScheduledUpdateGroupActionResponse {
 }
 
 impl aws.FromXml for PutScheduledUpdateGroupActionResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PutScheduledUpdateGroupActionResponse {
         }
     }
@@ -5381,7 +5381,7 @@ pub struct PutWarmPoolAnswer {
 }
 
 impl aws.FromXml for PutWarmPoolAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PutWarmPoolAnswer {
         }
     }
@@ -5422,7 +5422,7 @@ pub struct RecordLifecycleActionHeartbeatAnswer {
 }
 
 impl aws.FromXml for RecordLifecycleActionHeartbeatAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         RecordLifecycleActionHeartbeatAnswer {
         }
     }
@@ -5538,7 +5538,7 @@ pub struct RefreshPreferences {
 }
 
 impl aws.Query for RefreshPreferences {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.min_healthy_percentage is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "MinHealthyPercentage"), mut out) }
         if x.instance_warmup is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "InstanceWarmup"), mut out) }
         if x.checkpoint_percentages is .Some(v) { aws.push_list<i64>(v, aws.under(name, "CheckpointPercentages"), "member", true, mut out) }
@@ -5554,19 +5554,19 @@ impl aws.Query for RefreshPreferences {
 }
 
 impl aws.FromXml for RefreshPreferences {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         RefreshPreferences {
-            min_healthy_percentage: aws.read_opt<i64>(v, "MinHealthyPercentage")?,
-            instance_warmup: aws.read_opt<i64>(v, "InstanceWarmup")?,
-            checkpoint_percentages: aws.read_list<i64>(v, "CheckpointPercentages", "member")?,
-            checkpoint_delay: aws.read_opt<i64>(v, "CheckpointDelay")?,
-            skip_matching: aws.read_opt<bool>(v, "SkipMatching")?,
-            auto_rollback: aws.read_opt<bool>(v, "AutoRollback")?,
-            scale_in_protected_instances: aws.read_opt<ScaleInProtectedInstances>(v, "ScaleInProtectedInstances")?,
-            standby_instances: aws.read_opt<StandbyInstances>(v, "StandbyInstances")?,
-            alarm_specification: aws.read_opt<AlarmSpecification>(v, "AlarmSpecification")?,
-            max_healthy_percentage: aws.read_opt<i64>(v, "MaxHealthyPercentage")?,
-            bake_time: aws.read_opt<i64>(v, "BakeTime")?,
+            min_healthy_percentage: aws.read_opt<i64>(d, at, "MinHealthyPercentage")?,
+            instance_warmup: aws.read_opt<i64>(d, at, "InstanceWarmup")?,
+            checkpoint_percentages: aws.read_list<i64>(d, at, "CheckpointPercentages", "member")?,
+            checkpoint_delay: aws.read_opt<i64>(d, at, "CheckpointDelay")?,
+            skip_matching: aws.read_opt<bool>(d, at, "SkipMatching")?,
+            auto_rollback: aws.read_opt<bool>(d, at, "AutoRollback")?,
+            scale_in_protected_instances: aws.read_opt<ScaleInProtectedInstances>(d, at, "ScaleInProtectedInstances")?,
+            standby_instances: aws.read_opt<StandbyInstances>(d, at, "StandbyInstances")?,
+            alarm_specification: aws.read_opt<AlarmSpecification>(d, at, "AlarmSpecification")?,
+            max_healthy_percentage: aws.read_opt<i64>(d, at, "MaxHealthyPercentage")?,
+            bake_time: aws.read_opt<i64>(d, at, "BakeTime")?,
         }
     }
 }
@@ -5579,15 +5579,15 @@ pub enum RefreshStrategy {
     Other(str)
 }
 
-impl aws.Query for RefreshStrategy { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for RefreshStrategy { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for RefreshStrategy { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { RefreshStrategy.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for RefreshStrategy { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { RefreshStrategy.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 pub struct ResumeProcessesResponse {
 }
 
 impl aws.FromXml for ResumeProcessesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ResumeProcessesResponse {
         }
     }
@@ -5601,9 +5601,9 @@ pub enum RetentionAction {
     Other(str)
 }
 
-impl aws.Query for RetentionAction { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for RetentionAction { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for RetentionAction { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { RetentionAction.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for RetentionAction { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { RetentionAction.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p> Defines the specific triggers that cause instances to be retained in a Retained state rather
 /// than terminated. Each trigger corresponds to a different failure scenario during the instance
@@ -5619,15 +5619,15 @@ pub struct RetentionTriggers {
 }
 
 impl aws.Query for RetentionTriggers {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.terminate_hook_abandon is .Some(v) { aws.Query.push<RetentionAction>(v, aws.under(name, "TerminateHookAbandon"), mut out) }
     }
 }
 
 impl aws.FromXml for RetentionTriggers {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         RetentionTriggers {
-            terminate_hook_abandon: aws.read_opt<RetentionAction>(v, "TerminateHookAbandon")?,
+            terminate_hook_abandon: aws.read_opt<RetentionAction>(d, at, "TerminateHookAbandon")?,
         }
     }
 }
@@ -5640,7 +5640,7 @@ pub enum RetryStrategy {
     Other(str)
 }
 
-impl aws.Query for RetryStrategy { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for RetryStrategy { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
 /// <p>Details about an instance refresh rollback.</p>
 pub struct RollbackDetails {
@@ -5662,13 +5662,13 @@ pub struct RollbackDetails {
 }
 
 impl aws.FromXml for RollbackDetails {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         RollbackDetails {
-            rollback_reason: aws.read_opt<str>(v, "RollbackReason")?,
-            rollback_start_time: aws.read_opt<str>(v, "RollbackStartTime")?,
-            percentage_complete_on_rollback: aws.read_opt<i64>(v, "PercentageCompleteOnRollback")?,
-            instances_to_update_on_rollback: aws.read_opt<i64>(v, "InstancesToUpdateOnRollback")?,
-            progress_details_on_rollback: aws.read_opt<InstanceRefreshProgressDetails>(v, "ProgressDetailsOnRollback")?,
+            rollback_reason: aws.read_opt<str>(d, at, "RollbackReason")?,
+            rollback_start_time: aws.read_opt<str>(d, at, "RollbackStartTime")?,
+            percentage_complete_on_rollback: aws.read_opt<i64>(d, at, "PercentageCompleteOnRollback")?,
+            instances_to_update_on_rollback: aws.read_opt<i64>(d, at, "InstancesToUpdateOnRollback")?,
+            progress_details_on_rollback: aws.read_opt<InstanceRefreshProgressDetails>(d, at, "ProgressDetailsOnRollback")?,
         }
     }
 }
@@ -5680,9 +5680,9 @@ pub struct RollbackInstanceRefreshAnswer {
 }
 
 impl aws.FromXml for RollbackInstanceRefreshAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         RollbackInstanceRefreshAnswer {
-            instance_refresh_id: aws.read_opt<str>(v, "InstanceRefreshId")?,
+            instance_refresh_id: aws.read_opt<str>(d, at, "InstanceRefreshId")?,
         }
     }
 }
@@ -5701,9 +5701,9 @@ pub enum ScaleInProtectedInstances {
     Other(str)
 }
 
-impl aws.Query for ScaleInProtectedInstances { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for ScaleInProtectedInstances { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for ScaleInProtectedInstances { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ScaleInProtectedInstances.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ScaleInProtectedInstances { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ScaleInProtectedInstances.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum ScalingActivityStatusCode {
@@ -5727,7 +5727,7 @@ pub enum ScalingActivityStatusCode {
     Other(str)
 }
 
-impl aws.FromXml for ScalingActivityStatusCode { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ScalingActivityStatusCode.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ScalingActivityStatusCode { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ScalingActivityStatusCode.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Describes a scaling policy.</p>
 pub struct ScalingPolicy {
@@ -5781,24 +5781,24 @@ pub struct ScalingPolicy {
 }
 
 impl aws.FromXml for ScalingPolicy {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ScalingPolicy {
-            auto_scaling_group_name: aws.read_opt<str>(v, "AutoScalingGroupName")?,
-            policy_name: aws.read_opt<str>(v, "PolicyName")?,
-            policy_arn: aws.read_opt<str>(v, "PolicyARN")?,
-            policy_type: aws.read_opt<str>(v, "PolicyType")?,
-            adjustment_type: aws.read_opt<str>(v, "AdjustmentType")?,
-            min_adjustment_step: aws.read_opt<i64>(v, "MinAdjustmentStep")?,
-            min_adjustment_magnitude: aws.read_opt<i64>(v, "MinAdjustmentMagnitude")?,
-            scaling_adjustment: aws.read_opt<i64>(v, "ScalingAdjustment")?,
-            cooldown: aws.read_opt<i64>(v, "Cooldown")?,
-            step_adjustments: aws.read_list<StepAdjustment>(v, "StepAdjustments", "member")?,
-            metric_aggregation_type: aws.read_opt<str>(v, "MetricAggregationType")?,
-            estimated_instance_warmup: aws.read_opt<i64>(v, "EstimatedInstanceWarmup")?,
-            alarms: aws.read_list<Alarm>(v, "Alarms", "member")?,
-            target_tracking_configuration: aws.read_opt<TargetTrackingConfiguration>(v, "TargetTrackingConfiguration")?,
-            enabled: aws.read_opt<bool>(v, "Enabled")?,
-            predictive_scaling_configuration: aws.read_opt<PredictiveScalingConfiguration>(v, "PredictiveScalingConfiguration")?,
+            auto_scaling_group_name: aws.read_opt<str>(d, at, "AutoScalingGroupName")?,
+            policy_name: aws.read_opt<str>(d, at, "PolicyName")?,
+            policy_arn: aws.read_opt<str>(d, at, "PolicyARN")?,
+            policy_type: aws.read_opt<str>(d, at, "PolicyType")?,
+            adjustment_type: aws.read_opt<str>(d, at, "AdjustmentType")?,
+            min_adjustment_step: aws.read_opt<i64>(d, at, "MinAdjustmentStep")?,
+            min_adjustment_magnitude: aws.read_opt<i64>(d, at, "MinAdjustmentMagnitude")?,
+            scaling_adjustment: aws.read_opt<i64>(d, at, "ScalingAdjustment")?,
+            cooldown: aws.read_opt<i64>(d, at, "Cooldown")?,
+            step_adjustments: aws.read_list<StepAdjustment>(d, at, "StepAdjustments", "member")?,
+            metric_aggregation_type: aws.read_opt<str>(d, at, "MetricAggregationType")?,
+            estimated_instance_warmup: aws.read_opt<i64>(d, at, "EstimatedInstanceWarmup")?,
+            alarms: aws.read_list<Alarm>(d, at, "Alarms", "member")?,
+            target_tracking_configuration: aws.read_opt<TargetTrackingConfiguration>(d, at, "TargetTrackingConfiguration")?,
+            enabled: aws.read_opt<bool>(d, at, "Enabled")?,
+            predictive_scaling_configuration: aws.read_opt<PredictiveScalingConfiguration>(d, at, "PredictiveScalingConfiguration")?,
         }
     }
 }
@@ -5827,10 +5827,10 @@ pub struct ScheduledActionsType {
 }
 
 impl aws.FromXml for ScheduledActionsType {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ScheduledActionsType {
-            scheduled_update_group_actions: aws.read_list<ScheduledUpdateGroupAction>(v, "ScheduledUpdateGroupActions", "member")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            scheduled_update_group_actions: aws.read_list<ScheduledUpdateGroupAction>(d, at, "ScheduledUpdateGroupActions", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -5867,19 +5867,19 @@ pub struct ScheduledUpdateGroupAction {
 }
 
 impl aws.FromXml for ScheduledUpdateGroupAction {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ScheduledUpdateGroupAction {
-            auto_scaling_group_name: aws.read_opt<str>(v, "AutoScalingGroupName")?,
-            scheduled_action_name: aws.read_opt<str>(v, "ScheduledActionName")?,
-            scheduled_action_arn: aws.read_opt<str>(v, "ScheduledActionARN")?,
-            time: aws.read_opt<str>(v, "Time")?,
-            start_time: aws.read_opt<str>(v, "StartTime")?,
-            end_time: aws.read_opt<str>(v, "EndTime")?,
-            recurrence: aws.read_opt<str>(v, "Recurrence")?,
-            min_size: aws.read_opt<i64>(v, "MinSize")?,
-            max_size: aws.read_opt<i64>(v, "MaxSize")?,
-            desired_capacity: aws.read_opt<i64>(v, "DesiredCapacity")?,
-            time_zone: aws.read_opt<str>(v, "TimeZone")?,
+            auto_scaling_group_name: aws.read_opt<str>(d, at, "AutoScalingGroupName")?,
+            scheduled_action_name: aws.read_opt<str>(d, at, "ScheduledActionName")?,
+            scheduled_action_arn: aws.read_opt<str>(d, at, "ScheduledActionARN")?,
+            time: aws.read_opt<str>(d, at, "Time")?,
+            start_time: aws.read_opt<str>(d, at, "StartTime")?,
+            end_time: aws.read_opt<str>(d, at, "EndTime")?,
+            recurrence: aws.read_opt<str>(d, at, "Recurrence")?,
+            min_size: aws.read_opt<i64>(d, at, "MinSize")?,
+            max_size: aws.read_opt<i64>(d, at, "MaxSize")?,
+            desired_capacity: aws.read_opt<i64>(d, at, "DesiredCapacity")?,
+            time_zone: aws.read_opt<str>(d, at, "TimeZone")?,
         }
     }
 }
@@ -5923,7 +5923,7 @@ pub struct ScheduledUpdateGroupActionRequest {
 }
 
 impl aws.Query for ScheduledUpdateGroupActionRequest {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.scheduled_action_name, aws.under(name, "ScheduledActionName"), mut out)
         if x.start_time is .Some(v) { aws.Query.push<str>(v, aws.under(name, "StartTime"), mut out) }
         if x.end_time is .Some(v) { aws.Query.push<str>(v, aws.under(name, "EndTime"), mut out) }
@@ -5939,7 +5939,7 @@ pub struct SetDesiredCapacityResponse {
 }
 
 impl aws.FromXml for SetDesiredCapacityResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SetDesiredCapacityResponse {
         }
     }
@@ -5980,7 +5980,7 @@ pub struct SetInstanceHealthResponse {
 }
 
 impl aws.FromXml for SetInstanceHealthResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SetInstanceHealthResponse {
         }
     }
@@ -5990,7 +5990,7 @@ pub struct SetInstanceProtectionAnswer {
 }
 
 impl aws.FromXml for SetInstanceProtectionAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SetInstanceProtectionAnswer {
         }
     }
@@ -6015,9 +6015,9 @@ pub enum StandbyInstances {
     Other(str)
 }
 
-impl aws.Query for StandbyInstances { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for StandbyInstances { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for StandbyInstances { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { StandbyInstances.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for StandbyInstances { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { StandbyInstances.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 pub struct StartInstanceRefreshAnswer {
     /// <p>A unique ID for tracking the progress of the instance refresh.</p>
@@ -6025,9 +6025,9 @@ pub struct StartInstanceRefreshAnswer {
 }
 
 impl aws.FromXml for StartInstanceRefreshAnswer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         StartInstanceRefreshAnswer {
-            instance_refresh_id: aws.read_opt<str>(v, "InstanceRefreshId")?,
+            instance_refresh_id: aws.read_opt<str>(d, at, "InstanceRefreshId")?,
         }
     }
 }
@@ -6094,7 +6094,7 @@ pub struct StepAdjustment {
 }
 
 impl aws.Query for StepAdjustment {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.metric_interval_lower_bound is .Some(v) { aws.Query.push<f64>(v, aws.under(name, "MetricIntervalLowerBound"), mut out) }
         if x.metric_interval_upper_bound is .Some(v) { aws.Query.push<f64>(v, aws.under(name, "MetricIntervalUpperBound"), mut out) }
         aws.Query.push<i64>(x.scaling_adjustment, aws.under(name, "ScalingAdjustment"), mut out)
@@ -6102,11 +6102,11 @@ impl aws.Query for StepAdjustment {
 }
 
 impl aws.FromXml for StepAdjustment {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         StepAdjustment {
-            metric_interval_lower_bound: aws.read_opt<f64>(v, "MetricIntervalLowerBound")?,
-            metric_interval_upper_bound: aws.read_opt<f64>(v, "MetricIntervalUpperBound")?,
-            scaling_adjustment: aws.read_need<i64>(v, "ScalingAdjustment")?,
+            metric_interval_lower_bound: aws.read_opt<f64>(d, at, "MetricIntervalLowerBound")?,
+            metric_interval_upper_bound: aws.read_opt<f64>(d, at, "MetricIntervalUpperBound")?,
+            scaling_adjustment: aws.read_need<i64>(d, at, "ScalingAdjustment")?,
         }
     }
 }
@@ -6123,10 +6123,10 @@ pub struct SuspendedProcess {
 }
 
 impl aws.FromXml for SuspendedProcess {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SuspendedProcess {
-            process_name: aws.read_opt<str>(v, "ProcessName")?,
-            suspension_reason: aws.read_opt<str>(v, "SuspensionReason")?,
+            process_name: aws.read_opt<str>(d, at, "ProcessName")?,
+            suspension_reason: aws.read_opt<str>(d, at, "SuspensionReason")?,
         }
     }
 }
@@ -6135,7 +6135,7 @@ pub struct SuspendProcessesResponse {
 }
 
 impl aws.FromXml for SuspendProcessesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SuspendProcessesResponse {
         }
     }
@@ -6157,7 +6157,7 @@ pub struct Tag {
 }
 
 impl aws.Query for Tag {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.resource_id is .Some(v) { aws.Query.push<str>(v, aws.under(name, "ResourceId"), mut out) }
         if x.resource_type is .Some(v) { aws.Query.push<str>(v, aws.under(name, "ResourceType"), mut out) }
         aws.Query.push<str>(x.key, aws.under(name, "Key"), mut out)
@@ -6182,13 +6182,13 @@ pub struct TagDescription {
 }
 
 impl aws.FromXml for TagDescription {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TagDescription {
-            resource_id: aws.read_opt<str>(v, "ResourceId")?,
-            resource_type: aws.read_opt<str>(v, "ResourceType")?,
-            key: aws.read_opt<str>(v, "Key")?,
-            value: aws.read_opt<str>(v, "Value")?,
-            propagate_at_launch: aws.read_opt<bool>(v, "PropagateAtLaunch")?,
+            resource_id: aws.read_opt<str>(d, at, "ResourceId")?,
+            resource_type: aws.read_opt<str>(d, at, "ResourceType")?,
+            key: aws.read_opt<str>(d, at, "Key")?,
+            value: aws.read_opt<str>(d, at, "Value")?,
+            propagate_at_launch: aws.read_opt<bool>(d, at, "PropagateAtLaunch")?,
         }
     }
 }
@@ -6204,10 +6204,10 @@ pub struct TagsType {
 }
 
 impl aws.FromXml for TagsType {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TagsType {
-            tags: aws.read_list<TagDescription>(v, "Tags", "member")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            tags: aws.read_list<TagDescription>(d, at, "Tags", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -6222,9 +6222,9 @@ pub enum TargetCapacityType {
     Other(str)
 }
 
-impl aws.Query for TargetCapacityType { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for TargetCapacityType { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for TargetCapacityType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { TargetCapacityType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for TargetCapacityType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { TargetCapacityType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Represents a target tracking scaling policy configuration to use with Amazon EC2 Auto
 /// Scaling.</p>
@@ -6249,7 +6249,7 @@ pub struct TargetTrackingConfiguration {
 }
 
 impl aws.Query for TargetTrackingConfiguration {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.predefined_metric_specification is .Some(v) { aws.Query.push<PredefinedMetricSpecification>(v, aws.under(name, "PredefinedMetricSpecification"), mut out) }
         if x.customized_metric_specification is .Some(v) { aws.Query.push<CustomizedMetricSpecification>(v, aws.under(name, "CustomizedMetricSpecification"), mut out) }
         aws.Query.push<f64>(x.target_value, aws.under(name, "TargetValue"), mut out)
@@ -6258,12 +6258,12 @@ impl aws.Query for TargetTrackingConfiguration {
 }
 
 impl aws.FromXml for TargetTrackingConfiguration {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TargetTrackingConfiguration {
-            predefined_metric_specification: aws.read_opt<PredefinedMetricSpecification>(v, "PredefinedMetricSpecification")?,
-            customized_metric_specification: aws.read_opt<CustomizedMetricSpecification>(v, "CustomizedMetricSpecification")?,
-            target_value: aws.read_need<f64>(v, "TargetValue")?,
-            disable_scale_in: aws.read_opt<bool>(v, "DisableScaleIn")?,
+            predefined_metric_specification: aws.read_opt<PredefinedMetricSpecification>(d, at, "PredefinedMetricSpecification")?,
+            customized_metric_specification: aws.read_opt<CustomizedMetricSpecification>(d, at, "CustomizedMetricSpecification")?,
+            target_value: aws.read_need<f64>(d, at, "TargetValue")?,
+            disable_scale_in: aws.read_opt<bool>(d, at, "DisableScaleIn")?,
         }
     }
 }
@@ -6311,7 +6311,7 @@ pub struct TargetTrackingMetricDataQuery {
 }
 
 impl aws.Query for TargetTrackingMetricDataQuery {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.id, aws.under(name, "Id"), mut out)
         if x.expression is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Expression"), mut out) }
         if x.metric_stat is .Some(v) { aws.Query.push<TargetTrackingMetricStat>(v, aws.under(name, "MetricStat"), mut out) }
@@ -6322,14 +6322,14 @@ impl aws.Query for TargetTrackingMetricDataQuery {
 }
 
 impl aws.FromXml for TargetTrackingMetricDataQuery {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TargetTrackingMetricDataQuery {
-            id: aws.read_need<str>(v, "Id")?,
-            expression: aws.read_opt<str>(v, "Expression")?,
-            metric_stat: aws.read_opt<TargetTrackingMetricStat>(v, "MetricStat")?,
-            label: aws.read_opt<str>(v, "Label")?,
-            period: aws.read_opt<i64>(v, "Period")?,
-            return_data: aws.read_opt<bool>(v, "ReturnData")?,
+            id: aws.read_need<str>(d, at, "Id")?,
+            expression: aws.read_opt<str>(d, at, "Expression")?,
+            metric_stat: aws.read_opt<TargetTrackingMetricStat>(d, at, "MetricStat")?,
+            label: aws.read_opt<str>(d, at, "Label")?,
+            period: aws.read_opt<i64>(d, at, "Period")?,
+            return_data: aws.read_opt<bool>(d, at, "ReturnData")?,
         }
     }
 }
@@ -6361,7 +6361,7 @@ pub struct TargetTrackingMetricStat {
 }
 
 impl aws.Query for TargetTrackingMetricStat {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<Metric>(x.metric, aws.under(name, "Metric"), mut out)
         aws.Query.push<str>(x.stat, aws.under(name, "Stat"), mut out)
         if x.unit is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Unit"), mut out) }
@@ -6370,12 +6370,12 @@ impl aws.Query for TargetTrackingMetricStat {
 }
 
 impl aws.FromXml for TargetTrackingMetricStat {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TargetTrackingMetricStat {
-            metric: aws.read_need<Metric>(v, "Metric")?,
-            stat: aws.read_need<str>(v, "Stat")?,
-            unit: aws.read_opt<str>(v, "Unit")?,
-            period: aws.read_opt<i64>(v, "Period")?,
+            metric: aws.read_need<Metric>(d, at, "Metric")?,
+            stat: aws.read_need<str>(d, at, "Stat")?,
+            unit: aws.read_opt<str>(d, at, "Unit")?,
+            period: aws.read_opt<i64>(d, at, "Period")?,
         }
     }
 }
@@ -6405,17 +6405,17 @@ pub struct TotalLocalStorageGBRequest {
 }
 
 impl aws.Query for TotalLocalStorageGBRequest {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.min is .Some(v) { aws.Query.push<f64>(v, aws.under(name, "Min"), mut out) }
         if x.max is .Some(v) { aws.Query.push<f64>(v, aws.under(name, "Max"), mut out) }
     }
 }
 
 impl aws.FromXml for TotalLocalStorageGBRequest {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TotalLocalStorageGBRequest {
-            min: aws.read_opt<f64>(v, "Min")?,
-            max: aws.read_opt<f64>(v, "Max")?,
+            min: aws.read_opt<f64>(d, at, "Min")?,
+            max: aws.read_opt<f64>(d, at, "Max")?,
         }
     }
 }
@@ -6454,17 +6454,17 @@ pub struct TrafficSourceIdentifier {
 }
 
 impl aws.Query for TrafficSourceIdentifier {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.identifier, aws.under(name, "Identifier"), mut out)
         if x.r#type is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Type"), mut out) }
     }
 }
 
 impl aws.FromXml for TrafficSourceIdentifier {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TrafficSourceIdentifier {
-            identifier: aws.read_need<str>(v, "Identifier")?,
-            r#type: aws.read_opt<str>(v, "Type")?,
+            identifier: aws.read_need<str>(d, at, "Identifier")?,
+            r#type: aws.read_opt<str>(d, at, "Type")?,
         }
     }
 }
@@ -6501,12 +6501,12 @@ pub struct TrafficSourceState {
 }
 
 impl aws.FromXml for TrafficSourceState {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TrafficSourceState {
-            traffic_source: aws.read_opt<str>(v, "TrafficSource")?,
-            state: aws.read_opt<str>(v, "State")?,
-            identifier: aws.read_opt<str>(v, "Identifier")?,
-            r#type: aws.read_opt<str>(v, "Type")?,
+            traffic_source: aws.read_opt<str>(d, at, "TrafficSource")?,
+            state: aws.read_opt<str>(d, at, "State")?,
+            identifier: aws.read_opt<str>(d, at, "Identifier")?,
+            r#type: aws.read_opt<str>(d, at, "Type")?,
         }
     }
 }
@@ -6515,7 +6515,7 @@ pub struct UpdateAutoScalingGroupResponse {
 }
 
 impl aws.FromXml for UpdateAutoScalingGroupResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         UpdateAutoScalingGroupResponse {
         }
     }
@@ -6709,17 +6709,17 @@ pub struct VCpuCountRequest {
 }
 
 impl aws.Query for VCpuCountRequest {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<i64>(x.min, aws.under(name, "Min"), mut out)
         if x.max is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "Max"), mut out) }
     }
 }
 
 impl aws.FromXml for VCpuCountRequest {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         VCpuCountRequest {
-            min: aws.read_need<i64>(v, "Min")?,
-            max: aws.read_opt<i64>(v, "Max")?,
+            min: aws.read_need<i64>(d, at, "Min")?,
+            max: aws.read_opt<i64>(d, at, "Max")?,
         }
     }
 }
@@ -6740,13 +6740,13 @@ pub struct WarmPoolConfiguration {
 }
 
 impl aws.FromXml for WarmPoolConfiguration {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         WarmPoolConfiguration {
-            max_group_prepared_capacity: aws.read_opt<i64>(v, "MaxGroupPreparedCapacity")?,
-            min_size: aws.read_opt<i64>(v, "MinSize")?,
-            pool_state: aws.read_opt<WarmPoolState>(v, "PoolState")?,
-            status: aws.read_opt<WarmPoolStatus>(v, "Status")?,
-            instance_reuse_policy: aws.read_opt<InstanceReusePolicy>(v, "InstanceReusePolicy")?,
+            max_group_prepared_capacity: aws.read_opt<i64>(d, at, "MaxGroupPreparedCapacity")?,
+            min_size: aws.read_opt<i64>(d, at, "MinSize")?,
+            pool_state: aws.read_opt<WarmPoolState>(d, at, "PoolState")?,
+            status: aws.read_opt<WarmPoolStatus>(d, at, "Status")?,
+            instance_reuse_policy: aws.read_opt<InstanceReusePolicy>(d, at, "InstanceReusePolicy")?,
         }
     }
 }
@@ -6760,9 +6760,9 @@ pub enum WarmPoolState {
     Other(str)
 }
 
-impl aws.Query for WarmPoolState { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for WarmPoolState { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for WarmPoolState { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { WarmPoolState.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for WarmPoolState { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { WarmPoolState.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum WarmPoolStatus {
@@ -6771,4 +6771,4 @@ pub enum WarmPoolStatus {
     Other(str)
 }
 
-impl aws.FromXml for WarmPoolStatus { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { WarmPoolStatus.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for WarmPoolStatus { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { WarmPoolStatus.from_str(aws.FromXml.read<str>(d, at)?) } }

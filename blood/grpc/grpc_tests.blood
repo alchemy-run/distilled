@@ -33,18 +33,16 @@ fn reply(names: Vec<str>, trailers: str) needs { http.ClientStubCtrl } {
     http.ClientStubCtrl.add_route(http.StubRoute.ok(.Post, .Exact { path: "/demo.Greeter/Hello" }, 200, move headers, move body))
 }
 
-fn read(f: distilled.Failure) -> distilled.Match {
-    if f.code_is(14) { return distilled.Match { id: 1, name: "Unavailable", transient: true } }
-    if f.status() == 404 && f.body_is("/status", "NOT_FOUND") { return distilled.Match { id: 2, name: "NotFound" } }
-    distilled.Match { id: 0, name: "Unknown" }
-}
-
-fn op() -> distilled.Operation { distilled.Operation { name: "Demo.Hello", method: "Demo/Hello", system: "grpc" } }
+const DEMO: Vec<distilled.Api> = [.{ system: "grpc", rules: [
+    .{ id: 2, name: "NotFound", rank: 2, when: [.Status(404), .BodyIs { at: "/status", is: "NOT_FOUND" }] }
+    .{ id: 1, name: "Unavailable", rank: 1, when: [.CodeIs(14)], transient: true }
+] }]
+const HELLO: Vec<distilled.Spec> = [.{ api: DEMO, name: "Demo.Hello", method: "Demo/Hello" }]
 fn to() -> distilled.Endpoint { distilled.Endpoint { base_url: "https://api.demo.com", headers: [("Authorization", "Bearer k")] } }
 fn web() -> distilled.grpc.Options { distilled.grpc.Options { wire: .Web, timeout_ms: .Some(5_000), max_message_bytes: 64 } }
 
 fn hello() -> str needs { distilled.grpc.Runtime } {
-    match distilled.grpc.call<Hello, Hello>(op(), to(), "/demo.Greeter/Hello", Hello { name: "sam" }, web(), { f => read(f) }) {
+    match distilled.grpc.call<Hello, Hello>(HELLO, to(), "/demo.Greeter/Hello", Hello { name: "sam" }, web()) {
         .Done(h) => h.name.clone()
         .Failed { failure, found } => "${found.name}: ${failure.message}"
     }
@@ -76,7 +74,7 @@ test "a stream's messages arrive before its failure" {
     provide { std.sys.Host, http.DnsLookup } { provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
         reply(["a", "b"], "grpc-status: 0\r\n")
         let seen: Vec<str> = []
-        let out = distilled.grpc.stream<Hello, Hello>(op(), to(), "/demo.Greeter/Hello", Hello { name: "" }, web(), { f => read(f) }, { move h => seen.push(h.name.clone()) })
+        let out = distilled.grpc.stream<Hello, Hello>(HELLO, to(), "/demo.Greeter/Hello", Hello { name: "" }, web(), distilled.About {}, { move h => seen.push(h.name.clone()) })
         assert out is .Done(_)
         assert std.text.join(seen, ",") == "a,b"
     } }

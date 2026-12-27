@@ -79,27 +79,33 @@ priv fn client_token(config: OAuthConfig) -> distilled.Token needs { http.Client
     distilled.trade("The 1Password OAuth token request", req, distilled.Trade { lifetime_ms: 900_000 })?
 }
 
-priv fn bearer(config: TokenConfig, move message_at: Vec<str>, move code_at: Vec<str>) -> distilled.Endpoint {
-    distilled.Endpoint { base_url: distilled.trim_slashes(config.base_url), headers: [("authorization", "Bearer ${config.token.expose()}")], message_at, code_at }
+priv fn bearer(config: TokenConfig) -> distilled.Endpoint {
+    distilled.Endpoint { base_url: distilled.trim_slashes(config.base_url), headers: [("authorization", "Bearer ${config.token.expose()}")] }
 }
 
+/// How Connect and Users word a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/message", "/error"], code_at: ["/code"] }
+
 /// Serves `ConnectProtocol`.
-pub fn connect_endpoint() -> distilled.Endpoint needs { Connect } { bearer(Connect.resolve(), ["/message", "/error"], ["/code"]) }
+pub fn connect_endpoint() -> distilled.Endpoint needs { Connect } { bearer(Connect.resolve()) }
+
+pub const EVENTS_WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/Error/Message"], code_at: [] }
 
 /// Serves `EventsProtocol`.
-pub fn events_endpoint() -> distilled.Endpoint needs { Events } { bearer(Events.resolve(), ["/Error/Message"], []) }
+pub fn events_endpoint() -> distilled.Endpoint needs { Events } { bearer(Events.resolve()) }
 
 /// Serves `UsersProtocol`.
-pub fn users_endpoint() -> distilled.Endpoint needs { Users } fails { distilled.CredentialsError } { bearer(Users.resolve()?, ["/message", "/error"], ["/code"]) }
+pub fn users_endpoint() -> distilled.Endpoint needs { Users } fails { distilled.CredentialsError } { bearer(Users.resolve()?) }
+
+pub const PARTNERSHIP_WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/description", "/error"], code_at: ["/error"] }
 
 /// Serves `PartnershipProtocol`.
-pub fn partnership_endpoint() -> distilled.Endpoint needs { Partnership } { bearer(Partnership.resolve(), ["/description", "/error"], ["/error"]) }
+pub fn partnership_endpoint() -> distilled.Endpoint needs { Partnership } { bearer(Partnership.resolve()) }
+
+pub const OAUTH_WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/error_description", "/error"], code_at: ["/error"] }
 
 /// Serves `OAuthProtocol`.
 pub fn oauth_endpoint() -> distilled.Endpoint needs { OAuth } {
     let config = OAuth.resolve()
-    distilled.Endpoint {
-        base_url: distilled.trim_slashes(config.base_url), headers: [("authorization", distilled.basic_auth(config.client_id, "${config.client_secret.expose()}"))],
-        message_at: ["/error_description", "/error"], code_at: ["/error"],
-    }
+    distilled.Endpoint { base_url: distilled.trim_slashes(config.base_url), headers: [("authorization", distilled.basic_auth(config.client_id, "${config.client_secret.expose()}"))] }
 }

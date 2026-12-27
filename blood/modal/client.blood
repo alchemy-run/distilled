@@ -53,6 +53,9 @@ priv fn client_headers(container: bool = false) -> Vec<(str, str)> {
     [("x-modal-client-type", if container { "3" } else { "8" }), ("x-modal-client-version", "1.6.3"), ("x-modal-libmodal-version", "modal-js/0.11.1")]
 }
 
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {}
+
 /// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
     let config = Credentials.resolve()?
@@ -67,6 +70,9 @@ pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.
     headers.push(("x-modal-token-secret", "${config.token_secret.expose()}"))
     distilled.Endpoint { base_url: config.api_base_url.clone(), headers }
 }
+
+/// How the API words a failure.
+pub const PUBLIC_WORDS: distilled.Dialect = distilled.Dialect {}
 
 /// [[endpoint]], for the browser token flow, which has no credentials yet.
 pub fn public_endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {

@@ -15,7 +15,7 @@ pub enum AcceleratedRecoveryStatus {
     Other(str)
 }
 
-impl aws.FromXml for AcceleratedRecoveryStatus { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { AcceleratedRecoveryStatus.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for AcceleratedRecoveryStatus { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { AcceleratedRecoveryStatus.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>A complex type that contains the type of limit that you specified in the request and the
 /// current value for that limit.</p>
@@ -40,10 +40,10 @@ pub struct AccountLimit {
 }
 
 impl aws.FromXml for AccountLimit {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AccountLimit {
-            r#type: aws.read_need<AccountLimitType>(v, "Type")?,
-            value: aws.read_need<i64>(v, "Value")?,
+            r#type: aws.read_need<AccountLimitType>(d, at, "Type")?,
+            value: aws.read_need<i64>(d, at, "Value")?,
         }
     }
 }
@@ -62,7 +62,7 @@ pub enum AccountLimitType {
 
 impl aws.ToXml for AccountLimitType { fn write(x: Self, mut out: str) { out.push(distilled.escape_xml(x.to_str())) } }
 
-impl aws.FromXml for AccountLimitType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { AccountLimitType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for AccountLimitType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { AccountLimitType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 pub struct ActivateKeySigningKeyRequest {
     /// <p>A unique string used to identify a hosted zone.</p>
@@ -78,9 +78,9 @@ pub struct ActivateKeySigningKeyResponse {
 }
 
 impl aws.FromXml for ActivateKeySigningKeyResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ActivateKeySigningKeyResponse {
-            change_info: aws.read_need<ChangeInfo>(v, "ChangeInfo")?,
+            change_info: aws.read_need<ChangeInfo>(d, at, "ChangeInfo")?,
         }
     }
 }
@@ -113,10 +113,10 @@ impl aws.ToXml for AlarmIdentifier {
 }
 
 impl aws.FromXml for AlarmIdentifier {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AlarmIdentifier {
-            r#region: aws.read_need<CloudWatchRegion>(v, "Region")?,
-            name: aws.read_need<str>(v, "Name")?,
+            r#region: aws.read_need<CloudWatchRegion>(d, at, "Region")?,
+            name: aws.read_need<str>(d, at, "Name")?,
         }
     }
 }
@@ -360,11 +360,11 @@ impl aws.ToXml for AliasTarget {
 }
 
 impl aws.FromXml for AliasTarget {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AliasTarget {
-            hosted_zone_id: aws.read_need<str>(v, "HostedZoneId")?,
-            dns_name: aws.read_need<str>(v, "DNSName")?,
-            evaluate_target_health: aws.read_need<bool>(v, "EvaluateTargetHealth")?,
+            hosted_zone_id: aws.read_need<str>(d, at, "HostedZoneId")?,
+            dns_name: aws.read_need<str>(d, at, "DNSName")?,
+            evaluate_target_health: aws.read_need<bool>(d, at, "EvaluateTargetHealth")?,
         }
     }
 }
@@ -391,9 +391,9 @@ pub struct AssociateVPCWithHostedZoneResponse {
 }
 
 impl aws.FromXml for AssociateVPCWithHostedZoneResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AssociateVPCWithHostedZoneResponse {
-            change_info: aws.read_need<ChangeInfo>(v, "ChangeInfo")?,
+            change_info: aws.read_need<ChangeInfo>(d, at, "ChangeInfo")?,
         }
     }
 }
@@ -443,10 +443,10 @@ impl aws.ToXml for AZAffinity {
 }
 
 impl aws.FromXml for AZAffinity {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AZAffinity {
-            location_type: aws.read_opt<AZAffinityLocationType>(v, "LocationType")?,
-            location_id: aws.read_opt<str>(v, "LocationId")?,
+            location_type: aws.read_opt<AZAffinityLocationType>(d, at, "LocationType")?,
+            location_id: aws.read_opt<str>(d, at, "LocationId")?,
         }
     }
 }
@@ -464,7 +464,7 @@ pub enum AZAffinityLocationType {
 
 impl aws.ToXml for AZAffinityLocationType { fn write(x: Self, mut out: str) { out.push(distilled.escape_xml(x.to_str())) } }
 
-impl aws.FromXml for AZAffinityLocationType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { AZAffinityLocationType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for AZAffinityLocationType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { AZAffinityLocationType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>The information for each resource record set that you want to change.</p>
 pub struct Change {
@@ -492,10 +492,10 @@ impl aws.ToXml for Change {
 }
 
 impl aws.FromXml for Change {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Change {
-            action: aws.read_need<ChangeAction>(v, "Action")?,
-            resource_record_set: aws.read_need<ResourceRecordSet>(v, "ResourceRecordSet")?,
+            action: aws.read_need<ChangeAction>(d, at, "Action")?,
+            resource_record_set: aws.read_need<ResourceRecordSet>(d, at, "ResourceRecordSet")?,
         }
     }
 }
@@ -511,7 +511,7 @@ pub enum ChangeAction {
 
 impl aws.ToXml for ChangeAction { fn write(x: Self, mut out: str) { out.push(distilled.escape_xml(x.to_str())) } }
 
-impl aws.FromXml for ChangeAction { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ChangeAction.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ChangeAction { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ChangeAction.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>The information for a change request.</p>
 pub struct ChangeBatch {
@@ -529,10 +529,10 @@ impl aws.ToXml for ChangeBatch {
 }
 
 impl aws.FromXml for ChangeBatch {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ChangeBatch {
-            comment: aws.read_opt<str>(v, "Comment")?,
-            changes: aws.read_list<Change>(v, "Changes", "Change")? ?? [],
+            comment: aws.read_opt<str>(d, at, "Comment")?,
+            changes: aws.read_list<Change>(d, at, "Changes", "Change")? ?? [],
         }
     }
 }
@@ -565,15 +565,15 @@ pub struct ChangeBatchSummary {
 }
 
 impl aws.FromXml for ChangeBatchSummary {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ChangeBatchSummary {
-            change_id: aws.read_need<str>(v, "ChangeId")?,
-            operation: aws.read_need<ChangeHistoryOperation>(v, "Operation")?,
-            submitted_at: aws.read_need<str>(v, "SubmittedAt")?,
-            submitted_by: aws.read_opt<str>(v, "SubmittedBy")?,
-            request_id: aws.read_opt<str>(v, "RequestId")?,
-            comment: aws.read_opt<str>(v, "Comment")?,
-            change_count: aws.read_need<i64>(v, "ChangeCount")?,
+            change_id: aws.read_need<str>(d, at, "ChangeId")?,
+            operation: aws.read_need<ChangeHistoryOperation>(d, at, "Operation")?,
+            submitted_at: aws.read_need<str>(d, at, "SubmittedAt")?,
+            submitted_by: aws.read_opt<str>(d, at, "SubmittedBy")?,
+            request_id: aws.read_opt<str>(d, at, "RequestId")?,
+            comment: aws.read_opt<str>(d, at, "Comment")?,
+            change_count: aws.read_need<i64>(d, at, "ChangeCount")?,
         }
     }
 }
@@ -604,9 +604,9 @@ pub struct ChangeCidrCollectionResponse {
 }
 
 impl aws.FromXml for ChangeCidrCollectionResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ChangeCidrCollectionResponse {
-            id: aws.read_need<str>(v, "Id")?,
+            id: aws.read_need<str>(d, at, "Id")?,
         }
     }
 }
@@ -650,10 +650,10 @@ impl aws.ToXml for ChangeGuardrail {
 }
 
 impl aws.FromXml for ChangeGuardrail {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ChangeGuardrail {
-            name: aws.read_need<ChangeGuardrailName>(v, "Name")?,
-            status: aws.read_need<ChangeGuardrailStatus>(v, "Status")?,
+            name: aws.read_need<ChangeGuardrailName>(d, at, "Name")?,
+            status: aws.read_need<ChangeGuardrailStatus>(d, at, "Status")?,
         }
     }
 }
@@ -672,7 +672,7 @@ pub enum ChangeGuardrailName {
 
 impl aws.ToXml for ChangeGuardrailName { fn write(x: Self, mut out: str) { out.push(distilled.escape_xml(x.to_str())) } }
 
-impl aws.FromXml for ChangeGuardrailName { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ChangeGuardrailName.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ChangeGuardrailName { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ChangeGuardrailName.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum ChangeGuardrailStatus {
@@ -684,7 +684,7 @@ pub enum ChangeGuardrailStatus {
 
 impl aws.ToXml for ChangeGuardrailStatus { fn write(x: Self, mut out: str) { out.push(distilled.escape_xml(x.to_str())) } }
 
-impl aws.FromXml for ChangeGuardrailStatus { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ChangeGuardrailStatus.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ChangeGuardrailStatus { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ChangeGuardrailStatus.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>The status of Change History for the hosted zone.</p>
 pub struct ChangeHistoryFeature {
@@ -700,10 +700,10 @@ pub struct ChangeHistoryFeature {
 }
 
 impl aws.FromXml for ChangeHistoryFeature {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ChangeHistoryFeature {
-            status: aws.read_opt<FeatureEnablement>(v, "Status")?,
-            retention_starts_at: aws.read_opt<str>(v, "RetentionStartsAt")?,
+            status: aws.read_opt<FeatureEnablement>(d, at, "Status")?,
+            retention_starts_at: aws.read_opt<str>(d, at, "RetentionStartsAt")?,
         }
     }
 }
@@ -717,7 +717,7 @@ pub enum ChangeHistoryOperation {
     Other(str)
 }
 
-impl aws.FromXml for ChangeHistoryOperation { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ChangeHistoryOperation.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ChangeHistoryOperation { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ChangeHistoryOperation.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum ChangeHistorySortOrder {
@@ -748,12 +748,12 @@ pub struct ChangeInfo {
 }
 
 impl aws.FromXml for ChangeInfo {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ChangeInfo {
-            id: aws.read_need<str>(v, "Id")?,
-            status: aws.read_need<ChangeStatus>(v, "Status")?,
-            submitted_at: aws.read_need<str>(v, "SubmittedAt")?,
-            comment: aws.read_opt<str>(v, "Comment")?,
+            id: aws.read_need<str>(d, at, "Id")?,
+            status: aws.read_need<ChangeStatus>(d, at, "Status")?,
+            submitted_at: aws.read_need<str>(d, at, "SubmittedAt")?,
+            comment: aws.read_opt<str>(d, at, "Comment")?,
         }
     }
 }
@@ -778,9 +778,9 @@ pub struct ChangeResourceRecordSetsResponse {
 }
 
 impl aws.FromXml for ChangeResourceRecordSetsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ChangeResourceRecordSetsResponse {
-            change_info: aws.read_need<ChangeInfo>(v, "ChangeInfo")?,
+            change_info: aws.read_need<ChangeInfo>(d, at, "ChangeInfo")?,
         }
     }
 }
@@ -793,7 +793,7 @@ pub enum ChangeStatus {
     Other(str)
 }
 
-impl aws.FromXml for ChangeStatus { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ChangeStatus.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ChangeStatus { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ChangeStatus.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>A complex type that contains information about the tags that you want to add, edit, or
 /// delete.</p>
@@ -820,7 +820,7 @@ pub struct ChangeTagsForResourceResponse {
 }
 
 impl aws.FromXml for ChangeTagsForResourceResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ChangeTagsForResourceResponse {
         }
     }
@@ -835,10 +835,10 @@ pub struct CidrBlockSummary {
 }
 
 impl aws.FromXml for CidrBlockSummary {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CidrBlockSummary {
-            cidr_block: aws.read_opt<str>(v, "CidrBlock")?,
-            location_name: aws.read_opt<str>(v, "LocationName")?,
+            cidr_block: aws.read_opt<str>(d, at, "CidrBlock")?,
+            location_name: aws.read_opt<str>(d, at, "LocationName")?,
         }
     }
 }
@@ -858,12 +858,12 @@ pub struct CidrCollection {
 }
 
 impl aws.FromXml for CidrCollection {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CidrCollection {
-            arn: aws.read_opt<str>(v, "Arn")?,
-            id: aws.read_opt<str>(v, "Id")?,
-            name: aws.read_opt<str>(v, "Name")?,
-            version: aws.read_opt<i64>(v, "Version")?,
+            arn: aws.read_opt<str>(d, at, "Arn")?,
+            id: aws.read_opt<str>(d, at, "Id")?,
+            name: aws.read_opt<str>(d, at, "Name")?,
+            version: aws.read_opt<i64>(d, at, "Version")?,
         }
     }
 }
@@ -915,10 +915,10 @@ impl aws.ToXml for CidrRoutingConfig {
 }
 
 impl aws.FromXml for CidrRoutingConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CidrRoutingConfig {
-            collection_id: aws.read_need<str>(v, "CollectionId")?,
-            location_name: aws.read_need<str>(v, "LocationName")?,
+            collection_id: aws.read_need<str>(d, at, "CollectionId")?,
+            location_name: aws.read_need<str>(d, at, "LocationName")?,
         }
     }
 }
@@ -958,16 +958,16 @@ pub struct CloudWatchAlarmConfiguration {
 }
 
 impl aws.FromXml for CloudWatchAlarmConfiguration {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CloudWatchAlarmConfiguration {
-            evaluation_periods: aws.read_need<i64>(v, "EvaluationPeriods")?,
-            threshold: aws.read_need<f64>(v, "Threshold")?,
-            comparison_operator: aws.read_need<ComparisonOperator>(v, "ComparisonOperator")?,
-            period: aws.read_need<i64>(v, "Period")?,
-            metric_name: aws.read_need<str>(v, "MetricName")?,
-            r#namespace: aws.read_need<str>(v, "Namespace")?,
-            statistic: aws.read_need<Statistic>(v, "Statistic")?,
-            dimensions: aws.read_list<Dimension>(v, "Dimensions", "Dimension")?,
+            evaluation_periods: aws.read_need<i64>(d, at, "EvaluationPeriods")?,
+            threshold: aws.read_need<f64>(d, at, "Threshold")?,
+            comparison_operator: aws.read_need<ComparisonOperator>(d, at, "ComparisonOperator")?,
+            period: aws.read_need<i64>(d, at, "Period")?,
+            metric_name: aws.read_need<str>(d, at, "MetricName")?,
+            r#namespace: aws.read_need<str>(d, at, "Namespace")?,
+            statistic: aws.read_need<Statistic>(d, at, "Statistic")?,
+            dimensions: aws.read_list<Dimension>(d, at, "Dimensions", "Dimension")?,
         }
     }
 }
@@ -1027,7 +1027,7 @@ pub enum CloudWatchRegion {
 
 impl aws.ToXml for CloudWatchRegion { fn write(x: Self, mut out: str) { out.push(distilled.escape_xml(x.to_str())) } }
 
-impl aws.FromXml for CloudWatchRegion { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { CloudWatchRegion.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for CloudWatchRegion { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { CloudWatchRegion.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>A complex type that is an entry in an <a
 /// href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_CidrCollection.html">CidrCollection</a>
@@ -1046,12 +1046,12 @@ pub struct CollectionSummary {
 }
 
 impl aws.FromXml for CollectionSummary {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CollectionSummary {
-            arn: aws.read_opt<str>(v, "Arn")?,
-            id: aws.read_opt<str>(v, "Id")?,
-            name: aws.read_opt<str>(v, "Name")?,
-            version: aws.read_opt<i64>(v, "Version")?,
+            arn: aws.read_opt<str>(d, at, "Arn")?,
+            id: aws.read_opt<str>(d, at, "Id")?,
+            name: aws.read_opt<str>(d, at, "Name")?,
+            version: aws.read_opt<i64>(d, at, "Version")?,
         }
     }
 }
@@ -1066,7 +1066,7 @@ pub enum ComparisonOperator {
     Other(str)
 }
 
-impl aws.FromXml for ComparisonOperator { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ComparisonOperator.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ComparisonOperator { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ComparisonOperator.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p> A complex type that lists the coordinates for a geoproximity resource record. </p>
 pub struct Coordinates {
@@ -1086,10 +1086,10 @@ impl aws.ToXml for Coordinates {
 }
 
 impl aws.FromXml for Coordinates {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Coordinates {
-            latitude: aws.read_need<str>(v, "Latitude")?,
-            longitude: aws.read_need<str>(v, "Longitude")?,
+            latitude: aws.read_need<str>(d, at, "Latitude")?,
+            longitude: aws.read_need<str>(d, at, "Longitude")?,
         }
     }
 }
@@ -1112,9 +1112,9 @@ pub struct CreateCidrCollectionResponse {
 }
 
 impl aws.FromXml for CreateCidrCollectionResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateCidrCollectionResponse {
-            collection: aws.read_opt<CidrCollection>(v, "Collection")?,
+            collection: aws.read_opt<CidrCollection>(d, at, "Collection")?,
         }
     }
 }
@@ -1152,9 +1152,9 @@ pub struct CreateHealthCheckResponse {
 }
 
 impl aws.FromXml for CreateHealthCheckResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateHealthCheckResponse {
-            health_check: aws.read_need<HealthCheck>(v, "HealthCheck")?,
+            health_check: aws.read_need<HealthCheck>(d, at, "HealthCheck")?,
         }
     }
 }
@@ -1195,10 +1195,10 @@ pub struct CreateHealthCheckSourceResponse {
 }
 
 impl aws.FromXml for CreateHealthCheckSourceResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateHealthCheckSourceResponse {
-            health_check_source_id: aws.read_need<str>(v, "HealthCheckSourceId")?,
-            health_check_source_status: aws.read_need<HealthCheckSourceStatus>(v, "HealthCheckSourceStatus")?,
+            health_check_source_id: aws.read_need<str>(d, at, "HealthCheckSourceId")?,
+            health_check_source_status: aws.read_need<HealthCheckSourceStatus>(d, at, "HealthCheckSourceStatus")?,
         }
     }
 }
@@ -1278,12 +1278,12 @@ pub struct CreateHostedZoneResponse {
 }
 
 impl aws.FromXml for CreateHostedZoneResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateHostedZoneResponse {
-            hosted_zone: aws.read_need<HostedZone>(v, "HostedZone")?,
-            change_info: aws.read_need<ChangeInfo>(v, "ChangeInfo")?,
-            delegation_set: aws.read_opt<DelegationSet>(v, "DelegationSet")?,
-            vpc: aws.read_opt<VPC>(v, "VPC")?,
+            hosted_zone: aws.read_need<HostedZone>(d, at, "HostedZone")?,
+            change_info: aws.read_need<ChangeInfo>(d, at, "ChangeInfo")?,
+            delegation_set: aws.read_opt<DelegationSet>(d, at, "DelegationSet")?,
+            vpc: aws.read_opt<VPC>(d, at, "VPC")?,
         }
     }
 }
@@ -1326,10 +1326,10 @@ pub struct CreateKeySigningKeyResponse {
 }
 
 impl aws.FromXml for CreateKeySigningKeyResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateKeySigningKeyResponse {
-            change_info: aws.read_need<ChangeInfo>(v, "ChangeInfo")?,
-            key_signing_key: aws.read_need<KeySigningKey>(v, "KeySigningKey")?,
+            change_info: aws.read_need<ChangeInfo>(d, at, "ChangeInfo")?,
+            key_signing_key: aws.read_need<KeySigningKey>(d, at, "KeySigningKey")?,
         }
     }
 }
@@ -1359,9 +1359,9 @@ pub struct CreateQueryLoggingConfigResponse {
 }
 
 impl aws.FromXml for CreateQueryLoggingConfigResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateQueryLoggingConfigResponse {
-            query_logging_config: aws.read_need<QueryLoggingConfig>(v, "QueryLoggingConfig")?,
+            query_logging_config: aws.read_need<QueryLoggingConfig>(d, at, "QueryLoggingConfig")?,
         }
     }
 }
@@ -1380,7 +1380,7 @@ pub struct CreateResourceRecordSetProtectionsResponse {
 }
 
 impl aws.FromXml for CreateResourceRecordSetProtectionsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateResourceRecordSetProtectionsResponse {
         }
     }
@@ -1406,9 +1406,9 @@ pub struct CreateReusableDelegationSetResponse {
 }
 
 impl aws.FromXml for CreateReusableDelegationSetResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateReusableDelegationSetResponse {
-            delegation_set: aws.read_need<DelegationSet>(v, "DelegationSet")?,
+            delegation_set: aws.read_need<DelegationSet>(d, at, "DelegationSet")?,
         }
     }
 }
@@ -1444,9 +1444,9 @@ pub struct CreateTrafficPolicyInstanceResponse {
 }
 
 impl aws.FromXml for CreateTrafficPolicyInstanceResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateTrafficPolicyInstanceResponse {
-            traffic_policy_instance: aws.read_need<TrafficPolicyInstance>(v, "TrafficPolicyInstance")?,
+            traffic_policy_instance: aws.read_need<TrafficPolicyInstance>(d, at, "TrafficPolicyInstance")?,
         }
     }
 }
@@ -1474,9 +1474,9 @@ pub struct CreateTrafficPolicyResponse {
 }
 
 impl aws.FromXml for CreateTrafficPolicyResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateTrafficPolicyResponse {
-            traffic_policy: aws.read_need<TrafficPolicy>(v, "TrafficPolicy")?,
+            traffic_policy: aws.read_need<TrafficPolicy>(d, at, "TrafficPolicy")?,
         }
     }
 }
@@ -1506,9 +1506,9 @@ pub struct CreateTrafficPolicyVersionResponse {
 }
 
 impl aws.FromXml for CreateTrafficPolicyVersionResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateTrafficPolicyVersionResponse {
-            traffic_policy: aws.read_need<TrafficPolicy>(v, "TrafficPolicy")?,
+            traffic_policy: aws.read_need<TrafficPolicy>(d, at, "TrafficPolicy")?,
         }
     }
 }
@@ -1534,10 +1534,10 @@ pub struct CreateVPCAssociationAuthorizationResponse {
 }
 
 impl aws.FromXml for CreateVPCAssociationAuthorizationResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateVPCAssociationAuthorizationResponse {
-            hosted_zone_id: aws.read_need<str>(v, "HostedZoneId")?,
-            vpc: aws.read_need<VPC>(v, "VPC")?,
+            hosted_zone_id: aws.read_need<str>(d, at, "HostedZoneId")?,
+            vpc: aws.read_need<VPC>(d, at, "VPC")?,
         }
     }
 }
@@ -1554,9 +1554,9 @@ pub struct DeactivateKeySigningKeyResponse {
 }
 
 impl aws.FromXml for DeactivateKeySigningKeyResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeactivateKeySigningKeyResponse {
-            change_info: aws.read_need<ChangeInfo>(v, "ChangeInfo")?,
+            change_info: aws.read_need<ChangeInfo>(d, at, "ChangeInfo")?,
         }
     }
 }
@@ -1575,11 +1575,11 @@ pub struct DelegationSet {
 }
 
 impl aws.FromXml for DelegationSet {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DelegationSet {
-            id: aws.read_opt<str>(v, "Id")?,
-            caller_reference: aws.read_opt<str>(v, "CallerReference")?,
-            name_servers: aws.read_list<str>(v, "NameServers", "NameServer")? ?? [],
+            id: aws.read_opt<str>(d, at, "Id")?,
+            caller_reference: aws.read_opt<str>(d, at, "CallerReference")?,
+            name_servers: aws.read_list<str>(d, at, "NameServers", "NameServer")? ?? [],
         }
     }
 }
@@ -1593,7 +1593,7 @@ pub struct DeleteCidrCollectionResponse {
 }
 
 impl aws.FromXml for DeleteCidrCollectionResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteCidrCollectionResponse {
         }
     }
@@ -1610,7 +1610,7 @@ pub struct DeleteHealthCheckResponse {
 }
 
 impl aws.FromXml for DeleteHealthCheckResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteHealthCheckResponse {
         }
     }
@@ -1634,10 +1634,10 @@ pub struct DeleteHealthCheckSourceResponse {
 }
 
 impl aws.FromXml for DeleteHealthCheckSourceResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteHealthCheckSourceResponse {
-            health_check_source_id: aws.read_need<str>(v, "HealthCheckSourceId")?,
-            health_check_source_status: aws.read_need<HealthCheckSourceStatus>(v, "HealthCheckSourceStatus")?,
+            health_check_source_id: aws.read_need<str>(d, at, "HealthCheckSourceId")?,
+            health_check_source_status: aws.read_need<HealthCheckSourceStatus>(d, at, "HealthCheckSourceStatus")?,
         }
     }
 }
@@ -1656,9 +1656,9 @@ pub struct DeleteHostedZoneResponse {
 }
 
 impl aws.FromXml for DeleteHostedZoneResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteHostedZoneResponse {
-            change_info: aws.read_need<ChangeInfo>(v, "ChangeInfo")?,
+            change_info: aws.read_need<ChangeInfo>(d, at, "ChangeInfo")?,
         }
     }
 }
@@ -1675,9 +1675,9 @@ pub struct DeleteKeySigningKeyResponse {
 }
 
 impl aws.FromXml for DeleteKeySigningKeyResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteKeySigningKeyResponse {
-            change_info: aws.read_need<ChangeInfo>(v, "ChangeInfo")?,
+            change_info: aws.read_need<ChangeInfo>(d, at, "ChangeInfo")?,
         }
     }
 }
@@ -1691,7 +1691,7 @@ pub struct DeleteQueryLoggingConfigResponse {
 }
 
 impl aws.FromXml for DeleteQueryLoggingConfigResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteQueryLoggingConfigResponse {
         }
     }
@@ -1709,7 +1709,7 @@ pub struct DeleteResourceRecordSetProtectionsResponse {
 }
 
 impl aws.FromXml for DeleteResourceRecordSetProtectionsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteResourceRecordSetProtectionsResponse {
         }
     }
@@ -1726,7 +1726,7 @@ pub struct DeleteReusableDelegationSetResponse {
 }
 
 impl aws.FromXml for DeleteReusableDelegationSetResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteReusableDelegationSetResponse {
         }
     }
@@ -1745,7 +1745,7 @@ pub struct DeleteTrafficPolicyInstanceResponse {
 }
 
 impl aws.FromXml for DeleteTrafficPolicyInstanceResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteTrafficPolicyInstanceResponse {
         }
     }
@@ -1764,7 +1764,7 @@ pub struct DeleteTrafficPolicyResponse {
 }
 
 impl aws.FromXml for DeleteTrafficPolicyResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteTrafficPolicyResponse {
         }
     }
@@ -1789,7 +1789,7 @@ pub struct DeleteVPCAssociationAuthorizationResponse {
 }
 
 impl aws.FromXml for DeleteVPCAssociationAuthorizationResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteVPCAssociationAuthorizationResponse {
         }
     }
@@ -1807,10 +1807,10 @@ pub struct Dimension {
 }
 
 impl aws.FromXml for Dimension {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Dimension {
-            name: aws.read_need<str>(v, "Name")?,
-            value: aws.read_need<str>(v, "Value")?,
+            name: aws.read_need<str>(d, at, "Name")?,
+            value: aws.read_need<str>(d, at, "Value")?,
         }
     }
 }
@@ -1825,9 +1825,9 @@ pub struct DisableHostedZoneDNSSECResponse {
 }
 
 impl aws.FromXml for DisableHostedZoneDNSSECResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DisableHostedZoneDNSSECResponse {
-            change_info: aws.read_need<ChangeInfo>(v, "ChangeInfo")?,
+            change_info: aws.read_need<ChangeInfo>(d, at, "ChangeInfo")?,
         }
     }
 }
@@ -1851,9 +1851,9 @@ pub struct DisassociateVPCFromHostedZoneResponse {
 }
 
 impl aws.FromXml for DisassociateVPCFromHostedZoneResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DisassociateVPCFromHostedZoneResponse {
-            change_info: aws.read_need<ChangeInfo>(v, "ChangeInfo")?,
+            change_info: aws.read_need<ChangeInfo>(d, at, "ChangeInfo")?,
         }
     }
 }
@@ -1879,10 +1879,10 @@ pub struct DNSSECStatus {
 }
 
 impl aws.FromXml for DNSSECStatus {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DNSSECStatus {
-            serve_signature: aws.read_opt<str>(v, "ServeSignature")?,
-            status_message: aws.read_opt<str>(v, "StatusMessage")?,
+            serve_signature: aws.read_opt<str>(d, at, "ServeSignature")?,
+            status_message: aws.read_opt<str>(d, at, "StatusMessage")?,
         }
     }
 }
@@ -1897,9 +1897,9 @@ pub struct EnableHostedZoneDNSSECResponse {
 }
 
 impl aws.FromXml for EnableHostedZoneDNSSECResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         EnableHostedZoneDNSSECResponse {
-            change_info: aws.read_need<ChangeInfo>(v, "ChangeInfo")?,
+            change_info: aws.read_need<ChangeInfo>(d, at, "ChangeInfo")?,
         }
     }
 }
@@ -1914,7 +1914,7 @@ pub enum EndpointType {
 
 impl aws.ToXml for EndpointType { fn write(x: Self, mut out: str) { out.push(distilled.escape_xml(x.to_str())) } }
 
-impl aws.FromXml for EndpointType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { EndpointType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for EndpointType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { EndpointType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum FeatureEnablement {
@@ -1924,7 +1924,7 @@ pub enum FeatureEnablement {
     Other(str)
 }
 
-impl aws.FromXml for FeatureEnablement { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { FeatureEnablement.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for FeatureEnablement { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { FeatureEnablement.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum FeatureStatus {
@@ -1936,7 +1936,7 @@ pub enum FeatureStatus {
     Other(str)
 }
 
-impl aws.FromXml for FeatureStatus { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { FeatureStatus.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for FeatureStatus { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { FeatureStatus.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>A complex type that contains information about a geographic location.</p>
 pub struct GeoLocation {
@@ -1971,11 +1971,11 @@ impl aws.ToXml for GeoLocation {
 }
 
 impl aws.FromXml for GeoLocation {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GeoLocation {
-            continent_code: aws.read_opt<str>(v, "ContinentCode")?,
-            country_code: aws.read_opt<str>(v, "CountryCode")?,
-            subdivision_code: aws.read_opt<str>(v, "SubdivisionCode")?,
+            continent_code: aws.read_opt<str>(d, at, "ContinentCode")?,
+            country_code: aws.read_opt<str>(d, at, "CountryCode")?,
+            subdivision_code: aws.read_opt<str>(d, at, "SubdivisionCode")?,
         }
     }
 }
@@ -2005,14 +2005,14 @@ pub struct GeoLocationDetails {
 }
 
 impl aws.FromXml for GeoLocationDetails {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GeoLocationDetails {
-            continent_code: aws.read_opt<str>(v, "ContinentCode")?,
-            continent_name: aws.read_opt<str>(v, "ContinentName")?,
-            country_code: aws.read_opt<str>(v, "CountryCode")?,
-            country_name: aws.read_opt<str>(v, "CountryName")?,
-            subdivision_code: aws.read_opt<str>(v, "SubdivisionCode")?,
-            subdivision_name: aws.read_opt<str>(v, "SubdivisionName")?,
+            continent_code: aws.read_opt<str>(d, at, "ContinentCode")?,
+            continent_name: aws.read_opt<str>(d, at, "ContinentName")?,
+            country_code: aws.read_opt<str>(d, at, "CountryCode")?,
+            country_name: aws.read_opt<str>(d, at, "CountryName")?,
+            subdivision_code: aws.read_opt<str>(d, at, "SubdivisionCode")?,
+            subdivision_name: aws.read_opt<str>(d, at, "SubdivisionName")?,
         }
     }
 }
@@ -2059,12 +2059,12 @@ impl aws.ToXml for GeoProximityLocation {
 }
 
 impl aws.FromXml for GeoProximityLocation {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GeoProximityLocation {
-            aws_region: aws.read_opt<str>(v, "AWSRegion")?,
-            local_zone_group: aws.read_opt<str>(v, "LocalZoneGroup")?,
-            coordinates: aws.read_opt<Coordinates>(v, "Coordinates")?,
-            bias: aws.read_opt<i64>(v, "Bias")?,
+            aws_region: aws.read_opt<str>(d, at, "AWSRegion")?,
+            local_zone_group: aws.read_opt<str>(d, at, "LocalZoneGroup")?,
+            coordinates: aws.read_opt<Coordinates>(d, at, "Coordinates")?,
+            bias: aws.read_opt<i64>(d, at, "Bias")?,
         }
     }
 }
@@ -2102,10 +2102,10 @@ pub struct GetAccountLimitResponse {
 }
 
 impl aws.FromXml for GetAccountLimitResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetAccountLimitResponse {
-            limit: aws.read_need<AccountLimit>(v, "Limit")?,
-            count: aws.read_need<i64>(v, "Count")?,
+            limit: aws.read_need<AccountLimit>(d, at, "Limit")?,
+            count: aws.read_need<i64>(d, at, "Count")?,
         }
     }
 }
@@ -2125,9 +2125,9 @@ pub struct GetChangeResponse {
 }
 
 impl aws.FromXml for GetChangeResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetChangeResponse {
-            change_info: aws.read_need<ChangeInfo>(v, "ChangeInfo")?,
+            change_info: aws.read_need<ChangeInfo>(d, at, "ChangeInfo")?,
         }
     }
 }
@@ -2144,9 +2144,9 @@ pub struct GetCheckerIpRangesResponse {
 }
 
 impl aws.FromXml for GetCheckerIpRangesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetCheckerIpRangesResponse {
-            checker_ip_ranges: aws.read_list<str>(v, "CheckerIpRanges", "member")? ?? [],
+            checker_ip_ranges: aws.read_list<str>(d, at, "CheckerIpRanges", "member")? ?? [],
         }
     }
 }
@@ -2164,10 +2164,10 @@ pub struct GetDNSSECResponse {
 }
 
 impl aws.FromXml for GetDNSSECResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetDNSSECResponse {
-            status: aws.read_need<DNSSECStatus>(v, "Status")?,
-            key_signing_keys: aws.read_list<KeySigningKey>(v, "KeySigningKeys", "member")? ?? [],
+            status: aws.read_need<DNSSECStatus>(d, at, "Status")?,
+            key_signing_keys: aws.read_list<KeySigningKey>(d, at, "KeySigningKeys", "member")? ?? [],
         }
     }
 }
@@ -2204,9 +2204,9 @@ pub struct GetGeoLocationResponse {
 }
 
 impl aws.FromXml for GetGeoLocationResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetGeoLocationResponse {
-            geo_location_details: aws.read_need<GeoLocationDetails>(v, "GeoLocationDetails")?,
+            geo_location_details: aws.read_need<GeoLocationDetails>(d, at, "GeoLocationDetails")?,
         }
     }
 }
@@ -2223,9 +2223,9 @@ pub struct GetHealthCheckCountResponse {
 }
 
 impl aws.FromXml for GetHealthCheckCountResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetHealthCheckCountResponse {
-            health_check_count: aws.read_need<i64>(v, "HealthCheckCount")?,
+            health_check_count: aws.read_need<i64>(d, at, "HealthCheckCount")?,
         }
     }
 }
@@ -2250,9 +2250,9 @@ pub struct GetHealthCheckLastFailureReasonResponse {
 }
 
 impl aws.FromXml for GetHealthCheckLastFailureReasonResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetHealthCheckLastFailureReasonResponse {
-            health_check_observations: aws.read_list<HealthCheckObservation>(v, "HealthCheckObservations", "HealthCheckObservation")? ?? [],
+            health_check_observations: aws.read_list<HealthCheckObservation>(d, at, "HealthCheckObservations", "HealthCheckObservation")? ?? [],
         }
     }
 }
@@ -2273,9 +2273,9 @@ pub struct GetHealthCheckResponse {
 }
 
 impl aws.FromXml for GetHealthCheckResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetHealthCheckResponse {
-            health_check: aws.read_need<HealthCheck>(v, "HealthCheck")?,
+            health_check: aws.read_need<HealthCheck>(d, at, "HealthCheck")?,
         }
     }
 }
@@ -2293,9 +2293,9 @@ pub struct GetHealthCheckSourceResponse {
 }
 
 impl aws.FromXml for GetHealthCheckSourceResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetHealthCheckSourceResponse {
-            health_check_source: aws.read_need<HealthCheckSource>(v, "HealthCheckSource")?,
+            health_check_source: aws.read_need<HealthCheckSource>(d, at, "HealthCheckSource")?,
         }
     }
 }
@@ -2319,9 +2319,9 @@ pub struct GetHealthCheckStatusResponse {
 }
 
 impl aws.FromXml for GetHealthCheckStatusResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetHealthCheckStatusResponse {
-            health_check_observations: aws.read_list<HealthCheckObservation>(v, "HealthCheckObservations", "HealthCheckObservation")? ?? [],
+            health_check_observations: aws.read_list<HealthCheckObservation>(d, at, "HealthCheckObservations", "HealthCheckObservation")? ?? [],
         }
     }
 }
@@ -2345,10 +2345,10 @@ pub struct GetHostedZoneChangeBatchResponse {
 }
 
 impl aws.FromXml for GetHostedZoneChangeBatchResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetHostedZoneChangeBatchResponse {
-            change_batch_summary: aws.read_need<ChangeBatchSummary>(v, "ChangeBatchSummary")?,
-            change_batch: aws.read_need<ChangeBatch>(v, "ChangeBatch")?,
+            change_batch_summary: aws.read_need<ChangeBatchSummary>(d, at, "ChangeBatchSummary")?,
+            change_batch: aws.read_need<ChangeBatch>(d, at, "ChangeBatch")?,
         }
     }
 }
@@ -2366,9 +2366,9 @@ pub struct GetHostedZoneCountResponse {
 }
 
 impl aws.FromXml for GetHostedZoneCountResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetHostedZoneCountResponse {
-            hosted_zone_count: aws.read_need<i64>(v, "HostedZoneCount")?,
+            hosted_zone_count: aws.read_need<i64>(d, at, "HostedZoneCount")?,
         }
     }
 }
@@ -2400,10 +2400,10 @@ pub struct GetHostedZoneLimitResponse {
 }
 
 impl aws.FromXml for GetHostedZoneLimitResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetHostedZoneLimitResponse {
-            limit: aws.read_need<HostedZoneLimit>(v, "Limit")?,
-            count: aws.read_need<i64>(v, "Count")?,
+            limit: aws.read_need<HostedZoneLimit>(d, at, "Limit")?,
+            count: aws.read_need<i64>(d, at, "Count")?,
         }
     }
 }
@@ -2427,11 +2427,11 @@ pub struct GetHostedZoneResponse {
 }
 
 impl aws.FromXml for GetHostedZoneResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetHostedZoneResponse {
-            hosted_zone: aws.read_need<HostedZone>(v, "HostedZone")?,
-            delegation_set: aws.read_opt<DelegationSet>(v, "DelegationSet")?,
-            vp_cs: aws.read_list<VPC>(v, "VPCs", "VPC")?,
+            hosted_zone: aws.read_need<HostedZone>(d, at, "HostedZone")?,
+            delegation_set: aws.read_opt<DelegationSet>(d, at, "DelegationSet")?,
+            vp_cs: aws.read_list<VPC>(d, at, "VPCs", "VPC")?,
         }
     }
 }
@@ -2451,9 +2451,9 @@ pub struct GetQueryLoggingConfigResponse {
 }
 
 impl aws.FromXml for GetQueryLoggingConfigResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetQueryLoggingConfigResponse {
-            query_logging_config: aws.read_need<QueryLoggingConfig>(v, "QueryLoggingConfig")?,
+            query_logging_config: aws.read_need<QueryLoggingConfig>(d, at, "QueryLoggingConfig")?,
         }
     }
 }
@@ -2478,10 +2478,10 @@ pub struct GetReusableDelegationSetLimitResponse {
 }
 
 impl aws.FromXml for GetReusableDelegationSetLimitResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetReusableDelegationSetLimitResponse {
-            limit: aws.read_need<ReusableDelegationSetLimit>(v, "Limit")?,
-            count: aws.read_need<i64>(v, "Count")?,
+            limit: aws.read_need<ReusableDelegationSetLimit>(d, at, "Limit")?,
+            count: aws.read_need<i64>(d, at, "Count")?,
         }
     }
 }
@@ -2501,9 +2501,9 @@ pub struct GetReusableDelegationSetResponse {
 }
 
 impl aws.FromXml for GetReusableDelegationSetResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetReusableDelegationSetResponse {
-            delegation_set: aws.read_need<DelegationSet>(v, "DelegationSet")?,
+            delegation_set: aws.read_need<DelegationSet>(d, at, "DelegationSet")?,
         }
     }
 }
@@ -2522,9 +2522,9 @@ pub struct GetTrafficPolicyInstanceCountResponse {
 }
 
 impl aws.FromXml for GetTrafficPolicyInstanceCountResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetTrafficPolicyInstanceCountResponse {
-            traffic_policy_instance_count: aws.read_need<i64>(v, "TrafficPolicyInstanceCount")?,
+            traffic_policy_instance_count: aws.read_need<i64>(d, at, "TrafficPolicyInstanceCount")?,
         }
     }
 }
@@ -2543,9 +2543,9 @@ pub struct GetTrafficPolicyInstanceResponse {
 }
 
 impl aws.FromXml for GetTrafficPolicyInstanceResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetTrafficPolicyInstanceResponse {
-            traffic_policy_instance: aws.read_need<TrafficPolicyInstance>(v, "TrafficPolicyInstance")?,
+            traffic_policy_instance: aws.read_need<TrafficPolicyInstance>(d, at, "TrafficPolicyInstance")?,
         }
     }
 }
@@ -2565,9 +2565,9 @@ pub struct GetTrafficPolicyResponse {
 }
 
 impl aws.FromXml for GetTrafficPolicyResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetTrafficPolicyResponse {
-            traffic_policy: aws.read_need<TrafficPolicy>(v, "TrafficPolicy")?,
+            traffic_policy: aws.read_need<TrafficPolicy>(d, at, "TrafficPolicy")?,
         }
     }
 }
@@ -2597,14 +2597,14 @@ pub struct HealthCheck {
 }
 
 impl aws.FromXml for HealthCheck {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         HealthCheck {
-            id: aws.read_need<str>(v, "Id")?,
-            caller_reference: aws.read_need<str>(v, "CallerReference")?,
-            linked_service: aws.read_opt<LinkedService>(v, "LinkedService")?,
-            health_check_config: aws.read_need<HealthCheckConfig>(v, "HealthCheckConfig")?,
-            health_check_version: aws.read_need<i64>(v, "HealthCheckVersion")?,
-            cloud_watch_alarm_configuration: aws.read_opt<CloudWatchAlarmConfiguration>(v, "CloudWatchAlarmConfiguration")?,
+            id: aws.read_need<str>(d, at, "Id")?,
+            caller_reference: aws.read_need<str>(d, at, "CallerReference")?,
+            linked_service: aws.read_opt<LinkedService>(d, at, "LinkedService")?,
+            health_check_config: aws.read_need<HealthCheckConfig>(d, at, "HealthCheckConfig")?,
+            health_check_version: aws.read_need<i64>(d, at, "HealthCheckVersion")?,
+            cloud_watch_alarm_configuration: aws.read_opt<CloudWatchAlarmConfiguration>(d, at, "CloudWatchAlarmConfiguration")?,
         }
     }
 }
@@ -2881,28 +2881,28 @@ impl aws.ToXml for HealthCheckConfig {
 }
 
 impl aws.FromXml for HealthCheckConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         HealthCheckConfig {
-            ip_address: aws.read_opt<str>(v, "IPAddress")?,
-            port: aws.read_opt<i64>(v, "Port")?,
-            r#type: aws.read_need<HealthCheckType>(v, "Type")?,
-            resource_path: aws.read_opt<str>(v, "ResourcePath")?,
-            fully_qualified_domain_name: aws.read_opt<str>(v, "FullyQualifiedDomainName")?,
-            search_string: aws.read_opt<str>(v, "SearchString")?,
-            request_interval: aws.read_opt<i64>(v, "RequestInterval")?,
-            failure_threshold: aws.read_opt<i64>(v, "FailureThreshold")?,
-            measure_latency: aws.read_opt<bool>(v, "MeasureLatency")?,
-            inverted: aws.read_opt<bool>(v, "Inverted")?,
-            disabled: aws.read_opt<bool>(v, "Disabled")?,
-            health_threshold: aws.read_opt<i64>(v, "HealthThreshold")?,
-            child_health_checks: aws.read_list<str>(v, "ChildHealthChecks", "ChildHealthCheck")?,
-            enable_sni: aws.read_opt<bool>(v, "EnableSNI")?,
-            regions: aws.read_list<HealthCheckRegion>(v, "Regions", "Region")?,
-            alarm_identifier: aws.read_opt<AlarmIdentifier>(v, "AlarmIdentifier")?,
-            insufficient_data_health_status: aws.read_opt<InsufficientDataHealthStatus>(v, "InsufficientDataHealthStatus")?,
-            routing_control_arn: aws.read_opt<str>(v, "RoutingControlArn")?,
-            endpoint_type: aws.read_opt<EndpointType>(v, "EndpointType")?,
-            health_check_source_id: aws.read_opt<str>(v, "HealthCheckSourceId")?,
+            ip_address: aws.read_opt<str>(d, at, "IPAddress")?,
+            port: aws.read_opt<i64>(d, at, "Port")?,
+            r#type: aws.read_need<HealthCheckType>(d, at, "Type")?,
+            resource_path: aws.read_opt<str>(d, at, "ResourcePath")?,
+            fully_qualified_domain_name: aws.read_opt<str>(d, at, "FullyQualifiedDomainName")?,
+            search_string: aws.read_opt<str>(d, at, "SearchString")?,
+            request_interval: aws.read_opt<i64>(d, at, "RequestInterval")?,
+            failure_threshold: aws.read_opt<i64>(d, at, "FailureThreshold")?,
+            measure_latency: aws.read_opt<bool>(d, at, "MeasureLatency")?,
+            inverted: aws.read_opt<bool>(d, at, "Inverted")?,
+            disabled: aws.read_opt<bool>(d, at, "Disabled")?,
+            health_threshold: aws.read_opt<i64>(d, at, "HealthThreshold")?,
+            child_health_checks: aws.read_list<str>(d, at, "ChildHealthChecks", "ChildHealthCheck")?,
+            enable_sni: aws.read_opt<bool>(d, at, "EnableSNI")?,
+            regions: aws.read_list<HealthCheckRegion>(d, at, "Regions", "Region")?,
+            alarm_identifier: aws.read_opt<AlarmIdentifier>(d, at, "AlarmIdentifier")?,
+            insufficient_data_health_status: aws.read_opt<InsufficientDataHealthStatus>(d, at, "InsufficientDataHealthStatus")?,
+            routing_control_arn: aws.read_opt<str>(d, at, "RoutingControlArn")?,
+            endpoint_type: aws.read_opt<EndpointType>(d, at, "EndpointType")?,
+            health_check_source_id: aws.read_opt<str>(d, at, "HealthCheckSourceId")?,
         }
     }
 }
@@ -2922,11 +2922,11 @@ pub struct HealthCheckObservation {
 }
 
 impl aws.FromXml for HealthCheckObservation {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         HealthCheckObservation {
-            r#region: aws.read_opt<HealthCheckRegion>(v, "Region")?,
-            ip_address: aws.read_opt<str>(v, "IPAddress")?,
-            status_report: aws.read_opt<StatusReport>(v, "StatusReport")?,
+            r#region: aws.read_opt<HealthCheckRegion>(d, at, "Region")?,
+            ip_address: aws.read_opt<str>(d, at, "IPAddress")?,
+            status_report: aws.read_opt<StatusReport>(d, at, "StatusReport")?,
         }
     }
 }
@@ -2947,7 +2947,7 @@ pub enum HealthCheckRegion {
 
 impl aws.ToXml for HealthCheckRegion { fn write(x: Self, mut out: str) { out.push(distilled.escape_xml(x.to_str())) } }
 
-impl aws.FromXml for HealthCheckRegion { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { HealthCheckRegion.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for HealthCheckRegion { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { HealthCheckRegion.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>A complex type that contains information about a health check source: its ID, its status, and
 /// the virtual private cloud (VPC), subnets, and security groups from which Route 53 sends health
@@ -3014,13 +3014,13 @@ pub struct HealthCheckSource {
 }
 
 impl aws.FromXml for HealthCheckSource {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         HealthCheckSource {
-            health_check_source_id: aws.read_need<str>(v, "HealthCheckSourceId")?,
-            health_check_source_status: aws.read_need<HealthCheckSourceStatus>(v, "HealthCheckSourceStatus")?,
-            health_check_source_config: aws.read_need<HealthCheckSourceConfig>(v, "HealthCheckSourceConfig")?,
-            status_reason_code: aws.read_opt<HealthCheckSourceStatusReasonCode>(v, "StatusReasonCode")?,
-            status_reason: aws.read_opt<str>(v, "StatusReason")?,
+            health_check_source_id: aws.read_need<str>(d, at, "HealthCheckSourceId")?,
+            health_check_source_status: aws.read_need<HealthCheckSourceStatus>(d, at, "HealthCheckSourceStatus")?,
+            health_check_source_config: aws.read_need<HealthCheckSourceConfig>(d, at, "HealthCheckSourceConfig")?,
+            status_reason_code: aws.read_opt<HealthCheckSourceStatusReasonCode>(d, at, "StatusReasonCode")?,
+            status_reason: aws.read_opt<str>(d, at, "StatusReason")?,
         }
     }
 }
@@ -3046,10 +3046,10 @@ impl aws.ToXml for HealthCheckSourceConfig {
 }
 
 impl aws.FromXml for HealthCheckSourceConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         HealthCheckSourceConfig {
-            vpc_id: aws.read_need<str>(v, "VpcId")?,
-            subnet_configuration_list: aws.read_list<SubnetConfiguration>(v, "SubnetConfigurationList", "SubnetConfiguration")? ?? [],
+            vpc_id: aws.read_need<str>(d, at, "VpcId")?,
+            subnet_configuration_list: aws.read_list<SubnetConfiguration>(d, at, "SubnetConfigurationList", "SubnetConfiguration")? ?? [],
         }
     }
 }
@@ -3068,7 +3068,7 @@ pub enum HealthCheckSourceStatus {
     Other(str)
 }
 
-impl aws.FromXml for HealthCheckSourceStatus { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { HealthCheckSourceStatus.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for HealthCheckSourceStatus { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { HealthCheckSourceStatus.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum HealthCheckSourceStatusReasonCode {
@@ -3083,7 +3083,7 @@ pub enum HealthCheckSourceStatusReasonCode {
     Other(str)
 }
 
-impl aws.FromXml for HealthCheckSourceStatusReasonCode { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { HealthCheckSourceStatusReasonCode.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for HealthCheckSourceStatusReasonCode { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { HealthCheckSourceStatusReasonCode.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum HealthCheckType {
@@ -3101,7 +3101,7 @@ pub enum HealthCheckType {
 
 impl aws.ToXml for HealthCheckType { fn write(x: Self, mut out: str) { out.push(distilled.escape_xml(x.to_str())) } }
 
-impl aws.FromXml for HealthCheckType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { HealthCheckType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for HealthCheckType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { HealthCheckType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>A complex type that contains general information about the hosted zone.</p>
 pub struct HostedZone {
@@ -3133,15 +3133,15 @@ pub struct HostedZone {
 }
 
 impl aws.FromXml for HostedZone {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         HostedZone {
-            id: aws.read_need<str>(v, "Id")?,
-            name: aws.read_need<str>(v, "Name")?,
-            caller_reference: aws.read_need<str>(v, "CallerReference")?,
-            config: aws.read_opt<HostedZoneConfig>(v, "Config")?,
-            resource_record_set_count: aws.read_opt<i64>(v, "ResourceRecordSetCount")?,
-            linked_service: aws.read_opt<LinkedService>(v, "LinkedService")?,
-            features: aws.read_opt<HostedZoneFeatures>(v, "Features")?,
+            id: aws.read_need<str>(d, at, "Id")?,
+            name: aws.read_need<str>(d, at, "Name")?,
+            caller_reference: aws.read_need<str>(d, at, "CallerReference")?,
+            config: aws.read_opt<HostedZoneConfig>(d, at, "Config")?,
+            resource_record_set_count: aws.read_opt<i64>(d, at, "ResourceRecordSetCount")?,
+            linked_service: aws.read_opt<LinkedService>(d, at, "LinkedService")?,
+            features: aws.read_opt<HostedZoneFeatures>(d, at, "Features")?,
         }
     }
 }
@@ -3174,11 +3174,11 @@ impl aws.ToXml for HostedZoneConfig {
 }
 
 impl aws.FromXml for HostedZoneConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         HostedZoneConfig {
-            comment: aws.read_opt<str>(v, "Comment")?,
-            private_zone: aws.read_opt<bool>(v, "PrivateZone")?,
-            hosted_zone_tier: aws.read_opt<HostedZoneTier>(v, "HostedZoneTier")?,
+            comment: aws.read_opt<str>(d, at, "Comment")?,
+            private_zone: aws.read_opt<bool>(d, at, "PrivateZone")?,
+            hosted_zone_tier: aws.read_opt<HostedZoneTier>(d, at, "HostedZoneTier")?,
         }
     }
 }
@@ -3192,9 +3192,9 @@ pub struct HostedZoneFailureReasons {
 }
 
 impl aws.FromXml for HostedZoneFailureReasons {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         HostedZoneFailureReasons {
-            accelerated_recovery: aws.read_opt<str>(v, "AcceleratedRecovery")?,
+            accelerated_recovery: aws.read_opt<str>(d, at, "AcceleratedRecovery")?,
         }
     }
 }
@@ -3223,13 +3223,13 @@ pub struct HostedZoneFeatures {
 }
 
 impl aws.FromXml for HostedZoneFeatures {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         HostedZoneFeatures {
-            accelerated_recovery_status: aws.read_opt<AcceleratedRecoveryStatus>(v, "AcceleratedRecoveryStatus")?,
-            public_dns_fallback_status: aws.read_opt<FeatureStatus>(v, "PublicDNSFallbackStatus")?,
-            change_history: aws.read_opt<ChangeHistoryFeature>(v, "ChangeHistory")?,
-            failure_reasons: aws.read_opt<HostedZoneFailureReasons>(v, "FailureReasons")?,
-            change_guardrails: aws.read_list<ChangeGuardrail>(v, "ChangeGuardrails", "ChangeGuardrail")?,
+            accelerated_recovery_status: aws.read_opt<AcceleratedRecoveryStatus>(d, at, "AcceleratedRecoveryStatus")?,
+            public_dns_fallback_status: aws.read_opt<FeatureStatus>(d, at, "PublicDNSFallbackStatus")?,
+            change_history: aws.read_opt<ChangeHistoryFeature>(d, at, "ChangeHistory")?,
+            failure_reasons: aws.read_opt<HostedZoneFailureReasons>(d, at, "FailureReasons")?,
+            change_guardrails: aws.read_list<ChangeGuardrail>(d, at, "ChangeGuardrails", "ChangeGuardrail")?,
         }
     }
 }
@@ -3248,10 +3248,10 @@ pub struct HostedZoneLimit {
 }
 
 impl aws.FromXml for HostedZoneLimit {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         HostedZoneLimit {
-            r#type: aws.read_need<HostedZoneLimitType>(v, "Type")?,
-            value: aws.read_need<i64>(v, "Value")?,
+            r#type: aws.read_need<HostedZoneLimitType>(d, at, "Type")?,
+            value: aws.read_need<i64>(d, at, "Value")?,
         }
     }
 }
@@ -3266,7 +3266,7 @@ pub enum HostedZoneLimitType {
 
 impl aws.ToXml for HostedZoneLimitType { fn write(x: Self, mut out: str) { out.push(distilled.escape_xml(x.to_str())) } }
 
-impl aws.FromXml for HostedZoneLimitType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { HostedZoneLimitType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for HostedZoneLimitType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { HostedZoneLimitType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>A complex type that identifies a hosted zone that a specified Amazon VPC is associated with
 /// and the owner of the hosted zone. If there is a value for <code>OwningAccount</code>, there is
@@ -3287,10 +3287,10 @@ pub struct HostedZoneOwner {
 }
 
 impl aws.FromXml for HostedZoneOwner {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         HostedZoneOwner {
-            owning_account: aws.read_opt<str>(v, "OwningAccount")?,
-            owning_service: aws.read_opt<str>(v, "OwningService")?,
+            owning_account: aws.read_opt<str>(d, at, "OwningAccount")?,
+            owning_service: aws.read_opt<str>(d, at, "OwningService")?,
         }
     }
 }
@@ -3312,11 +3312,11 @@ pub struct HostedZoneSummary {
 }
 
 impl aws.FromXml for HostedZoneSummary {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         HostedZoneSummary {
-            hosted_zone_id: aws.read_need<str>(v, "HostedZoneId")?,
-            name: aws.read_need<str>(v, "Name")?,
-            owner: aws.read_need<HostedZoneOwner>(v, "Owner")?,
+            hosted_zone_id: aws.read_need<str>(d, at, "HostedZoneId")?,
+            name: aws.read_need<str>(d, at, "Name")?,
+            owner: aws.read_need<HostedZoneOwner>(d, at, "Owner")?,
         }
     }
 }
@@ -3331,7 +3331,7 @@ pub enum HostedZoneTier {
 
 impl aws.ToXml for HostedZoneTier { fn write(x: Self, mut out: str) { out.push(distilled.escape_xml(x.to_str())) } }
 
-impl aws.FromXml for HostedZoneTier { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { HostedZoneTier.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for HostedZoneTier { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { HostedZoneTier.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum HostedZoneType {
@@ -3353,7 +3353,7 @@ pub enum InsufficientDataHealthStatus {
 
 impl aws.ToXml for InsufficientDataHealthStatus { fn write(x: Self, mut out: str) { out.push(distilled.escape_xml(x.to_str())) } }
 
-impl aws.FromXml for InsufficientDataHealthStatus { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { InsufficientDataHealthStatus.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for InsufficientDataHealthStatus { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { InsufficientDataHealthStatus.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>A key-signing key (KSK) is a complex type that represents a public/private key pair. The
 /// private key is used to generate a digital signature for the zone signing key (ZSK). The public
@@ -3436,24 +3436,24 @@ pub struct KeySigningKey {
 }
 
 impl aws.FromXml for KeySigningKey {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         KeySigningKey {
-            name: aws.read_opt<str>(v, "Name")?,
-            kms_arn: aws.read_opt<str>(v, "KmsArn")?,
-            flag: aws.read_opt<i64>(v, "Flag")?,
-            signing_algorithm_mnemonic: aws.read_opt<str>(v, "SigningAlgorithmMnemonic")?,
-            signing_algorithm_type: aws.read_opt<i64>(v, "SigningAlgorithmType")?,
-            digest_algorithm_mnemonic: aws.read_opt<str>(v, "DigestAlgorithmMnemonic")?,
-            digest_algorithm_type: aws.read_opt<i64>(v, "DigestAlgorithmType")?,
-            key_tag: aws.read_opt<i64>(v, "KeyTag")?,
-            digest_value: aws.read_opt<str>(v, "DigestValue")?,
-            public_key: aws.read_opt<str>(v, "PublicKey")?,
-            ds_record: aws.read_opt<str>(v, "DSRecord")?,
-            dnskey_record: aws.read_opt<str>(v, "DNSKEYRecord")?,
-            status: aws.read_opt<str>(v, "Status")?,
-            status_message: aws.read_opt<str>(v, "StatusMessage")?,
-            created_date: aws.read_opt<str>(v, "CreatedDate")?,
-            last_modified_date: aws.read_opt<str>(v, "LastModifiedDate")?,
+            name: aws.read_opt<str>(d, at, "Name")?,
+            kms_arn: aws.read_opt<str>(d, at, "KmsArn")?,
+            flag: aws.read_opt<i64>(d, at, "Flag")?,
+            signing_algorithm_mnemonic: aws.read_opt<str>(d, at, "SigningAlgorithmMnemonic")?,
+            signing_algorithm_type: aws.read_opt<i64>(d, at, "SigningAlgorithmType")?,
+            digest_algorithm_mnemonic: aws.read_opt<str>(d, at, "DigestAlgorithmMnemonic")?,
+            digest_algorithm_type: aws.read_opt<i64>(d, at, "DigestAlgorithmType")?,
+            key_tag: aws.read_opt<i64>(d, at, "KeyTag")?,
+            digest_value: aws.read_opt<str>(d, at, "DigestValue")?,
+            public_key: aws.read_opt<str>(d, at, "PublicKey")?,
+            ds_record: aws.read_opt<str>(d, at, "DSRecord")?,
+            dnskey_record: aws.read_opt<str>(d, at, "DNSKEYRecord")?,
+            status: aws.read_opt<str>(d, at, "Status")?,
+            status_message: aws.read_opt<str>(d, at, "StatusMessage")?,
+            created_date: aws.read_opt<str>(d, at, "CreatedDate")?,
+            last_modified_date: aws.read_opt<str>(d, at, "LastModifiedDate")?,
         }
     }
 }
@@ -3473,10 +3473,10 @@ pub struct LinkedService {
 }
 
 impl aws.FromXml for LinkedService {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LinkedService {
-            service_principal: aws.read_opt<str>(v, "ServicePrincipal")?,
-            description: aws.read_opt<str>(v, "Description")?,
+            service_principal: aws.read_opt<str>(d, at, "ServicePrincipal")?,
+            description: aws.read_opt<str>(d, at, "Description")?,
         }
     }
 }
@@ -3502,10 +3502,10 @@ pub struct ListCidrBlocksResponse {
 }
 
 impl aws.FromXml for ListCidrBlocksResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListCidrBlocksResponse {
-            next_token: aws.read_opt<str>(v, "NextToken")?,
-            cidr_blocks: aws.read_list<CidrBlockSummary>(v, "CidrBlocks", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
+            cidr_blocks: aws.read_list<CidrBlockSummary>(d, at, "CidrBlocks", "member")?,
         }
     }
 }
@@ -3529,10 +3529,10 @@ pub struct ListCidrCollectionsResponse {
 }
 
 impl aws.FromXml for ListCidrCollectionsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListCidrCollectionsResponse {
-            next_token: aws.read_opt<str>(v, "NextToken")?,
-            cidr_collections: aws.read_list<CollectionSummary>(v, "CidrCollections", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
+            cidr_collections: aws.read_list<CollectionSummary>(d, at, "CidrCollections", "member")?,
         }
     }
 }
@@ -3558,10 +3558,10 @@ pub struct ListCidrLocationsResponse {
 }
 
 impl aws.FromXml for ListCidrLocationsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListCidrLocationsResponse {
-            next_token: aws.read_opt<str>(v, "NextToken")?,
-            cidr_locations: aws.read_list<LocationSummary>(v, "CidrLocations", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
+            cidr_locations: aws.read_list<LocationSummary>(d, at, "CidrLocations", "member")?,
         }
     }
 }
@@ -3629,14 +3629,14 @@ pub struct ListGeoLocationsResponse {
 }
 
 impl aws.FromXml for ListGeoLocationsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListGeoLocationsResponse {
-            geo_location_details_list: aws.read_list<GeoLocationDetails>(v, "GeoLocationDetailsList", "GeoLocationDetails")? ?? [],
-            is_truncated: aws.read_need<bool>(v, "IsTruncated")?,
-            next_continent_code: aws.read_opt<str>(v, "NextContinentCode")?,
-            next_country_code: aws.read_opt<str>(v, "NextCountryCode")?,
-            next_subdivision_code: aws.read_opt<str>(v, "NextSubdivisionCode")?,
-            max_items: aws.read_need<i64>(v, "MaxItems")?,
+            geo_location_details_list: aws.read_list<GeoLocationDetails>(d, at, "GeoLocationDetailsList", "GeoLocationDetails")? ?? [],
+            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
+            next_continent_code: aws.read_opt<str>(d, at, "NextContinentCode")?,
+            next_country_code: aws.read_opt<str>(d, at, "NextCountryCode")?,
+            next_subdivision_code: aws.read_opt<str>(d, at, "NextSubdivisionCode")?,
+            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
         }
     }
 }
@@ -3681,13 +3681,13 @@ pub struct ListHealthChecksBySourceResponse {
 }
 
 impl aws.FromXml for ListHealthChecksBySourceResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListHealthChecksBySourceResponse {
-            health_checks: aws.read_list<HealthCheck>(v, "HealthChecks", "HealthCheck")? ?? [],
-            marker: aws.read_opt<str>(v, "Marker")?,
-            is_truncated: aws.read_need<bool>(v, "IsTruncated")?,
-            next_marker: aws.read_opt<str>(v, "NextMarker")?,
-            max_items: aws.read_need<i64>(v, "MaxItems")?,
+            health_checks: aws.read_list<HealthCheck>(d, at, "HealthChecks", "HealthCheck")? ?? [],
+            marker: aws.read_opt<str>(d, at, "Marker")?,
+            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
+            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
         }
     }
 }
@@ -3717,10 +3717,10 @@ pub struct ListHealthCheckSourcesResponse {
 }
 
 impl aws.FromXml for ListHealthCheckSourcesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListHealthCheckSourcesResponse {
-            health_check_sources: aws.read_list<HealthCheckSource>(v, "HealthCheckSources", "HealthCheckSource")? ?? [],
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            health_check_sources: aws.read_list<HealthCheckSource>(d, at, "HealthCheckSources", "HealthCheckSource")? ?? [],
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -3768,13 +3768,13 @@ pub struct ListHealthChecksResponse {
 }
 
 impl aws.FromXml for ListHealthChecksResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListHealthChecksResponse {
-            health_checks: aws.read_list<HealthCheck>(v, "HealthChecks", "HealthCheck")?,
-            marker: aws.read_opt<str>(v, "Marker")?,
-            is_truncated: aws.read_need<bool>(v, "IsTruncated")?,
-            next_marker: aws.read_opt<str>(v, "NextMarker")?,
-            max_items: aws.read_need<i64>(v, "MaxItems")?,
+            health_checks: aws.read_list<HealthCheck>(d, at, "HealthChecks", "HealthCheck")?,
+            marker: aws.read_opt<str>(d, at, "Marker")?,
+            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
+            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
         }
     }
 }
@@ -3841,10 +3841,10 @@ pub struct ListHostedZoneChangeBatchesResponse {
 }
 
 impl aws.FromXml for ListHostedZoneChangeBatchesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListHostedZoneChangeBatchesResponse {
-            change_batch_summaries: aws.read_list<ChangeBatchSummary>(v, "ChangeBatchSummaries", "ChangeBatchSummary")? ?? [],
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            change_batch_summaries: aws.read_list<ChangeBatchSummary>(d, at, "ChangeBatchSummaries", "ChangeBatchSummary")? ?? [],
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -3913,15 +3913,15 @@ pub struct ListHostedZonesByNameResponse {
 }
 
 impl aws.FromXml for ListHostedZonesByNameResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListHostedZonesByNameResponse {
-            hosted_zones: aws.read_list<HostedZone>(v, "HostedZones", "HostedZone")?,
-            dns_name: aws.read_opt<str>(v, "DNSName")?,
-            hosted_zone_id: aws.read_opt<str>(v, "HostedZoneId")?,
-            is_truncated: aws.read_need<bool>(v, "IsTruncated")?,
-            next_dns_name: aws.read_opt<str>(v, "NextDNSName")?,
-            next_hosted_zone_id: aws.read_opt<str>(v, "NextHostedZoneId")?,
-            max_items: aws.read_need<i64>(v, "MaxItems")?,
+            hosted_zones: aws.read_list<HostedZone>(d, at, "HostedZones", "HostedZone")?,
+            dns_name: aws.read_opt<str>(d, at, "DNSName")?,
+            hosted_zone_id: aws.read_opt<str>(d, at, "HostedZoneId")?,
+            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
+            next_dns_name: aws.read_opt<str>(d, at, "NextDNSName")?,
+            next_hosted_zone_id: aws.read_opt<str>(d, at, "NextHostedZoneId")?,
+            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
         }
     }
 }
@@ -3963,11 +3963,11 @@ pub struct ListHostedZonesByVPCResponse {
 }
 
 impl aws.FromXml for ListHostedZonesByVPCResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListHostedZonesByVPCResponse {
-            hosted_zone_summaries: aws.read_list<HostedZoneSummary>(v, "HostedZoneSummaries", "HostedZoneSummary")? ?? [],
-            max_items: aws.read_need<i64>(v, "MaxItems")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            hosted_zone_summaries: aws.read_list<HostedZoneSummary>(d, at, "HostedZoneSummaries", "HostedZoneSummary")? ?? [],
+            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -4021,13 +4021,13 @@ pub struct ListHostedZonesResponse {
 }
 
 impl aws.FromXml for ListHostedZonesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListHostedZonesResponse {
-            hosted_zones: aws.read_list<HostedZone>(v, "HostedZones", "HostedZone")?,
-            marker: aws.read_opt<str>(v, "Marker")?,
-            is_truncated: aws.read_need<bool>(v, "IsTruncated")?,
-            next_marker: aws.read_opt<str>(v, "NextMarker")?,
-            max_items: aws.read_need<i64>(v, "MaxItems")?,
+            hosted_zones: aws.read_list<HostedZone>(d, at, "HostedZones", "HostedZone")?,
+            marker: aws.read_opt<str>(d, at, "Marker")?,
+            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
+            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
         }
     }
 }
@@ -4071,10 +4071,10 @@ pub struct ListQueryLoggingConfigsResponse {
 }
 
 impl aws.FromXml for ListQueryLoggingConfigsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListQueryLoggingConfigsResponse {
-            query_logging_configs: aws.read_list<QueryLoggingConfig>(v, "QueryLoggingConfigs", "QueryLoggingConfig")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            query_logging_configs: aws.read_list<QueryLoggingConfig>(d, at, "QueryLoggingConfigs", "QueryLoggingConfig")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -4139,10 +4139,10 @@ pub struct ListResourceRecordSetChangesResponse {
 }
 
 impl aws.FromXml for ListResourceRecordSetChangesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListResourceRecordSetChangesResponse {
-            resource_record_set_changes: aws.read_list<ResourceRecordSetChange>(v, "ResourceRecordSetChanges", "ResourceRecordSetChange")? ?? [],
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            resource_record_set_changes: aws.read_list<ResourceRecordSetChange>(d, at, "ResourceRecordSetChanges", "ResourceRecordSetChange")? ?? [],
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -4181,10 +4181,10 @@ pub struct ListResourceRecordSetProtectionsResponse {
 }
 
 impl aws.FromXml for ListResourceRecordSetProtectionsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListResourceRecordSetProtectionsResponse {
-            resource_record_set_protections: aws.read_list<ResourceRecordSetProtection>(v, "ResourceRecordSetProtections", "ResourceRecordSetProtection")? ?? [],
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            resource_record_set_protections: aws.read_list<ResourceRecordSetProtection>(d, at, "ResourceRecordSetProtections", "ResourceRecordSetProtection")? ?? [],
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -4255,14 +4255,14 @@ pub struct ListResourceRecordSetsResponse {
 }
 
 impl aws.FromXml for ListResourceRecordSetsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListResourceRecordSetsResponse {
-            resource_record_sets: aws.read_list<ResourceRecordSet>(v, "ResourceRecordSets", "ResourceRecordSet")?,
-            is_truncated: aws.read_need<bool>(v, "IsTruncated")?,
-            next_record_name: aws.read_opt<str>(v, "NextRecordName")?,
-            next_record_type: aws.read_opt<RRType>(v, "NextRecordType")?,
-            next_record_identifier: aws.read_opt<str>(v, "NextRecordIdentifier")?,
-            max_items: aws.read_need<i64>(v, "MaxItems")?,
+            resource_record_sets: aws.read_list<ResourceRecordSet>(d, at, "ResourceRecordSets", "ResourceRecordSet")?,
+            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
+            next_record_name: aws.read_opt<str>(d, at, "NextRecordName")?,
+            next_record_type: aws.read_opt<RRType>(d, at, "NextRecordType")?,
+            next_record_identifier: aws.read_opt<str>(d, at, "NextRecordIdentifier")?,
+            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
         }
     }
 }
@@ -4308,13 +4308,13 @@ pub struct ListReusableDelegationSetsResponse {
 }
 
 impl aws.FromXml for ListReusableDelegationSetsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListReusableDelegationSetsResponse {
-            delegation_sets: aws.read_list<DelegationSet>(v, "DelegationSets", "DelegationSet")? ?? [],
-            marker: aws.read_need<str>(v, "Marker")?,
-            is_truncated: aws.read_need<bool>(v, "IsTruncated")?,
-            next_marker: aws.read_opt<str>(v, "NextMarker")?,
-            max_items: aws.read_need<i64>(v, "MaxItems")?,
+            delegation_sets: aws.read_list<DelegationSet>(d, at, "DelegationSets", "DelegationSet")? ?? [],
+            marker: aws.read_need<str>(d, at, "Marker")?,
+            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
+            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
+            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
         }
     }
 }
@@ -4339,9 +4339,9 @@ pub struct ListTagsForResourceResponse {
 }
 
 impl aws.FromXml for ListTagsForResourceResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListTagsForResourceResponse {
-            resource_tag_set: aws.read_need<ResourceTagSet>(v, "ResourceTagSet")?,
+            resource_tag_set: aws.read_need<ResourceTagSet>(d, at, "ResourceTagSet")?,
         }
     }
 }
@@ -4367,9 +4367,9 @@ pub struct ListTagsForResourcesResponse {
 }
 
 impl aws.FromXml for ListTagsForResourcesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListTagsForResourcesResponse {
-            resource_tag_sets: aws.read_list<ResourceTagSet>(v, "ResourceTagSets", "ResourceTagSet")? ?? [],
+            resource_tag_sets: aws.read_list<ResourceTagSet>(d, at, "ResourceTagSets", "ResourceTagSet")? ?? [],
         }
     }
 }
@@ -4414,12 +4414,12 @@ pub struct ListTrafficPoliciesResponse {
 }
 
 impl aws.FromXml for ListTrafficPoliciesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListTrafficPoliciesResponse {
-            traffic_policy_summaries: aws.read_list<TrafficPolicySummary>(v, "TrafficPolicySummaries", "TrafficPolicySummary")? ?? [],
-            is_truncated: aws.read_need<bool>(v, "IsTruncated")?,
-            traffic_policy_id_marker: aws.read_need<str>(v, "TrafficPolicyIdMarker")?,
-            max_items: aws.read_need<i64>(v, "MaxItems")?,
+            traffic_policy_summaries: aws.read_list<TrafficPolicySummary>(d, at, "TrafficPolicySummaries", "TrafficPolicySummary")? ?? [],
+            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
+            traffic_policy_id_marker: aws.read_need<str>(d, at, "TrafficPolicyIdMarker")?,
+            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
         }
     }
 }
@@ -4482,13 +4482,13 @@ pub struct ListTrafficPolicyInstancesByHostedZoneResponse {
 }
 
 impl aws.FromXml for ListTrafficPolicyInstancesByHostedZoneResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListTrafficPolicyInstancesByHostedZoneResponse {
-            traffic_policy_instances: aws.read_list<TrafficPolicyInstance>(v, "TrafficPolicyInstances", "TrafficPolicyInstance")? ?? [],
-            traffic_policy_instance_name_marker: aws.read_opt<str>(v, "TrafficPolicyInstanceNameMarker")?,
-            traffic_policy_instance_type_marker: aws.read_opt<RRType>(v, "TrafficPolicyInstanceTypeMarker")?,
-            is_truncated: aws.read_need<bool>(v, "IsTruncated")?,
-            max_items: aws.read_need<i64>(v, "MaxItems")?,
+            traffic_policy_instances: aws.read_list<TrafficPolicyInstance>(d, at, "TrafficPolicyInstances", "TrafficPolicyInstance")? ?? [],
+            traffic_policy_instance_name_marker: aws.read_opt<str>(d, at, "TrafficPolicyInstanceNameMarker")?,
+            traffic_policy_instance_type_marker: aws.read_opt<RRType>(d, at, "TrafficPolicyInstanceTypeMarker")?,
+            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
+            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
         }
     }
 }
@@ -4569,14 +4569,14 @@ pub struct ListTrafficPolicyInstancesByPolicyResponse {
 }
 
 impl aws.FromXml for ListTrafficPolicyInstancesByPolicyResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListTrafficPolicyInstancesByPolicyResponse {
-            traffic_policy_instances: aws.read_list<TrafficPolicyInstance>(v, "TrafficPolicyInstances", "TrafficPolicyInstance")? ?? [],
-            hosted_zone_id_marker: aws.read_opt<str>(v, "HostedZoneIdMarker")?,
-            traffic_policy_instance_name_marker: aws.read_opt<str>(v, "TrafficPolicyInstanceNameMarker")?,
-            traffic_policy_instance_type_marker: aws.read_opt<RRType>(v, "TrafficPolicyInstanceTypeMarker")?,
-            is_truncated: aws.read_need<bool>(v, "IsTruncated")?,
-            max_items: aws.read_need<i64>(v, "MaxItems")?,
+            traffic_policy_instances: aws.read_list<TrafficPolicyInstance>(d, at, "TrafficPolicyInstances", "TrafficPolicyInstance")? ?? [],
+            hosted_zone_id_marker: aws.read_opt<str>(d, at, "HostedZoneIdMarker")?,
+            traffic_policy_instance_name_marker: aws.read_opt<str>(d, at, "TrafficPolicyInstanceNameMarker")?,
+            traffic_policy_instance_type_marker: aws.read_opt<RRType>(d, at, "TrafficPolicyInstanceTypeMarker")?,
+            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
+            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
         }
     }
 }
@@ -4651,14 +4651,14 @@ pub struct ListTrafficPolicyInstancesResponse {
 }
 
 impl aws.FromXml for ListTrafficPolicyInstancesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListTrafficPolicyInstancesResponse {
-            traffic_policy_instances: aws.read_list<TrafficPolicyInstance>(v, "TrafficPolicyInstances", "TrafficPolicyInstance")? ?? [],
-            hosted_zone_id_marker: aws.read_opt<str>(v, "HostedZoneIdMarker")?,
-            traffic_policy_instance_name_marker: aws.read_opt<str>(v, "TrafficPolicyInstanceNameMarker")?,
-            traffic_policy_instance_type_marker: aws.read_opt<RRType>(v, "TrafficPolicyInstanceTypeMarker")?,
-            is_truncated: aws.read_need<bool>(v, "IsTruncated")?,
-            max_items: aws.read_need<i64>(v, "MaxItems")?,
+            traffic_policy_instances: aws.read_list<TrafficPolicyInstance>(d, at, "TrafficPolicyInstances", "TrafficPolicyInstance")? ?? [],
+            hosted_zone_id_marker: aws.read_opt<str>(d, at, "HostedZoneIdMarker")?,
+            traffic_policy_instance_name_marker: aws.read_opt<str>(d, at, "TrafficPolicyInstanceNameMarker")?,
+            traffic_policy_instance_type_marker: aws.read_opt<RRType>(d, at, "TrafficPolicyInstanceTypeMarker")?,
+            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
+            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
         }
     }
 }
@@ -4709,12 +4709,12 @@ pub struct ListTrafficPolicyVersionsResponse {
 }
 
 impl aws.FromXml for ListTrafficPolicyVersionsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListTrafficPolicyVersionsResponse {
-            traffic_policies: aws.read_list<TrafficPolicy>(v, "TrafficPolicies", "TrafficPolicy")? ?? [],
-            is_truncated: aws.read_need<bool>(v, "IsTruncated")?,
-            traffic_policy_version_marker: aws.read_need<str>(v, "TrafficPolicyVersionMarker")?,
-            max_items: aws.read_need<i64>(v, "MaxItems")?,
+            traffic_policies: aws.read_list<TrafficPolicy>(d, at, "TrafficPolicies", "TrafficPolicy")? ?? [],
+            is_truncated: aws.read_need<bool>(d, at, "IsTruncated")?,
+            traffic_policy_version_marker: aws.read_need<str>(d, at, "TrafficPolicyVersionMarker")?,
+            max_items: aws.read_need<i64>(d, at, "MaxItems")?,
         }
     }
 }
@@ -4752,11 +4752,11 @@ pub struct ListVPCAssociationAuthorizationsResponse {
 }
 
 impl aws.FromXml for ListVPCAssociationAuthorizationsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListVPCAssociationAuthorizationsResponse {
-            hosted_zone_id: aws.read_need<str>(v, "HostedZoneId")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
-            vp_cs: aws.read_list<VPC>(v, "VPCs", "VPC")?,
+            hosted_zone_id: aws.read_need<str>(d, at, "HostedZoneId")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
+            vp_cs: aws.read_list<VPC>(d, at, "VPCs", "VPC")?,
         }
     }
 }
@@ -4768,9 +4768,9 @@ pub struct LocationSummary {
 }
 
 impl aws.FromXml for LocationSummary {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LocationSummary {
-            location_name: aws.read_opt<str>(v, "LocationName")?,
+            location_name: aws.read_opt<str>(d, at, "LocationName")?,
         }
     }
 }
@@ -4787,11 +4787,11 @@ pub struct QueryLoggingConfig {
 }
 
 impl aws.FromXml for QueryLoggingConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         QueryLoggingConfig {
-            id: aws.read_need<str>(v, "Id")?,
-            hosted_zone_id: aws.read_need<str>(v, "HostedZoneId")?,
-            cloud_watch_logs_log_group_arn: aws.read_need<str>(v, "CloudWatchLogsLogGroupArn")?,
+            id: aws.read_need<str>(d, at, "Id")?,
+            hosted_zone_id: aws.read_need<str>(d, at, "HostedZoneId")?,
+            cloud_watch_logs_log_group_arn: aws.read_need<str>(d, at, "CloudWatchLogsLogGroupArn")?,
         }
     }
 }
@@ -4830,9 +4830,9 @@ impl aws.ToXml for ResourceRecord {
 }
 
 impl aws.FromXml for ResourceRecord {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ResourceRecord {
-            value: aws.read_need<str>(v, "Value")?,
+            value: aws.read_need<str>(d, at, "Value")?,
         }
     }
 }
@@ -5170,24 +5170,24 @@ impl aws.ToXml for ResourceRecordSet {
 }
 
 impl aws.FromXml for ResourceRecordSet {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ResourceRecordSet {
-            name: aws.read_need<str>(v, "Name")?,
-            r#type: aws.read_need<RRType>(v, "Type")?,
-            set_identifier: aws.read_opt<str>(v, "SetIdentifier")?,
-            weight: aws.read_opt<i64>(v, "Weight")?,
-            r#region: aws.read_opt<ResourceRecordSetRegion>(v, "Region")?,
-            geo_location: aws.read_opt<GeoLocation>(v, "GeoLocation")?,
-            failover: aws.read_opt<ResourceRecordSetFailover>(v, "Failover")?,
-            multi_value_answer: aws.read_opt<bool>(v, "MultiValueAnswer")?,
-            ttl: aws.read_opt<i64>(v, "TTL")?,
-            resource_records: aws.read_list<ResourceRecord>(v, "ResourceRecords", "ResourceRecord")?,
-            alias_target: aws.read_opt<AliasTarget>(v, "AliasTarget")?,
-            health_check_id: aws.read_opt<str>(v, "HealthCheckId")?,
-            traffic_policy_instance_id: aws.read_opt<str>(v, "TrafficPolicyInstanceId")?,
-            cidr_routing_config: aws.read_opt<CidrRoutingConfig>(v, "CidrRoutingConfig")?,
-            geo_proximity_location: aws.read_opt<GeoProximityLocation>(v, "GeoProximityLocation")?,
-            az_affinity: aws.read_opt<AZAffinity>(v, "AZAffinity")?,
+            name: aws.read_need<str>(d, at, "Name")?,
+            r#type: aws.read_need<RRType>(d, at, "Type")?,
+            set_identifier: aws.read_opt<str>(d, at, "SetIdentifier")?,
+            weight: aws.read_opt<i64>(d, at, "Weight")?,
+            r#region: aws.read_opt<ResourceRecordSetRegion>(d, at, "Region")?,
+            geo_location: aws.read_opt<GeoLocation>(d, at, "GeoLocation")?,
+            failover: aws.read_opt<ResourceRecordSetFailover>(d, at, "Failover")?,
+            multi_value_answer: aws.read_opt<bool>(d, at, "MultiValueAnswer")?,
+            ttl: aws.read_opt<i64>(d, at, "TTL")?,
+            resource_records: aws.read_list<ResourceRecord>(d, at, "ResourceRecords", "ResourceRecord")?,
+            alias_target: aws.read_opt<AliasTarget>(d, at, "AliasTarget")?,
+            health_check_id: aws.read_opt<str>(d, at, "HealthCheckId")?,
+            traffic_policy_instance_id: aws.read_opt<str>(d, at, "TrafficPolicyInstanceId")?,
+            cidr_routing_config: aws.read_opt<CidrRoutingConfig>(d, at, "CidrRoutingConfig")?,
+            geo_proximity_location: aws.read_opt<GeoProximityLocation>(d, at, "GeoProximityLocation")?,
+            az_affinity: aws.read_opt<AZAffinity>(d, at, "AZAffinity")?,
         }
     }
 }
@@ -5221,15 +5221,15 @@ pub struct ResourceRecordSetChange {
 }
 
 impl aws.FromXml for ResourceRecordSetChange {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ResourceRecordSetChange {
-            change_id: aws.read_need<str>(v, "ChangeId")?,
-            operation: aws.read_need<ChangeHistoryOperation>(v, "Operation")?,
-            submitted_at: aws.read_need<str>(v, "SubmittedAt")?,
-            submitted_by: aws.read_opt<str>(v, "SubmittedBy")?,
-            request_id: aws.read_opt<str>(v, "RequestId")?,
-            action: aws.read_need<ChangeAction>(v, "Action")?,
-            resource_record_set: aws.read_need<ResourceRecordSet>(v, "ResourceRecordSet")?,
+            change_id: aws.read_need<str>(d, at, "ChangeId")?,
+            operation: aws.read_need<ChangeHistoryOperation>(d, at, "Operation")?,
+            submitted_at: aws.read_need<str>(d, at, "SubmittedAt")?,
+            submitted_by: aws.read_opt<str>(d, at, "SubmittedBy")?,
+            request_id: aws.read_opt<str>(d, at, "RequestId")?,
+            action: aws.read_need<ChangeAction>(d, at, "Action")?,
+            resource_record_set: aws.read_need<ResourceRecordSet>(d, at, "ResourceRecordSet")?,
         }
     }
 }
@@ -5244,7 +5244,7 @@ pub enum ResourceRecordSetFailover {
 
 impl aws.ToXml for ResourceRecordSetFailover { fn write(x: Self, mut out: str) { out.push(distilled.escape_xml(x.to_str())) } }
 
-impl aws.FromXml for ResourceRecordSetFailover { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ResourceRecordSetFailover.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ResourceRecordSetFailover { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ResourceRecordSetFailover.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>A protection for the resource record sets in a hosted zone that have the specified name and
 /// type. While the protection exists, Route 53 rejects <code>ChangeResourceRecordSets</code>
@@ -5259,11 +5259,11 @@ pub struct ResourceRecordSetProtection {
 }
 
 impl aws.FromXml for ResourceRecordSetProtection {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ResourceRecordSetProtection {
-            record_name: aws.read_need<str>(v, "RecordName")?,
-            record_type: aws.read_need<RRType>(v, "RecordType")?,
-            comment: aws.read_opt<str>(v, "Comment")?,
+            record_name: aws.read_need<str>(d, at, "RecordName")?,
+            record_type: aws.read_need<RRType>(d, at, "RecordType")?,
+            comment: aws.read_opt<str>(d, at, "Comment")?,
         }
     }
 }
@@ -5357,7 +5357,7 @@ pub enum ResourceRecordSetRegion {
 
 impl aws.ToXml for ResourceRecordSetRegion { fn write(x: Self, mut out: str) { out.push(distilled.escape_xml(x.to_str())) } }
 
-impl aws.FromXml for ResourceRecordSetRegion { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ResourceRecordSetRegion.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ResourceRecordSetRegion { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ResourceRecordSetRegion.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>A complex type containing a resource and its associated tags.</p>
 pub struct ResourceTagSet {
@@ -5373,11 +5373,11 @@ pub struct ResourceTagSet {
 }
 
 impl aws.FromXml for ResourceTagSet {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ResourceTagSet {
-            resource_type: aws.read_opt<TagResourceType>(v, "ResourceType")?,
-            resource_id: aws.read_opt<str>(v, "ResourceId")?,
-            tags: aws.read_list<Tag>(v, "Tags", "Tag")?,
+            resource_type: aws.read_opt<TagResourceType>(d, at, "ResourceType")?,
+            resource_id: aws.read_opt<str>(d, at, "ResourceId")?,
+            tags: aws.read_list<Tag>(d, at, "Tags", "Tag")?,
         }
     }
 }
@@ -5394,10 +5394,10 @@ pub struct ReusableDelegationSetLimit {
 }
 
 impl aws.FromXml for ReusableDelegationSetLimit {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ReusableDelegationSetLimit {
-            r#type: aws.read_need<ReusableDelegationSetLimitType>(v, "Type")?,
-            value: aws.read_need<i64>(v, "Value")?,
+            r#type: aws.read_need<ReusableDelegationSetLimitType>(d, at, "Type")?,
+            value: aws.read_need<i64>(d, at, "Value")?,
         }
     }
 }
@@ -5411,7 +5411,7 @@ pub enum ReusableDelegationSetLimitType {
 
 impl aws.ToXml for ReusableDelegationSetLimitType { fn write(x: Self, mut out: str) { out.push(distilled.escape_xml(x.to_str())) } }
 
-impl aws.FromXml for ReusableDelegationSetLimitType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ReusableDelegationSetLimitType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ReusableDelegationSetLimitType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ReusableDelegationSetLimitType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum RRType {
@@ -5438,7 +5438,7 @@ pub enum RRType {
 
 impl aws.ToXml for RRType { fn write(x: Self, mut out: str) { out.push(distilled.escape_xml(x.to_str())) } }
 
-impl aws.FromXml for RRType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { RRType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for RRType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { RRType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum Statistic {
@@ -5451,7 +5451,7 @@ pub enum Statistic {
     Other(str)
 }
 
-impl aws.FromXml for Statistic { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { Statistic.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for Statistic { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { Statistic.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>A complex type that contains the status that one Amazon Route 53 health checker reports and
 /// the time of the health check.</p>
@@ -5467,10 +5467,10 @@ pub struct StatusReport {
 }
 
 impl aws.FromXml for StatusReport {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         StatusReport {
-            status: aws.read_opt<str>(v, "Status")?,
-            checked_time: aws.read_opt<str>(v, "CheckedTime")?,
+            status: aws.read_opt<str>(d, at, "Status")?,
+            checked_time: aws.read_opt<str>(d, at, "CheckedTime")?,
         }
     }
 }
@@ -5498,11 +5498,11 @@ impl aws.ToXml for SubnetConfiguration {
 }
 
 impl aws.FromXml for SubnetConfiguration {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SubnetConfiguration {
-            subnet_id: aws.read_need<str>(v, "SubnetId")?,
-            availability_zone_id: aws.read_need<str>(v, "AvailabilityZoneId")?,
-            security_group_id_list: aws.read_list<str>(v, "SecurityGroupIdList", "SecurityGroupId")? ?? [],
+            subnet_id: aws.read_need<str>(d, at, "SubnetId")?,
+            availability_zone_id: aws.read_need<str>(d, at, "AvailabilityZoneId")?,
+            security_group_id_list: aws.read_list<str>(d, at, "SecurityGroupIdList", "SecurityGroupId")? ?? [],
         }
     }
 }
@@ -5534,10 +5534,10 @@ impl aws.ToXml for Tag {
 }
 
 impl aws.FromXml for Tag {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Tag {
-            key: aws.read_opt<str>(v, "Key")?,
-            value: aws.read_opt<str>(v, "Value")?,
+            key: aws.read_opt<str>(d, at, "Key")?,
+            value: aws.read_opt<str>(d, at, "Value")?,
         }
     }
 }
@@ -5553,7 +5553,7 @@ pub enum TagResourceType {
 
 impl aws.ToXml for TagResourceType { fn write(x: Self, mut out: str) { out.push(distilled.escape_xml(x.to_str())) } }
 
-impl aws.FromXml for TagResourceType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { TagResourceType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for TagResourceType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { TagResourceType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Gets the value that Amazon Route 53 returns in response to a DNS request for a specified
 /// record name and type. You can optionally specify the IP address of a DNS resolver, an EDNS0
@@ -5611,14 +5611,14 @@ pub struct TestDNSAnswerResponse {
 }
 
 impl aws.FromXml for TestDNSAnswerResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TestDNSAnswerResponse {
-            nameserver: aws.read_need<str>(v, "Nameserver")?,
-            record_name: aws.read_need<str>(v, "RecordName")?,
-            record_type: aws.read_need<RRType>(v, "RecordType")?,
-            record_data: aws.read_list<str>(v, "RecordData", "RecordDataEntry")? ?? [],
-            response_code: aws.read_need<str>(v, "ResponseCode")?,
-            protocol: aws.read_need<str>(v, "Protocol")?,
+            nameserver: aws.read_need<str>(d, at, "Nameserver")?,
+            record_name: aws.read_need<str>(d, at, "RecordName")?,
+            record_type: aws.read_need<RRType>(d, at, "RecordType")?,
+            record_data: aws.read_list<str>(d, at, "RecordData", "RecordDataEntry")? ?? [],
+            response_code: aws.read_need<str>(d, at, "ResponseCode")?,
+            protocol: aws.read_need<str>(d, at, "Protocol")?,
         }
     }
 }
@@ -5646,14 +5646,14 @@ pub struct TrafficPolicy {
 }
 
 impl aws.FromXml for TrafficPolicy {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TrafficPolicy {
-            id: aws.read_need<str>(v, "Id")?,
-            version: aws.read_need<i64>(v, "Version")?,
-            name: aws.read_need<str>(v, "Name")?,
-            r#type: aws.read_need<RRType>(v, "Type")?,
-            document: aws.read_need<str>(v, "Document")?,
-            comment: aws.read_opt<str>(v, "Comment")?,
+            id: aws.read_need<str>(d, at, "Id")?,
+            version: aws.read_need<i64>(d, at, "Version")?,
+            name: aws.read_need<str>(d, at, "Name")?,
+            r#type: aws.read_need<RRType>(d, at, "Type")?,
+            document: aws.read_need<str>(d, at, "Document")?,
+            comment: aws.read_opt<str>(d, at, "Comment")?,
         }
     }
 }
@@ -5694,17 +5694,17 @@ pub struct TrafficPolicyInstance {
 }
 
 impl aws.FromXml for TrafficPolicyInstance {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TrafficPolicyInstance {
-            id: aws.read_need<str>(v, "Id")?,
-            hosted_zone_id: aws.read_need<str>(v, "HostedZoneId")?,
-            name: aws.read_need<str>(v, "Name")?,
-            ttl: aws.read_need<i64>(v, "TTL")?,
-            state: aws.read_need<str>(v, "State")?,
-            message: aws.read_need<str>(v, "Message")?,
-            traffic_policy_id: aws.read_need<str>(v, "TrafficPolicyId")?,
-            traffic_policy_version: aws.read_need<i64>(v, "TrafficPolicyVersion")?,
-            traffic_policy_type: aws.read_need<RRType>(v, "TrafficPolicyType")?,
+            id: aws.read_need<str>(d, at, "Id")?,
+            hosted_zone_id: aws.read_need<str>(d, at, "HostedZoneId")?,
+            name: aws.read_need<str>(d, at, "Name")?,
+            ttl: aws.read_need<i64>(d, at, "TTL")?,
+            state: aws.read_need<str>(d, at, "State")?,
+            message: aws.read_need<str>(d, at, "Message")?,
+            traffic_policy_id: aws.read_need<str>(d, at, "TrafficPolicyId")?,
+            traffic_policy_version: aws.read_need<i64>(d, at, "TrafficPolicyVersion")?,
+            traffic_policy_type: aws.read_need<RRType>(d, at, "TrafficPolicyType")?,
         }
     }
 }
@@ -5727,13 +5727,13 @@ pub struct TrafficPolicySummary {
 }
 
 impl aws.FromXml for TrafficPolicySummary {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TrafficPolicySummary {
-            id: aws.read_need<str>(v, "Id")?,
-            name: aws.read_need<str>(v, "Name")?,
-            r#type: aws.read_need<RRType>(v, "Type")?,
-            latest_version: aws.read_need<i64>(v, "LatestVersion")?,
-            traffic_policy_count: aws.read_need<i64>(v, "TrafficPolicyCount")?,
+            id: aws.read_need<str>(d, at, "Id")?,
+            name: aws.read_need<str>(d, at, "Name")?,
+            r#type: aws.read_need<RRType>(d, at, "Type")?,
+            latest_version: aws.read_need<i64>(d, at, "LatestVersion")?,
+            traffic_policy_count: aws.read_need<i64>(d, at, "TrafficPolicyCount")?,
         }
     }
 }
@@ -5966,9 +5966,9 @@ pub struct UpdateHealthCheckResponse {
 }
 
 impl aws.FromXml for UpdateHealthCheckResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         UpdateHealthCheckResponse {
-            health_check: aws.read_need<HealthCheck>(v, "HealthCheck")?,
+            health_check: aws.read_need<HealthCheck>(d, at, "HealthCheck")?,
         }
     }
 }
@@ -5992,9 +5992,9 @@ pub struct UpdateHostedZoneCommentResponse {
 }
 
 impl aws.FromXml for UpdateHostedZoneCommentResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         UpdateHostedZoneCommentResponse {
-            hosted_zone: aws.read_need<HostedZone>(v, "HostedZone")?,
+            hosted_zone: aws.read_need<HostedZone>(d, at, "HostedZone")?,
         }
     }
 }
@@ -6032,7 +6032,7 @@ pub struct UpdateHostedZoneFeaturesResponse {
 }
 
 impl aws.FromXml for UpdateHostedZoneFeaturesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         UpdateHostedZoneFeaturesResponse {
         }
     }
@@ -6056,7 +6056,7 @@ pub struct UpdateHostedZoneTierResponse {
 }
 
 impl aws.FromXml for UpdateHostedZoneTierResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         UpdateHostedZoneTierResponse {
         }
     }
@@ -6082,9 +6082,9 @@ pub struct UpdateTrafficPolicyCommentResponse {
 }
 
 impl aws.FromXml for UpdateTrafficPolicyCommentResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         UpdateTrafficPolicyCommentResponse {
-            traffic_policy: aws.read_need<TrafficPolicy>(v, "TrafficPolicy")?,
+            traffic_policy: aws.read_need<TrafficPolicy>(d, at, "TrafficPolicy")?,
         }
     }
 }
@@ -6113,9 +6113,9 @@ pub struct UpdateTrafficPolicyInstanceResponse {
 }
 
 impl aws.FromXml for UpdateTrafficPolicyInstanceResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         UpdateTrafficPolicyInstanceResponse {
-            traffic_policy_instance: aws.read_need<TrafficPolicyInstance>(v, "TrafficPolicyInstance")?,
+            traffic_policy_instance: aws.read_need<TrafficPolicyInstance>(d, at, "TrafficPolicyInstance")?,
         }
     }
 }
@@ -6138,10 +6138,10 @@ impl aws.ToXml for VPC {
 }
 
 impl aws.FromXml for VPC {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         VPC {
-            vpc_region: aws.read_opt<VPCRegion>(v, "VPCRegion")?,
-            vpc_id: aws.read_opt<str>(v, "VPCId")?,
+            vpc_region: aws.read_opt<VPCRegion>(d, at, "VPCRegion")?,
+            vpc_id: aws.read_opt<str>(d, at, "VPCId")?,
         }
     }
 }
@@ -6201,4 +6201,4 @@ pub enum VPCRegion {
 
 impl aws.ToXml for VPCRegion { fn write(x: Self, mut out: str) { out.push(distilled.escape_xml(x.to_str())) } }
 
-impl aws.FromXml for VPCRegion { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { VPCRegion.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for VPCRegion { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { VPCRegion.from_str(aws.FromXml.read<str>(d, at)?) } }

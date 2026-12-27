@@ -56,6 +56,13 @@ pub struct ObjectError { pub message: str, pub code: Option<str>, pub response: 
 impl distilled.Categorized for ObjectConflict { fn has(x: Self, category: distilled.Category) -> bool { category is .Conflict } }
 impl distilled.Categorized for ObjectError { fn has(x: Self, category: distilled.Category) -> bool { distilled.status_is(x.response.status, category) } }
 
+/// How the API words a failure.
+pub const APPEND_OBJECT_WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/Error/Message", "/Message"], code_at: ["/Error/Code", "/Code"] }
+
+priv const APPEND_API: Vec<distilled.Api> = [.{ system: "archil-api", rules: [.{ id: 1, name: "ObjectError", when: [.Status(409)] }, .{ id: 0, name: "ObjectError" }], dialect: APPEND_OBJECT_WORDS }]
+
+priv const APPEND_OBJECT: Vec<distilled.Spec> = [.{ api: APPEND_API, name: "Archil.appendObject", method: "Objects/AppendObject", attributes: [("url.template", .Str("/{bucket}/{key}?append=true"))], hidden_in: [], hidden_out: [] }]
+
 /// Appends to a file, at most 1 MiB in a call. `bucket` is the disk's id, or `<disk>.<branch>`.
 /// It is sent once: a second try could append twice.
 pub fn append_object(keys: distilled.S3Keys, bucket: str, key: str, data: Vec<u8>, content_type: Option<str> = .None, posix: Posix = Posix {})
@@ -66,18 +73,18 @@ pub fn append_object(keys: distilled.S3Keys, bucket: str, key: str, data: Vec<u8
     distilled.push_greedy_label(mut target, "key", key)?
     target.push("?append=true")
     let to = distilled.Endpoint {
-        base_url: distilled.trim_slashes(keys.endpoint), message_at: ["/Error/Message", "/Message"], code_at: ["/Error/Code", "/Code"],
-        sign: .SigV4(distilled.SigV4 { key_id: keys.access_key_id.clone(), secret: keys.secret_access_key.clone(), session_token: keys.session_token.clone(), aws_region: keys.aws_region.clone(), signing_name: "s3" }),
+        base_url: distilled.trim_slashes(keys.endpoint)
+        sign: .SigV4(distilled.SigV4 { key_id: keys.access_key_id.clone(), secret: keys.secret_access_key.clone(), session_token: keys.session_token.clone(), aws_region: keys.aws_region.clone(), signing_name: "s3" })
     }
     if keys.authorization is .Some(own) { to.sign = .None; distilled.set_header(mut to, "authorization", "${own.expose()}") }
     let headers = posix.headers()
     if content_type is .Some(kind) { headers.push(("Content-Type", kind.clone())) }
     let call = distilled.Call { method: http.Method.Put, target, headers, accept: "", body: .Bytes { data: data.clone() } }
-    let op = distilled.Operation { name: "Archil.appendObject", method: "Objects/AppendObject", system: "archil-api", attributes: [("url.template", .Str("/{bucket}/{key}?append=true"))] }
-    if distilled.Telemetry.verbose() { op.tell([("bucket", .Str(bucket.clone())), ("key", .Str(key.clone())), ("content_type", distilled.told(content_type))], [], [], []) }
+    let about = distilled.About {}
+    if distilled.Telemetry.verbose() { about.told = [("bucket", .Str(bucket.clone())), ("key", .Str(key.clone())), ("content_type", distilled.told(content_type))] }
     provide { distilled.Retry.Off } {
-        match move distilled.execute(op, to, call, { f => distilled.Match { id: if f.status() == 409 { 1 } else { 0 }, name: "ObjectError" } }, { _, _ => .Ok(()) })? {
-            .Done(_) => {}
+        match move distilled.call(APPEND_OBJECT, to, move call, move about)? {
+            .Got(got) => got.nothing()
             .Failed { failure, found } => {
                 if found.id == 1 { fail ObjectConflict { key: key.clone(), message: failure.message.clone() } }
                 fail ObjectError { message: failure.message.clone(), code: failure.code.clone(), response: failure.response.clone() }

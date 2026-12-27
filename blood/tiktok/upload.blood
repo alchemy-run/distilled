@@ -23,6 +23,13 @@ pub struct UploadResult {
 
 priv struct Answered { status: u16, content_range: Option<str>, text: str }
 
+/// How the API words a failure.
+pub const UPLOAD_VIDEO_CHUNK_WORDS: distilled.Dialect = distilled.Dialect { no_accept: true, message_at: ["/error/message", ""] }
+
+priv const VIDEO_API: Vec<distilled.Api> = [.{ system: "tiktok-api", rules: [.{ id: 0, name: "TiktokUploadError" }], dialect: UPLOAD_VIDEO_CHUNK_WORDS }]
+
+priv const UPLOAD_VIDEO_CHUNK: Vec<distilled.Spec> = [.{ api: VIDEO_API, name: "Tiktok.uploadVideoChunk", method: "Tiktok/UploadVideoChunk", attributes: [], hidden_in: [], hidden_out: [] }]
+
 /// Sends one chunk, which starts at `start` in a video of `total` bytes. `content_type` is
 /// `video/mp4`, `video/quicktime` or `video/webm`.
 pub fn upload_video_chunk(upload_url: str, data: [u8], content_type: str, start: u64, total: u64) -> UploadResult
@@ -32,12 +39,15 @@ pub fn upload_video_chunk(upload_url: str, data: [u8], content_type: str, start:
     let end = start + data.len() - 1
     if end >= total { fail distilled.InvalidInput { member: "start", message: "invalid byte range $start-$end/$total" } }
     // The URL is signed, so it is sent as it is: the endpoint is all of it.
-    let to = distilled.Endpoint { base_url: upload_url.clone(), no_accept: true, message_at: ["/error/message", ""] }
+    let to = distilled.Endpoint { base_url: upload_url.clone() }
     let call = distilled.Call { method: http.Method.Put, target: "", accept: "", headers: [("Content-Type", content_type.clone()), ("Content-Range", "bytes $start-$end/$total")], body: .Bytes { data: data.to_vec() } }
-    let op = distilled.Operation { name: "Tiktok.uploadVideoChunk", method: "Tiktok/UploadVideoChunk", system: "tiktok-api", attributes: [] }
-    if distilled.Telemetry.verbose() { op.tell([("upload_url", distilled.told_secret(true)), ("content_type", .Str(content_type.clone())), ("range", .Str("$start-$end/$total"))], [], [], []) }
-    match move distilled.execute(op, to, call, { _ => distilled.Match { id: 0, name: "TiktokUploadError" } }, { res, _mode => .Ok((res.status, res.headers.get("content-range"))) })? {
-        .Done(answer) => UploadResult { status: answer.0, complete: answer.0 != 206, content_range: answer.1 }
+    let about = distilled.About {}
+    if distilled.Telemetry.verbose() { about.told = [("upload_url", distilled.told_secret(true)), ("content_type", .Str(content_type.clone())), ("range", .Str("$start-$end/$total"))] }
+    match move distilled.call(UPLOAD_VIDEO_CHUNK, to, move call, move about)? {
+        .Got(got) => {
+            got.nothing()
+            UploadResult { status: got.response.status, complete: got.response.status != 206, content_range: got.response.headers.get("content-range") }
+        }
         .Failed { failure, .. } => {
             let text = std.text.trim(failure.response.body)
             fail TiktokUploadError { message: if text == "" { "TikTok video upload failed with HTTP ${failure.status()}" } else { text }, status: failure.status(), content_range: failure.response.headers.get("content-range") }

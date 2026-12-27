@@ -1,7 +1,10 @@
 /// Microsoft Entra ID's token endpoint, which reads the application's credentials from the body.
 namespace microsoft
 
+/// How the API words a failure.
+pub const PUBLIC_WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/error_description", "/error/message", "/error"], code_at: ["/error", "/error/code"], no_accept: true }
+
 /// Serves `MicrosoftGraphPublicProtocol`.
 pub fn public_endpoint() -> distilled.Endpoint {
-    distilled.Endpoint { base_url: "https://login.microsoftonline.com", message_at: ["/error_description", "/error/message", "/error"], code_at: ["/error", "/error/code"], no_accept: true }
+    distilled.Endpoint { base_url: "https://login.microsoftonline.com" }
 }

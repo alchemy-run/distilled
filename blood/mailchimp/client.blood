@@ -44,15 +44,20 @@ pub fn Config.base(config: Config) -> str {
     "https://${config.server_prefix}.api.mailchimp.com/3.0"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/detail", "/title"]
+    code_at: ["/code"]
+    words: .Problem
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("authorization", "Basic ${std.enc.base64_str("anystring:${config.api_key.expose()}", .Standard)}")],
-        message_at: ["/detail", "/title"],
-        code_at: ["/code"],
-        words: .Problem,
+        
     }
     distilled.add_headers(mut to, config.headers)
     to

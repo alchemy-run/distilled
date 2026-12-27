@@ -41,15 +41,20 @@ pub fn Config.base(config: Config) -> str {
     "https://api.supabase.com"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/message"]
+    code_at: ["/code"]
+    no_accept: true
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("authorization", "Bearer ${config.access_token.expose()}")],
-        no_accept: true,
-        message_at: ["/message"],
-        code_at: ["/code"],
+        
     }
     distilled.add_headers(mut to, config.headers)
     to

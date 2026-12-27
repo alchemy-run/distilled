@@ -3,23 +3,24 @@ namespace aws.s3
 
 /// Where the service is in the caller's region.
 pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {
-    let at = aws.current_region()?
-    if at == "aws-global" { return aws.rest_xml(aws.endpoint_at("s3", "https://s3.amazonaws.com", "us-east-1")?) }
-    if at.starts_with("cn-") || at == "aws-cn-global" { return aws.rest_xml(aws.endpoint_at("s3", "https://s3.{region}.amazonaws.com.cn", "{region}")?) }
-    if at.starts_with("us-iso-") || at == "aws-iso-global" { return aws.rest_xml(aws.endpoint_at("s3", "https://s3.{region}.c2s.ic.gov", "{region}")?) }
-    if at.starts_with("us-isob-") || at == "aws-iso-b-global" { return aws.rest_xml(aws.endpoint_at("s3", "https://s3.{region}.sc2s.sgov.gov", "{region}")?) }
-    if at.starts_with("us-isof-") || at == "aws-iso-f-global" { return aws.rest_xml(aws.endpoint_at("s3", "https://s3.{region}.csp.hci.ic.gov", "{region}")?) }
-    if at.starts_with("eu-isoe-") || at == "aws-iso-e-global" { return aws.rest_xml(aws.endpoint_at("s3", "https://s3.{region}.cloud.adc-e.uk", "{region}")?) }
-    if at.starts_with("eusc-") || at == "aws-eusc-global" { return aws.rest_xml(aws.endpoint_at("s3", "https://s3.{region}.amazonaws.eu", "{region}")?) }
-    aws.rest_xml(aws.endpoint_at("s3", "https://s3.{region}.amazonaws.com", "{region}")?)
+    let config = aws.Credentials.resolve()?
+    let at = config.aws_region.clone()
+    if at == "aws-global" { return aws.endpoint_of(move config, "s3", .{ url: "https://s3.amazonaws.com", signing_region: .Some("us-east-1") }) }
+    if at.starts_with("cn-") || at == "aws-cn-global" { return aws.endpoint_of(move config, "s3", .{ url: "https://s3.${at}.amazonaws.com.cn" }) }
+    if at.starts_with("us-iso-") || at == "aws-iso-global" { return aws.endpoint_of(move config, "s3", .{ url: "https://s3.${at}.c2s.ic.gov" }) }
+    if at.starts_with("us-isob-") || at == "aws-iso-b-global" { return aws.endpoint_of(move config, "s3", .{ url: "https://s3.${at}.sc2s.sgov.gov" }) }
+    if at.starts_with("us-isof-") || at == "aws-iso-f-global" { return aws.endpoint_of(move config, "s3", .{ url: "https://s3.${at}.csp.hci.ic.gov" }) }
+    if at.starts_with("eu-isoe-") || at == "aws-iso-e-global" { return aws.endpoint_of(move config, "s3", .{ url: "https://s3.${at}.cloud.adc-e.uk" }) }
+    if at.starts_with("eusc-") || at == "aws-eusc-global" { return aws.endpoint_of(move config, "s3", .{ url: "https://s3.${at}.amazonaws.eu" }) }
+    aws.endpoint_of(move config, "s3", .{ url: "https://s3.${at}.amazonaws.com" })
 }
 
 /// Where a call goes, by what it names: the service's own rules.
 pub fn endpoint_for(bucket: Option<str>, use_object_lambda_endpoint: Option<bool>, disable_access_points: Option<bool>, use_s3_express_control_endpoint: Option<bool>, disable_s3_express_session_auth: Option<bool>) -> distilled.Endpoint needs { aws.Credentials } fails { distilled.InvalidInput, distilled.CredentialsError } {
     let config = aws.Credentials.resolve()?
-    if config.endpoint_url is .Some(_) { return aws.rest_xml(aws.endpoint_of(move config, "s3", aws.rules.Place { url: "" })) }
+    if config.endpoint_url is .Some(_) { return aws.endpoint_of(move config, "s3", aws.rules.Place { url: "" }) }
     let place = place_of(config.aws_region, bucket, use_object_lambda_endpoint, disable_access_points, use_s3_express_control_endpoint, disable_s3_express_session_auth)?
-    aws.rest_xml(aws.endpoint_of(move config, "s3", move place))
+    aws.endpoint_of(move config, "s3", move place)
 }
 
 /// AWS's rules for this service's endpoints.

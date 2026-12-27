@@ -158,73 +158,56 @@ impl distilled.Categorized for ApiError {
     } }
 }
 
-/// The service's errors whose matchers have 3 constraints.
-pub fn api_match_3(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.body_is("/error/code", "invalid_param") { return .Some(distilled.Match { id: 4, name: "BadRequest" }) }
-    if f.body_is("/error/code", "invalid_params") { return .Some(distilled.Match { id: 4, name: "BadRequest" }) }
-    if f.body_is("/error/code", "rate_limit_exceeded") { return .Some(distilled.Match { id: 7, name: "TooManyRequests", transient: true, throttling: true }) }
-    if f.body_is("/error/code", "internal_error") { return .Some(distilled.Match { id: 9, name: "InternalServerError", transient: true }) }
-    if f.body_is("/error", "server_error") { return .Some(distilled.Match { id: 9, name: "InternalServerError", transient: true }) }
-    if f.body_is("/error", "temporarily_unavailable") { return .Some(distilled.Match { id: 11, name: "ServiceUnavailable", transient: true }) }
-    if f.body_is("/error/code", "access_token_invalid") { return .Some(distilled.Match { id: 13, name: "AccessTokenInvalid" }) }
-    if f.body_is("/error/code", "scope_not_authorized") { return .Some(distilled.Match { id: 14, name: "ScopeNotAuthorized" }) }
-    if f.body_is("/error/code", "scope_permission_missed") { return .Some(distilled.Match { id: 15, name: "ScopePermissionMissed" }) }
-    if f.body_is("/error/code", "client_not_authorized") { return .Some(distilled.Match { id: 16, name: "ClientNotAuthorized" }) }
-    if f.body_is("/error/code", "unaudited_client_can_only_post_to_private_accounts") { return .Some(distilled.Match { id: 17, name: "UnauditedClientCanOnlyPostToPrivateAccounts" }) }
-    if f.body_is("/error/code", "url_ownership_unverified") { return .Some(distilled.Match { id: 18, name: "UrlOwnershipUnverified" }) }
-    if f.body_is("/error/code", "privacy_level_option_mismatch") { return .Some(distilled.Match { id: 19, name: "PrivacyLevelOptionMismatch" }) }
-    if f.body_is("/error/code", "spam_risk_too_many_posts") { return .Some(distilled.Match { id: 20, name: "SpamRiskTooManyPosts" }) }
-    if f.body_is("/error/code", "spam_risk_too_many_pending_share") { return .Some(distilled.Match { id: 21, name: "SpamRiskTooManyPendingShare" }) }
-    if f.body_is("/error/code", "spam_risk_user_banned_from_posting") { return .Some(distilled.Match { id: 22, name: "SpamRiskUserBannedFromPosting" }) }
-    if f.body_is("/error/code", "reached_active_user_cap") { return .Some(distilled.Match { id: 23, name: "ReachedActiveUserCap" }) }
-    if f.body_is("/error/code", "app_version_check_failed") { return .Some(distilled.Match { id: 24, name: "AppVersionCheckFailed" }) }
-    if f.body_is("/error/code", "invalid_publish_id") { return .Some(distilled.Match { id: 25, name: "InvalidPublishId" }) }
-    if f.body_is("/error/code", "token_not_authorized_for_specified_publish_id") { return .Some(distilled.Match { id: 26, name: "TokenNotAuthorizedForSpecifiedPublishId" }) }
-    if f.body_is("/error/code", "publish_not_cancellable") { return .Some(distilled.Match { id: 27, name: "PublishNotCancellable" }) }
-    if f.body_is("/error/code", "invalid_file_upload") { return .Some(distilled.Match { id: 28, name: "InvalidFileUpload" }) }
-    if f.body_is("/error/code", "file_format_check_failed") { return .Some(distilled.Match { id: 29, name: "FileFormatCheckFailed" }) }
-    if f.body_is("/error/code", "picture_size_check_failed") { return .Some(distilled.Match { id: 30, name: "PictureSizeCheckFailed" }) }
-    if f.body_is("/error/code", "video_pull_failed") { return .Some(distilled.Match { id: 31, name: "VideoPullFailed" }) }
-    if f.body_is("/error/code", "photo_pull_failed") { return .Some(distilled.Match { id: 32, name: "PhotoPullFailed" }) }
-    .None
-}
+/// The errors any operation can return, by rank.
+pub const API_RULES: Vec<distilled.Rule> = [
+    .{ id: 4, name: "BadRequest", rank: 3, when: [.BodyIs { at: "/error/code", is: "invalid_param" }] }
+    .{ id: 4, name: "BadRequest", rank: 3, when: [.BodyIs { at: "/error/code", is: "invalid_params" }] }
+    .{ id: 7, name: "TooManyRequests", rank: 3, when: [.BodyIs { at: "/error/code", is: "rate_limit_exceeded" }], transient: true, throttling: true }
+    .{ id: 9, name: "InternalServerError", rank: 3, when: [.BodyIs { at: "/error/code", is: "internal_error" }], transient: true }
+    .{ id: 9, name: "InternalServerError", rank: 3, when: [.BodyIs { at: "/error", is: "server_error" }], transient: true }
+    .{ id: 11, name: "ServiceUnavailable", rank: 3, when: [.BodyIs { at: "/error", is: "temporarily_unavailable" }], transient: true }
+    .{ id: 13, name: "AccessTokenInvalid", rank: 3, when: [.BodyIs { at: "/error/code", is: "access_token_invalid" }] }
+    .{ id: 14, name: "ScopeNotAuthorized", rank: 3, when: [.BodyIs { at: "/error/code", is: "scope_not_authorized" }] }
+    .{ id: 15, name: "ScopePermissionMissed", rank: 3, when: [.BodyIs { at: "/error/code", is: "scope_permission_missed" }] }
+    .{ id: 16, name: "ClientNotAuthorized", rank: 3, when: [.BodyIs { at: "/error/code", is: "client_not_authorized" }] }
+    .{ id: 17, name: "UnauditedClientCanOnlyPostToPrivateAccounts", rank: 3, when: [.BodyIs { at: "/error/code", is: "unaudited_client_can_only_post_to_private_accounts" }] }
+    .{ id: 18, name: "UrlOwnershipUnverified", rank: 3, when: [.BodyIs { at: "/error/code", is: "url_ownership_unverified" }] }
+    .{ id: 19, name: "PrivacyLevelOptionMismatch", rank: 3, when: [.BodyIs { at: "/error/code", is: "privacy_level_option_mismatch" }] }
+    .{ id: 20, name: "SpamRiskTooManyPosts", rank: 3, when: [.BodyIs { at: "/error/code", is: "spam_risk_too_many_posts" }] }
+    .{ id: 21, name: "SpamRiskTooManyPendingShare", rank: 3, when: [.BodyIs { at: "/error/code", is: "spam_risk_too_many_pending_share" }] }
+    .{ id: 22, name: "SpamRiskUserBannedFromPosting", rank: 3, when: [.BodyIs { at: "/error/code", is: "spam_risk_user_banned_from_posting" }] }
+    .{ id: 23, name: "ReachedActiveUserCap", rank: 3, when: [.BodyIs { at: "/error/code", is: "reached_active_user_cap" }] }
+    .{ id: 24, name: "AppVersionCheckFailed", rank: 3, when: [.BodyIs { at: "/error/code", is: "app_version_check_failed" }] }
+    .{ id: 25, name: "InvalidPublishId", rank: 3, when: [.BodyIs { at: "/error/code", is: "invalid_publish_id" }] }
+    .{ id: 26, name: "TokenNotAuthorizedForSpecifiedPublishId", rank: 3, when: [.BodyIs { at: "/error/code", is: "token_not_authorized_for_specified_publish_id" }] }
+    .{ id: 27, name: "PublishNotCancellable", rank: 3, when: [.BodyIs { at: "/error/code", is: "publish_not_cancellable" }] }
+    .{ id: 28, name: "InvalidFileUpload", rank: 3, when: [.BodyIs { at: "/error/code", is: "invalid_file_upload" }] }
+    .{ id: 29, name: "FileFormatCheckFailed", rank: 3, when: [.BodyIs { at: "/error/code", is: "file_format_check_failed" }] }
+    .{ id: 30, name: "PictureSizeCheckFailed", rank: 3, when: [.BodyIs { at: "/error/code", is: "picture_size_check_failed" }] }
+    .{ id: 31, name: "VideoPullFailed", rank: 3, when: [.BodyIs { at: "/error/code", is: "video_pull_failed" }] }
+    .{ id: 32, name: "PhotoPullFailed", rank: 3, when: [.BodyIs { at: "/error/code", is: "photo_pull_failed" }] }
+    .{ id: 33, name: "TiktokApiError", rank: 2, when: [.BodyMatches { at: "/error/code", pattern: "." }] }
+    .{ id: 34, name: "TiktokOAuthError", rank: 2, when: [.BodyMatches { at: "/error", pattern: "." }] }
+    .{ id: 1, name: "Unauthorized", rank: 1, when: [.Status(401)] }
+    .{ id: 2, name: "Forbidden", rank: 1, when: [.Status(403)] }
+    .{ id: 3, name: "NotFound", rank: 1, when: [.Status(404)] }
+    .{ id: 4, name: "BadRequest", rank: 1, when: [.Status(400)] }
+    .{ id: 5, name: "Conflict", rank: 1, when: [.Status(409)] }
+    .{ id: 6, name: "UnprocessableEntity", rank: 1, when: [.Status(422)] }
+    .{ id: 7, name: "TooManyRequests", rank: 1, when: [.Status(429)], transient: true, throttling: true }
+    .{ id: 8, name: "Locked", rank: 1, when: [.Status(423)], transient: true }
+    .{ id: 9, name: "InternalServerError", rank: 1, when: [.Status(500)], transient: true }
+    .{ id: 10, name: "BadGateway", rank: 1, when: [.Status(502)], transient: true }
+    .{ id: 11, name: "ServiceUnavailable", rank: 1, when: [.Status(503)], transient: true }
+    .{ id: 12, name: "GatewayTimeout", rank: 1, when: [.Status(408)], transient: true }
+    .{ id: 12, name: "GatewayTimeout", rank: 1, when: [.Status(504)], transient: true }
+    .{ id: 0, name: "UnknownTiktokError", when: [.Status(501)] }
+    .{ id: 0, name: "UnknownTiktokError", when: [.Status(505)] }
+    .{ id: 9, name: "InternalServerError", when: [.StatusFrom(500)], transient: true }
+    .{ id: 0, name: "UnknownTiktokError" }
+]
 
-/// The service's errors whose matchers have 2 constraints.
-pub fn api_match_2(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.body_matches("/error/code", ".") { return .Some(distilled.Match { id: 33, name: "TiktokApiError" }) }
-    if f.body_matches("/error", ".") { return .Some(distilled.Match { id: 34, name: "TiktokOAuthError" }) }
-    .None
-}
-
-/// The service's errors whose matchers have 1 constraint.
-pub fn api_match_1(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.status() == 401 { return .Some(distilled.Match { id: 1, name: "Unauthorized" }) }
-    if f.status() == 403 { return .Some(distilled.Match { id: 2, name: "Forbidden" }) }
-    if f.status() == 404 { return .Some(distilled.Match { id: 3, name: "NotFound" }) }
-    if f.status() == 400 { return .Some(distilled.Match { id: 4, name: "BadRequest" }) }
-    if f.status() == 409 { return .Some(distilled.Match { id: 5, name: "Conflict" }) }
-    if f.status() == 422 { return .Some(distilled.Match { id: 6, name: "UnprocessableEntity" }) }
-    if f.status() == 429 { return .Some(distilled.Match { id: 7, name: "TooManyRequests", transient: true, throttling: true }) }
-    if f.status() == 423 { return .Some(distilled.Match { id: 8, name: "Locked", transient: true }) }
-    if f.status() == 500 { return .Some(distilled.Match { id: 9, name: "InternalServerError", transient: true }) }
-    if f.status() == 502 { return .Some(distilled.Match { id: 10, name: "BadGateway", transient: true }) }
-    if f.status() == 503 { return .Some(distilled.Match { id: 11, name: "ServiceUnavailable", transient: true }) }
-    if f.status() == 408 { return .Some(distilled.Match { id: 12, name: "GatewayTimeout", transient: true }) }
-    if f.status() == 504 { return .Some(distilled.Match { id: 12, name: "GatewayTimeout", transient: true }) }
-    .None
-}
-
-/// Which of the service's errors a failure is.
-pub fn api_match(f: distilled.Failure) -> distilled.Match {
-    if api_match_3(f) is .Some(m) { return m.clone() }
-    if api_match_2(f) is .Some(m) { return m.clone() }
-    if api_match_1(f) is .Some(m) { return m.clone() }
-    if f.status() is 501 | 505 { return distilled.Match { id: 0, name: "UnknownTiktokError" } }
-    if f.status() >= 500 { return distilled.Match { id: 9, name: "InternalServerError", transient: true } }
-    distilled.Match { id: 0, name: "UnknownTiktokError" }
-}
-
-/// The error [[api_match]] numbered `id`.
+/// The error numbered `id` in [[API_RULES]].
 pub fn api_error(id: u64, f: distilled.Failure) -> ApiError {
     let message = f.message.clone()
     let code = f.code.clone()

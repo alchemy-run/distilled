@@ -17,14 +17,18 @@ pub layer Deployment.Of(move config: DeploymentConfig): Deployment {
     fn resolve() -> DeploymentConfig { config.clone() }
 }
 
+/// How the API words a failure.
+pub const DEPLOYMENT_WORDS: distilled.Dialect = distilled.Dialect {}
+
 /// Serves `ConvexDeploymentProtocol`.
 pub fn deployment_endpoint() -> distilled.Endpoint needs { Deployment } fails { distilled.ConfigError } {
     let config = Deployment.resolve()
     let .Some(token) = config.token else { fail distilled.ConfigError { message: "this Convex API needs the deployment's token" } }
-    distilled.Endpoint {
-        base_url: "${distilled.trim_slashes(config.url)}/api/v1", headers: [("authorization", "Convex ${token.expose()}")],
-    }
+    distilled.Endpoint { base_url: "${distilled.trim_slashes(config.url)}/api/v1", headers: [("authorization", "Convex ${token.expose()}")] }
 }
+
+/// How the API words a failure.
+pub const FUNCTIONS_WORDS: distilled.Dialect = distilled.Dialect {}
 
 /// Serves `ConvexFunctionsProtocol`.
 pub fn functions_endpoint() -> distilled.Endpoint needs { Deployment } {

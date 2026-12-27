@@ -24,51 +24,6 @@ pub enum Propagation {
 @derive(Copy, std.Eq)
 pub enum SpanKind { Client, Producer, Consumer }
 
-/// The facts of one operation, as its generated code states them.
-pub struct Operation {
-    /// Span name, such as `Resend.GetEmail`.
-    pub name: str
-    /// `rpc.method`, such as `Resend/GetEmail`.
-    pub method: str
-    /// `rpc.system.name`
-    pub system: str
-    pub kind: SpanKind = .Client
-    pub propagation: Propagation = .W3c
-    /// Fixed attributes, then those read from the input. Never a secret.
-    pub attributes: Vec<(str, Attr)> = []
-    /// Response headers recorded as attributes: header, attribute. An `http.response.header.*`
-    /// one is a list, as the conventions have it.
-    pub response_headers: Vec<(str, str)> = []
-    /// What the host of a request says of it: a service that others speak too.
-    pub hosts: Vec<HostRule> = []
-    /// Attributes recorded under a second name: from, to.
-    pub copies: Vec<(str, str)> = []
-    /// The span, when the call's messages carry it and it had to begin before they were made.
-    pub begun: Option<Trace> = .None
-    /// The span lasts until a stream has been read, and not just until the response begins.
-    pub until_read: bool = false
-    /// Gets the seconds from the span's start to a stream's first item.
-    pub first_item: Option<str> = .None
-    /// The output member a stream is, for the span of its reading.
-    pub stream_member: str = ""
-    /// Attributes read from a stream's items.
-    pub item_facts: Vec<ItemFact> = []
-    /// Numbers over the retry policy in scope.
-    pub retry: RetryOverride = RetryOverride {}
-    /// For a layer that is [[Telemetry.verbose]]: the input and the output as JSON, whose secrets
-    /// read `<redacted>`.
-    pub input: str = ""
-    pub output: str = ""
-    /// What a request says outside its body.
-    pub told: Vec<(str, std.json.Value)> = []
-    /// The members, at any depth, that hold a secret: of the input, then of the output. `*` is all,
-    /// and what a call that says nothing of its secrets has.
-    pub hidden_in: Vec<str> = ["*"]
-    pub hidden_out: Vec<str> = ["*"]
-    /// The members of the output that are headers: the member, then the header.
-    pub headers_out: Vec<(str, str)> = []
-}
-
 /// How a value becomes an attribute's.
 @derive(Copy, std.Eq)
 pub enum Fact {
@@ -211,6 +166,9 @@ pub fn Trace.parse_xray(value: str) -> Option<Trace> {
 }
 
 pub shareable service Telemetry {
+    /// Whether anything is recorded or shown. A layer that answers `false` costs a call nothing:
+    /// what telemetry would be told is never put together.
+    fn records() -> bool { true }
     /// The operation is about to be called.
     fn start(op: Operation) -> Trace
     /// The call handles what another span sent, such as a message it received.
@@ -228,6 +186,7 @@ pub shareable service Telemetry {
 
 /// Records nothing.
 pub layer Telemetry.Off: Telemetry {
+    fn records() -> bool { false }
     fn start(op: Operation) -> Trace { Trace {} }
     fn link(trace: Trace, to: Trace, attributes: [(str, Attr)]) {}
     fn finish(trace: Trace, op: Operation, attributes: [(str, Attr)], error: Option<str>) {}

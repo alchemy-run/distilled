@@ -44,14 +44,19 @@ pub fn Config.base(config: Config) -> str {
     "https://api.x.com"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/detail", "/errors/0/message", "/title"]
+    code_at: ["/type"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("authorization", "Bearer ${config.bearer_token.expose()}")],
-        message_at: ["/detail", "/errors/0/message", "/title"],
-        code_at: ["/type"],
+        
     }
     distilled.add_headers(mut to, config.headers)
     to

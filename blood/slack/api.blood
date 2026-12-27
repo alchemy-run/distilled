@@ -78,58 +78,41 @@ impl distilled.Categorized for ApiError {
     } }
 }
 
-/// The service's errors whose matchers have 3 constraints.
-pub fn api_match_3(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.body_is("/error", "not_authed") { return .Some(distilled.Match { id: 1, name: "Unauthorized" }) }
-    if f.body_is("/error", "invalid_auth") { return .Some(distilled.Match { id: 1, name: "Unauthorized" }) }
-    if f.body_is("/error", "account_inactive") { return .Some(distilled.Match { id: 1, name: "Unauthorized" }) }
-    if f.body_is("/error", "token_revoked") { return .Some(distilled.Match { id: 1, name: "Unauthorized" }) }
-    if f.body_is("/error", "token_expired") { return .Some(distilled.Match { id: 1, name: "Unauthorized" }) }
-    if f.body_is("/error", "internal_error") { return .Some(distilled.Match { id: 9, name: "InternalServerError", transient: true }) }
-    if f.body_is("/error", "fatal_error") { return .Some(distilled.Match { id: 9, name: "InternalServerError", transient: true }) }
-    if f.body_is("/error", "service_unavailable") { return .Some(distilled.Match { id: 11, name: "ServiceUnavailable", transient: true }) }
-    if f.body_is("/error", "request_timeout") { return .Some(distilled.Match { id: 12, name: "GatewayTimeout", transient: true }) }
-    if f.body_is("/error", "rate_limited") { return .Some(distilled.Match { id: 14, name: "SlackRateLimited", transient: true, throttling: true }) }
-    if f.body_is("/error", "ratelimited") { return .Some(distilled.Match { id: 14, name: "SlackRateLimited", transient: true, throttling: true }) }
-    if f.status() == 429 { return .Some(distilled.Match { id: 14, name: "SlackRateLimited", transient: true, throttling: true }) }
-    .None
-}
+/// The errors any operation can return, by rank.
+pub const API_RULES: Vec<distilled.Rule> = [
+    .{ id: 1, name: "Unauthorized", rank: 3, when: [.BodyIs { at: "/error", is: "not_authed" }] }
+    .{ id: 1, name: "Unauthorized", rank: 3, when: [.BodyIs { at: "/error", is: "invalid_auth" }] }
+    .{ id: 1, name: "Unauthorized", rank: 3, when: [.BodyIs { at: "/error", is: "account_inactive" }] }
+    .{ id: 1, name: "Unauthorized", rank: 3, when: [.BodyIs { at: "/error", is: "token_revoked" }] }
+    .{ id: 1, name: "Unauthorized", rank: 3, when: [.BodyIs { at: "/error", is: "token_expired" }] }
+    .{ id: 9, name: "InternalServerError", rank: 3, when: [.BodyIs { at: "/error", is: "internal_error" }], transient: true }
+    .{ id: 9, name: "InternalServerError", rank: 3, when: [.BodyIs { at: "/error", is: "fatal_error" }], transient: true }
+    .{ id: 11, name: "ServiceUnavailable", rank: 3, when: [.BodyIs { at: "/error", is: "service_unavailable" }], transient: true }
+    .{ id: 12, name: "GatewayTimeout", rank: 3, when: [.BodyIs { at: "/error", is: "request_timeout" }], transient: true }
+    .{ id: 14, name: "SlackRateLimited", rank: 3, when: [.BodyIs { at: "/error", is: "rate_limited" }], transient: true, throttling: true }
+    .{ id: 14, name: "SlackRateLimited", rank: 3, when: [.BodyIs { at: "/error", is: "ratelimited" }], transient: true, throttling: true }
+    .{ id: 14, name: "SlackRateLimited", rank: 3, when: [.Status(429)], transient: true, throttling: true }
+    .{ id: 13, name: "SlackError", rank: 2, when: [.BodyMatches { at: "/error", pattern: "." }] }
+    .{ id: 1, name: "Unauthorized", rank: 1, when: [.Status(401)] }
+    .{ id: 2, name: "Forbidden", rank: 1, when: [.Status(403)] }
+    .{ id: 3, name: "NotFound", rank: 1, when: [.Status(404)] }
+    .{ id: 4, name: "BadRequest", rank: 1, when: [.Status(400)] }
+    .{ id: 5, name: "Conflict", rank: 1, when: [.Status(409)] }
+    .{ id: 6, name: "UnprocessableEntity", rank: 1, when: [.Status(422)] }
+    .{ id: 7, name: "TooManyRequests", rank: 1, when: [.Status(429)], transient: true, throttling: true }
+    .{ id: 8, name: "Locked", rank: 1, when: [.Status(423)], transient: true }
+    .{ id: 9, name: "InternalServerError", rank: 1, when: [.Status(500)], transient: true }
+    .{ id: 10, name: "BadGateway", rank: 1, when: [.Status(502)], transient: true }
+    .{ id: 11, name: "ServiceUnavailable", rank: 1, when: [.Status(503)], transient: true }
+    .{ id: 12, name: "GatewayTimeout", rank: 1, when: [.Status(408)], transient: true }
+    .{ id: 12, name: "GatewayTimeout", rank: 1, when: [.Status(504)], transient: true }
+    .{ id: 0, name: "Unknown", when: [.Status(501)] }
+    .{ id: 0, name: "Unknown", when: [.Status(505)] }
+    .{ id: 9, name: "InternalServerError", when: [.StatusFrom(500)], transient: true }
+    .{ id: 0, name: "Unknown" }
+]
 
-/// The service's errors whose matchers have 2 constraints.
-pub fn api_match_2(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.body_matches("/error", ".") { return .Some(distilled.Match { id: 13, name: "SlackError" }) }
-    .None
-}
-
-/// The service's errors whose matchers have 1 constraint.
-pub fn api_match_1(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.status() == 401 { return .Some(distilled.Match { id: 1, name: "Unauthorized" }) }
-    if f.status() == 403 { return .Some(distilled.Match { id: 2, name: "Forbidden" }) }
-    if f.status() == 404 { return .Some(distilled.Match { id: 3, name: "NotFound" }) }
-    if f.status() == 400 { return .Some(distilled.Match { id: 4, name: "BadRequest" }) }
-    if f.status() == 409 { return .Some(distilled.Match { id: 5, name: "Conflict" }) }
-    if f.status() == 422 { return .Some(distilled.Match { id: 6, name: "UnprocessableEntity" }) }
-    if f.status() == 429 { return .Some(distilled.Match { id: 7, name: "TooManyRequests", transient: true, throttling: true }) }
-    if f.status() == 423 { return .Some(distilled.Match { id: 8, name: "Locked", transient: true }) }
-    if f.status() == 500 { return .Some(distilled.Match { id: 9, name: "InternalServerError", transient: true }) }
-    if f.status() == 502 { return .Some(distilled.Match { id: 10, name: "BadGateway", transient: true }) }
-    if f.status() == 503 { return .Some(distilled.Match { id: 11, name: "ServiceUnavailable", transient: true }) }
-    if f.status() == 408 { return .Some(distilled.Match { id: 12, name: "GatewayTimeout", transient: true }) }
-    if f.status() == 504 { return .Some(distilled.Match { id: 12, name: "GatewayTimeout", transient: true }) }
-    .None
-}
-
-/// Which of the service's errors a failure is.
-pub fn api_match(f: distilled.Failure) -> distilled.Match {
-    if api_match_3(f) is .Some(m) { return m.clone() }
-    if api_match_2(f) is .Some(m) { return m.clone() }
-    if api_match_1(f) is .Some(m) { return m.clone() }
-    if f.status() is 501 | 505 { return distilled.Match { id: 0, name: "Unknown" } }
-    if f.status() >= 500 { return distilled.Match { id: 9, name: "InternalServerError", transient: true } }
-    distilled.Match { id: 0, name: "Unknown" }
-}
-
-/// The error [[api_match]] numbered `id`.
+/// The error numbered `id` in [[API_RULES]].
 pub fn api_error(id: u64, f: distilled.Failure) -> ApiError {
     let message = f.message.clone()
     let code = f.code.clone()

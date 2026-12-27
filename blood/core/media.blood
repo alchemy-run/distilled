@@ -152,6 +152,13 @@ pub enum Progress<T> {
     Complete(T)
 }
 
+/// What sending a chunk came to, before the answer that ends a session is read as its type.
+pub enum Sending {
+    Incomplete { next: u64 }
+    Whole { response: http.ClientResponse }
+    Failed { failure: Failure, found: Match }
+}
+
 /// The call that opens a session for a file, in place of one that sends it.
 pub fn open_session_call(mut to: Endpoint, call: Call, path: str, root: str, file: SessionFile) -> Call {
     let query = call.target.find("?") ?? call.target.len()
@@ -171,15 +178,15 @@ pub fn opened_session(res: http.ClientResponse) -> Result<Secret, http.ClientErr
 
 /// Sends one chunk to a session, or asks how much it has. A session that is gone answers 404 or
 /// 410, which is raised as the operation's own error.
-pub fn send_chunk<T>(to: Endpoint, session: Secret, chunk: Chunk, read: (Failure) -> Match, decode: (http.ClientResponse) -> Result<T, http.ClientError>) -> Outcome<Progress<T>>
+pub fn send_chunk(op: Vec<Spec>, to: Endpoint, session: Secret, chunk: Chunk) -> Sending
     needs { http.Client } fails { http.ClientError } {
     let url = session_url("https://www.googleapis.com/", .Some("${session.expose()}"))?
     let base = http.ClientRequest { method: http.Method.Put, url: url.clone(), timeout: Call { method: http.Method.Put, target: "" }.timeout }
     for h in to.headers { base.headers.set(h.0, h.1) ?? () }
     let res = put_to_session(base, url, chunk.bytes, content_range(chunk.offset, chunk.bytes.len(), chunk.size), chunk.content_type)?
-    if res.status == 308 { return .Done(.Incomplete { next: received_up_to(res.headers) }) }
-    if res.status >= 200 && res.status < 300 { return match decode(res) { .Ok(v) => .Done(.Complete(v)), .Err(e) => fail e } }
-    let failure = Failure.of(res, to)
-    let found = read(failure)
+    if res.status == 308 { return .Incomplete { next: received_up_to(res.headers) } }
+    if res.status >= 200 && res.status < 300 { return .Whole { response: res } }
+    let failure = Failure.of(res, op[0].api[0].dialect)
+    let found = error_of(op[0], failure)
     .Failed { failure, found }
 }

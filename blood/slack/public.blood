@@ -1,10 +1,14 @@
 /// The OAuth methods, which take an app's client ID and secret in place of a token.
 namespace slack
 
+/// How the API words a failure.
+pub const PUBLIC_WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/response_metadata/messages/0", "/errors/0", "/error"]
+    code_at: ["/error"]
+    fails_when: .Is { at: "/ok", is: "false" }
+}
+
 /// Serves `SlackPublicProtocol`.
 pub fn public_endpoint() -> distilled.Endpoint {
-    distilled.Endpoint {
-        base_url: "https://slack.com/api", message_at: ["/response_metadata/messages/0", "/errors/0", "/error"], code_at: ["/error"],
-        fails_when: .Is { at: "/ok", is: "false" },
-    }
+    distilled.Endpoint { base_url: "https://slack.com/api" }
 }

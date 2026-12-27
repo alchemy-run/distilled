@@ -36,6 +36,13 @@ priv fn upload_version(config: Config) -> str {
     last
 }
 
+/// How the API words a failure.
+pub const UPLOAD_WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/debug_info/message", "/error/message", "/message"] }
+
+priv const UPLOAD_API: Vec<distilled.Api> = [.{ system: "meta-api", rules: [.{ id: 0, name: "MetaUploadError" }], dialect: UPLOAD_WORDS }]
+
+priv const UPLOAD: Vec<distilled.Spec> = [.{ api: UPLOAD_API, name: "Meta.upload", method: "Meta/Upload", hidden_in: ["file_url"], hidden_out: [] }]
+
 priv fn upload(path: str, id: str, source: VideoSource, host: str) -> Option<str>
     needs { distilled.Runtime, Credentials } fails { MetaUploadError, distilled.InvalidInput, http.ClientError } {
     let config = Credentials.resolve()
@@ -43,7 +50,7 @@ priv fn upload(path: str, id: str, source: VideoSource, host: str) -> Option<str
     distilled.push_label(mut target, "version", upload_version(config))?
     target.push("/")
     distilled.push_label(mut target, "id", id)?
-    let to = distilled.Endpoint { base_url: distilled.trim_slashes(host), headers: [("authorization", "OAuth ${config.business_access_token.expose()}")], message_at: ["/debug_info/message", "/error/message", "/message"] }
+    let to = distilled.Endpoint { base_url: distilled.trim_slashes(host), headers: [("authorization", "OAuth ${config.business_access_token.expose()}")] }
     let headers: Vec<(str, str)> = []
     let body: http.ClientBody = match source {
         .Url(url) => { headers.push(("file_url", url.clone())); .Empty }
@@ -57,11 +64,12 @@ priv fn upload(path: str, id: str, source: VideoSource, host: str) -> Option<str
     let told: Vec<(str, std.json.Value)> = [("id", .Str(id.clone()))]
     for h in headers { told.push((h.0.clone(), .Str(h.1.clone()))) }
     let call = distilled.Call { method: http.Method.Post, target, headers, body }
-    let op = distilled.Operation { name: "Meta.upload", method: "Meta/Upload", system: "meta-api", attributes: [("url.template", .Str("/$path/{version}/{id}"))] }
-    if distilled.Telemetry.verbose() { op.tell(told, ["file_url"], [], []) }
-    match move distilled.execute(op, to, call, { _ => distilled.Match { id: 0, name: "MetaUploadError" } }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
+    let about = distilled.About { facts: [("url.template", .Str("/$path/{version}/{id}"))] }
+    if distilled.Telemetry.verbose() { about.told = told }
+    match move distilled.call(UPLOAD, to, move call, move about)? {
         .Failed { failure, .. } => fail refusal(failure.status(), std.json.Value.parse(failure.response.body) ?? .Null)
-        .Done(answer) => {
+        .Got(got) => {
+            let answer = got.json<std.json.Value>()?
             // It can refuse with a 200 too.
             if distilled.value_at(answer, "/debug_info") is .Some(_) || distilled.value_at(answer, "/error") is .Some(_) { fail refusal(200, answer) }
             let ok = distilled.value_at(answer, "/success") is .Some(v) && std.json.Value.encode(v) == "true"

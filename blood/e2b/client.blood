@@ -74,14 +74,19 @@ pub fn Config.base(config: Config) -> str {
     "https://api.e2b.app"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/message", "/error"]
+    code_at: ["/code"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [],
-        message_at: ["/message", "/error"],
-        code_at: ["/code"],
+        
     }
     match config.auth {
         .ApiKey(api_key) => { distilled.set_header(mut to, "x-api-key", "${api_key.expose()}") }

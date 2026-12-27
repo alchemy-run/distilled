@@ -44,16 +44,21 @@ pub fn Config.base(config: Config) -> str {
     "https://api.telegram.org/bot${config.bot_token.expose()}"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/description"]
+    code_at: ["/error_code"]
+    result_at: "/result"
+    wait_at: "/parameters/retry_after"
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [],
-        message_at: ["/description"],
-        code_at: ["/error_code"],
-        result_at: "/result",
-        wait_at: "/parameters/retry_after",
+        
     }
     distilled.add_headers(mut to, config.headers)
     to

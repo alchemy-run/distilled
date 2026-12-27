@@ -50,15 +50,19 @@ pub fn Config.base(config: Config) -> str {
     "https://api.whop.com/api/v1"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/error/message", "/error"]
+    code_at: ["/error/code", "/error/type"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("authorization", "Bearer ${config.api_key.expose()}"), ("api-version-date", "2026-12-22-1")],
-        message_at: ["/error/message", "/error"],
         public_headers: ["api-version-date"],
-        code_at: ["/error/code", "/error/type"],
     }
     if config.api_version_date is .Some(v) {
         distilled.set_header(mut to, "api-version-date", "${v}")

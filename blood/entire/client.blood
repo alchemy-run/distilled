@@ -50,15 +50,20 @@ pub fn Config.base(config: Config) -> str {
     "https://aws-us-east-2.api.entire.io"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/detail", "/error", "/title"]
+    code_at: ["/code", "/title"]
+    words: .Listed { place: .After { usual: "" }, between: "; ", lists: [distilled.Listed { at: "/errors", name: "/location", text: ["/message"] }] }
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("authorization", "Bearer ${config.token.expose()}")],
-        message_at: ["/detail", "/error", "/title"],
-        code_at: ["/code", "/title"],
-        words: .Listed { place: .After { usual: "" }, between: "; ", lists: [distilled.Listed { at: "/errors", name: "/location", text: ["/message"] }] },
+        
     }
     distilled.add_headers(mut to, config.headers)
     to

@@ -114,57 +114,40 @@ impl distilled.Categorized for ApiError {
     } }
 }
 
-/// The service's errors whose matchers have 3 constraints.
-pub fn api_match_3(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.status() == 400 && f.body_is("/name", "validation_error") && f.message.contains("API key is invalid") { return .Some(distilled.Match { id: 2, name: "InvalidApiKey" }) }
-    if f.status() == 401 && f.body_is("/name", "validation_error") && f.message.contains("API key is invalid") { return .Some(distilled.Match { id: 2, name: "InvalidApiKey" }) }
-    .None
-}
+/// The errors any operation can return, by rank.
+pub const API_RULES: Vec<distilled.Rule> = [
+    .{ id: 2, name: "InvalidApiKey", rank: 3, when: [.Status(400), .BodyIs { at: "/name", is: "validation_error" }, .MessageHas("API key is invalid")] }
+    .{ id: 2, name: "InvalidApiKey", rank: 3, when: [.Status(401), .BodyIs { at: "/name", is: "validation_error" }, .MessageHas("API key is invalid")] }
+    .{ id: 1, name: "MissingApiKey", rank: 2, when: [.Status(401), .BodyIs { at: "/name", is: "missing_api_key" }] }
+    .{ id: 3, name: "RestrictedApiKey", rank: 2, when: [.Status(401), .BodyIs { at: "/name", is: "restricted_api_key" }] }
+    .{ id: 4, name: "InactiveApiKey", rank: 2, when: [.Status(403), .BodyIs { at: "/name", is: "restricted_api_key" }] }
+    .{ id: 5, name: "SuspendedApiKey", rank: 2, when: [.Status(403), .BodyIs { at: "/name", is: "suspended_api_key" }] }
+    .{ id: 11, name: "ResourceLocked", rank: 2, when: [.Status(409), .BodyIs { at: "/name", is: "resource_locked" }], transient: true }
+    .{ id: 6, name: "InvalidPermission", rank: 1, when: [.BodyIs { at: "/name", is: "invalid_permission" }] }
+    .{ id: 7, name: "ValidationError", rank: 1, when: [.BodyIs { at: "/name", is: "validation_error" }] }
+    .{ id: 8, name: "MissingRequiredField", rank: 1, when: [.BodyIs { at: "/name", is: "missing_required_field" }] }
+    .{ id: 9, name: "MissingRequiredParameter", rank: 1, when: [.BodyIs { at: "/name", is: "missing_required_parameter" }] }
+    .{ id: 10, name: "InvalidParameter", rank: 1, when: [.BodyIs { at: "/name", is: "invalid_parameter" }] }
+    .{ id: 12, name: "Unauthorized", rank: 1, when: [.Status(401)] }
+    .{ id: 13, name: "Forbidden", rank: 1, when: [.Status(403)] }
+    .{ id: 14, name: "NotFound", rank: 1, when: [.Status(404)] }
+    .{ id: 15, name: "BadRequest", rank: 1, when: [.Status(400)] }
+    .{ id: 16, name: "Conflict", rank: 1, when: [.Status(409)] }
+    .{ id: 17, name: "UnprocessableEntity", rank: 1, when: [.Status(422)] }
+    .{ id: 18, name: "TooManyRequests", rank: 1, when: [.Status(429)], transient: true, throttling: true }
+    .{ id: 19, name: "Locked", rank: 1, when: [.Status(423)], transient: true }
+    .{ id: 20, name: "InternalServerError", rank: 1, when: [.Status(500)], transient: true }
+    .{ id: 21, name: "BadGateway", rank: 1, when: [.Status(502)], transient: true }
+    .{ id: 22, name: "ServiceUnavailable", rank: 1, when: [.Status(503)], transient: true }
+    .{ id: 23, name: "GatewayTimeout", rank: 1, when: [.Status(408)], transient: true }
+    .{ id: 23, name: "GatewayTimeout", rank: 1, when: [.Status(504)], transient: true }
+    .{ id: 0, name: "UnknownResendError", when: [.Status(501)] }
+    .{ id: 0, name: "UnknownResendError", when: [.Status(505)] }
+    .{ id: 20, name: "InternalServerError", when: [.StatusFrom(500)], transient: true }
+    .{ id: 0, name: "UnknownResendError" }
+]
 
-/// The service's errors whose matchers have 2 constraints.
-pub fn api_match_2(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.status() == 401 && f.body_is("/name", "missing_api_key") { return .Some(distilled.Match { id: 1, name: "MissingApiKey" }) }
-    if f.status() == 401 && f.body_is("/name", "restricted_api_key") { return .Some(distilled.Match { id: 3, name: "RestrictedApiKey" }) }
-    if f.status() == 403 && f.body_is("/name", "restricted_api_key") { return .Some(distilled.Match { id: 4, name: "InactiveApiKey" }) }
-    if f.status() == 403 && f.body_is("/name", "suspended_api_key") { return .Some(distilled.Match { id: 5, name: "SuspendedApiKey" }) }
-    if f.status() == 409 && f.body_is("/name", "resource_locked") { return .Some(distilled.Match { id: 11, name: "ResourceLocked", transient: true }) }
-    .None
-}
-
-/// The service's errors whose matchers have 1 constraint.
-pub fn api_match_1(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.body_is("/name", "invalid_permission") { return .Some(distilled.Match { id: 6, name: "InvalidPermission" }) }
-    if f.body_is("/name", "validation_error") { return .Some(distilled.Match { id: 7, name: "ValidationError" }) }
-    if f.body_is("/name", "missing_required_field") { return .Some(distilled.Match { id: 8, name: "MissingRequiredField" }) }
-    if f.body_is("/name", "missing_required_parameter") { return .Some(distilled.Match { id: 9, name: "MissingRequiredParameter" }) }
-    if f.body_is("/name", "invalid_parameter") { return .Some(distilled.Match { id: 10, name: "InvalidParameter" }) }
-    if f.status() == 401 { return .Some(distilled.Match { id: 12, name: "Unauthorized" }) }
-    if f.status() == 403 { return .Some(distilled.Match { id: 13, name: "Forbidden" }) }
-    if f.status() == 404 { return .Some(distilled.Match { id: 14, name: "NotFound" }) }
-    if f.status() == 400 { return .Some(distilled.Match { id: 15, name: "BadRequest" }) }
-    if f.status() == 409 { return .Some(distilled.Match { id: 16, name: "Conflict" }) }
-    if f.status() == 422 { return .Some(distilled.Match { id: 17, name: "UnprocessableEntity" }) }
-    if f.status() == 429 { return .Some(distilled.Match { id: 18, name: "TooManyRequests", transient: true, throttling: true }) }
-    if f.status() == 423 { return .Some(distilled.Match { id: 19, name: "Locked", transient: true }) }
-    if f.status() == 500 { return .Some(distilled.Match { id: 20, name: "InternalServerError", transient: true }) }
-    if f.status() == 502 { return .Some(distilled.Match { id: 21, name: "BadGateway", transient: true }) }
-    if f.status() == 503 { return .Some(distilled.Match { id: 22, name: "ServiceUnavailable", transient: true }) }
-    if f.status() == 408 { return .Some(distilled.Match { id: 23, name: "GatewayTimeout", transient: true }) }
-    if f.status() == 504 { return .Some(distilled.Match { id: 23, name: "GatewayTimeout", transient: true }) }
-    .None
-}
-
-/// Which of the service's errors a failure is.
-pub fn api_match(f: distilled.Failure) -> distilled.Match {
-    if api_match_3(f) is .Some(m) { return m.clone() }
-    if api_match_2(f) is .Some(m) { return m.clone() }
-    if api_match_1(f) is .Some(m) { return m.clone() }
-    if f.status() is 501 | 505 { return distilled.Match { id: 0, name: "UnknownResendError" } }
-    if f.status() >= 500 { return distilled.Match { id: 20, name: "InternalServerError", transient: true } }
-    distilled.Match { id: 0, name: "UnknownResendError" }
-}
-
-/// The error [[api_match]] numbered `id`.
+/// The error numbered `id` in [[API_RULES]].
 pub fn api_error(id: u64, f: distilled.Failure) -> ApiError {
     let message = f.message.clone()
     let code = f.code.clone()

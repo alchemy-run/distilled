@@ -26,15 +26,19 @@ pub layer StorageCredentials.Of(move config: StorageConfig): StorageCredentials 
     fn resolve() -> StorageConfig { config.clone() }
 }
 
+/// How the API words a failure.
+pub const STORAGE_WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/error/message", "/errorResponse/message", "/Message", "/message", "/detail", "/title", "/error"]
+    code_at: ["/ErrorKey", "/error/errorKey", "/errorResponse/errorKey", "/errorKey", "/code"]
+}
+
 /// Serves `BunnyStorageProtocol`.
 pub fn storage_endpoint(r#region: Option<str>) -> distilled.Endpoint needs { StorageCredentials } fails { distilled.InvalidInput } {
     let config = StorageCredentials.resolve()
     let at = std.text.lower(r#region ?? config.zone_region.clone())
     distilled.check_host_label("region", at)?
     distilled.Endpoint {
-        base_url: config.base_url ?? (if at == "de" { "https://storage.bunnycdn.com" } else { "https://$at.storage.bunnycdn.com" }),
-        headers: [("accesskey", "${config.password.expose()}")],
-        message_at: ["/error/message", "/errorResponse/message", "/Message", "/message", "/detail", "/title", "/error"],
-        code_at: ["/ErrorKey", "/error/errorKey", "/errorResponse/errorKey", "/errorKey", "/code"],
+        base_url: config.base_url ?? (if at == "de" { "https://storage.bunnycdn.com" } else { "https://$at.storage.bunnycdn.com" })
+        headers: [("accesskey", "${config.password.expose()}")]
     }
 }

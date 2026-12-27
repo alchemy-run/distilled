@@ -237,7 +237,7 @@ pub struct ObjectAttrs {
     attrs: distilled.ObjectAttrs,
     outputs: ["default", "impl std.Json for {T}"],
     uses: [
-        std.Json, std.json.put, std.json.raw_value_at, distilled.missing, distilled.numbered,
+        std.Json, std.json.put, distilled.missing, distilled.Members, distilled.members_at, distilled.numbered_in,
         distilled.put_member, distilled.put_optional, distilled.put_patch, distilled.put_members, distilled.put_numbered,
         distilled.member, distilled.optional, distilled.patched, distilled.rest_of,
     ],
@@ -297,28 +297,92 @@ pub fn put_numbered<T: std.Json>(values: Option<Map<str, T>>, mut first: bool, m
     if values is .Some(v) { put_members<T>(v, mut first, mut out, mut at) }
 }
 
-pub fn member<T: std.Json>(raw: [u8], key: str) -> T fails { std.json.Bad } {
-    std.json.Cursor.new(raw).field(key)?.decode<T>()?
+/// Where the members of an object are: for each name a type declares, a place, and the places of
+/// those it does not.
+pub struct Members {
+    /// Where the value of each is, plus one. 0 is a member that is not there.
+    at: Vec<u64>
+    /// The keys of the others.
+    others: Vec<u64> = []
+    /// Where the object begins.
+    from: u64
 }
 
-pub fn optional<T: std.Json>(raw: [u8], key: str) -> Option<T> fails { std.json.Bad } {
-    if std.json.Cursor.new(raw).opt_field(key)? is .Some(v) { .Some(v.decode<T>()?) } else { .None }
+/// Finds `names` in the object at `at`, in one pass, and moves `at` past it. An object usually has
+/// its members in the order they are declared, so each is looked for after the one before it.
+@inline(never)
+pub fn members_at(bytes: [u8], mut at: u64, depth: u64, names: Vec<str>) -> Members fails { std.json.Bad } {
+    let start = std.json.skip_ws(bytes, at)
+    if start >= bytes.len || bytes[start] != '{' {
+        // It says what is there instead.
+        std.json.Cursor.new(bytes[start..]).get_field("")?
+        fail std.json.Bad { at: start, field: .None, expected: "an object", found: .Other }
+    }
+    if depth >= std.json.MAX_DEPTH { std.json.skip_value_at(bytes, mut at, depth)? }
+    let out = Members { at: Vec.filled(names.len(), 0u64), from: start }
+    let next: u64 = 0
+    let i = std.json.skip_ws(bytes, start + 1)
+    if i < bytes.len && bytes[i] == '}' { at = i + 1; return out }
+    loop {
+        let key = i
+        if i >= bytes.len || bytes[i] != '"' { fail std.json.Bad { at: i, field: .None, expected: "str", found: .Other } }
+        std.json.skip_value(bytes, mut i)?
+        let raw = bytes[key + 1..i - 1]
+        i = std.json.skip_ws(bytes, i)
+        if i >= bytes.len || bytes[i] != ':' { fail std.json.Bad { at: i, field: .None, expected: "`:`", found: .Other } }
+        i = std.json.skip_ws(bytes, i + 1)
+        let found = names.len()
+        for j in next..names.len() { if std.json.key_eq(raw, names[j]) { found = j; break } }
+        if found == names.len() { for j in 0..next { if std.json.key_eq(raw, names[j]) { found = j; break } } }
+        if found < names.len() { out.at[found] = i + 1; next = found + 1 } else { out.others.push(key) }
+        std.json.skip_value_at(bytes, mut i, depth + 1)?
+        i = std.json.skip_ws(bytes, i)
+        if i < bytes.len && bytes[i] == ',' { i = std.json.skip_ws(bytes, i + 1); continue }
+        if i < bytes.len && bytes[i] == '}' { break }
+        fail std.json.Bad { at: i, field: .None, expected: "`,` or `}`", found: .Other }
+    }
+    at = i + 1
+    out
 }
 
-pub fn patched<T: std.Json>(raw: [u8], key: str) -> std.FieldPatch<T> fails { std.json.Bad } {
-    std.json.Cursor.new(raw).patch_field<T>(key)?
+priv fn is_null_at(bytes: [u8], at: u64) -> bool { bytes[at] == 'n' }
+
+priv fn in_member(e: std.json.Bad, name: str) -> std.json.Bad { std.json.Bad { at: e.at, field: if e.field is .None { .Some(name.clone()) } else { e.field.clone() }, expected: e.expected.clone(), found: e.found } }
+
+pub fn member<T: std.Json>(bytes: [u8], members: Members, i: u64, name: str, depth: u64) -> T fails { std.json.Bad } {
+    let at = members.at[i]
+    if at == 0 { fail std.json.Bad { at: members.from, field: .Some(name.clone()), expected: "a value", found: .Missing } }
+    at -= 1
+    try { std.Json.from_json_at<T>(bytes, mut at, depth + 1)? } catch { std.json.Bad { at, field, expected, found } => fail in_member(std.json.Bad { at, field, expected, found }, name) }
 }
 
-/// The members of an object that are not among `known`.
-pub fn rest_of(raw: [u8], known: Vec<str>) -> Map<str, std.json.Value> fails { std.json.Bad } {
+pub fn optional<T: std.Json>(bytes: [u8], members: Members, i: u64, name: str, depth: u64) -> Option<T> fails { std.json.Bad } {
+    let at = members.at[i]
+    if at == 0 || is_null_at(bytes, at - 1) { return .None }
+    .Some(member<T>(bytes, members, i, name, depth)?)
+}
+
+pub fn patched<T: std.Json>(bytes: [u8], members: Members, i: u64, name: str, depth: u64) -> std.FieldPatch<T> fails { std.json.Bad } {
+    let at = members.at[i]
+    if at == 0 { return .Unchanged }
+    if is_null_at(bytes, at - 1) { return .Clear }
+    .Set(member<T>(bytes, members, i, name, depth)?)
+}
+
+/// The members a type does not declare, by name.
+pub fn rest_of(bytes: [u8], members: Members, depth: u64) -> Map<str, std.json.Value> fails { std.json.Bad } {
     let out: Map<str, std.json.Value> = Map.new()
-    let c = std.json.Cursor.new(raw)
-    while c.next_field()? is .Some(f) {
-        let key = f.key_str()?
-        if !known.contains(key) { out.insert(key.clone(), f.value.decode<std.json.Value>()?) }
+    for key in members.others {
+        let at = key
+        let name = std.Json.from_json_at<str>(bytes, mut at, depth + 1)?
+        at = std.json.skip_ws(bytes, std.json.skip_ws(bytes, at) + 1)
+        out.insert(name, std.Json.from_json_at<std.json.Value>(bytes, mut at, depth + 1)?)
     }
     out
 }
+
+/// The members a type does not declare that are named `prefix` and then numbered.
+pub fn numbered_in<T: std.Json>(bytes: [u8], members: Members, prefix: str) -> Option<Map<str, T>> fails { std.json.Bad } { numbered<T>(bytes[members.from..], prefix)? }
 
 @budget(max_steps: 5000000)
 pub fn derive_keyed(s: std.meta.Schema) -> std.meta.DerivePlan {
@@ -409,8 +473,9 @@ priv fn object_plan(s: std.meta.Schema) -> std.meta.DerivePlan fails { std.meta.
     }
     let json = std.meta.declared_use(s, "std.Json")?
     let put = std.meta.declared_use(s, "std.json.put")?
-    let raw_value_at = std.meta.declared_use(s, "std.json.raw_value_at")?
-    let numbered = std.meta.declared_use(s, "distilled.numbered")?
+    let members = std.meta.declared_use(s, "distilled.Members")?
+    let members_at = std.meta.declared_use(s, "distilled.members_at")?
+    let numbered = std.meta.declared_use(s, "distilled.numbered_in")?
     let put_member = std.meta.declared_use(s, "distilled.put_member")?
     let put_optional = std.meta.declared_use(s, "distilled.put_optional")?
     let put_patch = std.meta.declared_use(s, "distilled.put_patch")?
@@ -422,7 +487,7 @@ priv fn object_plan(s: std.meta.Schema) -> std.meta.DerivePlan fails { std.meta.
     let rest_of = std.meta.declared_use(s, "distilled.rest_of")?
     let b = std.meta.builder(s)
     let ty = std.meta.push_ty(mut b, std.meta.TyNode.Named { def: s.target, args: [] })
-    let text_ty = std.meta.push_ty(mut b, std.meta.TyNode.Str)
+    let members_ty = std.meta.push_ty(mut b, std.meta.TyNode.Named { def: members, args: [] })
     let x = std.meta.param(mut b, 0)
     let out = std.meta.param(mut b, 1)
     let end = std.meta.param(mut b, 2)
@@ -430,13 +495,14 @@ priv fn object_plan(s: std.meta.Schema) -> std.meta.DerivePlan fails { std.meta.
     let at = std.meta.param(mut b, 1)
     let depth = std.meta.param(mut b, 2)
     let first = std.meta.local(mut b, "first")
-    let raw = std.meta.local(mut b, "raw")
+    let held = std.meta.local(mut b, "held")
     let writes: Vec<std.meta.Expr> = [quote { $put(mut $out, mut $end, "{") }]
     let inits: Vec<std.meta.FieldInit> = []
     let known: Vec<str> = []
     for f in fields {
-        if !std.meta.attr_bool(f.attrs, "rest")? { known.push(std.meta.attr_str(f.attrs, "rename", f.name)?) }
+        if !std.meta.attr_bool(f.attrs, "rest")? && !std.meta.attr_bool(f.attrs, "numbered")? { known.push(std.meta.attr_str(f.attrs, "rename", f.name)?) }
     }
+    let i: u64 = 0
     for f in fields {
         let key = std.meta.attr_str(f.attrs, "rename", f.name)?
         let whole = f.ty
@@ -446,24 +512,23 @@ priv fn object_plan(s: std.meta.Schema) -> std.meta.DerivePlan fails { std.meta.
         let read = std.meta.unit(mut b)
         if std.meta.attr_bool(f.attrs, "rest")? {
             writes.push(quote { $put_members::<$inner>($value, mut $first, mut $out, mut $end) })
-            let names: Vec<std.meta.Expr> = []
-            for k in known { names.push(std.meta.str_lit(mut b, k)) }
-            read = quote { $rest_of($raw, [..$names])? }
+            read = quote { $rest_of($bytes, $held, $depth)? }
         } else if std.meta.attr_bool(f.attrs, "numbered")? {
             let (_, one) = shape_of(s, inner)
-            let held = one ?? inner
-            writes.push(quote { $put_numbered::<$held>($value, mut $first, mut $out, mut $end) })
-            read = quote { $numbered::<$held>($raw, $key)? }
+            let one_ty = one ?? inner
+            writes.push(quote { $put_numbered::<$one_ty>($value, mut $first, mut $out, mut $end) })
+            read = quote { $numbered::<$one_ty>($bytes, $held, $key)? }
         } else if path == "std.FieldPatch" {
             writes.push(quote { $put_patch::<$inner>($key, $value, mut $first, mut $out, mut $end) })
-            read = quote { $patched::<$inner>($raw, $key)? }
+            read = quote { $patched::<$inner>($bytes, $held, $(i), $key, $depth)? }
         } else if path == "std.Option" && !(f.default is .Required) {
             writes.push(quote { $put_optional::<$inner>($key, $value, mut $first, mut $out, mut $end) })
-            read = quote { $optional::<$inner>($raw, $key)? }
+            read = quote { $optional::<$inner>($bytes, $held, $(i), $key, $depth)? }
         } else {
             writes.push(quote { $put_member::<$whole>($key, $value, mut $first, mut $out, mut $end) })
-            read = quote { $member::<$whole>($raw, $key)? }
+            read = quote { $member::<$whole>($bytes, $held, $(i), $key, $depth)? }
         }
+        if !std.meta.attr_bool(f.attrs, "rest")? && !std.meta.attr_bool(f.attrs, "numbered")? { i += 1 }
         inits.push(std.meta.FieldInit { name: f.name.clone(), value: read })
     }
     let bool_ty = std.meta.push_ty(mut b, std.meta.TyNode.Bool)
@@ -471,7 +536,9 @@ priv fn object_plan(s: std.meta.Schema) -> std.meta.DerivePlan fails { std.meta.
     let body = std.meta.block_tail(mut b, writes, close)
     let write = std.meta.let_expr(mut b, "first", bool_ty, quote { true }, body)
     let made = std.meta.quote_record(mut b, s.target, inits)
-    let read = std.meta.let_expr(mut b, "raw", text_ty, quote { $raw_value_at($bytes, mut $at, $depth)? }, made)
+    let names: Vec<std.meta.Expr> = []
+    for k in known { names.push(std.meta.str_lit(mut b, k)) }
+    let read = std.meta.let_expr(mut b, "held", members_ty, quote { $members_at($bytes, mut $at, $depth, [..$names])? }, made)
     let fns = alike(mut b, s, ty)?
     fns.push(op("to_json", write))
     fns.push(op("from_json_at", read))

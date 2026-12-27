@@ -3,22 +3,23 @@ namespace aws.s3tables
 
 /// Where the service is in the caller's region.
 pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {
-    let at = aws.current_region()?
-    if at.starts_with("cn-") || at == "aws-cn-global" { return aws.json(aws.endpoint_at("s3tables", "https://s3tables.{region}.amazonaws.com.cn", "{region}")?) }
-    if at.starts_with("us-iso-") || at == "aws-iso-global" { return aws.json(aws.endpoint_at("s3tables", "https://s3tables.{region}.c2s.ic.gov", "{region}")?) }
-    if at.starts_with("us-isob-") || at == "aws-iso-b-global" { return aws.json(aws.endpoint_at("s3tables", "https://s3tables.{region}.sc2s.sgov.gov", "{region}")?) }
-    if at.starts_with("us-isof-") || at == "aws-iso-f-global" { return aws.json(aws.endpoint_at("s3tables", "https://s3tables.{region}.csp.hci.ic.gov", "{region}")?) }
-    if at.starts_with("eu-isoe-") || at == "aws-iso-e-global" { return aws.json(aws.endpoint_at("s3tables", "https://s3tables.{region}.cloud.adc-e.uk", "{region}")?) }
-    if at.starts_with("eusc-") || at == "aws-eusc-global" { return aws.json(aws.endpoint_at("s3tables", "https://s3tables.{region}.amazonaws.eu", "{region}")?) }
-    aws.json(aws.endpoint_at("s3tables", "https://s3tables.{region}.amazonaws.com", "{region}")?)
+    let config = aws.Credentials.resolve()?
+    let at = config.aws_region.clone()
+    if at.starts_with("cn-") || at == "aws-cn-global" { return aws.endpoint_of(move config, "s3tables", .{ url: "https://s3tables.${at}.amazonaws.com.cn" }) }
+    if at.starts_with("us-iso-") || at == "aws-iso-global" { return aws.endpoint_of(move config, "s3tables", .{ url: "https://s3tables.${at}.c2s.ic.gov" }) }
+    if at.starts_with("us-isob-") || at == "aws-iso-b-global" { return aws.endpoint_of(move config, "s3tables", .{ url: "https://s3tables.${at}.sc2s.sgov.gov" }) }
+    if at.starts_with("us-isof-") || at == "aws-iso-f-global" { return aws.endpoint_of(move config, "s3tables", .{ url: "https://s3tables.${at}.csp.hci.ic.gov" }) }
+    if at.starts_with("eu-isoe-") || at == "aws-iso-e-global" { return aws.endpoint_of(move config, "s3tables", .{ url: "https://s3tables.${at}.cloud.adc-e.uk" }) }
+    if at.starts_with("eusc-") || at == "aws-eusc-global" { return aws.endpoint_of(move config, "s3tables", .{ url: "https://s3tables.${at}.amazonaws.eu" }) }
+    aws.endpoint_of(move config, "s3tables", .{ url: "https://s3tables.${at}.amazonaws.com" })
 }
 
 /// Where a call goes, by what it names: the service's own rules.
 pub fn endpoint_for(is_put_rows_endpoint: Option<bool>, table_resource_arn: Option<str>) -> distilled.Endpoint needs { aws.Credentials } fails { distilled.InvalidInput, distilled.CredentialsError } {
     let config = aws.Credentials.resolve()?
-    if config.endpoint_url is .Some(_) { return aws.json(aws.endpoint_of(move config, "s3tables", aws.rules.Place { url: "" })) }
+    if config.endpoint_url is .Some(_) { return aws.endpoint_of(move config, "s3tables", aws.rules.Place { url: "" }) }
     let place = place_of(config.aws_region, is_put_rows_endpoint, table_resource_arn)?
-    aws.json(aws.endpoint_of(move config, "s3tables", move place))
+    aws.endpoint_of(move config, "s3tables", move place)
 }
 
 /// AWS's rules for this service's endpoints.

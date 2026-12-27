@@ -24,16 +24,27 @@ layer Shows: distilled.Telemetry needs { http.Client } {
     fn leave(part: distilled.Trace, step: str, attributes: [(str, distilled.Attr)], error: Option<str>) {}
 }
 
-fn said(op: distilled.Operation) -> Vec<str> needs { http.Client, http.ClientStubCtrl, std.sys.Clock, std.sys.Random } fails { http.ClientError } {
-    provide { Shows, distilled.Retry.Off, distilled.Validation.Open } {
+const SHOWN: Vec<distilled.Api> = [.{ system: "demo", rules: [.{ id: 0, name: "E" }] }]
+/// Says nothing of its secrets.
+const SILENT: Vec<distilled.Spec> = [.{ api: SHOWN, name: "Demo.AddKey", method: "Demo/AddKey" }]
+const ADD_KEY: Vec<distilled.Spec> = [.{ api: SHOWN, name: "Demo.AddKey", method: "Demo/AddKey", hidden_in: ["password"], hidden_out: ["token"] }]
+const KEY: Vec<distilled.Spec> = [.{ api: SHOWN, name: "Demo.key", method: "Demo/key", hidden_in: [], hidden_out: ["token"] }]
+
+fn said(op: Vec<distilled.Spec>, move about: distilled.About) -> Vec<str> needs { http.Client, http.ClientStubCtrl, std.sys.Clock, std.sys.Random } fails { http.ClientError } {
+    provide { Shows, distilled.Retry.Off, distilled.Validation.Open, distilled.SigningKeys.Derived } {
         http.ClientStubCtrl.clear_routes()
         http.ClientStubCtrl.on_post("/keys", 200, "{\"id\":\"k1\",\"token\":\"s3cret\"}")
         let call = distilled.Call { method: .Post, target: "/keys", body: .Json { data: "{\"name\":\"n\",\"password\":\"s3cret\"}" } }
-        let _ = distilled.execute(op, distilled.Endpoint { base_url: "https://api.demo.com" }, call, { _ => distilled.Match { id: 0, name: "E" } }, { r, m => distilled.json_body<std.json.Value>(r, m) })?
+        let sent = distilled.call(op, distilled.Endpoint { base_url: "https://api.demo.com" }, move call, move about)?
+        ended(sent)?
         let out: Vec<str> = []
         for r in http.ClientStubCtrl.requests() { if r.url.starts_with("https://log.test") && r.body is .Text { data } { out.push(data.clone()) } }
         out
     }
+}
+
+fn ended(answer: distilled.Answer) needs { distilled.Validation, distilled.Telemetry } fails { http.ClientError } {
+    if answer is .Got(got) { let _ = got.json<std.json.Value>()? }
 }
 
 @derive(std.Json, distilled.graphql.Selection)
@@ -44,12 +55,10 @@ struct Key {
 }
 
 test "a GraphQL answer is shown without its secrets, whatever the selection calls them" {
-    provide { http.Client.Stub(http.ClientStubConfig.empty()), std.sys.Clock.Fixed, std.sys.Random.Fixed, Shows, distilled.Retry.Off, distilled.Validation.Open } {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), std.sys.Clock.Fixed, std.sys.Random.Fixed, Shows, distilled.Retry.Off, distilled.Validation.Open, distilled.SigningKeys.Derived } {
         http.ClientStubCtrl.on_post("/graphql", 200, "{\"data\":{\"key\":{\"id\":\"k1\",\"mine\":\"s3cret\"}}}")
         let call = distilled.graphql.request<Key>("query Key($$id: ID!)", "key(id: $$id)", "Key", "/graphql", "{\"id\":\"k1\"}")
-        let op = distilled.Operation { name: "Demo.key", method: "Demo/key", system: "demo" }
-        op.tell([], [], ["token"], [])
-        let _ = distilled.execute(op, distilled.Endpoint { base_url: "https://api.demo.com" }, call, { _ => distilled.Match { id: 0, name: "E" } }, { r, m => distilled.json_body<std.json.Value>(r, m) })?
+        ended(distilled.call(KEY, distilled.Endpoint { base_url: "https://api.demo.com" }, move call, distilled.About {})?)?
         let last: str = ""
         for r in http.ClientStubCtrl.requests() { if r.url == "https://log.test/out" && r.body is .Text { data } { last = data.clone() } }
         assert last == "{\"data\":{\"key\":{\"id\":\"k1\",\"mine\":\"<redacted>\"}}}"
@@ -58,10 +67,8 @@ test "a GraphQL answer is shown without its secrets, whatever the selection call
 
 test "a layer that shows calls gets them without their secrets, and nothing that is not vouched for" {
     provide { http.Client.Stub(http.ClientStubConfig.empty()), std.sys.Clock.Fixed, std.sys.Random.Fixed } {
-        let op = distilled.Operation { name: "Demo.AddKey", method: "Demo/AddKey", system: "demo" }
-        assert said(op)? == ["\"<redacted>\"", "\"<redacted>\""]
-        op.tell([("org", .Str("o1")), ("key", distilled.told_secret(true))], ["password"], ["token"], [])
-        let all = said(op)?
+        assert said(SILENT, distilled.About {})? == ["\"<redacted>\"", "\"<redacted>\""]
+        let all = said(ADD_KEY, distilled.About { told: [("org", .Str("o1")), ("key", distilled.told_secret(true))] })?
         assert all[2] == "{\"org\":\"o1\",\"key\":\"<redacted>\",\"name\":\"n\",\"password\":\"<redacted>\"}"
         assert all[3] == "{\"id\":\"k1\",\"token\":\"<redacted>\"}"
     }

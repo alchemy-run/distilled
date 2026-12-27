@@ -38,7 +38,7 @@ fn same(value: std.json.Value, at: str, want: str) -> bool {
 }
 
 test "a packed list, a map, a oneof and the well-known types survive the wire" {
-    let back = distilled.grpc.from_wire<Demo>(0, WIRE)?
+    let back = std.json.Value.parse(distilled.grpc.from_wire<Demo>(0, WIRE)?)?
     assert same(back, "/big", "\"-9007199254740993\"")
     assert same(back, "/names", "[\"a\",\"\"]")
     assert same(back, "/nums", "[1,-2,300]")
@@ -68,5 +68,5 @@ test "a value that does not fit its field is refused by name" {
 test "encoding writes the same bytes, presence and all" {
     let sent = distilled.grpc.to_wire<Demo>(0, std.json.Value.parse(SENT) ?? .Null)?
     let back = distilled.grpc.from_wire<Demo>(0, sent)?
-    assert std.json.Value.encode(back) == std.json.Value.encode(distilled.grpc.from_wire<Demo>(0, WIRE)?)
+    assert back == distilled.grpc.from_wire<Demo>(0, WIRE)?
 }

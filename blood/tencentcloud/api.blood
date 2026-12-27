@@ -178,60 +178,55 @@ impl distilled.Categorized for ApiError {
     } }
 }
 
-/// The service's errors whose matchers have 1 constraint.
-pub fn api_match_1(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.body_matches("/Response/Error/Code", "^ActionOffline(\\.|$$)") { return .Some(distilled.Match { id: 13, name: "ActionOffline" }) }
-    if f.body_matches("/Response/Error/Code", "^AuthFailure(\\.|$$)") { return .Some(distilled.Match { id: 14, name: "AuthFailure" }) }
-    if f.body_matches("/Response/Error/Code", "^DryRunOperation(\\.|$$)") { return .Some(distilled.Match { id: 15, name: "DryRunOperation" }) }
-    if f.body_matches("/Response/Error/Code", "^FailedOperation(\\.|$$)") { return .Some(distilled.Match { id: 16, name: "FailedOperation" }) }
-    if f.body_matches("/Response/Error/Code", "^InternalError(\\.|$$)") { return .Some(distilled.Match { id: 17, name: "InternalError", transient: true }) }
-    if f.body_matches("/Response/Error/Code", "^InvalidAction(\\.|$$)") { return .Some(distilled.Match { id: 18, name: "InvalidAction" }) }
-    if f.body_matches("/Response/Error/Code", "^InvalidParameter(\\.|$$)") { return .Some(distilled.Match { id: 19, name: "InvalidParameter" }) }
-    if f.body_matches("/Response/Error/Code", "^InvalidParameterValue(\\.|$$)") { return .Some(distilled.Match { id: 20, name: "InvalidParameterValue" }) }
-    if f.body_matches("/Response/Error/Code", "^InvalidRequest(\\.|$$)") { return .Some(distilled.Match { id: 21, name: "InvalidRequest" }) }
-    if f.body_matches("/Response/Error/Code", "^IpInBlacklist(\\.|$$)") { return .Some(distilled.Match { id: 22, name: "IpInBlacklist" }) }
-    if f.body_matches("/Response/Error/Code", "^IpNotInWhitelist(\\.|$$)") { return .Some(distilled.Match { id: 23, name: "IpNotInWhitelist" }) }
-    if f.body_matches("/Response/Error/Code", "^LimitExceeded(\\.|$$)") { return .Some(distilled.Match { id: 24, name: "LimitExceeded" }) }
-    if f.body_matches("/Response/Error/Code", "^MissingParameter(\\.|$$)") { return .Some(distilled.Match { id: 25, name: "MissingParameter" }) }
-    if f.body_matches("/Response/Error/Code", "^NoSuchProduct(\\.|$$)") { return .Some(distilled.Match { id: 26, name: "NoSuchProduct" }) }
-    if f.body_matches("/Response/Error/Code", "^NoSuchVersion(\\.|$$)") { return .Some(distilled.Match { id: 27, name: "NoSuchVersion" }) }
-    if f.body_matches("/Response/Error/Code", "^RequestLimitExceeded(\\.|$$)") { return .Some(distilled.Match { id: 28, name: "RequestLimitExceeded", transient: true, throttling: true }) }
-    if f.body_matches("/Response/Error/Code", "^RequestSizeLimitExceeded(\\.|$$)") { return .Some(distilled.Match { id: 29, name: "RequestSizeLimitExceeded" }) }
-    if f.body_matches("/Response/Error/Code", "^ResourceInUse(\\.|$$)") { return .Some(distilled.Match { id: 30, name: "ResourceInUse" }) }
-    if f.body_matches("/Response/Error/Code", "^ResourceInsufficient(\\.|$$)") { return .Some(distilled.Match { id: 31, name: "ResourceInsufficient" }) }
-    if f.body_matches("/Response/Error/Code", "^ResourceNotFound(\\.|$$)") { return .Some(distilled.Match { id: 32, name: "ResourceNotFound" }) }
-    if f.body_matches("/Response/Error/Code", "^ResourceUnavailable(\\.|$$)") { return .Some(distilled.Match { id: 33, name: "ResourceUnavailable" }) }
-    if f.body_matches("/Response/Error/Code", "^ResponseSizeLimitExceeded(\\.|$$)") { return .Some(distilled.Match { id: 34, name: "ResponseSizeLimitExceeded" }) }
-    if f.body_matches("/Response/Error/Code", "^UnauthorizedOperation(\\.|$$)") { return .Some(distilled.Match { id: 35, name: "UnauthorizedOperation" }) }
-    if f.body_matches("/Response/Error/Code", "^UnknownParameter(\\.|$$)") { return .Some(distilled.Match { id: 36, name: "UnknownParameter" }) }
-    if f.body_matches("/Response/Error/Code", "^UnsupportedOperation(\\.|$$)") { return .Some(distilled.Match { id: 37, name: "UnsupportedOperation" }) }
-    if f.body_matches("/Response/Error/Code", "^UnsupportedProtocol(\\.|$$)") { return .Some(distilled.Match { id: 38, name: "UnsupportedProtocol" }) }
-    if f.body_matches("/Response/Error/Code", "^UnsupportedRegion(\\.|$$)") { return .Some(distilled.Match { id: 39, name: "UnsupportedRegion" }) }
-    if f.status() == 401 { return .Some(distilled.Match { id: 1, name: "Unauthorized" }) }
-    if f.status() == 403 { return .Some(distilled.Match { id: 2, name: "Forbidden" }) }
-    if f.status() == 404 { return .Some(distilled.Match { id: 3, name: "NotFound" }) }
-    if f.status() == 400 { return .Some(distilled.Match { id: 4, name: "BadRequest" }) }
-    if f.status() == 409 { return .Some(distilled.Match { id: 5, name: "Conflict" }) }
-    if f.status() == 422 { return .Some(distilled.Match { id: 6, name: "UnprocessableEntity" }) }
-    if f.status() == 429 { return .Some(distilled.Match { id: 7, name: "TooManyRequests", transient: true, throttling: true }) }
-    if f.status() == 423 { return .Some(distilled.Match { id: 8, name: "Locked", transient: true }) }
-    if f.status() == 500 { return .Some(distilled.Match { id: 9, name: "InternalServerError", transient: true }) }
-    if f.status() == 502 { return .Some(distilled.Match { id: 10, name: "BadGateway", transient: true }) }
-    if f.status() == 503 { return .Some(distilled.Match { id: 11, name: "ServiceUnavailable", transient: true }) }
-    if f.status() == 408 { return .Some(distilled.Match { id: 12, name: "GatewayTimeout", transient: true }) }
-    if f.status() == 504 { return .Some(distilled.Match { id: 12, name: "GatewayTimeout", transient: true }) }
-    .None
-}
+/// The errors any operation can return, by rank.
+pub const API_RULES: Vec<distilled.Rule> = [
+    .{ id: 13, name: "ActionOffline", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^ActionOffline(\\.|$$)" }] }
+    .{ id: 14, name: "AuthFailure", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^AuthFailure(\\.|$$)" }] }
+    .{ id: 15, name: "DryRunOperation", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^DryRunOperation(\\.|$$)" }] }
+    .{ id: 16, name: "FailedOperation", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^FailedOperation(\\.|$$)" }] }
+    .{ id: 17, name: "InternalError", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^InternalError(\\.|$$)" }], transient: true }
+    .{ id: 18, name: "InvalidAction", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^InvalidAction(\\.|$$)" }] }
+    .{ id: 19, name: "InvalidParameter", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^InvalidParameter(\\.|$$)" }] }
+    .{ id: 20, name: "InvalidParameterValue", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^InvalidParameterValue(\\.|$$)" }] }
+    .{ id: 21, name: "InvalidRequest", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^InvalidRequest(\\.|$$)" }] }
+    .{ id: 22, name: "IpInBlacklist", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^IpInBlacklist(\\.|$$)" }] }
+    .{ id: 23, name: "IpNotInWhitelist", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^IpNotInWhitelist(\\.|$$)" }] }
+    .{ id: 24, name: "LimitExceeded", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^LimitExceeded(\\.|$$)" }] }
+    .{ id: 25, name: "MissingParameter", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^MissingParameter(\\.|$$)" }] }
+    .{ id: 26, name: "NoSuchProduct", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^NoSuchProduct(\\.|$$)" }] }
+    .{ id: 27, name: "NoSuchVersion", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^NoSuchVersion(\\.|$$)" }] }
+    .{ id: 28, name: "RequestLimitExceeded", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^RequestLimitExceeded(\\.|$$)" }], transient: true, throttling: true }
+    .{ id: 29, name: "RequestSizeLimitExceeded", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^RequestSizeLimitExceeded(\\.|$$)" }] }
+    .{ id: 30, name: "ResourceInUse", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^ResourceInUse(\\.|$$)" }] }
+    .{ id: 31, name: "ResourceInsufficient", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^ResourceInsufficient(\\.|$$)" }] }
+    .{ id: 32, name: "ResourceNotFound", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^ResourceNotFound(\\.|$$)" }] }
+    .{ id: 33, name: "ResourceUnavailable", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^ResourceUnavailable(\\.|$$)" }] }
+    .{ id: 34, name: "ResponseSizeLimitExceeded", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^ResponseSizeLimitExceeded(\\.|$$)" }] }
+    .{ id: 35, name: "UnauthorizedOperation", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^UnauthorizedOperation(\\.|$$)" }] }
+    .{ id: 36, name: "UnknownParameter", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^UnknownParameter(\\.|$$)" }] }
+    .{ id: 37, name: "UnsupportedOperation", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^UnsupportedOperation(\\.|$$)" }] }
+    .{ id: 38, name: "UnsupportedProtocol", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^UnsupportedProtocol(\\.|$$)" }] }
+    .{ id: 39, name: "UnsupportedRegion", rank: 1, when: [.BodyMatches { at: "/Response/Error/Code", pattern: "^UnsupportedRegion(\\.|$$)" }] }
+    .{ id: 1, name: "Unauthorized", rank: 1, when: [.Status(401)] }
+    .{ id: 2, name: "Forbidden", rank: 1, when: [.Status(403)] }
+    .{ id: 3, name: "NotFound", rank: 1, when: [.Status(404)] }
+    .{ id: 4, name: "BadRequest", rank: 1, when: [.Status(400)] }
+    .{ id: 5, name: "Conflict", rank: 1, when: [.Status(409)] }
+    .{ id: 6, name: "UnprocessableEntity", rank: 1, when: [.Status(422)] }
+    .{ id: 7, name: "TooManyRequests", rank: 1, when: [.Status(429)], transient: true, throttling: true }
+    .{ id: 8, name: "Locked", rank: 1, when: [.Status(423)], transient: true }
+    .{ id: 9, name: "InternalServerError", rank: 1, when: [.Status(500)], transient: true }
+    .{ id: 10, name: "BadGateway", rank: 1, when: [.Status(502)], transient: true }
+    .{ id: 11, name: "ServiceUnavailable", rank: 1, when: [.Status(503)], transient: true }
+    .{ id: 12, name: "GatewayTimeout", rank: 1, when: [.Status(408)], transient: true }
+    .{ id: 12, name: "GatewayTimeout", rank: 1, when: [.Status(504)], transient: true }
+    .{ id: 0, name: "UnknownTencentCloudError", when: [.Status(501)] }
+    .{ id: 0, name: "UnknownTencentCloudError", when: [.Status(505)] }
+    .{ id: 9, name: "InternalServerError", when: [.StatusFrom(500)], transient: true }
+    .{ id: 0, name: "UnknownTencentCloudError" }
+]
 
-/// Which of the service's errors a failure is.
-pub fn api_match(f: distilled.Failure) -> distilled.Match {
-    if api_match_1(f) is .Some(m) { return m.clone() }
-    if f.status() is 501 | 505 { return distilled.Match { id: 0, name: "UnknownTencentCloudError" } }
-    if f.status() >= 500 { return distilled.Match { id: 9, name: "InternalServerError", transient: true } }
-    distilled.Match { id: 0, name: "UnknownTencentCloudError" }
-}
-
-/// The error [[api_match]] numbered `id`.
+/// The error numbered `id` in [[API_RULES]].
 pub fn api_error(id: u64, f: distilled.Failure) -> ApiError {
     let message = f.message.clone()
     let code = f.code.clone()

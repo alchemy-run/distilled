@@ -16,17 +16,17 @@ pub struct AddHeaderAction {
 }
 
 impl aws.Query for AddHeaderAction {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.header_name, aws.under(name, "HeaderName"), mut out)
         aws.Query.push<str>(x.header_value, aws.under(name, "HeaderValue"), mut out)
     }
 }
 
 impl aws.FromXml for AddHeaderAction {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AddHeaderAction {
-            header_name: aws.read_need<str>(v, "HeaderName")?,
-            header_value: aws.read_need<str>(v, "HeaderValue")?,
+            header_name: aws.read_need<str>(d, at, "HeaderName")?,
+            header_value: aws.read_need<str>(d, at, "HeaderValue")?,
         }
     }
 }
@@ -39,9 +39,9 @@ pub enum BehaviorOnMXFailure {
     Other(str)
 }
 
-impl aws.Query for BehaviorOnMXFailure { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for BehaviorOnMXFailure { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for BehaviorOnMXFailure { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { BehaviorOnMXFailure.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for BehaviorOnMXFailure { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { BehaviorOnMXFailure.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Represents the body of the message. You can specify text, HTML, or both. If you use both,
 /// then the message should display correctly in the widest variety of email clients.</p>
@@ -55,7 +55,7 @@ pub struct Body {
 }
 
 impl aws.Query for Body {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.text is .Some(v) { aws.Query.push<Content>(v, aws.under(name, "Text"), mut out) }
         if x.html is .Some(v) { aws.Query.push<Content>(v, aws.under(name, "Html"), mut out) }
     }
@@ -89,7 +89,7 @@ pub struct BounceAction {
 }
 
 impl aws.Query for BounceAction {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.topic_arn is .Some(v) { aws.Query.push<str>(v, aws.under(name, "TopicArn"), mut out) }
         aws.Query.push<str>(x.smtp_reply_code, aws.under(name, "SmtpReplyCode"), mut out)
         if x.status_code is .Some(v) { aws.Query.push<str>(v, aws.under(name, "StatusCode"), mut out) }
@@ -99,13 +99,13 @@ impl aws.Query for BounceAction {
 }
 
 impl aws.FromXml for BounceAction {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         BounceAction {
-            topic_arn: aws.read_opt<str>(v, "TopicArn")?,
-            smtp_reply_code: aws.read_need<str>(v, "SmtpReplyCode")?,
-            status_code: aws.read_opt<str>(v, "StatusCode")?,
-            message: aws.read_need<str>(v, "Message")?,
-            sender: aws.read_need<str>(v, "Sender")?,
+            topic_arn: aws.read_opt<str>(d, at, "TopicArn")?,
+            smtp_reply_code: aws.read_need<str>(d, at, "SmtpReplyCode")?,
+            status_code: aws.read_opt<str>(d, at, "StatusCode")?,
+            message: aws.read_need<str>(d, at, "Message")?,
+            sender: aws.read_need<str>(d, at, "Sender")?,
         }
     }
 }
@@ -134,7 +134,7 @@ pub struct BouncedRecipientInfo {
 }
 
 impl aws.Query for BouncedRecipientInfo {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.recipient, aws.under(name, "Recipient"), mut out)
         if x.recipient_arn is .Some(v) { aws.Query.push<str>(v, aws.under(name, "RecipientArn"), mut out) }
         if x.bounce_type is .Some(v) { aws.Query.push<BounceType>(v, aws.under(name, "BounceType"), mut out) }
@@ -154,7 +154,7 @@ pub enum BounceType {
     Other(str)
 }
 
-impl aws.Query for BounceType { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for BounceType { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
 /// <p>An array that contains one or more Destinations, as well as the tags and replacement data
 /// associated with each of those Destinations.</p>
@@ -171,7 +171,7 @@ pub struct BulkEmailDestination {
 }
 
 impl aws.Query for BulkEmailDestination {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<Destination>(x.destination, aws.under(name, "Destination"), mut out)
         if x.replacement_tags is .Some(v) { aws.push_list<MessageTag>(v, aws.under(name, "ReplacementTags"), "member", true, mut out) }
         if x.replacement_template_data is .Some(v) { aws.Query.push<str>(v, aws.under(name, "ReplacementTemplateData"), mut out) }
@@ -215,11 +215,11 @@ pub struct BulkEmailDestinationStatus {
 }
 
 impl aws.FromXml for BulkEmailDestinationStatus {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         BulkEmailDestinationStatus {
-            status: aws.read_opt<BulkEmailStatus>(v, "Status")?,
-            error: aws.read_opt<str>(v, "Error")?,
-            message_id: aws.read_opt<str>(v, "MessageId")?,
+            status: aws.read_opt<BulkEmailStatus>(d, at, "Status")?,
+            error: aws.read_opt<str>(d, at, "Error")?,
+            message_id: aws.read_opt<str>(d, at, "MessageId")?,
         }
     }
 }
@@ -244,7 +244,7 @@ pub enum BulkEmailStatus {
     Other(str)
 }
 
-impl aws.FromXml for BulkEmailStatus { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { BulkEmailStatus.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for BulkEmailStatus { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { BulkEmailStatus.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Represents a request to create a receipt rule set by cloning an existing one. You use receipt
 /// rule sets to receive email with Amazon SES. For more information, see the <a
@@ -265,7 +265,7 @@ pub struct CloneReceiptRuleSetResponse {
 }
 
 impl aws.FromXml for CloneReceiptRuleSetResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CloneReceiptRuleSetResponse {
         }
     }
@@ -284,15 +284,15 @@ pub struct CloudWatchDestination {
 }
 
 impl aws.Query for CloudWatchDestination {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.push_list<CloudWatchDimensionConfiguration>(x.dimension_configurations, aws.under(name, "DimensionConfigurations"), "member", true, mut out)
     }
 }
 
 impl aws.FromXml for CloudWatchDestination {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CloudWatchDestination {
-            dimension_configurations: aws.read_list<CloudWatchDimensionConfiguration>(v, "DimensionConfigurations", "member")? ?? [],
+            dimension_configurations: aws.read_list<CloudWatchDimensionConfiguration>(d, at, "DimensionConfigurations", "member")? ?? [],
         }
     }
 }
@@ -323,7 +323,7 @@ pub struct CloudWatchDimensionConfiguration {
 }
 
 impl aws.Query for CloudWatchDimensionConfiguration {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.dimension_name, aws.under(name, "DimensionName"), mut out)
         aws.Query.push<DimensionValueSource>(x.dimension_value_source, aws.under(name, "DimensionValueSource"), mut out)
         aws.Query.push<str>(x.default_dimension_value, aws.under(name, "DefaultDimensionValue"), mut out)
@@ -331,11 +331,11 @@ impl aws.Query for CloudWatchDimensionConfiguration {
 }
 
 impl aws.FromXml for CloudWatchDimensionConfiguration {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CloudWatchDimensionConfiguration {
-            dimension_name: aws.read_need<str>(v, "DimensionName")?,
-            dimension_value_source: aws.read_need<DimensionValueSource>(v, "DimensionValueSource")?,
-            default_dimension_value: aws.read_need<str>(v, "DefaultDimensionValue")?,
+            dimension_name: aws.read_need<str>(d, at, "DimensionName")?,
+            dimension_value_source: aws.read_need<DimensionValueSource>(d, at, "DimensionValueSource")?,
+            default_dimension_value: aws.read_need<str>(d, at, "DefaultDimensionValue")?,
         }
     }
 }
@@ -354,15 +354,15 @@ pub struct ConfigurationSet {
 }
 
 impl aws.Query for ConfigurationSet {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.name, aws.under(name, "Name"), mut out)
     }
 }
 
 impl aws.FromXml for ConfigurationSet {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ConfigurationSet {
-            name: aws.read_need<str>(v, "Name")?,
+            name: aws.read_need<str>(d, at, "Name")?,
         }
     }
 }
@@ -377,7 +377,7 @@ pub enum ConfigurationSetAttribute {
     Other(str)
 }
 
-impl aws.Query for ConfigurationSetAttribute { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for ConfigurationSetAttribute { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
 /// <p>When included in a receipt rule, this action parses the received message and starts an email
 /// contact in Amazon Connect on your behalf.</p> <note> <p>When you receive emails, the maximum
@@ -399,17 +399,17 @@ pub struct ConnectAction {
 }
 
 impl aws.Query for ConnectAction {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.instance_arn, aws.under(name, "InstanceARN"), mut out)
         aws.Query.push<str>(x.iam_role_arn, aws.under(name, "IAMRoleARN"), mut out)
     }
 }
 
 impl aws.FromXml for ConnectAction {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ConnectAction {
-            instance_arn: aws.read_need<str>(v, "InstanceARN")?,
-            iam_role_arn: aws.read_need<str>(v, "IAMRoleARN")?,
+            instance_arn: aws.read_need<str>(d, at, "InstanceARN")?,
+            iam_role_arn: aws.read_need<str>(d, at, "IAMRoleARN")?,
         }
     }
 }
@@ -426,7 +426,7 @@ pub struct Content {
 }
 
 impl aws.Query for Content {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.data, aws.under(name, "Data"), mut out)
         if x.charset is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Charset"), mut out) }
     }
@@ -452,7 +452,7 @@ pub struct CreateConfigurationSetEventDestinationResponse {
 }
 
 impl aws.FromXml for CreateConfigurationSetEventDestinationResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateConfigurationSetEventDestinationResponse {
         }
     }
@@ -472,7 +472,7 @@ pub struct CreateConfigurationSetResponse {
 }
 
 impl aws.FromXml for CreateConfigurationSetResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateConfigurationSetResponse {
         }
     }
@@ -492,7 +492,7 @@ pub struct CreateConfigurationSetTrackingOptionsResponse {
 }
 
 impl aws.FromXml for CreateConfigurationSetTrackingOptionsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateConfigurationSetTrackingOptionsResponse {
         }
     }
@@ -525,7 +525,7 @@ pub struct CreateCustomVerificationEmailTemplateResponse {
 }
 
 impl aws.FromXml for CreateCustomVerificationEmailTemplateResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateCustomVerificationEmailTemplateResponse {
         }
     }
@@ -546,7 +546,7 @@ pub struct CreateReceiptFilterResponse {
 }
 
 impl aws.FromXml for CreateReceiptFilterResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateReceiptFilterResponse {
         }
     }
@@ -572,7 +572,7 @@ pub struct CreateReceiptRuleResponse {
 }
 
 impl aws.FromXml for CreateReceiptRuleResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateReceiptRuleResponse {
         }
     }
@@ -595,7 +595,7 @@ pub struct CreateReceiptRuleSetResponse {
 }
 
 impl aws.FromXml for CreateReceiptRuleSetResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateReceiptRuleSetResponse {
         }
     }
@@ -614,7 +614,7 @@ pub struct CreateTemplateResponse {
 }
 
 impl aws.FromXml for CreateTemplateResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateTemplateResponse {
         }
     }
@@ -630,7 +630,7 @@ pub enum CustomMailFromStatus {
     Other(str)
 }
 
-impl aws.FromXml for CustomMailFromStatus { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { CustomMailFromStatus.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for CustomMailFromStatus { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { CustomMailFromStatus.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Contains information about a custom verification email template.</p>
 pub struct CustomVerificationEmailTemplate {
@@ -649,13 +649,13 @@ pub struct CustomVerificationEmailTemplate {
 }
 
 impl aws.FromXml for CustomVerificationEmailTemplate {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CustomVerificationEmailTemplate {
-            template_name: aws.read_opt<str>(v, "TemplateName")?,
-            from_email_address: aws.read_opt<str>(v, "FromEmailAddress")?,
-            template_subject: aws.read_opt<str>(v, "TemplateSubject")?,
-            success_redirection_url: aws.read_opt<str>(v, "SuccessRedirectionURL")?,
-            failure_redirection_url: aws.read_opt<str>(v, "FailureRedirectionURL")?,
+            template_name: aws.read_opt<str>(d, at, "TemplateName")?,
+            from_email_address: aws.read_opt<str>(d, at, "FromEmailAddress")?,
+            template_subject: aws.read_opt<str>(d, at, "TemplateSubject")?,
+            success_redirection_url: aws.read_opt<str>(d, at, "SuccessRedirectionURL")?,
+            failure_redirection_url: aws.read_opt<str>(d, at, "FailureRedirectionURL")?,
         }
     }
 }
@@ -677,7 +677,7 @@ pub struct DeleteConfigurationSetEventDestinationResponse {
 }
 
 impl aws.FromXml for DeleteConfigurationSetEventDestinationResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteConfigurationSetEventDestinationResponse {
         }
     }
@@ -697,7 +697,7 @@ pub struct DeleteConfigurationSetResponse {
 }
 
 impl aws.FromXml for DeleteConfigurationSetResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteConfigurationSetResponse {
         }
     }
@@ -714,7 +714,7 @@ pub struct DeleteConfigurationSetTrackingOptionsResponse {
 }
 
 impl aws.FromXml for DeleteConfigurationSetTrackingOptionsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteConfigurationSetTrackingOptionsResponse {
         }
     }
@@ -730,7 +730,7 @@ pub struct DeleteCustomVerificationEmailTemplateResponse {
 }
 
 impl aws.FromXml for DeleteCustomVerificationEmailTemplateResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteCustomVerificationEmailTemplateResponse {
         }
     }
@@ -757,7 +757,7 @@ pub struct DeleteIdentityPolicyResponse {
 }
 
 impl aws.FromXml for DeleteIdentityPolicyResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteIdentityPolicyResponse {
         }
     }
@@ -776,7 +776,7 @@ pub struct DeleteIdentityResponse {
 }
 
 impl aws.FromXml for DeleteIdentityResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteIdentityResponse {
         }
     }
@@ -796,7 +796,7 @@ pub struct DeleteReceiptFilterResponse {
 }
 
 impl aws.FromXml for DeleteReceiptFilterResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteReceiptFilterResponse {
         }
     }
@@ -818,7 +818,7 @@ pub struct DeleteReceiptRuleResponse {
 }
 
 impl aws.FromXml for DeleteReceiptRuleResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteReceiptRuleResponse {
         }
     }
@@ -838,7 +838,7 @@ pub struct DeleteReceiptRuleSetResponse {
 }
 
 impl aws.FromXml for DeleteReceiptRuleSetResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteReceiptRuleSetResponse {
         }
     }
@@ -856,7 +856,7 @@ pub struct DeleteTemplateResponse {
 }
 
 impl aws.FromXml for DeleteTemplateResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteTemplateResponse {
         }
     }
@@ -873,7 +873,7 @@ pub struct DeleteVerifiedEmailAddressResponse {
 }
 
 impl aws.FromXml for DeleteVerifiedEmailAddressResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteVerifiedEmailAddressResponse {
         }
     }
@@ -890,15 +890,15 @@ pub struct DeliveryOptions {
 }
 
 impl aws.Query for DeliveryOptions {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.tls_policy is .Some(v) { aws.Query.push<TlsPolicy>(v, aws.under(name, "TlsPolicy"), mut out) }
     }
 }
 
 impl aws.FromXml for DeliveryOptions {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeliveryOptions {
-            tls_policy: aws.read_opt<TlsPolicy>(v, "TlsPolicy")?,
+            tls_policy: aws.read_opt<TlsPolicy>(d, at, "TlsPolicy")?,
         }
     }
 }
@@ -922,10 +922,10 @@ pub struct DescribeActiveReceiptRuleSetResponse {
 }
 
 impl aws.FromXml for DescribeActiveReceiptRuleSetResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeActiveReceiptRuleSetResponse {
-            metadata: aws.read_opt<ReceiptRuleSetMetadata>(v, "Metadata")?,
-            rules: aws.read_list<ReceiptRule>(v, "Rules", "member")?,
+            metadata: aws.read_opt<ReceiptRuleSetMetadata>(d, at, "Metadata")?,
+            rules: aws.read_list<ReceiptRule>(d, at, "Rules", "member")?,
         }
     }
 }
@@ -959,13 +959,13 @@ pub struct DescribeConfigurationSetResponse {
 }
 
 impl aws.FromXml for DescribeConfigurationSetResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeConfigurationSetResponse {
-            configuration_set: aws.read_opt<ConfigurationSet>(v, "ConfigurationSet")?,
-            event_destinations: aws.read_list<EventDestination>(v, "EventDestinations", "member")?,
-            tracking_options: aws.read_opt<TrackingOptions>(v, "TrackingOptions")?,
-            delivery_options: aws.read_opt<DeliveryOptions>(v, "DeliveryOptions")?,
-            reputation_options: aws.read_opt<ReputationOptions>(v, "ReputationOptions")?,
+            configuration_set: aws.read_opt<ConfigurationSet>(d, at, "ConfigurationSet")?,
+            event_destinations: aws.read_list<EventDestination>(d, at, "EventDestinations", "member")?,
+            tracking_options: aws.read_opt<TrackingOptions>(d, at, "TrackingOptions")?,
+            delivery_options: aws.read_opt<DeliveryOptions>(d, at, "DeliveryOptions")?,
+            reputation_options: aws.read_opt<ReputationOptions>(d, at, "ReputationOptions")?,
         }
     }
 }
@@ -989,9 +989,9 @@ pub struct DescribeReceiptRuleResponse {
 }
 
 impl aws.FromXml for DescribeReceiptRuleResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeReceiptRuleResponse {
-            rule: aws.read_opt<ReceiptRule>(v, "Rule")?,
+            rule: aws.read_opt<ReceiptRule>(d, at, "Rule")?,
         }
     }
 }
@@ -1015,10 +1015,10 @@ pub struct DescribeReceiptRuleSetResponse {
 }
 
 impl aws.FromXml for DescribeReceiptRuleSetResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeReceiptRuleSetResponse {
-            metadata: aws.read_opt<ReceiptRuleSetMetadata>(v, "Metadata")?,
-            rules: aws.read_list<ReceiptRule>(v, "Rules", "member")?,
+            metadata: aws.read_opt<ReceiptRuleSetMetadata>(d, at, "Metadata")?,
+            rules: aws.read_list<ReceiptRule>(d, at, "Rules", "member")?,
         }
     }
 }
@@ -1044,7 +1044,7 @@ pub struct Destination {
 }
 
 impl aws.Query for Destination {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.to_addresses is .Some(v) { aws.push_list<str>(v, aws.under(name, "ToAddresses"), "member", true, mut out) }
         if x.cc_addresses is .Some(v) { aws.push_list<str>(v, aws.under(name, "CcAddresses"), "member", true, mut out) }
         if x.bcc_addresses is .Some(v) { aws.push_list<str>(v, aws.under(name, "BccAddresses"), "member", true, mut out) }
@@ -1060,9 +1060,9 @@ pub enum DimensionValueSource {
     Other(str)
 }
 
-impl aws.Query for DimensionValueSource { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for DimensionValueSource { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for DimensionValueSource { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { DimensionValueSource.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for DimensionValueSource { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { DimensionValueSource.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum DsnAction {
@@ -1075,7 +1075,7 @@ pub enum DsnAction {
     Other(str)
 }
 
-impl aws.Query for DsnAction { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for DsnAction { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
 /// <p>Contains information about an event destination.</p> <note> <p>When you create or update an
 /// event destination, you must provide one, and only one, destination. The destination can be
@@ -1119,7 +1119,7 @@ pub struct EventDestination {
 }
 
 impl aws.Query for EventDestination {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.name, aws.under(name, "Name"), mut out)
         if x.enabled is .Some(v) { aws.Query.push<bool>(v, aws.under(name, "Enabled"), mut out) }
         aws.push_list<EventType>(x.matching_event_types, aws.under(name, "MatchingEventTypes"), "member", true, mut out)
@@ -1130,14 +1130,14 @@ impl aws.Query for EventDestination {
 }
 
 impl aws.FromXml for EventDestination {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         EventDestination {
-            name: aws.read_need<str>(v, "Name")?,
-            enabled: aws.read_opt<bool>(v, "Enabled")?,
-            matching_event_types: aws.read_list<EventType>(v, "MatchingEventTypes", "member")? ?? [],
-            kinesis_firehose_destination: aws.read_opt<KinesisFirehoseDestination>(v, "KinesisFirehoseDestination")?,
-            cloud_watch_destination: aws.read_opt<CloudWatchDestination>(v, "CloudWatchDestination")?,
-            sns_destination: aws.read_opt<SNSDestination>(v, "SNSDestination")?,
+            name: aws.read_need<str>(d, at, "Name")?,
+            enabled: aws.read_opt<bool>(d, at, "Enabled")?,
+            matching_event_types: aws.read_list<EventType>(d, at, "MatchingEventTypes", "member")? ?? [],
+            kinesis_firehose_destination: aws.read_opt<KinesisFirehoseDestination>(d, at, "KinesisFirehoseDestination")?,
+            cloud_watch_destination: aws.read_opt<CloudWatchDestination>(d, at, "CloudWatchDestination")?,
+            sns_destination: aws.read_opt<SNSDestination>(d, at, "SNSDestination")?,
         }
     }
 }
@@ -1156,9 +1156,9 @@ pub enum EventType {
     Other(str)
 }
 
-impl aws.Query for EventType { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for EventType { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for EventType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { EventType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for EventType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { EventType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Additional X-headers to include in the Delivery Status Notification (DSN) when an email that
 /// Amazon SES receives on your behalf bounces.</p> <p>For information about receiving email through
@@ -1175,7 +1175,7 @@ pub struct ExtensionField {
 }
 
 impl aws.Query for ExtensionField {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.name, aws.under(name, "Name"), mut out)
         aws.Query.push<str>(x.value, aws.under(name, "Value"), mut out)
     }
@@ -1193,9 +1193,9 @@ pub struct GetAccountSendingEnabledResponse {
 }
 
 impl aws.FromXml for GetAccountSendingEnabledResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetAccountSendingEnabledResponse {
-            enabled: aws.read_opt<bool>(v, "Enabled")?,
+            enabled: aws.read_opt<bool>(d, at, "Enabled")?,
         }
     }
 }
@@ -1225,14 +1225,14 @@ pub struct GetCustomVerificationEmailTemplateResponse {
 }
 
 impl aws.FromXml for GetCustomVerificationEmailTemplateResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetCustomVerificationEmailTemplateResponse {
-            template_name: aws.read_opt<str>(v, "TemplateName")?,
-            from_email_address: aws.read_opt<str>(v, "FromEmailAddress")?,
-            template_subject: aws.read_opt<str>(v, "TemplateSubject")?,
-            template_content: aws.read_opt<str>(v, "TemplateContent")?,
-            success_redirection_url: aws.read_opt<str>(v, "SuccessRedirectionURL")?,
-            failure_redirection_url: aws.read_opt<str>(v, "FailureRedirectionURL")?,
+            template_name: aws.read_opt<str>(d, at, "TemplateName")?,
+            from_email_address: aws.read_opt<str>(d, at, "FromEmailAddress")?,
+            template_subject: aws.read_opt<str>(d, at, "TemplateSubject")?,
+            template_content: aws.read_opt<str>(d, at, "TemplateContent")?,
+            success_redirection_url: aws.read_opt<str>(d, at, "SuccessRedirectionURL")?,
+            failure_redirection_url: aws.read_opt<str>(d, at, "FailureRedirectionURL")?,
         }
     }
 }
@@ -1257,9 +1257,9 @@ pub struct GetIdentityDkimAttributesResponse {
 }
 
 impl aws.FromXml for GetIdentityDkimAttributesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetIdentityDkimAttributesResponse {
-            dkim_attributes: aws.read_map<IdentityDkimAttributes>(v, "DkimAttributes", "entry", "key", "value")? ?? Map.new(),
+            dkim_attributes: aws.read_map<IdentityDkimAttributes>(d, at, "DkimAttributes", "entry", "key", "value")? ?? Map.new(),
         }
     }
 }
@@ -1280,9 +1280,9 @@ pub struct GetIdentityMailFromDomainAttributesResponse {
 }
 
 impl aws.FromXml for GetIdentityMailFromDomainAttributesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetIdentityMailFromDomainAttributesResponse {
-            mail_from_domain_attributes: aws.read_map<IdentityMailFromDomainAttributes>(v, "MailFromDomainAttributes", "entry", "key", "value")? ?? Map.new(),
+            mail_from_domain_attributes: aws.read_map<IdentityMailFromDomainAttributes>(d, at, "MailFromDomainAttributes", "entry", "key", "value")? ?? Map.new(),
         }
     }
 }
@@ -1306,9 +1306,9 @@ pub struct GetIdentityNotificationAttributesResponse {
 }
 
 impl aws.FromXml for GetIdentityNotificationAttributesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetIdentityNotificationAttributesResponse {
-            notification_attributes: aws.read_map<IdentityNotificationAttributes>(v, "NotificationAttributes", "entry", "key", "value")? ?? Map.new(),
+            notification_attributes: aws.read_map<IdentityNotificationAttributes>(d, at, "NotificationAttributes", "entry", "key", "value")? ?? Map.new(),
         }
     }
 }
@@ -1338,9 +1338,9 @@ pub struct GetIdentityPoliciesResponse {
 }
 
 impl aws.FromXml for GetIdentityPoliciesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetIdentityPoliciesResponse {
-            policies: aws.read_map<str>(v, "Policies", "entry", "key", "value")? ?? Map.new(),
+            policies: aws.read_map<str>(d, at, "Policies", "entry", "key", "value")? ?? Map.new(),
         }
     }
 }
@@ -1363,9 +1363,9 @@ pub struct GetIdentityVerificationAttributesResponse {
 }
 
 impl aws.FromXml for GetIdentityVerificationAttributesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetIdentityVerificationAttributesResponse {
-            verification_attributes: aws.read_map<IdentityVerificationAttributes>(v, "VerificationAttributes", "entry", "key", "value")? ?? Map.new(),
+            verification_attributes: aws.read_map<IdentityVerificationAttributes>(d, at, "VerificationAttributes", "entry", "key", "value")? ?? Map.new(),
         }
     }
 }
@@ -1388,11 +1388,11 @@ pub struct GetSendQuotaResponse {
 }
 
 impl aws.FromXml for GetSendQuotaResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetSendQuotaResponse {
-            max24_hour_send: aws.read_opt<f64>(v, "Max24HourSend")?,
-            max_send_rate: aws.read_opt<f64>(v, "MaxSendRate")?,
-            sent_last24_hours: aws.read_opt<f64>(v, "SentLast24Hours")?,
+            max24_hour_send: aws.read_opt<f64>(d, at, "Max24HourSend")?,
+            max_send_rate: aws.read_opt<f64>(d, at, "MaxSendRate")?,
+            sent_last24_hours: aws.read_opt<f64>(d, at, "SentLast24Hours")?,
         }
     }
 }
@@ -1408,9 +1408,9 @@ pub struct GetSendStatisticsResponse {
 }
 
 impl aws.FromXml for GetSendStatisticsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetSendStatisticsResponse {
-            send_data_points: aws.read_list<SendDataPoint>(v, "SendDataPoints", "member")?,
+            send_data_points: aws.read_list<SendDataPoint>(d, at, "SendDataPoints", "member")?,
         }
     }
 }
@@ -1425,9 +1425,9 @@ pub struct GetTemplateResponse {
 }
 
 impl aws.FromXml for GetTemplateResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetTemplateResponse {
-            template: aws.read_opt<Template>(v, "Template")?,
+            template: aws.read_opt<Template>(d, at, "Template")?,
         }
     }
 }
@@ -1454,11 +1454,11 @@ pub struct IdentityDkimAttributes {
 }
 
 impl aws.FromXml for IdentityDkimAttributes {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         IdentityDkimAttributes {
-            dkim_enabled: aws.read_need<bool>(v, "DkimEnabled")?,
-            dkim_verification_status: aws.read_need<VerificationStatus>(v, "DkimVerificationStatus")?,
-            dkim_tokens: aws.read_list<str>(v, "DkimTokens", "member")?,
+            dkim_enabled: aws.read_need<bool>(d, at, "DkimEnabled")?,
+            dkim_verification_status: aws.read_need<VerificationStatus>(d, at, "DkimVerificationStatus")?,
+            dkim_tokens: aws.read_list<str>(d, at, "DkimTokens", "member")?,
         }
     }
 }
@@ -1486,11 +1486,11 @@ pub struct IdentityMailFromDomainAttributes {
 }
 
 impl aws.FromXml for IdentityMailFromDomainAttributes {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         IdentityMailFromDomainAttributes {
-            mail_from_domain: aws.read_need<str>(v, "MailFromDomain")?,
-            mail_from_domain_status: aws.read_need<CustomMailFromStatus>(v, "MailFromDomainStatus")?,
-            behavior_on_mx_failure: aws.read_need<BehaviorOnMXFailure>(v, "BehaviorOnMXFailure")?,
+            mail_from_domain: aws.read_need<str>(d, at, "MailFromDomain")?,
+            mail_from_domain_status: aws.read_need<CustomMailFromStatus>(d, at, "MailFromDomainStatus")?,
+            behavior_on_mx_failure: aws.read_need<BehaviorOnMXFailure>(d, at, "BehaviorOnMXFailure")?,
         }
     }
 }
@@ -1532,15 +1532,15 @@ pub struct IdentityNotificationAttributes {
 }
 
 impl aws.FromXml for IdentityNotificationAttributes {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         IdentityNotificationAttributes {
-            bounce_topic: aws.read_need<str>(v, "BounceTopic")?,
-            complaint_topic: aws.read_need<str>(v, "ComplaintTopic")?,
-            delivery_topic: aws.read_need<str>(v, "DeliveryTopic")?,
-            forwarding_enabled: aws.read_need<bool>(v, "ForwardingEnabled")?,
-            headers_in_bounce_notifications_enabled: aws.read_opt<bool>(v, "HeadersInBounceNotificationsEnabled")?,
-            headers_in_complaint_notifications_enabled: aws.read_opt<bool>(v, "HeadersInComplaintNotificationsEnabled")?,
-            headers_in_delivery_notifications_enabled: aws.read_opt<bool>(v, "HeadersInDeliveryNotificationsEnabled")?,
+            bounce_topic: aws.read_need<str>(d, at, "BounceTopic")?,
+            complaint_topic: aws.read_need<str>(d, at, "ComplaintTopic")?,
+            delivery_topic: aws.read_need<str>(d, at, "DeliveryTopic")?,
+            forwarding_enabled: aws.read_need<bool>(d, at, "ForwardingEnabled")?,
+            headers_in_bounce_notifications_enabled: aws.read_opt<bool>(d, at, "HeadersInBounceNotificationsEnabled")?,
+            headers_in_complaint_notifications_enabled: aws.read_opt<bool>(d, at, "HeadersInComplaintNotificationsEnabled")?,
+            headers_in_delivery_notifications_enabled: aws.read_opt<bool>(d, at, "HeadersInDeliveryNotificationsEnabled")?,
         }
     }
 }
@@ -1553,7 +1553,7 @@ pub enum IdentityType {
     Other(str)
 }
 
-impl aws.Query for IdentityType { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for IdentityType { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
 /// <p>Represents the verification attributes of a single identity.</p>
 pub struct IdentityVerificationAttributes {
@@ -1565,10 +1565,10 @@ pub struct IdentityVerificationAttributes {
 }
 
 impl aws.FromXml for IdentityVerificationAttributes {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         IdentityVerificationAttributes {
-            verification_status: aws.read_need<VerificationStatus>(v, "VerificationStatus")?,
-            verification_token: aws.read_opt<str>(v, "VerificationToken")?,
+            verification_status: aws.read_need<VerificationStatus>(d, at, "VerificationStatus")?,
+            verification_token: aws.read_opt<str>(d, at, "VerificationToken")?,
         }
     }
 }
@@ -1581,9 +1581,9 @@ pub enum InvocationType {
     Other(str)
 }
 
-impl aws.Query for InvocationType { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for InvocationType { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for InvocationType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { InvocationType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for InvocationType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { InvocationType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Contains the delivery stream ARN and the IAM role ARN associated with an Amazon Kinesis
 /// Firehose event destination.</p> <p>Event destinations, such as Amazon Kinesis Firehose, are
@@ -1601,17 +1601,17 @@ pub struct KinesisFirehoseDestination {
 }
 
 impl aws.Query for KinesisFirehoseDestination {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.iam_role_arn, aws.under(name, "IAMRoleARN"), mut out)
         aws.Query.push<str>(x.delivery_stream_arn, aws.under(name, "DeliveryStreamARN"), mut out)
     }
 }
 
 impl aws.FromXml for KinesisFirehoseDestination {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         KinesisFirehoseDestination {
-            iam_role_arn: aws.read_need<str>(v, "IAMRoleARN")?,
-            delivery_stream_arn: aws.read_need<str>(v, "DeliveryStreamARN")?,
+            iam_role_arn: aws.read_need<str>(d, at, "IAMRoleARN")?,
+            delivery_stream_arn: aws.read_need<str>(d, at, "DeliveryStreamARN")?,
         }
     }
 }
@@ -1655,7 +1655,7 @@ pub struct LambdaAction {
 }
 
 impl aws.Query for LambdaAction {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.topic_arn is .Some(v) { aws.Query.push<str>(v, aws.under(name, "TopicArn"), mut out) }
         aws.Query.push<str>(x.function_arn, aws.under(name, "FunctionArn"), mut out)
         if x.invocation_type is .Some(v) { aws.Query.push<InvocationType>(v, aws.under(name, "InvocationType"), mut out) }
@@ -1663,11 +1663,11 @@ impl aws.Query for LambdaAction {
 }
 
 impl aws.FromXml for LambdaAction {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LambdaAction {
-            topic_arn: aws.read_opt<str>(v, "TopicArn")?,
-            function_arn: aws.read_need<str>(v, "FunctionArn")?,
-            invocation_type: aws.read_opt<InvocationType>(v, "InvocationType")?,
+            topic_arn: aws.read_opt<str>(d, at, "TopicArn")?,
+            function_arn: aws.read_need<str>(d, at, "FunctionArn")?,
+            invocation_type: aws.read_opt<InvocationType>(d, at, "InvocationType")?,
         }
     }
 }
@@ -1698,10 +1698,10 @@ pub struct ListConfigurationSetsResponse {
 }
 
 impl aws.FromXml for ListConfigurationSetsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListConfigurationSetsResponse {
-            configuration_sets: aws.read_list<ConfigurationSet>(v, "ConfigurationSets", "member")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            configuration_sets: aws.read_list<ConfigurationSet>(d, at, "ConfigurationSets", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -1731,10 +1731,10 @@ pub struct ListCustomVerificationEmailTemplatesResponse {
 }
 
 impl aws.FromXml for ListCustomVerificationEmailTemplatesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListCustomVerificationEmailTemplatesResponse {
-            custom_verification_email_templates: aws.read_list<CustomVerificationEmailTemplate>(v, "CustomVerificationEmailTemplates", "member")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            custom_verification_email_templates: aws.read_list<CustomVerificationEmailTemplate>(d, at, "CustomVerificationEmailTemplates", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -1762,10 +1762,10 @@ pub struct ListIdentitiesResponse {
 }
 
 impl aws.FromXml for ListIdentitiesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListIdentitiesResponse {
-            identities: aws.read_list<str>(v, "Identities", "member")? ?? [],
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            identities: aws.read_list<str>(d, at, "Identities", "member")? ?? [],
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -1791,9 +1791,9 @@ pub struct ListIdentityPoliciesResponse {
 }
 
 impl aws.FromXml for ListIdentityPoliciesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListIdentityPoliciesResponse {
-            policy_names: aws.read_list<str>(v, "PolicyNames", "member")? ?? [],
+            policy_names: aws.read_list<str>(d, at, "PolicyNames", "member")? ?? [],
         }
     }
 }
@@ -1814,9 +1814,9 @@ pub struct ListReceiptFiltersResponse {
 }
 
 impl aws.FromXml for ListReceiptFiltersResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListReceiptFiltersResponse {
-            filters: aws.read_list<ReceiptFilter>(v, "Filters", "member")?,
+            filters: aws.read_list<ReceiptFilter>(d, at, "Filters", "member")?,
         }
     }
 }
@@ -1843,10 +1843,10 @@ pub struct ListReceiptRuleSetsResponse {
 }
 
 impl aws.FromXml for ListReceiptRuleSetsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListReceiptRuleSetsResponse {
-            rule_sets: aws.read_list<ReceiptRuleSetMetadata>(v, "RuleSets", "member")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            rule_sets: aws.read_list<ReceiptRuleSetMetadata>(d, at, "RuleSets", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -1872,10 +1872,10 @@ pub struct ListTemplatesResponse {
 }
 
 impl aws.FromXml for ListTemplatesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListTemplatesResponse {
-            templates_metadata: aws.read_list<TemplateMetadata>(v, "TemplatesMetadata", "member")?,
-            next_token: aws.read_opt<str>(v, "NextToken")?,
+            templates_metadata: aws.read_list<TemplateMetadata>(d, at, "TemplatesMetadata", "member")?,
+            next_token: aws.read_opt<str>(d, at, "NextToken")?,
         }
     }
 }
@@ -1891,9 +1891,9 @@ pub struct ListVerifiedEmailAddressesResponse {
 }
 
 impl aws.FromXml for ListVerifiedEmailAddressesResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListVerifiedEmailAddressesResponse {
-            verified_email_addresses: aws.read_list<str>(v, "VerifiedEmailAddresses", "member")?,
+            verified_email_addresses: aws.read_list<str>(d, at, "VerifiedEmailAddresses", "member")?,
         }
     }
 }
@@ -1908,7 +1908,7 @@ pub struct Message {
 }
 
 impl aws.Query for Message {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<Content>(x.subject, aws.under(name, "Subject"), mut out)
         aws.Query.push<Body>(x.body, aws.under(name, "Body"), mut out)
     }
@@ -1933,7 +1933,7 @@ pub struct MessageDsn {
 }
 
 impl aws.Query for MessageDsn {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.reporting_mta, aws.under(name, "ReportingMta"), mut out)
         if x.arrival_date is .Some(v) { aws.Query.push<str>(v, aws.under(name, "ArrivalDate"), mut out) }
         if x.extension_fields is .Some(v) { aws.push_list<ExtensionField>(v, aws.under(name, "ExtensionFields"), "member", true, mut out) }
@@ -1958,7 +1958,7 @@ pub struct MessageTag {
 }
 
 impl aws.Query for MessageTag {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.name, aws.under(name, "Name"), mut out)
         aws.Query.push<str>(x.value, aws.under(name, "Value"), mut out)
     }
@@ -1973,7 +1973,7 @@ pub enum NotificationType {
     Other(str)
 }
 
-impl aws.Query for NotificationType { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for NotificationType { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
 /// <p>A request to modify the delivery options for a configuration set.</p>
 pub struct PutConfigurationSetDeliveryOptionsRequest {
@@ -1989,7 +1989,7 @@ pub struct PutConfigurationSetDeliveryOptionsResponse {
 }
 
 impl aws.FromXml for PutConfigurationSetDeliveryOptionsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PutConfigurationSetDeliveryOptionsResponse {
         }
     }
@@ -2022,7 +2022,7 @@ pub struct PutIdentityPolicyResponse {
 }
 
 impl aws.FromXml for PutIdentityPolicyResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PutIdentityPolicyResponse {
         }
     }
@@ -2047,7 +2047,7 @@ pub struct RawMessage {
 }
 
 impl aws.Query for RawMessage {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<distilled.Blob>(x.data, aws.under(name, "Data"), mut out)
     }
 }
@@ -2082,7 +2082,7 @@ pub struct ReceiptAction {
 }
 
 impl aws.Query for ReceiptAction {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.s3_action is .Some(v) { aws.Query.push<S3Action>(v, aws.under(name, "S3Action"), mut out) }
         if x.bounce_action is .Some(v) { aws.Query.push<BounceAction>(v, aws.under(name, "BounceAction"), mut out) }
         if x.workmail_action is .Some(v) { aws.Query.push<WorkmailAction>(v, aws.under(name, "WorkmailAction"), mut out) }
@@ -2095,16 +2095,16 @@ impl aws.Query for ReceiptAction {
 }
 
 impl aws.FromXml for ReceiptAction {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ReceiptAction {
-            s3_action: aws.read_opt<S3Action>(v, "S3Action")?,
-            bounce_action: aws.read_opt<BounceAction>(v, "BounceAction")?,
-            workmail_action: aws.read_opt<WorkmailAction>(v, "WorkmailAction")?,
-            lambda_action: aws.read_opt<LambdaAction>(v, "LambdaAction")?,
-            stop_action: aws.read_opt<StopAction>(v, "StopAction")?,
-            add_header_action: aws.read_opt<AddHeaderAction>(v, "AddHeaderAction")?,
-            sns_action: aws.read_opt<SNSAction>(v, "SNSAction")?,
-            connect_action: aws.read_opt<ConnectAction>(v, "ConnectAction")?,
+            s3_action: aws.read_opt<S3Action>(d, at, "S3Action")?,
+            bounce_action: aws.read_opt<BounceAction>(d, at, "BounceAction")?,
+            workmail_action: aws.read_opt<WorkmailAction>(d, at, "WorkmailAction")?,
+            lambda_action: aws.read_opt<LambdaAction>(d, at, "LambdaAction")?,
+            stop_action: aws.read_opt<StopAction>(d, at, "StopAction")?,
+            add_header_action: aws.read_opt<AddHeaderAction>(d, at, "AddHeaderAction")?,
+            sns_action: aws.read_opt<SNSAction>(d, at, "SNSAction")?,
+            connect_action: aws.read_opt<ConnectAction>(d, at, "ConnectAction")?,
         }
     }
 }
@@ -2126,17 +2126,17 @@ pub struct ReceiptFilter {
 }
 
 impl aws.Query for ReceiptFilter {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.name, aws.under(name, "Name"), mut out)
         aws.Query.push<ReceiptIpFilter>(x.ip_filter, aws.under(name, "IpFilter"), mut out)
     }
 }
 
 impl aws.FromXml for ReceiptFilter {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ReceiptFilter {
-            name: aws.read_need<str>(v, "Name")?,
-            ip_filter: aws.read_need<ReceiptIpFilter>(v, "IpFilter")?,
+            name: aws.read_need<str>(d, at, "Name")?,
+            ip_filter: aws.read_need<ReceiptIpFilter>(d, at, "IpFilter")?,
         }
     }
 }
@@ -2149,9 +2149,9 @@ pub enum ReceiptFilterPolicy {
     Other(str)
 }
 
-impl aws.Query for ReceiptFilterPolicy { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for ReceiptFilterPolicy { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for ReceiptFilterPolicy { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ReceiptFilterPolicy.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ReceiptFilterPolicy { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ReceiptFilterPolicy.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>A receipt IP address filter enables you to specify whether to accept or reject mail
 /// originating from an IP address or range of IP addresses.</p> <p>For information about setting up
@@ -2169,17 +2169,17 @@ pub struct ReceiptIpFilter {
 }
 
 impl aws.Query for ReceiptIpFilter {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<ReceiptFilterPolicy>(x.policy, aws.under(name, "Policy"), mut out)
         aws.Query.push<str>(x.cidr, aws.under(name, "Cidr"), mut out)
     }
 }
 
 impl aws.FromXml for ReceiptIpFilter {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ReceiptIpFilter {
-            policy: aws.read_need<ReceiptFilterPolicy>(v, "Policy")?,
-            cidr: aws.read_need<str>(v, "Cidr")?,
+            policy: aws.read_need<ReceiptFilterPolicy>(d, at, "Policy")?,
+            cidr: aws.read_need<str>(d, at, "Cidr")?,
         }
     }
 }
@@ -2218,7 +2218,7 @@ pub struct ReceiptRule {
 }
 
 impl aws.Query for ReceiptRule {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.name, aws.under(name, "Name"), mut out)
         if x.enabled is .Some(v) { aws.Query.push<bool>(v, aws.under(name, "Enabled"), mut out) }
         if x.tls_policy is .Some(v) { aws.Query.push<TlsPolicy>(v, aws.under(name, "TlsPolicy"), mut out) }
@@ -2229,14 +2229,14 @@ impl aws.Query for ReceiptRule {
 }
 
 impl aws.FromXml for ReceiptRule {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ReceiptRule {
-            name: aws.read_need<str>(v, "Name")?,
-            enabled: aws.read_opt<bool>(v, "Enabled")?,
-            tls_policy: aws.read_opt<TlsPolicy>(v, "TlsPolicy")?,
-            recipients: aws.read_list<str>(v, "Recipients", "member")?,
-            actions: aws.read_list<ReceiptAction>(v, "Actions", "member")?,
-            scan_enabled: aws.read_opt<bool>(v, "ScanEnabled")?,
+            name: aws.read_need<str>(d, at, "Name")?,
+            enabled: aws.read_opt<bool>(d, at, "Enabled")?,
+            tls_policy: aws.read_opt<TlsPolicy>(d, at, "TlsPolicy")?,
+            recipients: aws.read_list<str>(d, at, "Recipients", "member")?,
+            actions: aws.read_list<ReceiptAction>(d, at, "Actions", "member")?,
+            scan_enabled: aws.read_opt<bool>(d, at, "ScanEnabled")?,
         }
     }
 }
@@ -2257,10 +2257,10 @@ pub struct ReceiptRuleSetMetadata {
 }
 
 impl aws.FromXml for ReceiptRuleSetMetadata {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ReceiptRuleSetMetadata {
-            name: aws.read_opt<str>(v, "Name")?,
-            created_timestamp: aws.read_opt<str>(v, "CreatedTimestamp")?,
+            name: aws.read_opt<str>(d, at, "Name")?,
+            created_timestamp: aws.read_opt<str>(d, at, "CreatedTimestamp")?,
         }
     }
 }
@@ -2304,7 +2304,7 @@ pub struct RecipientDsnFields {
 }
 
 impl aws.Query for RecipientDsnFields {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.final_recipient is .Some(v) { aws.Query.push<str>(v, aws.under(name, "FinalRecipient"), mut out) }
         aws.Query.push<DsnAction>(x.action, aws.under(name, "Action"), mut out)
         if x.remote_mta is .Some(v) { aws.Query.push<str>(v, aws.under(name, "RemoteMta"), mut out) }
@@ -2331,7 +2331,7 @@ pub struct ReorderReceiptRuleSetResponse {
 }
 
 impl aws.FromXml for ReorderReceiptRuleSetResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ReorderReceiptRuleSetResponse {
         }
     }
@@ -2360,11 +2360,11 @@ pub struct ReputationOptions {
 }
 
 impl aws.FromXml for ReputationOptions {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ReputationOptions {
-            sending_enabled: aws.read_opt<bool>(v, "SendingEnabled")?,
-            reputation_metrics_enabled: aws.read_opt<bool>(v, "ReputationMetricsEnabled")?,
-            last_fresh_start: aws.read_opt<str>(v, "LastFreshStart")?,
+            sending_enabled: aws.read_opt<bool>(d, at, "SendingEnabled")?,
+            reputation_metrics_enabled: aws.read_opt<bool>(d, at, "ReputationMetricsEnabled")?,
+            last_fresh_start: aws.read_opt<str>(d, at, "LastFreshStart")?,
         }
     }
 }
@@ -2439,7 +2439,7 @@ pub struct S3Action {
 }
 
 impl aws.Query for S3Action {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.topic_arn is .Some(v) { aws.Query.push<str>(v, aws.under(name, "TopicArn"), mut out) }
         aws.Query.push<str>(x.bucket_name, aws.under(name, "BucketName"), mut out)
         if x.object_key_prefix is .Some(v) { aws.Query.push<str>(v, aws.under(name, "ObjectKeyPrefix"), mut out) }
@@ -2449,13 +2449,13 @@ impl aws.Query for S3Action {
 }
 
 impl aws.FromXml for S3Action {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         S3Action {
-            topic_arn: aws.read_opt<str>(v, "TopicArn")?,
-            bucket_name: aws.read_need<str>(v, "BucketName")?,
-            object_key_prefix: aws.read_opt<str>(v, "ObjectKeyPrefix")?,
-            kms_key_arn: aws.read_opt<str>(v, "KmsKeyArn")?,
-            iam_role_arn: aws.read_opt<str>(v, "IamRoleArn")?,
+            topic_arn: aws.read_opt<str>(d, at, "TopicArn")?,
+            bucket_name: aws.read_need<str>(d, at, "BucketName")?,
+            object_key_prefix: aws.read_opt<str>(d, at, "ObjectKeyPrefix")?,
+            kms_key_arn: aws.read_opt<str>(d, at, "KmsKeyArn")?,
+            iam_role_arn: aws.read_opt<str>(d, at, "IamRoleArn")?,
         }
     }
 }
@@ -2492,9 +2492,9 @@ pub struct SendBounceResponse {
 }
 
 impl aws.FromXml for SendBounceResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SendBounceResponse {
-            message_id: aws.read_opt<str>(v, "MessageId")?,
+            message_id: aws.read_opt<str>(d, at, "MessageId")?,
         }
     }
 }
@@ -2589,9 +2589,9 @@ pub struct SendBulkTemplatedEmailResponse {
 }
 
 impl aws.FromXml for SendBulkTemplatedEmailResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SendBulkTemplatedEmailResponse {
-            status: aws.read_list<BulkEmailDestinationStatus>(v, "Status", "member")? ?? [],
+            status: aws.read_list<BulkEmailDestinationStatus>(d, at, "Status", "member")? ?? [],
         }
     }
 }
@@ -2615,9 +2615,9 @@ pub struct SendCustomVerificationEmailResponse {
 }
 
 impl aws.FromXml for SendCustomVerificationEmailResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SendCustomVerificationEmailResponse {
-            message_id: aws.read_opt<str>(v, "MessageId")?,
+            message_id: aws.read_opt<str>(d, at, "MessageId")?,
         }
     }
 }
@@ -2638,13 +2638,13 @@ pub struct SendDataPoint {
 }
 
 impl aws.FromXml for SendDataPoint {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SendDataPoint {
-            timestamp: aws.read_opt<str>(v, "Timestamp")?,
-            delivery_attempts: aws.read_opt<i64>(v, "DeliveryAttempts")?,
-            bounces: aws.read_opt<i64>(v, "Bounces")?,
-            complaints: aws.read_opt<i64>(v, "Complaints")?,
-            rejects: aws.read_opt<i64>(v, "Rejects")?,
+            timestamp: aws.read_opt<str>(d, at, "Timestamp")?,
+            delivery_attempts: aws.read_opt<i64>(d, at, "DeliveryAttempts")?,
+            bounces: aws.read_opt<i64>(d, at, "Bounces")?,
+            complaints: aws.read_opt<i64>(d, at, "Complaints")?,
+            rejects: aws.read_opt<i64>(d, at, "Rejects")?,
         }
     }
 }
@@ -2729,9 +2729,9 @@ pub struct SendEmailResponse {
 }
 
 impl aws.FromXml for SendEmailResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SendEmailResponse {
-            message_id: aws.read_need<str>(v, "MessageId")?,
+            message_id: aws.read_need<str>(d, at, "MessageId")?,
         }
     }
 }
@@ -2837,9 +2837,9 @@ pub struct SendRawEmailResponse {
 }
 
 impl aws.FromXml for SendRawEmailResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SendRawEmailResponse {
-            message_id: aws.read_need<str>(v, "MessageId")?,
+            message_id: aws.read_need<str>(d, at, "MessageId")?,
         }
     }
 }
@@ -2931,9 +2931,9 @@ pub struct SendTemplatedEmailResponse {
 }
 
 impl aws.FromXml for SendTemplatedEmailResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SendTemplatedEmailResponse {
-            message_id: aws.read_need<str>(v, "MessageId")?,
+            message_id: aws.read_need<str>(d, at, "MessageId")?,
         }
     }
 }
@@ -2953,7 +2953,7 @@ pub struct SetActiveReceiptRuleSetResponse {
 }
 
 impl aws.FromXml for SetActiveReceiptRuleSetResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SetActiveReceiptRuleSetResponse {
         }
     }
@@ -2976,7 +2976,7 @@ pub struct SetIdentityDkimEnabledResponse {
 }
 
 impl aws.FromXml for SetIdentityDkimEnabledResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SetIdentityDkimEnabledResponse {
         }
     }
@@ -3006,7 +3006,7 @@ pub struct SetIdentityFeedbackForwardingEnabledResponse {
 }
 
 impl aws.FromXml for SetIdentityFeedbackForwardingEnabledResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SetIdentityFeedbackForwardingEnabledResponse {
         }
     }
@@ -3035,7 +3035,7 @@ pub struct SetIdentityHeadersInNotificationsEnabledResponse {
 }
 
 impl aws.FromXml for SetIdentityHeadersInNotificationsEnabledResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SetIdentityHeadersInNotificationsEnabledResponse {
         }
     }
@@ -3070,7 +3070,7 @@ pub struct SetIdentityMailFromDomainResponse {
 }
 
 impl aws.FromXml for SetIdentityMailFromDomainResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SetIdentityMailFromDomainResponse {
         }
     }
@@ -3102,7 +3102,7 @@ pub struct SetIdentityNotificationTopicResponse {
 }
 
 impl aws.FromXml for SetIdentityNotificationTopicResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SetIdentityNotificationTopicResponse {
         }
     }
@@ -3126,7 +3126,7 @@ pub struct SetReceiptRulePositionResponse {
 }
 
 impl aws.FromXml for SetReceiptRulePositionResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SetReceiptRulePositionResponse {
         }
     }
@@ -3161,17 +3161,17 @@ pub struct SNSAction {
 }
 
 impl aws.Query for SNSAction {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.topic_arn, aws.under(name, "TopicArn"), mut out)
         if x.encoding is .Some(v) { aws.Query.push<SNSActionEncoding>(v, aws.under(name, "Encoding"), mut out) }
     }
 }
 
 impl aws.FromXml for SNSAction {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SNSAction {
-            topic_arn: aws.read_need<str>(v, "TopicArn")?,
-            encoding: aws.read_opt<SNSActionEncoding>(v, "Encoding")?,
+            topic_arn: aws.read_need<str>(d, at, "TopicArn")?,
+            encoding: aws.read_opt<SNSActionEncoding>(d, at, "Encoding")?,
         }
     }
 }
@@ -3184,9 +3184,9 @@ pub enum SNSActionEncoding {
     Other(str)
 }
 
-impl aws.Query for SNSActionEncoding { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for SNSActionEncoding { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for SNSActionEncoding { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { SNSActionEncoding.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for SNSActionEncoding { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { SNSActionEncoding.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Contains the topic ARN associated with an Amazon Simple Notification Service (Amazon SNS)
 /// event destination.</p> <p>Event destinations, such as Amazon SNS, are associated with
@@ -3205,15 +3205,15 @@ pub struct SNSDestination {
 }
 
 impl aws.Query for SNSDestination {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.topic_arn, aws.under(name, "TopicARN"), mut out)
     }
 }
 
 impl aws.FromXml for SNSDestination {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SNSDestination {
-            topic_arn: aws.read_need<str>(v, "TopicARN")?,
+            topic_arn: aws.read_need<str>(d, at, "TopicARN")?,
         }
     }
 }
@@ -3236,17 +3236,17 @@ pub struct StopAction {
 }
 
 impl aws.Query for StopAction {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<StopScope>(x.r#scope, aws.under(name, "Scope"), mut out)
         if x.topic_arn is .Some(v) { aws.Query.push<str>(v, aws.under(name, "TopicArn"), mut out) }
     }
 }
 
 impl aws.FromXml for StopAction {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         StopAction {
-            r#scope: aws.read_need<StopScope>(v, "Scope")?,
-            topic_arn: aws.read_opt<str>(v, "TopicArn")?,
+            r#scope: aws.read_need<StopScope>(d, at, "Scope")?,
+            topic_arn: aws.read_opt<str>(d, at, "TopicArn")?,
         }
     }
 }
@@ -3258,9 +3258,9 @@ pub enum StopScope {
     Other(str)
 }
 
-impl aws.Query for StopScope { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for StopScope { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for StopScope { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { StopScope.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for StopScope { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { StopScope.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>The content of the email, composed of a subject line and either an HTML part or a text-only
 /// part.</p>
@@ -3278,7 +3278,7 @@ pub struct Template {
 }
 
 impl aws.Query for Template {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.template_name, aws.under(name, "TemplateName"), mut out)
         if x.subject_part is .Some(v) { aws.Query.push<str>(v, aws.under(name, "SubjectPart"), mut out) }
         if x.text_part is .Some(v) { aws.Query.push<str>(v, aws.under(name, "TextPart"), mut out) }
@@ -3287,12 +3287,12 @@ impl aws.Query for Template {
 }
 
 impl aws.FromXml for Template {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Template {
-            template_name: aws.read_need<str>(v, "TemplateName")?,
-            subject_part: aws.read_opt<str>(v, "SubjectPart")?,
-            text_part: aws.read_opt<str>(v, "TextPart")?,
-            html_part: aws.read_opt<str>(v, "HtmlPart")?,
+            template_name: aws.read_need<str>(d, at, "TemplateName")?,
+            subject_part: aws.read_opt<str>(d, at, "SubjectPart")?,
+            text_part: aws.read_opt<str>(d, at, "TextPart")?,
+            html_part: aws.read_opt<str>(d, at, "HtmlPart")?,
         }
     }
 }
@@ -3306,10 +3306,10 @@ pub struct TemplateMetadata {
 }
 
 impl aws.FromXml for TemplateMetadata {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TemplateMetadata {
-            name: aws.read_opt<str>(v, "Name")?,
-            created_timestamp: aws.read_opt<str>(v, "CreatedTimestamp")?,
+            name: aws.read_opt<str>(d, at, "Name")?,
+            created_timestamp: aws.read_opt<str>(d, at, "CreatedTimestamp")?,
         }
     }
 }
@@ -3330,9 +3330,9 @@ pub struct TestRenderTemplateResponse {
 }
 
 impl aws.FromXml for TestRenderTemplateResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TestRenderTemplateResponse {
-            rendered_template: aws.read_opt<str>(v, "RenderedTemplate")?,
+            rendered_template: aws.read_opt<str>(d, at, "RenderedTemplate")?,
         }
     }
 }
@@ -3345,9 +3345,9 @@ pub enum TlsPolicy {
     Other(str)
 }
 
-impl aws.Query for TlsPolicy { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for TlsPolicy { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for TlsPolicy { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { TlsPolicy.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for TlsPolicy { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { TlsPolicy.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>A domain that is used to redirect email recipients to an Amazon SES-operated domain. This
 /// domain captures open and click events generated by Amazon SES emails.</p> <p>For more
@@ -3362,15 +3362,15 @@ pub struct TrackingOptions {
 }
 
 impl aws.Query for TrackingOptions {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.custom_redirect_domain is .Some(v) { aws.Query.push<str>(v, aws.under(name, "CustomRedirectDomain"), mut out) }
     }
 }
 
 impl aws.FromXml for TrackingOptions {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TrackingOptions {
-            custom_redirect_domain: aws.read_opt<str>(v, "CustomRedirectDomain")?,
+            custom_redirect_domain: aws.read_opt<str>(d, at, "CustomRedirectDomain")?,
         }
     }
 }
@@ -3387,7 +3387,7 @@ pub struct UpdateAccountSendingEnabledResponse {
 }
 
 impl aws.FromXml for UpdateAccountSendingEnabledResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         UpdateAccountSendingEnabledResponse {
         }
     }
@@ -3409,7 +3409,7 @@ pub struct UpdateConfigurationSetEventDestinationResponse {
 }
 
 impl aws.FromXml for UpdateConfigurationSetEventDestinationResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         UpdateConfigurationSetEventDestinationResponse {
         }
     }
@@ -3429,7 +3429,7 @@ pub struct UpdateConfigurationSetReputationMetricsEnabledResponse {
 }
 
 impl aws.FromXml for UpdateConfigurationSetReputationMetricsEnabledResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         UpdateConfigurationSetReputationMetricsEnabledResponse {
         }
     }
@@ -3448,7 +3448,7 @@ pub struct UpdateConfigurationSetSendingEnabledResponse {
 }
 
 impl aws.FromXml for UpdateConfigurationSetSendingEnabledResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         UpdateConfigurationSetSendingEnabledResponse {
         }
     }
@@ -3466,7 +3466,7 @@ pub struct UpdateConfigurationSetTrackingOptionsResponse {
 }
 
 impl aws.FromXml for UpdateConfigurationSetTrackingOptionsResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         UpdateConfigurationSetTrackingOptionsResponse {
         }
     }
@@ -3499,7 +3499,7 @@ pub struct UpdateCustomVerificationEmailTemplateResponse {
 }
 
 impl aws.FromXml for UpdateCustomVerificationEmailTemplateResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         UpdateCustomVerificationEmailTemplateResponse {
         }
     }
@@ -3521,7 +3521,7 @@ pub struct UpdateReceiptRuleResponse {
 }
 
 impl aws.FromXml for UpdateReceiptRuleResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         UpdateReceiptRuleResponse {
         }
     }
@@ -3535,7 +3535,7 @@ pub struct UpdateTemplateResponse {
 }
 
 impl aws.FromXml for UpdateTemplateResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         UpdateTemplateResponse {
         }
     }
@@ -3552,7 +3552,7 @@ pub enum VerificationStatus {
     Other(str)
 }
 
-impl aws.FromXml for VerificationStatus { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { VerificationStatus.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for VerificationStatus { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { VerificationStatus.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Represents a request to generate the CNAME records needed to set up Easy DKIM with Amazon
 /// SES. For more information about setting up Easy DKIM, see the <a
@@ -3580,9 +3580,9 @@ pub struct VerifyDomainDkimResponse {
 }
 
 impl aws.FromXml for VerifyDomainDkimResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         VerifyDomainDkimResponse {
-            dkim_tokens: aws.read_list<str>(v, "DkimTokens", "member")? ?? [],
+            dkim_tokens: aws.read_list<str>(d, at, "DkimTokens", "member")? ?? [],
         }
     }
 }
@@ -3611,9 +3611,9 @@ pub struct VerifyDomainIdentityResponse {
 }
 
 impl aws.FromXml for VerifyDomainIdentityResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         VerifyDomainIdentityResponse {
-            verification_token: aws.read_need<str>(v, "VerificationToken")?,
+            verification_token: aws.read_need<str>(d, at, "VerificationToken")?,
         }
     }
 }
@@ -3631,7 +3631,7 @@ pub struct VerifyEmailAddressResponse {
 }
 
 impl aws.FromXml for VerifyEmailAddressResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         VerifyEmailAddressResponse {
         }
     }
@@ -3651,7 +3651,7 @@ pub struct VerifyEmailIdentityResponse {
 }
 
 impl aws.FromXml for VerifyEmailIdentityResponse {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         VerifyEmailIdentityResponse {
         }
     }
@@ -3685,17 +3685,17 @@ pub struct WorkmailAction {
 }
 
 impl aws.Query for WorkmailAction {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.topic_arn is .Some(v) { aws.Query.push<str>(v, aws.under(name, "TopicArn"), mut out) }
         aws.Query.push<str>(x.organization_arn, aws.under(name, "OrganizationArn"), mut out)
     }
 }
 
 impl aws.FromXml for WorkmailAction {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         WorkmailAction {
-            topic_arn: aws.read_opt<str>(v, "TopicArn")?,
-            organization_arn: aws.read_need<str>(v, "OrganizationArn")?,
+            topic_arn: aws.read_opt<str>(d, at, "TopicArn")?,
+            organization_arn: aws.read_need<str>(d, at, "OrganizationArn")?,
         }
     }
 }

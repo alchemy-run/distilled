@@ -25,12 +25,15 @@ pub layer Credentials.Of(move config: Config): Credentials {
     fn resolve() -> Config { config.clone() }
 }
 
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/error/message"], code_at: ["/error/code"] }
+
 /// The catalog itself, whatever warehouse is called.
 ///
 /// Serves `IcebergProtocol` under `/config`.
 pub fn catalog_endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
-    let to = distilled.Endpoint { base_url: "${distilled.trim_slashes(config.catalog_uri)}/v1", message_at: ["/error/message"], code_at: ["/error/code"] }
+    let to = distilled.Endpoint { base_url: "${distilled.trim_slashes(config.catalog_uri)}/v1" }
     if config.token is .Some(token) { distilled.set_header(mut to, "authorization", "Bearer ${token.expose()}") }
     to
 }
@@ -68,23 +71,28 @@ priv fn path_of(prefix: str) -> str {
     out
 }
 
+priv const CONFIG_API: Vec<distilled.Api> = [.{ system: "iceberg-api", rules: API_RULES, dialect: WORDS }]
+
+priv const FOR_WAREHOUSE: Vec<distilled.Spec> = [.{ api: CONFIG_API, name: "Iceberg.GetConfig", method: "Iceberg/GetConfig", attributes: [("url.template", .Str("/config"))], hidden_in: [], hidden_out: ["token", "credential", "s3.access-key-id", "s3.secret-access-key", "s3.session-token"] }]
+
 /// The configuration of `warehouse`, asked of the catalog: the address and the prefix it answers
 /// with take the place of the given ones.
 pub fn for_warehouse(config: Config, warehouse: str) -> Config
     needs { distilled.Runtime }
     fails { distilled.ConfigError } {
-    let to = distilled.Endpoint { base_url: "${distilled.trim_slashes(config.catalog_uri)}/v1", message_at: ["/error/message"], code_at: ["/error/code"] }
+    let to = distilled.Endpoint { base_url: "${distilled.trim_slashes(config.catalog_uri)}/v1" }
     if config.token is .Some(token) { distilled.set_header(mut to, "authorization", "Bearer ${token.expose()}") }
     let target = "/config"
     distilled.push_query(mut target, "warehouse", warehouse)
-    let op = distilled.Operation { name: "Iceberg.GetConfig", method: "Iceberg/GetConfig", system: "iceberg-api", attributes: [("url.template", .Str("/config"))] }
-    if distilled.Telemetry.verbose() { op.tell([("warehouse", .Str(warehouse.clone()))], [], ["token", "credential", "s3.access-key-id", "s3.secret-access-key", "s3.session-token"], []) }
-    let sent = try { distilled.execute(op, to, distilled.Call { method: http.Method.Get, target }, { f => api_match(f) }, { res, _mode => distilled.json_body<std.json.Value>(res, .AdditionalProperties) })? } catch {
+    let about = distilled.About {}
+    if distilled.Telemetry.verbose() { about.told = [("warehouse", .Str(warehouse.clone()))] }
+    let sent = try { distilled.call(FOR_WAREHOUSE, to, distilled.Call { method: http.Method.Get, target }, move about)? } catch {
         e => fail distilled.ConfigError { message: "Iceberg catalog config for warehouse $warehouse: $e" }
     }
     match move sent {
         .Failed { failure, .. } => fail distilled.ConfigError { message: "Iceberg catalog config for warehouse $warehouse: ${failure.message}" }
-        .Done(answer) => {
+        .Got(got) => {
+            let answer = try { got.json<std.json.Value>()? } catch { e => fail distilled.ConfigError { message: "Iceberg catalog config for warehouse $warehouse: $e" } }
             let out = config.clone()
             out.prefix = distilled.text_at(answer, "/overrides/prefix")
             if distilled.text_at(answer, "/overrides/uri") is .Some(uri) { out.catalog_uri = uri }

@@ -18,13 +18,13 @@ pub layer InstanceConnection.Of(move config: InstanceConfig): InstanceConnection
     fn resolve() -> InstanceConfig { config.clone() }
 }
 
+/// How the API words a failure.
+pub const GUEST_WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/reason"] }
+
 /// Serves `GuestProtocol`.
 pub fn guest_endpoint() -> distilled.Endpoint needs { InstanceConnection } {
     let config = InstanceConnection.resolve()
-    distilled.Endpoint {
-        base_url: distilled.trim_slashes(config.api_url), headers: [("authorization", "Bearer ${config.token.expose()}")],
-        message_at: ["/reason"],
-    }
+    distilled.Endpoint { base_url: distilled.trim_slashes(config.api_url), headers: [("authorization", "Bearer ${config.token.expose()}")] }
 }
 
 /// The token service, which trades a workload's identity token for a Limrun one.
@@ -37,8 +37,14 @@ pub layer TokenService.Of(url: str): TokenService { fn base_url() -> str { disti
 /// `https://sts.limrun.com`
 pub layer TokenService.Standard: TokenService { fn base_url() -> str { "https://sts.limrun.com" } }
 
+/// How the API words a failure.
+pub const STS_WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/error"]
+    code_at: ["/error"]
+    words: .Listed { place: .Instead, between: "; ", lists: [distilled.Listed { at: "", name: "/error", text: ["/error_description"] }] }
+}
+
 /// Serves `StsProtocol`.
 pub fn sts_endpoint() -> distilled.Endpoint needs { TokenService } {
-    distilled.Endpoint { base_url: TokenService.base_url(), message_at: ["/error"], code_at: ["/error"],
-        words: .Listed { place: .Instead, between: "; ", lists: [distilled.Listed { at: "", name: "/error", text: ["/error_description"] }] } }
+    distilled.Endpoint { base_url: TokenService.base_url() }
 }

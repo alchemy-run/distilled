@@ -75,32 +75,48 @@ priv fn any_list(bytes: Vec<u8>) -> Vec<str> fails { proto.Error } {
     out
 }
 
+/// How a unary call ended, before its message is read as its type.
+priv enum Answer {
+    Got { message: Vec<u8>, run: distilled.Running }
+    Failed { failure: distilled.Failure, found: distilled.Match }
+}
+
 /// One unary call.
-@inline
-pub fn call<Req: Message, Res: Message>(op: distilled.Operation, to: distilled.Endpoint, path: str, req: Req, options: Options, read: (distilled.Failure) -> distilled.Match) -> distilled.Outcome<Res>
+pub fn call<Req: Message, Res: Message>(op: Vec<distilled.Spec>, to: distilled.Endpoint, path: str, req: Req, options: Options) -> distilled.Outcome<Res>
     needs { Runtime } {
-    call_showing<Req, Res>(op, to, path, req, options, "", { f => read(f) }, { _ => "" })
-}
-
-/// [[call]], whose input and output debug logs can show.
-@inline
-priv fn call_showing<Req: Message, Res: Message>(op: distilled.Operation, to: distilled.Endpoint, path: str, req: Req, options: Options, input: str, read: (distilled.Failure) -> distilled.Match, output: (Res) -> str) -> distilled.Outcome<Res>
-    needs { Runtime } {
-    let bytes = Message.encode<Req>(req)
-    distilled.run<Res>(op, to.base_url, input, { f => read(f) }, { trace => attempt<Res>(op, to, path, bytes, options, trace) }, { value => output(value) })
-}
-
-priv fn attempt<Res: Message>(op: distilled.Operation, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, trace: distilled.Trace) -> distilled.Tried<Res>
-    needs { Runtime } {
-    let answered: Option<distilled.Response> = .None
-    let got = try collect(op, to, path, bytes, options, trace, mut answered)
-    let result: Result<Res, distilled.Failure> = match move got {
-        .Err(s) => .Err(failed_by(s, answered))
-        .Ok(replies) => if replies.len() == 1 { decoded<Res>(replies[0]) } else {
-            .Err(failure_of(grpc.Status.unimplemented("expected one response message, got ${replies.len()}"), headers_of(answered)))
+    match move send(op, to, path, Message.encode<Req>(req), options, distilled.About {}, "") {
+        .Failed { failure, found } => .Failed { failure, found }
+        .Got { message, run } => {
+            run.done(op, "")
+            match move decoded<Res>(message) {
+                .Ok(value) => .Done(value)
+                .Err(failure) => { let found = distilled.error_of(op[0], failure); .Failed { failure, found } }
+            }
         }
     }
-    distilled.Tried<Res> { result, answered }
+}
+
+/// Sends the message of a unary call, with retries as the policy says. Everything about it that its
+/// types do not change is here, once.
+@inline(never)
+priv fn send(op: Vec<distilled.Spec>, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, move about: distilled.About, input: str) -> Answer
+    needs { Runtime } {
+    let run = distilled.Running.begin(op, to.base_url, input, move about)
+    loop {
+        let trace = run.enter()
+        let answered: Option<distilled.Response> = .None
+        let got = try collect(op, to, path, bytes, options, trace, mut answered)
+        run.answered(op, answered)
+        let failure: distilled.Failure = match move got {
+            .Err(s) => failed_by(s, answered)
+            .Ok(replies) => {
+                if replies.len() == 1 { break .Got { message: replies.pop() ?? [], run: move run } }
+                failure_of(grpc.Status.unimplemented("expected one response message, got ${replies.len()}"), headers_of(answered))
+            }
+        }
+        let found = distilled.error_of(op[0], failure)
+        if !run.again(failure, found) { break .Failed { failure, found } }
+    }
 }
 
 /// A failed status, or the HTTP one of a proxy that answered in the server's place.
@@ -113,8 +129,10 @@ priv fn headers_of(answered: Option<distilled.Response>) -> http.ClientHeaders {
     if answered is .Some(r) { r.headers.clone() } else { http.ClientHeaders.new() }
 }
 
-priv fn collect(op: distilled.Operation, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, trace: distilled.Trace, mut answered: Option<distilled.Response>) -> Vec<Vec<u8>>
+priv fn collect(op: Vec<distilled.Spec>, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, trace: distilled.Trace, mut answered: Option<distilled.Response>) -> Vec<Vec<u8>>
     needs { Runtime } fails { grpc.Status } {
+    // The whole reply is here already, and needs no connection to be read from.
+    if options.wire == .Web { return web_exchange(op, to, path, bytes, options, trace, mut answered)? }
     let r = open(op, to, path, bytes, options, trace, mut answered)?
     let out: Vec<Vec<u8>> = []
     loop {
@@ -136,20 +154,16 @@ priv fn decoded<Res: Message>(bytes: Vec<u8>) -> Result<Res, distilled.Failure> 
 
 /// Runs a server-streaming call, calling `f` with each message as it arrives. It is sent once:
 /// a stream that breaks is the caller's to resume.
-@inline
-pub fn stream<Req: Message, Res: Message>(op: distilled.Operation, to: distilled.Endpoint, path: str, req: Req, options: Options, read: (distilled.Failure) -> distilled.Match, f: (move Res) -> ()) -> distilled.Outcome<()>
+@inline(always)
+pub fn stream<Req: Message, Res: Message>(op: Vec<distilled.Spec>, to: distilled.Endpoint, path: str, req: Req, options: Options, move about: distilled.About, f: (move Res) -> ()) -> distilled.Outcome<()>
     needs { Runtime } {
-    let once = op.clone()
-    once.retry.max_attempts = .Some(1)
-    let trace = distilled.Telemetry.start(once)
+    let run = distilled.Running.begin(op, to.base_url, "", move about)
     let answered: Option<distilled.Response> = .None
-    let record = distilled.Record {}
-    record.to(to.base_url, "POST")
-    let opened = try open(once, to, path, Message.encode<Req>(req), options, trace, mut answered)
+    let opened = try open(op, to, path, Message.encode<Req>(req), options, run.once(), mut answered)
     let ended: grpc.Status = match move opened {
         .Err(s) => s
         .Ok(r) => loop {
-            let (rest, got) = next(once, move r, mut answered)
+            let (rest, got) = next(op, move r, mut answered)
             r = move rest
             let message: Vec<u8> = match move got {
                 .Ok(.Some(m)) => m
@@ -163,13 +177,9 @@ pub fn stream<Req: Message, Res: Message>(op: distilled.Operation, to: distilled
             }
         }
     }
-    if answered is .Some(answer) { record.answered(once, answer) }
-    if ended.is_ok() {
-        distilled.Telemetry.finish(trace, once, distilled.finished(record), .None)
-        return .Done(())
-    }
+    if ended.is_ok() { run.over(op, answered, .None); return .Done(()) }
     let failure = failed_by(ended, answered)
-    let found = read(failure)
-    distilled.Telemetry.finish(trace, once, distilled.finished(record), .Some(found.name.clone()))
+    let found = distilled.error_of(op[0], failure)
+    run.over(op, answered, .Some(found.name.clone()))
     .Failed { failure, found }
 }

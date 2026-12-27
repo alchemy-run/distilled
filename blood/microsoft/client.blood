@@ -103,7 +103,13 @@ pub fn Config.base(config: Config) -> str {
     "https://graph.microsoft.com/v1.0"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/error/message", "/message"]
+    code_at: ["/error/code", "/code"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
     endpoint_from(Credentials.resolve()?)
 }
@@ -120,8 +126,7 @@ priv fn endpoint_from(config: Config) -> distilled.Endpoint {
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [],
-        message_at: ["/error/message", "/message"],
-        code_at: ["/error/code", "/code"],
+        
     }
     match config.auth {
         .GraphBearerToken(graph_bearer_token) => { distilled.set_header(mut to, "authorization", "Bearer ${graph_bearer_token.expose()}") }

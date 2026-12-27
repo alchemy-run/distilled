@@ -5,7 +5,8 @@ test "SigV4 signs AWS's documented example" {
     let at = std.time.parse_rfc3339("2015-08-30T12:36:00Z")?
     let key = distilled.SigV4 { key_id: distilled.Secret.new("AKIDEXAMPLE"), secret: distilled.Secret.new("wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY"), aws_region: "us-east-1", signing_name: "iam", all_headers: true }
     let req = http.ClientRequest.get("https://iam.amazonaws.com/?Action=ListUsers&Version=2010-05-08").with_header("content-type", "application/x-www-form-urlencoded; charset=utf-8")?
-    let out = distilled.signed(move req, .SigV4(key), at, [])?
+    provide { distilled.SigningKeys.Kept } { distilled.sign_request(mut req, .SigV4(key), at, [])? }
+    let out = req
     assert out.headers.get("authorization") == .Some("AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20150830/us-east-1/iam/aws4_request, SignedHeaders=content-type;host;x-amz-date, Signature=5d672d79c15b13162d9279b0855cfba6789a8edb4c82c400e06b5924a6f2b5d7")
 }
 
@@ -14,6 +15,50 @@ test "TC3 signs as the Effect SDK does" {
     let at = std.time.parse_rfc3339("2019-02-25T16:44:25Z")?
     let key = distilled.Tc3 { secret_id: distilled.Secret.new("AKIDEXAMPLE"), secret_key: distilled.Secret.new("SECRETEXAMPLE"), signing_name: "cvm" }
     let req = http.ClientRequest.post("https://cvm.tencentcloudapi.com/").with_header("content-type", "application/json; charset=utf-8")?.with_header("x-tc-action", "DescribeInstances")?.with_json_body("{\"Limit\":1}")
-    let out = distilled.signed(move req, .Tc3(key), at, [])?
+    provide { distilled.SigningKeys.Kept } { distilled.sign_request(mut req, .Tc3(key), at, [])? }
+    let out = req
     assert out.headers.get("authorization") == .Some("TC3-HMAC-SHA256 Credential=AKIDEXAMPLE/2019-02-25/cvm/tc3_request, SignedHeaders=content-type;host;x-tc-action, Signature=bfccaa6f2c613cb23a89cd7af659c8537218a093b351fb75cc433f3143579aee")
+}
+
+/// The signature of a request by the way that takes any host, whose canonical request is put
+/// together as a text.
+test "a request hashed as it is read is signed as one that is put together" {
+    let at = std.time.parse_rfc3339("2026-12-27T01:02:03Z")?
+    let urls = [
+        "https://kms.us-east-1.amazonaws.com", "https://kms.us-east-1.amazonaws.com/", "https://a.b/x/y%2Fz/~q", "https://a.b/x y", "https://a.b/a%20b?x=1", "https://a.b/p?b=2&a=1&a=0", "https://a.b/p?acl"
+        "https://a.b/p?x=", "https://a.b/p?=x", "https://a.b//double//slash?q=a%2Fb", "https://a.b/v1/things:batch?filter=a:b", "http://localhost:4566/bucket/k%2Fk", "https://a.b?x=1", "https://a.b/é",
+    ]
+    provide { distilled.SigningKeys.Kept } {
+        for service in ["kms", "s3", "execute-api"] {
+            for url in urls {
+                for body in [http.ClientBody.Empty, http.ClientBody.Json { data: "{\"a\":1}" }, http.ClientBody.Bytes { data: [0, 255, 7] }] {
+                    let key = distilled.SigV4 { key_id: distilled.Secret.new("AK"), secret: distilled.Secret.new("SK"), session_token: .Some(distilled.Secret.new("T")), aws_region: "us-east-1", signing_name: service.clone(), hash_payload: service == "execute-api" }
+                    let a = http.ClientRequest { method: .Put, url: url.clone(), body: body.clone() }
+                    for h in [("X-Amz-Target", "A.B"), ("content-type", "x/y"), ("x-spaced", "  a   b\t c "), ("Zed", "1"), ("empty", ""), ("Range", "bytes=0-1")] { a.headers.set(h.0, h.1)? }
+                    let b = a.clone()
+                    let first = try distilled.sign_request(mut a, .SigV4(key.clone()), at, [])
+                    let second = try distilled.sign_whole(mut b, key, at)
+                    if first is .Err(_) || second is .Err(_) { assert first is .Err(_) && second is .Err(_); continue }
+                    if a.headers.get("authorization") != b.headers.get("authorization") { dbg("$service $url") }
+                    assert a.headers == b.headers
+                    // Signing again changes nothing.
+                    distilled.sign_request(mut a, .SigV4(key.clone()), at, [])?
+                    assert a.headers == b.headers
+                }
+            }
+        }
+    }
+}
+
+test "a kept key is for its own day, region, service and secret" {
+    provide { distilled.SigningKeys.Kept } {
+        for round in 0..3 {
+            for i in 0u64..40 {
+                let key = distilled.SigV4 { key_id: distilled.Secret.new("AK"), secret: distilled.Secret.new("SK${i % 3}"), aws_region: "r-${i % 5}", signing_name: if i % 2 == 0 { "kms" } else { "sts" } }
+                let day = "202612${10 + i % 7}"
+                let want = distilled.signing_key(key, day)
+                if distilled.SigningKeys.find(key, day) is .Some(kept) { assert kept == want } else { distilled.SigningKeys.keep(key, day, want) }
+            }
+        }
+    }
 }

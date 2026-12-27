@@ -54,29 +54,24 @@ impl distilled.Categorized for ApiError {
     } }
 }
 
-/// The service's errors whose matchers have 1 constraint.
-pub fn api_match_1(f: distilled.Failure) -> Option<distilled.Match> {
-    if f.code_name("NOT_FOUND") { return .Some(distilled.Match { id: 1, name: "FlyNotFound" }) }
-    if f.code_name("UNAUTHORIZED") { return .Some(distilled.Match { id: 2, name: "FlyUnauthorized" }) }
-    if f.code_name("INVALID") { return .Some(distilled.Match { id: 3, name: "FlyInvalidInput" }) }
-    if f.code_name("INVALID_ARGUMENTS") { return .Some(distilled.Match { id: 3, name: "FlyInvalidInput" }) }
-    if f.code_name("UNPROCESSABLE") { return .Some(distilled.Match { id: 4, name: "FlyUnprocessable" }) }
-    if f.code_name("MAINTENANCE") { return .Some(distilled.Match { id: 5, name: "FlyMaintenance", transient: true }) }
-    if f.code_name("SERVER_ERROR") { return .Some(distilled.Match { id: 6, name: "FlyServerError", transient: true }) }
-    if f.code_name("INTERNAL_SERVER_ERROR") { return .Some(distilled.Match { id: 6, name: "FlyServerError", transient: true }) }
-    if f.code_name("SERVICE_UNAVAILABLE") { return .Some(distilled.Match { id: 6, name: "FlyServerError", transient: true }) }
-    .None
-}
+/// The errors any operation can return, by rank.
+pub const API_RULES: Vec<distilled.Rule> = [
+    .{ id: 1, name: "FlyNotFound", rank: 1, when: [.CodeName("NOT_FOUND")] }
+    .{ id: 2, name: "FlyUnauthorized", rank: 1, when: [.CodeName("UNAUTHORIZED")] }
+    .{ id: 3, name: "FlyInvalidInput", rank: 1, when: [.CodeName("INVALID")] }
+    .{ id: 3, name: "FlyInvalidInput", rank: 1, when: [.CodeName("INVALID_ARGUMENTS")] }
+    .{ id: 4, name: "FlyUnprocessable", rank: 1, when: [.CodeName("UNPROCESSABLE")] }
+    .{ id: 5, name: "FlyMaintenance", rank: 1, when: [.CodeName("MAINTENANCE")], transient: true }
+    .{ id: 6, name: "FlyServerError", rank: 1, when: [.CodeName("SERVER_ERROR")], transient: true }
+    .{ id: 6, name: "FlyServerError", rank: 1, when: [.CodeName("INTERNAL_SERVER_ERROR")], transient: true }
+    .{ id: 6, name: "FlyServerError", rank: 1, when: [.CodeName("SERVICE_UNAVAILABLE")], transient: true }
+    .{ id: 0, name: "UnknownFlyIoError", when: [.Status(501)] }
+    .{ id: 0, name: "UnknownFlyIoError", when: [.Status(505)] }
+    .{ id: 0, name: "InternalServerError", when: [.StatusFrom(500)], transient: true }
+    .{ id: 0, name: "UnknownFlyIoError" }
+]
 
-/// Which of the service's errors a failure is.
-pub fn api_match(f: distilled.Failure) -> distilled.Match {
-    if api_match_1(f) is .Some(m) { return m.clone() }
-    if f.status() is 501 | 505 { return distilled.Match { id: 0, name: "UnknownFlyIoError" } }
-    if f.status() >= 500 { return distilled.Match { id: 0, name: "InternalServerError", transient: true } }
-    distilled.Match { id: 0, name: "UnknownFlyIoError" }
-}
-
-/// The error [[api_match]] numbered `id`.
+/// The error numbered `id` in [[API_RULES]].
 pub fn api_error(id: u64, f: distilled.Failure) -> ApiError {
     let message = f.message.clone()
     let code = f.code.clone()

@@ -67,14 +67,19 @@ pub fn Config.base(config: Config) -> str {
     "https://${config.subdomain}"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/description", "/message", "/error"]
+    code_at: ["/error", "/code"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [],
-        message_at: ["/description", "/message", "/error"],
-        code_at: ["/error", "/code"],
+        
     }
     match config.auth {
         .ApiToken(api_token) => { distilled.set_header(mut to, "authorization", "Basic ${std.enc.base64_str("${config.email}/token:${api_token.expose()}", .Standard)}") }

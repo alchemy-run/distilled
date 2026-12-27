@@ -1,7 +1,10 @@
 /// Atlassian's OAuth token endpoint, which reads the app's credentials from the body.
 namespace confluence
 
+/// How the API words a failure.
+pub const PUBLIC_WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/error_description", "/message", "/error"], code_at: ["/error"] }
+
 /// Serves `ConfluencePublicProtocol`.
 pub fn public_endpoint() -> distilled.Endpoint {
-    distilled.Endpoint { base_url: "https://auth.atlassian.com", message_at: ["/error_description", "/message", "/error"], code_at: ["/error"] }
+    distilled.Endpoint { base_url: "https://auth.atlassian.com" }
 }

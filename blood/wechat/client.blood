@@ -97,7 +97,15 @@ pub fn Config.base(config: Config) -> str {
     "https://api.weixin.qq.com"
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/errmsg", ""]
+    code_at: ["/errcode"]
+    no_accept: true
+    fails_when: .Not { at: "/errcode", ok: ["0"] }
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
     endpoint_from(Credentials.resolve()?)
 }
@@ -114,10 +122,7 @@ priv fn endpoint_from(config: Config) -> distilled.Endpoint {
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [],
-        no_accept: true,
-        message_at: ["/errmsg", ""],
-        code_at: ["/errcode"],
-        fails_when: .Not { at: "/errcode", ok: ["0"] },
+        
     }
     match config.auth {
         .AccessToken(access_token) => { to.query = [("access_token", distilled.Secret.new("${access_token.expose()}"))] }

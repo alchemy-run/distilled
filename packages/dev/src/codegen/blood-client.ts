@@ -1792,7 +1792,13 @@ ${bases
     ${expr(client.seen.base)}
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ${list(client.messageAt.length ? client.messageAt : ["/message"])}
+    code_at: ${list(client.codeAt.length ? client.codeAt : ["/code"])}${client.seen.bare ? "\n    no_accept: true" : ""}${client.resultAt ? `\n    result_at: ${str(client.resultAt)}` : ""}${client.failsWhen ? `\n    fails_when: ${client.failsWhen}` : ""}${client.more ? `\n    ${client.more}` : ""}
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials }${fails} {
     ${
       unsigned
@@ -1813,13 +1819,7 @@ priv fn endpoint_from(config: Config) -> distilled.Endpoint {`
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [${headers.join(", ")}],${client.seen.query.size && !several ? `\n        query: [${[...client.seen.query].map(([name, t]) => `(${str(name)}, distilled.Secret.new(${expr(t)}))`).join(", ")}],` : ""}
-        ${client.seen.bare ? "no_accept: true,\n        " : ""}message_at: ${list(client.messageAt.length ? client.messageAt : ["/message"])},
-        ${
-          client.publicHeaders.length
-            ? `public_headers: ${list(client.publicHeaders)},
-        `
-            : ""
-        }code_at: ${list(client.codeAt.length ? client.codeAt : ["/code"])},${client.resultAt ? `\n        result_at: ${str(client.resultAt)},` : ""}${client.failsWhen ? `\n        fails_when: ${client.failsWhen},` : ""}${client.more ? `\n        ${client.more},` : ""}
+        ${client.publicHeaders.length ? `public_headers: ${list(client.publicHeaders)},` : ""}
     }
 ${[...(several ? ["    match config.auth {", ...arms, "    }"] : []), ...optionals, "    distilled.add_headers(mut to, config.headers)", "    to"].join("\n")}
 }
@@ -2056,7 +2056,13 @@ pub layer Credentials.Of(move config: Config): Credentials {
     fn resolve() -> Config { config.clone() }
 }
 
-/// Where requests go, and how the API words a failure.
+/// How the API words a failure.
+pub const WORDS: distilled.Dialect = distilled.Dialect {
+    message_at: ["/error/message", "/errors/0/message", "/message", "/error_description", "/detail", "/error"]
+    code_at: ["/error/code", "/errors/0/code", "/code", "/name"]
+}
+
+/// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     let headers: Vec<(str, str)> = []
@@ -2064,8 +2070,6 @@ pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     distilled.Endpoint {
         base_url: config.base_url,
         headers,
-        message_at: ["/error/message", "/errors/0/message", "/message", "/error_description", "/detail", "/error"],
-        code_at: ["/error/code", "/errors/0/code", "/code", "/name"],
     }
 }
 

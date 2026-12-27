@@ -41,7 +41,7 @@ pub struct Action {
 }
 
 impl aws.Query for Action {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<ActionTypeEnum>(x.r#type, aws.under(name, "Type"), mut out)
         if x.target_group_arn is .Some(v) { aws.Query.push<str>(v, aws.under(name, "TargetGroupArn"), mut out) }
         if x.authenticate_oidc_config is .Some(v) { aws.Query.push<AuthenticateOidcActionConfig>(v, aws.under(name, "AuthenticateOidcConfig"), mut out) }
@@ -55,17 +55,17 @@ impl aws.Query for Action {
 }
 
 impl aws.FromXml for Action {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Action {
-            r#type: aws.read_need<ActionTypeEnum>(v, "Type")?,
-            target_group_arn: aws.read_opt<str>(v, "TargetGroupArn")?,
-            authenticate_oidc_config: aws.read_opt<AuthenticateOidcActionConfig>(v, "AuthenticateOidcConfig")?,
-            authenticate_cognito_config: aws.read_opt<AuthenticateCognitoActionConfig>(v, "AuthenticateCognitoConfig")?,
-            order: aws.read_opt<i64>(v, "Order")?,
-            redirect_config: aws.read_opt<RedirectActionConfig>(v, "RedirectConfig")?,
-            fixed_response_config: aws.read_opt<FixedResponseActionConfig>(v, "FixedResponseConfig")?,
-            forward_config: aws.read_opt<ForwardActionConfig>(v, "ForwardConfig")?,
-            jwt_validation_config: aws.read_opt<JwtValidationActionConfig>(v, "JwtValidationConfig")?,
+            r#type: aws.read_need<ActionTypeEnum>(d, at, "Type")?,
+            target_group_arn: aws.read_opt<str>(d, at, "TargetGroupArn")?,
+            authenticate_oidc_config: aws.read_opt<AuthenticateOidcActionConfig>(d, at, "AuthenticateOidcConfig")?,
+            authenticate_cognito_config: aws.read_opt<AuthenticateCognitoActionConfig>(d, at, "AuthenticateCognitoConfig")?,
+            order: aws.read_opt<i64>(d, at, "Order")?,
+            redirect_config: aws.read_opt<RedirectActionConfig>(d, at, "RedirectConfig")?,
+            fixed_response_config: aws.read_opt<FixedResponseActionConfig>(d, at, "FixedResponseConfig")?,
+            forward_config: aws.read_opt<ForwardActionConfig>(d, at, "ForwardConfig")?,
+            jwt_validation_config: aws.read_opt<JwtValidationActionConfig>(d, at, "JwtValidationConfig")?,
         }
     }
 }
@@ -82,9 +82,9 @@ pub enum ActionTypeEnum {
     Other(str)
 }
 
-impl aws.Query for ActionTypeEnum { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for ActionTypeEnum { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for ActionTypeEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ActionTypeEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ActionTypeEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ActionTypeEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 pub struct AddListenerCertificatesInput {
     /// <p>The Amazon Resource Name (ARN) of the listener.</p>
@@ -101,9 +101,9 @@ pub struct AddListenerCertificatesOutput {
 }
 
 impl aws.FromXml for AddListenerCertificatesOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AddListenerCertificatesOutput {
-            certificates: aws.read_list<Certificate>(v, "Certificates", "member")?,
+            certificates: aws.read_list<Certificate>(d, at, "Certificates", "member")?,
         }
     }
 }
@@ -119,7 +119,7 @@ pub struct AddTagsOutput {
 }
 
 impl aws.FromXml for AddTagsOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AddTagsOutput {
         }
     }
@@ -138,9 +138,9 @@ pub struct AddTrustStoreRevocationsOutput {
 }
 
 impl aws.FromXml for AddTrustStoreRevocationsOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AddTrustStoreRevocationsOutput {
-            trust_store_revocations: aws.read_list<TrustStoreRevocation>(v, "TrustStoreRevocations", "member")?,
+            trust_store_revocations: aws.read_list<TrustStoreRevocation>(d, at, "TrustStoreRevocations", "member")?,
         }
     }
 }
@@ -156,11 +156,11 @@ pub struct AdministrativeOverride {
 }
 
 impl aws.FromXml for AdministrativeOverride {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AdministrativeOverride {
-            state: aws.read_opt<TargetAdministrativeOverrideStateEnum>(v, "State")?,
-            reason: aws.read_opt<TargetAdministrativeOverrideReasonEnum>(v, "Reason")?,
-            description: aws.read_opt<str>(v, "Description")?,
+            state: aws.read_opt<TargetAdministrativeOverrideStateEnum>(d, at, "State")?,
+            reason: aws.read_opt<TargetAdministrativeOverrideReasonEnum>(d, at, "Reason")?,
+            description: aws.read_opt<str>(d, at, "Description")?,
         }
     }
 }
@@ -173,9 +173,9 @@ pub enum AdvertiseTrustStoreCaNamesEnum {
     Other(str)
 }
 
-impl aws.Query for AdvertiseTrustStoreCaNamesEnum { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for AdvertiseTrustStoreCaNamesEnum { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for AdvertiseTrustStoreCaNamesEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { AdvertiseTrustStoreCaNamesEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for AdvertiseTrustStoreCaNamesEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { AdvertiseTrustStoreCaNamesEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Information about anomaly detection and mitigation.</p>
 pub struct AnomalyDetection {
@@ -186,10 +186,10 @@ pub struct AnomalyDetection {
 }
 
 impl aws.FromXml for AnomalyDetection {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AnomalyDetection {
-            result: aws.read_opt<AnomalyResultEnum>(v, "Result")?,
-            mitigation_in_effect: aws.read_opt<MitigationInEffectEnum>(v, "MitigationInEffect")?,
+            result: aws.read_opt<AnomalyResultEnum>(d, at, "Result")?,
+            mitigation_in_effect: aws.read_opt<MitigationInEffectEnum>(d, at, "MitigationInEffect")?,
         }
     }
 }
@@ -202,7 +202,7 @@ pub enum AnomalyResultEnum {
     Other(str)
 }
 
-impl aws.FromXml for AnomalyResultEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { AnomalyResultEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for AnomalyResultEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { AnomalyResultEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum AuthenticateCognitoActionConditionalBehaviorEnum {
@@ -213,9 +213,9 @@ pub enum AuthenticateCognitoActionConditionalBehaviorEnum {
     Other(str)
 }
 
-impl aws.Query for AuthenticateCognitoActionConditionalBehaviorEnum { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for AuthenticateCognitoActionConditionalBehaviorEnum { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for AuthenticateCognitoActionConditionalBehaviorEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { AuthenticateCognitoActionConditionalBehaviorEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for AuthenticateCognitoActionConditionalBehaviorEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { AuthenticateCognitoActionConditionalBehaviorEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Request parameters to use when integrating with Amazon Cognito to authenticate users.</p>
 pub struct AuthenticateCognitoActionConfig {
@@ -247,7 +247,7 @@ pub struct AuthenticateCognitoActionConfig {
 }
 
 impl aws.Query for AuthenticateCognitoActionConfig {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.user_pool_arn, aws.under(name, "UserPoolArn"), mut out)
         aws.Query.push<str>(x.user_pool_client_id, aws.under(name, "UserPoolClientId"), mut out)
         aws.Query.push<str>(x.user_pool_domain, aws.under(name, "UserPoolDomain"), mut out)
@@ -260,16 +260,16 @@ impl aws.Query for AuthenticateCognitoActionConfig {
 }
 
 impl aws.FromXml for AuthenticateCognitoActionConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AuthenticateCognitoActionConfig {
-            user_pool_arn: aws.read_need<str>(v, "UserPoolArn")?,
-            user_pool_client_id: aws.read_need<str>(v, "UserPoolClientId")?,
-            user_pool_domain: aws.read_need<str>(v, "UserPoolDomain")?,
-            session_cookie_name: aws.read_opt<str>(v, "SessionCookieName")?,
-            r#scope: aws.read_opt<str>(v, "Scope")?,
-            session_timeout: aws.read_opt<i64>(v, "SessionTimeout")?,
-            authentication_request_extra_params: aws.read_map<str>(v, "AuthenticationRequestExtraParams", "entry", "key", "value")?,
-            on_unauthenticated_request: aws.read_opt<AuthenticateCognitoActionConditionalBehaviorEnum>(v, "OnUnauthenticatedRequest")?,
+            user_pool_arn: aws.read_need<str>(d, at, "UserPoolArn")?,
+            user_pool_client_id: aws.read_need<str>(d, at, "UserPoolClientId")?,
+            user_pool_domain: aws.read_need<str>(d, at, "UserPoolDomain")?,
+            session_cookie_name: aws.read_opt<str>(d, at, "SessionCookieName")?,
+            r#scope: aws.read_opt<str>(d, at, "Scope")?,
+            session_timeout: aws.read_opt<i64>(d, at, "SessionTimeout")?,
+            authentication_request_extra_params: aws.read_map<str>(d, at, "AuthenticationRequestExtraParams", "entry", "key", "value")?,
+            on_unauthenticated_request: aws.read_opt<AuthenticateCognitoActionConditionalBehaviorEnum>(d, at, "OnUnauthenticatedRequest")?,
         }
     }
 }
@@ -283,9 +283,9 @@ pub enum AuthenticateOidcActionConditionalBehaviorEnum {
     Other(str)
 }
 
-impl aws.Query for AuthenticateOidcActionConditionalBehaviorEnum { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for AuthenticateOidcActionConditionalBehaviorEnum { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for AuthenticateOidcActionConditionalBehaviorEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { AuthenticateOidcActionConditionalBehaviorEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for AuthenticateOidcActionConditionalBehaviorEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { AuthenticateOidcActionConditionalBehaviorEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Request parameters when using an identity provider (IdP) that is compliant with OpenID
 /// Connect (OIDC) to authenticate users.</p>
@@ -333,7 +333,7 @@ pub struct AuthenticateOidcActionConfig {
 }
 
 impl aws.Query for AuthenticateOidcActionConfig {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.issuer, aws.under(name, "Issuer"), mut out)
         aws.Query.push<str>(x.authorization_endpoint, aws.under(name, "AuthorizationEndpoint"), mut out)
         aws.Query.push<str>(x.token_endpoint, aws.under(name, "TokenEndpoint"), mut out)
@@ -350,20 +350,20 @@ impl aws.Query for AuthenticateOidcActionConfig {
 }
 
 impl aws.FromXml for AuthenticateOidcActionConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AuthenticateOidcActionConfig {
-            issuer: aws.read_need<str>(v, "Issuer")?,
-            authorization_endpoint: aws.read_need<str>(v, "AuthorizationEndpoint")?,
-            token_endpoint: aws.read_need<str>(v, "TokenEndpoint")?,
-            user_info_endpoint: aws.read_need<str>(v, "UserInfoEndpoint")?,
-            client_id: aws.read_need<str>(v, "ClientId")?,
-            client_secret: aws.read_opt<distilled.Secret>(v, "ClientSecret")?,
-            session_cookie_name: aws.read_opt<str>(v, "SessionCookieName")?,
-            r#scope: aws.read_opt<str>(v, "Scope")?,
-            session_timeout: aws.read_opt<i64>(v, "SessionTimeout")?,
-            authentication_request_extra_params: aws.read_map<str>(v, "AuthenticationRequestExtraParams", "entry", "key", "value")?,
-            on_unauthenticated_request: aws.read_opt<AuthenticateOidcActionConditionalBehaviorEnum>(v, "OnUnauthenticatedRequest")?,
-            use_existing_client_secret: aws.read_opt<bool>(v, "UseExistingClientSecret")?,
+            issuer: aws.read_need<str>(d, at, "Issuer")?,
+            authorization_endpoint: aws.read_need<str>(d, at, "AuthorizationEndpoint")?,
+            token_endpoint: aws.read_need<str>(d, at, "TokenEndpoint")?,
+            user_info_endpoint: aws.read_need<str>(d, at, "UserInfoEndpoint")?,
+            client_id: aws.read_need<str>(d, at, "ClientId")?,
+            client_secret: aws.read_opt<distilled.Secret>(d, at, "ClientSecret")?,
+            session_cookie_name: aws.read_opt<str>(d, at, "SessionCookieName")?,
+            r#scope: aws.read_opt<str>(d, at, "Scope")?,
+            session_timeout: aws.read_opt<i64>(d, at, "SessionTimeout")?,
+            authentication_request_extra_params: aws.read_map<str>(d, at, "AuthenticationRequestExtraParams", "entry", "key", "value")?,
+            on_unauthenticated_request: aws.read_opt<AuthenticateOidcActionConditionalBehaviorEnum>(d, at, "OnUnauthenticatedRequest")?,
+            use_existing_client_secret: aws.read_opt<bool>(d, at, "UseExistingClientSecret")?,
         }
     }
 }
@@ -389,13 +389,13 @@ pub struct AvailabilityZone {
 }
 
 impl aws.FromXml for AvailabilityZone {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         AvailabilityZone {
-            zone_name: aws.read_opt<str>(v, "ZoneName")?,
-            subnet_id: aws.read_opt<str>(v, "SubnetId")?,
-            outpost_id: aws.read_opt<str>(v, "OutpostId")?,
-            load_balancer_addresses: aws.read_list<LoadBalancerAddress>(v, "LoadBalancerAddresses", "member")?,
-            source_nat_ipv6_prefixes: aws.read_list<str>(v, "SourceNatIpv6Prefixes", "member")?,
+            zone_name: aws.read_opt<str>(d, at, "ZoneName")?,
+            subnet_id: aws.read_opt<str>(d, at, "SubnetId")?,
+            outpost_id: aws.read_opt<str>(d, at, "OutpostId")?,
+            load_balancer_addresses: aws.read_list<LoadBalancerAddress>(d, at, "LoadBalancerAddresses", "member")?,
+            source_nat_ipv6_prefixes: aws.read_list<str>(d, at, "SourceNatIpv6Prefixes", "member")?,
         }
     }
 }
@@ -410,7 +410,7 @@ pub enum CapacityReservationStateEnum {
     Other(str)
 }
 
-impl aws.FromXml for CapacityReservationStateEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { CapacityReservationStateEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for CapacityReservationStateEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { CapacityReservationStateEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>The status of a capacity reservation.</p>
 pub struct CapacityReservationStatus {
@@ -421,10 +421,10 @@ pub struct CapacityReservationStatus {
 }
 
 impl aws.FromXml for CapacityReservationStatus {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CapacityReservationStatus {
-            code: aws.read_opt<CapacityReservationStateEnum>(v, "Code")?,
-            reason: aws.read_opt<str>(v, "Reason")?,
+            code: aws.read_opt<CapacityReservationStateEnum>(d, at, "Code")?,
+            reason: aws.read_opt<str>(d, at, "Reason")?,
         }
     }
 }
@@ -440,17 +440,17 @@ pub struct Certificate {
 }
 
 impl aws.Query for Certificate {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.certificate_arn is .Some(v) { aws.Query.push<str>(v, aws.under(name, "CertificateArn"), mut out) }
         if x.is_default is .Some(v) { aws.Query.push<bool>(v, aws.under(name, "IsDefault"), mut out) }
     }
 }
 
 impl aws.FromXml for Certificate {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Certificate {
-            certificate_arn: aws.read_opt<str>(v, "CertificateArn")?,
-            is_default: aws.read_opt<bool>(v, "IsDefault")?,
+            certificate_arn: aws.read_opt<str>(d, at, "CertificateArn")?,
+            is_default: aws.read_opt<bool>(d, at, "IsDefault")?,
         }
     }
 }
@@ -464,10 +464,10 @@ pub struct Cipher {
 }
 
 impl aws.FromXml for Cipher {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Cipher {
-            name: aws.read_opt<str>(v, "Name")?,
-            priority: aws.read_opt<i64>(v, "Priority")?,
+            name: aws.read_opt<str>(d, at, "Name")?,
+            priority: aws.read_opt<i64>(d, at, "Priority")?,
         }
     }
 }
@@ -500,7 +500,7 @@ pub struct ClientCertificateIdentityFilter {
 }
 
 impl aws.Query for ClientCertificateIdentityFilter {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<ClientCertificateIdentityFilterField>(x.field, aws.under(name, "Field"), mut out)
         aws.Query.push<ClientCertificateIdentityFilterAction>(x.action, aws.under(name, "Action"), mut out)
         aws.Query.push<ClientCertificateIdentityFilterMatchType>(x.match_type, aws.under(name, "MatchType"), mut out)
@@ -509,12 +509,12 @@ impl aws.Query for ClientCertificateIdentityFilter {
 }
 
 impl aws.FromXml for ClientCertificateIdentityFilter {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ClientCertificateIdentityFilter {
-            field: aws.read_need<ClientCertificateIdentityFilterField>(v, "Field")?,
-            action: aws.read_need<ClientCertificateIdentityFilterAction>(v, "Action")?,
-            match_type: aws.read_need<ClientCertificateIdentityFilterMatchType>(v, "MatchType")?,
-            value: aws.read_need<str>(v, "Value")?,
+            field: aws.read_need<ClientCertificateIdentityFilterField>(d, at, "Field")?,
+            action: aws.read_need<ClientCertificateIdentityFilterAction>(d, at, "Action")?,
+            match_type: aws.read_need<ClientCertificateIdentityFilterMatchType>(d, at, "MatchType")?,
+            value: aws.read_need<str>(d, at, "Value")?,
         }
     }
 }
@@ -526,9 +526,9 @@ pub enum ClientCertificateIdentityFilterAction {
     Other(str)
 }
 
-impl aws.Query for ClientCertificateIdentityFilterAction { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for ClientCertificateIdentityFilterAction { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for ClientCertificateIdentityFilterAction { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ClientCertificateIdentityFilterAction.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ClientCertificateIdentityFilterAction { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ClientCertificateIdentityFilterAction.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum ClientCertificateIdentityFilterField {
@@ -540,9 +540,9 @@ pub enum ClientCertificateIdentityFilterField {
     Other(str)
 }
 
-impl aws.Query for ClientCertificateIdentityFilterField { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for ClientCertificateIdentityFilterField { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for ClientCertificateIdentityFilterField { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ClientCertificateIdentityFilterField.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ClientCertificateIdentityFilterField { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ClientCertificateIdentityFilterField.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum ClientCertificateIdentityFilterMatchType {
@@ -552,9 +552,9 @@ pub enum ClientCertificateIdentityFilterMatchType {
     Other(str)
 }
 
-impl aws.Query for ClientCertificateIdentityFilterMatchType { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for ClientCertificateIdentityFilterMatchType { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for ClientCertificateIdentityFilterMatchType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ClientCertificateIdentityFilterMatchType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ClientCertificateIdentityFilterMatchType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ClientCertificateIdentityFilterMatchType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 pub struct CreateListenerInput {
     /// <p>The Amazon Resource Name (ARN) of the load balancer.</p>
@@ -610,9 +610,9 @@ pub struct CreateListenerOutput {
 }
 
 impl aws.FromXml for CreateListenerOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateListenerOutput {
-            listeners: aws.read_list<Listener>(v, "Listeners", "member")?,
+            listeners: aws.read_list<Listener>(d, at, "Listeners", "member")?,
         }
     }
 }
@@ -684,9 +684,9 @@ pub struct CreateLoadBalancerOutput {
 }
 
 impl aws.FromXml for CreateLoadBalancerOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateLoadBalancerOutput {
-            load_balancers: aws.read_list<LoadBalancer>(v, "LoadBalancers", "member")?,
+            load_balancers: aws.read_list<LoadBalancer>(d, at, "LoadBalancers", "member")?,
         }
     }
 }
@@ -713,9 +713,9 @@ pub struct CreateRuleOutput {
 }
 
 impl aws.FromXml for CreateRuleOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateRuleOutput {
-            rules: aws.read_list<Rule>(v, "Rules", "member")?,
+            rules: aws.read_list<Rule>(d, at, "Rules", "member")?,
         }
     }
 }
@@ -828,9 +828,9 @@ pub struct CreateTargetGroupOutput {
 }
 
 impl aws.FromXml for CreateTargetGroupOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateTargetGroupOutput {
-            target_groups: aws.read_list<TargetGroup>(v, "TargetGroups", "member")?,
+            target_groups: aws.read_list<TargetGroup>(d, at, "TargetGroups", "member")?,
         }
     }
 }
@@ -856,9 +856,9 @@ pub struct CreateTrustStoreOutput {
 }
 
 impl aws.FromXml for CreateTrustStoreOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         CreateTrustStoreOutput {
-            trust_stores: aws.read_list<TrustStore>(v, "TrustStores", "member")?,
+            trust_stores: aws.read_list<TrustStore>(d, at, "TrustStores", "member")?,
         }
     }
 }
@@ -872,7 +872,7 @@ pub struct DeleteListenerOutput {
 }
 
 impl aws.FromXml for DeleteListenerOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteListenerOutput {
         }
     }
@@ -887,7 +887,7 @@ pub struct DeleteLoadBalancerOutput {
 }
 
 impl aws.FromXml for DeleteLoadBalancerOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteLoadBalancerOutput {
         }
     }
@@ -902,7 +902,7 @@ pub struct DeleteRuleOutput {
 }
 
 impl aws.FromXml for DeleteRuleOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteRuleOutput {
         }
     }
@@ -919,7 +919,7 @@ pub struct DeleteSharedTrustStoreAssociationOutput {
 }
 
 impl aws.FromXml for DeleteSharedTrustStoreAssociationOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteSharedTrustStoreAssociationOutput {
         }
     }
@@ -934,7 +934,7 @@ pub struct DeleteTargetGroupOutput {
 }
 
 impl aws.FromXml for DeleteTargetGroupOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteTargetGroupOutput {
         }
     }
@@ -949,7 +949,7 @@ pub struct DeleteTrustStoreOutput {
 }
 
 impl aws.FromXml for DeleteTrustStoreOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeleteTrustStoreOutput {
         }
     }
@@ -967,7 +967,7 @@ pub struct DeregisterTargetsOutput {
 }
 
 impl aws.FromXml for DeregisterTargetsOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DeregisterTargetsOutput {
         }
     }
@@ -990,10 +990,10 @@ pub struct DescribeAccountLimitsOutput {
 }
 
 impl aws.FromXml for DescribeAccountLimitsOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeAccountLimitsOutput {
-            limits: aws.read_list<Limit>(v, "Limits", "member")?,
-            next_marker: aws.read_opt<str>(v, "NextMarker")?,
+            limits: aws.read_list<Limit>(d, at, "Limits", "member")?,
+            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
         }
     }
 }
@@ -1015,12 +1015,12 @@ pub struct DescribeCapacityReservationOutput {
 }
 
 impl aws.FromXml for DescribeCapacityReservationOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeCapacityReservationOutput {
-            last_modified_time: aws.read_opt<str>(v, "LastModifiedTime")?,
-            decrease_requests_remaining: aws.read_opt<i64>(v, "DecreaseRequestsRemaining")?,
-            minimum_load_balancer_capacity: aws.read_opt<MinimumLoadBalancerCapacity>(v, "MinimumLoadBalancerCapacity")?,
-            capacity_reservation_state: aws.read_list<ZonalCapacityReservationState>(v, "CapacityReservationState", "member")?,
+            last_modified_time: aws.read_opt<str>(d, at, "LastModifiedTime")?,
+            decrease_requests_remaining: aws.read_opt<i64>(d, at, "DecreaseRequestsRemaining")?,
+            minimum_load_balancer_capacity: aws.read_opt<MinimumLoadBalancerCapacity>(d, at, "MinimumLoadBalancerCapacity")?,
+            capacity_reservation_state: aws.read_list<ZonalCapacityReservationState>(d, at, "CapacityReservationState", "member")?,
         }
     }
 }
@@ -1036,9 +1036,9 @@ pub struct DescribeListenerAttributesOutput {
 }
 
 impl aws.FromXml for DescribeListenerAttributesOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeListenerAttributesOutput {
-            attributes: aws.read_list<ListenerAttribute>(v, "Attributes", "member")?,
+            attributes: aws.read_list<ListenerAttribute>(d, at, "Attributes", "member")?,
         }
     }
 }
@@ -1062,10 +1062,10 @@ pub struct DescribeListenerCertificatesOutput {
 }
 
 impl aws.FromXml for DescribeListenerCertificatesOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeListenerCertificatesOutput {
-            certificates: aws.read_list<Certificate>(v, "Certificates", "member")?,
-            next_marker: aws.read_opt<str>(v, "NextMarker")?,
+            certificates: aws.read_list<Certificate>(d, at, "Certificates", "member")?,
+            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
         }
     }
 }
@@ -1091,10 +1091,10 @@ pub struct DescribeListenersOutput {
 }
 
 impl aws.FromXml for DescribeListenersOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeListenersOutput {
-            listeners: aws.read_list<Listener>(v, "Listeners", "member")?,
-            next_marker: aws.read_opt<str>(v, "NextMarker")?,
+            listeners: aws.read_list<Listener>(d, at, "Listeners", "member")?,
+            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
         }
     }
 }
@@ -1110,9 +1110,9 @@ pub struct DescribeLoadBalancerAttributesOutput {
 }
 
 impl aws.FromXml for DescribeLoadBalancerAttributesOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeLoadBalancerAttributesOutput {
-            attributes: aws.read_list<LoadBalancerAttribute>(v, "Attributes", "member")?,
+            attributes: aws.read_list<LoadBalancerAttribute>(d, at, "Attributes", "member")?,
         }
     }
 }
@@ -1139,10 +1139,10 @@ pub struct DescribeLoadBalancersOutput {
 }
 
 impl aws.FromXml for DescribeLoadBalancersOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeLoadBalancersOutput {
-            load_balancers: aws.read_list<LoadBalancer>(v, "LoadBalancers", "member")?,
-            next_marker: aws.read_opt<str>(v, "NextMarker")?,
+            load_balancers: aws.read_list<LoadBalancer>(d, at, "LoadBalancers", "member")?,
+            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
         }
     }
 }
@@ -1168,10 +1168,10 @@ pub struct DescribeRulesOutput {
 }
 
 impl aws.FromXml for DescribeRulesOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeRulesOutput {
-            rules: aws.read_list<Rule>(v, "Rules", "member")?,
-            next_marker: aws.read_opt<str>(v, "NextMarker")?,
+            rules: aws.read_list<Rule>(d, at, "Rules", "member")?,
+            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
         }
     }
 }
@@ -1198,10 +1198,10 @@ pub struct DescribeSSLPoliciesOutput {
 }
 
 impl aws.FromXml for DescribeSSLPoliciesOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeSSLPoliciesOutput {
-            ssl_policies: aws.read_list<SslPolicy>(v, "SslPolicies", "member")?,
-            next_marker: aws.read_opt<str>(v, "NextMarker")?,
+            ssl_policies: aws.read_list<SslPolicy>(d, at, "SslPolicies", "member")?,
+            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
         }
     }
 }
@@ -1218,9 +1218,9 @@ pub struct DescribeTagsOutput {
 }
 
 impl aws.FromXml for DescribeTagsOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeTagsOutput {
-            tag_descriptions: aws.read_list<TagDescription>(v, "TagDescriptions", "member")?,
+            tag_descriptions: aws.read_list<TagDescription>(d, at, "TagDescriptions", "member")?,
         }
     }
 }
@@ -1236,9 +1236,9 @@ pub struct DescribeTargetGroupAttributesOutput {
 }
 
 impl aws.FromXml for DescribeTargetGroupAttributesOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeTargetGroupAttributesOutput {
-            attributes: aws.read_list<TargetGroupAttribute>(v, "Attributes", "member")?,
+            attributes: aws.read_list<TargetGroupAttribute>(d, at, "Attributes", "member")?,
         }
     }
 }
@@ -1266,10 +1266,10 @@ pub struct DescribeTargetGroupsOutput {
 }
 
 impl aws.FromXml for DescribeTargetGroupsOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeTargetGroupsOutput {
-            target_groups: aws.read_list<TargetGroup>(v, "TargetGroups", "member")?,
-            next_marker: aws.read_opt<str>(v, "NextMarker")?,
+            target_groups: aws.read_list<TargetGroup>(d, at, "TargetGroups", "member")?,
+            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
         }
     }
 }
@@ -1291,7 +1291,7 @@ pub enum DescribeTargetHealthInputIncludeEnum {
     Other(str)
 }
 
-impl aws.Query for DescribeTargetHealthInputIncludeEnum { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for DescribeTargetHealthInputIncludeEnum { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
 pub struct DescribeTargetHealthOutput {
     /// <p>Information about the health of the targets.</p>
@@ -1299,9 +1299,9 @@ pub struct DescribeTargetHealthOutput {
 }
 
 impl aws.FromXml for DescribeTargetHealthOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeTargetHealthOutput {
-            target_health_descriptions: aws.read_list<TargetHealthDescription>(v, "TargetHealthDescriptions", "member")?,
+            target_health_descriptions: aws.read_list<TargetHealthDescription>(d, at, "TargetHealthDescriptions", "member")?,
         }
     }
 }
@@ -1325,10 +1325,10 @@ pub struct DescribeTrustStoreAssociationsOutput {
 }
 
 impl aws.FromXml for DescribeTrustStoreAssociationsOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeTrustStoreAssociationsOutput {
-            trust_store_associations: aws.read_list<TrustStoreAssociation>(v, "TrustStoreAssociations", "member")?,
-            next_marker: aws.read_opt<str>(v, "NextMarker")?,
+            trust_store_associations: aws.read_list<TrustStoreAssociation>(d, at, "TrustStoreAssociations", "member")?,
+            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
         }
     }
 }
@@ -1346,12 +1346,12 @@ pub struct DescribeTrustStoreRevocation {
 }
 
 impl aws.FromXml for DescribeTrustStoreRevocation {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeTrustStoreRevocation {
-            trust_store_arn: aws.read_opt<str>(v, "TrustStoreArn")?,
-            revocation_id: aws.read_opt<i64>(v, "RevocationId")?,
-            revocation_type: aws.read_opt<RevocationType>(v, "RevocationType")?,
-            number_of_revoked_entries: aws.read_opt<i64>(v, "NumberOfRevokedEntries")?,
+            trust_store_arn: aws.read_opt<str>(d, at, "TrustStoreArn")?,
+            revocation_id: aws.read_opt<i64>(d, at, "RevocationId")?,
+            revocation_type: aws.read_opt<RevocationType>(d, at, "RevocationType")?,
+            number_of_revoked_entries: aws.read_opt<i64>(d, at, "NumberOfRevokedEntries")?,
         }
     }
 }
@@ -1377,10 +1377,10 @@ pub struct DescribeTrustStoreRevocationsOutput {
 }
 
 impl aws.FromXml for DescribeTrustStoreRevocationsOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeTrustStoreRevocationsOutput {
-            trust_store_revocations: aws.read_list<DescribeTrustStoreRevocation>(v, "TrustStoreRevocations", "member")?,
-            next_marker: aws.read_opt<str>(v, "NextMarker")?,
+            trust_store_revocations: aws.read_list<DescribeTrustStoreRevocation>(d, at, "TrustStoreRevocations", "member")?,
+            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
         }
     }
 }
@@ -1406,10 +1406,10 @@ pub struct DescribeTrustStoresOutput {
 }
 
 impl aws.FromXml for DescribeTrustStoresOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         DescribeTrustStoresOutput {
-            trust_stores: aws.read_list<TrustStore>(v, "TrustStores", "member")?,
-            next_marker: aws.read_opt<str>(v, "NextMarker")?,
+            trust_stores: aws.read_list<TrustStore>(d, at, "TrustStores", "member")?,
+            next_marker: aws.read_opt<str>(d, at, "NextMarker")?,
         }
     }
 }
@@ -1422,9 +1422,9 @@ pub enum EnablePrefixForIpv6SourceNatEnum {
     Other(str)
 }
 
-impl aws.Query for EnablePrefixForIpv6SourceNatEnum { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for EnablePrefixForIpv6SourceNatEnum { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for EnablePrefixForIpv6SourceNatEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { EnablePrefixForIpv6SourceNatEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for EnablePrefixForIpv6SourceNatEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { EnablePrefixForIpv6SourceNatEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum {
@@ -1434,9 +1434,9 @@ pub enum EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum {
     Other(str)
 }
 
-impl aws.Query for EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Information about an action that returns a custom HTTP response.</p>
 pub struct FixedResponseActionConfig {
@@ -1450,7 +1450,7 @@ pub struct FixedResponseActionConfig {
 }
 
 impl aws.Query for FixedResponseActionConfig {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.message_body is .Some(v) { aws.Query.push<str>(v, aws.under(name, "MessageBody"), mut out) }
         aws.Query.push<str>(x.status_code, aws.under(name, "StatusCode"), mut out)
         if x.content_type is .Some(v) { aws.Query.push<str>(v, aws.under(name, "ContentType"), mut out) }
@@ -1458,11 +1458,11 @@ impl aws.Query for FixedResponseActionConfig {
 }
 
 impl aws.FromXml for FixedResponseActionConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         FixedResponseActionConfig {
-            message_body: aws.read_opt<str>(v, "MessageBody")?,
-            status_code: aws.read_need<str>(v, "StatusCode")?,
-            content_type: aws.read_opt<str>(v, "ContentType")?,
+            message_body: aws.read_opt<str>(d, at, "MessageBody")?,
+            status_code: aws.read_need<str>(d, at, "StatusCode")?,
+            content_type: aws.read_opt<str>(d, at, "ContentType")?,
         }
     }
 }
@@ -1476,17 +1476,17 @@ pub struct ForwardActionConfig {
 }
 
 impl aws.Query for ForwardActionConfig {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.target_groups is .Some(v) { aws.push_list<TargetGroupTuple>(v, aws.under(name, "TargetGroups"), "member", true, mut out) }
         if x.target_group_stickiness_config is .Some(v) { aws.Query.push<TargetGroupStickinessConfig>(v, aws.under(name, "TargetGroupStickinessConfig"), mut out) }
     }
 }
 
 impl aws.FromXml for ForwardActionConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ForwardActionConfig {
-            target_groups: aws.read_list<TargetGroupTuple>(v, "TargetGroups", "member")?,
-            target_group_stickiness_config: aws.read_opt<TargetGroupStickinessConfig>(v, "TargetGroupStickinessConfig")?,
+            target_groups: aws.read_list<TargetGroupTuple>(d, at, "TargetGroups", "member")?,
+            target_group_stickiness_config: aws.read_opt<TargetGroupStickinessConfig>(d, at, "TargetGroupStickinessConfig")?,
         }
     }
 }
@@ -1502,9 +1502,9 @@ pub struct GetResourcePolicyOutput {
 }
 
 impl aws.FromXml for GetResourcePolicyOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetResourcePolicyOutput {
-            policy: aws.read_opt<str>(v, "Policy")?,
+            policy: aws.read_opt<str>(d, at, "Policy")?,
         }
     }
 }
@@ -1520,9 +1520,9 @@ pub struct GetTrustStoreCaCertificatesBundleOutput {
 }
 
 impl aws.FromXml for GetTrustStoreCaCertificatesBundleOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetTrustStoreCaCertificatesBundleOutput {
-            location: aws.read_opt<str>(v, "Location")?,
+            location: aws.read_opt<str>(d, at, "Location")?,
         }
     }
 }
@@ -1540,9 +1540,9 @@ pub struct GetTrustStoreRevocationContentOutput {
 }
 
 impl aws.FromXml for GetTrustStoreRevocationContentOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         GetTrustStoreRevocationContentOutput {
-            location: aws.read_opt<str>(v, "Location")?,
+            location: aws.read_opt<str>(d, at, "Location")?,
         }
     }
 }
@@ -1562,17 +1562,17 @@ pub struct HostHeaderConditionConfig {
 }
 
 impl aws.Query for HostHeaderConditionConfig {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.values is .Some(v) { aws.push_list<str>(v, aws.under(name, "Values"), "member", true, mut out) }
         if x.regex_values is .Some(v) { aws.push_list<str>(v, aws.under(name, "RegexValues"), "member", true, mut out) }
     }
 }
 
 impl aws.FromXml for HostHeaderConditionConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         HostHeaderConditionConfig {
-            values: aws.read_list<str>(v, "Values", "member")?,
-            regex_values: aws.read_list<str>(v, "RegexValues", "member")?,
+            values: aws.read_list<str>(d, at, "Values", "member")?,
+            regex_values: aws.read_list<str>(d, at, "RegexValues", "member")?,
         }
     }
 }
@@ -1586,15 +1586,15 @@ pub struct HostHeaderRewriteConfig {
 }
 
 impl aws.Query for HostHeaderRewriteConfig {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.rewrites is .Some(v) { aws.push_list<RewriteConfig>(v, aws.under(name, "Rewrites"), "member", true, mut out) }
     }
 }
 
 impl aws.FromXml for HostHeaderRewriteConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         HostHeaderRewriteConfig {
-            rewrites: aws.read_list<RewriteConfig>(v, "Rewrites", "member")?,
+            rewrites: aws.read_list<RewriteConfig>(d, at, "Rewrites", "member")?,
         }
     }
 }
@@ -1623,7 +1623,7 @@ pub struct HttpHeaderConditionConfig {
 }
 
 impl aws.Query for HttpHeaderConditionConfig {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.http_header_name is .Some(v) { aws.Query.push<str>(v, aws.under(name, "HttpHeaderName"), mut out) }
         if x.values is .Some(v) { aws.push_list<str>(v, aws.under(name, "Values"), "member", true, mut out) }
         if x.regex_values is .Some(v) { aws.push_list<str>(v, aws.under(name, "RegexValues"), "member", true, mut out) }
@@ -1631,11 +1631,11 @@ impl aws.Query for HttpHeaderConditionConfig {
 }
 
 impl aws.FromXml for HttpHeaderConditionConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         HttpHeaderConditionConfig {
-            http_header_name: aws.read_opt<str>(v, "HttpHeaderName")?,
-            values: aws.read_list<str>(v, "Values", "member")?,
-            regex_values: aws.read_list<str>(v, "RegexValues", "member")?,
+            http_header_name: aws.read_opt<str>(d, at, "HttpHeaderName")?,
+            values: aws.read_list<str>(d, at, "Values", "member")?,
+            regex_values: aws.read_list<str>(d, at, "RegexValues", "member")?,
         }
     }
 }
@@ -1655,15 +1655,15 @@ pub struct HttpRequestMethodConditionConfig {
 }
 
 impl aws.Query for HttpRequestMethodConditionConfig {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.values is .Some(v) { aws.push_list<str>(v, aws.under(name, "Values"), "member", true, mut out) }
     }
 }
 
 impl aws.FromXml for HttpRequestMethodConditionConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         HttpRequestMethodConditionConfig {
-            values: aws.read_list<str>(v, "Values", "member")?,
+            values: aws.read_list<str>(d, at, "Values", "member")?,
         }
     }
 }
@@ -1677,9 +1677,9 @@ pub enum IpAddressType {
     Other(str)
 }
 
-impl aws.Query for IpAddressType { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for IpAddressType { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for IpAddressType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { IpAddressType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for IpAddressType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { IpAddressType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>An IPAM pool is a collection of IP address CIDRs. IPAM pools enable you to organize your IP
 /// addresses according to your routing and security needs.</p>
@@ -1689,15 +1689,15 @@ pub struct IpamPools {
 }
 
 impl aws.Query for IpamPools {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.ipv4_ipam_pool_id is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Ipv4IpamPoolId"), mut out) }
     }
 }
 
 impl aws.FromXml for IpamPools {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         IpamPools {
-            ipv4_ipam_pool_id: aws.read_opt<str>(v, "Ipv4IpamPoolId")?,
+            ipv4_ipam_pool_id: aws.read_opt<str>(d, at, "Ipv4IpamPoolId")?,
         }
     }
 }
@@ -1716,7 +1716,7 @@ pub struct JwtValidationActionAdditionalClaim {
 }
 
 impl aws.Query for JwtValidationActionAdditionalClaim {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<JwtValidationActionAdditionalClaimFormatEnum>(x.format, aws.under(name, "Format"), mut out)
         aws.Query.push<str>(x.name, aws.under(name, "Name"), mut out)
         aws.push_list<str>(x.values, aws.under(name, "Values"), "member", true, mut out)
@@ -1724,11 +1724,11 @@ impl aws.Query for JwtValidationActionAdditionalClaim {
 }
 
 impl aws.FromXml for JwtValidationActionAdditionalClaim {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         JwtValidationActionAdditionalClaim {
-            format: aws.read_need<JwtValidationActionAdditionalClaimFormatEnum>(v, "Format")?,
-            name: aws.read_need<str>(v, "Name")?,
-            values: aws.read_list<str>(v, "Values", "member")? ?? [],
+            format: aws.read_need<JwtValidationActionAdditionalClaimFormatEnum>(d, at, "Format")?,
+            name: aws.read_need<str>(d, at, "Name")?,
+            values: aws.read_list<str>(d, at, "Values", "member")? ?? [],
         }
     }
 }
@@ -1742,9 +1742,9 @@ pub enum JwtValidationActionAdditionalClaimFormatEnum {
     Other(str)
 }
 
-impl aws.Query for JwtValidationActionAdditionalClaimFormatEnum { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for JwtValidationActionAdditionalClaimFormatEnum { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for JwtValidationActionAdditionalClaimFormatEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { JwtValidationActionAdditionalClaimFormatEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for JwtValidationActionAdditionalClaimFormatEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { JwtValidationActionAdditionalClaimFormatEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Information about a JSON Web Token (JWT) validation action.</p>
 pub struct JwtValidationActionConfig {
@@ -1761,7 +1761,7 @@ pub struct JwtValidationActionConfig {
 }
 
 impl aws.Query for JwtValidationActionConfig {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.jwks_endpoint, aws.under(name, "JwksEndpoint"), mut out)
         aws.Query.push<str>(x.issuer, aws.under(name, "Issuer"), mut out)
         if x.additional_claims is .Some(v) { aws.push_list<JwtValidationActionAdditionalClaim>(v, aws.under(name, "AdditionalClaims"), "member", true, mut out) }
@@ -1769,11 +1769,11 @@ impl aws.Query for JwtValidationActionConfig {
 }
 
 impl aws.FromXml for JwtValidationActionConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         JwtValidationActionConfig {
-            jwks_endpoint: aws.read_need<str>(v, "JwksEndpoint")?,
-            issuer: aws.read_need<str>(v, "Issuer")?,
-            additional_claims: aws.read_list<JwtValidationActionAdditionalClaim>(v, "AdditionalClaims", "member")?,
+            jwks_endpoint: aws.read_need<str>(d, at, "JwksEndpoint")?,
+            issuer: aws.read_need<str>(d, at, "Issuer")?,
+            additional_claims: aws.read_list<JwtValidationActionAdditionalClaim>(d, at, "AdditionalClaims", "member")?,
         }
     }
 }
@@ -1794,10 +1794,10 @@ pub struct Limit {
 }
 
 impl aws.FromXml for Limit {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Limit {
-            name: aws.read_opt<str>(v, "Name")?,
-            max: aws.read_opt<str>(v, "Max")?,
+            name: aws.read_opt<str>(d, at, "Name")?,
+            max: aws.read_opt<str>(d, at, "Max")?,
         }
     }
 }
@@ -1826,17 +1826,17 @@ pub struct Listener {
 }
 
 impl aws.FromXml for Listener {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Listener {
-            listener_arn: aws.read_opt<str>(v, "ListenerArn")?,
-            load_balancer_arn: aws.read_opt<str>(v, "LoadBalancerArn")?,
-            port: aws.read_opt<i64>(v, "Port")?,
-            protocol: aws.read_opt<ProtocolEnum>(v, "Protocol")?,
-            certificates: aws.read_list<Certificate>(v, "Certificates", "member")?,
-            ssl_policy: aws.read_opt<str>(v, "SslPolicy")?,
-            default_actions: aws.read_list<Action>(v, "DefaultActions", "member")?,
-            alpn_policy: aws.read_list<str>(v, "AlpnPolicy", "member")?,
-            mutual_authentication: aws.read_opt<MutualAuthenticationAttributes>(v, "MutualAuthentication")?,
+            listener_arn: aws.read_opt<str>(d, at, "ListenerArn")?,
+            load_balancer_arn: aws.read_opt<str>(d, at, "LoadBalancerArn")?,
+            port: aws.read_opt<i64>(d, at, "Port")?,
+            protocol: aws.read_opt<ProtocolEnum>(d, at, "Protocol")?,
+            certificates: aws.read_list<Certificate>(d, at, "Certificates", "member")?,
+            ssl_policy: aws.read_opt<str>(d, at, "SslPolicy")?,
+            default_actions: aws.read_list<Action>(d, at, "DefaultActions", "member")?,
+            alpn_policy: aws.read_list<str>(d, at, "AlpnPolicy", "member")?,
+            mutual_authentication: aws.read_opt<MutualAuthenticationAttributes>(d, at, "MutualAuthentication")?,
         }
     }
 }
@@ -1906,17 +1906,17 @@ pub struct ListenerAttribute {
 }
 
 impl aws.Query for ListenerAttribute {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.key is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Key"), mut out) }
         if x.value is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Value"), mut out) }
     }
 }
 
 impl aws.FromXml for ListenerAttribute {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ListenerAttribute {
-            key: aws.read_opt<str>(v, "Key")?,
-            value: aws.read_opt<str>(v, "Value")?,
+            key: aws.read_opt<str>(d, at, "Key")?,
+            value: aws.read_opt<str>(d, at, "Value")?,
         }
     }
 }
@@ -1974,24 +1974,24 @@ pub struct LoadBalancer {
 }
 
 impl aws.FromXml for LoadBalancer {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LoadBalancer {
-            load_balancer_arn: aws.read_opt<str>(v, "LoadBalancerArn")?,
-            dns_name: aws.read_opt<str>(v, "DNSName")?,
-            canonical_hosted_zone_id: aws.read_opt<str>(v, "CanonicalHostedZoneId")?,
-            created_time: aws.read_opt<str>(v, "CreatedTime")?,
-            load_balancer_name: aws.read_opt<str>(v, "LoadBalancerName")?,
-            scheme: aws.read_opt<LoadBalancerSchemeEnum>(v, "Scheme")?,
-            vpc_id: aws.read_opt<str>(v, "VpcId")?,
-            state: aws.read_opt<LoadBalancerState>(v, "State")?,
-            r#type: aws.read_opt<LoadBalancerTypeEnum>(v, "Type")?,
-            availability_zones: aws.read_list<AvailabilityZone>(v, "AvailabilityZones", "member")?,
-            security_groups: aws.read_list<str>(v, "SecurityGroups", "member")?,
-            ip_address_type: aws.read_opt<IpAddressType>(v, "IpAddressType")?,
-            customer_owned_ipv4_pool: aws.read_opt<str>(v, "CustomerOwnedIpv4Pool")?,
-            enforce_security_group_inbound_rules_on_private_link_traffic: aws.read_opt<str>(v, "EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic")?,
-            enable_prefix_for_ipv6_source_nat: aws.read_opt<EnablePrefixForIpv6SourceNatEnum>(v, "EnablePrefixForIpv6SourceNat")?,
-            ipam_pools: aws.read_opt<IpamPools>(v, "IpamPools")?,
+            load_balancer_arn: aws.read_opt<str>(d, at, "LoadBalancerArn")?,
+            dns_name: aws.read_opt<str>(d, at, "DNSName")?,
+            canonical_hosted_zone_id: aws.read_opt<str>(d, at, "CanonicalHostedZoneId")?,
+            created_time: aws.read_opt<str>(d, at, "CreatedTime")?,
+            load_balancer_name: aws.read_opt<str>(d, at, "LoadBalancerName")?,
+            scheme: aws.read_opt<LoadBalancerSchemeEnum>(d, at, "Scheme")?,
+            vpc_id: aws.read_opt<str>(d, at, "VpcId")?,
+            state: aws.read_opt<LoadBalancerState>(d, at, "State")?,
+            r#type: aws.read_opt<LoadBalancerTypeEnum>(d, at, "Type")?,
+            availability_zones: aws.read_list<AvailabilityZone>(d, at, "AvailabilityZones", "member")?,
+            security_groups: aws.read_list<str>(d, at, "SecurityGroups", "member")?,
+            ip_address_type: aws.read_opt<IpAddressType>(d, at, "IpAddressType")?,
+            customer_owned_ipv4_pool: aws.read_opt<str>(d, at, "CustomerOwnedIpv4Pool")?,
+            enforce_security_group_inbound_rules_on_private_link_traffic: aws.read_opt<str>(d, at, "EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic")?,
+            enable_prefix_for_ipv6_source_nat: aws.read_opt<EnablePrefixForIpv6SourceNatEnum>(d, at, "EnablePrefixForIpv6SourceNat")?,
+            ipam_pools: aws.read_opt<IpamPools>(d, at, "IpamPools")?,
         }
     }
 }
@@ -2010,12 +2010,12 @@ pub struct LoadBalancerAddress {
 }
 
 impl aws.FromXml for LoadBalancerAddress {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LoadBalancerAddress {
-            ip_address: aws.read_opt<str>(v, "IpAddress")?,
-            allocation_id: aws.read_opt<str>(v, "AllocationId")?,
-            private_i_pv4_address: aws.read_opt<str>(v, "PrivateIPv4Address")?,
-            i_pv6_address: aws.read_opt<str>(v, "IPv6Address")?,
+            ip_address: aws.read_opt<str>(d, at, "IpAddress")?,
+            allocation_id: aws.read_opt<str>(d, at, "AllocationId")?,
+            private_i_pv4_address: aws.read_opt<str>(d, at, "PrivateIPv4Address")?,
+            i_pv6_address: aws.read_opt<str>(d, at, "IPv6Address")?,
         }
     }
 }
@@ -2129,17 +2129,17 @@ pub struct LoadBalancerAttribute {
 }
 
 impl aws.Query for LoadBalancerAttribute {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.key is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Key"), mut out) }
         if x.value is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Value"), mut out) }
     }
 }
 
 impl aws.FromXml for LoadBalancerAttribute {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LoadBalancerAttribute {
-            key: aws.read_opt<str>(v, "Key")?,
-            value: aws.read_opt<str>(v, "Value")?,
+            key: aws.read_opt<str>(d, at, "Key")?,
+            value: aws.read_opt<str>(d, at, "Value")?,
         }
     }
 }
@@ -2152,9 +2152,9 @@ pub enum LoadBalancerSchemeEnum {
     Other(str)
 }
 
-impl aws.Query for LoadBalancerSchemeEnum { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for LoadBalancerSchemeEnum { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for LoadBalancerSchemeEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { LoadBalancerSchemeEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for LoadBalancerSchemeEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { LoadBalancerSchemeEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Information about the state of the load balancer.</p>
 pub struct LoadBalancerState {
@@ -2169,10 +2169,10 @@ pub struct LoadBalancerState {
 }
 
 impl aws.FromXml for LoadBalancerState {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         LoadBalancerState {
-            code: aws.read_opt<LoadBalancerStateEnum>(v, "Code")?,
-            reason: aws.read_opt<str>(v, "Reason")?,
+            code: aws.read_opt<LoadBalancerStateEnum>(d, at, "Code")?,
+            reason: aws.read_opt<str>(d, at, "Reason")?,
         }
     }
 }
@@ -2187,7 +2187,7 @@ pub enum LoadBalancerStateEnum {
     Other(str)
 }
 
-impl aws.FromXml for LoadBalancerStateEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { LoadBalancerStateEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for LoadBalancerStateEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { LoadBalancerStateEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum LoadBalancerTypeEnum {
@@ -2198,9 +2198,9 @@ pub enum LoadBalancerTypeEnum {
     Other(str)
 }
 
-impl aws.Query for LoadBalancerTypeEnum { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for LoadBalancerTypeEnum { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for LoadBalancerTypeEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { LoadBalancerTypeEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for LoadBalancerTypeEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { LoadBalancerTypeEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>The codes to use when checking for a successful response from a target. If the protocol
 /// version is gRPC, these are gRPC codes. Otherwise, these are HTTP codes. </p>
@@ -2219,17 +2219,17 @@ pub struct Matcher {
 }
 
 impl aws.Query for Matcher {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.http_code is .Some(v) { aws.Query.push<str>(v, aws.under(name, "HttpCode"), mut out) }
         if x.grpc_code is .Some(v) { aws.Query.push<str>(v, aws.under(name, "GrpcCode"), mut out) }
     }
 }
 
 impl aws.FromXml for Matcher {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Matcher {
-            http_code: aws.read_opt<str>(v, "HttpCode")?,
-            grpc_code: aws.read_opt<str>(v, "GrpcCode")?,
+            http_code: aws.read_opt<str>(d, at, "HttpCode")?,
+            grpc_code: aws.read_opt<str>(d, at, "GrpcCode")?,
         }
     }
 }
@@ -2241,15 +2241,15 @@ pub struct MinimumLoadBalancerCapacity {
 }
 
 impl aws.Query for MinimumLoadBalancerCapacity {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.capacity_units is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "CapacityUnits"), mut out) }
     }
 }
 
 impl aws.FromXml for MinimumLoadBalancerCapacity {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         MinimumLoadBalancerCapacity {
-            capacity_units: aws.read_opt<i64>(v, "CapacityUnits")?,
+            capacity_units: aws.read_opt<i64>(d, at, "CapacityUnits")?,
         }
     }
 }
@@ -2262,7 +2262,7 @@ pub enum MitigationInEffectEnum {
     Other(str)
 }
 
-impl aws.FromXml for MitigationInEffectEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { MitigationInEffectEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for MitigationInEffectEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { MitigationInEffectEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 pub struct ModifyCapacityReservationInput {
     /// <p>The Amazon Resource Name (ARN) of the load balancer.</p>
@@ -2285,12 +2285,12 @@ pub struct ModifyCapacityReservationOutput {
 }
 
 impl aws.FromXml for ModifyCapacityReservationOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ModifyCapacityReservationOutput {
-            last_modified_time: aws.read_opt<str>(v, "LastModifiedTime")?,
-            decrease_requests_remaining: aws.read_opt<i64>(v, "DecreaseRequestsRemaining")?,
-            minimum_load_balancer_capacity: aws.read_opt<MinimumLoadBalancerCapacity>(v, "MinimumLoadBalancerCapacity")?,
-            capacity_reservation_state: aws.read_list<ZonalCapacityReservationState>(v, "CapacityReservationState", "member")?,
+            last_modified_time: aws.read_opt<str>(d, at, "LastModifiedTime")?,
+            decrease_requests_remaining: aws.read_opt<i64>(d, at, "DecreaseRequestsRemaining")?,
+            minimum_load_balancer_capacity: aws.read_opt<MinimumLoadBalancerCapacity>(d, at, "MinimumLoadBalancerCapacity")?,
+            capacity_reservation_state: aws.read_list<ZonalCapacityReservationState>(d, at, "CapacityReservationState", "member")?,
         }
     }
 }
@@ -2310,9 +2310,9 @@ pub struct ModifyIpPoolsOutput {
 }
 
 impl aws.FromXml for ModifyIpPoolsOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ModifyIpPoolsOutput {
-            ipam_pools: aws.read_opt<IpamPools>(v, "IpamPools")?,
+            ipam_pools: aws.read_opt<IpamPools>(d, at, "IpamPools")?,
         }
     }
 }
@@ -2330,9 +2330,9 @@ pub struct ModifyListenerAttributesOutput {
 }
 
 impl aws.FromXml for ModifyListenerAttributesOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ModifyListenerAttributesOutput {
-            attributes: aws.read_list<ListenerAttribute>(v, "Attributes", "member")?,
+            attributes: aws.read_list<ListenerAttribute>(d, at, "Attributes", "member")?,
         }
     }
 }
@@ -2389,9 +2389,9 @@ pub struct ModifyListenerOutput {
 }
 
 impl aws.FromXml for ModifyListenerOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ModifyListenerOutput {
-            listeners: aws.read_list<Listener>(v, "Listeners", "member")?,
+            listeners: aws.read_list<Listener>(d, at, "Listeners", "member")?,
         }
     }
 }
@@ -2409,9 +2409,9 @@ pub struct ModifyLoadBalancerAttributesOutput {
 }
 
 impl aws.FromXml for ModifyLoadBalancerAttributesOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ModifyLoadBalancerAttributesOutput {
-            attributes: aws.read_list<LoadBalancerAttribute>(v, "Attributes", "member")?,
+            attributes: aws.read_list<LoadBalancerAttribute>(d, at, "Attributes", "member")?,
         }
     }
 }
@@ -2438,9 +2438,9 @@ pub struct ModifyRuleOutput {
 }
 
 impl aws.FromXml for ModifyRuleOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ModifyRuleOutput {
-            rules: aws.read_list<Rule>(v, "Rules", "member")?,
+            rules: aws.read_list<Rule>(d, at, "Rules", "member")?,
         }
     }
 }
@@ -2458,9 +2458,9 @@ pub struct ModifyTargetGroupAttributesOutput {
 }
 
 impl aws.FromXml for ModifyTargetGroupAttributesOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ModifyTargetGroupAttributesOutput {
-            attributes: aws.read_list<TargetGroupAttribute>(v, "Attributes", "member")?,
+            attributes: aws.read_list<TargetGroupAttribute>(d, at, "Attributes", "member")?,
         }
     }
 }
@@ -2512,9 +2512,9 @@ pub struct ModifyTargetGroupOutput {
 }
 
 impl aws.FromXml for ModifyTargetGroupOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ModifyTargetGroupOutput {
-            target_groups: aws.read_list<TargetGroup>(v, "TargetGroups", "member")?,
+            target_groups: aws.read_list<TargetGroup>(d, at, "TargetGroups", "member")?,
         }
     }
 }
@@ -2537,9 +2537,9 @@ pub struct ModifyTrustStoreOutput {
 }
 
 impl aws.FromXml for ModifyTrustStoreOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ModifyTrustStoreOutput {
-            trust_stores: aws.read_list<TrustStore>(v, "TrustStores", "member")?,
+            trust_stores: aws.read_list<TrustStore>(d, at, "TrustStores", "member")?,
         }
     }
 }
@@ -2568,7 +2568,7 @@ pub struct MutualAuthenticationAttributes {
 }
 
 impl aws.Query for MutualAuthenticationAttributes {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.mode is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Mode"), mut out) }
         if x.trust_store_arn is .Some(v) { aws.Query.push<str>(v, aws.under(name, "TrustStoreArn"), mut out) }
         if x.ignore_client_certificate_expiry is .Some(v) { aws.Query.push<bool>(v, aws.under(name, "IgnoreClientCertificateExpiry"), mut out) }
@@ -2579,14 +2579,14 @@ impl aws.Query for MutualAuthenticationAttributes {
 }
 
 impl aws.FromXml for MutualAuthenticationAttributes {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         MutualAuthenticationAttributes {
-            mode: aws.read_opt<str>(v, "Mode")?,
-            trust_store_arn: aws.read_opt<str>(v, "TrustStoreArn")?,
-            ignore_client_certificate_expiry: aws.read_opt<bool>(v, "IgnoreClientCertificateExpiry")?,
-            trust_store_association_status: aws.read_opt<TrustStoreAssociationStatusEnum>(v, "TrustStoreAssociationStatus")?,
-            advertise_trust_store_ca_names: aws.read_opt<AdvertiseTrustStoreCaNamesEnum>(v, "AdvertiseTrustStoreCaNames")?,
-            client_certificate_identity_filters: aws.read_list<ClientCertificateIdentityFilter>(v, "ClientCertificateIdentityFilters", "member")?,
+            mode: aws.read_opt<str>(d, at, "Mode")?,
+            trust_store_arn: aws.read_opt<str>(d, at, "TrustStoreArn")?,
+            ignore_client_certificate_expiry: aws.read_opt<bool>(d, at, "IgnoreClientCertificateExpiry")?,
+            trust_store_association_status: aws.read_opt<TrustStoreAssociationStatusEnum>(d, at, "TrustStoreAssociationStatus")?,
+            advertise_trust_store_ca_names: aws.read_opt<AdvertiseTrustStoreCaNamesEnum>(d, at, "AdvertiseTrustStoreCaNames")?,
+            client_certificate_identity_filters: aws.read_list<ClientCertificateIdentityFilter>(d, at, "ClientCertificateIdentityFilters", "member")?,
         }
     }
 }
@@ -2608,17 +2608,17 @@ pub struct PathPatternConditionConfig {
 }
 
 impl aws.Query for PathPatternConditionConfig {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.values is .Some(v) { aws.push_list<str>(v, aws.under(name, "Values"), "member", true, mut out) }
         if x.regex_values is .Some(v) { aws.push_list<str>(v, aws.under(name, "RegexValues"), "member", true, mut out) }
     }
 }
 
 impl aws.FromXml for PathPatternConditionConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         PathPatternConditionConfig {
-            values: aws.read_list<str>(v, "Values", "member")?,
-            regex_values: aws.read_list<str>(v, "RegexValues", "member")?,
+            values: aws.read_list<str>(d, at, "Values", "member")?,
+            regex_values: aws.read_list<str>(d, at, "RegexValues", "member")?,
         }
     }
 }
@@ -2638,9 +2638,9 @@ pub enum ProtocolEnum {
     Other(str)
 }
 
-impl aws.Query for ProtocolEnum { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for ProtocolEnum { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for ProtocolEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { ProtocolEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for ProtocolEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { ProtocolEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Information about a query string condition.</p> <p>The query string component of a URI starts
 /// after the first '?' character and is terminated by either a '#' character or the end of the URI.
@@ -2658,15 +2658,15 @@ pub struct QueryStringConditionConfig {
 }
 
 impl aws.Query for QueryStringConditionConfig {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.values is .Some(v) { aws.push_list<QueryStringKeyValuePair>(v, aws.under(name, "Values"), "member", true, mut out) }
     }
 }
 
 impl aws.FromXml for QueryStringConditionConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         QueryStringConditionConfig {
-            values: aws.read_list<QueryStringKeyValuePair>(v, "Values", "member")?,
+            values: aws.read_list<QueryStringKeyValuePair>(d, at, "Values", "member")?,
         }
     }
 }
@@ -2680,17 +2680,17 @@ pub struct QueryStringKeyValuePair {
 }
 
 impl aws.Query for QueryStringKeyValuePair {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.key is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Key"), mut out) }
         if x.value is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Value"), mut out) }
     }
 }
 
 impl aws.FromXml for QueryStringKeyValuePair {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         QueryStringKeyValuePair {
-            key: aws.read_opt<str>(v, "Key")?,
-            value: aws.read_opt<str>(v, "Value")?,
+            key: aws.read_opt<str>(d, at, "Key")?,
+            value: aws.read_opt<str>(d, at, "Value")?,
         }
     }
 }
@@ -2718,11 +2718,11 @@ pub struct QuicCidEncryption {
 }
 
 impl aws.FromXml for QuicCidEncryption {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         QuicCidEncryption {
-            secret_arn: aws.read_opt<str>(v, "SecretArn")?,
-            secret_status: aws.read_opt<QuicCidEncryptionSecretStatusEnum>(v, "SecretStatus")?,
-            reason: aws.read_opt<QuicCidEncryptionSecretReasonEnum>(v, "Reason")?,
+            secret_arn: aws.read_opt<str>(d, at, "SecretArn")?,
+            secret_status: aws.read_opt<QuicCidEncryptionSecretStatusEnum>(d, at, "SecretStatus")?,
+            reason: aws.read_opt<QuicCidEncryptionSecretReasonEnum>(d, at, "Reason")?,
         }
     }
 }
@@ -2735,7 +2735,7 @@ pub enum QuicCidEncryptionSecretReasonEnum {
     Other(str)
 }
 
-impl aws.FromXml for QuicCidEncryptionSecretReasonEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { QuicCidEncryptionSecretReasonEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for QuicCidEncryptionSecretReasonEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { QuicCidEncryptionSecretReasonEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum QuicCidEncryptionSecretStatusEnum {
@@ -2745,7 +2745,7 @@ pub enum QuicCidEncryptionSecretStatusEnum {
     Other(str)
 }
 
-impl aws.FromXml for QuicCidEncryptionSecretStatusEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { QuicCidEncryptionSecretStatusEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for QuicCidEncryptionSecretStatusEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { QuicCidEncryptionSecretStatusEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Information about a redirect action.</p> <p>A URI consists of the following components:
 /// protocol://hostname:port/path?query. You must modify at least one of the following components to
@@ -2777,7 +2777,7 @@ pub struct RedirectActionConfig {
 }
 
 impl aws.Query for RedirectActionConfig {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.protocol is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Protocol"), mut out) }
         if x.port is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Port"), mut out) }
         if x.host is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Host"), mut out) }
@@ -2788,14 +2788,14 @@ impl aws.Query for RedirectActionConfig {
 }
 
 impl aws.FromXml for RedirectActionConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         RedirectActionConfig {
-            protocol: aws.read_opt<str>(v, "Protocol")?,
-            port: aws.read_opt<str>(v, "Port")?,
-            host: aws.read_opt<str>(v, "Host")?,
-            path: aws.read_opt<str>(v, "Path")?,
-            query: aws.read_opt<str>(v, "Query")?,
-            status_code: aws.read_need<RedirectActionStatusCodeEnum>(v, "StatusCode")?,
+            protocol: aws.read_opt<str>(d, at, "Protocol")?,
+            port: aws.read_opt<str>(d, at, "Port")?,
+            host: aws.read_opt<str>(d, at, "Host")?,
+            path: aws.read_opt<str>(d, at, "Path")?,
+            query: aws.read_opt<str>(d, at, "Query")?,
+            status_code: aws.read_need<RedirectActionStatusCodeEnum>(d, at, "StatusCode")?,
         }
     }
 }
@@ -2808,9 +2808,9 @@ pub enum RedirectActionStatusCodeEnum {
     Other(str)
 }
 
-impl aws.Query for RedirectActionStatusCodeEnum { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for RedirectActionStatusCodeEnum { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for RedirectActionStatusCodeEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { RedirectActionStatusCodeEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for RedirectActionStatusCodeEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { RedirectActionStatusCodeEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 pub struct RegisterTargetsInput {
     /// <p>The Amazon Resource Name (ARN) of the target group.</p>
@@ -2823,7 +2823,7 @@ pub struct RegisterTargetsOutput {
 }
 
 impl aws.FromXml for RegisterTargetsOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         RegisterTargetsOutput {
         }
     }
@@ -2836,7 +2836,7 @@ pub enum RemoveIpamPoolEnum {
     Other(str)
 }
 
-impl aws.Query for RemoveIpamPoolEnum { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for RemoveIpamPoolEnum { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
 pub struct RemoveListenerCertificatesInput {
     /// <p>The Amazon Resource Name (ARN) of the listener.</p>
@@ -2851,7 +2851,7 @@ pub struct RemoveListenerCertificatesOutput {
 }
 
 impl aws.FromXml for RemoveListenerCertificatesOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         RemoveListenerCertificatesOutput {
         }
     }
@@ -2868,7 +2868,7 @@ pub struct RemoveTagsOutput {
 }
 
 impl aws.FromXml for RemoveTagsOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         RemoveTagsOutput {
         }
     }
@@ -2885,7 +2885,7 @@ pub struct RemoveTrustStoreRevocationsOutput {
 }
 
 impl aws.FromXml for RemoveTrustStoreRevocationsOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         RemoveTrustStoreRevocationsOutput {
         }
     }
@@ -2904,7 +2904,7 @@ pub struct RevocationContent {
 }
 
 impl aws.Query for RevocationContent {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.s3_bucket is .Some(v) { aws.Query.push<str>(v, aws.under(name, "S3Bucket"), mut out) }
         if x.s3_key is .Some(v) { aws.Query.push<str>(v, aws.under(name, "S3Key"), mut out) }
         if x.s3_object_version is .Some(v) { aws.Query.push<str>(v, aws.under(name, "S3ObjectVersion"), mut out) }
@@ -2919,9 +2919,9 @@ pub enum RevocationType {
     Other(str)
 }
 
-impl aws.Query for RevocationType { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for RevocationType { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for RevocationType { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { RevocationType.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for RevocationType { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { RevocationType.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Information about a rewrite transform. This transform matches a pattern and replaces it with
 /// the specified string.</p>
@@ -2936,17 +2936,17 @@ pub struct RewriteConfig {
 }
 
 impl aws.Query for RewriteConfig {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.regex, aws.under(name, "Regex"), mut out)
         aws.Query.push<str>(x.replace, aws.under(name, "Replace"), mut out)
     }
 }
 
 impl aws.FromXml for RewriteConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         RewriteConfig {
-            regex: aws.read_need<str>(v, "Regex")?,
-            replace: aws.read_need<str>(v, "Replace")?,
+            regex: aws.read_need<str>(d, at, "Regex")?,
+            replace: aws.read_need<str>(d, at, "Replace")?,
         }
     }
 }
@@ -2973,14 +2973,14 @@ pub struct Rule {
 }
 
 impl aws.FromXml for Rule {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Rule {
-            rule_arn: aws.read_opt<str>(v, "RuleArn")?,
-            priority: aws.read_opt<str>(v, "Priority")?,
-            conditions: aws.read_list<RuleCondition>(v, "Conditions", "member")?,
-            actions: aws.read_list<Action>(v, "Actions", "member")?,
-            is_default: aws.read_opt<bool>(v, "IsDefault")?,
-            transforms: aws.read_list<RuleTransform>(v, "Transforms", "member")?,
+            rule_arn: aws.read_opt<str>(d, at, "RuleArn")?,
+            priority: aws.read_opt<str>(d, at, "Priority")?,
+            conditions: aws.read_list<RuleCondition>(d, at, "Conditions", "member")?,
+            actions: aws.read_list<Action>(d, at, "Actions", "member")?,
+            is_default: aws.read_opt<bool>(d, at, "IsDefault")?,
+            transforms: aws.read_list<RuleTransform>(d, at, "Transforms", "member")?,
         }
     }
 }
@@ -3049,7 +3049,7 @@ pub struct RuleCondition {
 }
 
 impl aws.Query for RuleCondition {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.field is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Field"), mut out) }
         if x.values is .Some(v) { aws.push_list<str>(v, aws.under(name, "Values"), "member", true, mut out) }
         if x.host_header_config is .Some(v) { aws.Query.push<HostHeaderConditionConfig>(v, aws.under(name, "HostHeaderConfig"), mut out) }
@@ -3063,17 +3063,17 @@ impl aws.Query for RuleCondition {
 }
 
 impl aws.FromXml for RuleCondition {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         RuleCondition {
-            field: aws.read_opt<str>(v, "Field")?,
-            values: aws.read_list<str>(v, "Values", "member")?,
-            host_header_config: aws.read_opt<HostHeaderConditionConfig>(v, "HostHeaderConfig")?,
-            path_pattern_config: aws.read_opt<PathPatternConditionConfig>(v, "PathPatternConfig")?,
-            http_header_config: aws.read_opt<HttpHeaderConditionConfig>(v, "HttpHeaderConfig")?,
-            query_string_config: aws.read_opt<QueryStringConditionConfig>(v, "QueryStringConfig")?,
-            http_request_method_config: aws.read_opt<HttpRequestMethodConditionConfig>(v, "HttpRequestMethodConfig")?,
-            source_ip_config: aws.read_opt<SourceIpConditionConfig>(v, "SourceIpConfig")?,
-            regex_values: aws.read_list<str>(v, "RegexValues", "member")?,
+            field: aws.read_opt<str>(d, at, "Field")?,
+            values: aws.read_list<str>(d, at, "Values", "member")?,
+            host_header_config: aws.read_opt<HostHeaderConditionConfig>(d, at, "HostHeaderConfig")?,
+            path_pattern_config: aws.read_opt<PathPatternConditionConfig>(d, at, "PathPatternConfig")?,
+            http_header_config: aws.read_opt<HttpHeaderConditionConfig>(d, at, "HttpHeaderConfig")?,
+            query_string_config: aws.read_opt<QueryStringConditionConfig>(d, at, "QueryStringConfig")?,
+            http_request_method_config: aws.read_opt<HttpRequestMethodConditionConfig>(d, at, "HttpRequestMethodConfig")?,
+            source_ip_config: aws.read_opt<SourceIpConditionConfig>(d, at, "SourceIpConfig")?,
+            regex_values: aws.read_list<str>(d, at, "RegexValues", "member")?,
         }
     }
 }
@@ -3087,7 +3087,7 @@ pub struct RulePriorityPair {
 }
 
 impl aws.Query for RulePriorityPair {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.rule_arn is .Some(v) { aws.Query.push<str>(v, aws.under(name, "RuleArn"), mut out) }
         if x.priority is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "Priority"), mut out) }
     }
@@ -3110,7 +3110,7 @@ pub struct RuleTransform {
 }
 
 impl aws.Query for RuleTransform {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<TransformTypeEnum>(x.r#type, aws.under(name, "Type"), mut out)
         if x.host_header_rewrite_config is .Some(v) { aws.Query.push<HostHeaderRewriteConfig>(v, aws.under(name, "HostHeaderRewriteConfig"), mut out) }
         if x.url_rewrite_config is .Some(v) { aws.Query.push<UrlRewriteConfig>(v, aws.under(name, "UrlRewriteConfig"), mut out) }
@@ -3118,11 +3118,11 @@ impl aws.Query for RuleTransform {
 }
 
 impl aws.FromXml for RuleTransform {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         RuleTransform {
-            r#type: aws.read_need<TransformTypeEnum>(v, "Type")?,
-            host_header_rewrite_config: aws.read_opt<HostHeaderRewriteConfig>(v, "HostHeaderRewriteConfig")?,
-            url_rewrite_config: aws.read_opt<UrlRewriteConfig>(v, "UrlRewriteConfig")?,
+            r#type: aws.read_need<TransformTypeEnum>(d, at, "Type")?,
+            host_header_rewrite_config: aws.read_opt<HostHeaderRewriteConfig>(d, at, "HostHeaderRewriteConfig")?,
+            url_rewrite_config: aws.read_opt<UrlRewriteConfig>(d, at, "UrlRewriteConfig")?,
         }
     }
 }
@@ -3149,9 +3149,9 @@ pub struct SetIpAddressTypeOutput {
 }
 
 impl aws.FromXml for SetIpAddressTypeOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SetIpAddressTypeOutput {
-            ip_address_type: aws.read_opt<IpAddressType>(v, "IpAddressType")?,
+            ip_address_type: aws.read_opt<IpAddressType>(d, at, "IpAddressType")?,
         }
     }
 }
@@ -3167,9 +3167,9 @@ pub struct SetRulePrioritiesOutput {
 }
 
 impl aws.FromXml for SetRulePrioritiesOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SetRulePrioritiesOutput {
-            rules: aws.read_list<Rule>(v, "Rules", "member")?,
+            rules: aws.read_list<Rule>(d, at, "Rules", "member")?,
         }
     }
 }
@@ -3194,10 +3194,10 @@ pub struct SetSecurityGroupsOutput {
 }
 
 impl aws.FromXml for SetSecurityGroupsOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SetSecurityGroupsOutput {
-            security_group_ids: aws.read_list<str>(v, "SecurityGroupIds", "member")?,
-            enforce_security_group_inbound_rules_on_private_link_traffic: aws.read_opt<EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum>(v, "EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic")?,
+            security_group_ids: aws.read_list<str>(d, at, "SecurityGroupIds", "member")?,
+            enforce_security_group_inbound_rules_on_private_link_traffic: aws.read_opt<EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum>(d, at, "EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic")?,
         }
     }
 }
@@ -3251,11 +3251,11 @@ pub struct SetSubnetsOutput {
 }
 
 impl aws.FromXml for SetSubnetsOutput {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SetSubnetsOutput {
-            availability_zones: aws.read_list<AvailabilityZone>(v, "AvailabilityZones", "member")?,
-            ip_address_type: aws.read_opt<IpAddressType>(v, "IpAddressType")?,
-            enable_prefix_for_ipv6_source_nat: aws.read_opt<EnablePrefixForIpv6SourceNatEnum>(v, "EnablePrefixForIpv6SourceNat")?,
+            availability_zones: aws.read_list<AvailabilityZone>(d, at, "AvailabilityZones", "member")?,
+            ip_address_type: aws.read_opt<IpAddressType>(d, at, "IpAddressType")?,
+            enable_prefix_for_ipv6_source_nat: aws.read_opt<EnablePrefixForIpv6SourceNatEnum>(d, at, "EnablePrefixForIpv6SourceNat")?,
         }
     }
 }
@@ -3268,9 +3268,9 @@ pub enum SourceIpAddressTypeEnum {
     Other(str)
 }
 
-impl aws.Query for SourceIpAddressTypeEnum { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for SourceIpAddressTypeEnum { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for SourceIpAddressTypeEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { SourceIpAddressTypeEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for SourceIpAddressTypeEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { SourceIpAddressTypeEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Information about a source IP condition.</p> <p>You can use this condition to route based on
 /// the IP address of the source that connects to the load balancer. If a client is behind a proxy,
@@ -3294,17 +3294,17 @@ pub struct SourceIpConditionConfig {
 }
 
 impl aws.Query for SourceIpConditionConfig {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.values is .Some(v) { aws.push_list<str>(v, aws.under(name, "Values"), "member", true, mut out) }
         if x.ip_address_type is .Some(v) { aws.Query.push<SourceIpAddressTypeEnum>(v, aws.under(name, "IpAddressType"), mut out) }
     }
 }
 
 impl aws.FromXml for SourceIpConditionConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SourceIpConditionConfig {
-            values: aws.read_list<str>(v, "Values", "member")?,
-            ip_address_type: aws.read_opt<SourceIpAddressTypeEnum>(v, "IpAddressType")?,
+            values: aws.read_list<str>(d, at, "Values", "member")?,
+            ip_address_type: aws.read_opt<SourceIpAddressTypeEnum>(d, at, "IpAddressType")?,
         }
     }
 }
@@ -3322,12 +3322,12 @@ pub struct SslPolicy {
 }
 
 impl aws.FromXml for SslPolicy {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         SslPolicy {
-            ssl_protocols: aws.read_list<str>(v, "SslProtocols", "member")?,
-            ciphers: aws.read_list<Cipher>(v, "Ciphers", "member")?,
-            name: aws.read_opt<str>(v, "Name")?,
-            supported_load_balancer_types: aws.read_list<str>(v, "SupportedLoadBalancerTypes", "member")?,
+            ssl_protocols: aws.read_list<str>(d, at, "SslProtocols", "member")?,
+            ciphers: aws.read_list<Cipher>(d, at, "Ciphers", "member")?,
+            name: aws.read_opt<str>(d, at, "Name")?,
+            supported_load_balancer_types: aws.read_list<str>(d, at, "SupportedLoadBalancerTypes", "member")?,
         }
     }
 }
@@ -3351,7 +3351,7 @@ pub struct SubnetMapping {
 }
 
 impl aws.Query for SubnetMapping {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.subnet_id is .Some(v) { aws.Query.push<str>(v, aws.under(name, "SubnetId"), mut out) }
         if x.allocation_id is .Some(v) { aws.Query.push<str>(v, aws.under(name, "AllocationId"), mut out) }
         if x.private_i_pv4_address is .Some(v) { aws.Query.push<str>(v, aws.under(name, "PrivateIPv4Address"), mut out) }
@@ -3369,17 +3369,17 @@ pub struct Tag {
 }
 
 impl aws.Query for Tag {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.key, aws.under(name, "Key"), mut out)
         if x.value is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Value"), mut out) }
     }
 }
 
 impl aws.FromXml for Tag {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         Tag {
-            key: aws.read_need<str>(v, "Key")?,
-            value: aws.read_opt<str>(v, "Value")?,
+            key: aws.read_need<str>(d, at, "Key")?,
+            value: aws.read_opt<str>(d, at, "Value")?,
         }
     }
 }
@@ -3393,10 +3393,10 @@ pub struct TagDescription {
 }
 
 impl aws.FromXml for TagDescription {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TagDescription {
-            resource_arn: aws.read_opt<str>(v, "ResourceArn")?,
-            tags: aws.read_list<Tag>(v, "Tags", "member")?,
+            resource_arn: aws.read_opt<str>(d, at, "ResourceArn")?,
+            tags: aws.read_list<Tag>(d, at, "Tags", "member")?,
         }
     }
 }
@@ -3411,7 +3411,7 @@ pub enum TargetAdministrativeOverrideReasonEnum {
     Other(str)
 }
 
-impl aws.FromXml for TargetAdministrativeOverrideReasonEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { TargetAdministrativeOverrideReasonEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for TargetAdministrativeOverrideReasonEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { TargetAdministrativeOverrideReasonEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum TargetAdministrativeOverrideStateEnum {
@@ -3423,7 +3423,7 @@ pub enum TargetAdministrativeOverrideStateEnum {
     Other(str)
 }
 
-impl aws.FromXml for TargetAdministrativeOverrideStateEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { TargetAdministrativeOverrideStateEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for TargetAdministrativeOverrideStateEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { TargetAdministrativeOverrideStateEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Information about a target.</p>
 pub struct TargetDescription {
@@ -3462,7 +3462,7 @@ pub struct TargetDescription {
 }
 
 impl aws.Query for TargetDescription {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         aws.Query.push<str>(x.id, aws.under(name, "Id"), mut out)
         if x.port is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "Port"), mut out) }
         if x.availability_zone is .Some(v) { aws.Query.push<str>(v, aws.under(name, "AvailabilityZone"), mut out) }
@@ -3471,12 +3471,12 @@ impl aws.Query for TargetDescription {
 }
 
 impl aws.FromXml for TargetDescription {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TargetDescription {
-            id: aws.read_need<str>(v, "Id")?,
-            port: aws.read_opt<i64>(v, "Port")?,
-            availability_zone: aws.read_opt<str>(v, "AvailabilityZone")?,
-            quic_server_id: aws.read_opt<str>(v, "QuicServerId")?,
+            id: aws.read_need<str>(d, at, "Id")?,
+            port: aws.read_opt<i64>(d, at, "Port")?,
+            availability_zone: aws.read_opt<str>(d, at, "AvailabilityZone")?,
+            quic_server_id: aws.read_opt<str>(d, at, "QuicServerId")?,
         }
     }
 }
@@ -3539,28 +3539,28 @@ pub struct TargetGroup {
 }
 
 impl aws.FromXml for TargetGroup {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TargetGroup {
-            target_group_arn: aws.read_opt<str>(v, "TargetGroupArn")?,
-            target_group_name: aws.read_opt<str>(v, "TargetGroupName")?,
-            protocol: aws.read_opt<ProtocolEnum>(v, "Protocol")?,
-            port: aws.read_opt<i64>(v, "Port")?,
-            vpc_id: aws.read_opt<str>(v, "VpcId")?,
-            health_check_protocol: aws.read_opt<ProtocolEnum>(v, "HealthCheckProtocol")?,
-            health_check_port: aws.read_opt<str>(v, "HealthCheckPort")?,
-            health_check_enabled: aws.read_opt<bool>(v, "HealthCheckEnabled")?,
-            health_check_interval_seconds: aws.read_opt<i64>(v, "HealthCheckIntervalSeconds")?,
-            health_check_timeout_seconds: aws.read_opt<i64>(v, "HealthCheckTimeoutSeconds")?,
-            healthy_threshold_count: aws.read_opt<i64>(v, "HealthyThresholdCount")?,
-            unhealthy_threshold_count: aws.read_opt<i64>(v, "UnhealthyThresholdCount")?,
-            health_check_path: aws.read_opt<str>(v, "HealthCheckPath")?,
-            matcher: aws.read_opt<Matcher>(v, "Matcher")?,
-            load_balancer_arns: aws.read_list<str>(v, "LoadBalancerArns", "member")?,
-            target_type: aws.read_opt<TargetTypeEnum>(v, "TargetType")?,
-            protocol_version: aws.read_opt<str>(v, "ProtocolVersion")?,
-            ip_address_type: aws.read_opt<TargetGroupIpAddressTypeEnum>(v, "IpAddressType")?,
-            target_control_port: aws.read_opt<i64>(v, "TargetControlPort")?,
-            quic_cid_encryption: aws.read_opt<QuicCidEncryption>(v, "QuicCidEncryption")?,
+            target_group_arn: aws.read_opt<str>(d, at, "TargetGroupArn")?,
+            target_group_name: aws.read_opt<str>(d, at, "TargetGroupName")?,
+            protocol: aws.read_opt<ProtocolEnum>(d, at, "Protocol")?,
+            port: aws.read_opt<i64>(d, at, "Port")?,
+            vpc_id: aws.read_opt<str>(d, at, "VpcId")?,
+            health_check_protocol: aws.read_opt<ProtocolEnum>(d, at, "HealthCheckProtocol")?,
+            health_check_port: aws.read_opt<str>(d, at, "HealthCheckPort")?,
+            health_check_enabled: aws.read_opt<bool>(d, at, "HealthCheckEnabled")?,
+            health_check_interval_seconds: aws.read_opt<i64>(d, at, "HealthCheckIntervalSeconds")?,
+            health_check_timeout_seconds: aws.read_opt<i64>(d, at, "HealthCheckTimeoutSeconds")?,
+            healthy_threshold_count: aws.read_opt<i64>(d, at, "HealthyThresholdCount")?,
+            unhealthy_threshold_count: aws.read_opt<i64>(d, at, "UnhealthyThresholdCount")?,
+            health_check_path: aws.read_opt<str>(d, at, "HealthCheckPath")?,
+            matcher: aws.read_opt<Matcher>(d, at, "Matcher")?,
+            load_balancer_arns: aws.read_list<str>(d, at, "LoadBalancerArns", "member")?,
+            target_type: aws.read_opt<TargetTypeEnum>(d, at, "TargetType")?,
+            protocol_version: aws.read_opt<str>(d, at, "ProtocolVersion")?,
+            ip_address_type: aws.read_opt<TargetGroupIpAddressTypeEnum>(d, at, "IpAddressType")?,
+            target_control_port: aws.read_opt<i64>(d, at, "TargetControlPort")?,
+            quic_cid_encryption: aws.read_opt<QuicCidEncryption>(d, at, "QuicCidEncryption")?,
         }
     }
 }
@@ -3703,17 +3703,17 @@ pub struct TargetGroupAttribute {
 }
 
 impl aws.Query for TargetGroupAttribute {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.key is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Key"), mut out) }
         if x.value is .Some(v) { aws.Query.push<str>(v, aws.under(name, "Value"), mut out) }
     }
 }
 
 impl aws.FromXml for TargetGroupAttribute {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TargetGroupAttribute {
-            key: aws.read_opt<str>(v, "Key")?,
-            value: aws.read_opt<str>(v, "Value")?,
+            key: aws.read_opt<str>(d, at, "Key")?,
+            value: aws.read_opt<str>(d, at, "Value")?,
         }
     }
 }
@@ -3726,9 +3726,9 @@ pub enum TargetGroupIpAddressTypeEnum {
     Other(str)
 }
 
-impl aws.Query for TargetGroupIpAddressTypeEnum { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for TargetGroupIpAddressTypeEnum { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for TargetGroupIpAddressTypeEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { TargetGroupIpAddressTypeEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for TargetGroupIpAddressTypeEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { TargetGroupIpAddressTypeEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Information about the target group stickiness for a rule.</p>
 pub struct TargetGroupStickinessConfig {
@@ -3741,17 +3741,17 @@ pub struct TargetGroupStickinessConfig {
 }
 
 impl aws.Query for TargetGroupStickinessConfig {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.enabled is .Some(v) { aws.Query.push<bool>(v, aws.under(name, "Enabled"), mut out) }
         if x.duration_seconds is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "DurationSeconds"), mut out) }
     }
 }
 
 impl aws.FromXml for TargetGroupStickinessConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TargetGroupStickinessConfig {
-            enabled: aws.read_opt<bool>(v, "Enabled")?,
-            duration_seconds: aws.read_opt<i64>(v, "DurationSeconds")?,
+            enabled: aws.read_opt<bool>(d, at, "Enabled")?,
+            duration_seconds: aws.read_opt<i64>(d, at, "DurationSeconds")?,
         }
     }
 }
@@ -3766,17 +3766,17 @@ pub struct TargetGroupTuple {
 }
 
 impl aws.Query for TargetGroupTuple {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.target_group_arn is .Some(v) { aws.Query.push<str>(v, aws.under(name, "TargetGroupArn"), mut out) }
         if x.weight is .Some(v) { aws.Query.push<i64>(v, aws.under(name, "Weight"), mut out) }
     }
 }
 
 impl aws.FromXml for TargetGroupTuple {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TargetGroupTuple {
-            target_group_arn: aws.read_opt<str>(v, "TargetGroupArn")?,
-            weight: aws.read_opt<i64>(v, "Weight")?,
+            target_group_arn: aws.read_opt<str>(d, at, "TargetGroupArn")?,
+            weight: aws.read_opt<i64>(d, at, "Weight")?,
         }
     }
 }
@@ -3820,11 +3820,11 @@ pub struct TargetHealth {
 }
 
 impl aws.FromXml for TargetHealth {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TargetHealth {
-            state: aws.read_opt<TargetHealthStateEnum>(v, "State")?,
-            reason: aws.read_opt<TargetHealthReasonEnum>(v, "Reason")?,
-            description: aws.read_opt<str>(v, "Description")?,
+            state: aws.read_opt<TargetHealthStateEnum>(d, at, "State")?,
+            reason: aws.read_opt<TargetHealthReasonEnum>(d, at, "Reason")?,
+            description: aws.read_opt<str>(d, at, "Description")?,
         }
     }
 }
@@ -3846,13 +3846,13 @@ pub struct TargetHealthDescription {
 }
 
 impl aws.FromXml for TargetHealthDescription {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TargetHealthDescription {
-            target: aws.read_opt<TargetDescription>(v, "Target")?,
-            health_check_port: aws.read_opt<str>(v, "HealthCheckPort")?,
-            target_health: aws.read_opt<TargetHealth>(v, "TargetHealth")?,
-            anomaly_detection: aws.read_opt<AnomalyDetection>(v, "AnomalyDetection")?,
-            administrative_override: aws.read_opt<AdministrativeOverride>(v, "AdministrativeOverride")?,
+            target: aws.read_opt<TargetDescription>(d, at, "Target")?,
+            health_check_port: aws.read_opt<str>(d, at, "HealthCheckPort")?,
+            target_health: aws.read_opt<TargetHealth>(d, at, "TargetHealth")?,
+            anomaly_detection: aws.read_opt<AnomalyDetection>(d, at, "AnomalyDetection")?,
+            administrative_override: aws.read_opt<AdministrativeOverride>(d, at, "AdministrativeOverride")?,
         }
     }
 }
@@ -3875,7 +3875,7 @@ pub enum TargetHealthReasonEnum {
     Other(str)
 }
 
-impl aws.FromXml for TargetHealthReasonEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { TargetHealthReasonEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for TargetHealthReasonEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { TargetHealthReasonEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum TargetHealthStateEnum {
@@ -3890,7 +3890,7 @@ pub enum TargetHealthStateEnum {
     Other(str)
 }
 
-impl aws.FromXml for TargetHealthStateEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { TargetHealthStateEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for TargetHealthStateEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { TargetHealthStateEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum TargetTypeEnum {
@@ -3902,9 +3902,9 @@ pub enum TargetTypeEnum {
     Other(str)
 }
 
-impl aws.Query for TargetTypeEnum { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for TargetTypeEnum { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for TargetTypeEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { TargetTypeEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for TargetTypeEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { TargetTypeEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 @derive(std.Eq, distilled.Open)
 pub enum TransformTypeEnum {
@@ -3914,9 +3914,9 @@ pub enum TransformTypeEnum {
     Other(str)
 }
 
-impl aws.Query for TransformTypeEnum { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for TransformTypeEnum { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for TransformTypeEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { TransformTypeEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for TransformTypeEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { TransformTypeEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Information about a trust store.</p>
 pub struct TrustStore {
@@ -3933,13 +3933,13 @@ pub struct TrustStore {
 }
 
 impl aws.FromXml for TrustStore {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TrustStore {
-            name: aws.read_opt<str>(v, "Name")?,
-            trust_store_arn: aws.read_opt<str>(v, "TrustStoreArn")?,
-            status: aws.read_opt<TrustStoreStatus>(v, "Status")?,
-            number_of_ca_certificates: aws.read_opt<i64>(v, "NumberOfCaCertificates")?,
-            total_revoked_entries: aws.read_opt<i64>(v, "TotalRevokedEntries")?,
+            name: aws.read_opt<str>(d, at, "Name")?,
+            trust_store_arn: aws.read_opt<str>(d, at, "TrustStoreArn")?,
+            status: aws.read_opt<TrustStoreStatus>(d, at, "Status")?,
+            number_of_ca_certificates: aws.read_opt<i64>(d, at, "NumberOfCaCertificates")?,
+            total_revoked_entries: aws.read_opt<i64>(d, at, "TotalRevokedEntries")?,
         }
     }
 }
@@ -3951,9 +3951,9 @@ pub struct TrustStoreAssociation {
 }
 
 impl aws.FromXml for TrustStoreAssociation {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TrustStoreAssociation {
-            resource_arn: aws.read_opt<str>(v, "ResourceArn")?,
+            resource_arn: aws.read_opt<str>(d, at, "ResourceArn")?,
         }
     }
 }
@@ -3966,9 +3966,9 @@ pub enum TrustStoreAssociationStatusEnum {
     Other(str)
 }
 
-impl aws.Query for TrustStoreAssociationStatusEnum { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_str())) } }
+impl aws.Query for TrustStoreAssociationStatusEnum { fn push(x: Self, name: str, mut out: str) { aws.put_field(mut out, name, x.to_str()) } }
 
-impl aws.FromXml for TrustStoreAssociationStatusEnum { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { TrustStoreAssociationStatusEnum.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for TrustStoreAssociationStatusEnum { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { TrustStoreAssociationStatusEnum.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Information about a revocation file in use by a trust store.</p>
 pub struct TrustStoreRevocation {
@@ -3983,12 +3983,12 @@ pub struct TrustStoreRevocation {
 }
 
 impl aws.FromXml for TrustStoreRevocation {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         TrustStoreRevocation {
-            trust_store_arn: aws.read_opt<str>(v, "TrustStoreArn")?,
-            revocation_id: aws.read_opt<i64>(v, "RevocationId")?,
-            revocation_type: aws.read_opt<RevocationType>(v, "RevocationType")?,
-            number_of_revoked_entries: aws.read_opt<i64>(v, "NumberOfRevokedEntries")?,
+            trust_store_arn: aws.read_opt<str>(d, at, "TrustStoreArn")?,
+            revocation_id: aws.read_opt<i64>(d, at, "RevocationId")?,
+            revocation_type: aws.read_opt<RevocationType>(d, at, "RevocationType")?,
+            number_of_revoked_entries: aws.read_opt<i64>(d, at, "NumberOfRevokedEntries")?,
         }
     }
 }
@@ -4001,7 +4001,7 @@ pub enum TrustStoreStatus {
     Other(str)
 }
 
-impl aws.FromXml for TrustStoreStatus { fn read(v: std.json.Value) -> Self fails { aws.BadXml } { TrustStoreStatus.from_str(aws.FromXml.read<str>(v)?) } }
+impl aws.FromXml for TrustStoreStatus { fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } { TrustStoreStatus.from_str(aws.FromXml.read<str>(d, at)?) } }
 
 /// <p>Information about a URL rewrite transform. This transform matches a pattern in the request
 /// URL and replaces it with the specified string.</p>
@@ -4012,15 +4012,15 @@ pub struct UrlRewriteConfig {
 }
 
 impl aws.Query for UrlRewriteConfig {
-    fn push(x: Self, name: str, mut out: Vec<(str, str)>) {
+    fn push(x: Self, name: str, mut out: str) {
         if x.rewrites is .Some(v) { aws.push_list<RewriteConfig>(v, aws.under(name, "Rewrites"), "member", true, mut out) }
     }
 }
 
 impl aws.FromXml for UrlRewriteConfig {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         UrlRewriteConfig {
-            rewrites: aws.read_list<RewriteConfig>(v, "Rewrites", "member")?,
+            rewrites: aws.read_list<RewriteConfig>(d, at, "Rewrites", "member")?,
         }
     }
 }
@@ -4036,11 +4036,11 @@ pub struct ZonalCapacityReservationState {
 }
 
 impl aws.FromXml for ZonalCapacityReservationState {
-    fn read(v: std.json.Value) -> Self fails { aws.BadXml } {
+    fn read(d: distilled.Xml, at: u64) -> Self fails { aws.BadXml } {
         ZonalCapacityReservationState {
-            state: aws.read_opt<CapacityReservationStatus>(v, "State")?,
-            availability_zone: aws.read_opt<str>(v, "AvailabilityZone")?,
-            effective_capacity_units: aws.read_opt<f64>(v, "EffectiveCapacityUnits")?,
+            state: aws.read_opt<CapacityReservationStatus>(d, at, "State")?,
+            availability_zone: aws.read_opt<str>(d, at, "AvailabilityZone")?,
+            effective_capacity_units: aws.read_opt<f64>(d, at, "EffectiveCapacityUnits")?,
         }
     }
 }

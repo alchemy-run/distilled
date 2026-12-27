@@ -3,14 +3,15 @@ namespace aws.health
 
 /// Where the service is in the caller's region.
 pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {
-    let at = aws.current_region()?
-    if at == "aws-global" { return aws.json_rpc(aws.endpoint_at("health", "https://global.health.amazonaws.com", "us-east-1")?) }
-    if at == "aws-cn-global" { return aws.json_rpc(aws.endpoint_at("health", "https://global.health.amazonaws.com.cn", "cn-northwest-1")?) }
-    if at.starts_with("cn-") || at == "aws-cn-global" { return aws.json_rpc(aws.endpoint_at("health", "https://health.{region}.amazonaws.com.cn", "{region}")?) }
-    if at.starts_with("us-iso-") || at == "aws-iso-global" { return aws.json_rpc(aws.endpoint_at("health", "https://health.{region}.c2s.ic.gov", "{region}")?) }
-    if at.starts_with("us-isob-") || at == "aws-iso-b-global" { return aws.json_rpc(aws.endpoint_at("health", "https://health.{region}.sc2s.sgov.gov", "{region}")?) }
-    if at.starts_with("us-isof-") || at == "aws-iso-f-global" { return aws.json_rpc(aws.endpoint_at("health", "https://health.{region}.csp.hci.ic.gov", "{region}")?) }
-    if at.starts_with("eu-isoe-") || at == "aws-iso-e-global" { return aws.json_rpc(aws.endpoint_at("health", "https://health.{region}.cloud.adc-e.uk", "{region}")?) }
-    if at.starts_with("eusc-") || at == "aws-eusc-global" { return aws.json_rpc(aws.endpoint_at("health", "https://health.{region}.api.amazonwebservices.eu", "{region}")?) }
-    aws.json_rpc(aws.endpoint_at("health", "https://health.{region}.amazonaws.com", "{region}")?)
+    let config = aws.Credentials.resolve()?
+    let at = config.aws_region.clone()
+    if at == "aws-global" { return aws.endpoint_of(move config, "health", .{ url: "https://global.health.amazonaws.com", signing_region: .Some("us-east-1") }) }
+    if at == "aws-cn-global" { return aws.endpoint_of(move config, "health", .{ url: "https://global.health.amazonaws.com.cn", signing_region: .Some("cn-northwest-1") }) }
+    if at.starts_with("cn-") || at == "aws-cn-global" { return aws.endpoint_of(move config, "health", .{ url: "https://health.${at}.amazonaws.com.cn" }) }
+    if at.starts_with("us-iso-") || at == "aws-iso-global" { return aws.endpoint_of(move config, "health", .{ url: "https://health.${at}.c2s.ic.gov" }) }
+    if at.starts_with("us-isob-") || at == "aws-iso-b-global" { return aws.endpoint_of(move config, "health", .{ url: "https://health.${at}.sc2s.sgov.gov" }) }
+    if at.starts_with("us-isof-") || at == "aws-iso-f-global" { return aws.endpoint_of(move config, "health", .{ url: "https://health.${at}.csp.hci.ic.gov" }) }
+    if at.starts_with("eu-isoe-") || at == "aws-iso-e-global" { return aws.endpoint_of(move config, "health", .{ url: "https://health.${at}.cloud.adc-e.uk" }) }
+    if at.starts_with("eusc-") || at == "aws-eusc-global" { return aws.endpoint_of(move config, "health", .{ url: "https://health.${at}.api.amazonwebservices.eu" }) }
+    aws.endpoint_of(move config, "health", .{ url: "https://health.${at}.amazonaws.com" })
 }

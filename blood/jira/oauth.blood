@@ -1,7 +1,10 @@
 /// Atlassian's OAuth token endpoint, which reads the app's credentials from the body.
 namespace jira
 
+/// How the API words a failure.
+pub const OAUTH_WORDS: distilled.Dialect = distilled.Dialect { message_at: ["/error_description", "/error"], code_at: ["/error"] }
+
 /// Serves `JiraOAuthProtocol`.
 pub fn oauth_endpoint() -> distilled.Endpoint {
-    distilled.Endpoint { base_url: "https://auth.atlassian.com", message_at: ["/error_description", "/error"], code_at: ["/error"] }
+    distilled.Endpoint { base_url: "https://auth.atlassian.com" }
 }

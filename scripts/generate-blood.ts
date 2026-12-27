@@ -1107,6 +1107,15 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
         (framing[1] ?? "{}").replace(/(\w+):/g, '"$1":').replace(/,(\s*[}\]])/g, "$1"),
       ) as BloodSse)
     : undefined;
+  const words = new Set(
+    readdirSync(out, { recursive: true, encoding: "utf8" })
+      .filter((f) => f.endsWith(".blood") && !f.includes(path.sep))
+      .flatMap((f) =>
+        [...readFileSync(path.join(out, f), "utf8").matchAll(/^pub const (\w*WORDS):/gm)].map(
+          (m) => m[1],
+        ),
+      ),
+  );
   const ownFails =
     /pub fn endpoint\(\)[^{]*(?:needs \{[^}]*\})?\s*fails \{([^}]*)\}/.exec(
       readFileSync(path.join(out, "client.blood"), "utf8"),
@@ -1218,6 +1227,7 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
             },
           }
         : {}),
+      words,
       signsIn: pkg === "google" || (client?.login !== undefined && client.publicCalls === true),
       ...(pkg === "wechat" ? { tokenMember: "access_token" } : {}),
       emptyJsonBody: (operation) =>
