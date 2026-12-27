@@ -321,11 +321,11 @@ export interface Oauth2AuthCodeFlow {
   /** Optional. Auth URL for Authorization Code Flow */
   authUri?: string | undefined;
   /** Optional. Authorization code to be exchanged for access and refresh tokens. */
-  authCode?: string | undefined;
+  authCode?: Redacted.Redacted<string> | undefined;
   /** Optional. Redirect URI to be provided during the auth code exchange. */
   redirectUri?: string | undefined;
   /** Optional. PKCE verifier to be used during the auth code exchange. */
-  pkceVerifier?: string | undefined;
+  pkceVerifier?: Redacted.Redacted<string> | undefined;
   /** Optional. Client ID for user-provided OAuth app. */
   clientId?: string | undefined;
   /** Optional. Whether to enable PKCE when the user performs the auth code flow. */
@@ -338,7 +338,7 @@ export interface Oauth2AuthCodeFlowGoogleManaged {
   /** Optional. Redirect URI to be provided during the auth code exchange. */
   redirectUri?: string | undefined;
   /** Optional. Authorization code to be exchanged for access and refresh tokens. */
-  authCode?: string | undefined;
+  authCode?: Redacted.Redacted<string> | undefined;
 }
 export type AuthConfigAuthTypeEnum =
   | "AUTH_TYPE_UNSPECIFIED"
@@ -383,7 +383,7 @@ export interface AuthConfig {
   /** Oauth2AuthCodeFlow. */
   oauth2AuthCodeFlow?: Oauth2AuthCodeFlow | undefined;
   /** Optional. Identifier key for auth config */
-  authKey?: Redacted.Redacted<string> | undefined;
+  authKey?: string | undefined;
   /** Oauth2AuthCodeFlowGoogleManaged. */
   oauth2AuthCodeFlowGoogleManaged?: Oauth2AuthCodeFlowGoogleManaged | undefined;
   /** Optional. The type of authentication configured. */
@@ -747,9 +747,9 @@ export interface OAuthTokenData {
 /** Parameters to support Oauth 2.0 Auth Code Grant Authentication. See https://www.rfc-editor.org/rfc/rfc6749#section-1.3.1 for more details. */
 export interface EndUserAuthenticationConfigOauth2AuthCodeFlow {
   /** Optional. Authorization code to be exchanged for access and refresh tokens. */
-  authCode?: string | undefined;
+  authCode?: Redacted.Redacted<string> | undefined;
   /** Optional. PKCE verifier to be used during the auth code exchange. */
-  pkceVerifier?: string | undefined;
+  pkceVerifier?: Redacted.Redacted<string> | undefined;
   /** Optional. Scopes the connection will request when the user performs the auth code flow. */
   scopes?: StringList | undefined;
   /** Optional. Redirect URI to be provided during the auth code exchange. */
@@ -809,7 +809,7 @@ export interface EndUserAuthenticationConfigOauth2ClientCredentials {
 /** Parameters to support Oauth 2.0 Auth Code Grant Authentication using Google Provided OAuth Client. See https://tools.ietf.org/html/rfc6749#section-1.3.1 for more details. */
 export interface EndUserAuthenticationConfigOauth2AuthCodeFlowGoogleManaged {
   /** Optional. Authorization code to be exchanged for access and refresh tokens. */
-  authCode?: string | undefined;
+  authCode?: Redacted.Redacted<string> | undefined;
   /** Required. Scopes the connection will request when the user performs the auth code flow. */
   scopes?: StringList | undefined;
   /** Optional. Redirect URI to be provided during the auth code exchange. */
@@ -834,7 +834,7 @@ export interface EndUserAuthenticationConfig {
   /** Oauth2ClientCredentials. */
   oauth2ClientCredentials?: EndUserAuthenticationConfigOauth2ClientCredentials | undefined;
   /** Identifier key for auth config */
-  authKey?: Redacted.Redacted<string> | undefined;
+  authKey?: string | undefined;
   /** Oauth2AuthCodeFlowGoogleManaged. */
   oauth2AuthCodeFlowGoogleManaged?:
     | EndUserAuthenticationConfigOauth2AuthCodeFlowGoogleManaged
@@ -1267,7 +1267,7 @@ export interface AuthConfigTemplate {
   /** Config variables to describe an `AuthConfig` for a `Connection`. */
   configVariableTemplates?: ConfigVariableTemplateList | undefined;
   /** Identifier key for auth config */
-  authKey?: Redacted.Redacted<string> | undefined;
+  authKey?: string | undefined;
   /** Whether the auth config is the default one. */
   isDefault?: boolean | undefined;
   /** Connector specific description for an authentication template. */
@@ -1437,7 +1437,7 @@ export interface AuthObject {
   /** Whether the object has additional properties. */
   additionalProperties?: boolean | undefined;
   /** Auth key of the object. */
-  authKey?: Redacted.Redacted<string> | undefined;
+  authKey?: string | undefined;
   /** Properties of the object. */
   properties?: AuthPropertyMap | undefined;
   /** Description of the object. */
@@ -1487,7 +1487,7 @@ export interface AuthSchema {
   /** Description of the schema. */
   description?: string | undefined;
   /** Auth key of the schema. */
-  authKey?: Redacted.Redacted<string> | undefined;
+  authKey?: string | undefined;
   /** Auth type of the schema. */
   authType?: AuthSchemaAuthTypeEnum | undefined;
 }
@@ -5391,7 +5391,7 @@ function __c1(j: number): any {
           displayName: S.optional(S.String),
           authType: S.optional(S.String),
           configVariableTemplates: S.optional(__S(45, __c1, 13)),
-          authKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          authKey: S.optional(S.String),
           isDefault: S.optional(S.Boolean),
           description: S.optional(S.String),
         }),
@@ -5690,7 +5690,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           additionalProperties: S.optional(S.Boolean),
-          authKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          authKey: S.optional(S.String),
           properties: S.optional(__S(482, __c15, 2)),
           description: S.optional(S.String),
           type: S.optional(S.String),
@@ -5724,7 +5724,7 @@ function __c15(j: number): any {
           authFields: S.optional(__S(487, __c15, 7)),
           isDefault: S.optional(S.Boolean),
           description: S.optional(S.String),
-          authKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          authKey: S.optional(S.String),
           authType: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthSchema" });
@@ -6952,9 +6952,9 @@ function __c62(j: number): any {
           scopes: S.optional(__S(2208, __c69, 0)),
           clientSecret: S.optional(__S(2240, __c70, 0)),
           authUri: S.optional(S.String),
-          authCode: S.optional(S.String),
+          authCode: S.optional(S.String.pipe(T.SensitiveValue({}))),
           redirectUri: S.optional(S.String),
-          pkceVerifier: S.optional(S.String),
+          pkceVerifier: S.optional(S.String.pipe(T.SensitiveValue({}))),
           clientId: S.optional(S.String),
           enablePkce: S.optional(S.Boolean),
         }),
@@ -6964,7 +6964,7 @@ function __c62(j: number): any {
         S.Struct({
           scopes: S.optional(__S(2208, __c69, 0)),
           redirectUri: S.optional(S.String),
-          authCode: S.optional(S.String),
+          authCode: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "Oauth2AuthCodeFlowGoogleManaged" });
     case 4:
@@ -6996,7 +6996,7 @@ function __c62(j: number): any {
           sshPublicKey: S.optional(__S(1985, __c62, 1)),
           additionalVariables: S.optional(__S(2274, __c71, 2)),
           oauth2AuthCodeFlow: S.optional(__S(1986, __c62, 2)),
-          authKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          authKey: S.optional(S.String),
           oauth2AuthCodeFlowGoogleManaged: S.optional(__S(1987, __c62, 3)),
           authType: S.optional(S.String),
           oauth2ClientCredentials: S.optional(__S(1988, __c62, 4)),
@@ -7727,8 +7727,8 @@ function __c85(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          authCode: S.optional(S.String),
-          pkceVerifier: S.optional(S.String),
+          authCode: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          pkceVerifier: S.optional(S.String.pipe(T.SensitiveValue({}))),
           scopes: S.optional(__S(2208, __c69, 0)),
           redirectUri: S.optional(S.String),
           oauthTokenData: S.optional(__S(2727, __c85, 7)),
@@ -7779,7 +7779,7 @@ function __c85(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          authCode: S.optional(S.String),
+          authCode: S.optional(S.String.pipe(T.SensitiveValue({}))),
           scopes: S.optional(__S(2208, __c69, 0)),
           redirectUri: S.optional(S.String),
           oauthTokenData: S.optional(__S(2727, __c85, 7)),
@@ -7795,7 +7795,7 @@ function __c85(j: number): any {
           additionalVariables: S.optional(__S(2722, __c85, 2)),
           sshPublicKey: S.optional(__S(2732, __c85, 12)),
           oauth2ClientCredentials: S.optional(__S(2733, __c85, 13)),
-          authKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          authKey: S.optional(S.String),
           oauth2AuthCodeFlowGoogleManaged: S.optional(__S(2734, __c85, 14)),
         }),
       ).annotate({ identifier: "EndUserAuthenticationConfig" });

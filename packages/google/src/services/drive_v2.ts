@@ -254,7 +254,7 @@ export interface DecryptionMetadata {
   /** Chunk size used if content was encrypted with the AES 256 GCM Cipher. Possible values are: - default - small */
   aes256GcmChunkSize?: string | undefined;
   /** The signed JSON Web Token (JWT) which can be used to authorize the requesting user with the Key ACL Service (KACLS). The JWT asserts that the requesting user has at least read permissions on the file. */
-  jwt?: string | undefined;
+  jwt?: Redacted.Redacted<string> | undefined;
   /** Key format for the unwrapped key. Must be `tinkAesGcmKey`. */
   keyFormat?: string | undefined;
   /** The ID of the KACLS (Key ACL Service) used to encrypt the file. */
@@ -837,7 +837,7 @@ export interface GenerateCseTokenResponse {
   /** The current Key ACL Service (KACLS) ID associated with the JWT. */
   currentKaclsId?: string | undefined;
   /** The signed JSON Web Token (JWT) for the file. */
-  jwt?: string | undefined;
+  jwt?: Redacted.Redacted<string> | undefined;
   /** The fileId for which the JWT was generated. */
   fileId?: string | undefined;
   /** Output only. Identifies what kind of resource this is. Value: the fixed string `"drive#generateCseTokenResponse"`. */
@@ -3946,7 +3946,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           currentKaclsId: S.optional(S.String),
-          jwt: S.optional(S.String),
+          jwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
           fileId: S.optional(S.String),
           kind: S.optional(S.String),
           currentKaclsName: S.optional(S.String),
@@ -5032,7 +5032,7 @@ function __c50(j: number): any {
           wrappedKey: S.optional(S.String),
           kaclsName: S.optional(S.String),
           aes256GcmChunkSize: S.optional(S.String),
-          jwt: S.optional(S.String),
+          jwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
           keyFormat: S.optional(S.String),
           kaclsId: S.optional(S.String),
           encryptionResourceKeyHash: S.optional(S.String),

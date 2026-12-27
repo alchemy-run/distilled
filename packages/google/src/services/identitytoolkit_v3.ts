@@ -724,7 +724,7 @@ export interface IdentitytoolkitRelyingpartyUploadAccountRequest {
   /** Memory cost for hash calculation. Used by scrypt similar algorithms. */
   memoryCost?: number | undefined;
   /** The key for to hash the password. */
-  signerKey?: string | undefined;
+  signerKey?: Redacted.Redacted<string> | undefined;
   /** Whether allow overwrite existing account when user local_id exists. */
   allowOverwrite?: boolean | undefined;
   /** The account info to be stored. */
@@ -1818,7 +1818,7 @@ function __c10(j: number): any {
           targetProjectId: S.optional(S.String),
           saltSeparator: S.optional(S.String),
           memoryCost: S.optional(S.Number),
-          signerKey: S.optional(S.String),
+          signerKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           allowOverwrite: S.optional(S.Boolean),
           users: S.optional(__S(163, __c20, 3)),
           hashAlgorithm: S.optional(S.String),

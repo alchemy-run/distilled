@@ -265,7 +265,7 @@ export interface GoogleCloudIdentitytoolkitAdminV2HashConfig {
   /** Output only. Different password hash algorithms used in Identity Toolkit. */
   algorithm?: GoogleCloudIdentitytoolkitAdminV2HashConfigAlgorithmEnum | (string & {}) | undefined;
   /** Output only. Signer key in base64. */
-  signerKey?: string | undefined;
+  signerKey?: Redacted.Redacted<string> | undefined;
   /** Output only. Non-printable character to be inserted between the salt and plain text password in base64. */
   saltSeparator?: string | undefined;
   /** Output only. How many rounds for hash calculation. Used by scrypt and other similar password derivation algorithms. */
@@ -4288,7 +4288,7 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           algorithm: S.optional(S.String),
-          signerKey: S.optional(S.String),
+          signerKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           saltSeparator: S.optional(S.String),
           rounds: S.optional(S.Number),
           memoryCost: S.optional(S.Number),

@@ -1562,13 +1562,13 @@ export interface PasswordValidationPolicy {
 /** Represents instance-level password validation policy configurations for SQL Server local logins. */
 export interface SqlServerPasswordValidationPolicy {
   /** Optional. Specifies the minimum duration that must pass before a password can be changed for a local login. Allowed values range from 1 to 999 days (must be a whole number of days; sub-day values are not supported). If set to `null`, minimum age validation is disabled for the instance. Requires `enable_password_policy` to be `true`. */
-  passwordMinimumAge?: Redacted.Redacted<string> | undefined;
+  passwordMinimumAge?: string | undefined;
   /** Optional. Specifies the number of previously used passwords that cannot be reused when creating or updating a password for a local login. Allowed values range from 1 to 24. If set to `null`, password history validation is disabled for the instance. Requires `enable_password_policy` to be `true`. */
   passwordHistoryLength?: number | undefined;
   /** Optional. Enables password policy enforcement for SQL Server logins created via Cloud SQL APIs. When set to `true`, Cloud SQL enforces default password policy rules when creating or altering logins via the Control Plane: - Minimum length of 8 characters (can be overridden by `password_minimum_length`). - Character complexity (password must contain characters from at least 3 of 4 categories: uppercase, lowercase, numbers, and special characters). - Password must not contain the SQL Server login name. Setting this flag to `true` also allows configuring custom password policy rules on the instance (such as history length, minimum age, and maximum age). Note: Password policies are already enforced by default for logins created directly within SQL Server T-SQL. Setting this flag to `true` will also enable password policy enforcement for logins created via Cloud SQL APIs. */
   enablePasswordPolicy?: boolean | undefined;
   /** Optional. Specifies the maximum duration that a password remains valid before it expires for a local login. Allowed values range from 1 to 999 days (must be a whole number of days; sub-day values are not supported). If set to `null`, password expiration validation is disabled for the instance. Requires `enable_password_policy` to be `true`. */
-  passwordMaximumAge?: Redacted.Redacted<string> | undefined;
+  passwordMaximumAge?: string | undefined;
   /** Optional. Specifies the minimum number of characters required for passwords on local logins. Allowed values range from 8 to 14 for SQL Server 2022, and 8 to 128 for SQL Server 2025. If unspecified, defaults to 8. Requires `enable_password_policy` to be `true`. */
   passwordMinimumLength?: number | undefined;
 }
@@ -1879,7 +1879,7 @@ export interface OnPremisesConfiguration {
   /** Optional. SSL option for replica connection to the on-premises source. */
   sslOption?: OnPremisesConfigurationSslOptionEnum | (string & {}) | undefined;
   /** PEM representation of the replica's private key. The corresponding public key is encoded in the client's certificate. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
   /** The dump file to create the Cloud SQL replica. */
   dumpFilePath?: string | undefined;
   /** The reference to Cloud SQL instance if the source is Cloud SQL. */
@@ -1910,7 +1910,7 @@ export interface MySqlReplicaConfiguration {
   /** Interval in milliseconds between replication heartbeats. */
   masterHeartbeatPeriod?: string | undefined;
   /** PEM representation of the replica's private key. The corresponding public key is encoded in the client's certificate. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
   /** PEM representation of the trusted CA's x509 certificate. */
   caCertificate?: string | undefined;
 }
@@ -2371,7 +2371,7 @@ export interface DemoteMasterMySqlReplicaConfiguration {
   /** This is always `sql#demoteMasterMysqlReplicaConfiguration`. */
   kind?: string | undefined;
   /** PEM representation of the replica's private key. The corresponding public key is encoded in the client's certificate. The format of the replica's private key can be either PKCS #1 or PKCS #8. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
 }
 /** Read-replica configuration for connecting to the on-premises primary instance. */
 export interface DemoteMasterConfiguration {
@@ -2520,7 +2520,7 @@ export interface ExecuteSqlReadOnlyPayload {
   /** Optional. The name of an existing database user to connect to the database. When `auto_iam_authn` is set to true, this field is ignored and the API caller's IAM user is used. */
   user?: string | undefined;
   /** Optional. The resource name of the Secret Manager secret holding the password for the user to log into the database. The secret should be created using the regional endpoint (for API) or from the Regional Secrets page (for UI), and stored in the same region as the Cloud SQL instance. The expected resource name format is `projects/{project}/locations/{location}/secrets/{secret}/versions/{secret_version}`. This field is used together with the `user` field. The secret resource name will not be stored. */
-  passwordSecretVersion?: Redacted.Redacted<string> | undefined;
+  passwordSecretVersion?: string | undefined;
   /** Optional. The maximum number of rows returned per SQL statement. */
   rowLimit?: string | undefined;
   /** Optional. Name of the database on which the statement will be executed. For Postgres and SQL Server it's required, for MySQL it's optional. */
@@ -6652,10 +6652,10 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          passwordMinimumAge: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordMinimumAge: S.optional(S.String),
           passwordHistoryLength: S.optional(S.Number),
           enablePasswordPolicy: S.optional(S.Boolean),
-          passwordMaximumAge: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordMaximumAge: S.optional(S.String),
           passwordMinimumLength: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SqlServerPasswordValidationPolicy" });
@@ -6824,7 +6824,7 @@ function __c12(j: number): any {
           selectedObjects: S.optional(__S(417, __c13, 1)),
           hostPort: S.optional(S.String),
           sslOption: S.optional(S.String),
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           dumpFilePath: S.optional(S.String),
           sourceInstance: S.optional(__S(356, __c11, 4)),
           username: S.optional(S.String),
@@ -6843,7 +6843,7 @@ function __c12(j: number): any {
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           verifyServerCertificate: S.optional(S.Boolean),
           masterHeartbeatPeriod: S.optional(S.String),
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           caCertificate: S.optional(S.String),
         }),
       ).annotate({ identifier: "MySqlReplicaConfiguration" });
@@ -7295,7 +7295,7 @@ function __c27(j: number): any {
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           clientCertificate: S.optional(S.String),
           kind: S.optional(S.String),
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "DemoteMasterMySqlReplicaConfiguration" });
     case 1:
@@ -7462,7 +7462,7 @@ function __c30(j: number): any {
           sqlStatement: S.optional(S.String),
           autoIamAuthn: S.optional(S.Boolean),
           user: S.optional(S.String),
-          passwordSecretVersion: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordSecretVersion: S.optional(S.String),
           rowLimit: S.optional(S.String),
           database: S.optional(S.String),
         }),

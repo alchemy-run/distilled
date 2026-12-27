@@ -370,7 +370,7 @@ export interface GoogleCloudIntegrationsV1alphaOAuth2AuthorizationCode {
     | (string & {})
     | undefined;
   /** The Auth Code that is used to initially retrieve the access token. */
-  authCode?: string | undefined;
+  authCode?: Redacted.Redacted<string> | undefined;
   /** The client's secret. */
   clientSecret?: Redacted.Redacted<string> | undefined;
   /** The auth url endpoint to send the auth code request to. */
@@ -443,7 +443,7 @@ export interface GoogleCloudIntegrationsV1alphaJwt {
   /** Identifies which algorithm is used to generate the signature. */
   jwtHeader?: string | undefined;
   /** The token calculated by the header, payload and signature. */
-  jwt?: string | undefined;
+  jwt?: Redacted.Redacted<string> | undefined;
   /** Contains a set of claims. The JWT specification defines seven Registered Claim Names which are the standard fields commonly included in tokens. Custom claims are usually also included, depending on the purpose of the token. */
   jwtPayload?: string | undefined;
   /** User's pre-shared secret to sign the token. */
@@ -3499,7 +3499,7 @@ export interface GoogleCloudConnectorsV1AuthConfigOauth2AuthCodeFlowGoogleManage
   /** Required. Scopes the connection will request when the user performs the auth code flow. */
   scopes?: StringList | undefined;
   /** Optional. Authorization code to be exchanged for access and refresh tokens. */
-  authCode?: string | undefined;
+  authCode?: Redacted.Redacted<string> | undefined;
   /** Optional. Redirect URI to be provided during the auth code exchange. */
   redirectUri?: string | undefined;
 }
@@ -3519,11 +3519,11 @@ export interface GoogleCloudConnectorsV1AuthConfigOauth2AuthCodeFlow {
   /** Optional. Auth URL for Authorization Code Flow */
   authUri?: string | undefined;
   /** Optional. Authorization code to be exchanged for access and refresh tokens. */
-  authCode?: string | undefined;
+  authCode?: Redacted.Redacted<string> | undefined;
   /** Optional. Client ID for user-provided OAuth app. */
   clientId?: string | undefined;
   /** Optional. PKCE verifier to be used during the auth code exchange. */
-  pkceVerifier?: string | undefined;
+  pkceVerifier?: Redacted.Redacted<string> | undefined;
   /** Optional. Whether to enable PKCE when the user performs the auth code flow. */
   enablePkce?: boolean | undefined;
 }
@@ -3601,7 +3601,7 @@ export interface GoogleCloudConnectorsV1AuthConfig {
   /** Optional. The type of authentication configured. */
   authType?: GoogleCloudConnectorsV1AuthConfigAuthTypeEnum | undefined;
   /** Optional. Identifier key for auth config */
-  authKey?: Redacted.Redacted<string> | undefined;
+  authKey?: string | undefined;
   /** Oauth2AuthCodeFlowGoogleManaged. */
   oauth2AuthCodeFlowGoogleManaged?:
     | GoogleCloudConnectorsV1AuthConfigOauth2AuthCodeFlowGoogleManaged
@@ -4470,7 +4470,7 @@ export interface EnterpriseCrmEventbusProtoBuganizerNotification {
   title?: string | undefined;
 }
 export interface EnterpriseCrmEventbusProtoToken {
-  value?: Redacted.Redacted<string> | undefined;
+  value?: string | undefined;
   name?: string | undefined;
 }
 export type EnterpriseCrmEventbusProtoTokenList = Array<EnterpriseCrmEventbusProtoToken>;
@@ -12530,7 +12530,7 @@ function __c137(j: number): any {
           authParams: S.optional(__S(4387, __c137, 3)),
           tokenParams: S.optional(__S(4387, __c137, 3)),
           requestType: S.optional(S.String),
-          authCode: S.optional(S.String),
+          authCode: S.optional(S.String.pipe(T.SensitiveValue({}))),
           clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           authEndpoint: S.optional(S.String),
           applyReauthPolicy: S.optional(S.Boolean),
@@ -12570,7 +12570,7 @@ function __c137(j: number): any {
       return S.suspend(() =>
         S.Struct({
           jwtHeader: S.optional(S.String),
-          jwt: S.optional(S.String),
+          jwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
           jwtPayload: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
@@ -12758,7 +12758,7 @@ function __c143(j: number): any {
       return S.suspend(() =>
         S.Struct({
           scopes: S.optional(__S(4288, __c134, 0)),
-          authCode: S.optional(S.String),
+          authCode: S.optional(S.String.pipe(T.SensitiveValue({}))),
           redirectUri: S.optional(S.String),
         }),
       ).annotate({
@@ -12777,9 +12777,9 @@ function __c143(j: number): any {
           clientSecret: S.optional(__S(4580, __c143, 4)),
           redirectUri: S.optional(S.String),
           authUri: S.optional(S.String),
-          authCode: S.optional(S.String),
+          authCode: S.optional(S.String.pipe(T.SensitiveValue({}))),
           clientId: S.optional(S.String),
-          pkceVerifier: S.optional(S.String),
+          pkceVerifier: S.optional(S.String.pipe(T.SensitiveValue({}))),
           enablePkce: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1AuthConfigOauth2AuthCodeFlow" });
@@ -12845,7 +12845,7 @@ function __c143(j: number): any {
       return S.suspend(() =>
         S.Struct({
           authType: S.optional(S.String),
-          authKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          authKey: S.optional(S.String),
           oauth2AuthCodeFlowGoogleManaged: S.optional(__S(4579, __c143, 3)),
           oauth2AuthCodeFlow: S.optional(__S(4581, __c143, 5)),
           oauth2ClientCredentials: S.optional(__S(4582, __c143, 6)),
@@ -13460,7 +13460,7 @@ function __c153(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          value: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoToken" });

@@ -274,9 +274,9 @@ export interface ExecutionConfig {
 /** AuthCodeData contains the data the runtime plane will give the connector backend in exchange for access and refresh tokens. */
 export interface AuthCodeData {
   /** OAuth PKCE verifier, needed if PKCE is enabled for this particular connection. */
-  pkceVerifier?: string | undefined;
+  pkceVerifier?: Redacted.Redacted<string> | undefined;
   /** OAuth authorization code. */
-  authCode?: string | undefined;
+  authCode?: Redacted.Redacted<string> | undefined;
   /** Scopes the connection will request when the user performs the auth code flow. */
   scopes?: StringList | undefined;
   /** OAuth redirect URI passed in during the auth code flow, required by some OAuth backends. */
@@ -1948,8 +1948,8 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pkceVerifier: S.optional(S.String),
-          authCode: S.optional(S.String),
+          pkceVerifier: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          authCode: S.optional(S.String.pipe(T.SensitiveValue({}))),
           scopes: S.optional(__S(304, __c38, 0)),
           redirectUri: S.optional(S.String),
         }),

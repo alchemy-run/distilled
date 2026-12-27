@@ -2709,7 +2709,7 @@ export interface AWSV4Signature {
   /** The optional version identifier for the access key. You can use this to keep track of different iterations of your access key. */
   accessKeyVersion?: string | undefined;
   /** The access key used for s3 bucket authentication. Required for updating or creating a backend that uses AWS v4 signature authentication, but will not be returned as part of the configuration when queried with a REST API GET request. @InputOnly */
-  accessKey?: string | undefined;
+  accessKey?: Redacted.Redacted<string> | undefined;
   /** The identifier of an access key used for s3 bucket authentication. */
   accessKeyId?: Redacted.Redacted<string> | undefined;
   /** The name of the cloud region of your origin. This is a free-form field with the name of the region your cloud uses to host your origin. For example, "us-east-1" for AWS or "us-ashburn-1" for OCI. */
@@ -3279,7 +3279,7 @@ export interface CustomerEncryptionKey {
   /** The name of the encryption key that is stored in Google Cloud KMS. For example: "kmsKeyName": "projects/kms_project_id/locations/region/keyRings/ key_region/cryptoKeys/key The fully-qualifed key name may be returned for resource GET requests. For example: "kmsKeyName": "projects/kms_project_id/locations/region/keyRings/ key_region/cryptoKeys/key /cryptoKeyVersions/1 */
   kmsKeyName?: string | undefined;
   /** [DEPRECATED] CSEK is no longer supported. Use CMEK instead. Specifies a 256-bit customer-supplied encryption key, encoded in RFC 4648 base64 to either encrypt or decrypt this resource. You can provide either the rawKey or thersaEncryptedKey. For example: "rawKey": "SGVsbG8gZnJvbSBHb29nbGUgQ2xvdWQgUGxhdGZvcm0=" */
-  rawKey?: string | undefined;
+  rawKey?: Redacted.Redacted<string> | undefined;
   /** The service account being used for the encryption request for the given KMS key. If absent, the Compute Engine default service account is used. For example: "kmsKeyServiceAccount": "name@project_id.iam.gserviceaccount.com/ */
   kmsKeyServiceAccount?: string | undefined;
   /** [DEPRECATED] CSEK is no longer supported. Use CMEK instead. [Output only] TheRFC 4648 base64 encoded SHA-256 hash of the customer-supplied encryption key that protects this resource. */
@@ -77294,7 +77294,7 @@ function __c548(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accessKeyVersion: S.optional(S.String),
-          accessKey: S.optional(S.String),
+          accessKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           accessKeyId: S.optional(S.String.pipe(T.SensitiveValue({}))),
           originRegion: S.optional(S.String),
         }),
@@ -78214,7 +78214,7 @@ function __c578(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kmsKeyName: S.optional(S.String),
-          rawKey: S.optional(S.String),
+          rawKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           kmsKeyServiceAccount: S.optional(S.String),
           sha256: S.optional(S.String),
           rsaEncryptedKey: S.optional(S.String),

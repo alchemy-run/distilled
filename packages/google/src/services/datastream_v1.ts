@@ -163,7 +163,7 @@ export interface WorkdayProfile {
 /** MySQL SSL configuration information. */
 export interface MysqlSslConfig {
   /** Optional. Input only. PEM-encoded private key associated with the Client Certificate. If this field is used then the 'client_certificate' and the 'ca_certificate' fields are mandatory. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
   /** Optional. Input only. PEM-encoded certificate that will be used by the replica to authenticate against the source database server. If this field is used then the 'client_key' and the 'ca_certificate' fields are mandatory. */
   clientCertificate?: string | undefined;
   /** Output only. Indicates whether the client_key field is set. */
@@ -281,7 +281,7 @@ export interface ServerAndClientVerification {
   /** Required. Input only. PEM-encoded certificate used by the source database to authenticate the client identity (i.e., the Datastream's identity). This certificate is signed by either a root certificate trusted by the server or one or more intermediate certificates (which is stored with the leaf certificate) to link the this certificate to the trusted root certificate. */
   clientCertificate?: string | undefined;
   /** Optional. Input only. PEM-encoded private key associated with the client certificate. This value will be used during the SSL/TLS handshake, allowing the PostgreSQL server to authenticate the client's identity, i.e. identity of the Datastream. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
 }
 /** Message represents the option where Datastream will enforce the encryption and authenticate the server identity. ca_certificate must be set if user selects this option. */
 export interface ServerVerification {
@@ -374,7 +374,7 @@ export interface StandardConnectionFormat {
 /** MongoDB SSL configuration information. */
 export interface MongodbSslConfig {
   /** Optional. Input only. PEM-encoded private key associated with the Client Certificate. If this field is used then the 'client_certificate' and the 'ca_certificate' fields are mandatory. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
   /** Output only. Indicates whether the ca_certificate field is set. */
   caCertificateSet?: boolean | undefined;
   /** Optional. The hostname mentioned in the Subject or SAN extension of the server certificate. If not provided, the server certificate is verified against the configured host address. For multi-host or SRV clusters, this single value applies to all discovered members, which must present a shared or wildcard SAN. */
@@ -3487,7 +3487,7 @@ function __c32(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           clientCertificate: S.optional(S.String),
           clientKeySet: S.optional(S.Boolean),
           caCertificate: S.optional(S.String),
@@ -3577,7 +3577,7 @@ function __c32(j: number): any {
           serverCertificateHostname: S.optional(S.String),
           caCertificate: S.optional(S.String),
           clientCertificate: S.optional(S.String),
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "ServerAndClientVerification" });
     case 14:
@@ -3650,7 +3650,7 @@ function __c32(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           caCertificateSet: S.optional(S.Boolean),
           serverCertificateHostname: S.optional(S.String),
           secretManagerStoredClientKey: S.optional(S.String),

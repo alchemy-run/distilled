@@ -255,7 +255,7 @@ export interface Backup {
   /** Output only. Current state of the Backup. */
   state?: BackupStateEnum | (string & {}) | undefined;
   /** Required. Immutable. Resource name of the Secret that this backup is for. The source Secret can be in a different region than the Backup. This field is immutable after creation. Formats: - `projects/{project}/locations/{location}/secrets/{secret}` (for regional secrets) - `projects/{project}/secrets/{secret}` (for global secrets) */
-  sourceSecret?: Redacted.Redacted<string> | undefined;
+  sourceSecret?: string | undefined;
   /** Optional. Labels with user-defined metadata. */
   labels?: StringMap | undefined;
   /** Optional. Used for optimistic concurrency control as a way to help prevent simultaneous updates of a backup from overwriting each other. */
@@ -1930,7 +1930,7 @@ function __c5(j: number): any {
           name: S.optional(S.String),
           sourceSecretCreateTime: S.optional(S.String),
           state: S.optional(S.String),
-          sourceSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          sourceSecret: S.optional(S.String),
           labels: S.optional(__S(48, __c3, 0)),
           etag: S.optional(S.String),
           createTime: S.optional(S.String),

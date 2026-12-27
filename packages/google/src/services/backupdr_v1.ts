@@ -1425,7 +1425,7 @@ export interface CustomerEncryptionKey {
   /** Optional. RSA-wrapped 2048-bit customer-supplied encryption key to either encrypt or decrypt this resource. */
   rsaEncryptedKey?: string | undefined;
   /** Optional. Specifies a 256-bit customer-supplied encryption key. */
-  rawKey?: string | undefined;
+  rawKey?: Redacted.Redacted<string> | undefined;
   /** Optional. The service account being used for the encryption request for the given KMS key. If absent, the Compute Engine default service account is used. */
   kmsKeyServiceAccount?: string | undefined;
 }
@@ -7074,7 +7074,7 @@ function __c41(j: number): any {
         S.Struct({
           kmsKeyName: S.optional(S.String),
           rsaEncryptedKey: S.optional(S.String),
-          rawKey: S.optional(S.String),
+          rawKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           kmsKeyServiceAccount: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomerEncryptionKey" });

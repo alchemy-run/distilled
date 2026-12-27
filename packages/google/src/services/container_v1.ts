@@ -1397,7 +1397,7 @@ export interface MasterAuth {
   /** The username to use for HTTP basic authentication to the master endpoint. For clusters v1.6.0 and later, basic authentication can be disabled by leaving username unspecified (or setting it to the empty string). Warning: basic authentication is deprecated, and will be removed in GKE control plane versions 1.19 and newer. For a list of recommended authentication methods, see: https://cloud.google.com/kubernetes-engine/docs/how-to/api-server-authentication */
   username?: string | undefined;
   /** Output only. Base64-encoded private key used by clients to authenticate to the cluster endpoint. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
   /** Configuration for client certificate authentication on the cluster. For clusters before v1.12, if no configuration is specified, a client certificate is issued. */
   clientCertificateConfig?: ClientCertificateConfig | undefined;
   /** Output only. Base64-encoded public certificate that is the root of trust for the cluster. */
@@ -7210,7 +7210,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           username: S.optional(S.String),
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           clientCertificateConfig: S.optional(__S(640, __c20, 0)),
           clusterCaCertificate: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),

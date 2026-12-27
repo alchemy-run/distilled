@@ -373,7 +373,7 @@ export interface FileImageMediaMetadata {
 /** Representation of the CSE DecryptionMetadata. */
 export interface DecryptionMetadata {
   /** The signed JSON Web Token (JWT) which can be used to authorize the requesting user with the Key ACL Service (KACLS). The JWT asserts that the requesting user has at least read permissions on the file. */
-  jwt?: string | undefined;
+  jwt?: Redacted.Redacted<string> | undefined;
   /** The ID of the KACLS (Key ACL Service) used to encrypt the file. */
   kaclsId?: string | undefined;
   /** The URL-safe Base64 encoded HMAC-SHA256 digest of the resource metadata with its DEK (Data Encryption Key); see https://developers.google.com/workspace/cse/reference */
@@ -1199,7 +1199,7 @@ export interface GenerateCseTokenResponse {
   /** The fileId for which the JWT was generated. */
   fileId?: string | undefined;
   /** The signed JSON Web Token (JWT) for the file. */
-  jwt?: string | undefined;
+  jwt?: Redacted.Redacted<string> | undefined;
   /** Output only. Identifies what kind of resource this is. Value: the fixed string `"drive#generateCseTokenResponse"`. */
   kind?: string | undefined;
   /** Name of the KACLs that the returned KACLs ID points to. */
@@ -3754,7 +3754,7 @@ function __c18(j: number): any {
         S.Struct({
           currentKaclsId: S.optional(S.String),
           fileId: S.optional(S.String),
-          jwt: S.optional(S.String),
+          jwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
           kind: S.optional(S.String),
           currentKaclsName: S.optional(S.String),
         }),
@@ -5340,7 +5340,7 @@ function __c76(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          jwt: S.optional(S.String),
+          jwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
           kaclsId: S.optional(S.String),
           encryptionResourceKeyHash: S.optional(S.String),
           wrappedKey: S.optional(S.String),

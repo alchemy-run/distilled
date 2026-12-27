@@ -7349,7 +7349,7 @@ export type GenaiAllowedToolsList = Array<GenaiAllowedTools>;
 /** A MCPServer is a server that can be called by the model to perform actions. */
 export interface GenaiMcpServer {
   /** Optional reference to a server-managed Credential resource by ID. */
-  credential?: Redacted.Redacted<string> | undefined;
+  credential?: string | undefined;
   /** The allowed tools. */
   allowedTools?: GenaiAllowedToolsList | undefined;
   /** Optional: Fields for authentication headers, timeouts, etc., if needed. */
@@ -81926,7 +81926,7 @@ function __c163(j: number): any {
     case 30:
       return S.suspend(() =>
         S.Struct({
-          credential: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          credential: S.optional(S.String),
           allowedTools: S.optional(__S(5245, __c163, 29)),
           headers: S.optional(__S(28032, __c876, 0)),
           deferLoading: S.optional(S.Boolean),

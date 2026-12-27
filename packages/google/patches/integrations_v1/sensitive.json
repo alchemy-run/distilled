@@ -1,0 +1,30 @@
+{
+  "description": "`GoogleCloudIntegrationsV1alphaJwt.jwt` is the signed JWT token (\"The token calculated by the header, payload and signature\"), and the OAuth2 authorization-code flow shapes carry the authorization code and PKCE verifier exchanged for access and refresh tokens: `GoogleCloudIntegrationsV1alphaOAuth2AuthorizationCode.authCode` (\"The Auth Code that is used to initially retrieve the access token\"), `GoogleCloudConnectorsV1AuthConfigOauth2AuthCodeFlow.authCode`/`pkceVerifier` (\"Authorization code to be exchanged for access and refresh tokens\" / \"PKCE verifier to be used during the auth code exchange\") and `GoogleCloudConnectorsV1AuthConfigOauth2AuthCodeFlowGoogleManaged.authCode`. The shared secret-name rule misses these names, so they stay plain strings; mark them sensitive. Docs: https://cloud.google.com/application-integration/docs/reference/rest/v1/projects.locations.integrations/execute and https://cloud.google.com/integration-connectors/docs/reference/rest/v1/projects.locations.connections. Reported in #2980.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.integrations_v1#GoogleCloudIntegrationsV1alphaJwt/members/jwt/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.integrations_v1#GoogleCloudIntegrationsV1alphaOAuth2AuthorizationCode/members/authCode/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.integrations_v1#GoogleCloudConnectorsV1AuthConfigOauth2AuthCodeFlow/members/authCode/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.integrations_v1#GoogleCloudConnectorsV1AuthConfigOauth2AuthCodeFlow/members/pkceVerifier/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.integrations_v1#GoogleCloudConnectorsV1AuthConfigOauth2AuthCodeFlowGoogleManaged/members/authCode/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

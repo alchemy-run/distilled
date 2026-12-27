@@ -152,7 +152,7 @@ export interface MysqlSslConfig {
   /** Input only. PEM-encoded certificate that will be used by the replica to authenticate against the source database server. If this field is used then the 'client_key' and the 'ca_certificate' fields are mandatory. */
   clientCertificate?: string | undefined;
   /** Input only. PEM-encoded private key associated with the Client Certificate. If this field is used then the 'client_certificate' and the 'ca_certificate' fields are mandatory. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
   /** Output only. Indicates whether the client_certificate field is set. */
   clientCertificateSet?: boolean | undefined;
 }
@@ -2365,7 +2365,7 @@ function __c32(j: number): any {
           clientKeySet: S.optional(S.Boolean),
           caCertificateSet: S.optional(S.Boolean),
           clientCertificate: S.optional(S.String),
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           clientCertificateSet: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MysqlSslConfig" });

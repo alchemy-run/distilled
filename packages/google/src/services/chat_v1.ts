@@ -942,7 +942,7 @@ export type StreamContentChunkList = Array<StreamContentChunk>;
 /** Request message for appending content to a stream message. */
 export interface AppendStreamMessageContentRequest {
   /** Required. Token for appending the next chunk of content, obtained from the `next_chunk_token` field of the previous stream response. */
-  chunkToken?: Redacted.Redacted<string> | undefined;
+  chunkToken?: string | undefined;
   /** Required. A list of chunks to append to the message. */
   streamContentChunks?: StreamContentChunkList | undefined;
   /** Optional. Updated plain-text progress status for the stream message. Maximum length is 250 characters. If omitted or empty, the existing `progress_text` is preserved. */
@@ -961,7 +961,7 @@ export type StreamMessageMarkupSyntaxEnum =
 /** A streaming message in a Google Chat space. Stream messages let Chat apps display incremental progress updates, steps, citations, and text chunks before committing a finalized message. */
 export interface StreamMessage {
   /** Optional. Token returned by the server for sequencing subsequent stream requests. Pass this token as `chunk_token` when appending or committing content, or populate `next_chunk_token` when updating the stream message. */
-  nextChunkToken?: Redacted.Redacted<string> | undefined;
+  nextChunkToken?: string | undefined;
   /** Identifier. Resource name of the stream message. Format: `spaces/{space}/streamMessages/{stream_message}` */
   name?: string | undefined;
   /** Resource name of the message that the stream message is referencing, such as the user message that invoked the Chat app. Must belong to the same space and be accessible to the Chat app. The space must have threading enabled. Format: `spaces/{space}/messages/{message}` */
@@ -978,7 +978,7 @@ export interface CommitStreamMessageRequest {
   /** Optional. Any final chunks to append before finalizing the message. */
   streamContentChunks?: StreamContentChunkList | undefined;
   /** Required. Token for committing the stream message, obtained from the `next_chunk_token` field of the previous stream response. */
-  chunkToken?: Redacted.Redacted<string> | undefined;
+  chunkToken?: string | undefined;
 }
 export interface CommitSpacesStreamMessagesRequest extends CommitStreamMessageRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -4749,7 +4749,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          chunkToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          chunkToken: S.optional(S.String),
           streamContentChunks: S.optional(__S(1569, __c49, 1)),
           progressText: S.optional(S.String),
         }),
@@ -4777,7 +4777,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nextChunkToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          nextChunkToken: S.optional(S.String),
           name: S.optional(S.String),
           referencedMessage: S.optional(S.String),
           streamContentChunks: S.optional(__S(1569, __c49, 1)),
@@ -5725,7 +5725,7 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           streamContentChunks: S.optional(__S(1569, __c49, 1)),
-          chunkToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          chunkToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommitStreamMessageRequest" });
     case 1:

@@ -373,7 +373,7 @@ export interface GoogleCloudIdentitytoolkitV1UploadAccountRequest {
   /** A list of accounts to upload. `local_id` is required for each user; everything else is optional. */
   users?: GoogleCloudIdentitytoolkitV1UserInfoList | undefined;
   /** The signer key used to hash the password. Required for the following hashing functions: * SCRYPT, * HMAC_MD5, * HMAC_SHA1, * HMAC_SHA256, * HMAC_SHA512 */
-  signerKey?: string | undefined;
+  signerKey?: Redacted.Redacted<string> | undefined;
   /** The ID of the Identity Platform tenant the account belongs to. */
   tenantId?: string | undefined;
   delegatedProjectNumber?: string | undefined;
@@ -556,7 +556,7 @@ export interface CreateSessionCookieProjectsRequest extends GoogleCloudIdentityt
 /** Response message for CreateSessionCookie. */
 export interface GoogleCloudIdentitytoolkitV1CreateSessionCookieResponse {
   /** The session cookie that has been created from the Identity Platform ID token specified in the request. It is in the form of a JSON Web Token (JWT). Always present. */
-  sessionCookie?: string | undefined;
+  sessionCookie?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateSessionCookieProjectsTenantsRequest extends Omit<
   GoogleCloudIdentitytoolkitV1CreateSessionCookieRequest,
@@ -2657,7 +2657,7 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sessionCookie: S.optional(S.String),
+          sessionCookie: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "GoogleCloudIdentitytoolkitV1CreateSessionCookieResponse" });
   }
@@ -3953,7 +3953,7 @@ function __c46(j: number): any {
           rounds: S.optional(S.Number),
           cpuMemCost: S.optional(S.Number),
           users: S.optional(__S(385, __c48, 1)),
-          signerKey: S.optional(S.String),
+          signerKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           tenantId: S.optional(S.String),
           delegatedProjectNumber: S.optional(S.String),
         }),
