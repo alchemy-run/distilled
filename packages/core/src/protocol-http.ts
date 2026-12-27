@@ -298,6 +298,13 @@ export const mapsVerbatim = (root: AST.AST, direction: "encode" | "decode"): boo
   return result;
 };
 
+/** A union's arms, resolved, with those of a union nested in it. */
+const unionArms = (node: AST.Union): ReadonlyArray<AST.AST> =>
+  node.types.flatMap((type) => {
+    const arm = resolveNode(type);
+    return arm._tag === "Union" ? unionArms(arm as AST.Union) : [arm];
+  });
+
 /** The value `T.UnionCases` annotates. */
 interface UnionCasesValue {
   readonly cases: ReadonlyArray<ReadonlyArray<string>>;
@@ -451,13 +458,14 @@ const walkKeys = (
   // on a member's type -- see the codegen's response-union merge): pick the
   // arm that explains the value best and map with it. Object values score
   // arms by how many of their declared keys are present; array values take
-  // the first array arm. Anything unmatched deep-renames via the dictionary
+  // the first array arm. An arm that is itself a union counts as its arms.
+  // Anything unmatched deep-renames via the dictionary
   // fallback, like other opaque content. (Single-real-member unions --
   // optional/null wrappers -- were already collapsed by resolveNode; the
   // opaque `T.UnionCases` mechanism never produces a Union node and is
   // handled above.)
   if (node._tag === "Union") {
-    const arms = (node as AST.Union).types.map(resolveNode);
+    const arms = unionArms(node as AST.Union);
     if (Array.isArray(value)) {
       const arr = arms.find((t) => t._tag === "Arrays");
       if (arr) return walkKeys(arr, value, direction, dict);

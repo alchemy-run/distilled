@@ -950,6 +950,27 @@ export interface BindingKindFederatedCredentialAws {
 }
 /** The provider the binding exchanges credentials with. */
 export type FederatedCredentialGcpProvider = "gcp";
+/** 1 to 20 OAuth scopes under `https://www.googleapis.com/auth/`. Without them, the binding asks for `https://www.googleapis.com/auth/cloud-platform`. Required with `subject`. */
+export type BindingKindFederatedCredentialGcpAccessTokenScopes = Array<string>;
+/** Sends the Worker's requests to Google APIs with an access token. Without `service_account`, the binding uses the federated token directly, as the workload identity pool principal. With `service_account`, it impersonates that service account; with `subject` too, it acts as that Google Workspace user through domain-wide delegation. */
+export interface BindingKindFederatedCredentialGcpAccessToken {
+  /** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
+  audience?: string | null | undefined;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The provider the binding exchanges credentials with. */
+  provider: FederatedCredentialGcpProvider;
+  /** 1 to 20 OAuth scopes under `https://www.googleapis.com/auth/`. Without them, the binding asks for `https://www.googleapis.com/auth/cloud-platform`. Required with `subject`. */
+  scopes?: BindingKindFederatedCredentialGcpAccessTokenScopes | null | undefined;
+  /** The email address of a service account to impersonate. */
+  serviceAccount?: string | null | undefined;
+  /** The Google Workspace user to act as, through domain-wide delegation. Requires `service_account` and `scopes`. */
+  subject?: string | null | undefined;
+  /** The kind of resource that the binding provides. */
+  type: FederatedCredentialType;
+  /** The resource name of the workload identity pool provider that trusts the Worker's issuer. */
+  workloadIdentityProvider: string;
+}
 /** Sends a service account's ID token, with the service's URL as its audience, to one Cloud Run service, and to no other host. */
 export interface BindingKindFederatedCredentialGcpCloudRun {
   /** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
@@ -968,7 +989,9 @@ export interface BindingKindFederatedCredentialGcpCloudRun {
   workloadIdentityProvider: string;
 }
 /** Exchanges the Worker's identity through Google Cloud Workload Identity Federation. With `target_url`, the binding sends a service account's ID token to that one Cloud Run service; otherwise it sends an access token to Google APIs. */
-export type BindingKindFederatedCredentialGcp = unknown | BindingKindFederatedCredentialGcpCloudRun;
+export type BindingKindFederatedCredentialGcp =
+  | BindingKindFederatedCredentialGcpAccessToken
+  | BindingKindFederatedCredentialGcpCloudRun;
 /** The provider the binding exchanges credentials with. */
 export type BindingKindFederatedCredentialAnthropicProvider = "anthropic";
 /** Exchanges the Worker's identity under an Anthropic federation rule and sends the Worker's requests to the Claude API with an access token. */
@@ -2885,14 +2908,14 @@ function __c1(j: number): any {
       ).annotate({ identifier: "DurableObjectTransferredExport" });
     case 2:
       return S.Union([
-        __S(545, __c17, 1),
         __S(546, __c17, 2),
+        __S(547, __c17, 3),
         __S(32, __c1, 0),
         __S(33, __c1, 1),
-        __S(547, __c17, 3),
+        __S(548, __c17, 4),
       ]);
     case 3:
-      return S.Union([__S(544, __c17, 0), __S(34, __c1, 2)]);
+      return S.Union([__S(545, __c17, 1), __S(34, __c1, 2)]);
     case 4:
       return S.Record(S.String, __S(35, __c1, 3));
     case 5:
@@ -2904,18 +2927,18 @@ function __c1(j: number): any {
           annotations: S.optional(__S(416, __c13, 0)),
           assets: S.optional(__S(482, __c15, 2)),
           bindings: S.optional(__S(420, __c13, 4)),
-          cacheOptions: S.optional(__S(522, __c16, 10).pipe(T.Body("cache_options"))),
+          cacheOptions: S.optional(__S(523, __c16, 11).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(__S(352, __c11, 0).pipe(T.Body("compatibility_flags"))),
-          containers: S.optional(__S(525, __c16, 13)),
-          env: S.optional(__S(527, __c16, 15)),
+          containers: S.optional(__S(526, __c16, 14)),
+          env: S.optional(__S(528, __c16, 16)),
           exports: S.optional(__S(36, __c1, 4)),
           limits: S.optional(__S(421, __c13, 5)),
           mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
           migrations: S.optional(__S(430, __c13, 14)),
-          placement: S.optional(__S(538, __c16, 26)),
+          placement: S.optional(__S(539, __c16, 27)),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
-          modules: S.optional(__S(555, __c17, 11)),
+          modules: S.optional(__S(556, __c17, 12)),
         })
           .pipe(
             T.Http({
@@ -2993,28 +3016,28 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(S.NullOr(__S(539, __c16, 27))),
+          annotations: S.optional(S.NullOr(__S(540, __c16, 28))),
           assets: S.optional(S.NullOr(__S(482, __c15, 2))),
-          bindings: S.optional(S.NullOr(__S(542, __c16, 30))),
-          cacheOptions: S.optional(S.NullOr(__S(522, __c16, 10)).pipe(T.Body("cache_options"))),
+          bindings: S.optional(S.NullOr(__S(543, __c16, 31))),
+          cacheOptions: S.optional(S.NullOr(__S(523, __c16, 11)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
             S.NullOr(__S(352, __c11, 0)).pipe(T.Body("compatibility_flags")),
           ),
-          containers: S.optional(S.NullOr(__S(525, __c16, 13))),
-          env: S.optional(S.NullOr(__S(527, __c16, 15))),
-          exports: S.optional(S.NullOr(__S(550, __c17, 6))),
-          limits: S.optional(S.NullOr(__S(551, __c17, 7))),
+          containers: S.optional(S.NullOr(__S(526, __c16, 14))),
+          env: S.optional(S.NullOr(__S(528, __c16, 16))),
+          exports: S.optional(S.NullOr(__S(551, __c17, 7))),
+          limits: S.optional(S.NullOr(__S(552, __c17, 8))),
           mainModule: S.optional(S.NullOr(S.String).pipe(T.Body("main_module"))),
-          migrations: S.optional(S.NullOr(__S(553, __c17, 9))),
-          placement: S.optional(S.NullOr(__S(538, __c16, 26))),
+          migrations: S.optional(S.NullOr(__S(554, __c17, 10))),
+          placement: S.optional(S.NullOr(__S(539, __c16, 27))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
-          modules: S.optional(S.NullOr(__S(555, __c17, 11))),
+          modules: S.optional(S.NullOr(__S(556, __c17, 12))),
           authorEmail: S.String.pipe(T.Body("author_email")),
           authorId: S.String.pipe(T.Body("author_id")),
           createdOn: S.String.pipe(T.Body("created_on")),
           exportsReconciliation: S.optional(
-            S.NullOr(__S(566, __c17, 22)).pipe(T.Body("exports_reconciliation")),
+            S.NullOr(__S(567, __c17, 23)).pipe(T.Body("exports_reconciliation")),
           ),
           id: S.String,
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
@@ -3281,16 +3304,16 @@ function __c12(j: number): any {
           annotations: S.optional(__S(416, __c13, 0)),
           assets: S.optional(__S(482, __c15, 2)),
           bindings: S.optional(__S(420, __c13, 4)),
-          cacheOptions: S.optional(__S(522, __c16, 10).pipe(T.Body("cache_options"))),
+          cacheOptions: S.optional(__S(523, __c16, 11).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(__S(352, __c11, 0).pipe(T.Body("compatibility_flags"))),
-          containers: S.optional(__S(525, __c16, 13)),
-          env: S.optional(__S(527, __c16, 15)),
+          containers: S.optional(__S(526, __c16, 14)),
+          env: S.optional(__S(528, __c16, 16)),
           exports: S.optional(__S(386, __c12, 2).pipe(T.KeyDictionary({}))),
           limits: S.optional(__S(421, __c13, 5)),
           mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
           migrations: S.optional(__S(430, __c13, 14)),
-          placement: S.optional(__S(538, __c16, 26)),
+          placement: S.optional(__S(539, __c16, 27)),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
         }),
       ).annotate({ identifier: "CreatePreviewDeploymentMetadata" });
@@ -3393,7 +3416,7 @@ function __c13(j: number): any {
         __S(513, __c16, 1),
         __S(483, __c15, 3),
         __S(514, __c16, 2),
-        __S(521, __c16, 9),
+        __S(522, __c16, 10),
       ]);
     case 4:
       return S.Array(__S(419, __c13, 3));
@@ -3464,28 +3487,28 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(S.NullOr(__S(539, __c16, 27))),
+          annotations: S.optional(S.NullOr(__S(540, __c16, 28))),
           assets: S.optional(S.NullOr(__S(482, __c15, 2))),
-          bindings: S.optional(S.NullOr(__S(542, __c16, 30))),
-          cacheOptions: S.optional(S.NullOr(__S(522, __c16, 10)).pipe(T.Body("cache_options"))),
+          bindings: S.optional(S.NullOr(__S(543, __c16, 31))),
+          cacheOptions: S.optional(S.NullOr(__S(523, __c16, 11)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
             S.NullOr(__S(352, __c11, 0)).pipe(T.Body("compatibility_flags")),
           ),
-          containers: S.optional(S.NullOr(__S(525, __c16, 13))),
-          env: S.optional(S.NullOr(__S(527, __c16, 15))),
-          exports: S.optional(S.NullOr(__S(550, __c17, 6))),
-          limits: S.optional(S.NullOr(__S(551, __c17, 7))),
+          containers: S.optional(S.NullOr(__S(526, __c16, 14))),
+          env: S.optional(S.NullOr(__S(528, __c16, 16))),
+          exports: S.optional(S.NullOr(__S(551, __c17, 7))),
+          limits: S.optional(S.NullOr(__S(552, __c17, 8))),
           mainModule: S.optional(S.NullOr(S.String).pipe(T.Body("main_module"))),
-          migrations: S.optional(S.NullOr(__S(553, __c17, 9))),
-          placement: S.optional(S.NullOr(__S(538, __c16, 26))),
+          migrations: S.optional(S.NullOr(__S(554, __c17, 10))),
+          placement: S.optional(S.NullOr(__S(539, __c16, 27))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
-          modules: S.optional(S.NullOr(__S(555, __c17, 11))),
+          modules: S.optional(S.NullOr(__S(556, __c17, 12))),
           authorEmail: S.String.pipe(T.Body("author_email")),
           authorId: S.String.pipe(T.Body("author_id")),
           createdOn: S.String.pipe(T.Body("created_on")),
           exportsReconciliation: S.optional(
-            S.NullOr(__S(566, __c17, 22)).pipe(T.Body("exports_reconciliation")),
+            S.NullOr(__S(567, __c17, 23)).pipe(T.Body("exports_reconciliation")),
           ),
           id: S.String,
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
@@ -3812,15 +3835,28 @@ function __c16(j: number): any {
           audience: S.optional(S.NullOr(S.String)),
           name: S.String,
           provider: S.String,
+          scopes: S.optional(S.NullOr(__S(352, __c11, 0))),
+          serviceAccount: S.optional(S.NullOr(S.String).pipe(T.Body("service_account"))),
+          subject: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          workloadIdentityProvider: S.String.pipe(T.Body("workload_identity_provider")),
+        }),
+      ).annotate({ identifier: "BindingKindFederatedCredentialGcpAccessToken" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          audience: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          provider: S.String,
           serviceAccount: S.String.pipe(T.Body("service_account")),
           targetUrl: S.String.pipe(T.Body("target_url")),
           type: S.String,
           workloadIdentityProvider: S.String.pipe(T.Body("workload_identity_provider")),
         }),
       ).annotate({ identifier: "BindingKindFederatedCredentialGcpCloudRun" });
-    case 5:
-      return S.Union([S.Unknown, __S(516, __c16, 4)]);
     case 6:
+      return S.Union([__S(516, __c16, 4), __S(517, __c16, 5)]);
+    case 7:
       return S.suspend(() =>
         S.Struct({
           audience: S.optional(S.NullOr(S.String)),
@@ -3833,7 +3869,7 @@ function __c16(j: number): any {
           workspaceId: S.optional(S.NullOr(S.String).pipe(T.Body("workspace_id"))),
         }),
       ).annotate({ identifier: "BindingKindFederatedCredentialAnthropic" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           audience: S.optional(S.NullOr(S.String)),
@@ -3844,7 +3880,7 @@ function __c16(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "BindingKindFederatedCredentialOpenai" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           audience: S.optional(S.NullOr(S.String)),
@@ -3855,34 +3891,34 @@ function __c16(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "BindingKindFederatedCredentialAzure" });
-    case 9:
+    case 10:
       return S.Union([
         __S(515, __c16, 3),
-        __S(517, __c16, 5),
         __S(518, __c16, 6),
         __S(519, __c16, 7),
         __S(520, __c16, 8),
+        __S(521, __c16, 9),
       ]);
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           crossVersionCache: S.optional(S.NullOr(S.Boolean).pipe(T.Body("cross_version_cache"))),
           enabled: S.Boolean,
         }),
       ).annotate({ identifier: "CacheOptions" });
-    case 11:
-      return S.Record(S.String, S.String);
     case 12:
+      return S.Record(S.String, S.String);
+    case 13:
       return S.suspend(() =>
         S.Struct({
           className: S.String.pipe(T.Body("class_name")),
           name: S.optional(S.NullOr(S.String)),
-          images: S.optional(S.NullOr(__S(523, __c16, 11)).pipe(T.KeyDictionary({}))),
+          images: S.optional(S.NullOr(__S(524, __c16, 12)).pipe(T.KeyDictionary({}))),
         }),
       ).annotate({ identifier: "ContainerItem" });
-    case 13:
-      return S.Array(__S(524, __c16, 12));
     case 14:
+      return S.Array(__S(525, __c16, 13));
+    case 15:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -3891,76 +3927,76 @@ function __c16(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "EnvBindingItem" });
-    case 15:
-      return S.Record(S.String, __S(526, __c16, 14));
     case 16:
+      return S.Record(S.String, __S(527, __c16, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
         }),
       ).annotate({ identifier: "PlacementInfoNoStatusSmart" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           region: S.String,
         }),
       ).annotate({ identifier: "PlacementInfoNoStatusObject" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           hostname: S.String,
         }),
       ).annotate({ identifier: "PlacementInfoNoStatusObject2" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           host: S.String,
         }),
       ).annotate({ identifier: "PlacementInfoNoStatusObject3" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
           region: S.String,
         }),
       ).annotate({ identifier: "PlacementInfoNoStatusTargeted" });
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           hostname: S.String,
           mode: S.String,
         }),
       ).annotate({ identifier: "PlacementInfoNoStatusTargeted2" });
-    case 22:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           host: S.String,
           mode: S.String,
         }),
       ).annotate({ identifier: "PlacementInfoNoStatusTargeted3" });
-    case 23:
-      return S.Union([__S(529, __c16, 17), __S(530, __c16, 18), __S(531, __c16, 19)]);
     case 24:
-      return S.Array(__S(535, __c16, 23));
+      return S.Union([__S(530, __c16, 18), __S(531, __c16, 19), __S(532, __c16, 20)]);
     case 25:
+      return S.Array(__S(536, __c16, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
-          target: __S(536, __c16, 24),
+          target: __S(537, __c16, 25),
         }),
       ).annotate({ identifier: "PlacementInfoNoStatusTargeted4" });
-    case 26:
+    case 27:
       return S.Union([
-        __S(528, __c16, 16),
         __S(529, __c16, 17),
         __S(530, __c16, 18),
         __S(531, __c16, 19),
         __S(532, __c16, 20),
         __S(533, __c16, 21),
         __S(534, __c16, 22),
-        __S(537, __c16, 25),
+        __S(535, __c16, 23),
+        __S(538, __c16, 26),
       ]);
-    case 27:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           workersCommitSha: S.optional(S.NullOr(S.String).pipe(T.Body("workers/commit_sha"))),
@@ -3981,7 +4017,7 @@ function __c16(j: number): any {
           workersTriggeredBy: S.optional(S.NullOr(S.String).pipe(T.Body("workers/triggered_by"))),
         }),
       ).annotate({ identifier: "CreatePreviewDeploymentResponseAnnotations" });
-    case 28:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           algorithm: S.Unknown,
@@ -3991,7 +4027,7 @@ function __c16(j: number): any {
           usages: __S(510, __c15, 30),
         }),
       ).annotate({ identifier: "BindingKindSecretKeyOutput" });
-    case 29:
+    case 30:
       return S.Union([
         __S(483, __c15, 3),
         __S(484, __c15, 4),
@@ -4026,23 +4062,17 @@ function __c16(j: number): any {
         __S(483, __c15, 3),
         __S(508, __c15, 28),
         __S(509, __c15, 29),
-        __S(540, __c16, 28),
+        __S(541, __c16, 29),
         __S(511, __c15, 31),
         __S(488, __c15, 8),
         __S(512, __c16, 0),
         __S(513, __c16, 1),
         __S(483, __c15, 3),
         __S(514, __c16, 2),
-        __S(521, __c16, 9),
+        __S(522, __c16, 10),
       ]);
-    case 30:
-      return S.Array(__S(541, __c16, 29));
     case 31:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-        }),
-      ).annotate({ identifier: "EntrypointCacheOptions" });
+      return S.Array(__S(542, __c16, 30));
   }
 }
 function __c17(j: number): any {
@@ -4050,12 +4080,18 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cache: S.optional(S.NullOr(__S(543, __c16, 31))),
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "EntrypointCacheOptions" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cache: S.optional(S.NullOr(__S(544, __c17, 0))),
           state: S.optional(S.NullOr(S.String)),
           type: S.String,
         }),
       ).annotate({ identifier: "WorkerExport" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           container: S.optional(S.NullOr(S.String)),
@@ -4064,14 +4100,14 @@ function __c17(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "DurableObjectExport" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           state: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "DurableObjectDeletedExport" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           container: S.optional(S.NullOr(S.String)),
@@ -4081,30 +4117,30 @@ function __c17(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "DurableObjectExpectingTransferExport" });
-    case 4:
+    case 5:
       return S.Union([
-        __S(545, __c17, 1),
-        __S(546, __c17, 2),
-        __S(546, __c17, 2),
         __S(546, __c17, 2),
         __S(547, __c17, 3),
+        __S(547, __c17, 3),
+        __S(547, __c17, 3),
+        __S(548, __c17, 4),
       ]);
-    case 5:
-      return S.Union([__S(544, __c17, 0), __S(548, __c17, 4)]);
     case 6:
-      return S.Record(S.String, __S(549, __c17, 5));
+      return S.Union([__S(545, __c17, 1), __S(549, __c17, 5)]);
     case 7:
+      return S.Record(S.String, __S(550, __c17, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           cpuMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_ms"))),
           subrequests: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "CreatePreviewDeploymentResponseLimits" });
-    case 8:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "SingleStepMigrationsOutput" });
     case 9:
-      return S.Union([__S(552, __c17, 8), __S(552, __c17, 8)]);
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "SingleStepMigrationsOutput" });
     case 10:
+      return S.Union([__S(553, __c17, 9), __S(553, __c17, 9)]);
+    case 11:
       return S.suspend(() =>
         S.Struct({
           contentBase64: S.String.pipe(T.Body("content_base64")),
@@ -4112,9 +4148,9 @@ function __c17(j: number): any {
           name: S.String,
         }),
       ).annotate({ identifier: "CreatePreviewDeploymentResponseModule" });
-    case 11:
-      return S.Array(__S(554, __c17, 10));
     case 12:
+      return S.Array(__S(555, __c17, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           class: S.String,
@@ -4126,27 +4162,27 @@ function __c17(j: number): any {
           scenario: S.String,
         }),
       ).annotate({ identifier: "ExportsReconciliationInfo" });
-    case 13:
-      return S.Array(__S(556, __c17, 12));
     case 14:
+      return S.Array(__S(557, __c17, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           from: S.String,
           to: S.String,
         }),
       ).annotate({ identifier: "ExportsReconciliationRename" });
-    case 15:
-      return S.Array(__S(558, __c17, 14));
     case 16:
+      return S.Array(__S(559, __c17, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           class: S.String,
           from: S.String,
         }),
       ).annotate({ identifier: "ExportsReconciliationTransferPending" });
-    case 17:
-      return S.Array(__S(560, __c17, 16));
     case 18:
+      return S.Array(__S(561, __c17, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
           class: S.String,
@@ -4154,9 +4190,9 @@ function __c17(j: number): any {
           to: S.String,
         }),
       ).annotate({ identifier: "ExportsReconciliationTransfer" });
-    case 19:
-      return S.Array(__S(562, __c17, 18));
     case 20:
+      return S.Array(__S(563, __c17, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           class: S.String,
@@ -4165,20 +4201,20 @@ function __c17(j: number): any {
           scenario: S.String,
         }),
       ).annotate({ identifier: "ExportsReconciliationWarning" });
-    case 21:
-      return S.Array(__S(564, __c17, 20));
     case 22:
+      return S.Array(__S(565, __c17, 21));
+    case 23:
       return S.suspend(() =>
         S.Struct({
           created: __S(352, __c11, 0),
           deleted: __S(352, __c11, 0),
-          info: __S(557, __c17, 13),
+          info: __S(558, __c17, 14),
           removableEntries: __S(352, __c11, 0).pipe(T.Body("removable_entries")),
-          renamed: __S(559, __c17, 15),
-          transferPending: __S(561, __c17, 17).pipe(T.Body("transfer_pending")),
-          transferred: __S(563, __c17, 19),
+          renamed: __S(560, __c17, 16),
+          transferPending: __S(562, __c17, 18).pipe(T.Body("transfer_pending")),
+          transferred: __S(564, __c17, 20),
           updated: __S(352, __c11, 0),
-          warnings: __S(565, __c17, 21),
+          warnings: __S(566, __c17, 22),
         }),
       ).annotate({ identifier: "ExportsReconciliationResult" });
   }
