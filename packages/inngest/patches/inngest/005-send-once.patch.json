@@ -1,0 +1,10 @@
+{
+  "description": "Running a command in a sandbox is not safe to send again: the request has no idempotency key, so a replay runs the command twice. With planted 408/500/dropped-connection failures `execV2Sandbox` sent 3 identical requests (issue #4026, 2026-12-26). Disable retries (no retry tag).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.inngest.api#V2ExecSandbox/traits/distilled.retry#disabled",
+      "value": true
+    }
+  ]
+}

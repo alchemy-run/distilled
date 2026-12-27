@@ -29,7 +29,11 @@
  */
 
 import { operationConst, suspendConst, suspendRef, PURE } from "@distilled.cloud/dev/codegen/emit";
-import { errorCategories, type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import {
+  errorCategories,
+  RETRY_DISABLED_TRAIT,
+  type SdkSpec,
+} from "@distilled.cloud/dev/codegen/generator";
 import { cyclicShapeIds } from "@distilled.cloud/dev/codegen/graph";
 import { q } from "@distilled.cloud/dev/codegen/naming";
 import {
@@ -2372,7 +2376,7 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
         `errors: ${operationErrors}`,
         `serviceErrors: ${serviceErrors}`,
         `protocol: AwsProtocol`,
-        `retry: Retry`,
+        ...(opShape.traits?.[RETRY_DISABLED_TRAIT] === true ? [] : [`retry: Retry`]),
         `operationName: ${JSON.stringify(opName)}`,
         ...(endpointHostPrefix !== undefined
           ? [`endpointHostPrefix: ${JSON.stringify(endpointHostPrefix)}`]

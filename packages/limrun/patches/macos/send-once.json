@@ -1,0 +1,10 @@
+{
+  "description": "Starting a command in an instance is not safe to send again: the request has no idempotency key, so a replay starts the command twice. With planted 408/500/dropped-connection failures `createExec` sent 3 identical requests (issue #4026, 2026-12-26). Disable retries (no retry tag).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#CreateExec/traits/distilled.retry#disabled",
+      "value": true
+    }
+  ]
+}

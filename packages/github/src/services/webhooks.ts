@@ -3,7 +3,6 @@ import type * as API from "@distilled.cloud/core/api";
 import type * as S from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { type GithubOpError, type GithubOpContext } from "../protocol.ts";
-import type * as Retry from "../retry.ts";
 import type * as T from "../traits.ts";
 
 export type { GithubOpError, GithubOpContext };

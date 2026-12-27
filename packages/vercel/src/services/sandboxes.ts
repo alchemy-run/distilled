@@ -3647,7 +3647,6 @@ export const runSessionCommand: API.OperationMethod<
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RunSessionCommand",
 }));

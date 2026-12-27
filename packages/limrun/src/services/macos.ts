@@ -412,7 +412,6 @@ export const createExec: API.OperationMethod<
   errors: [InvalidExecRequest],
   serviceErrors: GuestServiceErrors,
   protocol: GuestProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateExec",
 }));

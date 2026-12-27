@@ -1,0 +1,25 @@
+{
+  "description": "Executing a command or writing to a process's stdin is not safe to send again: the inputs carry no idempotency key, request id or offset, so a replay runs the command twice or feeds the same bytes twice. Observed live (issue #4026, 2026-12-26, daemon v0.190.0): `executeCommand` and `runCode` with `timeout: 1` on a 20 s command ran 3 times and the caller saw `GatewayTimeout` (the daemon kills the command at its timeout and answers 408, which core maps to the retryable `GatewayTimeout`); a lost first answer ran `executeCommand`, `runCode` and `sessionExecuteCommand` twice and returned success; a lost first answer to `sendInput` made the process read the bytes twice. With planted 408/500/dropped-connection failures each operation sent 3 identical requests. Disable retries (no retry tag), as Proxmox does for its SDK.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.process#ExecuteCommand/traits/distilled.retry#disabled",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.process#SessionExecuteCommand/traits/distilled.retry#disabled",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.process#CodeRun/traits/distilled.retry#disabled",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.process#SendInput/traits/distilled.retry#disabled",
+      "value": true
+    }
+  ]
+}

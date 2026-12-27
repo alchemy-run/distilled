@@ -6628,7 +6628,6 @@ export const executeSandboxCommand: API.StreamableOperationMethod<
   errors: [BadRequest, NotFound, Conflict, SandboxNotRunning],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
-  retry: Retry.Retry,
   framing: T.ndjson,
   items: __S(5858, __c183, 2),
   streamInput: { stream: true },

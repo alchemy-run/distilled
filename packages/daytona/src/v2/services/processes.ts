@@ -774,7 +774,6 @@ export const createProcess: API.OperationMethod<
   ],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateProcess",
 })) as any;
@@ -929,7 +928,6 @@ export const writeProcessStdin: API.OperationMethod<
   errors: [ProtectedProcess, ProcessNotFound, ProcessTerminal, StdinUnavailable, StdinClosed],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "WriteProcessStdin",
 })) as any;

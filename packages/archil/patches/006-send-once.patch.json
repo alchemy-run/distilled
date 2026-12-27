@@ -1,0 +1,15 @@
+{
+  "description": "Running a command in a Firecracker microVM is not safe to send again: the request has no idempotency key, so a replay runs the command twice. With planted 408/500/dropped-connection failures `exec` and `execDisk` each sent 3 identical requests (issue #4026, 2026-12-26). Disable retries (no retry tag).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.archil.api#Exec/traits/distilled.retry#disabled",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.archil.api#ExecDisk/traits/distilled.retry#disabled",
+      "value": true
+    }
+  ]
+}

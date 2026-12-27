@@ -1,0 +1,15 @@
+{
+  "description": "Launching a process or writing to its stdin is not safe to send again: the inputs carry no idempotency key, request id or offset, so a replay starts the command twice or feeds the same bytes twice. `createProcess`'s optional `name` is a live-only alias, not an idempotency key: the spec does not say a repeated POST returns the existing process. With a local server (issue #4026, 2026-12-26), a lost answer to `writeProcessStdin` sent 3 identical requests; with planted 408/500/dropped-connection failures `createProcess` and `writeProcessStdin` each sent 3 identical requests. Disable retries (no retry tag).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.processes#CreateProcess/traits/distilled.retry#disabled",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.processes#ProcessStdin/traits/distilled.retry#disabled",
+      "value": true
+    }
+  ]
+}

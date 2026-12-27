@@ -158,6 +158,15 @@ evidence of step 1 (`AGENTS.md` rule 1; copy `Gone` in
 and no regeneration is needed. AWS keeps such errors in `service.json`
 (below).
 
+**Operation must never retry.** An operation that runs a command or writes
+to stdin and has no idempotency key, request id or offset must not be sent
+again after a 408, a 5xx or a lost answer. Add `distilled.retry#disabled:
+true` to the operation's traits; the generator omits its retry tag, so
+neither the default policy nor a caller's own `Retry` policy runs (as
+Proxmox does for its whole SDK). `distilled.retry#policy` with
+`"maxAttempts": 1` only changes the default policy's numbers: a caller's
+`Retry` policy ignores it and would still resend.
+
 **Field is null or missing on the wire.** Being nullable and being
 required are independent. A field that is sometimes absent loses its
 `smithy.api#required` trait (`remove …/members/<name>/traits/smithy.api#required`);

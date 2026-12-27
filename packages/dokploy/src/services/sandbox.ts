@@ -247,7 +247,6 @@ export const execSandbox: API.OperationMethod<
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExecSandbox",
 }));

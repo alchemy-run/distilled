@@ -1,0 +1,25 @@
+{
+  "description": "Starting a command in a sandbox or microVM, or writing to its stdin, is not safe to send again: the requests carry no idempotency key, request id or offset, so a replay runs the command twice or feeds the same bytes twice. With planted 408/500/dropped-connection failures `sandboxesCreateExec`, `runMicrovmCommand`, `harnessPostSessionSandboxExec` and `postSandboxCommandsStdin` each sent 3 identical requests (issue #4026, 2026-12-26). Disable retries (no retry tag).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.digitalocean.api#SandboxesCreateExec/traits/distilled.retry#disabled",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.digitalocean.api#MicrovmsRunCommand/traits/distilled.retry#disabled",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.digitalocean.api#HarnessPostSessionSandboxExec/traits/distilled.retry#disabled",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.digitalocean.api#SandboxesPostCommandsStdin/traits/distilled.retry#disabled",
+      "value": true
+    }
+  ]
+}

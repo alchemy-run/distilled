@@ -404,7 +404,6 @@ export const executeCommand: API.OperationMethod<
   errors: [],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExecuteCommand",
 }));
@@ -584,7 +583,6 @@ export const runCode: API.OperationMethod<
   errors: [],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RunCode",
 }));
@@ -606,7 +604,6 @@ export const sendInput: API.OperationMethod<
   errors: [SessionNotFound, SessionCommandNotFound, SessionInputNotReady],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SendInput",
 }));
@@ -624,7 +621,6 @@ export const sessionExecuteCommand: API.OperationMethod<
   errors: [SessionNotFound],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SessionExecuteCommand",
 }));

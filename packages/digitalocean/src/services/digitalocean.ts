@@ -38907,7 +38907,6 @@ export const harnessPostSessionSandboxExec: API.OperationMethod<
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "HarnessPostSessionSandboxExec",
 }));
@@ -44888,7 +44887,6 @@ export const postSandboxCommandsStdin: API.OperationMethod<
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PostSandboxCommandsStdin",
 }));
@@ -45370,7 +45368,6 @@ export const runMicrovmCommand: API.OperationMethod<
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RunMicrovmCommand",
 }));
@@ -45411,7 +45408,6 @@ export const sandboxesCreateExec: API.OperationMethod<
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SandboxesCreateExec",
 }));

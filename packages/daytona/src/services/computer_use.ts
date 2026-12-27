@@ -1092,7 +1092,6 @@ export const typeText: API.OperationMethod<
   errors: [],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "TypeText",
 }));

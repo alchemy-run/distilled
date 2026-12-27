@@ -2217,7 +2217,6 @@ export const exec: API.OperationMethod<ExecRequest, ApiResponseExec, ExecError, 
     errors: [BadRequest, NotFound],
     serviceErrors: ArchilServiceErrors,
     protocol: ArchilProtocol,
-    retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "Exec",
   }));
@@ -2235,7 +2234,6 @@ export const execDisk: API.OperationMethod<
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExecDisk",
 }));

@@ -702,6 +702,23 @@ describe("retry policy resolution", () => {
     expect(http.attempts).toHaveLength(1);
   });
 
+  test("operations without a retry tag send once on 408, 429, 500 and a lost connection, even under a caller's policy", async () => {
+    for (const reply of [
+      () => status(408),
+      () => status(429),
+      () => status(500),
+      () => "transport" as const,
+    ]) {
+      const http = scripted(reply);
+      const result = await runVirtual(
+        getThingWithoutRetry({}).pipe(withPolicy(Retry.transientOptions)),
+        http.layer,
+      );
+      expect(result._tag).toBe("Failure");
+      expect(http.attempts).toHaveLength(1);
+    }
+  });
+
   test("with no policy in context the default policy applies", async () => {
     const http = scripted(failTimes(1, () => status(503)));
     const result = await runVirtual(getThing({}), http.layer);

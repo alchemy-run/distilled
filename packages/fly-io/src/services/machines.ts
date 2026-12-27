@@ -3999,7 +3999,6 @@ export const execMachine: API.OperationMethod<
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExecMachine",
 }));

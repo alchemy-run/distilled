@@ -1,0 +1,10 @@
+{
+  "description": "Writing to a process's stdin is not safe to send again: the input has no idempotency key, request id or offset, so a replay feeds the same bytes twice. Observed live (issue #4026, 2026-12-26, envd 0.14.0): a lost first answer to `sendProcessInput` made the process read the bytes twice; with planted 408/500/dropped-connection failures it sent 3 identical requests. Disable retries (no retry tag).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.e2b.process#SendProcessInput/traits/distilled.retry#disabled",
+      "value": true
+    }
+  ]
+}

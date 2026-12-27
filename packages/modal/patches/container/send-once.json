@@ -1,0 +1,10 @@
+{
+  "description": "Running a command in a container is not safe to send again: the request has no idempotency key, so a replay runs the command twice. With planted 408/500/dropped-connection failures `execContainer` sent 3 identical requests (issue #4026, 2026-12-26). Disable retries (no retry tag).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.modal.container#ContainerExec/traits/distilled.retry#disabled",
+      "value": true
+    }
+  ]
+}

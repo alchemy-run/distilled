@@ -998,7 +998,6 @@ export const keyboardType: API.OperationMethod<
   errors: [DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "KeyboardType",
 })) as any;

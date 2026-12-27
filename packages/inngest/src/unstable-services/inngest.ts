@@ -2026,7 +2026,6 @@ export const execV2Sandbox: API.OperationMethod<
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExecV2Sandbox",
 }));

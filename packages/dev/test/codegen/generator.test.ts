@@ -464,6 +464,45 @@ describe("distilled.retry#policy", () => {
   });
 });
 
+describe("distilled.retry#disabled", () => {
+  const withDisabled = (value: unknown = true) => {
+    const model = primitiveUnionModel("enum", false) as any;
+    model.shapes["com.example.union#GetValue"].traits["distilled.retry#disabled"] = value;
+    return model;
+  };
+
+  test("omits the retry tag, its policy and the import", () => {
+    const model = withDisabled();
+    model.shapes["com.example.union#GetValue"].traits["distilled.retry#policy"] = {
+      maxAttempts: 4,
+    };
+    const { code } = generateService(model, spec);
+    expect(code).not.toContain("  retry:");
+    expect(code).not.toContain("retryPolicy");
+    expect(code).not.toContain('from "../retry.ts"');
+  });
+
+  test("keeps the retry tag and import for the module's other operations", () => {
+    const model = withDisabled();
+    model.shapes["com.example.union#Other"] = {
+      type: "operation",
+      input: { target: "com.example.union#Request" },
+      output: { target: "com.example.union#Response" },
+      traits: { "smithy.api#http": { method: "GET", uri: "/other" } },
+    };
+    model.shapes["com.example.union#Example"].operations.push({
+      target: "com.example.union#Other",
+    });
+    const { code } = generateService(model, spec);
+    expect(code).toContain('import * as Retry from "../retry.ts";');
+    expect(code.match(/  retry: Retry\.Retry,/g)).toHaveLength(1);
+  });
+
+  test("a value other than true fails the generation", () => {
+    expect(() => generateService(withDisabled(false), spec)).toThrow(/must be true/);
+  });
+});
+
 describe("service errors", () => {
   const error = (status: number) => ({
     type: "structure",

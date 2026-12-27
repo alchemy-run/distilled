@@ -556,6 +556,15 @@ export interface OperationEmit {
 
 /** Retry numbers for a service or an operation (see core `RetryOverride`). */
 export const RETRY_POLICY_TRAIT = "distilled.retry#policy";
+/**
+ * Retries disabled for one operation: the generator omits its retry tag, as
+ * a spec with no `operationDecl.retry` does for a whole SDK. With no tag,
+ * core runs the call once and never reads a caller's own `Retry` policy.
+ * It overrides `distilled.retry#policy` and applies only to an operation (a
+ * service-level trait is ignored). Use it where a replay repeats work that
+ * has no idempotency key.
+ */
+export const RETRY_DISABLED_TRAIT = "distilled.retry#disabled";
 const RETRY_POLICY_KEYS = [
   "maxAttempts",
   "baseMs",
@@ -591,6 +600,16 @@ const retryPolicyOf = (value: unknown, where: string): Record<string, number | b
     }
   }
   return value as Record<string, number | boolean>;
+};
+
+/** Whether an operation's model disables retries (`distilled.retry#disabled: true`). */
+const retryDisabledOf = (op: { id: string; def: any }): boolean => {
+  const trait = op.def.traits?.[RETRY_DISABLED_TRAIT];
+  if (trait === undefined) return false;
+  if (trait !== true) {
+    throw new Error(`${op.id}: ${RETRY_DISABLED_TRAIT} must be true`);
+  }
+  return true;
 };
 
 export interface SdkSpec {
@@ -1819,6 +1838,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
 
   const usedProtocols = new Set<string>();
   let usedNoAuth = false;
+  let usedRetry = false;
   const emitOperation =
     spec.operation ??
     ((ctx: OperationEmit): string => {
@@ -1919,6 +1939,8 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       const protocol =
         (paginated && opProfile.get(ctx.op.id)?.protocol) || overrides?.protocol || decl.protocol;
       usedProtocols.add(protocol);
+      const retryTag = retryDisabledOf(ctx.op) ? undefined : decl.retry || undefined;
+      if (retryTag !== undefined) usedRetry = true;
       const config =
         `{\n` +
         `  input: ${ctx.inputName},\n` +
@@ -1926,7 +1948,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         `  errors: [${errList.join(", ")}],\n` +
         (decl.serviceErrors ? `  serviceErrors: ${decl.serviceErrors},\n` : "") +
         `  protocol: ${protocol},\n` +
-        (decl.retry ? `  retry: ${decl.retry},\n` : "") +
+        (retryTag !== undefined ? `  retry: ${retryTag},\n` : "") +
         extraConfig.map((l) => `  ${l},\n`).join("") +
         streamLines.map((l) => `  ${l},\n`).join("") +
         ctx.telemetry.map((l) => `  ${l},\n`).join("") +
@@ -2203,6 +2225,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
     return trait === undefined ? undefined : retryPolicyOf(trait, "service");
   })();
   const retryPolicyLine = (op: { id: string; def: any }): string | undefined => {
+    if (retryDisabledOf(op)) return undefined;
     const own = op.def.traits?.[RETRY_POLICY_TRAIT];
     const merged = {
       ...serviceRetryPolicy,
@@ -2261,7 +2284,8 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
     if (!decl) {
       throw new Error("the default header needs operationDecl — or pass header");
     }
-    const retryNs = decl.retry?.split(".")[0];
+    const retryNs =
+      spec.operation !== undefined || usedRetry ? decl.retry?.split(".")[0] : undefined;
     const srcPath = spec.srcPath ?? "..";
     // Imports the used pagination profiles pull in: their protocol consts
     // (from the protocol module) and strategy/injected-member names (from

@@ -10,7 +10,6 @@ import {
   type NamespaceLabsOpError,
   type NamespaceLabsOpContext,
 } from "../protocol.ts";
-import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -199,7 +198,6 @@ export const runCommandSync: API.OperationMethod<
   ],
   serviceErrors: NamespaceLabsServiceErrors,
   protocol: NamespaceLabsProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RunCommandSync",
 }));

@@ -142,7 +142,6 @@ export const sendProcessInput: API.OperationMethod<
   errors: [SandboxNotRunning],
   serviceErrors: E2BServiceErrors,
   protocol: EnvdProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SendProcessInput",
 }));

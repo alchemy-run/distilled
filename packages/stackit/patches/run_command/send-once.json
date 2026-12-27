@@ -1,0 +1,10 @@
+{
+  "description": "Creating a command for execution is not safe to send again: the request has no idempotency key, so a replay creates and runs the command twice. With planted 408/500/dropped-connection failures `createCommand` sent 3 identical requests (issue #4026, 2026-12-26). Disable retries (no retry tag).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.stackit.run_command#CreateCommand/traits/distilled.retry#disabled",
+      "value": true
+    }
+  ]
+}

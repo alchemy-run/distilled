@@ -1,0 +1,10 @@
+{
+  "description": "Typing text into a sandbox's desktop is not safe to send again: the input has no idempotency key or offset, so a replay types the same text twice. With planted 408/500/dropped-connection failures `keyboardType` sent 3 identical requests (issue #4026, 2026-12-26). Disable retries (no retry tag).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.computer_use#KeyboardType/traits/distilled.retry#disabled",
+      "value": true
+    }
+  ]
+}

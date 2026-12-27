@@ -1,0 +1,10 @@
+{
+  "description": "The spec says it itself: \"Command execution is never retried automatically: a 502 boat_direct_failed means the command may already be running on the sandbox.\" The default retry policy re-sent a 502 three times (observed with a local server, issue #4026, 2026-12-26), and with planted 408/500/dropped-connection failures `executeSandboxCommand` sent 3 identical requests. Disable retries (no retry tag).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.boat.api#Command/traits/distilled.retry#disabled",
+      "value": true
+    }
+  ]
+}

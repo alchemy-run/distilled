@@ -198,7 +198,6 @@ export const createCommand: API.OperationMethod<
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateCommand",
 }));

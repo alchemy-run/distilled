@@ -8172,7 +8172,6 @@ export const execSidecarCommand: API.OperationMethod<
   errors: [BadRequest, Forbidden, NotFound, Conflict, Gone],
   serviceErrors: CircleCIServiceErrors,
   protocol: CircleCIProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExecSidecarCommand",
 }));

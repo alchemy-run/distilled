@@ -427,7 +427,6 @@ export const execContainer: API.OperationMethod<
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
-  retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExecContainer",
 }));

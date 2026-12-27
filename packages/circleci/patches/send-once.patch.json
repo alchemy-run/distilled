@@ -1,0 +1,10 @@
+{
+  "description": "The spec's Retrying section says \"never assume a given POST is replayable: retrying one that timed out can create a second resource or fire an action twice. Retry a POST only if its own description says it is idempotent\"; `execSidecarCommand` starts a command asynchronously and its description does not say it is idempotent. The generic 500 description (\"Safe to retry with backoff\") is about reporting the error, not about replaying the POST. With planted 408/500/dropped-connection failures `execSidecarCommand` sent 3 identical requests (issue #4026, 2026-12-26). Disable retries (no retry tag).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#PostSidecarInstancesByIdExec/traits/distilled.retry#disabled",
+      "value": true
+    }
+  ]
+}

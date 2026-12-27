@@ -640,3 +640,23 @@ for (const serviceId of SERVICES) {
     }
   });
 }
+
+describe("distilled.retry#disabled", () => {
+  test("omits the retry tag for the operation", () => {
+    const smithy = serviceModel("aws.protocoltests.restjson#RestJson") as any;
+    const service = Object.values(smithy.shapes).find((s: any) => s.type === "service") as any;
+    const ops = service.operations.map((o: any) => o.target);
+    expect(ops.length).toBeGreaterThan(1);
+    const count = (code: string) => (code.match(/retry: Retry/g) ?? []).length;
+    const before = structuredClone(smithy);
+    inheritServiceErrors(before.shapes);
+    expect(count(generateService(before, awsSpec(before)).code)).toBe(ops.length);
+    const after = structuredClone(smithy);
+    after.shapes[ops[0]!].traits = {
+      ...after.shapes[ops[0]!].traits,
+      "distilled.retry#disabled": true,
+    };
+    inheritServiceErrors(after.shapes);
+    expect(count(generateService(after, awsSpec(after)).code)).toBe(ops.length - 1);
+  });
+});
