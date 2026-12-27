@@ -13,12 +13,14 @@
  */
 
 import type { DeclaredError, DeclaredErrorClass } from "@distilled.cloud/core/protocol";
+import { withResponseStatus } from "@distilled.cloud/core/response-status";
 import {
   checkResponse,
   ResponseValidation,
   withholdActual,
 } from "@distilled.cloud/core/response-validation";
-import type { SdkError } from "@distilled.cloud/core/sdk-error";
+import { parseRetryAfterForStatus, parseServerRetryHint } from "@distilled.cloud/core/retry-after";
+import { SdkError } from "@distilled.cloud/core/sdk-error";
 import { restoreStack, suppressStack } from "@distilled.cloud/core/telemetry";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -33,8 +35,15 @@ import {
   hasErrorMessage,
   type SyntheticErrorTrait,
 } from "../traits.ts";
-import { getIdentifier, getPropertySignatures, isBooleanAST, isNumberAST } from "../util/ast.ts";
+import {
+  getIdentifier,
+  getPropertySignatures,
+  isBooleanAST,
+  isNumberAST,
+  unwrapUnion,
+} from "../util/ast.ts";
 import { decodeFailure, decodeOrThrow, errorBody, holdsSensitive } from "../util/codec.ts";
+import { headerValue, isRequestIdHeader, requestIdFromHeaders } from "../util/headers.ts";
 import type { Operation } from "./operation.ts";
 import { ErrorDocument, loadHandler, readResponse, Unreadable, type Protocol } from "./protocol.ts";
 import type { Response } from "./response.ts";
@@ -95,6 +104,23 @@ const matchesMessage = (matcher: SyntheticErrorTrait["message"], message: string
   // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- the pattern is the SDK's own, from a spec patch
   if (matches !== undefined && !new RegExp(matches).test(message)) return false;
   return true;
+};
+
+/** The headers core's retry-hint parsers read, matched case-insensitively. */
+const retryHintHeaders = (headers: Record<string, string>) => ({
+  "retry-after": headerValue(headers, "retry-after"),
+  ratelimit: headerValue(headers, "ratelimit"),
+});
+
+/** The request ID an error body carries under any of the AWS spellings. */
+const bodyRequestId = (data: unknown): string | undefined => {
+  if (typeof data !== "object" || data === null) return undefined;
+  const record = data as Record<string, unknown>;
+  for (const key of ["requestId", "RequestId", "RequestID"]) {
+    const value = record[key];
+    if (typeof value === "string" && value !== "") return value;
+  }
+  return undefined;
 };
 
 /** The outcome of decoding a 2xx response: the value, or the error the call fails with. */
@@ -251,7 +277,7 @@ export const makeResponseParser = <A>(
   };
 
   // Return a function that parses responses
-  return Effect.fnUntraced(function* (received: Response) {
+  const parse = Effect.fnUntraced(function* (received: Response) {
     const protocol = yield* handler;
     let response = received;
     // Success path
@@ -284,7 +310,21 @@ export const makeResponseParser = <A>(
 
     // Error path
     registerErrors();
-    const { errorCode, data } = yield* protocol.deserializeError(response);
+    const { errorCode, data } = yield* protocol.deserializeError(response).pipe(
+      Effect.mapError((error) => {
+        if (!(error instanceof ParseError)) return error;
+        const requestId = requestIdFromHeaders(response.headers);
+        const retryAfter = parseRetryAfterForStatus(
+          response.status,
+          retryHintHeaders(response.headers),
+        );
+        return new ParseError({
+          message: error.message,
+          ...(requestId === undefined ? {} : { requestId }),
+          ...(retryAfter === undefined ? {} : { retryAfter }),
+        });
+      }),
+    );
 
     // Fold the XML-style `Message` wire key onto `message`. AWS XML protocols
     // send <Message> while JS expects .message, and the generator names every
@@ -336,11 +376,26 @@ export const makeResponseParser = <A>(
         // parse bug. Surface it as the ServerError-categorized
         // InternalError so the default retry policy treats it as transient
         // instead of failing fast with an unretryable ParseError.
-        return yield* new InternalError();
+        const requestId = requestIdFromHeaders(response.headers) ?? bodyRequestId(data);
+        const retryAfter = parseRetryAfterForStatus(
+          response.status,
+          retryHintHeaders(response.headers),
+        );
+        return yield* new InternalError({
+          ...(requestId === undefined ? {} : { requestId }),
+          ...(retryAfter === undefined ? {} : { retryAfter }),
+        });
       } else {
+        const requestId = requestIdFromHeaders(response.headers) ?? bodyRequestId(data);
+        const retryAfter = parseRetryAfterForStatus(
+          response.status,
+          retryHintHeaders(response.headers),
+        );
         return yield* new ParseError({
           // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `data` is what the protocol parsed from the error body, which is not checked. `JSON.stringify` throws `RangeError` on a value nested thousands of levels deep, and the defect boundary then fails the call with `SdkError`
           message: `No error code found in response and ${statusMatches.length} declared errors match status ${response.status}. Data: ${errorBody(operation, JSON.stringify(data))}`,
+          ...(requestId === undefined ? {} : { requestId }),
+          ...(retryAfter === undefined ? {} : { retryAfter }),
         });
       }
     }
@@ -349,22 +404,48 @@ export const makeResponseParser = <A>(
       // Extract headers for error members with HttpHeader traits
       // This handles error fields not in the body (e.g., x-amz-bucket-region)
       const errorProps = getPropertySignatures(errorSchema.ast);
+      const record = data as Record<string, unknown>;
+      const requestIdProp = errorProps.find((prop) => String(prop.name) === "requestId");
+      const headerRequestId = requestIdFromHeaders(response.headers);
+      if (requestIdProp !== undefined && record.requestId === undefined) {
+        const bodyId = bodyRequestId(record);
+        if (bodyId !== undefined) record.requestId = bodyId;
+      }
       for (const prop of errorProps) {
         const headerName = getHttpHeader(prop);
         if (headerName) {
-          const headerValue = response.headers[headerName.toLowerCase()];
-          if (headerValue !== undefined) {
-            // Coerce string header values to the member's declared type --
-            // e.g. ThrottlingException.retryAfterSeconds (S.Number) bound to
-            // the Retry-After header. Without coercion the decode fails and
-            // the error degrades to a plain object, losing its error class
-            // and retry/throttling categorization.
-            (data as Record<string, unknown>)[String(prop.name)] = isNumberAST(prop.type)
-              ? Number(headerValue)
-              : isBooleanAST(prop.type)
-                ? headerValue === "true"
-                : headerValue;
+          const value = headerValue(response.headers, headerName);
+          if (value !== undefined) {
+            const name = String(prop.name);
+            if (name === "requestId" && value === "") continue;
+            const lowerHeader = headerName.toLowerCase();
+            const unwrapped = unwrapUnion(prop.type);
+            if (
+              getIdentifier(prop.type) === "Duration" ||
+              (lowerHeader === "retry-after" &&
+                (unwrapped._tag === "Any" || unwrapped._tag === "Unknown"))
+            ) {
+              const parsed = parseServerRetryHint(retryHintHeaders(response.headers));
+              if (parsed !== undefined) record[name] = parsed;
+            } else {
+              // Coerce string header values to the member's declared type --
+              // e.g. ThrottlingException.retryAfterSeconds (S.Number) bound to
+              // the Retry-After header. Without coercion the decode fails and
+              // the error degrades to a plain object, losing its error class
+              // and retry/throttling categorization.
+              record[name] = isNumberAST(prop.type)
+                ? Number(value)
+                : isBooleanAST(prop.type)
+                  ? value === "true"
+                  : value;
+            }
           }
+        }
+      }
+      if (requestIdProp !== undefined && headerRequestId !== undefined) {
+        const boundHeader = getHttpHeader(requestIdProp);
+        if (boundHeader !== undefined && isRequestIdHeader(boundHeader)) {
+          record.requestId = headerRequestId;
         }
       }
 
@@ -428,9 +509,31 @@ export const makeResponseParser = <A>(
           decoded.message = value;
         }
       }
+      const decodedRecord = decoded as unknown as Record<string, unknown>;
+      if (
+        requestIdProp !== undefined &&
+        decodedRecord.requestId === undefined &&
+        record.requestId !== undefined
+      ) {
+        decodedRecord.requestId = record.requestId;
+      }
+      const retryAfterProp = errorProps.find((prop) => String(prop.name) === "retryAfter");
+      const retryAfterIsHint =
+        retryAfterProp !== undefined &&
+        (getHttpHeader(retryAfterProp)?.toLowerCase() === "retry-after" ||
+          getIdentifier(retryAfterProp.type) === "Duration");
+      if (retryAfterIsHint && decodedRecord.retryAfter === undefined) {
+        const retryAfter = parseServerRetryHint(retryHintHeaders(response.headers));
+        if (retryAfter !== undefined) decodedRecord.retryAfter = retryAfter;
+      }
       return yield* Effect.fail(decoded);
     }
 
+    const requestId = requestIdFromHeaders(response.headers) ?? bodyRequestId(data);
+    const retryAfter =
+      response.status >= 200 && response.status < 300
+        ? parseServerRetryHint(retryHintHeaders(response.headers))
+        : parseRetryAfterForStatus(response.status, retryHintHeaders(response.headers));
     return yield* new UnknownAwsError({
       status: response.status,
       code: errorCode,
@@ -438,6 +541,12 @@ export const makeResponseParser = <A>(
       service: options?.service,
       operation: options?.operation,
       message: typeof data?.message === "string" ? data.message : errorCode,
+      ...(requestId === undefined ? {} : { requestId }),
+      ...(retryAfter === undefined ? {} : { retryAfter }),
     });
   });
+  return (response: Response) =>
+    Effect.mapError(parse(response), (error) =>
+      error instanceof SdkError ? error : withResponseStatus(error, response.status),
+    );
 };

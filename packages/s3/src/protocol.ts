@@ -16,8 +16,10 @@
  *   decode:  wire-family deserializer -> event-stream parsing -> output schema
  *            decode; error responses map wire codes onto the classes the
  *            operation and its service declare (its `errors`, then its
- *            `serviceErrors`), stamping server `retryAfterSeconds` hints as
- *            the `retryAfter` Duration core's default retry policy honors.
+ *            `serviceErrors`), stamping server `retryAfterSeconds` and
+ *            `Retry-After` hints as the `retryAfter` Duration core's default
+ *            retry policy honors, and keeping the response's request ID and
+ *            status.
  *
  *   call:    the whole call as one effect. An operation whose request and
  *            response need no effects of their own (no middleware, no
@@ -42,6 +44,7 @@ import type {
   ProtocolOf,
 } from "@distilled.cloud/core/protocol";
 import { invalidHostLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
+import { withResponseStatus } from "@distilled.cloud/core/response-status";
 import { SdkError } from "@distilled.cloud/core/sdk-error";
 import * as Send from "@distilled.cloud/core/send";
 import * as Telemetry from "@distilled.cloud/core/telemetry";
@@ -786,7 +789,9 @@ const decodeWith = (
     const decoded = plan.decodeText(context, response as unknown as Response, text);
     // A 2xx error body fails like the error response it is.
     if (decoded instanceof ErrorDocument) return parse(text);
-    return decoded.ok ? Effect.succeed(decoded.value) : Effect.fail(stampRetryAfter(decoded.error));
+    return decoded.ok
+      ? Effect.succeed(decoded.value)
+      : Effect.fail(withResponseStatus(stampRetryAfter(decoded.error), response.status));
   };
   const decoded = prepared.textBody
     ? empty

@@ -20,6 +20,32 @@ import {
 /** The header value of a `@mediaType` string: its UTF-8 bytes in base64. */
 export const toBase64Header = (value: string): string => toBase64(value);
 
+/** A response header's value, matched case-insensitively. */
+export const headerValue = (headers: Record<string, string>, name: string): string | undefined => {
+  const lower = name.toLowerCase();
+  const direct = headers[lower];
+  if (direct !== undefined) return direct;
+  for (const [key, value] of Object.entries(headers)) {
+    if (key.toLowerCase() === lower) return value;
+  }
+  return undefined;
+};
+
+const REQUEST_ID_HEADERS = ["x-amz-request-id", "x-amzn-request-id", "x-amzn-requestid"] as const;
+
+/** Whether a header name is one of the AWS request ID headers. */
+export const isRequestIdHeader = (name: string): boolean =>
+  (REQUEST_ID_HEADERS as readonly string[]).includes(name.toLowerCase());
+
+/** The AWS request ID from the response headers, matched case-insensitively. */
+export const requestIdFromHeaders = (headers: Record<string, string>): string | undefined => {
+  for (const name of REQUEST_ID_HEADERS) {
+    const value = headerValue(headers, name);
+    if (value !== undefined && value !== "") return value;
+  }
+  return undefined;
+};
+
 /** What a header reader returns for a `@mediaType` value that is not base64. */
 export const notBase64: unique symbol = Symbol.for("distilled-aws/not-base64-header");
 

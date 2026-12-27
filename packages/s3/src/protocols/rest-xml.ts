@@ -60,7 +60,7 @@ import {
 } from "../util/ast.ts";
 import { errorBody, inputEncoderSync } from "../util/codec.ts";
 import { sanitizeErrorCode } from "../util/error.ts";
-import { headerReader, notBase64 } from "../util/headers.ts";
+import { headerReader, notBase64, requestIdFromHeaders } from "../util/headers.ts";
 import { extractStaticQueryParams } from "../util/query-params.ts";
 import { applyHttpTrait, bindInputToRequest, checkLabels } from "../util/serialize-input.ts";
 import {
@@ -347,6 +347,18 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
         // Read body as text
         const bodyText = yield* readStreamAsText(response.body);
         const serverFailure = response.status >= 500 && response.status < 600;
+        const requestId = requestIdFromHeaders(response.headers);
+        const withRequestId = (data: Record<string, unknown>): Record<string, unknown> => {
+          if (
+            requestId !== undefined &&
+            data.RequestId === undefined &&
+            data.RequestID === undefined &&
+            data.requestId === undefined
+          ) {
+            data.RequestId = requestId;
+          }
+          return data;
+        };
 
         if (!bodyText) {
           // S3 HEAD requests and some other operations return empty body on error
@@ -365,7 +377,7 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
           const errorCode =
             statusCodeMap[response.status] ??
             (serverFailure ? "InternalError" : `HttpError${response.status}`);
-          return { errorCode, data: {} };
+          return { errorCode, data: withRequestId({}) };
         }
 
         // Check if this is an HTML error response (e.g., S3 503 Slow Down)
@@ -378,7 +390,7 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
           }
           const htmlError = parseHtmlError(bodyText);
           if (htmlError) {
-            return htmlError;
+            return { errorCode: htmlError.errorCode, data: withRequestId(htmlError.data) };
           }
           // HTML response without parseable error - don't try XML parsing
           return yield* new ParseError({
@@ -394,12 +406,21 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
         // With noErrorWrapping: <Error><Code>...</Code><Message>...</Message>...</Error>
         // Note: noErrorWrapping is a protocol trait, but we handle both formats for flexibility
         let errorContent: Record<string, unknown> | undefined;
+        let envelopeRequestId: string | undefined;
 
         // Try wrapped format first: <ErrorResponse><Error>...</Error></ErrorResponse>
         if (parsed.ErrorResponse && typeof parsed.ErrorResponse === "object") {
           const errorResponse = parsed.ErrorResponse as Record<string, unknown>;
           if (errorResponse.Error && typeof errorResponse.Error === "object") {
             errorContent = errorResponse.Error as Record<string, unknown>;
+          }
+          if (typeof errorResponse.RequestId === "string" && errorResponse.RequestId !== "") {
+            envelopeRequestId = errorResponse.RequestId;
+          } else if (
+            typeof errorResponse.RequestID === "string" &&
+            errorResponse.RequestID !== ""
+          ) {
+            envelopeRequestId = errorResponse.RequestID;
           }
         }
 
@@ -426,8 +447,16 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
 
         // Extract remaining data (remove Code, keep Message, Type, RequestId, etc.)
         const { Code: _Code, ...data } = errorContent;
+        if (
+          envelopeRequestId !== undefined &&
+          data.RequestId === undefined &&
+          data.RequestID === undefined &&
+          data.requestId === undefined
+        ) {
+          data.RequestId = envelopeRequestId;
+        }
 
-        return { errorCode, data };
+        return { errorCode, data: withRequestId(data) };
       },
       (effect, response) =>
         effect.pipe(
@@ -436,7 +465,11 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
               return Effect.fail(error);
             }
             // makeResponseParser converts this descriptor into a typed failure.
-            return Effect.succeed({ errorCode: "InternalError", data: {} });
+            const requestId = requestIdFromHeaders(response.headers);
+            return Effect.succeed({
+              errorCode: "InternalError",
+              data: requestId === undefined ? {} : { RequestId: requestId },
+            });
           }),
         ),
     ),

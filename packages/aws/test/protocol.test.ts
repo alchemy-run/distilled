@@ -4,7 +4,9 @@
  * of every wire protocol, with and without strict validation.
  */
 
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import * as ResponseValidation from "@distilled.cloud/core/response-validation";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as HttpClient from "effect/http/HttpClient";
@@ -304,6 +306,45 @@ describe("S3 InvalidAccessKeyId", () => {
       expect((exit as { value: { _tag: string } }).value._tag).toBe("InvalidAccessKeyId");
     });
   }
+});
+
+describe("S3 rest-xml error response metadata", () => {
+  test("headObject 404 with an empty body keeps x-amz-request-id and status", async () => {
+    const { exit } = await run(
+      () =>
+        Effect.flip(
+          S3.headObject({ Bucket: "my-bucket", Key: "k" }) as Effect.Effect<unknown, any, any>,
+        ),
+      {
+        status: 404,
+        headers: { "content-length": "0", "x-amz-request-id": "req-404" },
+        body: "",
+      },
+    );
+    const error = (exit as { value: any }).value;
+    expect(error._tag).toBe("NotFound");
+    expect(error.requestId).toBe("req-404");
+    expect(responseStatusOf(error)).toBe(404);
+  });
+
+  test("putObject 503 SlowDown keeps Retry-After and x-amz-request-id", async () => {
+    const { exit } = await run(
+      () =>
+        Effect.flip(
+          S3.putObject({ Bucket: "my-bucket", Key: "k" }) as Effect.Effect<unknown, any, any>,
+        ),
+      {
+        status: 503,
+        headers: { "retry-after": "2", "x-amz-request-id": "req-503" },
+        body: "<Error><Code>SlowDown</Code><Message>Try later</Message></Error>",
+      },
+    );
+    const error = (exit as { value: any }).value;
+    expect(error._tag).toBe("SlowDown");
+    expect(error.requestId).toBe("req-503");
+    expect(Duration.toMillis(error.retryAfter)).toBe(2_000);
+    expect(responseStatusOf(error)).toBe(503);
+  });
 });
 
 describe("operations whose model lists no auth scheme (smithy.api#auth: [])", () => {

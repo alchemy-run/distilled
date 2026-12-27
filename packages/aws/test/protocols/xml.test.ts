@@ -32,11 +32,11 @@ const awsQueryProtocol = (op: Operation) => withEffects(awsQuery(op));
 const ec2QueryProtocol = (op: Operation) => withEffects(ec2Query(op));
 const restXmlProtocol = (op: Operation) => withEffects(restXml(op));
 
-const response = (body: string, status = 200): Response => ({
+const response = (body: string, status = 200, headers: Record<string, string> = {}): Response => ({
   body,
   status,
   statusText: "",
-  headers: {},
+  headers,
 });
 const input = S.Any.annotate({ identifier: "ListRequest" });
 const output = S.Struct({
@@ -207,6 +207,81 @@ describe("REST XML bindings", () => {
         ),
       ),
       { errorCode: "SlowDown", data: { Message: "retry" } },
+    );
+  });
+
+  it("reads x-amz-request-id from the headers on empty-body, HTML and unreadable 5xx errors", () => {
+    const handler = restXmlProtocol(operation);
+    assert.deepEqual(
+      Effect.runSync(
+        handler.deserializeError(response("", 404, { "x-amz-request-id": "req-404" })),
+      ),
+      { errorCode: "NotFound", data: { RequestId: "req-404" } },
+    );
+    assert.deepEqual(
+      Effect.runSync(
+        handler.deserializeError(response("", 403, { "x-amz-request-id": "req-403" })),
+      ),
+      { errorCode: "AccessDenied", data: { RequestId: "req-403" } },
+    );
+    assert.deepEqual(
+      Effect.runSync(
+        handler.deserializeError(response("", 404, { "x-amzn-requestid": "req-amzn" })),
+      ),
+      { errorCode: "NotFound", data: { RequestId: "req-amzn" } },
+    );
+    assert.deepEqual(
+      Effect.runSync(
+        handler.deserializeError(
+          response("<html><li>Code: SlowDown</li><li>Message: retry</li></html>", 503, {
+            "x-amz-request-id": "req-html",
+          }),
+        ),
+      ),
+      { errorCode: "SlowDown", data: { Message: "retry", RequestId: "req-html" } },
+    );
+    assert.deepEqual(
+      Effect.runSync(
+        handler.deserializeError(response("<not xml", 500, { "x-amz-request-id": "req-500" })),
+      ),
+      { errorCode: "InternalError", data: { RequestId: "req-500" } },
+    );
+  });
+
+  it("keeps RequestId from both the Error element and the ErrorResponse envelope", () => {
+    const handler = restXmlProtocol(operation);
+    assert.deepEqual(
+      Effect.runSync(
+        handler.deserializeError(
+          response(
+            "<ErrorResponse><Error><Code>Denied</Code><Message>m</Message></Error><RequestId>req-envelope</RequestId></ErrorResponse>",
+            400,
+          ),
+        ),
+      ),
+      { errorCode: "Denied", data: { Message: "m", RequestId: "req-envelope" } },
+    );
+    assert.deepEqual(
+      Effect.runSync(
+        handler.deserializeError(
+          response(
+            "<Error><Code>Denied</Code><Message>m</Message><RequestId>req-body</RequestId></Error>",
+            400,
+          ),
+        ),
+      ),
+      { errorCode: "Denied", data: { Message: "m", RequestId: "req-body" } },
+    );
+    assert.deepEqual(
+      Effect.runSync(
+        handler.deserializeError(
+          response(
+            "<Error><Code>Denied</Code><Message>m</Message><RequestID>req-upper</RequestID></Error>",
+            400,
+          ),
+        ),
+      ),
+      { errorCode: "Denied", data: { Message: "m", RequestID: "req-upper" } },
     );
   });
 });

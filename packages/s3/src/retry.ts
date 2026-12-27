@@ -6,7 +6,8 @@
  * AWS calls below it and core's `makeDefault` is the fallback when none is
  * provided. Server-provided hints are honored through `error.retryAfter`
  * (a Duration), which the AWS protocol stamps from wire
- * `retryAfterSeconds` fields at decode time.
+ * `retryAfterSeconds` fields and the `Retry-After` response header at
+ * decode time.
  */
 
 import * as Retries from "@distilled.cloud/core/retry";

@@ -1,10 +1,17 @@
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import * as ResponseValidation from "@distilled.cloud/core/response-validation";
 import { makeResponseParser } from "@distilled.cloud/s3/client/response-parser";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import { describe, expect, test } from "vitest";
 import { isTransientError } from "../../src/category.ts";
-import { AwsServiceErrors, InternalError, ParseError } from "../../src/errors.ts";
+import {
+  AwsServiceErrors,
+  InternalError,
+  ParseError,
+  ServiceUnavailable,
+} from "../../src/errors.ts";
 import { ValidationException, getContactInformation } from "../../src/services/account.ts";
 import { getCredentialsForIdentity } from "../../src/services/cognito-identity.ts";
 import { listTables } from "../../src/services/dynamodb.ts";
@@ -14,7 +21,7 @@ import {
   createFunction,
   updateFunctionCode,
 } from "../../src/services/lambda.ts";
-import { SlowDown, putObject } from "../../src/services/s3.ts";
+import { AccessDenied, NotFound, SlowDown, putObject } from "../../src/services/s3.ts";
 import { getSecretValue } from "../../src/services/secrets-manager.ts";
 import { createOAuth2Token } from "../../src/services/signin.ts";
 
@@ -38,7 +45,7 @@ const invalidParameterResponse = (message: string) => ({
 const parsePutObject = makeResponseParser({
   input: putObject.input,
   output: putObject.output,
-  errors: [SlowDown],
+  errors: [SlowDown, AccessDenied, NotFound],
   serviceErrors: AwsServiceErrors,
 });
 
@@ -109,6 +116,268 @@ describe("REST-XML unstructured server errors", () => {
       expect(isTransientError(error)).toBe(true);
     });
   }
+});
+
+describe("REST-XML error response metadata", () => {
+  test("a typed error keeps RequestId from the XML body", async () => {
+    const error = await Effect.runPromise(
+      parsePutObject({
+        status: 503,
+        statusText: "Service Unavailable",
+        headers: {},
+        body: "<Error><Code>SlowDown</Code><Message>Try later</Message><RequestId>req-body</RequestId></Error>",
+      }).pipe(Effect.flip),
+    );
+    expect(error).toBeInstanceOf(SlowDown);
+    expect(error).toMatchObject({ message: "Try later", requestId: "req-body" });
+    expect(responseStatusOf(error)).toBe(503);
+  });
+
+  test("a typed error keeps RequestId from the ErrorResponse envelope", async () => {
+    const error = await Effect.runPromise(
+      parsePutObject({
+        status: 503,
+        statusText: "Service Unavailable",
+        headers: {},
+        body: "<ErrorResponse><Error><Code>SlowDown</Code><Message>Try later</Message></Error><RequestId>req-envelope</RequestId></ErrorResponse>",
+      }).pipe(Effect.flip),
+    );
+    expect(error).toBeInstanceOf(SlowDown);
+    expect(error).toMatchObject({ message: "Try later", requestId: "req-envelope" });
+  });
+
+  test("a typed error keeps x-amz-request-id from the response headers", async () => {
+    const error = await Effect.runPromise(
+      parsePutObject({
+        status: 403,
+        statusText: "Forbidden",
+        headers: { "x-amz-request-id": "req-header" },
+        body: "<Error><Code>AccessDenied</Code><Message>no</Message></Error>",
+      }).pipe(Effect.flip),
+    );
+    expect(error).toBeInstanceOf(AccessDenied);
+    expect(error).toMatchObject({ message: "no", requestId: "req-header" });
+    expect(responseStatusOf(error)).toBe(403);
+  });
+
+  test("HEAD 404 and 403 with empty bodies keep status and requestId", async () => {
+    const notFound = await Effect.runPromise(
+      parsePutObject({
+        status: 404,
+        statusText: "Not Found",
+        headers: { "x-amz-request-id": "req-404" },
+        body: "",
+      }).pipe(Effect.flip),
+    );
+    expect(notFound).toBeInstanceOf(NotFound);
+    expect(notFound).toMatchObject({ requestId: "req-404" });
+    expect(responseStatusOf(notFound)).toBe(404);
+
+    const denied = await Effect.runPromise(
+      parsePutObject({
+        status: 403,
+        statusText: "Forbidden",
+        headers: { "x-amz-request-id": "req-403" },
+        body: "",
+      }).pipe(Effect.flip),
+    );
+    expect(denied).toBeInstanceOf(AccessDenied);
+    expect(denied).toMatchObject({ requestId: "req-403" });
+    expect(responseStatusOf(denied)).toBe(403);
+  });
+
+  for (const status of [429, 503]) {
+    test(`${status} SlowDown carries Retry-After as retryAfter`, async () => {
+      const error = await Effect.runPromise(
+        parsePutObject({
+          status,
+          statusText: "Slow Down",
+          headers: { "retry-after": "2", "x-amz-request-id": "req-slow" },
+          body: "<Error><Code>SlowDown</Code><Message>Try later</Message></Error>",
+        }).pipe(Effect.flip),
+      );
+      expect(error).toBeInstanceOf(SlowDown);
+      expect(error).toMatchObject({ message: "Try later", requestId: "req-slow" });
+      expect(Duration.toMillis((error as unknown as SlowDown).retryAfter)).toBe(2_000);
+      expect(responseStatusOf(error)).toBe(status);
+    });
+  }
+
+  test("HTML SlowDown carries Retry-After and requestId", async () => {
+    const error = await Effect.runPromise(
+      parsePutObject({
+        status: 503,
+        statusText: "Service Unavailable",
+        headers: { "retry-after": "3", "x-amz-request-id": "req-html" },
+        body: "<html><li>Code: SlowDown</li><li>Message: slow</li></html>",
+      }).pipe(Effect.flip),
+    );
+    expect(error).toBeInstanceOf(SlowDown);
+    expect(error).toMatchObject({ message: "slow", requestId: "req-html" });
+    expect(Duration.toMillis((error as unknown as SlowDown).retryAfter)).toBe(3_000);
+  });
+
+  test("a typed error keeps x-amzn-requestid from the response headers", async () => {
+    const error = await Effect.runPromise(
+      parsePutObject({
+        status: 403,
+        statusText: "Forbidden",
+        headers: { "x-amzn-requestid": "req-amzn" },
+        body: "<Error><Code>AccessDenied</Code><Message>no</Message></Error>",
+      }).pipe(Effect.flip),
+    );
+    expect(error).toBeInstanceOf(AccessDenied);
+    expect(error).toMatchObject({ message: "no", requestId: "req-amzn" });
+  });
+
+  test("a typed error without a requestId member is left unchanged", async () => {
+    const error = await Effect.runPromise(
+      parseCreateFunction({
+        ...invalidParameterResponse("bad"),
+        headers: {
+          ...invalidParameterResponse("bad").headers,
+          "x-amz-request-id": "req-lambda",
+        },
+      }).pipe(Effect.flip),
+    );
+    expect(error).toBeInstanceOf(InvalidParameterValueException);
+    expect((error as unknown as { requestId?: string }).requestId).toBeUndefined();
+  });
+
+  test("a non-retryable typed error does not gain retryAfter", async () => {
+    const error = await Effect.runPromise(
+      parsePutObject({
+        status: 403,
+        statusText: "Forbidden",
+        headers: { "retry-after": "2" },
+        body: "<Error><Code>AccessDenied</Code><Message>no</Message></Error>",
+      }).pipe(Effect.flip),
+    );
+    expect(error).toBeInstanceOf(AccessDenied);
+    expect((error as unknown as { retryAfter?: unknown }).retryAfter).toBeUndefined();
+  });
+
+  test("Retry-After is read case-insensitively", async () => {
+    const error = await Effect.runPromise(
+      parsePutObject({
+        status: 503,
+        statusText: "Service Unavailable",
+        headers: { "Retry-After": "7" },
+        body: "<Error><Code>SlowDown</Code><Message>Try later</Message></Error>",
+      }).pipe(Effect.flip),
+    );
+    expect(error).toBeInstanceOf(SlowDown);
+    expect(Duration.toMillis((error as unknown as SlowDown).retryAfter)).toBe(7_000);
+  });
+
+  test("a malformed 429 keeps requestId and Retry-After on ParseError", async () => {
+    const error = await Effect.runPromise(
+      parsePutObject({
+        status: 429,
+        statusText: "Too Many Requests",
+        headers: { "retry-after": "2", "x-amz-request-id": "req-parse" },
+        body: "<html><body>Too Many Requests</body></html>",
+      }).pipe(Effect.flip),
+    );
+    expect(error).toBeInstanceOf(ParseError);
+    expect(error).toMatchObject({ requestId: "req-parse" });
+    expect(Duration.toMillis((error as unknown as ParseError).retryAfter!)).toBe(2_000);
+    expect(responseStatusOf(error)).toBe(429);
+  });
+
+  test("a 2xx error document keeps requestId and Retry-After on UnknownAwsError", async () => {
+    const error = await Effect.runPromise(
+      parsePutObject({
+        status: 200,
+        statusText: "OK",
+        headers: { "retry-after": "2", "x-amz-request-id": "req-200" },
+        body: "<Error><Code>SomethingNew</Code><Message>m</Message></Error>",
+      }).pipe(Effect.flip),
+    );
+    expect((error as unknown as { _tag?: string })._tag).toBe("UnknownAwsError");
+    expect(error).toMatchObject({ requestId: "req-200" });
+    expect(Duration.toMillis((error as { retryAfter?: Duration.Duration }).retryAfter!)).toBe(
+      2_000,
+    );
+  });
+
+  test("a hand-written common error keeps requestId and Retry-After", async () => {
+    const error = await Effect.runPromise(
+      parsePutObject({
+        status: 503,
+        statusText: "Service Unavailable",
+        headers: { "retry-after": "5", "x-amz-request-id": "req-common" },
+        body: "",
+      }).pipe(Effect.flip),
+    );
+    expect(error).toBeInstanceOf(ServiceUnavailable);
+    expect(error).toMatchObject({ requestId: "req-common" });
+    expect(Duration.toMillis((error as unknown as ServiceUnavailable).retryAfter!)).toBe(5_000);
+    expect(responseStatusOf(error)).toBe(503);
+  });
+
+  test("a code-less 5xx InternalError keeps requestId and Retry-After", async () => {
+    const error = await Effect.runPromise(
+      parsePutObject({
+        status: 502,
+        statusText: "Bad Gateway",
+        headers: { "retry-after": "6", "x-amz-request-id": "req-502" },
+        body: "<html><body>Bad Gateway</body></html>",
+      }).pipe(Effect.flip),
+    );
+    expect(error).toBeInstanceOf(InternalError);
+    expect(error).toMatchObject({ requestId: "req-502" });
+    expect(Duration.toMillis((error as unknown as InternalError).retryAfter!)).toBe(6_000);
+    expect(responseStatusOf(error)).toBe(502);
+  });
+
+  test("UnknownAwsError reads RequestID from the body and x-amzn-requestid from headers", async () => {
+    const fromBody = await Effect.runPromise(
+      parsePutObject({
+        status: 400,
+        statusText: "Bad Request",
+        headers: {},
+        body: "<Error><Code>SomethingNew</Code><Message>m</Message><RequestID>req-upper</RequestID></Error>",
+      }).pipe(Effect.flip),
+    );
+    expect(fromBody).toMatchObject({ requestId: "req-upper" });
+
+    const fromHeader = await Effect.runPromise(
+      parsePutObject({
+        status: 400,
+        statusText: "Bad Request",
+        headers: { "x-amzn-requestid": "req-amzn" },
+        body: "<Error><Code>SomethingNew</Code><Message>m</Message></Error>",
+      }).pipe(Effect.flip),
+    );
+    expect(fromHeader).toMatchObject({ requestId: "req-amzn" });
+  });
+
+  test("UnknownAwsError keeps its fields and carries requestId and retryAfter", async () => {
+    const error = await Effect.runPromise(
+      parsePutObject({
+        status: 503,
+        statusText: "Service Unavailable",
+        headers: { "x-amz-request-id": "req-unknown", "retry-after": "4" },
+        body: "<Error><Code>SomethingNew</Code><Message>m</Message></Error>",
+      }).pipe(Effect.flip),
+    );
+    expect((error as unknown as { _tag?: string })._tag).toBe("UnknownAwsError");
+    expect(error).toMatchObject({
+      status: 503,
+      code: "SomethingNew",
+      message: "m",
+      requestId: "req-unknown",
+    });
+    expect(Duration.toMillis((error as { retryAfter?: Duration.Duration }).retryAfter!)).toBe(
+      4_000,
+    );
+    expect((error as { body?: unknown }).body).toMatchObject({
+      Message: "m",
+      RequestId: "req-unknown",
+    });
+    expect(responseStatusOf(error)).toBe(503);
+  });
 });
 
 const internalKmsMessage = "Internal KMS service error. Try again.";
