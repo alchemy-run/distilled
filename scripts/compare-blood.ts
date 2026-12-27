@@ -1770,10 +1770,11 @@ for (const arg of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
       const source = readFileSync(path.join(repo, "blood", pkg, "operations.blood"), "utf8");
       const generic = new Set([...source.matchAll(/^pub fn (\S+)<T: /gm)].map((m) => m[1]));
       // A mutation is never retried, so what one reply becomes shows in it.
-      const mutations = source
-        .split(/^pub fn /m)
-        .filter((f) => f.includes("max_attempts = .Some(1)"));
-      const once = new Set(mutations.map((f) => /^[\w#]+/.exec(f)![0]));
+      const once = new Set(
+        [...source.matchAll(/^priv const \w+: Vec<distilled\.Spec> = [^]*?^pub fn ([\w#]+)/gm)]
+          .filter((m) => m[0].includes('.Str("mutation")'))
+          .map((m) => m[1]),
+      );
       if (process.argv.includes("--responses"))
         made.samples = made.samples.filter((s) => once.has(/\.([\w#]+)\(/.exec(s.call)![1]));
       for (const s of made.samples)
