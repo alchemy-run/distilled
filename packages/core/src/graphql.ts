@@ -371,10 +371,21 @@ const fieldsOf = (typeRef: TypeRef): Record<string, FieldMeta> => {
 const isScalarTypeRef = (type: TypeRef): boolean =>
   type.tag === "scalar" || (type.tag === "list" && isScalarTypeRef(type.of));
 
+export interface DirectiveMeta {
+  readonly name: string;
+  readonly argTypes?: ArgMeta;
+}
+
+export interface SelDirective {
+  readonly name: string;
+  readonly args: Record<string, string> | undefined;
+}
+
 export interface SelNode {
   field: string;
   alias: string | undefined;
   args: Record<string, string> | undefined;
+  directives?: ReadonlyArray<SelDirective>;
   children: Map<string, SelNode>;
   isScalar: boolean;
   isList: boolean;
@@ -589,6 +600,8 @@ type RootExpr = {
   /** The root field's GraphQL type, for example `[Project!]!`. */
   readonly wireType?: string;
   readonly check?: ScalarCheck;
+  /** Field directives supported or required on this root field. */
+  readonly directives?: ReadonlyArray<DirectiveMeta>;
 };
 
 type PropExpr = {
@@ -802,6 +815,8 @@ export interface RootOptions {
   /** The root field's GraphQL type, for example `[Project!]!`. */
   readonly type?: string;
   readonly check?: ScalarCheck;
+  /** Field directives supported or required on this root field. */
+  readonly directives?: ReadonlyArray<DirectiveMeta>;
 }
 
 const rootExpr = (
@@ -825,6 +840,7 @@ const rootExpr = (
   ...(options.sensitive ? { sensitive: true } : {}),
   ...(options.type ? { wireType: options.type } : {}),
   ...(options.check ? { check: options.check } : {}),
+  ...(options.directives?.length ? { directives: options.directives } : {}),
 });
 
 export const root = <Value, Error = never>(
@@ -957,6 +973,68 @@ const bindArgsOrThrow = (
   return hasArgs ? bound : undefined;
 };
 
+const bindDirectivesOrThrow = (
+  forest: Forest,
+  field: string,
+  rawDirectives: unknown,
+  directiveSpecs: ReadonlyArray<DirectiveMeta> | undefined,
+): ReadonlyArray<SelDirective> | undefined => {
+  if (
+    rawDirectives === undefined &&
+    (directiveSpecs === undefined || directiveSpecs.length === 0)
+  ) {
+    return undefined;
+  }
+  if (rawDirectives !== undefined && !isRecord(rawDirectives)) {
+    throw new GqlError(`${field}: $directives must be an object`);
+  }
+  const provided = isRecord(rawDirectives) ? rawDirectives : {};
+  const specs = directiveSpecs ?? [];
+  const byName = new Map(specs.map((d) => [d.name, d]));
+  for (const name of Object.keys(provided)) {
+    if (!byName.has(name)) throw new GqlError(`${field} takes no directive "@${name}"`);
+  }
+  const out: SelDirective[] = [];
+  for (const spec of specs) {
+    const val = provided[spec.name];
+    const requiredArgs = Object.entries(spec.argTypes ?? {}).filter(([, t]) => t.endsWith("!"));
+    if (val === undefined) {
+      if (requiredArgs.length > 0) {
+        throw new GqlError(`${field} requires directive "@${spec.name}"`);
+      }
+      continue;
+    }
+    if (val === false) {
+      if (requiredArgs.length > 0) {
+        throw new GqlError(`${field} requires directive "@${spec.name}"`);
+      }
+      continue;
+    }
+    if (val === true) {
+      if (requiredArgs.length > 0) {
+        throw new GqlError(
+          `${field} directive "@${spec.name}" requires argument "${requiredArgs[0]![0]}"`,
+        );
+      }
+      out.push({ name: spec.name, args: undefined });
+      continue;
+    }
+    if (!isRecord(val)) {
+      throw new GqlError(`${field} directive "@${spec.name}" value must be an object or boolean`);
+    }
+    for (const [argName] of requiredArgs) {
+      if (val[argName] === undefined) {
+        throw new GqlError(`${field} directive "@${spec.name}" requires argument "${argName}"`);
+      }
+    }
+    out.push({
+      name: spec.name,
+      args: bindArgsOrThrow(forest, `${field} @${spec.name}`, val, spec.argTypes),
+    });
+  }
+  return out.length > 0 ? out : undefined;
+};
+
 const ensureChildOrThrow = (
   forest: Forest,
   parent: SelNode,
@@ -964,6 +1042,7 @@ const ensureChildOrThrow = (
   options: {
     args?: Record<string, unknown>;
     argTypes?: ArgMeta;
+    directives?: ReadonlyArray<DirectiveMeta>;
     isScalar?: boolean;
     isList?: boolean;
     sensitive?: boolean;
@@ -971,8 +1050,15 @@ const ensureChildOrThrow = (
     check?: ScalarCheck;
   },
 ): SelNode => {
-  const args = unwrapRedactedDeep(options.args) as Record<string, unknown> | undefined;
-  const key = args === undefined ? field : `${field}:${stableStringifyOrThrow(args)}`;
+  const rawArgs = unwrapRedactedDeep(options.args) as Record<string, unknown> | undefined;
+  let fieldArgs: Record<string, unknown> | undefined = rawArgs;
+  let rawDirectives: unknown;
+  if (rawArgs !== undefined && Object.hasOwn(rawArgs, "$directives")) {
+    const { $directives, ...rest } = rawArgs;
+    rawDirectives = $directives;
+    fieldArgs = Object.keys(rest).length > 0 ? rest : undefined;
+  }
+  const key = rawArgs === undefined ? field : `${field}:${stableStringifyOrThrow(rawArgs)}`;
   const existing = parent.children.get(key);
   if (existing) return existing;
   const taken = new Set([...parent.children.values()].map((c) => c.alias ?? c.field));
@@ -982,10 +1068,13 @@ const ensureChildOrThrow = (
       alias = `${field}_${forest.aliasI++}`;
     } while (taken.has(alias));
   }
+  const boundArgs = bindArgsOrThrow(forest, field, fieldArgs, options.argTypes);
+  const boundDirectives = bindDirectivesOrThrow(forest, field, rawDirectives, options.directives);
   const sel: SelNode = {
     field,
     alias,
-    args: bindArgsOrThrow(forest, field, args, options.argTypes),
+    args: boundArgs,
+    ...(boundDirectives !== undefined ? { directives: boundDirectives } : {}),
     children: new Map(),
     isScalar: options.isScalar ?? false,
     isList: options.isList ?? false,
@@ -1025,6 +1114,7 @@ const paintAbsOrThrow = (forest: Forest, expr: Expr): Path => {
       const node = ensureChildOrThrow(forest, forest.roots, expr.field, {
         args: expr.args,
         argTypes: expr.argTypes,
+        directives: expr.directives,
         // Leaf roots (`projectDelete: Boolean!`) take no sub-selection.
         isScalar: isScalarTypeRef(expr.type),
         isList: expr.type.tag === "list" && !expr.connection,
@@ -1239,6 +1329,18 @@ const printChildren = (node: SelNode, indent: number): string => {
         .map(([argName, varName]) => `${argName}: $${varName}`)
         .join(", ");
       head += `(${printed})`;
+    }
+    if (child.directives && child.directives.length > 0) {
+      for (const directive of child.directives) {
+        if (directive.args && Object.keys(directive.args).length > 0) {
+          const printed = Object.entries(directive.args)
+            .map(([argName, varName]) => `${argName}: $${varName}`)
+            .join(", ");
+          head += ` @${directive.name}(${printed})`;
+        } else {
+          head += ` @${directive.name}`;
+        }
+      }
     }
     if (child.isScalar) lines.push(`${pad}${head}`);
     else {
@@ -2041,9 +2143,29 @@ export const queryFn =
 // `pageInfo { hasNextPage endCursor }` next to `edges`, and stops when
 // `hasNextPage` is false.
 
+const rootOf = (expr: Expr): RootExpr | undefined => {
+  switch (expr._tag) {
+    case "Root":
+      return expr;
+    case "Prop":
+    case "MapValue":
+    case "MapItems":
+    case "Filter":
+    case "FlatMap":
+      return rootOf(expr.parent);
+    case "Item":
+      return rootOf(expr.list);
+    case "Literal":
+      return undefined;
+  }
+};
+
 /** The connection a paged query reads, below any list-level Map/Filter. */
 const connectionOfOrThrow = (expr: Expr): RootExpr | PropExpr => {
   const base = graphqlBaseOrThrow(expr);
+  if (rootOf(base)?.op === "mutation") {
+    throw new GqlError(`Query.pages cannot paginate a mutation (${printExpr(base)})`);
+  }
   const isConnection =
     (base._tag === "Root" && base.connection === true) ||
     (base._tag === "Prop" && base.field.kind === "connection");
@@ -2053,6 +2175,11 @@ const connectionOfOrThrow = (expr: Expr): RootExpr | PropExpr => {
   const argTypes = base._tag === "Root" ? base.argTypes : base.field.argTypes;
   if (!argTypes || !("after" in argTypes)) {
     throw new GqlError(`${printExpr(base)} takes no "after" cursor`);
+  }
+  if (base.args?.last !== undefined || base.args?.before !== undefined) {
+    throw new GqlError(
+      `Query.pages paginates forward via "after" and cannot be combined with "last" or "before"`,
+    );
   }
   return base as RootExpr | PropExpr;
 };
@@ -2125,18 +2252,28 @@ const fetchPage = <Item>(
       | ReadonlyArray<UnwrapOpaqueScalar<Item>>
       | null
       | undefined;
-    const info = readPath(data, [...connectionPath, "pageInfo"]) as
-      | { hasNextPage?: boolean; endCursor?: string | null }
-      | null
-      | undefined;
-    const cursor = info?.endCursor ?? null;
-    if (info?.hasNextPage !== true) {
-      // A path that crosses a list: `readPath` returned its `GqlError`,
-      // which has no `hasNextPage`.
-      if (info instanceof GqlError) return yield* info;
+    const connectionValue = readPath(data, connectionPath);
+    if (connectionValue instanceof GqlError) return yield* connectionValue;
+    if (connectionValue == null) {
       return [items ?? [], Option.none<PageState>()] as const;
     }
-    if (cursor === null || cursor === state.after || state.seen.has(cursor)) {
+    const info = isRecord(connectionValue) ? connectionValue.pageInfo : undefined;
+    if (!isRecord(info) || typeof info.hasNextPage !== "boolean") {
+      return yield* new GraphQLPaginationError({
+        message: `${printExpr(connection)} returned missing or invalid pageInfo`,
+        cursor: null,
+      });
+    }
+    if (info.hasNextPage !== true) {
+      return [items ?? [], Option.none<PageState>()] as const;
+    }
+    const cursor = typeof info.endCursor === "string" ? info.endCursor : null;
+    if (
+      cursor === null ||
+      cursor.length === 0 ||
+      cursor === state.after ||
+      state.seen.has(cursor)
+    ) {
       return yield* new GraphQLPaginationError({
         message: `${printExpr(connection)} returned a non-advancing cursor`,
         cursor,
@@ -2174,7 +2311,7 @@ export const pagesQuery = <Item, Error>(
         >(
           {
             after: typeof after === "string" ? after : undefined,
-            seen: new Set(),
+            seen: new Set(typeof after === "string" && after.length > 0 ? [after] : []),
           },
           (state) =>
             fetchPage(query, connection, state).pipe(

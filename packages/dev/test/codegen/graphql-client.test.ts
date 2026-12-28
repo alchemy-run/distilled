@@ -582,4 +582,36 @@ describe("GraphQL Query SDK generator", () => {
     );
     expect(() => graphqlTypeString({ kind: "NON_NULL" })).toThrow("Incomplete GraphQL NON_NULL");
   });
+
+  test("emits composite roots for unions with __typename and typed field directives", () => {
+    const withUnionAndDirective = {
+      ...fixture,
+      types: fixture.types.map((type) =>
+        type.name === "Query"
+          ? {
+              ...type,
+              fields: [...type.fields!, field("search", named("SearchResult", "UNION"))],
+            }
+          : type,
+      ),
+    };
+    const model = convertGraphQLClient(withUnionAndDirective);
+    applyOperation(model, {
+      op: "add",
+      path: "/types/Mutation/fields/projectCreate/directives",
+      value: [{ name: "idempotent", args: { key: { type: "String!" } } }],
+    });
+    validateGraphQLModel(model);
+    const output = generateGraphQLClient(model, options);
+    expect(output).toContain(
+      'export type SearchResult = ({ readonly __typename: "Project" } & Project) | ({ readonly __typename: "User" } & User);',
+    );
+    expect(output).toContain('root("query", "search", SearchResult');
+    expect(output).not.toContain('rootLeaf("query", "search"');
+    expect(output).toContain(
+      "readonly $directives: { readonly idempotent: { readonly key: string } }",
+    );
+    expect(output).toContain('directives: [{ name: "idempotent", argTypes: { key: "String!" } }]');
+    expect(() => stripTypeScriptTypes(output)).not.toThrow();
+  });
 });
