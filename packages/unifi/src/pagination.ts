@@ -4,8 +4,8 @@
  * Network and Mobility lists take `offset` and `limit` (Network: default 25,
  * max 200) and Network answers `{ offset, limit, count, totalCount, data:
  * [...] }`. Nothing in the response points at the next page, so the
- * traversal advances `offset` by what it received. The token- and
- * cursor-paged lists (Site Manager, Carrier Fabric) use core's strategies.
+ * traversal advances `offset` by what it received. The token-paged lists
+ * (Site Manager) use core's strategies.
  */
 
 import {

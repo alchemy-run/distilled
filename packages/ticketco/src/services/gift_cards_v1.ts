@@ -135,6 +135,7 @@ export interface CreateGiftCardLockRequest {
   id: string;
   /** Related resources to include (e.g. gift_card) */
   include__?: string | undefined;
+  idempotencyKey?: string | undefined;
   data?: CreateGiftCardLockRequestData | undefined;
 }
 export type GiftCardLockDataType = "gift_card_locks";
@@ -168,6 +169,8 @@ export interface CreateLockRequest {
   account_id: string;
   /** Related resources to include (e.g. gift_card) */
   include__?: string | undefined;
+  /** Unique idempotency key for deduplication */
+  idempotencyKey?: string | undefined;
   /** The reference number of the gift card */
   ref_number: string;
   /** Amount to lock. Omit to lock the full available balance. */
@@ -624,6 +627,9 @@ function __c4(j: number): any {
           account_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           include__: S.optional(S.String.pipe(T.Query("include[]"))),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           data: S.optional(__S(33, __c4, 1)),
         }).pipe(
           T.Http({ method: "POST", uri: "/gift_cards/v1/{account_id}/{id}/locks", code: 200 }),
@@ -686,6 +692,9 @@ function __c8(j: number): any {
         S.Struct({
           account_id: S.String.pipe(T.Label()),
           include__: S.optional(S.String.pipe(T.Query("include[]"))),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           ref_number: S.String,
           amount: S.optional(S.NullOr(S.Number)),
         }).pipe(T.Http({ method: "POST", uri: "/gift_cards/v1/{account_id}/locks", code: 200 })),

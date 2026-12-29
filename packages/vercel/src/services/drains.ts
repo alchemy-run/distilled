@@ -178,6 +178,8 @@ export interface CreateDrainRequestDeliveryCase0 {
   headers: CreateDrainRequestDeliveryCase0HeadersMap;
   secret?: Redacted.Redacted<string> | undefined;
   auth?: CreateDrainRequestDeliveryCase0Auth | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`. */
+  staticIp?: boolean | undefined;
 }
 export interface CreateDrainRequestDeliveryCase1Endpoint {
   traces: string;
@@ -196,6 +198,8 @@ export interface CreateDrainRequestDeliveryCase1 {
   headers: CreateDrainRequestDeliveryCase1HeadersMap;
   secret?: Redacted.Redacted<string> | undefined;
   auth?: CreateDrainRequestDeliveryCase1Auth | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`. */
+  staticIp?: boolean | undefined;
 }
 export type CreateDrainRequestDeliveryCase2Encoding = "json" | "ndjson";
 export type CreateDrainRequestDeliveryCase2Compression = "gzip" | "none";
@@ -1773,6 +1777,8 @@ export interface TestDrainRequestDeliveryCase0 {
   headers: TestDrainRequestDeliveryCase0HeadersMap;
   secret?: Redacted.Redacted<string> | undefined;
   auth?: TestDrainRequestDeliveryCase0Auth | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`. */
+  staticIp?: boolean | undefined;
 }
 export type TestDrainRequestDeliveryCase1Endpoint = CreateDrainRequestDeliveryCase1Endpoint;
 export type TestDrainRequestDeliveryCase1Encoding = "proto" | "json";
@@ -1789,6 +1795,8 @@ export interface TestDrainRequestDeliveryCase1 {
   headers: TestDrainRequestDeliveryCase1HeadersMap;
   secret?: Redacted.Redacted<string> | undefined;
   auth?: TestDrainRequestDeliveryCase1Auth | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`. */
+  staticIp?: boolean | undefined;
 }
 export type TestDrainRequestDeliveryCase2Encoding = "json" | "ndjson";
 export type TestDrainRequestDeliveryCase2Compression = "gzip" | "none";
@@ -1901,6 +1909,8 @@ export interface UpdateDrainRequestDeliveryCase0 {
   headers: UpdateDrainRequestDeliveryCase0HeadersMap;
   secret?: Redacted.Redacted<string> | undefined;
   auth?: UpdateDrainRequestDeliveryCase0Auth | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`. */
+  staticIp?: boolean | undefined;
 }
 export type UpdateDrainRequestDeliveryCase1Endpoint = CreateDrainRequestDeliveryCase1Endpoint;
 export type UpdateDrainRequestDeliveryCase1Encoding = "proto" | "json";
@@ -1917,6 +1927,8 @@ export interface UpdateDrainRequestDeliveryCase1 {
   headers: UpdateDrainRequestDeliveryCase1HeadersMap;
   secret?: Redacted.Redacted<string> | undefined;
   auth?: UpdateDrainRequestDeliveryCase1Auth | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`. */
+  staticIp?: boolean | undefined;
 }
 export type UpdateDrainRequestDeliveryCase2Encoding = "json" | "ndjson";
 export type UpdateDrainRequestDeliveryCase2Compression = "gzip" | "none";

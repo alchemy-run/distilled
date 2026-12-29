@@ -152,12 +152,39 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-/** BareMetalAdminClusterOperationsConfig specifies the admin cluster's observability infrastructure. */
-export interface BareMetalAdminClusterOperationsConfig {
-  /** Whether collection of application logs/metrics should be enabled (in addition to system logs/metrics). */
-  enableApplicationLogs?: boolean | undefined;
+/** BareMetalAdminManualLbConfig represents configuration parameters for a manual load balancer. */
+export interface BareMetalAdminManualLbConfig {
+  /** Whether manual load balancing is enabled. */
+  enabled?: boolean | undefined;
 }
+export type StringList = Array<string>;
+/** BareMetalAdminBgpPeerConfig represents configuration parameters for a Border Gateway Protocol (BGP) peer. */
+export interface BareMetalAdminBgpPeerConfig {
+  /** Required. BGP autonomous system number (ASN) for the network that contains the external peer device. */
+  asn?: string | undefined;
+  /** The IP address of the control plane node that connects to the external peer. If you don't specify any control plane nodes, all control plane nodes can connect to the external peer. If you specify one or more IP addresses, only the nodes specified participate in peering sessions. */
+  controlPlaneNodes?: StringList | undefined;
+  /** Required. The IP address of the external peer device. */
+  ipAddress?: string | undefined;
+}
+export type BareMetalAdminBgpPeerConfigList = Array<BareMetalAdminBgpPeerConfig>;
+export type NodeTaintEffectEnum =
+  | "EFFECT_UNSPECIFIED"
+  | "NO_SCHEDULE"
+  | "PREFER_NO_SCHEDULE"
+  | "NO_EXECUTE";
+/** NodeTaint applied to every Kubernetes node in a node pool. Kubernetes taints can be used together with tolerations to control how workloads are scheduled to your nodes. Node taints are permanent. */
+export interface NodeTaint {
+  /** Key associated with the effect. */
+  key?: string | undefined;
+  /** Value associated with the effect. */
+  value?: string | undefined;
+  /** The taint effect. */
+  effect?: NodeTaintEffectEnum | (string & {}) | undefined;
+}
+export type NodeTaintList = Array<NodeTaint>;
 export type StringMap = { [key: string]: string | undefined };
+export type BareMetalNodePoolConfigOperatingSystemEnum = "OPERATING_SYSTEM_UNSPECIFIED" | "LINUX";
 /** BareMetalNodeConfig lists machine addresses to access Nodes. */
 export interface BareMetalNodeConfig {
   /** The labels assigned to this node. An object containing a list of key/value pairs. The labels here, unioned with the labels set on BareMetalNodePoolConfig are the set of labels that will be applied to the node. If there are any conflicts, the BareMetalNodeConfig labels take precedence. Example: { "name": "wrench", "mass": "1.3kg", "count": "3" }. */
@@ -166,91 +193,56 @@ export interface BareMetalNodeConfig {
   nodeIp?: string | undefined;
 }
 export type BareMetalNodeConfigList = Array<BareMetalNodeConfig>;
-export type NodeTaintEffectEnum =
-  | "EFFECT_UNSPECIFIED"
-  | "NO_SCHEDULE"
-  | "PREFER_NO_SCHEDULE"
-  | "NO_EXECUTE";
-/** NodeTaint applied to every Kubernetes node in a node pool. Kubernetes taints can be used together with tolerations to control how workloads are scheduled to your nodes. Node taints are permanent. */
-export interface NodeTaint {
-  /** Value associated with the effect. */
-  value?: string | undefined;
-  /** The taint effect. */
-  effect?: NodeTaintEffectEnum | (string & {}) | undefined;
-  /** Key associated with the effect. */
-  key?: string | undefined;
-}
-export type NodeTaintList = Array<NodeTaint>;
 /** KubeletConfig defines the modifiable kubelet configurations for bare metal machines. Note: this list includes fields supported in GKE (see https://cloud.google.com/kubernetes-engine/docs/how-to/node-system-config#kubelet-options). */
 export interface BareMetalKubeletConfig {
   /** Prevents the Kubelet from pulling multiple images at a time. We recommend *not* changing the default value on nodes that run docker daemon with version < 1.9 or an Another Union File System (Aufs) storage backend. Issue https://github.com/kubernetes/kubernetes/issues/10959 has more details. */
   serializeImagePullsDisabled?: boolean | undefined;
-  /** The maximum size of bursty pulls, temporarily allows pulls to burst to this number, while still not exceeding registry_pull_qps. The value must not be a negative number. Updating this field may impact scalability by changing the amount of traffic produced by image pulls. Defaults to 10. */
-  registryBurst?: number | undefined;
   /** The limit of registry pulls per second. Setting this value to 0 means no limit. Updating this field may impact scalability by changing the amount of traffic produced by image pulls. Defaults to 5. */
   registryPullQps?: number | undefined;
+  /** The maximum size of bursty pulls, temporarily allows pulls to burst to this number, while still not exceeding registry_pull_qps. The value must not be a negative number. Updating this field may impact scalability by changing the amount of traffic produced by image pulls. Defaults to 10. */
+  registryBurst?: number | undefined;
 }
-export type BareMetalNodePoolConfigOperatingSystemEnum = "OPERATING_SYSTEM_UNSPECIFIED" | "LINUX";
 /** BareMetalNodePoolConfig describes the configuration of all nodes within a given bare metal node pool. */
 export interface BareMetalNodePoolConfig {
-  /** Required. The list of machine addresses in the bare metal node pool. */
-  nodeConfigs?: BareMetalNodeConfigList | undefined;
   /** The initial taints assigned to nodes of this node pool. */
   taints?: NodeTaintList | undefined;
-  /** The modifiable kubelet configurations for the bare metal machines. */
-  kubeletConfig?: BareMetalKubeletConfig | undefined;
-  /** Specifies the nodes operating system (default: LINUX). */
-  operatingSystem?: BareMetalNodePoolConfigOperatingSystemEnum | (string & {}) | undefined;
   /** The labels assigned to nodes of this node pool. An object containing a list of key/value pairs. Example: { "name": "wrench", "mass": "1.3kg", "count": "3" }. */
   labels?: StringMap | undefined;
+  /** Specifies the nodes operating system (default: LINUX). */
+  operatingSystem?: BareMetalNodePoolConfigOperatingSystemEnum | (string & {}) | undefined;
+  /** Required. The list of machine addresses in the bare metal node pool. */
+  nodeConfigs?: BareMetalNodeConfigList | undefined;
+  /** The modifiable kubelet configurations for the bare metal machines. */
+  kubeletConfig?: BareMetalKubeletConfig | undefined;
 }
-/** BareMetalAdminControlPlaneNodePoolConfig specifies the control plane node pool configuration. We have a control plane specific node pool config so that we can flexible about supporting control plane specific fields in the future. */
-export interface BareMetalAdminControlPlaneNodePoolConfig {
-  /** Required. The generic configuration for a node pool running the control plane. */
+/** Specifies the load balancer's node pool configuration. */
+export interface BareMetalAdminLoadBalancerNodePoolConfig {
+  /** The generic configuration for a node pool running a load balancer. */
   nodePoolConfig?: BareMetalNodePoolConfig | undefined;
 }
-/** BareMetalAdminApiServerArgument represents an arg name->value pair. Only a subset of customized flags are supported. Please refer to the API server documentation below to know the exact format: https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/ */
-export interface BareMetalAdminApiServerArgument {
-  /** Required. The argument name as it appears on the API Server command line please make sure to remove the leading dashes. */
-  argument?: string | undefined;
-  /** Required. The value of the arg as it will be passed to the API Server command line. */
-  value?: string | undefined;
+/** Represents an IP pool used by the load balancer. */
+export interface BareMetalAdminLoadBalancerAddressPool {
+  /** If true, prevent IP addresses from being automatically assigned. */
+  manualAssign?: boolean | undefined;
+  /** Required. The name of the address pool. */
+  pool?: string | undefined;
+  /** Required. The addresses that are part of this pool. Each address must be either in the CIDR form (1.2.3.0/24) or range form (1.2.3.1-1.2.3.5). */
+  addresses?: StringList | undefined;
+  /** If true, avoid using IPs ending in .0 or .255. This avoids buggy consumer devices mistakenly dropping IPv4 traffic for those special IP addresses. */
+  avoidBuggyIps?: boolean | undefined;
 }
-export type BareMetalAdminApiServerArgumentList = Array<BareMetalAdminApiServerArgument>;
-/** BareMetalAdminControlPlaneConfig specifies the control plane configuration. */
-export interface BareMetalAdminControlPlaneConfig {
-  /** Required. Configures the node pool running the control plane. If specified the corresponding NodePool will be created for the cluster's control plane. The NodePool will have the same name and namespace as the cluster. */
-  controlPlaneNodePoolConfig?: BareMetalAdminControlPlaneNodePoolConfig | undefined;
-  /** Customizes the default API server args. Only a subset of customized flags are supported. Please refer to the API server documentation below to know the exact format: https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/ */
-  apiServerArgs?: BareMetalAdminApiServerArgumentList | undefined;
-}
-/** BareMetalAdminWorkloadNodeConfig specifies the workload node configurations. */
-export interface BareMetalAdminWorkloadNodeConfig {
-  /** The maximum number of pods a node can run. The size of the CIDR range assigned to the node will be derived from this parameter. By default 110 Pods are created per Node. Upper bound is 250 for both HA and non-HA admin cluster. Lower bound is 64 for non-HA admin cluster and 32 for HA admin cluster. */
-  maxPodsPerNode?: string | undefined;
-}
-export type StringList = Array<string>;
-/** BareMetalAdminMaintenanceConfig specifies configurations to put bare metal Admin cluster CRs nodes in and out of maintenance. */
-export interface BareMetalAdminMaintenanceConfig {
-  /** Required. All IPv4 address from these ranges will be placed into maintenance mode. Nodes in maintenance mode will be cordoned and drained. When both of these are true, the "baremetal.cluster.gke.io/maintenance" annotation will be set on the node resource. */
-  maintenanceAddressCidrBlocks?: StringList | undefined;
-}
-/** BareMetalAdminProxyConfig specifies the cluster proxy configuration. */
-export interface BareMetalAdminProxyConfig {
-  /** A list of IPs, hostnames, and domains that should skip the proxy. Examples: ["127.0.0.1", "example.com", ".corp", "localhost"]. */
-  noProxy?: StringList | undefined;
-  /** Required. Specifies the address of your proxy server. Examples: `http://domain` WARNING: Do not provide credentials in the format `http://(username:password@)domain` these will be rejected by the server. */
-  uri?: string | undefined;
-}
-/** Fleet related configuration. Fleets are a Google Cloud concept for logically organizing clusters, letting you use and manage multi-cluster capabilities and apply consistent policies across your systems. See [Anthos Fleets](`https://cloud.google.com/anthos/multicluster-management/fleets`) for more details on Anthos multi-cluster capabilities using Fleets. ## */
-export interface Fleet {
-  /** Output only. The name of the managed fleet Membership resource associated to this cluster. Membership names are formatted as `projects//locations//memberships/`. */
-  membership?: string | undefined;
-}
-/** BareMetalAdminManualLbConfig represents configuration parameters for a manual load balancer. */
-export interface BareMetalAdminManualLbConfig {
-  /** Whether manual load balancing is enabled. */
-  enabled?: boolean | undefined;
+export type BareMetalAdminLoadBalancerAddressPoolList =
+  Array<BareMetalAdminLoadBalancerAddressPool>;
+/** BareMetalAdminBgpLbConfig represents configuration parameters for a Border Gateway Protocol (BGP) load balancer. */
+export interface BareMetalAdminBgpLbConfig {
+  /** Required. The list of BGP peers that the cluster will connect to. At least one peer must be configured for each control plane node. Control plane nodes will connect to these peers to advertise the control plane VIP. The Services load balancer also uses these peers by default. This field can be updated after cluster creation. */
+  bgpPeerConfigs?: BareMetalAdminBgpPeerConfigList | undefined;
+  /** Specifies the node pool running data plane load balancing. L2 connectivity is required among nodes in this pool. If missing, the control plane node pool is used for data plane load balancing. */
+  loadBalancerNodePoolConfig?: BareMetalAdminLoadBalancerNodePoolConfig | undefined;
+  /** Required. AddressPools is a list of non-overlapping IP pools used by load balancer typed services. All addresses must be routable to load balancer nodes. IngressVIP must be included in the pools. */
+  addressPools?: BareMetalAdminLoadBalancerAddressPoolList | undefined;
+  /** Required. BGP autonomous system number (ASN) of the cluster. This field can be updated after cluster creation. */
+  asn?: string | undefined;
 }
 /** BareMetalAdminVipConfig for bare metal load balancer configurations. */
 export interface BareMetalAdminVipConfig {
@@ -262,101 +254,116 @@ export interface BareMetalAdminPortConfig {
   /** The port that control plane hosted load balancers will listen on. */
   controlPlaneLoadBalancerPort?: number | undefined;
 }
-/** BareMetalAdminBgpPeerConfig represents configuration parameters for a Border Gateway Protocol (BGP) peer. */
-export interface BareMetalAdminBgpPeerConfig {
-  /** Required. BGP autonomous system number (ASN) for the network that contains the external peer device. */
-  asn?: string | undefined;
-  /** Required. The IP address of the external peer device. */
-  ipAddress?: string | undefined;
-  /** The IP address of the control plane node that connects to the external peer. If you don't specify any control plane nodes, all control plane nodes can connect to the external peer. If you specify one or more IP addresses, only the nodes specified participate in peering sessions. */
-  controlPlaneNodes?: StringList | undefined;
-}
-export type BareMetalAdminBgpPeerConfigList = Array<BareMetalAdminBgpPeerConfig>;
-/** Specifies the load balancer's node pool configuration. */
-export interface BareMetalAdminLoadBalancerNodePoolConfig {
-  /** The generic configuration for a node pool running a load balancer. */
-  nodePoolConfig?: BareMetalNodePoolConfig | undefined;
-}
-/** Represents an IP pool used by the load balancer. */
-export interface BareMetalAdminLoadBalancerAddressPool {
-  /** If true, avoid using IPs ending in .0 or .255. This avoids buggy consumer devices mistakenly dropping IPv4 traffic for those special IP addresses. */
-  avoidBuggyIps?: boolean | undefined;
-  /** Required. The addresses that are part of this pool. Each address must be either in the CIDR form (1.2.3.0/24) or range form (1.2.3.1-1.2.3.5). */
-  addresses?: StringList | undefined;
-  /** If true, prevent IP addresses from being automatically assigned. */
-  manualAssign?: boolean | undefined;
-  /** Required. The name of the address pool. */
-  pool?: string | undefined;
-}
-export type BareMetalAdminLoadBalancerAddressPoolList =
-  Array<BareMetalAdminLoadBalancerAddressPool>;
-/** BareMetalAdminBgpLbConfig represents configuration parameters for a Border Gateway Protocol (BGP) load balancer. */
-export interface BareMetalAdminBgpLbConfig {
-  /** Required. BGP autonomous system number (ASN) of the cluster. This field can be updated after cluster creation. */
-  asn?: string | undefined;
-  /** Required. The list of BGP peers that the cluster will connect to. At least one peer must be configured for each control plane node. Control plane nodes will connect to these peers to advertise the control plane VIP. The Services load balancer also uses these peers by default. This field can be updated after cluster creation. */
-  bgpPeerConfigs?: BareMetalAdminBgpPeerConfigList | undefined;
-  /** Specifies the node pool running data plane load balancing. L2 connectivity is required among nodes in this pool. If missing, the control plane node pool is used for data plane load balancing. */
-  loadBalancerNodePoolConfig?: BareMetalAdminLoadBalancerNodePoolConfig | undefined;
-  /** Required. AddressPools is a list of non-overlapping IP pools used by load balancer typed services. All addresses must be routable to load balancer nodes. IngressVIP must be included in the pools. */
-  addressPools?: BareMetalAdminLoadBalancerAddressPoolList | undefined;
-}
 /** BareMetalAdminLoadBalancerConfig specifies the load balancer configuration. */
 export interface BareMetalAdminLoadBalancerConfig {
   /** Manually configured load balancers. */
   manualLbConfig?: BareMetalAdminManualLbConfig | undefined;
+  /** Configuration for BGP typed load balancers. */
+  bgpLbConfig?: BareMetalAdminBgpLbConfig | undefined;
   /** The VIPs used by the load balancer. */
   vipConfig?: BareMetalAdminVipConfig | undefined;
   /** Configures the ports that the load balancer will listen on. */
   portConfig?: BareMetalAdminPortConfig | undefined;
-  /** Configuration for BGP typed load balancers. */
-  bgpLbConfig?: BareMetalAdminBgpLbConfig | undefined;
 }
-export type ValidationCheckResultStateEnum =
-  | "STATE_UNKNOWN"
-  | "STATE_FAILURE"
-  | "STATE_SKIPPED"
-  | "STATE_FATAL"
-  | "STATE_WARNING";
-/** ValidationCheckResult defines the details about the validation check. */
-export interface ValidationCheckResult {
-  /** The validation check state. */
-  state?: ValidationCheckResultStateEnum | (string & {}) | undefined;
-  /** A human-readable message of the check failure. */
+/** Version describes the number of nodes at a given version under a resource. */
+export interface Version {
+  /** Resource version. */
+  version?: string | undefined;
+  /** Number of machines under the above version. */
+  count?: string | undefined;
+}
+export type VersionList = Array<Version>;
+/** Versions describes the mapping of a given version to the number of machines under this version. */
+export interface Versions {
+  /** Shows the mapping of a given version to the number of machines under this version. */
+  versions?: VersionList | undefined;
+}
+export type ResourceConditionStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "STATE_TRUE"
+  | "STATE_FALSE"
+  | "STATE_UNKNOWN";
+/** ResourceCondition provides a standard mechanism for higher-level status reporting from controller. */
+export interface ResourceCondition {
+  /** Human-readable message indicating details about last transition. */
+  message?: string | undefined;
+  /** Type of the condition. (e.g., ClusterRunning, NodePoolRunning or ServerSidePreflightReady) */
+  type?: string | undefined;
+  /** Machine-readable message indicating details about last transition. */
   reason?: string | undefined;
-  /** Detailed failure information, which might be unformatted. */
-  details?: string | undefined;
-  /** The description of the validation check. */
-  description?: string | undefined;
-  /** The category of the validation. */
-  category?: string | undefined;
+  /** Last time the condition transit from one status to another. */
+  lastTransitionTime?: string | undefined;
+  /** state of the condition. */
+  state?: ResourceConditionStateEnum | (string & {}) | undefined;
 }
-export type ValidationCheckResultList = Array<ValidationCheckResult>;
-/** ValidationCheckStatus defines the detailed validation check status. */
-export interface ValidationCheckStatus {
-  /** Individual checks which failed as part of the Preflight check execution. */
-  result?: ValidationCheckResultList | undefined;
+export type ResourceConditionList = Array<ResourceCondition>;
+/** ResourceStatus describes why a cluster or node pool has a certain status. (e.g., ERROR or DEGRADED). */
+export interface ResourceStatus {
+  /** Reflect current version of the resource. */
+  version?: string | undefined;
+  /** Shows the mapping of a given version to the number of machines under this version. */
+  versions?: Versions | undefined;
+  /** Human-friendly representation of the error message from controller. The error message can be temporary as the controller controller creates a cluster or node pool. If the error message persists for a longer period of time, it can be used to surface error message to indicate real problems requiring user intervention. */
+  errorMessage?: string | undefined;
+  /** ResourceCondition provide a standard mechanism for higher-level status reporting from controller. */
+  conditions?: ResourceConditionList | undefined;
 }
-export type ValidationCheckOptionEnum =
-  | "OPTIONS_UNSPECIFIED"
-  | "SKIP_VALIDATION_CHECK_BLOCKING"
-  | "SKIP_VALIDATION_ALL";
-export type ValidationCheckScenarioEnum = "SCENARIO_UNSPECIFIED" | "CREATE" | "UPDATE";
-/** ValidationCheck represents the result of preflight check. */
-export interface ValidationCheck {
-  /** Output only. The detailed validation check status. */
-  status?: ValidationCheckStatus | undefined;
-  /** Options used for the validation check */
-  option?: ValidationCheckOptionEnum | (string & {}) | undefined;
-  /** Output only. The scenario when the preflight checks were run. */
-  scenario?: ValidationCheckScenarioEnum | (string & {}) | undefined;
+export type BinaryAuthorizationEvaluationModeEnum =
+  | "EVALUATION_MODE_UNSPECIFIED"
+  | "DISABLED"
+  | "PROJECT_SINGLETON_POLICY_ENFORCE";
+/** Configuration for Binary Authorization. */
+export interface BinaryAuthorization {
+  /** Mode of operation for binauthz policy evaluation. If unspecified, defaults to DISABLED. */
+  evaluationMode?: BinaryAuthorizationEvaluationModeEnum | (string & {}) | undefined;
+}
+/** BareMetalAdminWorkloadNodeConfig specifies the workload node configurations. */
+export interface BareMetalAdminWorkloadNodeConfig {
+  /** The maximum number of pods a node can run. The size of the CIDR range assigned to the node will be derived from this parameter. By default 110 Pods are created per Node. Upper bound is 250 for both HA and non-HA admin cluster. Lower bound is 64 for non-HA admin cluster and 32 for HA admin cluster. */
+  maxPodsPerNode?: string | undefined;
+}
+/** BareMetalAdminDrainingMachine represents the machines that are currently draining. */
+export interface BareMetalAdminDrainingMachine {
+  /** The count of pods yet to drain. */
+  podCount?: number | undefined;
+  /** Draining machine IP address. */
+  nodeIp?: string | undefined;
+}
+export type BareMetalAdminDrainingMachineList = Array<BareMetalAdminDrainingMachine>;
+/** BareMetalAdminDrainedMachine represents the machines that are drained. */
+export interface BareMetalAdminDrainedMachine {
+  /** Drained machine IP address. */
+  nodeIp?: string | undefined;
+}
+export type BareMetalAdminDrainedMachineList = Array<BareMetalAdminDrainedMachine>;
+/** BareMetalAdminMachineDrainStatus represents the status of bare metal node machines that are undergoing drain operations. */
+export interface BareMetalAdminMachineDrainStatus {
+  /** The list of draning machines. */
+  drainingMachines?: BareMetalAdminDrainingMachineList | undefined;
+  /** The list of drained machines. */
+  drainedMachines?: BareMetalAdminDrainedMachineList | undefined;
+}
+/** BareMetalAdminMaintenanceStatus represents the maintenance status for bare metal Admin cluster CR's nodes. */
+export interface BareMetalAdminMaintenanceStatus {
+  /** Represents the status of draining and drained machine nodes. This is used to show the progress of cluster upgrade. */
+  machineDrainStatus?: BareMetalAdminMachineDrainStatus | undefined;
+}
+/** BareMetalAdminClusterOperationsConfig specifies the admin cluster's observability infrastructure. */
+export interface BareMetalAdminClusterOperationsConfig {
+  /** Whether collection of application logs/metrics should be enabled (in addition to system logs/metrics). */
+  enableApplicationLogs?: boolean | undefined;
+}
+/** Specifies operating system operation settings for cluster provisioning. */
+export interface BareMetalAdminOsEnvironmentConfig {
+  /** Whether the package repo should be added when initializing bare metal machines. */
+  packageRepoExcluded?: boolean | undefined;
 }
 /** Specifies the configs for local persistent volumes (PVs). */
 export interface BareMetalLvpConfig {
-  /** Required. The StorageClass name that PVs will be created with. */
-  storageClass?: string | undefined;
   /** Required. The host machine path. */
   path?: string | undefined;
+  /** Required. The StorageClass name that PVs will be created with. */
+  storageClass?: string | undefined;
 }
 /** Specifies the configs for local persistent volumes under a shared file system. */
 export interface BareMetalLvpShareConfig {
@@ -371,27 +378,6 @@ export interface BareMetalAdminStorageConfig {
   lvpNodeMountsConfig?: BareMetalLvpConfig | undefined;
   /** Required. Specifies the config for local PersistentVolumes backed by subdirectories in a shared filesystem. These subdirectores are automatically created during cluster creation. */
   lvpShareConfig?: BareMetalLvpShareConfig | undefined;
-}
-/** BareMetalAdminIslandModeCidrConfig specifies the cluster CIDR configuration while running in island mode. */
-export interface BareMetalAdminIslandModeCidrConfig {
-  /** Required. All pods in the cluster are assigned an RFC1918 IPv4 address from these ranges. This field cannot be changed after creation. */
-  podAddressCidrBlocks?: StringList | undefined;
-  /** Required. All services in the cluster are assigned an RFC1918 IPv4 address from these ranges. This field cannot be changed after creation. */
-  serviceAddressCidrBlocks?: StringList | undefined;
-}
-/** Specifies the multiple networking interfaces cluster configuration. */
-export interface BareMetalAdminMultipleNetworkInterfacesConfig {
-  /** Whether to enable multiple network interfaces for your pods. When set network_config.advanced_networking is automatically set to true. */
-  enabled?: boolean | undefined;
-}
-/** BareMetalAdminNetworkConfig specifies the cluster network configuration. */
-export interface BareMetalAdminNetworkConfig {
-  /** Enables the use of advanced Anthos networking features, such as Bundled Load Balancing with BGP or the egress NAT gateway. Setting configuration for advanced networking features will automatically set this flag. */
-  advancedNetworking?: boolean | undefined;
-  /** Configuration for Island mode CIDR. */
-  islandModeCidr?: BareMetalAdminIslandModeCidrConfig | undefined;
-  /** Configuration for multiple network interfaces. */
-  multipleNetworkInterfacesConfig?: BareMetalAdminMultipleNetworkInterfacesConfig | undefined;
 }
 /** ClusterUser configures user principals for an RBAC policy. */
 export interface ClusterUser {
@@ -409,93 +395,26 @@ export interface BareMetalAdminSecurityConfig {
   /** Configures user access to the admin cluster. */
   authorization?: Authorization | undefined;
 }
-/** Specifies the node access related settings for the bare metal admin cluster. */
-export interface BareMetalAdminNodeAccessConfig {
-  /** Required. LoginUser is the user name used to access node machines. It defaults to "root" if not set. */
-  loginUser?: string | undefined;
+/** BareMetalAdminIslandModeCidrConfig specifies the cluster CIDR configuration while running in island mode. */
+export interface BareMetalAdminIslandModeCidrConfig {
+  /** Required. All pods in the cluster are assigned an RFC1918 IPv4 address from these ranges. This field cannot be changed after creation. */
+  podAddressCidrBlocks?: StringList | undefined;
+  /** Required. All services in the cluster are assigned an RFC1918 IPv4 address from these ranges. This field cannot be changed after creation. */
+  serviceAddressCidrBlocks?: StringList | undefined;
 }
-export type ResourceConditionStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "STATE_TRUE"
-  | "STATE_FALSE"
-  | "STATE_UNKNOWN";
-/** ResourceCondition provides a standard mechanism for higher-level status reporting from controller. */
-export interface ResourceCondition {
-  /** Type of the condition. (e.g., ClusterRunning, NodePoolRunning or ServerSidePreflightReady) */
-  type?: string | undefined;
-  /** Last time the condition transit from one status to another. */
-  lastTransitionTime?: string | undefined;
-  /** Machine-readable message indicating details about last transition. */
-  reason?: string | undefined;
-  /** Human-readable message indicating details about last transition. */
-  message?: string | undefined;
-  /** state of the condition. */
-  state?: ResourceConditionStateEnum | (string & {}) | undefined;
+/** Specifies the multiple networking interfaces cluster configuration. */
+export interface BareMetalAdminMultipleNetworkInterfacesConfig {
+  /** Whether to enable multiple network interfaces for your pods. When set network_config.advanced_networking is automatically set to true. */
+  enabled?: boolean | undefined;
 }
-export type ResourceConditionList = Array<ResourceCondition>;
-/** Version describes the number of nodes at a given version under a resource. */
-export interface Version {
-  /** Resource version. */
-  version?: string | undefined;
-  /** Number of machines under the above version. */
-  count?: string | undefined;
-}
-export type VersionList = Array<Version>;
-/** Versions describes the mapping of a given version to the number of machines under this version. */
-export interface Versions {
-  /** Shows the mapping of a given version to the number of machines under this version. */
-  versions?: VersionList | undefined;
-}
-/** ResourceStatus describes why a cluster or node pool has a certain status. (e.g., ERROR or DEGRADED). */
-export interface ResourceStatus {
-  /** ResourceCondition provide a standard mechanism for higher-level status reporting from controller. */
-  conditions?: ResourceConditionList | undefined;
-  /** Reflect current version of the resource. */
-  version?: string | undefined;
-  /** Human-friendly representation of the error message from controller. The error message can be temporary as the controller controller creates a cluster or node pool. If the error message persists for a longer period of time, it can be used to surface error message to indicate real problems requiring user intervention. */
-  errorMessage?: string | undefined;
-  /** Shows the mapping of a given version to the number of machines under this version. */
-  versions?: Versions | undefined;
-}
-export type BinaryAuthorizationEvaluationModeEnum =
-  | "EVALUATION_MODE_UNSPECIFIED"
-  | "DISABLED"
-  | "PROJECT_SINGLETON_POLICY_ENFORCE";
-/** Configuration for Binary Authorization. */
-export interface BinaryAuthorization {
-  /** Mode of operation for binauthz policy evaluation. If unspecified, defaults to DISABLED. */
-  evaluationMode?: BinaryAuthorizationEvaluationModeEnum | (string & {}) | undefined;
-}
-/** Specifies operating system operation settings for cluster provisioning. */
-export interface BareMetalAdminOsEnvironmentConfig {
-  /** Whether the package repo should be added when initializing bare metal machines. */
-  packageRepoExcluded?: boolean | undefined;
-}
-/** BareMetalAdminDrainedMachine represents the machines that are drained. */
-export interface BareMetalAdminDrainedMachine {
-  /** Drained machine IP address. */
-  nodeIp?: string | undefined;
-}
-export type BareMetalAdminDrainedMachineList = Array<BareMetalAdminDrainedMachine>;
-/** BareMetalAdminDrainingMachine represents the machines that are currently draining. */
-export interface BareMetalAdminDrainingMachine {
-  /** The count of pods yet to drain. */
-  podCount?: number | undefined;
-  /** Draining machine IP address. */
-  nodeIp?: string | undefined;
-}
-export type BareMetalAdminDrainingMachineList = Array<BareMetalAdminDrainingMachine>;
-/** BareMetalAdminMachineDrainStatus represents the status of bare metal node machines that are undergoing drain operations. */
-export interface BareMetalAdminMachineDrainStatus {
-  /** The list of drained machines. */
-  drainedMachines?: BareMetalAdminDrainedMachineList | undefined;
-  /** The list of draning machines. */
-  drainingMachines?: BareMetalAdminDrainingMachineList | undefined;
-}
-/** BareMetalAdminMaintenanceStatus represents the maintenance status for bare metal Admin cluster CR's nodes. */
-export interface BareMetalAdminMaintenanceStatus {
-  /** Represents the status of draining and drained machine nodes. This is used to show the progress of cluster upgrade. */
-  machineDrainStatus?: BareMetalAdminMachineDrainStatus | undefined;
+/** BareMetalAdminNetworkConfig specifies the cluster network configuration. */
+export interface BareMetalAdminNetworkConfig {
+  /** Configuration for Island mode CIDR. */
+  islandModeCidr?: BareMetalAdminIslandModeCidrConfig | undefined;
+  /** Enables the use of advanced Anthos networking features, such as Bundled Load Balancing with BGP or the egress NAT gateway. Setting configuration for advanced networking features will automatically set this flag. */
+  advancedNetworking?: boolean | undefined;
+  /** Configuration for multiple network interfaces. */
+  multipleNetworkInterfacesConfig?: BareMetalAdminMultipleNetworkInterfacesConfig | undefined;
 }
 export type BareMetalAdminClusterStateEnum =
   | "STATE_UNSPECIFIED"
@@ -505,78 +424,159 @@ export type BareMetalAdminClusterStateEnum =
   | "STOPPING"
   | "ERROR"
   | "DEGRADED";
+/** Specifies the node access related settings for the bare metal admin cluster. */
+export interface BareMetalAdminNodeAccessConfig {
+  /** Required. LoginUser is the user name used to access node machines. It defaults to "root" if not set. */
+  loginUser?: string | undefined;
+}
+/** BareMetalAdminMaintenanceConfig specifies configurations to put bare metal Admin cluster CRs nodes in and out of maintenance. */
+export interface BareMetalAdminMaintenanceConfig {
+  /** Required. All IPv4 address from these ranges will be placed into maintenance mode. Nodes in maintenance mode will be cordoned and drained. When both of these are true, the "baremetal.cluster.gke.io/maintenance" annotation will be set on the node resource. */
+  maintenanceAddressCidrBlocks?: StringList | undefined;
+}
+/** Fleet related configuration. Fleets are a Google Cloud concept for logically organizing clusters, letting you use and manage multi-cluster capabilities and apply consistent policies across your systems. See [Anthos Fleets](`https://cloud.google.com/anthos/multicluster-management/fleets`) for more details on Anthos multi-cluster capabilities using Fleets. ## */
+export interface Fleet {
+  /** Output only. The name of the managed fleet Membership resource associated to this cluster. Membership names are formatted as `projects//locations//memberships/`. */
+  membership?: string | undefined;
+}
+/** BareMetalAdminProxyConfig specifies the cluster proxy configuration. */
+export interface BareMetalAdminProxyConfig {
+  /** Required. Specifies the address of your proxy server. Examples: `http://domain` WARNING: Do not provide credentials in the format `http://(username:password@)domain` these will be rejected by the server. */
+  uri?: string | undefined;
+  /** A list of IPs, hostnames, and domains that should skip the proxy. Examples: ["127.0.0.1", "example.com", ".corp", "localhost"]. */
+  noProxy?: StringList | undefined;
+}
+export type ValidationCheckOptionEnum =
+  | "OPTIONS_UNSPECIFIED"
+  | "SKIP_VALIDATION_CHECK_BLOCKING"
+  | "SKIP_VALIDATION_ALL";
+export type ValidationCheckScenarioEnum = "SCENARIO_UNSPECIFIED" | "CREATE" | "UPDATE";
+export type ValidationCheckResultStateEnum =
+  | "STATE_UNKNOWN"
+  | "STATE_FAILURE"
+  | "STATE_SKIPPED"
+  | "STATE_FATAL"
+  | "STATE_WARNING";
+/** ValidationCheckResult defines the details about the validation check. */
+export interface ValidationCheckResult {
+  /** A human-readable message of the check failure. */
+  reason?: string | undefined;
+  /** The description of the validation check. */
+  description?: string | undefined;
+  /** Detailed failure information, which might be unformatted. */
+  details?: string | undefined;
+  /** The validation check state. */
+  state?: ValidationCheckResultStateEnum | (string & {}) | undefined;
+  /** The category of the validation. */
+  category?: string | undefined;
+}
+export type ValidationCheckResultList = Array<ValidationCheckResult>;
+/** ValidationCheckStatus defines the detailed validation check status. */
+export interface ValidationCheckStatus {
+  /** Individual checks which failed as part of the Preflight check execution. */
+  result?: ValidationCheckResultList | undefined;
+}
+/** ValidationCheck represents the result of preflight check. */
+export interface ValidationCheck {
+  /** Options used for the validation check */
+  option?: ValidationCheckOptionEnum | (string & {}) | undefined;
+  /** Output only. The scenario when the preflight checks were run. */
+  scenario?: ValidationCheckScenarioEnum | (string & {}) | undefined;
+  /** Output only. The detailed validation check status. */
+  status?: ValidationCheckStatus | undefined;
+}
+/** BareMetalAdminApiServerArgument represents an arg name->value pair. Only a subset of customized flags are supported. Please refer to the API server documentation below to know the exact format: https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/ */
+export interface BareMetalAdminApiServerArgument {
+  /** Required. The argument name as it appears on the API Server command line please make sure to remove the leading dashes. */
+  argument?: string | undefined;
+  /** Required. The value of the arg as it will be passed to the API Server command line. */
+  value?: string | undefined;
+}
+export type BareMetalAdminApiServerArgumentList = Array<BareMetalAdminApiServerArgument>;
+/** BareMetalAdminControlPlaneNodePoolConfig specifies the control plane node pool configuration. We have a control plane specific node pool config so that we can flexible about supporting control plane specific fields in the future. */
+export interface BareMetalAdminControlPlaneNodePoolConfig {
+  /** Required. The generic configuration for a node pool running the control plane. */
+  nodePoolConfig?: BareMetalNodePoolConfig | undefined;
+}
+/** BareMetalAdminControlPlaneConfig specifies the control plane configuration. */
+export interface BareMetalAdminControlPlaneConfig {
+  /** Customizes the default API server args. Only a subset of customized flags are supported. Please refer to the API server documentation below to know the exact format: https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/ */
+  apiServerArgs?: BareMetalAdminApiServerArgumentList | undefined;
+  /** Required. Configures the node pool running the control plane. If specified the corresponding NodePool will be created for the cluster's control plane. The NodePool will have the same name and namespace as the cluster. */
+  controlPlaneNodePoolConfig?: BareMetalAdminControlPlaneNodePoolConfig | undefined;
+}
 /** Resource that represents a bare metal admin cluster. */
 export interface BareMetalAdminCluster {
-  /** Output only. The unique identifier of the bare metal admin cluster. */
-  uid?: string | undefined;
-  /** Cluster operations configuration. */
-  clusterOperations?: BareMetalAdminClusterOperationsConfig | undefined;
-  /** Annotations on the bare metal admin cluster. This field has the same restrictions as Kubernetes annotations. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (_), dots (.), and alphanumerics between. */
-  annotations?: StringMap | undefined;
-  /** Control plane configuration. */
-  controlPlane?: BareMetalAdminControlPlaneConfig | undefined;
-  /** Workload node configuration. */
-  nodeConfig?: BareMetalAdminWorkloadNodeConfig | undefined;
-  /** Output only. The time at which this bare metal admin cluster was created. */
-  createTime?: string | undefined;
-  /** Maintenance configuration. */
-  maintenanceConfig?: BareMetalAdminMaintenanceConfig | undefined;
-  /** Proxy configuration. */
-  proxy?: BareMetalAdminProxyConfig | undefined;
-  /** Output only. Fleet configuration for the cluster. */
-  fleet?: Fleet | undefined;
-  /** Immutable. The bare metal admin cluster resource name. */
-  name?: string | undefined;
-  /** Output only. The time at which this bare metal admin cluster was deleted. If the resource is not deleted, this must be empty */
-  deleteTime?: string | undefined;
-  /** Output only. The time at which this bare metal admin cluster was last updated. */
-  updateTime?: string | undefined;
   /** Load balancer configuration. */
   loadBalancer?: BareMetalAdminLoadBalancerConfig | undefined;
-  /** Output only. ValidationCheck representing the result of the preflight check. */
-  validationCheck?: ValidationCheck | undefined;
-  /** Storage configuration. */
-  storage?: BareMetalAdminStorageConfig | undefined;
-  /** Output only. If set, there are currently changes in flight to the bare metal Admin Cluster. */
-  reconciling?: boolean | undefined;
-  /** Network configuration. */
-  networkConfig?: BareMetalAdminNetworkConfig | undefined;
-  /** Security related configuration. */
-  securityConfig?: BareMetalAdminSecurityConfig | undefined;
-  /** Node access related configurations. */
-  nodeAccessConfig?: BareMetalAdminNodeAccessConfig | undefined;
-  /** Output only. The IP address name of bare metal admin cluster's API server. */
-  endpoint?: string | undefined;
-  /** The Anthos clusters on bare metal version for the bare metal admin cluster. */
-  bareMetalVersion?: string | undefined;
-  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. Allows clients to perform consistent read-modify-writes through optimistic concurrency control. */
-  etag?: string | undefined;
-  /** Output only. ResourceStatus representing detailed cluster status. */
-  status?: ResourceStatus | undefined;
-  /** Binary Authorization related configurations. */
-  binaryAuthorization?: BinaryAuthorization | undefined;
-  /** OS environment related configurations. */
-  osEnvironmentConfig?: BareMetalAdminOsEnvironmentConfig | undefined;
   /** Output only. The object name of the bare metal cluster custom resource. This field is used to support conflicting names when enrolling existing clusters to the API. When used as a part of cluster enrollment, this field will differ from the ID in the resource name. For new clusters, this field will match the user provided cluster name and be visible in the last component of the resource name. It is not modifiable. All users should use this name to access their cluster using gkectl or kubectl and should expect to see the local name when viewing admin cluster controller logs. */
   localName?: string | undefined;
+  /** Output only. ResourceStatus representing detailed cluster status. */
+  status?: ResourceStatus | undefined;
+  /** Immutable. The bare metal admin cluster resource name. */
+  name?: string | undefined;
+  /** Binary Authorization related configurations. */
+  binaryAuthorization?: BinaryAuthorization | undefined;
+  /** Workload node configuration. */
+  nodeConfig?: BareMetalAdminWorkloadNodeConfig | undefined;
+  /** Output only. The IP address name of bare metal admin cluster's API server. */
+  endpoint?: string | undefined;
+  /** Output only. The time at which this bare metal admin cluster was deleted. If the resource is not deleted, this must be empty */
+  deleteTime?: string | undefined;
   /** Output only. MaintenanceStatus representing state of maintenance. */
   maintenanceStatus?: BareMetalAdminMaintenanceStatus | undefined;
-  /** A human readable description of this bare metal admin cluster. */
-  description?: string | undefined;
+  /** Output only. The time at which this bare metal admin cluster was created. */
+  createTime?: string | undefined;
+  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. Allows clients to perform consistent read-modify-writes through optimistic concurrency control. */
+  etag?: string | undefined;
+  /** Cluster operations configuration. */
+  clusterOperations?: BareMetalAdminClusterOperationsConfig | undefined;
+  /** OS environment related configurations. */
+  osEnvironmentConfig?: BareMetalAdminOsEnvironmentConfig | undefined;
+  /** Storage configuration. */
+  storage?: BareMetalAdminStorageConfig | undefined;
+  /** Security related configuration. */
+  securityConfig?: BareMetalAdminSecurityConfig | undefined;
+  /** Network configuration. */
+  networkConfig?: BareMetalAdminNetworkConfig | undefined;
   /** Output only. The current state of the bare metal admin cluster. */
   state?: BareMetalAdminClusterStateEnum | (string & {}) | undefined;
+  /** Node access related configurations. */
+  nodeAccessConfig?: BareMetalAdminNodeAccessConfig | undefined;
+  /** Output only. If set, there are currently changes in flight to the bare metal Admin Cluster. */
+  reconciling?: boolean | undefined;
+  /** Maintenance configuration. */
+  maintenanceConfig?: BareMetalAdminMaintenanceConfig | undefined;
+  /** Annotations on the bare metal admin cluster. This field has the same restrictions as Kubernetes annotations. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (_), dots (.), and alphanumerics between. */
+  annotations?: StringMap | undefined;
+  /** Output only. The time at which this bare metal admin cluster was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. Fleet configuration for the cluster. */
+  fleet?: Fleet | undefined;
+  /** A human readable description of this bare metal admin cluster. */
+  description?: string | undefined;
+  /** Output only. The unique identifier of the bare metal admin cluster. */
+  uid?: string | undefined;
+  /** Proxy configuration. */
+  proxy?: BareMetalAdminProxyConfig | undefined;
+  /** The Anthos clusters on bare metal version for the bare metal admin cluster. */
+  bareMetalVersion?: string | undefined;
+  /** Output only. ValidationCheck representing the result of the preflight check. */
+  validationCheck?: ValidationCheck | undefined;
+  /** Control plane configuration. */
+  controlPlane?: BareMetalAdminControlPlaneConfig | undefined;
 }
 export interface CreateProjectsLocationsBareMetalAdminClustersRequest extends BareMetalAdminCluster {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. If set to true, CLM will force CCFE to persist the cluster resource in RMS when the creation fails during standalone preflight checks. In that case the subsequent create call will fail with "cluster already exists" error and hence a update cluster is required to fix the cluster. */
-  allowPreflightFailure?: boolean | undefined;
+  /** Required. User provided identifier that is used as part of the resource name; must conform to RFC-1034 and additionally restrict to lower-cased letters. This comes out roughly to: /^a-z+[a-z0-9]$/ */
+  bareMetalAdminClusterId?: string | undefined;
   /** Validate the request without actually doing any updates. */
   validateOnly?: boolean | undefined;
   /** Required. The parent of the project and location where the cluster is created in. Format: "projects/{project}/locations/{location}" */
   parent: string;
-  /** Required. User provided identifier that is used as part of the resource name; must conform to RFC-1034 and additionally restrict to lower-cased letters. This comes out roughly to: /^a-z+[a-z0-9]$/ */
-  bareMetalAdminClusterId?: string | undefined;
+  /** Optional. If set to true, CLM will force CCFE to persist the cluster resource in RMS when the creation fails during standalone preflight checks. In that case the subsequent create call will fail with "cluster already exists" error and hence a update cluster is required to fix the cluster. */
+  allowPreflightFailure?: boolean | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
@@ -591,17 +591,120 @@ export interface Status {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
 }
+export type BareMetalClusterUpgradePolicyPolicyEnum =
+  | "NODE_POOL_POLICY_UNSPECIFIED"
+  | "SERIAL"
+  | "CONCURRENT";
+/** BareMetalClusterUpgradePolicy defines the cluster upgrade policy. */
+export interface BareMetalClusterUpgradePolicy {
+  /** Output only. Pause is used to show the upgrade pause status. It's view only for now. */
+  pause?: boolean | undefined;
+  /** Specifies which upgrade policy to use. */
+  policy?: BareMetalClusterUpgradePolicyPolicyEnum | (string & {}) | undefined;
+}
+/** Specifies the VIP config for the bare metal load balancer. */
+export interface BareMetalVipConfig {
+  /** The VIP which you previously set aside for ingress traffic into this bare metal user cluster. */
+  ingressVip?: string | undefined;
+  /** The VIP which you previously set aside for the Kubernetes API of this bare metal user cluster. */
+  controlPlaneVip?: string | undefined;
+}
+/** BareMetalBgpPeerConfig represents configuration parameters for a Border Gateway Protocol (BGP) peer. */
+export type BareMetalBgpPeerConfig = BareMetalAdminBgpPeerConfig;
+export type BareMetalBgpPeerConfigList = Array<BareMetalAdminBgpPeerConfig>;
+/** Represents an IP pool used by the load balancer. */
+export interface BareMetalLoadBalancerAddressPool {
+  /** Required. The name of the address pool. */
+  pool?: string | undefined;
+  /** If true, avoid using IPs ending in .0 or .255. This avoids buggy consumer devices mistakenly dropping IPv4 traffic for those special IP addresses. */
+  avoidBuggyIps?: boolean | undefined;
+  /** If true, prevent IP addresses from being automatically assigned. */
+  manualAssign?: boolean | undefined;
+  /** Required. The addresses that are part of this pool. Each address must be either in the CIDR form (1.2.3.0/24) or range form (1.2.3.1-1.2.3.5). */
+  addresses?: StringList | undefined;
+}
+export type BareMetalLoadBalancerAddressPoolList = Array<BareMetalLoadBalancerAddressPool>;
+/** Specifies the load balancer's node pool configuration. */
+export type BareMetalLoadBalancerNodePoolConfig = BareMetalAdminLoadBalancerNodePoolConfig;
+/** BareMetalBgpLbConfig represents configuration parameters for a Border Gateway Protocol (BGP) load balancer. */
+export interface BareMetalBgpLbConfig {
+  /** Required. BGP autonomous system number (ASN) of the cluster. This field can be updated after cluster creation. */
+  asn?: string | undefined;
+  /** Required. The list of BGP peers that the cluster will connect to. At least one peer must be configured for each control plane node. Control plane nodes will connect to these peers to advertise the control plane VIP. The Services load balancer also uses these peers by default. This field can be updated after cluster creation. */
+  bgpPeerConfigs?: BareMetalBgpPeerConfigList | undefined;
+  /** Required. AddressPools is a list of non-overlapping IP pools used by load balancer typed services. All addresses must be routable to load balancer nodes. IngressVIP must be included in the pools. */
+  addressPools?: BareMetalLoadBalancerAddressPoolList | undefined;
+  /** Specifies the node pool running data plane load balancing. L2 connectivity is required among nodes in this pool. If missing, the control plane node pool is used for data plane load balancing. */
+  loadBalancerNodePoolConfig?: BareMetalAdminLoadBalancerNodePoolConfig | undefined;
+}
+/** Represents configuration parameters for a manual load balancer. */
+export type BareMetalManualLbConfig = BareMetalAdminManualLbConfig;
+/** Specifies load balancer ports for the bare metal user cluster. */
+export type BareMetalPortConfig = BareMetalAdminPortConfig;
+/** Represents configuration parameters for a MetalLB load balancer. */
+export interface BareMetalMetalLbConfig {
+  /** Specifies the node pool running the load balancer. L2 connectivity is required among nodes in this pool. If missing, the control plane node pool is used as the load balancer pool. */
+  loadBalancerNodePoolConfig?: BareMetalAdminLoadBalancerNodePoolConfig | undefined;
+  /** Required. AddressPools is a list of non-overlapping IP pools used by load balancer typed services. All addresses must be routable to load balancer nodes. IngressVIP must be included in the pools. */
+  addressPools?: BareMetalLoadBalancerAddressPoolList | undefined;
+}
+/** Specifies the load balancer configuration. */
+export interface BareMetalLoadBalancerConfig {
+  /** The VIPs used by the load balancer. */
+  vipConfig?: BareMetalVipConfig | undefined;
+  /** Configuration for BGP typed load balancers. When set network_config.advanced_networking is automatically set to true. */
+  bgpLbConfig?: BareMetalBgpLbConfig | undefined;
+  /** Manually configured load balancers. */
+  manualLbConfig?: BareMetalAdminManualLbConfig | undefined;
+  /** Configures the ports that the load balancer will listen on. */
+  portConfig?: BareMetalAdminPortConfig | undefined;
+  /** Configuration for MetalLB load balancers. */
+  metalLbConfig?: BareMetalMetalLbConfig | undefined;
+}
+/** Specifies the cluster CIDR configuration while running in island mode. */
+export interface BareMetalIslandModeCidrConfig {
+  /** Required. All services in the cluster are assigned an RFC1918 IPv4 address from these ranges. This field is mutable after creation starting with version 1.15. */
+  serviceAddressCidrBlocks?: StringList | undefined;
+  /** Required. All pods in the cluster are assigned an RFC1918 IPv4 address from these ranges. This field cannot be changed after creation. */
+  podAddressCidrBlocks?: StringList | undefined;
+}
+/** Specifies the SR-IOV networking operator config. */
+export interface BareMetalSrIovConfig {
+  /** Whether to install the SR-IOV operator. */
+  enabled?: boolean | undefined;
+}
+/** Specifies the multiple networking interfaces cluster configuration. */
+export type BareMetalMultipleNetworkInterfacesConfig =
+  BareMetalAdminMultipleNetworkInterfacesConfig;
+/** Specifies the cluster network configuration. */
+export interface BareMetalNetworkConfig {
+  /** Enables the use of advanced Anthos networking features, such as Bundled Load Balancing with BGP or the egress NAT gateway. Setting configuration for advanced networking features will automatically set this flag. */
+  advancedNetworking?: boolean | undefined;
+  /** Configuration for island mode CIDR. In an island-mode network, nodes have unique IP addresses, but pods don't have unique addresses across clusters. This doesn't cause problems because pods in one cluster never directly communicate with pods in another cluster. Instead, there are gateways that mediate between a pod in one cluster and a pod in another cluster. */
+  islandModeCidr?: BareMetalIslandModeCidrConfig | undefined;
+  /** Configuration for SR-IOV. */
+  srIovConfig?: BareMetalSrIovConfig | undefined;
+  /** Configuration for multiple network interfaces. */
+  multipleNetworkInterfacesConfig?: BareMetalAdminMultipleNetworkInterfacesConfig | undefined;
+}
+/** Specifies operating system settings for cluster provisioning. */
+export interface BareMetalOsEnvironmentConfig {
+  /** Whether the package repo should not be included when initializing bare metal machines. */
+  packageRepoExcluded?: boolean | undefined;
+}
+/** Specifies the bare metal user cluster's observability infrastructure. */
+export type BareMetalClusterOperationsConfig = BareMetalAdminClusterOperationsConfig;
 /** Represents a machine that is currently drained. */
 export type BareMetalDrainedMachine = BareMetalAdminDrainedMachine;
 export type BareMetalDrainedMachineList = Array<BareMetalAdminDrainedMachine>;
@@ -620,6 +723,19 @@ export interface BareMetalMaintenanceStatus {
   /** The maintenance status of node machines. */
   machineDrainStatus?: BareMetalMachineDrainStatus | undefined;
 }
+/** Specifies the security related settings for the bare metal user cluster. */
+export interface BareMetalSecurityConfig {
+  /** Configures user access to the user cluster. */
+  authorization?: Authorization | undefined;
+}
+export type BareMetalClusterStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PROVISIONING"
+  | "RUNNING"
+  | "RECONCILING"
+  | "STOPPING"
+  | "ERROR"
+  | "DEGRADED";
 export type BareMetalWorkloadNodeConfigContainerRuntimeEnum =
   | "CONTAINER_RUNTIME_UNSPECIFIED"
   | "CONTAINERD";
@@ -630,96 +746,10 @@ export interface BareMetalWorkloadNodeConfig {
   /** The maximum number of pods a node can run. The size of the CIDR range assigned to the node will be derived from this parameter. */
   maxPodsPerNode?: string | undefined;
 }
-export type BareMetalClusterStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PROVISIONING"
-  | "RUNNING"
-  | "RECONCILING"
-  | "STOPPING"
-  | "ERROR"
-  | "DEGRADED";
-/** Specifies load balancer ports for the bare metal user cluster. */
-export type BareMetalPortConfig = BareMetalAdminPortConfig;
-/** Represents configuration parameters for a manual load balancer. */
-export type BareMetalManualLbConfig = BareMetalAdminManualLbConfig;
-/** Specifies the VIP config for the bare metal load balancer. */
-export interface BareMetalVipConfig {
-  /** The VIP which you previously set aside for the Kubernetes API of this bare metal user cluster. */
-  controlPlaneVip?: string | undefined;
-  /** The VIP which you previously set aside for ingress traffic into this bare metal user cluster. */
-  ingressVip?: string | undefined;
-}
-/** Represents an IP pool used by the load balancer. */
-export interface BareMetalLoadBalancerAddressPool {
-  /** If true, avoid using IPs ending in .0 or .255. This avoids buggy consumer devices mistakenly dropping IPv4 traffic for those special IP addresses. */
-  avoidBuggyIps?: boolean | undefined;
-  /** If true, prevent IP addresses from being automatically assigned. */
-  manualAssign?: boolean | undefined;
-  /** Required. The name of the address pool. */
-  pool?: string | undefined;
-  /** Required. The addresses that are part of this pool. Each address must be either in the CIDR form (1.2.3.0/24) or range form (1.2.3.1-1.2.3.5). */
-  addresses?: StringList | undefined;
-}
-export type BareMetalLoadBalancerAddressPoolList = Array<BareMetalLoadBalancerAddressPool>;
-/** Specifies the load balancer's node pool configuration. */
-export type BareMetalLoadBalancerNodePoolConfig = BareMetalAdminLoadBalancerNodePoolConfig;
-/** Represents configuration parameters for a MetalLB load balancer. */
-export interface BareMetalMetalLbConfig {
-  /** Required. AddressPools is a list of non-overlapping IP pools used by load balancer typed services. All addresses must be routable to load balancer nodes. IngressVIP must be included in the pools. */
-  addressPools?: BareMetalLoadBalancerAddressPoolList | undefined;
-  /** Specifies the node pool running the load balancer. L2 connectivity is required among nodes in this pool. If missing, the control plane node pool is used as the load balancer pool. */
-  loadBalancerNodePoolConfig?: BareMetalAdminLoadBalancerNodePoolConfig | undefined;
-}
-/** BareMetalBgpPeerConfig represents configuration parameters for a Border Gateway Protocol (BGP) peer. */
-export interface BareMetalBgpPeerConfig {
-  /** The IP address of the control plane node that connects to the external peer. If you don't specify any control plane nodes, all control plane nodes can connect to the external peer. If you specify one or more IP addresses, only the nodes specified participate in peering sessions. */
-  controlPlaneNodes?: StringList | undefined;
-  /** Required. The IP address of the external peer device. */
-  ipAddress?: string | undefined;
-  /** Required. BGP autonomous system number (ASN) for the network that contains the external peer device. */
-  asn?: string | undefined;
-}
-export type BareMetalBgpPeerConfigList = Array<BareMetalBgpPeerConfig>;
-/** BareMetalBgpLbConfig represents configuration parameters for a Border Gateway Protocol (BGP) load balancer. */
-export interface BareMetalBgpLbConfig {
-  /** Required. AddressPools is a list of non-overlapping IP pools used by load balancer typed services. All addresses must be routable to load balancer nodes. IngressVIP must be included in the pools. */
-  addressPools?: BareMetalLoadBalancerAddressPoolList | undefined;
-  /** Required. The list of BGP peers that the cluster will connect to. At least one peer must be configured for each control plane node. Control plane nodes will connect to these peers to advertise the control plane VIP. The Services load balancer also uses these peers by default. This field can be updated after cluster creation. */
-  bgpPeerConfigs?: BareMetalBgpPeerConfigList | undefined;
-  /** Required. BGP autonomous system number (ASN) of the cluster. This field can be updated after cluster creation. */
-  asn?: string | undefined;
-  /** Specifies the node pool running data plane load balancing. L2 connectivity is required among nodes in this pool. If missing, the control plane node pool is used for data plane load balancing. */
-  loadBalancerNodePoolConfig?: BareMetalAdminLoadBalancerNodePoolConfig | undefined;
-}
-/** Specifies the load balancer configuration. */
-export interface BareMetalLoadBalancerConfig {
-  /** Configures the ports that the load balancer will listen on. */
-  portConfig?: BareMetalAdminPortConfig | undefined;
-  /** Manually configured load balancers. */
-  manualLbConfig?: BareMetalAdminManualLbConfig | undefined;
-  /** The VIPs used by the load balancer. */
-  vipConfig?: BareMetalVipConfig | undefined;
-  /** Configuration for MetalLB load balancers. */
-  metalLbConfig?: BareMetalMetalLbConfig | undefined;
-  /** Configuration for BGP typed load balancers. When set network_config.advanced_networking is automatically set to true. */
-  bgpLbConfig?: BareMetalBgpLbConfig | undefined;
-}
-/** Specifies the control plane node pool configuration. */
-export type BareMetalControlPlaneNodePoolConfig = BareMetalAdminControlPlaneNodePoolConfig;
-/** Represents an arg name->value pair. Only a subset of customized flags are supported. For the exact format, refer to the [API server documentation](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/). */
-export interface BareMetalApiServerArgument {
-  /** Required. The value of the arg as it will be passed to the API Server command line. */
-  value?: string | undefined;
-  /** Required. The argument name as it appears on the API Server command line, make sure to remove the leading dashes. */
-  argument?: string | undefined;
-}
-export type BareMetalApiServerArgumentList = Array<BareMetalApiServerArgument>;
-/** Specifies the control plane configuration. */
-export interface BareMetalControlPlaneConfig {
-  /** Required. Configures the node pool running the control plane. */
-  controlPlaneNodePoolConfig?: BareMetalAdminControlPlaneNodePoolConfig | undefined;
-  /** Customizes the default API server args. Only a subset of customized flags are supported. For the exact format, refer to the [API server documentation](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/). */
-  apiServerArgs?: BareMetalApiServerArgumentList | undefined;
+/** Specifies the node access related settings for the bare metal user cluster. */
+export interface BareMetalNodeAccessConfig {
+  /** LoginUser is the user name used to access node machines. It defaults to "root" if not set. */
+  loginUser?: string | undefined;
 }
 /** Specifies the cluster proxy configuration. */
 export interface BareMetalProxyConfig {
@@ -728,156 +758,112 @@ export interface BareMetalProxyConfig {
   /** A list of IPs, hostnames, and domains that should skip the proxy. Examples: ["127.0.0.1", "example.com", ".corp", "localhost"]. */
   noProxy?: StringList | undefined;
 }
-/** Specifies the node access related settings for the bare metal user cluster. */
-export interface BareMetalNodeAccessConfig {
-  /** LoginUser is the user name used to access node machines. It defaults to "root" if not set. */
-  loginUser?: string | undefined;
+/** Represents an arg name->value pair. Only a subset of customized flags are supported. For the exact format, refer to the [API server documentation](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/). */
+export interface BareMetalApiServerArgument {
+  /** Required. The value of the arg as it will be passed to the API Server command line. */
+  value?: string | undefined;
+  /** Required. The argument name as it appears on the API Server command line, make sure to remove the leading dashes. */
+  argument?: string | undefined;
 }
-export type BareMetalClusterUpgradePolicyPolicyEnum =
-  | "NODE_POOL_POLICY_UNSPECIFIED"
-  | "SERIAL"
-  | "CONCURRENT";
-/** BareMetalClusterUpgradePolicy defines the cluster upgrade policy. */
-export interface BareMetalClusterUpgradePolicy {
-  /** Specifies which upgrade policy to use. */
-  policy?: BareMetalClusterUpgradePolicyPolicyEnum | (string & {}) | undefined;
-  /** Output only. Pause is used to show the upgrade pause status. It's view only for now. */
-  pause?: boolean | undefined;
+export type BareMetalApiServerArgumentList = Array<BareMetalApiServerArgument>;
+/** Specifies the control plane node pool configuration. */
+export type BareMetalControlPlaneNodePoolConfig = BareMetalAdminControlPlaneNodePoolConfig;
+/** Specifies the control plane configuration. */
+export interface BareMetalControlPlaneConfig {
+  /** Customizes the default API server args. Only a subset of customized flags are supported. For the exact format, refer to the [API server documentation](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/). */
+  apiServerArgs?: BareMetalApiServerArgumentList | undefined;
+  /** Required. Configures the node pool running the control plane. */
+  controlPlaneNodePoolConfig?: BareMetalAdminControlPlaneNodePoolConfig | undefined;
 }
-/** Specifies the multiple networking interfaces cluster configuration. */
-export type BareMetalMultipleNetworkInterfacesConfig =
-  BareMetalAdminMultipleNetworkInterfacesConfig;
-/** Specifies the cluster CIDR configuration while running in island mode. */
-export interface BareMetalIslandModeCidrConfig {
-  /** Required. All services in the cluster are assigned an RFC1918 IPv4 address from these ranges. This field is mutable after creation starting with version 1.15. */
-  serviceAddressCidrBlocks?: StringList | undefined;
-  /** Required. All pods in the cluster are assigned an RFC1918 IPv4 address from these ranges. This field cannot be changed after creation. */
-  podAddressCidrBlocks?: StringList | undefined;
-}
-/** Specifies the SR-IOV networking operator config. */
-export interface BareMetalSrIovConfig {
-  /** Whether to install the SR-IOV operator. */
-  enabled?: boolean | undefined;
-}
-/** Specifies the cluster network configuration. */
-export interface BareMetalNetworkConfig {
-  /** Configuration for multiple network interfaces. */
-  multipleNetworkInterfacesConfig?: BareMetalAdminMultipleNetworkInterfacesConfig | undefined;
-  /** Configuration for island mode CIDR. In an island-mode network, nodes have unique IP addresses, but pods don't have unique addresses across clusters. This doesn't cause problems because pods in one cluster never directly communicate with pods in another cluster. Instead, there are gateways that mediate between a pod in one cluster and a pod in another cluster. */
-  islandModeCidr?: BareMetalIslandModeCidrConfig | undefined;
-  /** Enables the use of advanced Anthos networking features, such as Bundled Load Balancing with BGP or the egress NAT gateway. Setting configuration for advanced networking features will automatically set this flag. */
-  advancedNetworking?: boolean | undefined;
-  /** Configuration for SR-IOV. */
-  srIovConfig?: BareMetalSrIovConfig | undefined;
+/** BareMetalStorageConfig specifies the cluster storage configuration. */
+export interface BareMetalStorageConfig {
+  /** Required. Specifies the config for local PersistentVolumes backed by subdirectories in a shared filesystem. These subdirectores are automatically created during cluster creation. */
+  lvpShareConfig?: BareMetalLvpShareConfig | undefined;
+  /** Required. Specifies the config for local PersistentVolumes backed by mounted node disks. These disks need to be formatted and mounted by the user, which can be done before or after cluster creation. */
+  lvpNodeMountsConfig?: BareMetalLvpConfig | undefined;
 }
 /** Specifies configurations to put bare metal nodes in and out of maintenance. */
 export type BareMetalMaintenanceConfig = BareMetalAdminMaintenanceConfig;
-/** BareMetalStorageConfig specifies the cluster storage configuration. */
-export type BareMetalStorageConfig = BareMetalAdminStorageConfig;
-/** Specifies operating system settings for cluster provisioning. */
-export interface BareMetalOsEnvironmentConfig {
-  /** Whether the package repo should not be included when initializing bare metal machines. */
-  packageRepoExcluded?: boolean | undefined;
-}
-/** Specifies the bare metal user cluster's observability infrastructure. */
-export type BareMetalClusterOperationsConfig = BareMetalAdminClusterOperationsConfig;
-/** Specifies the security related settings for the bare metal user cluster. */
-export interface BareMetalSecurityConfig {
-  /** Configures user access to the user cluster. */
-  authorization?: Authorization | undefined;
-}
 /** Resource that represents a bare metal user cluster. */
 export interface BareMetalCluster {
-  /** Output only. Detailed cluster status. */
-  status?: ResourceStatus | undefined;
-  /** Output only. The time when the bare metal user cluster was created. */
-  createTime?: string | undefined;
-  /** Output only. Status of on-going maintenance tasks. */
-  maintenanceStatus?: BareMetalMaintenanceStatus | undefined;
-  /** Output only. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. Allows clients to perform consistent read-modify-writes through optimistic concurrency control. */
-  etag?: string | undefined;
-  /** Workload node configuration. */
-  nodeConfig?: BareMetalWorkloadNodeConfig | undefined;
-  /** Output only. The current state of the bare metal user cluster. */
-  state?: BareMetalClusterStateEnum | (string & {}) | undefined;
-  /** Output only. The unique identifier of the bare metal user cluster. */
-  uid?: string | undefined;
-  /** Output only. The result of the preflight check. */
-  validationCheck?: ValidationCheck | undefined;
-  /** Required. Load balancer configuration. */
-  loadBalancer?: BareMetalLoadBalancerConfig | undefined;
-  /** Required. Control plane configuration. */
-  controlPlane?: BareMetalControlPlaneConfig | undefined;
-  /** Annotations on the bare metal user cluster. This field has the same restrictions as Kubernetes annotations. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (_), dots (.), and alphanumerics between. */
-  annotations?: StringMap | undefined;
-  /** Output only. The time when the bare metal user cluster was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. The time when the bare metal user cluster was deleted. If the resource is not deleted, this must be empty */
-  deleteTime?: string | undefined;
   /** Required. The admin cluster this bare metal user cluster belongs to. This is the full resource name of the admin cluster's fleet membership. */
   adminClusterMembership?: string | undefined;
-  /** Required. The Anthos clusters on bare metal version for your user cluster. */
-  bareMetalVersion?: string | undefined;
-  /** Proxy configuration. */
-  proxy?: BareMetalProxyConfig | undefined;
-  /** Node access related configurations. */
-  nodeAccessConfig?: BareMetalNodeAccessConfig | undefined;
-  /** Output only. Fleet configuration for the cluster. */
-  fleet?: Fleet | undefined;
-  /** Immutable. The bare metal user cluster resource name. */
-  name?: string | undefined;
-  /** Output only. The object name of the bare metal user cluster custom resource on the associated admin cluster. This field is used to support conflicting names when enrolling existing clusters to the API. When used as a part of cluster enrollment, this field will differ from the name in the resource name. For new clusters, this field will match the user provided cluster name and be visible in the last component of the resource name. It is not modifiable. When the local name and cluster name differ, the local name is used in the admin cluster controller logs. You use the cluster name when accessing the cluster using bmctl and kubectl. */
-  localName?: string | undefined;
-  /** Output only. The resource name of the bare metal admin cluster managing this user cluster. */
-  adminClusterName?: string | undefined;
-  /** A human readable description of this bare metal user cluster. */
-  description?: string | undefined;
-  /** Output only. The namespace of the cluster. */
-  localNamespace?: string | undefined;
-  /** Output only. If set, there are currently changes in flight to the bare metal user cluster. */
-  reconciling?: boolean | undefined;
   /** The cluster upgrade policy. */
   upgradePolicy?: BareMetalClusterUpgradePolicy | undefined;
-  /** Required. Network configuration. */
-  networkConfig?: BareMetalNetworkConfig | undefined;
-  /** Maintenance configuration. */
-  maintenanceConfig?: BareMetalAdminMaintenanceConfig | undefined;
-  /** Required. Storage configuration. */
-  storage?: BareMetalAdminStorageConfig | undefined;
-  /** Binary Authorization related configurations. */
-  binaryAuthorization?: BinaryAuthorization | undefined;
+  /** Output only. The time when the bare metal user cluster was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. Allows clients to perform consistent read-modify-writes through optimistic concurrency control. */
+  etag?: string | undefined;
   /** Output only. The IP address of the bare metal user cluster's API server. */
   endpoint?: string | undefined;
+  /** Required. Load balancer configuration. */
+  loadBalancer?: BareMetalLoadBalancerConfig | undefined;
+  /** Required. Network configuration. */
+  networkConfig?: BareMetalNetworkConfig | undefined;
   /** OS environment related configurations. */
   osEnvironmentConfig?: BareMetalOsEnvironmentConfig | undefined;
   /** Cluster operations configuration. */
   clusterOperations?: BareMetalAdminClusterOperationsConfig | undefined;
+  /** Output only. Status of on-going maintenance tasks. */
+  maintenanceStatus?: BareMetalMaintenanceStatus | undefined;
+  /** Immutable. The bare metal user cluster resource name. */
+  name?: string | undefined;
+  /** Output only. The unique identifier of the bare metal user cluster. */
+  uid?: string | undefined;
   /** Security related setting configuration. */
   securityConfig?: BareMetalSecurityConfig | undefined;
+  /** Required. The Anthos clusters on bare metal version for your user cluster. */
+  bareMetalVersion?: string | undefined;
+  /** Binary Authorization related configurations. */
+  binaryAuthorization?: BinaryAuthorization | undefined;
+  /** Output only. The time when the bare metal user cluster was deleted. If the resource is not deleted, this must be empty */
+  deleteTime?: string | undefined;
+  /** Output only. The current state of the bare metal user cluster. */
+  state?: BareMetalClusterStateEnum | (string & {}) | undefined;
+  /** Output only. Fleet configuration for the cluster. */
+  fleet?: Fleet | undefined;
+  /** Workload node configuration. */
+  nodeConfig?: BareMetalWorkloadNodeConfig | undefined;
+  /** Output only. The time when the bare metal user cluster was created. */
+  createTime?: string | undefined;
+  /** Node access related configurations. */
+  nodeAccessConfig?: BareMetalNodeAccessConfig | undefined;
+  /** Output only. The namespace of the cluster. */
+  localNamespace?: string | undefined;
+  /** Output only. The object name of the bare metal user cluster custom resource on the associated admin cluster. This field is used to support conflicting names when enrolling existing clusters to the API. When used as a part of cluster enrollment, this field will differ from the name in the resource name. For new clusters, this field will match the user provided cluster name and be visible in the last component of the resource name. It is not modifiable. When the local name and cluster name differ, the local name is used in the admin cluster controller logs. You use the cluster name when accessing the cluster using bmctl and kubectl. */
+  localName?: string | undefined;
+  /** Proxy configuration. */
+  proxy?: BareMetalProxyConfig | undefined;
+  /** Output only. The resource name of the bare metal admin cluster managing this user cluster. */
+  adminClusterName?: string | undefined;
+  /** Output only. Detailed cluster status. */
+  status?: ResourceStatus | undefined;
+  /** A human readable description of this bare metal user cluster. */
+  description?: string | undefined;
+  /** Output only. The result of the preflight check. */
+  validationCheck?: ValidationCheck | undefined;
+  /** Required. Control plane configuration. */
+  controlPlane?: BareMetalControlPlaneConfig | undefined;
+  /** Output only. If set, there are currently changes in flight to the bare metal user cluster. */
+  reconciling?: boolean | undefined;
+  /** Required. Storage configuration. */
+  storage?: BareMetalStorageConfig | undefined;
+  /** Maintenance configuration. */
+  maintenanceConfig?: BareMetalAdminMaintenanceConfig | undefined;
+  /** Annotations on the bare metal user cluster. This field has the same restrictions as Kubernetes annotations. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (_), dots (.), and alphanumerics between. */
+  annotations?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsBareMetalClustersRequest extends BareMetalCluster {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent of the project and location where the cluster is created in. Format: "projects/{project}/locations/{location}" */
-  parent: string;
-  /** Validate the request without actually doing any updates. */
-  validateOnly?: boolean | undefined;
   /** Required. User provided identifier that is used as part of the resource name; must conform to RFC-1034 and additionally restrict to lower-cased letters. This comes out roughly to: /^a-z+[a-z0-9]$/ */
   bareMetalClusterId?: string | undefined;
+  /** Validate the request without actually doing any updates. */
+  validateOnly?: boolean | undefined;
+  /** Required. The parent of the project and location where the cluster is created in. Format: "projects/{project}/locations/{location}" */
+  parent: string;
   /** Optional. If set to true, CLM will force CCFE to persist the cluster resource in RMS when the creation fails during standalone preflight checks. In that case the subsequent create call will fail with "cluster already exists" error and hence a update cluster is required to fix the cluster. */
   allowPreflightFailure?: boolean | undefined;
-}
-/** BareMetalParallelUpgradeConfig defines the parallel upgrade settings for worker node pools. */
-export interface BareMetalParallelUpgradeConfig {
-  /** The maximum number of nodes that can be upgraded at once. */
-  concurrentNodes?: number | undefined;
-  /** The minimum number of nodes that should be healthy and available during an upgrade. If set to the default value of 0, it is possible that none of the nodes will be available during an upgrade. */
-  minimumAvailableNodes?: number | undefined;
-}
-/** BareMetalNodePoolUpgradePolicy defines the node pool upgrade policy. */
-export interface BareMetalNodePoolUpgradePolicy {
-  /** The parallel upgrade settings for worker node pools. */
-  parallelUpgradeConfig?: BareMetalParallelUpgradeConfig | undefined;
 }
 export type BareMetalNodePoolStateEnum =
   | "STATE_UNSPECIFIED"
@@ -887,36 +873,48 @@ export type BareMetalNodePoolStateEnum =
   | "STOPPING"
   | "ERROR"
   | "DEGRADED";
+/** BareMetalParallelUpgradeConfig defines the parallel upgrade settings for worker node pools. */
+export interface BareMetalParallelUpgradeConfig {
+  /** The minimum number of nodes that should be healthy and available during an upgrade. If set to the default value of 0, it is possible that none of the nodes will be available during an upgrade. */
+  minimumAvailableNodes?: number | undefined;
+  /** The maximum number of nodes that can be upgraded at once. */
+  concurrentNodes?: number | undefined;
+}
+/** BareMetalNodePoolUpgradePolicy defines the node pool upgrade policy. */
+export interface BareMetalNodePoolUpgradePolicy {
+  /** The parallel upgrade settings for worker node pools. */
+  parallelUpgradeConfig?: BareMetalParallelUpgradeConfig | undefined;
+}
 /** Resource that represents a bare metal node pool. */
 export interface BareMetalNodePool {
   /** Required. Node pool configuration. */
   nodePoolConfig?: BareMetalNodePoolConfig | undefined;
-  /** The worker node pool upgrade policy. */
-  upgradePolicy?: BareMetalNodePoolUpgradePolicy | undefined;
-  /** Output only. The time at which this bare metal node pool was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. The time at which this bare metal node pool was deleted. If the resource is not deleted, this must be empty */
-  deleteTime?: string | undefined;
-  /** Output only. If set, there are currently changes in flight to the bare metal node pool. */
-  reconciling?: boolean | undefined;
-  /** Output only. The current state of the bare metal node pool. */
-  state?: BareMetalNodePoolStateEnum | (string & {}) | undefined;
-  /** Annotations on the bare metal node pool. This field has the same restrictions as Kubernetes annotations. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (_), dots (.), and alphanumerics between. */
-  annotations?: StringMap | undefined;
-  /** Immutable. The bare metal node pool resource name. */
-  name?: string | undefined;
-  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. Allows clients to perform consistent read-modify-writes through optimistic concurrency control. */
-  etag?: string | undefined;
-  /** Output only. The validation check for the node pool. */
-  validationCheck?: ValidationCheck | undefined;
   /** Output only. ResourceStatus representing the detailed node pool status. */
   status?: ResourceStatus | undefined;
   /** Output only. The time at which this bare metal node pool was created. */
   createTime?: string | undefined;
-  /** Output only. The unique identifier of the bare metal node pool. */
-  uid?: string | undefined;
+  /** Output only. The current state of the bare metal node pool. */
+  state?: BareMetalNodePoolStateEnum | (string & {}) | undefined;
+  /** Output only. The time at which this bare metal node pool was last updated. */
+  updateTime?: string | undefined;
+  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. Allows clients to perform consistent read-modify-writes through optimistic concurrency control. */
+  etag?: string | undefined;
   /** The display name for the bare metal node pool. */
   displayName?: string | undefined;
+  /** Output only. The unique identifier of the bare metal node pool. */
+  uid?: string | undefined;
+  /** Output only. The time at which this bare metal node pool was deleted. If the resource is not deleted, this must be empty */
+  deleteTime?: string | undefined;
+  /** The worker node pool upgrade policy. */
+  upgradePolicy?: BareMetalNodePoolUpgradePolicy | undefined;
+  /** Output only. The validation check for the node pool. */
+  validationCheck?: ValidationCheck | undefined;
+  /** Immutable. The bare metal node pool resource name. */
+  name?: string | undefined;
+  /** Output only. If set, there are currently changes in flight to the bare metal node pool. */
+  reconciling?: boolean | undefined;
+  /** Annotations on the bare metal node pool. This field has the same restrictions as Kubernetes annotations. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (_), dots (.), and alphanumerics between. */
+  annotations?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsBareMetalClustersBareMetalNodePoolsRequest extends BareMetalNodePool {
   /** Selector specifying which fields to include in a partial response. */
@@ -928,89 +926,29 @@ export interface CreateProjectsLocationsBareMetalClustersBareMetalNodePoolsReque
   /** The ID to use for the node pool, which will become the final component of the node pool's resource name. This value must be up to 63 characters, and valid characters are /a-z-/. The value must not be permitted to be a UUID (or UUID-like: anything matching /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i). */
   bareMetalNodePoolId?: string | undefined;
 }
-/** VmwareAdminAuthorizationConfig represents configuration for admin cluster authorization. */
-export interface VmwareAdminAuthorizationConfig {
-  /** For VMware admin clusters, users will be granted the cluster-viewer role on the cluster. */
-  viewerUsers?: ClusterUserList | undefined;
+/** VmwareAdminControlPlaneNodeConfig contains control plane node configuration for VMware admin cluster. */
+export interface VmwareAdminControlPlaneNodeConfig {
+  /** The number of vCPUs for the control-plane node of the admin cluster. */
+  cpus?: string | undefined;
+  /** The number of mebibytes of memory for the control-plane node of the admin cluster. */
+  memory?: string | undefined;
+  /** The number of control plane nodes for this VMware admin cluster. (default: 1 replica). */
+  replicas?: string | undefined;
 }
-/** VmwareAdminVipConfig for VMware load balancer configurations. */
-export interface VmwareAdminVipConfig {
-  /** The VIP to configure the load balancer for add-ons. */
-  addonsVip?: string | undefined;
-  /** The VIP which you previously set aside for the Kubernetes API of the admin cluster. */
-  controlPlaneVip?: string | undefined;
-}
-/** VmwareAdminMetalLbConfig represents configuration parameters for a MetalLB load balancer. For admin clusters, currently no configurations is needed. */
-export interface VmwareAdminMetalLbConfig {
-  /** Whether MetalLB is enabled. */
+/** Specifies config to enable/disable auto repair. The cluster-health-controller is deployed only if Enabled is true. */
+export interface VmwareAutoRepairConfig {
+  /** Whether auto repair is enabled. */
   enabled?: boolean | undefined;
 }
-/** VmwareAdminF5BigIpConfig represents configuration parameters for an F5 BIG-IP load balancer. */
-export interface VmwareAdminF5BigIpConfig {
-  /** The preexisting partition to be used by the load balancer. This partition is usually created for the admin cluster for example: 'my-f5-admin-partition'. */
-  partition?: string | undefined;
-  /** The load balancer's IP address. */
-  address?: string | undefined;
-  /** The pool name. Only necessary, if using SNAT. */
-  snatPool?: string | undefined;
+/** Specifies anti affinity group config for the VMware user cluster. */
+export interface VmwareAAGConfig {
+  /** Spread nodes across at least three physical hosts (requires at least three hosts). Enabled by default. */
+  aagConfigDisabled?: boolean | undefined;
 }
-/** Represents VMware user cluster node's network configuration. */
-export interface VmwareHostIp {
-  /** IP could be an IP address (like 1.2.3.4) or a CIDR (like 1.2.3.0/24). */
-  ip?: string | undefined;
-  /** Hostname of the machine. VM's name will be used if this field is empty. */
-  hostname?: string | undefined;
-}
-export type VmwareHostIpList = Array<VmwareHostIp>;
-/** Represents a collection of IP addresses to assign to nodes. */
-export interface VmwareIpBlock {
-  /** The netmask used by the VMware user cluster. */
-  netmask?: string | undefined;
-  /** The network gateway used by the VMware user cluster. */
-  gateway?: string | undefined;
-  /** The node's network configurations used by the VMware user cluster. */
-  ips?: VmwareHostIpList | undefined;
-}
-export type VmwareIpBlockList = Array<VmwareIpBlock>;
-/** VmwareSeesawConfig represents configuration parameters for an already existing Seesaw load balancer. IMPORTANT: Please note that the Anthos On-Prem API will not generate or update Seesaw configurations it can only bind a pre-existing configuration to a new user cluster. IMPORTANT: When attempting to create a user cluster with a pre-existing Seesaw load balancer you will need to follow some preparation steps before calling the 'CreateVmwareCluster' API method. First you will need to create the user cluster's namespace via kubectl. The namespace will need to use the following naming convention : -gke-onprem-mgmt or -gke-onprem-mgmt depending on whether you used the 'VmwareCluster.local_name' to disambiguate collisions; for more context see the documentation of 'VmwareCluster.local_name'. Once the namespace is created you will need to create a secret resource via kubectl. This secret will contain copies of your Seesaw credentials. The Secret must be called 'user-cluster-creds' and contain Seesaw's SSH and Cert credentials. The credentials must be keyed with the following names: 'seesaw-ssh-private-key', 'seesaw-ssh-public-key', 'seesaw-ssh-ca-key', 'seesaw-ssh-ca-cert'. */
-export interface VmwareAdminSeesawConfig {
-  /** The IP Blocks to be used by the Seesaw load balancer */
-  ipBlocks?: VmwareIpBlockList | undefined;
-  /** Names of the VMs created for this Seesaw group. */
-  vms?: StringList | undefined;
-  /** Name to be used by Stackdriver. */
-  stackdriverName?: string | undefined;
-  /** In general the following format should be used for the Seesaw group name: seesaw-for-[cluster_name]. */
-  group?: string | undefined;
-  /** Enable two load balancer VMs to achieve a highly-available Seesaw load balancer. */
-  enableHa?: boolean | undefined;
-  /** MasterIP is the IP announced by the master of Seesaw group. */
-  masterIp?: string | undefined;
-}
-export interface VmwareAdminManualLbConfig {
-  /** NodePort for add-ons server in the admin cluster. */
-  addonsNodePort?: number | undefined;
-  /** NodePort for ingress service's https. The ingress service in the admin cluster is implemented as a Service of type NodePort (ex. 30139). */
-  ingressHttpsNodePort?: number | undefined;
-  /** NodePort for control plane service. The Kubernetes API server in the admin cluster is implemented as a Service of type NodePort (ex. 30968). */
-  controlPlaneNodePort?: number | undefined;
-  /** NodePort for ingress service's http. The ingress service in the admin cluster is implemented as a Service of type NodePort (ex. 32527). */
-  ingressHttpNodePort?: number | undefined;
-  /** NodePort for konnectivity server service running as a sidecar in each kube-apiserver pod (ex. 30564). */
-  konnectivityServerNodePort?: number | undefined;
-}
-/** VmwareAdminLoadBalancerConfig contains load balancer configuration for VMware admin cluster. */
-export interface VmwareAdminLoadBalancerConfig {
-  /** The VIPs used by the load balancer. */
-  vipConfig?: VmwareAdminVipConfig | undefined;
-  /** MetalLB load balancers. */
-  metalLbConfig?: VmwareAdminMetalLbConfig | undefined;
-  /** Configuration for F5 Big IP typed load balancers. */
-  f5Config?: VmwareAdminF5BigIpConfig | undefined;
-  /** Output only. Configuration for Seesaw typed load balancers. */
-  seesawConfig?: VmwareAdminSeesawConfig | undefined;
-  /** Manually configured load balancers. */
-  manualLbConfig?: VmwareAdminManualLbConfig | undefined;
+/** VmwareAdminPreparedSecretsConfig represents configuration for admin cluster prepared secrets. */
+export interface VmwareAdminPreparedSecretsConfig {
+  /** Whether prepared secrets is enabled. */
+  enabled?: boolean | undefined;
 }
 /** Represents auto resizing configurations for the VMware user cluster. */
 export interface VmwareAutoResizeConfig {
@@ -1022,14 +960,26 @@ export interface VmwareAdminAddonNodeConfig {
   /** VmwareAutoResizeConfig config specifies auto resize config. */
   autoResizeConfig?: VmwareAutoResizeConfig | undefined;
 }
-/** VmwareAdminControlPlaneNodeConfig contains control plane node configuration for VMware admin cluster. */
-export interface VmwareAdminControlPlaneNodeConfig {
-  /** The number of vCPUs for the control-plane node of the admin cluster. */
-  cpus?: string | undefined;
-  /** The number of control plane nodes for this VMware admin cluster. (default: 1 replica). */
-  replicas?: string | undefined;
-  /** The number of mebibytes of memory for the control-plane node of the admin cluster. */
-  memory?: string | undefined;
+/** VmwareAdminVCenterConfig contains VCenter configuration for VMware admin cluster. */
+export interface VmwareAdminVCenterConfig {
+  /** The name of the vCenter folder for the admin cluster. */
+  folder?: string | undefined;
+  /** The vCenter IP address. */
+  address?: string | undefined;
+  /** The name of the vCenter storage policy for the user cluster. */
+  storagePolicyName?: string | undefined;
+  /** The name of the virtual machine disk (VMDK) for the admin cluster. */
+  dataDisk?: string | undefined;
+  /** The name of the vCenter cluster for the admin cluster. */
+  cluster?: string | undefined;
+  /** Contains the vCenter CA certificate public key for SSL verification. */
+  caCertData?: string | undefined;
+  /** The name of the vCenter resource pool for the admin cluster. */
+  resourcePool?: string | undefined;
+  /** The name of the vCenter datacenter for the admin cluster. */
+  datacenter?: string | undefined;
+  /** The name of the vCenter datastore for the admin cluster. */
+  datastore?: string | undefined;
 }
 /** VmwareBundleConfig represents configuration for the bundle. */
 export interface VmwareBundleConfig {
@@ -1041,100 +991,153 @@ export interface VmwareBundleConfig {
 export type VmwareBundleConfigList = Array<VmwareBundleConfig>;
 /** VmwarePlatformConfig represents configuration for the VMware platform. */
 export interface VmwarePlatformConfig {
-  /** Output only. Resource status for the platform. */
-  status?: ResourceStatus | undefined;
-  /** Output only. The list of bundles installed in the admin cluster. */
-  bundles?: VmwareBundleConfigList | undefined;
   /** Input only. The required platform version e.g. 1.13.1. If the current platform version is lower than the target version, the platform version will be updated to the target version. If the target version is not installed in the platform (bundle versions), download the target version bundle. */
   requiredPlatformVersion?: string | undefined;
   /** Output only. The platform version e.g. 1.13.2. */
   platformVersion?: string | undefined;
+  /** Output only. Resource status for the platform. */
+  status?: ResourceStatus | undefined;
+  /** Output only. The list of bundles installed in the admin cluster. */
+  bundles?: VmwareBundleConfigList | undefined;
 }
-/** VmwareAdminProxy represents configuration for admin cluster proxy. */
-export interface VmwareAdminProxy {
-  /** The HTTP address of proxy server. */
-  url?: string | undefined;
-  /** A comma-separated list of IP addresses, IP address ranges, host names, and domain names that should not go through the proxy server. When Google Distributed Cloud sends a request to one of these addresses, hosts, or domains, the request is sent directly. */
-  noProxy?: string | undefined;
-}
-/** Specifies config to enable/disable auto repair. The cluster-health-controller is deployed only if Enabled is true. */
-export interface VmwareAutoRepairConfig {
-  /** Whether auto repair is enabled. */
-  enabled?: boolean | undefined;
+/** VmwareAdminAuthorizationConfig represents configuration for admin cluster authorization. */
+export interface VmwareAdminAuthorizationConfig {
+  /** For VMware admin clusters, users will be granted the cluster-viewer role on the cluster. */
+  viewerUsers?: ClusterUserList | undefined;
 }
 /** VmwareAdminPrivateRegistryConfig represents configuration for admin cluster registry. */
 export interface VmwareAdminPrivateRegistryConfig {
-  /** When the container runtime pulls an image from private registry, the registry must prove its identity by presenting a certificate. The registry's certificate is signed by a certificate authority (CA). The container runtime uses the CA's certificate to validate the registry's certificate. */
-  caCert?: string | undefined;
   /** The registry address. */
   address?: string | undefined;
-}
-/** Represents the common parameters for all the hosts irrespective of their IP address. */
-export interface VmwareHostConfig {
-  /** DNS servers. */
-  dnsServers?: StringList | undefined;
-  /** NTP servers. */
-  ntpServers?: StringList | undefined;
-  /** DNS search domains. */
-  dnsSearchDomains?: StringList | undefined;
+  /** When the container runtime pulls an image from private registry, the registry must prove its identity by presenting a certificate. The registry's certificate is signed by a certificate authority (CA). The container runtime uses the CA's certificate to validate the registry's certificate. */
+  caCert?: string | undefined;
 }
 /** Represents the network configuration required for the VMware user clusters with DHCP IP configurations. */
 export interface VmwareDhcpIpConfig {
   /** enabled is a flag to mark if DHCP IP allocation is used for VMware user clusters. */
   enabled?: boolean | undefined;
 }
-/** Specifies HA admin control plane config. */
-export interface VmwareAdminHAControlPlaneConfig {
-  /** Static IP addresses for the admin control plane nodes. */
-  controlPlaneIpBlock?: VmwareIpBlock | undefined;
+/** Represents VMware user cluster node's network configuration. */
+export interface VmwareHostIp {
+  /** Hostname of the machine. VM's name will be used if this field is empty. */
+  hostname?: string | undefined;
+  /** IP could be an IP address (like 1.2.3.4) or a CIDR (like 1.2.3.0/24). */
+  ip?: string | undefined;
 }
+export type VmwareHostIpList = Array<VmwareHostIp>;
+/** Represents a collection of IP addresses to assign to nodes. */
+export interface VmwareIpBlock {
+  /** The node's network configurations used by the VMware user cluster. */
+  ips?: VmwareHostIpList | undefined;
+  /** The netmask used by the VMware user cluster. */
+  netmask?: string | undefined;
+  /** The network gateway used by the VMware user cluster. */
+  gateway?: string | undefined;
+}
+export type VmwareIpBlockList = Array<VmwareIpBlock>;
 /** Represents the network configuration required for the VMware user clusters with Static IP configurations. */
 export interface VmwareStaticIpConfig {
   /** Represents the configuration values for static IP allocation to nodes. */
   ipBlocks?: VmwareIpBlockList | undefined;
 }
+/** Represents the common parameters for all the hosts irrespective of their IP address. */
+export interface VmwareHostConfig {
+  /** NTP servers. */
+  ntpServers?: StringList | undefined;
+  /** DNS search domains. */
+  dnsSearchDomains?: StringList | undefined;
+  /** DNS servers. */
+  dnsServers?: StringList | undefined;
+}
+/** Specifies HA admin control plane config. */
+export interface VmwareAdminHAControlPlaneConfig {
+  /** Static IP addresses for the admin control plane nodes. */
+  controlPlaneIpBlock?: VmwareIpBlock | undefined;
+}
 /** VmwareAdminNetworkConfig contains network configuration for VMware admin cluster. */
 export interface VmwareAdminNetworkConfig {
-  /** Represents common network settings irrespective of the host's IP address. */
-  hostConfig?: VmwareHostConfig | undefined;
-  /** vcenter_network specifies vCenter network name. */
-  vcenterNetwork?: string | undefined;
-  /** Required. All pods in the cluster are assigned an RFC1918 IPv4 address from these ranges. Only a single range is supported. This field cannot be changed after creation. */
-  podAddressCidrBlocks?: StringList | undefined;
   /** Configuration settings for a DHCP IP configuration. */
   dhcpIpConfig?: VmwareDhcpIpConfig | undefined;
-  /** Configuration for HA admin cluster control plane. */
-  haControlPlaneConfig?: VmwareAdminHAControlPlaneConfig | undefined;
+  /** Required. All pods in the cluster are assigned an RFC1918 IPv4 address from these ranges. Only a single range is supported. This field cannot be changed after creation. */
+  podAddressCidrBlocks?: StringList | undefined;
   /** Configuration settings for a static IP configuration. */
   staticIpConfig?: VmwareStaticIpConfig | undefined;
+  /** Represents common network settings irrespective of the host's IP address. */
+  hostConfig?: VmwareHostConfig | undefined;
   /** Required. All services in the cluster are assigned an RFC1918 IPv4 address from these ranges. Only a single range is supported. This field cannot be changed after creation. */
   serviceAddressCidrBlocks?: StringList | undefined;
+  /** vcenter_network specifies vCenter network name. */
+  vcenterNetwork?: string | undefined;
+  /** Configuration for HA admin cluster control plane. */
+  haControlPlaneConfig?: VmwareAdminHAControlPlaneConfig | undefined;
 }
-/** Specifies anti affinity group config for the VMware user cluster. */
-export interface VmwareAAGConfig {
-  /** Spread nodes across at least three physical hosts (requires at least three hosts). Enabled by default. */
-  aagConfigDisabled?: boolean | undefined;
+/** VmwareAdminVipConfig for VMware load balancer configurations. */
+export interface VmwareAdminVipConfig {
+  /** The VIP which you previously set aside for the Kubernetes API of the admin cluster. */
+  controlPlaneVip?: string | undefined;
+  /** The VIP to configure the load balancer for add-ons. */
+  addonsVip?: string | undefined;
 }
-/** VmwareAdminVCenterConfig contains VCenter configuration for VMware admin cluster. */
-export interface VmwareAdminVCenterConfig {
-  /** Contains the vCenter CA certificate public key for SSL verification. */
-  caCertData?: string | undefined;
-  /** The vCenter IP address. */
+/** VmwareSeesawConfig represents configuration parameters for an already existing Seesaw load balancer. IMPORTANT: Please note that the Anthos On-Prem API will not generate or update Seesaw configurations it can only bind a pre-existing configuration to a new user cluster. IMPORTANT: When attempting to create a user cluster with a pre-existing Seesaw load balancer you will need to follow some preparation steps before calling the 'CreateVmwareCluster' API method. First you will need to create the user cluster's namespace via kubectl. The namespace will need to use the following naming convention : -gke-onprem-mgmt or -gke-onprem-mgmt depending on whether you used the 'VmwareCluster.local_name' to disambiguate collisions; for more context see the documentation of 'VmwareCluster.local_name'. Once the namespace is created you will need to create a secret resource via kubectl. This secret will contain copies of your Seesaw credentials. The Secret must be called 'user-cluster-creds' and contain Seesaw's SSH and Cert credentials. The credentials must be keyed with the following names: 'seesaw-ssh-private-key', 'seesaw-ssh-public-key', 'seesaw-ssh-ca-key', 'seesaw-ssh-ca-cert'. */
+export interface VmwareAdminSeesawConfig {
+  /** Names of the VMs created for this Seesaw group. */
+  vms?: StringList | undefined;
+  /** In general the following format should be used for the Seesaw group name: seesaw-for-[cluster_name]. */
+  group?: string | undefined;
+  /** Name to be used by Stackdriver. */
+  stackdriverName?: string | undefined;
+  /** Enable two load balancer VMs to achieve a highly-available Seesaw load balancer. */
+  enableHa?: boolean | undefined;
+  /** The IP Blocks to be used by the Seesaw load balancer */
+  ipBlocks?: VmwareIpBlockList | undefined;
+  /** MasterIP is the IP announced by the master of Seesaw group. */
+  masterIp?: string | undefined;
+}
+export interface VmwareAdminManualLbConfig {
+  /** NodePort for konnectivity server service running as a sidecar in each kube-apiserver pod (ex. 30564). */
+  konnectivityServerNodePort?: number | undefined;
+  /** NodePort for ingress service's https. The ingress service in the admin cluster is implemented as a Service of type NodePort (ex. 30139). */
+  ingressHttpsNodePort?: number | undefined;
+  /** NodePort for control plane service. The Kubernetes API server in the admin cluster is implemented as a Service of type NodePort (ex. 30968). */
+  controlPlaneNodePort?: number | undefined;
+  /** NodePort for ingress service's http. The ingress service in the admin cluster is implemented as a Service of type NodePort (ex. 32527). */
+  ingressHttpNodePort?: number | undefined;
+  /** NodePort for add-ons server in the admin cluster. */
+  addonsNodePort?: number | undefined;
+}
+/** VmwareAdminF5BigIpConfig represents configuration parameters for an F5 BIG-IP load balancer. */
+export interface VmwareAdminF5BigIpConfig {
+  /** The preexisting partition to be used by the load balancer. This partition is usually created for the admin cluster for example: 'my-f5-admin-partition'. */
+  partition?: string | undefined;
+  /** The load balancer's IP address. */
   address?: string | undefined;
-  /** The name of the vCenter datastore for the admin cluster. */
-  datastore?: string | undefined;
-  /** The name of the vCenter cluster for the admin cluster. */
-  cluster?: string | undefined;
-  /** The name of the vCenter storage policy for the user cluster. */
-  storagePolicyName?: string | undefined;
-  /** The name of the vCenter datacenter for the admin cluster. */
-  datacenter?: string | undefined;
-  /** The name of the vCenter folder for the admin cluster. */
-  folder?: string | undefined;
-  /** The name of the vCenter resource pool for the admin cluster. */
-  resourcePool?: string | undefined;
-  /** The name of the virtual machine disk (VMDK) for the admin cluster. */
-  dataDisk?: string | undefined;
+  /** The pool name. Only necessary, if using SNAT. */
+  snatPool?: string | undefined;
+}
+/** VmwareAdminMetalLbConfig represents configuration parameters for a MetalLB load balancer. For admin clusters, currently no configurations is needed. */
+export interface VmwareAdminMetalLbConfig {
+  /** Whether MetalLB is enabled. */
+  enabled?: boolean | undefined;
+}
+/** VmwareAdminLoadBalancerConfig contains load balancer configuration for VMware admin cluster. */
+export interface VmwareAdminLoadBalancerConfig {
+  /** The VIPs used by the load balancer. */
+  vipConfig?: VmwareAdminVipConfig | undefined;
+  /** Output only. Configuration for Seesaw typed load balancers. */
+  seesawConfig?: VmwareAdminSeesawConfig | undefined;
+  /** Manually configured load balancers. */
+  manualLbConfig?: VmwareAdminManualLbConfig | undefined;
+  /** Configuration for F5 Big IP typed load balancers. */
+  f5Config?: VmwareAdminF5BigIpConfig | undefined;
+  /** MetalLB load balancers. */
+  metalLbConfig?: VmwareAdminMetalLbConfig | undefined;
+}
+/** VmwareAdminProxy represents configuration for admin cluster proxy. */
+export interface VmwareAdminProxy {
+  /** A comma-separated list of IP addresses, IP address ranges, host names, and domain names that should not go through the proxy server. When Google Distributed Cloud sends a request to one of these addresses, hosts, or domains, the request is sent directly. */
+  noProxy?: string | undefined;
+  /** The HTTP address of proxy server. */
+  url?: string | undefined;
 }
 export type VmwareAdminClusterStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1144,157 +1147,154 @@ export type VmwareAdminClusterStateEnum =
   | "STOPPING"
   | "ERROR"
   | "DEGRADED";
-/** VmwareAdminPreparedSecretsConfig represents configuration for admin cluster prepared secrets. */
-export interface VmwareAdminPreparedSecretsConfig {
-  /** Whether prepared secrets is enabled. */
-  enabled?: boolean | undefined;
-}
 /** Resource that represents a VMware admin cluster. */
 export interface VmwareAdminCluster {
-  /** Output only. The time at which VMware admin cluster was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. ValidationCheck represents the result of the preflight check job. */
-  validationCheck?: ValidationCheck | undefined;
-  /** Output only. ResourceStatus representing detailed cluster state. */
-  status?: ResourceStatus | undefined;
-  /** The VMware admin cluster authorization configuration. */
-  authorization?: VmwareAdminAuthorizationConfig | undefined;
-  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. Allows clients to perform consistent read-modify-writes through optimistic concurrency control. */
-  etag?: string | undefined;
-  /** The VMware admin cluster load balancer configuration. */
-  loadBalancer?: VmwareAdminLoadBalancerConfig | undefined;
-  /** Output only. If set, there are currently changes in flight to the VMware admin cluster. */
-  reconciling?: boolean | undefined;
-  /** The VMware admin cluster addon node configuration. */
-  addonNode?: VmwareAdminAddonNodeConfig | undefined;
-  /** A human readable description of this VMware admin cluster. */
-  description?: string | undefined;
-  /** Output only. The unique identifier of the VMware admin cluster. */
-  uid?: string | undefined;
-  /** Output only. The DNS name of VMware admin cluster's API server. */
-  endpoint?: string | undefined;
   /** The VMware admin cluster control plane node configuration. */
   controlPlaneNode?: VmwareAdminControlPlaneNodeConfig | undefined;
-  /** The OS image type for the VMware admin cluster. */
-  imageType?: string | undefined;
-  /** Output only. Fleet configuration for the cluster. */
-  fleet?: Fleet | undefined;
-  /** The VMware platform configuration. */
-  platformConfig?: VmwarePlatformConfig | undefined;
-  /** Output only. The time at which VMware admin cluster was created. */
-  createTime?: string | undefined;
-  /** Configuration for proxy. */
-  proxy?: VmwareAdminProxy | undefined;
-  /** Enable advanced cluster. */
-  enableAdvancedCluster?: boolean | undefined;
-  /** Output only. The object name of the VMware OnPremAdminCluster custom resource. This field is used to support conflicting names when enrolling existing clusters to the API. When used as a part of cluster enrollment, this field will differ from the ID in the resource name. For new clusters, this field will match the user provided cluster name and be visible in the last component of the resource name. It is not modifiable. All users should use this name to access their cluster using gkectl or kubectl and should expect to see the local name when viewing admin cluster controller logs. */
-  localName?: string | undefined;
-  /** The Anthos clusters on the VMware version for the admin cluster. */
-  onPremVersion?: string | undefined;
-  /** Immutable. The VMware admin cluster resource name. */
-  name?: string | undefined;
   /** The VMware admin cluster auto repair configuration. */
   autoRepairConfig?: VmwareAutoRepairConfig | undefined;
-  /** Configuration for registry. */
-  privateRegistryConfig?: VmwareAdminPrivateRegistryConfig | undefined;
-  /** Annotations on the VMware admin cluster. This field has the same restrictions as Kubernetes annotations. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (_), dots (.), and alphanumerics between. */
-  annotations?: StringMap | undefined;
-  /** The bootstrap cluster this VMware admin cluster belongs to. */
-  bootstrapClusterMembership?: string | undefined;
-  /** The VMware admin cluster network configuration. */
-  networkConfig?: VmwareAdminNetworkConfig | undefined;
   /** The VMware admin cluster anti affinity group configuration. */
   antiAffinityGroups?: VmwareAAGConfig | undefined;
-  /** The VMware admin cluster VCenter configuration. */
-  vcenter?: VmwareAdminVCenterConfig | undefined;
-  /** Output only. The current state of VMware admin cluster. */
-  state?: VmwareAdminClusterStateEnum | (string & {}) | undefined;
   /** Output only. The VMware admin cluster prepared secrets configuration. It should always be enabled by the Central API, instead of letting users set it. */
   preparedSecrets?: VmwareAdminPreparedSecretsConfig | undefined;
+  /** Output only. The object name of the VMware OnPremAdminCluster custom resource. This field is used to support conflicting names when enrolling existing clusters to the API. When used as a part of cluster enrollment, this field will differ from the ID in the resource name. For new clusters, this field will match the user provided cluster name and be visible in the last component of the resource name. It is not modifiable. All users should use this name to access their cluster using gkectl or kubectl and should expect to see the local name when viewing admin cluster controller logs. */
+  localName?: string | undefined;
+  /** Output only. The DNS name of VMware admin cluster's API server. */
+  endpoint?: string | undefined;
+  /** The VMware admin cluster addon node configuration. */
+  addonNode?: VmwareAdminAddonNodeConfig | undefined;
+  /** The VMware admin cluster VCenter configuration. */
+  vcenter?: VmwareAdminVCenterConfig | undefined;
+  /** Output only. The time at which VMware admin cluster was last updated. */
+  updateTime?: string | undefined;
+  /** The VMware platform configuration. */
+  platformConfig?: VmwarePlatformConfig | undefined;
+  /** Enable advanced cluster. */
+  enableAdvancedCluster?: boolean | undefined;
+  /** Output only. The unique identifier of the VMware admin cluster. */
+  uid?: string | undefined;
+  /** Output only. The time at which VMware admin cluster was created. */
+  createTime?: string | undefined;
+  /** Immutable. The VMware admin cluster resource name. */
+  name?: string | undefined;
+  /** The VMware admin cluster authorization configuration. */
+  authorization?: VmwareAdminAuthorizationConfig | undefined;
+  /** Configuration for registry. */
+  privateRegistryConfig?: VmwareAdminPrivateRegistryConfig | undefined;
+  /** The VMware admin cluster network configuration. */
+  networkConfig?: VmwareAdminNetworkConfig | undefined;
+  /** The bootstrap cluster this VMware admin cluster belongs to. */
+  bootstrapClusterMembership?: string | undefined;
+  /** The Anthos clusters on the VMware version for the admin cluster. */
+  onPremVersion?: string | undefined;
+  /** The VMware admin cluster load balancer configuration. */
+  loadBalancer?: VmwareAdminLoadBalancerConfig | undefined;
+  /** A human readable description of this VMware admin cluster. */
+  description?: string | undefined;
+  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. Allows clients to perform consistent read-modify-writes through optimistic concurrency control. */
+  etag?: string | undefined;
+  /** Configuration for proxy. */
+  proxy?: VmwareAdminProxy | undefined;
+  /** The OS image type for the VMware admin cluster. */
+  imageType?: string | undefined;
+  /** Output only. If set, there are currently changes in flight to the VMware admin cluster. */
+  reconciling?: boolean | undefined;
+  /** Annotations on the VMware admin cluster. This field has the same restrictions as Kubernetes annotations. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (_), dots (.), and alphanumerics between. */
+  annotations?: StringMap | undefined;
+  /** Output only. ResourceStatus representing detailed cluster state. */
+  status?: ResourceStatus | undefined;
+  /** Output only. The current state of VMware admin cluster. */
+  state?: VmwareAdminClusterStateEnum | (string & {}) | undefined;
+  /** Output only. ValidationCheck represents the result of the preflight check job. */
+  validationCheck?: ValidationCheck | undefined;
+  /** Output only. Fleet configuration for the cluster. */
+  fleet?: Fleet | undefined;
 }
 export interface CreateProjectsLocationsVmwareAdminClustersRequest extends VmwareAdminCluster {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. If set to true, CLM will force CCFE to persist the cluster resource in RMS when the creation fails during standalone preflight checks. In that case the subsequent create call will fail with "cluster already exists" error and hence a update cluster is required to fix the cluster. */
-  allowPreflightFailure?: boolean | undefined;
-  /** Required. User provided identifier that is used as part of the resource name; must conform to RFC-1034 and additionally restrict to lower-cased letters. This comes out roughly to: /^a-z+[a-z0-9]$/ */
-  vmwareAdminClusterId?: string | undefined;
   /** Optional. If set, skip the specified validations. */
   skipValidations?: StringList | undefined;
   /** Required. The parent of the project and location where the cluster is created in. Format: "projects/{project}/locations/{location}" */
   parent: string;
+  /** Optional. If set to true, CLM will force CCFE to persist the cluster resource in RMS when the creation fails during standalone preflight checks. In that case the subsequent create call will fail with "cluster already exists" error and hence a update cluster is required to fix the cluster. */
+  allowPreflightFailure?: boolean | undefined;
   /** Validate the request without actually doing any updates. */
   validateOnly?: boolean | undefined;
+  /** Required. User provided identifier that is used as part of the resource name; must conform to RFC-1034 and additionally restrict to lower-cased letters. This comes out roughly to: /^a-z+[a-z0-9]$/ */
+  vmwareAdminClusterId?: string | undefined;
 }
-/** Represents configuration for the VMware VCenter for the user cluster. */
-export interface VmwareVCenterConfig {
-  /** Output only. The vCenter IP address. */
+/** Represents an IP pool used by the load balancer. */
+export interface VmwareAddressPool {
+  /** Required. The name of the address pool. */
+  pool?: string | undefined;
+  /** If true, prevent IP addresses from being automatically assigned. */
+  manualAssign?: boolean | undefined;
+  /** If true, avoid using IPs ending in .0 or .255. This avoids buggy consumer devices mistakenly dropping IPv4 traffic for those special IP addresses. */
+  avoidBuggyIps?: boolean | undefined;
+  /** Required. The addresses that are part of this pool. Each address must be either in the CIDR form (1.2.3.0/24) or range form (1.2.3.1-1.2.3.5). */
+  addresses?: StringList | undefined;
+}
+export type VmwareAddressPoolList = Array<VmwareAddressPool>;
+/** Represents configuration parameters for the MetalLB load balancer. */
+export interface VmwareMetalLbConfig {
+  /** Required. AddressPools is a list of non-overlapping IP pools used by load balancer typed services. All addresses must be routable to load balancer nodes. IngressVIP must be included in the pools. */
+  addressPools?: VmwareAddressPoolList | undefined;
+}
+/** Represents configuration parameters for an already existing manual load balancer. Given the nature of manual load balancers it is expected that said load balancer will be fully managed by users. IMPORTANT: Please note that the Anthos On-Prem API will not generate or update ManualLB configurations it can only bind a pre-existing configuration to a new VMware user cluster. */
+export interface VmwareManualLbConfig {
+  /** NodePort for ingress service's https. The ingress service in the admin cluster is implemented as a Service of type NodePort (ex. 30139). */
+  ingressHttpsNodePort?: number | undefined;
+  /** NodePort for konnectivity server service running as a sidecar in each kube-apiserver pod (ex. 30564). */
+  konnectivityServerNodePort?: number | undefined;
+  /** NodePort for ingress service's http. The ingress service in the admin cluster is implemented as a Service of type NodePort (ex. 32527). */
+  ingressHttpNodePort?: number | undefined;
+  /** NodePort for control plane service. The Kubernetes API server in the admin cluster is implemented as a Service of type NodePort (ex. 30968). */
+  controlPlaneNodePort?: number | undefined;
+}
+/** Specifies the VIP config for the VMware user cluster load balancer. */
+export interface VmwareVipConfig {
+  /** The VIP which you previously set aside for ingress traffic into this cluster. */
+  ingressVip?: string | undefined;
+  /** The VIP which you previously set aside for the Kubernetes API of this cluster. */
+  controlPlaneVip?: string | undefined;
+}
+/** Represents configuration parameters for an F5 BIG-IP load balancer. */
+export interface VmwareF5BigIpConfig {
+  /** The preexisting partition to be used by the load balancer. This partition is usually created for the admin cluster for example: 'my-f5-admin-partition'. */
+  partition?: string | undefined;
+  /** The pool name. Only necessary, if using SNAT. */
+  snatPool?: string | undefined;
+  /** The load balancer's IP address. */
   address?: string | undefined;
-  /** The name of the vCenter datacenter for the user cluster. */
-  datacenter?: string | undefined;
-  /** The name of the vCenter datastore for the user cluster. */
-  datastore?: string | undefined;
-  /** Contains the vCenter CA certificate public key for SSL verification. */
-  caCertData?: string | undefined;
-  /** The name of the vCenter folder for the user cluster. */
-  folder?: string | undefined;
-  /** The name of the vCenter storage policy for the user cluster. */
-  storagePolicyName?: string | undefined;
-  /** The name of the vCenter cluster for the user cluster. */
-  cluster?: string | undefined;
-  /** The name of the vCenter resource pool for the user cluster. */
-  resourcePool?: string | undefined;
 }
-/** Specifies control plane V2 config. */
-export interface VmwareControlPlaneV2Config {
-  /** Static IP addresses for the control plane nodes. */
-  controlPlaneIpBlock?: VmwareIpBlock | undefined;
+/** VmwareSeesawConfig represents configuration parameters for an already existing Seesaw load balancer. IMPORTANT: Please note that the Anthos On-Prem API will not generate or update Seesaw configurations it can only bind a pre-existing configuration to a new user cluster. IMPORTANT: When attempting to create a user cluster with a pre-existing Seesaw load balancer you will need to follow some preparation steps before calling the 'CreateVmwareCluster' API method. First you will need to create the user cluster's namespace via kubectl. The namespace will need to use the following naming convention : -gke-onprem-mgmt or -gke-onprem-mgmt depending on whether you used the 'VmwareCluster.local_name' to disambiguate collisions; for more context see the documentation of 'VmwareCluster.local_name'. Once the namespace is created you will need to create a secret resource via kubectl. This secret will contain copies of your Seesaw credentials. The Secret must be called 'user-cluster-creds' and contain Seesaw's SSH and Cert credentials. The credentials must be keyed with the following names: 'seesaw-ssh-private-key', 'seesaw-ssh-public-key', 'seesaw-ssh-ca-key', 'seesaw-ssh-ca-cert'. */
+export interface VmwareSeesawConfig {
+  /** Names of the VMs created for this Seesaw group. */
+  vms?: StringList | undefined;
+  /** Name to be used by Stackdriver. */
+  stackdriverName?: string | undefined;
+  /** Required. In general the following format should be used for the Seesaw group name: seesaw-for-[cluster_name]. */
+  group?: string | undefined;
+  /** Enable two load balancer VMs to achieve a highly-available Seesaw load balancer. */
+  enableHa?: boolean | undefined;
+  /** Required. MasterIP is the IP announced by the master of Seesaw group. */
+  masterIp?: string | undefined;
+  /** Required. The IP Blocks to be used by the Seesaw load balancer */
+  ipBlocks?: VmwareIpBlockList | undefined;
 }
-/** Specifies network config for the VMware user cluster. */
-export interface VmwareNetworkConfig {
-  /** vcenter_network specifies vCenter network name. Inherited from the admin cluster. */
-  vcenterNetwork?: string | undefined;
-  /** Configuration for control plane V2 mode. */
-  controlPlaneV2Config?: VmwareControlPlaneV2Config | undefined;
-  /** Represents common network settings irrespective of the host's IP address. */
-  hostConfig?: VmwareHostConfig | undefined;
-  /** Required. All pods in the cluster are assigned an RFC1918 IPv4 address from these ranges. Only a single range is supported. This field cannot be changed after creation. */
-  podAddressCidrBlocks?: StringList | undefined;
-  /** Required. All services in the cluster are assigned an RFC1918 IPv4 address from these ranges. Only a single range is supported. This field cannot be changed after creation. */
-  serviceAddressCidrBlocks?: StringList | undefined;
-  /** Configuration settings for a static IP configuration. */
-  staticIpConfig?: VmwareStaticIpConfig | undefined;
-  /** Configuration settings for a DHCP IP configuration. */
-  dhcpIpConfig?: VmwareDhcpIpConfig | undefined;
-}
-/** VmwareClusterUpgradePolicy defines the cluster upgrade policy. */
-export interface VmwareClusterUpgradePolicy {
-  /** Controls whether the upgrade applies to the control plane only. */
-  controlPlaneOnly?: boolean | undefined;
-}
-export type VmwareClusterStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PROVISIONING"
-  | "RUNNING"
-  | "RECONCILING"
-  | "STOPPING"
-  | "ERROR"
-  | "DEGRADED";
-/** Contains configurations for Dataplane V2, which is optimized dataplane for Kubernetes networking. For more information, see: https://cloud.google.com/kubernetes-engine/docs/concepts/dataplane-v2 */
-export interface VmwareDataplaneV2Config {
-  /** Enables Dataplane V2. */
-  dataplaneV2Enabled?: boolean | undefined;
-  /** Configure ForwardMode for Dataplane v2. */
-  forwardMode?: string | undefined;
-  /** Enable Dataplane V2 for clusters with Windows nodes. */
-  windowsDataplaneV2Enabled?: boolean | undefined;
-  /** Enable advanced networking which requires dataplane_v2_enabled to be set true. */
-  advancedNetworking?: boolean | undefined;
-}
-/** Specifies vSphere CSI components deployment config in the VMware user cluster. */
-export interface VmwareStorageConfig {
-  /** Whether or not to deploy vSphere CSI components in the VMware user cluster. Enabled by default. */
-  vsphereCsiDisabled?: boolean | undefined;
+/** Specifies the locad balancer config for the VMware user cluster. */
+export interface VmwareLoadBalancerConfig {
+  /** Configuration for MetalLB typed load balancers. */
+  metalLbConfig?: VmwareMetalLbConfig | undefined;
+  /** Manually configured load balancers. */
+  manualLbConfig?: VmwareManualLbConfig | undefined;
+  /** The VIPs used by the load balancer. */
+  vipConfig?: VmwareVipConfig | undefined;
+  /** Configuration for F5 Big IP typed load balancers. */
+  f5Config?: VmwareF5BigIpConfig | undefined;
+  /** Output only. Configuration for Seesaw typed load balancers. */
+  seesawConfig?: VmwareSeesawConfig | undefined;
 }
 /** Specifies control plane node config. */
 export interface VmwareControlPlaneVsphereConfig {
@@ -1305,178 +1305,169 @@ export interface VmwareControlPlaneVsphereConfig {
 }
 /** Specifies control plane node config for the VMware user cluster. */
 export interface VmwareControlPlaneNodeConfig {
-  /** The number of CPUs for each admin cluster node that serve as control planes for this VMware user cluster. (default: 4 CPUs) */
-  cpus?: string | undefined;
-  /** The number of control plane nodes for this VMware user cluster. (default: 1 replica). */
-  replicas?: string | undefined;
   /** The megabytes of memory for each admin cluster node that serves as a control plane for this VMware user cluster (default: 8192 MB memory). */
   memory?: string | undefined;
+  /** The number of control plane nodes for this VMware user cluster. (default: 1 replica). */
+  replicas?: string | undefined;
   /** Vsphere-specific config. */
   vsphereConfig?: VmwareControlPlaneVsphereConfig | undefined;
   /** AutoResizeConfig provides auto resizing configurations. */
   autoResizeConfig?: VmwareAutoResizeConfig | undefined;
+  /** The number of CPUs for each admin cluster node that serve as control planes for this VMware user cluster. (default: 4 CPUs) */
+  cpus?: string | undefined;
 }
-/** Specifies the VIP config for the VMware user cluster load balancer. */
-export interface VmwareVipConfig {
-  /** The VIP which you previously set aside for the Kubernetes API of this cluster. */
-  controlPlaneVip?: string | undefined;
-  /** The VIP which you previously set aside for ingress traffic into this cluster. */
-  ingressVip?: string | undefined;
+/** Specifies control plane V2 config. */
+export interface VmwareControlPlaneV2Config {
+  /** Static IP addresses for the control plane nodes. */
+  controlPlaneIpBlock?: VmwareIpBlock | undefined;
 }
-/** Represents configuration parameters for an F5 BIG-IP load balancer. */
-export interface VmwareF5BigIpConfig {
-  /** The load balancer's IP address. */
+/** Specifies network config for the VMware user cluster. */
+export interface VmwareNetworkConfig {
+  /** Configuration settings for a DHCP IP configuration. */
+  dhcpIpConfig?: VmwareDhcpIpConfig | undefined;
+  /** vcenter_network specifies vCenter network name. Inherited from the admin cluster. */
+  vcenterNetwork?: string | undefined;
+  /** Required. All pods in the cluster are assigned an RFC1918 IPv4 address from these ranges. Only a single range is supported. This field cannot be changed after creation. */
+  podAddressCidrBlocks?: StringList | undefined;
+  /** Configuration for control plane V2 mode. */
+  controlPlaneV2Config?: VmwareControlPlaneV2Config | undefined;
+  /** Represents common network settings irrespective of the host's IP address. */
+  hostConfig?: VmwareHostConfig | undefined;
+  /** Configuration settings for a static IP configuration. */
+  staticIpConfig?: VmwareStaticIpConfig | undefined;
+  /** Required. All services in the cluster are assigned an RFC1918 IPv4 address from these ranges. Only a single range is supported. This field cannot be changed after creation. */
+  serviceAddressCidrBlocks?: StringList | undefined;
+}
+/** Contains configurations for Dataplane V2, which is optimized dataplane for Kubernetes networking. For more information, see: https://cloud.google.com/kubernetes-engine/docs/concepts/dataplane-v2 */
+export interface VmwareDataplaneV2Config {
+  /** Enable Dataplane V2 for clusters with Windows nodes. */
+  windowsDataplaneV2Enabled?: boolean | undefined;
+  /** Configure ForwardMode for Dataplane v2. */
+  forwardMode?: string | undefined;
+  /** Enables Dataplane V2. */
+  dataplaneV2Enabled?: boolean | undefined;
+  /** Enable advanced networking which requires dataplane_v2_enabled to be set true. */
+  advancedNetworking?: boolean | undefined;
+}
+/** VmwareClusterUpgradePolicy defines the cluster upgrade policy. */
+export interface VmwareClusterUpgradePolicy {
+  /** Controls whether the upgrade applies to the control plane only. */
+  controlPlaneOnly?: boolean | undefined;
+}
+/** Represents configuration for the VMware VCenter for the user cluster. */
+export interface VmwareVCenterConfig {
+  /** The name of the vCenter datacenter for the user cluster. */
+  datacenter?: string | undefined;
+  /** Contains the vCenter CA certificate public key for SSL verification. */
+  caCertData?: string | undefined;
+  /** The name of the vCenter cluster for the user cluster. */
+  cluster?: string | undefined;
+  /** The name of the vCenter folder for the user cluster. */
+  folder?: string | undefined;
+  /** The name of the vCenter resource pool for the user cluster. */
+  resourcePool?: string | undefined;
+  /** The name of the vCenter storage policy for the user cluster. */
+  storagePolicyName?: string | undefined;
+  /** The name of the vCenter datastore for the user cluster. */
+  datastore?: string | undefined;
+  /** Output only. The vCenter IP address. */
   address?: string | undefined;
-  /** The pool name. Only necessary, if using SNAT. */
-  snatPool?: string | undefined;
-  /** The preexisting partition to be used by the load balancer. This partition is usually created for the admin cluster for example: 'my-f5-admin-partition'. */
-  partition?: string | undefined;
 }
-/** VmwareSeesawConfig represents configuration parameters for an already existing Seesaw load balancer. IMPORTANT: Please note that the Anthos On-Prem API will not generate or update Seesaw configurations it can only bind a pre-existing configuration to a new user cluster. IMPORTANT: When attempting to create a user cluster with a pre-existing Seesaw load balancer you will need to follow some preparation steps before calling the 'CreateVmwareCluster' API method. First you will need to create the user cluster's namespace via kubectl. The namespace will need to use the following naming convention : -gke-onprem-mgmt or -gke-onprem-mgmt depending on whether you used the 'VmwareCluster.local_name' to disambiguate collisions; for more context see the documentation of 'VmwareCluster.local_name'. Once the namespace is created you will need to create a secret resource via kubectl. This secret will contain copies of your Seesaw credentials. The Secret must be called 'user-cluster-creds' and contain Seesaw's SSH and Cert credentials. The credentials must be keyed with the following names: 'seesaw-ssh-private-key', 'seesaw-ssh-public-key', 'seesaw-ssh-ca-key', 'seesaw-ssh-ca-cert'. */
-export interface VmwareSeesawConfig {
-  /** Required. MasterIP is the IP announced by the master of Seesaw group. */
-  masterIp?: string | undefined;
-  /** Enable two load balancer VMs to achieve a highly-available Seesaw load balancer. */
-  enableHa?: boolean | undefined;
-  /** Names of the VMs created for this Seesaw group. */
-  vms?: StringList | undefined;
-  /** Name to be used by Stackdriver. */
-  stackdriverName?: string | undefined;
-  /** Required. The IP Blocks to be used by the Seesaw load balancer */
-  ipBlocks?: VmwareIpBlockList | undefined;
-  /** Required. In general the following format should be used for the Seesaw group name: seesaw-for-[cluster_name]. */
-  group?: string | undefined;
+/** Specifies vSphere CSI components deployment config in the VMware user cluster. */
+export interface VmwareStorageConfig {
+  /** Whether or not to deploy vSphere CSI components in the VMware user cluster. Enabled by default. */
+  vsphereCsiDisabled?: boolean | undefined;
 }
-/** Represents an IP pool used by the load balancer. */
-export interface VmwareAddressPool {
-  /** Required. The addresses that are part of this pool. Each address must be either in the CIDR form (1.2.3.0/24) or range form (1.2.3.1-1.2.3.5). */
-  addresses?: StringList | undefined;
-  /** Required. The name of the address pool. */
-  pool?: string | undefined;
-  /** If true, avoid using IPs ending in .0 or .255. This avoids buggy consumer devices mistakenly dropping IPv4 traffic for those special IP addresses. */
-  avoidBuggyIps?: boolean | undefined;
-  /** If true, prevent IP addresses from being automatically assigned. */
-  manualAssign?: boolean | undefined;
-}
-export type VmwareAddressPoolList = Array<VmwareAddressPool>;
-/** Represents configuration parameters for the MetalLB load balancer. */
-export interface VmwareMetalLbConfig {
-  /** Required. AddressPools is a list of non-overlapping IP pools used by load balancer typed services. All addresses must be routable to load balancer nodes. IngressVIP must be included in the pools. */
-  addressPools?: VmwareAddressPoolList | undefined;
-}
-/** Represents configuration parameters for an already existing manual load balancer. Given the nature of manual load balancers it is expected that said load balancer will be fully managed by users. IMPORTANT: Please note that the Anthos On-Prem API will not generate or update ManualLB configurations it can only bind a pre-existing configuration to a new VMware user cluster. */
-export interface VmwareManualLbConfig {
-  /** NodePort for ingress service's http. The ingress service in the admin cluster is implemented as a Service of type NodePort (ex. 32527). */
-  ingressHttpNodePort?: number | undefined;
-  /** NodePort for konnectivity server service running as a sidecar in each kube-apiserver pod (ex. 30564). */
-  konnectivityServerNodePort?: number | undefined;
-  /** NodePort for ingress service's https. The ingress service in the admin cluster is implemented as a Service of type NodePort (ex. 30139). */
-  ingressHttpsNodePort?: number | undefined;
-  /** NodePort for control plane service. The Kubernetes API server in the admin cluster is implemented as a Service of type NodePort (ex. 30968). */
-  controlPlaneNodePort?: number | undefined;
-}
-/** Specifies the locad balancer config for the VMware user cluster. */
-export interface VmwareLoadBalancerConfig {
-  /** The VIPs used by the load balancer. */
-  vipConfig?: VmwareVipConfig | undefined;
-  /** Configuration for F5 Big IP typed load balancers. */
-  f5Config?: VmwareF5BigIpConfig | undefined;
-  /** Output only. Configuration for Seesaw typed load balancers. */
-  seesawConfig?: VmwareSeesawConfig | undefined;
-  /** Configuration for MetalLB typed load balancers. */
-  metalLbConfig?: VmwareMetalLbConfig | undefined;
-  /** Manually configured load balancers. */
-  manualLbConfig?: VmwareManualLbConfig | undefined;
-}
+export type VmwareClusterStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PROVISIONING"
+  | "RUNNING"
+  | "RECONCILING"
+  | "STOPPING"
+  | "ERROR"
+  | "DEGRADED";
 /** Resource that represents a VMware user cluster. ## */
 export interface VmwareCluster {
-  /** VmwareVCenterConfig specifies vCenter config for the user cluster. If unspecified, it is inherited from the admin cluster. */
-  vcenter?: VmwareVCenterConfig | undefined;
-  /** Output only. The time at which VMware user cluster was created. */
-  createTime?: string | undefined;
-  /** Annotations on the VMware user cluster. This field has the same restrictions as Kubernetes annotations. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (_), dots (.), and alphanumerics between. */
-  annotations?: StringMap | undefined;
-  /** Immutable. The VMware user cluster resource name. */
-  name?: string | undefined;
-  /** Output only. Fleet configuration for the cluster. */
-  fleet?: Fleet | undefined;
-  /** Output only. The object name of the VMware OnPremUserCluster custom resource on the associated admin cluster. This field is used to support conflicting names when enrolling existing clusters to the API. When used as a part of cluster enrollment, this field will differ from the ID in the resource name. For new clusters, this field will match the user provided cluster name and be visible in the last component of the resource name. It is not modifiable. All users should use this name to access their cluster using gkectl or kubectl and should expect to see the local name when viewing admin cluster controller logs. */
-  localName?: string | undefined;
-  /** The VMware user cluster network configuration. */
-  networkConfig?: VmwareNetworkConfig | undefined;
-  /** Enable advanced cluster. */
-  enableAdvancedCluster?: boolean | undefined;
-  /** Specifies upgrade policy for the cluster. */
-  upgradePolicy?: VmwareClusterUpgradePolicy | undefined;
-  /** Output only. The time at which VMware user cluster was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. The time at which VMware user cluster was deleted. */
-  deleteTime?: string | undefined;
-  /** Binary Authorization related configurations. */
-  binaryAuthorization?: BinaryAuthorization | undefined;
-  /** Disable bundled ingress. */
-  disableBundledIngress?: boolean | undefined;
-  /** Required. The Anthos clusters on the VMware version for your user cluster. */
-  onPremVersion?: string | undefined;
-  /** Output only. The unique identifier of the VMware user cluster. */
-  uid?: string | undefined;
-  /** Required. The admin cluster this VMware user cluster belongs to. This is the full resource name of the admin cluster's fleet membership. In the future, references to other resource types might be allowed if admin clusters are modeled as their own resources. */
-  adminClusterMembership?: string | undefined;
-  /** Configuration for auto repairing. */
-  autoRepairConfig?: VmwareAutoRepairConfig | undefined;
-  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. Allows clients to perform consistent read-modify-writes through optimistic concurrency control. */
-  etag?: string | undefined;
-  /** Output only. The current state of VMware user cluster. */
-  state?: VmwareClusterStateEnum | (string & {}) | undefined;
-  /** Enable control plane V2. Default to false. */
-  enableControlPlaneV2?: boolean | undefined;
-  /** VmwareDataplaneV2Config specifies configuration for Dataplane V2. */
-  dataplaneV2?: VmwareDataplaneV2Config | undefined;
-  /** Storage configuration. */
-  storage?: VmwareStorageConfig | undefined;
-  /** VMware user cluster control plane nodes must have either 1 or 3 replicas. */
-  controlPlaneNode?: VmwareControlPlaneNodeConfig | undefined;
-  /** Output only. The resource name of the VMware admin cluster hosting this user cluster. */
-  adminClusterName?: string | undefined;
-  /** Output only. If set, there are currently changes in flight to the VMware user cluster. */
-  reconciling?: boolean | undefined;
-  /** Load balancer configuration. */
-  loadBalancer?: VmwareLoadBalancerConfig | undefined;
-  /** AAGConfig specifies whether to spread VMware user cluster nodes across at least three physical hosts in the datacenter. */
-  antiAffinityGroups?: VmwareAAGConfig | undefined;
   /** Output only. The DNS name of VMware user cluster's API server. */
   endpoint?: string | undefined;
-  /** A human readable description of this VMware user cluster. */
-  description?: string | undefined;
+  /** Load balancer configuration. */
+  loadBalancer?: VmwareLoadBalancerConfig | undefined;
+  /** Output only. The time at which VMware user cluster was deleted. */
+  deleteTime?: string | undefined;
+  /** VMware user cluster control plane nodes must have either 1 or 3 replicas. */
+  controlPlaneNode?: VmwareControlPlaneNodeConfig | undefined;
+  /** Configuration for auto repairing. */
+  autoRepairConfig?: VmwareAutoRepairConfig | undefined;
+  /** Output only. The time at which VMware user cluster was created. */
+  createTime?: string | undefined;
+  /** The VMware user cluster network configuration. */
+  networkConfig?: VmwareNetworkConfig | undefined;
   /** RBAC policy that will be applied and managed by the Anthos On-Prem API. */
   authorization?: Authorization | undefined;
-  /** Enable VM tracking. */
-  vmTrackingEnabled?: boolean | undefined;
+  /** Required. The admin cluster this VMware user cluster belongs to. This is the full resource name of the admin cluster's fleet membership. In the future, references to other resource types might be allowed if admin clusters are modeled as their own resources. */
+  adminClusterMembership?: string | undefined;
+  /** Output only. The object name of the VMware OnPremUserCluster custom resource on the associated admin cluster. This field is used to support conflicting names when enrolling existing clusters to the API. When used as a part of cluster enrollment, this field will differ from the ID in the resource name. For new clusters, this field will match the user provided cluster name and be visible in the last component of the resource name. It is not modifiable. All users should use this name to access their cluster using gkectl or kubectl and should expect to see the local name when viewing admin cluster controller logs. */
+  localName?: string | undefined;
   /** Output only. ResourceStatus representing detailed cluster state. */
   status?: ResourceStatus | undefined;
+  /** VmwareDataplaneV2Config specifies configuration for Dataplane V2. */
+  dataplaneV2?: VmwareDataplaneV2Config | undefined;
+  /** Required. The Anthos clusters on the VMware version for your user cluster. */
+  onPremVersion?: string | undefined;
+  /** Specifies upgrade policy for the cluster. */
+  upgradePolicy?: VmwareClusterUpgradePolicy | undefined;
   /** Output only. ValidationCheck represents the result of the preflight check job. */
   validationCheck?: ValidationCheck | undefined;
+  /** Output only. The unique identifier of the VMware user cluster. */
+  uid?: string | undefined;
+  /** VmwareVCenterConfig specifies vCenter config for the user cluster. If unspecified, it is inherited from the admin cluster. */
+  vcenter?: VmwareVCenterConfig | undefined;
+  /** Enable advanced cluster. */
+  enableAdvancedCluster?: boolean | undefined;
+  /** Storage configuration. */
+  storage?: VmwareStorageConfig | undefined;
+  /** Output only. The time at which VMware user cluster was last updated. */
+  updateTime?: string | undefined;
+  /** Disable bundled ingress. */
+  disableBundledIngress?: boolean | undefined;
+  /** Binary Authorization related configurations. */
+  binaryAuthorization?: BinaryAuthorization | undefined;
+  /** AAGConfig specifies whether to spread VMware user cluster nodes across at least three physical hosts in the datacenter. */
+  antiAffinityGroups?: VmwareAAGConfig | undefined;
+  /** Enable VM tracking. */
+  vmTrackingEnabled?: boolean | undefined;
+  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. Allows clients to perform consistent read-modify-writes through optimistic concurrency control. */
+  etag?: string | undefined;
+  /** Enable control plane V2. Default to false. */
+  enableControlPlaneV2?: boolean | undefined;
+  /** Output only. If set, there are currently changes in flight to the VMware user cluster. */
+  reconciling?: boolean | undefined;
+  /** Annotations on the VMware user cluster. This field has the same restrictions as Kubernetes annotations. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (_), dots (.), and alphanumerics between. */
+  annotations?: StringMap | undefined;
+  /** Output only. The resource name of the VMware admin cluster hosting this user cluster. */
+  adminClusterName?: string | undefined;
+  /** A human readable description of this VMware user cluster. */
+  description?: string | undefined;
+  /** Output only. The current state of VMware user cluster. */
+  state?: VmwareClusterStateEnum | (string & {}) | undefined;
+  /** Output only. Fleet configuration for the cluster. */
+  fleet?: Fleet | undefined;
+  /** Immutable. The VMware user cluster resource name. */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsVmwareClustersRequest extends VmwareCluster {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. If set to true, CLM will force CCFE to persist the cluster resource in RMS when the creation fails during standalone preflight checks. In that case the subsequent create call will fail with "cluster already exists" error and hence a update cluster is required to fix the cluster. */
-  allowPreflightFailure?: boolean | undefined;
-  /** Validate the request without actually doing any updates. */
-  validateOnly?: boolean | undefined;
-  /** User provided identifier that is used as part of the resource name; This value must be up to 40 characters and follow RFC-1123 (https://tools.ietf.org/html/rfc1123) format. */
-  vmwareClusterId?: string | undefined;
   /** Required. The parent of the project and location where this cluster is created in. Format: "projects/{project}/locations/{location}" */
   parent: string;
+  /** Validate the request without actually doing any updates. */
+  validateOnly?: boolean | undefined;
+  /** Optional. If set to true, CLM will force CCFE to persist the cluster resource in RMS when the creation fails during standalone preflight checks. In that case the subsequent create call will fail with "cluster already exists" error and hence a update cluster is required to fix the cluster. */
+  allowPreflightFailure?: boolean | undefined;
   /** Optional. List of validations to skip during cluster creation. */
   skipValidations?: StringList | undefined;
-}
-/** NodePoolAutoscaling config for the NodePool to allow for the kubernetes to scale NodePool. */
-export interface VmwareNodePoolAutoscalingConfig {
-  /** Minimum number of replicas in the NodePool. */
-  minReplicas?: number | undefined;
-  /** Maximum number of replicas in the NodePool. */
-  maxReplicas?: number | undefined;
+  /** User provided identifier that is used as part of the resource name; This value must be up to 40 characters and follow RFC-1123 (https://tools.ietf.org/html/rfc1123) format. */
+  vmwareClusterId?: string | undefined;
 }
 export type VmwareNodePoolStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1486,78 +1477,85 @@ export type VmwareNodePoolStateEnum =
   | "STOPPING"
   | "ERROR"
   | "DEGRADED";
+/** NodePoolAutoscaling config for the NodePool to allow for the kubernetes to scale NodePool. */
+export interface VmwareNodePoolAutoscalingConfig {
+  /** Maximum number of replicas in the NodePool. */
+  maxReplicas?: number | undefined;
+  /** Minimum number of replicas in the NodePool. */
+  minReplicas?: number | undefined;
+}
 /** VmwareVsphereTag describes a vSphere tag to be placed on VMs in the node pool. For more information, see https://docs.vmware.com/en/VMware-vSphere/7.0/com.vmware.vsphere.vcenterhost.doc/GUID-E8E854DD-AA97-4E0C-8419-CE84F93C4058.html */
 export interface VmwareVsphereTag {
-  /** The Vsphere tag name. */
-  tag?: string | undefined;
   /** The Vsphere tag category. */
   category?: string | undefined;
+  /** The Vsphere tag name. */
+  tag?: string | undefined;
 }
 export type VmwareVsphereTagList = Array<VmwareVsphereTag>;
 /** VmwareVsphereConfig represents configuration for the VMware VCenter for node pool. */
 export interface VmwareVsphereConfig {
   /** The name of the vCenter datastore. Inherited from the user cluster. */
   datastore?: string | undefined;
-  /** Tags to apply to VMs. */
-  tags?: VmwareVsphereTagList | undefined;
   /** Vsphere host groups to apply to all VMs in the node pool */
   hostGroups?: StringList | undefined;
+  /** Tags to apply to VMs. */
+  tags?: VmwareVsphereTagList | undefined;
 }
 /** Parameters that describe the configuration of all nodes within a given node pool. */
 export interface VmwareNodeConfig {
-  /** Required. The OS image to be used for each node in a node pool. Currently `cos`, `cos_cgv2`, `ubuntu`, `ubuntu_cgv2`, `ubuntu_containerd` and `windows` are supported. */
-  imageType?: string | undefined;
-  /** VMware disk size to be used during creation. */
-  bootDiskSizeGb?: string | undefined;
-  /** Specifies the vSphere config for node pool. */
-  vsphereConfig?: VmwareVsphereConfig | undefined;
-  /** The megabytes of memory for each node in the node pool. */
-  memoryMb?: string | undefined;
-  /** The initial taints assigned to nodes of this node pool. */
-  taints?: NodeTaintList | undefined;
   /** The number of CPUs for each node in the node pool. */
   cpus?: string | undefined;
   /** The map of Kubernetes labels (key/value pairs) to be applied to each node. These will added in addition to any default label(s) that Kubernetes may apply to the node. In case of conflict in label keys, the applied set may differ depending on the Kubernetes version -- it's best to assume the behavior is undefined and conflicts should be avoided. For more information, including usage and the valid values, see: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/ */
   labels?: StringMap | undefined;
+  /** The OS image name in vCenter, only valid when using Windows. */
+  image?: string | undefined;
+  /** The initial taints assigned to nodes of this node pool. */
+  taints?: NodeTaintList | undefined;
+  /** Specifies the vSphere config for node pool. */
+  vsphereConfig?: VmwareVsphereConfig | undefined;
+  /** The megabytes of memory for each node in the node pool. */
+  memoryMb?: string | undefined;
+  /** VMware disk size to be used during creation. */
+  bootDiskSizeGb?: string | undefined;
   /** Allow node pool traffic to be load balanced. Only works for clusters with MetalLB load balancers. */
   enableLoadBalancer?: boolean | undefined;
   /** The number of nodes in the node pool. */
   replicas?: string | undefined;
-  /** The OS image name in vCenter, only valid when using Windows. */
-  image?: string | undefined;
+  /** Required. The OS image to be used for each node in a node pool. Currently `cos`, `cos_cgv2`, `ubuntu`, `ubuntu_cgv2`, `ubuntu_containerd` and `windows` are supported. */
+  imageType?: string | undefined;
 }
 /** Resource VmwareNodePool represents a VMware node pool. ## */
 export interface VmwareNodePool {
-  /** Immutable. The resource name of this node pool. */
-  name?: string | undefined;
-  /** Output only. The time at which this node pool was created. */
-  createTime?: string | undefined;
-  /** The display name for the node pool. */
-  displayName?: string | undefined;
   /** The validation check for the node pool. */
   validationCheck?: ValidationCheck | undefined;
   /** Output only. If set, there are currently changes in flight to the node pool. */
   reconciling?: boolean | undefined;
   /** Annotations on the node pool. This field has the same restrictions as Kubernetes annotations. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (_), dots (.), and alphanumerics between. */
   annotations?: StringMap | undefined;
-  /** Node pool autoscaling config for the node pool. */
-  nodePoolAutoscaling?: VmwareNodePoolAutoscalingConfig | undefined;
-  /** Output only. The current state of the node pool. */
-  state?: VmwareNodePoolStateEnum | (string & {}) | undefined;
-  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. Allows clients to perform consistent read-modify-writes through optimistic concurrency control. */
-  etag?: string | undefined;
-  /** Output only. ResourceStatus representing the detailed VMware node pool state. */
-  status?: ResourceStatus | undefined;
-  /** Anthos version for the node pool. Defaults to the user cluster version. */
-  onPremVersion?: string | undefined;
-  /** Required. The node configuration of the node pool. */
-  config?: VmwareNodeConfig | undefined;
-  /** Output only. The time at which this node pool was deleted. If the resource is not deleted, this must be empty */
-  deleteTime?: string | undefined;
   /** Output only. The unique identifier of the node pool. */
   uid?: string | undefined;
+  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. Allows clients to perform consistent read-modify-writes through optimistic concurrency control. */
+  etag?: string | undefined;
+  /** Anthos version for the node pool. Defaults to the user cluster version. */
+  onPremVersion?: string | undefined;
+  /** Output only. ResourceStatus representing the detailed VMware node pool state. */
+  status?: ResourceStatus | undefined;
+  /** Output only. The current state of the node pool. */
+  state?: VmwareNodePoolStateEnum | (string & {}) | undefined;
+  /** Output only. The time at which this node pool was created. */
+  createTime?: string | undefined;
+  /** The display name for the node pool. */
+  displayName?: string | undefined;
+  /** Immutable. The resource name of this node pool. */
+  name?: string | undefined;
+  /** Node pool autoscaling config for the node pool. */
+  nodePoolAutoscaling?: VmwareNodePoolAutoscalingConfig | undefined;
+  /** Required. The node configuration of the node pool. */
+  config?: VmwareNodeConfig | undefined;
   /** Output only. The time at which this node pool was last updated. */
   updateTime?: string | undefined;
+  /** Output only. The time at which this node pool was deleted. If the resource is not deleted, this must be empty */
+  deleteTime?: string | undefined;
 }
 export interface CreateProjectsLocationsVmwareClustersVmwareNodePoolsRequest extends VmwareNodePool {
   /** Selector specifying which fields to include in a partial response. */
@@ -1572,32 +1570,32 @@ export interface CreateProjectsLocationsVmwareClustersVmwareNodePoolsRequest ext
 export interface DeleteProjectsLocationsBareMetalClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. Name of the bare metal user cluster to be deleted. Format: "projects/{project}/locations/{location}/bareMetalClusters/{bare_metal_cluster}" */
+  name: string;
+  /** The current etag of the bare metal Cluster. If an etag is provided and does not match the current etag of the cluster, deletion will be blocked and an ABORTED error will be returned. */
+  etag?: string | undefined;
+  /** If set to true, the deletion of a bare metal user cluster resource will succeed even if errors occur during deletion. This parameter can be used when you want to delete GCP's cluster resource and the on-prem admin cluster that hosts your user cluster is disconnected / unreachable or deleted. WARNING: Using this parameter when your user cluster still exists may result in a deleted GCP user cluster but an existing on-prem user cluster. */
+  ignoreErrors?: boolean | undefined;
   /** If set to true, any node pools from the cluster will also be deleted. */
   force?: boolean | undefined;
   /** Validate the request without actually doing any updates. */
   validateOnly?: boolean | undefined;
-  /** Required. Name of the bare metal user cluster to be deleted. Format: "projects/{project}/locations/{location}/bareMetalClusters/{bare_metal_cluster}" */
-  name: string;
-  /** If set to true, the deletion of a bare metal user cluster resource will succeed even if errors occur during deletion. This parameter can be used when you want to delete GCP's cluster resource and the on-prem admin cluster that hosts your user cluster is disconnected / unreachable or deleted. WARNING: Using this parameter when your user cluster still exists may result in a deleted GCP user cluster but an existing on-prem user cluster. */
-  ignoreErrors?: boolean | undefined;
-  /** The current etag of the bare metal Cluster. If an etag is provided and does not match the current etag of the cluster, deletion will be blocked and an ABORTED error will be returned. */
-  etag?: string | undefined;
   /** If set to true, and the bare metal cluster is not found, the request will succeed but no action will be taken on the server and return a completed LRO. */
   allowMissing?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsBareMetalClustersBareMetalNodePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** If set to true, and the bare metal node pool is not found, the request will succeed but no action will be taken on the server and return a completed LRO. */
-  allowMissing?: boolean | undefined;
-  /** Required. The name of the node pool to delete. Format: projects/{project}/locations/{location}/bareMetalClusters/{cluster}/bareMetalNodePools/{nodepool} */
-  name: string;
-  /** If set to true, the deletion of a bare metal node pool resource will succeed even if errors occur during deletion. This parameter can be used when you want to delete GCP's node pool resource and you've already deleted the on-prem admin cluster that hosted your node pool. WARNING: Using this parameter when your user cluster still exists may result in a deleted GCP node pool but an existing on-prem node pool. */
-  ignoreErrors?: boolean | undefined;
-  /** The current etag of the BareMetalNodePool. If an etag is provided and does not match the current etag of the node pool, deletion will be blocked and an ABORTED error will be returned. */
-  etag?: string | undefined;
   /** If set, only validate the request, but do not actually delete the node pool. */
   validateOnly?: boolean | undefined;
+  /** If set to true, and the bare metal node pool is not found, the request will succeed but no action will be taken on the server and return a completed LRO. */
+  allowMissing?: boolean | undefined;
+  /** If set to true, the deletion of a bare metal node pool resource will succeed even if errors occur during deletion. This parameter can be used when you want to delete GCP's node pool resource and you've already deleted the on-prem admin cluster that hosted your node pool. WARNING: Using this parameter when your user cluster still exists may result in a deleted GCP node pool but an existing on-prem node pool. */
+  ignoreErrors?: boolean | undefined;
+  /** Required. The name of the node pool to delete. Format: projects/{project}/locations/{location}/bareMetalClusters/{cluster}/bareMetalNodePools/{nodepool} */
+  name: string;
+  /** The current etag of the BareMetalNodePool. If an etag is provided and does not match the current etag of the node pool, deletion will be blocked and an ABORTED error will be returned. */
+  etag?: string | undefined;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1608,18 +1606,18 @@ export interface DeleteProjectsLocationsOperationsRequest {
 export interface DeleteProjectsLocationsVmwareClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Name of the VMware user cluster to be deleted. Format: "projects/{project}/locations/{location}/vmwareClusters/{vmware_cluster}" */
-  name: string;
-  /** If set to true, and the VMware cluster is not found, the request will succeed but no action will be taken on the server and return a completed LRO. */
-  allowMissing?: boolean | undefined;
-  /** If set to true, the deletion of a VMware user cluster resource will succeed even if errors occur during deletion. This parameter can be used when you want to delete GCP's cluster resource and the on-prem admin cluster that hosts your user cluster is disconnected / unreachable or deleted. WARNING: Using this parameter when your user cluster still exists may result in a deleted GCP user cluster but an existing on-prem user cluster. */
-  ignoreErrors?: boolean | undefined;
   /** If set to true, any node pools from the cluster will also be deleted. */
   force?: boolean | undefined;
+  /** Required. Name of the VMware user cluster to be deleted. Format: "projects/{project}/locations/{location}/vmwareClusters/{vmware_cluster}" */
+  name: string;
   /** The current etag of the VMware cluster. If an etag is provided and does not match the current etag of the cluster, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
+  /** If set to true, the deletion of a VMware user cluster resource will succeed even if errors occur during deletion. This parameter can be used when you want to delete GCP's cluster resource and the on-prem admin cluster that hosts your user cluster is disconnected / unreachable or deleted. WARNING: Using this parameter when your user cluster still exists may result in a deleted GCP user cluster but an existing on-prem user cluster. */
+  ignoreErrors?: boolean | undefined;
   /** Validate the request without actually doing any updates. */
   validateOnly?: boolean | undefined;
+  /** If set to true, and the VMware cluster is not found, the request will succeed but no action will be taken on the server and return a completed LRO. */
+  allowMissing?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsVmwareClustersVmwareNodePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1628,19 +1626,19 @@ export interface DeleteProjectsLocationsVmwareClustersVmwareNodePoolsRequest {
   ignoreErrors?: boolean | undefined;
   /** If set to true, and the VMware node pool is not found, the request will succeed but no action will be taken on the server and return a completed LRO. */
   allowMissing?: boolean | undefined;
-  /** The current etag of the VmwareNodePool. If an etag is provided and does not match the current etag of the node pool, deletion will be blocked and an ABORTED error will be returned. */
-  etag?: string | undefined;
   /** If set, only validate the request, but do not actually delete the node pool. */
   validateOnly?: boolean | undefined;
   /** Required. The name of the node pool to delete. Format: projects/{project}/locations/{location}/vmwareClusters/{cluster}/vmwareNodePools/{nodepool} */
   name: string;
+  /** The current etag of the VmwareNodePool. If an etag is provided and does not match the current etag of the node pool, deletion will be blocked and an ABORTED error will be returned. */
+  etag?: string | undefined;
 }
 /** Message for enrolling an existing bare metal admin cluster to the GKE on-prem API. */
 export interface EnrollBareMetalAdminClusterRequest {
-  /** Required. This is the full resource name of this admin cluster's fleet membership. */
-  membership?: string | undefined;
   /** User provided OnePlatform identifier that is used as part of the resource name. This must be unique among all GKE on-prem clusters within a project and location and will return a 409 if the cluster already exists. (https://tools.ietf.org/html/rfc1123) format. */
   bareMetalAdminClusterId?: string | undefined;
+  /** Required. This is the full resource name of this admin cluster's fleet membership. */
+  membership?: string | undefined;
 }
 export interface EnrollProjectsLocationsBareMetalAdminClustersRequest extends EnrollBareMetalAdminClusterRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1650,14 +1648,14 @@ export interface EnrollProjectsLocationsBareMetalAdminClustersRequest extends En
 }
 /** Message for enrolling an existing bare metal cluster to the Anthos On-Prem API. */
 export interface EnrollBareMetalClusterRequest {
-  /** Optional. The object name of the bare metal cluster custom resource on the associated admin cluster. This field is used to support conflicting resource names when enrolling existing clusters to the API. When not provided, this field will resolve to the bare_metal_cluster_id. Otherwise, it must match the object name of the bare metal cluster custom resource. It is not modifiable outside / beyond the enrollment operation. */
-  localName?: string | undefined;
-  /** User provided OnePlatform identifier that is used as part of the resource name. This must be unique among all bare metal clusters within a project and location and will return a 409 if the cluster already exists. (https://tools.ietf.org/html/rfc1123) format. */
-  bareMetalClusterId?: string | undefined;
   /** Required. The admin cluster this bare metal user cluster belongs to. This is the full resource name of the admin cluster's fleet membership. In the future, references to other resource types might be allowed if admin clusters are modeled as their own resources. */
   adminClusterMembership?: string | undefined;
   /** Optional. The namespace of the cluster. */
   localNamespace?: string | undefined;
+  /** Optional. The object name of the bare metal cluster custom resource on the associated admin cluster. This field is used to support conflicting resource names when enrolling existing clusters to the API. When not provided, this field will resolve to the bare_metal_cluster_id. Otherwise, it must match the object name of the bare metal cluster custom resource. It is not modifiable outside / beyond the enrollment operation. */
+  localName?: string | undefined;
+  /** User provided OnePlatform identifier that is used as part of the resource name. This must be unique among all bare metal clusters within a project and location and will return a 409 if the cluster already exists. (https://tools.ietf.org/html/rfc1123) format. */
+  bareMetalClusterId?: string | undefined;
 }
 export interface EnrollProjectsLocationsBareMetalClustersRequest extends EnrollBareMetalClusterRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1722,10 +1720,10 @@ export interface EnrollProjectsLocationsVmwareClustersVmwareNodePoolsRequest ext
 export interface GetIamPolicyProjectsLocationsBareMetalAdminClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
+  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  "options.requestedPolicyVersion"?: number | undefined;
 }
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
@@ -1750,20 +1748,20 @@ export interface Binding {
 export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  version?: number | undefined;
-  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
-  bindings?: BindingList | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
+  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
+  bindings?: BindingList | undefined;
+  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  version?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsBareMetalClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
+  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsBareMetalClustersBareMetalNodePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1792,10 +1790,10 @@ export interface GetIamPolicyProjectsLocationsVmwareClustersRequest {
 export interface GetIamPolicyProjectsLocationsVmwareClustersVmwareNodePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 export interface GetProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1805,14 +1803,14 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
 }
@@ -1823,10 +1821,10 @@ export type GetProjectsLocationsBareMetalAdminClustersViewEnum =
 export interface GetProjectsLocationsBareMetalAdminClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** View for bare metal admin cluster. When `BASIC` is specified, only the cluster resource name and membership are returned. The default/unset value `CLUSTER_VIEW_UNSPECIFIED` is the same as `FULL', which returns the complete cluster configuration details. */
-  view?: GetProjectsLocationsBareMetalAdminClustersViewEnum | (string & {}) | undefined;
   /** Required. Name of the bare metal admin cluster to get. Format: "projects/{project}/locations/{location}/bareMetalAdminClusters/{bare_metal_admin_cluster}" */
   name: string;
+  /** View for bare metal admin cluster. When `BASIC` is specified, only the cluster resource name and membership are returned. The default/unset value `CLUSTER_VIEW_UNSPECIFIED` is the same as `FULL', which returns the complete cluster configuration details. */
+  view?: GetProjectsLocationsBareMetalAdminClustersViewEnum | (string & {}) | undefined;
   /** Optional. If true, return BareMetal Admin Cluster including the one that only exists in RMS. */
   allowMissing?: boolean | undefined;
 }
@@ -1843,10 +1841,10 @@ export type GetProjectsLocationsBareMetalClustersViewEnum =
 export interface GetProjectsLocationsBareMetalClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** View for bare metal user cluster. When `BASIC` is specified, only the cluster resource name and admin cluster membership are returned. The default/unset value `CLUSTER_VIEW_UNSPECIFIED` is the same as `FULL', which returns the complete cluster configuration details. */
-  view?: GetProjectsLocationsBareMetalClustersViewEnum | (string & {}) | undefined;
   /** Required. Name of the bare metal user cluster to get. Format: "projects/{project}/locations/{location}/bareMetalClusters/{bare_metal_cluster}" */
   name: string;
+  /** View for bare metal user cluster. When `BASIC` is specified, only the cluster resource name and admin cluster membership are returned. The default/unset value `CLUSTER_VIEW_UNSPECIFIED` is the same as `FULL', which returns the complete cluster configuration details. */
+  view?: GetProjectsLocationsBareMetalClustersViewEnum | (string & {}) | undefined;
   /** Optional. If true, return BareMetal Cluster including the one that only exists in RMS. */
   allowMissing?: boolean | undefined;
 }
@@ -1857,13 +1855,13 @@ export type GetProjectsLocationsBareMetalClustersBareMetalNodePoolsViewEnum =
 export interface GetProjectsLocationsBareMetalClustersBareMetalNodePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the node pool to retrieve. projects/{project}/locations/{location}/bareMetalClusters/{cluster}/bareMetalNodePools/{nodepool} */
-  name: string;
   /** View for bare metal node pool. When `BASIC` is specified, only the node pool resource name is returned. The default/unset value `NODE_POOL_VIEW_UNSPECIFIED` is the same as `FULL', which returns the complete node pool configuration details. */
   view?:
     | GetProjectsLocationsBareMetalClustersBareMetalNodePoolsViewEnum
     | (string & {})
     | undefined;
+  /** Required. The name of the node pool to retrieve. projects/{project}/locations/{location}/bareMetalClusters/{cluster}/bareMetalNodePools/{nodepool} */
+  name: string;
 }
 export interface GetProjectsLocationsBareMetalClustersBareMetalNodePoolsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1890,12 +1888,12 @@ export type GetProjectsLocationsVmwareAdminClustersViewEnum =
 export interface GetProjectsLocationsVmwareAdminClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** View for VMware admin cluster. When `BASIC` is specified, only the cluster resource name and membership are returned. The default/unset value `CLUSTER_VIEW_UNSPECIFIED` is the same as `FULL', which returns the complete cluster configuration details. */
-  view?: GetProjectsLocationsVmwareAdminClustersViewEnum | (string & {}) | undefined;
   /** Optional. If true, return Vmware Admin Cluster including the one that only exists in RMS. */
   allowMissing?: boolean | undefined;
   /** Required. Name of the VMware admin cluster to be returned. Format: "projects/{project}/locations/{location}/vmwareAdminClusters/{vmware_admin_cluster}" */
   name: string;
+  /** View for VMware admin cluster. When `BASIC` is specified, only the cluster resource name and membership are returned. The default/unset value `CLUSTER_VIEW_UNSPECIFIED` is the same as `FULL', which returns the complete cluster configuration details. */
+  view?: GetProjectsLocationsVmwareAdminClustersViewEnum | (string & {}) | undefined;
 }
 export interface GetProjectsLocationsVmwareAdminClustersOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1910,12 +1908,12 @@ export type GetProjectsLocationsVmwareClustersViewEnum =
 export interface GetProjectsLocationsVmwareClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. If true, return Vmware Cluster including the one that only exists in RMS. */
-  allowMissing?: boolean | undefined;
-  /** View for VMware user cluster. When `BASIC` is specified, only the cluster resource name and admin cluster membership are returned. The default/unset value `CLUSTER_VIEW_UNSPECIFIED` is the same as `FULL', which returns the complete cluster configuration details. */
-  view?: GetProjectsLocationsVmwareClustersViewEnum | (string & {}) | undefined;
   /** Required. Name of the VMware user cluster to be returned. Format: "projects/{project}/locations/{location}/vmwareClusters/{vmware_cluster}" */
   name: string;
+  /** View for VMware user cluster. When `BASIC` is specified, only the cluster resource name and admin cluster membership are returned. The default/unset value `CLUSTER_VIEW_UNSPECIFIED` is the same as `FULL', which returns the complete cluster configuration details. */
+  view?: GetProjectsLocationsVmwareClustersViewEnum | (string & {}) | undefined;
+  /** Optional. If true, return Vmware Cluster including the one that only exists in RMS. */
+  allowMissing?: boolean | undefined;
 }
 export interface GetProjectsLocationsVmwareClustersOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1930,10 +1928,10 @@ export type GetProjectsLocationsVmwareClustersVmwareNodePoolsViewEnum =
 export interface GetProjectsLocationsVmwareClustersVmwareNodePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the node pool to retrieve. projects/{project}/locations/{location}/vmwareClusters/{cluster}/vmwareNodePools/{nodepool} */
-  name: string;
   /** View for VMware node pool. When `BASIC` is specified, only the node pool resource name is returned. The default/unset value `NODE_POOL_VIEW_UNSPECIFIED` is the same as `FULL', which returns the complete node pool configuration details. */
   view?: GetProjectsLocationsVmwareClustersVmwareNodePoolsViewEnum | (string & {}) | undefined;
+  /** Required. The name of the node pool to retrieve. projects/{project}/locations/{location}/vmwareClusters/{cluster}/vmwareNodePools/{nodepool} */
+  name: string;
 }
 export interface GetProjectsLocationsVmwareClustersVmwareNodePoolsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1944,16 +1942,16 @@ export interface GetProjectsLocationsVmwareClustersVmwareNodePoolsOperationsRequ
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -1970,24 +1968,24 @@ export type ListProjectsLocationsBareMetalAdminClustersViewEnum =
 export interface ListProjectsLocationsBareMetalAdminClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. If true, return list of BareMetal Admin Clusters including the ones that only exists in RMS. */
-  allowMissing?: boolean | undefined;
-  /** A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
-  /** Required. The parent of the project and location where the clusters are listed in. Format: "projects/{project}/locations/{location}" */
-  parent: string;
   /** View for bare metal admin clusters. When `BASIC` is specified, only the admin cluster resource name and membership are returned. The default/unset value `CLUSTER_VIEW_UNSPECIFIED` is the same as `FULL', which returns the complete admin cluster configuration details. */
   view?: ListProjectsLocationsBareMetalAdminClustersViewEnum | (string & {}) | undefined;
+  /** Required. The parent of the project and location where the clusters are listed in. Format: "projects/{project}/locations/{location}" */
+  parent: string;
+  /** Optional. If true, return list of BareMetal Admin Clusters including the ones that only exists in RMS. */
+  allowMissing?: boolean | undefined;
   /** Requested page size. Server may return fewer items than requested. If unspecified, at most 50 clusters will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
 }
 export type BareMetalAdminClusterList = Array<BareMetalAdminCluster>;
 /** Response message for listing bare metal admin clusters. */
 export interface ListBareMetalAdminClustersResponse {
-  /** A token identifying a page of results the server should return. If the token is not empty this means that more results are available and should be retrieved by repeating the request with the provided page token. */
-  nextPageToken?: string | undefined;
   /** The list of bare metal admin cluster. */
   bareMetalAdminClusters?: BareMetalAdminClusterList | undefined;
+  /** A token identifying a page of results the server should return. If the token is not empty this means that more results are available and should be retrieved by repeating the request with the provided page token. */
+  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
 }
@@ -1996,24 +1994,24 @@ export interface ListProjectsLocationsBareMetalAdminClustersOperationsRequest {
   fields?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
   /** The name of the operation's parent resource. */
   name: string;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
 }
 export type ListProjectsLocationsBareMetalClustersViewEnum =
   | "CLUSTER_VIEW_UNSPECIFIED"
@@ -2022,18 +2020,18 @@ export type ListProjectsLocationsBareMetalClustersViewEnum =
 export interface ListProjectsLocationsBareMetalClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. If true, return list of BareMetal Clusters including the ones that only exists in RMS. */
+  allowMissing?: boolean | undefined;
+  /** Required. The parent of the project and location where the clusters are listed in. Format: "projects/{project}/locations/{location}" */
+  parent: string;
+  /** A resource filtering expression following https://google.aip.dev/160. When non-empty, only resource's whose attributes field matches the filter are returned. */
+  filter?: string | undefined;
   /** View for bare metal Clusters. When `BASIC` is specified, only the cluster resource name and admin cluster membership are returned. The default/unset value `CLUSTER_VIEW_UNSPECIFIED` is the same as `FULL', which returns the complete cluster configuration details. */
   view?: ListProjectsLocationsBareMetalClustersViewEnum | (string & {}) | undefined;
   /** A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
-  /** Required. The parent of the project and location where the clusters are listed in. Format: "projects/{project}/locations/{location}" */
-  parent: string;
   /** Requested page size. Server may return fewer items than requested. If unspecified, at most 50 clusters will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** A resource filtering expression following https://google.aip.dev/160. When non-empty, only resource's whose attributes field matches the filter are returned. */
-  filter?: string | undefined;
-  /** Optional. If true, return list of BareMetal Clusters including the ones that only exists in RMS. */
-  allowMissing?: boolean | undefined;
 }
 export type BareMetalClusterList = Array<BareMetalCluster>;
 /** Response message for listing bare metal Clusters. */
@@ -2052,17 +2050,17 @@ export type ListProjectsLocationsBareMetalClustersBareMetalNodePoolsViewEnum =
 export interface ListProjectsLocationsBareMetalClustersBareMetalNodePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A page token, received from a previous `ListBareMetalNodePools` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListBareMetalNodePools` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** The maximum number of node pools to return. The service may return fewer than this value. If unspecified, at most 50 node pools will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** Required. The parent, which owns this collection of node pools. Format: projects/{project}/locations/{location}/bareMetalClusters/{bareMetalCluster} */
-  parent: string;
   /** View for bare metal node pools. When `BASIC` is specified, only the node pool resource name is returned. The default/unset value `NODE_POOL_VIEW_UNSPECIFIED` is the same as `FULL', which returns the complete node pool configuration details. */
   view?:
     | ListProjectsLocationsBareMetalClustersBareMetalNodePoolsViewEnum
     | (string & {})
     | undefined;
+  /** Required. The parent, which owns this collection of node pools. Format: projects/{project}/locations/{location}/bareMetalClusters/{bareMetalCluster} */
+  parent: string;
+  /** The maximum number of node pools to return. The service may return fewer than this value. If unspecified, at most 50 node pools will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** A page token, received from a previous `ListBareMetalNodePools` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListBareMetalNodePools` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type BareMetalNodePoolList = Array<BareMetalNodePool>;
 /** Response message for listing bare metal node pools. */
@@ -2077,44 +2075,44 @@ export interface ListBareMetalNodePoolsResponse {
 export interface ListProjectsLocationsBareMetalClustersBareMetalNodePoolsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsBareMetalClustersOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The name of the operation's parent resource. */
   name: string;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The standard list filter. */
-  filter?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
+  /** The standard list filter. */
+  filter?: string | undefined;
 }
 export type ListProjectsLocationsVmwareAdminClustersViewEnum =
   | "CLUSTER_VIEW_UNSPECIFIED"
@@ -2123,40 +2121,40 @@ export type ListProjectsLocationsVmwareAdminClustersViewEnum =
 export interface ListProjectsLocationsVmwareAdminClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
-  /** Requested page size. Server may return fewer items than requested. If unspecified, at most 50 clusters will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** Optional. If true, return list of Vmware Admin Clusters including the ones that only exists in RMS. */
-  allowMissing?: boolean | undefined;
-  /** Required. The parent of the project and location where the clusters are listed in. Format: "projects/{project}/locations/{location}" */
-  parent: string;
   /** View for VMware admin clusters. When `BASIC` is specified, only the admin cluster resource name and membership are returned. The default/unset value `CLUSTER_VIEW_UNSPECIFIED` is the same as `FULL', which returns the complete admin cluster configuration details. */
   view?: ListProjectsLocationsVmwareAdminClustersViewEnum | (string & {}) | undefined;
+  /** A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
+  /** Optional. If true, return list of Vmware Admin Clusters including the ones that only exists in RMS. */
+  allowMissing?: boolean | undefined;
+  /** Requested page size. Server may return fewer items than requested. If unspecified, at most 50 clusters will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** Required. The parent of the project and location where the clusters are listed in. Format: "projects/{project}/locations/{location}" */
+  parent: string;
 }
 export type VmwareAdminClusterList = Array<VmwareAdminCluster>;
 /** Response message for listing VMware admin clusters. */
 export interface ListVmwareAdminClustersResponse {
   /** The list of VMware admin cluster. */
   vmwareAdminClusters?: VmwareAdminClusterList | undefined;
-  /** A token identifying a page of results the server should return. If the token is not empty this means that more results are available and should be retrieved by repeating the request with the provided page token. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** A token identifying a page of results the server should return. If the token is not empty this means that more results are available and should be retrieved by repeating the request with the provided page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsVmwareAdminClustersOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
 }
 export type ListProjectsLocationsVmwareClustersViewEnum =
   | "CLUSTER_VIEW_UNSPECIFIED"
@@ -2165,42 +2163,42 @@ export type ListProjectsLocationsVmwareClustersViewEnum =
 export interface ListProjectsLocationsVmwareClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent of the project and location where the clusters are listed in. Format: "projects/{project}/locations/{location}" */
-  parent: string;
-  /** Optional. If true, return list of Vmware Clusters including the ones that only exists in RMS. */
-  allowMissing?: boolean | undefined;
+  /** View for VMware clusters. When `BASIC` is specified, only the cluster resource name and admin cluster membership are returned. The default/unset value `CLUSTER_VIEW_UNSPECIFIED` is the same as `FULL', which returns the complete cluster configuration details. */
+  view?: ListProjectsLocationsVmwareClustersViewEnum | (string & {}) | undefined;
   /** A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
   /** Requested page size. Server may return fewer items than requested. If unspecified, at most 50 clusters will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** View for VMware clusters. When `BASIC` is specified, only the cluster resource name and admin cluster membership are returned. The default/unset value `CLUSTER_VIEW_UNSPECIFIED` is the same as `FULL', which returns the complete cluster configuration details. */
-  view?: ListProjectsLocationsVmwareClustersViewEnum | (string & {}) | undefined;
+  /** Optional. If true, return list of Vmware Clusters including the ones that only exists in RMS. */
+  allowMissing?: boolean | undefined;
+  /** Required. The parent of the project and location where the clusters are listed in. Format: "projects/{project}/locations/{location}" */
+  parent: string;
   /** A resource filtering expression following https://google.aip.dev/160. When non-empty, only resource's whose attributes field matches the filter are returned. */
   filter?: string | undefined;
 }
 export type VmwareClusterList = Array<VmwareCluster>;
 /** Response message for listing VMware Clusters. */
 export interface ListVmwareClustersResponse {
-  /** A token identifying a page of results the server should return. If the token is not empty this means that more results are available and should be retrieved by repeating the request with the provided page token. */
-  nextPageToken?: string | undefined;
-  /** The list of VMware Cluster. */
-  vmwareClusters?: VmwareClusterList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The list of VMware Cluster. */
+  vmwareClusters?: VmwareClusterList | undefined;
+  /** A token identifying a page of results the server should return. If the token is not empty this means that more results are available and should be retrieved by repeating the request with the provided page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsVmwareClustersOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
 }
 export type ListProjectsLocationsVmwareClustersVmwareNodePoolsViewEnum =
   | "NODE_POOL_VIEW_UNSPECIFIED"
@@ -2209,38 +2207,38 @@ export type ListProjectsLocationsVmwareClustersVmwareNodePoolsViewEnum =
 export interface ListProjectsLocationsVmwareClustersVmwareNodePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A page token, received from a previous `ListVmwareNodePools` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListVmwareNodePools` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** View for VMware node pools. When `BASIC` is specified, only the node pool resource name is returned. The default/unset value `NODE_POOL_VIEW_UNSPECIFIED` is the same as `FULL', which returns the complete node pool configuration details. */
-  view?: ListProjectsLocationsVmwareClustersVmwareNodePoolsViewEnum | (string & {}) | undefined;
-  /** Required. The parent, which owns this collection of node pools. Format: projects/{project}/locations/{location}/vmwareClusters/{vmwareCluster} */
-  parent: string;
   /** The maximum number of node pools to return. The service may return fewer than this value. If unspecified, at most 50 node pools will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** A page token, received from a previous `ListVmwareNodePools` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListVmwareNodePools` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Required. The parent, which owns this collection of node pools. Format: projects/{project}/locations/{location}/vmwareClusters/{vmwareCluster} */
+  parent: string;
+  /** View for VMware node pools. When `BASIC` is specified, only the node pool resource name is returned. The default/unset value `NODE_POOL_VIEW_UNSPECIFIED` is the same as `FULL', which returns the complete node pool configuration details. */
+  view?: ListProjectsLocationsVmwareClustersVmwareNodePoolsViewEnum | (string & {}) | undefined;
 }
 export type VmwareNodePoolList = Array<VmwareNodePool>;
 /** Response message for listing VMware node pools. */
 export interface ListVmwareNodePoolsResponse {
+  /** The node pools from the specified parent resource. */
+  vmwareNodePools?: VmwareNodePoolList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
-  /** The node pools from the specified parent resource. */
-  vmwareNodePools?: VmwareNodePoolList | undefined;
 }
 export interface ListProjectsLocationsVmwareClustersVmwareNodePoolsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The standard list filter. */
-  filter?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
 }
 export interface PatchProjectsLocationsBareMetalAdminClustersRequest extends Omit<
   BareMetalAdminCluster,
@@ -2263,12 +2261,12 @@ export interface PatchProjectsLocationsBareMetalClustersRequest extends Omit<
   fields?: string | undefined;
   /** Required. Field mask is used to specify the fields to be overwritten in the BareMetalCluster resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all populated fields in the BareMetalCluster message will be updated. Empty fields will be ignored unless a field mask is used. */
   updateMask?: string | undefined;
+  /** If set to true, and the bare metal cluster is not found, the request will create a new bare metal cluster with the provided configuration. The user must have both create and update permission to call Update with allow_missing set to true. */
+  allowMissing?: boolean | undefined;
   /** Validate the request without actually doing any updates. */
   validateOnly?: boolean | undefined;
   /** Immutable. The bare metal user cluster resource name. */
   name: string;
-  /** If set to true, and the bare metal cluster is not found, the request will create a new bare metal cluster with the provided configuration. The user must have both create and update permission to call Update with allow_missing set to true. */
-  allowMissing?: boolean | undefined;
 }
 export interface PatchProjectsLocationsBareMetalClustersBareMetalNodePoolsRequest extends Omit<
   BareMetalNodePool,
@@ -2276,14 +2274,14 @@ export interface PatchProjectsLocationsBareMetalClustersBareMetalNodePoolsReques
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Validate the request without actually doing any updates. */
-  validateOnly?: boolean | undefined;
-  /** Required. Field mask is used to specify the fields to be overwritten in the BareMetalNodePool resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all populated fields in the BareMetalNodePool message will be updated. Empty fields will be ignored unless a field mask is used. */
-  updateMask?: string | undefined;
-  /** If set to true, and the bare metal node pool is not found, the request will create a new bare metal node pool with the provided configuration. The user must have both create and update permission to call Update with allow_missing set to true. */
-  allowMissing?: boolean | undefined;
   /** Immutable. The bare metal node pool resource name. */
   name: string;
+  /** Validate the request without actually doing any updates. */
+  validateOnly?: boolean | undefined;
+  /** If set to true, and the bare metal node pool is not found, the request will create a new bare metal node pool with the provided configuration. The user must have both create and update permission to call Update with allow_missing set to true. */
+  allowMissing?: boolean | undefined;
+  /** Required. Field mask is used to specify the fields to be overwritten in the BareMetalNodePool resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all populated fields in the BareMetalNodePool message will be updated. Empty fields will be ignored unless a field mask is used. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsVmwareAdminClustersRequest extends Omit<
   VmwareAdminCluster,
@@ -2291,25 +2289,25 @@ export interface PatchProjectsLocationsVmwareAdminClustersRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Field mask is used to specify the fields to be overwritten in the VMwareAdminCluster resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all populated fields in the VmwareAdminCluster message will be updated. Empty fields will be ignored unless a field mask is used. */
-  updateMask?: string | undefined;
   /** Optional. If set, the server-side preflight checks will be skipped. */
   skipValidations?: StringList | undefined;
   /** Immutable. The VMware admin cluster resource name. */
   name: string;
+  /** Required. Field mask is used to specify the fields to be overwritten in the VMwareAdminCluster resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all populated fields in the VmwareAdminCluster message will be updated. Empty fields will be ignored unless a field mask is used. */
+  updateMask?: string | undefined;
   /** Validate the request without actually doing any updates. */
   validateOnly?: boolean | undefined;
 }
 export interface PatchProjectsLocationsVmwareClustersRequest extends Omit<VmwareCluster, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  skipValidations?: StringList | undefined;
-  /** Validate the request without actually doing any updates. */
-  validateOnly?: boolean | undefined;
   /** Required. Field mask is used to specify the fields to be overwritten in the VMwareCluster resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all populated fields in the VmwareCluster message will be updated. Empty fields will be ignored unless a field mask is used. */
   updateMask?: string | undefined;
   /** Immutable. The VMware user cluster resource name. */
   name: string;
+  /** Validate the request without actually doing any updates. */
+  validateOnly?: boolean | undefined;
+  skipValidations?: StringList | undefined;
 }
 export interface PatchProjectsLocationsVmwareClustersVmwareNodePoolsRequest extends Omit<
   VmwareNodePool,
@@ -2327,31 +2325,31 @@ export interface PatchProjectsLocationsVmwareClustersVmwareNodePoolsRequest exte
 export interface QueryVersionConfigProjectsLocationsBareMetalAdminClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent of the project and location to query for version config. Format: "projects/{project}/locations/{location}" */
-  parent: string;
   /** The admin cluster resource name. This is the full resource name of the admin cluster resource. Format: "projects/{project}/locations/{location}/bareMetalAdminClusters/{bare_metal_admin_cluster}" */
   "upgradeConfig.clusterName"?: string | undefined;
+  /** Required. The parent of the project and location to query for version config. Format: "projects/{project}/locations/{location}" */
+  parent: string;
 }
 /** UpgradeDependency represents a dependency when upgrading a resource. */
 export interface UpgradeDependency {
+  /** Target version of the dependency e.g. 1.16.1. This is the version the dependency needs to be upgraded to before a resource can be upgraded. */
+  targetVersion?: string | undefined;
+  /** Resource name of the dependency. */
+  resourceName?: string | undefined;
   /** Membership names are formatted as `projects//locations//memberships/`. */
   membership?: string | undefined;
   /** Current version of the dependency e.g. 1.15.0. */
   currentVersion?: string | undefined;
-  /** Resource name of the dependency. */
-  resourceName?: string | undefined;
-  /** Target version of the dependency e.g. 1.16.1. This is the version the dependency needs to be upgraded to before a resource can be upgraded. */
-  targetVersion?: string | undefined;
 }
 export type UpgradeDependencyList = Array<UpgradeDependency>;
 /** Contains information about a specific Anthos on bare metal version. */
 export interface BareMetalVersionInfo {
   /** Version number e.g. 1.13.1. */
   version?: string | undefined;
-  /** The list of upgrade dependencies for this version. */
-  dependencies?: UpgradeDependencyList | undefined;
   /** If set, the cluster dependencies (e.g. the admin cluster, other user clusters managed by the same admin cluster, version skew policy, etc) must be upgraded before this version can be installed or upgraded to. */
   hasDependencies?: boolean | undefined;
+  /** The list of upgrade dependencies for this version. */
+  dependencies?: UpgradeDependencyList | undefined;
 }
 export type BareMetalVersionInfoList = Array<BareMetalVersionInfo>;
 /** Response message for querying bare metal admin cluster version config. */
@@ -2362,14 +2360,14 @@ export interface QueryBareMetalAdminVersionConfigResponse {
 export interface QueryVersionConfigProjectsLocationsBareMetalClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The admin cluster membership. This is the full resource name of the admin cluster's fleet membership. Format: "projects/{project}/locations/{location}/memberships/{membership}" */
-  "createConfig.adminClusterMembership"?: string | undefined;
-  /** Required. The parent of the project and location to query for version config. Format: "projects/{project}/locations/{location}" */
-  parent: string;
   /** The admin cluster resource name. This is the full resource name of the admin cluster resource. Format: "projects/{project}/locations/{location}/bareMetalAdminClusters/{bare_metal_admin_cluster}" */
   "createConfig.adminClusterName"?: string | undefined;
+  /** Required. The parent of the project and location to query for version config. Format: "projects/{project}/locations/{location}" */
+  parent: string;
   /** The user cluster resource name. This is the full resource name of the user cluster resource. Format: "projects/{project}/locations/{location}/bareMetalClusters/{bare_metal_cluster}" */
   "upgradeConfig.clusterName"?: string | undefined;
+  /** The admin cluster membership. This is the full resource name of the admin cluster's fleet membership. Format: "projects/{project}/locations/{location}/memberships/{membership}" */
+  "createConfig.adminClusterMembership"?: string | undefined;
 }
 /** Response message for querying bare metal admin cluster version config. */
 export interface QueryBareMetalVersionConfigResponse {
@@ -2379,25 +2377,25 @@ export interface QueryBareMetalVersionConfigResponse {
 export interface QueryVersionConfigProjectsLocationsVmwareClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The user cluster resource name. This is the full resource name of the user cluster resource. Format: "projects/{project}/locations/{location}/vmwareClusters/{vmware_cluster}" */
+  "upgradeConfig.clusterName"?: string | undefined;
+  /** The admin cluster resource name. This is the full resource name of the admin cluster resource. Format: "projects/{project}/locations/{location}/vmwareAdminClusters/{vmware_admin_cluster}" */
+  "createConfig.adminClusterName"?: string | undefined;
   /** Required. The parent of the project and location to query for version config. Format: "projects/{project}/locations/{location}" */
   parent: string;
   /** The admin cluster membership. This is the full resource name of the admin cluster's fleet membership. Format: "projects/{project}/locations/{location}/memberships/{membership}" */
   "createConfig.adminClusterMembership"?: string | undefined;
-  /** The admin cluster resource name. This is the full resource name of the admin cluster resource. Format: "projects/{project}/locations/{location}/vmwareAdminClusters/{vmware_admin_cluster}" */
-  "createConfig.adminClusterName"?: string | undefined;
-  /** The user cluster resource name. This is the full resource name of the user cluster resource. Format: "projects/{project}/locations/{location}/vmwareClusters/{vmware_cluster}" */
-  "upgradeConfig.clusterName"?: string | undefined;
 }
 /** Contains information about a specific Anthos on VMware version. */
 export interface VmwareVersionInfo {
-  /** If set, the version is installed in the admin cluster. Otherwise, the version bundle must be downloaded and installed before a user cluster can be created at or upgraded to this version. */
-  isInstalled?: boolean | undefined;
   /** The list of upgrade dependencies for this version. */
   dependencies?: UpgradeDependencyList | undefined;
-  /** If set, the cluster dependencies (e.g. the admin cluster, other user clusters managed by the same admin cluster) must be upgraded before this version can be installed or upgraded to. */
-  hasDependencies?: boolean | undefined;
+  /** If set, the version is installed in the admin cluster. Otherwise, the version bundle must be downloaded and installed before a user cluster can be created at or upgraded to this version. */
+  isInstalled?: boolean | undefined;
   /** Version number e.g. 1.13.1-gke.1000. */
   version?: string | undefined;
+  /** If set, the cluster dependencies (e.g. the admin cluster, other user clusters managed by the same admin cluster) must be upgraded before this version can be installed or upgraded to. */
+  hasDependencies?: boolean | undefined;
 }
 export type VmwareVersionInfoList = Array<VmwareVersionInfo>;
 /** Response message for querying VMware user cluster version config. */
@@ -2495,82 +2493,82 @@ export interface TestIamPermissionsProjectsLocationsVmwareClustersVmwareNodePool
 export interface UnenrollProjectsLocationsBareMetalAdminClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** If set to true, the unenrollment of a bare metal admin cluster resource will succeed even if errors occur during unenrollment. This parameter can be used when you want to unenroll admin cluster resource and the on-prem admin cluster is disconnected / unreachable. WARNING: Using this parameter when your admin cluster still exists may result in a deleted GCP admin cluster but existing resourcelink in on-prem admin cluster and membership. */
+  ignoreErrors?: boolean | undefined;
   /** Required. Name of the bare metal admin cluster to be unenrolled. Format: "projects/{project}/locations/{location}/bareMetalAdminClusters/{cluster}" */
   name: string;
+  /** The current etag of the bare metal admin cluster. If an etag is provided and does not match the current etag of the cluster, deletion will be blocked and an ABORTED error will be returned. */
+  etag?: string | undefined;
   /** Validate the request without actually doing any updates. */
   validateOnly?: boolean | undefined;
   /** If set to true, and the bare metal admin cluster is not found, the request will succeed but no action will be taken on the server and return a completed LRO. */
   allowMissing?: boolean | undefined;
-  /** The current etag of the bare metal admin cluster. If an etag is provided and does not match the current etag of the cluster, deletion will be blocked and an ABORTED error will be returned. */
-  etag?: string | undefined;
-  /** If set to true, the unenrollment of a bare metal admin cluster resource will succeed even if errors occur during unenrollment. This parameter can be used when you want to unenroll admin cluster resource and the on-prem admin cluster is disconnected / unreachable. WARNING: Using this parameter when your admin cluster still exists may result in a deleted GCP admin cluster but existing resourcelink in on-prem admin cluster and membership. */
-  ignoreErrors?: boolean | undefined;
 }
 export interface UnenrollProjectsLocationsBareMetalClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Name of the bare metal user cluster to be unenrolled. Format: "projects/{project}/locations/{location}/bareMetalClusters/{cluster}" */
   name: string;
-  /** If set to true, and the bare metal cluster is not found, the request will succeed but no action will be taken on the server and return a completed LRO. */
-  allowMissing?: boolean | undefined;
   /** The current etag of the bare metal Cluster. If an etag is provided and does not match the current etag of the cluster, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
-  /** Validate the request without actually doing any updates. */
-  validateOnly?: boolean | undefined;
   /** This is required if the cluster has any associated node pools. When set, any child node pools will also be unenrolled. */
   force?: boolean | undefined;
+  /** Validate the request without actually doing any updates. */
+  validateOnly?: boolean | undefined;
+  /** If set to true, and the bare metal cluster is not found, the request will succeed but no action will be taken on the server and return a completed LRO. */
+  allowMissing?: boolean | undefined;
 }
 export interface UnenrollProjectsLocationsBareMetalClustersBareMetalNodePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The current etag of the bare metal node pool. If an etag is provided and does not match the current etag of node pool, deletion will be blocked and an ABORTED error will be returned. */
-  etag?: string | undefined;
-  /** If set, only validate the request, but do not actually unenroll the node pool. */
-  validateOnly?: boolean | undefined;
-  /** Required. The name of the node pool to unenroll. Format: projects/{project}/locations/{location}/bareMetalClusters/{cluster}/bareMetalNodePools/{nodepool} */
-  name: string;
   /** If set to true, and the bare metal node pool is not found, the request will succeed but no action will be taken on the server and return a completed LRO. */
   allowMissing?: boolean | undefined;
+  /** If set, only validate the request, but do not actually unenroll the node pool. */
+  validateOnly?: boolean | undefined;
+  /** The current etag of the bare metal node pool. If an etag is provided and does not match the current etag of node pool, deletion will be blocked and an ABORTED error will be returned. */
+  etag?: string | undefined;
+  /** Required. The name of the node pool to unenroll. Format: projects/{project}/locations/{location}/bareMetalClusters/{cluster}/bareMetalNodePools/{nodepool} */
+  name: string;
 }
 export interface UnenrollProjectsLocationsVmwareAdminClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Validate the request without actually doing any updates. */
   validateOnly?: boolean | undefined;
-  /** Required. Name of the VMware admin cluster to be unenrolled. Format: "projects/{project}/locations/{location}/vmwareAdminClusters/{cluster}" */
-  name: string;
-  /** Optional. If set to true, the unenrollment of a vmware admin cluster resource will succeed even if errors occur during unenrollment. This parameter can be used when you want to unenroll admin cluster resource and the on-prem admin cluster is disconnected / unreachable. WARNING: Using this parameter when your admin cluster still exists may result in a deleted GCP admin cluster but existing resourcelink in on-prem admin cluster and membership. */
-  ignoreErrors?: boolean | undefined;
-  /** The current etag of the VMware admin cluster. If an etag is provided and does not match the current etag of the cluster, deletion will be blocked and an ABORTED error will be returned. */
-  etag?: string | undefined;
   /** If set to true, and the VMware admin cluster is not found, the request will succeed but no action will be taken on the server and return a completed LRO. */
   allowMissing?: boolean | undefined;
+  /** Required. Name of the VMware admin cluster to be unenrolled. Format: "projects/{project}/locations/{location}/vmwareAdminClusters/{cluster}" */
+  name: string;
+  /** The current etag of the VMware admin cluster. If an etag is provided and does not match the current etag of the cluster, deletion will be blocked and an ABORTED error will be returned. */
+  etag?: string | undefined;
+  /** Optional. If set to true, the unenrollment of a vmware admin cluster resource will succeed even if errors occur during unenrollment. This parameter can be used when you want to unenroll admin cluster resource and the on-prem admin cluster is disconnected / unreachable. WARNING: Using this parameter when your admin cluster still exists may result in a deleted GCP admin cluster but existing resourcelink in on-prem admin cluster and membership. */
+  ignoreErrors?: boolean | undefined;
 }
 export interface UnenrollProjectsLocationsVmwareClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Validate the request without actually doing any updates. */
-  validateOnly?: boolean | undefined;
   /** This is required if the cluster has any associated node pools. When set, any child node pools will also be unenrolled. */
   force?: boolean | undefined;
-  /** The current etag of the VMware Cluster. If an etag is provided and does not match the current etag of the cluster, deletion will be blocked and an ABORTED error will be returned. */
-  etag?: string | undefined;
   /** Required. Name of the VMware user cluster to be unenrolled. Format: "projects/{project}/locations/{location}/vmwareClusters/{vmware_cluster}" */
   name: string;
+  /** The current etag of the VMware Cluster. If an etag is provided and does not match the current etag of the cluster, deletion will be blocked and an ABORTED error will be returned. */
+  etag?: string | undefined;
+  /** Validate the request without actually doing any updates. */
+  validateOnly?: boolean | undefined;
   /** If set to true, and the VMware cluster is not found, the request will succeed but no action will be taken on the server and return a completed LRO. */
   allowMissing?: boolean | undefined;
 }
 export interface UnenrollProjectsLocationsVmwareClustersVmwareNodePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** If set to true, and the VMware node pool is not found, the request will succeed but no action will be taken on the server and return a completed LRO. */
-  allowMissing?: boolean | undefined;
-  /** Required. The name of the node pool to unenroll. Format: projects/{project}/locations/{location}/vmwareClusters/{cluster}/vmwareNodePools/{nodepool} */
-  name: string;
   /** The current etag of the VMware node pool. If an etag is provided and does not match the current etag of node pool, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
   /** If set, only validate the request, but do not actually unenroll the node pool. */
   validateOnly?: boolean | undefined;
+  /** Required. The name of the node pool to unenroll. Format: projects/{project}/locations/{location}/vmwareClusters/{cluster}/vmwareNodePools/{nodepool} */
+  name: string;
+  /** If set to true, and the VMware node pool is not found, the request will succeed but no action will be taken on the server and return a completed LRO. */
+  allowMissing?: boolean | undefined;
 }
 export type CancelProjectsLocationsOperationsError =
   | NotFound
@@ -4500,11 +4498,11 @@ function __c0(j: number): any {
           __S(30, __c1, 14),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            allowPreflightFailure: S.optional(S.Boolean.pipe(T.Query())),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            vmwareClusterId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            allowPreflightFailure: S.optional(S.Boolean.pipe(T.Query())),
             skipValidations: S.optional(__S(1072, __c67, 0).pipe(T.Query())),
+            vmwareClusterId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4521,157 +4519,157 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          address: S.optional(S.String),
-          datacenter: S.optional(S.String),
-          datastore: S.optional(S.String),
-          caCertData: S.optional(S.String),
-          folder: S.optional(S.String),
-          storagePolicyName: S.optional(S.String),
-          cluster: S.optional(S.String),
-          resourcePool: S.optional(S.String),
+          pool: S.optional(S.String),
+          manualAssign: S.optional(S.Boolean),
+          avoidBuggyIps: S.optional(S.Boolean),
+          addresses: S.optional(__S(1072, __c67, 0)),
         }),
-      ).annotate({ identifier: "VmwareVCenterConfig" });
+      ).annotate({ identifier: "VmwareAddressPool" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          vcenterNetwork: S.optional(S.String),
-          controlPlaneV2Config: S.optional(__S(1653, __c103, 5)),
-          hostConfig: S.optional(__S(1652, __c103, 4)),
-          podAddressCidrBlocks: S.optional(__S(1072, __c67, 0)),
-          serviceAddressCidrBlocks: S.optional(__S(1072, __c67, 0)),
-          staticIpConfig: S.optional(__S(1654, __c103, 6)),
-          dhcpIpConfig: S.optional(__S(1089, __c68, 1)),
-        }),
-      ).annotate({ identifier: "VmwareNetworkConfig" });
+      return S.Array(__S(16, __c1, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          controlPlaneOnly: S.optional(S.Boolean),
+          addressPools: S.optional(__S(17, __c1, 1)),
         }),
-      ).annotate({ identifier: "VmwareClusterUpgradePolicy" });
+      ).annotate({ identifier: "VmwareMetalLbConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          dataplaneV2Enabled: S.optional(S.Boolean),
-          forwardMode: S.optional(S.String),
-          windowsDataplaneV2Enabled: S.optional(S.Boolean),
-          advancedNetworking: S.optional(S.Boolean),
+          ingressHttpsNodePort: S.optional(S.Number),
+          konnectivityServerNodePort: S.optional(S.Number),
+          ingressHttpNodePort: S.optional(S.Number),
+          controlPlaneNodePort: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "VmwareDataplaneV2Config" });
+      ).annotate({ identifier: "VmwareManualLbConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          vsphereCsiDisabled: S.optional(S.Boolean),
+          partition: S.optional(S.String),
+          snatPool: S.optional(S.String),
+          address: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VmwareStorageConfig" });
+      ).annotate({ identifier: "VmwareF5BigIpConfig" });
     case 5:
+      return S.suspend(() =>
+        S.Struct({
+          vms: S.optional(__S(1072, __c67, 0)),
+          stackdriverName: S.optional(S.String),
+          group: S.optional(S.String),
+          enableHa: S.optional(S.Boolean),
+          masterIp: S.optional(S.String),
+          ipBlocks: S.optional(__S(1652, __c103, 4)),
+        }),
+      ).annotate({ identifier: "VmwareSeesawConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          metalLbConfig: S.optional(__S(18, __c1, 2)),
+          manualLbConfig: S.optional(__S(19, __c1, 3)),
+          vipConfig: S.optional(__S(1328, __c83, 0)),
+          f5Config: S.optional(__S(20, __c1, 4)),
+          seesawConfig: S.optional(__S(21, __c1, 5)),
+        }),
+      ).annotate({ identifier: "VmwareLoadBalancerConfig" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           datastore: S.optional(S.String),
           storagePolicyName: S.optional(S.String),
         }),
       ).annotate({ identifier: "VmwareControlPlaneVsphereConfig" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          cpus: S.optional(S.String),
-          replicas: S.optional(S.String),
-          memory: S.optional(S.String),
-          vsphereConfig: S.optional(__S(21, __c1, 5)),
-          autoResizeConfig: S.optional(__S(1089, __c68, 1)),
-        }),
-      ).annotate({ identifier: "VmwareControlPlaneNodeConfig" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          address: S.optional(S.String),
-          snatPool: S.optional(S.String),
-          partition: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VmwareF5BigIpConfig" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          masterIp: S.optional(S.String),
-          enableHa: S.optional(S.Boolean),
-          vms: S.optional(__S(1072, __c67, 0)),
-          stackdriverName: S.optional(S.String),
-          ipBlocks: S.optional(__S(1651, __c103, 3)),
-          group: S.optional(S.String),
+          memory: S.optional(S.String),
+          replicas: S.optional(S.String),
+          vsphereConfig: S.optional(__S(23, __c1, 7)),
+          autoResizeConfig: S.optional(__S(1088, __c68, 0)),
+          cpus: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VmwareSeesawConfig" });
+      ).annotate({ identifier: "VmwareControlPlaneNodeConfig" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          addresses: S.optional(__S(1072, __c67, 0)),
-          pool: S.optional(S.String),
-          avoidBuggyIps: S.optional(S.Boolean),
-          manualAssign: S.optional(S.Boolean),
+          dhcpIpConfig: S.optional(__S(1088, __c68, 0)),
+          vcenterNetwork: S.optional(S.String),
+          podAddressCidrBlocks: S.optional(__S(1072, __c67, 0)),
+          controlPlaneV2Config: S.optional(__S(1655, __c103, 7)),
+          hostConfig: S.optional(__S(1654, __c103, 6)),
+          staticIpConfig: S.optional(__S(1653, __c103, 5)),
+          serviceAddressCidrBlocks: S.optional(__S(1072, __c67, 0)),
         }),
-      ).annotate({ identifier: "VmwareAddressPool" });
+      ).annotate({ identifier: "VmwareNetworkConfig" });
     case 10:
-      return S.Array(__S(25, __c1, 9));
+      return S.suspend(() =>
+        S.Struct({
+          windowsDataplaneV2Enabled: S.optional(S.Boolean),
+          forwardMode: S.optional(S.String),
+          dataplaneV2Enabled: S.optional(S.Boolean),
+          advancedNetworking: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "VmwareDataplaneV2Config" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          addressPools: S.optional(__S(26, __c1, 10)),
+          controlPlaneOnly: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "VmwareMetalLbConfig" });
+      ).annotate({ identifier: "VmwareClusterUpgradePolicy" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          ingressHttpNodePort: S.optional(S.Number),
-          konnectivityServerNodePort: S.optional(S.Number),
-          ingressHttpsNodePort: S.optional(S.Number),
-          controlPlaneNodePort: S.optional(S.Number),
+          datacenter: S.optional(S.String),
+          caCertData: S.optional(S.String),
+          cluster: S.optional(S.String),
+          folder: S.optional(S.String),
+          resourcePool: S.optional(S.String),
+          storagePolicyName: S.optional(S.String),
+          datastore: S.optional(S.String),
+          address: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VmwareManualLbConfig" });
+      ).annotate({ identifier: "VmwareVCenterConfig" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          vipConfig: S.optional(__S(1328, __c83, 0)),
-          f5Config: S.optional(__S(23, __c1, 7)),
-          seesawConfig: S.optional(__S(24, __c1, 8)),
-          metalLbConfig: S.optional(__S(27, __c1, 11)),
-          manualLbConfig: S.optional(__S(28, __c1, 12)),
+          vsphereCsiDisabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "VmwareLoadBalancerConfig" });
+      ).annotate({ identifier: "VmwareStorageConfig" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          vcenter: S.optional(__S(16, __c1, 0)),
-          createTime: S.optional(S.String),
-          annotations: S.optional(__S(1040, __c65, 0)),
-          name: S.optional(S.String),
-          fleet: S.optional(__S(1088, __c68, 0)),
-          localName: S.optional(S.String),
-          networkConfig: S.optional(__S(17, __c1, 1)),
-          enableAdvancedCluster: S.optional(S.Boolean),
-          upgradePolicy: S.optional(__S(18, __c1, 2)),
-          updateTime: S.optional(S.String),
-          deleteTime: S.optional(S.String),
-          binaryAuthorization: S.optional(__S(945, __c59, 1)),
-          disableBundledIngress: S.optional(S.Boolean),
-          onPremVersion: S.optional(S.String),
-          uid: S.optional(S.String),
-          adminClusterMembership: S.optional(S.String),
-          autoRepairConfig: S.optional(__S(1089, __c68, 1)),
-          etag: S.optional(S.String),
-          state: S.optional(S.String),
-          enableControlPlaneV2: S.optional(S.Boolean),
-          dataplaneV2: S.optional(__S(19, __c1, 3)),
-          storage: S.optional(__S(20, __c1, 4)),
-          controlPlaneNode: S.optional(__S(22, __c1, 6)),
-          adminClusterName: S.optional(S.String),
-          reconciling: S.optional(S.Boolean),
-          loadBalancer: S.optional(__S(29, __c1, 13)),
-          antiAffinityGroups: S.optional(__S(1655, __c103, 7)),
           endpoint: S.optional(S.String),
-          description: S.optional(S.String),
-          authorization: S.optional(__S(944, __c59, 0)),
+          loadBalancer: S.optional(__S(22, __c1, 6)),
+          deleteTime: S.optional(S.String),
+          controlPlaneNode: S.optional(__S(24, __c1, 8)),
+          autoRepairConfig: S.optional(__S(1088, __c68, 0)),
+          createTime: S.optional(S.String),
+          networkConfig: S.optional(__S(25, __c1, 9)),
+          authorization: S.optional(__S(945, __c59, 1)),
+          adminClusterMembership: S.optional(S.String),
+          localName: S.optional(S.String),
+          status: S.optional(__S(1061, __c66, 5)),
+          dataplaneV2: S.optional(__S(26, __c1, 10)),
+          onPremVersion: S.optional(S.String),
+          upgradePolicy: S.optional(__S(27, __c1, 11)),
+          validationCheck: S.optional(__S(1065, __c66, 9)),
+          uid: S.optional(S.String),
+          vcenter: S.optional(__S(28, __c1, 12)),
+          enableAdvancedCluster: S.optional(S.Boolean),
+          storage: S.optional(__S(29, __c1, 13)),
+          updateTime: S.optional(S.String),
+          disableBundledIngress: S.optional(S.Boolean),
+          binaryAuthorization: S.optional(__S(944, __c59, 0)),
+          antiAffinityGroups: S.optional(__S(1648, __c103, 0)),
           vmTrackingEnabled: S.optional(S.Boolean),
-          status: S.optional(__S(1065, __c66, 9)),
-          validationCheck: S.optional(__S(1059, __c66, 3)),
+          etag: S.optional(S.String),
+          enableControlPlaneV2: S.optional(S.Boolean),
+          reconciling: S.optional(S.Boolean),
+          annotations: S.optional(__S(1040, __c65, 0)),
+          adminClusterName: S.optional(S.String),
+          description: S.optional(S.String),
+          state: S.optional(S.String),
+          fleet: S.optional(__S(1091, __c68, 3)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "VmwareCluster" });
   }
@@ -4703,15 +4701,15 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          minReplicas: S.optional(S.Number),
           maxReplicas: S.optional(S.Number),
+          minReplicas: S.optional(S.Number),
         }),
       ).annotate({ identifier: "VmwareNodePoolAutoscalingConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tag: S.optional(S.String),
           category: S.optional(S.String),
+          tag: S.optional(S.String),
         }),
       ).annotate({ identifier: "VmwareVsphereTag" });
     case 2:
@@ -4720,43 +4718,43 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           datastore: S.optional(S.String),
-          tags: S.optional(__S(50, __c3, 2)),
           hostGroups: S.optional(__S(1072, __c67, 0)),
+          tags: S.optional(__S(50, __c3, 2)),
         }),
       ).annotate({ identifier: "VmwareVsphereConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          imageType: S.optional(S.String),
-          bootDiskSizeGb: S.optional(S.String),
-          vsphereConfig: S.optional(__S(51, __c3, 3)),
-          memoryMb: S.optional(S.String),
-          taints: S.optional(__S(977, __c61, 1)),
           cpus: S.optional(S.String),
           labels: S.optional(__S(1040, __c65, 0)),
+          image: S.optional(S.String),
+          taints: S.optional(__S(977, __c61, 1)),
+          vsphereConfig: S.optional(__S(51, __c3, 3)),
+          memoryMb: S.optional(S.String),
+          bootDiskSizeGb: S.optional(S.String),
           enableLoadBalancer: S.optional(S.Boolean),
           replicas: S.optional(S.String),
-          image: S.optional(S.String),
+          imageType: S.optional(S.String),
         }),
       ).annotate({ identifier: "VmwareNodeConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          displayName: S.optional(S.String),
-          validationCheck: S.optional(__S(1059, __c66, 3)),
+          validationCheck: S.optional(__S(1065, __c66, 9)),
           reconciling: S.optional(S.Boolean),
           annotations: S.optional(__S(1040, __c65, 0)),
-          nodePoolAutoscaling: S.optional(__S(48, __c3, 0)),
-          state: S.optional(S.String),
-          etag: S.optional(S.String),
-          status: S.optional(__S(1065, __c66, 9)),
-          onPremVersion: S.optional(S.String),
-          config: S.optional(__S(52, __c3, 4)),
-          deleteTime: S.optional(S.String),
           uid: S.optional(S.String),
+          etag: S.optional(S.String),
+          onPremVersion: S.optional(S.String),
+          status: S.optional(__S(1061, __c66, 5)),
+          state: S.optional(S.String),
+          createTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          nodePoolAutoscaling: S.optional(__S(48, __c3, 0)),
+          config: S.optional(__S(52, __c3, 4)),
           updateTime: S.optional(S.String),
+          deleteTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "VmwareNodePool" });
   }
@@ -4767,11 +4765,11 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          etag: S.optional(S.String.pipe(T.Query())),
+          ignoreErrors: S.optional(S.Boolean.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          ignoreErrors: S.optional(S.Boolean.pipe(T.Query())),
-          etag: S.optional(S.String.pipe(T.Query())),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4789,11 +4787,11 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          ignoreErrors: S.optional(S.Boolean.pipe(T.Query())),
-          etag: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+          ignoreErrors: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -4829,12 +4827,12 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-          ignoreErrors: S.optional(S.Boolean.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
+          ignoreErrors: S.optional(S.Boolean.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -4853,9 +4851,9 @@ function __c8(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           ignoreErrors: S.optional(S.Boolean.pipe(T.Query())),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-          etag: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -4871,8 +4869,8 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          membership: S.optional(S.String),
           bareMetalAdminClusterId: S.optional(S.String),
+          membership: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnrollBareMetalAdminClusterRequest" });
     case 1:
@@ -4898,10 +4896,10 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          localName: S.optional(S.String),
-          bareMetalClusterId: S.optional(S.String),
           adminClusterMembership: S.optional(S.String),
           localNamespace: S.optional(S.String),
+          localName: S.optional(S.String),
+          bareMetalClusterId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnrollBareMetalClusterRequest" });
     case 1:
@@ -5039,8 +5037,8 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5075,9 +5073,9 @@ function __c16(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.Number),
-          bindings: S.optional(__S(258, __c16, 2)),
           etag: S.optional(S.String),
+          bindings: S.optional(__S(258, __c16, 2)),
+          version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -5088,8 +5086,8 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5162,8 +5160,8 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5198,10 +5196,10 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          labels: S.optional(__S(1040, __c65, 0)),
           locationId: S.optional(S.String),
           displayName: S.optional(S.String),
+          labels: S.optional(__S(1040, __c65, 0)),
+          name: S.optional(S.String),
           metadata: S.optional(__S(1008, __c63, 0)),
         }),
       ).annotate({ identifier: "Location" });
@@ -5213,8 +5211,8 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5249,8 +5247,8 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5268,8 +5266,8 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5339,9 +5337,9 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5375,9 +5373,9 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
+          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5411,8 +5409,8 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5448,11 +5446,11 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(1072, __c67, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
+          extraLocationTypes: S.optional(__S(1072, __c67, 0).pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5478,11 +5476,11 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5496,8 +5494,8 @@ function __c38(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           bareMetalAdminClusters: S.optional(__S(609, __c38, 1)),
+          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1072, __c67, 0)),
         }),
       ).annotate({ identifier: "ListBareMetalAdminClustersResponse" });
@@ -5510,10 +5508,10 @@ function __c39(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5531,9 +5529,9 @@ function __c40(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           operations: S.optional(__S(640, __c40, 0)),
           unreachable: S.optional(__S(1072, __c67, 0)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -5544,12 +5542,12 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5576,10 +5574,10 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5606,11 +5604,11 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5629,11 +5627,11 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5674,11 +5672,11 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5695,11 +5693,11 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5714,8 +5712,8 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           vmwareAdminClusters: S.optional(__S(769, __c48, 1)),
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1072, __c67, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListVmwareAdminClustersResponse" });
   }
@@ -5726,11 +5724,11 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5747,11 +5745,11 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
+          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5766,9 +5764,9 @@ function __c50(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          vmwareClusters: S.optional(__S(801, __c50, 1)),
           unreachable: S.optional(__S(1072, __c67, 0)),
+          vmwareClusters: S.optional(__S(801, __c50, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListVmwareClustersResponse" });
   }
@@ -5779,11 +5777,11 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5800,10 +5798,10 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5817,9 +5815,9 @@ function __c52(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          vmwareNodePools: S.optional(__S(833, __c52, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1072, __c67, 0)),
-          vmwareNodePools: S.optional(__S(833, __c52, 1)),
         }),
       ).annotate({ identifier: "ListVmwareNodePoolsResponse" });
   }
@@ -5830,11 +5828,11 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5878,9 +5876,9 @@ function __c55(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
-            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5900,10 +5898,10 @@ function __c56(j: number): any {
           __S(1554, __c97, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5925,10 +5923,10 @@ function __c57(j: number): any {
           __S(942, __c58, 14),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            allowPreflightFailure: S.optional(S.Boolean.pipe(T.Query())),
+            bareMetalAdminClusterId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            bareMetalAdminClusterId: S.optional(S.String.pipe(T.Query())),
+            allowPreflightFailure: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5945,124 +5943,127 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          argument: S.optional(S.String),
-          value: S.optional(S.String),
+          manualAssign: S.optional(S.Boolean),
+          pool: S.optional(S.String),
+          addresses: S.optional(__S(1072, __c67, 0)),
+          avoidBuggyIps: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "BareMetalAdminApiServerArgument" });
+      ).annotate({ identifier: "BareMetalAdminLoadBalancerAddressPool" });
     case 1:
       return S.Array(__S(928, __c58, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          controlPlaneNodePoolConfig: S.optional(__S(961, __c60, 1)),
-          apiServerArgs: S.optional(__S(929, __c58, 1)),
+          bgpPeerConfigs: S.optional(__S(961, __c60, 1)),
+          loadBalancerNodePoolConfig: S.optional(__S(962, __c60, 2)),
+          addressPools: S.optional(__S(929, __c58, 1)),
+          asn: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BareMetalAdminControlPlaneConfig" });
+      ).annotate({ identifier: "BareMetalAdminBgpLbConfig" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          maxPodsPerNode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BareMetalAdminWorkloadNodeConfig" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          noProxy: S.optional(__S(1072, __c67, 0)),
-          uri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BareMetalAdminProxyConfig" });
-    case 5:
       return S.suspend(() =>
         S.Struct({
           controlPlaneVip: S.optional(S.String),
         }),
       ).annotate({ identifier: "BareMetalAdminVipConfig" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          manualLbConfig: S.optional(__S(1088, __c68, 0)),
+          bgpLbConfig: S.optional(__S(930, __c58, 2)),
+          vipConfig: S.optional(__S(931, __c58, 3)),
+          portConfig: S.optional(__S(963, __c60, 3)),
+        }),
+      ).annotate({ identifier: "BareMetalAdminLoadBalancerConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          maxPodsPerNode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BareMetalAdminWorkloadNodeConfig" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(S.String),
-          ipAddress: S.optional(S.String),
-          controlPlaneNodes: S.optional(__S(1072, __c67, 0)),
+          drainingMachines: S.optional(__S(965, __c60, 5)),
+          drainedMachines: S.optional(__S(967, __c60, 7)),
         }),
-      ).annotate({ identifier: "BareMetalAdminBgpPeerConfig" });
+      ).annotate({ identifier: "BareMetalAdminMachineDrainStatus" });
     case 7:
-      return S.Array(__S(934, __c58, 6));
+      return S.suspend(() =>
+        S.Struct({
+          machineDrainStatus: S.optional(__S(934, __c58, 6)),
+        }),
+      ).annotate({ identifier: "BareMetalAdminMaintenanceStatus" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          avoidBuggyIps: S.optional(S.Boolean),
-          addresses: S.optional(__S(1072, __c67, 0)),
-          manualAssign: S.optional(S.Boolean),
-          pool: S.optional(S.String),
+          lvpNodeMountsConfig: S.optional(__S(970, __c60, 10)),
+          lvpShareConfig: S.optional(__S(971, __c60, 11)),
         }),
-      ).annotate({ identifier: "BareMetalAdminLoadBalancerAddressPool" });
+      ).annotate({ identifier: "BareMetalAdminStorageConfig" });
     case 9:
-      return S.Array(__S(936, __c58, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(S.String),
-          bgpPeerConfigs: S.optional(__S(935, __c58, 7)),
-          loadBalancerNodePoolConfig: S.optional(__S(961, __c60, 1)),
-          addressPools: S.optional(__S(937, __c58, 9)),
-        }),
-      ).annotate({ identifier: "BareMetalAdminBgpLbConfig" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          manualLbConfig: S.optional(__S(1089, __c68, 1)),
-          vipConfig: S.optional(__S(933, __c58, 5)),
-          portConfig: S.optional(__S(963, __c60, 3)),
-          bgpLbConfig: S.optional(__S(938, __c58, 10)),
-        }),
-      ).annotate({ identifier: "BareMetalAdminLoadBalancerConfig" });
-    case 12:
       return S.suspend(() =>
         S.Struct({
           podAddressCidrBlocks: S.optional(__S(1072, __c67, 0)),
           serviceAddressCidrBlocks: S.optional(__S(1072, __c67, 0)),
         }),
       ).annotate({ identifier: "BareMetalAdminIslandModeCidrConfig" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          islandModeCidr: S.optional(__S(937, __c58, 9)),
+          advancedNetworking: S.optional(S.Boolean),
+          multipleNetworkInterfacesConfig: S.optional(__S(1088, __c68, 0)),
+        }),
+      ).annotate({ identifier: "BareMetalAdminNetworkConfig" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          argument: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BareMetalAdminApiServerArgument" });
+    case 12:
+      return S.Array(__S(939, __c58, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          advancedNetworking: S.optional(S.Boolean),
-          islandModeCidr: S.optional(__S(940, __c58, 12)),
-          multipleNetworkInterfacesConfig: S.optional(__S(1089, __c68, 1)),
+          apiServerArgs: S.optional(__S(940, __c58, 12)),
+          controlPlaneNodePoolConfig: S.optional(__S(962, __c60, 2)),
         }),
-      ).annotate({ identifier: "BareMetalAdminNetworkConfig" });
+      ).annotate({ identifier: "BareMetalAdminControlPlaneConfig" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          uid: S.optional(S.String),
-          clusterOperations: S.optional(__S(960, __c60, 0)),
-          annotations: S.optional(__S(1040, __c65, 0)),
-          controlPlane: S.optional(__S(930, __c58, 2)),
-          nodeConfig: S.optional(__S(931, __c58, 3)),
-          createTime: S.optional(S.String),
-          maintenanceConfig: S.optional(__S(962, __c60, 2)),
-          proxy: S.optional(__S(932, __c58, 4)),
-          fleet: S.optional(__S(1088, __c68, 0)),
-          name: S.optional(S.String),
-          deleteTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          loadBalancer: S.optional(__S(939, __c58, 11)),
-          validationCheck: S.optional(__S(1059, __c66, 3)),
-          storage: S.optional(__S(966, __c60, 6)),
-          reconciling: S.optional(S.Boolean),
-          networkConfig: S.optional(__S(941, __c58, 13)),
-          securityConfig: S.optional(__S(967, __c60, 7)),
-          nodeAccessConfig: S.optional(__S(968, __c60, 8)),
-          endpoint: S.optional(S.String),
-          bareMetalVersion: S.optional(S.String),
-          etag: S.optional(S.String),
-          status: S.optional(__S(1065, __c66, 9)),
-          binaryAuthorization: S.optional(__S(945, __c59, 1)),
-          osEnvironmentConfig: S.optional(__S(969, __c60, 9)),
+          loadBalancer: S.optional(__S(932, __c58, 4)),
           localName: S.optional(S.String),
-          maintenanceStatus: S.optional(__S(975, __c60, 15)),
-          description: S.optional(S.String),
+          status: S.optional(__S(1061, __c66, 5)),
+          name: S.optional(S.String),
+          binaryAuthorization: S.optional(__S(944, __c59, 0)),
+          nodeConfig: S.optional(__S(933, __c58, 5)),
+          endpoint: S.optional(S.String),
+          deleteTime: S.optional(S.String),
+          maintenanceStatus: S.optional(__S(935, __c58, 7)),
+          createTime: S.optional(S.String),
+          etag: S.optional(S.String),
+          clusterOperations: S.optional(__S(968, __c60, 8)),
+          osEnvironmentConfig: S.optional(__S(969, __c60, 9)),
+          storage: S.optional(__S(936, __c58, 8)),
+          securityConfig: S.optional(__S(972, __c60, 12)),
+          networkConfig: S.optional(__S(938, __c58, 10)),
           state: S.optional(S.String),
+          nodeAccessConfig: S.optional(__S(973, __c60, 13)),
+          reconciling: S.optional(S.Boolean),
+          maintenanceConfig: S.optional(__S(974, __c60, 14)),
+          annotations: S.optional(__S(1040, __c65, 0)),
+          updateTime: S.optional(S.String),
+          fleet: S.optional(__S(1091, __c68, 3)),
+          description: S.optional(S.String),
+          uid: S.optional(S.String),
+          proxy: S.optional(__S(975, __c60, 15)),
+          bareMetalVersion: S.optional(S.String),
+          validationCheck: S.optional(__S(1065, __c66, 9)),
+          controlPlane: S.optional(__S(941, __c58, 13)),
         }),
       ).annotate({ identifier: "BareMetalAdminCluster" });
   }
@@ -6072,15 +6073,15 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          adminUsers: S.optional(__S(1091, __c68, 3)),
-        }),
-      ).annotate({ identifier: "Authorization" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           evaluationMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "BinaryAuthorization" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          adminUsers: S.optional(__S(1090, __c68, 2)),
+        }),
+      ).annotate({ identifier: "Authorization" });
   }
 }
 function __c60(j: number): any {
@@ -6088,21 +6089,19 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enableApplicationLogs: S.optional(S.Boolean),
+          asn: S.optional(S.String),
+          controlPlaneNodes: S.optional(__S(1072, __c67, 0)),
+          ipAddress: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BareMetalAdminClusterOperationsConfig" });
+      ).annotate({ identifier: "BareMetalAdminBgpPeerConfig" });
     case 1:
+      return S.Array(__S(960, __c60, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           nodePoolConfig: S.optional(__S(995, __c62, 3)),
         }),
-      ).annotate({ identifier: "BareMetalAdminControlPlaneNodePoolConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          maintenanceAddressCidrBlocks: S.optional(__S(1072, __c67, 0)),
-        }),
-      ).annotate({ identifier: "BareMetalAdminMaintenanceConfig" });
+      ).annotate({ identifier: "BareMetalAdminLoadBalancerNodePoolConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6112,36 +6111,26 @@ function __c60(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          storageClass: S.optional(S.String),
-          path: S.optional(S.String),
+          podCount: S.optional(S.Number),
+          nodeIp: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BareMetalLvpConfig" });
+      ).annotate({ identifier: "BareMetalAdminDrainingMachine" });
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          sharedPathPvCount: S.optional(S.Number),
-          lvpConfig: S.optional(__S(964, __c60, 4)),
-        }),
-      ).annotate({ identifier: "BareMetalLvpShareConfig" });
+      return S.Array(__S(964, __c60, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          lvpNodeMountsConfig: S.optional(__S(964, __c60, 4)),
-          lvpShareConfig: S.optional(__S(965, __c60, 5)),
+          nodeIp: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BareMetalAdminStorageConfig" });
+      ).annotate({ identifier: "BareMetalAdminDrainedMachine" });
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          authorization: S.optional(__S(944, __c59, 0)),
-        }),
-      ).annotate({ identifier: "BareMetalAdminSecurityConfig" });
+      return S.Array(__S(966, __c60, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          loginUser: S.optional(S.String),
+          enableApplicationLogs: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "BareMetalAdminNodeAccessConfig" });
+      ).annotate({ identifier: "BareMetalAdminClusterOperationsConfig" });
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -6151,33 +6140,42 @@ function __c60(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          nodeIp: S.optional(S.String),
+          path: S.optional(S.String),
+          storageClass: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BareMetalAdminDrainedMachine" });
+      ).annotate({ identifier: "BareMetalLvpConfig" });
     case 11:
-      return S.Array(__S(970, __c60, 10));
+      return S.suspend(() =>
+        S.Struct({
+          sharedPathPvCount: S.optional(S.Number),
+          lvpConfig: S.optional(__S(970, __c60, 10)),
+        }),
+      ).annotate({ identifier: "BareMetalLvpShareConfig" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          podCount: S.optional(S.Number),
-          nodeIp: S.optional(S.String),
+          authorization: S.optional(__S(945, __c59, 1)),
         }),
-      ).annotate({ identifier: "BareMetalAdminDrainingMachine" });
+      ).annotate({ identifier: "BareMetalAdminSecurityConfig" });
     case 13:
-      return S.Array(__S(972, __c60, 12));
+      return S.suspend(() =>
+        S.Struct({
+          loginUser: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BareMetalAdminNodeAccessConfig" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          drainedMachines: S.optional(__S(971, __c60, 11)),
-          drainingMachines: S.optional(__S(973, __c60, 13)),
+          maintenanceAddressCidrBlocks: S.optional(__S(1072, __c67, 0)),
         }),
-      ).annotate({ identifier: "BareMetalAdminMachineDrainStatus" });
+      ).annotate({ identifier: "BareMetalAdminMaintenanceConfig" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          machineDrainStatus: S.optional(__S(974, __c60, 14)),
+          uri: S.optional(S.String),
+          noProxy: S.optional(__S(1072, __c67, 0)),
         }),
-      ).annotate({ identifier: "BareMetalAdminMaintenanceStatus" });
+      ).annotate({ identifier: "BareMetalAdminProxyConfig" });
   }
 }
 function __c61(j: number): any {
@@ -6185,9 +6183,9 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          key: S.optional(S.String),
           value: S.optional(S.String),
           effect: S.optional(S.String),
-          key: S.optional(S.String),
         }),
       ).annotate({ identifier: "NodeTaint" });
     case 1:
@@ -6209,18 +6207,18 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serializeImagePullsDisabled: S.optional(S.Boolean),
-          registryBurst: S.optional(S.Number),
           registryPullQps: S.optional(S.Number),
+          registryBurst: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BareMetalKubeletConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nodeConfigs: S.optional(__S(993, __c62, 1)),
           taints: S.optional(__S(977, __c61, 1)),
-          kubeletConfig: S.optional(__S(994, __c62, 2)),
-          operatingSystem: S.optional(S.String),
           labels: S.optional(__S(1040, __c65, 0)),
+          operatingSystem: S.optional(S.String),
+          nodeConfigs: S.optional(__S(993, __c62, 1)),
+          kubeletConfig: S.optional(__S(994, __c62, 2)),
         }),
       ).annotate({ identifier: "BareMetalNodePoolConfig" });
   }
@@ -6246,11 +6244,11 @@ function __c64(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(1008, __c63, 0)),
-          error: S.optional(__S(1025, __c64, 1)),
           done: S.optional(S.Boolean),
-          response: S.optional(__S(1008, __c63, 0)),
           name: S.optional(S.String),
+          response: S.optional(__S(1008, __c63, 0)),
+          error: S.optional(__S(1025, __c64, 1)),
+          metadata: S.optional(__S(1008, __c63, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -6266,65 +6264,65 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          reason: S.optional(S.String),
-          details: S.optional(S.String),
-          description: S.optional(S.String),
-          category: S.optional(S.String),
+          version: S.optional(S.String),
+          count: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ValidationCheckResult" });
+      ).annotate({ identifier: "Version" });
     case 1:
       return S.Array(__S(1056, __c66, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(1057, __c66, 1)),
+          versions: S.optional(__S(1057, __c66, 1)),
         }),
-      ).annotate({ identifier: "ValidationCheckStatus" });
+      ).annotate({ identifier: "Versions" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(1058, __c66, 2)),
-          option: S.optional(S.String),
-          scenario: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ValidationCheck" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          lastTransitionTime: S.optional(S.String),
-          reason: S.optional(S.String),
           message: S.optional(S.String),
+          type: S.optional(S.String),
+          reason: S.optional(S.String),
+          lastTransitionTime: S.optional(S.String),
           state: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourceCondition" });
+    case 4:
+      return S.Array(__S(1059, __c66, 3));
     case 5:
-      return S.Array(__S(1060, __c66, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.String),
-          count: S.optional(S.String),
+          versions: S.optional(__S(1058, __c66, 2)),
+          errorMessage: S.optional(S.String),
+          conditions: S.optional(__S(1060, __c66, 4)),
         }),
-      ).annotate({ identifier: "Version" });
+      ).annotate({ identifier: "ResourceStatus" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.optional(S.String),
+          description: S.optional(S.String),
+          details: S.optional(S.String),
+          state: S.optional(S.String),
+          category: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ValidationCheckResult" });
     case 7:
       return S.Array(__S(1062, __c66, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          versions: S.optional(__S(1063, __c66, 7)),
+          result: S.optional(__S(1063, __c66, 7)),
         }),
-      ).annotate({ identifier: "Versions" });
+      ).annotate({ identifier: "ValidationCheckStatus" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          conditions: S.optional(__S(1061, __c66, 5)),
-          version: S.optional(S.String),
-          errorMessage: S.optional(S.String),
-          versions: S.optional(__S(1064, __c66, 8)),
+          option: S.optional(S.String),
+          scenario: S.optional(S.String),
+          status: S.optional(__S(1064, __c66, 8)),
         }),
-      ).annotate({ identifier: "ResourceStatus" });
+      ).annotate({ identifier: "ValidationCheck" });
   }
 }
 function __c67(j: number): any {
@@ -6338,23 +6336,23 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          membership: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Fleet" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "BareMetalAdminManualLbConfig" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           username: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClusterUser" });
+    case 2:
+      return S.Array(__S(1089, __c68, 1));
     case 3:
-      return S.Array(__S(1090, __c68, 2));
+      return S.suspend(() =>
+        S.Struct({
+          membership: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Fleet" });
   }
 }
 function __c69(j: number): any {
@@ -6365,9 +6363,9 @@ function __c69(j: number): any {
           __S(1679, __c104, 15),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             skipValidations: S.optional(__S(1072, __c67, 0).pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
@@ -6388,10 +6386,10 @@ function __c70(j: number): any {
           __S(30, __c1, 14),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            skipValidations: S.optional(__S(1072, __c67, 0).pipe(T.Query())),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            skipValidations: S.optional(__S(1072, __c67, 0).pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6431,8 +6429,8 @@ function __c72(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           "upgradeConfig.clusterName": S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6451,8 +6449,8 @@ function __c73(j: number): any {
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.String),
-          dependencies: S.optional(__S(1185, __c74, 1)),
           hasDependencies: S.optional(S.Boolean),
+          dependencies: S.optional(__S(1185, __c74, 1)),
         }),
       ).annotate({ identifier: "BareMetalVersionInfo" });
     case 1:
@@ -6470,10 +6468,10 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          targetVersion: S.optional(S.String),
+          resourceName: S.optional(S.String),
           membership: S.optional(S.String),
           currentVersion: S.optional(S.String),
-          resourceName: S.optional(S.String),
-          targetVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpgradeDependency" });
     case 1:
@@ -6486,10 +6484,10 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "createConfig.adminClusterMembership": S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           "createConfig.adminClusterName": S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           "upgradeConfig.clusterName": S.optional(S.String.pipe(T.Query())),
+          "createConfig.adminClusterMembership": S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6506,10 +6504,10 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          "upgradeConfig.clusterName": S.optional(S.String.pipe(T.Query())),
+          "createConfig.adminClusterName": S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           "createConfig.adminClusterMembership": S.optional(S.String.pipe(T.Query())),
-          "createConfig.adminClusterName": S.optional(S.String.pipe(T.Query())),
-          "upgradeConfig.clusterName": S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6521,10 +6519,10 @@ function __c76(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          isInstalled: S.optional(S.Boolean),
           dependencies: S.optional(__S(1185, __c74, 1)),
-          hasDependencies: S.optional(S.Boolean),
+          isInstalled: S.optional(S.Boolean),
           version: S.optional(S.String),
+          hasDependencies: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "VmwareVersionInfo" });
     case 2:
@@ -6637,9 +6635,9 @@ function __c82(j: number): any {
           __S(1359, __c84, 15),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             bareMetalClusterId: S.optional(S.String.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             allowPreflightFailure: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
@@ -6657,8 +6655,8 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          controlPlaneVip: S.optional(S.String),
           ingressVip: S.optional(S.String),
+          controlPlaneVip: S.optional(S.String),
         }),
       ).annotate({ identifier: "BareMetalVipConfig" });
   }
@@ -6668,16 +6666,16 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          containerRuntime: S.optional(S.String),
-          maxPodsPerNode: S.optional(S.String),
+          pause: S.optional(S.Boolean),
+          policy: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BareMetalWorkloadNodeConfig" });
+      ).annotate({ identifier: "BareMetalClusterUpgradePolicy" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          pool: S.optional(S.String),
           avoidBuggyIps: S.optional(S.Boolean),
           manualAssign: S.optional(S.Boolean),
-          pool: S.optional(S.String),
           addresses: S.optional(__S(1072, __c67, 0)),
         }),
       ).annotate({ identifier: "BareMetalLoadBalancerAddressPool" });
@@ -6686,121 +6684,124 @@ function __c84(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          asn: S.optional(S.String),
+          bgpPeerConfigs: S.optional(__S(961, __c60, 1)),
           addressPools: S.optional(__S(1346, __c84, 2)),
-          loadBalancerNodePoolConfig: S.optional(__S(961, __c60, 1)),
+          loadBalancerNodePoolConfig: S.optional(__S(962, __c60, 2)),
         }),
-      ).annotate({ identifier: "BareMetalMetalLbConfig" });
+      ).annotate({ identifier: "BareMetalBgpLbConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          controlPlaneNodes: S.optional(__S(1072, __c67, 0)),
-          ipAddress: S.optional(S.String),
-          asn: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BareMetalBgpPeerConfig" });
-    case 5:
-      return S.Array(__S(1348, __c84, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
+          loadBalancerNodePoolConfig: S.optional(__S(962, __c60, 2)),
           addressPools: S.optional(__S(1346, __c84, 2)),
-          bgpPeerConfigs: S.optional(__S(1349, __c84, 5)),
-          asn: S.optional(S.String),
-          loadBalancerNodePoolConfig: S.optional(__S(961, __c60, 1)),
         }),
-      ).annotate({ identifier: "BareMetalBgpLbConfig" });
-    case 7:
+      ).annotate({ identifier: "BareMetalMetalLbConfig" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          portConfig: S.optional(__S(963, __c60, 3)),
-          manualLbConfig: S.optional(__S(1089, __c68, 1)),
           vipConfig: S.optional(__S(1328, __c83, 0)),
-          metalLbConfig: S.optional(__S(1347, __c84, 3)),
-          bgpLbConfig: S.optional(__S(1350, __c84, 6)),
+          bgpLbConfig: S.optional(__S(1347, __c84, 3)),
+          manualLbConfig: S.optional(__S(1088, __c68, 0)),
+          portConfig: S.optional(__S(963, __c60, 3)),
+          metalLbConfig: S.optional(__S(1348, __c84, 4)),
         }),
       ).annotate({ identifier: "BareMetalLoadBalancerConfig" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.String),
-          argument: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BareMetalApiServerArgument" });
-    case 9:
-      return S.Array(__S(1352, __c84, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          controlPlaneNodePoolConfig: S.optional(__S(961, __c60, 1)),
-          apiServerArgs: S.optional(__S(1353, __c84, 9)),
-        }),
-      ).annotate({ identifier: "BareMetalControlPlaneConfig" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          uri: S.optional(S.String),
-          noProxy: S.optional(__S(1072, __c67, 0)),
-        }),
-      ).annotate({ identifier: "BareMetalProxyConfig" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          policy: S.optional(S.String),
-          pause: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "BareMetalClusterUpgradePolicy" });
-    case 13:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           serviceAddressCidrBlocks: S.optional(__S(1072, __c67, 0)),
           podAddressCidrBlocks: S.optional(__S(1072, __c67, 0)),
         }),
       ).annotate({ identifier: "BareMetalIslandModeCidrConfig" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          advancedNetworking: S.optional(S.Boolean),
+          islandModeCidr: S.optional(__S(1350, __c84, 6)),
+          srIovConfig: S.optional(__S(1088, __c68, 0)),
+          multipleNetworkInterfacesConfig: S.optional(__S(1088, __c68, 0)),
+        }),
+      ).annotate({ identifier: "BareMetalNetworkConfig" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          drainedMachines: S.optional(__S(967, __c60, 7)),
+          drainingMachines: S.optional(__S(965, __c60, 5)),
+        }),
+      ).annotate({ identifier: "BareMetalMachineDrainStatus" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          machineDrainStatus: S.optional(__S(1352, __c84, 8)),
+        }),
+      ).annotate({ identifier: "BareMetalMaintenanceStatus" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          containerRuntime: S.optional(S.String),
+          maxPodsPerNode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BareMetalWorkloadNodeConfig" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.String),
+          argument: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BareMetalApiServerArgument" });
+    case 12:
+      return S.Array(__S(1355, __c84, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          apiServerArgs: S.optional(__S(1356, __c84, 12)),
+          controlPlaneNodePoolConfig: S.optional(__S(962, __c60, 2)),
+        }),
+      ).annotate({ identifier: "BareMetalControlPlaneConfig" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          multipleNetworkInterfacesConfig: S.optional(__S(1089, __c68, 1)),
-          islandModeCidr: S.optional(__S(1357, __c84, 13)),
-          advancedNetworking: S.optional(S.Boolean),
-          srIovConfig: S.optional(__S(1089, __c68, 1)),
+          lvpShareConfig: S.optional(__S(971, __c60, 11)),
+          lvpNodeMountsConfig: S.optional(__S(970, __c60, 10)),
         }),
-      ).annotate({ identifier: "BareMetalNetworkConfig" });
+      ).annotate({ identifier: "BareMetalStorageConfig" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(1065, __c66, 9)),
-          createTime: S.optional(S.String),
-          maintenanceStatus: S.optional(__S(975, __c60, 15)),
-          etag: S.optional(S.String),
-          nodeConfig: S.optional(__S(1344, __c84, 0)),
-          state: S.optional(S.String),
-          uid: S.optional(S.String),
-          validationCheck: S.optional(__S(1059, __c66, 3)),
-          loadBalancer: S.optional(__S(1351, __c84, 7)),
-          controlPlane: S.optional(__S(1354, __c84, 10)),
-          annotations: S.optional(__S(1040, __c65, 0)),
-          updateTime: S.optional(S.String),
-          deleteTime: S.optional(S.String),
           adminClusterMembership: S.optional(S.String),
-          bareMetalVersion: S.optional(S.String),
-          proxy: S.optional(__S(1355, __c84, 11)),
-          nodeAccessConfig: S.optional(__S(968, __c60, 8)),
-          fleet: S.optional(__S(1088, __c68, 0)),
-          name: S.optional(S.String),
-          localName: S.optional(S.String),
-          adminClusterName: S.optional(S.String),
-          description: S.optional(S.String),
-          localNamespace: S.optional(S.String),
-          reconciling: S.optional(S.Boolean),
-          upgradePolicy: S.optional(__S(1356, __c84, 12)),
-          networkConfig: S.optional(__S(1358, __c84, 14)),
-          maintenanceConfig: S.optional(__S(962, __c60, 2)),
-          storage: S.optional(__S(966, __c60, 6)),
-          binaryAuthorization: S.optional(__S(945, __c59, 1)),
+          upgradePolicy: S.optional(__S(1344, __c84, 0)),
+          updateTime: S.optional(S.String),
+          etag: S.optional(S.String),
           endpoint: S.optional(S.String),
+          loadBalancer: S.optional(__S(1349, __c84, 5)),
+          networkConfig: S.optional(__S(1351, __c84, 7)),
           osEnvironmentConfig: S.optional(__S(969, __c60, 9)),
-          clusterOperations: S.optional(__S(960, __c60, 0)),
-          securityConfig: S.optional(__S(967, __c60, 7)),
+          clusterOperations: S.optional(__S(968, __c60, 8)),
+          maintenanceStatus: S.optional(__S(1353, __c84, 9)),
+          name: S.optional(S.String),
+          uid: S.optional(S.String),
+          securityConfig: S.optional(__S(972, __c60, 12)),
+          bareMetalVersion: S.optional(S.String),
+          binaryAuthorization: S.optional(__S(944, __c59, 0)),
+          deleteTime: S.optional(S.String),
+          state: S.optional(S.String),
+          fleet: S.optional(__S(1091, __c68, 3)),
+          nodeConfig: S.optional(__S(1354, __c84, 10)),
+          createTime: S.optional(S.String),
+          nodeAccessConfig: S.optional(__S(973, __c60, 13)),
+          localNamespace: S.optional(S.String),
+          localName: S.optional(S.String),
+          proxy: S.optional(__S(975, __c60, 15)),
+          adminClusterName: S.optional(S.String),
+          status: S.optional(__S(1061, __c66, 5)),
+          description: S.optional(S.String),
+          validationCheck: S.optional(__S(1065, __c66, 9)),
+          controlPlane: S.optional(__S(1357, __c84, 13)),
+          reconciling: S.optional(S.Boolean),
+          storage: S.optional(__S(1358, __c84, 14)),
+          maintenanceConfig: S.optional(__S(974, __c60, 14)),
+          annotations: S.optional(__S(1040, __c65, 0)),
         }),
       ).annotate({ identifier: "BareMetalCluster" });
   }
@@ -6989,11 +6990,11 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          ignoreErrors: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          etag: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-          etag: S.optional(S.String.pipe(T.Query())),
-          ignoreErrors: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7011,10 +7012,10 @@ function __c95(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7054,8 +7055,8 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          concurrentNodes: S.optional(S.Number),
           minimumAvailableNodes: S.optional(S.Number),
+          concurrentNodes: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BareMetalParallelUpgradeConfig" });
     case 1:
@@ -7068,19 +7069,19 @@ function __c97(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nodePoolConfig: S.optional(__S(995, __c62, 3)),
-          upgradePolicy: S.optional(__S(1553, __c97, 1)),
-          updateTime: S.optional(S.String),
-          deleteTime: S.optional(S.String),
-          reconciling: S.optional(S.Boolean),
-          state: S.optional(S.String),
-          annotations: S.optional(__S(1040, __c65, 0)),
-          name: S.optional(S.String),
-          etag: S.optional(S.String),
-          validationCheck: S.optional(__S(1059, __c66, 3)),
-          status: S.optional(__S(1065, __c66, 9)),
+          status: S.optional(__S(1061, __c66, 5)),
           createTime: S.optional(S.String),
-          uid: S.optional(S.String),
+          state: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          etag: S.optional(S.String),
           displayName: S.optional(S.String),
+          uid: S.optional(S.String),
+          deleteTime: S.optional(S.String),
+          upgradePolicy: S.optional(__S(1553, __c97, 1)),
+          validationCheck: S.optional(__S(1065, __c66, 9)),
+          name: S.optional(S.String),
+          reconciling: S.optional(S.Boolean),
+          annotations: S.optional(__S(1040, __c65, 0)),
         }),
       ).annotate({ identifier: "BareMetalNodePool" });
   }
@@ -7091,10 +7092,10 @@ function __c98(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          etag: S.optional(S.String.pipe(T.Query())),
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+          etag: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7114,10 +7115,10 @@ function __c99(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          ignoreErrors: S.optional(S.Boolean.pipe(T.Query())),
-          etag: S.optional(S.String.pipe(T.Query())),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          etag: S.optional(S.String.pipe(T.Query())),
+          ignoreErrors: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7134,10 +7135,10 @@ function __c100(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
-          etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          etag: S.optional(S.String.pipe(T.Query())),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -7155,10 +7156,10 @@ function __c101(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7177,11 +7178,11 @@ function __c102(j: number): any {
           __S(1679, __c104, 15),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            allowPreflightFailure: S.optional(S.Boolean.pipe(T.Query())),
-            vmwareAdminClusterId: S.optional(S.String.pipe(T.Query())),
             skipValidations: S.optional(__S(1072, __c67, 0).pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            allowPreflightFailure: S.optional(S.Boolean.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            vmwareAdminClusterId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7198,48 +7199,48 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ip: S.optional(S.String),
-          hostname: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VmwareHostIp" });
-    case 1:
-      return S.Array(__S(1648, __c103, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          netmask: S.optional(S.String),
-          gateway: S.optional(S.String),
-          ips: S.optional(__S(1649, __c103, 1)),
-        }),
-      ).annotate({ identifier: "VmwareIpBlock" });
-    case 3:
-      return S.Array(__S(1650, __c103, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          dnsServers: S.optional(__S(1072, __c67, 0)),
-          ntpServers: S.optional(__S(1072, __c67, 0)),
-          dnsSearchDomains: S.optional(__S(1072, __c67, 0)),
-        }),
-      ).annotate({ identifier: "VmwareHostConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          controlPlaneIpBlock: S.optional(__S(1650, __c103, 2)),
-        }),
-      ).annotate({ identifier: "VmwareAdminHAControlPlaneConfig" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          ipBlocks: S.optional(__S(1651, __c103, 3)),
-        }),
-      ).annotate({ identifier: "VmwareStaticIpConfig" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
           aagConfigDisabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "VmwareAAGConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          hostname: S.optional(S.String),
+          ip: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VmwareHostIp" });
+    case 2:
+      return S.Array(__S(1649, __c103, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ips: S.optional(__S(1650, __c103, 2)),
+          netmask: S.optional(S.String),
+          gateway: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VmwareIpBlock" });
+    case 4:
+      return S.Array(__S(1651, __c103, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          ipBlocks: S.optional(__S(1652, __c103, 4)),
+        }),
+      ).annotate({ identifier: "VmwareStaticIpConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          ntpServers: S.optional(__S(1072, __c67, 0)),
+          dnsSearchDomains: S.optional(__S(1072, __c67, 0)),
+          dnsServers: S.optional(__S(1072, __c67, 0)),
+        }),
+      ).annotate({ identifier: "VmwareHostConfig" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          controlPlaneIpBlock: S.optional(__S(1651, __c103, 3)),
+        }),
+      ).annotate({ identifier: "VmwareAdminHAControlPlaneConfig" });
   }
 }
 function __c104(j: number): any {
@@ -7247,17 +7248,103 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          viewerUsers: S.optional(__S(1091, __c68, 3)),
+          cpus: S.optional(S.String),
+          memory: S.optional(S.String),
+          replicas: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VmwareAdminAuthorizationConfig" });
+      ).annotate({ identifier: "VmwareAdminControlPlaneNodeConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          addonsVip: S.optional(S.String),
+          autoResizeConfig: S.optional(__S(1088, __c68, 0)),
+        }),
+      ).annotate({ identifier: "VmwareAdminAddonNodeConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          folder: S.optional(S.String),
+          address: S.optional(S.String),
+          storagePolicyName: S.optional(S.String),
+          dataDisk: S.optional(S.String),
+          cluster: S.optional(S.String),
+          caCertData: S.optional(S.String),
+          resourcePool: S.optional(S.String),
+          datacenter: S.optional(S.String),
+          datastore: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VmwareAdminVCenterConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.optional(__S(1061, __c66, 5)),
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VmwareBundleConfig" });
+    case 4:
+      return S.Array(__S(1667, __c104, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          requiredPlatformVersion: S.optional(S.String),
+          platformVersion: S.optional(S.String),
+          status: S.optional(__S(1061, __c66, 5)),
+          bundles: S.optional(__S(1668, __c104, 4)),
+        }),
+      ).annotate({ identifier: "VmwarePlatformConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          viewerUsers: S.optional(__S(1090, __c68, 2)),
+        }),
+      ).annotate({ identifier: "VmwareAdminAuthorizationConfig" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.optional(S.String),
+          caCert: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VmwareAdminPrivateRegistryConfig" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          dhcpIpConfig: S.optional(__S(1088, __c68, 0)),
+          podAddressCidrBlocks: S.optional(__S(1072, __c67, 0)),
+          staticIpConfig: S.optional(__S(1653, __c103, 5)),
+          hostConfig: S.optional(__S(1654, __c103, 6)),
+          serviceAddressCidrBlocks: S.optional(__S(1072, __c67, 0)),
+          vcenterNetwork: S.optional(S.String),
+          haControlPlaneConfig: S.optional(__S(1655, __c103, 7)),
+        }),
+      ).annotate({ identifier: "VmwareAdminNetworkConfig" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
           controlPlaneVip: S.optional(S.String),
+          addonsVip: S.optional(S.String),
         }),
       ).annotate({ identifier: "VmwareAdminVipConfig" });
-    case 2:
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          vms: S.optional(__S(1072, __c67, 0)),
+          group: S.optional(S.String),
+          stackdriverName: S.optional(S.String),
+          enableHa: S.optional(S.Boolean),
+          ipBlocks: S.optional(__S(1652, __c103, 4)),
+          masterIp: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VmwareAdminSeesawConfig" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          konnectivityServerNodePort: S.optional(S.Number),
+          ingressHttpsNodePort: S.optional(S.Number),
+          controlPlaneNodePort: S.optional(S.Number),
+          ingressHttpNodePort: S.optional(S.Number),
+          addonsNodePort: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "VmwareAdminManualLbConfig" });
+    case 12:
       return S.suspend(() =>
         S.Struct({
           partition: S.optional(S.String),
@@ -7265,142 +7352,56 @@ function __c104(j: number): any {
           snatPool: S.optional(S.String),
         }),
       ).annotate({ identifier: "VmwareAdminF5BigIpConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          ipBlocks: S.optional(__S(1651, __c103, 3)),
-          vms: S.optional(__S(1072, __c67, 0)),
-          stackdriverName: S.optional(S.String),
-          group: S.optional(S.String),
-          enableHa: S.optional(S.Boolean),
-          masterIp: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VmwareAdminSeesawConfig" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          addonsNodePort: S.optional(S.Number),
-          ingressHttpsNodePort: S.optional(S.Number),
-          controlPlaneNodePort: S.optional(S.Number),
-          ingressHttpNodePort: S.optional(S.Number),
-          konnectivityServerNodePort: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "VmwareAdminManualLbConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          vipConfig: S.optional(__S(1665, __c104, 1)),
-          metalLbConfig: S.optional(__S(1089, __c68, 1)),
-          f5Config: S.optional(__S(1666, __c104, 2)),
-          seesawConfig: S.optional(__S(1667, __c104, 3)),
-          manualLbConfig: S.optional(__S(1668, __c104, 4)),
-        }),
-      ).annotate({ identifier: "VmwareAdminLoadBalancerConfig" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          autoResizeConfig: S.optional(__S(1089, __c68, 1)),
-        }),
-      ).annotate({ identifier: "VmwareAdminAddonNodeConfig" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          cpus: S.optional(S.String),
-          replicas: S.optional(S.String),
-          memory: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VmwareAdminControlPlaneNodeConfig" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.optional(__S(1065, __c66, 9)),
-          version: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VmwareBundleConfig" });
-    case 9:
-      return S.Array(__S(1672, __c104, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.optional(__S(1065, __c66, 9)),
-          bundles: S.optional(__S(1673, __c104, 9)),
-          requiredPlatformVersion: S.optional(S.String),
-          platformVersion: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VmwarePlatformConfig" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.optional(S.String),
-          noProxy: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VmwareAdminProxy" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          caCert: S.optional(S.String),
-          address: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VmwareAdminPrivateRegistryConfig" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          hostConfig: S.optional(__S(1652, __c103, 4)),
-          vcenterNetwork: S.optional(S.String),
-          podAddressCidrBlocks: S.optional(__S(1072, __c67, 0)),
-          dhcpIpConfig: S.optional(__S(1089, __c68, 1)),
-          haControlPlaneConfig: S.optional(__S(1653, __c103, 5)),
-          staticIpConfig: S.optional(__S(1654, __c103, 6)),
-          serviceAddressCidrBlocks: S.optional(__S(1072, __c67, 0)),
+          vipConfig: S.optional(__S(1673, __c104, 9)),
+          seesawConfig: S.optional(__S(1674, __c104, 10)),
+          manualLbConfig: S.optional(__S(1675, __c104, 11)),
+          f5Config: S.optional(__S(1676, __c104, 12)),
+          metalLbConfig: S.optional(__S(1088, __c68, 0)),
         }),
-      ).annotate({ identifier: "VmwareAdminNetworkConfig" });
+      ).annotate({ identifier: "VmwareAdminLoadBalancerConfig" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          caCertData: S.optional(S.String),
-          address: S.optional(S.String),
-          datastore: S.optional(S.String),
-          cluster: S.optional(S.String),
-          storagePolicyName: S.optional(S.String),
-          datacenter: S.optional(S.String),
-          folder: S.optional(S.String),
-          resourcePool: S.optional(S.String),
-          dataDisk: S.optional(S.String),
+          noProxy: S.optional(S.String),
+          url: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VmwareAdminVCenterConfig" });
+      ).annotate({ identifier: "VmwareAdminProxy" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          validationCheck: S.optional(__S(1059, __c66, 3)),
-          status: S.optional(__S(1065, __c66, 9)),
-          authorization: S.optional(__S(1664, __c104, 0)),
-          etag: S.optional(S.String),
-          loadBalancer: S.optional(__S(1669, __c104, 5)),
-          reconciling: S.optional(S.Boolean),
-          addonNode: S.optional(__S(1670, __c104, 6)),
-          description: S.optional(S.String),
-          uid: S.optional(S.String),
-          endpoint: S.optional(S.String),
-          controlPlaneNode: S.optional(__S(1671, __c104, 7)),
-          imageType: S.optional(S.String),
-          fleet: S.optional(__S(1088, __c68, 0)),
-          platformConfig: S.optional(__S(1674, __c104, 10)),
-          createTime: S.optional(S.String),
-          proxy: S.optional(__S(1675, __c104, 11)),
-          enableAdvancedCluster: S.optional(S.Boolean),
+          controlPlaneNode: S.optional(__S(1664, __c104, 0)),
+          autoRepairConfig: S.optional(__S(1088, __c68, 0)),
+          antiAffinityGroups: S.optional(__S(1648, __c103, 0)),
+          preparedSecrets: S.optional(__S(1088, __c68, 0)),
           localName: S.optional(S.String),
-          onPremVersion: S.optional(S.String),
+          endpoint: S.optional(S.String),
+          addonNode: S.optional(__S(1665, __c104, 1)),
+          vcenter: S.optional(__S(1666, __c104, 2)),
+          updateTime: S.optional(S.String),
+          platformConfig: S.optional(__S(1669, __c104, 5)),
+          enableAdvancedCluster: S.optional(S.Boolean),
+          uid: S.optional(S.String),
+          createTime: S.optional(S.String),
           name: S.optional(S.String),
-          autoRepairConfig: S.optional(__S(1089, __c68, 1)),
-          privateRegistryConfig: S.optional(__S(1676, __c104, 12)),
-          annotations: S.optional(__S(1040, __c65, 0)),
+          authorization: S.optional(__S(1670, __c104, 6)),
+          privateRegistryConfig: S.optional(__S(1671, __c104, 7)),
+          networkConfig: S.optional(__S(1672, __c104, 8)),
           bootstrapClusterMembership: S.optional(S.String),
-          networkConfig: S.optional(__S(1677, __c104, 13)),
-          antiAffinityGroups: S.optional(__S(1655, __c103, 7)),
-          vcenter: S.optional(__S(1678, __c104, 14)),
+          onPremVersion: S.optional(S.String),
+          loadBalancer: S.optional(__S(1677, __c104, 13)),
+          description: S.optional(S.String),
+          etag: S.optional(S.String),
+          proxy: S.optional(__S(1678, __c104, 14)),
+          imageType: S.optional(S.String),
+          reconciling: S.optional(S.Boolean),
+          annotations: S.optional(__S(1040, __c65, 0)),
+          status: S.optional(__S(1061, __c66, 5)),
           state: S.optional(S.String),
-          preparedSecrets: S.optional(__S(1089, __c68, 1)),
+          validationCheck: S.optional(__S(1065, __c66, 9)),
+          fleet: S.optional(__S(1091, __c68, 3)),
         }),
       ).annotate({ identifier: "VmwareAdminCluster" });
   }

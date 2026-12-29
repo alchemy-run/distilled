@@ -2889,6 +2889,8 @@ export interface CreateDirectMessagesConversationResponse {
   errors?: CreateDirectMessagesConversationResponseErrorsList | undefined;
 }
 export interface CreateListsRequest {
+  /** Optional caller-generated key (1-255 printable ASCII characters without spaces) for best-effort POST retry deduplication. When enabled for the calling app (and outside Zero-Data-Retention or payloads over 1 MiB), retrying the same request within 24 hours replays the stored response with `idempotency-replayed: true` instead of re-executing the mutation; otherwise the header is ignored. */
+  idempotencyKey?: string | undefined;
   /** Description of the List (up to 100 characters). */
   description?: string | undefined;
   /** Name of the List (1-25 characters). */
@@ -3199,6 +3201,8 @@ export type CreatePostsRequestReplySettings =
   | "subscribers"
   | "verified";
 export interface CreatePostsRequest {
+  /** Optional caller-generated key (1-255 printable ASCII characters without spaces) for best-effort POST retry deduplication. When enabled for the calling app (and outside Zero-Data-Retention or payloads over 1 MiB), retrying the same request within 24 hours replays the stored response with `idempotency-replayed: true` instead of re-executing the mutation; otherwise the header is ignored. */
+  idempotencyKey?: string | undefined;
   /** Card URI parameter. */
   card_uri?: string | undefined;
   /** Clip of another Post's video to share. Cannot be combined with media, a poll, a card, a quoted Post or a direct message deep link. */
@@ -3435,6 +3439,8 @@ export type CreateUsersBookmarkRequestTweetIdsList = Array<string>;
 export interface CreateUsersBookmarkRequest {
   /** The authenticated user's numeric ID, not `me`: the `id` from Get My User (`GET /2/users/me`). */
   id: string;
+  /** Optional caller-generated key (1-255 printable ASCII characters without spaces) for best-effort POST retry deduplication. When enabled for the calling app (and outside Zero-Data-Retention or payloads over 1 MiB), retrying the same request within 24 hours replays the stored response with `idempotency-replayed: true` instead of re-executing the mutation; otherwise the header is ignored. */
+  idempotencyKey?: string | undefined;
   /** Optional ID of the Bookmark folder to add the Post(s) to. When omitted, Posts are added to the user's top-level Bookmarks only. A bulk request uses this one folder for every ID. */
   folder_id?: string | undefined;
   /** The ID of the Post to add to the user's Bookmarks. Mutually exclusive with `tweet_ids`. */
@@ -12235,6 +12241,8 @@ export interface LeaveCallResponse {
 }
 export interface LikePostRequest {
   id: string;
+  /** Optional caller-generated key (1-255 printable ASCII characters without spaces) for best-effort POST retry deduplication. When enabled for the calling app (and outside Zero-Data-Retention or payloads over 1 MiB), retrying the same request within 24 hours replays the stored response with `idempotency-replayed: true` instead of re-executing the mutation; otherwise the header is ignored. */
+  idempotencyKey?: string | undefined;
   tweet_id: string;
 }
 export interface LikePostResponseData {
@@ -13002,6 +13010,8 @@ export interface RemoveMediaFromLibraryResponse {
 }
 export interface RepostPostRequest {
   id: string;
+  /** Optional caller-generated key (1-255 printable ASCII characters without spaces) for best-effort POST retry deduplication. When enabled for the calling app (and outside Zero-Data-Retention or payloads over 1 MiB), retrying the same request within 24 hours replays the stored response with `idempotency-replayed: true` instead of re-executing the mutation; otherwise the header is ignored. */
+  idempotencyKey?: string | undefined;
   tweet_id: string;
 }
 export interface RepostPostResponseData {
@@ -26501,6 +26511,9 @@ function __c145(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           tweet_id: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/2/users/{id}/likes", code: 200 })),
       ).annotate({ identifier: "LikePostRequest" });
@@ -27227,6 +27240,9 @@ function __c184(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           tweet_id: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/2/users/{id}/retweets", code: 200 })),
       ).annotate({ identifier: "RepostPostRequest" });
@@ -29349,6 +29365,9 @@ function __c272(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           description: S.optional(S.String),
           name: S.String,
           private: S.optional(S.Boolean),
@@ -29642,6 +29661,9 @@ function __c280(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           card_uri: S.optional(S.String),
           clip: S.optional(__S(8928, __c279, 0)),
           community_id: S.optional(S.String),
@@ -29870,6 +29892,9 @@ function __c289(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           folder_id: S.optional(S.String),
           tweet_id: S.optional(S.String),
           tweet_ids: S.optional(__S(96, __c3, 0)),

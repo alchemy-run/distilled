@@ -789,6 +789,7 @@ export interface SpaceInfo {
   LatestOperation?: string | null | undefined;
   LatestOperationState?: string | null | undefined;
   PrivateIpAddresses?: StringList | undefined;
+  SpotTerminationTime?: string | undefined;
 }
 export type SpaceInfoList = Array<SpaceInfo>;
 export interface DescribeWorkspacesResponse {
@@ -2923,6 +2924,7 @@ function __c33(j: number): any {
           LatestOperation: S.optional(S.NullOr(S.String)),
           LatestOperationState: S.optional(S.NullOr(S.String)),
           PrivateIpAddresses: S.optional(__S(32, __c2, 0)),
+          SpotTerminationTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "SpaceInfo" });
     case 2:

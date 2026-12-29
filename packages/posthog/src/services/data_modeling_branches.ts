@@ -69,6 +69,42 @@ export interface CreateDataModelingBranchesMergeRequest {
   /** Round you reviewed. */
   review_round?: number | undefined;
 }
+/** * `create` - Create * `edit` - Edit * `rename` - Rename * `delete` - Delete */
+export type ModelChangeKindEnum = "create" | "edit" | "rename" | "delete";
+/** * `15m` - 15 minutes * `30m` - 30 minutes * `1h` - 1 hour * `6h` - 6 hours * `12h` - 12 hours * `24h` - 24 hours * `7d` - 7 days * `30d` - 30 days */
+export type ModelFreshnessEnum = "15m" | "30m" | "1h" | "6h" | "12h" | "24h" | "7d" | "30d";
+export interface ModelBranchSettings {
+  /** Store the model as a table instead of a view. */
+  materialized: boolean;
+  /** Refresh interval. Omit to inherit demand from downstream models. * `15m` - 15 minutes * `30m` - 30 minutes * `1h` - 1 hour * `6h` - 6 hours * `12h` - 12 hours * `24h` - 24 hours * `7d` - 7 days * `30d` - 30 days */
+  freshness?: ModelFreshnessEnum | (string & {}) | null | undefined;
+}
+export interface ModelBranchChange {
+  /** Saved operation. * `create` - Create * `edit` - Edit * `rename` - Rename * `delete` - Delete */
+  kind: ModelChangeKindEnum;
+  /** Model name before the change. */
+  name: string;
+  /** Destination for a rename. */
+  new_name: string | null;
+  /** Saved SQL without the model settings header. */
+  sql: string | null;
+  /** Settings to apply after merge, if changed. */
+  settings: ModelBranchSettings | null;
+}
+/** Editable changes saved on this branch. */
+export type ModelBranchDetailChangesList = Array<ModelBranchChange>;
+/** Direct model inputs on the branch. */
+export type ModelBranchLineageParentsList = Array<string>;
+export interface ModelBranchLineage {
+  /** Changed or downstream model. */
+  name: string;
+  /** Direct model inputs on the branch. */
+  parents: ModelBranchLineageParentsList;
+  /** Validation result for this model on the branch. */
+  status: string;
+}
+/** Live impact visible to the caller, when available. */
+export type ModelBranchDetailLineageList = Array<ModelBranchLineage>;
 export interface ModelBranchDiff {
   /** Qualified model name. */
   name: string;
@@ -78,6 +114,8 @@ export interface ModelBranchDiff {
   after: string | null;
   /** Whether Production changed this file since the branch began. */
   conflict: boolean;
+  /** Current Production file for a conflict, or null if absent. */
+  production: string | null;
 }
 /** Changed files including their settings headers. */
 export type ModelBranchDetailDiffsList = Array<ModelBranchDiff>;
@@ -124,13 +162,42 @@ export interface ModelBranchProposal {
 }
 /** Merge requests, newest first. */
 export type ModelBranchDetailReviewsList = Array<ModelBranchProposal>;
+/** * `pending` - Pending * `applied` - Applied * `failed` - Failed */
+export type ModelSettingsApplyStatusEnum = "pending" | "applied" | "failed";
+export interface ModelBranchApplyResult {
+  /** Model name after the merge. */
+  name: string;
+  /** Reason the settings could not be applied. */
+  error: string | null;
+}
+/** Settings results for each changed model. */
+export type ModelBranchApplyModelsList = Array<ModelBranchApplyResult>;
+export interface ModelBranchApply {
+  /** Progress applying merged settings. * `pending` - Pending * `applied` - Applied * `failed` - Failed */
+  status: ModelSettingsApplyStatusEnum;
+  /** Settings results for each changed model. */
+  models: ModelBranchApplyModelsList;
+}
 export interface ModelBranchDetail {
   /** Branch and current review status. */
   branch: ModelBranch;
+  /** Production commit used for the conflict comparison. */
+  production_sha: string;
+  /** Editable changes saved on this branch. */
+  changes: ModelBranchDetailChangesList;
+  /** Live impact visible to the caller, when available. */
+  lineage: ModelBranchDetailLineageList | null;
   /** Changed files including their settings headers. */
   diffs: ModelBranchDetailDiffsList;
   /** Merge requests, newest first. */
   reviews: ModelBranchDetailReviewsList;
+  /** Settings applied after merging, if any. */
+  settings_apply: ModelBranchApply | null;
+}
+export interface CreateDataModelingBranchesReopenRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  id: string;
 }
 export interface CreateDataModelingBranchesRequestMergeRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -138,6 +205,19 @@ export interface CreateDataModelingBranchesRequestMergeRequest {
   id: string;
   /** What reviewers should check before merging. */
   description?: string | undefined;
+}
+export interface CreateDataModelingBranchesResolveRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  id: string;
+  /** Conflicting model. A rename resolves both paths together. */
+  name: string;
+  /** Keep the branch change instead of taking Production. */
+  keep_branch: boolean;
+  /** Branch commit shown in the comparison. */
+  head_sha: string;
+  /** Production commit shown in the comparison. */
+  production_sha: string;
 }
 export interface CreateDataModelingBranchesReviewRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -154,19 +234,19 @@ export interface CreateDataModelingBranchesReviewRequest {
   /** Feedback for the author. */
   reason?: string | undefined;
 }
-/** * `create` - Create * `edit` - Edit * `rename` - Rename * `delete` - Delete */
-export type ModelChangeKindEnum = "create" | "edit" | "rename" | "delete";
 export interface CreateDataModelingBranchesSaveRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Omit to keep the branch settings. Send null to restore the original settings. */
+  settings?: ModelBranchSettings | null | undefined;
   /** Operation to save on this branch. * `create` - Create * `edit` - Edit * `rename` - Rename * `delete` - Delete */
   kind: ModelChangeKindEnum | (string & {});
   /** Model name before the change. */
   name: string;
   /** Destination model name for a rename. */
   new_name?: string | undefined;
-  /** New HogQL for an edit or create, optional for a rename. */
+  /** New HogQL. Required for creates and edits without settings. */
   sql?: string | undefined;
 }
 export interface CreateDataModelingBranchesSetCurrentRequest {
@@ -185,6 +265,11 @@ export interface CreateDataModelingBranchesWithdrawRequest {
   id: string;
 }
 export interface DataModelingBranchesDestroyRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  id: string;
+}
+export interface DataModelingBranchesRetrySettingsCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
@@ -216,7 +301,7 @@ export const createDataModelingBranch: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateDataModelingBranchRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<ModelBranch>,
+  output: __S(16, __c1, 0) as any as S.Schema<ModelBranch>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -232,14 +317,31 @@ export const createDataModelingBranchesMerge: API.OperationMethod<
   CreateDataModelingBranchesMergeError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<CreateDataModelingBranchesMergeRequest>,
-  output: __S(30, __c3, 6) as any as S.Schema<ModelBranchDetail>,
+  input: __S(32, __c2, 0) as any as S.Schema<CreateDataModelingBranchesMergeRequest>,
+  output: __S(63, __c3, 15) as any as S.Schema<ModelBranchDetail>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateDataModelingBranchesMerge",
+}));
+
+export type CreateDataModelingBranchesReopenError = PosthogOpError;
+export const createDataModelingBranchesReopen: API.OperationMethod<
+  CreateDataModelingBranchesReopenRequest,
+  ModelBranchDetail,
+  CreateDataModelingBranchesReopenError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c8, 0) as any as S.Schema<CreateDataModelingBranchesReopenRequest>,
+  output: __S(63, __c3, 15) as any as S.Schema<ModelBranchDetail>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDataModelingBranchesReopen",
 }));
 
 export type CreateDataModelingBranchesRequestMergeError = PosthogOpError;
@@ -249,14 +351,31 @@ export const createDataModelingBranchesRequestMerge: API.OperationMethod<
   CreateDataModelingBranchesRequestMergeError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<CreateDataModelingBranchesRequestMergeRequest>,
-  output: __S(30, __c3, 6) as any as S.Schema<ModelBranchDetail>,
+  input: __S(144, __c9, 0) as any as S.Schema<CreateDataModelingBranchesRequestMergeRequest>,
+  output: __S(63, __c3, 15) as any as S.Schema<ModelBranchDetail>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateDataModelingBranchesRequestMerge",
+}));
+
+export type CreateDataModelingBranchesResolveError = PosthogOpError;
+export const createDataModelingBranchesResolve: API.OperationMethod<
+  CreateDataModelingBranchesResolveRequest,
+  ModelBranchDetail,
+  CreateDataModelingBranchesResolveError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c10, 0) as any as S.Schema<CreateDataModelingBranchesResolveRequest>,
+  output: __S(63, __c3, 15) as any as S.Schema<ModelBranchDetail>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDataModelingBranchesResolve",
 }));
 
 export type CreateDataModelingBranchesReviewError = PosthogOpError;
@@ -266,8 +385,8 @@ export const createDataModelingBranchesReview: API.OperationMethod<
   CreateDataModelingBranchesReviewError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<CreateDataModelingBranchesReviewRequest>,
-  output: __S(30, __c3, 6) as any as S.Schema<ModelBranchDetail>,
+  input: __S(176, __c11, 0) as any as S.Schema<CreateDataModelingBranchesReviewRequest>,
+  output: __S(63, __c3, 15) as any as S.Schema<ModelBranchDetail>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -283,8 +402,8 @@ export const createDataModelingBranchesSave: API.OperationMethod<
   CreateDataModelingBranchesSaveError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<CreateDataModelingBranchesSaveRequest>,
-  output: __S(30, __c3, 6) as any as S.Schema<ModelBranchDetail>,
+  input: __S(192, __c12, 0) as any as S.Schema<CreateDataModelingBranchesSaveRequest>,
+  output: __S(63, __c3, 15) as any as S.Schema<ModelBranchDetail>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -300,8 +419,8 @@ export const createDataModelingBranchesSetCurrent: API.OperationMethod<
   CreateDataModelingBranchesSetCurrentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<CreateDataModelingBranchesSetCurrentRequest>,
-  output: __S(72, __c9, 0) as any as S.Schema<ModelBranchCheckout>,
+  input: __S(208, __c13, 0) as any as S.Schema<CreateDataModelingBranchesSetCurrentRequest>,
+  output: __S(224, __c14, 0) as any as S.Schema<ModelBranchCheckout>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -317,8 +436,8 @@ export const createDataModelingBranchesWithdraw: API.OperationMethod<
   CreateDataModelingBranchesWithdrawError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<CreateDataModelingBranchesWithdrawRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<ModelBranch>,
+  input: __S(240, __c15, 0) as any as S.Schema<CreateDataModelingBranchesWithdrawRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<ModelBranch>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -334,14 +453,31 @@ export const dataModelingBranchesDestroy: API.OperationMethod<
   DataModelingBranchesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<DataModelingBranchesDestroyRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<ModelBranch>,
+  input: __S(256, __c16, 0) as any as S.Schema<DataModelingBranchesDestroyRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<ModelBranch>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DataModelingBranchesDestroy",
+}));
+
+export type DataModelingBranchesRetrySettingsCreateError = PosthogOpError;
+export const dataModelingBranchesRetrySettingsCreate: API.OperationMethod<
+  DataModelingBranchesRetrySettingsCreateRequest,
+  ModelBranchDetail,
+  DataModelingBranchesRetrySettingsCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c4, 0) as any as S.Schema<DataModelingBranchesRetrySettingsCreateRequest>,
+  output: __S(63, __c3, 15) as any as S.Schema<ModelBranchDetail>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DataModelingBranchesRetrySettingsCreate",
 }));
 
 export type GetDataModelingBranchError = PosthogOpError;
@@ -351,8 +487,8 @@ export const getDataModelingBranch: API.OperationMethod<
   GetDataModelingBranchError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetDataModelingBranchRequest>,
-  output: __S(30, __c3, 6) as any as S.Schema<ModelBranchDetail>,
+  input: __S(80, __c5, 0) as any as S.Schema<GetDataModelingBranchRequest>,
+  output: __S(63, __c3, 15) as any as S.Schema<ModelBranchDetail>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -368,8 +504,8 @@ export const getDataModelingBranchesCurrent: API.OperationMethod<
   GetDataModelingBranchesCurrentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GetDataModelingBranchesCurrentRequest>,
-  output: __S(72, __c9, 0) as any as S.Schema<ModelBranchCheckout>,
+  input: __S(96, __c6, 0) as any as S.Schema<GetDataModelingBranchesCurrentRequest>,
+  output: __S(224, __c14, 0) as any as S.Schema<ModelBranchCheckout>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -385,8 +521,8 @@ export const listDataModelingBranches: API.OperationMethod<
   ListDataModelingBranchesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<ListDataModelingBranchesRequest>,
-  output: __S(34, __c4, 2) as any as S.Schema<ListDataModelingBranchesResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<ListDataModelingBranchesRequest>,
+  output: __S(114, __c7, 2) as any as S.Schema<ListDataModelingBranchesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -456,15 +592,47 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          materialized: S.Boolean,
+          freshness: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ModelBranchSettings" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          name: S.String,
+          new_name: S.NullOr(S.String),
+          sql: S.NullOr(S.String),
+          settings: S.NullOr(__S(48, __c3, 0)),
+        }),
+      ).annotate({ identifier: "ModelBranchChange" });
+    case 2:
+      return S.Array(__S(49, __c3, 1));
+    case 3:
+      return S.Array(S.String);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          parents: __S(51, __c3, 3),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "ModelBranchLineage" });
+    case 5:
+      return S.Array(__S(52, __c3, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           name: S.String,
           before: S.NullOr(S.String),
           after: S.NullOr(S.String),
           conflict: S.Boolean,
+          production: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ModelBranchDiff" });
-    case 1:
-      return S.Array(__S(24, __c3, 0));
-    case 2:
+    case 7:
+      return S.Array(__S(54, __c3, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           reviewer_id: S.NullOr(S.Number),
@@ -475,9 +643,9 @@ function __c3(j: number): any {
           created_at: S.String,
         }),
       ).annotate({ identifier: "ModelBranchDecision" });
-    case 3:
-      return S.Array(__S(26, __c3, 2));
-    case 4:
+    case 9:
+      return S.Array(__S(56, __c3, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -485,22 +653,92 @@ function __c3(j: number): any {
           review_round: S.Number,
           state: S.String,
           description: S.String,
-          reviews: __S(27, __c3, 3),
+          reviews: __S(57, __c3, 9),
         }),
       ).annotate({ identifier: "ModelBranchProposal" });
-    case 5:
-      return S.Array(__S(28, __c3, 4));
-    case 6:
+    case 11:
+      return S.Array(__S(58, __c3, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          branch: __S(8, __c1, 0),
-          diffs: __S(25, __c3, 1),
-          reviews: __S(29, __c3, 5),
+          name: S.String,
+          error: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ModelBranchApplyResult" });
+    case 13:
+      return S.Array(__S(60, __c3, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+          models: __S(61, __c3, 13),
+        }),
+      ).annotate({ identifier: "ModelBranchApply" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          branch: __S(16, __c1, 0),
+          production_sha: S.String,
+          changes: __S(50, __c3, 2),
+          lineage: S.NullOr(__S(53, __c3, 5)),
+          diffs: __S(55, __c3, 7),
+          reviews: __S(59, __c3, 11),
+          settings_apply: S.NullOr(__S(62, __c3, 14)),
         }),
       ).annotate({ identifier: "ModelBranchDetail" });
   }
 }
 function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/data_modeling_branches/{id}/retry_settings/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DataModelingBranchesRetrySettingsCreateRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/data_modeling_branches/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDataModelingBranchRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/data_modeling_branches/current/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDataModelingBranchesCurrentRequest" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -517,14 +755,31 @@ function __c4(j: number): any {
         ),
       ).annotate({ identifier: "ListDataModelingBranchesRequest" });
     case 1:
-      return S.Array(__S(8, __c1, 0));
+      return S.Array(__S(16, __c1, 0));
     case 2:
-      return S.suspend(() => __S(33, __c4, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(113, __c7, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDataModelingBranchesResponse",
       });
   }
 }
-function __c5(j: number): any {
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/data_modeling_branches/{id}/reopen/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateDataModelingBranchesReopenRequest" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -542,7 +797,28 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateDataModelingBranchesRequestMergeRequest" });
   }
 }
-function __c6(j: number): any {
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          name: S.String,
+          keep_branch: S.Boolean,
+          head_sha: S.String,
+          production_sha: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/data_modeling_branches/{id}/resolve/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateDataModelingBranchesResolveRequest" });
+  }
+}
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -564,13 +840,14 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateDataModelingBranchesReviewRequest" });
   }
 }
-function __c7(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          settings: S.optional(S.NullOr(__S(48, __c3, 0))),
           kind: S.String,
           name: S.String,
           new_name: S.optional(S.String),
@@ -585,7 +862,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateDataModelingBranchesSaveRequest" });
   }
 }
-function __c8(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -602,7 +879,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateDataModelingBranchesSetCurrentRequest" });
   }
 }
-function __c9(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -612,7 +889,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ModelBranchCheckout" });
   }
 }
-function __c10(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -629,7 +906,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateDataModelingBranchesWithdrawRequest" });
   }
 }
-function __c11(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -644,39 +921,6 @@ function __c11(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DataModelingBranchesDestroyRequest" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/data_modeling_branches/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetDataModelingBranchRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/data_modeling_branches/current/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetDataModelingBranchesCurrentRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

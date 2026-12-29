@@ -110,6 +110,28 @@ export interface AddLivestreamCoHostRequest {
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
+/** Badge category. `whop_team` identifies a Whop team member. `verified_partner` identifies a verified member of the Whop Partners program. */
+export type UserBadgeType = "whop_team" | "verified_partner";
+export interface UserBadge {
+  /** Badge category. `whop_team` identifies a Whop team member. `verified_partner` identifies a verified member of the Whop Partners program. */
+  type: UserBadgeType;
+}
+export type UserSummaryBadgesList = Array<UserBadge>;
+export interface UserProfilePicture {
+  /** Avatar image URL. Always present. It is a generated placeholder when the user set no picture. */
+  url: string;
+}
+export interface UserSummary {
+  badges: UserSummaryBadgesList;
+  /** User ID, prefixed `user_`. */
+  id: string;
+  /** Display name. */
+  name: string | null;
+  /** Avatar wrapper. Its `url` is always present, and is a generated placeholder when the user set no picture. */
+  profile_picture: UserProfilePicture;
+  /** Public username. */
+  username: string;
+}
 export type LivestreamRecapChatPerMinuteList = Array<number>;
 export interface LivestreamRecapChat {
   /** How many different people sent those messages. */
@@ -152,13 +174,25 @@ export interface LivestreamRecap {
 }
 /** State of the recording. `null` when the livestream was not recorded. */
 export type LivestreamRecordingStatus = "recording" | "processing" | "completed" | "failed";
+/** Where the livestream is in its lifecycle. `scheduled` until the host goes live, `live` while it streams, and `ended` after. A scheduled livestream that does not start within an hour of `scheduled_at` is deleted. */
+export type LivestreamStatus = "scheduled" | "live" | "ended";
 export interface Livestream {
+  /** ID of the bounty submission this livestream records proof for. `null` for a regular livestream. */
+  bounty_submission_id: string | null;
   /** When the livestream was created, as an ISO 8601 timestamp. */
   created_at: string;
   /** When the livestream ended, as an ISO 8601 timestamp. `null` while it is live or before it starts. */
   ended_at: string | null;
+  /** ID of the livestreams experience the livestream is in, prefixed `exp_`. `null` when the experience no longer exists. */
+  experience_id: string | null;
+  /** User who hosts the livestream. `null` when the host account no longer exists. */
+  host: UserSummary | null;
   /** Livestream ID, prefixed `lfeed_`. */
   id: string;
+  /** Whether viewers can send live reactions, the emoji that float over the video. */
+  live_reactions_enabled: boolean;
+  /** When members can start waiting for a scheduled livestream and the host can start it, as an ISO 8601 timestamp. `null` when the livestream was not scheduled. */
+  opens_at: string | null;
   /** When the recording was pinned or last moved, as an ISO 8601 timestamp. Pinned livestreams are ordered by it, newest first. `null` when not pinned. */
   pinned_at: string | null;
   /** Top moments AI picked from chat, and chat activity. Only `retrieve` returns it. */
@@ -167,14 +201,46 @@ export interface Livestream {
   recording_started_at: string | null;
   /** State of the recording. `null` when the livestream was not recorded. */
   recording_status: LivestreamRecordingStatus | null;
-  /** A temporary link to the recording's video file. Retrieve the livestream again for a fresh link. `null` until the recording is ready, or when it was deleted. */
+  /** A temporary link to the recording's video file. Retrieve the livestream again for a fresh link. `null` until the recording is ready, when it was deleted, or when it is still processing three hours after the livestream ended. */
   recording_url: string | null;
+  /** When the host plans to go live, as an ISO 8601 timestamp. `null` when the livestream was not scheduled. */
+  scheduled_at: string | null;
   /** When the livestream went live, as an ISO 8601 timestamp. `null` before it starts. */
   started_at: string | null;
+  /** Where the livestream is in its lifecycle. `scheduled` until the host goes live, `live` while it streams, and `ended` after. A scheduled livestream that does not start within an hour of `scheduled_at` is deleted. */
+  status: LivestreamStatus;
   /** A temporary link to a still frame from the livestream. `null` when none was captured. */
   thumbnail_url: string | null;
   /** Display title of the livestream. `Untitled Livestream` when the host did not set one. */
   title: string;
+}
+export interface CreateLivestreamRequest {
+  /** ID of the livestreams experience to go live or schedule the livestream in, prefixed `exp_`. */
+  experience_id: string;
+  /** When `true`, members get a notification that the livestream is live. Defaults to `true`. Only for going live now, so you cannot send it with `scheduled_at`. */
+  notify_members?: boolean | undefined;
+  /** When the host plans to go live, as an ISO 8601 timestamp. Must be in the future and within one year. Leave it out to go live now. */
+  scheduled_at?: string | undefined;
+  /** Title members see before and during the livestream. */
+  title: string;
+  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
+  idempotency_key?: string | undefined;
+}
+export interface DeleteLivestreamRequest {
+  /** Livestream ID, prefixed `lfeed_`. */
+  id: string;
+}
+export interface DeleteLivestreamResponse {
+  /** Always `true`. */
+  deleted: boolean;
+  /** ID of the deleted livestream, prefixed `lfeed_`. */
+  id: string;
+}
+export interface EndLivestreamRequest {
+  /** Livestream ID, prefixed `lfeed_`. */
+  id: string;
+  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
+  idempotency_key?: string | undefined;
 }
 export interface GetLivestreamRequest {
   /** Livestream ID, prefixed `lfeed_`. */
@@ -208,13 +274,30 @@ export interface LivestreamViewership {
   /** Total time viewers spent watching, in seconds, not counting the host. */
   watch_time_seconds: number;
 }
+export type ListLivestreamsRequestRecordingStatusesItem =
+  | "recording"
+  | "processing"
+  | "completed"
+  | "failed";
+export type ListLivestreamsRequestRecordingStatusesList = Array<
+  ListLivestreamsRequestRecordingStatusesItem | (string & {})
+>;
+export type ListLivestreamsRequestStatus = "scheduled" | "live" | "ended";
+export type ListLivestreamsRequestOrder = "created_at" | "started_at" | "scheduled_at";
+export type ListLivestreamsRequestDirection = "asc" | "desc";
 export interface ListLivestreamsRequest {
-  /** ID of a livestreams experience, prefixed `exp_`. */
-  experience_id: string;
+  /** Only livestreams in this livestreams experience, prefixed `exp_`. Without it, lists livestreams in every livestreams experience the caller can access. */
+  experience_id?: string | undefined;
   /** When `true`, only pinned livestreams, newest `pinned_at` first. When `false`, only livestreams that are not pinned. */
   pinned?: boolean | undefined;
-  /** When `true`, only ended livestreams that were recorded, including recordings still processing. `false` or omitted lists every livestream. */
-  recorded?: boolean | undefined;
+  /** Only livestreams whose `recording_status` is one of these. */
+  recording_statuses?: ListLivestreamsRequestRecordingStatusesList | undefined;
+  /** Only livestreams with this `status`. */
+  status?: ListLivestreamsRequestStatus | (string & {}) | undefined;
+  /** The field to sort livestreams by. When `order` and `direction` are omitted, pinned livestreams keep their pinned order. */
+  order?: ListLivestreamsRequestOrder | (string & {}) | undefined;
+  /** Sort direction. */
+  direction?: ListLivestreamsRequestDirection | (string & {}) | undefined;
   /** Number of results to return from the start of the range. */
   first?: number | undefined;
   /** Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page. */
@@ -223,6 +306,10 @@ export interface ListLivestreamsRequest {
   last?: number | undefined;
   /** Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page. */
   before?: string | undefined;
+  /** Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results. */
+  include_total_count?: boolean | undefined;
+  /** Deprecated: send `status` set to `ended` with `recording_statuses` instead. When `true`, lists ended livestreams that were recorded, including recordings still processing. */
+  recorded?: boolean | undefined;
 }
 export type ListLivestreamsResponseDataList = Array<Livestream>;
 export interface ListLivestreamsResponsePageInfo {
@@ -230,10 +317,20 @@ export interface ListLivestreamsResponsePageInfo {
   has_next_page: boolean;
   has_previous_page: boolean;
   start_cursor: string | null;
+  /** Number of results matching the filters, across every page. Counting stops at 10,000. `null` when `include_total_count` isn't `true`, or when the count ran out of time. */
+  total_count: number | null;
+  /** Whether counting stopped at the limit. `true` means `total_count` is 10,000 or more. */
+  total_count_capped: boolean;
 }
 export interface ListLivestreamsResponse {
   data: ListLivestreamsResponseDataList;
   page_info: ListLivestreamsResponsePageInfo;
+}
+export interface NotifyLivestreamRequest {
+  /** Livestream ID, prefixed `lfeed_`. */
+  id: string;
+  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
+  idempotency_key?: string | undefined;
 }
 export interface PinLivestreamRequest {
   /** Livestream ID, prefixed `lfeed_`. */
@@ -253,11 +350,29 @@ export interface RemoveLivestreamCoHostRequest {
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
+export interface StartLivestreamRequest {
+  /** Livestream ID, prefixed `lfeed_`. */
+  id: string;
+  /** When `true`, members get a notification that the livestream is live. Defaults to `true`. */
+  notify_members?: boolean | undefined;
+  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
+  idempotency_key?: string | undefined;
+}
 export interface UnpinLivestreamRequest {
   /** Livestream ID, prefixed `lfeed_`. */
   id: string;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
+}
+export interface UpdateLivestreamRequest {
+  /** Livestream ID, prefixed `lfeed_`. */
+  id: string;
+  /** Whether viewers can send live reactions, the emoji that float over the video. Co-hosts can change it too. */
+  live_reactions_enabled?: boolean | undefined;
+  /** When the host plans to go live, as an ISO 8601 timestamp. Must be in the future and within one year. Only a livestream that has not started can change it. */
+  scheduled_at?: string | undefined;
+  /** Title members see before and during the livestream. */
+  title?: string | undefined;
 }
 export interface V1ErrorResponseError {
   /** Machine-readable reason for this specific refusal, such as `bank_warning_not_acknowledged`. Only present when the error carries one. */
@@ -278,8 +393,8 @@ export const addLivestreamCoHost: API.OperationMethod<
   AddLivestreamCoHostError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<AddLivestreamCoHostRequest>,
-  output: __S(30, __c3, 6) as any as S.Schema<Livestream>,
+  input: __S(128, __c8, 0) as any as S.Schema<AddLivestreamCoHostRequest>,
+  output: __S(154, __c9, 10) as any as S.Schema<Livestream>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -288,16 +403,70 @@ export const addLivestreamCoHost: API.OperationMethod<
   span: "AddLivestreamCoHost",
 }));
 
+export type CreateLivestreamError = BadRequest | Forbidden | NotFound | Conflict | WhopOpError;
+/** Create Livestream Goes live now, or schedules a livestream when you send `scheduled_at`. Going live starts a livestream hosted by you. Join it to get a token for your camera and microphone. When a scheduled livestream in the experience is due, going live starts that livestream. Members see a scheduled livestream as upcoming and get a reminder 15 minutes before `scheduled_at`. An experience can have up to 10 scheduled livestreams. */
+export const createLivestream: API.OperationMethod<
+  CreateLivestreamRequest,
+  Livestream,
+  CreateLivestreamError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c10, 0) as any as S.Schema<CreateLivestreamRequest>,
+  output: __S(154, __c9, 10) as any as S.Schema<Livestream>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateLivestream",
+}));
+
+export type DeleteLivestreamError = Forbidden | NotFound | Conflict | WhopOpError;
+/** Delete Livestream Deletes a livestream. Deleting a livestream that has not started cancels the members' reminder. Deleting an ended livestream deletes its recording. End a live livestream before you delete it. */
+export const deleteLivestream: API.OperationMethod<
+  DeleteLivestreamRequest,
+  DeleteLivestreamResponse,
+  DeleteLivestreamError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(176, __c11, 0) as any as S.Schema<DeleteLivestreamRequest>,
+  output: __S(177, __c11, 1) as any as S.Schema<DeleteLivestreamResponse>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteLivestream",
+}));
+
+export type EndLivestreamError = Forbidden | NotFound | Conflict | WhopOpError;
+/** End Livestream Ends a live livestream. Everyone in it is disconnected, and the recording starts processing. The host or a team admin can end it. Ending a livestream that already ended changes nothing. */
+export const endLivestream: API.OperationMethod<
+  EndLivestreamRequest,
+  Livestream,
+  EndLivestreamError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c12, 0) as any as S.Schema<EndLivestreamRequest>,
+  output: __S(154, __c9, 10) as any as S.Schema<Livestream>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EndLivestream",
+}));
+
 export type GetLivestreamError = Forbidden | NotFound | WhopOpError;
-/** Retrieve Livestream Retrieves a livestream by ID, with a `recap` of the top moments AI picked from chat. Callers with the `livestream:moderate` permission also get the chat activity in its `recap`. */
+/** Retrieve Livestream Retrieves a livestream by ID, with a `recap` of the top moments AI picked from chat. Callers with the `livestream:moderate` permission also get the chat activity in its `recap`. Without authentication, retrieves a livestream in a public experience, without its `recap`. */
 export const getLivestream: API.OperationMethod<
   GetLivestreamRequest,
   Livestream,
   GetLivestreamError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetLivestreamRequest>,
-  output: __S(30, __c3, 6) as any as S.Schema<Livestream>,
+  input: __S(208, __c13, 0) as any as S.Schema<GetLivestreamRequest>,
+  output: __S(154, __c9, 10) as any as S.Schema<Livestream>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -314,8 +483,8 @@ export const getLivestreamViewership: API.OperationMethod<
   GetLivestreamViewershipError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetLivestreamViewershipRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<LivestreamViewership>,
+  input: __S(224, __c14, 0) as any as S.Schema<GetLivestreamViewershipRequest>,
+  output: __S(227, __c14, 3) as any as S.Schema<LivestreamViewership>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -325,7 +494,7 @@ export const getLivestreamViewership: API.OperationMethod<
 }));
 
 export type ListLivestreamsError = Forbidden | NotFound | WhopOpError;
-/** List Livestreams Lists the livestreams in an experience, live and ended, newest first. */
+/** List Livestreams Lists livestreams, the one that went live most recently first. Set `order` to `scheduled_at` and `direction` to `asc` to list scheduled livestreams soonest first. Without authentication, send `experience_id` for a public experience. */
 export const listLivestreams: API.PaginatedOperationMethod<
   ListLivestreamsRequest,
   ListLivestreamsResponse,
@@ -334,8 +503,8 @@ export const listLivestreams: API.PaginatedOperationMethod<
   Livestream
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(48, __c6, 0) as any as S.Schema<ListLivestreamsRequest>,
-    output: __S(51, __c6, 3) as any as S.Schema<ListLivestreamsResponse>,
+    input: __S(17, __c1, 1) as any as S.Schema<ListLivestreamsRequest>,
+    output: __S(20, __c1, 4) as any as S.Schema<ListLivestreamsResponse>,
     errors: [Forbidden, NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -354,6 +523,24 @@ export const listLivestreams: API.PaginatedOperationMethod<
   paginateRelay,
 ) as any;
 
+export type NotifyLivestreamError = Forbidden | NotFound | Conflict | WhopOpError;
+/** Notify Livestream Members Sends members a notification that the livestream is live. Only the host can send it, once every 20 minutes. */
+export const notifyLivestream: API.OperationMethod<
+  NotifyLivestreamRequest,
+  Livestream,
+  NotifyLivestreamError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c2, 0) as any as S.Schema<NotifyLivestreamRequest>,
+  output: __S(154, __c9, 10) as any as S.Schema<Livestream>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "NotifyLivestream",
+}));
+
 export type PinLivestreamError = BadRequest | Forbidden | NotFound | Conflict | WhopOpError;
 /** Pin Livestream Pins an ended livestream's recording so everyone in the experience sees it featured, up to 3 per experience. Without `position`, a new pin goes first and an existing pin keeps its place. With `position`, the pin moves there and every pinned livestream in that experience gets a new `pinned_at` in the new order. */
 export const pinLivestream: API.OperationMethod<
@@ -362,8 +549,8 @@ export const pinLivestream: API.OperationMethod<
   PinLivestreamError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<PinLivestreamRequest>,
-  output: __S(30, __c3, 6) as any as S.Schema<Livestream>,
+  input: __S(48, __c3, 0) as any as S.Schema<PinLivestreamRequest>,
+  output: __S(154, __c9, 10) as any as S.Schema<Livestream>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -385,14 +572,32 @@ export const removeLivestreamCoHost: API.OperationMethod<
   RemoveLivestreamCoHostError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<RemoveLivestreamCoHostRequest>,
-  output: __S(30, __c3, 6) as any as S.Schema<Livestream>,
+  input: __S(64, __c4, 0) as any as S.Schema<RemoveLivestreamCoHostRequest>,
+  output: __S(154, __c9, 10) as any as S.Schema<Livestream>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RemoveLivestreamCoHost",
+}));
+
+export type StartLivestreamError = Forbidden | NotFound | Conflict | WhopOpError;
+/** Start Livestream Starts a scheduled livestream, from an hour before its `scheduled_at`. The caller becomes its host, and members waiting for it join the live stream. */
+export const startLivestream: API.OperationMethod<
+  StartLivestreamRequest,
+  Livestream,
+  StartLivestreamError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(80, __c5, 0) as any as S.Schema<StartLivestreamRequest>,
+  output: __S(154, __c9, 10) as any as S.Schema<Livestream>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "StartLivestream",
 }));
 
 export type UnpinLivestreamError = Forbidden | NotFound | Conflict | WhopOpError;
@@ -403,14 +608,32 @@ export const unpinLivestream: API.OperationMethod<
   UnpinLivestreamError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<UnpinLivestreamRequest>,
-  output: __S(30, __c3, 6) as any as S.Schema<Livestream>,
+  input: __S(96, __c6, 0) as any as S.Schema<UnpinLivestreamRequest>,
+  output: __S(154, __c9, 10) as any as S.Schema<Livestream>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UnpinLivestream",
+}));
+
+export type UpdateLivestreamError = Forbidden | NotFound | Conflict | WhopOpError;
+/** Update Livestream Updates a livestream's title and live reactions, or reschedules a livestream that has not started. Rescheduling moves the members' reminder to the new time. Co-hosts of a live livestream can turn live reactions on or off. */
+export const updateLivestream: API.OperationMethod<
+  UpdateLivestreamRequest,
+  Livestream,
+  UpdateLivestreamError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(112, __c7, 0) as any as S.Schema<UpdateLivestreamRequest>,
+  output: __S(154, __c9, 10) as any as S.Schema<Livestream>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateLivestream",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -435,6 +658,105 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          experience_id: S.optional(S.String.pipe(T.Query())),
+          pinned: S.optional(S.Boolean.pipe(T.Query())),
+          recording_statuses: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          first: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          last: S.optional(S.Number.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+          include_total_count: S.optional(S.Boolean.pipe(T.Query())),
+          recorded: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/livestreams", code: 200 })),
+      ).annotate({ identifier: "ListLivestreamsRequest" });
+    case 2:
+      return S.Array(__S(154, __c9, 10));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          end_cursor: S.NullOr(S.String),
+          has_next_page: S.Boolean,
+          has_previous_page: S.Boolean,
+          start_cursor: S.NullOr(S.String),
+          total_count: S.NullOr(S.Number),
+          total_count_capped: S.Boolean,
+        }),
+      ).annotate({ identifier: "ListLivestreamsResponsePageInfo" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(18, __c1, 2),
+          page_info: __S(19, __c1, 3),
+        }),
+      ).annotate({ identifier: "ListLivestreamsResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/livestreams/{id}/notify", code: 200 })),
+      ).annotate({ identifier: "NotifyLivestreamRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          experience_id: S.optional(S.String),
+          position: S.optional(S.Number),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/livestreams/{id}/pin", code: 200 })),
+      ).annotate({ identifier: "PinLivestreamRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          user_id: S.String,
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/livestreams/{id}/remove_co_host", code: 200 })),
+      ).annotate({ identifier: "RemoveLivestreamCoHostRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          notify_members: S.optional(S.Boolean),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/livestreams/{id}/start", code: 200 })),
+      ).annotate({ identifier: "StartLivestreamRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -445,7 +767,20 @@ function __c1(j: number): any {
       ).annotate({ identifier: "UnpinLivestreamRequest" });
   }
 }
-function __c2(j: number): any {
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          live_reactions_enabled: S.optional(S.Boolean),
+          scheduled_at: S.optional(S.String),
+          title: S.optional(S.String),
+        }).pipe(T.Http({ method: "PATCH", uri: "/livestreams/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateLivestreamRequest" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -459,19 +794,43 @@ function __c2(j: number): any {
       ).annotate({ identifier: "AddLivestreamCoHostRequest" });
   }
 }
-function __c3(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Number);
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserBadge" });
     case 1:
+      return S.Array(__S(144, __c9, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.String,
+        }),
+      ).annotate({ identifier: "UserProfilePicture" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          badges: __S(145, __c9, 1),
+          id: S.String,
+          name: S.NullOr(S.String),
+          profile_picture: __S(146, __c9, 2),
+          username: S.String,
+        }),
+      ).annotate({ identifier: "UserSummary" });
+    case 4:
+      return S.Array(S.Number);
+    case 5:
       return S.suspend(() =>
         S.Struct({
           chatter_count: S.Number,
           message_count: S.Number,
-          per_minute: __S(24, __c3, 0),
+          per_minute: __S(148, __c9, 4),
         }),
       ).annotate({ identifier: "LivestreamRecapChat" });
-    case 2:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           content: S.String,
@@ -479,46 +838,99 @@ function __c3(j: number): any {
           user_name: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "LivestreamRecapMessage" });
-    case 3:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           description: S.String,
           end_offset_seconds: S.Number,
-          message: __S(26, __c3, 2),
+          message: __S(150, __c9, 6),
           offset_seconds: S.Number,
           thumbnail_url: S.NullOr(S.String),
           title: S.String,
         }),
       ).annotate({ identifier: "LivestreamRecapMoment" });
-    case 4:
-      return S.Array(__S(27, __c3, 3));
-    case 5:
+    case 8:
+      return S.Array(__S(151, __c9, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          chat: S.NullOr(__S(25, __c3, 1)),
-          moments: __S(28, __c3, 4),
+          chat: S.NullOr(__S(149, __c9, 5)),
+          moments: __S(152, __c9, 8),
           status: S.String,
         }),
       ).annotate({ identifier: "LivestreamRecap" });
-    case 6:
+    case 10:
       return S.suspend(() =>
         S.Struct({
+          bounty_submission_id: S.NullOr(S.String),
           created_at: S.String,
           ended_at: S.NullOr(S.String),
+          experience_id: S.NullOr(S.String),
+          host: S.NullOr(__S(147, __c9, 3)),
           id: S.String,
+          live_reactions_enabled: S.Boolean,
+          opens_at: S.NullOr(S.String),
           pinned_at: S.NullOr(S.String),
-          recap: S.optional(__S(29, __c3, 5)),
+          recap: S.optional(__S(153, __c9, 9)),
           recording_started_at: S.NullOr(S.String),
           recording_status: S.NullOr(S.String),
           recording_url: S.NullOr(S.String),
+          scheduled_at: S.NullOr(S.String),
           started_at: S.NullOr(S.String),
+          status: S.String,
           thumbnail_url: S.NullOr(S.String),
           title: S.String,
         }),
       ).annotate({ identifier: "Livestream" });
   }
 }
-function __c4(j: number): any {
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          experience_id: S.String,
+          notify_members: S.optional(S.Boolean),
+          scheduled_at: S.optional(S.String),
+          title: S.String,
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/livestreams", code: 200 })),
+      ).annotate({ identifier: "CreateLivestreamRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/livestreams/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteLivestreamRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          deleted: S.Boolean,
+          id: S.String,
+        }),
+      ).annotate({ identifier: "DeleteLivestreamResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/livestreams/{id}/end", code: 200 })),
+      ).annotate({ identifier: "EndLivestreamRequest" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -528,7 +940,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetLivestreamRequest" });
   }
 }
-function __c5(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -544,7 +956,7 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "LivestreamViewersPoint" });
     case 2:
-      return S.Array(__S(41, __c5, 1));
+      return S.Array(__S(225, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -554,73 +966,10 @@ function __c5(j: number): any {
           peak_viewers_at: S.NullOr(S.String),
           tracked: S.Boolean,
           unique_viewers: S.Number,
-          viewers: __S(42, __c5, 2),
+          viewers: __S(226, __c14, 2),
           watch_time_seconds: S.Number,
         }),
       ).annotate({ identifier: "LivestreamViewership" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          experience_id: S.String.pipe(T.Query()),
-          pinned: S.optional(S.Boolean.pipe(T.Query())),
-          recorded: S.optional(S.Boolean.pipe(T.Query())),
-          first: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          last: S.optional(S.Number.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/livestreams", code: 200 })),
-      ).annotate({ identifier: "ListLivestreamsRequest" });
-    case 1:
-      return S.Array(__S(30, __c3, 6));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          end_cursor: S.NullOr(S.String),
-          has_next_page: S.Boolean,
-          has_previous_page: S.Boolean,
-          start_cursor: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ListLivestreamsResponsePageInfo" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(49, __c6, 1),
-          page_info: __S(50, __c6, 2),
-        }),
-      ).annotate({ identifier: "ListLivestreamsResponse" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          experience_id: S.optional(S.String),
-          position: S.optional(S.Number),
-          idempotency_key: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-        }).pipe(T.Http({ method: "POST", uri: "/livestreams/{id}/pin", code: 200 })),
-      ).annotate({ identifier: "PinLivestreamRequest" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          user_id: S.String,
-          idempotency_key: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-        }).pipe(T.Http({ method: "POST", uri: "/livestreams/{id}/remove_co_host", code: 200 })),
-      ).annotate({ identifier: "RemoveLivestreamCoHostRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

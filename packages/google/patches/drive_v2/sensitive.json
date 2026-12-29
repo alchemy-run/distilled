@@ -1,0 +1,15 @@
+{
+  "description": "`DecryptionMetadata.jwt` and `GenerateCseTokenResponse.jwt` are signed JWTs that authorize the requesting user with the Key ACL Service (KACLS) / generate CSE files: the Discovery document describes `DecryptionMetadata.jwt` as \"The signed JSON Web Token (JWT) which can be used to authorize the requesting user with the Key ACL Service (KACLS)\" and `GenerateCseTokenResponse.jwt` as \"The signed JSON Web Token (JWT) for the file.\" The shared secret-name rule does not match `jwt`, so they stay plain strings; mark them sensitive. (walletobjects_v1.JwtResource.jwt is a public pass JWT and stays plain.) Docs: https://developers.google.com/workspace/drive/api/reference/rest/v2/files/generateCseToken and https://developers.google.com/workspace/cse/guides/handle-cse-files. Reported in #2980.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.drive_v2#DecryptionMetadata/members/jwt/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.drive_v2#GenerateCseTokenResponse/members/jwt/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

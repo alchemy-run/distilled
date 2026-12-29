@@ -121,141 +121,6 @@ export type ReportDefinitionTimeZoneSourceEnum =
   | "UTC"
   | "PROVIDED"
   | "AGENCY";
-export type ReportDefinitionMetricsItemEnum =
-  | "METRIC_UNSPECIFIED"
-  | "ACTIVE_VIEW_MEASURABILITY_RATE"
-  | "ACTIVE_VIEW_MEASURABLE"
-  | "ACTIVE_VIEW_VIEWABILITY_RATE"
-  | "ACTIVE_VIEW_VIEWABLE"
-  | "AUCTIONS_WON"
-  | "BIDS"
-  | "BIDS_IN_AUCTION"
-  | "CLICKS"
-  | "CPC"
-  | "CPM"
-  | "CURATION_PARTNER_FEE"
-  | "DISCOUNT_AMOUNT"
-  | "EFFECTIVE_DISCOUNT_RATE"
-  | "ENGAGED_VIEWS"
-  | "IMPRESSIONS"
-  | "PRE_DISCOUNT_SPEND"
-  | "PRE_DISCOUNT_SPEND_WITHOUT_CURATION_PARTNER_FEE"
-  | "REACHED_QUERIES"
-  | "SPEND"
-  | "SPEND_WITHOUT_CURATION_PARTNER_FEE"
-  | "VAST_ERROR_COUNT"
-  | "VIDEO_COMPLETE"
-  | "VIDEO_FIRST_QUARTILE"
-  | "VIDEO_MIDPOINT"
-  | "VIDEO_START"
-  | "VIDEO_THIRD_QUARTILE"
-  | "VIDEO_VTR";
-export type ReportDefinitionMetricsItemEnumList = Array<
-  ReportDefinitionMetricsItemEnum | (string & {})
->;
-export type ReportDefinitionDimensionsItemEnum =
-  | "DIMENSION_UNSPECIFIED"
-  | "ADVERTISER_DOMAIN"
-  | "AGENCY_ACCOUNT_ID"
-  | "AGENCY_ACCOUNT_NAME"
-  | "BID_FILTERING_REASON"
-  | "BID_FILTERING_REASON_NAME"
-  | "BUYER_SDK"
-  | "CAMPAIGN_ID"
-  | "CAMPAIGN_NAME"
-  | "COUNTRY"
-  | "CREATIVE_FORMAT"
-  | "CREATIVE_ID"
-  | "CREATIVE_POLICIES"
-  | "CREATIVE_POLICIES_NAME"
-  | "CREATIVE_SIZE"
-  | "CURATION_DATA_SEGMENT_ID"
-  | "CURATION_PARTNER_NAME"
-  | "CURATOR_FEE_TYPE"
-  | "DATE"
-  | "DEAL_ID"
-  | "DEAL_NAME"
-  | "DETECTED_ADVERTISER_NAME"
-  | "DSP_NAME"
-  | "DSP_SEAT_ID"
-  | "ENVIRONMENT"
-  | "ENVIRONMENT_NAME"
-  | "GMA_SDK"
-  | "HOUR"
-  | "MOBILE_APP_ID"
-  | "MOBILE_APP_NAME"
-  | "MOBILE_OS"
-  | "MONTH"
-  | "PACKAGE_FEE_VISIBILITY"
-  | "PLACEMENT_ID"
-  | "PLATFORM"
-  | "PUBLISHER_DOMAIN"
-  | "PUBLISHER_ID"
-  | "PUBLISHER_NAME"
-  | "PUBLISHER_PROTECTIONS"
-  | "PUBLISHER_PROTECTIONS_NAME"
-  | "SELLER_AUTHORIZATION"
-  | "SELLER_AUTHORIZATION_NAME"
-  | "SUPPLY_PATH_TYPE"
-  | "SUPPLY_PATH_TYPE_NAME"
-  | "TRANSACTION_TYPE"
-  | "VAST_ERROR_CODE"
-  | "WEEK";
-export type ReportDefinitionDimensionsItemEnumList = Array<
-  ReportDefinitionDimensionsItemEnum | (string & {})
->;
-/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
-export interface Agenciesandbrands_Date {
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
-}
-/** A date range between two fixed dates (inclusive of end date). */
-export interface FixedDateRange {
-  /** Required. The start date of this date range. */
-  startDate?: Agenciesandbrands_Date | undefined;
-  /** Required. The end date (inclusive) of this date range. */
-  endDate?: Agenciesandbrands_Date | undefined;
-}
-export type DateRangeRelativeEnum =
-  | "RELATIVE_DATE_RANGE_UNSPECIFIED"
-  | "TODAY"
-  | "YESTERDAY"
-  | "THIS_WEEK_TO_DATE"
-  | "THIS_WEEK_TO_YESTERDAY"
-  | "THIS_MONTH_TO_DATE"
-  | "THIS_MONTH_TO_YESTERDAY"
-  | "THIS_QUARTER_TO_DATE"
-  | "THIS_QUARTER_TO_YESTERDAY"
-  | "THIS_YEAR_TO_DATE"
-  | "THIS_YEAR_TO_YESTERDAY"
-  | "LAST_WEEK"
-  | "LAST_WEEK_STARTING_SUNDAY"
-  | "LAST_MONTH"
-  | "LAST_QUARTER"
-  | "LAST_YEAR"
-  | "LAST_7_DAYS"
-  | "LAST_30_DAYS"
-  | "LAST_60_DAYS"
-  | "LAST_90_DAYS"
-  | "LAST_93_DAYS"
-  | "LAST_180_DAYS"
-  | "LAST_360_DAYS"
-  | "LAST_365_DAYS"
-  | "LAST_3_MONTHS"
-  | "LAST_6_MONTHS"
-  | "LAST_12_MONTHS"
-  | "ALL_AVAILABLE";
-/** A date range for a report. */
-export interface DateRange {
-  /** A fixed date range. */
-  fixed?: FixedDateRange | undefined;
-  /** A relative date range. */
-  relative?: DateRangeRelativeEnum | (string & {}) | undefined;
-}
 export type FieldMetricEnum =
   | "METRIC_UNSPECIFIED"
   | "ACTIVE_VIEW_MEASURABILITY_RATE"
@@ -340,14 +205,6 @@ export interface Field {
   /** The dimension this field represents. */
   dimension?: FieldDimensionEnum | (string & {}) | undefined;
 }
-/** Represents a sorting in a report. */
-export interface Sort {
-  /** Required. A field (dimension or metric) to sort by. */
-  field?: Field | undefined;
-  /** Optional. The sort order. If true the sort will be descending. */
-  descending?: boolean | undefined;
-}
-export type SortList = Array<Sort>;
 export type FieldFilterOperationEnum =
   | "IN"
   | "NOT_IN"
@@ -360,38 +217,38 @@ export type FieldFilterOperationEnum =
   | "BETWEEN"
   | "MATCHES"
   | "NOT_MATCHES";
+export type StringList_ = Array<string>;
+/** A list of string values. */
+export interface StringList {
+  /** The values */
+  values?: StringList_ | undefined;
+}
 export type DoubleList_ = Array<number>;
 /** A list of double values. */
 export interface DoubleList {
   /** The values */
   values?: DoubleList_ | undefined;
 }
-export type StringList_ = Array<string>;
 /** A list of integer values. */
-export interface IntList {
-  /** The values */
-  values?: StringList_ | undefined;
-}
-/** A list of string values. */
-export type StringList = IntList;
+export type IntList = StringList;
 /** Represents a single value in a report. */
 export interface ReportValue {
   /** For bytes values. */
   bytesValue?: string | undefined;
-  /** For string values. */
-  stringValue?: string | undefined;
-  /** For boolean values. */
-  boolValue?: boolean | undefined;
   /** For double values. */
   doubleValue?: number | undefined;
   /** For integer values. */
   intValue?: string | undefined;
+  /** For boolean values. */
+  boolValue?: boolean | undefined;
+  /** For string values. */
+  stringValue?: string | undefined;
+  /** For lists of string values. */
+  stringListValue?: StringList | undefined;
   /** For lists of double values. */
   doubleListValue?: DoubleList | undefined;
   /** For lists of integer values. */
-  intListValue?: IntList | undefined;
-  /** For lists of string values. */
-  stringListValue?: IntList | undefined;
+  intListValue?: StringList | undefined;
 }
 export type ReportValueList = Array<ReportValue>;
 /** A filter on a specific field. */
@@ -410,49 +267,192 @@ export interface FilterList {
 }
 /** A filter over one or more fields. */
 export interface Filter {
-  /** A filter whose result is negated. */
-  notFilter?: Filter | undefined;
   /** A filter on a single field. */
   fieldFilter?: FieldFilter | undefined;
-  /** A list of filters whose results are AND-ed. */
-  andFilter?: FilterList | undefined;
   /** A list of filters whose results are OR-ed. */
   orFilter?: FilterList | undefined;
+  /** A list of filters whose results are AND-ed. */
+  andFilter?: FilterList | undefined;
+  /** A filter whose result is negated. */
+  notFilter?: Filter | undefined;
 }
 export type FilterList_ = Array<Filter>;
+export type DateRangeRelativeEnum =
+  | "RELATIVE_DATE_RANGE_UNSPECIFIED"
+  | "TODAY"
+  | "YESTERDAY"
+  | "THIS_WEEK_TO_DATE"
+  | "THIS_WEEK_TO_YESTERDAY"
+  | "THIS_MONTH_TO_DATE"
+  | "THIS_MONTH_TO_YESTERDAY"
+  | "THIS_QUARTER_TO_DATE"
+  | "THIS_QUARTER_TO_YESTERDAY"
+  | "THIS_YEAR_TO_DATE"
+  | "THIS_YEAR_TO_YESTERDAY"
+  | "LAST_WEEK"
+  | "LAST_WEEK_STARTING_SUNDAY"
+  | "LAST_MONTH"
+  | "LAST_QUARTER"
+  | "LAST_YEAR"
+  | "LAST_7_DAYS"
+  | "LAST_30_DAYS"
+  | "LAST_60_DAYS"
+  | "LAST_90_DAYS"
+  | "LAST_93_DAYS"
+  | "LAST_180_DAYS"
+  | "LAST_360_DAYS"
+  | "LAST_365_DAYS"
+  | "LAST_3_MONTHS"
+  | "LAST_6_MONTHS"
+  | "LAST_12_MONTHS"
+  | "ALL_AVAILABLE";
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface Agenciesandbrands_Date {
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+}
+/** A date range between two fixed dates (inclusive of end date). */
+export interface FixedDateRange {
+  /** Required. The start date of this date range. */
+  startDate?: Agenciesandbrands_Date | undefined;
+  /** Required. The end date (inclusive) of this date range. */
+  endDate?: Agenciesandbrands_Date | undefined;
+}
+/** A date range for a report. */
+export interface DateRange {
+  /** A relative date range. */
+  relative?: DateRangeRelativeEnum | (string & {}) | undefined;
+  /** A fixed date range. */
+  fixed?: FixedDateRange | undefined;
+}
+export type ReportDefinitionMetricsItemEnum =
+  | "METRIC_UNSPECIFIED"
+  | "ACTIVE_VIEW_MEASURABILITY_RATE"
+  | "ACTIVE_VIEW_MEASURABLE"
+  | "ACTIVE_VIEW_VIEWABILITY_RATE"
+  | "ACTIVE_VIEW_VIEWABLE"
+  | "AUCTIONS_WON"
+  | "BIDS"
+  | "BIDS_IN_AUCTION"
+  | "CLICKS"
+  | "CPC"
+  | "CPM"
+  | "CURATION_PARTNER_FEE"
+  | "DISCOUNT_AMOUNT"
+  | "EFFECTIVE_DISCOUNT_RATE"
+  | "ENGAGED_VIEWS"
+  | "IMPRESSIONS"
+  | "PRE_DISCOUNT_SPEND"
+  | "PRE_DISCOUNT_SPEND_WITHOUT_CURATION_PARTNER_FEE"
+  | "REACHED_QUERIES"
+  | "SPEND"
+  | "SPEND_WITHOUT_CURATION_PARTNER_FEE"
+  | "VAST_ERROR_COUNT"
+  | "VIDEO_COMPLETE"
+  | "VIDEO_FIRST_QUARTILE"
+  | "VIDEO_MIDPOINT"
+  | "VIDEO_START"
+  | "VIDEO_THIRD_QUARTILE"
+  | "VIDEO_VTR";
+export type ReportDefinitionMetricsItemEnumList = Array<
+  ReportDefinitionMetricsItemEnum | (string & {})
+>;
+/** Represents a sorting in a report. */
+export interface Sort {
+  /** Optional. The sort order. If true the sort will be descending. */
+  descending?: boolean | undefined;
+  /** Required. A field (dimension or metric) to sort by. */
+  field?: Field | undefined;
+}
+export type SortList = Array<Sort>;
+export type ReportDefinitionDimensionsItemEnum =
+  | "DIMENSION_UNSPECIFIED"
+  | "ADVERTISER_DOMAIN"
+  | "AGENCY_ACCOUNT_ID"
+  | "AGENCY_ACCOUNT_NAME"
+  | "BID_FILTERING_REASON"
+  | "BID_FILTERING_REASON_NAME"
+  | "BUYER_SDK"
+  | "CAMPAIGN_ID"
+  | "CAMPAIGN_NAME"
+  | "COUNTRY"
+  | "CREATIVE_FORMAT"
+  | "CREATIVE_ID"
+  | "CREATIVE_POLICIES"
+  | "CREATIVE_POLICIES_NAME"
+  | "CREATIVE_SIZE"
+  | "CURATION_DATA_SEGMENT_ID"
+  | "CURATION_PARTNER_NAME"
+  | "CURATOR_FEE_TYPE"
+  | "DATE"
+  | "DEAL_ID"
+  | "DEAL_NAME"
+  | "DETECTED_ADVERTISER_NAME"
+  | "DSP_NAME"
+  | "DSP_SEAT_ID"
+  | "ENVIRONMENT"
+  | "ENVIRONMENT_NAME"
+  | "GMA_SDK"
+  | "HOUR"
+  | "MOBILE_APP_ID"
+  | "MOBILE_APP_NAME"
+  | "MOBILE_OS"
+  | "MONTH"
+  | "PACKAGE_FEE_VISIBILITY"
+  | "PLACEMENT_ID"
+  | "PLATFORM"
+  | "PUBLISHER_DOMAIN"
+  | "PUBLISHER_ID"
+  | "PUBLISHER_NAME"
+  | "PUBLISHER_PROTECTIONS"
+  | "PUBLISHER_PROTECTIONS_NAME"
+  | "SELLER_AUTHORIZATION"
+  | "SELLER_AUTHORIZATION_NAME"
+  | "SUPPLY_PATH_TYPE"
+  | "SUPPLY_PATH_TYPE_NAME"
+  | "TRANSACTION_TYPE"
+  | "VAST_ERROR_CODE"
+  | "WEEK";
+export type ReportDefinitionDimensionsItemEnumList = Array<
+  ReportDefinitionDimensionsItemEnum | (string & {})
+>;
 /** The definition of how a report should be run. */
 export interface ReportDefinition {
-  /** Optional. If time_zone_source is PROVIDED, this is the time zone to use for this report. Leave empty for any other time zone source. Time zone in IANA format. For example, "America/New_York". */
-  timeZone?: string | undefined;
-  /** Optional. The ISO 4217 currency code for this report. Defaults to account currency code if not specified. */
-  currencyCode?: string | undefined;
   /** Optional. Where to get the time zone for this report. Defaults to using the Pacific time zone (PT). If source is PROVIDED, the time_zone field in the report definition must also set a time zone. */
   timeZoneSource?: ReportDefinitionTimeZoneSourceEnum | (string & {}) | undefined;
-  /** Required. The list of metrics to report on. If empty, the report will have no metrics. */
-  metrics?: ReportDefinitionMetricsItemEnumList | undefined;
-  /** Required. The list of dimensions to report on. If empty, the report will have no dimensions, and any metrics will be totals. */
-  dimensions?: ReportDefinitionDimensionsItemEnumList | undefined;
-  /** Required. The primary date range of this report. */
-  dateRange?: DateRange | undefined;
-  /** Optional. Default sorts to apply to this report. */
-  sorts?: SortList | undefined;
   /** Optional. The filters for this report. */
   filters?: FilterList_ | undefined;
+  /** Optional. The ISO 4217 currency code for this report. Defaults to account currency code if not specified. */
+  currencyCode?: string | undefined;
+  /** Optional. If time_zone_source is PROVIDED, this is the time zone to use for this report. Leave empty for any other time zone source. Time zone in IANA format. For example, "America/New_York". */
+  timeZone?: string | undefined;
+  /** Required. The primary date range of this report. */
+  dateRange?: DateRange | undefined;
+  /** Required. The list of metrics to report on. If empty, the report will have no metrics. */
+  metrics?: ReportDefinitionMetricsItemEnumList | undefined;
+  /** Optional. Default sorts to apply to this report. */
+  sorts?: SortList | undefined;
+  /** Required. The list of dimensions to report on. If empty, the report will have no dimensions, and any metrics will be totals. */
+  dimensions?: ReportDefinitionDimensionsItemEnumList | undefined;
 }
 /** The `Report` resource. */
 export interface Report {
+  /** Output only. Report ID. */
+  reportId?: string | undefined;
   /** Identifier. The resource name of the report. Report resource name have the form: `agencies/{account_id}/reports/{report_id}` */
   name?: string | undefined;
   /** Output only. The locale of this report. Locale is set from the user's locale at the time of the request. Locale can't be modified. */
   locale?: string | undefined;
   /** Output only. The instant this report was last modified. */
   updateTime?: string | undefined;
-  /** Output only. The instant this report was created. */
-  createTime?: string | undefined;
   /** Optional. Display name for the report. */
   displayName?: string | undefined;
-  /** Output only. Report ID. */
-  reportId?: string | undefined;
+  /** Output only. The instant this report was created. */
+  createTime?: string | undefined;
   /** Required. The report definition of the report. */
   reportDefinition?: ReportDefinition | undefined;
 }
@@ -473,10 +473,10 @@ export interface Empty {}
 export interface FetchRowsAgenciesReportsResultsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The report result being fetched. Format: `agencies/{account_id}/reports/{report_id}/results/{report_result_id}` */
-  name: string;
   /** Optional. The maximum number of rows to return. The service may return fewer than this value. If unspecified, at most 1,000 rows will be returned. The maximum value is 10,000; values greater than 10,000 will be reduced to 10,000. */
   pageSize?: number | undefined;
+  /** The report result being fetched. Format: `agencies/{account_id}/reports/{report_id}/results/{report_result_id}` */
+  name: string;
   /** Optional. A page token, received from a previous `FetchReportResultRows` call. Provide this to retrieve the second and subsequent batches of rows. */
   pageToken?: string | undefined;
 }
@@ -489,10 +489,10 @@ export interface MetricValueGroup {
 export type MetricValueGroupList = Array<MetricValueGroup>;
 /** A row of report data. */
 export interface Row {
-  /** The order of the dimension values is the same as the order of the dimensions specified in the request. */
-  dimensionValues?: ReportValueList | undefined;
   /** The length of the metric_value_groups field will be equal to the length of the date_ranges field in the fetch response. The metric_value_groups field is ordered such that each index corresponds to the date_range at the same index. For example, given date_ranges [x, y], metric_value_groups will have a length of two. The first entry in metric_value_groups represents the metrics for date x and the second entry in metric_value_groups represents the metrics for date y. */
   metricValueGroups?: MetricValueGroupList | undefined;
+  /** The order of the dimension values is the same as the order of the dimensions specified in the request. */
+  dimensionValues?: ReportValueList | undefined;
 }
 export type RowList = Array<Row>;
 /** The response message for the fetch report result rows endpoint. */
@@ -501,10 +501,10 @@ export interface FetchReportResultRowsResponse {
   dateRanges?: FixedDateRangeList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
-  /** The total number of rows available from this report. Useful for pagination. Only returned with the first page of results (when page_token is not included in the request). */
-  totalRowCount?: number | undefined;
   /** Up to `page_size` rows of report data. */
   rows?: RowList | undefined;
+  /** The total number of rows available from this report. Useful for pagination. Only returned with the first page of results (when page_token is not included in the request). */
+  totalRowCount?: number | undefined;
   /** The time at which the report was scheduled to run. For non-scheduled reports, this is the time at which the report was requested to be run. */
   runTime?: string | undefined;
 }
@@ -524,41 +524,41 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
 }
 export interface ListAgenciesReportsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. Expression to filter the response. See syntax details at https://developers.google.com/ad-manager/api/beta/filters */
+  filter?: string | undefined;
   /** Optional. Expression to specify sorting order. See syntax details at https://developers.google.com/ad-manager/api/beta/filters#order */
   orderBy?: string | undefined;
+  /** Required. The parent, which owns this collection of reports. Format: `agencies/{account_id}` */
+  parent: string;
+  /** Optional. The maximum number of `Reports` to return. The service may return fewer than this value. If unspecified, at most 50 `Reports` will be returned. The maximum value is 1000; values greater than 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListReports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReports` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. Number of individual resources to skip while paginating. */
   skip?: number | undefined;
-  /** Required. The parent, which owns this collection of reports. Format: `agencies/{account_id}` */
-  parent: string;
-  /** Optional. Expression to filter the response. See syntax details at https://developers.google.com/ad-manager/api/beta/filters */
-  filter?: string | undefined;
-  /** Optional. The maximum number of `Reports` to return. The service may return fewer than this value. If unspecified, at most 50 `Reports` will be returned. The maximum value is 1000; values greater than 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
 }
 export type ReportList = Array<Report>;
 /** Response object for `ListReportsResponse` containing matching `Report` objects. */
@@ -573,10 +573,10 @@ export interface ListReportsResponse {
 export interface PatchAgenciesReportsRequest extends Omit<Report, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The list of fields to update. */
-  updateMask?: string | undefined;
   /** Identifier. The resource name of the report. Report resource name have the form: `agencies/{account_id}/reports/{report_id}` */
   name: string;
+  /** Optional. The list of fields to update. */
+  updateMask?: string | undefined;
 }
 /** Request message for a running a report. */
 export interface RunReportRequest {}
@@ -745,8 +745,8 @@ function __c0(j: number): any {
           __S(74, __c4, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -799,20 +799,13 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          year: S.optional(S.Number),
-          day: S.optional(S.Number),
-          month: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Agenciesandbrands_Date" });
+      return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          startDate: S.optional(__S(48, __c3, 0)),
-          endDate: S.optional(__S(48, __c3, 0)),
+          values: S.optional(__S(48, __c3, 0)),
         }),
-      ).annotate({ identifier: "FixedDateRange" });
+      ).annotate({ identifier: "StringList" });
     case 2:
       return S.Array(S.Number);
     case 3:
@@ -822,104 +815,111 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "DoubleList" });
     case 4:
-      return S.Array(S.String);
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(__S(52, __c3, 4)),
-        }),
-      ).annotate({ identifier: "IntList" });
-    case 6:
       return S.suspend(() =>
         S.Struct({
           bytesValue: S.optional(S.String),
-          stringValue: S.optional(S.String),
-          boolValue: S.optional(S.Boolean),
           doubleValue: S.optional(S.Number),
           intValue: S.optional(S.String),
+          boolValue: S.optional(S.Boolean),
+          stringValue: S.optional(S.String),
+          stringListValue: S.optional(__S(49, __c3, 1)),
           doubleListValue: S.optional(__S(51, __c3, 3)),
-          intListValue: S.optional(__S(53, __c3, 5)),
-          stringListValue: S.optional(__S(53, __c3, 5)),
+          intListValue: S.optional(__S(49, __c3, 1)),
         }),
       ).annotate({ identifier: "ReportValue" });
+    case 5:
+      return S.Array(__S(52, __c3, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          month: S.optional(S.Number),
+          day: S.optional(S.Number),
+          year: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Agenciesandbrands_Date" });
     case 7:
-      return S.Array(__S(54, __c3, 6));
+      return S.suspend(() =>
+        S.Struct({
+          startDate: S.optional(__S(54, __c3, 6)),
+          endDate: S.optional(__S(54, __c3, 6)),
+        }),
+      ).annotate({ identifier: "FixedDateRange" });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          fixed: S.optional(__S(49, __c3, 1)),
-          relative: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DateRange" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           metric: S.optional(S.String),
           dimension: S.optional(S.String),
         }),
       ).annotate({ identifier: "Field" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          field: S.optional(__S(64, __c4, 0)),
+          operation: S.optional(S.String),
+          values: S.optional(__S(53, __c3, 5)),
+        }),
+      ).annotate({ identifier: "FieldFilter" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          filters: S.optional(S.suspend(() => __S(68, __c4, 4))),
+        }),
+      ).annotate({ identifier: "FilterList" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          field: S.optional(__S(66, __c4, 2)),
-          descending: S.optional(S.Boolean),
+          fieldFilter: S.optional(__S(65, __c4, 1)),
+          orFilter: S.optional(__S(66, __c4, 2)),
+          andFilter: S.optional(__S(66, __c4, 2)),
+          notFilter: S.optional(__S(67, __c4, 3)),
         }),
-      ).annotate({ identifier: "Sort" });
+      ).annotate({ identifier: "Filter" });
     case 4:
       return S.Array(__S(67, __c4, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          field: S.optional(__S(66, __c4, 2)),
-          operation: S.optional(S.String),
-          values: S.optional(__S(55, __c3, 7)),
+          relative: S.optional(S.String),
+          fixed: S.optional(__S(55, __c3, 7)),
         }),
-      ).annotate({ identifier: "FieldFilter" });
+      ).annotate({ identifier: "DateRange" });
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          filters: S.optional(S.suspend(() => __S(72, __c4, 8))),
-        }),
-      ).annotate({ identifier: "FilterList" });
+      return S.Array(S.String);
     case 7:
       return S.suspend(() =>
         S.Struct({
-          notFilter: S.optional(__S(71, __c4, 7)),
-          fieldFilter: S.optional(__S(69, __c4, 5)),
-          andFilter: S.optional(__S(70, __c4, 6)),
-          orFilter: S.optional(__S(70, __c4, 6)),
+          descending: S.optional(S.Boolean),
+          field: S.optional(__S(64, __c4, 0)),
         }),
-      ).annotate({ identifier: "Filter" });
+      ).annotate({ identifier: "Sort" });
     case 8:
       return S.Array(__S(71, __c4, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          timeZone: S.optional(S.String),
-          currencyCode: S.optional(S.String),
           timeZoneSource: S.optional(S.String),
-          metrics: S.optional(__S(64, __c4, 0)),
-          dimensions: S.optional(__S(64, __c4, 0)),
-          dateRange: S.optional(__S(65, __c4, 1)),
-          sorts: S.optional(__S(68, __c4, 4)),
-          filters: S.optional(__S(72, __c4, 8)),
+          filters: S.optional(__S(68, __c4, 4)),
+          currencyCode: S.optional(S.String),
+          timeZone: S.optional(S.String),
+          dateRange: S.optional(__S(69, __c4, 5)),
+          metrics: S.optional(__S(70, __c4, 6)),
+          sorts: S.optional(__S(72, __c4, 8)),
+          dimensions: S.optional(__S(70, __c4, 6)),
         }),
       ).annotate({ identifier: "ReportDefinition" });
     case 10:
       return S.suspend(() =>
         S.Struct({
+          reportId: S.optional(S.String),
           name: S.optional(S.String),
           locale: S.optional(S.String),
           updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
           displayName: S.optional(S.String),
-          reportId: S.optional(S.String),
+          createTime: S.optional(S.String),
           reportDefinition: S.optional(__S(73, __c4, 9)),
         }),
       ).annotate({ identifier: "Report" });
@@ -954,8 +954,8 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -966,11 +966,11 @@ function __c7(j: number): any {
         ),
       ).annotate({ identifier: "FetchRowsAgenciesReportsResultsRequest" });
     case 1:
-      return S.Array(__S(49, __c3, 1));
+      return S.Array(__S(55, __c3, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          primaryValues: S.optional(__S(55, __c3, 7)),
+          primaryValues: S.optional(__S(53, __c3, 5)),
         }),
       ).annotate({ identifier: "MetricValueGroup" });
     case 3:
@@ -978,8 +978,8 @@ function __c7(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          dimensionValues: S.optional(__S(55, __c3, 7)),
           metricValueGroups: S.optional(__S(115, __c7, 3)),
+          dimensionValues: S.optional(__S(53, __c3, 5)),
         }),
       ).annotate({ identifier: "Row" });
     case 5:
@@ -989,8 +989,8 @@ function __c7(j: number): any {
         S.Struct({
           dateRanges: S.optional(__S(113, __c7, 1)),
           nextPageToken: S.optional(S.String),
-          totalRowCount: S.optional(S.Number),
           rows: S.optional(__S(117, __c7, 5)),
+          totalRowCount: S.optional(S.Number),
           runTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "FetchReportResultRowsResponse" });
@@ -1039,19 +1039,19 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.Number),
-          details: S.optional(__S(161, __c10, 1)),
           message: S.optional(S.String),
+          details: S.optional(__S(161, __c10, 1)),
+          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          done: S.optional(S.Boolean),
           response: S.optional(__S(160, __c10, 0)),
-          metadata: S.optional(__S(160, __c10, 0)),
           error: S.optional(__S(162, __c10, 2)),
+          done: S.optional(S.Boolean),
+          metadata: S.optional(__S(160, __c10, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -1062,12 +1062,12 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           skip: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",

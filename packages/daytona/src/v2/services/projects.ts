@@ -262,6 +262,8 @@ export interface CreateProjectRequest {
   org_id: string;
   /** The project name: at most 64 characters after trimming, with no control characters. `default` is reserved. */
   name: string;
+  /** The region the project runs in: one of the organization's BYOC (Bring Your Own Cloud) regions. The project then creates only in that region, no other project can use it, and it cannot change later. Absent means the project uses Daytona's regions. Setting it also requires permission to manage the organization's regions. */
+  region_id?: string | null | undefined;
 }
 /** The data policy of an organization, project or sandbox. `standard`: the default. `zdr`: zero data retention, which is not available yet: no sandbox can be created under it. */
 export type DataPolicy = "standard" | "zdr";
@@ -282,6 +284,8 @@ export interface Project {
   name: string;
   /** The organization ID. */
   org_id: string;
+  /** The region the project runs in, or `null` when it uses Daytona's regions. */
+  region_id?: string | null | undefined;
   /** When the project was last updated. */
   updated_at: string;
 }
@@ -445,6 +449,11 @@ export interface ProjectImageBuildLimits {
   /** The project's concurrent image-build limit and current usage. */
   concurrent: UsageLimit;
 }
+/** The project's Mac reservation limit. It is counted on its own in each parent region that sells Macs, so this read reports the limit only. GET /reservations lists the organization's reservations with each one's project_id and region_id, from which the project's count in each region can be made. */
+export interface ProjectMacReservationLimits {
+  /** The most Mac reservations the project may hold at once in each parent region that sells Macs, or null for no project limit. */
+  limit: number | null;
+}
 /** The project's sandbox counts, each with its current usage. Only the concurrent count can carry a project limit. */
 export interface ProjectSandboxLimits {
   /** The project's concurrent sandbox limit and current usage. */
@@ -454,10 +463,12 @@ export interface ProjectSandboxLimits {
   /** The project's total sandbox count. Projects have no total sandbox limit of their own, so `limit` is always `null`. */
   total: UsageLimit;
 }
-/** The project's own limits on sandboxes and image builds, each with the project's current usage against it. */
+/** The project's own limits on sandboxes, image builds and Mac reservations; the sandbox and image-build limits with the project's current usage against them. */
 export interface ProjectLimits {
   /** The project's image-build limits. */
   image_builds: ProjectImageBuildLimits;
+  /** The project's Mac reservation limit. */
+  mac_reservations: ProjectMacReservationLimits;
   /** The project's sandbox counts. Only the concurrent count can carry a project limit. */
   sandboxes: ProjectSandboxLimits;
 }
@@ -626,6 +637,8 @@ export interface UpdateProjectLimitsRequest {
   max_concurrent_builds?: number | null | undefined;
   /** The most sandboxes the project may run at once, or null for no project limit. */
   max_concurrent_vms?: number | null | undefined;
+  /** The most Mac reservations the project may hold at once in each parent region that sells Macs, or null for no project limit. Each such region (for example, US East) counts the project's reservations in the regions under it on its own, so a project may hold up to this many in each. The organization's Mac reservation limit still applies to the total. Renewals of reservations the project already holds are not refused. */
+  max_mac_reservations?: number | null | undefined;
   /** Cannot be set on a project: projects do not limit their persistent sandbox count. Send null or omit it; an integer is refused. */
   max_persistent_vms?: number | null | undefined;
   /** Cannot be set on a project: projects do not limit their total sandbox count. Send null or omit it; an integer is refused. */
@@ -709,6 +722,7 @@ export type ApiErrorCode =
   | "NO_ACTIVE_RESERVATION"
   | "NO_FREE_SLOT"
   | "RESERVATION_NOT_FOUND"
+  | "RESERVATION_UNAVAILABLE"
   | "NO_MAC_AVAILABLE"
   | "MAC_DISK_FULL"
   | "DISK_NOT_READY"
@@ -1012,7 +1026,7 @@ export type GetProjectLimitsError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Get the project limits A null limit means the project has no limit of its own. The organization's limits apply on top: a sandbox is created only when it fits under both. */
+/** Get the project limits A null limit means the project has no limit of its own. The organization's limits apply on top: a sandbox is created, or a Mac reservation bought, only when it fits under both. */
 export const getProjectLimits: API.OperationMethod<
   GetProjectLimitsRequest,
   ProjectLimits,
@@ -1020,7 +1034,7 @@ export const getProjectLimits: API.OperationMethod<
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(104, __c13, 0) as any as S.Schema<GetProjectLimitsRequest>,
-  output: __S(115, __c14, 3) as any as S.Schema<ProjectLimits>,
+  output: __S(116, __c14, 4) as any as S.Schema<ProjectLimits>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1296,7 +1310,7 @@ export type UpdateProjectLimitsError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Update the project limits A missing limit keeps the stored value, null removes the project's limit, and an integer from 0 to 2147483647 sets it. A limit of 0 stops the project creating any sandbox or image build that limit counts; what it already has keeps running, and lowering a limit never stops anything. `max_total_vms` and `max_persistent_vms` cannot be set on a project: send null or omit them. */
+/** Update the project limits A missing limit keeps the stored value, null removes the project's limit, and an integer from 0 to 2147483647 sets it. A limit of 0 stops the project creating any sandbox or image build, or buying any Mac reservation, that limit counts; what it already has keeps running, and lowering a limit never stops anything or ends a reservation. `max_total_vms` and `max_persistent_vms` cannot be set on a project: send null or omit them. */
 export const updateProjectLimits: API.OperationMethod<
   UpdateProjectLimitsRequest,
   ProjectLimits,
@@ -1304,7 +1318,7 @@ export const updateProjectLimits: API.OperationMethod<
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c24, 0) as any as S.Schema<UpdateProjectLimitsRequest>,
-  output: __S(115, __c14, 3) as any as S.Schema<ProjectLimits>,
+  output: __S(116, __c14, 4) as any as S.Schema<ProjectLimits>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1343,6 +1357,7 @@ function __c1(j: number): any {
         S.Struct({
           org_id: S.String.pipe(T.Label()),
           name: S.String,
+          region_id: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/orgs/{org_id}/projects", code: 200 })),
       ).annotate({ identifier: "CreateProjectRequest" });
   }
@@ -1360,6 +1375,7 @@ function __c2(j: number): any {
           id: S.String,
           name: S.String,
           org_id: S.String,
+          region_id: S.optional(S.NullOr(S.String)),
           updated_at: S.String,
         }),
       ).annotate({ identifier: "Project" });
@@ -1572,16 +1588,23 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          limit: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "ProjectMacReservationLimits" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           concurrent: __S(112, __c14, 0),
           persistent: __S(112, __c14, 0),
           total: __S(112, __c14, 0),
         }),
       ).annotate({ identifier: "ProjectSandboxLimits" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           image_builds: __S(113, __c14, 1),
-          sandboxes: __S(114, __c14, 2),
+          mac_reservations: __S(114, __c14, 2),
+          sandboxes: __S(115, __c14, 3),
         }),
       ).annotate({ identifier: "ProjectLimits" });
   }
@@ -1785,6 +1808,7 @@ function __c24(j: number): any {
           project_id: S.String.pipe(T.Label()),
           max_concurrent_builds: S.optional(S.NullOr(S.Number)),
           max_concurrent_vms: S.optional(S.NullOr(S.Number)),
+          max_mac_reservations: S.optional(S.NullOr(S.Number)),
           max_persistent_vms: S.optional(S.NullOr(S.Number)),
           max_total_vms: S.optional(S.NullOr(S.Number)),
         }).pipe(T.Http({ method: "PATCH", uri: "/projects/{project_id}/limits", code: 200 })),

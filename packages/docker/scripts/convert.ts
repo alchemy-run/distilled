@@ -4,7 +4,7 @@
  * model.
  *
  * Input:  specs/spec-mirror-docker/specs/swagger.json  (spec submodule)
- *         patches/*.patch.json  (RFC-6902 patches to the converted Smithy model)
+ *         patches/*.patch.json  (RFC-6902 patches to the Smithy model)
  * Output: .generated-specs/docker.json
  *
  * The OpenAPI→Smithy converter lives in
@@ -23,7 +23,7 @@ await runOpenApiConvert({
       specPath: "specs/spec-mirror-docker/specs/swagger.json",
     },
   ],
-  // Patches apply to the converted Smithy model before operation renaming.
+  // Apply the Smithy patches before the deferred operation renames.
   patchesDir: "patches",
   options: {
     namespace: "com.docker.engine",
@@ -32,5 +32,8 @@ await runOpenApiConvert({
     // X-Registry-Auth / X-Registry-Config are real per-call inputs, not
     // protocol-level headers.
     headerParams: true,
+    binaryTypes: true,
+    // ContainerArchiveInfo describes the path without downloading its tar.
+    extraHttpMethods: ["head"],
   },
 });

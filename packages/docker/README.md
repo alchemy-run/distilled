@@ -5,32 +5,62 @@ Effect-native SDK for [docker](https://www.npmjs.com/package/@distilled.cloud/do
 ## Installation
 
 ```bash
-npm install @distilled.cloud/docker effect
+npm install @distilled.cloud/docker effect @effect/platform-node
 ```
 
 ## Quick start
 
+Docker listens on a Unix socket, so give the SDK an HTTP client that connects to it:
+
 ```ts
-import { Effect, Layer } from "effect";
-import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Docker from "@distilled.cloud/docker";
+import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
+import { Effect, Layer } from "effect";
 
 const program = Effect.gen(function* () {
-  const result = yield* Docker.containerList({});
-  return result;
+  const containers = yield* Docker.listContainer({ all: true });
+  return containers;
 });
 
 const Live = Layer.mergeAll(
-  FetchHttpClient.layer,
-  Docker.CredentialsFromEnv,
+  NodeHttpClient.layerNodeHttpOptions({ socketPath: "/var/run/docker.sock" }),
+  Docker.fromApiKey({ apiBaseUrl: "http://localhost" }),
 );
 
-program.pipe(Effect.provide(Live), Effect.runPromise);
+program.pipe(Effect.provide(Live), Effect.runPromise).then(console.log);
 ```
+
+With no version in `apiBaseUrl`, the daemon uses its own API version. To pin one, add it to the URL: `http://localhost/v1.56`.
 
 ## Auth
 
-Required: `DOCKER_API_KEY`. Optional: `DOCKER_API_BASE_URL`. Sent as `Authorization: Bearer`.
+The local socket needs no credentials. `Docker.CredentialsFromEnv` reads two optional variables:
+
+- `DOCKER_API_KEY`: sent as `Authorization: Bearer`, for a daemon behind a proxy that checks it.
+- `DOCKER_API_BASE_URL`: defaults to `http://localhost/v1.56`.
+
+## Binary bodies
+
+`putContainerArchive`, `imageBuild`, `imageLoad`, and `createPlugin` accept
+raw tar bodies (byte arrays, ArrayBuffers, Blobs or Effect byte streams).
+For `createImage` with `fromSrc: "-"`, supply the raw image content as
+`body`. Omit `body` for a registry pull or URL import; the existing REST
+encoding of an omitted optional body (an empty JSON object) is unchanged.
+
+Archive, container export, image export and log operations return a
+`body` byte stream and an optional `contentType` header, rather than
+decoding the bytes as text. The caller consumes the stream using
+`effect/Stream`. Log frames are still in Docker's wire format.
+`archiveContainer` and the metadata-only `containerArchiveInfo` (HEAD)
+also expose the original optional `xDockerContainerPathStat`
+base64-encoded header.
+
+Streaming uploads are one-shot: core does not replay them on a retry or
+a body-preserving redirect. The existing REST status handling can return
+a successful empty result when such a redirect is not followed; a
+non-replayed redirect does not establish that the upload completed.
+Retry policies for repeatable bodies have not changed. Progress events
+from image build/import/load are separate from these binary contracts.
 
 ## Image progress streams
 
@@ -63,9 +93,8 @@ constant; malformed records fail with `DockerParseError` without the raw
 record. Ordinary HTTP errors remain distinct. Do not blindly retry a build,
 pull, import, push or load after it has started.
 
-This change only corrects progress responses. Binary upload contracts are
-separate. The shared REST protocol still has its existing redirect behavior:
-it may follow a 307/308 with a repeatable request body, or return an unfollowed
-redirect as a completed stream. Neither proves the original operation finished.
-Reject redirects at the HTTP client when supported, as in the Fetch example
-above. Successful completion also requires consuming the whole stream.
+The shared REST protocol may follow a 307/308 with a repeatable request
+body, or return an unfollowed redirect as a completed stream. Neither
+proves the original operation finished. Reject redirects at the HTTP client
+when supported, as in the Fetch example above. Successful completion also
+requires consuming the whole stream.

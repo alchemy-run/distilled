@@ -27,6 +27,8 @@ const TELEMETRY = {
 /** Tags to assign to the template */
 export type CreateTemplateTagRequestTagsList = Array<string>;
 export interface CreateTemplateTagRequest {
+  /** Optional team-scoped key for retrying the request. Use 1 to 255 lowercase ASCII letters, digits, or hyphens (a-z, 0-9, -), such as a lowercase UUID. The HTTP method, path, query, and request content identify the request. When idempotency is enabled, a matching retry of a completed request replays its status and body, including the IDs of any resources it created, without repeating the operation. A failure explicitly classified as safe to retry (Should-Retry: true) permits a fresh attempt with the same key and request. Only one attempt can run at a time. A different request returns 409 with error_code idempotency_request_mismatch. A matching request whose original has no recorded response yet and is within its expected response window returns 409 with error_code idempotency_in_progress. A matching request whose original has no recorded response and whose expected response deadline has passed or is unknown returns 422 with error_code idempotency_outcome_unknown. These conflicts and unknown outcomes do not execute the request again. If the key's record is unavailable or idempotency is misconfigured, the request returns 503; Should-Retry tells whether to retry with the same key. After the retention period expires, the key can start a new operation. */
+  idempotencyKey?: string | undefined;
   /** Target template in "name:tag" format */
   target: string;
   /** Tags to assign to the template */
@@ -274,6 +276,9 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           target: S.String,
           tags: __S(4, __c1, 0),
         }).pipe(T.Http({ method: "POST", uri: "/templates/tags", code: 200 })),

@@ -18,7 +18,6 @@
  *
  *   - `@distilled.cloud/unifi/site_manager`
  *   - `@distilled.cloud/unifi/mobility`
- *   - `@distilled.cloud/unifi/carrier_fabric`
  *
  * @example
  * ```ts

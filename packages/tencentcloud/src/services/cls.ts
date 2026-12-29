@@ -511,6 +511,12 @@ export interface AdvanceFilterRuleInfo {
   Value?: string | undefined;
 }
 export type AdvanceFilterRuleInfoList = Array<AdvanceFilterRuleInfo>;
+export interface SampleRuleInfo {
+  Key: string;
+  Rule: string;
+  Rate: number;
+}
+export type SampleRuleInfoList = Array<SampleRuleInfo>;
 export interface ExtractRuleInfo {
   TimeKey?: string | undefined;
   TimeFormat?: string | undefined;
@@ -538,6 +544,8 @@ export interface ExtractRuleInfo {
   UseJournalTime?: boolean | undefined;
   KeysDelimiter?: StringList | undefined;
   KeysFlag?: LongList | undefined;
+  SampleRate?: number | undefined;
+  SampleRules?: SampleRuleInfoList | undefined;
 }
 export interface ExcludePathInfo {
   Type: string;
@@ -592,6 +600,7 @@ export interface ContainerFileInfo {
 export type ContainerWorkLoadInfoList = Array<ContainerWorkLoadInfo>;
 export interface ContainerStdoutInfo {
   AllContainers: boolean;
+  ContainerSource?: string | undefined;
   Container?: string | undefined;
   Namespace?: string | undefined;
   IncludeLabels?: StringList | null | undefined;
@@ -9527,7 +9536,7 @@ function __c17(j: number): any {
           ContainerStdout: S.optional(__S(1478, __c92, 6)),
           LogFormat: S.optional(S.String),
           LogType: S.optional(S.String),
-          ExtractRule: S.optional(__S(1174, __c73, 6)),
+          ExtractRule: S.optional(__S(1176, __c73, 8)),
           ExcludePaths: S.optional(S.NullOr(__S(1185, __c74, 1))),
           UpdateTime: S.optional(S.String),
           CreateTime: S.optional(S.String),
@@ -9631,7 +9640,7 @@ function __c21(j: number): any {
           LogFormat: S.optional(S.String),
           Path: S.optional(S.String),
           LogType: S.optional(S.String),
-          ExtractRule: S.optional(__S(1174, __c73, 6)),
+          ExtractRule: S.optional(__S(1176, __c73, 8)),
           ExcludePaths: S.optional(S.NullOr(__S(1185, __c74, 1))),
           Output: S.optional(S.String),
           UpdateTime: S.optional(S.String),
@@ -9921,7 +9930,7 @@ function __c31(j: number): any {
           UpdateTime: S.optional(S.String),
           Progress: S.optional(S.Number),
           Compress: S.optional(S.String),
-          ExtractRuleInfo: S.optional(__S(1174, __c73, 6)),
+          ExtractRuleInfo: S.optional(__S(1176, __c73, 8)),
           TaskType: S.optional(S.Number),
           Metadata: S.optional(__S(48, __c3, 0)),
         }),
@@ -11368,7 +11377,7 @@ function __c72(j: number): any {
           Output: S.String,
           Path: S.optional(S.String),
           LogType: S.optional(S.String),
-          ExtractRule: S.optional(__S(1174, __c73, 6)),
+          ExtractRule: S.optional(__S(1176, __c73, 8)),
           ExcludePaths: S.optional(__S(1185, __c74, 1)),
           UserDefineRule: S.optional(S.String),
           AdvancedConfig: S.optional(S.String),
@@ -11413,6 +11422,16 @@ function __c73(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          Key: S.String,
+          Rule: S.String,
+          Rate: S.Number,
+        }),
+      ).annotate({ identifier: "SampleRuleInfo" });
+    case 7:
+      return S.Array(__S(1174, __c73, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
           TimeKey: S.optional(S.String),
           TimeFormat: S.optional(S.String),
           Delimiter: S.optional(S.String),
@@ -11439,6 +11458,8 @@ function __c73(j: number): any {
           UseJournalTime: S.optional(S.Boolean),
           KeysDelimiter: S.optional(__S(48, __c3, 0)),
           KeysFlag: S.optional(__S(4560, __c285, 0)),
+          SampleRate: S.optional(S.Number),
+          SampleRules: S.optional(__S(1175, __c73, 7)),
         }),
       ).annotate({ identifier: "ExtractRuleInfo" });
   }
@@ -11899,7 +11920,7 @@ function __c90(j: number): any {
           HostFile: S.optional(__S(1472, __c92, 0)),
           ContainerFile: S.optional(__S(1476, __c92, 4)),
           ContainerStdout: S.optional(__S(1478, __c92, 6)),
-          ExtractRule: S.optional(__S(1174, __c73, 6)),
+          ExtractRule: S.optional(__S(1176, __c73, 8)),
           ExcludePaths: S.optional(__S(1185, __c74, 1)),
           UserDefineRule: S.optional(S.String),
           GroupId: S.optional(S.String),
@@ -11988,6 +12009,7 @@ function __c92(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AllContainers: S.Boolean,
+          ContainerSource: S.optional(S.String),
           Container: S.optional(S.String),
           Namespace: S.optional(S.String),
           IncludeLabels: S.optional(S.NullOr(__S(48, __c3, 0))),
@@ -12025,7 +12047,7 @@ function __c93(j: number): any {
           LogType: S.optional(S.String),
           Prefix: S.optional(S.String),
           Compress: S.optional(S.String),
-          ExtractRule: S.optional(__S(1174, __c73, 6)),
+          ExtractRule: S.optional(__S(1176, __c73, 8)),
           TaskType: S.optional(S.Number),
           Metadata: S.optional(__S(48, __c3, 0)),
           Status: S.optional(S.Number),
@@ -12882,7 +12904,7 @@ function __c123(j: number): any {
           Name: S.optional(S.String),
           Path: S.optional(S.String),
           LogType: S.optional(S.String),
-          ExtractRule: S.optional(__S(1174, __c73, 6)),
+          ExtractRule: S.optional(__S(1176, __c73, 8)),
           ExcludePaths: S.optional(__S(1185, __c74, 1)),
           Output: S.optional(S.String),
           UserDefineRule: S.optional(S.String),
@@ -12905,7 +12927,7 @@ function __c124(j: number): any {
           ContainerFile: S.optional(__S(1476, __c92, 4)),
           ContainerStdout: S.optional(__S(1478, __c92, 6)),
           LogType: S.optional(S.String),
-          ExtractRule: S.optional(__S(1174, __c73, 6)),
+          ExtractRule: S.optional(__S(1176, __c73, 8)),
           ExcludePaths: S.optional(__S(1185, __c74, 1)),
           UserDefineRule: S.optional(S.String),
           Type: S.optional(S.String),
@@ -13007,7 +13029,7 @@ function __c129(j: number): any {
           Prefix: S.optional(S.String),
           LogType: S.optional(S.String),
           Compress: S.optional(S.String),
-          ExtractRuleInfo: S.optional(__S(1174, __c73, 6)),
+          ExtractRuleInfo: S.optional(__S(1176, __c73, 8)),
           TaskType: S.optional(S.Number),
           Metadata: S.optional(__S(48, __c3, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -13503,7 +13525,7 @@ function __c154(j: number): any {
           LogType: S.String,
           Prefix: S.optional(S.String),
           Compress: S.optional(S.String),
-          ExtractRuleInfo: S.optional(__S(1174, __c73, 6)),
+          ExtractRuleInfo: S.optional(__S(1176, __c73, 8)),
           TaskType: S.optional(S.Number),
           Metadata: S.optional(__S(48, __c3, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -13606,7 +13628,7 @@ function __c159(j: number): any {
           LogType: S.optional(S.String),
           Prefix: S.optional(S.String),
           Compress: S.optional(S.String),
-          ExtractRuleInfo: S.optional(__S(1174, __c73, 6)),
+          ExtractRuleInfo: S.optional(__S(1176, __c73, 8)),
           SQSEnabled: S.optional(S.Boolean),
           SQSUrl: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -15243,7 +15265,7 @@ function __c223(j: number): any {
           Endpoint: S.optional(S.String),
           Prefix: S.optional(S.String),
           Compress: S.optional(S.String),
-          ExtractRuleInfo: S.optional(__S(1174, __c73, 6)),
+          ExtractRuleInfo: S.optional(__S(1176, __c73, 8)),
           TaskType: S.optional(S.Number),
           SQSEnabled: S.optional(S.Boolean),
           SQSUrl: S.optional(S.String),
@@ -16465,7 +16487,7 @@ function __c294(j: number): any {
           LogsetId: S.optional(S.String),
           Path: S.optional(S.String),
           LogType: S.optional(S.String),
-          ExtractRule: S.optional(__S(1174, __c73, 6)),
+          ExtractRule: S.optional(__S(1176, __c73, 8)),
           LogFormat: S.optional(S.NullOr(S.String)),
           ExcludePaths: S.optional(S.NullOr(__S(1185, __c74, 1))),
           UserDefineRule: S.optional(S.NullOr(S.String)),

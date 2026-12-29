@@ -80,8 +80,7 @@ runGeneratorCli({
   description: "Generate the Docker Effect SDK from the Smithy model",
   convert: () => import("./convert.ts"),
   root: `${import.meta.dirname}/..`,
-  // patches/ holds Smithy-model patches consumed by scripts/convert.ts;
-  // there is no smithy-model patch chain.
+  // scripts/convert.ts already applies the Smithy patches.
   patchesDir: false,
   spec: () => dockerSpec,
 });

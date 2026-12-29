@@ -1,0 +1,20 @@
+{
+  "description": "`keyString` is the API key secret. The Discovery document describes `V2Key.keyString` as \"An encrypted and signed value held by this key. This field is returned upon initial key creation (`CreateKey`) and can afterward be accessed only through the `GetKeyString` method\", `V2GetKeyStringResponse.keyString` as \"An encrypted and signed value of the key\", and `LookupKeyKeysRequest.keyString` as the key string value whose owning project is looked up. The shared secret-name rule does not match `keyString`, so it stays a plain string; mark it sensitive so it is `Redacted` in inputs and outputs. Docs: https://cloud.google.com/api-keys/docs/reference/rest/v2/projects.locations.keys/getKeyString and https://cloud.google.com/api-keys/docs/reference/rest/v2/keys/lookupKey. Reported in #2980.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.apikeys_v2#V2Key/members/keyString/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.apikeys_v2#V2GetKeyStringResponse/members/keyString/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.apikeys_v2#LookupKeyKeysRequest/members/keyString/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}
