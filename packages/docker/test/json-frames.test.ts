@@ -38,7 +38,7 @@ const records = (framing: StreamFraming) =>
 
 const progress = records(progressFrames);
 
-const respond = (body: BodyInit, status = 200) =>
+const respond = (body: BodyInit | null, status = 200) =>
   Layer.mergeAll(
     Layer.succeed(
       HttpClient.HttpClient,
@@ -126,6 +126,20 @@ describe("Docker progress framing", () => {
       ),
     );
     expect(failure._tag).toBe("TooManyRequests");
+  });
+
+  test("treats a bodyless 204 as empty without hiding a missing 200 body", async () => {
+    const items = await Effect.runPromise(
+      progress({}).pipe(Stream.runCollect, Effect.provide(respond(null, 204))),
+    );
+    expect(items).toEqual([]);
+    const failure = await Effect.runPromise(
+      progress({}).pipe(Stream.runDrain, Effect.provide(respond(null)), Effect.flip),
+    );
+    expect(failure).toMatchObject({
+      _tag: "HttpClientError",
+      reason: { _tag: "EmptyBodyError" },
+    });
   });
 });
 

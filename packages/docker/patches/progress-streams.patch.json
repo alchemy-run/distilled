@@ -1,5 +1,5 @@
 {
-  "description": "POST /images/create (pull or import), /images/{name}/push, /build and /images/load return newline-delimited JSON progress records in an application/json HTTP response. The Swagger 2.0 success entries have no response schema, so the converted output is Unit: a loopback response of HTTP 200 with a progress record and then an errorDetail/error record returned a successful raw string for all four operations. The pinned Engine Swagger 1.57 includes BuildInfo, CreateImageInfo, PushImageInfo, ProgressDetail and ErrorDetail definitions but omits the success schemas. Docker's JSONMessage/JSONProgress/JSONError wire models document the optional historical members and arbitrary aux (https://github.com/moby/moby/blob/v20.10.27/pkg/jsonmessage/jsonmessage.go); its stream formatter and image/build router handlers report errors after streaming starts (https://github.com/moby/moby/blob/21e3f5ed3f80b7a60086050a725a130227d4bffc/daemon/internal/streamformatter/streamformatter.go; see also https://github.com/moby/moby/pull/54133 and https://github.com/moby/moby/pull/54160). Model each success response as a stream of shared progress events; the SDK's Docker progress framing handles embedded terminal errors, not ordinary HTTP status errors. aux is an open JSON value. Keep all four input contracts and HTTP errors unchanged.",
+  "description": "POST /images/create (pull or import), /images/{name}/push, /build and /images/load return newline-delimited JSON progress records in an application/json HTTP response. The Swagger 2.0 success entries have no response schema, so the converted output is Unit: a loopback response of HTTP 200 with a progress record and then an errorDetail/error record returned a successful raw string for all four operations. The pinned Engine Swagger 1.57 includes BuildInfo, CreateImageInfo, PushImageInfo, ProgressDetail and ErrorDetail definitions but omits the success schemas. Docker's JSONMessage/JSONProgress/JSONError wire models document the optional historical members and arbitrary aux (https://github.com/moby/moby/blob/v20.10.27/pkg/jsonmessage/jsonmessage.go); its stream formatter and image/build router handlers report errors after streaming starts (https://github.com/moby/moby/blob/21e3f5ed3f80b7a60086050a725a130227d4bffc/daemon/internal/streamformatter/streamformatter.go; see also https://github.com/moby/moby/pull/54133 and https://github.com/moby/moby/pull/54160). Model each success response as a stream of shared progress events; the SDK's Docker progress framing handles embedded terminal errors, not ordinary HTTP status errors. aux is an open JSON value. PluginPull, PluginPush and PluginUpgrade likewise stream progress and report late errors through the same formatter (https://github.com/moby/moby/blob/06db1734267bf7770914b417bff6556d835bf8cc/daemon/server/router/plugin/plugin_routes.go#L84-L152 and https://github.com/moby/moby/blob/06db1734267bf7770914b417bff6556d835bf8cc/daemon/server/router/plugin/plugin_routes.go#L237-L254); the pinned Swagger success entries are also schemaless and a synthetic HTTP 200 with an embedded terminal error returned a successful raw string for all three under both strict and lenient validation. Reuse the same progress item shape for these operations. An empty response (including 204) yields no records. Keep all seven input contracts and HTTP errors unchanged.",
   "patches": [
     {
       "op": "add",
@@ -230,6 +230,111 @@
     {
       "op": "add",
       "path": "/shapes/com.docker.engine#ImageLoad/traits/com.docker.engine#progressStream",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#PluginPullResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.docker.engine#DockerProgressItems",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.docker.engine#PluginPull/output/target",
+      "value": "com.docker.engine#PluginPullResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#PluginPull/traits/com.distilled.grpc#serverStreaming",
+      "value": {
+        "mediaType": "application/json"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#PluginPull/traits/com.docker.engine#progressStream",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#PluginPushResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.docker.engine#DockerProgressItems",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.docker.engine#PluginPush/output/target",
+      "value": "com.docker.engine#PluginPushResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#PluginPush/traits/com.distilled.grpc#serverStreaming",
+      "value": {
+        "mediaType": "application/json"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#PluginPush/traits/com.docker.engine#progressStream",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#PluginUpgradeResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.docker.engine#DockerProgressItems",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.docker.engine#PluginUpgrade/output/target",
+      "value": "com.docker.engine#PluginUpgradeResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#PluginUpgrade/traits/com.distilled.grpc#serverStreaming",
+      "value": {
+        "mediaType": "application/json"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#PluginUpgrade/traits/com.docker.engine#progressStream",
       "value": {}
     }
   ]

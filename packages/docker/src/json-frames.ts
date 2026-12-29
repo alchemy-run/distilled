@@ -3,6 +3,7 @@ import type { StreamFraming } from "@distilled.cloud/core/protocol-rest";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Ndjson from "effect/encoding/Ndjson";
+import * as HttpClientError from "effect/http/HttpClientError";
 import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
@@ -41,7 +42,7 @@ const progressClassifier = () => {
   };
 };
 
-/** Docker JSON streams are line-framed objects. Only image progress streams
+/** Docker JSON streams are line-framed objects. Only image and plugin progress streams
  * report terminal operation errors inside a successful HTTP response. */
 const jsonFrames = (mediaType: string, classifier?: typeof progressClassifier): StreamFraming => ({
   mediaType,
@@ -50,6 +51,14 @@ const jsonFrames = (mediaType: string, classifier?: typeof progressClassifier): 
       Effect.map(open, ({ body, item, invalid, error }) => {
         const classify = classifier?.();
         return body.pipe(
+          // Fetch exposes a 204 response as a null body, not an empty byte stream.
+          Stream.catchIf(
+            (failure) =>
+              HttpClientError.isHttpClientError(failure) &&
+              failure.reason._tag === "EmptyBodyError" &&
+              failure.reason.response.status === 204,
+            () => Stream.empty,
+          ),
           Stream.pipeThroughChannelOrFail(
             Ndjson.decode({ ignoreEmptyLines: true, maxLineBytes: DEFAULT_MAX_MESSAGE_BYTES }),
           ),

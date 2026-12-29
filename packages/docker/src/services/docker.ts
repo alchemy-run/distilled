@@ -3484,12 +3484,16 @@ export interface PluginPullRequest {
   xRegistryAuth?: Redacted.Redacted<string> | undefined;
   body?: PluginPullRequestBodyList | undefined;
 }
-export interface PluginPullResponse {}
+export interface PluginPullResponse {
+  items: DockerProgressItems;
+}
 export interface PluginPushRequest {
   /** The name of the plugin. The `:latest` tag is optional, and is the default if omitted. */
   name: string;
 }
-export interface PluginPushResponse {}
+export interface PluginPushResponse {
+  items: DockerProgressItems;
+}
 export type PluginUpgradeRequestBodyList = Array<PluginPrivilege>;
 export interface PluginUpgradeRequest {
   /** The name of the plugin. The `:latest` tag is optional, and is the default if omitted. */
@@ -3500,7 +3504,9 @@ export interface PluginUpgradeRequest {
   xRegistryAuth?: Redacted.Redacted<string> | undefined;
   body?: PluginUpgradeRequestBodyList | undefined;
 }
-export interface PluginUpgradeResponse {}
+export interface PluginUpgradeResponse {
+  items: DockerProgressItems;
+}
 export interface PutContainerArchiveRequest {
   /** ID or name of the container */
   id: string;
@@ -5902,54 +5908,57 @@ export const pluginInspect: API.OperationMethod<
 
 export type PluginPullError = DockerOpError;
 /** Install a plugin Pulls and installs a plugin. After the plugin is installed, it can be enabled using the [`POST /plugins/{name}/enable` endpoint](#operation/PostPluginsEnable). */
-export const pluginPull: API.OperationMethod<
+export const pluginPull: API.StreamingOperationMethod<
   PluginPullRequest,
   PluginPullResponse,
   PluginPullError,
   DockerOpContext
-> = /*@__PURE__*/ API.make(() => ({
+> = /*@__PURE__*/ API.makeStreaming(() => ({
   input: __S(3840, __c120, 0) as any as S.Schema<PluginPullRequest>,
-  output: __S(2528, __c79, 0) as any as S.Schema<PluginPullResponse>,
+  output: __S(1188, __c37, 4) as any as S.Schema<PluginPullResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
   retry: Retry.Retry,
+  framing: T.progressFrames,
   telemetry: TELEMETRY,
   span: "PluginPull",
 }));
 
 export type PluginPushError = NotFound | DockerOpError;
 /** Push a plugin Push a plugin to the registry. */
-export const pluginPush: API.OperationMethod<
+export const pluginPush: API.StreamingOperationMethod<
   PluginPushRequest,
   PluginPushResponse,
   PluginPushError,
   DockerOpContext
-> = /*@__PURE__*/ API.make(() => ({
+> = /*@__PURE__*/ API.makeStreaming(() => ({
   input: __S(3872, __c121, 0) as any as S.Schema<PluginPushRequest>,
-  output: __S(2528, __c79, 0) as any as S.Schema<PluginPushResponse>,
+  output: __S(1188, __c37, 4) as any as S.Schema<PluginPushResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
   retry: Retry.Retry,
+  framing: T.progressFrames,
   telemetry: TELEMETRY,
   span: "PluginPush",
 }));
 
 export type PluginUpgradeError = NotFound | DockerOpError;
 /** Upgrade a plugin */
-export const pluginUpgrade: API.OperationMethod<
+export const pluginUpgrade: API.StreamingOperationMethod<
   PluginUpgradeRequest,
   PluginUpgradeResponse,
   PluginUpgradeError,
   DockerOpContext
-> = /*@__PURE__*/ API.make(() => ({
+> = /*@__PURE__*/ API.makeStreaming(() => ({
   input: __S(3904, __c122, 0) as any as S.Schema<PluginUpgradeRequest>,
-  output: __S(2528, __c79, 0) as any as S.Schema<PluginUpgradeResponse>,
+  output: __S(1188, __c37, 4) as any as S.Schema<PluginUpgradeResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
   retry: Retry.Retry,
+  framing: T.progressFrames,
   telemetry: TELEMETRY,
   span: "PluginUpgrade",
 }));

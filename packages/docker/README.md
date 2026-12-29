@@ -69,11 +69,12 @@ with a 16 MiB limit per record. They produce an Effect `Stream`, not a
 buffered response. The normal response-validation policy applies to each
 record.
 
-### Image progress
+### Image and plugin progress
 
-`createImage` (pull/import), `imagePush`, `imageBuild` and `imageLoad` return
-an Effect `Stream` of `DockerProgressEvent` records, rather than a single
-buffered response. Consume the stream to completion to observe the outcome:
+`createImage` (pull/import), `imagePush`, `imageBuild`, `imageLoad`,
+`pluginPull`, `pluginPush`, and `pluginUpgrade` return an Effect `Stream`
+of `DockerProgressEvent` records, rather than a single buffered response.
+Consume the stream to completion to observe the outcome:
 
 ```ts
 import { Effect, Stream } from "effect";
@@ -91,13 +92,18 @@ Use the credentials and HTTP client layers from the quick start to run it.
 Cancelling consumption closes the response; it is not a guarantee that the
 daemon has rolled back any work.
 
+An empty plugin response (including HTTP 204) produces no progress records.
+`createPlugin` remains a non-streaming raw tar upload. Plugin progress events
+do not expose the `Docker-Plugin-Name` response header; that header is not
+represented in the existing generated contract.
+
 Docker can return HTTP 200 and then report a failure in a progress record.
 The stream fails with `DockerProgressError`: `status` is the actual HTTP
 status, `code` is the optional number from `errorDetail`, and `detail` is
 the optional daemon message as `Redacted<string>`. Its public message is
 constant; malformed records fail with `DockerParseError` without the raw
 record. Ordinary HTTP errors remain distinct. Do not blindly retry a build,
-pull, import, push or load after it has started.
+pull, import, push, load or plugin upgrade after it has started.
 
 The shared REST protocol may follow a 307/308 with a repeatable request
 body, or return an unfollowed redirect as a completed stream. Neither
@@ -131,7 +137,7 @@ const sample = Docker.containerStats({
 ```
 
 `Stream.runHead` returns an Option for the first statistics sample. Event
-and statistics objects are not interpreted as image progress errors.
+and statistics objects are not interpreted as progress errors.
 Use `Stream.take` for a bounded prefix or `Stream.runForEach` to handle
 records as they arrive, and interrupt consumption to close the connection.
 No reconnect or automatic SDK retry is performed by these streams.
