@@ -5,7 +5,7 @@
  * Reuse the generated operation's request schema and DockerProtocol encoder;
  * do not reimplement endpoint routes, registry authentication or versioning.
  * The generated, decoded operations remain the preferred API for normal JSON.
- * Docker's attach/exec HTTP connection upgrades require a separate transport.
+ * Use Attach or Exec to acquire a native upgraded Socket for sessions.
  */
 
 import * as API from "@distilled.cloud/core/api";
@@ -17,6 +17,7 @@ import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Pull from "effect/Pull";
+import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 import { scopedHttpClient } from "./http.ts";
 
@@ -51,6 +52,26 @@ export const response = <I, O, E, R>(operation: API.OperationMethod<I, O, E, R>,
     ),
   );
 
+/**
+ * Consume the read side of a Docker upgraded Socket as bytes. Native TCP
+ * reports a normal peer EOF as close code 1000. Treat only that read close
+ * as completion, preserving other failures and interruptions. Feed these
+ * bytes to demultiplex for non-TTY stdout/stderr; TTY output is already raw.
+ */
+export const socketBytes = (socket: Socket.Socket) =>
+  Socket.toStream(socket).pipe(
+    Stream.catchCause((cause) => {
+      const reason = cause.reasons[0];
+      return cause.reasons.length === 1 &&
+        reason !== undefined &&
+        Cause.isFailReason(reason) &&
+        reason.error.reason._tag === "SocketCloseError" &&
+        reason.error.reason.code === 1000
+        ? Stream.empty
+        : Stream.failCause(cause);
+    }),
+  );
+
 /** A Docker non-TTY multiplexed stream frame, with its binary body intact. */
 export interface Frame {
   readonly channel: "stdin" | "stdout" | "stderr";
@@ -69,7 +90,8 @@ export class DockerFrameError extends Data.TaggedError("DockerFrameError")<{
  * does not decode the remainder of a chunk. System-error frames (type 3) fail
  * without exposing the daemon's error payload.
  *
- * Do not use this for TTY streams (raw bytes) or HTTP connection upgrades.
+ * Do not use this for TTY streams (raw bytes). For non-TTY upgraded sessions,
+ * supply the bytes from socketBytes.
  */
 export const demultiplex = <E, R>(source: Stream.Stream<Uint8Array, E, R>) =>
   Stream.transformPull(source, (pull) =>

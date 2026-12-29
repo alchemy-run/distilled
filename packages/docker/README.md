@@ -26,8 +26,8 @@ generated HTTP SDK usable with other Effect HTTP clients (including workers).
 
 ## Use a platform-independent HTTP client
 
-The Endpoint subpath resolves Docker credentials and negotiates the Engine API
-version independently of a transport. Supply an Effect HTTP client, for
+The Endpoint subpath resolves Docker credentials, negotiates the Engine API
+version and guards the supplied Effect HTTP client. Supply a transport, for
 example Fetch for an HTTPS Engine proxy:
 
 ```ts
@@ -38,13 +38,10 @@ import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 
-const Live = Layer.provideMerge(
-  DockerEndpoint.layerCredentials({
-    origin: "https://docker.example.com:2376",
-    apiKey: Redacted.make("proxy-token"),
-  }),
-  FetchHttpClient.layer,
-);
+const Live = DockerEndpoint.layer({
+  origin: "https://docker.example.com:2376",
+  apiKey: Redacted.make("proxy-token"),
+}).pipe(Layer.provide(FetchHttpClient.layer));
 const containers = Docker.listContainer({ all: true }).pipe(
   Effect.provide(Live),
   Effect.provideService(FetchHttpClient.RequestInit, { redirect: "error" }),
@@ -53,9 +50,8 @@ Effect.runPromise(containers);
 ```
 
 Fetch supplies the HTTP transport, not Unix sockets or client certificates.
-Use a platform-specific HTTP client for those capabilities;
-`Endpoint.layerCredentials` works with the supplied client without importing
-the Node adapter or requiring its optional peer.
+Use a platform-specific HTTP client for those capabilities. The Endpoint
+module does not import the Node adapter or require its optional peer.
 
 Bun applications can instead supply Effect's native Bun client from
 `@effect/platform-bun`, which supports Unix sockets and TLS options:
@@ -65,20 +61,26 @@ import * as DockerEndpoint from "@distilled.cloud/docker/Endpoint";
 import * as BunHttpClient from "@effect/platform-bun/BunHttpClient";
 import * as Layer from "effect/Layer";
 
-const Live = Layer.provideMerge(
-  DockerEndpoint.layerCredentials({ origin: "http://localhost" }),
-  BunHttpClient.layerOptions({ unix: "/var/run/docker.sock", redirect: "error" }),
+const Live = DockerEndpoint.layer({ origin: "http://localhost" }).pipe(
+  Layer.provide(
+    BunHttpClient.layerOptions({ unix: "/var/run/docker.sock", redirect: "error" }),
+  ),
 );
 ```
 
 This optional client is supplied by the application, not installed by the SDK.
 
-This layer guards version discovery, not subsequent calls made with the
-supplied client. Use a client that restricts requests to the intended Engine
-origin and does not automatically follow redirects to other origins. In
-particular, stripping credential headers alone does not protect a replayed
-request body or an agent's client TLS identity. Fetch redirect behavior
-also depends on the runtime and the caller's request options.
+`Endpoint.layer` supplies both credentials and the guarded client; it refuses
+requests to another origin and prevents Fetch from implicitly following
+redirects. Use it as the sole HTTP client layer for Engine operations, not
+alongside an unguarded layer that can replace it. Custom clients must not
+follow redirects internally. Header stripping alone cannot protect a replayed
+body or an agent's client TLS identity.
+`Endpoint.layerCredentials` is also available when you need only credentials
+and version discovery; it does not guard subsequent calls by itself.
+Native Fetch and Bun's Fetch-based client support REST and streaming
+responses, not the Engine's TCP upgrade. For upgraded sessions on Node.js
+or Bun, use the Node adapter.
 
 ## Engine endpoints, sockets and versions
 
@@ -184,8 +186,71 @@ frames or a Docker system-error frame. It emits a valid prefix before a later
 malformed frame, retains at most one incomplete frame, and caps the declared
 payload at 16 MiB per frame (not per HTTP chunk or per stream). Use raw
 `bytes` instead for TTY streams.
-Neither API performs bidirectional connection hijacking (`attach`/interactive
-`exec`) or translates HTTP failures into the generated Docker error union.
+The raw HTTP helper does not translate HTTP failures into the generated
+Docker error union. For upgraded sessions, use the following APIs instead.
+
+## Attached exec and container sessions
+
+`@distilled.cloud/docker/Exec` and `@distilled.cloud/docker/Attach` use the
+generated Engine requests and the HTTP client's native TCP upgrade. Select
+an upgrade-capable transport before creating an exec. The generated
+`Docker.execContainer` (create) and detached `Docker.execStart` operations
+remain available; use `Docker.Retry.none` for those non-idempotent calls.
+
+Given an existing full exec ID created with stdout/stderr attached and
+`Tty: false`:
+
+```ts
+import * as Exec from "@distilled.cloud/docker/Exec";
+import * as DockerStreams from "@distilled.cloud/docker/Streams";
+import * as Effect from "effect/Effect";
+import * as Stream from "effect/Stream";
+
+const run = (id: string, onFrame: (frame: DockerStreams.Frame) => Effect.Effect<void>) =>
+  Effect.scoped(
+    Effect.gen(function* () {
+      const socket = yield* Exec.startAttached({ id, Tty: false });
+      yield* DockerStreams.demultiplex(DockerStreams.socketBytes(socket)).pipe(
+        Stream.runForEach(onFrame),
+      );
+      return yield* Exec.inspectExit({ id });
+    }),
+  ).pipe(Effect.timeout("30 seconds"));
+```
+
+For live attachment to a container, use `Attach.open({ id, stdout: true,
+stderr: true, logs: true })`; use `Streams.socketBytes(socket)` directly for a
+TTY session. Match the exec start's TTY setting to its creation settings.
+Both helpers return Effect's native scoped `Socket`. For full duplex use
+its native reader/writer or `Socket.toChannel`. When using the writer
+directly, keep the reader active and run the writer in its own scope to
+half-close stdin when that scope ends:
+
+```ts
+const sendInput = (socket: Socket.Socket, bytes: Uint8Array) =>
+  Effect.scoped(
+    Effect.gen(function* () {
+      const writer = yield* socket.writer;
+      yield* writer.write(bytes);
+    }),
+  );
+```
+
+Here `Socket` is imported from `effect/socket/Socket`. Only a normal read
+close is treated as end-of-stream by `socketBytes`; abnormal closes and
+write failures remain errors, and the non-TTY parser still rejects truncated
+frames. Releasing or interrupting the session closes the local connection,
+not necessarily the remote process.
+
+The upgrade helper accepts only a confirmed HTTP 101 TCP upgrade, never
+replays a failed start or attach, and rejects legacy 200 hijacks. HTTP
+failures use credential-redacted Effect HTTP errors; generated request
+encoding retains its `unknown` error channel. `Exec.inspectExit` performs
+one inspection, requires the same full exec ID and a confirmed stopped
+process with a valid integer exit code, and returns nonzero codes as results.
+A running or incomplete inspection is a typed `DockerExecError`; the caller
+owns any bounded follow-up inspection. This is not container wait or a
+guarantee of process termination.
 
 ## Auth
 

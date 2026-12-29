@@ -18,7 +18,7 @@ import * as Path from "effect/Path";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import { Credentials, DEFAULT_API_BASE_URL, fromApiKey } from "./credentials.ts";
-import { scopedHttpClient } from "./http.ts";
+import { guardedHttpClient, scopedHttpClient } from "./http.ts";
 import * as Retry from "./retry.ts";
 
 const LATEST_GENERATED_API = DEFAULT_API_BASE_URL.split("/v").at(-1)!;
@@ -131,6 +131,23 @@ export const layerCredentials = (options: HttpEndpointOptions) =>
         apiBaseUrl: endpoint.origin + "/v" + selected,
         apiKey: endpoint.apiKey,
       });
+    }),
+  );
+
+/**
+ * Complete Engine layer using the supplied Effect HTTP client. The layer
+ * provides both negotiated Credentials and the client guarded for this
+ * authority. Injected transports must not follow redirects internally.
+ */
+export const layer = (options: HttpEndpointOptions) =>
+  Layer.unwrap(
+    Effect.gen(function* () {
+      const endpoint = yield* resolveHttpEndpoint(options);
+      const client = yield* HttpClient.HttpClient;
+      return Layer.provideMerge(
+        layerCredentials(endpoint),
+        Layer.succeed(HttpClient.HttpClient, guardedHttpClient(endpoint.origin, client)),
+      );
     }),
   );
 

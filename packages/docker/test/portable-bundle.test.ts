@@ -7,7 +7,7 @@ import { builtinModules } from "node:module";
 import { rolldown } from "rolldown";
 import { expect, it } from "vitest";
 
-it("bundles the SDK root, Endpoint and Streams with worker conditions and no Node dependencies", async () => {
+it("bundles the portable Docker entry points with worker conditions and no Node dependencies", async () => {
   // Resolve the package's own export map from a virtual file in this package.
   const entry = import.meta.dirname + "/portable-entry.ts";
   const forbidden: Array<string> = [];
@@ -37,6 +37,8 @@ it("bundles the SDK root, Endpoint and Streams with worker conditions and no Nod
                 'export * as Docker from "@distilled.cloud/docker";',
                 'export * as Endpoint from "@distilled.cloud/docker/Endpoint";',
                 'export * as Streams from "@distilled.cloud/docker/Streams";',
+                'export * as Exec from "@distilled.cloud/docker/Exec";',
+                'export * as Attach from "@distilled.cloud/docker/Attach";',
               ].join("\n")
             : null,
       },
@@ -47,6 +49,8 @@ it("bundles the SDK root, Endpoint and Streams with worker conditions and no Nod
   const modules = output.flatMap((item) => (item.type === "chunk" ? item.moduleIds : []));
   expect(modules.some((id) => id.endsWith("/packages/docker/src/Endpoint.ts"))).toBe(true);
   expect(modules.some((id) => id.endsWith("/packages/docker/src/Streams.ts"))).toBe(true);
+  expect(modules.some((id) => id.endsWith("/packages/docker/src/Exec.ts"))).toBe(true);
+  expect(modules.some((id) => id.endsWith("/packages/docker/src/Attach.ts"))).toBe(true);
   expect(modules.some((id) => id.endsWith("/packages/docker/src/index.ts"))).toBe(true);
   expect(
     modules.some((id) => id.includes("platform-node") || id.endsWith("/NodeHttpClient.ts")),

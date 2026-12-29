@@ -16,14 +16,11 @@ import * as NodePath from "@effect/platform-node/NodePath";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientError from "effect/http/HttpClientError";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as Url from "effect/http/Url";
 import * as Layer from "effect/Layer";
 import type * as Redacted from "effect/Redacted";
-import * as Result from "effect/Result";
 import { fromApiKey } from "./credentials.ts";
 import * as Endpoint from "./Endpoint.ts";
-import { redactDockerHeaders } from "./http.ts";
+import { deniedRequest, guardedHttpClient } from "./http.ts";
 
 export { DockerEndpointError, UnixSocketOptions } from "./Endpoint.ts";
 
@@ -56,44 +53,15 @@ export interface DockerHostOptions {
   readonly tls?: TcpOptions["tls"];
 }
 
-// The native agent owns one Engine authority, especially when it carries a
-// client TLS identity. Core redirect handling can replay a body on a 307/308,
-// so validate every actual hop before the agent opens a connection.
+// Node's request constructor can throw synchronously for malformed headers.
+// Keep its native validators at the actual wire boundary, in the typed channel.
 const guardedHttp = (origin: string, agent: NodeHttpClient.HttpAgentOptions) =>
   Layer.effect(
     HttpClient.HttpClient,
     Effect.map(HttpClient.HttpClient, (client) =>
-      client.pipe(
-        HttpClient.mapRequestEffect((request) => {
-          // Report the method and configured origin only on refusal: an invalid
-          // header or redirect URL itself may contain confidential material.
-          const denied = HttpClientRequest.makeWith(
-            request.method,
-            origin,
-            HttpClientRequest.empty.urlParams,
-            HttpClientRequest.empty.hash,
-            HttpClientRequest.empty.headers,
-            HttpClientRequest.empty.body,
-          );
-          const url = Url.fromString(request.url);
-          if (
-            Result.isFailure(url) ||
-            url.success.origin !== origin ||
-            url.success.username ||
-            url.success.password
-          ) {
-            return Effect.fail(
-              new HttpClientError.HttpClientError({
-                reason: new HttpClientError.InvalidUrlError({
-                  request: denied,
-                  description: "Request outside the configured Docker Engine origin",
-                }),
-              }),
-            );
-          }
-          // Node's request constructor can throw synchronously for invalid
-          // headers. Use its native validators inside the typed error channel.
-          return Effect.try({
+      guardedHttpClient(origin, client).pipe(
+        HttpClient.mapRequestEffect((request) =>
+          Effect.try({
             try: () => {
               for (const [name, value] of Object.entries(request.headers)) {
                 validateHeaderName(name);
@@ -104,13 +72,12 @@ const guardedHttp = (origin: string, agent: NodeHttpClient.HttpAgentOptions) =>
             catch: () =>
               new HttpClientError.HttpClientError({
                 reason: new HttpClientError.EncodeError({
-                  request: denied,
+                  request: deniedRequest(request, origin),
                   description: "Invalid Docker Engine request header",
                 }),
               }),
-          });
-        }),
-        HttpClient.transformResponse(redactDockerHeaders),
+          }),
+        ),
       ),
     ),
   ).pipe(Layer.provide(NodeHttpClient.layerNodeHttpOptions(agent)));
