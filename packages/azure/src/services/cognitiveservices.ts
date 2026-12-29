@@ -2996,6 +2996,26 @@ export interface DeploymentRouting {
   /** Optional. The list of model-router supported models that the model router can use to route requests across. If not specified, the model router will route to all available models specified in the model-router version. */
   models?: DeploymentRoutingModelsList | undefined;
 }
+/** Industry of the organization that uses a partner's model. */
+export type ModelProviderIndustry =
+  | "technology"
+  | "finance"
+  | "healthcare"
+  | "education"
+  | "retail"
+  | "manufacturing"
+  | "government"
+  | "media"
+  | "other";
+/** The organization that uses a partner's model. Azure accepts the partner's Marketplace terms on its behalf. */
+export interface ModelProviderData {
+  /** Legal name of the organization that uses the model. */
+  organizationName?: string | undefined;
+  /** Two-letter ISO 3166-1 country code of the organization. */
+  countryCode?: string | undefined;
+  /** Industry of the organization. */
+  industry?: ModelProviderIndustry | (string & {}) | undefined;
+}
 /** Properties of Cognitive Services account deployment. */
 export interface DeploymentPropertiesInput {
   /** Properties of Cognitive Services account deployment model. */
@@ -3022,6 +3042,8 @@ export interface DeploymentPropertiesInput {
   deploymentState?: DeploymentState | (string & {}) | null | undefined;
   /** Routing configuration for the model-router deployment. This property is only applicable when the deployed model is 'model-router' version 2025-11-18 or later. Allows you to select the models subset for routing and the routing mode (balanced, quality, cost) for routing across all supported models or the model subset. */
   routing?: DeploymentRouting | undefined;
+  /** The organization that uses a partner's model, required to deploy Anthropic's Claude. Sending it accepts the partner's Marketplace terms on the organization's behalf. */
+  modelProviderData?: ModelProviderData | undefined;
 }
 /** Resource tags. */
 export type DeploymentsCreateOrUpdateRequestTagsMap = { [key: string]: string | undefined };
@@ -3098,6 +3120,8 @@ export interface DeploymentProperties {
   deploymentState?: DeploymentState | null | undefined;
   /** Routing configuration for the model-router deployment. This property is only applicable when the deployed model is 'model-router' version 2025-11-18 or later. Allows you to select the models subset for routing and the routing mode (balanced, quality, cost) for routing across all supported models or the model subset. */
   routing?: DeploymentRouting | undefined;
+  /** The organization that uses a partner's model, required to deploy Anthropic's Claude. Sending it accepts the partner's Marketplace terms on the organization's behalf. */
+  modelProviderData?: ModelProviderData | undefined;
 }
 /** Resource tags. */
 export type DeploymentsCreateOrUpdateResponseTagsMap = { [key: string]: string | undefined };
@@ -12548,7 +12572,7 @@ function __c76(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(3588, __c112, 4)),
+          properties: S.optional(__S(3589, __c112, 5)),
           sku: S.optional(__S(5568, __c174, 0)),
           etag: S.optional(S.String),
           tags: S.optional(__S(64, __c2, 0)),
@@ -13423,6 +13447,7 @@ function __c111(j: number): any {
           serviceTier: S.optional(S.NullOr(S.String)),
           deploymentState: S.optional(S.NullOr(S.String)),
           routing: S.optional(__S(3586, __c112, 2)),
+          modelProviderData: S.optional(__S(3587, __c112, 3)),
         }),
       ).annotate({ identifier: "DeploymentPropertiesInput" });
     case 2:
@@ -13451,7 +13476,7 @@ function __c111(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(3588, __c112, 4)),
+          properties: S.optional(__S(3589, __c112, 5)),
           sku: S.optional(__S(5568, __c174, 0)),
           etag: S.optional(S.String),
           tags: S.optional(__S(64, __c2, 0)),
@@ -13482,18 +13507,26 @@ function __c112(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          organizationName: S.optional(S.String),
+          countryCode: S.optional(S.String),
+          industry: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ModelProviderData" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           scaleType: S.optional(S.String),
           capacity: S.optional(S.Number),
           activeCapacity: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DeploymentScaleSettings" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           provisioningState: S.optional(S.String),
           model: S.optional(__S(3648, __c114, 0)),
           contextCacheContainerId: S.optional(S.String),
-          scaleSettings: S.optional(__S(3587, __c112, 3)),
+          scaleSettings: S.optional(__S(3588, __c112, 4)),
           capabilities: S.optional(__S(64, __c2, 0)),
           raiPolicyName: S.optional(S.String),
           callRateLimit: S.optional(__S(420, __c13, 4)),
@@ -13507,6 +13540,7 @@ function __c112(j: number): any {
           serviceTier: S.optional(S.NullOr(S.String)),
           deploymentState: S.optional(S.NullOr(S.String)),
           routing: S.optional(__S(3586, __c112, 2)),
+          modelProviderData: S.optional(__S(3587, __c112, 3)),
         }),
       ).annotate({ identifier: "DeploymentProperties" });
   }
@@ -14012,7 +14046,7 @@ function __c136(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(3588, __c112, 4)),
+          properties: S.optional(__S(3589, __c112, 5)),
           sku: S.optional(__S(5568, __c174, 0)),
           etag: S.optional(S.String),
           tags: S.optional(__S(64, __c2, 0)),
