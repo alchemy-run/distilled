@@ -32,26 +32,26 @@ export const decode = <E, R>(
   Stream.transformPull(source, (pull) =>
     Effect.sync(() => {
       const header = new Uint8Array(8);
-      let headerOffset = 0;
-      let payload: Uint8Array | undefined;
-      let payloadOffset = 0;
+      const view = new DataView(header.buffer);
+      let target = header;
+      let offset = 0;
       let type = 0;
       let chunks: ReadonlyArray<Uint8Array> = Arr.empty();
       let chunkIndex = 0;
       let chunkOffset = 0;
       const nextChunks = pull.pipe(
         Pull.catchDone((): Effect.Effect<never, StdCopyError | Cause.Done> =>
-          headerOffset !== 0 || payload !== undefined
+          offset !== 0 || target !== header
             ? Effect.fail(new StdCopyError({ reason: "TruncatedFrame" }))
             : Cause.done(),
         ),
       );
       return Effect.gen(function* () {
         while (true) {
-          if (payload !== undefined && payloadOffset === payload.length) {
-            const bytes = payload;
-            payload = undefined;
-            payloadOffset = 0;
+          if (target !== header && offset === target.length) {
+            const bytes = target;
+            target = header;
+            offset = 0;
             const channel = stdcopyChannels[type];
             // The header already permits only 0-3; type 3 is a daemon error.
             if (channel === undefined) return yield* new StdCopyError({ reason: "DaemonError" });
@@ -68,28 +68,21 @@ export const decode = <E, R>(
             chunkOffset = 0;
             continue;
           }
-          if (payload === undefined) {
-            const count = Num.min(header.length - headerOffset, chunk.length - chunkOffset);
-            header.set(chunk.subarray(chunkOffset, chunkOffset + count), headerOffset);
-            headerOffset += count;
-            chunkOffset += count;
-            if (headerOffset !== header.length) continue;
-            type = header[0]!;
-            if (type > 3 || header[1] !== 0 || header[2] !== 0 || header[3] !== 0) {
-              return yield* new StdCopyError({ reason: "InvalidHeader" });
-            }
-            const size = new DataView(header.buffer).getUint32(4, false);
-            if (size > DEFAULT_MAX_MESSAGE_BYTES) {
-              return yield* new StdCopyError({ reason: "FrameTooLarge" });
-            }
-            payload = new Uint8Array(size);
-            headerOffset = 0;
-          } else {
-            const count = Num.min(payload.length - payloadOffset, chunk.length - chunkOffset);
-            payload.set(chunk.subarray(chunkOffset, chunkOffset + count), payloadOffset);
-            payloadOffset += count;
-            chunkOffset += count;
+          const count = Num.min(target.length - offset, chunk.length - chunkOffset);
+          target.set(chunk.subarray(chunkOffset, chunkOffset + count), offset);
+          offset += count;
+          chunkOffset += count;
+          if (target !== header || offset !== header.length) continue;
+          type = header[0]!;
+          if (type > 3 || header[1] !== 0 || header[2] !== 0 || header[3] !== 0) {
+            return yield* new StdCopyError({ reason: "InvalidHeader" });
           }
+          const size = view.getUint32(4, false);
+          if (size > DEFAULT_MAX_MESSAGE_BYTES) {
+            return yield* new StdCopyError({ reason: "FrameTooLarge" });
+          }
+          target = new Uint8Array(size);
+          offset = 0;
         }
       });
     }),
