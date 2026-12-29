@@ -12,10 +12,10 @@ npm install @distilled.cloud/docker effect
 
 ```ts
 import * as Docker from "@distilled.cloud/docker";
-import * as DockerNode from "@distilled.cloud/docker/NodeHttpClient";
+import * as DockerNodeHttpClient from "@distilled.cloud/docker/NodeHttpClient";
 import * as Effect from "effect/Effect";
 
-const Live = DockerNode.layerFromEnvironment();
+const Live = DockerNodeHttpClient.layerFromEnvironment();
 const containers = Docker.listContainer({ all: true }).pipe(Effect.provide(Live));
 Effect.runPromise(containers);
 ```
@@ -45,7 +45,10 @@ const Live = Layer.provideMerge(
   }),
   FetchHttpClient.layer,
 );
-const containers = Docker.listContainer({ all: true }).pipe(Effect.provide(Live));
+const containers = Docker.listContainer({ all: true }).pipe(
+  Effect.provide(Live),
+  Effect.provideService(FetchHttpClient.RequestInit, { redirect: "error" }),
+);
 Effect.runPromise(containers);
 ```
 
@@ -53,6 +56,22 @@ Fetch supplies the HTTP transport, not Unix sockets or client certificates.
 Use a platform-specific HTTP client for those capabilities;
 `Endpoint.layerCredentials` works with the supplied client without importing
 the Node adapter or requiring its optional peer.
+
+Bun applications can instead supply Effect's native Bun client from
+`@effect/platform-bun`, which supports Unix sockets and TLS options:
+
+```ts
+import * as DockerEndpoint from "@distilled.cloud/docker/Endpoint";
+import * as BunHttpClient from "@effect/platform-bun/BunHttpClient";
+import * as Layer from "effect/Layer";
+
+const Live = Layer.provideMerge(
+  DockerEndpoint.layerCredentials({ origin: "http://localhost" }),
+  BunHttpClient.layerOptions({ unix: "/var/run/docker.sock", redirect: "error" }),
+);
+```
+
+This optional client is supplied by the application, not installed by the SDK.
 
 This layer guards version discovery, not subsequent calls made with the
 supplied client. Use a client that restricts requests to the intended Engine
@@ -83,19 +102,19 @@ redirects and does not make unsupported operations available on an older daemon.
 For example:
 
 ```ts
-import * as DockerNode from "@distilled.cloud/docker/NodeHttpClient";
+import * as DockerNodeHttpClient from "@distilled.cloud/docker/NodeHttpClient";
 
-const local = DockerNode.layerUnixSocket({
+const local = DockerNodeHttpClient.layerUnixSocket({
   socketPath: "/var/run/docker.sock",
   apiVersion: "auto",
 });
 
-const remote = DockerNode.layerTcp({
+const remote = DockerNodeHttpClient.layerTcp({
   origin: "https://docker.example.com:2376",
   tls: { ca: caPem, cert: clientCertPem, key: clientKeyPem },
 });
 
-const fromHost = DockerNode.layerDockerHost({
+const fromHost = DockerNodeHttpClient.layerDockerHost({
   host: "tcp://docker.example.com:2376",
   tls: { ca: caPem, cert: clientCertPem, key: clientKeyPem },
 });
@@ -149,6 +168,9 @@ const frames = DockerStreams.demultiplex(bytes);
 The stream uses the generated request encoder and the same endpoint and
 credentials. It preserves Docker's raw bytes (including multiplexed log
 frames), and fails with Effect HTTP errors with request credentials redacted.
+Request encoding can also fail before sending. Core's `API.encodeRequest`
+exposes those failures as `unknown` because the operation type does not
+distinguish pre-send errors from response errors.
 The request and body are scoped to the stream; interruption or early
 termination releases the response, not the shared client layer. There is no
 automatic retry or redirect following in this helper; any custom client

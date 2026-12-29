@@ -8,6 +8,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as EffectHeaders from "effect/http/Headers";
 import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
@@ -313,6 +314,7 @@ it("emits a valid prefix before malformed or daemon-error frames regardless of f
   const first = frame(1, Uint8Array.of(42));
   for (const [bad, reason] of [
     [header(4, 0), "InvalidHeader"],
+    [Uint8Array.of(1, 1, 0, 0, 0, 0, 0, 0), "InvalidHeader"],
     [frame(3, Uint8Array.of(10, 11)), "DaemonError"],
     [header(3, 0), "DaemonError"],
     [header(1, 16 * 1024 * 1024 + 1), "FrameTooLarge"],
@@ -356,7 +358,12 @@ it("retains the frame size limit, fails on partial EOF, and preserves upstream t
   expect(result[0]!.bytes.length).toBe(cap);
   expect(result[0]!.bytes[0]).toBe(255);
   expect(result[0]!.bytes[cap - 1]).toBe(37);
-  for (const partial of [Uint8Array.of(1), header(1, 2), join(header(3, 2), Uint8Array.of(1))]) {
+  for (const partial of [
+    Uint8Array.of(1, 0, 0),
+    header(1, 2),
+    join(header(1, 2), Uint8Array.of(42)),
+    join(header(3, 2), Uint8Array.of(1)),
+  ]) {
     expect(await Effect.runPromise(Effect.flip(decode([partial])))).toMatchObject({
       _tag: "DockerFrameError",
       reason: "TruncatedFrame",
@@ -401,8 +408,8 @@ it("raw streaming refuses implicit Fetch redirects and redacts both bearer and r
     ),
   );
   expect(calls).toHaveLength(1);
-  expect(failure._tag).toBe("HttpClientError");
-  if (failure._tag === "HttpClientError") {
+  expect(HttpClientError.isHttpClientError(failure)).toBe(true);
+  if (HttpClientError.isHttpClientError(failure)) {
     expect(failure.reason._tag).toBe("StatusCodeError");
     expect(failure.reason.request.headers.authorization).not.toContain(bearer);
     expect(failure.reason.request.headers["x-registry-auth"]).not.toContain(registry);

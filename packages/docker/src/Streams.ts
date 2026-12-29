@@ -8,7 +8,8 @@
  * Docker's attach/exec HTTP connection upgrades require a separate transport.
  */
 
-import type * as API from "@distilled.cloud/core/api";
+import * as API from "@distilled.cloud/core/api";
+import { DEFAULT_MAX_MESSAGE_BYTES } from "@distilled.cloud/core/max-message-bytes";
 import { execute, withoutCredentials } from "@distilled.cloud/core/send";
 import * as Arr from "effect/Array";
 import * as Cause from "effect/Cause";
@@ -18,7 +19,6 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Pull from "effect/Pull";
 import * as Stream from "effect/Stream";
 import { scopedHttpClient } from "./http.ts";
-import { DockerProtocol } from "./protocol.ts";
 
 /**
  * Run a generated Engine request while consuming its body as raw bytes.
@@ -27,6 +27,8 @@ import { DockerProtocol } from "./protocol.ts";
  * the supplied Engine Layer. Non-2xx responses fail with the Effect HTTP
  * status error, with credentials redacted by core. This helper does not retry
  * or follow redirects; custom HttpClients must not do so implicitly.
+ * Before sending, encoding can fail with the errors of API.encodeRequest
+ * (whose error type is unknown); HTTP failures remain HttpClientError values.
  * Docker-specific error decoding is only available on generated operations.
  * @example
  * import * as Docker from "@distilled.cloud/docker";
@@ -37,19 +39,14 @@ import { DockerProtocol } from "./protocol.ts";
  */
 export const response = <I, O, E, R>(operation: API.OperationMethod<I, O, E, R>, input: I) =>
   Stream.scoped(
-    Stream.unwrap(
+    HttpClientResponse.stream(
       Effect.gen(function* () {
         const client = yield* scopedHttpClient;
-        const request = yield* DockerProtocol.encode({
-          input,
-          inputAst: operation.input.ast,
-          config: { input: operation.input, output: operation.output },
-        });
+        const request = yield* API.encodeRequest(operation, input);
         const result = yield* execute(client, request);
-        const checked = yield* HttpClientResponse.filterStatusOk(result).pipe(
+        return yield* HttpClientResponse.filterStatusOk(result).pipe(
           Effect.mapError(withoutCredentials),
         );
-        return checked.stream;
       }),
     ),
   );
@@ -63,10 +60,6 @@ export interface Frame {
 export class DockerFrameError extends Data.TaggedError("DockerFrameError")<{
   readonly reason: "InvalidHeader" | "FrameTooLarge" | "TruncatedFrame" | "DaemonError";
 }> {}
-
-// Cap one frame, not the stream or the size of any individual transport chunk.
-// Reject the declared length before allocating its payload.
-const MAX_FRAME_SIZE = 16 * 1024 * 1024;
 
 /**
  * Split Docker's non-TTY stdcopy frames into stdin/stdout/stderr binary events.
@@ -139,7 +132,8 @@ export const demultiplex = <E, R>(source: Stream.Stream<Uint8Array, E, R>) =>
               return yield* new DockerFrameError({ reason: "InvalidHeader" });
             }
             const size = new DataView(header.buffer).getUint32(4, false);
-            if (size > MAX_FRAME_SIZE) {
+            // Cap one frame, not the stream or an individual transport chunk.
+            if (size > DEFAULT_MAX_MESSAGE_BYTES) {
               return yield* new DockerFrameError({ reason: "FrameTooLarge" });
             }
             payload = new Uint8Array(size);

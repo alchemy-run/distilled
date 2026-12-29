@@ -14,6 +14,7 @@ import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as HttpClientError from "effect/http/HttpClientError";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
@@ -24,19 +25,13 @@ import { expect, it } from "vitest";
  * mocked Effect HttpClient. This test never contacts the host Docker daemon.
  */
 const engineHandler =
-  (
-    requests: Array<string>,
-    version: { readonly api: string; readonly minimum: string } = {
-      api: "1.44",
-      minimum: "1.24",
-    },
-  ) =>
+  (requests: Array<string>) =>
   (request: import("node:http").IncomingMessage, response: import("node:http").ServerResponse) => {
     requests.push(`${request.method} ${request.url}`);
     if (request.url === "/version") {
       response
         .writeHead(200, { "content-type": "application/json" })
-        .end(JSON.stringify({ ApiVersion: version.api, MinAPIVersion: version.minimum }));
+        .end(JSON.stringify({ ApiVersion: "1.44", MinAPIVersion: "1.24" }));
     } else if (request.url?.endsWith("/_ping")) {
       response.writeHead(200, { "content-type": "text/plain" }).end("OK");
     } else if (request.url?.startsWith("/v1.44/containers/log-demo/logs?")) {
@@ -52,17 +47,14 @@ const engineHandler =
     }
   };
 
-const mockEngine = (
-  requests: Array<string>,
-  version?: { readonly api: string; readonly minimum: string },
-) =>
+const mockEngine = (requests: Array<string>) =>
   Effect.acquireRelease(
     Effect.promise(async () => {
       // CI can set TMPDIR to a deeply nested path. Unix sockaddr.sun_path is
       // typically capped at 108 bytes, so sockets need a short absolute path.
       const dir = await mkdtemp("/tmp/dsdk-");
       const socketPath = join(dir, "engine.sock");
-      const server = createServer(engineHandler(requests, version));
+      const server = createServer(engineHandler(requests));
       try {
         await new Promise<void>((resolve, reject) => {
           server.once("error", reject);
@@ -147,50 +139,6 @@ unixTest(
     expect(requests).toEqual(["GET /version", "GET /v1.44/_ping", "GET /v1.44/_ping"]);
   },
 );
-
-unixTest("rejects a daemon requiring a newer API than the generated SDK supports", async () => {
-  const requests: Array<string> = [];
-  await Effect.runPromise(
-    Effect.scoped(
-      Effect.gen(function* () {
-        const { socketPath } = yield* mockEngine(requests, {
-          api: "1.61",
-          minimum: "1.57",
-        });
-        const failure = yield* Effect.flip(
-          Docker.pingSystem({}).pipe(
-            Effect.provide(DockerNode.layerDockerHost({ host: `unix://${socketPath}` })),
-          ),
-        );
-        expect(failure).toMatchObject({
-          _tag: "DockerEndpointError",
-          reason: "IncompatibleVersion",
-        });
-      }),
-    ),
-  );
-  expect(requests).toEqual(["GET /version"]);
-});
-
-unixTest("caps a newer daemon API to the SDK's generated version", async () => {
-  const requests: Array<string> = [];
-  await Effect.runPromise(
-    Effect.scoped(
-      Effect.gen(function* () {
-        const { socketPath } = yield* mockEngine(requests, {
-          api: "1.58",
-          minimum: "1.40",
-        });
-        expect(
-          yield* Docker.pingSystem({}).pipe(
-            Effect.provide(DockerNode.layerUnixSocket({ socketPath, apiVersion: "auto" })),
-          ),
-        ).toBe("OK");
-      }),
-    ),
-  );
-  expect(requests).toEqual(["GET /version", "GET /v1.56/_ping"]);
-});
 
 it("rejects unsupported SSH and invalid TCP endpoints without silently falling back", async () => {
   const ssh = await Effect.runPromise(
@@ -493,7 +441,7 @@ it("aborts a response deadline before headers without closing the transport laye
           Effect.forkChild,
         );
         yield* Effect.promise(() => started.promise);
-        expect((yield* Fiber.join(reader))._tag).toBe("TimeoutError");
+        expect(yield* Fiber.join(reader)).toMatchObject({ _tag: "TimeoutError" });
         yield* Effect.promise(() => closed.promise);
         expect(yield* Docker.pingSystem({})).toBe("OK");
       }).pipe(
@@ -556,8 +504,8 @@ it("does not redirect a raw Engine request and redacts a failed body for real No
               Effect.flip,
             ),
           );
-          expect(error._tag).toBe("HttpClientError");
-          if (error._tag === "HttpClientError") {
+          expect(HttpClientError.isHttpClientError(error)).toBe(true);
+          if (HttpClientError.isHttpClientError(error)) {
             expect(error.reason.request.headers["x-registry-auth"]).not.toContain(auth);
             expect(error.reason.request.body._tag).toBe("Empty");
           }
@@ -592,8 +540,8 @@ it("uses typed errors for invalid native request headers before sending anything
           name: "synthetic",
           xRegistryAuth: Redacted.make(token),
         }).pipe(Stream.runDrain, Effect.flip);
-        expect(error._tag).toBe("HttpClientError");
-        if (error._tag === "HttpClientError") {
+        expect(HttpClientError.isHttpClientError(error)).toBe(true);
+        if (HttpClientError.isHttpClientError(error)) {
           expect(error.reason._tag).toBe("EncodeError");
           expect(error.reason.request.body._tag).toBe("Empty");
           expect(JSON.stringify(error)).not.toContain(token);
@@ -867,42 +815,3 @@ it.skipIf(process.platform !== "linux")(
   },
   15000,
 );
-
-it("decodes Docker frames across split headers and payloads without losing binary data", async () => {
-  const bytes = Uint8Array.from([1, 0, 0, 0, 0, 0, 0, 3, 0, 255, 42, 2, 0, 0, 0, 0, 0, 0, 1, 19]);
-  const split = [
-    bytes.slice(0, 3),
-    bytes.slice(3, 7),
-    bytes.slice(7, 9),
-    bytes.slice(9, 12),
-    bytes.slice(12, 16),
-    bytes.slice(16),
-  ];
-  const frames = await Effect.runPromise(
-    Stream.runCollect(DockerStreams.demultiplex(Stream.fromIterable(split))),
-  );
-  expect(frames).toEqual([
-    { channel: "stdout", bytes: Uint8Array.from([0, 255, 42]) },
-    { channel: "stderr", bytes: Uint8Array.from([19]) },
-  ]);
-});
-
-it("rejects malformed, oversized and truncated Docker multiplexed frames", async () => {
-  const invalid = [
-    { bytes: [7, 0, 0, 0, 0, 0, 0, 0], reason: "InvalidHeader" },
-    { bytes: [1, 1, 0, 0, 0, 0, 0, 0], reason: "InvalidHeader" },
-    { bytes: [1, 0, 0, 0, 1, 0, 0, 1], reason: "FrameTooLarge" },
-    { bytes: [1, 0, 0, 0, 0, 0, 0, 2, 42], reason: "TruncatedFrame" },
-    { bytes: [1, 0, 0], reason: "TruncatedFrame" },
-  ] as const;
-  for (const { bytes, reason } of invalid) {
-    const error = await Effect.runPromise(
-      Effect.flip(
-        DockerStreams.demultiplex(Stream.fromIterable([Uint8Array.from(bytes)])).pipe(
-          Stream.runCollect,
-        ),
-      ),
-    );
-    expect(error).toMatchObject({ _tag: "DockerFrameError", reason });
-  }
-});

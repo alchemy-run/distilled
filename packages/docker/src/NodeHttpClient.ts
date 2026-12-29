@@ -9,6 +9,7 @@
 import { validateHeaderName, validateHeaderValue } from "node:http";
 import { homedir } from "node:os";
 import { createSecureContext } from "node:tls";
+import { reveal } from "@distilled.cloud/core/redacted";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
 import * as NodePath from "@effect/platform-node/NodePath";
@@ -18,7 +19,7 @@ import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Url from "effect/http/Url";
 import * as Layer from "effect/Layer";
-import * as Redacted from "effect/Redacted";
+import type * as Redacted from "effect/Redacted";
 import * as Result from "effect/Result";
 import { fromApiKey } from "./credentials.ts";
 import * as Endpoint from "./Endpoint.ts";
@@ -151,7 +152,7 @@ const tlsAgent = (tls: NonNullable<TcpOptions["tls"]>) =>
       const secureContext = createSecureContext({
         ca: tls.ca,
         cert: tls.cert,
-        key: Redacted.isRedacted(tls.key) ? Redacted.value(tls.key) : tls.key,
+        key: reveal(tls.key),
       });
       return {
         secureContext,
