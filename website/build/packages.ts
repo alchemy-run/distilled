@@ -93,6 +93,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "dokploy",
       "clowder",
       "expo",
+      "app-store-connect",
       "kubernetes",
       "docker",
       "argocd",
@@ -287,6 +288,8 @@ export const SEARCH_HINTS: Record<string, string> = {
     "tiktok marketing api ads campaigns reporting business center audiences pixels catalogs",
   reddit:
     "reddit advertising marketing api campaigns ad groups ads reporting audiences pixels catalogs conversions",
+  "app-store-connect":
+    "apple ios macos apps testflight builds xcode cloud in-app purchases subscriptions reviews provisioning game center sales reports",
   neon: "postgres serverless",
   braintrust: "ai observability evals traces prompts datasets experiments llm proxy",
   circleci: "ci cd continuous integration pipelines workflows jobs builds orbs runners",

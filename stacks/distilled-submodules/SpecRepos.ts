@@ -61,6 +61,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "agent37" },
   { package: "anthropic" },
   { package: "apache-superset" },
+  { package: "app-store-connect" },
   { package: "archil" },
   { package: "argocd" },
   { package: "attio" },

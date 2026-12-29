@@ -1,0 +1,30 @@
+{
+  "description": "Xcode metrics hold arrays where Apple's document has a single value: `referenceVersions` is an array of strings and `percentageBreakdown` an array of objects. Seen in three live responses of GET /v1/apps/{id}/perfPowerMetrics and GET /v1/builds/{id}/perfPowerMetrics: https://github.com/MortenGregersen/Bagbutik/issues/378",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.apple.appstoreconnect.builds#MetricsInsightReferenceVersionsList",
+      "value": { "type": "list", "member": { "target": "smithy.api#String" } }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.apple.appstoreconnect.builds#MetricsInsight/members/referenceVersions/target",
+      "value": "com.apple.appstoreconnect.builds#MetricsInsightReferenceVersionsList"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.apple.appstoreconnect.builds#XcodeMetricsProductDataItemMetricCategoriesItemMetricsItemDatasetsItemPointsItemPercentageBreakdownList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.apple.appstoreconnect.builds#XcodeMetricsProductDataItemMetricCategoriesItemMetricsItemDatasetsItemPointsItemPercentageBreakdown"
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.apple.appstoreconnect.builds#XcodeMetricsProductDataItemMetricCategoriesItemMetricsItemDatasetsItemPointsItem/members/percentageBreakdown/target",
+      "value": "com.apple.appstoreconnect.builds#XcodeMetricsProductDataItemMetricCategoriesItemMetricsItemDatasetsItemPointsItemPercentageBreakdownList"
+    }
+  ]
+}
