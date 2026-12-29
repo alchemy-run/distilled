@@ -1,0 +1,143 @@
+{
+  "description": "Adds `POST /login/oauth/access_token`, which trades the `code` of the OAuth web application flow for a user access token (\"2. Users are redirected back to your site by GitHub\", https://docs.github.com/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#2-users-are-redirected-back-to-your-site-by-github), and refreshes an expiring GitHub App user token at the same endpoint with `grant_type=refresh_token` (https://docs.github.com/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens). The REST description leaves it out because it lives on the web host (`https://github.com`, `https://HOSTNAME` on GHES), not the API host, so the operation runs on the server named `web`. The docs send the parameters as a form; `client_secret`, `code`, `code_verifier` and the tokens are credentials, so they are sensitive. GitHub answers a refused exchange with HTTP 200 and an `error` body, so the output carries `error`, `error_description` and `error_uri`. Observed on 2026-12-16: `client_id=178c6fc778ccc68e1d6a&client_secret=x&code=abc` answered 200 `{\"error\":\"incorrect_client_credentials\",\"error_description\":\"The client_id and/or client_secret passed are incorrect.\",\"error_uri\":\"https://docs.github.com/apps/managing-oauth-apps/troubleshooting-oauth-app-access-token-request-errors/#incorrect-client-credentials\"}`, the same with or without an `Authorization: Bearer ` header and with `Accept: application/vnd.github+json`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.github.apps#Apps/operations/-",
+      "value": {
+        "target": "com.github.apps#CreateOauthAccessToken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.github.apps#CreateOauthAccessToken",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.github.apps#CreateOauthAccessTokenRequest"
+        },
+        "output": {
+          "target": "com.github.apps#CreateOauthAccessTokenResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/login/oauth/access_token",
+            "code": 200,
+            "contentType": "form-urlencoded",
+            "server": "web"
+          },
+          "smithy.api#documentation": "Exchange the `code` from the OAuth web application flow for a user access token, or a refresh token for a new user access token (`grant_type: \"refresh_token\"`). GitHub answers a refused exchange with HTTP 200 and `error` set."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.github.apps#CreateOauthAccessTokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "client_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The client ID of the OAuth app or GitHub App."
+            }
+          },
+          "client_secret": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The client secret of the OAuth app or GitHub App."
+            }
+          },
+          "code": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The code GitHub redirected back with. It expires after ten minutes."
+            }
+          },
+          "redirect_uri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The URL in your application where users are sent after authorization."
+            }
+          },
+          "code_verifier": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The PKCE verifier whose challenge the authorize request sent."
+            }
+          },
+          "grant_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "`refresh_token` to refresh a user access token."
+            }
+          },
+          "refresh_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The refresh token GitHub issued with the user access token."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.github.apps#CreateOauthAccessTokenResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "access_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {}
+            }
+          },
+          "token_type": {
+            "target": "smithy.api#String"
+          },
+          "scope": {
+            "target": "smithy.api#String"
+          },
+          "expires_in": {
+            "target": "smithy.api#Integer"
+          },
+          "refresh_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {}
+            }
+          },
+          "refresh_token_expires_in": {
+            "target": "smithy.api#Integer"
+          },
+          "error": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Set when GitHub refused the exchange, for example `bad_verification_code`."
+            }
+          },
+          "error_description": {
+            "target": "smithy.api#String"
+          },
+          "error_uri": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    }
+  ]
+}
