@@ -344,7 +344,7 @@ export type CreateProjectTrailRequestPriority = "urgent" | "high" | "medium" | "
 export type CreateProjectTrailRequestRepoIdsList = Array<string>;
 /** Use closed only to create a dismissed plan without Changes. */
 export type CreateProjectTrailRequestStatus = "open" | "closed";
-export type CreateProjectTrailRequestType = "bug" | "feature" | "task";
+export type CreateProjectTrailRequestType = "bug" | "feature" | "task" | "security";
 export interface CreateProjectTrailRequest {
   /** Trail host slug (gh or et) */
   host: string;
@@ -500,7 +500,7 @@ export interface GlobalTrailProjectResponse {
 export type TrailResponseRepoIdsList = Array<string>;
 /** Stored plan status. Only decides phase while the Trail has no Changes, where closed means the plan was dismissed. Use phase for lifecycle display. */
 export type TrailResponseStatus = "open" | "closed";
-export type TrailResponseType = "bug" | "feature" | "task";
+export type TrailResponseType = "bug" | "feature" | "task" | "security";
 export interface TrailResponse {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
@@ -1403,9 +1403,9 @@ export type ListProjectTrailFacetsRequestStatusNotList = Array<string>;
 export type ListProjectTrailFacetsRequestPriorityList = Array<string>;
 /** Exclude these priorities (repeatable or comma-separated) */
 export type ListProjectTrailFacetsRequestPriorityNotList = Array<string>;
-/** Match any of these types (repeatable or comma-separated) */
+/** Match any of these types: bug, feature, task, security (repeatable or comma-separated) */
 export type ListProjectTrailFacetsRequestTypeList = Array<string>;
-/** Exclude these types (repeatable or comma-separated) */
+/** Exclude these types: bug, feature, task, security (repeatable or comma-separated) */
 export type ListProjectTrailFacetsRequestTypeNotList = Array<string>;
 /** Match any of these author facet values, including saved Agent refs (repeatable or comma-separated) */
 export type ListProjectTrailFacetsRequestAuthorList = Array<string>;
@@ -1433,9 +1433,9 @@ export interface ListProjectTrailFacetsRequest {
   priority?: ListProjectTrailFacetsRequestPriorityList | undefined;
   /** Exclude these priorities (repeatable or comma-separated) */
   priorityNot?: ListProjectTrailFacetsRequestPriorityNotList | undefined;
-  /** Match any of these types (repeatable or comma-separated) */
+  /** Match any of these types: bug, feature, task, security (repeatable or comma-separated) */
   type?: ListProjectTrailFacetsRequestTypeList | undefined;
-  /** Exclude these types (repeatable or comma-separated) */
+  /** Exclude these types: bug, feature, task, security (repeatable or comma-separated) */
   typeNot?: ListProjectTrailFacetsRequestTypeNotList | undefined;
   /** Match any of these author facet values, including saved Agent refs (repeatable or comma-separated) */
   author?: ListProjectTrailFacetsRequestAuthorList | undefined;
@@ -1508,9 +1508,9 @@ export type ListProjectTrailsRequestStatusNotList = Array<string>;
 export type ListProjectTrailsRequestPriorityList = Array<string>;
 /** Exclude these priorities (repeatable or comma-separated) */
 export type ListProjectTrailsRequestPriorityNotList = Array<string>;
-/** Match any of these types (repeatable or comma-separated) */
+/** Match any of these types: bug, feature, task, security (repeatable or comma-separated) */
 export type ListProjectTrailsRequestTypeList = Array<string>;
-/** Exclude these types (repeatable or comma-separated) */
+/** Exclude these types: bug, feature, task, security (repeatable or comma-separated) */
 export type ListProjectTrailsRequestTypeNotList = Array<string>;
 /** Match any of these author facet values, including saved Agent refs (repeatable or comma-separated) */
 export type ListProjectTrailsRequestAuthorList = Array<string>;
@@ -1550,9 +1550,9 @@ export interface ListProjectTrailsRequest {
   priority?: ListProjectTrailsRequestPriorityList | undefined;
   /** Exclude these priorities (repeatable or comma-separated) */
   priorityNot?: ListProjectTrailsRequestPriorityNotList | undefined;
-  /** Match any of these types (repeatable or comma-separated) */
+  /** Match any of these types: bug, feature, task, security (repeatable or comma-separated) */
   type?: ListProjectTrailsRequestTypeList | undefined;
-  /** Exclude these types (repeatable or comma-separated) */
+  /** Exclude these types: bug, feature, task, security (repeatable or comma-separated) */
   typeNot?: ListProjectTrailsRequestTypeNotList | undefined;
   /** Match any of these author facet values, including saved Agent refs (repeatable or comma-separated) */
   author?: ListProjectTrailsRequestAuthorList | undefined;
@@ -1568,6 +1568,8 @@ export interface ListProjectTrailsRequest {
   phase?: ListProjectTrailsRequestPhaseList | undefined;
   /** Exclude these derived phases (repeatable or comma-separated) */
   phaseNot?: ListProjectTrailsRequestPhaseNotList | undefined;
+  /** Only Trails opened by this security report run. Their priority is the severity. */
+  securityRun?: string | undefined;
   sort?: ListProjectTrailsRequestSort | (string & {}) | undefined;
   groupBy?: ListProjectTrailsRequestGroupBy | (string & {}) | undefined;
   pageSize?: number | undefined;
@@ -1606,7 +1608,7 @@ export type ProjectTrailListItemResponseReadiness = "ready" | "in_review" | "non
 export type ProjectTrailListItemResponseRepoIdsList = Array<string>;
 /** Stored plan status. Only decides phase while the Trail has no Changes, where closed means the plan was dismissed. Use phase for lifecycle display. */
 export type ProjectTrailListItemResponseStatus = "open" | "closed";
-export type ProjectTrailListItemResponseType = "bug" | "feature" | "task";
+export type ProjectTrailListItemResponseType = "bug" | "feature" | "task" | "security";
 export interface ProjectTrailListItemResponse {
   /** Account IDs aligned with assignees */
   assigneeAccountIds: ProjectTrailListItemResponseAssigneeAccountIdsList | null;
@@ -1665,6 +1667,15 @@ export interface ProjectTrailsListResponse {
   jurisdiction: string;
   nextPageToken: string | null;
 }
+export type PauseProjectMythosScheduleRequestHost = "et" | "gh";
+export interface PauseProjectMythosScheduleRequest {
+  host: PauseProjectMythosScheduleRequestHost | (string & {});
+  project: string;
+  repo_id: string;
+  /** Known target project ULID; verified against the canonical project reference */
+  project_id?: string | undefined;
+}
+export interface PauseProjectMythosScheduleResponse {}
 export type ProjectMythosRemoveScheduleRequestHost = "et" | "gh";
 export interface ProjectMythosRemoveScheduleRequest {
   host: ProjectMythosRemoveScheduleRequestHost | (string & {});
@@ -1675,13 +1686,21 @@ export interface ProjectMythosRemoveScheduleRequest {
 }
 export interface ProjectMythosRemoveScheduleResponse {}
 export type ProjectMythosScheduleRequestHost = "et" | "gh";
+/** The kind of report the schedule runs. Omitted, a new schedule is normal and an existing deep one is refused with 409. An existing schedule changes to the mode sent. */
+export type ProjectMythosScheduleRequestMode = "normal" | "deep";
 export interface ProjectMythosScheduleRequest {
   host: ProjectMythosScheduleRequestHost | (string & {});
   project: string;
   repo_id: string;
   /** Known target project ULID; verified against the canonical project reference */
   project_id?: string | undefined;
+  /** Refuse to replace an existing schedule with 409, except by an identical active one. */
+  create_only?: boolean | undefined;
   cron: string;
+  /** The kind of report the schedule runs. Omitted, a new schedule is normal and an existing deep one is refused with 409. An existing schedule changes to the mode sent. */
+  mode?: ProjectMythosScheduleRequestMode | (string & {}) | undefined;
+  /** The current paused schedule's revision ULID from settings. Omit for an ordinary save. */
+  resume_revision?: string | undefined;
 }
 export interface ProjectMythosScheduleResponse {}
 export type ProjectMythosSelectRequestHost = "et" | "gh";
@@ -1707,6 +1726,8 @@ export interface ProjectMythosSettingsRequest {
   /** An ETag of these settings. A match returns 304 without a body. */
   ifNoneMatch?: string | undefined;
 }
+/** Whether the Project has Deep reports: locked until an organization admin requests them, requested until they are approved and available, then enabled. Accepting report terms alone is no request. */
+export type MythosSettingsDeepAccess = "locked" | "requested" | "enabled";
 export interface MythosEvent {
   action: string;
   actor_id: string;
@@ -1714,33 +1735,64 @@ export interface MythosEvent {
   repo_id?: string | undefined;
 }
 export type MythosSettingsEventsList = Array<MythosEvent>;
+export interface MythosSettingsOpenTrails {
+  high: number;
+  low: number;
+  medium: number;
+}
+export type MythosTrailCounts = MythosSettingsOpenTrails;
+/** The kind of report the schedule runs. Absent for normal. */
+export type MythosScheduleMode = "normal" | "deep";
 export interface MythosSchedule {
   cron: string;
+  /** The kind of report the schedule runs. Absent for normal. */
+  mode?: MythosScheduleMode | undefined;
   next_at?: string | undefined;
   owner_id: string;
   pause_reason?: string | undefined;
   paused: boolean;
+  revision: string;
+  run_count: number;
 }
 export interface MythosRepository {
+  /** Security Trails in this repository's effective scope in the closed phase; omitted when unavailable. */
+  dismissed_trails?: number | undefined;
   id: string;
+  in_progress?: number | undefined;
   ineligible?: boolean | undefined;
+  /** Security Trails in this repository's effective scope in the complete phase; omitted when unavailable. */
+  merged_trails?: number | undefined;
   name: string;
+  open_trails?: MythosSettingsOpenTrails | undefined;
   schedule?: MythosSchedule | undefined;
   selected: boolean;
 }
 export type MythosSettingsRepositoriesList = Array<MythosRepository>;
-export type MythosRunSuggestedChangesList = Array<number>;
+export type MythosRunAlreadyReportedTrailsList = Array<number>;
+/** The kind of report. Absent for normal. */
+export type MythosRunMode = "normal" | "deep";
 export interface MythosRun {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
   actor_id: string;
+  already_reported?: number | undefined;
+  already_reported_trails?: MythosRunAlreadyReportedTrailsList | null | undefined;
   created_at: string;
+  /** What the run's model calls cost in US dollars at Entire's default rates when they were made, on any status. While the run is active, the cost so far. Absent without complete pricing. */
+  estimated_cost_usd?: number | undefined;
+  first_report?: boolean | undefined;
   id: string;
+  /** The kind of report. Absent for normal. */
+  mode?: MythosRunMode | undefined;
+  /** The review reached its time, token or call limit (reason) before it was done. The run succeeded with what was reported until then, so it does not cover the whole repository. Absent otherwise. */
+  partial?: boolean | undefined;
+  /** Why a run failed, was denied or, with partial, was cut off. */
   reason?: string | undefined;
   repo_id: string;
   status: string;
-  suggested_changes?: MythosRunSuggestedChangesList | null | undefined;
-  trail_number?: number | undefined;
+  /** Input, output, cache read and cache write tokens of the run's model calls together. Absent when none are recorded. */
+  total_tokens?: number | undefined;
+  trails?: MythosSettingsOpenTrails | undefined;
   trigger: string;
 }
 export type MythosSettingsRunsList = Array<MythosRun>;
@@ -1750,11 +1802,22 @@ export interface MythosSettings {
   acceptance_epoch: string;
   accepted_at?: string | undefined;
   accepted_by?: string | undefined;
+  /** The caller can request Deep reports for the Project. */
   can_enable: boolean;
+  /** Whether the Project has Deep reports: locked until an organization admin requests them, requested until they are approved and available, then enabled. Accepting report terms alone is no request. */
+  deep_access?: MythosSettingsDeepAccess | undefined;
+  /** Security Trails of the Project in the closed phase; absent until reports are enabled. */
+  dismissed_trails?: number | undefined;
+  /** Normal reports are available. They need no acceptance of terms. */
   enabled: boolean;
   events: MythosSettingsEventsList | null;
+  /** Security Trails of the Project in the building phase; absent until reports are enabled. */
+  in_progress?: number | undefined;
+  /** Security Trails of the Project in the complete phase; absent until reports are enabled. */
+  merged_trails?: number | undefined;
   /** Opaque cursor for the next repository page, omitted on the last page. */
   next_cursor?: string | undefined;
+  open_trails?: MythosSettingsOpenTrails | undefined;
   repositories: MythosSettingsRepositoriesList | null;
   runs: MythosSettingsRunsList | null;
   terms_url: string;
@@ -1777,6 +1840,17 @@ export interface EditorDocumentIdentityJSON {
   primary_processing_cell: string;
   project_id: string;
 }
+export type RequestProjectMythosDeepAccessRequestHost = "et" | "gh";
+export interface RequestProjectMythosDeepAccessRequest {
+  host: RequestProjectMythosDeepAccessRequestHost | (string & {});
+  project: string;
+  /** Known target project ULID; verified against the canonical project reference */
+  project_id?: string | undefined;
+  accept: boolean;
+  acceptance_epoch: string;
+  terms_version: string;
+}
+export interface RequestProjectMythosDeepAccessResponse {}
 export type RunProjectMythosRequestHost = "et" | "gh";
 export interface RunProjectMythosRequest {
   host: RunProjectMythosRequestHost | (string & {});
@@ -1784,7 +1858,17 @@ export interface RunProjectMythosRequest {
   repo_id: string;
   /** Known target project ULID; verified against the canonical project reference */
   project_id?: string | undefined;
-  /** Required. Reuse this key for retries of one manual run. Keys are scoped to the login token family (otherwise the individual bearer), caller, organization and Project and retained for at least 90 days. The same key for another repository returns 409. Retries return the original result with Idempotency-Replayed: true, subject to current access. */
+  /** Required. Reuse this key for retries of one manual run. Keys are scoped to the login token family (otherwise the individual bearer), caller, organization and Project and retained for at least 90 days. The same key for another repository or kind of report returns 409. Retries return the original result with Idempotency-Replayed: true, subject to current access. */
+  idempotencyKey?: string | undefined;
+}
+export type RunProjectMythosDeepRequestHost = "et" | "gh";
+export interface RunProjectMythosDeepRequest {
+  host: RunProjectMythosDeepRequestHost | (string & {});
+  project: string;
+  repo_id: string;
+  /** Known target project ULID; verified against the canonical project reference */
+  project_id?: string | undefined;
+  /** Required. Reuse this key for retries of one manual run. Keys are scoped to the login token family (otherwise the individual bearer), caller, organization and Project and retained for at least 90 days. The same key for another repository or kind of report returns 409. Retries return the original result with Idempotency-Replayed: true, subject to current access. */
   idempotencyKey?: string | undefined;
 }
 export interface UpdateProjectDiscussionRequest {
@@ -1829,7 +1913,7 @@ export type UpdateProjectTrailRequestPriority = "urgent" | "high" | "medium" | "
 export type UpdateProjectTrailRequestRepoIdsList = Array<string>;
 /** Only when capabilities.canChangeStatus is true: closed dismisses a plan and open restores it. Restore a dismissed plan before adding Changes. Changing status on a linked Trail returns 409 trail_has_changes. */
 export type UpdateProjectTrailRequestStatus = "open" | "closed";
-export type UpdateProjectTrailRequestType = "bug" | "feature" | "task";
+export type UpdateProjectTrailRequestType = "bug" | "feature" | "task" | "security";
 export interface UpdateProjectTrailRequest {
   /** Trail host slug (gh or et) */
   host: string;
@@ -1900,8 +1984,8 @@ export const createProjectDiscussionMessage: API.OperationMethod<
   CreateProjectDiscussionMessageError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<CreateProjectDiscussionMessageRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<TrailDiscussionMessageResponseBody>,
+  input: __S(576, __c18, 0) as any as S.Schema<CreateProjectDiscussionMessageRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<TrailDiscussionMessageResponseBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1918,8 +2002,8 @@ export const createProjectTrail: API.OperationMethod<
   CreateProjectTrailError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(834, __c26, 2) as any as S.Schema<CreateProjectTrailRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<TrailResponse>,
+  input: __S(930, __c29, 2) as any as S.Schema<CreateProjectTrailRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<TrailResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1936,8 +2020,8 @@ export const createTrailChange: API.OperationMethod<
   CreateTrailChangeError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<CreateTrailChangeRequest>,
-  output: __S(993, __c31, 1) as any as S.Schema<TrailChangeCreateOutputBody>,
+  input: __S(1088, __c34, 0) as any as S.Schema<CreateTrailChangeRequest>,
+  output: __S(1089, __c34, 1) as any as S.Schema<TrailChangeCreateOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1954,8 +2038,8 @@ export const deleteProjectDiscussionMessage: API.OperationMethod<
   DeleteProjectDiscussionMessageError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<DeleteProjectDiscussionMessageRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<DeleteProjectDiscussionMessageResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<DeleteProjectDiscussionMessageRequest>,
+  output: __S(1152, __c36, 0) as any as S.Schema<DeleteProjectDiscussionMessageResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1965,15 +2049,15 @@ export const deleteProjectDiscussionMessage: API.OperationMethod<
 }));
 
 export type EnableProjectMythosError = EntireOpError;
-/** Accept terms as an organization admin for all private repositories Requires a project administrator and the project security reports feature. Reports summarize existing findings only. */
+/** Accept report terms as an organization admin for all private repositories Requires a project administrator and the project security reports feature. A report is a read-only review of a repository's default branch. It opens one Trail per problem it finds. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Location verification requires a signed request with exactly one project_id matching the Project. 403 reports_location_restricted means the request did not pass location verification. 403 reports_region_ineligible means that reports are not available in the organization's or the caller's region. This is no request for Deep reports, and normal ones do not need it. */
 export const enableProjectMythos: API.OperationMethod<
   EnableProjectMythosRequest,
   EnableProjectMythosResponse,
   EnableProjectMythosError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<EnableProjectMythosRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<EnableProjectMythosResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<EnableProjectMythosRequest>,
+  output: __S(1152, __c36, 0) as any as S.Schema<EnableProjectMythosResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1990,8 +2074,8 @@ export const getProjectDiscussion: API.OperationMethod<
   GetProjectDiscussionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<GetProjectDiscussionRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<DiscussionDetailResponseBody>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GetProjectDiscussionRequest>,
+  output: __S(1217, __c38, 1) as any as S.Schema<DiscussionDetailResponseBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -2008,8 +2092,8 @@ export const getProjectTrail: API.OperationMethod<
   GetProjectTrailError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<GetProjectTrailRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<TrailResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<GetProjectTrailRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<TrailResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -2028,8 +2112,8 @@ export const getProjectTrailTimeline: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1184, __c37, 0) as any as S.Schema<GetProjectTrailTimelineRequest>,
-    output: __S(1186, __c37, 2) as any as S.Schema<ProjectTrailTimelineResponse>,
+    input: __S(1280, __c40, 0) as any as S.Schema<GetProjectTrailTimelineRequest>,
+    output: __S(1282, __c40, 2) as any as S.Schema<ProjectTrailTimelineResponse>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -2174,16 +2258,34 @@ export const listProjectTrails: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type PauseProjectMythosScheduleError = EntireOpError;
+/** Pause future scheduled reports without changing selection or active reviews Requires a project administrator and the project security reports feature. A report is a read-only review of a repository's default branch. It opens one Trail per problem it finds. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Location verification requires a signed request with exactly one project_id matching the Project. 403 reports_location_restricted means the request did not pass location verification. 403 reports_region_ineligible means that reports are not available in the organization's or the caller's region. */
+export const pauseProjectMythosSchedule: API.OperationMethod<
+  PauseProjectMythosScheduleRequest,
+  PauseProjectMythosScheduleResponse,
+  PauseProjectMythosScheduleError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(448, __c14, 0) as any as S.Schema<PauseProjectMythosScheduleRequest>,
+  output: __S(1152, __c36, 0) as any as S.Schema<PauseProjectMythosScheduleResponse>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PauseProjectMythosSchedule",
+}));
+
 export type ProjectMythosRemoveScheduleError = EntireOpError;
-/** Remove a security report schedule Requires a project administrator and the project security reports feature. Reports summarize existing findings only. */
+/** Remove a security report schedule Requires a project administrator and the project security reports feature. A report is a read-only review of a repository's default branch. It opens one Trail per problem it finds. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Location verification requires a signed request with exactly one project_id matching the Project. 403 reports_location_restricted means the request did not pass location verification. 403 reports_region_ineligible means that reports are not available in the organization's or the caller's region. */
 export const projectMythosRemoveSchedule: API.OperationMethod<
   ProjectMythosRemoveScheduleRequest,
   ProjectMythosRemoveScheduleResponse,
   ProjectMythosRemoveScheduleError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<ProjectMythosRemoveScheduleRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<ProjectMythosRemoveScheduleResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<ProjectMythosRemoveScheduleRequest>,
+  output: __S(1152, __c36, 0) as any as S.Schema<ProjectMythosRemoveScheduleResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -2193,15 +2295,15 @@ export const projectMythosRemoveSchedule: API.OperationMethod<
 }));
 
 export type ProjectMythosScheduleError = EntireOpError;
-/** Set a UTC schedule owned by the caller Requires a project administrator and the project security reports feature. Reports summarize existing findings only. */
+/** Set or resume a UTC schedule owned by the caller Requires a project administrator and the project security reports feature. A report is a read-only review of a repository's default branch. It opens one Trail per problem it finds. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Location verification requires a signed request with exactly one project_id matching the Project. 403 reports_location_restricted means the request did not pass location verification. 403 reports_region_ineligible means that reports are not available in the organization's or the caller's region. 403 report_deep_unavailable if mode is deep and deep_access is not enabled. It is never saved as a normal schedule instead. */
 export const projectMythosSchedule: API.OperationMethod<
   ProjectMythosScheduleRequest,
   ProjectMythosScheduleResponse,
   ProjectMythosScheduleError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<ProjectMythosScheduleRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<ProjectMythosScheduleResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<ProjectMythosScheduleRequest>,
+  output: __S(1152, __c36, 0) as any as S.Schema<ProjectMythosScheduleResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -2211,15 +2313,15 @@ export const projectMythosSchedule: API.OperationMethod<
 }));
 
 export type ProjectMythosSelectError = EntireOpError;
-/** Include or exclude a private repository Requires a project administrator and the project security reports feature. Reports summarize existing findings only. */
+/** Include or exclude a private repository Requires a project administrator and the project security reports feature. A report is a read-only review of a repository's default branch. It opens one Trail per problem it finds. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Location verification requires a signed request with exactly one project_id matching the Project. 403 reports_location_restricted means the request did not pass location verification. 403 reports_region_ineligible means that reports are not available in the organization's or the caller's region. */
 export const projectMythosSelect: API.OperationMethod<
   ProjectMythosSelectRequest,
   ProjectMythosSelectResponse,
   ProjectMythosSelectError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<ProjectMythosSelectRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<ProjectMythosSelectResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<ProjectMythosSelectRequest>,
+  output: __S(1152, __c36, 0) as any as S.Schema<ProjectMythosSelectResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -2229,15 +2331,15 @@ export const projectMythosSelect: API.OperationMethod<
 }));
 
 export type ProjectMythosSettingsError = EntireOpError;
-/** Get security report settings and recent activity Requires a project administrator and the project security reports feature. Reports summarize existing findings only. Repositories are ordered by public repository ID ascending. No filters or custom sorting are supported. Runs and events are limited to the latest 50 each for the Project, then restricted to repositories on this page. Project-wide events appear on the first page. */
+/** Get security report settings and recent activity Requires a project administrator and the project security reports feature. A report is a read-only review of a repository's default branch. It opens one Trail per problem it finds. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Location verification requires a signed request with exactly one project_id matching the Project. 403 reports_location_restricted means the request did not pass location verification. 403 reports_region_ineligible means that reports are not available in the organization's or the caller's region. Repositories are ordered by public repository ID ascending. No filters or custom sorting are supported. Runs include active ones. Runs and events are limited to the latest 50 each for the Project, then restricted to repositories on this page. Project-wide events appear on the first page. */
 export const projectMythosSettings: API.OperationMethod<
   ProjectMythosSettingsRequest,
   MythosSettings,
   ProjectMythosSettingsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<ProjectMythosSettingsRequest>,
-  output: __S(551, __c17, 7) as any as S.Schema<MythosSettings>,
+  input: __S(640, __c20, 0) as any as S.Schema<ProjectMythosSettingsRequest>,
+  output: __S(647, __c20, 7) as any as S.Schema<MythosSettings>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -2254,8 +2356,8 @@ export const projectTrailIntentDocumentEnsure: API.OperationMethod<
   ProjectTrailIntentDocumentEnsureError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<ProjectTrailIntentDocumentEnsureRequest>,
-  output: __S(673, __c21, 1) as any as S.Schema<EditorDocumentIdentityJSON>,
+  input: __S(704, __c22, 0) as any as S.Schema<ProjectTrailIntentDocumentEnsureRequest>,
+  output: __S(705, __c22, 1) as any as S.Schema<EditorDocumentIdentityJSON>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -2264,22 +2366,58 @@ export const projectTrailIntentDocumentEnsure: API.OperationMethod<
   span: "ProjectTrailIntentDocumentEnsure",
 }));
 
+export type RequestProjectMythosDeepAccessError = EntireOpError;
+/** Request Deep reports for the Project as an organization admin Requires a project administrator and the project security reports feature. A report is a read-only review of a repository's default branch. It opens one Trail per problem it finds. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Location verification requires a signed request with exactly one project_id matching the Project. 403 reports_location_restricted means the request did not pass location verification. 403 reports_region_ineligible means that reports are not available in the organization's or the caller's region. Accepts the terms in terms_version and acceptance_epoch from settings and records the request. Deep reports stay unavailable until an operator approves the Project; see deep_access. Repeating a request changes nothing. 409 means that the terms or the owner changed: refresh settings. */
+export const requestProjectMythosDeepAccess: API.OperationMethod<
+  RequestProjectMythosDeepAccessRequest,
+  RequestProjectMythosDeepAccessResponse,
+  RequestProjectMythosDeepAccessError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(736, __c23, 0) as any as S.Schema<RequestProjectMythosDeepAccessRequest>,
+  output: __S(1152, __c36, 0) as any as S.Schema<RequestProjectMythosDeepAccessResponse>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RequestProjectMythosDeepAccess",
+}));
+
 export type RunProjectMythosError = EntireOpError;
-/** Create a remediation report from published findings Requires a project administrator and the project security reports feature. Reports summarize existing findings only. */
+/** Queue a security review of the default branch Requires a project administrator and the project security reports feature. A report is a read-only review of a repository's default branch. It opens one Trail per problem it finds. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Location verification requires a signed request with exactly one project_id matching the Project. 403 reports_location_restricted means the request did not pass location verification. 403 reports_region_ineligible means that reports are not available in the organization's or the caller's region. The run is returned as queued; poll the settings for its result. 409 report_run_active means the repository already has a queued or running report. 429 report_daily_limit means the Project or organization has no reports left for this UTC day. */
 export const runProjectMythos: API.OperationMethod<
   RunProjectMythosRequest,
   MythosRun,
   RunProjectMythosError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<RunProjectMythosRequest>,
-  output: __S(577, __c18, 1) as any as S.Schema<MythosRun>,
+  input: __S(768, __c24, 0) as any as S.Schema<RunProjectMythosRequest>,
+  output: __S(674, __c21, 2) as any as S.Schema<MythosRun>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RunProjectMythos",
+}));
+
+export type RunProjectMythosDeepError = EntireOpError;
+/** Queue a Deep security review of the default branch Requires a project administrator and the project security reports feature. A report is a read-only review of a repository's default branch. It opens one Trail per problem it finds. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Location verification requires a signed request with exactly one project_id matching the Project. 403 reports_location_restricted means the request did not pass location verification. 403 reports_region_ineligible means that reports are not available in the organization's or the caller's region. 403 report_deep_unavailable unless deep_access is enabled. It is never queued as a normal report instead. The run is returned as queued; poll the settings for its result. 409 report_run_active means the repository already has a queued or running report. 429 report_daily_limit means the Project or organization has no reports left for this UTC day. */
+export const runProjectMythosDeep: API.OperationMethod<
+  RunProjectMythosDeepRequest,
+  MythosRun,
+  RunProjectMythosDeepError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(800, __c25, 0) as any as S.Schema<RunProjectMythosDeepRequest>,
+  output: __S(674, __c21, 2) as any as S.Schema<MythosRun>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RunProjectMythosDeep",
 }));
 
 export type UpdateProjectDiscussionError = EntireOpError;
@@ -2290,8 +2428,8 @@ export const updateProjectDiscussion: API.OperationMethod<
   UpdateProjectDiscussionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<UpdateProjectDiscussionRequest>,
-  output: __S(737, __c23, 1) as any as S.Schema<DiscussionUpdateResponseBody>,
+  input: __S(832, __c26, 0) as any as S.Schema<UpdateProjectDiscussionRequest>,
+  output: __S(833, __c26, 1) as any as S.Schema<DiscussionUpdateResponseBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -2308,8 +2446,8 @@ export const updateProjectDiscussionMessage: API.OperationMethod<
   UpdateProjectDiscussionMessageError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<UpdateProjectDiscussionMessageRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<TrailDiscussionMessageResponseBody>,
+  input: __S(864, __c27, 0) as any as S.Schema<UpdateProjectDiscussionMessageRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<TrailDiscussionMessageResponseBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -2326,8 +2464,8 @@ export const updateProjectTrail: API.OperationMethod<
   UpdateProjectTrailError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<UpdateProjectTrailRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<TrailResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<UpdateProjectTrailRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<TrailResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -2698,7 +2836,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           boolean_value: S.NullOr(S.Boolean),
-          fields: S.optional(__S(896, __c28, 0)),
+          fields: S.optional(__S(992, __c31, 0)),
           head_sha: S.NullOr(S.String),
           kind: S.optional(S.String),
           level_value: S.NullOr(S.String),
@@ -2734,7 +2872,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           boolean_value: S.NullOr(S.Boolean),
-          fields: S.optional(__S(896, __c28, 0)),
+          fields: S.optional(__S(992, __c31, 0)),
           head_sha: S.NullOr(S.String),
           level_value: S.NullOr(S.String),
           percent_value: S.NullOr(S.Number),
@@ -2749,7 +2887,7 @@ function __c7(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          levels: S.optional(S.NullOr(__S(864, __c27, 0))),
+          levels: S.optional(S.NullOr(__S(960, __c30, 0))),
           polarity: S.String,
           value_type: S.String,
         }),
@@ -2899,7 +3037,7 @@ function __c7(j: number): any {
           outcome: S.NullOr(S.String),
           rationale: S.NullOr(S.String),
           reviewers: __S(251, __c7, 27),
-          runner_ids: __S(864, __c27, 0),
+          runner_ids: __S(960, __c30, 0),
           stale_reason: S.NullOr(S.String),
           state: S.optional(S.String),
           status: S.String,
@@ -3069,7 +3207,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           description: S.String,
-          levels: S.optional(S.NullOr(__S(864, __c27, 0))),
+          levels: S.optional(S.NullOr(__S(960, __c30, 0))),
           name: S.String,
           polarity: S.optional(S.String),
           type: S.String,
@@ -3119,7 +3257,7 @@ function __c8(j: number): any {
           base: S.String,
           base_missing: S.Boolean,
           base_sha: S.NullOr(S.String),
-          body_document: __S(897, __c28, 1),
+          body_document: __S(993, __c31, 1),
           branch: S.NullOr(S.String),
           branch_state: S.String,
           code_changes: S.String,
@@ -3239,20 +3377,20 @@ function __c11(j: number): any {
         S.Struct({
           projectId: S.String.pipe(T.Query()),
           repoId: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          statusNot: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          priority: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          priorityNot: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          type: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          typeNot: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          author: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          authorNot: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          assignee: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          assigneeNot: S.optional(__S(864, __c27, 0).pipe(T.Query())),
+          status: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          statusNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          priority: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          priorityNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          type: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          typeNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          author: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          authorNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          assignee: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          assigneeNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
-          phase: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          phaseNot: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          facet: S.optional(__S(864, __c27, 0).pipe(T.Query())),
+          phase: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          phaseNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          facet: S.optional(__S(960, __c30, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/trails/facets", code: 200 })),
       ).annotate({ identifier: "ListProjectTrailFacetsRequest" });
     case 1:
@@ -3326,19 +3464,20 @@ function __c13(j: number): any {
         S.Struct({
           projectId: S.String.pipe(T.Query()),
           repoId: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          statusNot: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          priority: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          priorityNot: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          type: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          typeNot: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          author: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          authorNot: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          assignee: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          assigneeNot: S.optional(__S(864, __c27, 0).pipe(T.Query())),
+          status: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          statusNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          priority: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          priorityNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          type: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          typeNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          author: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          authorNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          assignee: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          assigneeNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
-          phase: S.optional(__S(864, __c27, 0).pipe(T.Query())),
-          phaseNot: S.optional(__S(864, __c27, 0).pipe(T.Query())),
+          phase: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          phaseNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          securityRun: S.optional(S.String.pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
           groupBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3371,33 +3510,33 @@ function __c13(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          assigneeAccountIds: S.NullOr(__S(928, __c29, 0)),
-          assigneeProfiles: S.optional(S.NullOr(__S(930, __c29, 2))),
-          assignees: S.NullOr(__S(864, __c27, 0)),
-          author: S.optional(__S(929, __c29, 1)),
+          assigneeAccountIds: S.NullOr(__S(1024, __c32, 0)),
+          assigneeProfiles: S.optional(S.NullOr(__S(1026, __c32, 2))),
+          assignees: S.NullOr(__S(960, __c30, 0)),
+          author: S.optional(__S(1025, __c32, 1)),
           authorAccountId: S.String,
           body: S.String,
-          bodyDocument: S.optional(__S(897, __c28, 1)),
-          capabilities: S.optional(__S(931, __c29, 3)),
-          changes: S.NullOr(__S(934, __c29, 6)),
+          bodyDocument: S.optional(__S(993, __c31, 1)),
+          capabilities: S.optional(__S(1027, __c32, 3)),
+          changes: S.NullOr(__S(1030, __c32, 6)),
           closedAt: S.NullOr(S.String),
           createdAt: S.String,
           groupKey: S.String,
           id: S.String,
           intent: S.String,
-          intentDocument: S.optional(__S(897, __c28, 1)),
+          intentDocument: S.optional(__S(993, __c31, 1)),
           isPossiblyPartial: S.optional(S.Boolean),
           lastActivityAt: S.String,
           lastVisitedAt: S.NullOr(S.String),
-          metadata: __S(896, __c28, 0),
+          metadata: __S(992, __c31, 0),
           metadataUpdatedAt: S.String,
           number: S.Number,
           phase: S.String,
           priority: S.String,
-          project: S.optional(__S(937, __c29, 9)),
+          project: S.optional(__S(1033, __c32, 9)),
           projectId: S.String,
           readiness: S.String,
-          repoIds: S.NullOr(__S(864, __c27, 0)),
+          repoIds: S.NullOr(__S(960, __c30, 0)),
           status: S.String,
           title: S.String,
           type: S.String,
@@ -3410,7 +3549,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          capabilities: __S(935, __c29, 7),
+          capabilities: __S(1031, __c32, 7),
           groupBy: S.String,
           groupTotals: S.NullOr(__S(418, __c13, 2)),
           groups: S.NullOr(__S(420, __c13, 4)),
@@ -3432,12 +3571,12 @@ function __c14(j: number): any {
           project_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
-            method: "DELETE",
-            uri: "/api/v1/{host}/{project}/mythos/repositories/{repo_id}/schedule",
+            method: "POST",
+            uri: "/api/v1/{host}/{project}/mythos/repositories/{repo_id}/schedule/pause",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "ProjectMythosRemoveScheduleRequest" });
+      ).annotate({ identifier: "PauseProjectMythosScheduleRequest" });
   }
 }
 function __c15(j: number): any {
@@ -3449,7 +3588,29 @@ function __c15(j: number): any {
           project: S.String.pipe(T.Label()),
           repo_id: S.String.pipe(T.Label()),
           project_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/v1/{host}/{project}/mythos/repositories/{repo_id}/schedule",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ProjectMythosRemoveScheduleRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
+          repo_id: S.String.pipe(T.Label()),
+          project_id: S.optional(S.String.pipe(T.Query())),
+          create_only: S.optional(S.Boolean),
           cron: S.String,
+          mode: S.optional(S.String),
+          resume_revision: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -3460,7 +3621,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ProjectMythosScheduleRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3480,7 +3641,39 @@ function __c16(j: number): any {
       ).annotate({ identifier: "ProjectMythosSelectRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
+          trailId: S.String.pipe(T.Label()),
+          discussionId: S.String.pipe(T.Label()),
+          project_id: S.optional(S.String.pipe(T.Query())),
+          body: S.optional(S.Unknown),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v1/{host}/{project}/trails/{trailId}/discussions/{discussionId}/messages",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateProjectDiscussionMessageRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          message: __S(162, __c5, 2),
+        }),
+      ).annotate({ identifier: "TrailDiscussionMessageResponseBody" });
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3503,31 +3696,38 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "MythosEvent" });
     case 2:
-      return S.Array(__S(545, __c17, 1));
+      return S.Array(__S(641, __c20, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           cron: S.String,
+          mode: S.optional(S.String),
           next_at: S.optional(S.String),
           owner_id: S.String,
           pause_reason: S.optional(S.String),
           paused: S.Boolean,
+          revision: S.String,
+          run_count: S.Number,
         }),
       ).annotate({ identifier: "MythosSchedule" });
     case 4:
       return S.suspend(() =>
         S.Struct({
+          dismissed_trails: S.optional(S.Number),
           id: S.String,
+          in_progress: S.optional(S.Number),
           ineligible: S.optional(S.Boolean),
+          merged_trails: S.optional(S.Number),
           name: S.String,
-          schedule: S.optional(__S(547, __c17, 3)),
+          open_trails: S.optional(__S(672, __c21, 0)),
+          schedule: S.optional(__S(643, __c20, 3)),
           selected: S.Boolean,
         }),
       ).annotate({ identifier: "MythosRepository" });
     case 5:
-      return S.Array(__S(548, __c17, 4));
+      return S.Array(__S(644, __c20, 4));
     case 6:
-      return S.Array(__S(577, __c18, 1));
+      return S.Array(__S(674, __c21, 2));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -3536,71 +3736,58 @@ function __c17(j: number): any {
           accepted_at: S.optional(S.String),
           accepted_by: S.optional(S.String),
           can_enable: S.Boolean,
+          deep_access: S.optional(S.String),
+          dismissed_trails: S.optional(S.Number),
           enabled: S.Boolean,
-          events: S.NullOr(__S(546, __c17, 2)),
+          events: S.NullOr(__S(642, __c20, 2)),
+          in_progress: S.optional(S.Number),
+          merged_trails: S.optional(S.Number),
           next_cursor: S.optional(S.String),
-          repositories: S.NullOr(__S(549, __c17, 5)),
-          runs: S.NullOr(__S(550, __c17, 6)),
+          open_trails: S.optional(__S(672, __c21, 0)),
+          repositories: S.NullOr(__S(645, __c20, 5)),
+          runs: S.NullOr(__S(646, __c20, 6)),
           terms_url: S.String,
           terms_version: S.String,
         }),
       ).annotate({ identifier: "MythosSettings" });
   }
 }
-function __c18(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Number);
+      return S.suspend(() =>
+        S.Struct({
+          high: S.Number,
+          low: S.Number,
+          medium: S.Number,
+        }),
+      ).annotate({ identifier: "MythosSettingsOpenTrails" });
     case 1:
+      return S.Array(S.Number);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           actor_id: S.String,
+          already_reported: S.optional(S.Number),
+          already_reported_trails: S.optional(S.NullOr(__S(673, __c21, 1))),
           created_at: S.String,
+          estimated_cost_usd: S.optional(S.Number),
+          first_report: S.optional(S.Boolean),
           id: S.String,
+          mode: S.optional(S.String),
+          partial: S.optional(S.Boolean),
           reason: S.optional(S.String),
           repo_id: S.String,
           status: S.String,
-          suggested_changes: S.optional(S.NullOr(__S(576, __c18, 0))),
-          trail_number: S.optional(S.Number),
+          total_tokens: S.optional(S.Number),
+          trails: S.optional(__S(672, __c21, 0)),
           trigger: S.String,
         }),
       ).annotate({ identifier: "MythosRun" });
   }
 }
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          host: S.String.pipe(T.Label()),
-          project: S.String.pipe(T.Label()),
-          trailId: S.String.pipe(T.Label()),
-          discussionId: S.String.pipe(T.Label()),
-          project_id: S.optional(S.String.pipe(T.Query())),
-          body: S.optional(S.Unknown),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/v1/{host}/{project}/trails/{trailId}/discussions/{discussionId}/messages",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateProjectDiscussionMessageRequest" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          message: __S(162, __c5, 2),
-        }),
-      ).annotate({ identifier: "TrailDiscussionMessageResponseBody" });
-  }
-}
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3630,7 +3817,24 @@ function __c21(j: number): any {
       ).annotate({ identifier: "EditorDocumentIdentityJSON" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
+          project_id: S.optional(S.String.pipe(T.Query())),
+          accept: S.Boolean,
+          acceptance_epoch: S.String,
+          terms_version: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/api/v1/{host}/{project}/mythos/deep-access", code: 200 }),
+        ),
+      ).annotate({ identifier: "RequestProjectMythosDeepAccessRequest" });
+  }
+}
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3652,7 +3856,29 @@ function __c22(j: number): any {
       ).annotate({ identifier: "RunProjectMythosRequest" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
+          repo_id: S.String.pipe(T.Label()),
+          project_id: S.optional(S.String.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v1/{host}/{project}/mythos/repositories/{repo_id}/deep-runs",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RunProjectMythosDeepRequest" });
+  }
+}
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3682,7 +3908,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "DiscussionUpdateResponseBody" });
   }
 }
-function __c24(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3705,7 +3931,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "UpdateProjectDiscussionMessageRequest" });
   }
 }
-function __c25(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3716,12 +3942,12 @@ function __c25(j: number): any {
           project_id: S.optional(S.String.pipe(T.Query())),
           intent_document: S.optional(S.Boolean.pipe(T.Query())),
           ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-          assignees: S.optional(__S(864, __c27, 0)),
+          assignees: S.optional(__S(960, __c30, 0)),
           body: S.optional(S.String),
           intent: S.optional(S.String),
-          metadata: S.optional(__S(896, __c28, 0)),
+          metadata: S.optional(__S(992, __c31, 0)),
           priority: S.optional(S.String),
-          repoIds: S.optional(__S(864, __c27, 0)),
+          repoIds: S.optional(__S(960, __c30, 0)),
           status: S.optional(S.String),
           title: S.optional(S.String),
           type: S.optional(S.String),
@@ -3731,7 +3957,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "UpdateProjectTrailRequest" });
   }
 }
-function __c26(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3747,7 +3973,7 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "InitialTrailChangeBody" });
     case 1:
-      return S.Array(__S(832, __c26, 0));
+      return S.Array(__S(928, __c29, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3757,13 +3983,13 @@ function __c26(j: number): any {
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          assignees: S.optional(S.NullOr(__S(864, __c27, 0))),
+          assignees: S.optional(S.NullOr(__S(960, __c30, 0))),
           body: S.optional(S.String),
-          changes: S.optional(S.NullOr(__S(833, __c26, 1))),
+          changes: S.optional(S.NullOr(__S(929, __c29, 1))),
           intent: S.optional(S.String),
-          metadata: S.optional(__S(896, __c28, 0)),
+          metadata: S.optional(__S(992, __c31, 0)),
           priority: S.optional(S.String),
-          repoIds: S.optional(S.NullOr(__S(864, __c27, 0))),
+          repoIds: S.optional(S.NullOr(__S(960, __c30, 0))),
           status: S.optional(S.String),
           title: S.String,
           type: S.optional(S.String),
@@ -3771,13 +3997,13 @@ function __c26(j: number): any {
       ).annotate({ identifier: "CreateProjectTrailRequest" });
   }
 }
-function __c27(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c28(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -3796,7 +4022,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "TrailResponseBodyDocument" });
   }
 }
-function __c29(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.Array(/*@__PURE__*/ S.NullOr(S.String));
@@ -3812,7 +4038,7 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "TrailPersonResponse" });
     case 2:
-      return S.Array(__S(929, __c29, 1));
+      return S.Array(__S(1025, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3842,7 +4068,7 @@ function __c29(j: number): any {
           hasCodeChanges: S.Boolean,
           id: S.String,
           lastActivityAt: S.String,
-          mergeability: __S(932, __c29, 4),
+          mergeability: __S(1028, __c32, 4),
           mergedBase: S.optional(S.String),
           number: S.Number,
           originalBranch: S.String,
@@ -3855,7 +4081,7 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "ProjectTrailChangeReadiness" });
     case 6:
-      return S.Array(__S(933, __c29, 5));
+      return S.Array(__S(1029, __c32, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -3872,48 +4098,48 @@ function __c29(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          capabilities: __S(935, __c29, 7),
+          capabilities: __S(1031, __c32, 7),
           id: S.String,
           jurisdiction: S.String,
           name: S.String,
           primaryProcessingCell: S.optional(S.String),
           provider: S.String,
-          reference: __S(936, __c29, 8),
+          reference: __S(1032, __c32, 8),
         }),
       ).annotate({ identifier: "GlobalTrailProjectResponse" });
   }
 }
-function __c30(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          assigneeAccountIds: S.NullOr(__S(928, __c29, 0)),
-          assigneeProfiles: S.optional(S.NullOr(__S(930, __c29, 2))),
-          assignees: S.NullOr(__S(864, __c27, 0)),
-          author: S.optional(__S(929, __c29, 1)),
+          assigneeAccountIds: S.NullOr(__S(1024, __c32, 0)),
+          assigneeProfiles: S.optional(S.NullOr(__S(1026, __c32, 2))),
+          assignees: S.NullOr(__S(960, __c30, 0)),
+          author: S.optional(__S(1025, __c32, 1)),
           authorAccountId: S.String,
           body: S.String,
-          bodyDocument: S.optional(__S(897, __c28, 1)),
-          capabilities: S.optional(__S(931, __c29, 3)),
-          changes: S.optional(__S(934, __c29, 6)),
+          bodyDocument: S.optional(__S(993, __c31, 1)),
+          capabilities: S.optional(__S(1027, __c32, 3)),
+          changes: S.optional(__S(1030, __c32, 6)),
           closedAt: S.NullOr(S.String),
           createdAt: S.String,
           id: S.String,
           intent: S.String,
-          intentDocument: S.optional(__S(897, __c28, 1)),
+          intentDocument: S.optional(__S(993, __c31, 1)),
           isPossiblyPartial: S.optional(S.Boolean),
           lastActivityAt: S.String,
           lastVisitedAt: S.NullOr(S.String),
-          metadata: __S(896, __c28, 0),
+          metadata: __S(992, __c31, 0),
           metadataUpdatedAt: S.String,
           number: S.Number,
           phase: S.String,
           priority: S.String,
-          project: S.optional(__S(937, __c29, 9)),
+          project: S.optional(__S(1033, __c32, 9)),
           projectId: S.String,
-          repoIds: S.NullOr(__S(864, __c27, 0)),
+          repoIds: S.NullOr(__S(960, __c30, 0)),
           status: S.String,
           title: S.String,
           type: S.String,
@@ -3922,7 +4148,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "TrailResponse" });
   }
 }
-function __c31(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3963,7 +4189,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "TrailChangeCreateOutputBody" });
   }
 }
-function __c32(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3985,7 +4211,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DeleteProjectDiscussionMessageRequest" });
   }
 }
-function __c33(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -3993,7 +4219,7 @@ function __c33(j: number): any {
       });
   }
 }
-function __c34(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4010,7 +4236,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "EnableProjectMythosRequest" });
   }
 }
-function __c35(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4039,7 +4265,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "DiscussionDetailResponseBody" });
   }
 }
-function __c36(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4056,7 +4282,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetProjectTrailRequest" });
   }
 }
-function __c37(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4081,7 +4307,7 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(1185, __c37, 1)),
+          items: S.NullOr(__S(1281, __c40, 1)),
           next_cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProjectTrailTimelineResponse" });

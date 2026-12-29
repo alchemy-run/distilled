@@ -90,6 +90,24 @@ export interface SetRepoSecretRequest {
   value: Redacted.Redacted<string>;
 }
 export interface SetRepoSecretResponse {}
+export type MergePatchType = "application/merge-patch+json";
+export interface UpdateRepoPRReviewSettingsRequest {
+  /** Public repository ID: repo_ followed by the repository group ULID. */
+  repo_id: string;
+  /** Whether review agents' findings are posted as reviews on the repository's pull requests. Omitted keeps the setting; null resets it to the default, on. */
+  pr_reviews_enabled?: boolean | null | undefined;
+  /** Media type of the body: a JSON merge patch. */
+  contentType: MergePatchType | (string & {});
+}
+export interface PRReviewSettingsOutputBodySettings {
+  /** Whether review agents' findings are posted as reviews on the repository's pull requests. */
+  pr_reviews_enabled: boolean;
+}
+export interface PRReviewSettingsOutputBody {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  settings: PRReviewSettingsOutputBodySettings;
+}
 export interface UpdateRepoPublicSharingRequest {
   repo_id: string;
   enabled?: boolean | undefined;
@@ -134,6 +152,8 @@ export interface ApiError {
   detail?: string | undefined;
   error: string;
   field?: string | undefined;
+  machine?: string | undefined;
+  reason?: string | undefined;
   repo?: string | undefined;
 }
 export type DeleteRepoSecretError = RepoNotInRegion | EntireOpError;
@@ -218,6 +238,24 @@ export const setRepoSecret: API.OperationMethod<
   span: "SetRepoSecret",
 }));
 
+export type UpdateRepoPRReviewSettingsError = EntireOpError;
+/** Update whether review agents' findings are posted on a repository's pull requests */
+export const updateRepoPRReviewSettings: API.OperationMethod<
+  UpdateRepoPRReviewSettingsRequest,
+  PRReviewSettingsOutputBody,
+  UpdateRepoPRReviewSettingsError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c6, 0) as any as S.Schema<UpdateRepoPRReviewSettingsRequest>,
+  output: __S(26, __c6, 2) as any as S.Schema<PRReviewSettingsOutputBody>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateRepoPRReviewSettings",
+}));
+
 export type UpdateRepoPublicSharingError = RepoNotInRegion | EntireOpError;
 /** Turn repository-wide public sharing on or off The repository-wide opt-in that lets individual sessions in a private repository be shared publicly. Turning it off retracts that visibility, even for sessions already shared. On a GitHub mirror, changing it also requires a live GitHub admin. */
 export const updateRepoPublicSharing: API.OperationMethod<
@@ -226,8 +264,8 @@ export const updateRepoPublicSharing: API.OperationMethod<
   UpdateRepoPublicSharingError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<UpdateRepoPublicSharingRequest>,
-  output: __S(25, __c6, 1) as any as S.Schema<PublicSharingOutputBody>,
+  input: __S(28, __c7, 0) as any as S.Schema<UpdateRepoPublicSharingRequest>,
+  output: __S(29, __c7, 1) as any as S.Schema<PublicSharingOutputBody>,
   errors: [RepoNotInRegion],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -244,8 +282,8 @@ export const updateRepoRunnerSettings: API.OperationMethod<
   UpdateRepoRunnerSettingsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<UpdateRepoRunnerSettingsRequest>,
-  output: __S(30, __c7, 2) as any as S.Schema<RunnerSettingsOutputBody>,
+  input: __S(32, __c8, 0) as any as S.Schema<UpdateRepoRunnerSettingsRequest>,
+  output: __S(34, __c8, 2) as any as S.Schema<RunnerSettingsOutputBody>,
   errors: [RepoNotInRegion],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -262,8 +300,8 @@ export const updateRepoTrailSettings: API.OperationMethod<
   UpdateRepoTrailSettingsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<UpdateRepoTrailSettingsRequest>,
-  output: __S(34, __c8, 2) as any as S.Schema<TrailSettingsOutputBody>,
+  input: __S(36, __c9, 0) as any as S.Schema<UpdateRepoTrailSettingsRequest>,
+  output: __S(38, __c9, 2) as any as S.Schema<TrailSettingsOutputBody>,
   errors: [RepoNotInRegion],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -285,6 +323,8 @@ function __c0(j: number): any {
           detail: S.optional(S.String),
           error: S.String,
           field: S.optional(S.String),
+          machine: S.optional(S.String),
+          reason: S.optional(S.String),
           repo: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApiError" });
@@ -388,6 +428,33 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           repo_id: S.String.pipe(T.Label()),
+          pr_reviews_enabled: S.optional(S.NullOr(S.Boolean)),
+          contentType: S.String.pipe(T.Header("Content-Type")),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/api/v1/repos/{repo_id}/pr-review-settings", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateRepoPRReviewSettingsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          pr_reviews_enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "PRReviewSettingsOutputBodySettings" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          settings: __S(25, __c6, 1),
+        }),
+      ).annotate({ identifier: "PRReviewSettingsOutputBody" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          repo_id: S.String.pipe(T.Label()),
           enabled: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -406,7 +473,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "PublicSharingOutputBody" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -429,12 +496,12 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          settings: __S(29, __c7, 1),
+          settings: __S(33, __c8, 1),
         }),
       ).annotate({ identifier: "RunnerSettingsOutputBody" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -455,7 +522,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          settings: __S(33, __c8, 1),
+          settings: __S(37, __c9, 1),
         }),
       ).annotate({ identifier: "TrailSettingsOutputBody" });
   }
