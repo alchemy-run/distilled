@@ -25157,9 +25157,9 @@ export interface PostMetricRequestBehavior {
   capValue?: number | undefined;
   /** Controls the conversion window for the metric */
   windowSettings?: PostMetricRequestBehaviorWindowSettings | undefined;
-  /** The start of a Conversion Window relative to the exposure date, in hours. This is equivalent to the [Conversion Delay](/app/metrics/legacy/#conversion-delay). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
+  /** The start of a Conversion Window relative to the exposure date, in hours. This is equivalent to the [Metric Delay](/app/metrics/legacy#metric-delay). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
   conversionWindowStart?: number | undefined;
-  /** The end of a [Conversion Window](/app/metrics/legacy/#conversion-window) relative to the exposure date, in hours. This is equivalent to the [Conversion Delay](/app/metrics/legacy/#conversion-delay) + Conversion Window Hours settings in the UI. In other words, if you want a 48 hour window starting after 24 hours, you would set conversionWindowStart to 24 and conversionWindowEnd to 72 (24+48). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
+  /** The end of a [Conversion Window](/app/metrics/legacy#metric-windows) relative to the exposure date, in hours. This is equivalent to the [Metric Delay](/app/metrics/legacy#metric-delay) + Conversion Window settings in the UI. In other words, if you want a 48 hour window starting after 24 hours, you would set conversionWindowStart to 24 and conversionWindowEnd to 72 (24+48). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
   conversionWindowEnd?: number | undefined;
   /** Controls the bayesian prior for the metric. If omitted, organization defaults will be used. */
   priorSettings?: CreateBulkImportFactRequestFactMetricsItemDataPriorSettings | undefined;
@@ -25182,7 +25182,7 @@ export interface PostMetricRequestSql {
   conversionSQL: string;
   /** Custom user level aggregation for your metric (default: `SUM(value)`) */
   userAggregationSQL?: string | undefined;
-  /** The metric ID for a [denominator metric for funnel and ratio metrics](/app/metrics/legacy/#denominator-ratio--funnel-metrics) */
+  /** The metric ID for a [denominator metric for funnel and ratio metrics](/app/metrics/legacy#denominator-ratio-funnel-metrics) */
   denominatorMetricId?: string | undefined;
 }
 export type PostMetricRequestSqlBuilderIdentifierTypeColumnsItem =
@@ -27496,9 +27496,9 @@ export interface PutMetricRequestBehavior {
   capValue?: number | undefined;
   /** Controls the conversion window for the metric */
   windowSettings?: PutMetricRequestBehaviorWindowSettings | undefined;
-  /** The start of a Conversion Window relative to the exposure date, in hours. This is equivalent to the [Conversion Delay](/app/metrics/legacy/#conversion-delay). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
+  /** The start of a Conversion Window relative to the exposure date, in hours. This is equivalent to the [Metric Delay](/app/metrics/legacy#metric-delay). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
   conversionWindowStart?: number | undefined;
-  /** The end of a [Conversion Window](/app/metrics/legacy/#conversion-window) relative to the exposure date, in hours. This is equivalent to the [Conversion Delay](/app/metrics/legacy/#conversion-delay) + Conversion Window Hours settings in the UI. In other words, if you want a 48 hour window starting after 24 hours, you would set conversionWindowStart to 24 and conversionWindowEnd to 72 (24+48). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
+  /** The end of a [Conversion Window](/app/metrics/legacy#metric-windows) relative to the exposure date, in hours. This is equivalent to the [Metric Delay](/app/metrics/legacy#metric-delay) + Conversion Window settings in the UI. In other words, if you want a 48 hour window starting after 24 hours, you would set conversionWindowStart to 24 and conversionWindowEnd to 72 (24+48). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
   conversionWindowEnd?: number | undefined;
   /** Controls the bayesian prior for the metric. If omitted, organization defaults will be used. */
   priorSettings?: CreateBulkImportFactRequestFactMetricsItemDataPriorSettings | undefined;
@@ -27521,7 +27521,7 @@ export interface PutMetricRequestSql {
   conversionSQL?: string | undefined;
   /** Custom user level aggregation for your metric (default: `SUM(value)`) */
   userAggregationSQL?: string | undefined;
-  /** The metric ID for a [denominator metric for funnel and ratio metrics](/app/metrics/legacy/#denominator-ratio--funnel-metrics) */
+  /** The metric ID for a [denominator metric for funnel and ratio metrics](/app/metrics/legacy#denominator-ratio-funnel-metrics) */
   denominatorMetricId?: string | undefined;
 }
 export type PutMetricRequestSqlBuilderIdentifierTypeColumnsItem =
