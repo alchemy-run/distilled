@@ -32,6 +32,34 @@ program.pipe(Effect.provide(Live), Effect.runPromise).then(console.log);
 
 With no version in `apiBaseUrl`, the daemon uses its own API version. To pin one, add it to the URL: `http://localhost/v1.56`.
 
+To opt into API version negotiation, supply your maximum supported version
+and an unversioned base URL (which can include a proxy prefix):
+
+```ts
+const HttpLive = NodeHttpClient.layerNodeHttpOptions({
+  socketPath: "/var/run/docker.sock",
+});
+const Live = Docker.fromNegotiatedApiKey({
+  apiBaseUrl: "http://localhost",
+  maxApiVersion: "1.57",
+}).pipe(Layer.provideMerge(HttpLive));
+```
+
+Building the layer makes one unversioned `GET /version`, then uses the
+lower of the configured maximum and the daemon's reported `ApiVersion`.
+The daemon must also report `MinAPIVersion`; a version below it or an
+invalid report fails the layer. Choosing a version does not guarantee that
+every generated operation or field is supported by that daemon.
+An optional bearer key requires HTTPS with negotiated credentials.
+`fromApiKey` and `CredentialsFromEnv` keep their existing behavior.
+
+The discovery call disables SDK retries, rejects non-2xx responses before
+core follows redirects, and supplies Fetch with `redirect: "error"` and no
+ambient default headers. A supplied HTTP client must not follow redirects,
+retry or change the request's destination internally; the layer does not
+replace or configure the client's transport, and it does not change the
+redirect or retry policy of subsequent operations.
+
 ## Auth
 
 The local socket needs no credentials. `Docker.CredentialsFromEnv` reads two optional variables:

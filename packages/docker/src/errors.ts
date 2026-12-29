@@ -45,6 +45,17 @@ export class DockerParseError
     cause: Schema.Unknown,
   }).pipe(Category.withParseError) {}
 
+/** A failed version discovery or an incompatible daemon version, while
+ * building negotiated credentials. Never carries the response or a token. */
+export class DockerVersionNegotiationError
+  extends /*@__PURE__*/ Schema.TaggedError<DockerVersionNegotiationError>()(
+    "DockerVersionNegotiationError",
+    {
+      reason: Schema.Literals(["DiscoveryFailed", "InvalidDaemonVersion", "IncompatibleVersion"]),
+      status: /*@__PURE__*/ Schema.optional(Schema.Number),
+    },
+  ) {}
+
 /**
  * The errors declared on the Docker service: any operation can return them,
  * and every generated operation lists them as its `serviceErrors`. Today that
