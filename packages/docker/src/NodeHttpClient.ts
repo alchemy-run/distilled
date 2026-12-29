@@ -6,7 +6,6 @@
  * SSH and Docker CLI contexts require a different transport.
  */
 
-import { validateHeaderName, validateHeaderValue } from "node:http";
 import { homedir } from "node:os";
 import { createSecureContext } from "node:tls";
 import { reveal } from "@distilled.cloud/core/redacted";
@@ -15,12 +14,13 @@ import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
 import * as NodePath from "@effect/platform-node/NodePath";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientError from "effect/http/HttpClientError";
 import * as Layer from "effect/Layer";
 import type * as Redacted from "effect/Redacted";
+import * as Str from "effect/String";
 import { fromApiKey } from "./credentials.ts";
 import * as Endpoint from "./Endpoint.ts";
-import { deniedRequest, guardedHttpClient } from "./http.ts";
+import { guardedHttpClient } from "./http.ts";
+import { validateNativeHeaders } from "./nativeHeaders.ts";
 
 export { DockerEndpointError, UnixSocketOptions } from "./Endpoint.ts";
 
@@ -53,31 +53,12 @@ export interface DockerHostOptions {
   readonly tls?: TcpOptions["tls"];
 }
 
-// Node's request constructor can throw synchronously for malformed headers.
-// Keep its native validators at the actual wire boundary, in the typed channel.
 const guardedHttp = (origin: string, agent: NodeHttpClient.HttpAgentOptions) =>
   Layer.effect(
     HttpClient.HttpClient,
     Effect.map(HttpClient.HttpClient, (client) =>
       guardedHttpClient(origin, client).pipe(
-        HttpClient.mapRequestEffect((request) =>
-          Effect.try({
-            try: () => {
-              for (const [name, value] of Object.entries(request.headers)) {
-                validateHeaderName(name);
-                validateHeaderValue(name, value);
-              }
-              return request;
-            },
-            catch: () =>
-              new HttpClientError.HttpClientError({
-                reason: new HttpClientError.EncodeError({
-                  request: deniedRequest(request, origin),
-                  description: "Invalid Docker Engine request header",
-                }),
-              }),
-          }),
-        ),
+        HttpClient.mapRequestEffect(validateNativeHeaders(origin)),
       ),
     ),
   ).pipe(Layer.provide(NodeHttpClient.layerNodeHttpOptions(agent)));
@@ -135,7 +116,7 @@ export const layerTcp = (options: TcpOptions) =>
   Layer.unwrap(
     Effect.gen(function* () {
       const endpoint = yield* Endpoint.resolveHttpEndpoint(options);
-      if (options.tls !== undefined && !endpoint.origin.startsWith("https://")) {
+      if (options.tls !== undefined && !Str.startsWith(endpoint.origin, "https://")) {
         return yield* Endpoint.invalidConfig("InvalidHost");
       }
       const agent = options.tls === undefined ? {} : yield* tlsAgent(options.tls);

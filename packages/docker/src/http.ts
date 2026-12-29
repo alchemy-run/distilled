@@ -1,7 +1,11 @@
 /** Shared Engine HTTP policy and scoped requests. */
 
 import * as API from "@distilled.cloud/core/api";
+import { ConfigError } from "@distilled.cloud/core/config";
+import { InvalidInput } from "@distilled.cloud/core/protocol-http";
+import { SdkError } from "@distilled.cloud/core/sdk-error";
 import { execute, withoutCredentials } from "@distilled.cloud/core/send";
+import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -13,6 +17,24 @@ import * as Url from "effect/http/Url";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Scope from "effect/Scope";
+import * as Str from "effect/String";
+
+/** The generic operation type does not separate encode and response errors.
+ * Preserve known typed pre-send failures and never expose unknown material. */
+export const encodeRequest = <I, O, E, R>(operation: API.OperationMethod<I, O, E, R>, input: I) =>
+  API.encodeRequest(operation, input).pipe(
+    Effect.mapError((error) => {
+      if (
+        error instanceof SdkError ||
+        error instanceof ConfigError ||
+        error instanceof InvalidInput
+      ) {
+        return error;
+      }
+      if (HttpClientError.isHttpClientError(error)) return withoutCredentials(error);
+      return new SdkError({ message: "Could not encode Docker Engine request" });
+    }),
+  );
 
 /** Keep Docker authorization headers out of opt-in HTTP span attributes,
  * including when a caller has replaced Effect's default redaction list.
@@ -98,7 +120,7 @@ export const openUpgrade = <I, O, E, R>(operation: API.OperationMethod<I, O, E, 
     const connectionScope = yield* Scope.fork(yield* Effect.scope);
     return yield* Effect.gen(function* () {
       const client = yield* scopedHttpClient;
-      const request = HttpClientRequest.upgrade(yield* API.encodeRequest(operation, input), "tcp");
+      const request = HttpClientRequest.upgrade(yield* encodeRequest(operation, input), "tcp");
       const response = yield* execute(client, request);
       if (response.status !== 101) {
         return yield* withoutCredentials(
@@ -111,10 +133,12 @@ export const openUpgrade = <I, O, E, R>(operation: API.OperationMethod<I, O, E, 
           }),
         );
       }
-      const connection = response.headers.connection
-        ?.split(",")
-        .some((token) => token.trim().toLowerCase() === "upgrade");
-      if (!connection || response.headers.upgrade?.trim().toLowerCase() !== "tcp") {
+      const normalizeToken = (token: string) => Str.toLowerCase(Str.trim(token));
+      const connection = Arr.some(
+        Str.split(response.headers.connection ?? "", ","),
+        (token) => normalizeToken(token) === "upgrade",
+      );
+      if (!connection || normalizeToken(response.headers.upgrade ?? "") !== "tcp") {
         return yield* withoutCredentials(
           new HttpClientError.HttpClientError({
             reason: new HttpClientError.DecodeError({

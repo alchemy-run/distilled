@@ -1,9 +1,18 @@
+import * as API from "@distilled.cloud/core/api";
+import { ConfigError } from "@distilled.cloud/core/config";
+import { InvalidInput } from "@distilled.cloud/core/protocol-http";
+import * as Retry from "@distilled.cloud/core/retry";
+import * as S from "@distilled.cloud/core/schema";
+import { SdkError } from "@distilled.cloud/core/sdk-error";
+import * as T from "@distilled.cloud/core/trait";
 import * as Docker from "@distilled.cloud/docker";
 import * as Endpoint from "@distilled.cloud/docker/Endpoint";
 import * as Streams from "@distilled.cloud/docker/Streams";
+import * as Cause from "effect/Cause";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as EffectHeaders from "effect/http/Headers";
@@ -47,11 +56,11 @@ it("negotiates credentials once using an injected HTTP client and skips discover
   await Effect.runPromise(
     run.pipe(
       Effect.provide(
-        Layer.provideMerge(Endpoint.layerCredentials({ origin, apiVersion: "1.42" }), client),
+        Layer.provideMerge(Endpoint.layerCredentials({ origin, apiVersion: "01.0042" }), client),
       ),
     ),
   );
-  expect(paths).toEqual(["/v1.42/_ping", "/v1.42/_ping"]);
+  expect(paths).toEqual(["/v01.0042/_ping", "/v01.0042/_ping"]);
 });
 
 it("does not retry failed version discovery even with a caller retry policy", async () => {
@@ -112,13 +121,15 @@ it("uses the portable credentials layer with Fetch and preserves the configured 
       ),
     ),
   ).toBe("OK");
-  expect(paths).toEqual(["/version", "/v1.56/_ping"]);
+  expect(paths).toEqual(["/version", "/v1.57/_ping"]);
 });
 
 it("validates versions safely, compares numeric pairs, and refuses incompatible daemon minima", async () => {
   for (const { api, minimum, expected, reason } of [
     { api: "0.100056", minimum: "0.1", expected: "/v0.100056/_ping" },
-    { api: "1.58", minimum: "1.57", reason: "IncompatibleVersion" },
+    { api: "1.58", minimum: "1.57", expected: "/v1.57/_ping" },
+    { api: "1.58", minimum: "1.58", reason: "IncompatibleVersion" },
+    { api: "1.57e0", minimum: "1.40", reason: "InvalidDaemonVersion" },
     { api: "9007199254740992.1", minimum: "1.1", reason: "InvalidDaemonVersion" },
     { api: "1.44", minimum: "1.9007199254740992", reason: "InvalidDaemonVersion" },
   ]) {
@@ -153,6 +164,17 @@ it("validates versions safely, compares numeric pairs, and refuses incompatible 
     expect(error._tag).toBe("ConfigError");
   }
   expect(paths).toEqual([]);
+  for (const options of [
+    { socketPath: "relative.sock" },
+    { socketPath: "/tmp/docker.sock", apiBaseUrl: "not a URL" },
+    { socketPath: "/tmp/docker.sock", apiVersion: "bad" },
+  ]) {
+    expect(
+      await Effect.runPromise(Endpoint.resolveUnixSocket(options).pipe(Effect.flip)),
+    ).toMatchObject({
+      _tag: "ConfigError",
+    });
+  }
 });
 
 it("refuses a discovery redirect without sending a request to the indicated origin", async () => {
@@ -227,6 +249,15 @@ it("fails closed on source and file errors, and reads a saved context from DOCKE
   );
   const defaults = { defaultHost: "unix:///default.sock", homeDirectory: "/home/user" };
   const noFs = Layer.merge(FileSystem.layerNoop({}), Path.layer);
+  for (const context of ["production", "default"]) {
+    const error = await Effect.runPromise(
+      Endpoint.resolveEnvironment({
+        ...defaults,
+        env: { DOCKER_CONTEXT: context, DOCKER_HOST: "unix:///fixture.sock" },
+      }).pipe(Effect.provide(noFs), Effect.flip),
+    );
+    expect(error).toMatchObject({ _tag: "ConfigError", message: "UnsupportedContext" });
+  }
   const sourceError = await Effect.runPromise(
     Endpoint.resolveEnvironment(defaults).pipe(
       Effect.provide(noFs),
@@ -285,6 +316,64 @@ const header = (type: number, size: number) => {
 const frame = (type: number, bytes: Uint8Array) => join(header(type, bytes.length), bytes);
 const decode = (chunks: ReadonlyArray<Uint8Array>) =>
   Streams.demultiplex(Stream.fromIterable(chunks)).pipe(Stream.runCollect);
+
+class EncoderFixtureRetry extends Retry.makeRetryService("Docker/EncoderFixtureRetry") {}
+
+it("preserves typed encoder failures and sanitizes unknown failures without sending a request", async () => {
+  const known = [
+    new ConfigError({ message: "Synthetic configuration error" }),
+    new InvalidInput({ member: "fixture", message: "Synthetic invalid input" }),
+    new SdkError({ message: "Synthetic SDK failure" }),
+  ];
+  const unknown = { synthetic: "private-encoder-fixture" };
+  const request = HttpClientRequest.post(origin).pipe(
+    HttpClientRequest.setHeader("authorization", "Bearer private-encoder-fixture"),
+  );
+  const httpError = new HttpClientError.HttpClientError({
+    reason: new HttpClientError.EncodeError({
+      request,
+      description: "Synthetic HTTP encoding error",
+    }),
+  });
+  let calls = 0;
+  const client = Layer.succeed(
+    HttpClient.HttpClient,
+    HttpClient.make((request) => {
+      calls++;
+      return Effect.succeed(HttpClientResponse.fromWeb(request, new Response("unexpected")));
+    }),
+  );
+  const fixture = (encoder: Effect.Effect<never, unknown>) => {
+    const operation = API.make(() => ({
+      input: S.Struct({}).pipe(T.Http({ method: "POST", uri: "/fixture" })),
+      output: S.Struct({}),
+      operationName: "EncodeFixture",
+      protocol: {
+        encode: () => encoder,
+        decode: () => Effect.succeed({}),
+      },
+      retry: EncoderFixtureRetry,
+    }));
+    return Streams.response(operation, {}).pipe(Stream.runDrain, Effect.provide(client));
+  };
+  const run = (error: unknown) => Effect.runPromise(fixture(Effect.fail(error)).pipe(Effect.flip));
+  for (const error of known) expect(await run(error)).toBe(error);
+  const sanitized = await run(unknown);
+  expect(sanitized).toMatchObject({
+    _tag: "SdkError",
+    message: "Could not encode Docker Engine request",
+  });
+  expect(JSON.stringify(sanitized)).not.toContain(unknown.synthetic);
+  const http = await run(httpError);
+  expect(HttpClientError.isHttpClientError(http)).toBe(true);
+  if (HttpClientError.isHttpClientError(http)) {
+    expect(http.reason.request.headers.authorization).not.toContain(unknown.synthetic);
+  }
+  const interrupted = await Effect.runPromiseExit(fixture(Effect.interrupt));
+  expect(Exit.isFailure(interrupted)).toBe(true);
+  if (Exit.isFailure(interrupted)) expect(Cause.hasInterruptsOnly(interrupted.cause)).toBe(true);
+  expect(calls).toBe(0);
+});
 
 it("preserves binary, zero-length, multiple and split frames for every input boundary", async () => {
   const all = join(

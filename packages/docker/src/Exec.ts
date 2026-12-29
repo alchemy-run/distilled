@@ -50,12 +50,7 @@ export const inspectExit = (input: ExecInspectRequest) =>
       return yield* new DockerExecError({ reason: "InvalidInspection" });
     }
     if (state.Running) return yield* new DockerExecError({ reason: "Running" });
-    if (
-      state.ExitCode === undefined ||
-      !Number.isSafeInteger(state.ExitCode) ||
-      state.ExitCode < 0
-    ) {
-      return yield* new DockerExecError({ reason: "InvalidInspection" });
-    }
-    return state.ExitCode;
+    return yield* Schema.decodeUnknownEffect(Schema.Natural)(state.ExitCode).pipe(
+      Effect.mapError(() => new DockerExecError({ reason: "InvalidInspection" })),
+    );
   });

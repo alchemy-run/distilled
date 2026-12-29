@@ -24,8 +24,10 @@ allowBuilds:
 blockExoticSubdeps: false
 
 catalog:
+  "@effect/platform-bun": "~4.2.0"
   "@effect/platform-node": "~4.2.0"
   "@oxc-project/types": "^0.153.0"
+  "@types/bun": "1.5.0"
   "@types/node": "26.6.5"
   "@alchemy.run/aws": "https://pkg.alchemy.run/@alchemy.run/aws/branch:main"
   "@alchemy.run/cloudflare": "https://pkg.alchemy.run/@alchemy.run/cloudflare/branch:main"
@@ -55,6 +57,7 @@ catalog:
 
 # Effect releases newer than the minimum release age.
 minimumReleaseAgeExclude:
+  - "@effect/platform-bun@4.2.0"
   - "@effect/platform-node-shared@4.2.0"
   - "@effect/platform-node@4.2.0"
   - effect@4.2.0

@@ -280,12 +280,13 @@ it("reports only the exact terminated exec's real exit code", async () => {
   const reports: Array<unknown> = [
     { ID: id, Running: false, ExitCode: 0 },
     { ID: id, Running: false, ExitCode: 7 },
-    { ID: id, Running: true, ExitCode: 0 },
+    { ID: id, Running: true, ExitCode: -1 },
     { ID: id, Running: false },
     { ID: "other", Running: false, ExitCode: 0 },
     { ID: id, ExitCode: 0 },
     { ID: id, Running: false, ExitCode: -1 },
     { ID: id, Running: false, ExitCode: 1.5 },
+    { ID: id, Running: false, ExitCode: 9007199254740992 },
     null,
   ];
   let calls = 0;

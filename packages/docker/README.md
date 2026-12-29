@@ -21,8 +21,26 @@ Effect.runPromise(containers);
 ```
 
 Install `@effect/platform-node` alongside `@distilled.cloud/docker` and `effect`
-for this Node/Bun transport. The package root remains an independent,
-generated HTTP SDK usable with other Effect HTTP clients (including workers).
+for the Node adapter. It also supports upgraded connections on Bun through
+Bun's Node compatibility layer.
+
+For native Bun REST and streaming HTTP responses, install
+`@effect/platform-bun` and use the independent Bun subpath with the same
+generated calls:
+
+```ts
+import * as Docker from "@distilled.cloud/docker";
+import * as DockerBunHttpClient from "@distilled.cloud/docker/BunHttpClient";
+import * as Effect from "effect/Effect";
+
+const Live = DockerBunHttpClient.layerFromEnvironment();
+const containers = Docker.listContainer({ all: true }).pipe(Effect.provide(Live));
+Effect.runPromise(containers);
+```
+
+Both platform packages are optional peers. The package root remains an
+independent, generated HTTP SDK usable with other Effect clients, including
+workers, without either platform package.
 
 ## Use a platform-independent HTTP client
 
@@ -51,24 +69,7 @@ Effect.runPromise(containers);
 
 Fetch supplies the HTTP transport, not Unix sockets or client certificates.
 Use a platform-specific HTTP client for those capabilities. The Endpoint
-module does not import the Node adapter or require its optional peer.
-
-Bun applications can instead supply Effect's native Bun client from
-`@effect/platform-bun`, which supports Unix sockets and TLS options:
-
-```ts
-import * as DockerEndpoint from "@distilled.cloud/docker/Endpoint";
-import * as BunHttpClient from "@effect/platform-bun/BunHttpClient";
-import * as Layer from "effect/Layer";
-
-const Live = DockerEndpoint.layer({ origin: "http://localhost" }).pipe(
-  Layer.provide(
-    BunHttpClient.layerOptions({ unix: "/var/run/docker.sock", redirect: "error" }),
-  ),
-);
-```
-
-This optional client is supplied by the application, not installed by the SDK.
+module does not import either platform adapter or require its optional peer.
 
 `Endpoint.layer` supplies both credentials and the guarded client; it refuses
 requests to another origin and prevents Fetch from implicitly following
@@ -80,25 +81,28 @@ body or an agent's client TLS identity.
 and version discovery; it does not guard subsequent calls by itself.
 Native Fetch and Bun's Fetch-based client support REST and streaming
 responses, not the Engine's TCP upgrade. For upgraded sessions on Node.js
-or Bun, use the Node adapter.
+or Bun, use the Node adapter. The Bun adapter refuses non-Bun runtimes
+rather than falling back to another transport.
 
 ## Engine endpoints, sockets and versions
 
-`layerFromEnvironment()` recognizes `DOCKER_HOST` (`unix://`, `npipe://` and
-`tcp://`), `DOCKER_API_VERSION`, `DOCKER_TLS_VERIFY` and `DOCKER_CERT_PATH`.
+Both adapters recognize `DOCKER_HOST` (`unix://` and `tcp://`),
+`DOCKER_API_VERSION`, `DOCKER_TLS_VERIFY` and `DOCKER_CERT_PATH`. Only the Node
+adapter supports Windows named pipes (`npipe://`); the native Bun adapter
+rejects them at setup.
 For TLS-verified TCP it loads `ca.pem`, `cert.pem` and `key.pem` from
 `DOCKER_CERT_PATH`, then `DOCKER_CONFIG`, falling back to `~/.docker`.
 A nonempty `DOCKER_TLS_VERIFY` value (including `0`) enables verification.
 TLS requested without verification is refused by the environment helper rather
 than silently using plaintext. Without an explicit
 host, it uses the local socket (`/var/run/docker.sock` on Unix, the Docker
-named pipe on Windows).
+named pipe on Windows with the Node adapter).
 The connection is made directly to Docker Engine; no Docker CLI executable
 is involved.
 
 New endpoint layers probe the daemon's unversioned `/version` endpoint **once
 per Layer construction**, use the lower of the daemon's supported API and
-the generated SDK's API (`1.56`), and reject incompatible minimum versions.
+the generated SDK's API (`1.57`), and reject incompatible minimum versions.
 An explicit version skips the probe. Negotiation does not retry or follow
 redirects and does not make unsupported operations available on an older daemon.
 For example:
@@ -122,19 +126,22 @@ const fromHost = DockerNodeHttpClient.layerDockerHost({
 });
 ```
 
-Here `caPem`, `clientCertPem` and `clientKeyPem` are PEM values supplied by
-the application. A client private key may be passed as a redacted string
-(the original Node TLS key type remains supported). The environment helper
+The Bun adapter exposes the same layer constructors for its supported
+transports. Here `caPem`, `clientCertPem` and `clientKeyPem` are PEM strings
+supplied by the application. A client private key may be passed as a redacted
+string (the original Node TLS key type remains supported). The environment helper
 keeps its private key redacted until constructing the native TLS context.
 Malformed client key/certificate material fails during layer setup;
 certificate trust and hostname checks still occur at the TLS handshake.
 `layerTcp` also accepts an optional redacted `apiKey` for HTTPS reverse
 proxies. A bearer token on plain HTTP is rejected.
-The Node/Bun transport refuses cross-origin requests (including redirected
-generated operations) before the native agent sends them, while preserving
-same-origin HTTP behavior. Invalid outgoing headers fail as typed HTTP
-encoding errors. Docker authorization and registry headers remain redacted
-in opt-in HTTP span header capture.
+Both transports refuse cross-origin requests (including redirected generated
+operations) before the second request is sent, while preserving same-origin
+HTTP behavior. The native Bun layer fixes its Unix socket, TLS options and
+redirect policy, disables proxy and native verbose logging, and does not use
+inherited connection sessions or default headers. Invalid outgoing headers
+fail as typed HTTP errors. Docker authorization and registry headers remain redacted in
+opt-in HTTP span header capture.
 
 For compatibility, `layerUnixSocket({ socketPath })` without `apiVersion`
 preserves the SDK's original fixed API base URL (`http://localhost/v1.56`).
@@ -170,9 +177,10 @@ const frames = DockerStreams.demultiplex(bytes);
 The stream uses the generated request encoder and the same endpoint and
 credentials. It preserves Docker's raw bytes (including multiplexed log
 frames), and fails with Effect HTTP errors with request credentials redacted.
-Request encoding can also fail before sending. Core's `API.encodeRequest`
-exposes those failures as `unknown` because the operation type does not
-distinguish pre-send errors from response errors.
+Request encoding can also fail before sending. These helpers preserve the
+generated encoder's `ConfigError`, `InvalidInput`, `SdkError` and redacted
+`HttpClientError` failures; an unrecognized encoding failure becomes an
+`SdkError` without exposing its contents.
 The request and body are scoped to the stream; interruption or early
 termination releases the response, not the shared client layer. There is no
 automatic retry or redirect following in this helper; any custom client
@@ -187,7 +195,9 @@ malformed frame, retains at most one incomplete frame, and caps the declared
 payload at 16 MiB per frame (not per HTTP chunk or per stream). Use raw
 `bytes` instead for TTY streams.
 The raw HTTP helper does not translate HTTP failures into the generated
-Docker error union. For upgraded sessions, use the following APIs instead.
+Docker error union or interpret progress events such as an embedded error in
+an HTTP 200 response. It does not change generated upload body contracts.
+For upgraded sessions, use the following APIs instead.
 
 ## Attached exec and container sessions
 
@@ -244,8 +254,8 @@ not necessarily the remote process.
 
 The upgrade helper accepts only a confirmed HTTP 101 TCP upgrade, never
 replays a failed start or attach, and rejects legacy 200 hijacks. HTTP
-failures use credential-redacted Effect HTTP errors; generated request
-encoding retains its `unknown` error channel. `Exec.inspectExit` performs
+failures use credential-redacted Effect HTTP errors; the generated request
+encoder's typed failures are handled as above. `Exec.inspectExit` performs
 one inspection, requires the same full exec ID and a confirmed stopped
 process with a valid integer exit code, and returns nonzero codes as results.
 A running or incomplete inspection is a typed `DockerExecError`; the caller

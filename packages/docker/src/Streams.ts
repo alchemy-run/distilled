@@ -19,7 +19,7 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Pull from "effect/Pull";
 import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
-import { scopedHttpClient } from "./http.ts";
+import { encodeRequest, scopedHttpClient } from "./http.ts";
 
 /**
  * Run a generated Engine request while consuming its body as raw bytes.
@@ -28,8 +28,8 @@ import { scopedHttpClient } from "./http.ts";
  * the supplied Engine Layer. Non-2xx responses fail with the Effect HTTP
  * status error, with credentials redacted by core. This helper does not retry
  * or follow redirects; custom HttpClients must not do so implicitly.
- * Before sending, encoding can fail with the errors of API.encodeRequest
- * (whose error type is unknown); HTTP failures remain HttpClientError values.
+ * Before sending, the generated encoder's known failures remain typed;
+ * unrecognized failures become SdkError without exposing their contents.
  * Docker-specific error decoding is only available on generated operations.
  * @example
  * import * as Docker from "@distilled.cloud/docker";
@@ -43,7 +43,7 @@ export const response = <I, O, E, R>(operation: API.OperationMethod<I, O, E, R>,
     HttpClientResponse.stream(
       Effect.gen(function* () {
         const client = yield* scopedHttpClient;
-        const request = yield* API.encodeRequest(operation, input);
+        const request = yield* encodeRequest(operation, input);
         const result = yield* execute(client, request);
         return yield* HttpClientResponse.filterStatusOk(result).pipe(
           Effect.mapError(withoutCredentials),

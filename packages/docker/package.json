@@ -61,6 +61,11 @@
       "bun": "./src/NodeHttpClient.ts",
       "default": "./lib/NodeHttpClient.js"
     },
+    "./BunHttpClient": {
+      "types": "./lib/BunHttpClient.d.ts",
+      "bun": "./src/BunHttpClient.ts",
+      "default": "./lib/BunHttpClient.js"
+    },
     "./Exec": {
       "types": "./lib/Exec.d.ts",
       "bun": "./src/Exec.ts",
@@ -105,14 +110,20 @@
   },
   "devDependencies": {
     "@distilled.cloud/dev": "workspace:*",
+    "@effect/platform-bun": "catalog:",
     "@effect/platform-node": "catalog:",
+    "@types/bun": "catalog:",
     "@types/node": "catalog:"
   },
   "peerDependencies": {
+    "@effect/platform-bun": "catalog:",
     "@effect/platform-node": "catalog:",
     "effect": "catalog:"
   },
   "peerDependenciesMeta": {
+    "@effect/platform-bun": {
+      "optional": true
+    },
     "@effect/platform-node": {
       "optional": true
     }

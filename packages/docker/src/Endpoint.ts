@@ -7,34 +7,44 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { lenient } from "@distilled.cloud/core/response-validation";
-import { loadModule } from "@distilled.cloud/core/sdk-error";
+import { loadModule, SdkError } from "@distilled.cloud/core/sdk-error";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as HttpClient from "effect/http/HttpClient";
 import * as Url from "effect/http/Url";
 import * as Layer from "effect/Layer";
+import * as Order from "effect/Order";
 import * as Path from "effect/Path";
 import * as Redacted from "effect/Redacted";
+import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
+import * as Str from "effect/String";
 import { Credentials, DEFAULT_API_BASE_URL, fromApiKey } from "./credentials.ts";
 import { guardedHttpClient, scopedHttpClient } from "./http.ts";
 import * as Retry from "./retry.ts";
 
-const LATEST_GENERATED_API = DEFAULT_API_BASE_URL.split("/v").at(-1)!;
+// The pinned Engine Swagger describes v1.57. The legacy fixed credentials
+// default (v1.56) is a separate compatibility contract, not the negotiation cap.
+const LATEST_GENERATED_API = "1.57";
 
 /** A version whose two components can be compared without numeric collisions. */
+const VersionPart = Schema.NumberFromString.check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(0));
+const VersionParts = Schema.String.check(Schema.isPattern(/^\d{1,16}\.\d{1,16}$/)).pipe(
+  Schema.decodeTo(Schema.TemplateLiteralParser([VersionPart, ".", VersionPart])),
+);
+const decodeVersionParts = Schema.decodeUnknownResult(VersionParts);
+const compareVersions = Order.Tuple([Order.Number, Order.String, Order.Number]);
+
+/** Keep the public version configuration and its wire spelling as strings. */
 export const ApiVersion = Schema.String.check(
-  Schema.isPattern(/^\d{1,16}\.\d{1,16}$/),
-  Schema.makeFilter((value) =>
-    value.split(".").every((part) => Number.isSafeInteger(Number(part))),
-  ),
+  Schema.makeFilter((value) => Result.isSuccess(decodeVersionParts(value))),
 );
 
 const ApiVersionOption = Schema.Union([Schema.Literal("auto"), ApiVersion]);
 const DaemonVersion = Schema.Struct({
-  ApiVersion,
-  MinAPIVersion: Schema.optional(ApiVersion),
+  ApiVersion: Schema.String,
+  MinAPIVersion: Schema.optional(Schema.String),
 });
 
 /** Negotiation failed because the daemon's version report was invalid or incompatible. */
@@ -78,12 +88,6 @@ export const resolveHttpEndpoint = (options: HttpEndpointOptions) =>
     };
   });
 
-const compareVersions = (left: string, right: string) => {
-  const [leftMajor, leftMinor] = left.split(".").map(Number);
-  const [rightMajor, rightMinor] = right.split(".").map(Number);
-  return leftMajor! === rightMajor! ? leftMinor! - rightMinor! : leftMajor! - rightMajor!;
-};
-
 /**
  * Supply Docker Credentials using the caller's Effect HTTP client. Automatic
  * negotiation makes one unversioned GET /version per layer construction and
@@ -117,18 +121,25 @@ export const layerCredentials = (options: HttpEndpointOptions) =>
       const daemon = yield* Schema.decodeUnknownEffect(DaemonVersion)(version).pipe(
         Effect.mapError(() => new DockerEndpointError({ reason: "InvalidDaemonVersion" })),
       );
-      const selected =
-        compareVersions(daemon.ApiVersion, LATEST_GENERATED_API) < 0
-          ? daemon.ApiVersion
-          : LATEST_GENERATED_API;
-      if (
-        daemon.MinAPIVersion !== undefined &&
-        compareVersions(daemon.MinAPIVersion, selected) > 0
-      ) {
-        return yield* new DockerEndpointError({ reason: "IncompatibleVersion" });
+      const readVersion = (value: string) =>
+        Schema.decodeUnknownEffect(VersionParts)(value).pipe(
+          Effect.mapError(() => new DockerEndpointError({ reason: "InvalidDaemonVersion" })),
+        );
+      const advertised = yield* readVersion(daemon.ApiVersion);
+      const generated = yield* Schema.decodeUnknownEffect(VersionParts)(LATEST_GENERATED_API).pipe(
+        Effect.mapError(() => new SdkError({ message: "Invalid generated Docker API version" })),
+      );
+      const olderDaemon = compareVersions(advertised, generated) < 0;
+      const selected = olderDaemon ? advertised : generated;
+      if (daemon.MinAPIVersion !== undefined) {
+        const minimum = yield* readVersion(daemon.MinAPIVersion);
+        if (compareVersions(minimum, selected) > 0) {
+          return yield* new DockerEndpointError({ reason: "IncompatibleVersion" });
+        }
       }
       return Effect.succeed({
-        apiBaseUrl: endpoint.origin + "/v" + selected,
+        apiBaseUrl:
+          endpoint.origin + "/v" + (olderDaemon ? daemon.ApiVersion : LATEST_GENERATED_API),
         apiKey: endpoint.apiKey,
       });
     }),
@@ -165,8 +176,9 @@ export const resolveUnixSocket = (options: UnixSocketOptions) =>
       Effect.mapError(() => invalidConfig("Invalid Docker socket configuration")),
     );
     if (
-      config.socketPath.includes("\0") ||
-      (!config.socketPath.startsWith("/") && !config.socketPath.startsWith("\\\\.\\pipe\\"))
+      Str.includes(config.socketPath, "\0") ||
+      (!Str.startsWith(config.socketPath, "/") &&
+        !Str.startsWith(config.socketPath, "\\\\.\\pipe\\"))
     ) {
       return yield* invalidConfig("Expected an absolute Docker socket or named pipe path");
     }
@@ -198,30 +210,30 @@ export const resolveDockerHost = (options: {
     const host = yield* Schema.decodeUnknownEffect(Schema.String)(options.host).pipe(
       Effect.mapError(() => invalidConfig("InvalidHost")),
     );
-    if (host.startsWith("unix://")) {
-      const socketPath = host.slice("unix://".length);
-      if (!socketPath.startsWith("/") || options.tls || options.apiKey !== undefined) {
+    if (Str.startsWith(host, "unix://")) {
+      const socketPath = Str.slice(host, "unix://".length);
+      if (!Str.startsWith(socketPath, "/") || options.tls || options.apiKey !== undefined) {
         return yield* invalidConfig("InvalidHost");
       }
       return { _tag: "Socket", socketPath } as const;
     }
-    if (host.startsWith("npipe:////")) {
+    if (Str.startsWith(host, "npipe:////")) {
       if (options.tls || options.apiKey !== undefined) {
         return yield* invalidConfig("InvalidHost");
       }
-      const rest = host.slice("npipe:////".length);
-      if (!rest.startsWith("./pipe/") || rest.includes("..")) {
+      const rest = Str.slice(host, "npipe:////".length);
+      if (!Str.startsWith(rest, "./pipe/") || Str.includes(rest, "..")) {
         return yield* invalidConfig("InvalidHost");
       }
-      return { _tag: "Socket", socketPath: "\\\\" + rest.replaceAll("/", "\\") } as const;
+      return { _tag: "Socket", socketPath: "\\\\" + Str.replaceAll(rest, "/", "\\") } as const;
     }
-    if (host.startsWith("tcp://")) {
+    if (Str.startsWith(host, "tcp://")) {
       return {
         _tag: "Http",
-        origin: (options.tls ? "https://" : "http://") + host.slice(6),
+        origin: (options.tls ? "https://" : "http://") + Str.slice(host, "tcp://".length),
       } as const;
     }
-    if (host.startsWith("http://") || host.startsWith("https://")) {
+    if (Str.startsWith(host, "http://") || Str.startsWith(host, "https://")) {
       return { _tag: "Http", origin: host } as const;
     }
     return yield* invalidConfig("UnsupportedHost");
@@ -296,11 +308,12 @@ export const resolveEnvironment = (options: {
     const apiKey = env.DOCKER_API_KEY;
     // Docker treats every nonempty DOCKER_TLS_VERIFY value, including "0",
     // as enabling verification. Never silently downgrade that intent.
-    const tlsVerify = Boolean(env.DOCKER_TLS_VERIFY);
+    const tlsVerify = Str.isNonEmpty(env.DOCKER_TLS_VERIFY ?? "");
+    const tcpHost = Str.startsWith(host, "tcp://");
     if (
       (env.DOCKER_TLS && !tlsVerify) ||
-      (!tlsVerify && env.DOCKER_CERT_PATH && host.startsWith("tcp://")) ||
-      (tlsVerify && !host.startsWith("tcp://"))
+      (!tlsVerify && env.DOCKER_CERT_PATH && tcpHost) ||
+      (tlsVerify && !tcpHost)
     ) {
       return yield* invalidConfig("InvalidTlsConfiguration");
     }
