@@ -5201,7 +5201,7 @@ export interface CreateCodeRefRequestRefsItem {
 }
 export type CreateCodeRefRequestRefsList = Array<CreateCodeRefRequestRefsItem>;
 export interface CreateCodeRefRequest {
-  /** Whether to delete code references that are no longer present in the submitted data */
+  /** Whether to delete code references that are no longer present in the submitted data. References for Feature Flags the API key can't manage are kept. */
   deleteMissing?: boolean | undefined;
   branch: string;
   repoName: string;
@@ -10620,7 +10620,7 @@ export type DimensionSettingsDimensionsItemCase0AssignmentQueriesItemTrafficList
 export interface DimensionSettingsDimensionsItemCase0AssignmentQueriesItem {
   /** The assignment query's id */
   id: string;
-  /** Read-only for now. True when the dimension is pre-computed and has values on this assignment query. Experiments on the assignment query then try to post-stratify on it, and one that is over its cell limit can still drop it */
+  /** Read-only. Whether experiments on this assignment query post-stratify by the dimension. An experiment over its cell limit can still drop it */
   postStratified: boolean;
   /** `topValues`: the most common values from a refresh. `custom`: a list someone set */
   valuesSource: DimensionSettingsDimensionsItemCase0AssignmentQueriesItemValuesSource;
@@ -25157,9 +25157,9 @@ export interface PostMetricRequestBehavior {
   capValue?: number | undefined;
   /** Controls the conversion window for the metric */
   windowSettings?: PostMetricRequestBehaviorWindowSettings | undefined;
-  /** The start of a Conversion Window relative to the exposure date, in hours. This is equivalent to the [Conversion Delay](/app/metrics/legacy/#conversion-delay). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
+  /** The start of a Conversion Window relative to the exposure date, in hours. This is equivalent to the [Metric Delay](/app/metrics/legacy#metric-delay). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
   conversionWindowStart?: number | undefined;
-  /** The end of a [Conversion Window](/app/metrics/legacy/#conversion-window) relative to the exposure date, in hours. This is equivalent to the [Conversion Delay](/app/metrics/legacy/#conversion-delay) + Conversion Window Hours settings in the UI. In other words, if you want a 48 hour window starting after 24 hours, you would set conversionWindowStart to 24 and conversionWindowEnd to 72 (24+48). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
+  /** The end of a [Conversion Window](/app/metrics/legacy#metric-windows) relative to the exposure date, in hours. This is equivalent to the [Metric Delay](/app/metrics/legacy#metric-delay) + Conversion Window settings in the UI. In other words, if you want a 48 hour window starting after 24 hours, you would set conversionWindowStart to 24 and conversionWindowEnd to 72 (24+48). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
   conversionWindowEnd?: number | undefined;
   /** Controls the bayesian prior for the metric. If omitted, organization defaults will be used. */
   priorSettings?: CreateBulkImportFactRequestFactMetricsItemDataPriorSettings | undefined;
@@ -25182,7 +25182,7 @@ export interface PostMetricRequestSql {
   conversionSQL: string;
   /** Custom user level aggregation for your metric (default: `SUM(value)`) */
   userAggregationSQL?: string | undefined;
-  /** The metric ID for a [denominator metric for funnel and ratio metrics](/app/metrics/legacy/#denominator-ratio--funnel-metrics) */
+  /** The metric ID for a [denominator metric for funnel and ratio metrics](/app/metrics/legacy#denominator-ratio-funnel-metrics) */
   denominatorMetricId?: string | undefined;
 }
 export type PostMetricRequestSqlBuilderIdentifierTypeColumnsItem =
@@ -27496,9 +27496,9 @@ export interface PutMetricRequestBehavior {
   capValue?: number | undefined;
   /** Controls the conversion window for the metric */
   windowSettings?: PutMetricRequestBehaviorWindowSettings | undefined;
-  /** The start of a Conversion Window relative to the exposure date, in hours. This is equivalent to the [Conversion Delay](/app/metrics/legacy/#conversion-delay). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
+  /** The start of a Conversion Window relative to the exposure date, in hours. This is equivalent to the [Metric Delay](/app/metrics/legacy#metric-delay). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
   conversionWindowStart?: number | undefined;
-  /** The end of a [Conversion Window](/app/metrics/legacy/#conversion-window) relative to the exposure date, in hours. This is equivalent to the [Conversion Delay](/app/metrics/legacy/#conversion-delay) + Conversion Window Hours settings in the UI. In other words, if you want a 48 hour window starting after 24 hours, you would set conversionWindowStart to 24 and conversionWindowEnd to 72 (24+48). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
+  /** The end of a [Conversion Window](/app/metrics/legacy#metric-windows) relative to the exposure date, in hours. This is equivalent to the [Metric Delay](/app/metrics/legacy#metric-delay) + Conversion Window settings in the UI. In other words, if you want a 48 hour window starting after 24 hours, you would set conversionWindowStart to 24 and conversionWindowEnd to 72 (24+48). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
   conversionWindowEnd?: number | undefined;
   /** Controls the bayesian prior for the metric. If omitted, organization defaults will be used. */
   priorSettings?: CreateBulkImportFactRequestFactMetricsItemDataPriorSettings | undefined;
@@ -27521,7 +27521,7 @@ export interface PutMetricRequestSql {
   conversionSQL?: string | undefined;
   /** Custom user level aggregation for your metric (default: `SUM(value)`) */
   userAggregationSQL?: string | undefined;
-  /** The metric ID for a [denominator metric for funnel and ratio metrics](/app/metrics/legacy/#denominator-ratio--funnel-metrics) */
+  /** The metric ID for a [denominator metric for funnel and ratio metrics](/app/metrics/legacy#denominator-ratio-funnel-metrics) */
   denominatorMetricId?: string | undefined;
 }
 export type PutMetricRequestSqlBuilderIdentifierTypeColumnsItem =
@@ -36533,7 +36533,7 @@ export const createDataSource: API.OperationMethod<
 }));
 
 export type CreateDataSourceDimensionSettingsError = BadRequest | GrowthBookOpError;
-/** Change a Data Source's dimension settings Sets pre-compute for Exposure and SQL Dimensions, and the values of Exposure Dimensions per assignment query, in one call. Everything merges: anything not listed keeps its current value. Values are applied before pre-compute. An Exposure Dimension's first values on an assignment query turn its pre-compute on, unless it was turned off, so an explicit `precompute: false` in the same request wins. The first request that sets `precompute` on an Exposure Dimension saves the Data Source's settings, even when the flag matches the current one. After that, pre-compute flags are no longer derived from saved values. For now, post-stratification follows pre-compute and values: an Exposure Dimension is post-stratified on an assignment query when it's pre-computed and has values there. Results of running experiments change at their next update. Every problem is checked before anything is saved. If any change can't be made, nothing is saved and one 400 lists each problem by field. */
+/** Change a Data Source's dimension settings Sets pre-compute for Exposure and SQL Dimensions, and the values of Exposure Dimensions per assignment query, in one call. Everything merges: anything not listed keeps its current value. Values are applied before pre-compute. An Exposure Dimension's first values on an assignment query turn its pre-compute on, unless it was turned off, so an explicit `precompute: false` in the same request wins. The first request that sets `precompute` on an Exposure Dimension saves the Data Source's settings, even when the flag matches the current one. After that, pre-compute flags are no longer derived from saved values. Turning an Exposure Dimension's pre-compute on also post-stratifies by it wherever it has values, and turning it off stops that everywhere. Results of running experiments change at their next update. Every problem is checked before anything is saved. If any change can't be made, nothing is saved and one 400 lists each problem by field. */
 export const createDataSourceDimensionSettings: API.OperationMethod<
   CreateDataSourceDimensionSettingsRequest,
   CreateDataSourceDimensionSettingsResponse,

@@ -266,7 +266,7 @@ export interface DataCatalogMetric {
   status: string;
   /** True when the definition has drifted from its linked source insight (or the insight is gone). */
   is_drifted: boolean;
-  /** Why the metric matched the search, best match first, e.g. 'name match', 'acronym of the name', 'all words in the description', 'some words in the description'. Null when the list has no search. */
+  /** Why the metric matched the search, best match first, e.g. 'name match', 'acronym of the name', 'all words of "billable usage" in the description', 'some words of "billable usage" in the name'. A word match quotes the one comma-separated term that matched, not the whole search. Null when the list has no search. */
   match_reason: string | null;
   approved_at: string | null;
   /** User who approved this metric as canonical, or null. */
@@ -909,6 +909,8 @@ export interface MetricSuggestionEntry {
   name: string;
   /** The proposals with this name, most used first. Each variant has its own definition. */
   variants: MetricSuggestionEntryVariantsList;
+  /** Shared by the entries that the same queries compute, which have the same usage. The list puts the entries of a group next to each other. Null when no other entry comes from the same queries. */
+  group: string | null;
 }
 /** The project's proposed metrics from the latest run, one entry per name, best first. A proposal is left out when it may read a table or view you can't access. */
 export type MetricSuggestionListResultsList = Array<MetricSuggestionEntry>;
@@ -2401,6 +2403,7 @@ function __c29(j: number): any {
         S.Struct({
           name: S.String,
           variants: __S(467, __c29, 3),
+          group: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "MetricSuggestionEntry" });
     case 5:

@@ -533,6 +533,8 @@ export interface AppInstanceApiResponse {
 export interface CreateBranchRequest {
   /** Disk ID (format `dsk-{16 hex chars}`) */
   id: string;
+  /** Makes retries of the same create return the first result. */
+  idempotencyKey?: string | undefined;
   branch_name: string;
   /** Name of a committed checkpoint on the source, which is the root disk or `from_branch` when set. */
   from_checkpoint_name: string;
@@ -3085,6 +3087,9 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           branch_name: S.String,
           from_checkpoint_name: S.String,
           from_branch: S.optional(S.String),

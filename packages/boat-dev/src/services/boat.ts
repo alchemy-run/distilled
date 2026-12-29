@@ -1701,7 +1701,7 @@ export interface Sandbox {
   machineProvider?: SandboxMachineProvider | undefined;
   /** Machine URL when assigned. Null when `network.inbound` is `boat-only`. */
   url?: string | null | undefined;
-  /** Machine IPv6 or IPv4 address when assigned. */
+  /** The sandbox's IPv4 or IPv6 address when assigned. An address starting with `fdb0:a7:` is private. In that case, the sandbox reaches the internet only over IPv4. */
   ip?: string | null | undefined;
   /** Public IPv4 `host:port` that forwards to the sandbox SSH server. Set only when the machine has no public IPv4 of its own; null otherwise. Connect with `ssh -p <port> user@<host>`. Null when `network.inbound` is `boat-only` and the sandbox has no inbound list. Set again when the list has an entry. The sandbox object never holds the list: read it from `GET /sandboxes/{sandboxId}/network?include=inboundAllow`. */
   sshEndpoint?: string | null | undefined;
@@ -1770,7 +1770,7 @@ export interface Sandbox {
   dataExpiresAt?: string | null | undefined;
   /** Only when the request has `include=variables`. The names of the variables set on the sandbox itself (`env` at create or fork), sorted. Never their values. Variables of its environment are not in it. */
   variables?: SandboxVariablesList | undefined;
-  /** Only when the request has `include=ipv6`. The IPv6 address of the sandbox's current machine, or null while it has none. */
+  /** Only with `include=ipv6`. The current machine's IPv6 address, or null if none is recorded. Requesting this field does not give the sandbox a public IPv6 address. */
   ipv6?: string | null | undefined;
   /** Only when the request has `include=madePrivate`. True when its creator made it private: `POST /sandboxes/{sandboxId}/unshare`, `visibility: private` at create, or the organization's `newSandboxesPrivate` default. A teammate then stops it only as an organization owner or admin. False on a personal sandbox. */
   madePrivate?: boolean | undefined;
@@ -2625,6 +2625,8 @@ export interface ForkSandboxResponse {
   type: string;
   id: string;
   status: string;
+  /** Only when the request has `include=freshMachine`. True when boat accepts the owner's request for a fresh machine. */
+  freshMachine?: boolean | undefined;
   sandbox?: Sandbox | null | undefined;
   /** On stop, true when this stop discards work written after the last snapshot. */
   forced?: boolean | undefined;
@@ -2716,7 +2718,7 @@ export interface SandboxAiUsage {
 }
 export type GetAiUsageResponseSandboxesList = Array<SandboxAiUsage>;
 export type GetAiUsageResponseUsageList = Array<AiUsageRow>;
-/** Only when the request has `include=charged`, without `profile`. What the AI proxy cost the wallet from `since`: the daily fee and the requests. */
+/** Only with `include=charged` and no `profile`. The wallet's recorded proxy charges from `since`. This includes past daily fees even on days without requests. */
 export interface GetAiUsageResponseCharged {
   /** Wallet units (100,000 per dollar). */
   seconds: number;
@@ -2736,7 +2738,7 @@ export interface GetAiUsageResponse {
   usage: GetAiUsageResponseUsageList;
   totals: AiUsageTotals;
   dollars: number;
-  /** Only when the request has `include=charged`, without `profile`. What the AI proxy cost the wallet from `since`: the daily fee and the requests. */
+  /** Only with `include=charged` and no `profile`. The wallet's recorded proxy charges from `since`. This includes past daily fees even on days without requests. */
   charged?: GetAiUsageResponseCharged | undefined;
 }
 export interface GetApiKeyUsageRequest {
@@ -3141,7 +3143,7 @@ export interface GetCommandStatusResponse {
   more?: boolean | undefined;
 }
 export interface GetCurrentUserRequest {
-  /** Comma-separated. `createdAt` adds when the account was created. `reopenable` adds whether a closed account can reopen. */
+  /** Comma-separated. `createdAt` adds when the account was created. `reopenable` adds whether a closed account can reopen. `githubAccess` adds whether boat has access to your GitHub. */
   include?: string | undefined;
 }
 /** The login method the account was created with. */
@@ -3168,6 +3170,8 @@ export interface GetCurrentUserResponseUser {
   connectionMethod?: GetCurrentUserResponseUserConnectionMethod | undefined;
   /** Every login method linked to the account. */
   connectionMethods?: GetCurrentUserResponseUserConnectionMethodsList | undefined;
+  /** Only when the request has `include=githubAccess`. Whether boat has access to your GitHub, so it can clone the repositories of your environments. */
+  githubAccess?: boolean | undefined;
   accountPlan?: string | undefined;
   serviceAccount?: boolean | undefined;
   accountStatus?: GetCurrentUserResponseUserAccountStatus | undefined;
@@ -3921,6 +3925,8 @@ export interface InterruptSandboxResponse {
   type: string;
   id: string;
   status: string;
+  /** Only when the request has `include=freshMachine`. True when boat accepts the owner's request for a fresh machine. */
+  freshMachine?: boolean | undefined;
   sandbox?: Sandbox | null | undefined;
   /** On stop, true when this stop discards work written after the last snapshot. */
   forced?: boolean | undefined;
@@ -4726,16 +4732,20 @@ export interface RepoBranchesResponse {
   success?: boolean | undefined;
   branches: RepoBranchesResponseBranchesList;
 }
-/** Resume onto a different machine size. Omit to keep the sandbox's current type. `large` needs the $100/month plan or higher and `xlarge` the $250/month plan or higher, unless an administrator granted access (403 `machine_class_plan_required` otherwise). A resume already restores onto a fresh machine, so changing size costs nothing extra. Shrinking is rejected with `type_too_small` when the sandbox's data would not fit the smaller disk. */
+/** Resume onto a different machine size. Omit to keep the sandbox's current type. `large` needs the $100/month plan or higher and `xlarge` the $250/month plan or higher, unless an administrator granted access (403 `machine_class_plan_required` otherwise). A size change starts a new machine. Shrinking is rejected with `type_too_small` when the sandbox's data would not fit the smaller disk. */
 export type ResumeSandboxRequestType = "small" | "default" | "large" | "xlarge";
 /** Replaces the sandbox's per-sandbox environment variables. Omit to keep the sandbox's current env. Same validation rules as `CreateSandboxRequest.env`. */
 export type ResumeSandboxRequestEnvMap = { [key: string]: string | undefined };
 export interface ResumeSandboxRequest {
   /** Public Sandbox id returned by create/list/get sandbox calls. */
   sandboxId: string;
+  /** Ask for confirmation with `include=freshMachine`. */
+  include?: string | undefined;
+  /** Start a new machine from the latest save. Only the sandbox owner can request this. Complete the stop first. A fresh machine cannot resume processes from memory. If boat cannot verify the latest save, the previous machine stays in place. Retry after the save finishes. */
+  freshMachine?: boolean | undefined;
   /** Pass `true` to resume only if a machine is ready right now. Within about 1.5 s you get the usual `202`, or `503` `no_ready_machine` with the sandbox left stopped and nothing counted against your start limits. */
   failFast?: boolean | undefined;
-  /** Resume onto a different machine size. Omit to keep the sandbox's current type. `large` needs the $100/month plan or higher and `xlarge` the $250/month plan or higher, unless an administrator granted access (403 `machine_class_plan_required` otherwise). A resume already restores onto a fresh machine, so changing size costs nothing extra. Shrinking is rejected with `type_too_small` when the sandbox's data would not fit the smaller disk. */
+  /** Resume onto a different machine size. Omit to keep the sandbox's current type. `large` needs the $100/month plan or higher and `xlarge` the $250/month plan or higher, unless an administrator granted access (403 `machine_class_plan_required` otherwise). A size change starts a new machine. Shrinking is rejected with `type_too_small` when the sandbox's data would not fit the smaller disk. */
   type?: ResumeSandboxRequestType | (string & {}) | undefined;
   /** Replaces the sandbox's per-sandbox environment variables. Omit to keep the sandbox's current env. Same validation rules as `CreateSandboxRequest.env`. */
   env?: ResumeSandboxRequestEnvMap | undefined;
@@ -4754,6 +4764,8 @@ export interface ResumeSandboxResponse {
   type: string;
   id: string;
   status: string;
+  /** Only when the request has `include=freshMachine`. True when boat accepts the owner's request for a fresh machine. */
+  freshMachine?: boolean | undefined;
   sandbox?: Sandbox | null | undefined;
   /** On stop, true when this stop discards work written after the last snapshot. */
   forced?: boolean | undefined;
@@ -5347,6 +5359,8 @@ export interface StopSandboxResponse {
   type: string;
   id: string;
   status: string;
+  /** Only when the request has `include=freshMachine`. True when boat accepts the owner's request for a fresh machine. */
+  freshMachine?: boolean | undefined;
   sandbox?: Sandbox | null | undefined;
   /** On stop, true when this stop discards work written after the last snapshot. */
   forced?: boolean | undefined;
@@ -5961,7 +5975,7 @@ export const compareSnapshots: API.OperationMethod<
 }));
 
 export type ConfigureSshKeyError = BadRequest | Forbidden | NotFound | BoatOpError;
-/** Configure sandbox SSH key Adds an OpenSSH public key to the running sandbox so the caller can SSH as user `user`. The response carries `machineIp`, which is the host to connect to on port 22. This is also how you reach your own machine from inside a sandbox without the CLI: authorize the key, then open a reverse tunnel with stock OpenSSH, and a port on your machine answers at `127.0.0.1:<port>` inside the sandbox for as long as the ssh process runs. ```bash ssh -o ExitOnForwardFailure=yes -i ~/.ssh/id_ed25519 -N -R 7777:127.0.0.1:7777 user@<machineIp> ``` `boat forward <id> --reverse --local 7777` is the same tunnel with the key handling and redial done for you. On a sandbox with `network.inbound` `boat-only`, the route answers 403 `inbound_closed` when the sandbox has no inbound list. A sandbox takes SSH over IPv4 and over IPv6, and boat sees only the address of this API request. When the list has entries, the route answers 403 `inbound_not_allowed`, with the address in `error.details.address`, only when the list does not cover the caller's address and holds no entry of the other IP version. In every other case the route answers normally, and the host accepts or drops the SSH connection by its real source address. With `?include=caller`, the answer then holds `caller.address` and `caller.listed`. */
+/** Configure sandbox SSH key Adds an OpenSSH public key to the running sandbox for `user`. Connect to the host and port in `sshEndpoint` when set. Otherwise, use `machineIp` on port 22. To reach your computer from the sandbox, authorize the key and open a reverse SSH tunnel. Set `SSH_HOST` and `SSH_PORT` to the host and port above. While SSH runs, connections to `127.0.0.1:7777` inside the sandbox reach port 7777 on your computer. ```bash ssh -p "$SSH_PORT" -o ExitOnForwardFailure=yes -i ~/.ssh/id_ed25519 -N -R 7777:127.0.0.1:7777 "user@$SSH_HOST" ``` `boat forward <id> --reverse --local 7777` is the same tunnel with the key handling and redial done for you. With `network.inbound` set to `boat-only`, an empty inbound list gives 403 `inbound_closed`. The API sees only the source address of this request. SSH can use a different IP version. If the list excludes this address, boat checks for an entry for the other IP version. Without one, the API returns 403 `inbound_not_allowed` with the address in `error.details.address`. When the API allows the request, the host checks the actual SSH source address. With `?include=caller`, the response includes `caller.address` and `caller.listed`. */
 export const configureSshKey: API.OperationMethod<
   ConfigureSshKeyRequest,
   ConfigureSshKeyResponse,
@@ -7055,7 +7069,7 @@ export const getPromptRunStatus: API.OperationMethod<
 }));
 
 export type GetSandboxError = NotFound | BoatOpError;
-/** Get sandbox Poll this endpoint after create, stop, resume, or fork operations. */
+/** Get sandbox Poll this endpoint after you create, stop, resume or fork a sandbox. Check `ip` again after a resume. If it starts with `fdb0:a7:`, the sandbox has no public IPv6 address. Use the host and port in `sshEndpoint` for SSH when set. */
 export const getSandbox: API.OperationMethod<
   GetSandboxRequest,
   GetSandboxResponse,
@@ -10245,6 +10259,8 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sandboxId: S.String.pipe(T.Label()),
+          include: S.optional(S.String.pipe(T.Query())),
+          freshMachine: S.optional(S.Boolean),
           failFast: S.optional(S.Boolean),
           type: S.optional(S.String),
           env: S.optional(__S(4320, __c135, 0)),
@@ -13096,6 +13112,7 @@ function __c186(j: number): any {
           type: S.String,
           id: S.String,
           status: S.String,
+          freshMachine: S.optional(S.Boolean),
           sandbox: S.optional(S.NullOr(__S(4452, __c139, 4))),
           forced: S.optional(S.Boolean),
           operation: S.optional(S.NullOr(__S(4416, __c138, 0))),
@@ -13664,6 +13681,7 @@ function __c199(j: number): any {
           displayName: S.optional(S.String),
           connectionMethod: S.optional(S.String),
           connectionMethods: S.optional(__S(3840, __c120, 0)),
+          githubAccess: S.optional(S.Boolean),
           accountPlan: S.optional(S.String),
           serviceAccount: S.optional(S.Boolean),
           accountStatus: S.optional(S.String),

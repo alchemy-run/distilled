@@ -7056,6 +7056,8 @@ export interface CreateGPUBenchmarkDatasetRequest {
 export interface CreateGPUBenchmarkRunRequest {
   /** ID of the benchmark. */
   benchmark_id: string;
+  /** A request with the same key as an earlier one for this benchmark returns the outcome of that request instead of starting another. */
+  idempotencyKey?: string | undefined;
 }
 export interface CreateGPUBenchmarkRunResponse {}
 /** Concurrency levels, ascending and without repeats. */
@@ -7083,6 +7085,8 @@ export interface GpuBenchmarkSweepCreateData {
 export interface CreateGPUBenchmarkSweepRequest {
   /** ID of the benchmark. */
   benchmark_id: string;
+  /** A request with the same key as an earlier one for this benchmark returns the outcome of that request instead of starting another. */
+  idempotencyKey?: string | undefined;
   data: GpuBenchmarkSweepCreateData;
 }
 export interface CreateGPUBenchmarkSweepResponse {}
@@ -9490,10 +9494,10 @@ export interface OpenAIAuditLogsIntegrationAccountResponse {
 }
 /** The authentication method type. */
 export type OpenAICodexIntegrationAccountBearerTokenAuthType = "bearer_token";
-/** Bearer token authentication. Use a workspace-scoped OpenAI Admin key with the `codex.enterprise.analytics.read` scope. */
+/** Bearer token authentication. Use a workspace-scoped OpenAI Admin key with both the `enterprise.analytics.usage.read` scope (for daily usage metrics) and the `codex.enterprise.analytics.read` scope (for Codex code-review metrics). */
 export interface OpenAICodexIntegrationAccountBearerTokenAuthRequest {
   auth_type: OpenAICodexIntegrationAccountBearerTokenAuthType | (string & {});
-  /** Workspace-scoped OpenAI Admin key with the `codex.enterprise.analytics.read` scope. To collect turn metrics, also grant `chatgpt.enterprise.compliance_logs_platform.workspace_analytics.read` to the same key. */
+  /** Workspace-scoped OpenAI Admin key with both the `enterprise.analytics.usage.read` scope (for daily usage metrics) and the `codex.enterprise.analytics.read` scope (for Codex code-review metrics). To collect turn metrics, also grant `chatgpt.enterprise.compliance_logs_platform.workspace_analytics.read` to the same key. */
   token: Redacted.Redacted<string>;
 }
 /** A daily per-engineer engagement signal that [AI Impact](https://docs.datadoghq.com/delivery_performance/ai_impact/) uses to attribute AI-assisted pull requests. */
@@ -29802,10 +29806,10 @@ export interface UpdateOpenAIAuditLogsIntegrationAccountRequest {
   account_id: string;
   data: OpenAIAuditLogsIntegrationAccountUpdateData;
 }
-/** Bearer token authentication. Use a workspace-scoped OpenAI Admin key with the `codex.enterprise.analytics.read` scope. Only the provided fields are changed. To keep the stored token, omit `token`. */
+/** Bearer token authentication. Use a workspace-scoped OpenAI Admin key with both the `enterprise.analytics.usage.read` scope (for daily usage metrics) and the `codex.enterprise.analytics.read` scope (for Codex code-review metrics). Only the provided fields are changed. To keep the stored token, omit `token`. */
 export interface OpenAICodexIntegrationAccountBearerTokenAuthUpdate {
   auth_type: OpenAICodexIntegrationAccountBearerTokenAuthType | (string & {});
-  /** Workspace-scoped OpenAI Admin key with the `codex.enterprise.analytics.read` scope. To collect turn metrics, also grant `chatgpt.enterprise.compliance_logs_platform.workspace_analytics.read` to the same key. */
+  /** Workspace-scoped OpenAI Admin key with both the `enterprise.analytics.usage.read` scope (for daily usage metrics) and the `codex.enterprise.analytics.read` scope (for Codex code-review metrics). To collect turn metrics, also grant `chatgpt.enterprise.compliance_logs_platform.workspace_analytics.read` to the same key. */
   token?: Redacted.Redacted<string> | undefined;
 }
 /** Settings for updating the OpenAI Codex integration account. Only the fields provided are changed. */
@@ -76570,6 +76574,9 @@ function __c1116(j: number): any {
       return S.suspend(() =>
         S.Struct({
           benchmark_id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/v2/gpu/benchmarks/{benchmark_id}/runs", code: 200 }),
         ),
@@ -76626,6 +76633,9 @@ function __c1119(j: number): any {
       return S.suspend(() =>
         S.Struct({
           benchmark_id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           data: __S(35809, __c1119, 1),
         }).pipe(
           T.Http({

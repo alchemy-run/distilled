@@ -1,0 +1,20 @@
+{
+  "description": "Type the missing-sink, rejected-credentials and invalid-config errors on updateSink",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.pipelines#UpdateSink/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.pipelines#SinkNotFound"
+        },
+        {
+          "target": "com.cloudflare.pipelines#SinkAuthFailed"
+        },
+        {
+          "target": "com.cloudflare.pipelines#InvalidSinkConfig"
+        }
+      ]
+    }
+  ]
+}

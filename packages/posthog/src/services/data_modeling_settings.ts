@@ -33,6 +33,8 @@ export interface ModelVersionControlSettings {
   require_review_for_production: boolean;
   /** Counts only when review is required. When true, a branch's author can approve their own merge request. When false, someone else must approve it. */
   allow_author_approval: boolean;
+  /** When true, Production is read-only in the app, a create, update, rename or delete of a model through the saved query API is refused, and only a branch merge changes Production. When false, saves commit straight to Production. */
+  require_branch_for_production: boolean;
   /** True when the project has a model repository and the version control flag is on, so saves commit to the repository. The other settings apply only then. */
   enrolled: boolean;
 }
@@ -43,6 +45,8 @@ export interface UpdateDataModelingSettingsVersionControlPartialRequest {
   require_review_for_production?: boolean | undefined;
   /** Let a branch's author approve their own merge request when review is required. */
   allow_author_approval?: boolean | undefined;
+  /** Make Production read-only, so a model changes only by merging a branch. */
+  require_branch_for_production?: boolean | undefined;
 }
 export type GetDataModelingSettingsVersionControlError = PosthogOpError;
 /** How Production models change. These settings apply only where model version control is on. */
@@ -104,6 +108,7 @@ function __c1(j: number): any {
         S.Struct({
           require_review_for_production: S.Boolean,
           allow_author_approval: S.Boolean,
+          require_branch_for_production: S.Boolean,
           enrolled: S.Boolean,
         }),
       ).annotate({ identifier: "ModelVersionControlSettings" });
@@ -117,6 +122,7 @@ function __c2(j: number): any {
           project_id: S.String.pipe(T.Label()),
           require_review_for_production: S.optional(S.Boolean),
           allow_author_approval: S.optional(S.Boolean),
+          require_branch_for_production: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "PATCH",

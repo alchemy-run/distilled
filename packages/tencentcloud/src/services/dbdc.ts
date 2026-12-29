@@ -30,6 +30,16 @@ const TELEMETRY = {
 } as const;
 
 export type StringList = Array<string>;
+export interface AddDBCustomClusterContainerSubnetsRequest {
+  ClusterId: string;
+  SubnetIds?: StringList | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface AddDBCustomClusterContainerSubnetsResponse {
+  TaskId?: number | undefined;
+  RequestId?: string | undefined;
+}
 export interface LoginSettings {
   Password?: Redacted.Redacted<string> | undefined;
   KeyIds?: StringList | undefined;
@@ -86,12 +96,18 @@ export interface Tag {
   Value: string;
 }
 export type TagList = Array<Tag>;
+export interface DBCustomAddonSpec {
+  AddonName: string;
+  Enabled: boolean;
+}
+export type DBCustomAddonSpecList = Array<DBCustomAddonSpec>;
 export interface CreateDBCustomClusterRequest {
   ContainerNetwork: ContainerNetwork;
   ClusterName?: string | undefined;
   ApiServerNetwork?: ApiServerNetwork | undefined;
   ClusterDescription?: string | undefined;
   Tags?: TagList | undefined;
+  Addons?: DBCustomAddonSpecList | undefined;
   ClientToken?: string | undefined;
   DryRun?: boolean | undefined;
   DeletionProtection?: boolean | undefined;
@@ -188,6 +204,54 @@ export interface DeleteDBCustomNodesDisasterRecoverGroupRequest {
 }
 export interface DeleteDBCustomNodesDisasterRecoverGroupResponse {
   TaskId?: number | null | undefined;
+  RequestId?: string | undefined;
+}
+export interface DescribeDBCustomAddonsRequest {
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DBCustomAddon {
+  AddonName?: string | undefined;
+  DisplayName?: string | undefined;
+  Version?: string | undefined;
+  Description?: string | undefined;
+  DefaultEnabled?: boolean | undefined;
+}
+export type DBCustomAddonList = Array<DBCustomAddon>;
+export interface DescribeDBCustomAddonsResponse {
+  AddonSet?: DBCustomAddonList | null | undefined;
+  RequestId?: string | undefined;
+}
+export interface DescribeDBCustomClusterAddonConfigRequest {
+  ClusterId: string;
+  AddonName: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DescribeDBCustomClusterAddonConfigResponse {
+  AddonName?: string | undefined;
+  AddonConfig?: string | undefined;
+  Version?: string | undefined;
+  Enabled?: boolean | undefined;
+  Applied?: boolean | undefined;
+  RequestId?: string | undefined;
+}
+export interface DescribeDBCustomClusterAddonsRequest {
+  ClusterId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DBCustomClusterAddon {
+  AddonName?: string | undefined;
+  DisplayName?: string | undefined;
+  Version?: string | undefined;
+  Description?: string | undefined;
+  Enabled?: boolean | undefined;
+  Applied?: boolean | undefined;
+}
+export type DBCustomClusterAddonList = Array<DBCustomClusterAddon>;
+export interface DescribeDBCustomClusterAddonsResponse {
+  AddonSet?: DBCustomClusterAddonList | null | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeDBCustomClusterDetailRequest {
@@ -415,6 +479,7 @@ export interface DBCustomNode {
   DataDisks?: DataDiskList | null | undefined;
   OsName?: string | undefined;
   ImageId?: string | undefined;
+  ImageType?: string | undefined;
   VpcId?: string | undefined;
   SubnetId?: string | undefined;
   Status?: string | undefined;
@@ -797,6 +862,18 @@ export interface IsolateDBCustomNodeRequest {
 export interface IsolateDBCustomNodeResponse {
   RequestId?: string | undefined;
 }
+export interface ModifyDBCustomClusterAddonRequest {
+  ClusterId: string;
+  AddonName: string;
+  Enabled?: boolean | undefined;
+  AddonConfig?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface ModifyDBCustomClusterAddonResponse {
+  TaskId?: number | undefined;
+  RequestId?: string | undefined;
+}
 export interface ModifyDBCustomClusterAttributesRequest {
   ClusterId?: string | undefined;
   ClusterIds?: StringList | undefined;
@@ -992,6 +1069,23 @@ export interface StopDBCustomNodesResponse {
   TaskId?: number | null | undefined;
   RequestId?: string | undefined;
 }
+export type AddDBCustomClusterContainerSubnetsError = TencentCloudOpError;
+export const addDBCustomClusterContainerSubnets: API.OperationMethod<
+  AddDBCustomClusterContainerSubnetsRequest,
+  AddDBCustomClusterContainerSubnetsResponse,
+  AddDBCustomClusterContainerSubnetsError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<AddDBCustomClusterContainerSubnetsRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<AddDBCustomClusterContainerSubnetsResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AddDBCustomClusterContainerSubnets",
+}));
+
 export type AddNodesToDBCustomClusterError = TencentCloudOpError;
 export const addNodesToDBCustomCluster: API.OperationMethod<
   AddNodesToDBCustomClusterRequest,
@@ -999,7 +1093,7 @@ export const addNodesToDBCustomCluster: API.OperationMethod<
   AddNodesToDBCustomClusterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<AddNodesToDBCustomClusterRequest>,
+  input: __S(48, __c3, 0) as any as S.Schema<AddNodesToDBCustomClusterRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<AddNodesToDBCustomClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1016,8 +1110,8 @@ export const checkRoleAuthorized: API.OperationMethod<
   CheckRoleAuthorizedError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<CheckRoleAuthorizedRequest>,
-  output: __S(81, __c5, 1) as any as S.Schema<CheckRoleAuthorizedResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<CheckRoleAuthorizedRequest>,
+  output: __S(289, __c18, 1) as any as S.Schema<CheckRoleAuthorizedResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1033,8 +1127,8 @@ export const createDBCustomCluster: API.OperationMethod<
   CreateDBCustomClusterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<CreateDBCustomClusterRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<CreateDBCustomClusterResponse>,
+  input: __S(498, __c31, 2) as any as S.Schema<CreateDBCustomClusterRequest>,
+  output: __S(499, __c31, 3) as any as S.Schema<CreateDBCustomClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1050,8 +1144,8 @@ export const createDBCustomDisasterRecoverGroup: API.OperationMethod<
   CreateDBCustomDisasterRecoverGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<CreateDBCustomDisasterRecoverGroupRequest>,
-  output: __S(529, __c33, 1) as any as S.Schema<CreateDBCustomDisasterRecoverGroupResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<CreateDBCustomDisasterRecoverGroupRequest>,
+  output: __S(721, __c45, 1) as any as S.Schema<CreateDBCustomDisasterRecoverGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1067,8 +1161,8 @@ export const createDBCustomNodes: API.OperationMethod<
   CreateDBCustomNodesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<CreateDBCustomNodesRequest>,
-  output: __S(721, __c45, 1) as any as S.Schema<CreateDBCustomNodesResponse>,
+  input: __S(896, __c56, 0) as any as S.Schema<CreateDBCustomNodesRequest>,
+  output: __S(897, __c56, 1) as any as S.Schema<CreateDBCustomNodesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1084,8 +1178,8 @@ export const deleteDBCustomDisasterRecoverGroups: API.OperationMethod<
   DeleteDBCustomDisasterRecoverGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<DeleteDBCustomDisasterRecoverGroupsRequest>,
-  output: __S(912, __c57, 0) as any as S.Schema<DeleteDBCustomDisasterRecoverGroupsResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<DeleteDBCustomDisasterRecoverGroupsRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<DeleteDBCustomDisasterRecoverGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1101,14 +1195,65 @@ export const deleteDBCustomNodesDisasterRecoverGroup: API.OperationMethod<
   DeleteDBCustomNodesDisasterRecoverGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<DeleteDBCustomNodesDisasterRecoverGroupRequest>,
-  output: __S(912, __c57, 0) as any as S.Schema<DeleteDBCustomNodesDisasterRecoverGroupResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<DeleteDBCustomNodesDisasterRecoverGroupRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<DeleteDBCustomNodesDisasterRecoverGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteDBCustomNodesDisasterRecoverGroup",
+}));
+
+export type DescribeDBCustomAddonsError = TencentCloudOpError;
+export const describeDBCustomAddons: API.OperationMethod<
+  DescribeDBCustomAddonsRequest,
+  DescribeDBCustomAddonsResponse,
+  DescribeDBCustomAddonsError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1040, __c65, 0) as any as S.Schema<DescribeDBCustomAddonsRequest>,
+  output: __S(1043, __c65, 3) as any as S.Schema<DescribeDBCustomAddonsResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DescribeDBCustomAddons",
+}));
+
+export type DescribeDBCustomClusterAddonConfigError = TencentCloudOpError;
+export const describeDBCustomClusterAddonConfig: API.OperationMethod<
+  DescribeDBCustomClusterAddonConfigRequest,
+  DescribeDBCustomClusterAddonConfigResponse,
+  DescribeDBCustomClusterAddonConfigError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1056, __c66, 0) as any as S.Schema<DescribeDBCustomClusterAddonConfigRequest>,
+  output: __S(1057, __c66, 1) as any as S.Schema<DescribeDBCustomClusterAddonConfigResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DescribeDBCustomClusterAddonConfig",
+}));
+
+export type DescribeDBCustomClusterAddonsError = TencentCloudOpError;
+export const describeDBCustomClusterAddons: API.OperationMethod<
+  DescribeDBCustomClusterAddonsRequest,
+  DescribeDBCustomClusterAddonsResponse,
+  DescribeDBCustomClusterAddonsError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c6, 0) as any as S.Schema<DescribeDBCustomClusterAddonsRequest>,
+  output: __S(99, __c6, 3) as any as S.Schema<DescribeDBCustomClusterAddonsResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DescribeDBCustomClusterAddons",
 }));
 
 export type DescribeDBCustomClusterDetailError = TencentCloudOpError;
@@ -1118,8 +1263,8 @@ export const describeDBCustomClusterDetail: API.OperationMethod<
   DescribeDBCustomClusterDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<DescribeDBCustomClusterDetailRequest>,
-  output: __S(945, __c59, 1) as any as S.Schema<DescribeDBCustomClusterDetailResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<DescribeDBCustomClusterDetailRequest>,
+  output: __S(113, __c7, 1) as any as S.Schema<DescribeDBCustomClusterDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1135,8 +1280,8 @@ export const describeDBCustomClusterKubeconfig: API.OperationMethod<
   DescribeDBCustomClusterKubeconfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<DescribeDBCustomClusterKubeconfigRequest>,
-  output: __S(961, __c60, 1) as any as S.Schema<DescribeDBCustomClusterKubeconfigResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<DescribeDBCustomClusterKubeconfigRequest>,
+  output: __S(129, __c8, 1) as any as S.Schema<DescribeDBCustomClusterKubeconfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1152,8 +1297,8 @@ export const describeDBCustomClusterNodeConfig: API.OperationMethod<
   DescribeDBCustomClusterNodeConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<DescribeDBCustomClusterNodeConfigRequest>,
-  output: __S(979, __c61, 3) as any as S.Schema<DescribeDBCustomClusterNodeConfigResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<DescribeDBCustomClusterNodeConfigRequest>,
+  output: __S(147, __c9, 3) as any as S.Schema<DescribeDBCustomClusterNodeConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1169,8 +1314,8 @@ export const describeDBCustomClusterNodeResources: API.OperationMethod<
   DescribeDBCustomClusterNodeResourcesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<DescribeDBCustomClusterNodeResourcesRequest>,
-  output: __S(99, __c6, 3) as any as S.Schema<DescribeDBCustomClusterNodeResourcesResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<DescribeDBCustomClusterNodeResourcesRequest>,
+  output: __S(163, __c10, 3) as any as S.Schema<DescribeDBCustomClusterNodeResourcesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1186,8 +1331,8 @@ export const describeDBCustomClusterNodes: API.OperationMethod<
   DescribeDBCustomClusterNodesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<DescribeDBCustomClusterNodesRequest>,
-  output: __S(131, __c8, 3) as any as S.Schema<DescribeDBCustomClusterNodesResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<DescribeDBCustomClusterNodesRequest>,
+  output: __S(195, __c12, 3) as any as S.Schema<DescribeDBCustomClusterNodesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1203,8 +1348,8 @@ export const describeDBCustomClusterResources: API.OperationMethod<
   DescribeDBCustomClusterResourcesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<DescribeDBCustomClusterResourcesRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<DescribeDBCustomClusterResourcesResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<DescribeDBCustomClusterResourcesRequest>,
+  output: __S(225, __c14, 1) as any as S.Schema<DescribeDBCustomClusterResourcesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1220,8 +1365,8 @@ export const describeDBCustomClusters: API.OperationMethod<
   DescribeDBCustomClustersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<DescribeDBCustomClustersRequest>,
-  output: __S(179, __c11, 3) as any as S.Schema<DescribeDBCustomClustersResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<DescribeDBCustomClustersRequest>,
+  output: __S(243, __c15, 3) as any as S.Schema<DescribeDBCustomClustersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1237,8 +1382,8 @@ export const describeDBCustomDisasterRecoverGroupQuota: API.OperationMethod<
   DescribeDBCustomDisasterRecoverGroupQuotaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<DescribeDBCustomDisasterRecoverGroupQuotaRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<DescribeDBCustomDisasterRecoverGroupQuotaResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<DescribeDBCustomDisasterRecoverGroupQuotaRequest>,
+  output: __S(257, __c16, 1) as any as S.Schema<DescribeDBCustomDisasterRecoverGroupQuotaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1254,8 +1399,8 @@ export const describeDBCustomDisasterRecoverGroups: API.OperationMethod<
   DescribeDBCustomDisasterRecoverGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<DescribeDBCustomDisasterRecoverGroupsRequest>,
-  output: __S(211, __c13, 3) as any as S.Schema<DescribeDBCustomDisasterRecoverGroupsResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<DescribeDBCustomDisasterRecoverGroupsRequest>,
+  output: __S(275, __c17, 3) as any as S.Schema<DescribeDBCustomDisasterRecoverGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1271,8 +1416,8 @@ export const describeDBCustomImages: API.OperationMethod<
   DescribeDBCustomImagesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<DescribeDBCustomImagesRequest>,
-  output: __S(227, __c14, 3) as any as S.Schema<DescribeDBCustomImagesResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<DescribeDBCustomImagesRequest>,
+  output: __S(307, __c19, 3) as any as S.Schema<DescribeDBCustomImagesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1288,8 +1433,8 @@ export const describeDBCustomNodes: API.OperationMethod<
   DescribeDBCustomNodesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<DescribeDBCustomNodesRequest>,
-  output: __S(243, __c15, 3) as any as S.Schema<DescribeDBCustomNodesResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<DescribeDBCustomNodesRequest>,
+  output: __S(323, __c20, 3) as any as S.Schema<DescribeDBCustomNodesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1305,8 +1450,8 @@ export const describeDBCustomNodeSecurityGroups: API.OperationMethod<
   DescribeDBCustomNodeSecurityGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<DescribeDBCustomNodeSecurityGroupsRequest>,
-  output: __S(261, __c16, 5) as any as S.Schema<DescribeDBCustomNodeSecurityGroupsResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<DescribeDBCustomNodeSecurityGroupsRequest>,
+  output: __S(341, __c21, 5) as any as S.Schema<DescribeDBCustomNodeSecurityGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1322,8 +1467,8 @@ export const describeDBCustomNodeTypes: API.OperationMethod<
   DescribeDBCustomNodeTypesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<DescribeDBCustomNodeTypesRequest>,
-  output: __S(275, __c17, 3) as any as S.Schema<DescribeDBCustomNodeTypesResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<DescribeDBCustomNodeTypesRequest>,
+  output: __S(355, __c22, 3) as any as S.Schema<DescribeDBCustomNodeTypesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1339,8 +1484,8 @@ export const describeDBCustomRegions: API.OperationMethod<
   DescribeDBCustomRegionsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<DescribeDBCustomRegionsRequest>,
-  output: __S(339, __c21, 3) as any as S.Schema<DescribeDBCustomRegionsResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<DescribeDBCustomRegionsRequest>,
+  output: __S(371, __c23, 3) as any as S.Schema<DescribeDBCustomRegionsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1356,8 +1501,8 @@ export const describeDBCustomTaskStatus: API.OperationMethod<
   DescribeDBCustomTaskStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<DescribeDBCustomTaskStatusRequest>,
-  output: __S(355, __c22, 3) as any as S.Schema<DescribeDBCustomTaskStatusResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<DescribeDBCustomTaskStatusRequest>,
+  output: __S(387, __c24, 3) as any as S.Schema<DescribeDBCustomTaskStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1373,8 +1518,8 @@ export const describeDBCustomZones: API.OperationMethod<
   DescribeDBCustomZonesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<DescribeDBCustomZonesRequest>,
-  output: __S(371, __c23, 3) as any as S.Schema<DescribeDBCustomZonesResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<DescribeDBCustomZonesRequest>,
+  output: __S(403, __c25, 3) as any as S.Schema<DescribeDBCustomZonesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1390,8 +1535,8 @@ export const describeDBInstances: API.OperationMethod<
   DescribeDBInstancesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<DescribeDBInstancesRequest>,
-  output: __S(387, __c24, 3) as any as S.Schema<DescribeDBInstancesResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<DescribeDBInstancesRequest>,
+  output: __S(419, __c26, 3) as any as S.Schema<DescribeDBInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1407,8 +1552,8 @@ export const describeHostList: API.OperationMethod<
   DescribeHostListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<DescribeHostListRequest>,
-  output: __S(419, __c26, 3) as any as S.Schema<DescribeHostListResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<DescribeHostListRequest>,
+  output: __S(451, __c28, 3) as any as S.Schema<DescribeHostListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1424,8 +1569,8 @@ export const describeInstanceDetail: API.OperationMethod<
   DescribeInstanceDetail_Error,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<DescribeInstanceDetailRequest>,
-  output: __S(433, __c27, 1) as any as S.Schema<DescribeInstanceDetailResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<DescribeInstanceDetailRequest>,
+  output: __S(465, __c29, 1) as any as S.Schema<DescribeInstanceDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1441,8 +1586,8 @@ export const describeInstanceList: API.OperationMethod<
   DescribeInstanceListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<DescribeInstanceListRequest>,
-  output: __S(467, __c29, 3) as any as S.Schema<DescribeInstanceListResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<DescribeInstanceListRequest>,
+  output: __S(547, __c34, 3) as any as S.Schema<DescribeInstanceListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1458,8 +1603,8 @@ export const describeInstances: API.OperationMethod<
   DescribeInstancesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<DescribeInstancesRequest>,
-  output: __S(488, __c30, 8) as any as S.Schema<DescribeInstancesResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<DescribeInstancesRequest>,
+  output: __S(568, __c35, 8) as any as S.Schema<DescribeInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1475,7 +1620,7 @@ export const destroyDBCustomCluster: API.OperationMethod<
   DestroyDBCustomClusterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<DestroyDBCustomClusterRequest>,
+  input: __S(576, __c36, 0) as any as S.Schema<DestroyDBCustomClusterRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<DestroyDBCustomClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1492,7 +1637,7 @@ export const destroyDBCustomNode: API.OperationMethod<
   DestroyDBCustomNodeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<DestroyDBCustomNodeRequest>,
+  input: __S(592, __c37, 0) as any as S.Schema<DestroyDBCustomNodeRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<DestroyDBCustomNodeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1509,14 +1654,31 @@ export const isolateDBCustomNode: API.OperationMethod<
   IsolateDBCustomNodeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<IsolateDBCustomNodeRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<IsolateDBCustomNodeResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<IsolateDBCustomNodeRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<IsolateDBCustomNodeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "IsolateDBCustomNode",
+}));
+
+export type ModifyDBCustomClusterAddonError = TencentCloudOpError;
+export const modifyDBCustomClusterAddon: API.OperationMethod<
+  ModifyDBCustomClusterAddonRequest,
+  ModifyDBCustomClusterAddonResponse,
+  ModifyDBCustomClusterAddonError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(640, __c40, 0) as any as S.Schema<ModifyDBCustomClusterAddonRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<ModifyDBCustomClusterAddonResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ModifyDBCustomClusterAddon",
 }));
 
 export type ModifyDBCustomClusterAttributesError = TencentCloudOpError;
@@ -1526,8 +1688,8 @@ export const modifyDBCustomClusterAttributes: API.OperationMethod<
   ModifyDBCustomClusterAttributesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<ModifyDBCustomClusterAttributesRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<ModifyDBCustomClusterAttributesResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<ModifyDBCustomClusterAttributesRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<ModifyDBCustomClusterAttributesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1543,7 +1705,7 @@ export const modifyDBCustomClusterNodeConfig: API.OperationMethod<
   ModifyDBCustomClusterNodeConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<ModifyDBCustomClusterNodeConfigRequest>,
+  input: __S(672, __c42, 0) as any as S.Schema<ModifyDBCustomClusterNodeConfigRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ModifyDBCustomClusterNodeConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1560,8 +1722,8 @@ export const modifyDBCustomClusterTags: API.OperationMethod<
   ModifyDBCustomClusterTagsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<ModifyDBCustomClusterTagsRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<ModifyDBCustomClusterTagsResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<ModifyDBCustomClusterTagsRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<ModifyDBCustomClusterTagsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1577,7 +1739,7 @@ export const modifyDBCustomDisasterRecoverGroupAttribute: API.OperationMethod<
   ModifyDBCustomDisasterRecoverGroupAttributeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<ModifyDBCustomDisasterRecoverGroupAttributeRequest>,
+  input: __S(704, __c44, 0) as any as S.Schema<ModifyDBCustomDisasterRecoverGroupAttributeRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ModifyDBCustomDisasterRecoverGroupAttributeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1594,8 +1756,8 @@ export const modifyDBCustomDisasterRecoverGroupTags: API.OperationMethod<
   ModifyDBCustomDisasterRecoverGroupTagsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<ModifyDBCustomDisasterRecoverGroupTagsRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<ModifyDBCustomDisasterRecoverGroupTagsResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<ModifyDBCustomDisasterRecoverGroupTagsRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<ModifyDBCustomDisasterRecoverGroupTagsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1611,8 +1773,8 @@ export const modifyDBCustomNodeAttributes: API.OperationMethod<
   ModifyDBCustomNodeAttributesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<ModifyDBCustomNodeAttributesRequest>,
-  output: __S(912, __c57, 0) as any as S.Schema<ModifyDBCustomNodeAttributesResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<ModifyDBCustomNodeAttributesRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<ModifyDBCustomNodeAttributesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1628,8 +1790,8 @@ export const modifyDBCustomNodesDisasterRecoverGroup: API.OperationMethod<
   ModifyDBCustomNodesDisasterRecoverGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<ModifyDBCustomNodesDisasterRecoverGroupRequest>,
-  output: __S(912, __c57, 0) as any as S.Schema<ModifyDBCustomNodesDisasterRecoverGroupResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<ModifyDBCustomNodesDisasterRecoverGroupRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<ModifyDBCustomNodesDisasterRecoverGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1645,8 +1807,8 @@ export const modifyDBCustomNodeSecurityGroups: API.OperationMethod<
   ModifyDBCustomNodeSecurityGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<ModifyDBCustomNodeSecurityGroupsRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<ModifyDBCustomNodeSecurityGroupsResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<ModifyDBCustomNodeSecurityGroupsRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<ModifyDBCustomNodeSecurityGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1662,8 +1824,8 @@ export const modifyDBCustomNodeTags: API.OperationMethod<
   ModifyDBCustomNodeTagsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<ModifyDBCustomNodeTagsRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<ModifyDBCustomNodeTagsResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<ModifyDBCustomNodeTagsRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<ModifyDBCustomNodeTagsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1679,8 +1841,8 @@ export const modifyDBCustomNodeType: API.OperationMethod<
   ModifyDBCustomNodeTypeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<ModifyDBCustomNodeTypeRequest>,
-  output: __S(912, __c57, 0) as any as S.Schema<ModifyDBCustomNodeTypeResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<ModifyDBCustomNodeTypeRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<ModifyDBCustomNodeTypeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1696,8 +1858,8 @@ export const modifyInstanceName: API.OperationMethod<
   ModifyInstanceNameError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<ModifyInstanceNameRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<ModifyInstanceNameResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<ModifyInstanceNameRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<ModifyInstanceNameResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1713,8 +1875,8 @@ export const rebootDBCustomNodes: API.OperationMethod<
   RebootDBCustomNodesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<RebootDBCustomNodesRequest>,
-  output: __S(912, __c57, 0) as any as S.Schema<RebootDBCustomNodesResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<RebootDBCustomNodesRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<RebootDBCustomNodesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1730,7 +1892,7 @@ export const removeNodesFromDBCustomCluster: API.OperationMethod<
   RemoveNodesFromDBCustomClusterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<RemoveNodesFromDBCustomClusterRequest>,
+  input: __S(864, __c54, 0) as any as S.Schema<RemoveNodesFromDBCustomClusterRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<RemoveNodesFromDBCustomClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1747,8 +1909,8 @@ export const renewDBCustomNode: API.OperationMethod<
   RenewDBCustomNodeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<RenewDBCustomNodeRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<RenewDBCustomNodeResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<RenewDBCustomNodeRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<RenewDBCustomNodeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1764,8 +1926,8 @@ export const resetDBCustomNode: API.OperationMethod<
   ResetDBCustomNodeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<ResetDBCustomNodeRequest>,
-  output: __S(912, __c57, 0) as any as S.Schema<ResetDBCustomNodeResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<ResetDBCustomNodeRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<ResetDBCustomNodeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1781,8 +1943,8 @@ export const resizeDBCustomNodeDisk: API.OperationMethod<
   ResizeDBCustomNodeDiskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<ResizeDBCustomNodeDiskRequest>,
-  output: __S(912, __c57, 0) as any as S.Schema<ResizeDBCustomNodeDiskResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<ResizeDBCustomNodeDiskRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<ResizeDBCustomNodeDiskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1798,8 +1960,8 @@ export const startDBCustomNodes: API.OperationMethod<
   StartDBCustomNodesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<StartDBCustomNodesRequest>,
-  output: __S(912, __c57, 0) as any as S.Schema<StartDBCustomNodesResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<StartDBCustomNodesRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<StartDBCustomNodesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1815,8 +1977,8 @@ export const stopDBCustomNodes: API.OperationMethod<
   StopDBCustomNodesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<StopDBCustomNodesRequest>,
-  output: __S(912, __c57, 0) as any as S.Schema<StopDBCustomNodesResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<StopDBCustomNodesRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<StopDBCustomNodesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1832,19 +1994,16 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          NodeIds: __S(16, __c1, 0),
-          ImageId: S.String,
-          LoginSettings: __S(48, __c3, 0),
-          Labels: S.optional(__S(65, __c4, 1)),
-          Taints: S.optional(__S(67, __c4, 3)),
-          HostName: S.optional(S.String),
-          HostNameType: S.optional(S.Number),
-          DryRun: S.optional(S.Boolean),
+          SubnetIds: S.optional(__S(16, __c1, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
-          T.Action({ service: "dbdc", version: "2020-10-29", action: "AddNodesToDBCustomCluster" }),
+          T.Action({
+            service: "dbdc",
+            version: "2020-10-29",
+            action: "AddDBCustomClusterContainerSubnets",
+          }),
         ),
-      ).annotate({ identifier: "AddNodesToDBCustomClusterRequest" });
+      ).annotate({ identifier: "AddDBCustomClusterContainerSubnetsRequest" });
   }
 }
 function __c1(j: number): any {
@@ -1861,7 +2020,7 @@ function __c2(j: number): any {
           TaskId: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AddNodesToDBCustomClusterResponse" });
+      ).annotate({ identifier: "AddDBCustomClusterContainerSubnetsResponse" });
   }
 }
 function __c3(j: number): any {
@@ -1869,11 +2028,20 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          KeyIds: S.optional(__S(16, __c1, 0)),
-          KeepImageLogin: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LoginSettings" });
+          ClusterId: S.String,
+          NodeIds: __S(16, __c1, 0),
+          ImageId: S.String,
+          LoginSettings: __S(80, __c5, 0),
+          Labels: S.optional(__S(65, __c4, 1)),
+          Taints: S.optional(__S(67, __c4, 3)),
+          HostName: S.optional(S.String),
+          HostNameType: S.optional(S.Number),
+          DryRun: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "dbdc", version: "2020-10-29", action: "AddNodesToDBCustomCluster" }),
+        ),
+      ).annotate({ identifier: "AddNodesToDBCustomClusterRequest" });
   }
 }
 function __c4(j: number): any {
@@ -1904,23 +2072,146 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          RoleName: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "dbdc", version: "2020-10-29", action: "CheckRoleAuthorized" }),
-        ),
-      ).annotate({ identifier: "CheckRoleAuthorizedRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Status: S.optional(S.String),
-          Message: S.optional(S.String),
-          RequestId: S.optional(S.String),
+          Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          KeyIds: S.optional(__S(16, __c1, 0)),
+          KeepImageLogin: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CheckRoleAuthorizedResponse" });
+      ).annotate({ identifier: "LoginSettings" });
   }
 }
 function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "dbdc",
+            version: "2020-10-29",
+            action: "DescribeDBCustomClusterAddons",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeDBCustomClusterAddonsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          AddonName: S.optional(S.String),
+          DisplayName: S.optional(S.String),
+          Version: S.optional(S.String),
+          Description: S.optional(S.String),
+          Enabled: S.optional(S.Boolean),
+          Applied: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "DBCustomClusterAddon" });
+    case 2:
+      return S.Array(__S(97, __c6, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          AddonSet: S.optional(S.NullOr(__S(98, __c6, 2))),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeDBCustomClusterAddonsResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "dbdc",
+            version: "2020-10-29",
+            action: "DescribeDBCustomClusterDetail",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeDBCustomClusterDetailRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.optional(S.String),
+          ClusterName: S.optional(S.String),
+          ClusterDescription: S.optional(S.String),
+          Region: S.optional(S.String),
+          ClusterStatus: S.optional(S.String),
+          ClusterVersion: S.optional(S.String),
+          ClusterNodeNum: S.optional(S.Number),
+          ClusterLevel: S.optional(S.String),
+          CreatedTime: S.optional(S.String),
+          Tags: S.optional(S.NullOr(__S(529, __c33, 1))),
+          ApiServerNetwork: S.optional(S.NullOr(__S(513, __c32, 1))),
+          ContainerNetwork: S.optional(S.NullOr(__S(512, __c32, 0))),
+          DeletionProtection: S.optional(S.Boolean),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeDBCustomClusterDetailResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "dbdc",
+            version: "2020-10-29",
+            action: "DescribeDBCustomClusterKubeconfig",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeDBCustomClusterKubeconfigRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Kubeconfig: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeDBCustomClusterKubeconfigResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.String,
+          NodeIds: __S(16, __c1, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "dbdc",
+            version: "2020-10-29",
+            action: "DescribeDBCustomClusterNodeConfig",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeDBCustomClusterNodeConfigRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          NodeId: S.optional(S.String),
+          Labels: S.optional(S.NullOr(__S(65, __c4, 1))),
+          Taints: S.optional(S.NullOr(__S(67, __c4, 3))),
+        }),
+      ).annotate({ identifier: "DBCustomClusterNodeConfig" });
+    case 2:
+      return S.Array(__S(145, __c9, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          NodeSet: S.optional(__S(146, __c9, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeDBCustomClusterNodeConfigResponse" });
+  }
+}
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1940,25 +2231,25 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           NodeId: S.optional(S.String),
-          Capacity: S.optional(S.NullOr(__S(112, __c7, 0))),
-          Allocatable: S.optional(S.NullOr(__S(112, __c7, 0))),
-          Requests: S.optional(S.NullOr(__S(112, __c7, 0))),
-          Limits: S.optional(S.NullOr(__S(112, __c7, 0))),
-          Available: S.optional(S.NullOr(__S(112, __c7, 0))),
+          Capacity: S.optional(S.NullOr(__S(176, __c11, 0))),
+          Allocatable: S.optional(S.NullOr(__S(176, __c11, 0))),
+          Requests: S.optional(S.NullOr(__S(176, __c11, 0))),
+          Limits: S.optional(S.NullOr(__S(176, __c11, 0))),
+          Available: S.optional(S.NullOr(__S(176, __c11, 0))),
         }),
       ).annotate({ identifier: "DBCustomClusterNodeResource" });
     case 2:
-      return S.Array(__S(97, __c6, 1));
+      return S.Array(__S(161, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          NodeSet: S.optional(S.NullOr(__S(98, __c6, 2))),
+          NodeSet: S.optional(S.NullOr(__S(162, __c10, 2))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDBCustomClusterNodeResourcesResponse" });
   }
 }
-function __c7(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1970,13 +2261,13 @@ function __c7(j: number): any {
       ).annotate({ identifier: "MetaResource" });
   }
 }
-function __c8(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          Filters: S.optional(__S(145, __c9, 1)),
+          Filters: S.optional(__S(209, __c13, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -2005,18 +2296,18 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "DBCustomClusterNode" });
     case 2:
-      return S.Array(__S(129, __c8, 1));
+      return S.Array(__S(193, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          NodeSet: S.optional(__S(130, __c8, 2)),
+          NodeSet: S.optional(__S(194, __c12, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDBCustomClusterNodesResponse" });
   }
 }
-function __c9(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2026,10 +2317,10 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "Filter" });
     case 1:
-      return S.Array(__S(144, __c9, 0));
+      return S.Array(__S(208, __c13, 0));
   }
 }
-function __c10(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2048,24 +2339,24 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           NodeCount: S.optional(S.Number),
-          Capacity: S.optional(__S(112, __c7, 0)),
-          Allocatable: S.optional(__S(112, __c7, 0)),
-          Requests: S.optional(__S(112, __c7, 0)),
-          Limits: S.optional(__S(112, __c7, 0)),
-          Available: S.optional(__S(112, __c7, 0)),
+          Capacity: S.optional(__S(176, __c11, 0)),
+          Allocatable: S.optional(__S(176, __c11, 0)),
+          Requests: S.optional(__S(176, __c11, 0)),
+          Limits: S.optional(__S(176, __c11, 0)),
+          Available: S.optional(__S(176, __c11, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDBCustomClusterResourcesResponse" });
   }
 }
-function __c11(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ClusterIds: S.optional(__S(16, __c1, 0)),
-          Filters: S.optional(__S(145, __c9, 1)),
-          Tags: S.optional(__S(305, __c19, 1)),
+          Filters: S.optional(__S(209, __c13, 1)),
+          Tags: S.optional(__S(529, __c33, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -2085,23 +2376,23 @@ function __c11(j: number): any {
           ClusterNodeNum: S.optional(S.Number),
           ClusterDescription: S.optional(S.String),
           CreatedTime: S.optional(S.String),
-          Tags: S.optional(S.NullOr(__S(305, __c19, 1))),
+          Tags: S.optional(S.NullOr(__S(529, __c33, 1))),
           DeletionProtection: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DBCustomCluster" });
     case 2:
-      return S.Array(__S(177, __c11, 1));
+      return S.Array(__S(241, __c15, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          ClusterSet: S.optional(__S(178, __c11, 2)),
+          ClusterSet: S.optional(__S(242, __c15, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDBCustomClustersResponse" });
   }
 }
-function __c12(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2126,14 +2417,14 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DescribeDBCustomDisasterRecoverGroupQuotaResponse" });
   }
 }
-function __c13(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           DisasterRecoverGroupIds: S.optional(__S(16, __c1, 0)),
-          Filters: S.optional(__S(145, __c9, 1)),
-          Tags: S.optional(__S(305, __c19, 1)),
+          Filters: S.optional(__S(209, __c13, 1)),
+          Tags: S.optional(__S(529, __c33, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -2157,28 +2448,49 @@ function __c13(j: number): any {
           Affinity: S.optional(S.Number),
           Strategy: S.optional(S.String),
           CreatedTime: S.optional(S.String),
-          Tags: S.optional(S.NullOr(__S(305, __c19, 1))),
+          Tags: S.optional(S.NullOr(__S(529, __c33, 1))),
           NodeIds: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "DisasterRecoverGroup" });
     case 2:
-      return S.Array(__S(209, __c13, 1));
+      return S.Array(__S(273, __c17, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          DisasterRecoverGroupSet: S.optional(S.NullOr(__S(210, __c13, 2))),
+          DisasterRecoverGroupSet: S.optional(S.NullOr(__S(274, __c17, 2))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDBCustomDisasterRecoverGroupsResponse" });
   }
 }
-function __c14(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filters: S.optional(__S(145, __c9, 1)),
+          RoleName: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "dbdc", version: "2020-10-29", action: "CheckRoleAuthorized" }),
+        ),
+      ).annotate({ identifier: "CheckRoleAuthorizedRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Status: S.optional(S.String),
+          Message: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CheckRoleAuthorizedResponse" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Filters: S.optional(__S(209, __c13, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -2197,25 +2509,25 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "DBCustomImage" });
     case 2:
-      return S.Array(__S(225, __c14, 1));
+      return S.Array(__S(305, __c19, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          ImageSet: S.optional(__S(226, __c14, 2)),
+          ImageSet: S.optional(__S(306, __c19, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDBCustomImagesResponse" });
   }
 }
-function __c15(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           NodeIds: S.optional(__S(16, __c1, 0)),
-          Filters: S.optional(__S(145, __c9, 1)),
-          Tags: S.optional(__S(305, __c19, 1)),
+          Filters: S.optional(__S(209, __c13, 1)),
+          Tags: S.optional(__S(529, __c33, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -2235,10 +2547,11 @@ function __c15(j: number): any {
           NodeType: S.optional(S.String),
           CPU: S.optional(S.Number),
           Memory: S.optional(S.Number),
-          SystemDisk: S.optional(S.NullOr(__S(736, __c46, 0))),
-          DataDisks: S.optional(S.NullOr(__S(738, __c46, 2))),
+          SystemDisk: S.optional(S.NullOr(__S(912, __c57, 0))),
+          DataDisks: S.optional(S.NullOr(__S(914, __c57, 2))),
           OsName: S.optional(S.String),
           ImageId: S.optional(S.String),
+          ImageType: S.optional(S.String),
           VpcId: S.optional(S.String),
           SubnetId: S.optional(S.String),
           Status: S.optional(S.String),
@@ -2246,7 +2559,7 @@ function __c15(j: number): any {
           ExpireTime: S.optional(S.String),
           CreatedTime: S.optional(S.String),
           IsolatedTime: S.optional(S.String),
-          Tags: S.optional(S.NullOr(__S(305, __c19, 1))),
+          Tags: S.optional(S.NullOr(__S(529, __c33, 1))),
           AutoRenew: S.optional(S.Number),
           SwitchId: S.optional(S.String),
           RackId: S.optional(S.String),
@@ -2260,18 +2573,18 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "DBCustomNode" });
     case 2:
-      return S.Array(__S(241, __c15, 1));
+      return S.Array(__S(321, __c20, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          NodeSet: S.optional(__S(242, __c15, 2)),
+          NodeSet: S.optional(__S(322, __c20, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDBCustomNodesResponse" });
   }
 }
-function __c16(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2300,36 +2613,36 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "PolicyRule" });
     case 2:
-      return S.Array(__S(257, __c16, 1));
+      return S.Array(__S(337, __c21, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           SecurityGroupId: S.optional(S.String),
           ProjectId: S.optional(S.Number),
           CreateTime: S.optional(S.String),
-          Inbound: S.optional(__S(258, __c16, 2)),
-          Outbound: S.optional(__S(258, __c16, 2)),
+          Inbound: S.optional(__S(338, __c21, 2)),
+          Outbound: S.optional(__S(338, __c21, 2)),
           SecurityGroupName: S.optional(S.String),
           SecurityGroupRemark: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecurityGroup" });
     case 4:
-      return S.Array(__S(259, __c16, 3));
+      return S.Array(__S(339, __c21, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Groups: S.optional(S.NullOr(__S(260, __c16, 4))),
+          Groups: S.optional(S.NullOr(__S(340, __c21, 4))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDBCustomNodeSecurityGroupsResponse" });
   }
 }
-function __c17(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filters: S.optional(__S(145, __c9, 1)),
+          Filters: S.optional(__S(209, __c13, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "dbdc", version: "2020-10-29", action: "DescribeDBCustomNodeTypes" }),
@@ -2349,76 +2662,17 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "DBCustomNodeTypeInfo" });
     case 2:
-      return S.Array(__S(273, __c17, 1));
+      return S.Array(__S(353, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          NodeTypeSet: S.optional(S.NullOr(__S(274, __c17, 2))),
+          NodeTypeSet: S.optional(S.NullOr(__S(354, __c22, 2))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDBCustomNodeTypesResponse" });
   }
 }
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ContainerNetwork: __S(320, __c20, 0),
-          ClusterName: S.optional(S.String),
-          ApiServerNetwork: S.optional(__S(321, __c20, 1)),
-          ClusterDescription: S.optional(S.String),
-          Tags: S.optional(__S(305, __c19, 1)),
-          ClientToken: S.optional(S.String),
-          DryRun: S.optional(S.Boolean),
-          DeletionProtection: S.optional(S.Boolean),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "dbdc", version: "2020-10-29", action: "CreateDBCustomCluster" }),
-        ),
-      ).annotate({ identifier: "CreateDBCustomClusterRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ClusterId: S.optional(S.String),
-          TaskId: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateDBCustomClusterResponse" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Key: S.String,
-          Value: S.String,
-        }),
-      ).annotate({ identifier: "Tag" });
-    case 1:
-      return S.Array(__S(304, __c19, 0));
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          VpcId: S.String,
-          SubnetIds: __S(16, __c1, 0),
-        }),
-      ).annotate({ identifier: "ContainerNetwork" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          VpcId: S.String,
-          SubnetId: S.String,
-        }),
-      ).annotate({ identifier: "ApiServerNetwork" });
-  }
-}
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2436,17 +2690,17 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "RegionInfo" });
     case 2:
-      return S.Array(__S(337, __c21, 1));
+      return S.Array(__S(369, __c23, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          RegionSet: S.optional(S.NullOr(__S(338, __c21, 2))),
+          RegionSet: S.optional(S.NullOr(__S(370, __c23, 2))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDBCustomRegionsResponse" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2469,18 +2723,18 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "TaskResourceStatus" });
     case 2:
-      return S.Array(__S(353, __c22, 1));
+      return S.Array(__S(385, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Status: S.optional(S.String),
-          ResourceStatusSet: S.optional(__S(354, __c22, 2)),
+          ResourceStatusSet: S.optional(__S(386, __c24, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDBCustomTaskStatusResponse" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2498,17 +2752,17 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "ZoneInfo" });
     case 2:
-      return S.Array(__S(369, __c23, 1));
+      return S.Array(__S(401, __c25, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ZoneSet: S.optional(S.NullOr(__S(370, __c23, 2))),
+          ZoneSet: S.optional(S.NullOr(__S(402, __c25, 2))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDBCustomZonesResponse" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2517,7 +2771,7 @@ function __c24(j: number): any {
           HostId: S.optional(S.String),
           Limit: S.optional(S.Number),
           Offset: S.optional(S.Number),
-          ShardType: S.optional(__S(400, __c25, 0)),
+          ShardType: S.optional(__S(432, __c27, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "dbdc", version: "2020-10-29", action: "DescribeDBInstances" }),
@@ -2551,24 +2805,24 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "DBInstanceDetail" });
     case 2:
-      return S.Array(__S(385, __c24, 1));
+      return S.Array(__S(417, __c26, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Instances: S.optional(__S(386, __c24, 2)),
+          Instances: S.optional(__S(418, __c26, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDBInstancesResponse" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2576,7 +2830,7 @@ function __c26(j: number): any {
           InstanceId: S.String,
           Limit: S.optional(S.Number),
           Offset: S.optional(S.Number),
-          AssignStatus: S.optional(__S(400, __c25, 0)),
+          AssignStatus: S.optional(__S(432, __c27, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "dbdc", version: "2020-10-29", action: "DescribeHostList" })),
       ).annotate({ identifier: "DescribeHostListRequest" });
@@ -2611,18 +2865,18 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "HostDetail" });
     case 2:
-      return S.Array(__S(417, __c26, 1));
+      return S.Array(__S(449, __c28, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Hosts: S.optional(__S(418, __c26, 2)),
+          Hosts: S.optional(__S(450, __c28, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeHostListResponse" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2662,7 +2916,7 @@ function __c27(j: number): any {
           Zone: S.optional(S.String),
           FenceId: S.optional(S.String),
           ClusterId: S.optional(S.String),
-          ResourceTags: S.optional(__S(449, __c28, 1)),
+          ResourceTags: S.optional(__S(481, __c30, 1)),
           CpuType: S.optional(S.String),
           Zones: S.optional(__S(16, __c1, 0)),
           RequestId: S.optional(S.String),
@@ -2670,7 +2924,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DescribeInstanceDetailResponse" });
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2680,10 +2934,79 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "ResourceTag" });
     case 1:
-      return S.Array(__S(448, __c28, 0));
+      return S.Array(__S(480, __c30, 0));
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AddonName: S.String,
+          Enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "DBCustomAddonSpec" });
+    case 1:
+      return S.Array(__S(496, __c31, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ContainerNetwork: __S(512, __c32, 0),
+          ClusterName: S.optional(S.String),
+          ApiServerNetwork: S.optional(__S(513, __c32, 1)),
+          ClusterDescription: S.optional(S.String),
+          Tags: S.optional(__S(529, __c33, 1)),
+          Addons: S.optional(__S(497, __c31, 1)),
+          ClientToken: S.optional(S.String),
+          DryRun: S.optional(S.Boolean),
+          DeletionProtection: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "dbdc", version: "2020-10-29", action: "CreateDBCustomCluster" }),
+        ),
+      ).annotate({ identifier: "CreateDBCustomClusterRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.optional(S.String),
+          TaskId: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDBCustomClusterResponse" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          VpcId: S.String,
+          SubnetIds: __S(16, __c1, 0),
+        }),
+      ).annotate({ identifier: "ContainerNetwork" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          VpcId: S.String,
+          SubnetId: S.String,
+        }),
+      ).annotate({ identifier: "ApiServerNetwork" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Key: S.String,
+          Value: S.String,
+        }),
+      ).annotate({ identifier: "Tag" });
+    case 1:
+      return S.Array(__S(528, __c33, 0));
+  }
+}
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2692,11 +3015,11 @@ function __c29(j: number): any {
           Offset: S.optional(S.Number),
           OrderBy: S.optional(S.String),
           SortBy: S.optional(S.String),
-          ProductId: S.optional(__S(400, __c25, 0)),
+          ProductId: S.optional(__S(432, __c27, 0)),
           InstanceId: S.optional(__S(16, __c1, 0)),
           InstanceName: S.optional(__S(16, __c1, 0)),
           FenceId: S.optional(__S(16, __c1, 0)),
-          Status: S.optional(__S(400, __c25, 0)),
+          Status: S.optional(__S(432, __c27, 0)),
           ClusterId: S.optional(__S(16, __c1, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -2732,30 +3055,30 @@ function __c29(j: number): any {
           Zone: S.optional(S.String),
           FenceId: S.optional(S.String),
           ClusterId: S.optional(S.String),
-          ResourceTags: S.optional(__S(449, __c28, 1)),
+          ResourceTags: S.optional(__S(481, __c30, 1)),
           CpuType: S.optional(S.String),
           Zones: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "DescribeInstanceDetail" });
     case 2:
-      return S.Array(__S(465, __c29, 1));
+      return S.Array(__S(545, __c34, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Instances: S.optional(__S(466, __c29, 2)),
+          Instances: S.optional(__S(546, __c34, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeInstanceListResponse" });
   }
 }
-function __c30(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          InstanceTypes: S.optional(__S(400, __c25, 0)),
-          ProductIds: S.optional(__S(400, __c25, 0)),
+          InstanceTypes: S.optional(__S(432, __c27, 0)),
+          ProductIds: S.optional(__S(432, __c27, 0)),
           InstanceIds: S.optional(__S(16, __c1, 0)),
           FenceFlag: S.optional(S.Boolean),
           InstanceName: S.optional(S.String),
@@ -2782,18 +3105,18 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "DeviceInfo" });
     case 2:
-      return S.Array(__S(481, __c30, 1));
+      return S.Array(__S(561, __c35, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.optional(S.String),
-          ReadWriteDevice: S.optional(__S(482, __c30, 2)),
-          ReadOnlyDevice: S.optional(__S(482, __c30, 2)),
-          FreeDevice: S.optional(__S(482, __c30, 2)),
+          ReadWriteDevice: S.optional(__S(562, __c35, 2)),
+          ReadOnlyDevice: S.optional(__S(562, __c35, 2)),
+          FreeDevice: S.optional(__S(562, __c35, 2)),
         }),
       ).annotate({ identifier: "InstanceDeviceInfo" });
     case 4:
-      return S.Array(__S(483, __c30, 3));
+      return S.Array(__S(563, __c35, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2806,7 +3129,7 @@ function __c30(j: number): any {
           ReadOnlyTotalLeaveDisk: S.optional(S.Number),
           ReadOnlyTotalMemory: S.optional(S.Number),
           ReadOnlyTotalDisk: S.optional(S.Number),
-          InstanceDeviceInfos: S.optional(__S(484, __c30, 4)),
+          InstanceDeviceInfos: S.optional(__S(564, __c35, 4)),
         }),
       ).annotate({ identifier: "InstanceDetail" });
     case 6:
@@ -2823,23 +3146,23 @@ function __c30(j: number): any {
           AutoRenewFlag: S.optional(S.Number),
           Machine: S.optional(S.String),
           PeriodEndTime: S.optional(S.String),
-          InstanceDetail: S.optional(__S(485, __c30, 5)),
+          InstanceDetail: S.optional(__S(565, __c35, 5)),
           Pid: S.optional(S.Number),
         }),
       ).annotate({ identifier: "InstanceExpand" });
     case 7:
-      return S.Array(__S(486, __c30, 6));
+      return S.Array(__S(566, __c35, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Instances: S.optional(__S(487, __c30, 7)),
+          Instances: S.optional(__S(567, __c35, 7)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeInstancesResponse" });
   }
 }
-function __c31(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2852,7 +3175,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "DestroyDBCustomClusterRequest" });
   }
 }
-function __c32(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2865,7 +3188,127 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DestroyDBCustomNodeRequest" });
   }
 }
-function __c33(j: number): any {
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          NodeId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "dbdc", version: "2020-10-29", action: "IsolateDBCustomNode" }),
+        ),
+      ).annotate({ identifier: "IsolateDBCustomNodeRequest" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IsolateDBCustomNodeResponse" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.String,
+          AddonName: S.String,
+          Enabled: S.optional(S.Boolean),
+          AddonConfig: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "dbdc",
+            version: "2020-10-29",
+            action: "ModifyDBCustomClusterAddon",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyDBCustomClusterAddonRequest" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.optional(S.String),
+          ClusterIds: S.optional(__S(16, __c1, 0)),
+          DeletionProtection: S.optional(S.Boolean),
+          ClusterName: S.optional(S.String),
+          ClusterDescription: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "dbdc",
+            version: "2020-10-29",
+            action: "ModifyDBCustomClusterAttributes",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyDBCustomClusterAttributesRequest" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.String,
+          NodeIds: __S(16, __c1, 0),
+          UpsertLabels: S.optional(__S(65, __c4, 1)),
+          DeleteLabelKeys: S.optional(__S(16, __c1, 0)),
+          UpsertTaints: S.optional(__S(67, __c4, 3)),
+          DeleteTaints: S.optional(__S(67, __c4, 3)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "dbdc",
+            version: "2020-10-29",
+            action: "ModifyDBCustomClusterNodeConfig",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyDBCustomClusterNodeConfigRequest" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.String,
+          AddTags: S.optional(__S(529, __c33, 1)),
+          DeleteTagKeys: S.optional(__S(16, __c1, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "dbdc", version: "2020-10-29", action: "ModifyDBCustomClusterTags" }),
+        ),
+      ).annotate({ identifier: "ModifyDBCustomClusterTagsRequest" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          DisasterRecoverGroupId: S.String,
+          Name: S.optional(S.String),
+          Affinity: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "dbdc",
+            version: "2020-10-29",
+            action: "ModifyDBCustomDisasterRecoverGroupAttribute",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyDBCustomDisasterRecoverGroupAttributeRequest" });
+  }
+}
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2874,7 +3317,7 @@ function __c33(j: number): any {
           Type: S.optional(S.String),
           Strategy: S.optional(S.String),
           Affinity: S.optional(S.Number),
-          Tags: S.optional(__S(305, __c19, 1)),
+          Tags: S.optional(__S(529, __c33, 1)),
           ClientToken: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -2901,113 +3344,13 @@ function __c33(j: number): any {
       ).annotate({ identifier: "CreateDBCustomDisasterRecoverGroupResponse" });
   }
 }
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          NodeId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "dbdc", version: "2020-10-29", action: "IsolateDBCustomNode" }),
-        ),
-      ).annotate({ identifier: "IsolateDBCustomNodeRequest" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IsolateDBCustomNodeResponse" });
-  }
-}
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ClusterId: S.optional(S.String),
-          ClusterIds: S.optional(__S(16, __c1, 0)),
-          DeletionProtection: S.optional(S.Boolean),
-          ClusterName: S.optional(S.String),
-          ClusterDescription: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "dbdc",
-            version: "2020-10-29",
-            action: "ModifyDBCustomClusterAttributes",
-          }),
-        ),
-      ).annotate({ identifier: "ModifyDBCustomClusterAttributesRequest" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ClusterId: S.String,
-          NodeIds: __S(16, __c1, 0),
-          UpsertLabels: S.optional(__S(65, __c4, 1)),
-          DeleteLabelKeys: S.optional(__S(16, __c1, 0)),
-          UpsertTaints: S.optional(__S(67, __c4, 3)),
-          DeleteTaints: S.optional(__S(67, __c4, 3)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "dbdc",
-            version: "2020-10-29",
-            action: "ModifyDBCustomClusterNodeConfig",
-          }),
-        ),
-      ).annotate({ identifier: "ModifyDBCustomClusterNodeConfigRequest" });
-  }
-}
-function __c38(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ClusterId: S.String,
-          AddTags: S.optional(__S(305, __c19, 1)),
-          DeleteTagKeys: S.optional(__S(16, __c1, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "dbdc", version: "2020-10-29", action: "ModifyDBCustomClusterTags" }),
-        ),
-      ).annotate({ identifier: "ModifyDBCustomClusterTagsRequest" });
-  }
-}
-function __c39(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           DisasterRecoverGroupId: S.String,
-          Name: S.optional(S.String),
-          Affinity: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "dbdc",
-            version: "2020-10-29",
-            action: "ModifyDBCustomDisasterRecoverGroupAttribute",
-          }),
-        ),
-      ).annotate({ identifier: "ModifyDBCustomDisasterRecoverGroupAttributeRequest" });
-  }
-}
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DisasterRecoverGroupId: S.String,
-          AddTags: S.optional(__S(305, __c19, 1)),
+          AddTags: S.optional(__S(529, __c33, 1)),
           DeleteTagKeys: S.optional(__S(16, __c1, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -3020,7 +3363,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "ModifyDBCustomDisasterRecoverGroupTagsRequest" });
   }
 }
-function __c41(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3041,7 +3384,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "ModifyDBCustomNodeAttributesRequest" });
   }
 }
-function __c42(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3060,7 +3403,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "ModifyDBCustomNodesDisasterRecoverGroupRequest" });
   }
 }
-function __c43(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3078,13 +3421,13 @@ function __c43(j: number): any {
       ).annotate({ identifier: "ModifyDBCustomNodeSecurityGroupsRequest" });
   }
 }
-function __c44(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           NodeId: S.String,
-          AddTags: S.optional(__S(305, __c19, 1)),
+          AddTags: S.optional(__S(529, __c33, 1)),
           DeleteTagKeys: S.optional(__S(16, __c1, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -3093,7 +3436,82 @@ function __c44(j: number): any {
       ).annotate({ identifier: "ModifyDBCustomNodeTagsRequest" });
   }
 }
-function __c45(j: number): any {
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          NodeId: S.String,
+          NodeType: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "dbdc", version: "2020-10-29", action: "ModifyDBCustomNodeType" }),
+        ),
+      ).annotate({ identifier: "ModifyDBCustomNodeTypeRequest" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          InstanceName: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "dbdc", version: "2020-10-29", action: "ModifyInstanceName" })),
+      ).annotate({ identifier: "ModifyInstanceNameRequest" });
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          NodeIds: __S(16, __c1, 0),
+          StopType: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "dbdc", version: "2020-10-29", action: "RebootDBCustomNodes" }),
+        ),
+      ).annotate({ identifier: "RebootDBCustomNodesRequest" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.String,
+          NodeIds: __S(16, __c1, 0),
+          LoginSettings: S.optional(__S(80, __c5, 0)),
+          Force: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "dbdc",
+            version: "2020-10-29",
+            action: "RemoveNodesFromDBCustomCluster",
+          }),
+        ),
+      ).annotate({ identifier: "RemoveNodesFromDBCustomClusterRequest" });
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          NodeId: S.String,
+          Period: S.optional(S.Number),
+          AutoRenew: S.optional(S.Number),
+          AutoVoucher: S.optional(S.Number),
+          VoucherIds: S.optional(__S(16, __c1, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "dbdc", version: "2020-10-29", action: "RenewDBCustomNode" })),
+      ).annotate({ identifier: "RenewDBCustomNodeRequest" });
+  }
+}
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3104,18 +3522,18 @@ function __c45(j: number): any {
           SubnetId: S.String,
           NodeType: S.String,
           NodeCount: S.Number,
-          LoginSettings: __S(48, __c3, 0),
+          LoginSettings: __S(80, __c5, 0),
           Period: S.optional(S.Number),
           AutoRenew: S.optional(S.Number),
           NodeName: S.optional(S.String),
           AutoVoucher: S.optional(S.Number),
           VoucherIds: S.optional(__S(16, __c1, 0)),
-          Tags: S.optional(__S(305, __c19, 1)),
+          Tags: S.optional(__S(529, __c33, 1)),
           ClientToken: S.optional(S.String),
           ChargeType: S.optional(S.String),
           NetworkMode: S.optional(S.String),
-          SystemDisk: S.optional(__S(736, __c46, 0)),
-          DataDisks: S.optional(__S(738, __c46, 2)),
+          SystemDisk: S.optional(__S(912, __c57, 0)),
+          DataDisks: S.optional(__S(914, __c57, 2)),
           HostName: S.optional(S.String),
           DryRun: S.optional(S.Boolean),
           SecurityGroupIds: S.optional(__S(16, __c1, 0)),
@@ -3136,7 +3554,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "CreateDBCustomNodesResponse" });
   }
 }
-function __c46(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3159,91 +3577,16 @@ function __c46(j: number): any {
         }),
       ).annotate({ identifier: "DataDisk" });
     case 2:
-      return S.Array(__S(737, __c46, 1));
+      return S.Array(__S(913, __c57, 1));
   }
 }
-function __c47(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           NodeId: S.String,
-          NodeType: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "dbdc", version: "2020-10-29", action: "ModifyDBCustomNodeType" }),
-        ),
-      ).annotate({ identifier: "ModifyDBCustomNodeTypeRequest" });
-  }
-}
-function __c48(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String,
-          InstanceName: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "dbdc", version: "2020-10-29", action: "ModifyInstanceName" })),
-      ).annotate({ identifier: "ModifyInstanceNameRequest" });
-  }
-}
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          NodeIds: __S(16, __c1, 0),
-          StopType: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "dbdc", version: "2020-10-29", action: "RebootDBCustomNodes" }),
-        ),
-      ).annotate({ identifier: "RebootDBCustomNodesRequest" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ClusterId: S.String,
-          NodeIds: __S(16, __c1, 0),
-          LoginSettings: S.optional(__S(48, __c3, 0)),
-          Force: S.optional(S.Boolean),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "dbdc",
-            version: "2020-10-29",
-            action: "RemoveNodesFromDBCustomCluster",
-          }),
-        ),
-      ).annotate({ identifier: "RemoveNodesFromDBCustomClusterRequest" });
-  }
-}
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          NodeId: S.String,
-          Period: S.optional(S.Number),
-          AutoRenew: S.optional(S.Number),
-          AutoVoucher: S.optional(S.Number),
-          VoucherIds: S.optional(__S(16, __c1, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "dbdc", version: "2020-10-29", action: "RenewDBCustomNode" })),
-      ).annotate({ identifier: "RenewDBCustomNodeRequest" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          NodeId: S.String,
-          LoginSettings: __S(48, __c3, 0),
+          LoginSettings: __S(80, __c5, 0),
           ImageId: S.optional(S.String),
           HostName: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -3251,7 +3594,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "ResetDBCustomNodeRequest" });
   }
 }
-function __c53(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3266,7 +3609,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "ResizeDBCustomNodeDiskRequest" });
   }
 }
-function __c54(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3277,7 +3620,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "StartDBCustomNodesRequest" });
   }
 }
-function __c55(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3289,7 +3632,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "StopDBCustomNodesRequest" });
   }
 }
-function __c56(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3306,7 +3649,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "DeleteDBCustomDisasterRecoverGroupsRequest" });
   }
 }
-function __c57(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3317,7 +3660,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "DeleteDBCustomDisasterRecoverGroupsResponse" });
   }
 }
-function __c58(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3335,99 +3678,64 @@ function __c58(j: number): any {
       ).annotate({ identifier: "DeleteDBCustomNodesDisasterRecoverGroupRequest" });
   }
 }
-function __c59(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ClusterId: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
-          T.Action({
-            service: "dbdc",
-            version: "2020-10-29",
-            action: "DescribeDBCustomClusterDetail",
-          }),
+          T.Action({ service: "dbdc", version: "2020-10-29", action: "DescribeDBCustomAddons" }),
         ),
-      ).annotate({ identifier: "DescribeDBCustomClusterDetailRequest" });
+      ).annotate({ identifier: "DescribeDBCustomAddonsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ClusterId: S.optional(S.String),
-          ClusterName: S.optional(S.String),
-          ClusterDescription: S.optional(S.String),
-          Region: S.optional(S.String),
-          ClusterStatus: S.optional(S.String),
-          ClusterVersion: S.optional(S.String),
-          ClusterNodeNum: S.optional(S.Number),
-          ClusterLevel: S.optional(S.String),
-          CreatedTime: S.optional(S.String),
-          Tags: S.optional(S.NullOr(__S(305, __c19, 1))),
-          ApiServerNetwork: S.optional(S.NullOr(__S(321, __c20, 1))),
-          ContainerNetwork: S.optional(S.NullOr(__S(320, __c20, 0))),
-          DeletionProtection: S.optional(S.Boolean),
-          RequestId: S.optional(S.String),
+          AddonName: S.optional(S.String),
+          DisplayName: S.optional(S.String),
+          Version: S.optional(S.String),
+          Description: S.optional(S.String),
+          DefaultEnabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "DescribeDBCustomClusterDetailResponse" });
-  }
-}
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ClusterId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "dbdc",
-            version: "2020-10-29",
-            action: "DescribeDBCustomClusterKubeconfig",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeDBCustomClusterKubeconfigRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Kubeconfig: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeDBCustomClusterKubeconfigResponse" });
-  }
-}
-function __c61(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ClusterId: S.String,
-          NodeIds: __S(16, __c1, 0),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "dbdc",
-            version: "2020-10-29",
-            action: "DescribeDBCustomClusterNodeConfig",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeDBCustomClusterNodeConfigRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          NodeId: S.optional(S.String),
-          Labels: S.optional(S.NullOr(__S(65, __c4, 1))),
-          Taints: S.optional(S.NullOr(__S(67, __c4, 3))),
-        }),
-      ).annotate({ identifier: "DBCustomClusterNodeConfig" });
+      ).annotate({ identifier: "DBCustomAddon" });
     case 2:
-      return S.Array(__S(977, __c61, 1));
+      return S.Array(__S(1041, __c65, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          NodeSet: S.optional(__S(978, __c61, 2)),
+          AddonSet: S.optional(S.NullOr(__S(1042, __c65, 2))),
           RequestId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DescribeDBCustomClusterNodeConfigResponse" });
+      ).annotate({ identifier: "DescribeDBCustomAddonsResponse" });
+  }
+}
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.String,
+          AddonName: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "dbdc",
+            version: "2020-10-29",
+            action: "DescribeDBCustomClusterAddonConfig",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeDBCustomClusterAddonConfigRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          AddonName: S.optional(S.String),
+          AddonConfig: S.optional(S.String),
+          Version: S.optional(S.String),
+          Enabled: S.optional(S.Boolean),
+          Applied: S.optional(S.Boolean),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeDBCustomClusterAddonConfigResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -1,0 +1,10 @@
+{
+  "description": "Creating an exec instance is not safe to retry: POST /containers/{id}/exec has no idempotency key and each successful request creates a fresh exec ID, even if the caller loses the response. Official Moby 06db1734267bf7770914b417bff6556d835bf8cc: client/container_exec.go#L34-L65, daemon/server/router/container/exec.go#L58-L67, daemon/exec.go#L127-L156, daemon/container/exec.go#L43-L50. Controlled local HTTP probes on 2026-12-29 observed two identical execContainer requests after the first response was 503 or the connection was dropped, both under the default retry policy and a caller policy. Disable the operation retry tag. Leave ExecStart unchanged: the daemon guards repeated starts of the same exec ID (daemon/exec.go#L168-L184).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ContainerExec/traits/distilled.retry#disabled",
+      "value": true
+    }
+  ]
+}

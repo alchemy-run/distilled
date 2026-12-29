@@ -1,0 +1,15 @@
+{
+  "description": "`AuthCodeData.authCode` and `AuthCodeData.pkceVerifier` are the OAuth authorization code (\"OAuth authorization code.\") and PKCE verifier (\"OAuth PKCE verifier, needed if PKCE is enabled for this particular connection.\") exchanged for tokens. The shared secret-name rule misses these names, so they stay plain strings; mark them sensitive. Docs: https://cloud.google.com/integration-connectors/docs/reference/rest/v1/projects.locations.connections (the v2 Discovery document carries the same AuthCodeData shape). Reported in #2980.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.connectors_v2#AuthCodeData/members/authCode/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.connectors_v2#AuthCodeData/members/pkceVerifier/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

@@ -165,10 +165,10 @@ export interface GetTokenWebResourceRequest extends SiteVerificationWebResourceG
   fields?: string | undefined;
 }
 export interface SiteVerificationWebResourceGettokenResponse {
-  /** The verification method to use in conjunction with this token. For FILE, the token should be placed in the top-level directory of the site, stored inside a file of the same name. For META, the token should be placed in the HEAD tag of the default page that is loaded for the site. For DNS, the token should be placed in a TXT record of the domain. */
-  method?: string | undefined;
   /** The verification token. The token must be placed appropriately in order for verification to succeed. */
   token?: Redacted.Redacted<string> | undefined;
+  /** The verification method to use in conjunction with this token. For FILE, the token should be placed in the top-level directory of the site, stored inside a file of the same name. For META, the token should be placed in the HEAD tag of the default page that is loaded for the site. For DNS, the token should be placed in a TXT record of the domain. */
+  method?: string | undefined;
 }
 export interface GetWebResourceRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -184,10 +184,10 @@ export interface SiteVerificationWebResourceResourceSite {
   identifier?: string | undefined;
 }
 export interface SiteVerificationWebResourceResource {
-  /** The email addresses of all verified owners. */
-  owners?: StringList | undefined;
   /** The string used to identify this site. This value should be used in the "id" portion of the REST URL for the Get, Update, and Delete operations. */
   id?: string | undefined;
+  /** The email addresses of all verified owners. */
+  owners?: StringList | undefined;
   /** The address and type of a site that is verified or will be verified. */
   site?: SiteVerificationWebResourceResourceSite | undefined;
 }
@@ -469,8 +469,8 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          method: S.optional(S.String),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          method: S.optional(S.String),
         }),
       ).annotate({ identifier: "SiteVerificationWebResourceGettokenResponse" });
   }
@@ -510,8 +510,8 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          owners: S.optional(__S(24, __c6, 0)),
           id: S.optional(S.String),
+          owners: S.optional(__S(24, __c6, 0)),
           site: S.optional(__S(16, __c4, 0)),
         }),
       ).annotate({ identifier: "SiteVerificationWebResourceResource" });

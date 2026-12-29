@@ -144,16 +144,16 @@ export interface CustomerOnboardingState {
 }
 /** Contains metadata around a Cloud Controls Partner Customer */
 export interface Customer {
-  /** Output only. The customer organization domain, extracted from CRM Organization's display_name field. e.g. "google.com" */
-  organizationDomain?: string | undefined;
+  /** Output only. Indicates whether a customer is fully onboarded */
+  isOnboarded?: boolean | undefined;
   /** Identifier. Format: `organizations/{organization}/locations/{location}/customers/{customer}` */
   name?: string | undefined;
   /** Output only. Container for customer onboarding steps */
   customerOnboardingState?: CustomerOnboardingState | undefined;
   /** Required. Display name for the customer */
   displayName?: string | undefined;
-  /** Output only. Indicates whether a customer is fully onboarded */
-  isOnboarded?: boolean | undefined;
+  /** Output only. The customer organization domain, extracted from CRM Organization's display_name field. e.g. "google.com" */
+  organizationDomain?: string | undefined;
 }
 export interface CreateOrganizationsLocationsCustomersRequest extends Customer {
   /** Selector specifying which fields to include in a partial response. */
@@ -177,12 +177,6 @@ export interface GetEkmConnectionsOrganizationsLocationsCustomersWorkloadsReques
   /** Required. Format: `organizations/{organization}/locations/{location}/customers/{customer}/workloads/{workload}/ekmConnections` */
   name: string;
 }
-export type EkmConnectionConnectionStateEnum =
-  | "CONNECTION_STATE_UNSPECIFIED"
-  | "AVAILABLE"
-  | "NOT_AVAILABLE"
-  | "ERROR"
-  | "PERMISSION_DENIED";
 /** Information around the error that occurred if the connection state is anything other than available or unspecified */
 export interface ConnectionError {
   /** The error message for the error */
@@ -190,14 +184,20 @@ export interface ConnectionError {
   /** The error domain for the error */
   errorDomain?: string | undefined;
 }
+export type EkmConnectionConnectionStateEnum =
+  | "CONNECTION_STATE_UNSPECIFIED"
+  | "AVAILABLE"
+  | "NOT_AVAILABLE"
+  | "ERROR"
+  | "PERMISSION_DENIED";
 /** Details about the EKM connection */
 export interface EkmConnection {
   /** Resource name of the EKM connection in the format: projects/{project}/locations/{location}/ekmConnections/{ekm_connection} */
   connectionName?: string | undefined;
-  /** Output only. The connection state */
-  connectionState?: EkmConnectionConnectionStateEnum | undefined;
   /** The connection error that occurred if any */
   connectionError?: ConnectionError | undefined;
+  /** Output only. The connection state */
+  connectionState?: EkmConnectionConnectionStateEnum | undefined;
 }
 export type EkmConnectionList = Array<EkmConnection>;
 /** The EKM connections associated with a workload */
@@ -228,26 +228,26 @@ export type WorkloadPartnerEnum =
   | "PARTNER_SOVEREIGN_CONTROLS_BY_CNTXT"
   | "PARTNER_SOVEREIGN_CONTROLS_BY_CNTXT_NO_EKM"
   | "PARTNER_SPAIN_DATA_BOUNDARY_BY_TELEFONICA";
+export type WorkloadOnboardingStepStepEnum =
+  | "STEP_UNSPECIFIED"
+  | "EKM_PROVISIONED"
+  | "SIGNED_ACCESS_APPROVAL_CONFIGURED";
 export type WorkloadOnboardingStepCompletionStateEnum =
   | "COMPLETION_STATE_UNSPECIFIED"
   | "PENDING"
   | "SUCCEEDED"
   | "FAILED"
   | "NOT_APPLICABLE";
-export type WorkloadOnboardingStepStepEnum =
-  | "STEP_UNSPECIFIED"
-  | "EKM_PROVISIONED"
-  | "SIGNED_ACCESS_APPROVAL_CONFIGURED";
 /** Container for workload onboarding information. */
 export interface WorkloadOnboardingStep {
+  /** The onboarding step. */
+  step?: WorkloadOnboardingStepStepEnum | undefined;
+  /** Output only. The completion state of the onboarding step. */
+  completionState?: WorkloadOnboardingStepCompletionStateEnum | undefined;
   /** The completion time of the onboarding step. */
   completionTime?: string | undefined;
   /** The starting time of the onboarding step. */
   startTime?: string | undefined;
-  /** Output only. The completion state of the onboarding step. */
-  completionState?: WorkloadOnboardingStepCompletionStateEnum | undefined;
-  /** The onboarding step. */
-  step?: WorkloadOnboardingStepStepEnum | undefined;
 }
 export type WorkloadOnboardingStepList = Array<WorkloadOnboardingStep>;
 /** Container for workload onboarding steps. */
@@ -257,24 +257,24 @@ export interface WorkloadOnboardingState {
 }
 /** Contains metadata around the [Workload resource](https://cloud.google.com/assured-workloads/docs/reference/rest/Shared.Types/Workload) in the Assured Workloads API. */
 export interface Workload {
-  /** Output only. The name of container folder of the assured workload */
-  folder?: string | undefined;
   /** Partner associated with this workload. */
   partner?: WorkloadPartnerEnum | undefined;
+  /** Container for workload onboarding steps. */
+  workloadOnboardingState?: WorkloadOnboardingState | undefined;
   /** Output only. Folder id this workload is associated with */
   folderId?: string | undefined;
+  /** The Google Cloud location of the workload */
+  location?: string | undefined;
   /** The project id of the key management project for the workload */
   keyManagementProjectId?: string | undefined;
-  /** Identifier. Format: `organizations/{organization}/locations/{location}/customers/{customer}/workloads/{workload}` */
-  name?: string | undefined;
   /** Output only. Time the resource was created. */
   createTime?: string | undefined;
   /** Indicates whether a workload is fully onboarded. */
   isOnboarded?: boolean | undefined;
-  /** The Google Cloud location of the workload */
-  location?: string | undefined;
-  /** Container for workload onboarding steps. */
-  workloadOnboardingState?: WorkloadOnboardingState | undefined;
+  /** Identifier. Format: `organizations/{organization}/locations/{location}/customers/{customer}/workloads/{workload}` */
+  name?: string | undefined;
+  /** Output only. The name of container folder of the assured workload */
+  folder?: string | undefined;
 }
 export interface GetOrganizationsLocationsCustomersWorkloadsViolationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -282,31 +282,25 @@ export interface GetOrganizationsLocationsCustomersWorkloadsViolationsRequest {
   /** Required. Format: `organizations/{organization}/locations/{location}/customers/{customer}/workloads/{workload}/violations/{violation}` */
   name: string;
 }
-export type RemediationRemediationTypeEnum =
-  | "REMEDIATION_TYPE_UNSPECIFIED"
-  | "REMEDIATION_BOOLEAN_ORG_POLICY_VIOLATION"
-  | "REMEDIATION_LIST_ALLOWED_VALUES_ORG_POLICY_VIOLATION"
-  | "REMEDIATION_LIST_DENIED_VALUES_ORG_POLICY_VIOLATION"
-  | "REMEDIATION_RESTRICT_CMEK_CRYPTO_KEY_PROJECTS_ORG_POLICY_VIOLATION"
-  | "REMEDIATION_RESOURCE_VIOLATION";
+export type ViolationStateEnum = "STATE_UNSPECIFIED" | "RESOLVED" | "UNRESOLVED" | "EXCEPTION";
 export type StringList = Array<string>;
 /** Remediation instructions to resolve violation via gcloud cli */
 export interface Gcloud {
   /** Gcloud command to resolve violation */
   gcloudCommands?: StringList | undefined;
-  /** Additional urls for more information about steps */
-  additionalLinks?: StringList | undefined;
   /** Steps to resolve violation via gcloud cli */
   steps?: StringList | undefined;
+  /** Additional urls for more information about steps */
+  additionalLinks?: StringList | undefined;
 }
 /** Remediation instructions to resolve violation via cloud console */
 export interface Console {
-  /** Additional urls for more information about steps */
-  additionalLinks?: StringList | undefined;
   /** Link to console page where violations can be resolved */
   consoleUris?: StringList | undefined;
   /** Steps to resolve violation via cloud console */
   steps?: StringList | undefined;
+  /** Additional urls for more information about steps */
+  additionalLinks?: StringList | undefined;
 }
 /** Instructions to remediate violation */
 export interface Instructions {
@@ -315,38 +309,44 @@ export interface Instructions {
   /** Remediation instructions to resolve violation via cloud console */
   consoleInstructions?: Console | undefined;
 }
+export type RemediationRemediationTypeEnum =
+  | "REMEDIATION_TYPE_UNSPECIFIED"
+  | "REMEDIATION_BOOLEAN_ORG_POLICY_VIOLATION"
+  | "REMEDIATION_LIST_ALLOWED_VALUES_ORG_POLICY_VIOLATION"
+  | "REMEDIATION_LIST_DENIED_VALUES_ORG_POLICY_VIOLATION"
+  | "REMEDIATION_RESTRICT_CMEK_CRYPTO_KEY_PROJECTS_ORG_POLICY_VIOLATION"
+  | "REMEDIATION_RESOURCE_VIOLATION";
 /** Represents remediation guidance to resolve compliance violation for AssuredWorkload */
 export interface Remediation {
-  /** Output only. Remediation type based on the type of org policy values violated */
-  remediationType?: RemediationRemediationTypeEnum | undefined;
   /** Required. Remediation instructions to resolve violations */
   instructions?: Instructions | undefined;
   /** Values that can resolve the violation For example: for list org policy violations, this will either be the list of allowed or denied values */
   compliantValues?: StringList | undefined;
+  /** Output only. Remediation type based on the type of org policy values violated */
+  remediationType?: RemediationRemediationTypeEnum | undefined;
 }
-export type ViolationStateEnum = "STATE_UNSPECIFIED" | "RESOLVED" | "UNRESOLVED" | "EXCEPTION";
 /** Details of resource Violation */
 export interface Violation {
-  /** Output only. Immutable. Name of the OrgPolicy which was modified with non-compliant change and resulted this violation. Format: `projects/{project_number}/policies/{constraint_name}` `folders/{folder_id}/policies/{constraint_name}` `organizations/{organization_id}/policies/{constraint_name}` */
-  nonCompliantOrgPolicy?: string | undefined;
-  /** Output only. Time of the event which triggered the Violation. */
-  beginTime?: string | undefined;
-  /** The folder_id of the violation */
-  folderId?: string | undefined;
-  /** Output only. Time of the event which fixed the Violation. If the violation is ACTIVE this will be empty. */
-  resolveTime?: string | undefined;
-  /** Output only. Category under which this violation is mapped. e.g. Location, Service Usage, Access, Encryption, etc. */
-  category?: string | undefined;
-  /** Output only. Compliance violation remediation */
-  remediation?: Remediation | undefined;
   /** Output only. State of the violation */
   state?: ViolationStateEnum | undefined;
-  /** Output only. The last time when the Violation record was updated. */
-  updateTime?: string | undefined;
-  /** Output only. Description for the Violation. e.g. OrgPolicy gcp.resourceLocations has non compliant value. */
-  description?: string | undefined;
+  /** Output only. Compliance violation remediation */
+  remediation?: Remediation | undefined;
+  /** Output only. Immutable. Name of the OrgPolicy which was modified with non-compliant change and resulted this violation. Format: `projects/{project_number}/policies/{constraint_name}` `folders/{folder_id}/policies/{constraint_name}` `organizations/{organization_id}/policies/{constraint_name}` */
+  nonCompliantOrgPolicy?: string | undefined;
   /** Identifier. Format: `organizations/{organization}/locations/{location}/customers/{customer}/workloads/{workload}/violations/{violation}` */
   name?: string | undefined;
+  /** Output only. The last time when the Violation record was updated. */
+  updateTime?: string | undefined;
+  /** Output only. Time of the event which fixed the Violation. If the violation is ACTIVE this will be empty. */
+  resolveTime?: string | undefined;
+  /** Output only. Time of the event which triggered the Violation. */
+  beginTime?: string | undefined;
+  /** Output only. Category under which this violation is mapped. e.g. Location, Service Usage, Access, Encryption, etc. */
+  category?: string | undefined;
+  /** The folder_id of the violation */
+  folderId?: string | undefined;
+  /** Output only. Description for the Violation. e.g. OrgPolicy gcp.resourceLocations has non compliant value. */
+  description?: string | undefined;
 }
 export interface GetPartnerOrganizationsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -354,14 +354,6 @@ export interface GetPartnerOrganizationsLocationsRequest {
   /** Required. Format: `organizations/{organization}/locations/{location}/partner` */
   name: string;
 }
-/** Represents the SKU a partner owns inside Google Cloud to sell to customers. */
-export interface Sku {
-  /** Argentum product SKU, that is associated with the partner offerings to customers used by Syntro for billing purposes. SKUs can represent resold Google products or support services. */
-  id?: string | undefined;
-  /** Display name of the product identified by the SKU. A partner may want to show partner branded names for their offerings such as local sovereign cloud solutions. */
-  displayName?: string | undefined;
-}
-export type SkuList = Array<Sku>;
 export type EkmMetadataEkmSolutionEnum =
   | "EKM_SOLUTION_UNSPECIFIED"
   | "FORTANIX"
@@ -370,28 +362,36 @@ export type EkmMetadataEkmSolutionEnum =
   | "VIRTRU";
 /** Holds information needed by Mudbray to use partner EKMs for workloads. */
 export interface EkmMetadata {
-  /** Endpoint for sending requests to the EKM for key provisioning during Assured Workload creation. */
-  ekmEndpointUri?: string | undefined;
   /** The Cloud EKM partner. */
   ekmSolution?: EkmMetadataEkmSolutionEnum | undefined;
+  /** Endpoint for sending requests to the EKM for key provisioning during Assured Workload creation. */
+  ekmEndpointUri?: string | undefined;
 }
 export type EkmMetadataList = Array<EkmMetadata>;
+/** Represents the SKU a partner owns inside Google Cloud to sell to customers. */
+export interface Sku {
+  /** Display name of the product identified by the SKU. A partner may want to show partner branded names for their offerings such as local sovereign cloud solutions. */
+  displayName?: string | undefined;
+  /** Argentum product SKU, that is associated with the partner offerings to customers used by Syntro for billing purposes. SKUs can represent resold Google products or support services. */
+  id?: string | undefined;
+}
+export type SkuList = Array<Sku>;
 /** Message describing Partner resource */
 export interface Partner {
-  /** Output only. The last time the resource was updated */
-  updateTime?: string | undefined;
-  /** List of SKUs the partner is offering */
-  skus?: SkuList | undefined;
-  /** Google Cloud project ID in the partner's Google Cloud organization for receiving enhanced Logs for Partners. */
-  partnerProjectId?: string | undefined;
-  /** Output only. Time the resource was created */
-  createTime?: string | undefined;
+  /** List of Google Cloud supported EKM partners supported by the partner */
+  ekmSolutions?: EkmMetadataList | undefined;
   /** List of Google Cloud regions that the partner sells services to customers. Valid Google Cloud regions found here: https://cloud.google.com/compute/docs/regions-zones */
   operatedCloudRegions?: StringList | undefined;
   /** Identifier. The resource name of the partner. Format: `organizations/{organization}/locations/{location}/partner` Example: "organizations/123456/locations/us-central1/partner" */
   name?: string | undefined;
-  /** List of Google Cloud supported EKM partners supported by the partner */
-  ekmSolutions?: EkmMetadataList | undefined;
+  /** Output only. Time the resource was created */
+  createTime?: string | undefined;
+  /** Google Cloud project ID in the partner's Google Cloud organization for receiving enhanced Logs for Partners. */
+  partnerProjectId?: string | undefined;
+  /** Output only. The last time the resource was updated */
+  updateTime?: string | undefined;
+  /** List of SKUs the partner is offering */
+  skus?: SkuList | undefined;
 }
 export interface GetPartnerPermissionsOrganizationsLocationsCustomersWorkloadsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -410,24 +410,24 @@ export type PartnerPermissionsPartnerPermissionsItemEnumList =
   Array<PartnerPermissionsPartnerPermissionsItemEnum>;
 /** The permissions granted to the partner for a workload */
 export interface PartnerPermissions {
-  /** Identifier. Format: `organizations/{organization}/locations/{location}/customers/{customer}/workloads/{workload}/partnerPermissions` */
-  name?: string | undefined;
   /** The partner permissions granted for the workload */
   partnerPermissions?: PartnerPermissionsPartnerPermissionsItemEnumList | undefined;
+  /** Identifier. Format: `organizations/{organization}/locations/{location}/customers/{customer}/workloads/{workload}/partnerPermissions` */
+  name?: string | undefined;
 }
 export interface ListOrganizationsLocationsCustomersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Hint for how to order the results */
-  orderBy?: string | undefined;
-  /** Optional. Filtering results */
-  filter?: string | undefined;
   /** A page token, received from a previous `ListCustomers` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
-  /** The maximum number of Customers to return. The service may return fewer than this value. If unspecified, at most 500 Customers will be returned. */
-  pageSize?: number | undefined;
+  /** Optional. Filtering results */
+  filter?: string | undefined;
   /** Required. Parent resource Format: `organizations/{organization}/locations/{location}` */
   parent: string;
+  /** Optional. Hint for how to order the results */
+  orderBy?: string | undefined;
+  /** The maximum number of Customers to return. The service may return fewer than this value. If unspecified, at most 500 Customers will be returned. */
+  pageSize?: number | undefined;
 }
 export type CustomerList = Array<Customer>;
 /** Response message for list customer Customers requests */
@@ -442,38 +442,38 @@ export interface ListCustomersResponse {
 export interface ListOrganizationsLocationsCustomersWorkloadsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A page token, received from a previous `ListWorkloads` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
+  /** Required. Parent resource Format: `organizations/{organization}/locations/{location}/customers/{customer}` */
+  parent: string;
   /** Optional. Filtering results. */
   filter?: string | undefined;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
+  /** A page token, received from a previous `ListWorkloads` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
   /** The maximum number of workloads to return. The service may return fewer than this value. If unspecified, at most 500 workloads will be returned. */
   pageSize?: number | undefined;
-  /** Required. Parent resource Format: `organizations/{organization}/locations/{location}/customers/{customer}` */
-  parent: string;
 }
 export type WorkloadList = Array<Workload>;
 /** Response message for list customer workloads requests. */
 export interface ListWorkloadsResponse {
-  /** List of customer workloads */
-  workloads?: WorkloadList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** List of customer workloads */
+  workloads?: WorkloadList | undefined;
 }
 export interface ListOrganizationsLocationsCustomersWorkloadsAccessApprovalRequestsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Filtering results. */
-  filter?: string | undefined;
   /** Optional. The maximum number of access requests to return. The service may return fewer than this value. If unspecified, at most 500 access requests will be returned. */
   pageSize?: number | undefined;
   /** Required. Parent resource Format: `organizations/{organization}/locations/{location}/customers/{customer}/workloads/{workload}` */
   parent: string;
   /** Optional. A page token, received from a previous `ListAccessApprovalRequests` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** Optional. Filtering results. */
+  filter?: string | undefined;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
 }
@@ -494,52 +494,52 @@ export interface AccessReason {
 }
 /** Details about the Access request. */
 export interface AccessApprovalRequest {
-  /** The justification for which approval is being requested. */
-  requestedReason?: AccessReason | undefined;
-  /** Identifier. Format: `organizations/{organization}/locations/{location}/customers/{customer}/workloads/{workload}/accessApprovalRequests/{access_approval_request}` */
-  name?: string | undefined;
   /** The requested expiration for the approval. If the request is approved, access will be granted from the time of approval until the expiration time. */
   requestedExpirationTime?: string | undefined;
+  /** The justification for which approval is being requested. */
+  requestedReason?: AccessReason | undefined;
   /** The time at which approval was requested. */
   requestTime?: string | undefined;
+  /** Identifier. Format: `organizations/{organization}/locations/{location}/customers/{customer}/workloads/{workload}/accessApprovalRequests/{access_approval_request}` */
+  name?: string | undefined;
 }
 export type AccessApprovalRequestList = Array<AccessApprovalRequest>;
 /** Response message for list access requests. */
 export interface ListAccessApprovalRequestsResponse {
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** List of access approval requests */
   accessApprovalRequests?: AccessApprovalRequestList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
 }
 export interface ListOrganizationsLocationsCustomersWorkloadsViolationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum number of customers row to return. The service may return fewer than this value. If unspecified, at most 10 customers will be returned. */
-  pageSize?: number | undefined;
-  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
-  "interval.endTime"?: string | undefined;
   /** Optional. Filtering results */
   filter?: string | undefined;
-  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
-  "interval.startTime"?: string | undefined;
-  /** Optional. A page token, received from a previous `ListViolations` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
+  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
+  "interval.endTime"?: string | undefined;
   /** Optional. Hint for how to order the results */
   orderBy?: string | undefined;
   /** Required. Parent resource Format `organizations/{organization}/locations/{location}/customers/{customer}/workloads/{workload}` */
   parent: string;
+  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
+  "interval.startTime"?: string | undefined;
+  /** Optional. The maximum number of customers row to return. The service may return fewer than this value. If unspecified, at most 10 customers will be returned. */
+  pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListViolations` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
 }
 export type ViolationList = Array<Violation>;
 /** Response message for list customer violation requests */
 export interface ListViolationsResponse {
-  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
-  /** Workloads that could not be reached due to permission errors or any other error. Ref: https://google.aip.dev/217 */
-  unreachable?: StringList | undefined;
   /** List of violation */
   violations?: ViolationList | undefined;
+  /** Workloads that could not be reached due to permission errors or any other error. Ref: https://google.aip.dev/217 */
+  unreachable?: StringList | undefined;
+  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface PatchOrganizationsLocationsCustomersRequest extends Omit<Customer, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -860,31 +860,31 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          displayName: S.optional(S.String),
+          ekmSolution: S.optional(S.String),
+          ekmEndpointUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Sku" });
+      ).annotate({ identifier: "EkmMetadata" });
     case 2:
       return S.Array(__S(1, __c0, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ekmEndpointUri: S.optional(S.String),
-          ekmSolution: S.optional(S.String),
+          displayName: S.optional(S.String),
+          id: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EkmMetadata" });
+      ).annotate({ identifier: "Sku" });
     case 4:
       return S.Array(__S(3, __c0, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          skus: S.optional(__S(2, __c0, 2)),
-          partnerProjectId: S.optional(S.String),
-          createTime: S.optional(S.String),
+          ekmSolutions: S.optional(__S(2, __c0, 2)),
           operatedCloudRegions: S.optional(__S(120, __c15, 0)),
           name: S.optional(S.String),
-          ekmSolutions: S.optional(__S(4, __c0, 4)),
+          createTime: S.optional(S.String),
+          partnerProjectId: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          skus: S.optional(__S(4, __c0, 4)),
         }),
       ).annotate({ identifier: "Partner" });
   }
@@ -911,8 +911,8 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           partnerPermissions: S.optional(__S(9, __c1, 1)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "PartnerPermissions" });
   }
@@ -923,11 +923,11 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -954,11 +954,11 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -972,9 +972,9 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          workloads: S.optional(__S(25, __c3, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(120, __c15, 0)),
+          workloads: S.optional(__S(25, __c3, 1)),
         }),
       ).annotate({ identifier: "ListWorkloadsResponse" });
   }
@@ -985,10 +985,10 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1010,10 +1010,10 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requestedReason: S.optional(__S(33, __c4, 1)),
-          name: S.optional(S.String),
           requestedExpirationTime: S.optional(S.String),
+          requestedReason: S.optional(__S(33, __c4, 1)),
           requestTime: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccessApprovalRequest" });
     case 3:
@@ -1021,9 +1021,9 @@ function __c4(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(120, __c15, 0)),
           accessApprovalRequests: S.optional(__S(35, __c4, 3)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(120, __c15, 0)),
         }),
       ).annotate({ identifier: "ListAccessApprovalRequestsResponse" });
   }
@@ -1034,13 +1034,13 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          "interval.endTime": S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          "interval.startTime": S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          "interval.endTime": S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          "interval.startTime": S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1054,9 +1054,9 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(120, __c15, 0)),
           violations: S.optional(__S(41, __c5, 1)),
+          unreachable: S.optional(__S(120, __c15, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListViolationsResponse" });
   }
@@ -1125,11 +1125,11 @@ function __c8(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          organizationDomain: S.optional(S.String),
+          isOnboarded: S.optional(S.Boolean),
           name: S.optional(S.String),
           customerOnboardingState: S.optional(__S(66, __c8, 2)),
           displayName: S.optional(S.String),
-          isOnboarded: S.optional(S.Boolean),
+          organizationDomain: S.optional(S.String),
         }),
       ).annotate({ identifier: "Customer" });
   }
@@ -1181,8 +1181,8 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           connectionName: S.optional(S.String),
-          connectionState: S.optional(S.String),
           connectionError: S.optional(__S(81, __c10, 1)),
+          connectionState: S.optional(S.String),
         }),
       ).annotate({ identifier: "EkmConnection" });
     case 3:
@@ -1235,10 +1235,10 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          step: S.optional(S.String),
+          completionState: S.optional(S.String),
           completionTime: S.optional(S.String),
           startTime: S.optional(S.String),
-          completionState: S.optional(S.String),
-          step: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkloadOnboardingStep" });
     case 1:
@@ -1252,15 +1252,15 @@ function __c13(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          folder: S.optional(S.String),
           partner: S.optional(S.String),
+          workloadOnboardingState: S.optional(__S(106, __c13, 2)),
           folderId: S.optional(S.String),
+          location: S.optional(S.String),
           keyManagementProjectId: S.optional(S.String),
-          name: S.optional(S.String),
           createTime: S.optional(S.String),
           isOnboarded: S.optional(S.Boolean),
-          location: S.optional(S.String),
-          workloadOnboardingState: S.optional(__S(106, __c13, 2)),
+          name: S.optional(S.String),
+          folder: S.optional(S.String),
         }),
       ).annotate({ identifier: "Workload" });
   }
@@ -1294,16 +1294,16 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           gcloudCommands: S.optional(__S(120, __c15, 0)),
-          additionalLinks: S.optional(__S(120, __c15, 0)),
           steps: S.optional(__S(120, __c15, 0)),
+          additionalLinks: S.optional(__S(120, __c15, 0)),
         }),
       ).annotate({ identifier: "Gcloud" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          additionalLinks: S.optional(__S(120, __c15, 0)),
           consoleUris: S.optional(__S(120, __c15, 0)),
           steps: S.optional(__S(120, __c15, 0)),
+          additionalLinks: S.optional(__S(120, __c15, 0)),
         }),
       ).annotate({ identifier: "Console" });
     case 2:
@@ -1316,24 +1316,24 @@ function __c16(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          remediationType: S.optional(S.String),
           instructions: S.optional(__S(130, __c16, 2)),
           compliantValues: S.optional(__S(120, __c15, 0)),
+          remediationType: S.optional(S.String),
         }),
       ).annotate({ identifier: "Remediation" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          nonCompliantOrgPolicy: S.optional(S.String),
-          beginTime: S.optional(S.String),
-          folderId: S.optional(S.String),
-          resolveTime: S.optional(S.String),
-          category: S.optional(S.String),
-          remediation: S.optional(__S(131, __c16, 3)),
           state: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          description: S.optional(S.String),
+          remediation: S.optional(__S(131, __c16, 3)),
+          nonCompliantOrgPolicy: S.optional(S.String),
           name: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          resolveTime: S.optional(S.String),
+          beginTime: S.optional(S.String),
+          category: S.optional(S.String),
+          folderId: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Violation" });
   }

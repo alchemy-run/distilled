@@ -1,0 +1,35 @@
+{
+  "description": "Docker Engine API v1.57 Swagger declares tar request bodies but the Swagger 2 converter does not carry consumes into bodyMediaType. Use application/x-tar for archive extraction, image build/load and plugin creation. ImageCreate with fromSrc=- is a raw import reader even though its schema is an optional string; use the documented application/octet-stream, keeping the body optional for image pulls and URL imports. Evidence: https://docs.docker.com/reference/api/engine/version/v1.57/; official Moby client at 21e3f5ed3f80b7a60086050a725a130227d4bffc, client/container_copy.go#L63-L80, image_build.go#L20-L35, image_load.go#L45-L46, plugin_create.go#L21-L26 and image_import.go#L28-L49. The baseline SDK JSON-encoded 1024 NUL bytes into 6146 bytes with application/json in a synthetic loopback probe on 2026-12-29.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#PutContainerArchive/traits/smithy.api#http/bodyMediaType",
+      "value": "application/x-tar"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ImageBuild/traits/smithy.api#http/bodyMediaType",
+      "value": "application/x-tar"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ImageLoad/traits/smithy.api#http/bodyMediaType",
+      "value": "application/x-tar"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#PluginCreate/traits/smithy.api#http/bodyMediaType",
+      "value": "application/x-tar"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.docker.engine#ImageCreateRequest/members/body/target",
+      "value": "smithy.api#Blob"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ImageCreate/traits/smithy.api#http/bodyMediaType",
+      "value": "application/octet-stream"
+    }
+  ]
+}

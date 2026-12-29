@@ -423,6 +423,7 @@ export interface CreateServerlessSpaceUserRequest {
   Username: string;
   Password: Redacted.Redacted<string>;
   PrivilegeType: number;
+  RoleType: number;
   IndicesScope?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -1247,6 +1248,7 @@ export interface InstanceInfo {
   NeedOfflineOldNodesNotify?: boolean | undefined;
   LvmStatus?: number | undefined;
   LvmSwitchFlowId?: number | undefined;
+  TlsVersion?: string | undefined;
 }
 export type InstanceInfoList = Array<InstanceInfo>;
 export interface DescribeInstancesResponse {
@@ -4285,6 +4287,7 @@ function __c7(j: number): any {
           Username: S.String,
           Password: S.String.pipe(T.SensitiveValue({})),
           PrivilegeType: S.Number,
+          RoleType: S.Number,
           IndicesScope: S.optional(__S(16, __c1, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -5534,6 +5537,7 @@ function __c42(j: number): any {
           NeedOfflineOldNodesNotify: S.optional(S.Boolean),
           LvmStatus: S.optional(S.Number),
           LvmSwitchFlowId: S.optional(S.Number),
+          TlsVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "InstanceInfo" });
     case 10:

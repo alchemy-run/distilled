@@ -1,0 +1,15 @@
+{
+  "description": "`retrieval.max_age_hours` is \"in hours, fractions allowed: exactly -1, or a number from 0 to 720\" (https://api.keenable.ai/openapi.json 0.1.94). The spec writes that as a union of -1 and a number with a `minimum`, and the converter gives a Document for the second, so the type was `unknown`.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.keenable.api#FetchPagesRequestRetrieval/members/max_age_hours/target",
+      "value": "smithy.api#Double"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.keenable.api#FetchPagesPublicRequestRetrieval/members/max_age_hours/target",
+      "value": "smithy.api#Double"
+    }
+  ]
+}

@@ -30,6 +30,7 @@
 
 import { operationConst, suspendConst, suspendRef, PURE } from "@distilled.cloud/dev/codegen/emit";
 import {
+  ERROR_CATEGORIES_TRAIT,
   errorCategories,
   RETRY_DISABLED_TRAIT,
   type SdkSpec,
@@ -2248,13 +2249,20 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
         // (`smithy.api#httpError`, `smithy.api#retryable` and
         // `distilled.errors#categories`), the same one every other SDK uses.
         // AWS's own retry codes and the name heuristics run last.
+        // A declared quota is not a rate limit: waiting doesn't clear it, so a
+        // `*LimitExceeded` name must not make it retryable.
+        const declaredQuota = (
+          shapeTraits?.[ERROR_CATEGORIES_TRAIT] as readonly string[] | undefined
+        )?.includes("QuotaError");
         categories.push(
           ...errorCategories(shapeTraits, [
             ...awsRetryCategories(
               errorTraits?.awsQueryError?.code ?? name,
               errorTraits?.httpError ?? errorTraits?.awsQueryError?.httpResponseCode,
             ),
-            ...inferCategoriesFromName(name),
+            ...inferCategoriesFromName(name).filter(
+              (category) => !(declaredQuota && category === "ThrottlingError"),
+            ),
           ]).map((cat) => `C.with${cat}`),
         );
 

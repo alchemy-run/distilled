@@ -103,6 +103,8 @@ export class NotFound
 }
 
 export interface AccountVerifyEmailConfirmRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** The verification code from the email, exactly as written. */
   code: string;
 }
@@ -113,7 +115,10 @@ export interface AccountVerifyEmailConfirmResponse {
   message?: string | undefined;
   phoneVerified?: boolean | undefined;
 }
-export interface AccountVerifyEmailSendRequest {}
+export interface AccountVerifyEmailSendRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
+}
 export interface AccountVerifyEmailSendResponse {
   status?: string | undefined;
   sent?: boolean | undefined;
@@ -127,6 +132,8 @@ export interface AccountVerifyEmailSendResponse {
   phoneVerified?: boolean | undefined;
 }
 export interface AccountVerifyPhoneConfirmRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** The code the person received, exactly as texted. Case does not matter. */
   code: string;
 }
@@ -140,6 +147,8 @@ export interface AccountVerifyPhoneConfirmResponse {
 /** `call` reads the code out by voice, for when a text does not arrive. */
 export type AccountVerifyPhoneSendRequestChannel = "sms" | "call";
 export interface AccountVerifyPhoneSendRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** `call` reads the code out by voice, for when a text does not arrive. */
   channel?: AccountVerifyPhoneSendRequestChannel | (string & {}) | undefined;
   dryRun?: boolean | undefined;
@@ -158,6 +167,8 @@ export interface AccountVerifyPhoneSendResponse {
 }
 export interface AnsAdvanceRequest {
   agentId: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Check the request and return what would happen, changing nothing. */
   dryRun?: boolean | undefined;
 }
@@ -215,6 +226,8 @@ export interface AnsCertificatesResponse {
 }
 export interface AnsEnableDnssecRequest {
   agentId: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Check the request and return what would happen, changing nothing. */
   dryRun?: boolean | undefined;
 }
@@ -225,6 +238,8 @@ export interface AnsDnssecResponse {
 }
 export interface AnsGetGetRequest {
   agentId: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export type AnsAgentStatus =
   | "PENDING_VALIDATION"
@@ -246,13 +261,19 @@ export interface AnsGetResponse {
   status?: string | undefined;
   agent?: AnsAgent | undefined;
 }
-export interface AnsListAllRequest {}
+export interface AnsListAllRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
+}
 export type AnsListResponseAgentsList = Array<AnsAgent>;
 export interface AnsListResponse {
   status?: string | undefined;
   agents?: AnsListResponseAgentsList | undefined;
 }
-export interface AnsListAllGetRequest {}
+export interface AnsListAllGetRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
+}
 export interface AnsRotateIdentityRequest {
   agentId: string;
   /** PEM certificate request for the new key, URI SAN = the agent's existing ANS name. */
@@ -504,6 +525,8 @@ export interface ApikeyRequestResponse {
   domains?: ApikeyRequestResponseDomainsList | undefined;
 }
 export interface ApikeyRevokeShareRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   id: number;
   dryRun?: boolean | undefined;
 }
@@ -554,6 +577,8 @@ export interface ApikeySharesResponse {
 /** Domains to check, e.g. ["example.com", "example.net"]. Duplicates are removed. */
 export type BulkDomainCheckDomainRequestDomainsList = Array<string>;
 export interface BulkDomainCheckDomainRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Domains to check, e.g. ["example.com", "example.net"]. Duplicates are removed. */
   domains: BulkDomainCheckDomainRequestDomainsList;
 }
@@ -578,6 +603,8 @@ export interface BulkDomainCheckDomainResponse {
 }
 export interface CheckAnsRequest {
   agentId: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export type AnsCheckResponseVerdict = "PASS" | "FAIL" | "INCONCLUSIVE";
 export type AnsCheckResponseProofsIdentity = "pass" | "fail" | "unknown";
@@ -630,6 +657,8 @@ export interface ClaimApikeyResponse {
 export type CloseoutBuyRequestPayWith = "usdc" | "card";
 export interface CloseoutBuyRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Exact totalPrice in integer US cents, from /closeout/get/{domain}. Use 0 only with dryRun to request a quote. */
   cost: number;
   /** Optional. `"usdc"` pays for this purchase directly in USDC on Base over x402 instead of from account credit. The first call answers HTTP 402 (`PAYMENT_REQUIRED`) with Coinbase's terms in the `PAYMENT-REQUIRED` header and charges nothing; an x402 client pays and repeats the same request with a `PAYMENT-SIGNATURE` header, and the purchase completes in that call. If it then fails, the payment stays on the account as account credit; it is not sent back to the wallet. If your wallet pays URLs itself instead, pay the 402's `x402Url` (or have a person pay `payUrl`) and repeat the request with `usdcCheckoutId`. See the guide: https://porkbun.com/llms/guides/pay-with-usdc-x402. `"card"` pays by card through a Stripe Link agent wallet over MPP instead, with a real hold: the 402 carries a single-use `payUrl` and a `cardPaymentId`; pay the link (it authorizes, not charges), then repeat with `cardPaymentId`; the hold is captured if the purchase succeeds and released if it fails. Guide: https://porkbun.com/llms/guides/pay-with-card-mpp */
@@ -653,6 +682,8 @@ export interface CloseoutBuyResponse {
 }
 export interface CloudflareCreateRecordRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** A, AAAA, CNAME, TXT, MX, NS, PTR or SPF for a plain `content` value. Structured types (SRV, CAA, TLSA...) need `data` instead. */
   type: string;
   /** `@` for the apex, a bare label (`www`) is expanded, or a full hostname. */
@@ -676,6 +707,8 @@ export interface CloudflareDeleteRecordRequest {
   domain: string;
   /** Cloudflare record id from /cloudflare/getRecords. */
   recordId: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   dryRun?: boolean | undefined;
 }
 export type CloudflareDeleteRecordResponse = unknown;
@@ -683,6 +716,8 @@ export interface CloudflareEditRecordRequest {
   domain: string;
   /** Cloudflare record id from /cloudflare/getRecords. */
   recordId: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** A, AAAA, CNAME, TXT, MX, NS, PTR or SPF for a plain `content` value. Structured types (SRV, CAA, TLSA...) need `data` instead. */
   type?: string | undefined;
   /** `@` for the apex, a bare label (`www`) is expanded, or a full hostname. */
@@ -722,12 +757,16 @@ export interface CloudflareInventoryRequest {}
 export type CloudflareInventoryResponse = unknown;
 export interface CloudflareRollbackRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export type CloudflareRollbackResponse = unknown;
 /** Optional. Limit to these names; "@" = apex, bare labels are expanded. */
 export type CloudflareSetProxyRequestRecordsList = Array<string>;
 export interface CloudflareSetProxyRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** true = proxy through Cloudflare (orange cloud); false = DNS-only (grey cloud). */
   enabled: boolean;
   /** Optional. Limit to these names; "@" = apex, bare labels are expanded. */
@@ -743,6 +782,8 @@ export type CloudflareSetZoneSettingsRequestDevelopmentMode = "on" | "off";
 export type CloudflareSetZoneSettingsRequestCacheLevel = "aggressive" | "basic" | "simplified";
 export interface CloudflareSetZoneSettingsRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   ssl?: CloudflareSetZoneSettingsRequestSsl | (string & {}) | undefined;
   always_use_https?: CloudflareSetZoneSettingsRequestAlwaysUseHttps | (string & {}) | undefined;
   automatic_https_rewrites?:
@@ -758,6 +799,8 @@ export type CloudflareSetZoneSettingsResponse = unknown;
 /** Domain names to move. A comma-separated string is also accepted. */
 export type ConnectCloudflareRequestDomainsList = Array<string>;
 export interface ConnectCloudflareRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Domain names to move. A comma-separated string is also accepted. */
   domains: ConnectCloudflareRequestDomainsList;
   /** Validate and return per-domain verdicts without queueing. */
@@ -765,6 +808,8 @@ export interface ConnectCloudflareRequest {
 }
 export type ConnectCloudflareResponse = unknown;
 export interface CreateAccountInviteRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Email address to pre-fill on the registration form (optional) */
   email?: string | undefined;
   /** HTTPS URL to redirect the user to after successful registration (optional). Use this to send users back to your platform after they complete account creation. */
@@ -799,6 +844,8 @@ export type CreateDnsRequestType =
   | "OPENPGPKEY";
 export interface CreateDnsRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Subdomain for the record (e.g. 'www', '*' for wildcard, blank for root). Do not include the domain name itself. */
   name?: string | undefined;
   /** DNS record type */
@@ -828,6 +875,8 @@ export type CreateDomainRequestAgreeToTerms = "yes" | "1";
 export type CreateDomainRequestPayWith = "usdc" | "card";
 export interface CreateDomainRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** The registration cost in pennies (USD cents). Must exactly equal the total price for the domain at its minimum registration duration. Obtain this from /domain/checkDomain first. */
   cost: number;
   /** Must be 'yes' or '1' to confirm agreement to the Domain Name Registration Agreement, Product Terms of Service, Data Processing Addendum, Privacy Policy, and automatic renewal terms. */
@@ -934,6 +983,8 @@ export type CreateHostingRequestAgreeToTerms = "yes";
 export type CreateHostingRequestPayWith = "usdc" | "card";
 export interface CreateHostingRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** The hosting plan SKU to provision. Discover the provisionable SKUs (and each one's price/interval/trial) via GET /hosting/plans, then pass the row's `sku`. Families: Secure Static Hosting `PIXIESECURESTATIC...`, Cloud for WordPress `CLOUDWORDPRESS...`, and paid Link in Bio `PIXIELINKSM1` ($3/month) or `PIXIELINKSY1` ($30/year). */
   sku: CreateHostingRequestSku | (string & {});
   /** The plan's `price` in cents, from the same `/hosting/plans` row as the `sku` (e.g. 300 for `PIXIELINKSM1` or `PIXIESECURESTATICM2`, 1200 for `CLOUDWORDPRESSM1`), to confirm the account holder understands the auto-renew / charge. Mismatch returns COST_ACKNOWLEDGMENT_REQUIRED. */
@@ -980,6 +1031,8 @@ export interface CreateHostingResponse {
 }
 export interface CreateLinkInBioRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Required when the domain is not on Porkbun nameservers. */
   agreeToNameserverChange?: boolean | undefined;
 }
@@ -1135,6 +1188,8 @@ export interface LinkInBioResponse {
 /** Event types to subscribe to. Omit, or pass ["*"], for all events. Prefix wildcards like "dns.*" are allowed. */
 export type CreateWebhookRequestEventsList = Array<string>;
 export interface CreateWebhookRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** HTTPS endpoint that receives the signed POST. Port 443 only, and the hostname must resolve to a public internet address -- private/loopback/reserved targets are refused. */
   url: string;
   /** Event types to subscribe to. Omit, or pass ["*"], for all events. Prefix wildcards like "dns.*" are allowed. */
@@ -1174,6 +1229,8 @@ export interface DeleteDnsRequest {
   domain: string;
   /** Numeric DNS record ID */
   id: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export type BasicResponseStatus = "SUCCESS" | "ERROR";
 export interface BasicResponse {
@@ -1186,11 +1243,15 @@ export interface BasicResponse {
 }
 export interface DeleteHostingRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** The domain name, typed back, to confirm the cancellation. */
   confirm: string;
   dryRun?: boolean | undefined;
 }
 export interface DeleteWebhookRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Endpoint id. */
   id: number;
 }
@@ -1208,6 +1269,8 @@ export interface DeployHostingRequestFilesItem {
 export type DeployHostingRequestFilesList = Array<DeployHostingRequestFilesItem>;
 export interface DeployHostingRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   files: DeployHostingRequestFilesList;
 }
 export type DeployHostingResponseDeployedList = Array<string>;
@@ -1221,10 +1284,15 @@ export interface DeployHostingResponse {
   deployed?: DeployHostingResponseDeployedList | undefined;
   skipped?: DeployHostingResponseSkippedList | undefined;
 }
-export interface DisconnectCloudflareRequest {}
+export interface DisconnectCloudflareRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
+}
 export type DisconnectCloudflareResponse = unknown;
 export interface DnsCreateDnssecRecordRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** DNSSEC key tag */
   keyTag: string;
   /** DS Data algorithm number (e.g. 13 for ECDSA P-256 SHA-256) */
@@ -1258,11 +1326,15 @@ export interface DnsDeleteByNameTypeRequest {
   type: string;
   /** Subdomain portion only. Omit or leave empty for root domain records. */
   subdomain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export interface DnsDeleteDnssecRecordRequest {
   domain: string;
   /** The DNSSEC key tag value */
   keytag: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export interface DnsDiffRequest {
   domain: string;
@@ -1302,6 +1374,8 @@ export interface DnsEditByNameTypeRequest {
   type: string;
   /** Subdomain portion only. Omit or leave empty for root domain records. */
   subdomain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** New record value to set on all matching records */
   content: string;
   /** Time to live in seconds (optional) */
@@ -1313,6 +1387,8 @@ export interface DnsEditByNameTypeRequest {
 }
 export interface DnsGetDnssecRecordsRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export interface DnsGetDnssecRecordsResponseRecordsValue {
   keyTag?: string | undefined;
@@ -1399,6 +1475,8 @@ export interface DnsRetrieveByIdRequest {
   domain: string;
   /** Numeric DNS record ID */
   id: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 /** Whether Cloudflare proxy is enabled for this domain */
 export type DnsRecordsResponseCloudflare = "enabled" | "disabled";
@@ -1431,6 +1509,8 @@ export interface DnsRetrieveByNameTypeRequest {
   type: string;
   /** Subdomain portion only. Omit or leave empty for root domain records. */
   subdomain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export interface DnsScanRequest {
   domain: string;
@@ -1463,6 +1543,8 @@ export type DomainAddUrlForwardRequestIncludePath = "yes" | "no";
 export type DomainAddUrlForwardRequestWildcard = "yes" | "no";
 export interface DomainAddUrlForwardRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Subdomain to forward (optional, leave blank or omit for root domain). Alphanumeric and hyphens only. */
   subdomain?: string | undefined;
   /** Destination URL to forward to */
@@ -1479,6 +1561,8 @@ export interface DomainAddUrlForwardRequest {
 export interface DomainCancelTransferRequest {
   /** Domain name. */
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export interface DomainCancelTransferResponse {
   status?: string | undefined;
@@ -1496,6 +1580,8 @@ export interface DomainCancelTransferResponse {
 }
 export interface DomainCheckDomainRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 /** Whether the domain is available for registration */
 export type CheckDomainResponseResponseAvail = "yes" | "no";
@@ -1573,17 +1659,23 @@ export interface DomainCreateGlueRequest {
   domain: string;
   /** The subdomain portion only (e.g. 'ns1' for ns1.example.com) */
   subdomain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Array of IP addresses (IPv4 and/or IPv6) to associate with the host record */
   ips: DomainCreateGlueRequestIpsList;
 }
 export interface DomainDeleteGlueRequest {
   domain: string;
   subdomain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export interface DomainDeleteUrlForwardRequest {
   domain: string;
   /** URL forward record ID */
   id: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export interface DomainGetContactsRequest {
   domain: string;
@@ -1621,6 +1713,8 @@ export interface DomainGetContactsResponse {
 }
 export interface DomainGetGlueRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 /** IPv4 addresses */
 export type GlueAddressesV4List = Array<string>;
@@ -1660,6 +1754,8 @@ export interface DomainGetGlueResponse {
 }
 export interface DomainGetNsRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export type DomainGetNsResponseNsList = Array<string>;
 export interface DomainGetNsResponse {
@@ -1709,6 +1805,8 @@ export interface DomainGetTransferSetupResponse {
 }
 export interface DomainGetUrlForwardingRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 /** Redirect kind: 'permanent' (HTTP 301), 'temporary' (HTTP 302 or 307), or 'masked' (URL masking). Use `redirectType` for the exact code. */
 export type GetUrlForwardingResponseForwardsItemType = "permanent" | "temporary" | "masked";
@@ -1737,6 +1835,8 @@ export interface GetUrlForwardingResponse {
 export interface DomainStartTransferRequest {
   /** Domain name. */
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Release even though the zone is empty. Use only when the domain needs no DNS here. */
   force?: boolean | undefined;
 }
@@ -1752,6 +1852,8 @@ export type DomainUpdateAutoRenewRequestDomainsList = Array<string>;
 export interface DomainUpdateAutoRenewRequest {
   /** Optional single domain in URL. Omit or use `/domain/updateAutoRenew/` (without trailing domain) when using the `domains` body array instead. */
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Auto-renew status to set */
   status: DomainUpdateAutoRenewRequestStatus | (string & {});
   /** Array of additional domain names to update. Combined with the domain in the URL path if provided. */
@@ -1778,6 +1880,8 @@ export type DomainUpdateContactsRequestAddressValidationChoice =
   | "use_as_entered";
 export interface DomainUpdateContactsRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Any subset of roles to change; unspecified roles are left as-is. */
   contacts?: DomainGetContactsResponseContacts | undefined;
   /** A single contact applied to all four roles. Use this OR `contacts`, not both. */
@@ -1800,6 +1904,8 @@ export type DomainUpdateGlueRequestIpsList = Array<string>;
 export interface DomainUpdateGlueRequest {
   domain: string;
   subdomain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Array of IP addresses (IPv4 and/or IPv6) to associate with the host record */
   ips: DomainUpdateGlueRequestIpsList;
 }
@@ -1807,12 +1913,16 @@ export interface DomainUpdateGlueRequest {
 export type DomainUpdateNsRequestNsList = Array<string>;
 export interface DomainUpdateNsRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Ordered array of nameserver hostnames */
   ns: DomainUpdateNsRequestNsList;
 }
 export interface DomainUpdateTransferAuthCodeRequest {
   /** Domain name. */
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** The replacement authorization code, exactly as the losing registrar issued it. Never interpolate this into a shell command. */
   authCode: string;
 }
@@ -1846,6 +1956,8 @@ export interface EditDnsRequest {
   domain: string;
   /** Numeric DNS record ID */
   id: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Subdomain for the record. Do not include the domain name itself. */
   name?: string | undefined;
   /** DNS record type */
@@ -1861,6 +1973,8 @@ export interface EditDnsRequest {
 }
 export interface EmailAddForwardRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** The address at the domain to forward: the part before the @ (`info`) or the whole address (`info@example.com`) */
   address: string;
   /** The mailbox to deliver to */
@@ -1912,6 +2026,8 @@ export type EmailCreateMailboxRequestAgreeToTerms = "yes";
 export type EmailCreateMailboxRequestPayWith = "card" | "usdc";
 export interface EmailCreateMailboxRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** The part before the @ (`me`) or the whole address. 1-30 characters: letters, digits and + . - _ */
   address: string;
   /** Optional. 12-72 bytes with an upper case letter, a lower case letter, a number and a special character. Leave out to have a strong one generated and returned once */
@@ -1965,6 +2081,8 @@ export interface EmailCreateMailboxResponse {
 }
 export interface EmailDeleteForwardRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   address: string;
   forwardTo: string;
 }
@@ -1976,6 +2094,8 @@ export interface EmailDeleteForwardResponse {
 }
 export interface EmailGetForwardsRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export interface EmailGetForwardsResponseForwardsItem {
   address?: string | undefined;
@@ -1995,6 +2115,8 @@ export interface EmailGetForwardsResponse {
 }
 export interface EmailGetMailboxesRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export type EmailGetMailboxesResponseMailboxesItemStatus =
   | "PENDINGSETUP"
@@ -2028,6 +2150,8 @@ export type EmailRenewMailboxRequestAgreeToTerms = "yes";
 export type EmailRenewMailboxRequestPayWith = "card" | "usdc";
 export interface EmailRenewMailboxRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   mailboxId?: number | undefined;
   /** The mailbox address, or the part before the @ */
   address?: string | undefined;
@@ -2046,6 +2170,8 @@ export interface EmailRenewMailboxResponse {
   message?: string | undefined;
 }
 export interface EmailSetPasswordRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** The full email address (e.g. user@example.com) */
   emailAddress: string;
   /** The new password. Must pass Porkbun password validation rules. */
@@ -2053,6 +2179,8 @@ export interface EmailSetPasswordRequest {
 }
 export interface EmailSetupMailboxRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** The part before the @ (`me`) or the whole address. 1-30 characters: letters, digits and + . - _ */
   address: string;
   /** Optional. 12-72 bytes with an upper case letter, a lower case letter, a number and a special character. Leave out to have a strong one generated and returned once */
@@ -2114,9 +2242,13 @@ export interface GetAccountInviteStatusResponse {
 }
 export interface GetAnsRequest {
   agentId: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export interface GetAnsCheckRequest {
   agentId: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export interface GetApikeyRequest {
   /** The token returned by /apikey/request. Must be a 64-character lowercase hex string. */
@@ -2337,6 +2469,8 @@ export interface GetCloudflareRequest {
 export type GetCloudflareResponse = unknown;
 export interface GetDnsRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export interface GetDnsRecordByIdRequest {
   domain: string;
@@ -2762,6 +2896,8 @@ export interface IpResponse {
 }
 export interface GetLinkInBioRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export interface GetPingRequest {}
 /** The key's permission scopes, or ["full"] for full access. Present when valid credentials were supplied */
@@ -2864,6 +3000,8 @@ export interface GetPricingGetResponse {
 }
 export interface GetSslRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export interface GetSslResponse {
   status?: string | undefined;
@@ -2916,6 +3054,8 @@ export interface GetWebhookRequest {
 export type HostingBackupsRequestType = "files" | "database";
 export interface HostingBackupsRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** true: act on the site's staging copy instead of the live site. */
   staging?: boolean | undefined;
   /** Default 100. */
@@ -2948,6 +3088,8 @@ export interface HostingBackupsResponse {
 }
 export interface HostingCreateBackupRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** true: act on the site's staging copy instead of the live site. */
   staging?: boolean | undefined;
 }
@@ -2959,6 +3101,8 @@ export interface HostingCreateBackupResponse {
 }
 export interface HostingCreateStagingRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Optional: build from this files backup of the live site (with dbId). */
   fsId?: string | undefined;
   /** Optional: the database backup to go with fsId. */
@@ -3010,6 +3154,8 @@ export interface HostingCreateStagingResponse {
 export type HostingCreateWpCredentialsRequestRole = "editor" | "administrator";
 export interface HostingCreateWpCredentialsRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Least privilege by default. `editor` = content only (recommended for agents). `administrator` = full control incl. plugin install; requires acknowledgeFullAccess. */
   role?: HostingCreateWpCredentialsRequestRole | (string & {}) | undefined;
   /** Required when role=administrator: confirms you understand the credential can run arbitrary code on the site. */
@@ -3035,6 +3181,8 @@ export interface HostingCreateWpCredentialsResponse {
 }
 export interface HostingDeleteBackupRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** true: act on the site's staging copy instead of the live site. */
   staging?: boolean | undefined;
   id: string;
@@ -3047,6 +3195,8 @@ export interface HostingDeleteBackupResponse {
 }
 export interface HostingDeleteFileRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   path: string;
   /** Delete a directory together with everything in it (up to 2,000 items per call; call again to continue). Without it, a non-empty directory returns HOSTING_DIR_NOT_EMPTY. */
   recursive?: boolean | undefined;
@@ -3057,6 +3207,8 @@ export interface HostingDeleteFileResponse {
 }
 export interface HostingDeleteStagingRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export interface HostingDeleteStagingResponseOperation {
   type?: string | undefined;
@@ -3071,6 +3223,8 @@ export interface HostingDeleteStagingResponse {
 }
 export interface HostingDeleteWpCredentialsRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** The application password uuid to revoke. */
   uuid?: string | undefined;
   /** Revoke every application password for the user. */
@@ -3114,6 +3268,8 @@ export interface HostingGetFileResponse {
 }
 export interface HostingGetStagingRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export interface HostingGetStagingResponse {
   status?: string | undefined;
@@ -3140,6 +3296,8 @@ export interface HostingGetWpCredentialsResponse {
 }
 export interface HostingMakeDirRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   path: string;
 }
 export interface HostingMakeDirResponse {
@@ -3274,6 +3432,8 @@ export interface HostingPublishManifestResponse {
 }
 export interface HostingPublishStagingRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export type HostingPublishStagingResponseOperation = HostingDeleteStagingResponseOperation;
 export interface HostingPublishStagingResponse {
@@ -3285,6 +3445,8 @@ export interface HostingPublishStagingResponse {
 }
 export interface HostingReissueSslRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export interface HostingReissueSslResponse {
   status?: string | undefined;
@@ -3294,6 +3456,8 @@ export interface HostingReissueSslResponse {
 }
 export interface HostingResetStagingRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Optional: build from this files backup of the live site (with dbId). */
   fsId?: string | undefined;
   /** Optional: the database backup to go with fsId. */
@@ -3309,6 +3473,8 @@ export interface HostingResetStagingResponse {
 }
 export interface HostingRestoreBackupRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** true: act on the site's staging copy instead of the live site. */
   staging?: boolean | undefined;
   /** A files backup id. */
@@ -3330,6 +3496,8 @@ export interface HostingRestoreBackupResponse {
 }
 export interface HostingSetPhpVersionRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   version: string;
 }
 export interface HostingSetPhpVersionResponse {
@@ -3340,6 +3508,8 @@ export interface HostingSetPhpVersionResponse {
 }
 export interface HostingSetSearchVisibilityRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   visible: boolean;
 }
 export interface HostingSetSearchVisibilityResponse {
@@ -3351,6 +3521,8 @@ export interface HostingSetSearchVisibilityResponse {
 export type HostingSetStagingEnvironmentRequestType = "staging" | "production";
 export interface HostingSetStagingEnvironmentRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   type: HostingSetStagingEnvironmentRequestType | (string & {});
 }
 export type HostingSetStagingEnvironmentResponseOperation = HostingDeleteStagingResponseOperation;
@@ -3363,6 +3535,8 @@ export interface HostingSetStagingEnvironmentResponse {
 }
 export interface HostingSetStagingGateRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   enabled?: boolean | undefined;
   /** 4-64 characters. */
   password?: Redacted.Redacted<string> | undefined;
@@ -3379,6 +3553,8 @@ export interface HostingSetStagingGateResponse {
 }
 export interface HostingSetStagingGuardRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   blockEmail?: boolean | undefined;
   blockApiRequests?: boolean | undefined;
 }
@@ -3393,6 +3569,8 @@ export interface HostingSetStagingGuardResponse {
 export type HostingSetWordPressVersionRequestVersion = "latest" | "previous";
 export interface HostingSetWordPressVersionRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   version: HostingSetWordPressVersionRequestVersion | (string & {});
 }
 export interface HostingSetWordPressVersionResponse {
@@ -3403,6 +3581,8 @@ export interface HostingSetWordPressVersionResponse {
 }
 export interface HostingUpdateAutoRenewRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** true to renew automatically, false to let the plan end at expireDate. */
   autoRenew: boolean;
 }
@@ -3426,6 +3606,8 @@ export type HostingWpRequestRequestQueryMap = { [key: string]: unknown | undefin
 export type HostingWpRequestRequestBodyMap = { [key: string]: unknown | undefined };
 export interface HostingWpRequestRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   method?: HostingWpRequestRequestMethod | (string & {}) | undefined;
   /** REST route without /wp-json, e.g. `/wp/v2/pages/12`. No query string. */
   path: string;
@@ -3455,6 +3637,8 @@ export interface HostingWpRequestResponse {
 }
 export interface HostingWpUploadMediaRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Public https:// address of the file. Use this or data. */
   url?: string | undefined;
   /** The file as base64 (a data: URL works). Use this or url. */
@@ -3489,6 +3673,8 @@ export interface HostingWpUploadMediaResponse {
 export type ImportDnsRequestRecordsList = Array<DnsRecordInput>;
 export interface ImportDnsRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Records to create. Omit to import what a scan discovers. NS and SOA entries are ignored -- they describe the delegation, not the zone contents. */
   records?: ImportDnsRequestRecordsList | undefined;
 }
@@ -3518,6 +3704,8 @@ export interface LinkInBioAddLinkRequestProtection {
 export type LinkInBioAddLinkRequestPosition = "bottom" | "top";
 export interface LinkInBioAddLinkRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** `link` (default), `featured` or `category` (a heading; no url). */
   type?: LinkInBioAddLinkRequestType | (string & {}) | undefined;
   /** Up to 255 characters. */
@@ -3543,6 +3731,8 @@ export interface LinkInBioLinkResponse {
 }
 export interface LinkInBioDeleteLinkRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** From `get`. */
   id: number;
 }
@@ -3560,6 +3750,8 @@ export interface LinkInBioEditLinkRequestProtection {
 }
 export interface LinkInBioEditLinkRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** `link` (default), `featured` or `category` (a heading; no url). */
   type?: LinkInBioEditLinkRequestType | (string & {}) | undefined;
   /** Up to 255 characters. */
@@ -3581,11 +3773,15 @@ export interface LinkInBioEditLinkRequest {
 }
 export interface LinkInBioGetPostRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 /** Every link id, in display order. */
 export type LinkInBioReorderLinksRequestIdsList = Array<number>;
 export interface LinkInBioReorderLinksRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Every link id, in display order. */
   ids: LinkInBioReorderLinksRequestIdsList;
 }
@@ -3612,6 +3808,8 @@ export type LinkInBioUpdateAppearanceRequestPageBackgroundMode = "solid" | "grad
 export type LinkInBioUpdateAppearanceRequestTextAlign = "left" | "center" | "right";
 export interface LinkInBioUpdateAppearanceRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   preset?: LinkInBioUpdateAppearanceRequestPreset | (string & {}) | undefined;
   fontFamily?: LinkInBioUpdateAppearanceRequestFontFamily | (string & {}) | undefined;
   buttonStyle?: LinkInBioUpdateAppearanceRequestButtonStyle | (string & {}) | undefined;
@@ -3636,6 +3834,8 @@ export interface LinkInBioUpdateAppearanceRequest {
 }
 export interface LinkInBioUpdateProfileRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Up to 100 characters. */
   title?: string | undefined;
   /** Up to 500 characters. */
@@ -3647,6 +3847,8 @@ export type LinkInBioUpdateSettingsRequestSensitiveContent = "generic" | "18" | 
 export type LinkInBioUpdateSettingsRequestAnalyticsMap = { [key: string]: string | undefined };
 export interface LinkInBioUpdateSettingsRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   sensitiveContent?:
     | LinkInBioUpdateSettingsRequestSensitiveContent
     | (string & {})
@@ -3658,6 +3860,8 @@ export type LinkInBioUpdateSocialsRequestLocation = "top" | "bottom";
 export type LinkInBioUpdateSocialsRequestSocialsMap = { [key: string]: string | null | undefined };
 export interface LinkInBioUpdateSocialsRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   location?: LinkInBioUpdateSocialsRequestLocation | (string & {}) | undefined;
   socials?: LinkInBioUpdateSocialsRequestSocialsMap | undefined;
 }
@@ -3679,6 +3883,8 @@ export type ListDomainsRequestSortName =
 /** Sort direction. Default: asc. */
 export type ListDomainsRequestSortDirection = "asc" | "desc";
 export interface ListDomainsRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Zero-based offset for pagination (default: 0). Returns up to 1000 domains per call. */
   start?: number | undefined;
   /** Return label metadata for each domain. Defaults to no. */
@@ -3758,6 +3964,8 @@ export type ListMarketplaceListingsRequestSortName = "domain" | "tld" | "price" 
 /** Sort direction. Defaults vary by `sortName`. */
 export type ListMarketplaceListingsRequestSortDirection = "asc" | "desc";
 export interface ListMarketplaceListingsRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Pagination offset (unfiltered mode only). Default 0. */
   start?: number | undefined;
   /** Number of domains to return (unfiltered mode only). Default 1000, max 5000. */
@@ -3921,6 +4129,8 @@ export type RegisterAnsRequestTransportsCase0List = Array<string>;
 /** Array or comma list. MCP defaults to STREAMABLE-HTTP. */
 export type RegisterAnsRequestTransports = RegisterAnsRequestTransportsCase0List | string;
 export interface RegisterAnsRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** The https:// URL the agent listens on. Its host becomes the agent host unless agentHost is given. */
   endpointUrl: string;
   /** PEM certificate request for the agent identity (RSA 2048+), with SANs DNS:<agentHost> and URI:ans://v<version>.<agentHost>. You generate and keep the private key; Porkbun never receives it. openssl: req -new -newkey rsa:2048 -nodes -keyout identity.key -out identity.csr -subj "/CN=myagent.example.com" -addext "subjectAltName=DNS:myagent.example.com,URI:ans://v1.0.0.myagent.example.com" */
@@ -3968,6 +4178,8 @@ export interface AnsRegisterResponse {
 export type RenewDomainRequestPayWith = "usdc" | "card";
 export interface RenewDomainRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** The renewal cost in pennies (USD cents). Must exactly equal the total price for the domain at its minimum renewal duration. Obtain this from /domain/checkDomain first. */
   cost: number;
   /** Optional. `"usdc"` pays for this purchase directly in USDC on Base over x402 instead of from account credit. The first call answers HTTP 402 (`PAYMENT_REQUIRED`) with Coinbase's terms in the `PAYMENT-REQUIRED` header and charges nothing; an x402 client pays and repeats the same request with a `PAYMENT-SIGNATURE` header, and the purchase completes in that call. If it then fails, the payment stays on the account as account credit; it is not sent back to the wallet. If your wallet pays URLs itself instead, pay the 402's `x402Url` (or have a person pay `payUrl`) and repeat the request with `usdcCheckoutId`. See the guide: https://porkbun.com/llms/guides/pay-with-usdc-x402. `"card"` pays by card through a Stripe Link agent wallet over MPP instead, with a real hold: the 402 carries a single-use `payUrl` and a `cardPaymentId`; pay the link (it authorizes, not charges), then repeat with `cardPaymentId`; the hold is captured if the purchase succeeds and released if it fails. Guide: https://porkbun.com/llms/guides/pay-with-card-mpp */
@@ -4008,6 +4220,8 @@ export interface RenewDomainResponse {
 export type RenewDomainResponseBody = RenewDomainResponse | DryRunPreviewResponse;
 export type RenewDomainResponse2 = RenewDomainResponseBody;
 export interface ResendWebhookRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Endpoint id. */
   id: number;
 }
@@ -4045,7 +4259,10 @@ export interface WebhookResendResponse {
   delivery?: WebhookDelivery | undefined;
   message?: string | undefined;
 }
-export interface ResetSandboxRequest {}
+export interface ResetSandboxRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
+}
 export interface ResetSandboxResponse {
   status?: string | undefined;
   message?: string | undefined;
@@ -4055,6 +4272,8 @@ export interface ResetSandboxResponse {
 }
 export interface RestoreDnsRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** The restore point to go back to, from GET /dns/history/{domain}. */
   snapshotId: number;
   /** Also delete live records that are not in the restore point. Default false, which only adds back what is missing. */
@@ -4086,6 +4305,8 @@ export interface DnsRestoreResponse {
 }
 export interface RetryCloudflareRequest {
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export type RetryCloudflareResponse = unknown;
 export type RevokeAnsRequestReason =
@@ -4098,6 +4319,8 @@ export type RevokeAnsRequestReason =
 export type RevokeAnsRequestConfirm = "revoke";
 export interface RevokeAnsRequest {
   agentId: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   reason?: RevokeAnsRequestReason | (string & {}) | undefined;
   comments?: string | undefined;
   /** Check the request and return what would happen, changing nothing. */
@@ -4123,6 +4346,8 @@ export interface AnsRevokeResponse {
 /** Must be `revoke`. */
 export type RevokeApikeyRequestConfirm = "revoke";
 export interface RevokeApikeyRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Must be `revoke`. */
   confirm: RevokeApikeyRequestConfirm | (string & {});
 }
@@ -4139,6 +4364,8 @@ export interface RevokeApikeyResponse {
   message?: string | undefined;
 }
 export interface SandboxTopupRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Fake credit to add in US cents (default 100000; max 1000000). */
   amount?: number | undefined;
 }
@@ -4160,6 +4387,8 @@ export type SandboxTriggerWebhookRequestEventType =
   | "dns.record.updated"
   | "dns.record.deleted";
 export interface SandboxTriggerWebhookRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Event type to emit. */
   eventType: SandboxTriggerWebhookRequestEventType | (string & {});
   /** Domain used in the sample payload (default example.com). */
@@ -4226,6 +4455,8 @@ export type SearchAnsRequestTagsList = Array<string>;
 /** Only agents with one of these capabilities. */
 export type SearchAnsRequestCapabilitiesList = Array<string>;
 export interface SearchAnsRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   query: string;
   /** Only agents with one of these tags. */
   tags?: SearchAnsRequestTagsList | undefined;
@@ -4290,6 +4521,8 @@ export interface SearchCloseoutResponse {
   closeouts?: SearchCloseoutResponseCloseoutsList | undefined;
 }
 export interface SetAutoTopupRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Turn auto top-up on or off. Omit to change only the amount. */
   enabled: boolean;
   /** Balance in integer US cents below which a top-up fires. Required when enabling, and meaningless without it. */
@@ -4300,6 +4533,8 @@ export interface SetAutoTopupRequest {
   dryRun?: boolean | undefined;
 }
 export interface ShareApikeyRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** The domain whose website to share. */
   domain: string;
   /** Who it is for (1-60 characters), e.g. `Sarah`. Shown on the approval page and to the other person. */
@@ -4323,6 +4558,8 @@ export interface ShareApikeyResponse {
   accessHours?: number | null | undefined;
 }
 export interface TestWebhookRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Endpoint id. */
   id: number;
 }
@@ -4333,6 +4570,8 @@ export interface WebhookTestResponse {
   message?: string | undefined;
 }
 export interface TopupAccountCreditRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Optional one-off amount in integer US cents (500-50000). Omit to charge the amount the account has configured, which is the common case. A supplied amount does NOT change the stored setting -- use it instead of rewriting the customer's configuration for a single charge. */
   amount?: number | undefined;
   /** Preview the charge without making it. */
@@ -4394,6 +4633,8 @@ export interface TopupAccountCreditResponse {
   declinedFirst?: TopupAccountCreditResponseDeclinedFirstList | undefined;
 }
 export interface TopupCryptoRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Checkout amount in integer US cents, $1.00 to $500.00 (100 = $1.00). Credit is this less Coinbase's fee of about 1%. */
   amount: number;
   /** Check eligibility only; creates no checkout. */
@@ -4435,6 +4676,8 @@ export interface TopupCryptoStatusResponse {
   balance?: string | undefined;
 }
 export interface TopupMppRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Credit to add, in integer US cents. */
   amount: number;
   /** Check eligibility and limits only. */
@@ -4456,6 +4699,8 @@ export type TransferDomainRequestPayWith = "usdc" | "card";
 export interface TransferDomainRequest {
   /** The domain name to transfer (e.g. `example.com`). */
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** The EPP auth code for the domain. */
   authCode: string;
   /** The transfer cost in cents as returned by the pricing API. Must match exactly. */
@@ -4494,6 +4739,8 @@ export type TransferDomainResponse2 = TransferDomainResponseBody;
 export interface TransferDomainPrepareRequest {
   /** Domain name. */
   domain: string;
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
 }
 export type TransferDomainPrepareResponsePorkbunNameserversList = Array<string>;
 export interface TransferDomainPrepareResponse {
@@ -4509,6 +4756,8 @@ export type UpdateWebhookRequestEventsList = Array<string>;
 /** Set ACTIVE to resume (also clears the failure counter) or DISABLED to pause (optional). */
 export type UpdateWebhookRequestStatus = "ACTIVE" | "DISABLED";
 export interface UpdateWebhookRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Endpoint id to update. */
   id: number;
   /** HTTPS endpoint that receives the signed POST. Port 443 only, and the hostname must resolve to a public internet address -- private/loopback/reserved targets are refused. */
@@ -4557,6 +4806,8 @@ export interface WebhookEventTypesResponse {
   eventTypes?: WebhookEventTypesResponseEventTypesList | undefined;
 }
 export interface WebhookRotateSecretRequest {
+  /** Optional, recommended on every purchase and write. Send a unique value (a UUID) per intended operation. Repeating the request with the same key and an identical body within 24 hours returns the original response instead of doing it again, so a retry after a timeout cannot double-charge or double-apply. The same key with a different body, or sent by a different credential, returns 409 IDEMPOTENCY_KEY_MISMATCH; while the first request is still running, 409 IDEMPOTENCY_KEY_IN_USE. */
+  idempotencyKey?: string | undefined;
   /** Endpoint id. */
   id: number;
 }
@@ -6073,7 +6324,7 @@ export const emailSetPassword: API.OperationMethod<
 }));
 
 export type EmailSetupMailboxError = BadRequest | PorkbunOpError;
-/** Set up a waiting mailbox Give a mailbox that is already paid for, or the free trial mailbox that comes with a domain registration, its address and password. Free. `mailboxId` picks one; without it the first waiting mailbox is used (`NO_PENDING_MAILBOX` if there is none: buy one with /email/createMailbox). Without `password`, a strong one is generated and returned once in `password`. Puts Porkbun's MX and SPF in place, asking first (`DNS_CHANGE_CONFIRMATION_REQUIRED`) if that would replace another mail service's MX or rewrite the SPF record. Needs a verified email, and a verified phone or an approved ID check. DKIM and DMARC are set up on the website. */
+/** Set up a waiting mailbox Give a mailbox that is already paid for, or the free trial mailbox that comes with a domain registration, its address and password. Free to set up, but once it has an address the mailbox renews on its own each year (`autoRenews`, `renewalPrice` in /email/getMailboxes), so a key or connection with permissions set needs `purchase` as well as `email` (`INSUFFICIENT_SCOPE` otherwise). `mailboxId` picks one; without it the first waiting mailbox is used (`NO_PENDING_MAILBOX` if there is none: buy one with /email/createMailbox). Without `password`, a strong one is generated and returned once in `password`. Puts Porkbun's MX and SPF in place, asking first (`DNS_CHANGE_CONFIRMATION_REQUIRED`) if that would replace another mail service's MX or rewrite the SPF record. Needs a verified email, and a verified phone or an approved ID check. DKIM and DMARC are set up on the website. */
 export const emailSetupMailbox: API.OperationMethod<
   EmailSetupMailboxRequest,
   EmailSetupMailboxResponse,
@@ -8141,6 +8392,9 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           agentId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           dryRun: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/ans/enableDnssec/{agentId}", code: 200 })),
       ).annotate({ identifier: "AnsEnableDnssecRequest" });
@@ -8454,6 +8708,9 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           agentId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/ans/get/{agentId}", code: 200 })),
       ).annotate({ identifier: "AnsGetGetRequest" });
   }
@@ -8637,6 +8894,9 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/linkinbio/get/{domain}", code: 200 })),
       ).annotate({ identifier: "GetLinkInBioRequest" });
   }
@@ -8724,6 +8984,9 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/ssl/retrieve/{domain}", code: 200 })),
       ).annotate({ identifier: "GetSslRequest" });
   }
@@ -8755,7 +9018,11 @@ function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/ans/listAll", code: 200 })),
+        S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/ans/listAll", code: 200 })),
       ).annotate({ identifier: "AnsListAllRequest" });
   }
 }
@@ -8819,6 +9086,9 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           staging: S.optional(S.Boolean),
           limit: S.optional(S.Number),
           type: S.optional(S.String),
@@ -8832,6 +9102,9 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           staging: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/hosting/createBackup/{domain}", code: 200 })),
       ).annotate({ identifier: "HostingCreateBackupRequest" });
@@ -8843,6 +9116,9 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           fsId: S.optional(S.String),
           dbId: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/hosting/createStaging/{domain}", code: 200 })),
@@ -8911,6 +9187,9 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           role: S.optional(S.String),
           acknowledgeFullAccess: S.optional(S.Boolean),
           name: S.optional(S.String),
@@ -8946,6 +9225,9 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           staging: S.optional(S.Boolean),
           id: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/hosting/deleteBackup/{domain}", code: 200 })),
@@ -8958,6 +9240,9 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           path: S.String,
           recursive: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/hosting/deleteFile/{domain}", code: 200 })),
@@ -8977,6 +9262,9 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/hosting/deleteStaging/{domain}", code: 200 })),
       ).annotate({ identifier: "HostingDeleteStagingRequest" });
   }
@@ -9007,6 +9295,9 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           uuid: S.optional(S.String),
           all: S.optional(S.Boolean),
           wpUser: S.optional(S.String),
@@ -9029,7 +9320,11 @@ function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/ans/listAll", code: 200 })),
+        S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "GET", uri: "/ans/listAll", code: 200 })),
       ).annotate({ identifier: "AnsListAllGetRequest" });
   }
 }
@@ -9088,6 +9383,9 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/hosting/getStaging/{domain}", code: 200 })),
       ).annotate({ identifier: "HostingGetStagingRequest" });
   }
@@ -9139,6 +9437,9 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           path: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/hosting/makeDir/{domain}", code: 200 })),
       ).annotate({ identifier: "HostingMakeDirRequest" });
@@ -9293,6 +9594,9 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/hosting/publishStaging/{domain}", code: 200 })),
       ).annotate({ identifier: "HostingPublishStagingRequest" });
   }
@@ -9336,6 +9640,9 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/hosting/reissueSsl/{domain}", code: 200 })),
       ).annotate({ identifier: "HostingReissueSslRequest" });
   }
@@ -9346,6 +9653,9 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           fsId: S.optional(S.String),
           dbId: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/hosting/resetStaging/{domain}", code: 200 })),
@@ -9358,6 +9668,9 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           staging: S.optional(S.Boolean),
           fsId: S.String,
           dbId: S.String,
@@ -9389,6 +9702,9 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           version: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/hosting/setPhpVersion/{domain}", code: 200 })),
       ).annotate({ identifier: "HostingSetPhpVersionRequest" });
@@ -9400,6 +9716,9 @@ function __c63(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           visible: S.Boolean,
         }).pipe(
           T.Http({ method: "POST", uri: "/hosting/setSearchVisibility/{domain}", code: 200 }),
@@ -9413,6 +9732,9 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           type: S.String,
         }).pipe(
           T.Http({ method: "POST", uri: "/hosting/setStagingEnvironment/{domain}", code: 200 }),
@@ -9426,6 +9748,9 @@ function __c65(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           enabled: S.optional(S.Boolean),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "POST", uri: "/hosting/setStagingGate/{domain}", code: 200 })),
@@ -9454,6 +9779,9 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           blockEmail: S.optional(S.Boolean),
           blockApiRequests: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/hosting/setStagingGuard/{domain}", code: 200 })),
@@ -9466,6 +9794,9 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           version: S.String,
         }).pipe(
           T.Http({ method: "POST", uri: "/hosting/setWordPressVersion/{domain}", code: 200 }),
@@ -9479,6 +9810,9 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           autoRenew: S.Boolean,
         }).pipe(T.Http({ method: "POST", uri: "/hosting/updateAutoRenew/{domain}", code: 200 })),
       ).annotate({ identifier: "HostingUpdateAutoRenewRequest" });
@@ -9543,6 +9877,9 @@ function __c71(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           method: S.optional(S.String),
           path: S.String,
           query: S.optional(__S(2144, __c134, 0)),
@@ -9574,6 +9911,9 @@ function __c72(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           url: S.optional(S.String),
           data: S.optional(S.String),
           filename: S.optional(S.String),
@@ -9613,6 +9953,9 @@ function __c73(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           records: S.optional(__S(2849, __c178, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/dns/import/{domain}", code: 200 })),
       ).annotate({ identifier: "ImportDnsRequest" });
@@ -9636,6 +9979,9 @@ function __c74(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           type: S.optional(S.String),
           title: S.String,
           url: S.optional(S.String),
@@ -9675,6 +10021,9 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           id: S.Number,
         }).pipe(T.Http({ method: "POST", uri: "/linkinbio/deleteLink/{domain}", code: 200 })),
       ).annotate({ identifier: "LinkInBioDeleteLinkRequest" });
@@ -9686,6 +10035,9 @@ function __c77(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           type: S.optional(S.String),
           title: S.optional(S.String),
           url: S.optional(S.String),
@@ -9705,6 +10057,9 @@ function __c78(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/linkinbio/get/{domain}", code: 200 })),
       ).annotate({ identifier: "LinkInBioGetPostRequest" });
   }
@@ -9715,6 +10070,9 @@ function __c79(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           ids: __S(1280, __c80, 0),
         }).pipe(T.Http({ method: "POST", uri: "/linkinbio/reorderLinks/{domain}", code: 200 })),
       ).annotate({ identifier: "LinkInBioReorderLinksRequest" });
@@ -9732,6 +10090,9 @@ function __c81(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           preset: S.optional(S.String),
           fontFamily: S.optional(S.String),
           buttonStyle: S.optional(S.String),
@@ -9753,6 +10114,9 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           title: S.optional(S.String),
           bio: S.optional(S.String),
           avatar: S.optional(S.NullOr(S.String)),
@@ -9854,6 +10218,9 @@ function __c85(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           sensitiveContent: S.optional(S.NullOr(S.String)),
           analytics: S.optional(__S(1360, __c85, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/linkinbio/updateSettings/{domain}", code: 200 })),
@@ -9868,6 +10235,9 @@ function __c86(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           location: S.optional(S.String),
           socials: S.optional(__S(1376, __c86, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/linkinbio/updateSocials/{domain}", code: 200 })),
@@ -9879,6 +10249,9 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           start: S.optional(S.Number),
           includeLabels: S.optional(S.String),
           domain: S.optional(S.String),
@@ -9942,6 +10315,9 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           start: S.optional(S.Number),
           limit: S.optional(S.Number),
           query: S.optional(S.String),
@@ -10187,6 +10563,9 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           endpointUrl: S.String,
           identityCsrPEM: S.String,
           version: S.optional(S.String),
@@ -10219,6 +10598,9 @@ function __c101(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           cost: S.Number,
           payWith: S.optional(S.String),
           usdcCheckoutId: S.optional(S.String),
@@ -10237,6 +10619,9 @@ function __c102(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           id: S.Number,
         }).pipe(T.Http({ method: "POST", uri: "/webhook/resend", code: 200 })),
       ).annotate({ identifier: "ResendWebhookRequest" });
@@ -10276,7 +10661,11 @@ function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/sandbox/reset", code: 200 })),
+        S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/sandbox/reset", code: 200 })),
       ).annotate({ identifier: "ResetSandboxRequest" });
     case 1:
       return S.suspend(() =>
@@ -10296,6 +10685,9 @@ function __c105(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           snapshotId: S.Number,
           prune: S.optional(S.Boolean),
           dryRun: S.optional(S.Boolean),
@@ -10332,6 +10724,9 @@ function __c106(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/cloudflare/retry/{domain}", code: 200 })),
       ).annotate({ identifier: "RetryCloudflareRequest" });
   }
@@ -10342,6 +10737,9 @@ function __c107(j: number): any {
       return S.suspend(() =>
         S.Struct({
           agentId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           reason: S.optional(S.String),
           comments: S.optional(S.String),
           dryRun: S.optional(S.Boolean),
@@ -10394,6 +10792,9 @@ function __c109(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           confirm: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/apikey/revoke", code: 200 })),
       ).annotate({ identifier: "RevokeApikeyRequest" });
@@ -10420,6 +10821,9 @@ function __c110(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           amount: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/sandbox/topup", code: 200 })),
       ).annotate({ identifier: "SandboxTopupRequest" });
@@ -10440,6 +10844,9 @@ function __c111(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           eventType: S.String,
           domain: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/sandbox/triggerWebhook", code: 200 })),
@@ -10506,6 +10913,9 @@ function __c113(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           query: S.String,
           tags: S.optional(__S(1120, __c70, 0)),
           capabilities: S.optional(__S(1120, __c70, 0)),
@@ -10578,6 +10988,9 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           enabled: S.Boolean,
           threshold: S.optional(S.Number),
           amount: S.optional(S.Number),
@@ -10591,6 +11004,9 @@ function __c116(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           domain: S.String,
           sharedWith: S.String,
           claimHours: S.optional(S.Number),
@@ -10618,6 +11034,9 @@ function __c117(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           id: S.Number,
         }).pipe(T.Http({ method: "POST", uri: "/webhook/test", code: 200 })),
       ).annotate({ identifier: "TestWebhookRequest" });
@@ -10636,6 +11055,9 @@ function __c118(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           amount: S.optional(S.Number),
           dryRun: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/account/topup", code: 200 })),
@@ -10692,6 +11114,9 @@ function __c119(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           id: S.Number,
           dryRun: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/apikey/revokeShare", code: 200 })),
@@ -10711,6 +11136,9 @@ function __c120(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           amount: S.Number,
           dryRun: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/account/topupCrypto", code: 200 })),
@@ -10761,6 +11189,9 @@ function __c122(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           amount: S.Number,
           dryRun: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/account/topupMpp", code: 200 })),
@@ -10785,6 +11216,9 @@ function __c123(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           authCode: S.String,
           cost: S.Number,
           holdForDnsSetup: S.optional(S.Boolean),
@@ -10806,6 +11240,9 @@ function __c124(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/domain/prepareTransfer/{domain}", code: 200 })),
       ).annotate({ identifier: "TransferDomainPrepareRequest" });
     case 1:
@@ -10826,6 +11263,9 @@ function __c125(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           id: S.Number,
           url: S.optional(S.String),
           events: S.optional(__S(1120, __c70, 0)),
@@ -10897,6 +11337,9 @@ function __c129(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           id: S.Number,
         }).pipe(T.Http({ method: "POST", uri: "/webhook/rotateSecret", code: 200 })),
       ).annotate({ identifier: "WebhookRotateSecretRequest" });
@@ -10950,6 +11393,9 @@ function __c132(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           domains: __S(1120, __c70, 0),
         }).pipe(T.Http({ method: "POST", uri: "/domain/checkDomain", code: 200 })),
       ).annotate({ identifier: "BulkDomainCheckDomainRequest" });
@@ -10984,6 +11430,9 @@ function __c135(j: number): any {
       return S.suspend(() =>
         S.Struct({
           agentId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/ans/check/{agentId}", code: 200 })),
       ).annotate({ identifier: "CheckAnsRequest" });
   }
@@ -11033,6 +11482,9 @@ function __c138(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           cost: S.Number,
           payWith: S.optional(S.String),
           usdcCheckoutId: S.optional(S.String),
@@ -11061,6 +11513,9 @@ function __c139(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           type: S.String,
           name: S.optional(S.String),
           content: S.optional(S.String),
@@ -11089,6 +11544,9 @@ function __c141(j: number): any {
         S.Struct({
           domain: S.String.pipe(T.Label()),
           recordId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           dryRun: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -11107,6 +11565,9 @@ function __c142(j: number): any {
         S.Struct({
           domain: S.String.pipe(T.Label()),
           recordId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           type: S.optional(S.String),
           name: S.optional(S.String),
           content: S.optional(S.String),
@@ -11182,6 +11643,9 @@ function __c149(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/cloudflare/rollback/{domain}", code: 200 })),
       ).annotate({ identifier: "CloudflareRollbackRequest" });
   }
@@ -11192,6 +11656,9 @@ function __c150(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           enabled: S.Boolean,
           records: S.optional(__S(1120, __c70, 0)),
           dryRun: S.optional(S.Boolean),
@@ -11205,6 +11672,9 @@ function __c151(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           ssl: S.optional(S.String),
           always_use_https: S.optional(S.String),
           automatic_https_rewrites: S.optional(S.String),
@@ -11221,6 +11691,9 @@ function __c152(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           domains: __S(1120, __c70, 0),
           dryRun: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/cloudflare/connect", code: 200 })),
@@ -11232,6 +11705,9 @@ function __c153(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           email: S.optional(S.String),
           returnUrl: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/account/invite", code: 200 })),
@@ -11253,6 +11729,9 @@ function __c154(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           name: S.optional(S.String),
           type: S.String,
           content: S.String,
@@ -11277,6 +11756,9 @@ function __c155(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           code: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/account/verifyEmail/confirm", code: 200 })),
       ).annotate({ identifier: "AccountVerifyEmailConfirmRequest" });
@@ -11298,6 +11780,9 @@ function __c156(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           cost: S.Number,
           agreeToTerms: S.String,
           idnLanguage: S.optional(S.String),
@@ -11320,6 +11805,9 @@ function __c157(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           sku: S.String,
           acknowledgedCost: S.Number,
           agreeToTerms: S.String,
@@ -11376,6 +11864,9 @@ function __c159(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           agreeToNameserverChange: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/linkinbio/create/{domain}", code: 200 })),
       ).annotate({ identifier: "CreateLinkInBioRequest" });
@@ -11532,6 +12023,9 @@ function __c162(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           url: S.String,
           events: S.optional(__S(1120, __c70, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/webhook/create", code: 200 })),
@@ -11575,6 +12069,9 @@ function __c165(j: number): any {
         S.Struct({
           domain: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/dns/delete/{domain}/{id}", code: 200 })),
       ).annotate({ identifier: "DeleteDnsRequest" });
   }
@@ -11598,6 +12095,9 @@ function __c167(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           confirm: S.String,
           dryRun: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/hosting/delete/{domain}", code: 200 })),
@@ -11609,6 +12109,9 @@ function __c168(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           id: S.Number,
         }).pipe(T.Http({ method: "POST", uri: "/webhook/delete", code: 200 })),
       ).annotate({ identifier: "DeleteWebhookRequest" });
@@ -11641,6 +12144,9 @@ function __c170(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           files: __S(2721, __c170, 1),
         }).pipe(T.Http({ method: "POST", uri: "/hosting/deploy/{domain}", code: 200 })),
       ).annotate({ identifier: "DeployHostingRequest" });
@@ -11671,7 +12177,11 @@ function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/cloudflare/disconnect", code: 200 })),
+        S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/cloudflare/disconnect", code: 200 })),
       ).annotate({ identifier: "DisconnectCloudflareRequest" });
   }
 }
@@ -11681,6 +12191,9 @@ function __c173(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           keyTag: S.String,
           alg: S.String,
           digestType: S.String,
@@ -11698,7 +12211,11 @@ function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/account/verifyEmail/send", code: 200 })),
+        S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/account/verifyEmail/send", code: 200 })),
       ).annotate({ identifier: "AccountVerifyEmailSendRequest" });
     case 1:
       return S.suspend(() =>
@@ -11724,6 +12241,9 @@ function __c175(j: number): any {
           domain: S.String.pipe(T.Label()),
           type: S.String.pipe(T.Label()),
           subdomain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11741,6 +12261,9 @@ function __c176(j: number): any {
         S.Struct({
           domain: S.String.pipe(T.Label()),
           keytag: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(
           T.Http({ method: "POST", uri: "/dns/deleteDnssecRecord/{domain}/{keytag}", code: 200 }),
         ),
@@ -11801,6 +12324,9 @@ function __c179(j: number): any {
           domain: S.String.pipe(T.Label()),
           type: S.String.pipe(T.Label()),
           subdomain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           content: S.String,
           ttl: S.optional(S.Number),
           prio: S.optional(S.Number),
@@ -11821,6 +12347,9 @@ function __c180(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/dns/getDnssecRecords/{domain}", code: 200 })),
       ).annotate({ identifier: "DnsGetDnssecRecordsRequest" });
   }
@@ -11922,6 +12451,9 @@ function __c184(j: number): any {
         S.Struct({
           domain: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/dns/retrieve/{domain}/{id}", code: 200 })),
       ).annotate({ identifier: "DnsRetrieveByIdRequest" });
   }
@@ -11960,6 +12492,9 @@ function __c186(j: number): any {
           domain: S.String.pipe(T.Label()),
           type: S.String.pipe(T.Label()),
           subdomain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11994,6 +12529,9 @@ function __c188(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           code: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/account/verifyPhone/confirm", code: 200 })),
       ).annotate({ identifier: "AccountVerifyPhoneConfirmRequest" });
@@ -12015,6 +12553,9 @@ function __c189(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           subdomain: S.optional(S.String),
           location: S.String,
           type: S.String,
@@ -12031,6 +12572,9 @@ function __c190(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/domain/cancelTransfer/{domain}", code: 200 })),
       ).annotate({ identifier: "DomainCancelTransferRequest" });
     case 1:
@@ -12067,6 +12611,9 @@ function __c191(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/domain/checkDomain/{domain}", code: 200 })),
       ).annotate({ identifier: "DomainCheckDomainRequest" });
     case 2:
@@ -12128,6 +12675,9 @@ function __c192(j: number): any {
         S.Struct({
           domain: S.String.pipe(T.Label()),
           subdomain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           ips: __S(1120, __c70, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/domain/createGlue/{domain}/{subdomain}", code: 200 }),
@@ -12142,6 +12692,9 @@ function __c193(j: number): any {
         S.Struct({
           domain: S.String.pipe(T.Label()),
           subdomain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(
           T.Http({ method: "POST", uri: "/domain/deleteGlue/{domain}/{subdomain}", code: 200 }),
         ),
@@ -12155,6 +12708,9 @@ function __c194(j: number): any {
         S.Struct({
           domain: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(
           T.Http({ method: "POST", uri: "/domain/deleteUrlForward/{domain}/{id}", code: 200 }),
         ),
@@ -12216,6 +12772,9 @@ function __c197(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/domain/getGlue/{domain}", code: 200 })),
       ).annotate({ identifier: "DomainGetGlueRequest" });
     case 1:
@@ -12252,6 +12811,9 @@ function __c199(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/domain/getNs/{domain}", code: 200 })),
       ).annotate({ identifier: "DomainGetNsRequest" });
   }
@@ -12300,6 +12862,9 @@ function __c202(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           channel: S.optional(S.String),
           dryRun: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/account/verifyPhone/send", code: 200 })),
@@ -12351,6 +12916,9 @@ function __c204(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/domain/getUrlForwarding/{domain}", code: 200 })),
       ).annotate({ identifier: "DomainGetUrlForwardingRequest" });
   }
@@ -12386,6 +12954,9 @@ function __c206(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           force: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/domain/startTransfer/{domain}", code: 200 })),
       ).annotate({ identifier: "DomainStartTransferRequest" });
@@ -12397,6 +12968,9 @@ function __c207(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           status: S.String,
           domains: S.optional(__S(1120, __c70, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/domain/updateAutoRenew/{domain}", code: 200 })),
@@ -12418,6 +12992,9 @@ function __c208(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           contacts: S.optional(__S(3137, __c196, 1)),
           contact: S.optional(__S(3136, __c196, 0)),
           dryRun: S.optional(S.Boolean),
@@ -12441,6 +13018,9 @@ function __c209(j: number): any {
         S.Struct({
           domain: S.String.pipe(T.Label()),
           subdomain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           ips: __S(1120, __c70, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/domain/updateGlue/{domain}/{subdomain}", code: 200 }),
@@ -12454,6 +13034,9 @@ function __c210(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           ns: __S(1120, __c70, 0),
         }).pipe(T.Http({ method: "POST", uri: "/domain/updateNs/{domain}", code: 200 })),
       ).annotate({ identifier: "DomainUpdateNsRequest" });
@@ -12465,6 +13048,9 @@ function __c211(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           authCode: S.String,
         }).pipe(
           T.Http({ method: "POST", uri: "/domain/updateTransferAuthCode/{domain}", code: 200 }),
@@ -12490,6 +13076,9 @@ function __c212(j: number): any {
         S.Struct({
           domain: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           name: S.optional(S.String),
           type: S.optional(S.String),
           content: S.optional(S.String),
@@ -12506,6 +13095,9 @@ function __c213(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           address: S.String,
           forwardTo: S.String,
           confirmDnsChanges: S.optional(S.Boolean),
@@ -12561,6 +13153,9 @@ function __c215(j: number): any {
       return S.suspend(() =>
         S.Struct({
           agentId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           dryRun: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/ans/advance/{agentId}", code: 200 })),
       ).annotate({ identifier: "AnsAdvanceRequest" });
@@ -12596,6 +13191,9 @@ function __c217(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           address: S.String,
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           confirmDnsChanges: S.optional(S.Boolean),
@@ -12651,6 +13249,9 @@ function __c220(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           address: S.String,
           forwardTo: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/email/deleteForward/{domain}", code: 200 })),
@@ -12672,6 +13273,9 @@ function __c221(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/email/getForwards/{domain}", code: 200 })),
       ).annotate({ identifier: "EmailGetForwardsRequest" });
   }
@@ -12706,6 +13310,9 @@ function __c223(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/email/getMailboxes/{domain}", code: 200 })),
       ).annotate({ identifier: "EmailGetMailboxesRequest" });
   }
@@ -12731,6 +13338,9 @@ function __c225(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           mailboxId: S.optional(S.Number),
           address: S.optional(S.String),
           cost: S.Number,
@@ -12758,6 +13368,9 @@ function __c226(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           emailAddress: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
         }).pipe(T.Http({ method: "POST", uri: "/email/setPassword", code: 200 })),
@@ -12770,6 +13383,9 @@ function __c227(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           address: S.String,
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           confirmDnsChanges: S.optional(S.Boolean),
@@ -12803,6 +13419,9 @@ function __c229(j: number): any {
       return S.suspend(() =>
         S.Struct({
           agentId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/ans/get/{agentId}", code: 200 })),
       ).annotate({ identifier: "GetAnsRequest" });
   }
@@ -12813,6 +13432,9 @@ function __c230(j: number): any {
       return S.suspend(() =>
         S.Struct({
           agentId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/ans/check/{agentId}", code: 200 })),
       ).annotate({ identifier: "GetAnsCheckRequest" });
   }
@@ -13058,6 +13680,9 @@ function __c241(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/dns/retrieve/{domain}", code: 200 })),
       ).annotate({ identifier: "GetDnsRequest" });
   }

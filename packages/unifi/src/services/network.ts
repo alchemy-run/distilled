@@ -958,10 +958,57 @@ export interface FirewallPolicyDestination {
 }
 export type IntegrationFirewallPolicyIpv4ProtocolScopeDtoIpVersion = "IPV4";
 export type IntegrationFirewallPolicyIpv4NamedProtocolFilterDtoType = "NAMED_PROTOCOL";
-export type IntegrationFirewallPolicyIpv4NamedProtocolDefaultDtoName = "AH";
+export type IntegrationFirewallPolicyIpv4NamedProtocolDefaultDtoName =
+  | "AH"
+  | "AX_25"
+  | "DCCP"
+  | "DDP"
+  | "EGP"
+  | "EIGRP"
+  | "ENCAP"
+  | "ESP"
+  | "ETHERIP"
+  | "FC"
+  | "GGP"
+  | "GRE"
+  | "HIP"
+  | "HMP"
+  | "IDPR_CMTP"
+  | "IDRP"
+  | "IGMP"
+  | "IGP"
+  | "IP"
+  | "IPCOMP"
+  | "IPENCAP"
+  | "IPIP"
+  | "ISIS"
+  | "ISO_TP4"
+  | "L2TP"
+  | "MANET"
+  | "MOBILITY_HEADER"
+  | "MPLS_IN_IP"
+  | "OSPF"
+  | "PIM"
+  | "PUP"
+  | "RDP"
+  | "ROHC"
+  | "RSPF"
+  | "RSVP"
+  | "SCTP"
+  | "SHIM6"
+  | "SKIP"
+  | "ST"
+  | "TCP"
+  | "UDP"
+  | "UDPLITE"
+  | "VMTP"
+  | "VRRP"
+  | "WESP"
+  | "XNS_IDP"
+  | "XTP";
 /** Defines rules for matching by protocol name. */
 export interface IntegrationFirewallPolicyIpv4NamedProtocolDefaultDto {
-  name: IntegrationFirewallPolicyIpv4NamedProtocolDefaultDtoName;
+  name: IntegrationFirewallPolicyIpv4NamedProtocolDefaultDtoName | (string & {});
 }
 export type IntegrationFirewallPolicyIpv4NamedProtocolIcmpDtoName = "ICMP";
 /** Match specific type of ICMP traffic. If null, matches all types. */
@@ -1054,7 +1101,26 @@ export interface IntegrationFirewallPolicyIpv4ProtocolScopeDto {
 }
 export type IntegrationFirewallPolicyIpv4AndIpv6ProtocolScopeDtoIpVersion = "IPV4_AND_IPV6";
 export type IntegrationFirewallPolicyIpv4AndIpv6NamedProtocolFilterDtoType = "NAMED_PROTOCOL";
-export type IntegrationFirewallPolicyIpv4AndIpv6NamedProtocolDefaultDtoName = "AH";
+export type IntegrationFirewallPolicyIpv4AndIpv6NamedProtocolDefaultDtoName =
+  | "AH"
+  | "DCCP"
+  | "EIGRP"
+  | "ESP"
+  | "GRE"
+  | "IPCOMP"
+  | "ISIS"
+  | "L2TP"
+  | "MANET"
+  | "MOBILITY_HEADER"
+  | "MPLS_IN_IP"
+  | "OSPF"
+  | "PIM"
+  | "RSVP"
+  | "SCTP"
+  | "SHIM6"
+  | "TCP"
+  | "UDP"
+  | "VRRP";
 /** Defines rules for matching by protocol name. */
 export interface IntegrationFirewallPolicyIpv4AndIpv6NamedProtocolDefaultDto {
   name: IntegrationFirewallPolicyIpv4AndIpv6NamedProtocolDefaultDtoName | (string & {});
@@ -1098,10 +1164,34 @@ export interface IntegrationFirewallPolicyIpv4AndIpv6ProtocolScopeDto {
 }
 export type IntegrationFirewallPolicyIpv6ProtocolScopeDtoIpVersion = "IPV6";
 export type IntegrationFirewallPolicyIpv6NamedProtocolFilterDtoType = "NAMED_PROTOCOL";
-export type IntegrationFirewallPolicyIpv6NamedProtocolDefaultDtoName = "AH";
+export type IntegrationFirewallPolicyIpv6NamedProtocolDefaultDtoName =
+  | "AH"
+  | "DCCP"
+  | "EIGRP"
+  | "ESP"
+  | "GRE"
+  | "IPCOMP"
+  | "IPV6"
+  | "IPV6_FRAG"
+  | "IPV6_NONXT"
+  | "IPV6_OPTS"
+  | "IPV6_ROUTE"
+  | "ISIS"
+  | "L2TP"
+  | "MANET"
+  | "MOBILITY_HEADER"
+  | "MPLS_IN_IP"
+  | "OSPF"
+  | "PIM"
+  | "RSVP"
+  | "SCTP"
+  | "SHIM6"
+  | "TCP"
+  | "UDP"
+  | "VRRP";
 /** Defines rules for matching by protocol name. */
 export interface IntegrationFirewallPolicyIpv6NamedProtocolDefaultDto {
-  name: IntegrationFirewallPolicyIpv6NamedProtocolDefaultDtoName;
+  name: IntegrationFirewallPolicyIpv6NamedProtocolDefaultDtoName | (string & {});
 }
 export type IntegrationFirewallPolicyIpv6NamedProtocolIcmpv6DtoName = "ICMPV6";
 /** Match specific type of ICMPv6 traffic. If null, matches all types. */

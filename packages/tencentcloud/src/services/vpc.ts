@@ -1145,6 +1145,7 @@ export interface CreateNatGatewayRequest {
   NatProductVersion?: number | undefined;
   DeletionProtectionEnabled?: boolean | undefined;
   ExclusiveType?: string | undefined;
+  ClientToken?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1378,6 +1379,7 @@ export interface CreatePrivateNatGatewayRequest {
   VpcType?: boolean | undefined;
   CcnId?: string | undefined;
   DeletionProtectionEnabled?: boolean | undefined;
+  ClientToken?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1934,6 +1936,8 @@ export interface CreateVpcEndPointRequest {
   SecurityGroupId?: string | undefined;
   Tags?: TagList | undefined;
   IpAddressType?: string | undefined;
+  TerminationProtection?: boolean | undefined;
+  TrafficProtection?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1953,6 +1957,8 @@ export interface EndPoint {
   ServiceName?: string | undefined;
   CdcId?: string | undefined;
   TagSet?: TagList | undefined;
+  TerminationProtection?: boolean | undefined;
+  TrafficProtection?: boolean | undefined;
 }
 export interface CreateVpcEndPointResponse {
   EndPoint?: EndPoint | undefined;
@@ -2488,6 +2494,7 @@ export interface DeleteNetworkAclQuintupleEntriesResponse {
 }
 export interface DeleteNetworkInterfaceRequest {
   NetworkInterfaceId: string;
+  SkipTerminationProtection?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2701,6 +2708,7 @@ export interface DeleteVpcResponse {
 export interface DeleteVpcEndPointRequest {
   EndPointId: string;
   IpAddressType?: string | undefined;
+  SkipTerminationProtection?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -5089,6 +5097,7 @@ export interface DetachNetworkInterfaceRequest {
   NetworkInterfaceId: string;
   InstanceId: string;
   ClientToken?: string | undefined;
+  SkipTerminationProtection?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -5997,12 +6006,19 @@ export interface ModifyNetworkAclQuintupleEntriesRequest {
 export interface ModifyNetworkAclQuintupleEntriesResponse {
   RequestId?: string | undefined;
 }
+export interface ConnectionTrackingSpecification {
+  TcpEstablishedTimeout?: number | undefined;
+  TcpTimeWaitTimeout?: number | undefined;
+  TcpClosedTimeout?: number | undefined;
+  UdpTimeout?: number | undefined;
+}
 export interface ModifyNetworkInterfaceAttributeRequest {
   NetworkInterfaceId: string;
   NetworkInterfaceName?: string | undefined;
   NetworkInterfaceDescription?: string | undefined;
   SecurityGroupIds?: StringList | undefined;
   TrunkingFlag?: string | undefined;
+  ConnectionTrackingSpecification?: ConnectionTrackingSpecification | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -6258,6 +6274,8 @@ export interface ModifyVpcEndPointAttributeRequest {
   EndPointName?: string | undefined;
   SecurityGroupIds?: StringList | undefined;
   IpAddressType?: string | undefined;
+  TerminationProtection?: boolean | undefined;
+  TrafficProtection?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -13277,7 +13295,7 @@ export const modifyNetworkInterfaceAttribute: API.OperationMethod<
   ModifyNetworkInterfaceAttributeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2680, __c335, 0) as any as S.Schema<ModifyNetworkInterfaceAttributeRequest>,
+  input: __S(2681, __c335, 1) as any as S.Schema<ModifyNetworkInterfaceAttributeRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyNetworkInterfaceAttributeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -15183,6 +15201,7 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           NetworkInterfaceId: S.String,
+          SkipTerminationProtection: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "vpc", version: "2017-03-12", action: "DeleteNetworkInterface" }),
@@ -15581,6 +15600,7 @@ function __c61(j: number): any {
         S.Struct({
           EndPointId: S.String,
           IpAddressType: S.optional(S.String),
+          SkipTerminationProtection: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vpc", version: "2017-03-12", action: "DeleteVpcEndPoint" })),
       ).annotate({ identifier: "DeleteVpcEndPointRequest" });
@@ -20126,6 +20146,7 @@ function __c229(j: number): any {
           NetworkInterfaceId: S.String,
           InstanceId: S.String,
           ClientToken: S.optional(S.String),
+          SkipTerminationProtection: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "vpc", version: "2017-03-12", action: "DetachNetworkInterface" }),
@@ -22047,11 +22068,21 @@ function __c335(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          TcpEstablishedTimeout: S.optional(S.Number),
+          TcpTimeWaitTimeout: S.optional(S.Number),
+          TcpClosedTimeout: S.optional(S.Number),
+          UdpTimeout: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ConnectionTrackingSpecification" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           NetworkInterfaceId: S.String,
           NetworkInterfaceName: S.optional(S.String),
           NetworkInterfaceDescription: S.optional(S.String),
           SecurityGroupIds: S.optional(__S(1056, __c132, 0)),
           TrunkingFlag: S.optional(S.String),
+          ConnectionTrackingSpecification: S.optional(__S(2680, __c335, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -22580,6 +22611,8 @@ function __c362(j: number): any {
           EndPointName: S.optional(S.String),
           SecurityGroupIds: S.optional(__S(1056, __c132, 0)),
           IpAddressType: S.optional(S.String),
+          TerminationProtection: S.optional(S.Boolean),
+          TrafficProtection: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "vpc", version: "2017-03-12", action: "ModifyVpcEndPointAttribute" }),
@@ -24399,6 +24432,7 @@ function __c461(j: number): any {
           NatProductVersion: S.optional(S.Number),
           DeletionProtectionEnabled: S.optional(S.Boolean),
           ExclusiveType: S.optional(S.String),
+          ClientToken: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vpc", version: "2017-03-12", action: "CreateNatGateway" })),
       ).annotate({ identifier: "CreateNatGatewayRequest" });
@@ -24841,6 +24875,7 @@ function __c484(j: number): any {
           VpcType: S.optional(S.Boolean),
           CcnId: S.optional(S.String),
           DeletionProtectionEnabled: S.optional(S.Boolean),
+          ClientToken: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "vpc", version: "2017-03-12", action: "CreatePrivateNatGateway" }),
@@ -25851,6 +25886,8 @@ function __c530(j: number): any {
           SecurityGroupId: S.optional(S.String),
           Tags: S.optional(__S(3769, __c471, 1)),
           IpAddressType: S.optional(S.String),
+          TerminationProtection: S.optional(S.Boolean),
+          TrafficProtection: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vpc", version: "2017-03-12", action: "CreateVpcEndPoint" })),
       ).annotate({ identifier: "CreateVpcEndPointRequest" });
@@ -25883,6 +25920,8 @@ function __c531(j: number): any {
           ServiceName: S.optional(S.String),
           CdcId: S.optional(S.String),
           TagSet: S.optional(__S(3769, __c471, 1)),
+          TerminationProtection: S.optional(S.Boolean),
+          TrafficProtection: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "EndPoint" });
   }

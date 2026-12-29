@@ -80,12 +80,7 @@ export type CreateWebhookRequestJobCase0Flavor =
 export type CreateWebhookRequestJobCase0Arch = "amd64" | "arm64";
 /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
 export type CreateWebhookRequestJobCase0LabelsMap = { [key: string]: string | undefined };
-export type CreateWebhookRequestJobCase0VolumesItemType =
-  | "bucket"
-  | "model"
-  | "dataset"
-  | "space"
-  | "container-creds";
+export type CreateWebhookRequestJobCase0VolumesItemType = "bucket" | "model" | "dataset" | "space";
 export interface CreateWebhookRequestJobCase0VolumesItem {
   type: CreateWebhookRequestJobCase0VolumesItemType | (string & {});
   /** Source identifier, e.g. 'username/my-bucket' or 'username/my-model' */
@@ -94,12 +89,12 @@ export interface CreateWebhookRequestJobCase0VolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
+  /** Read-only mount: the default for repos, `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;
 }
-/** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+/** HuggingFace Buckets or Repos to mount in the job container. */
 export type CreateWebhookRequestJobCase0VolumesList =
   Array<CreateWebhookRequestJobCase0VolumesItem>;
 export type CreateWebhookRequestJobCase0ExposePortsList = Array<number>;
@@ -140,7 +135,7 @@ export interface CreateWebhookRequestJobCase0 {
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: CreateWebhookRequestJobCase0LabelsMap | undefined;
-  /** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+  /** HuggingFace Buckets or Repos to mount in the job container. */
   volumes?: CreateWebhookRequestJobCase0VolumesList | undefined;
   /** Ports to expose publicly through the jobs proxy. Each port is reachable at `https://<job_id>--<port>.<jobs-public-domain>`. Access requires a HF token with read access to the job's namespace, except for ports also listed in `portsPublic`. */
   expose?: CreateWebhookRequestJobCase0Expose | undefined;
@@ -187,12 +182,7 @@ export type CreateWebhookRequestJobCase1Flavor =
 export type CreateWebhookRequestJobCase1Arch = "amd64" | "arm64";
 /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
 export type CreateWebhookRequestJobCase1LabelsMap = { [key: string]: string | undefined };
-export type CreateWebhookRequestJobCase1VolumesItemType =
-  | "bucket"
-  | "model"
-  | "dataset"
-  | "space"
-  | "container-creds";
+export type CreateWebhookRequestJobCase1VolumesItemType = "bucket" | "model" | "dataset" | "space";
 export interface CreateWebhookRequestJobCase1VolumesItem {
   type: CreateWebhookRequestJobCase1VolumesItemType | (string & {});
   /** Source identifier, e.g. 'username/my-bucket' or 'username/my-model' */
@@ -201,12 +191,12 @@ export interface CreateWebhookRequestJobCase1VolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
+  /** Read-only mount: the default for repos, `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;
 }
-/** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+/** HuggingFace Buckets or Repos to mount in the job container. */
 export type CreateWebhookRequestJobCase1VolumesList =
   Array<CreateWebhookRequestJobCase1VolumesItem>;
 export type CreateWebhookRequestJobCase1ExposePortsList = Array<number>;
@@ -245,7 +235,7 @@ export interface CreateWebhookRequestJobCase1 {
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: CreateWebhookRequestJobCase1LabelsMap | undefined;
-  /** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+  /** HuggingFace Buckets or Repos to mount in the job container. */
   volumes?: CreateWebhookRequestJobCase1VolumesList | undefined;
   /** Ports to expose publicly through the jobs proxy. Each port is reachable at `https://<job_id>--<port>.<jobs-public-domain>`. Access requires a HF token with read access to the job's namespace, except for ports also listed in `portsPublic`. */
   expose?: CreateWebhookRequestJobCase1Expose | undefined;
@@ -917,12 +907,7 @@ export type UpdateWebhookRequestJobCase0Flavor =
 export type UpdateWebhookRequestJobCase0Arch = "amd64" | "arm64";
 /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
 export type UpdateWebhookRequestJobCase0LabelsMap = { [key: string]: string | undefined };
-export type UpdateWebhookRequestJobCase0VolumesItemType =
-  | "bucket"
-  | "model"
-  | "dataset"
-  | "space"
-  | "container-creds";
+export type UpdateWebhookRequestJobCase0VolumesItemType = "bucket" | "model" | "dataset" | "space";
 export interface UpdateWebhookRequestJobCase0VolumesItem {
   type: UpdateWebhookRequestJobCase0VolumesItemType | (string & {});
   /** Source identifier, e.g. 'username/my-bucket' or 'username/my-model' */
@@ -931,12 +916,12 @@ export interface UpdateWebhookRequestJobCase0VolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
+  /** Read-only mount: the default for repos, `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;
 }
-/** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+/** HuggingFace Buckets or Repos to mount in the job container. */
 export type UpdateWebhookRequestJobCase0VolumesList =
   Array<UpdateWebhookRequestJobCase0VolumesItem>;
 export type UpdateWebhookRequestJobCase0ExposePortsList = Array<number>;
@@ -975,7 +960,7 @@ export interface UpdateWebhookRequestJobCase0 {
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: UpdateWebhookRequestJobCase0LabelsMap | undefined;
-  /** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+  /** HuggingFace Buckets or Repos to mount in the job container. */
   volumes?: UpdateWebhookRequestJobCase0VolumesList | undefined;
   /** Ports to expose publicly through the jobs proxy. Each port is reachable at `https://<job_id>--<port>.<jobs-public-domain>`. Access requires a HF token with read access to the job's namespace, except for ports also listed in `portsPublic`. */
   expose?: UpdateWebhookRequestJobCase0Expose | undefined;
@@ -1022,12 +1007,7 @@ export type UpdateWebhookRequestJobCase1Flavor =
 export type UpdateWebhookRequestJobCase1Arch = "amd64" | "arm64";
 /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
 export type UpdateWebhookRequestJobCase1LabelsMap = { [key: string]: string | undefined };
-export type UpdateWebhookRequestJobCase1VolumesItemType =
-  | "bucket"
-  | "model"
-  | "dataset"
-  | "space"
-  | "container-creds";
+export type UpdateWebhookRequestJobCase1VolumesItemType = "bucket" | "model" | "dataset" | "space";
 export interface UpdateWebhookRequestJobCase1VolumesItem {
   type: UpdateWebhookRequestJobCase1VolumesItemType | (string & {});
   /** Source identifier, e.g. 'username/my-bucket' or 'username/my-model' */
@@ -1036,12 +1016,12 @@ export interface UpdateWebhookRequestJobCase1VolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
+  /** Read-only mount: the default for repos, `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;
 }
-/** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+/** HuggingFace Buckets or Repos to mount in the job container. */
 export type UpdateWebhookRequestJobCase1VolumesList =
   Array<UpdateWebhookRequestJobCase1VolumesItem>;
 export type UpdateWebhookRequestJobCase1ExposePortsList = Array<number>;
@@ -1080,7 +1060,7 @@ export interface UpdateWebhookRequestJobCase1 {
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: UpdateWebhookRequestJobCase1LabelsMap | undefined;
-  /** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+  /** HuggingFace Buckets or Repos to mount in the job container. */
   volumes?: UpdateWebhookRequestJobCase1VolumesList | undefined;
   /** Ports to expose publicly through the jobs proxy. Each port is reachable at `https://<job_id>--<port>.<jobs-public-domain>`. Access requires a HF token with read access to the job's namespace, except for ports also listed in `portsPublic`. */
   expose?: UpdateWebhookRequestJobCase1Expose | undefined;

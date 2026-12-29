@@ -148,6 +148,8 @@ export interface SandboxVolumeMount {
 }
 export type CreateSandboxRequestVolumeMountsList = Array<SandboxVolumeMount>;
 export interface CreateSandboxRequest {
+  /** Optional team-scoped key for retrying sandbox creation. Use 1 to 255 lowercase ASCII letters, digits, or hyphens (a-z, 0-9, -), such as a lowercase UUID. When idempotency is enabled, matching retries replay a completed status and body for the retention period. A creation failure explicitly classified as safe to retry (Should-Retry: true) permits a fresh attempt with the same key and parameters. Only one attempt can run at a time. Different request parameters return 409 with error_code idempotency_request_mismatch. An in-progress request returns 409 with error_code idempotency_in_progress; an unknown outcome returns 422 with error_code idempotency_outcome_unknown. These retries do not execute the request again. Retries do not extend retention. If a fresh attempt's request deadline plus response persistence budget would exceed the remaining retention, the previous error is replayed. After the key expires, it can start a new creation. */
+  idempotencyKey?: string | undefined;
   /** Identifier of the required template */
   templateID: string;
   /** Time to live for the sandbox in seconds. */
@@ -173,6 +175,8 @@ export interface CreateSandboxRequest {
 }
 export interface CreateSandboxSnapshotRequest {
   sandboxID: string;
+  /** Optional team-scoped key for retrying the request. Use 1 to 255 lowercase ASCII letters, digits, or hyphens (a-z, 0-9, -), such as a lowercase UUID. The HTTP method, path, query, and request content identify the request. When idempotency is enabled, a matching retry of a completed request replays its status and body, including the IDs of any resources it created, without repeating the operation. A failure explicitly classified as safe to retry (Should-Retry: true) permits a fresh attempt with the same key and request. Only one attempt can run at a time. A different request returns 409 with error_code idempotency_request_mismatch. A matching request whose original has no recorded response yet and is within its expected response window returns 409 with error_code idempotency_in_progress. A matching request whose original has no recorded response and whose expected response deadline has passed or is unknown returns 422 with error_code idempotency_outcome_unknown. These conflicts and unknown outcomes do not execute the request again. If the key's record is unavailable or idempotency is misconfigured, the request returns 503; Should-Retry tells whether to retry with the same key. After the retention period expires, the key can start a new operation. */
+  idempotencyKey?: string | undefined;
   /** Optional name for the snapshot template. If a snapshot template with this name already exists, a new build will be assigned to the existing template instead of creating a new one. */
   name?: string | undefined;
   /** Whether to capture a full memory snapshot. When false, only the filesystem is persisted: the snapshot is smaller and faster to take, and sandboxes created from it cold-boot (start fresh from disk) instead of restoring memory, so they begin without the source sandbox's running processes, in-memory state, and open connections. The source sandbox keeps running in both cases. Defaults to true. */
@@ -192,6 +196,8 @@ export interface DeleteSandboxRequest {
 export interface DeleteSandboxResponse {}
 export interface ForkSandboxRequest {
   sandboxID: string;
+  /** Optional team-scoped key for retrying the request. Use 1 to 255 lowercase ASCII letters, digits, or hyphens (a-z, 0-9, -), such as a lowercase UUID. The HTTP method, path, query, and request content identify the request. When idempotency is enabled, a matching retry of a completed request replays its status and body, including the IDs of any resources it created, without repeating the operation. A failure explicitly classified as safe to retry (Should-Retry: true) permits a fresh attempt with the same key and request. Only one attempt can run at a time. A different request returns 409 with error_code idempotency_request_mismatch. A matching request whose original has no recorded response yet and is within its expected response window returns 409 with error_code idempotency_in_progress. A matching request whose original has no recorded response and whose expected response deadline has passed or is unknown returns 422 with error_code idempotency_outcome_unknown. These conflicts and unknown outcomes do not execute the request again. If the key's record is unavailable or idempotency is misconfigured, the request returns 503; Should-Retry tells whether to retry with the same key. After the retention period expires, the key can start a new operation. */
+  idempotencyKey?: string | undefined;
   /** Time to live for the new forked sandboxes in seconds. */
   timeout?: number | undefined;
   /** Number of forked sandboxes to create. All forks boot from the same snapshot, so the snapshot is captured once regardless of count. Each fork succeeds or fails independently; the outcome of each is reported in its entry of the response list. */
@@ -781,6 +787,9 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           templateID: S.String,
           timeout: S.optional(S.Number),
           cpuCount: S.optional(S.Number),
@@ -951,6 +960,9 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sandboxID: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           name: S.optional(S.String),
           memory: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxID}/snapshots", code: 200 })),
@@ -986,6 +998,9 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sandboxID: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           timeout: S.optional(S.Number),
           count: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxID}/fork", code: 200 })),

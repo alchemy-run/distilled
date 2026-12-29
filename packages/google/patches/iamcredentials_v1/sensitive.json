@@ -1,0 +1,10 @@
+{
+  "description": "`SignJwtResponse.signedJwt` is the signed service-account JWT, a bearer credential: the Discovery document describes it as \"The signed JWT. Contains the automatically generated header; the client-supplied payload; and the signature, which is generated using the key referenced by the `kid` field in the header. After the key pair referenced by the `key_id` response field expires, Google no longer exposes the public key that can be used to verify the JWT.\" The shared secret-name rule does not match `signedJwt`, so it stays a plain string; mark it sensitive. Docs: https://cloud.google.com/iam/docs/reference/credentials/rest/v1/projects.serviceAccounts/signJwt. Reported in #2980.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iamcredentials_v1#SignJwtResponse/members/signedJwt/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

@@ -5863,7 +5863,7 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enable_subdomains: S.optional(S.Boolean),
-          idempotency_key: S.optional(S.String),
+          idempotency_key: S.optional(S.String.pipe(T.IdempotencyToken())),
           name: S.optional(S.String),
           network: S.optional(S.String),
           org_slug: S.optional(S.String),

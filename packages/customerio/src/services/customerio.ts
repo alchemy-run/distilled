@@ -166,11 +166,11 @@ export class UnprocessableEntity
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(82, __c5, 2)),
-          /*@__PURE__*/ S.suspend(() => __S(2290, __c143, 2)),
-          /*@__PURE__*/ S.suspend(() => __S(2293, __c143, 5)),
+          /*@__PURE__*/ S.suspend(() => __S(2306, __c144, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(2309, __c144, 5)),
           /*@__PURE__*/ S.suspend(() => __S(34, __c2, 2)),
-          /*@__PURE__*/ S.suspend(() => __S(2296, __c143, 8)),
-          /*@__PURE__*/ S.suspend(() => __S(2296, __c143, 8)),
+          /*@__PURE__*/ S.suspend(() => __S(2312, __c144, 8)),
+          /*@__PURE__*/ S.suspend(() => __S(2312, __c144, 8)),
           S.String,
         ]),
       ),
@@ -327,6 +327,255 @@ export interface AddCollectionResponseCollection {
 }
 export interface AddCollectionResponse {
   collection?: AddCollectionResponseCollection | undefined;
+}
+/** Your own static fields. On iOS, field names must match the `ActivityAttributes` type in your app. For Android custom types, fields pass through to your app's renderer as-is. */
+export type BatchLiveNotificationsRequestOperationsItemCase0StartAttributesCase0Map = {
+  [key: string]: unknown | undefined;
+};
+/** Static fields for a multi-step tracker template. `notification_type`: `io.customer.livenotifications.segments`. */
+export interface BatchLiveNotificationsRequestOperationsItemCase0StartAttributesCase1 {
+  /** Top-row label */
+  header: string;
+}
+/** Static fields for the countdown timer template. `notification_type`: `io.customer.livenotifications.countdowntimer`. */
+export interface BatchLiveNotificationsRequestOperationsItemCase0StartAttributesCase2 {
+  /** Top-row label of the notification. */
+  header: string;
+}
+/** Static fields used to create the activity--an order number, a flight's origin and destination, or the teams in a match. On iOS they can't change after start. On Android, include the static fields your renderer needs on update and end calls too, because the SDK renders from a merged payload. The shape depends on your `notification_type`: pick the free form variant for iOS or a free form Android activity, or the matching bundled-template variant below. Template fields are documented for [iOS](/integrations/sdk/ios/live-activities/reference/#built-in-templates) and [Android](/integrations/sdk/android/live-notifications/reference/#built-in-templates). */
+export type BatchLiveNotificationsRequestOperationsItemCase0StartAttributes =
+  | BatchLiveNotificationsRequestOperationsItemCase0StartAttributesCase0Map
+  | BatchLiveNotificationsRequestOperationsItemCase0StartAttributesCase1
+  | BatchLiveNotificationsRequestOperationsItemCase0StartAttributesCase2;
+/** Your own dynamic fields. On iOS, field names must match your `ContentState` type. For Android custom types, fields pass through to your app's renderer as-is. Date fields are epoch seconds. */
+export type BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase0Map = {
+  [key: string]: unknown | undefined;
+};
+/** Dynamic fields for the multi-step tracker template. `notification_type`: `io.customer.livenotifications.segments`. */
+export interface BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase1 {
+  /** How many segments are filled; the remainder render as incomplete. Values above segmentsTotal are capped at segmentsTotal. */
+  segmentsComplete: number;
+  /** The total number of segments in the progress bar. Values above 20 are capped at 20. */
+  segmentsTotal: number;
+  /** Primary status line, like `Out for delivery`. */
+  status: string;
+  /** Secondary line under the status. */
+  substatus?: string | undefined;
+  /** Short text on the Dynamic Island trailing edge, e.g. \"5 min\". Keep it brief; the trailing region is narrow. */
+  trailingText?: string | undefined;
+}
+/** Dynamic fields for the countdown timer template. `notification_type`: `io.customer.livenotifications.countdowntimer`. */
+export interface BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase2 {
+  /** Primary status line. */
+  title: string;
+  /** Countdown target, in whole seconds since 1970 UTC. A time in the future renders a live countdown; omit it to render no timer. The countdown does not clear itself when it reaches zero -- it rests at \"0:00\" until you send an update with a finished title and no endTime. */
+  endTime?: number | undefined;
+  /** Secondary line under the title. */
+  statusMessage?: string | undefined;
+}
+/** The initial dynamic content for the activity--the status, score, or ETA the device renders. Send the complete state on every call; partial updates aren't supported. The shape depends on your `notification_type`: pick the free form variant for iOS or a free form Android activity, or the matching bundled-template variant below. Date fields are epoch seconds. */
+export type BatchLiveNotificationsRequestOperationsItemCase0StartContentState =
+  | BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase0Map
+  | BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase1
+  | BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase2;
+/** Identifies the profile you want to start the activity for. You must provide exactly one of `id`, `email`, `phone`, or `cio_id`. You cannot target anonymous profiles. */
+export interface BatchLiveNotificationsRequestOperationsItemCase0StartIdentifiers {
+  /** The unique identifier that Customer.io sets for the profile, like `03000001`. Don't add the `cio_` prefix that other endpoints use. This field used to be called `internal`, and that name still works. */
+  cio_id?: string | undefined;
+  /** The profile's email address. */
+  email?: string | undefined;
+  /** The profile's `id` attribute. */
+  id?: string | undefined;
+  /** The profile's phone number, in [E.164 format](https://en.wikipedia.org/wiki/E.164), like `+14155550123`. You can only use `phone` if it's enabled as an [identifier in your workspace](/accounts/workspaces/overview/#migrate-workspace). */
+  phone?: string | undefined;
+}
+/** The device platform. */
+export type BatchLiveNotificationsRequestOperationsItemCase0StartPlatform = "ios" | "android";
+export interface BatchLiveNotificationsRequestOperationsItemCase0StartPushPayloadAlert {
+  /** The alert body. */
+  body: string;
+  /** The alert title. */
+  title: string;
+  /** The sound to play when the activity starts. */
+  sound?: string | undefined;
+}
+/** The alert shown when the activity starts. Required for iOS. */
+export interface BatchLiveNotificationsRequestOperationsItemCase0StartPushPayload {
+  alert?: BatchLiveNotificationsRequestOperationsItemCase0StartPushPayloadAlert | undefined;
+}
+export interface BatchLiveNotificationsRequestOperationsItemCase0Start {
+  /** Static fields used to create the activity--an order number, a flight's origin and destination, or the teams in a match. On iOS they can't change after start. On Android, include the static fields your renderer needs on update and end calls too, because the SDK renders from a merged payload. The shape depends on your `notification_type`: pick the free form variant for iOS or a free form Android activity, or the matching bundled-template variant below. Template fields are documented for [iOS](/integrations/sdk/ios/live-activities/reference/#built-in-templates) and [Android](/integrations/sdk/android/live-notifications/reference/#built-in-templates). */
+  attributes: BatchLiveNotificationsRequestOperationsItemCase0StartAttributes;
+  /** The initial dynamic content for the activity--the status, score, or ETA the device renders. Send the complete state on every call; partial updates aren't supported. The shape depends on your `notification_type`: pick the free form variant for iOS or a free form Android activity, or the matching bundled-template variant below. Date fields are epoch seconds. */
+  content_state: BatchLiveNotificationsRequestOperationsItemCase0StartContentState;
+  /** Identifies the profile you want to start the activity for. You must provide exactly one of `id`, `email`, `phone`, or `cio_id`. You cannot target anonymous profiles. */
+  identifiers: BatchLiveNotificationsRequestOperationsItemCase0StartIdentifiers;
+  /** Your own ID for the activity, a [ULID](https://github.com/ulid/spec) that you generated in the last 24 hours. Use a new one for each person and each activity. If you repeat a start with the same `instance_id`, Customer.io returns a `200` and doesn't start a second activity, even if the first start failed. If you leave out `instance_id`, Customer.io generates one. */
+  instance_id: string;
+  /** The reverse-DNS identifier of the activity type, like `io.customer.livenotifications.segments`. Must match a type your app registered with the SDK. */
+  notification_type: string;
+  /** The identifier of the app to start the activity on--a bundle ID on iOS or a package name on Android. This only matters when your workspace has multiple apps: set it to target a device belonging to that app, or omit it to target the workspace's default app. Workspaces without multiple apps ignore this field. If you provide a value that doesn't match an app in your workspace, the request fails with a `400`. */
+  app_identifier?: string | undefined;
+  /** A link to open when the person taps the activity. */
+  deep_link?: string | undefined;
+  /** The device token identifying the device to start the activity on. */
+  device_id?: string | undefined;
+  /** A unix timestamp (in seconds) for when the activity should expire. Must be no more than 8 hours in the future--values outside the range between now and that 8-hour maximum are rejected with a `400`. If you omit it (or pass `0`), the activity expires 8 hours after it starts. */
+  expiration?: number | undefined;
+  /** The device platform. */
+  platform?:
+    | BatchLiveNotificationsRequestOperationsItemCase0StartPlatform
+    | (string & {})
+    | undefined;
+  /** The alert shown when the activity starts. Required for iOS. */
+  push_payload?: BatchLiveNotificationsRequestOperationsItemCase0StartPushPayload | undefined;
+}
+export interface BatchLiveNotificationsRequestOperationsItemCase0 {
+  start: BatchLiveNotificationsRequestOperationsItemCase0Start;
+}
+/** Your own dynamic fields. On iOS, field names must match your `ContentState` type. For Android custom types, fields pass through to your app's renderer as-is. Date fields are epoch seconds. */
+export type BatchLiveNotificationsRequestOperationsItemCase1UpdateContentStateCase0Map = {
+  [key: string]: unknown | undefined;
+};
+/** Dynamic fields for the multi-step tracker template. `notification_type`: `io.customer.livenotifications.segments`. */
+export type BatchLiveNotificationsRequestOperationsItemCase1UpdateContentStateCase1 =
+  BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase1;
+/** Dynamic fields for the countdown timer template. `notification_type`: `io.customer.livenotifications.countdowntimer`. */
+export type BatchLiveNotificationsRequestOperationsItemCase1UpdateContentStateCase2 =
+  BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase2;
+/** The complete new content state for the activity. The content state's shape depends on the activity's `notification_type`. For iOS or a free form Android activity, pick the free form variant. For other Android notification types, pick the matching variant below. Date fields are epoch seconds. */
+export type BatchLiveNotificationsRequestOperationsItemCase1UpdateContentState =
+  | BatchLiveNotificationsRequestOperationsItemCase1UpdateContentStateCase0Map
+  | BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase1
+  | BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase2;
+/** Static activity fields, for renderers that need them alongside the content state. On iOS, attributes can't change after start. */
+export type BatchLiveNotificationsRequestOperationsItemCase1UpdateAttributesMap = {
+  [key: string]: unknown | undefined;
+};
+export interface BatchLiveNotificationsRequestOperationsItemCase1UpdatePushPayloadAlert {
+  /** The alert body. */
+  body: string;
+  /** The alert title. */
+  title: string;
+  /** The sound to play with the update. */
+  sound?: string | undefined;
+}
+/** The alert to accompany the update. Optional whether Customer.io delivers directly through APNs or relays through Firebase Cloud Messaging (FCM). If you include an alert, provide both its `title` and `body`. */
+export interface BatchLiveNotificationsRequestOperationsItemCase1UpdatePushPayload {
+  alert?: BatchLiveNotificationsRequestOperationsItemCase1UpdatePushPayloadAlert | undefined;
+}
+export interface BatchLiveNotificationsRequestOperationsItemCase1Update {
+  /** The complete new content state for the activity. The content state's shape depends on the activity's `notification_type`. For iOS or a free form Android activity, pick the free form variant. For other Android notification types, pick the matching variant below. Date fields are epoch seconds. */
+  content_state: BatchLiveNotificationsRequestOperationsItemCase1UpdateContentState;
+  /** The activity's instance ID (ULID), returned when you started it. */
+  instance_id: string;
+  /** Static activity fields, for renderers that need them alongside the content state. On iOS, attributes can't change after start. */
+  attributes?: BatchLiveNotificationsRequestOperationsItemCase1UpdateAttributesMap | undefined;
+  /** A link to open when the person taps the activity. */
+  deep_link?: string | undefined;
+  /** The alert to accompany the update. Optional whether Customer.io delivers directly through APNs or relays through Firebase Cloud Messaging (FCM). If you include an alert, provide both its `title` and `body`. */
+  push_payload?: BatchLiveNotificationsRequestOperationsItemCase1UpdatePushPayload | undefined;
+}
+export interface BatchLiveNotificationsRequestOperationsItemCase1 {
+  update: BatchLiveNotificationsRequestOperationsItemCase1Update;
+}
+/** Static activity fields, for renderers that need them alongside the content state. */
+export type BatchLiveNotificationsRequestOperationsItemCase2EndAttributesMap = {
+  [key: string]: unknown | undefined;
+};
+/** Your own dynamic fields. On iOS, field names must match your `ContentState` type. For Android custom types, fields pass through to your app's renderer as-is. Date fields are epoch seconds. */
+export type BatchLiveNotificationsRequestOperationsItemCase2EndContentStateCase0Map = {
+  [key: string]: unknown | undefined;
+};
+/** Dynamic fields for the multi-step tracker template. `notification_type`: `io.customer.livenotifications.segments`. */
+export type BatchLiveNotificationsRequestOperationsItemCase2EndContentStateCase1 =
+  BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase1;
+/** Dynamic fields for the countdown timer template. `notification_type`: `io.customer.livenotifications.countdowntimer`. */
+export type BatchLiveNotificationsRequestOperationsItemCase2EndContentStateCase2 =
+  BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase2;
+/** The final content state to show when the activity ends. Send it with every end. If you leave it out, the activity still ends, but an iPhone can show the old content, a loading spinner, or an empty activity, and Android removes the activity. The content state's shape depends on the activity's `notification_type`. For iOS or a free form Android activity, pick the free form variant. For other Android notification types, pick the matching variant below. */
+export type BatchLiveNotificationsRequestOperationsItemCase2EndContentState =
+  | BatchLiveNotificationsRequestOperationsItemCase2EndContentStateCase0Map
+  | BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase1
+  | BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase2;
+export interface BatchLiveNotificationsRequestOperationsItemCase2EndPushPayloadAlert {
+  /** The alert body. */
+  body: string;
+  /** The alert title. */
+  title: string;
+  /** The sound to play with the end event. */
+  sound?: string | undefined;
+}
+/** The alert to accompany the end event. Optional whether Customer.io delivers directly through APNs or relays through Firebase Cloud Messaging (FCM). If you include an alert, provide both its `title` and `body`. */
+export interface BatchLiveNotificationsRequestOperationsItemCase2EndPushPayload {
+  alert?: BatchLiveNotificationsRequestOperationsItemCase2EndPushPayloadAlert | undefined;
+}
+export interface BatchLiveNotificationsRequestOperationsItemCase2End {
+  /** The activity's instance ID (ULID), returned when you started it. */
+  instance_id: string;
+  /** Static activity fields, for renderers that need them alongside the content state. */
+  attributes?: BatchLiveNotificationsRequestOperationsItemCase2EndAttributesMap | undefined;
+  /** The final content state to show when the activity ends. Send it with every end. If you leave it out, the activity still ends, but an iPhone can show the old content, a loading spinner, or an empty activity, and Android removes the activity. The content state's shape depends on the activity's `notification_type`. For iOS or a free form Android activity, pick the free form variant. For other Android notification types, pick the matching variant below. */
+  content_state?: BatchLiveNotificationsRequestOperationsItemCase2EndContentState | undefined;
+  /** A link to open when the person taps the activity. */
+  deep_link?: string | undefined;
+  /** A unix timestamp (in seconds) for when iOS removes the ended activity from the Lock Screen, up to 4 hours in the future. Send `0` or a time in the past to remove it right away. If you leave it out, iOS decides when to remove it, and it can stay for up to 4 hours. Android ignores this field. */
+  dismissal_date?: number | undefined;
+  /** The alert to accompany the end event. Optional whether Customer.io delivers directly through APNs or relays through Firebase Cloud Messaging (FCM). If you include an alert, provide both its `title` and `body`. */
+  push_payload?: BatchLiveNotificationsRequestOperationsItemCase2EndPushPayload | undefined;
+}
+export interface BatchLiveNotificationsRequestOperationsItemCase2 {
+  end: BatchLiveNotificationsRequestOperationsItemCase2End;
+}
+export type BatchLiveNotificationsRequestOperationsItem =
+  | BatchLiveNotificationsRequestOperationsItemCase0
+  | BatchLiveNotificationsRequestOperationsItemCase1
+  | BatchLiveNotificationsRequestOperationsItemCase2;
+/** The operations in the batch. Each item holds one `start`, one `update`, or one `end`. */
+export type BatchLiveNotificationsRequestOperationsList =
+  Array<BatchLiveNotificationsRequestOperationsItem>;
+export interface BatchLiveNotificationsRequest {
+  /** The operations in the batch. Each item holds one `start`, one `update`, or one `end`. */
+  operations: BatchLiveNotificationsRequestOperationsList;
+}
+/** Whether Customer.io queued the operation. An `accepted` operation can still fail later, like when the person doesn't have a device that supports the activity. [Get the activity's status](/integrations/api/app/getlivenotification/) to see what happened. */
+export type BatchLiveNotificationsResponseResultsItemStatus = "accepted" | "rejected";
+/** The type of error, as an HTTP status code. */
+export type BatchLiveNotificationsResponseResultsItemErrorsItemStatus =
+  | "400"
+  | "404"
+  | "409"
+  | "422";
+/** The field that caused the error. Customer.io only includes `source` for `422` errors. */
+export interface BatchLiveNotificationsResponseResultsItemErrorsItemSource {
+  /** A JSON pointer that ends with the name of the field. */
+  pointer?: string | undefined;
+}
+export interface BatchLiveNotificationsResponseResultsItemErrorsItem {
+  /** What went wrong, in plain text. */
+  detail: string;
+  /** The type of error, as an HTTP status code. */
+  status: BatchLiveNotificationsResponseResultsItemErrorsItemStatus;
+  /** The field that caused the error. Customer.io only includes `source` for `422` errors. */
+  source?: BatchLiveNotificationsResponseResultsItemErrorsItemSource | undefined;
+}
+/** Why Customer.io rejected the operation. Customer.io only includes `errors` for rejected operations. */
+export type BatchLiveNotificationsResponseResultsItemErrorsList =
+  Array<BatchLiveNotificationsResponseResultsItemErrorsItem>;
+export interface BatchLiveNotificationsResponseResultsItem {
+  /** Whether Customer.io queued the operation. An `accepted` operation can still fail later, like when the person doesn't have a device that supports the activity. [Get the activity's status](/integrations/api/app/getlivenotification/) to see what happened. */
+  status: BatchLiveNotificationsResponseResultsItemStatus;
+  /** Why Customer.io rejected the operation. Customer.io only includes `errors` for rejected operations. */
+  errors?: BatchLiveNotificationsResponseResultsItemErrorsList | undefined;
+  /** The `instance_id` you sent. */
+  instance_id?: string | undefined;
+}
+/** A result for each operation, in the order you sent them. */
+export type BatchLiveNotificationsResponseResultsList =
+  Array<BatchLiveNotificationsResponseResultsItem>;
+export interface BatchLiveNotificationsResponse {
+  /** A result for each operation, in the order you sent them. */
+  results: BatchLiveNotificationsResponseResultsList;
 }
 export type BroadcastActionLinksRequestPeriod = "hours" | "days" | "weeks" | "months";
 export type BroadcastActionLinksRequestType =
@@ -3512,55 +3761,34 @@ export type EndLiveNotificationRequestAttributesMap = { [key: string]: unknown |
 /** Your own dynamic fields. On iOS, field names must match your `ContentState` type. For Android custom types, fields pass through to your app's renderer as-is. Date fields are epoch seconds. */
 export type EndLiveNotificationRequestContentStateCase0Map = { [key: string]: unknown | undefined };
 /** Dynamic fields for the multi-step tracker template. `notification_type`: `io.customer.livenotifications.segments`. */
-export interface EndLiveNotificationRequestContentStateCase1 {
-  /** How many segments are filled; the remainder render as incomplete. Values above segmentsTotal are capped at segmentsTotal. */
-  segmentsComplete: number;
-  /** The total number of segments in the progress bar. Values above 20 are capped at 20. */
-  segmentsTotal: number;
-  /** Primary status line, like `Out for delivery`. */
-  status: string;
-  /** Secondary line under the status. */
-  substatus?: string | undefined;
-  /** Short text on the Dynamic Island trailing edge, e.g. \"5 min\". Keep it brief; the trailing region is narrow. */
-  trailingText?: string | undefined;
-}
+export type EndLiveNotificationRequestContentStateCase1 =
+  BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase1;
 /** Dynamic fields for the countdown timer template. `notification_type`: `io.customer.livenotifications.countdowntimer`. */
-export interface EndLiveNotificationRequestContentStateCase2 {
-  /** Primary status line. */
-  title: string;
-  /** Countdown target, in whole seconds since 1970 UTC. A time in the future renders a live countdown; omit it to render no timer. The countdown does not clear itself when it reaches zero -- it rests at \"0:00\" until you send an update with a finished title and no endTime. */
-  endTime?: number | undefined;
-  /** Secondary line under the title. */
-  statusMessage?: string | undefined;
-}
-/** The final content state to show before the activity ends. Defaults to the last state you sent. The content state's shape depends on the activity's `notification_type`. For iOS or a free form Android activity, pick the free form variant. For other Android notification types, pick the matching variant below. */
+export type EndLiveNotificationRequestContentStateCase2 =
+  BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase2;
+/** The final content state to show when the activity ends. Send it with every end. If you leave it out, the activity still ends, but an iPhone can show the old content, a loading spinner, or an empty activity, and Android removes the activity. The content state's shape depends on the activity's `notification_type`. For iOS or a free form Android activity, pick the free form variant. For other Android notification types, pick the matching variant below. */
 export type EndLiveNotificationRequestContentState =
   | EndLiveNotificationRequestContentStateCase0Map
-  | EndLiveNotificationRequestContentStateCase1
-  | EndLiveNotificationRequestContentStateCase2;
-export interface EndLiveNotificationRequestPushPayloadAlert {
-  /** The alert body. */
-  body: string;
-  /** The alert title. */
-  title: string;
-  /** The sound to play with the end event. */
-  sound?: string | undefined;
-}
+  | BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase1
+  | BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase2;
+export type EndLiveNotificationRequestPushPayloadAlert =
+  BatchLiveNotificationsRequestOperationsItemCase2EndPushPayloadAlert;
 /** The alert to accompany the end event. Optional whether Customer.io delivers directly through APNs or relays through Firebase Cloud Messaging (FCM). If you include an alert, provide both its `title` and `body`. */
-export interface EndLiveNotificationRequestPushPayload {
-  alert?: EndLiveNotificationRequestPushPayloadAlert | undefined;
-}
+export type EndLiveNotificationRequestPushPayload =
+  BatchLiveNotificationsRequestOperationsItemCase2EndPushPayload;
 export interface EndLiveNotificationRequest {
   /** The activity's instance ID (ULID), returned when you started it. */
   instance_id: string;
   /** Static activity fields, for renderers that need them alongside the content state. */
   attributes?: EndLiveNotificationRequestAttributesMap | undefined;
-  /** The final content state to show before the activity ends. Defaults to the last state you sent. The content state's shape depends on the activity's `notification_type`. For iOS or a free form Android activity, pick the free form variant. For other Android notification types, pick the matching variant below. */
+  /** The final content state to show when the activity ends. Send it with every end. If you leave it out, the activity still ends, but an iPhone can show the old content, a loading spinner, or an empty activity, and Android removes the activity. The content state's shape depends on the activity's `notification_type`. For iOS or a free form Android activity, pick the free form variant. For other Android notification types, pick the matching variant below. */
   content_state?: EndLiveNotificationRequestContentState | undefined;
   /** A link to open when the person taps the activity. */
   deep_link?: string | undefined;
+  /** A unix timestamp (in seconds) for when iOS removes the ended activity from the Lock Screen, up to 4 hours in the future. Send `0` or a time in the past to remove it right away. If you leave it out, iOS decides when to remove it, and it can stay for up to 4 hours. Android ignores this field. */
+  dismissal_date?: number | undefined;
   /** The alert to accompany the end event. Optional whether Customer.io delivers directly through APNs or relays through Firebase Cloud Messaging (FCM). If you include an alert, provide both its `title` and `body`. */
-  push_payload?: EndLiveNotificationRequestPushPayload | undefined;
+  push_payload?: BatchLiveNotificationsRequestOperationsItemCase2EndPushPayload | undefined;
 }
 export interface EndLiveNotificationResponse {
   /** The activity's instance ID. */
@@ -13074,67 +13302,48 @@ export interface SendWhatsAppResponse {
 /** Your own static fields. On iOS, field names must match the `ActivityAttributes` type in your app. For Android custom types, fields pass through to your app's renderer as-is. */
 export type StartLiveNotificationRequestAttributesCase0Map = { [key: string]: unknown | undefined };
 /** Static fields for a multi-step tracker template. `notification_type`: `io.customer.livenotifications.segments`. */
-export interface StartLiveNotificationRequestAttributesCase1 {
-  /** Top-row label */
-  header: string;
-}
+export type StartLiveNotificationRequestAttributesCase1 =
+  BatchLiveNotificationsRequestOperationsItemCase0StartAttributesCase1;
 /** Static fields for the countdown timer template. `notification_type`: `io.customer.livenotifications.countdowntimer`. */
-export interface StartLiveNotificationRequestAttributesCase2 {
-  /** Top-row label of the notification. */
-  header: string;
-}
+export type StartLiveNotificationRequestAttributesCase2 =
+  BatchLiveNotificationsRequestOperationsItemCase0StartAttributesCase2;
 /** Static fields used to create the activity--an order number, a flight's origin and destination, or the teams in a match. On iOS they can't change after start. On Android, include the static fields your renderer needs on update and end calls too, because the SDK renders from a merged payload. The shape depends on your `notification_type`: pick the free form variant for iOS or a free form Android activity, or the matching bundled-template variant below. Template fields are documented for [iOS](/integrations/sdk/ios/live-activities/reference/#built-in-templates) and [Android](/integrations/sdk/android/live-notifications/reference/#built-in-templates). */
 export type StartLiveNotificationRequestAttributes =
   | StartLiveNotificationRequestAttributesCase0Map
-  | StartLiveNotificationRequestAttributesCase1
-  | StartLiveNotificationRequestAttributesCase2;
+  | BatchLiveNotificationsRequestOperationsItemCase0StartAttributesCase1
+  | BatchLiveNotificationsRequestOperationsItemCase0StartAttributesCase2;
 /** Your own dynamic fields. On iOS, field names must match your `ContentState` type. For Android custom types, fields pass through to your app's renderer as-is. Date fields are epoch seconds. */
 export type StartLiveNotificationRequestContentStateCase0Map = {
   [key: string]: unknown | undefined;
 };
 /** Dynamic fields for the multi-step tracker template. `notification_type`: `io.customer.livenotifications.segments`. */
 export type StartLiveNotificationRequestContentStateCase1 =
-  EndLiveNotificationRequestContentStateCase1;
+  BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase1;
 /** Dynamic fields for the countdown timer template. `notification_type`: `io.customer.livenotifications.countdowntimer`. */
 export type StartLiveNotificationRequestContentStateCase2 =
-  EndLiveNotificationRequestContentStateCase2;
+  BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase2;
 /** The initial dynamic content for the activity--the status, score, or ETA the device renders. Send the complete state on every call; partial updates aren't supported. The shape depends on your `notification_type`: pick the free form variant for iOS or a free form Android activity, or the matching bundled-template variant below. Date fields are epoch seconds. */
 export type StartLiveNotificationRequestContentState =
   | StartLiveNotificationRequestContentStateCase0Map
-  | EndLiveNotificationRequestContentStateCase1
-  | EndLiveNotificationRequestContentStateCase2;
-/** Identifies the profile you want to start the activity for. You must provide exactly one of `id`, `email`, `phone`, or `internal` (our internal identifier, `cio_` followed by an alphanumeric string). You cannot target anonymous profiles. */
-export interface StartLiveNotificationRequestIdentifiers {
-  /** The profile's email address. */
-  email?: string | undefined;
-  /** The profile's `id` attribute. */
-  id?: string | undefined;
-  /** Our internal identifier for the profile, prefixed with `cio_`. */
-  internal?: string | undefined;
-  /** The profile's phone number. */
-  phone?: string | undefined;
-}
+  | BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase1
+  | BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase2;
+/** Identifies the profile you want to start the activity for. You must provide exactly one of `id`, `email`, `phone`, or `cio_id`. You cannot target anonymous profiles. */
+export type StartLiveNotificationRequestIdentifiers =
+  BatchLiveNotificationsRequestOperationsItemCase0StartIdentifiers;
 /** The device platform. */
 export type StartLiveNotificationRequestPlatform = "ios" | "android";
-export interface StartLiveNotificationRequestPushPayloadAlert {
-  /** The alert body. */
-  body: string;
-  /** The alert title. */
-  title: string;
-  /** The sound to play when the activity starts. */
-  sound?: string | undefined;
-}
+export type StartLiveNotificationRequestPushPayloadAlert =
+  BatchLiveNotificationsRequestOperationsItemCase0StartPushPayloadAlert;
 /** The alert shown when the activity starts. Required for iOS. */
-export interface StartLiveNotificationRequestPushPayload {
-  alert?: StartLiveNotificationRequestPushPayloadAlert | undefined;
-}
+export type StartLiveNotificationRequestPushPayload =
+  BatchLiveNotificationsRequestOperationsItemCase0StartPushPayload;
 export interface StartLiveNotificationRequest {
   /** Static fields used to create the activity--an order number, a flight's origin and destination, or the teams in a match. On iOS they can't change after start. On Android, include the static fields your renderer needs on update and end calls too, because the SDK renders from a merged payload. The shape depends on your `notification_type`: pick the free form variant for iOS or a free form Android activity, or the matching bundled-template variant below. Template fields are documented for [iOS](/integrations/sdk/ios/live-activities/reference/#built-in-templates) and [Android](/integrations/sdk/android/live-notifications/reference/#built-in-templates). */
   attributes: StartLiveNotificationRequestAttributes;
   /** The initial dynamic content for the activity--the status, score, or ETA the device renders. Send the complete state on every call; partial updates aren't supported. The shape depends on your `notification_type`: pick the free form variant for iOS or a free form Android activity, or the matching bundled-template variant below. Date fields are epoch seconds. */
   content_state: StartLiveNotificationRequestContentState;
-  /** Identifies the profile you want to start the activity for. You must provide exactly one of `id`, `email`, `phone`, or `internal` (our internal identifier, `cio_` followed by an alphanumeric string). You cannot target anonymous profiles. */
-  identifiers: StartLiveNotificationRequestIdentifiers;
+  /** Identifies the profile you want to start the activity for. You must provide exactly one of `id`, `email`, `phone`, or `cio_id`. You cannot target anonymous profiles. */
+  identifiers: BatchLiveNotificationsRequestOperationsItemCase0StartIdentifiers;
   /** The reverse-DNS identifier of the activity type, like `io.customer.livenotifications.segments`. Must match a type your app registered with the SDK. */
   notification_type: string;
   /** The identifier of the app to start the activity on--a bundle ID on iOS or a package name on Android. This only matters when your workspace has multiple apps: set it to target a device belonging to that app, or omit it to target the workspace's default app. Workspaces without multiple apps ignore this field. If you provide a value that doesn't match an app in your workspace, the request fails with a `400`. */
@@ -13145,13 +13354,15 @@ export interface StartLiveNotificationRequest {
   device_id?: string | undefined;
   /** A unix timestamp (in seconds) for when the activity should expire. Must be no more than 8 hours in the future--values outside the range between now and that 8-hour maximum are rejected with a `400`. If you omit it (or pass `0`), the activity expires 8 hours after it starts. */
   expiration?: number | undefined;
+  /** Your own ID for the activity, a [ULID](https://github.com/ulid/spec) that you generated in the last 24 hours. Use a new one for each person and each activity. If you repeat a start with the same `instance_id`, Customer.io returns a `200` and doesn't start a second activity, even if the first start failed. If you leave out `instance_id`, Customer.io generates one. */
+  instance_id?: string | undefined;
   /** The device platform. */
   platform?: StartLiveNotificationRequestPlatform | (string & {}) | undefined;
   /** The alert shown when the activity starts. Required for iOS. */
-  push_payload?: StartLiveNotificationRequestPushPayload | undefined;
+  push_payload?: BatchLiveNotificationsRequestOperationsItemCase0StartPushPayload | undefined;
 }
 export interface StartLiveNotificationResponse {
-  /** The unique identifier (ULID) for the new activity instance. Use it to update, end, or check the status of the activity. */
+  /** The activity's unique identifier (ULID), either the one you sent or the one Customer.io generated. Use it to update, end, or check the status of the activity. */
   instance_id?: string | undefined;
 }
 export type SubmitCollectionWriteRequestBodyCase0DataItemMap = {
@@ -34508,29 +34719,22 @@ export type UpdateLiveNotificationRequestContentStateCase0Map = {
 };
 /** Dynamic fields for the multi-step tracker template. `notification_type`: `io.customer.livenotifications.segments`. */
 export type UpdateLiveNotificationRequestContentStateCase1 =
-  EndLiveNotificationRequestContentStateCase1;
+  BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase1;
 /** Dynamic fields for the countdown timer template. `notification_type`: `io.customer.livenotifications.countdowntimer`. */
 export type UpdateLiveNotificationRequestContentStateCase2 =
-  EndLiveNotificationRequestContentStateCase2;
+  BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase2;
 /** The complete new content state for the activity. The content state's shape depends on the activity's `notification_type`. For iOS or a free form Android activity, pick the free form variant. For other Android notification types, pick the matching variant below. Date fields are epoch seconds. */
 export type UpdateLiveNotificationRequestContentState =
   | UpdateLiveNotificationRequestContentStateCase0Map
-  | EndLiveNotificationRequestContentStateCase1
-  | EndLiveNotificationRequestContentStateCase2;
+  | BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase1
+  | BatchLiveNotificationsRequestOperationsItemCase0StartContentStateCase2;
 /** Static activity fields, for renderers that need them alongside the content state. On iOS, attributes can't change after start. */
 export type UpdateLiveNotificationRequestAttributesMap = { [key: string]: unknown | undefined };
-export interface UpdateLiveNotificationRequestPushPayloadAlert {
-  /** The alert body. */
-  body: string;
-  /** The alert title. */
-  title: string;
-  /** The sound to play with the update. */
-  sound?: string | undefined;
-}
+export type UpdateLiveNotificationRequestPushPayloadAlert =
+  BatchLiveNotificationsRequestOperationsItemCase1UpdatePushPayloadAlert;
 /** The alert to accompany the update. Optional whether Customer.io delivers directly through APNs or relays through Firebase Cloud Messaging (FCM). If you include an alert, provide both its `title` and `body`. */
-export interface UpdateLiveNotificationRequestPushPayload {
-  alert?: UpdateLiveNotificationRequestPushPayloadAlert | undefined;
-}
+export type UpdateLiveNotificationRequestPushPayload =
+  BatchLiveNotificationsRequestOperationsItemCase1UpdatePushPayload;
 export interface UpdateLiveNotificationRequest {
   /** The complete new content state for the activity. The content state's shape depends on the activity's `notification_type`. For iOS or a free form Android activity, pick the free form variant. For other Android notification types, pick the matching variant below. Date fields are epoch seconds. */
   content_state: UpdateLiveNotificationRequestContentState;
@@ -34541,7 +34745,7 @@ export interface UpdateLiveNotificationRequest {
   /** A link to open when the person taps the activity. */
   deep_link?: string | undefined;
   /** The alert to accompany the update. Optional whether Customer.io delivers directly through APNs or relays through Firebase Cloud Messaging (FCM). If you include an alert, provide both its `title` and `body`. */
-  push_payload?: UpdateLiveNotificationRequestPushPayload | undefined;
+  push_payload?: BatchLiveNotificationsRequestOperationsItemCase1UpdatePushPayload | undefined;
 }
 export interface UpdateLiveNotificationResponse {
   /** The activity's instance ID. */
@@ -35594,8 +35798,8 @@ export const activateNewsletter: API.OperationMethod<
   ActivateNewsletterError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2512, __c157, 0) as any as S.Schema<ActivateNewsletterRequest>,
-  output: __S(2544, __c159, 0) as any as S.Schema<ActivateNewsletterResponse>,
+  input: __S(2528, __c158, 0) as any as S.Schema<ActivateNewsletterRequest>,
+  output: __S(2560, __c160, 0) as any as S.Schema<ActivateNewsletterResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35612,14 +35816,32 @@ export const addCollection: API.OperationMethod<
   AddCollectionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2800, __c175, 0) as any as S.Schema<AddCollectionRequest>,
-  output: __S(2816, __c176, 0) as any as S.Schema<AddCollectionResponse>,
+  input: __S(2816, __c176, 0) as any as S.Schema<AddCollectionRequest>,
+  output: __S(2832, __c177, 0) as any as S.Schema<AddCollectionResponse>,
   errors: [BadRequest],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AddCollection",
+}));
+
+export type BatchLiveNotificationsError = BadRequest | Forbidden | CustomerioOpError;
+/** Start, update, and end live notifications in a batch Batch requests aren't available to every account yet. We turn them on for your account when you ask for them. If the endpoint returns a `403`, [contact support](/support/) to request access. Send up to 250 starts, updates, and ends in one request, each with its own content. Each item in `operations` holds one operation and takes the same fields as the endpoint for that operation: [start](/integrations/api/app/startlivenotification/), [update](/integrations/api/app/updatelivenotification/), or [end](/integrations/api/app/endlivenotification/). The one difference is that you have to send your own `instance_id` with each start. Customer.io checks each operation separately, and a rejected operation doesn't stop the others. A `200` response lists a result for every operation, so check each result's `status`. [Send live notifications in batches](/messaging/channels/live-notifications/batch/) explains how to generate IDs, what happens when you send a batch again, and how to fix rejected operations. */
+export const batchLiveNotifications: API.OperationMethod<
+  BatchLiveNotificationsRequest,
+  BatchLiveNotificationsResponse,
+  BatchLiveNotificationsError,
+  CustomerioOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3041, __c190, 1) as any as S.Schema<BatchLiveNotificationsRequest>,
+  output: __S(3046, __c190, 6) as any as S.Schema<BatchLiveNotificationsResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: CustomerioServiceErrors,
+  protocol: CustomerioProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BatchLiveNotifications",
 }));
 
 export type BroadcastActionLinksError = BadRequest | NotFound | CustomerioOpError;
@@ -35630,8 +35852,8 @@ export const broadcastActionLinks: API.OperationMethod<
   BroadcastActionLinksError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3024, __c189, 0) as any as S.Schema<BroadcastActionLinksRequest>,
-  output: __S(3045, __c190, 5) as any as S.Schema<BroadcastActionLinksResponse>,
+  input: __S(3248, __c203, 0) as any as S.Schema<BroadcastActionLinksRequest>,
+  output: __S(3269, __c204, 5) as any as S.Schema<BroadcastActionLinksResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35648,8 +35870,8 @@ export const broadcastActionMetrics: API.OperationMethod<
   BroadcastActionMetricsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3248, __c203, 0) as any as S.Schema<BroadcastActionMetricsRequest>,
-  output: __S(3249, __c203, 1) as any as S.Schema<BroadcastActionMetricsResponse>,
+  input: __S(3536, __c221, 0) as any as S.Schema<BroadcastActionMetricsRequest>,
+  output: __S(3537, __c221, 1) as any as S.Schema<BroadcastActionMetricsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35666,8 +35888,8 @@ export const broadcastActions: API.OperationMethod<
   BroadcastActionsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c224, 0) as any as S.Schema<BroadcastActionsRequest>,
-  output: __S(3586, __c224, 2) as any as S.Schema<BroadcastActionsResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<BroadcastActionsRequest>,
+  output: __S(114, __c7, 2) as any as S.Schema<BroadcastActionsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35684,8 +35906,8 @@ export const broadcastErrors: API.OperationMethod<
   BroadcastErrorsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<BroadcastErrorsRequest>,
-  output: __S(113, __c7, 1) as any as S.Schema<BroadcastErrorsResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<BroadcastErrorsRequest>,
+  output: __S(337, __c21, 1) as any as S.Schema<BroadcastErrorsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35702,8 +35924,8 @@ export const broadcastLinks: API.OperationMethod<
   BroadcastLinksError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<BroadcastLinksRequest>,
-  output: __S(3045, __c190, 5) as any as S.Schema<BroadcastLinksResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<BroadcastLinksRequest>,
+  output: __S(3269, __c204, 5) as any as S.Schema<BroadcastLinksResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35720,8 +35942,8 @@ export const broadcastMessages: API.OperationMethod<
   BroadcastMessagesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<BroadcastMessagesRequest>,
-  output: __S(641, __c40, 1) as any as S.Schema<BroadcastMessagesResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<BroadcastMessagesRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<BroadcastMessagesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35738,8 +35960,8 @@ export const broadcastMetrics: API.OperationMethod<
   BroadcastMetricsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<BroadcastMetricsRequest>,
-  output: __S(832, __c52, 0) as any as S.Schema<BroadcastMetricsResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<BroadcastMetricsRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<BroadcastMetricsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35756,8 +35978,8 @@ export const broadcastStatus: API.OperationMethod<
   BroadcastStatusError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<BroadcastStatusRequest>,
-  output: __S(1024, __c64, 0) as any as S.Schema<BroadcastStatusResponse>,
+  input: __S(1216, __c76, 0) as any as S.Schema<BroadcastStatusRequest>,
+  output: __S(1232, __c77, 0) as any as S.Schema<BroadcastStatusResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35774,8 +35996,8 @@ export const campaignActionLinks: API.OperationMethod<
   CampaignActionLinksError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<CampaignActionLinksRequest>,
-  output: __S(3045, __c190, 5) as any as S.Schema<CampaignActionLinksResponse>,
+  input: __S(1440, __c90, 0) as any as S.Schema<CampaignActionLinksRequest>,
+  output: __S(3269, __c204, 5) as any as S.Schema<CampaignActionLinksResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35792,8 +36014,8 @@ export const campaignActionMetrics: API.OperationMethod<
   CampaignActionMetricsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<CampaignActionMetricsRequest>,
-  output: __S(1441, __c90, 1) as any as S.Schema<CampaignActionMetricsResponse>,
+  input: __S(1616, __c101, 0) as any as S.Schema<CampaignActionMetricsRequest>,
+  output: __S(1617, __c101, 1) as any as S.Schema<CampaignActionMetricsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35810,8 +36032,8 @@ export const campaignJourneyMetrics: API.OperationMethod<
   CampaignJourneyMetricsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<CampaignJourneyMetricsRequest>,
-  output: __S(1618, __c101, 2) as any as S.Schema<CampaignJourneyMetricsResponse>,
+  input: __S(1744, __c109, 0) as any as S.Schema<CampaignJourneyMetricsRequest>,
+  output: __S(1746, __c109, 2) as any as S.Schema<CampaignJourneyMetricsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35828,8 +36050,8 @@ export const campaignLinkMetrics: API.OperationMethod<
   CampaignLinkMetricsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c108, 0) as any as S.Schema<CampaignLinkMetricsRequest>,
-  output: __S(3045, __c190, 5) as any as S.Schema<CampaignLinkMetricsResponse>,
+  input: __S(1760, __c110, 0) as any as S.Schema<CampaignLinkMetricsRequest>,
+  output: __S(3269, __c204, 5) as any as S.Schema<CampaignLinkMetricsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35846,8 +36068,8 @@ export const campaignMetrics: API.OperationMethod<
   CampaignMetricsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c109, 0) as any as S.Schema<CampaignMetricsRequest>,
-  output: __S(1745, __c109, 1) as any as S.Schema<CampaignMetricsResponse>,
+  input: __S(1776, __c111, 0) as any as S.Schema<CampaignMetricsRequest>,
+  output: __S(1777, __c111, 1) as any as S.Schema<CampaignMetricsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35864,8 +36086,8 @@ export const cancelBroadcastTrigger: API.OperationMethod<
   CancelBroadcastTriggerError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<CancelBroadcastTriggerRequest>,
-  output: __S(1024, __c64, 0) as any as S.Schema<CancelBroadcastTriggerResponse>,
+  input: __S(1792, __c112, 0) as any as S.Schema<CancelBroadcastTriggerRequest>,
+  output: __S(1232, __c77, 0) as any as S.Schema<CancelBroadcastTriggerResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35887,8 +36109,8 @@ export const cancelNewsletterTrigger: API.OperationMethod<
   CancelNewsletterTriggerError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c111, 0) as any as S.Schema<CancelNewsletterTriggerRequest>,
-  output: __S(1777, __c111, 1) as any as S.Schema<CancelNewsletterTriggerResponse>,
+  input: __S(1808, __c113, 0) as any as S.Schema<CancelNewsletterTriggerRequest>,
+  output: __S(1809, __c113, 1) as any as S.Schema<CancelNewsletterTriggerResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35909,8 +36131,8 @@ export const checkCollectionSource: API.OperationMethod<
   CheckCollectionSourceError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c112, 0) as any as S.Schema<CheckCollectionSourceRequest>,
-  output: __S(1793, __c112, 1) as any as S.Schema<CheckCollectionSourceResponse>,
+  input: __S(1824, __c114, 0) as any as S.Schema<CheckCollectionSourceRequest>,
+  output: __S(1825, __c114, 1) as any as S.Schema<CheckCollectionSourceResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35927,8 +36149,8 @@ export const createAsset: API.OperationMethod<
   CreateAssetError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c113, 0) as any as S.Schema<CreateAssetRequest>,
-  output: __S(1824, __c114, 0) as any as S.Schema<CreateAssetResponse>,
+  input: __S(1840, __c115, 0) as any as S.Schema<CreateAssetRequest>,
+  output: __S(1856, __c116, 0) as any as S.Schema<CreateAssetResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35945,8 +36167,8 @@ export const createAssetFolder: API.OperationMethod<
   CreateAssetFolderError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c116, 0) as any as S.Schema<CreateAssetFolderRequest>,
-  output: __S(1872, __c117, 0) as any as S.Schema<CreateAssetFolderResponse>,
+  input: __S(1888, __c118, 0) as any as S.Schema<CreateAssetFolderRequest>,
+  output: __S(1904, __c119, 0) as any as S.Schema<CreateAssetFolderResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35963,8 +36185,8 @@ export const createCollectionSource: API.OperationMethod<
   CreateCollectionSourceError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c119, 0) as any as S.Schema<CreateCollectionSourceRequest>,
-  output: __S(1920, __c120, 0) as any as S.Schema<CreateCollectionSourceResponse>,
+  input: __S(1936, __c121, 0) as any as S.Schema<CreateCollectionSourceRequest>,
+  output: __S(1952, __c122, 0) as any as S.Schema<CreateCollectionSourceResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35981,8 +36203,8 @@ export const createManSegment: API.OperationMethod<
   CreateManSegmentError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c122, 0) as any as S.Schema<CreateManSegmentRequest>,
-  output: __S(1984, __c124, 0) as any as S.Schema<CreateManSegmentResponse>,
+  input: __S(1984, __c124, 0) as any as S.Schema<CreateManSegmentRequest>,
+  output: __S(2016, __c126, 0) as any as S.Schema<CreateManSegmentResponse>,
   errors: [BadRequest],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -35999,8 +36221,8 @@ export const createNewsletter: API.OperationMethod<
   CreateNewsletterError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c126, 0) as any as S.Schema<CreateNewsletterRequest>,
-  output: __S(2544, __c159, 0) as any as S.Schema<CreateNewsletterResponse>,
+  input: __S(2048, __c128, 0) as any as S.Schema<CreateNewsletterRequest>,
+  output: __S(2560, __c160, 0) as any as S.Schema<CreateNewsletterResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36021,8 +36243,8 @@ export const createNewsletterLanguageVariant: API.OperationMethod<
   CreateNewsletterLanguageVariantError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2032, __c127, 0) as any as S.Schema<CreateNewsletterLanguageVariantRequest>,
-  output: __S(2544, __c159, 0) as any as S.Schema<CreateNewsletterLanguageVariantResponse>,
+  input: __S(2064, __c129, 0) as any as S.Schema<CreateNewsletterLanguageVariantRequest>,
+  output: __S(2560, __c160, 0) as any as S.Schema<CreateNewsletterLanguageVariantResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36039,8 +36261,8 @@ export const createNewsletterTestGroup: API.OperationMethod<
   CreateNewsletterTestGroupError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c128, 0) as any as S.Schema<CreateNewsletterTestGroupRequest>,
-  output: __S(2544, __c159, 0) as any as S.Schema<CreateNewsletterTestGroupResponse>,
+  input: __S(2080, __c130, 0) as any as S.Schema<CreateNewsletterTestGroupRequest>,
+  output: __S(2560, __c160, 0) as any as S.Schema<CreateNewsletterTestGroupResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36061,8 +36283,8 @@ export const createNewsletterTestLanguageVariant: API.OperationMethod<
   CreateNewsletterTestLanguageVariantError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2064, __c129, 0) as any as S.Schema<CreateNewsletterTestLanguageVariantRequest>,
-  output: __S(2544, __c159, 0) as any as S.Schema<CreateNewsletterTestLanguageVariantResponse>,
+  input: __S(2096, __c131, 0) as any as S.Schema<CreateNewsletterTestLanguageVariantRequest>,
+  output: __S(2560, __c160, 0) as any as S.Schema<CreateNewsletterTestLanguageVariantResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36079,8 +36301,8 @@ export const createSnippet: API.OperationMethod<
   CreateSnippetError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c130, 0) as any as S.Schema<CreateSnippetRequest>,
-  output: __S(2112, __c132, 0) as any as S.Schema<CreateSnippetResponse>,
+  input: __S(2112, __c132, 0) as any as S.Schema<CreateSnippetRequest>,
+  output: __S(2144, __c134, 0) as any as S.Schema<CreateSnippetResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36097,8 +36319,8 @@ export const createWebhook: API.OperationMethod<
   CreateWebhookError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c133, 0) as any as S.Schema<CreateWebhookRequest>,
-  output: __S(2145, __c134, 1) as any as S.Schema<CreateWebhookResponse>,
+  input: __S(2160, __c135, 0) as any as S.Schema<CreateWebhookRequest>,
+  output: __S(2177, __c136, 1) as any as S.Schema<CreateWebhookResponse>,
   errors: [BadRequest],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36115,8 +36337,8 @@ export const deleteAsset: API.OperationMethod<
   DeleteAssetError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2160, __c135, 0) as any as S.Schema<DeleteAssetRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<DeleteAssetResponse>,
+  input: __S(2192, __c137, 0) as any as S.Schema<DeleteAssetRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<DeleteAssetResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36133,8 +36355,8 @@ export const deleteAssetFolder: API.OperationMethod<
   DeleteAssetFolderError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2192, __c137, 0) as any as S.Schema<DeleteAssetFolderRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<DeleteAssetFolderResponse>,
+  input: __S(2224, __c139, 0) as any as S.Schema<DeleteAssetFolderRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<DeleteAssetFolderResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36151,8 +36373,8 @@ export const deleteCollection: API.OperationMethod<
   DeleteCollectionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c138, 0) as any as S.Schema<DeleteCollectionRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<DeleteCollectionResponse>,
+  input: __S(2240, __c140, 0) as any as S.Schema<DeleteCollectionRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<DeleteCollectionResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36169,8 +36391,8 @@ export const deleteCollectionSource: API.OperationMethod<
   DeleteCollectionSourceError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2224, __c139, 0) as any as S.Schema<DeleteCollectionSourceRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<DeleteCollectionSourceResponse>,
+  input: __S(2256, __c141, 0) as any as S.Schema<DeleteCollectionSourceRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<DeleteCollectionSourceResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36187,8 +36409,8 @@ export const deleteCollectionSync: API.OperationMethod<
   DeleteCollectionSyncError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c140, 0) as any as S.Schema<DeleteCollectionSyncRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<DeleteCollectionSyncResponse>,
+  input: __S(2272, __c142, 0) as any as S.Schema<DeleteCollectionSyncRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<DeleteCollectionSyncResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36205,8 +36427,8 @@ export const deleteManSegment: API.OperationMethod<
   DeleteManSegmentError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2256, __c141, 0) as any as S.Schema<DeleteManSegmentRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<DeleteManSegmentResponse>,
+  input: __S(2288, __c143, 0) as any as S.Schema<DeleteManSegmentRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<DeleteManSegmentResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36223,8 +36445,8 @@ export const deleteNewsletterLanguageVariant: API.OperationMethod<
   DeleteNewsletterLanguageVariantError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c142, 0) as any as S.Schema<DeleteNewsletterLanguageVariantRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<DeleteNewsletterLanguageVariantResponse>,
+  input: __S(2320, __c145, 0) as any as S.Schema<DeleteNewsletterLanguageVariantRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<DeleteNewsletterLanguageVariantResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36241,8 +36463,8 @@ export const deleteNewsletters: API.OperationMethod<
   DeleteNewslettersError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c144, 0) as any as S.Schema<DeleteNewslettersRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<DeleteNewslettersResponse>,
+  input: __S(2336, __c146, 0) as any as S.Schema<DeleteNewslettersRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<DeleteNewslettersResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36259,8 +36481,8 @@ export const deleteNewsletterTestLanguageVariant: API.OperationMethod<
   DeleteNewsletterTestLanguageVariantError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2320, __c145, 0) as any as S.Schema<DeleteNewsletterTestLanguageVariantRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<DeleteNewsletterTestLanguageVariantResponse>,
+  input: __S(2352, __c147, 0) as any as S.Schema<DeleteNewsletterTestLanguageVariantRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<DeleteNewsletterTestLanguageVariantResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36277,8 +36499,8 @@ export const deleteSnippet: API.OperationMethod<
   DeleteSnippetError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c146, 0) as any as S.Schema<DeleteSnippetRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<DeleteSnippetResponse>,
+  input: __S(2368, __c148, 0) as any as S.Schema<DeleteSnippetRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<DeleteSnippetResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36295,8 +36517,8 @@ export const deleteSuppression: API.OperationMethod<
   DeleteSuppressionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c147, 0) as any as S.Schema<DeleteSuppressionRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<DeleteSuppressionResponse>,
+  input: __S(2384, __c149, 0) as any as S.Schema<DeleteSuppressionRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<DeleteSuppressionResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36313,8 +36535,8 @@ export const deleteWebhook: API.OperationMethod<
   DeleteWebhookError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c148, 0) as any as S.Schema<DeleteWebhookRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<DeleteWebhookResponse>,
+  input: __S(2400, __c150, 0) as any as S.Schema<DeleteWebhookRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<DeleteWebhookResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36331,8 +36553,8 @@ export const downloadExport: API.OperationMethod<
   DownloadExportError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2384, __c149, 0) as any as S.Schema<DownloadExportRequest>,
-  output: __S(2385, __c149, 1) as any as S.Schema<DownloadExportResponse>,
+  input: __S(2416, __c151, 0) as any as S.Schema<DownloadExportRequest>,
+  output: __S(2417, __c151, 1) as any as S.Schema<DownloadExportResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36341,17 +36563,17 @@ export const downloadExport: API.OperationMethod<
   span: "DownloadExport",
 }));
 
-export type EndLiveNotificationError = BadRequest | NotFound | CustomerioOpError;
-/** End a live notification End a running activity, referenced by its `instance_id`. On iOS, the system dismisses the activity from the Lock Screen. On Android, the SDK normally renders the final content as a non-ongoing notification; it cancels the notification only when there's no final notification to render. You can include a final `content_state` to show before the activity ends. `push_payload` is optional on the end call, whether Customer.io delivers directly through APNs or relays through Firebase Cloud Messaging (FCM). If you include a `push_payload.alert`, it must contain both a `title` and a `body`. */
+export type EndLiveNotificationError = BadRequest | Forbidden | CustomerioOpError;
+/** End a live notification End a running activity, referenced by its `instance_id`. On iPhone, the final content can stay on the Lock Screen for up to 4 hours. Set `dismissal_date` to choose when iOS removes it. On Android, the SDK normally renders the final content as a non-ongoing notification; it cancels the notification only when there's no final notification to render. You can include a final `content_state` to show before the activity ends. On iPhone, Customer.io often can't end activities that your server starts. The person may have to allow live notifications from your app first. See [update live notifications on iPhone](/messaging/channels/live-notifications/batch/#iphone). `push_payload` is optional on the end call, whether Customer.io delivers directly through APNs or relays through Firebase Cloud Messaging (FCM). If you include a `push_payload.alert`, it must contain both a `title` and a `body`. */
 export const endLiveNotification: API.OperationMethod<
   EndLiveNotificationRequest,
   EndLiveNotificationResponse,
   EndLiveNotificationError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c150, 0) as any as S.Schema<EndLiveNotificationRequest>,
-  output: __S(2418, __c151, 2) as any as S.Schema<EndLiveNotificationResponse>,
-  errors: [BadRequest, NotFound],
+  input: __S(2432, __c152, 0) as any as S.Schema<EndLiveNotificationRequest>,
+  output: __S(2450, __c153, 2) as any as S.Schema<EndLiveNotificationResponse>,
+  errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
   retry: Retry.Retry,
@@ -36367,8 +36589,8 @@ export const exchangeServiceAccountToken: API.OperationMethod<
   ExchangeServiceAccountTokenError,
   CustomerioPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c152, 0) as any as S.Schema<ExchangeServiceAccountTokenRequest>,
-  output: __S(2433, __c152, 1) as any as S.Schema<ExchangeServiceAccountTokenResponse>,
+  input: __S(2464, __c154, 0) as any as S.Schema<ExchangeServiceAccountTokenRequest>,
+  output: __S(2465, __c154, 1) as any as S.Schema<ExchangeServiceAccountTokenResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioPublicProtocol,
@@ -36385,8 +36607,8 @@ export const exportDeliveriesData: API.OperationMethod<
   ExportDeliveriesDataError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2448, __c153, 0) as any as S.Schema<ExportDeliveriesDataRequest>,
-  output: __S(2464, __c154, 0) as any as S.Schema<ExportDeliveriesDataResponse>,
+  input: __S(2480, __c155, 0) as any as S.Schema<ExportDeliveriesDataRequest>,
+  output: __S(2496, __c156, 0) as any as S.Schema<ExportDeliveriesDataResponse>,
   errors: [BadRequest],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36403,8 +36625,8 @@ export const exportPeopleData: API.OperationMethod<
   ExportPeopleDataError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c156, 0) as any as S.Schema<ExportPeopleDataRequest>,
-  output: __S(2464, __c154, 0) as any as S.Schema<ExportPeopleDataResponse>,
+  input: __S(2608, __c163, 0) as any as S.Schema<ExportPeopleDataRequest>,
+  output: __S(2496, __c156, 0) as any as S.Schema<ExportPeopleDataResponse>,
   errors: [BadRequest],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36421,8 +36643,8 @@ export const getAccountAuditLog: API.OperationMethod<
   GetAccountAuditLogError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c162, 0) as any as S.Schema<GetAccountAuditLogRequest>,
-  output: __S(2608, __c163, 0) as any as S.Schema<GetAccountAuditLogResponse>,
+  input: __S(2624, __c164, 0) as any as S.Schema<GetAccountAuditLogRequest>,
+  output: __S(2640, __c165, 0) as any as S.Schema<GetAccountAuditLogResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36439,8 +36661,8 @@ export const getArchivedMessage: API.OperationMethod<
   GetArchivedMessageError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2640, __c165, 0) as any as S.Schema<GetArchivedMessageRequest>,
-  output: __S(2642, __c165, 2) as any as S.Schema<GetArchivedMessageResponse>,
+  input: __S(2672, __c167, 0) as any as S.Schema<GetArchivedMessageRequest>,
+  output: __S(2674, __c167, 2) as any as S.Schema<GetArchivedMessageResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36457,8 +36679,8 @@ export const getAsset: API.OperationMethod<
   GetAssetError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c166, 0) as any as S.Schema<GetAssetRequest>,
-  output: __S(1824, __c114, 0) as any as S.Schema<GetAssetResponse>,
+  input: __S(2688, __c168, 0) as any as S.Schema<GetAssetRequest>,
+  output: __S(1856, __c116, 0) as any as S.Schema<GetAssetResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36475,8 +36697,8 @@ export const getAssetFolder: API.OperationMethod<
   GetAssetFolderError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2672, __c167, 0) as any as S.Schema<GetAssetFolderRequest>,
-  output: __S(1872, __c117, 0) as any as S.Schema<GetAssetFolderResponse>,
+  input: __S(2704, __c169, 0) as any as S.Schema<GetAssetFolderRequest>,
+  output: __S(1904, __c119, 0) as any as S.Schema<GetAssetFolderResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36493,8 +36715,8 @@ export const getBroadcast: API.OperationMethod<
   GetBroadcastError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c168, 0) as any as S.Schema<GetBroadcastRequest>,
-  output: __S(2689, __c168, 1) as any as S.Schema<GetBroadcastResponse>,
+  input: __S(2720, __c170, 0) as any as S.Schema<GetBroadcastRequest>,
+  output: __S(2721, __c170, 1) as any as S.Schema<GetBroadcastResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36511,8 +36733,8 @@ export const getBroadcastAction: API.OperationMethod<
   GetBroadcastActionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c170, 0) as any as S.Schema<GetBroadcastActionRequest>,
-  output: __S(2721, __c170, 1) as any as S.Schema<GetBroadcastActionResponse>,
+  input: __S(2752, __c172, 0) as any as S.Schema<GetBroadcastActionRequest>,
+  output: __S(2753, __c172, 1) as any as S.Schema<GetBroadcastActionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36529,8 +36751,8 @@ export const getBroadcastActionLanguage: API.OperationMethod<
   GetBroadcastActionLanguageError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2736, __c171, 0) as any as S.Schema<GetBroadcastActionLanguageRequest>,
-  output: __S(2737, __c171, 1) as any as S.Schema<GetBroadcastActionLanguageResponse>,
+  input: __S(2768, __c173, 0) as any as S.Schema<GetBroadcastActionLanguageRequest>,
+  output: __S(2769, __c173, 1) as any as S.Schema<GetBroadcastActionLanguageResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36547,8 +36769,8 @@ export const getCampaignAction: API.OperationMethod<
   GetCampaignActionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c172, 0) as any as S.Schema<GetCampaignActionRequest>,
-  output: __S(2753, __c172, 1) as any as S.Schema<GetCampaignActionResponse>,
+  input: __S(2784, __c174, 0) as any as S.Schema<GetCampaignActionRequest>,
+  output: __S(2785, __c174, 1) as any as S.Schema<GetCampaignActionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36565,8 +36787,8 @@ export const getCampaignActionTranslation: API.OperationMethod<
   GetCampaignActionTranslationError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2768, __c173, 0) as any as S.Schema<GetCampaignActionTranslationRequest>,
-  output: __S(2769, __c173, 1) as any as S.Schema<GetCampaignActionTranslationResponse>,
+  input: __S(2800, __c175, 0) as any as S.Schema<GetCampaignActionTranslationRequest>,
+  output: __S(2801, __c175, 1) as any as S.Schema<GetCampaignActionTranslationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36583,8 +36805,8 @@ export const getCampaignMessages: API.OperationMethod<
   GetCampaignMessagesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c174, 0) as any as S.Schema<GetCampaignMessagesRequest>,
-  output: __S(641, __c40, 1) as any as S.Schema<GetCampaignMessagesResponse>,
+  input: __S(2864, __c179, 0) as any as S.Schema<GetCampaignMessagesRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<GetCampaignMessagesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36601,8 +36823,8 @@ export const getCampaigns: API.OperationMethod<
   GetCampaignsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c178, 0) as any as S.Schema<GetCampaignsRequest>,
-  output: __S(2849, __c178, 1) as any as S.Schema<GetCampaignsResponse>,
+  input: __S(2880, __c180, 0) as any as S.Schema<GetCampaignsRequest>,
+  output: __S(2881, __c180, 1) as any as S.Schema<GetCampaignsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36619,8 +36841,8 @@ export const getChannels: API.OperationMethod<
   GetChannelsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2864, __c179, 0) as any as S.Schema<GetChannelsRequest>,
-  output: __S(2867, __c179, 3) as any as S.Schema<GetChannelsResponse>,
+  input: __S(2896, __c181, 0) as any as S.Schema<GetChannelsRequest>,
+  output: __S(2899, __c181, 3) as any as S.Schema<GetChannelsResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36637,8 +36859,8 @@ export const getCioAllowlist: API.OperationMethod<
   GetCioAllowlistError,
   CustomerioPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c180, 0) as any as S.Schema<GetCioAllowlistRequest>,
-  output: __S(2881, __c180, 1) as any as S.Schema<GetCioAllowlistResponse>,
+  input: __S(2912, __c182, 0) as any as S.Schema<GetCioAllowlistRequest>,
+  output: __S(2913, __c182, 1) as any as S.Schema<GetCioAllowlistResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioPublicProtocol,
@@ -36655,8 +36877,8 @@ export const getCollection: API.OperationMethod<
   GetCollectionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2896, __c181, 0) as any as S.Schema<GetCollectionRequest>,
-  output: __S(2816, __c176, 0) as any as S.Schema<GetCollectionResponse>,
+  input: __S(2928, __c183, 0) as any as S.Schema<GetCollectionRequest>,
+  output: __S(2832, __c177, 0) as any as S.Schema<GetCollectionResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36673,8 +36895,8 @@ export const getCollectionContents: API.OperationMethod<
   GetCollectionContentsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c182, 0) as any as S.Schema<GetCollectionContentsRequest>,
-  output: __S(2913, __c182, 1) as any as S.Schema<GetCollectionContentsResponse>,
+  input: __S(2944, __c184, 0) as any as S.Schema<GetCollectionContentsRequest>,
+  output: __S(2945, __c184, 1) as any as S.Schema<GetCollectionContentsResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36691,8 +36913,8 @@ export const getCollections: API.OperationMethod<
   GetCollectionsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2928, __c183, 0) as any as S.Schema<GetCollectionsRequest>,
-  output: __S(2930, __c183, 2) as any as S.Schema<GetCollectionsResponse>,
+  input: __S(2960, __c185, 0) as any as S.Schema<GetCollectionsRequest>,
+  output: __S(2962, __c185, 2) as any as S.Schema<GetCollectionsResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36709,8 +36931,8 @@ export const getCollectionSource: API.OperationMethod<
   GetCollectionSourceError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c184, 0) as any as S.Schema<GetCollectionSourceRequest>,
-  output: __S(1920, __c120, 0) as any as S.Schema<GetCollectionSourceResponse>,
+  input: __S(2976, __c186, 0) as any as S.Schema<GetCollectionSourceRequest>,
+  output: __S(1952, __c122, 0) as any as S.Schema<GetCollectionSourceResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36727,8 +36949,8 @@ export const getCollectionSync: API.OperationMethod<
   GetCollectionSyncError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2960, __c185, 0) as any as S.Schema<GetCollectionSyncRequest>,
-  output: __S(2979, __c186, 3) as any as S.Schema<GetCollectionSyncResponse>,
+  input: __S(2992, __c187, 0) as any as S.Schema<GetCollectionSyncRequest>,
+  output: __S(3011, __c188, 3) as any as S.Schema<GetCollectionSyncResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36745,8 +36967,8 @@ export const getCollectionSyncRejects: API.OperationMethod<
   GetCollectionSyncRejectsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2992, __c187, 0) as any as S.Schema<GetCollectionSyncRejectsRequest>,
-  output: __S(2995, __c187, 3) as any as S.Schema<GetCollectionSyncRejectsResponse>,
+  input: __S(3024, __c189, 0) as any as S.Schema<GetCollectionSyncRejectsRequest>,
+  output: __S(3027, __c189, 3) as any as S.Schema<GetCollectionSyncRejectsResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36763,8 +36985,8 @@ export const getCollectionWrite: API.OperationMethod<
   GetCollectionWriteError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c188, 0) as any as S.Schema<GetCollectionWriteRequest>,
-  output: __S(3012, __c188, 4) as any as S.Schema<GetCollectionWriteResponse>,
+  input: __S(3056, __c191, 0) as any as S.Schema<GetCollectionWriteRequest>,
+  output: __S(3060, __c191, 4) as any as S.Schema<GetCollectionWriteResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36781,8 +37003,8 @@ export const getDomainSuppressionsByType: API.OperationMethod<
   GetDomainSuppressionsByTypeError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3056, __c191, 0) as any as S.Schema<GetDomainSuppressionsByTypeRequest>,
-  output: __S(3057, __c191, 1) as any as S.Schema<GetDomainSuppressionsByTypeResponse>,
+  input: __S(3072, __c192, 0) as any as S.Schema<GetDomainSuppressionsByTypeRequest>,
+  output: __S(3073, __c192, 1) as any as S.Schema<GetDomainSuppressionsByTypeResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36799,8 +37021,8 @@ export const getExport: API.OperationMethod<
   GetExportError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3088, __c193, 0) as any as S.Schema<GetExportRequest>,
-  output: __S(2464, __c154, 0) as any as S.Schema<GetExportResponse>,
+  input: __S(3104, __c194, 0) as any as S.Schema<GetExportRequest>,
+  output: __S(2496, __c156, 0) as any as S.Schema<GetExportResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36817,8 +37039,8 @@ export const getImport: API.OperationMethod<
   GetImportError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c194, 0) as any as S.Schema<GetImportRequest>,
-  output: __S(3106, __c194, 2) as any as S.Schema<GetImportResponse>,
+  input: __S(3120, __c195, 0) as any as S.Schema<GetImportRequest>,
+  output: __S(3122, __c195, 2) as any as S.Schema<GetImportResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36835,8 +37057,8 @@ export const getLiveNotification: API.OperationMethod<
   GetLiveNotificationError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3120, __c195, 0) as any as S.Schema<GetLiveNotificationRequest>,
-  output: __S(3122, __c195, 2) as any as S.Schema<GetLiveNotificationResponse>,
+  input: __S(3136, __c196, 0) as any as S.Schema<GetLiveNotificationRequest>,
+  output: __S(3138, __c196, 2) as any as S.Schema<GetLiveNotificationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36853,8 +37075,8 @@ export const getMessage: API.OperationMethod<
   GetMessageError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c196, 0) as any as S.Schema<GetMessageRequest>,
-  output: __S(3137, __c196, 1) as any as S.Schema<GetMessageResponse>,
+  input: __S(3152, __c197, 0) as any as S.Schema<GetMessageRequest>,
+  output: __S(3153, __c197, 1) as any as S.Schema<GetMessageResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36871,8 +37093,8 @@ export const getNewsletterLinks: API.OperationMethod<
   GetNewsletterLinksError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3152, __c197, 0) as any as S.Schema<GetNewsletterLinksRequest>,
-  output: __S(3045, __c190, 5) as any as S.Schema<GetNewsletterLinksResponse>,
+  input: __S(3168, __c198, 0) as any as S.Schema<GetNewsletterLinksRequest>,
+  output: __S(3269, __c204, 5) as any as S.Schema<GetNewsletterLinksResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36889,8 +37111,8 @@ export const getNewsletterMetrics: API.OperationMethod<
   GetNewsletterMetricsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c198, 0) as any as S.Schema<GetNewsletterMetricsRequest>,
-  output: __S(3185, __c199, 1) as any as S.Schema<GetNewsletterMetricsResponse>,
+  input: __S(3184, __c199, 0) as any as S.Schema<GetNewsletterMetricsRequest>,
+  output: __S(3201, __c200, 1) as any as S.Schema<GetNewsletterMetricsResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36907,8 +37129,8 @@ export const getNewsletterMsgMeta: API.OperationMethod<
   GetNewsletterMsgMetaError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c200, 0) as any as S.Schema<GetNewsletterMsgMetaRequest>,
-  output: __S(641, __c40, 1) as any as S.Schema<GetNewsletterMsgMetaResponse>,
+  input: __S(3216, __c201, 0) as any as S.Schema<GetNewsletterMsgMetaRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<GetNewsletterMsgMetaResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36925,8 +37147,8 @@ export const getNewsletters: API.OperationMethod<
   GetNewslettersError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3216, __c201, 0) as any as S.Schema<GetNewslettersRequest>,
-  output: __S(2544, __c159, 0) as any as S.Schema<GetNewslettersResponse>,
+  input: __S(3232, __c202, 0) as any as S.Schema<GetNewslettersRequest>,
+  output: __S(2560, __c160, 0) as any as S.Schema<GetNewslettersResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36943,8 +37165,8 @@ export const getNewsletterTestGroups: API.OperationMethod<
   GetNewsletterTestGroupsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c202, 0) as any as S.Schema<GetNewsletterTestGroupsRequest>,
-  output: __S(3235, __c202, 3) as any as S.Schema<GetNewsletterTestGroupsResponse>,
+  input: __S(3280, __c205, 0) as any as S.Schema<GetNewsletterTestGroupsRequest>,
+  output: __S(3283, __c205, 3) as any as S.Schema<GetNewsletterTestGroupsResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36961,8 +37183,8 @@ export const getNewsletterVariant: API.OperationMethod<
   GetNewsletterVariantError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3312, __c207, 0) as any as S.Schema<GetNewsletterVariantRequest>,
-  output: __S(3344, __c209, 0) as any as S.Schema<GetNewsletterVariantResponse>,
+  input: __S(3296, __c206, 0) as any as S.Schema<GetNewsletterVariantRequest>,
+  output: __S(3328, __c208, 0) as any as S.Schema<GetNewsletterVariantResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36979,8 +37201,8 @@ export const getNewsletterVariantTranslation: API.OperationMethod<
   GetNewsletterVariantTranslationError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c210, 0) as any as S.Schema<GetNewsletterVariantTranslationRequest>,
-  output: __S(3344, __c209, 0) as any as S.Schema<GetNewsletterVariantTranslationResponse>,
+  input: __S(3344, __c209, 0) as any as S.Schema<GetNewsletterVariantTranslationRequest>,
+  output: __S(3328, __c208, 0) as any as S.Schema<GetNewsletterVariantTranslationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -36997,8 +37219,8 @@ export const getNewsletterVariantTranslationTest: API.OperationMethod<
   GetNewsletterVariantTranslationTestError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3376, __c211, 0) as any as S.Schema<GetNewsletterVariantTranslationTestRequest>,
-  output: __S(3344, __c209, 0) as any as S.Schema<GetNewsletterVariantTranslationTestResponse>,
+  input: __S(3360, __c210, 0) as any as S.Schema<GetNewsletterVariantTranslationTestRequest>,
+  output: __S(3328, __c208, 0) as any as S.Schema<GetNewsletterVariantTranslationTestResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37015,8 +37237,8 @@ export const getObjectAttributes: API.OperationMethod<
   GetObjectAttributesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c212, 0) as any as S.Schema<GetObjectAttributesRequest>,
-  output: __S(3395, __c212, 3) as any as S.Schema<GetObjectAttributesResponse>,
+  input: __S(3376, __c211, 0) as any as S.Schema<GetObjectAttributesRequest>,
+  output: __S(3379, __c211, 3) as any as S.Schema<GetObjectAttributesResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37033,8 +37255,8 @@ export const getObjectRelationships: API.OperationMethod<
   GetObjectRelationshipsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c214, 0) as any as S.Schema<GetObjectRelationshipsRequest>,
-  output: __S(3428, __c214, 4) as any as S.Schema<GetObjectRelationshipsResponse>,
+  input: __S(3408, __c213, 0) as any as S.Schema<GetObjectRelationshipsRequest>,
+  output: __S(3412, __c213, 4) as any as S.Schema<GetObjectRelationshipsResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37051,8 +37273,8 @@ export const getObjectsFilter: API.OperationMethod<
   GetObjectsFilterError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3440, __c215, 0) as any as S.Schema<GetObjectsFilterRequest>,
-  output: __S(3442, __c215, 2) as any as S.Schema<GetObjectsFilterResponse>,
+  input: __S(3424, __c214, 0) as any as S.Schema<GetObjectsFilterRequest>,
+  output: __S(3426, __c214, 2) as any as S.Schema<GetObjectsFilterResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37069,8 +37291,8 @@ export const getObjectTypes: API.OperationMethod<
   GetObjectTypesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3472, __c217, 0) as any as S.Schema<GetObjectTypesRequest>,
-  output: __S(3475, __c217, 3) as any as S.Schema<GetObjectTypesResponse>,
+  input: __S(3456, __c216, 0) as any as S.Schema<GetObjectTypesRequest>,
+  output: __S(3459, __c216, 3) as any as S.Schema<GetObjectTypesResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37087,8 +37309,8 @@ export const getOptouts: API.OperationMethod<
   GetOptoutsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c218, 0) as any as S.Schema<GetOptoutsRequest>,
-  output: __S(3491, __c218, 3) as any as S.Schema<GetOptoutsResponse>,
+  input: __S(3472, __c217, 0) as any as S.Schema<GetOptoutsRequest>,
+  output: __S(3475, __c217, 3) as any as S.Schema<GetOptoutsResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37105,8 +37327,8 @@ export const getPeopleById: API.OperationMethod<
   GetPeopleByIdError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c220, 0) as any as S.Schema<GetPeopleByIdRequest>,
-  output: __S(3522, __c220, 2) as any as S.Schema<GetPeopleByIdResponse>,
+  input: __S(3504, __c219, 0) as any as S.Schema<GetPeopleByIdRequest>,
+  output: __S(3506, __c219, 2) as any as S.Schema<GetPeopleByIdResponse>,
   errors: [BadRequest],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37123,8 +37345,8 @@ export const getPeopleEmail: API.OperationMethod<
   GetPeopleEmailError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c222, 0) as any as S.Schema<GetPeopleEmailRequest>,
-  output: __S(3553, __c222, 1) as any as S.Schema<GetPeopleEmailResponse>,
+  input: __S(3600, __c225, 0) as any as S.Schema<GetPeopleEmailRequest>,
+  output: __S(3601, __c225, 1) as any as S.Schema<GetPeopleEmailResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37141,8 +37363,8 @@ export const getPeopleFilter: API.OperationMethod<
   GetPeopleFilterError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3600, __c225, 0) as any as S.Schema<GetPeopleFilterRequest>,
-  output: __S(3601, __c225, 1) as any as S.Schema<GetPeopleFilterResponse>,
+  input: __S(3632, __c227, 0) as any as S.Schema<GetPeopleFilterRequest>,
+  output: __S(3633, __c227, 1) as any as S.Schema<GetPeopleFilterResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37159,8 +37381,8 @@ export const getPersonActivities: API.OperationMethod<
   GetPersonActivitiesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c226, 0) as any as S.Schema<GetPersonActivitiesRequest>,
-  output: __S(3619, __c226, 3) as any as S.Schema<GetPersonActivitiesResponse>,
+  input: __S(3648, __c228, 0) as any as S.Schema<GetPersonActivitiesRequest>,
+  output: __S(3651, __c228, 3) as any as S.Schema<GetPersonActivitiesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37177,8 +37399,8 @@ export const getPersonAttributes: API.OperationMethod<
   GetPersonAttributesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3632, __c227, 0) as any as S.Schema<GetPersonAttributesRequest>,
-  output: __S(3542, __c221, 6) as any as S.Schema<GetPersonAttributesResponse>,
+  input: __S(3664, __c229, 0) as any as S.Schema<GetPersonAttributesRequest>,
+  output: __S(3526, __c220, 6) as any as S.Schema<GetPersonAttributesResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37195,8 +37417,8 @@ export const getPersonMessages: API.OperationMethod<
   GetPersonMessagesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c228, 0) as any as S.Schema<GetPersonMessagesRequest>,
-  output: __S(3652, __c228, 4) as any as S.Schema<GetPersonMessagesResponse>,
+  input: __S(3680, __c230, 0) as any as S.Schema<GetPersonMessagesRequest>,
+  output: __S(3684, __c230, 4) as any as S.Schema<GetPersonMessagesResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37213,8 +37435,8 @@ export const getPersonOptouts: API.OperationMethod<
   GetPersonOptoutsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3664, __c229, 0) as any as S.Schema<GetPersonOptoutsRequest>,
-  output: __S(3665, __c229, 1) as any as S.Schema<GetPersonOptoutsResponse>,
+  input: __S(3696, __c231, 0) as any as S.Schema<GetPersonOptoutsRequest>,
+  output: __S(3697, __c231, 1) as any as S.Schema<GetPersonOptoutsResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37231,8 +37453,8 @@ export const getPersonRelationships: API.OperationMethod<
   GetPersonRelationshipsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c230, 0) as any as S.Schema<GetPersonRelationshipsRequest>,
-  output: __S(3683, __c230, 3) as any as S.Schema<GetPersonRelationshipsResponse>,
+  input: __S(3712, __c232, 0) as any as S.Schema<GetPersonRelationshipsRequest>,
+  output: __S(3715, __c232, 3) as any as S.Schema<GetPersonRelationshipsResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37249,8 +37471,8 @@ export const getPersonSegments: API.OperationMethod<
   GetPersonSegmentsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3696, __c231, 0) as any as S.Schema<GetPersonSegmentsRequest>,
-  output: __S(3699, __c231, 3) as any as S.Schema<GetPersonSegmentsResponse>,
+  input: __S(3728, __c233, 0) as any as S.Schema<GetPersonSegmentsRequest>,
+  output: __S(3731, __c233, 3) as any as S.Schema<GetPersonSegmentsResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37267,8 +37489,8 @@ export const getPersonSubscriptionPreferences: API.OperationMethod<
   GetPersonSubscriptionPreferencesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c232, 0) as any as S.Schema<GetPersonSubscriptionPreferencesRequest>,
-  output: __S(3717, __c232, 5) as any as S.Schema<GetPersonSubscriptionPreferencesResponse>,
+  input: __S(3744, __c234, 0) as any as S.Schema<GetPersonSubscriptionPreferencesRequest>,
+  output: __S(3749, __c234, 5) as any as S.Schema<GetPersonSubscriptionPreferencesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37285,8 +37507,8 @@ export const getSegment: API.OperationMethod<
   GetSegmentError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3728, __c233, 0) as any as S.Schema<GetSegmentRequest>,
-  output: __S(1984, __c124, 0) as any as S.Schema<GetSegmentResponse>,
+  input: __S(3760, __c235, 0) as any as S.Schema<GetSegmentRequest>,
+  output: __S(2016, __c126, 0) as any as S.Schema<GetSegmentResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37303,8 +37525,8 @@ export const getSegmentCount: API.OperationMethod<
   GetSegmentCountError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c234, 0) as any as S.Schema<GetSegmentCountRequest>,
-  output: __S(3745, __c234, 1) as any as S.Schema<GetSegmentCountResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetSegmentCountRequest>,
+  output: __S(129, __c8, 1) as any as S.Schema<GetSegmentCountResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37321,8 +37543,8 @@ export const getSegmentDependencies: API.OperationMethod<
   GetSegmentDependenciesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<GetSegmentDependenciesRequest>,
-  output: __S(130, __c8, 2) as any as S.Schema<GetSegmentDependenciesResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetSegmentDependenciesRequest>,
+  output: __S(146, __c9, 2) as any as S.Schema<GetSegmentDependenciesResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37339,8 +37561,8 @@ export const getSegmentMembership: API.OperationMethod<
   GetSegmentMembershipError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<GetSegmentMembershipRequest>,
-  output: __S(145, __c9, 1) as any as S.Schema<GetSegmentMembershipResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<GetSegmentMembershipRequest>,
+  output: __S(161, __c10, 1) as any as S.Schema<GetSegmentMembershipResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37357,8 +37579,8 @@ export const getSender: API.OperationMethod<
   GetSenderError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<GetSenderRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<GetSenderResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<GetSenderRequest>,
+  output: __S(177, __c11, 1) as any as S.Schema<GetSenderResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37375,8 +37597,8 @@ export const getSenderUsage: API.OperationMethod<
   GetSenderUsageError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<GetSenderUsageRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<GetSenderUsageResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<GetSenderUsageRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<GetSenderUsageResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37393,8 +37615,8 @@ export const getSubscriptionCenterToken: API.OperationMethod<
   GetSubscriptionCenterTokenError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<GetSubscriptionCenterTokenRequest>,
-  output: __S(209, __c13, 1) as any as S.Schema<GetSubscriptionCenterTokenResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<GetSubscriptionCenterTokenRequest>,
+  output: __S(225, __c14, 1) as any as S.Schema<GetSubscriptionCenterTokenResponse>,
   errors: [BadRequest],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37411,8 +37633,8 @@ export const getSuppression: API.OperationMethod<
   GetSuppressionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<GetSuppressionRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<GetSuppressionResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<GetSuppressionRequest>,
+  output: __S(256, __c16, 0) as any as S.Schema<GetSuppressionResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37429,8 +37651,8 @@ export const getSuppressionByType: API.OperationMethod<
   GetSuppressionByTypeError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<GetSuppressionByTypeRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<GetSuppressionByTypeResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<GetSuppressionByTypeRequest>,
+  output: __S(256, __c16, 0) as any as S.Schema<GetSuppressionByTypeResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37447,8 +37669,8 @@ export const getTopics: API.OperationMethod<
   GetTopicsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<GetTopicsRequest>,
-  output: __S(275, __c17, 3) as any as S.Schema<GetTopicsResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<GetTopicsRequest>,
+  output: __S(291, __c18, 3) as any as S.Schema<GetTopicsResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37465,8 +37687,8 @@ export const getTransactional: API.OperationMethod<
   GetTransactionalError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<GetTransactionalRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<GetTransactionalResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<GetTransactionalRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<GetTransactionalResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37483,8 +37705,8 @@ export const getTransactionalTranslationById: API.OperationMethod<
   GetTransactionalTranslationByIdError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetTransactionalTranslationByIdRequest>,
-  output: __S(321, __c20, 1) as any as S.Schema<GetTransactionalTranslationByIdResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<GetTransactionalTranslationByIdRequest>,
+  output: __S(353, __c22, 1) as any as S.Schema<GetTransactionalTranslationByIdResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37501,8 +37723,8 @@ export const getTransactionalVariant: API.OperationMethod<
   GetTransactionalVariantError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<GetTransactionalVariantRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<GetTransactionalVariantResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<GetTransactionalVariantRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<GetTransactionalVariantResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37519,8 +37741,8 @@ export const getVariantLinks: API.OperationMethod<
   GetVariantLinksError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<GetVariantLinksRequest>,
-  output: __S(3045, __c190, 5) as any as S.Schema<GetVariantLinksResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<GetVariantLinksRequest>,
+  output: __S(3269, __c204, 5) as any as S.Schema<GetVariantLinksResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37537,8 +37759,8 @@ export const getVariantMetrics: API.OperationMethod<
   GetVariantMetricsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<GetVariantMetricsRequest>,
-  output: __S(3185, __c199, 1) as any as S.Schema<GetVariantMetricsResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<GetVariantMetricsRequest>,
+  output: __S(3201, __c200, 1) as any as S.Schema<GetVariantMetricsResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37555,8 +37777,8 @@ export const getWebhook: API.OperationMethod<
   GetWebhookError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<GetWebhookRequest>,
-  output: __S(2145, __c134, 1) as any as S.Schema<GetWebhookResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetWebhookRequest>,
+  output: __S(2177, __c136, 1) as any as S.Schema<GetWebhookResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37573,8 +37795,8 @@ export const getWorkspaceAuditLog: API.OperationMethod<
   GetWorkspaceAuditLogError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<GetWorkspaceAuditLogRequest>,
-  output: __S(2608, __c163, 0) as any as S.Schema<GetWorkspaceAuditLogResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<GetWorkspaceAuditLogRequest>,
+  output: __S(2640, __c165, 0) as any as S.Schema<GetWorkspaceAuditLogResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37591,8 +37813,8 @@ export const Import: API.OperationMethod<
   ImportError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<ImportRequest>,
-  output: __S(482, __c30, 2) as any as S.Schema<ImportResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<ImportRequest>,
+  output: __S(498, __c31, 2) as any as S.Schema<ImportResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37609,8 +37831,8 @@ export const listAccountAuditLogs: API.OperationMethod<
   ListAccountAuditLogsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<ListAccountAuditLogsRequest>,
-  output: __S(516, __c32, 4) as any as S.Schema<ListAccountAuditLogsResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<ListAccountAuditLogsRequest>,
+  output: __S(532, __c33, 4) as any as S.Schema<ListAccountAuditLogsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37627,8 +37849,8 @@ export const listActivities: API.OperationMethod<
   ListActivitiesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<ListActivitiesRequest>,
-  output: __S(531, __c33, 3) as any as S.Schema<ListActivitiesResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<ListActivitiesRequest>,
+  output: __S(547, __c34, 3) as any as S.Schema<ListActivitiesResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37645,8 +37867,8 @@ export const listAssetFolders: API.OperationMethod<
   ListAssetFoldersError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<ListAssetFoldersRequest>,
-  output: __S(546, __c34, 2) as any as S.Schema<ListAssetFoldersResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<ListAssetFoldersRequest>,
+  output: __S(562, __c35, 2) as any as S.Schema<ListAssetFoldersResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37663,8 +37885,8 @@ export const listAssets: API.OperationMethod<
   ListAssetsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<ListAssetsRequest>,
-  output: __S(578, __c36, 2) as any as S.Schema<ListAssetsResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<ListAssetsRequest>,
+  output: __S(610, __c38, 2) as any as S.Schema<ListAssetsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37681,8 +37903,8 @@ export const listBroadcasts: API.OperationMethod<
   ListBroadcastsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<ListBroadcastsRequest>,
-  output: __S(658, __c41, 2) as any as S.Schema<ListBroadcastsResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<ListBroadcastsRequest>,
+  output: __S(626, __c39, 2) as any as S.Schema<ListBroadcastsResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37699,8 +37921,8 @@ export const listBroadcastTriggers: API.OperationMethod<
   ListBroadcastTriggersError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<ListBroadcastTriggersRequest>,
-  output: __S(674, __c42, 2) as any as S.Schema<ListBroadcastTriggersResponse>,
+  input: __S(640, __c40, 0) as any as S.Schema<ListBroadcastTriggersRequest>,
+  output: __S(642, __c40, 2) as any as S.Schema<ListBroadcastTriggersResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37717,8 +37939,8 @@ export const listCampaignActions: API.OperationMethod<
   ListCampaignActionsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<ListCampaignActionsRequest>,
-  output: __S(690, __c43, 2) as any as S.Schema<ListCampaignActionsResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<ListCampaignActionsRequest>,
+  output: __S(658, __c41, 2) as any as S.Schema<ListCampaignActionsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37735,8 +37957,8 @@ export const listCampaigns: API.OperationMethod<
   ListCampaignsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<ListCampaignsRequest>,
-  output: __S(706, __c44, 2) as any as S.Schema<ListCampaignsResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<ListCampaignsRequest>,
+  output: __S(674, __c42, 2) as any as S.Schema<ListCampaignsResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37753,8 +37975,8 @@ export const listCollectionSources: API.OperationMethod<
   ListCollectionSourcesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<ListCollectionSourcesRequest>,
-  output: __S(722, __c45, 2) as any as S.Schema<ListCollectionSourcesResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<ListCollectionSourcesRequest>,
+  output: __S(690, __c43, 2) as any as S.Schema<ListCollectionSourcesResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37771,8 +37993,8 @@ export const listExports: API.OperationMethod<
   ListExportsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<ListExportsRequest>,
-  output: __S(738, __c46, 2) as any as S.Schema<ListExportsResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<ListExportsRequest>,
+  output: __S(706, __c44, 2) as any as S.Schema<ListExportsResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37789,8 +38011,8 @@ export const listMessages: API.OperationMethod<
   ListMessagesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<ListMessagesRequest>,
-  output: __S(641, __c40, 1) as any as S.Schema<ListMessagesResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<ListMessagesRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<ListMessagesResponse>,
   errors: [BadRequest],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37807,8 +38029,8 @@ export const listNewsletters: API.OperationMethod<
   ListNewslettersError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<ListNewslettersRequest>,
-  output: __S(770, __c48, 2) as any as S.Schema<ListNewslettersResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<ListNewslettersRequest>,
+  output: __S(738, __c46, 2) as any as S.Schema<ListNewslettersResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37825,8 +38047,8 @@ export const listNewsletterVariants: API.OperationMethod<
   ListNewsletterVariantsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<ListNewsletterVariantsRequest>,
-  output: __S(786, __c49, 2) as any as S.Schema<ListNewsletterVariantsResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<ListNewsletterVariantsRequest>,
+  output: __S(754, __c47, 2) as any as S.Schema<ListNewsletterVariantsResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37843,8 +38065,8 @@ export const listSegments: API.OperationMethod<
   ListSegmentsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<ListSegmentsRequest>,
-  output: __S(802, __c50, 2) as any as S.Schema<ListSegmentsResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<ListSegmentsRequest>,
+  output: __S(834, __c52, 2) as any as S.Schema<ListSegmentsResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37952,7 +38174,7 @@ export const listWorkspaceAuditLogs: API.OperationMethod<
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(928, __c58, 0) as any as S.Schema<ListWorkspaceAuditLogsRequest>,
-  output: __S(516, __c32, 4) as any as S.Schema<ListWorkspaceAuditLogsResponse>,
+  output: __S(532, __c33, 4) as any as S.Schema<ListWorkspaceAuditLogsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -37988,7 +38210,7 @@ export const pollCollectionSync: API.OperationMethod<
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c60, 0) as any as S.Schema<PollCollectionSyncRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<PollCollectionSyncResponse>,
+  output: __S(2208, __c138, 0) as any as S.Schema<PollCollectionSyncResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38027,8 +38249,8 @@ export const putCollectionSync: API.OperationMethod<
   PutCollectionSyncError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<PutCollectionSyncRequest>,
-  output: __S(2979, __c186, 3) as any as S.Schema<PutCollectionSyncResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<PutCollectionSyncRequest>,
+  output: __S(3011, __c188, 3) as any as S.Schema<PutCollectionSyncResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38049,8 +38271,8 @@ export const scheduleNewsletter: API.OperationMethod<
   ScheduleNewsletterError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<ScheduleNewsletterRequest>,
-  output: __S(2544, __c159, 0) as any as S.Schema<ScheduleNewsletterResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<ScheduleNewsletterRequest>,
+  output: __S(2560, __c160, 0) as any as S.Schema<ScheduleNewsletterResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38067,8 +38289,8 @@ export const sendEmail: API.OperationMethod<
   SendEmailError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1073, __c67, 1) as any as S.Schema<SendEmailRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<SendEmailResponse>,
+  input: __S(1057, __c66, 1) as any as S.Schema<SendEmailRequest>,
+  output: __S(1072, __c67, 0) as any as S.Schema<SendEmailResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38085,8 +38307,8 @@ export const sendInApp: API.OperationMethod<
   SendInAppError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<SendInAppRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<SendInAppResponse>,
+  input: __S(1104, __c69, 0) as any as S.Schema<SendInAppRequest>,
+  output: __S(1072, __c67, 0) as any as S.Schema<SendInAppResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38103,8 +38325,8 @@ export const sendInboxMessage: API.OperationMethod<
   SendInboxMessageError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<SendInboxMessageRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<SendInboxMessageResponse>,
+  input: __S(1120, __c70, 0) as any as S.Schema<SendInboxMessageRequest>,
+  output: __S(1072, __c67, 0) as any as S.Schema<SendInboxMessageResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38121,8 +38343,8 @@ export const sendNewsletter: API.OperationMethod<
   SendNewsletterError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<SendNewsletterRequest>,
-  output: __S(2544, __c159, 0) as any as S.Schema<SendNewsletterResponse>,
+  input: __S(1136, __c71, 0) as any as S.Schema<SendNewsletterRequest>,
+  output: __S(2560, __c160, 0) as any as S.Schema<SendNewsletterResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38139,8 +38361,8 @@ export const sendPush: API.OperationMethod<
   SendPushError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1176, __c73, 8) as any as S.Schema<SendPushRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<SendPushResponse>,
+  input: __S(1160, __c72, 8) as any as S.Schema<SendPushRequest>,
+  output: __S(1072, __c67, 0) as any as S.Schema<SendPushResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38157,8 +38379,8 @@ export const sendSMS: API.OperationMethod<
   SendSMSError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<SendSMSRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<SendSMSResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<SendSMSRequest>,
+  output: __S(1072, __c67, 0) as any as S.Schema<SendSMSResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38175,8 +38397,8 @@ export const sendWebPush: API.OperationMethod<
   SendWebPushError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1202, __c75, 2) as any as S.Schema<SendWebPushRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<SendWebPushResponse>,
+  input: __S(1186, __c74, 2) as any as S.Schema<SendWebPushRequest>,
+  output: __S(1072, __c67, 0) as any as S.Schema<SendWebPushResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38193,8 +38415,8 @@ export const sendWhatsApp: API.OperationMethod<
   SendWhatsAppError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<SendWhatsAppRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<SendWhatsAppResponse>,
+  input: __S(1200, __c75, 0) as any as S.Schema<SendWhatsAppRequest>,
+  output: __S(1072, __c67, 0) as any as S.Schema<SendWhatsAppResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38203,17 +38425,23 @@ export const sendWhatsApp: API.OperationMethod<
   span: "SendWhatsApp",
 }));
 
-export type StartLiveNotificationError = BadRequest | NotFound | CustomerioOpError;
-/** Start a live notification Start a live notification for a profile. Customer.io mints an `instance_id` for the new activity and returns it. You'll use this ID to update, end, or check the status of the activity. [On iOS](/integrations/sdk/ios/live-activities/set-up/#step-5-start-an-activity), this delivers a push-to-start event through APNs, so the person's device must have a registered push-to-start token for the `notification_type` (the SDK registers one automatically when your app registers the activity type). Push-to-start requires iOS 17.2 or later. iOS starts also require a `push_payload.alert` with a title and body. [On Android](/integrations/sdk/android/live-notifications/set-up/#step-4-start-a-notification), this delivers an FCM data message, which the SDK renders without your app being open. */
+export type StartLiveNotificationError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | CustomerioOpError;
+/** Start a live notification Start a live notification for a profile. The response returns the activity's `instance_id`. You'll use this ID to update, end, or check the status of the activity. If you don't send an `instance_id`, Customer.io generates one. When you send your own, you can safely repeat a request that you didn't get a response to, because Customer.io doesn't start a second activity for the same `instance_id`. To start activities for a lot of people at once, use the [batch endpoint](/integrations/api/app/batchlivenotifications/). [On iOS](/integrations/sdk/ios/live-activities/set-up/#step-5-start-an-activity), this delivers a push-to-start event through APNs, so the person's device must have a registered push-to-start token for the `notification_type` (the SDK registers one automatically when your app registers the activity type). Push-to-start requires iOS 17.2 or later. iOS starts also require a `push_payload.alert` with a title and body. [On Android](/integrations/sdk/android/live-notifications/set-up/#step-4-start-a-notification), this delivers an FCM data message, which the SDK renders without your app being open. */
 export const startLiveNotification: API.OperationMethod<
   StartLiveNotificationRequest,
   StartLiveNotificationResponse,
   StartLiveNotificationError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1233, __c77, 1) as any as S.Schema<StartLiveNotificationRequest>,
-  output: __S(2418, __c151, 2) as any as S.Schema<StartLiveNotificationResponse>,
-  errors: [BadRequest, NotFound],
+  input: __S(1265, __c79, 1) as any as S.Schema<StartLiveNotificationRequest>,
+  output: __S(2450, __c153, 2) as any as S.Schema<StartLiveNotificationResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
   retry: Retry.Retry,
@@ -38229,8 +38457,8 @@ export const submitCollectionWrite: API.OperationMethod<
   SubmitCollectionWriteError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<SubmitCollectionWriteRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<SubmitCollectionWriteResponse>,
+  input: __S(1280, __c80, 0) as any as S.Schema<SubmitCollectionWriteRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<SubmitCollectionWriteResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38247,8 +38475,8 @@ export const transactionalLinks: API.OperationMethod<
   TransactionalLinksError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<TransactionalLinksRequest>,
-  output: __S(3045, __c190, 5) as any as S.Schema<TransactionalLinksResponse>,
+  input: __S(1296, __c81, 0) as any as S.Schema<TransactionalLinksRequest>,
+  output: __S(3269, __c204, 5) as any as S.Schema<TransactionalLinksResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38265,8 +38493,8 @@ export const transactionalMessages: API.OperationMethod<
   TransactionalMessagesError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<TransactionalMessagesRequest>,
-  output: __S(641, __c40, 1) as any as S.Schema<TransactionalMessagesResponse>,
+  input: __S(1312, __c82, 0) as any as S.Schema<TransactionalMessagesRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<TransactionalMessagesResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38283,8 +38511,8 @@ export const transactionalMetrics: API.OperationMethod<
   TransactionalMetricsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<TransactionalMetricsRequest>,
-  output: __S(832, __c52, 0) as any as S.Schema<TransactionalMetricsResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<TransactionalMetricsRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<TransactionalMetricsResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38301,8 +38529,8 @@ export const triggerBroadcast: API.OperationMethod<
   TriggerBroadcastError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<TriggerBroadcastRequest>,
-  output: __S(1344, __c84, 0) as any as S.Schema<TriggerBroadcastResponse>,
+  input: __S(1344, __c84, 0) as any as S.Schema<TriggerBroadcastRequest>,
+  output: __S(1360, __c85, 0) as any as S.Schema<TriggerBroadcastResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38324,8 +38552,8 @@ export const triggerNewsletter: API.OperationMethod<
   TriggerNewsletterError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<TriggerNewsletterRequest>,
-  output: __S(1344, __c84, 0) as any as S.Schema<TriggerNewsletterResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<TriggerNewsletterRequest>,
+  output: __S(1360, __c85, 0) as any as S.Schema<TriggerNewsletterResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38342,8 +38570,8 @@ export const updateAsset: API.OperationMethod<
   UpdateAssetError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<UpdateAssetRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<UpdateAssetResponse>,
+  input: __S(1392, __c87, 0) as any as S.Schema<UpdateAssetRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<UpdateAssetResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38360,8 +38588,8 @@ export const updateAssetFolder: API.OperationMethod<
   UpdateAssetFolderError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c87, 0) as any as S.Schema<UpdateAssetFolderRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<UpdateAssetFolderResponse>,
+  input: __S(1408, __c88, 0) as any as S.Schema<UpdateAssetFolderRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<UpdateAssetFolderResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38378,8 +38606,8 @@ export const updateAttributeMetadata: API.OperationMethod<
   UpdateAttributeMetadataError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1410, __c88, 2) as any as S.Schema<UpdateAttributeMetadataRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<UpdateAttributeMetadataResponse>,
+  input: __S(1426, __c89, 2) as any as S.Schema<UpdateAttributeMetadataRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<UpdateAttributeMetadataResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38401,8 +38629,8 @@ export const updateBroadcastAction: API.OperationMethod<
   UpdateBroadcastActionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<UpdateBroadcastActionRequest>,
-  output: __S(1425, __c89, 1) as any as S.Schema<UpdateBroadcastActionResponse>,
+  input: __S(1456, __c91, 0) as any as S.Schema<UpdateBroadcastActionRequest>,
+  output: __S(1457, __c91, 1) as any as S.Schema<UpdateBroadcastActionResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38419,8 +38647,8 @@ export const updateBroadcastActionLanguage: API.OperationMethod<
   UpdateBroadcastActionLanguageError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<UpdateBroadcastActionLanguageRequest>,
-  output: __S(1457, __c91, 1) as any as S.Schema<UpdateBroadcastActionLanguageResponse>,
+  input: __S(1472, __c92, 0) as any as S.Schema<UpdateBroadcastActionLanguageRequest>,
+  output: __S(1473, __c92, 1) as any as S.Schema<UpdateBroadcastActionLanguageResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38442,8 +38670,8 @@ export const updateCampaignAction: API.OperationMethod<
   UpdateCampaignActionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<UpdateCampaignActionRequest>,
-  output: __S(1473, __c92, 1) as any as S.Schema<UpdateCampaignActionResponse>,
+  input: __S(1488, __c93, 0) as any as S.Schema<UpdateCampaignActionRequest>,
+  output: __S(1489, __c93, 1) as any as S.Schema<UpdateCampaignActionResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38460,8 +38688,8 @@ export const updateCampaignActionTranslation: API.OperationMethod<
   UpdateCampaignActionTranslationError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<UpdateCampaignActionTranslationRequest>,
-  output: __S(1489, __c93, 1) as any as S.Schema<UpdateCampaignActionTranslationResponse>,
+  input: __S(1504, __c94, 0) as any as S.Schema<UpdateCampaignActionTranslationRequest>,
+  output: __S(1505, __c94, 1) as any as S.Schema<UpdateCampaignActionTranslationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38478,8 +38706,8 @@ export const updateCollection: API.OperationMethod<
   UpdateCollectionError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<UpdateCollectionRequest>,
-  output: __S(2816, __c176, 0) as any as S.Schema<UpdateCollectionResponse>,
+  input: __S(1520, __c95, 0) as any as S.Schema<UpdateCollectionRequest>,
+  output: __S(2832, __c177, 0) as any as S.Schema<UpdateCollectionResponse>,
   errors: [BadRequest, Conflict, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38496,8 +38724,8 @@ export const updateCollectionContents: API.OperationMethod<
   UpdateCollectionContentsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1521, __c95, 1) as any as S.Schema<UpdateCollectionContentsRequest>,
-  output: __S(2816, __c176, 0) as any as S.Schema<UpdateCollectionContentsResponse>,
+  input: __S(1537, __c96, 1) as any as S.Schema<UpdateCollectionContentsRequest>,
+  output: __S(2832, __c177, 0) as any as S.Schema<UpdateCollectionContentsResponse>,
   errors: [NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38514,8 +38742,8 @@ export const updateEventMetadata: API.OperationMethod<
   UpdateEventMetadataError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1537, __c96, 1) as any as S.Schema<UpdateEventMetadataRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<UpdateEventMetadataResponse>,
+  input: __S(1553, __c97, 1) as any as S.Schema<UpdateEventMetadataRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<UpdateEventMetadataResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38524,17 +38752,17 @@ export const updateEventMetadata: API.OperationMethod<
   span: "UpdateEventMetadata",
 }));
 
-export type UpdateLiveNotificationError = BadRequest | NotFound | CustomerioOpError;
-/** Update a live notification Push a new content state to a running activity, referenced by its `instance_id`. The device re-renders the activity from the state you send. Send the **full** content state on every update, not just the fields that changed--the platforms don't support partial updates. `push_payload` is optional on updates, whether Customer.io delivers directly through APNs or relays through Firebase Cloud Messaging (FCM). If you include a `push_payload.alert`, it must contain both a `title` and a `body`. */
+export type UpdateLiveNotificationError = BadRequest | Forbidden | CustomerioOpError;
+/** Update a live notification Push a new content state to a running activity, referenced by its `instance_id`. The device re-renders the activity from the state you send. On iPhone, Customer.io often can't update activities that your server starts. The person may have to allow live notifications from your app first. See [update live notifications on iPhone](/messaging/channels/live-notifications/batch/#iphone). Send the **full** content state on every update, not just the fields that changed--the platforms don't support partial updates. `push_payload` is optional on updates, whether Customer.io delivers directly through APNs or relays through Firebase Cloud Messaging (FCM). If you include a `push_payload.alert`, it must contain both a `title` and a `body`. */
 export const updateLiveNotification: API.OperationMethod<
   UpdateLiveNotificationRequest,
   UpdateLiveNotificationResponse,
   UpdateLiveNotificationError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<UpdateLiveNotificationRequest>,
-  output: __S(2418, __c151, 2) as any as S.Schema<UpdateLiveNotificationResponse>,
-  errors: [BadRequest, NotFound],
+  input: __S(1568, __c98, 0) as any as S.Schema<UpdateLiveNotificationRequest>,
+  output: __S(2450, __c153, 2) as any as S.Schema<UpdateLiveNotificationResponse>,
+  errors: [BadRequest, Forbidden],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
   retry: Retry.Retry,
@@ -38550,8 +38778,8 @@ export const updateNewsletterTestTranslation: API.OperationMethod<
   UpdateNewsletterTestTranslationError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<UpdateNewsletterTestTranslationRequest>,
-  output: __S(3344, __c209, 0) as any as S.Schema<UpdateNewsletterTestTranslationResponse>,
+  input: __S(1584, __c99, 0) as any as S.Schema<UpdateNewsletterTestTranslationRequest>,
+  output: __S(3328, __c208, 0) as any as S.Schema<UpdateNewsletterTestTranslationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38573,8 +38801,8 @@ export const updateNewsletterVariant: API.OperationMethod<
   UpdateNewsletterVariantError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c99, 0) as any as S.Schema<UpdateNewsletterVariantRequest>,
-  output: __S(3344, __c209, 0) as any as S.Schema<UpdateNewsletterVariantResponse>,
+  input: __S(1600, __c100, 0) as any as S.Schema<UpdateNewsletterVariantRequest>,
+  output: __S(3328, __c208, 0) as any as S.Schema<UpdateNewsletterVariantResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38591,8 +38819,8 @@ export const updateNewsletterVariantTranslation: API.OperationMethod<
   UpdateNewsletterVariantTranslationError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c100, 0) as any as S.Schema<UpdateNewsletterVariantTranslationRequest>,
-  output: __S(3344, __c209, 0) as any as S.Schema<UpdateNewsletterVariantTranslationResponse>,
+  input: __S(1632, __c102, 0) as any as S.Schema<UpdateNewsletterVariantTranslationRequest>,
+  output: __S(3328, __c208, 0) as any as S.Schema<UpdateNewsletterVariantTranslationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38609,8 +38837,8 @@ export const updatePersonOptouts: API.OperationMethod<
   UpdatePersonOptoutsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1634, __c102, 2) as any as S.Schema<UpdatePersonOptoutsRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<UpdatePersonOptoutsResponse>,
+  input: __S(1650, __c103, 2) as any as S.Schema<UpdatePersonOptoutsRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<UpdatePersonOptoutsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38627,8 +38855,8 @@ export const updateSnippets: API.OperationMethod<
   UpdateSnippetsError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c103, 0) as any as S.Schema<UpdateSnippetsRequest>,
-  output: __S(2112, __c132, 0) as any as S.Schema<UpdateSnippetsResponse>,
+  input: __S(1664, __c104, 0) as any as S.Schema<UpdateSnippetsRequest>,
+  output: __S(2144, __c134, 0) as any as S.Schema<UpdateSnippetsResponse>,
   errors: [BadRequest],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38650,8 +38878,8 @@ export const updateTransactional: API.OperationMethod<
   UpdateTransactionalError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c104, 0) as any as S.Schema<UpdateTransactionalRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<UpdateTransactionalResponse>,
+  input: __S(1680, __c105, 0) as any as S.Schema<UpdateTransactionalRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<UpdateTransactionalResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38668,8 +38896,8 @@ export const updateTransactionalVariant: API.OperationMethod<
   UpdateTransactionalVariantError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c106, 0) as any as S.Schema<UpdateTransactionalVariantRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<UpdateTransactionalVariantResponse>,
+  input: __S(1712, __c107, 0) as any as S.Schema<UpdateTransactionalVariantRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<UpdateTransactionalVariantResponse>,
   errors: [BadRequest],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38686,8 +38914,8 @@ export const updateWebhook: API.OperationMethod<
   UpdateWebhookError,
   CustomerioOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<UpdateWebhookRequest>,
-  output: __S(2145, __c134, 1) as any as S.Schema<UpdateWebhookResponse>,
+  input: __S(1728, __c108, 0) as any as S.Schema<UpdateWebhookRequest>,
+  output: __S(2177, __c136, 1) as any as S.Schema<UpdateWebhookResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CustomerioServiceErrors,
   protocol: CustomerioProtocol,
@@ -38704,7 +38932,7 @@ function __c0(j: number): any {
         S.Struct({
           pointer: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Error429BodyErrorsItemSource" });
+      ).annotate({ identifier: "BatchLiveNotificationsResponseResultsItemErrorsItemSource" });
   }
 }
 function __c1(j: number): any {
@@ -38837,27 +39065,38 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           broadcast_id: S.Number.pipe(T.Label()),
-          trigger_id: S.Number.pipe(T.Label()),
-          start: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/campaigns/{broadcast_id}/triggers/{trigger_id}/errors",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "BroadcastErrorsRequest" });
+        }).pipe(T.Http({ method: "GET", uri: "/v1/broadcasts/{broadcast_id}/actions", code: 200 })),
+      ).annotate({ identifier: "BroadcastActionsRequest" });
     case 1:
+      return S.Array(S.Unknown);
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(2560, __c160, 0)),
-          next: S.optional(S.Number),
+          actions: S.optional(__S(113, __c7, 1)),
         }),
-      ).annotate({ identifier: "BroadcastErrorsResponse" });
+      ).annotate({ identifier: "BroadcastActionsResponse" });
   }
 }
 function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          segment_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/segments/{segment_id}/customer_count", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetSegmentCountRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.Number),
+          segment_id: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GetSegmentCountResponse" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38868,21 +39107,21 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          campaigns: S.optional(__S(2576, __c161, 0)),
-          draft_newsletters: S.optional(__S(2576, __c161, 0)),
+          campaigns: S.optional(__S(2592, __c162, 0)),
+          draft_newsletters: S.optional(__S(2592, __c162, 0)),
           segment_id: S.optional(S.Number),
-          sent_newsletters: S.optional(__S(2576, __c161, 0)),
+          sent_newsletters: S.optional(__S(2592, __c162, 0)),
         }),
       ).annotate({ identifier: "GetSegmentDependenciesResponseUsedBy" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          used_by: S.optional(__S(129, __c8, 1)),
+          used_by: S.optional(__S(145, __c9, 1)),
         }),
       ).annotate({ identifier: "GetSegmentDependenciesResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38898,7 +39137,7 @@ function __c9(j: number): any {
       });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38909,12 +39148,12 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sender_identity: S.optional(__S(176, __c11, 0)),
+          sender_identity: S.optional(__S(192, __c12, 0)),
         }),
       ).annotate({ identifier: "GetSenderResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38932,7 +39171,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetSenderResponseSenderIdentity" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38945,14 +39184,14 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          campaigns: S.optional(__S(2576, __c161, 0)),
-          draft_newsletters: S.optional(__S(2576, __c161, 0)),
-          sent_newsletters: S.optional(__S(2576, __c161, 0)),
+          campaigns: S.optional(__S(2592, __c162, 0)),
+          draft_newsletters: S.optional(__S(2592, __c162, 0)),
+          sent_newsletters: S.optional(__S(2592, __c162, 0)),
         }),
       ).annotate({ identifier: "GetSenderUsageResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38971,7 +39210,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetSubscriptionCenterTokenResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38983,18 +39222,18 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetSuppressionRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           category: S.optional(S.String),
-          suppressions: S.optional(S.NullOr(__S(3073, __c192, 1))),
+          suppressions: S.optional(S.NullOr(__S(3089, __c193, 1))),
         }),
       ).annotate({ identifier: "GetSuppressionResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39009,7 +39248,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetSuppressionByTypeRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39026,16 +39265,16 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "GetTopicsResponseTopicsItem" });
     case 2:
-      return S.Array(__S(273, __c17, 1));
+      return S.Array(__S(289, __c18, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          topics: S.optional(__S(274, __c17, 2)),
+          topics: S.optional(__S(290, __c18, 2)),
         }),
       ).annotate({ identifier: "GetTopicsResponse" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39046,12 +39285,12 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(__S(304, __c19, 0)),
+          message: S.optional(__S(320, __c20, 0)),
         }),
       ).annotate({ identifier: "GetTransactionalResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39070,7 +39309,33 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetTransactionalResponseMessage" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          broadcast_id: S.Number.pipe(T.Label()),
+          trigger_id: S.Number.pipe(T.Label()),
+          start: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/campaigns/{broadcast_id}/triggers/{trigger_id}/errors",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BroadcastErrorsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(__S(2576, __c161, 0)),
+          next: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BroadcastErrorsResponse" });
+  }
+}
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39088,12 +39353,12 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(336, __c21, 0)),
+          content: S.optional(__S(368, __c23, 0)),
         }),
       ).annotate({ identifier: "GetTransactionalTranslationByIdResponse" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39123,22 +39388,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetTransactionalTranslationByIdResponseContent" });
   }
 }
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          broadcast_id: S.Number.pipe(T.Label()),
-          period: S.optional(S.String.pipe(T.Query())),
-          steps: S.optional(S.Number.pipe(T.Query())),
-          unique: S.optional(S.Boolean.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/broadcasts/{broadcast_id}/metrics/links", code: 200 }),
-        ),
-      ).annotate({ identifier: "BroadcastLinksRequest" });
-  }
-}
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39155,23 +39405,23 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetTransactionalVariantRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(336, __c21, 0));
+      return S.Array(__S(368, __c23, 0));
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(384, __c24, 0)),
+          content: S.optional(__S(400, __c25, 0)),
         }),
       ).annotate({ identifier: "GetTransactionalVariantResponse" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39191,7 +39441,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetVariantLinksRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39211,7 +39461,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetVariantMetricsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39221,7 +39471,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetWebhookRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39231,7 +39481,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetWorkspaceAuditLogRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39263,12 +39513,12 @@ function __c30(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          import: __S(481, __c30, 1),
+          import: __S(497, __c31, 1),
         }),
       ).annotate({ identifier: "ImportResponse" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39289,10 +39539,10 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ListAccountAuditLogsRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2629, __c164, 5));
+      return S.Array(__S(2661, __c166, 5));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -39302,21 +39552,21 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "ListAccountAuditLogsResponsePagination" });
     case 2:
-      return S.Array(__S(2630, __c164, 6));
+      return S.Array(__S(2662, __c166, 6));
     case 3:
-      return S.Array(__S(2631, __c164, 7));
+      return S.Array(__S(2663, __c166, 7));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(512, __c32, 0)),
-          pagination: S.optional(__S(513, __c32, 1)),
-          service_accounts: S.optional(S.NullOr(__S(514, __c32, 2))),
-          users: S.optional(__S(515, __c32, 3)),
+          data: S.optional(__S(528, __c33, 0)),
+          pagination: S.optional(__S(529, __c33, 1)),
+          service_accounts: S.optional(S.NullOr(__S(530, __c33, 2))),
+          users: S.optional(__S(531, __c33, 3)),
         }),
       ).annotate({ identifier: "ListAccountAuditLogsResponse" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39334,7 +39584,7 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           customer_id: S.optional(S.NullOr(S.String)),
-          customer_identifiers: S.optional(__S(624, __c39, 0)),
+          customer_identifiers: S.optional(__S(800, __c50, 0)),
           data: S.optional(S.Unknown),
           delivery_id: S.optional(S.String),
           delivery_type: S.optional(S.String),
@@ -39346,17 +39596,17 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "ListActivitiesResponseActivitiesItem" });
     case 2:
-      return S.Array(__S(529, __c33, 1));
+      return S.Array(__S(545, __c34, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          activities: S.optional(__S(530, __c33, 2)),
+          activities: S.optional(__S(546, __c34, 2)),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListActivitiesResponse" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39368,17 +39618,17 @@ function __c34(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/assets/folders", code: 200 })),
       ).annotate({ identifier: "ListAssetFoldersRequest" });
     case 1:
-      return S.Array(__S(1888, __c118, 0));
+      return S.Array(__S(1920, __c120, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          folders: S.optional(__S(545, __c34, 1)),
-          meta: S.optional(__S(562, __c35, 2)),
+          folders: S.optional(__S(561, __c35, 1)),
+          meta: S.optional(__S(578, __c36, 2)),
         }),
       ).annotate({ identifier: "ListAssetFoldersResponse" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39398,13 +39648,28 @@ function __c35(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          filters: S.optional(__S(560, __c35, 0)),
-          pagination: S.optional(__S(561, __c35, 1)),
+          filters: S.optional(__S(576, __c36, 0)),
+          pagination: S.optional(__S(577, __c36, 1)),
         }),
       ).annotate({ identifier: "ListAssetFoldersResponseMeta" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          broadcast_id: S.Number.pipe(T.Label()),
+          period: S.optional(S.String.pipe(T.Query())),
+          steps: S.optional(S.Number.pipe(T.Query())),
+          unique: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/broadcasts/{broadcast_id}/metrics/links", code: 200 }),
+        ),
+      ).annotate({ identifier: "BroadcastLinksRequest" });
+  }
+}
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39416,17 +39681,182 @@ function __c36(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/assets", code: 200 })),
       ).annotate({ identifier: "ListAssetsRequest" });
     case 1:
-      return S.Array(__S(1840, __c115, 0));
+      return S.Array(__S(1872, __c117, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          assets: S.optional(__S(577, __c36, 1)),
-          meta: S.optional(__S(562, __c35, 2)),
+          assets: S.optional(__S(609, __c38, 1)),
+          meta: S.optional(__S(578, __c36, 2)),
         }),
       ).annotate({ identifier: "ListAssetsResponse" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/broadcasts", code: 200 })),
+      ).annotate({ identifier: "ListBroadcastsRequest" });
+    case 1:
+      return S.Array(__S(2738, __c171, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          broadcasts: S.optional(__S(625, __c39, 1)),
+        }),
+      ).annotate({ identifier: "ListBroadcastsResponse" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          broadcast_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/broadcasts/{broadcast_id}/triggers", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListBroadcastTriggersRequest" });
+    case 1:
+      return S.Array(__S(1249, __c78, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          triggers: S.optional(__S(641, __c40, 1)),
+        }),
+      ).annotate({ identifier: "ListBroadcastTriggersResponse" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          campaign_id: S.Number.pipe(T.Label()),
+          start: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/campaigns/{campaign_id}/actions", code: 200 })),
+      ).annotate({ identifier: "ListCampaignActionsRequest" });
+    case 1:
+      return S.Array(S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          actions: S.optional(__S(657, __c41, 1)),
+          next: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListCampaignActionsResponse" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/campaigns", code: 200 })),
+      ).annotate({ identifier: "ListCampaignsRequest" });
+    case 1:
+      return S.Array(S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          campaigns: S.optional(__S(673, __c42, 1)),
+        }),
+      ).annotate({ identifier: "ListCampaignsResponse" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/collections/sources", code: 200 })),
+      ).annotate({ identifier: "ListCollectionSourcesRequest" });
+    case 1:
+      return S.Array(__S(1968, __c123, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          sources: S.optional(__S(689, __c43, 1)),
+        }),
+      ).annotate({ identifier: "ListCollectionSourcesResponse" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/exports", code: 200 })),
+      ).annotate({ identifier: "ListExportsRequest" });
+    case 1:
+      return S.Array(__S(2512, __c157, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          exports: S.optional(__S(705, __c44, 1)),
+        }),
+      ).annotate({ identifier: "ListExportsResponse" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          start: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
+          metric: S.optional(S.String.pipe(T.Query())),
+          drafts: S.optional(S.Boolean.pipe(T.Query())),
+          campaign_id: S.optional(S.Number.pipe(T.Query())),
+          newsletter_id: S.optional(S.Number.pipe(T.Query())),
+          action_id: S.optional(S.Number.pipe(T.Query())),
+          start_ts: S.optional(S.Number.pipe(T.Query())),
+          end_ts: S.optional(S.Number.pipe(T.Query())),
+          get_tracked_responses: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/messages", code: 200 })),
+      ).annotate({ identifier: "ListMessagesRequest" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          start: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/newsletters", code: 200 })),
+      ).annotate({ identifier: "ListNewslettersRequest" });
+    case 1:
+      return S.Array(__S(2544, __c159, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          newsletters: S.optional(__S(737, __c46, 1)),
+          next: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListNewslettersResponse" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          newsletter_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/newsletters/{newsletter_id}/contents", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListNewsletterVariantsRequest" });
+    case 1:
+      return S.Array(__S(3312, __c207, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          contents: S.optional(__S(753, __c47, 1)),
+        }),
+      ).annotate({ identifier: "ListNewsletterVariantsResponse" });
+  }
+}
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39446,7 +39876,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "BroadcastMessagesRequest" });
   }
 }
-function __c38(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39478,7 +39908,7 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "BroadcastMessagesResponseMessagesItemTrackedResponsesValue" });
     case 2:
-      return S.Record(S.String, __S(609, __c38, 1));
+      return S.Record(S.String, __S(785, __c49, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -39488,25 +39918,25 @@ function __c38(j: number): any {
           content_id: S.optional(S.Number),
           created: S.optional(S.Number),
           customer_id: S.optional(S.NullOr(S.String)),
-          customer_identifiers: S.optional(__S(624, __c39, 0)),
+          customer_identifiers: S.optional(__S(800, __c50, 0)),
           deduplicate_id: S.optional(S.String),
           failure_message: S.optional(S.NullOr(S.String)),
           forgotten: S.optional(S.Boolean),
           id: S.optional(S.String),
           message_template_id: S.optional(S.Number),
-          metrics: S.optional(__S(608, __c38, 0)),
+          metrics: S.optional(__S(784, __c49, 0)),
           newsletter_id: S.optional(S.NullOr(S.Number)),
           parent_action_id: S.optional(S.Number),
           recipient: S.optional(S.String),
           subject: S.optional(S.String),
-          tracked_responses: S.optional(__S(610, __c38, 2)),
+          tracked_responses: S.optional(__S(786, __c49, 2)),
           trigger_event_id: S.optional(S.NullOr(S.String)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "BroadcastMessagesResponseMessagesItem" });
   }
 }
-function __c39(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39518,220 +39948,32 @@ function __c39(j: number): any {
       ).annotate({ identifier: "BroadcastMessagesResponseMessagesItemCustomerIdentifiers" });
   }
 }
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(611, __c38, 3));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          messages: S.optional(__S(640, __c40, 0)),
-        }),
-      ).annotate({ identifier: "BroadcastMessagesResponse" });
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/broadcasts", code: 200 })),
-      ).annotate({ identifier: "ListBroadcastsRequest" });
-    case 1:
-      return S.Array(__S(2706, __c169, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          broadcasts: S.optional(__S(657, __c41, 1)),
-        }),
-      ).annotate({ identifier: "ListBroadcastsResponse" });
-  }
-}
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          broadcast_id: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/broadcasts/{broadcast_id}/triggers", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListBroadcastTriggersRequest" });
-    case 1:
-      return S.Array(__S(1041, __c65, 1));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          triggers: S.optional(__S(673, __c42, 1)),
-        }),
-      ).annotate({ identifier: "ListBroadcastTriggersResponse" });
-  }
-}
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          campaign_id: S.Number.pipe(T.Label()),
-          start: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/campaigns/{campaign_id}/actions", code: 200 })),
-      ).annotate({ identifier: "ListCampaignActionsRequest" });
-    case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          actions: S.optional(__S(689, __c43, 1)),
-          next: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListCampaignActionsResponse" });
-  }
-}
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/campaigns", code: 200 })),
-      ).annotate({ identifier: "ListCampaignsRequest" });
-    case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          campaigns: S.optional(__S(705, __c44, 1)),
-        }),
-      ).annotate({ identifier: "ListCampaignsResponse" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/collections/sources", code: 200 })),
-      ).annotate({ identifier: "ListCollectionSourcesRequest" });
-    case 1:
-      return S.Array(__S(1936, __c121, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          sources: S.optional(__S(721, __c45, 1)),
-        }),
-      ).annotate({ identifier: "ListCollectionSourcesResponse" });
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/exports", code: 200 })),
-      ).annotate({ identifier: "ListExportsRequest" });
-    case 1:
-      return S.Array(__S(2480, __c155, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          exports: S.optional(__S(737, __c46, 1)),
-        }),
-      ).annotate({ identifier: "ListExportsResponse" });
-  }
-}
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          start: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          type: S.optional(S.String.pipe(T.Query())),
-          metric: S.optional(S.String.pipe(T.Query())),
-          drafts: S.optional(S.Boolean.pipe(T.Query())),
-          campaign_id: S.optional(S.Number.pipe(T.Query())),
-          newsletter_id: S.optional(S.Number.pipe(T.Query())),
-          action_id: S.optional(S.Number.pipe(T.Query())),
-          start_ts: S.optional(S.Number.pipe(T.Query())),
-          end_ts: S.optional(S.Number.pipe(T.Query())),
-          get_tracked_responses: S.optional(S.Boolean.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/messages", code: 200 })),
-      ).annotate({ identifier: "ListMessagesRequest" });
-  }
-}
-function __c48(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          sort: S.optional(S.String.pipe(T.Query())),
-          start: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/newsletters", code: 200 })),
-      ).annotate({ identifier: "ListNewslettersRequest" });
-    case 1:
-      return S.Array(__S(2528, __c158, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          newsletters: S.optional(__S(769, __c48, 1)),
-          next: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListNewslettersResponse" });
-  }
-}
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          newsletter_id: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/newsletters/{newsletter_id}/contents", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListNewsletterVariantsRequest" });
-    case 1:
-      return S.Array(__S(3328, __c208, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          contents: S.optional(__S(785, __c49, 1)),
-        }),
-      ).annotate({ identifier: "ListNewsletterVariantsResponse" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/segments", code: 200 })),
-      ).annotate({ identifier: "ListSegmentsRequest" });
-    case 1:
-      return S.Array(__S(2000, __c125, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          segments: S.optional(__S(801, __c50, 1)),
-        }),
-      ).annotate({ identifier: "ListSegmentsResponse" });
-  }
-}
 function __c51(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(787, __c49, 3));
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          broadcast_id: S.Number.pipe(T.Label()),
-          period: S.optional(S.String.pipe(T.Query())),
-          steps: S.optional(S.Number.pipe(T.Query())),
-          type: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/broadcasts/{broadcast_id}/metrics", code: 200 })),
-      ).annotate({ identifier: "BroadcastMetricsRequest" });
+          messages: S.optional(__S(816, __c51, 0)),
+        }),
+      ).annotate({ identifier: "BroadcastMessagesResponse" });
   }
 }
 function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/segments", code: 200 })),
+      ).annotate({ identifier: "ListSegmentsRequest" });
+    case 1:
+      return S.Array(__S(2032, __c127, 0));
+    case 2:
+      return S.suspend(() =>
         S.Struct({
-          metric: S.optional(__S(3264, __c204, 0)),
+          segments: S.optional(__S(833, __c52, 1)),
         }),
-      ).annotate({ identifier: "BroadcastMetricsResponse" });
+      ).annotate({ identifier: "ListSegmentsResponse" });
   }
 }
 function __c53(j: number): any {
@@ -39746,7 +39988,7 @@ function __c53(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/sender_identities", code: 200 })),
       ).annotate({ identifier: "ListSendersRequest" });
     case 1:
-      return S.Array(__S(176, __c11, 0));
+      return S.Array(__S(192, __c12, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -39763,7 +40005,7 @@ function __c54(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/snippets", code: 200 })),
       ).annotate({ identifier: "ListSnippetsRequest" });
     case 1:
-      return S.Array(__S(2096, __c131, 0));
+      return S.Array(__S(2128, __c133, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -39779,7 +40021,7 @@ function __c55(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/transactional", code: 200 })),
       ).annotate({ identifier: "ListTransactionalRequest" });
     case 1:
-      return S.Array(__S(304, __c19, 0));
+      return S.Array(__S(320, __c20, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -39805,7 +40047,7 @@ function __c56(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          contents: S.optional(__S(384, __c24, 0)),
+          contents: S.optional(__S(400, __c25, 0)),
         }),
       ).annotate({ identifier: "ListTransactionalVariantsResponse" });
   }
@@ -39817,7 +40059,7 @@ function __c57(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/reporting_webhooks", code: 200 })),
       ).annotate({ identifier: "ListWebhooksRequest" });
     case 1:
-      return S.Array(__S(2145, __c134, 1));
+      return S.Array(__S(2177, __c136, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -39915,6 +40157,29 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          broadcast_id: S.Number.pipe(T.Label()),
+          period: S.optional(S.String.pipe(T.Query())),
+          steps: S.optional(S.Number.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/broadcasts/{broadcast_id}/metrics", code: 200 })),
+      ).annotate({ identifier: "BroadcastMetricsRequest" });
+  }
+}
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          metric: S.optional(__S(3552, __c222, 0)),
+        }),
+      ).annotate({ identifier: "BroadcastMetricsResponse" });
+  }
+}
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           collection_id: S.Number.pipe(T.Label()),
           source_id: S.String,
           poll_hours: S.optional(S.Number),
@@ -39923,60 +40188,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "PutCollectionSyncRequest" });
   }
 }
-function __c63(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          broadcast_id: S.Number.pipe(T.Label()),
-          trigger_id: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/campaigns/{broadcast_id}/triggers/{trigger_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "BroadcastStatusRequest" });
-  }
-}
-function __c64(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          trigger: S.optional(__S(1041, __c65, 1)),
-        }),
-      ).annotate({ identifier: "BroadcastStatusResponse" });
-  }
-}
 function __c65(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          period: S.optional(S.String),
-          rate: S.optional(S.Number),
-          spread: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "BroadcastStatusResponseTriggerRateLimit" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          audience_count: S.optional(S.Number),
-          broadcast_id: S.optional(S.Number),
-          cancelled_at: S.optional(S.Number),
-          created_at: S.optional(S.Number),
-          expires_after: S.optional(S.Number),
-          id: S.optional(S.Number),
-          processed_at: S.optional(S.Number),
-          rate_limit: S.optional(__S(1040, __c65, 0)),
-          scheduled_at: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "BroadcastStatusResponseTrigger" });
-  }
-}
-function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39995,7 +40207,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "ScheduleNewsletterRequest" });
   }
 }
-function __c67(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40007,7 +40219,7 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           to: S.String,
-          attachments: S.optional(__S(1072, __c67, 0)),
+          attachments: S.optional(__S(1056, __c66, 0)),
           auto_create: S.optional(S.Boolean),
           bcc: S.optional(S.String),
           body: S.optional(S.String),
@@ -40018,7 +40230,7 @@ function __c67(j: number): any {
           disable_message_retention: S.optional(S.Boolean),
           fake_bcc: S.optional(S.Boolean),
           from: S.optional(S.String),
-          headers: S.optional(__S(1104, __c69, 0)),
+          headers: S.optional(__S(1088, __c68, 0)),
           identifiers: S.optional(S.Unknown),
           language: S.optional(S.String),
           message_data: S.optional(__S(16, __c1, 0)),
@@ -40034,7 +40246,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "SendEmailRequest" });
   }
 }
-function __c68(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40046,13 +40258,13 @@ function __c68(j: number): any {
       ).annotate({ identifier: "SendEmailResponse" });
   }
 }
-function __c69(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c70(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40068,7 +40280,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "SendInAppRequest" });
   }
 }
-function __c71(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40085,7 +40297,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "SendInboxMessageRequest" });
   }
 }
-function __c72(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40099,7 +40311,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "SendNewsletterRequest" });
   }
 }
-function __c73(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40124,7 +40336,7 @@ function __c73(j: number): any {
         S.Struct({
           platform: S.String,
           token: S.String.pipe(T.SensitiveValue({})),
-          attributes: S.optional(__S(1168, __c73, 0)),
+          attributes: S.optional(__S(1152, __c72, 0)),
           last_used: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SendPushRequestCustomDevice" });
@@ -40145,7 +40357,7 @@ function __c73(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          notification: S.optional(__S(1170, __c73, 2)),
+          notification: S.optional(__S(1154, __c72, 2)),
         }),
       ).annotate({ identifier: "SendPushRequestCustomPayloadAndroidMessageAndroid" });
     case 4:
@@ -40158,21 +40370,21 @@ function __c73(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          android: S.optional(__S(1171, __c73, 3)),
-          data: S.optional(__S(1104, __c69, 0)),
-          notification: S.optional(__S(1172, __c73, 4)),
+          android: S.optional(__S(1155, __c72, 3)),
+          data: S.optional(__S(1088, __c68, 0)),
+          notification: S.optional(__S(1156, __c72, 4)),
         }),
       ).annotate({ identifier: "SendPushRequestCustomPayloadAndroidMessage" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          message: __S(1173, __c73, 5),
+          message: __S(1157, __c72, 5),
         }),
       ).annotate({ identifier: "SendPushRequestCustomPayloadAndroid" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          android: S.optional(__S(1174, __c73, 6)),
+          android: S.optional(__S(1158, __c72, 6)),
           ios: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "SendPushRequestCustomPayload" });
@@ -40183,8 +40395,8 @@ function __c73(j: number): any {
           transactional_message_id: S.Unknown,
           auto_create: S.optional(S.Boolean),
           custom_data: S.optional(S.Unknown),
-          custom_device: S.optional(__S(1169, __c73, 1)),
-          custom_payload: S.optional(__S(1175, __c73, 7)),
+          custom_device: S.optional(__S(1153, __c72, 1)),
+          custom_payload: S.optional(__S(1159, __c72, 7)),
           disable_message_retention: S.optional(S.Boolean),
           image_url: S.optional(S.String),
           language: S.optional(S.String),
@@ -40202,7 +40414,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "SendPushRequest" });
   }
 }
-function __c74(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40223,7 +40435,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "SendSMSRequest" });
   }
 }
-function __c75(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40239,7 +40451,7 @@ function __c75(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          attributes: __S(1200, __c75, 0),
+          attributes: __S(1184, __c74, 0),
           platform: S.String,
           token: S.String.pipe(T.SensitiveValue({})),
           last_used: S.optional(S.Number),
@@ -40251,8 +40463,8 @@ function __c75(j: number): any {
           identifiers: S.Unknown,
           transactional_message_id: S.Unknown,
           auto_create: S.optional(S.Boolean),
-          custom_data: S.optional(S.NullOr(__S(1104, __c69, 0))),
-          custom_device: S.optional(__S(1201, __c75, 1)),
+          custom_data: S.optional(S.NullOr(__S(1088, __c68, 0))),
+          custom_device: S.optional(__S(1185, __c74, 1)),
           disable_message_retention: S.optional(S.Boolean),
           image_url: S.optional(S.String),
           language: S.optional(S.String),
@@ -40268,7 +40480,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "SendWebPushRequest" });
   }
 }
-function __c76(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40288,32 +40500,31 @@ function __c76(j: number): any {
       ).annotate({ identifier: "SendWhatsAppRequest" });
   }
 }
+function __c76(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          broadcast_id: S.Number.pipe(T.Label()),
+          trigger_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/campaigns/{broadcast_id}/triggers/{trigger_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BroadcastStatusRequest" });
+  }
+}
 function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.String),
-          id: S.optional(S.String),
-          internal: S.optional(S.String),
-          phone: S.optional(S.String),
+          trigger: S.optional(__S(1249, __c78, 1)),
         }),
-      ).annotate({ identifier: "StartLiveNotificationRequestIdentifiers" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          attributes: S.Unknown,
-          content_state: S.Unknown,
-          identifiers: __S(1232, __c77, 0),
-          notification_type: S.String,
-          app_identifier: S.optional(S.String),
-          deep_link: S.optional(S.String),
-          device_id: S.optional(S.String),
-          expiration: S.optional(S.Number),
-          platform: S.optional(S.String),
-          push_payload: S.optional(__S(2417, __c151, 1)),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/live_notifications/start", code: 200 })),
-      ).annotate({ identifier: "StartLiveNotificationRequest" });
+      ).annotate({ identifier: "BroadcastStatusResponse" });
   }
 }
 function __c78(j: number): any {
@@ -40321,23 +40532,59 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          campaign_id: S.Number.pipe(T.Label()),
-          action_id: S.Number.pipe(T.Label()),
-          period: S.optional(S.String.pipe(T.Query())),
-          steps: S.optional(S.Number.pipe(T.Query())),
-          type: S.optional(S.String.pipe(T.Query())),
-          unique: S.optional(S.Boolean.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/campaigns/{campaign_id}/actions/{action_id}/metrics/links",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CampaignActionLinksRequest" });
+          period: S.optional(S.String),
+          rate: S.optional(S.Number),
+          spread: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "BroadcastStatusResponseTriggerRateLimit" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          audience_count: S.optional(S.Number),
+          broadcast_id: S.optional(S.Number),
+          cancelled_at: S.optional(S.Number),
+          created_at: S.optional(S.Number),
+          expires_after: S.optional(S.Number),
+          id: S.optional(S.Number),
+          processed_at: S.optional(S.Number),
+          rate_limit: S.optional(__S(1248, __c78, 0)),
+          scheduled_at: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BroadcastStatusResponseTrigger" });
   }
 }
 function __c79(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cio_id: S.optional(S.String),
+          email: S.optional(S.String),
+          id: S.optional(S.String),
+          phone: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "BatchLiveNotificationsRequestOperationsItemCase0StartIdentifiers",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          attributes: S.Unknown,
+          content_state: S.Unknown,
+          identifiers: __S(1264, __c79, 0),
+          notification_type: S.String,
+          app_identifier: S.optional(S.String),
+          deep_link: S.optional(S.String),
+          device_id: S.optional(S.String),
+          expiration: S.optional(S.Number),
+          instance_id: S.optional(S.String),
+          platform: S.optional(S.String),
+          push_payload: S.optional(__S(2449, __c153, 1)),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/live_notifications/start", code: 200 })),
+      ).annotate({ identifier: "StartLiveNotificationRequest" });
+  }
+}
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40350,7 +40597,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "SubmitCollectionWriteRequest" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40369,7 +40616,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "TransactionalLinksRequest" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40392,7 +40639,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "TransactionalMessagesRequest" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40406,7 +40653,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "TransactionalMetricsRequest" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40419,7 +40666,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "TriggerBroadcastRequest" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40429,7 +40676,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "CreateNewsletterRequestBodyCase0RecipientsSegment" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40442,7 +40689,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "TriggerNewsletterRequest" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40454,7 +40701,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "UpdateAssetRequest" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40466,7 +40713,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "UpdateAssetFolderRequest" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40477,16 +40724,37 @@ function __c88(j: number): any {
         }),
       ).annotate({ identifier: "UpdateAttributeMetadataRequestAttributesItem" });
     case 1:
-      return S.Array(__S(1408, __c88, 0));
+      return S.Array(__S(1424, __c89, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          attributes: __S(1409, __c88, 1),
+          attributes: __S(1425, __c89, 1),
         }).pipe(T.Http({ method: "POST", uri: "/v1/data_index/attributes", code: 200 })),
       ).annotate({ identifier: "UpdateAttributeMetadataRequest" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          campaign_id: S.Number.pipe(T.Label()),
+          action_id: S.Number.pipe(T.Label()),
+          period: S.optional(S.String.pipe(T.Query())),
+          steps: S.optional(S.Number.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
+          unique: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/campaigns/{campaign_id}/actions/{action_id}/metrics/links",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CampaignActionLinksRequest" });
+  }
+}
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40510,7 +40778,170 @@ function __c89(j: number): any {
       ).annotate({ identifier: "UpdateBroadcastActionResponse" });
   }
 }
-function __c90(j: number): any {
+function __c92(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          broadcast_id: S.Number.pipe(T.Label()),
+          action_id: S.Number.pipe(T.Label()),
+          language: S.optional(S.String.pipe(T.Label())),
+          body: S.optional(S.Unknown.pipe(T.HttpBody())),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v1/broadcasts/{broadcast_id}/actions/{action_id}/language/{language}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateBroadcastActionLanguageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "UpdateBroadcastActionLanguageResponse" });
+  }
+}
+function __c93(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          campaign_id: S.Number.pipe(T.Label()),
+          action_id: S.Number.pipe(T.Label()),
+          body: S.optional(S.Unknown.pipe(T.HttpBody())),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v1/campaigns/{campaign_id}/actions/{action_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateCampaignActionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "UpdateCampaignActionResponse" });
+  }
+}
+function __c94(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          campaign_id: S.Number.pipe(T.Label()),
+          action_id: S.Number.pipe(T.Label()),
+          language: S.optional(S.String.pipe(T.Label())),
+          body: S.optional(S.Unknown.pipe(T.HttpBody())),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v1/campaigns/{campaign_id}/actions/{action_id}/language/{language}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateCampaignActionTranslationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "UpdateCampaignActionTranslationResponse" });
+  }
+}
+function __c95(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          collection_id: S.Number.pipe(T.Label()),
+          body: S.optional(S.Unknown.pipe(T.HttpBody())),
+        }).pipe(T.Http({ method: "PUT", uri: "/v1/collections/{collection_id}", code: 200 })),
+      ).annotate({ identifier: "UpdateCollectionRequest" });
+  }
+}
+function __c96(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(16, __c1, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          collection_id: S.Number.pipe(T.Label()),
+          body: S.optional(__S(1536, __c96, 0).pipe(T.HttpBody())),
+        }).pipe(
+          T.Http({ method: "PUT", uri: "/v1/collections/{collection_id}/content", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateCollectionContentsRequest" });
+  }
+}
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(2000, __c125, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          events: __S(1552, __c97, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/data_index/events", code: 200 })),
+      ).annotate({ identifier: "UpdateEventMetadataRequest" });
+  }
+}
+function __c98(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          content_state: S.Unknown,
+          instance_id: S.String,
+          attributes: S.optional(__S(16, __c1, 0)),
+          deep_link: S.optional(S.String),
+          push_payload: S.optional(__S(2449, __c153, 1)),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/live_notifications/update", code: 200 })),
+      ).annotate({ identifier: "UpdateLiveNotificationRequest" });
+  }
+}
+function __c99(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          newsletter_id: S.Number.pipe(T.Label()),
+          test_group_id: S.String.pipe(T.Label()),
+          language: S.optional(S.String.pipe(T.Label())),
+          body: S.optional(S.Unknown.pipe(T.HttpBody())),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v1/newsletters/{newsletter_id}/test_group/{test_group_id}/language/{language}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateNewsletterTestTranslationRequest" });
+  }
+}
+function __c100(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          newsletter_id: S.Number.pipe(T.Label()),
+          content_id: S.Number.pipe(T.Label()),
+          body: S.optional(S.Unknown.pipe(T.HttpBody())),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v1/newsletters/{newsletter_id}/contents/{content_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateNewsletterVariantRequest" });
+  }
+}
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40537,178 +40968,15 @@ function __c90(j: number): any {
       return S.suspend(() =>
         S.Struct({
           end: S.optional(S.String),
-          language_variants: S.optional(__S(3297, __c206, 1)),
-          metric: S.optional(__S(3264, __c204, 0)),
+          language_variants: S.optional(__S(3585, __c224, 1)),
+          metric: S.optional(__S(3552, __c222, 0)),
           res: S.optional(S.String),
           start: S.optional(S.String),
         }),
       ).annotate({ identifier: "CampaignActionMetricsResponse" });
   }
 }
-function __c91(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          broadcast_id: S.Number.pipe(T.Label()),
-          action_id: S.Number.pipe(T.Label()),
-          language: S.optional(S.String.pipe(T.Label())),
-          body: S.optional(S.Unknown.pipe(T.HttpBody())),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v1/broadcasts/{broadcast_id}/actions/{action_id}/language/{language}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateBroadcastActionLanguageRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "UpdateBroadcastActionLanguageResponse" });
-  }
-}
-function __c92(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          campaign_id: S.Number.pipe(T.Label()),
-          action_id: S.Number.pipe(T.Label()),
-          body: S.optional(S.Unknown.pipe(T.HttpBody())),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v1/campaigns/{campaign_id}/actions/{action_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateCampaignActionRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "UpdateCampaignActionResponse" });
-  }
-}
-function __c93(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          campaign_id: S.Number.pipe(T.Label()),
-          action_id: S.Number.pipe(T.Label()),
-          language: S.optional(S.String.pipe(T.Label())),
-          body: S.optional(S.Unknown.pipe(T.HttpBody())),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v1/campaigns/{campaign_id}/actions/{action_id}/language/{language}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateCampaignActionTranslationRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "UpdateCampaignActionTranslationResponse" });
-  }
-}
-function __c94(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          collection_id: S.Number.pipe(T.Label()),
-          body: S.optional(S.Unknown.pipe(T.HttpBody())),
-        }).pipe(T.Http({ method: "PUT", uri: "/v1/collections/{collection_id}", code: 200 })),
-      ).annotate({ identifier: "UpdateCollectionRequest" });
-  }
-}
-function __c95(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(16, __c1, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          collection_id: S.Number.pipe(T.Label()),
-          body: S.optional(__S(1520, __c95, 0).pipe(T.HttpBody())),
-        }).pipe(
-          T.Http({ method: "PUT", uri: "/v1/collections/{collection_id}/content", code: 200 }),
-        ),
-      ).annotate({ identifier: "UpdateCollectionContentsRequest" });
-  }
-}
-function __c96(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(1968, __c123, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          events: __S(1536, __c96, 0),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/data_index/events", code: 200 })),
-      ).annotate({ identifier: "UpdateEventMetadataRequest" });
-  }
-}
-function __c97(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          content_state: S.Unknown,
-          instance_id: S.String,
-          attributes: S.optional(__S(16, __c1, 0)),
-          deep_link: S.optional(S.String),
-          push_payload: S.optional(__S(2417, __c151, 1)),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/live_notifications/update", code: 200 })),
-      ).annotate({ identifier: "UpdateLiveNotificationRequest" });
-  }
-}
-function __c98(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          newsletter_id: S.Number.pipe(T.Label()),
-          test_group_id: S.String.pipe(T.Label()),
-          language: S.optional(S.String.pipe(T.Label())),
-          body: S.optional(S.Unknown.pipe(T.HttpBody())),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v1/newsletters/{newsletter_id}/test_group/{test_group_id}/language/{language}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateNewsletterTestTranslationRequest" });
-  }
-}
-function __c99(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          newsletter_id: S.Number.pipe(T.Label()),
-          content_id: S.Number.pipe(T.Label()),
-          body: S.optional(S.Unknown.pipe(T.HttpBody())),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v1/newsletters/{newsletter_id}/contents/{content_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateNewsletterVariantRequest" });
-  }
-}
-function __c100(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40726,40 +40994,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "UpdateNewsletterVariantTranslationRequest" });
   }
 }
-function __c101(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          campaign_id: S.Number.pipe(T.Label()),
-          start: S.Number.pipe(T.Query()),
-          end: S.Number.pipe(T.Query()),
-          resolution: S.String.pipe(T.Query()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/campaigns/{campaign_id}/journey_metrics", code: 200 }),
-        ),
-      ).annotate({ identifier: "CampaignJourneyMetricsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          activated: S.optional(__S(2576, __c161, 0)),
-          converted: S.optional(__S(2576, __c161, 0)),
-          exited_early: S.optional(__S(2576, __c161, 0)),
-          finished: S.optional(__S(2576, __c161, 0)),
-          messaged: S.optional(__S(2576, __c161, 0)),
-          never_activated: S.optional(__S(2576, __c161, 0)),
-          started: S.optional(__S(2576, __c161, 0)),
-        }),
-      ).annotate({ identifier: "CampaignJourneyMetricsResponseJourneyMetric" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          journey_metric: S.optional(__S(1617, __c101, 1)),
-        }),
-      ).annotate({ identifier: "CampaignJourneyMetricsResponse" });
-  }
-}
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40770,18 +41005,18 @@ function __c102(j: number): any {
         }),
       ).annotate({ identifier: "UpdatePersonOptoutsRequestOptoutsItem" });
     case 1:
-      return S.Array(__S(1632, __c102, 0));
+      return S.Array(__S(1648, __c103, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           customer_id: S.String.pipe(T.Label()),
           id_type: S.optional(S.String.pipe(T.Query())),
-          optouts: __S(1633, __c102, 1),
+          optouts: __S(1649, __c103, 1),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/customers/{customer_id}/optouts", code: 200 })),
       ).annotate({ identifier: "UpdatePersonOptoutsRequest" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40792,7 +41027,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "UpdateSnippetsRequest" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40802,7 +41037,7 @@ function __c104(j: number): any {
           body: S.optional(S.String),
           body_amp: S.optional(S.String),
           from_id: S.optional(S.Number),
-          headers: S.optional(__S(1681, __c105, 1)),
+          headers: S.optional(__S(1697, __c106, 1)),
           image_url: S.optional(S.String),
           preheader_text: S.optional(S.String),
           recipient: S.optional(S.String),
@@ -40818,7 +41053,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "UpdateTransactionalRequest" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40828,10 +41063,10 @@ function __c105(j: number): any {
         }),
       ).annotate({ identifier: "UpdateBroadcastActionRequestBodyCase0HeadersItem" });
     case 1:
-      return S.Array(__S(1680, __c105, 0));
+      return S.Array(__S(1696, __c106, 0));
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40841,7 +41076,7 @@ function __c106(j: number): any {
           body: S.optional(S.String),
           body_amp: S.optional(S.String),
           from_id: S.optional(S.Number),
-          headers: S.optional(__S(1681, __c105, 1)),
+          headers: S.optional(__S(1697, __c106, 1)),
           image_url: S.optional(S.String),
           preheader_text: S.optional(S.String),
           recipient: S.optional(S.String),
@@ -40857,14 +41092,14 @@ function __c106(j: number): any {
       ).annotate({ identifier: "UpdateTransactionalVariantRequest" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           webhook_id: S.Number.pipe(T.Label()),
           endpoint: S.String,
-          events: __S(2144, __c134, 0),
+          events: __S(2176, __c136, 0),
           name: S.String,
           disabled: S.optional(S.Boolean),
           full_resolution: S.optional(S.Boolean),
@@ -40873,7 +41108,40 @@ function __c107(j: number): any {
       ).annotate({ identifier: "UpdateWebhookRequest" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          campaign_id: S.Number.pipe(T.Label()),
+          start: S.Number.pipe(T.Query()),
+          end: S.Number.pipe(T.Query()),
+          resolution: S.String.pipe(T.Query()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/campaigns/{campaign_id}/journey_metrics", code: 200 }),
+        ),
+      ).annotate({ identifier: "CampaignJourneyMetricsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          activated: S.optional(__S(2592, __c162, 0)),
+          converted: S.optional(__S(2592, __c162, 0)),
+          exited_early: S.optional(__S(2592, __c162, 0)),
+          finished: S.optional(__S(2592, __c162, 0)),
+          messaged: S.optional(__S(2592, __c162, 0)),
+          never_activated: S.optional(__S(2592, __c162, 0)),
+          started: S.optional(__S(2592, __c162, 0)),
+        }),
+      ).annotate({ identifier: "CampaignJourneyMetricsResponseJourneyMetric" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          journey_metric: S.optional(__S(1745, __c109, 1)),
+        }),
+      ).annotate({ identifier: "CampaignJourneyMetricsResponse" });
+  }
+}
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40888,7 +41156,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "CampaignLinkMetricsRequest" });
   }
 }
-function __c109(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40908,14 +41176,14 @@ function __c109(j: number): any {
       return S.suspend(() =>
         S.Struct({
           end: S.optional(S.String),
-          metric: S.optional(__S(3264, __c204, 0)),
+          metric: S.optional(__S(3552, __c222, 0)),
           res: S.optional(S.String),
           start: S.optional(S.String),
         }),
       ).annotate({ identifier: "CampaignMetricsResponse" });
   }
 }
-function __c110(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40932,7 +41200,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "CancelBroadcastTriggerRequest" });
   }
 }
-function __c111(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40956,7 +41224,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "CancelNewsletterTriggerResponse" });
   }
 }
-function __c112(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40974,7 +41242,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "CheckCollectionSourceResponse" });
   }
 }
-function __c113(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40988,17 +41256,17 @@ function __c113(j: number): any {
       ).annotate({ identifier: "CreateAssetRequest" });
   }
 }
-function __c114(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asset: S.optional(__S(1840, __c115, 0)),
+          asset: S.optional(__S(1872, __c117, 0)),
         }),
       ).annotate({ identifier: "CreateAssetResponse" });
   }
 }
-function __c115(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41014,7 +41282,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "CreateAssetResponseAsset" });
   }
 }
-function __c116(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41025,17 +41293,17 @@ function __c116(j: number): any {
       ).annotate({ identifier: "CreateAssetFolderRequest" });
   }
 }
-function __c117(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          folder: S.optional(__S(1888, __c118, 0)),
+          folder: S.optional(__S(1920, __c120, 0)),
         }),
       ).annotate({ identifier: "CreateAssetFolderResponse" });
   }
 }
-function __c118(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41049,7 +41317,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "CreateAssetFolderResponseFolder" });
   }
 }
-function __c119(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41059,17 +41327,17 @@ function __c119(j: number): any {
       ).annotate({ identifier: "CreateCollectionSourceRequest" });
   }
 }
-function __c120(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(__S(1936, __c121, 0)),
+          source: S.optional(__S(1968, __c123, 0)),
         }),
       ).annotate({ identifier: "CreateCollectionSourceResponse" });
   }
 }
-function __c121(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41086,17 +41354,17 @@ function __c121(j: number): any {
       ).annotate({ identifier: "CreateCollectionSourceResponseSource" });
   }
 }
-function __c122(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          segment: __S(1968, __c123, 0),
+          segment: __S(2000, __c125, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v1/segments", code: 200 })),
       ).annotate({ identifier: "CreateManSegmentRequest" });
   }
 }
-function __c123(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41107,17 +41375,17 @@ function __c123(j: number): any {
       ).annotate({ identifier: "CreateManSegmentRequestSegment" });
   }
 }
-function __c124(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          segment: S.optional(__S(2000, __c125, 0)),
+          segment: S.optional(__S(2032, __c127, 0)),
         }),
       ).annotate({ identifier: "CreateManSegmentResponse" });
   }
 }
-function __c125(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41130,14 +41398,14 @@ function __c125(j: number): any {
           name: S.optional(S.String),
           progress: S.optional(S.NullOr(S.Number)),
           state: S.optional(S.String),
-          tags: S.optional(S.NullOr(__S(2560, __c160, 0))),
+          tags: S.optional(S.NullOr(__S(2576, __c161, 0))),
           type: S.optional(S.String),
           updated_at: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CreateManSegmentResponseSegment" });
   }
 }
-function __c126(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41147,7 +41415,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "CreateNewsletterRequest" });
   }
 }
-function __c127(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41160,7 +41428,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "CreateNewsletterLanguageVariantRequest" });
   }
 }
-function __c128(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41172,7 +41440,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "CreateNewsletterTestGroupRequest" });
   }
 }
-function __c129(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41190,7 +41458,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "CreateNewsletterTestLanguageVariantRequest" });
   }
 }
-function __c130(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41201,7 +41469,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "CreateSnippetRequest" });
   }
 }
-function __c131(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41213,23 +41481,23 @@ function __c131(j: number): any {
       ).annotate({ identifier: "CreateSnippetResponseSnippet" });
   }
 }
-function __c132(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          snippet: S.optional(__S(2096, __c131, 0)),
+          snippet: S.optional(__S(2128, __c133, 0)),
         }),
       ).annotate({ identifier: "CreateSnippetResponse" });
   }
 }
-function __c133(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           endpoint: S.String,
-          events: __S(2144, __c134, 0),
+          events: __S(2176, __c136, 0),
           name: S.String,
           disabled: S.optional(S.Boolean),
           full_resolution: S.optional(S.Boolean),
@@ -41238,7 +41506,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "CreateWebhookRequest" });
   }
 }
-function __c134(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -41246,7 +41514,7 @@ function __c134(j: number): any {
       return S.suspend(() =>
         S.Struct({
           endpoint: S.String,
-          events: __S(2144, __c134, 0),
+          events: __S(2176, __c136, 0),
           name: S.String,
           disabled: S.optional(S.Boolean),
           full_resolution: S.optional(S.Boolean),
@@ -41257,7 +41525,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "CreateWebhookResponse" });
   }
 }
-function __c135(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41267,13 +41535,13 @@ function __c135(j: number): any {
       ).annotate({ identifier: "DeleteAssetRequest" });
   }
 }
-function __c136(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteAssetResponse" });
   }
 }
-function __c137(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41283,7 +41551,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "DeleteAssetFolderRequest" });
   }
 }
-function __c138(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41293,7 +41561,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "DeleteCollectionRequest" });
   }
 }
-function __c139(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41305,7 +41573,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "DeleteCollectionSourceRequest" });
   }
 }
-function __c140(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41317,7 +41585,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "DeleteCollectionSyncRequest" });
   }
 }
-function __c141(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41327,7 +41595,59 @@ function __c141(j: number): any {
       ).annotate({ identifier: "DeleteManSegmentRequest" });
   }
 }
-function __c142(j: number): any {
+function __c144(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          detail: S.optional(S.String),
+          source: S.optional(__S(0, __c0, 0)),
+          status: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Error422BodyErrorsItem4" });
+    case 1:
+      return S.Array(__S(2304, __c144, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(__S(2305, __c144, 1)),
+        }),
+      ).annotate({ identifier: "Error422Body4" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          detail: S.optional(S.String),
+          source: S.optional(__S(0, __c0, 0)),
+          status: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Error422BodyErrorsItem" });
+    case 4:
+      return S.Array(__S(2307, __c144, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(__S(2308, __c144, 4)),
+        }),
+      ).annotate({ identifier: "Error422Body" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          detail: S.optional(S.String),
+          source: S.optional(__S(0, __c0, 0)),
+          status: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Error422BodyErrorsItem2" });
+    case 7:
+      return S.Array(__S(2310, __c144, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(__S(2311, __c144, 7)),
+        }),
+      ).annotate({ identifier: "Error422Body2" });
+  }
+}
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41344,59 +41664,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "DeleteNewsletterLanguageVariantRequest" });
   }
 }
-function __c143(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          detail: S.optional(S.String),
-          source: S.optional(__S(0, __c0, 0)),
-          status: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Error422BodyErrorsItem4" });
-    case 1:
-      return S.Array(__S(2288, __c143, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          errors: S.optional(__S(2289, __c143, 1)),
-        }),
-      ).annotate({ identifier: "Error422Body4" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          detail: S.optional(S.String),
-          source: S.optional(__S(0, __c0, 0)),
-          status: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Error422BodyErrorsItem" });
-    case 4:
-      return S.Array(__S(2291, __c143, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          errors: S.optional(__S(2292, __c143, 4)),
-        }),
-      ).annotate({ identifier: "Error422Body" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          detail: S.optional(S.String),
-          source: S.optional(__S(0, __c0, 0)),
-          status: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Error422BodyErrorsItem2" });
-    case 7:
-      return S.Array(__S(2294, __c143, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          errors: S.optional(__S(2295, __c143, 7)),
-        }),
-      ).annotate({ identifier: "Error422Body2" });
-  }
-}
-function __c144(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41406,7 +41674,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "DeleteNewslettersRequest" });
   }
 }
-function __c145(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41424,7 +41692,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "DeleteNewsletterTestLanguageVariantRequest" });
   }
 }
-function __c146(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41434,7 +41702,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "DeleteSnippetRequest" });
   }
 }
-function __c147(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41451,7 +41719,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "DeleteSuppressionRequest" });
   }
 }
-function __c148(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41463,7 +41731,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "DeleteWebhookRequest" });
   }
 }
-function __c149(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41479,7 +41747,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "DownloadExportResponse" });
   }
 }
-function __c150(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41488,12 +41756,13 @@ function __c150(j: number): any {
           attributes: S.optional(__S(16, __c1, 0)),
           content_state: S.optional(S.Unknown),
           deep_link: S.optional(S.String),
-          push_payload: S.optional(__S(2417, __c151, 1)),
+          dismissal_date: S.optional(S.Number),
+          push_payload: S.optional(__S(2449, __c153, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/live_notifications/end", code: 200 })),
       ).annotate({ identifier: "EndLiveNotificationRequest" });
   }
 }
-function __c151(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41502,13 +41771,17 @@ function __c151(j: number): any {
           title: S.String,
           sound: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EndLiveNotificationRequestPushPayloadAlert" });
+      ).annotate({
+        identifier: "BatchLiveNotificationsRequestOperationsItemCase0StartPushPayloadAlert",
+      });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          alert: S.optional(__S(2416, __c151, 0)),
+          alert: S.optional(__S(2448, __c153, 0)),
         }),
-      ).annotate({ identifier: "EndLiveNotificationRequestPushPayload" });
+      ).annotate({
+        identifier: "BatchLiveNotificationsRequestOperationsItemCase0StartPushPayload",
+      });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -41517,7 +41790,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "EndLiveNotificationResponse" });
   }
 }
-function __c152(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41538,7 +41811,7 @@ function __c152(j: number): any {
       ).annotate({ identifier: "ExchangeServiceAccountTokenResponse" });
   }
 }
-function __c153(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41548,17 +41821,17 @@ function __c153(j: number): any {
       ).annotate({ identifier: "ExportDeliveriesDataRequest" });
   }
 }
-function __c154(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          export: S.optional(__S(2480, __c155, 0)),
+          export: S.optional(__S(2512, __c157, 0)),
         }),
       ).annotate({ identifier: "ExportDeliveriesDataResponse" });
   }
 }
-function __c155(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41579,18 +41852,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "ExportDeliveriesDataResponseExport" });
   }
 }
-function __c156(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          filters: S.Unknown,
-          attributes: S.optional(__S(2560, __c160, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/exports/customers", code: 200 })),
-      ).annotate({ identifier: "ExportPeopleDataRequest" });
-  }
-}
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41602,12 +41864,12 @@ function __c157(j: number): any {
       ).annotate({ identifier: "ActivateNewsletterRequest" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          content_ids: S.optional(__S(2576, __c161, 0)),
+          content_ids: S.optional(__S(2592, __c162, 0)),
           created: S.optional(S.Number),
           deduplicate_id: S.optional(S.String),
           expires_after: S.optional(S.Number),
@@ -41615,12 +41877,12 @@ function __c158(j: number): any {
           name: S.optional(S.String),
           recipient_file_error: S.optional(S.String),
           recipient_file_status: S.optional(S.String),
-          recipient_segment_ids: S.optional(__S(2576, __c161, 0)),
+          recipient_segment_ids: S.optional(__S(2592, __c162, 0)),
           scheduled_at: S.optional(S.NullOr(S.Number)),
           send_state: S.optional(S.String),
           sent_at: S.optional(S.NullOr(S.Number)),
           subscription_topic_id: S.optional(S.Number),
-          tags: S.optional(__S(2560, __c160, 0)),
+          tags: S.optional(__S(2576, __c161, 0)),
           timezone: S.optional(S.String),
           trigger_activated_at: S.optional(S.NullOr(S.Number)),
           trigger_mode: S.optional(S.String),
@@ -41631,29 +41893,40 @@ function __c158(j: number): any {
       ).annotate({ identifier: "ActivateNewsletterResponseNewsletter" });
   }
 }
-function __c159(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          newsletter: S.optional(__S(2528, __c158, 0)),
+          newsletter: S.optional(__S(2544, __c159, 0)),
         }),
       ).annotate({ identifier: "ActivateNewsletterResponse" });
-  }
-}
-function __c160(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c161(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Number);
+      return S.Array(S.String);
   }
 }
 function __c162(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+  }
+}
+function __c163(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          filters: S.Unknown,
+          attributes: S.optional(__S(2576, __c161, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/exports/customers", code: 200 })),
+      ).annotate({ identifier: "ExportPeopleDataRequest" });
+  }
+}
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41663,22 +41936,22 @@ function __c162(j: number): any {
       ).annotate({ identifier: "GetAccountAuditLogRequest" });
   }
 }
-function __c163(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(2629, __c164, 5)),
-          service_account: S.optional(__S(2630, __c164, 6)),
-          user: S.optional(__S(2631, __c164, 7)),
+          data: S.optional(__S(2661, __c166, 5)),
+          service_account: S.optional(__S(2662, __c166, 6)),
+          user: S.optional(__S(2663, __c166, 7)),
         }),
       ).annotate({ identifier: "GetAccountAuditLogResponse" });
   }
 }
-function __c164(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2627, __c164, 3)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2659, __c166, 3)));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -41692,7 +41965,7 @@ function __c164(j: number): any {
           meta: S.optional(S.Unknown),
           object_id: S.optional(S.String),
           object_type: S.optional(S.String),
-          related_logs: S.optional(S.NullOr(__S(2624, __c164, 0))),
+          related_logs: S.optional(S.NullOr(__S(2656, __c166, 0))),
           service_account_id: S.optional(S.NullOr(S.Number)),
           timestamp: S.optional(S.Number),
           user_id: S.optional(S.Number),
@@ -41700,7 +41973,7 @@ function __c164(j: number): any {
         }),
       ).annotate({ identifier: "AuditLogEntryRelatedLogsItem" });
     case 2:
-      return S.Array(__S(2625, __c164, 1));
+      return S.Array(__S(2657, __c166, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -41714,7 +41987,7 @@ function __c164(j: number): any {
           meta: S.optional(S.Unknown),
           object_id: S.optional(S.String),
           object_type: S.optional(S.String),
-          related_logs: S.optional(S.NullOr(__S(2626, __c164, 2))),
+          related_logs: S.optional(S.NullOr(__S(2658, __c166, 2))),
           service_account_id: S.optional(S.NullOr(S.Number)),
           timestamp: S.optional(S.Number),
           user_id: S.optional(S.Number),
@@ -41722,7 +41995,7 @@ function __c164(j: number): any {
         }),
       ).annotate({ identifier: "AuditLogEntry" });
     case 4:
-      return S.Array(__S(2627, __c164, 3));
+      return S.Array(__S(2659, __c166, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -41736,7 +42009,7 @@ function __c164(j: number): any {
           meta: S.optional(S.Unknown),
           object_id: S.optional(S.String),
           object_type: S.optional(S.String),
-          related_logs: S.optional(S.NullOr(__S(2628, __c164, 4))),
+          related_logs: S.optional(S.NullOr(__S(2660, __c166, 4))),
           service_account_id: S.optional(S.NullOr(S.Number)),
           timestamp: S.optional(S.Number),
           user_id: S.optional(S.Number),
@@ -41762,7 +42035,7 @@ function __c164(j: number): any {
       ).annotate({ identifier: "GetAccountAuditLogResponseUser" });
   }
 }
-function __c165(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41794,12 +42067,12 @@ function __c165(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          archived_message: S.optional(__S(2641, __c165, 1)),
+          archived_message: S.optional(__S(2673, __c167, 1)),
         }),
       ).annotate({ identifier: "GetArchivedMessageResponse" });
   }
 }
-function __c166(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41809,7 +42082,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "GetAssetRequest" });
   }
 }
-function __c167(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41819,7 +42092,7 @@ function __c167(j: number): any {
       ).annotate({ identifier: "GetAssetFolderRequest" });
   }
 }
-function __c168(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41830,12 +42103,12 @@ function __c168(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          broadcast: S.optional(__S(2706, __c169, 2)),
+          broadcast: S.optional(__S(2738, __c171, 2)),
         }),
       ).annotate({ identifier: "GetBroadcastResponse" });
   }
 }
-function __c169(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41845,27 +42118,27 @@ function __c169(j: number): any {
         }),
       ).annotate({ identifier: "GetBroadcastResponseBroadcastActionsItem" });
     case 1:
-      return S.Array(__S(2704, __c169, 0));
+      return S.Array(__S(2736, __c171, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(__S(2705, __c169, 1)),
+          actions: S.optional(__S(2737, __c171, 1)),
           active: S.optional(S.Boolean),
           created: S.optional(S.Number),
           deduplicate_id: S.optional(S.String),
           first_started: S.optional(S.Number),
           id: S.optional(S.Number),
-          msg_template_ids: S.optional(__S(2705, __c169, 1)),
+          msg_template_ids: S.optional(__S(2737, __c171, 1)),
           name: S.optional(S.String),
           state: S.optional(S.String),
-          tags: S.optional(__S(2560, __c160, 0)),
+          tags: S.optional(__S(2576, __c161, 0)),
           type: S.optional(S.String),
           updated: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetBroadcastResponseBroadcast" });
   }
 }
-function __c170(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41888,7 +42161,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "GetBroadcastActionResponse" });
   }
 }
-function __c171(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41912,7 +42185,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "GetBroadcastActionLanguageResponse" });
   }
 }
-function __c172(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41935,7 +42208,7 @@ function __c172(j: number): any {
       ).annotate({ identifier: "GetCampaignActionResponse" });
   }
 }
-function __c173(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41959,7 +42232,45 @@ function __c173(j: number): any {
       ).annotate({ identifier: "GetCampaignActionTranslationResponse" });
   }
 }
-function __c174(j: number): any {
+function __c176(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          body: S.optional(S.Unknown.pipe(T.HttpBody())),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/collections", code: 200 })),
+      ).annotate({ identifier: "AddCollectionRequest" });
+  }
+}
+function __c177(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          collection: S.optional(__S(2848, __c178, 0)),
+        }),
+      ).annotate({ identifier: "AddCollectionResponse" });
+  }
+}
+function __c178(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          bytes: S.optional(S.Number),
+          created_at: S.optional(S.Number),
+          delete_field: S.optional(S.String),
+          id: S.optional(S.Number),
+          key_field: S.optional(S.String),
+          name: S.optional(S.String),
+          rows: S.optional(S.Number),
+          schema: S.optional(__S(2576, __c161, 0)),
+          updated_at: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AddCollectionResponseCollection" });
+  }
+}
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41977,45 +42288,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "GetCampaignMessagesRequest" });
   }
 }
-function __c175(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          body: S.optional(S.Unknown.pipe(T.HttpBody())),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/collections", code: 200 })),
-      ).annotate({ identifier: "AddCollectionRequest" });
-  }
-}
-function __c176(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          collection: S.optional(__S(2832, __c177, 0)),
-        }),
-      ).annotate({ identifier: "AddCollectionResponse" });
-  }
-}
-function __c177(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          bytes: S.optional(S.Number),
-          created_at: S.optional(S.Number),
-          delete_field: S.optional(S.String),
-          id: S.optional(S.Number),
-          key_field: S.optional(S.String),
-          name: S.optional(S.String),
-          rows: S.optional(S.Number),
-          schema: S.optional(__S(2560, __c160, 0)),
-          updated_at: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "AddCollectionResponseCollection" });
-  }
-}
-function __c178(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42031,7 +42304,7 @@ function __c178(j: number): any {
       ).annotate({ identifier: "GetCampaignsResponse" });
   }
 }
-function __c179(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42048,16 +42321,16 @@ function __c179(j: number): any {
         }),
       ).annotate({ identifier: "GetChannelsResponseChannelsItem" });
     case 2:
-      return S.Array(__S(2865, __c179, 1));
+      return S.Array(__S(2897, __c181, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          channels: S.optional(__S(2866, __c179, 2)),
+          channels: S.optional(__S(2898, __c181, 2)),
         }),
       ).annotate({ identifier: "GetChannelsResponse" });
   }
 }
-function __c180(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42066,12 +42339,12 @@ function __c180(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ip_addresses: S.optional(__S(2560, __c160, 0)),
+          ip_addresses: S.optional(__S(2576, __c161, 0)),
         }),
       ).annotate({ identifier: "GetCioAllowlistResponse" });
   }
 }
-function __c181(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42081,13 +42354,13 @@ function __c181(j: number): any {
       ).annotate({ identifier: "GetCollectionRequest" });
   }
 }
-function __c182(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           collection_id: S.Number.pipe(T.Label()),
-          keys: S.optional(__S(2560, __c160, 0).pipe(T.Query(), T.CommaDelimited())),
+          keys: S.optional(__S(2576, __c161, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -42100,23 +42373,23 @@ function __c182(j: number): any {
       });
   }
 }
-function __c183(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/collections", code: 200 })),
       ).annotate({ identifier: "GetCollectionsRequest" });
     case 1:
-      return S.Array(__S(2832, __c177, 0));
+      return S.Array(__S(2848, __c178, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          collections: S.optional(__S(2929, __c183, 1)),
+          collections: S.optional(__S(2961, __c185, 1)),
         }),
       ).annotate({ identifier: "GetCollectionsResponse" });
   }
 }
-function __c184(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42126,7 +42399,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "GetCollectionSourceRequest" });
   }
 }
-function __c185(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42136,7 +42409,7 @@ function __c185(j: number): any {
       ).annotate({ identifier: "GetCollectionSyncRequest" });
   }
 }
-function __c186(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42158,8 +42431,8 @@ function __c186(j: number): any {
         S.Struct({
           collection_id: S.optional(S.Number),
           created_at: S.optional(S.String),
-          last_error: S.optional(__S(2976, __c186, 0)),
-          last_file: S.optional(__S(2977, __c186, 1)),
+          last_error: S.optional(__S(3008, __c188, 0)),
+          last_file: S.optional(__S(3009, __c188, 1)),
           next_run_at: S.optional(S.String),
           poll_hours: S.optional(S.Number),
           prefix: S.optional(S.String),
@@ -42171,12 +42444,12 @@ function __c186(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sync: S.optional(__S(2978, __c186, 2)),
+          sync: S.optional(__S(3010, __c188, 2)),
         }),
       ).annotate({ identifier: "GetCollectionSyncResponse" });
   }
 }
-function __c187(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42200,17 +42473,55 @@ function __c187(j: number): any {
         }),
       ).annotate({ identifier: "GetCollectionSyncRejectsResponseRejectsItem" });
     case 2:
-      return S.Array(__S(2993, __c187, 1));
+      return S.Array(__S(3025, __c189, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           next_cursor: S.optional(S.String),
-          rejects: S.optional(__S(2994, __c187, 2)),
+          rejects: S.optional(__S(3026, __c189, 2)),
         }),
       ).annotate({ identifier: "GetCollectionSyncRejectsResponse" });
   }
 }
-function __c188(j: number): any {
+function __c190(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          operations: __S(3040, __c190, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/live_notifications/batch", code: 200 })),
+      ).annotate({ identifier: "BatchLiveNotificationsRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          detail: S.String,
+          status: S.String,
+          source: S.optional(__S(0, __c0, 0)),
+        }),
+      ).annotate({ identifier: "BatchLiveNotificationsResponseResultsItemErrorsItem" });
+    case 3:
+      return S.Array(__S(3042, __c190, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+          errors: S.optional(__S(3043, __c190, 3)),
+          instance_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BatchLiveNotificationsResponseResultsItem" });
+    case 5:
+      return S.Array(__S(3044, __c190, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          results: __S(3045, __c190, 5),
+        }),
+      ).annotate({ identifier: "BatchLiveNotificationsResponse" });
+  }
+}
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42234,13 +42545,13 @@ function __c188(j: number): any {
         }),
       ).annotate({ identifier: "GetCollectionWriteResponseWriteItemsItem" });
     case 2:
-      return S.Array(__S(3009, __c188, 1));
+      return S.Array(__S(3057, __c191, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.String),
           id: S.optional(S.String),
-          items: S.optional(__S(3010, __c188, 2)),
+          items: S.optional(__S(3058, __c191, 2)),
           message: S.optional(S.String),
           state: S.optional(S.String),
         }),
@@ -42248,72 +42559,12 @@ function __c188(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          write: S.optional(__S(3011, __c188, 3)),
+          write: S.optional(__S(3059, __c191, 3)),
         }),
       ).annotate({ identifier: "GetCollectionWriteResponse" });
   }
 }
-function __c189(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          broadcast_id: S.Number.pipe(T.Label()),
-          action_id: S.Number.pipe(T.Label()),
-          period: S.optional(S.String.pipe(T.Query())),
-          steps: S.optional(S.Number.pipe(T.Query())),
-          type: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/broadcasts/{broadcast_id}/actions/{action_id}/metrics/links",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "BroadcastActionLinksRequest" });
-  }
-}
-function __c190(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          href: S.optional(S.String),
-          id: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "BroadcastActionLinksResponseLinksItemLink" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          clicked: S.optional(__S(2576, __c161, 0)),
-          human_clicked: S.optional(__S(2576, __c161, 0)),
-          machine_clicked: S.optional(__S(2576, __c161, 0)),
-        }),
-      ).annotate({ identifier: "BroadcastActionLinksResponseLinksItemMetricSeries" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          series: S.optional(__S(3041, __c190, 1)),
-        }),
-      ).annotate({ identifier: "BroadcastActionLinksResponseLinksItemMetric" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          link: S.optional(__S(3040, __c190, 0)),
-          metric: S.optional(__S(3042, __c190, 2)),
-        }),
-      ).annotate({ identifier: "BroadcastActionLinksResponseLinksItem" });
-    case 4:
-      return S.Array(__S(3043, __c190, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          links: S.optional(__S(3044, __c190, 4)),
-        }),
-      ).annotate({ identifier: "BroadcastActionLinksResponse" });
-  }
-}
-function __c191(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42336,12 +42587,12 @@ function __c191(j: number): any {
         S.Struct({
           category: S.optional(S.String),
           next: S.optional(S.String),
-          suppressions: S.optional(__S(3073, __c192, 1)),
+          suppressions: S.optional(__S(3089, __c193, 1)),
         }),
       ).annotate({ identifier: "GetDomainSuppressionsByTypeResponse" });
   }
 }
-function __c192(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42353,10 +42604,10 @@ function __c192(j: number): any {
         }),
       ).annotate({ identifier: "GetDomainSuppressionsByTypeResponseSuppressionsItem" });
     case 1:
-      return S.Array(__S(3072, __c192, 0));
+      return S.Array(__S(3088, __c193, 0));
   }
 }
-function __c193(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42366,7 +42617,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "GetExportRequest" });
   }
 }
-function __c194(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42402,12 +42653,12 @@ function __c194(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          import: __S(3105, __c194, 1),
+          import: __S(3121, __c195, 1),
         }),
       ).annotate({ identifier: "GetImportResponse" });
   }
 }
-function __c195(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42432,7 +42683,7 @@ function __c195(j: number): any {
           expires_at: S.optional(S.NullOr(S.Number)),
           failure_reason: S.optional(S.NullOr(S.String)),
           instance_id: S.optional(S.String),
-          last_delivery: S.optional(S.NullOr(__S(3121, __c195, 1))),
+          last_delivery: S.optional(S.NullOr(__S(3137, __c196, 1))),
           notification_type: S.optional(S.String),
           platform: S.optional(S.String),
           started_at: S.optional(S.Number),
@@ -42441,7 +42692,7 @@ function __c195(j: number): any {
       ).annotate({ identifier: "GetLiveNotificationResponse" });
   }
 }
-function __c196(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42453,12 +42704,12 @@ function __c196(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(__S(611, __c38, 3)),
+          message: S.optional(__S(787, __c49, 3)),
         }),
       ).annotate({ identifier: "GetMessageResponse" });
   }
 }
-function __c197(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42477,7 +42728,7 @@ function __c197(j: number): any {
       ).annotate({ identifier: "GetNewsletterLinksRequest" });
   }
 }
-function __c198(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42492,24 +42743,24 @@ function __c198(j: number): any {
       ).annotate({ identifier: "GetNewsletterMetricsRequest" });
   }
 }
-function __c199(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          series: S.optional(__S(3280, __c205, 0)),
+          series: S.optional(__S(3568, __c223, 0)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetNewsletterMetricsResponseMetric" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metric: S.optional(__S(3184, __c199, 0)),
+          metric: S.optional(__S(3200, __c200, 0)),
         }),
       ).annotate({ identifier: "GetNewsletterMetricsResponse" });
   }
 }
-function __c200(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42527,7 +42778,7 @@ function __c200(j: number): any {
       ).annotate({ identifier: "GetNewsletterMsgMetaRequest" });
   }
 }
-function __c201(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42535,36 +42786,6 @@ function __c201(j: number): any {
           newsletter_id: S.Number.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/v1/newsletters/{newsletter_id}", code: 200 })),
       ).annotate({ identifier: "GetNewslettersRequest" });
-  }
-}
-function __c202(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          newsletter_id: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/newsletters/{newsletter_id}/test_groups", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetNewsletterTestGroupsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          content_ids: S.optional(__S(2560, __c160, 0)),
-          id: S.optional(S.Number),
-          label: S.optional(S.String),
-          name: S.optional(S.String),
-          winner: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GetNewsletterTestGroupsResponseTestGroupsItem" });
-    case 2:
-      return S.Array(__S(3233, __c202, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          test_groups: S.optional(__S(3234, __c202, 2)),
-        }),
-      ).annotate({ identifier: "GetNewsletterTestGroupsResponse" });
   }
 }
 function __c203(j: number): any {
@@ -42580,18 +42801,11 @@ function __c203(j: number): any {
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/v1/broadcasts/{broadcast_id}/actions/{action_id}/metrics",
+            uri: "/v1/broadcasts/{broadcast_id}/actions/{action_id}/metrics/links",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "BroadcastActionMetricsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          language_variants: S.optional(__S(3297, __c206, 1)),
-          metric: S.optional(__S(3264, __c204, 0)),
-        }),
-      ).annotate({ identifier: "BroadcastActionMetricsResponse" });
+      ).annotate({ identifier: "BroadcastActionLinksRequest" });
   }
 }
 function __c204(j: number): any {
@@ -42599,9 +42813,39 @@ function __c204(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          series: S.optional(__S(3280, __c205, 0)),
+          href: S.optional(S.String),
+          id: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "BroadcastActionMetricsResponseMetric" });
+      ).annotate({ identifier: "BroadcastActionLinksResponseLinksItemLink" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          clicked: S.optional(__S(2592, __c162, 0)),
+          human_clicked: S.optional(__S(2592, __c162, 0)),
+          machine_clicked: S.optional(__S(2592, __c162, 0)),
+        }),
+      ).annotate({ identifier: "BroadcastActionLinksResponseLinksItemMetricSeries" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          series: S.optional(__S(3265, __c204, 1)),
+        }),
+      ).annotate({ identifier: "BroadcastActionLinksResponseLinksItemMetric" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          link: S.optional(__S(3264, __c204, 0)),
+          metric: S.optional(__S(3266, __c204, 2)),
+        }),
+      ).annotate({ identifier: "BroadcastActionLinksResponseLinksItem" });
+    case 4:
+      return S.Array(__S(3267, __c204, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(__S(3268, __c204, 4)),
+        }),
+      ).annotate({ identifier: "BroadcastActionLinksResponse" });
   }
 }
 function __c205(j: number): any {
@@ -42609,51 +42853,32 @@ function __c205(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          attempted: S.optional(__S(2576, __c161, 0)),
-          bounced: S.optional(__S(2576, __c161, 0)),
-          clicked: S.optional(__S(2576, __c161, 0)),
-          converted: S.optional(__S(2576, __c161, 0)),
-          created: S.optional(__S(2576, __c161, 0)),
-          deferred: S.optional(__S(2576, __c161, 0)),
-          delivered: S.optional(__S(2576, __c161, 0)),
-          drafted: S.optional(__S(2576, __c161, 0)),
-          failed: S.optional(__S(2576, __c161, 0)),
-          human_clicked: S.optional(__S(2576, __c161, 0)),
-          human_opened: S.optional(__S(2576, __c161, 0)),
-          link_untracked: S.optional(__S(2576, __c161, 0)),
-          machine_clicked: S.optional(__S(2576, __c161, 0)),
-          open_untracked: S.optional(__S(2576, __c161, 0)),
-          opened: S.optional(__S(2576, __c161, 0)),
-          prefetch_opened: S.optional(__S(2576, __c161, 0)),
-          replied: S.optional(__S(2576, __c161, 0)),
-          sent: S.optional(__S(2576, __c161, 0)),
-          spammed: S.optional(__S(2576, __c161, 0)),
-          suppressed: S.optional(__S(2576, __c161, 0)),
-          topic_unsubscribed: S.optional(__S(2576, __c161, 0)),
-          tracking_consent_denied: S.optional(__S(2576, __c161, 0)),
-          tracking_consent_granted: S.optional(__S(2576, __c161, 0)),
-          undeliverable: S.optional(__S(2576, __c161, 0)),
-          unsubscribed: S.optional(__S(2576, __c161, 0)),
-          untracked: S.optional(__S(2576, __c161, 0)),
+          newsletter_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/newsletters/{newsletter_id}/test_groups", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetNewsletterTestGroupsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          content_ids: S.optional(__S(2576, __c161, 0)),
+          id: S.optional(S.Number),
+          label: S.optional(S.String),
+          name: S.optional(S.String),
+          winner: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "BroadcastActionMetricsResponseLanguageVariantsValueSeries" });
+      ).annotate({ identifier: "GetNewsletterTestGroupsResponseTestGroupsItem" });
+    case 2:
+      return S.Array(__S(3281, __c205, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          test_groups: S.optional(__S(3282, __c205, 2)),
+        }),
+      ).annotate({ identifier: "GetNewsletterTestGroupsResponse" });
   }
 }
 function __c206(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          default: S.optional(S.Boolean),
-          language: S.optional(S.String),
-          series: S.optional(__S(3280, __c205, 0)),
-        }),
-      ).annotate({ identifier: "BroadcastActionMetricsResponseLanguageVariantsValue" });
-    case 1:
-      return S.Record(S.String, __S(3296, __c206, 0));
-  }
-}
-function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42670,7 +42895,7 @@ function __c207(j: number): any {
       ).annotate({ identifier: "GetNewsletterVariantRequest" });
   }
 }
-function __c208(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42701,17 +42926,17 @@ function __c208(j: number): any {
       ).annotate({ identifier: "GetNewsletterVariantResponseContent" });
   }
 }
-function __c209(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(3328, __c208, 0)),
+          content: S.optional(__S(3312, __c207, 0)),
         }),
       ).annotate({ identifier: "GetNewsletterVariantResponse" });
   }
 }
-function __c210(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42728,7 +42953,7 @@ function __c210(j: number): any {
       ).annotate({ identifier: "GetNewsletterVariantTranslationRequest" });
   }
 }
-function __c211(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42746,7 +42971,7 @@ function __c211(j: number): any {
       ).annotate({ identifier: "GetNewsletterVariantTranslationTestRequest" });
   }
 }
-function __c212(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42774,26 +42999,26 @@ function __c212(j: number): any {
       return S.suspend(() =>
         S.Struct({
           attributes: S.optional(__S(16, __c1, 0)),
-          identifiers: S.optional(__S(3393, __c212, 1)),
+          identifiers: S.optional(__S(3377, __c211, 1)),
           object_type_id: S.optional(S.String),
-          timestamps: S.optional(__S(3408, __c213, 0)),
+          timestamps: S.optional(__S(3392, __c212, 0)),
         }),
       ).annotate({ identifier: "GetObjectAttributesResponseObject" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          object: S.optional(__S(3394, __c212, 2)),
+          object: S.optional(__S(3378, __c211, 2)),
         }),
       ).annotate({ identifier: "GetObjectAttributesResponse" });
   }
 }
-function __c213(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Number);
   }
 }
-function __c214(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42822,23 +43047,23 @@ function __c214(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          identifiers: S.optional(__S(3425, __c214, 1)),
+          identifiers: S.optional(__S(3409, __c213, 1)),
           object_type_disabled: S.optional(S.Boolean),
           object_type_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetObjectRelationshipsResponseCioRelationshipsItem" });
     case 3:
-      return S.Array(__S(3426, __c214, 2));
+      return S.Array(__S(3410, __c213, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          cio_relationships: S.optional(__S(3427, __c214, 3)),
+          cio_relationships: S.optional(__S(3411, __c213, 3)),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetObjectRelationshipsResponse" });
   }
 }
-function __c215(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42850,18 +43075,18 @@ function __c215(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v1/objects", code: 200 })),
       ).annotate({ identifier: "GetObjectsFilterRequest" });
     case 1:
-      return S.Array(__S(3456, __c216, 0));
+      return S.Array(__S(3440, __c215, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          identifiers: S.optional(__S(3441, __c215, 1)),
-          ids: S.optional(__S(2560, __c160, 0)),
+          identifiers: S.optional(__S(3425, __c214, 1)),
+          ids: S.optional(__S(2576, __c161, 0)),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetObjectsFilterResponse" });
   }
 }
-function __c216(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42872,7 +43097,7 @@ function __c216(j: number): any {
       ).annotate({ identifier: "GetObjectsFilterResponseIdentifiersItem" });
   }
 }
-function __c217(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42891,16 +43116,16 @@ function __c217(j: number): any {
         }),
       ).annotate({ identifier: "GetObjectTypesResponseTypesItem" });
     case 2:
-      return S.Array(__S(3473, __c217, 1));
+      return S.Array(__S(3457, __c216, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          types: S.optional(__S(3474, __c217, 2)),
+          types: S.optional(__S(3458, __c216, 2)),
         }),
       ).annotate({ identifier: "GetObjectTypesResponse" });
   }
 }
-function __c218(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42915,21 +43140,21 @@ function __c218(j: number): any {
         S.Struct({
           cio_id: S.optional(S.String),
           customer_id: S.optional(S.String),
-          optouts: S.optional(__S(3505, __c219, 1)),
+          optouts: S.optional(__S(3489, __c218, 1)),
         }),
       ).annotate({ identifier: "GetOptoutsResponseOptoutsItem" });
     case 2:
-      return S.Array(__S(3489, __c218, 1));
+      return S.Array(__S(3473, __c217, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           next: S.optional(S.String),
-          optouts: S.optional(__S(3490, __c218, 2)),
+          optouts: S.optional(__S(3474, __c217, 2)),
         }),
       ).annotate({ identifier: "GetOptoutsResponse" });
   }
 }
-function __c219(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42939,29 +43164,29 @@ function __c219(j: number): any {
         }),
       ).annotate({ identifier: "GetOptoutsResponseOptoutsItemOptoutsItem" });
     case 1:
-      return S.Array(__S(3504, __c219, 0));
+      return S.Array(__S(3488, __c218, 0));
   }
 }
-function __c220(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id_type: S.optional(S.String.pipe(T.Query())),
-          ids: __S(2560, __c160, 0),
+          ids: __S(2576, __c161, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v1/customers/attributes", code: 200 })),
       ).annotate({ identifier: "GetPeopleByIdRequest" });
     case 1:
-      return S.Array(__S(3542, __c221, 6));
+      return S.Array(__S(3526, __c220, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          customers: S.optional(__S(3521, __c220, 1)),
+          customers: S.optional(__S(3505, __c219, 1)),
         }),
       ).annotate({ identifier: "GetPeopleByIdResponse" });
   }
 }
-function __c221(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43000,13 +43225,13 @@ function __c221(j: number): any {
         S.Struct({
           id: S.String,
           platform: S.String,
-          attributes: S.optional(__S(3537, __c221, 1)),
+          attributes: S.optional(__S(3521, __c220, 1)),
           last_used: S.optional(S.Number),
           token_type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetPeopleByIdResponseCustomersItemCustomerDevicesItem" });
     case 3:
-      return S.Array(__S(3538, __c221, 2));
+      return S.Array(__S(3522, __c220, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -43023,23 +43248,109 @@ function __c221(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(3536, __c221, 0)),
-          devices: S.optional(__S(3539, __c221, 3)),
+          attributes: S.optional(__S(3520, __c220, 0)),
+          devices: S.optional(__S(3523, __c220, 3)),
           id: S.optional(S.String),
-          identifiers: S.optional(__S(624, __c39, 0)),
-          timestamps: S.optional(__S(3540, __c221, 4)),
+          identifiers: S.optional(__S(800, __c50, 0)),
+          timestamps: S.optional(__S(3524, __c220, 4)),
           unsubscribed: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetPeopleByIdResponseCustomersItemCustomer" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          customer: S.optional(__S(3541, __c221, 5)),
+          customer: S.optional(__S(3525, __c220, 5)),
         }),
       ).annotate({ identifier: "GetPeopleByIdResponseCustomersItem" });
   }
 }
+function __c221(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          broadcast_id: S.Number.pipe(T.Label()),
+          action_id: S.Number.pipe(T.Label()),
+          period: S.optional(S.String.pipe(T.Query())),
+          steps: S.optional(S.Number.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/broadcasts/{broadcast_id}/actions/{action_id}/metrics",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BroadcastActionMetricsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          language_variants: S.optional(__S(3585, __c224, 1)),
+          metric: S.optional(__S(3552, __c222, 0)),
+        }),
+      ).annotate({ identifier: "BroadcastActionMetricsResponse" });
+  }
+}
 function __c222(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          series: S.optional(__S(3568, __c223, 0)),
+        }),
+      ).annotate({ identifier: "BroadcastActionMetricsResponseMetric" });
+  }
+}
+function __c223(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          attempted: S.optional(__S(2592, __c162, 0)),
+          bounced: S.optional(__S(2592, __c162, 0)),
+          clicked: S.optional(__S(2592, __c162, 0)),
+          converted: S.optional(__S(2592, __c162, 0)),
+          created: S.optional(__S(2592, __c162, 0)),
+          deferred: S.optional(__S(2592, __c162, 0)),
+          delivered: S.optional(__S(2592, __c162, 0)),
+          drafted: S.optional(__S(2592, __c162, 0)),
+          failed: S.optional(__S(2592, __c162, 0)),
+          human_clicked: S.optional(__S(2592, __c162, 0)),
+          human_opened: S.optional(__S(2592, __c162, 0)),
+          link_untracked: S.optional(__S(2592, __c162, 0)),
+          machine_clicked: S.optional(__S(2592, __c162, 0)),
+          open_untracked: S.optional(__S(2592, __c162, 0)),
+          opened: S.optional(__S(2592, __c162, 0)),
+          prefetch_opened: S.optional(__S(2592, __c162, 0)),
+          replied: S.optional(__S(2592, __c162, 0)),
+          sent: S.optional(__S(2592, __c162, 0)),
+          spammed: S.optional(__S(2592, __c162, 0)),
+          suppressed: S.optional(__S(2592, __c162, 0)),
+          topic_unsubscribed: S.optional(__S(2592, __c162, 0)),
+          tracking_consent_denied: S.optional(__S(2592, __c162, 0)),
+          tracking_consent_granted: S.optional(__S(2592, __c162, 0)),
+          undeliverable: S.optional(__S(2592, __c162, 0)),
+          unsubscribed: S.optional(__S(2592, __c162, 0)),
+          untracked: S.optional(__S(2592, __c162, 0)),
+        }),
+      ).annotate({ identifier: "BroadcastActionMetricsResponseLanguageVariantsValueSeries" });
+  }
+}
+function __c224(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.optional(S.Boolean),
+          language: S.optional(S.String),
+          series: S.optional(__S(3568, __c223, 0)),
+        }),
+      ).annotate({ identifier: "BroadcastActionMetricsResponseLanguageVariantsValue" });
+    case 1:
+      return S.Record(S.String, __S(3584, __c224, 0));
+  }
+}
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43050,36 +43361,18 @@ function __c222(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(3568, __c223, 0)),
+          results: S.optional(__S(3616, __c226, 0)),
         }),
       ).annotate({ identifier: "GetPeopleEmailResponse" });
   }
 }
-function __c223(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(624, __c39, 0));
+      return S.Array(__S(800, __c50, 0));
   }
 }
-function __c224(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          broadcast_id: S.Number.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/broadcasts/{broadcast_id}/actions", code: 200 })),
-      ).annotate({ identifier: "BroadcastActionsRequest" });
-    case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          actions: S.optional(__S(3585, __c224, 1)),
-        }),
-      ).annotate({ identifier: "BroadcastActionsResponse" });
-  }
-}
-function __c225(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43092,14 +43385,14 @@ function __c225(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          identifiers: S.optional(__S(3568, __c223, 0)),
-          ids: S.optional(__S(2560, __c160, 0)),
+          identifiers: S.optional(__S(3616, __c226, 0)),
+          ids: S.optional(__S(2576, __c161, 0)),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetPeopleFilterResponse" });
   }
 }
-function __c226(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43118,7 +43411,7 @@ function __c226(j: number): any {
       return S.suspend(() =>
         S.Struct({
           customer_id: S.optional(S.NullOr(S.String)),
-          customer_identifiers: S.optional(__S(624, __c39, 0)),
+          customer_identifiers: S.optional(__S(800, __c50, 0)),
           data: S.optional(S.Unknown),
           delivery_id: S.optional(S.String),
           delivery_type: S.optional(S.String),
@@ -43130,16 +43423,16 @@ function __c226(j: number): any {
         }),
       ).annotate({ identifier: "GetPersonActivitiesResponseActivitiesItem" });
     case 2:
-      return S.Array(__S(3617, __c226, 1));
+      return S.Array(__S(3649, __c228, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          activities: S.optional(__S(3618, __c226, 2)),
+          activities: S.optional(__S(3650, __c228, 2)),
         }),
       ).annotate({ identifier: "GetPersonActivitiesResponse" });
   }
 }
-function __c227(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43152,7 +43445,7 @@ function __c227(j: number): any {
       ).annotate({ identifier: "GetPersonAttributesRequest" });
   }
 }
-function __c228(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43185,7 +43478,7 @@ function __c228(j: number): any {
           failure_message: S.optional(S.NullOr(S.String)),
           forgotten: S.optional(S.Boolean),
           id: S.optional(S.String),
-          metrics: S.optional(__S(3649, __c228, 1)),
+          metrics: S.optional(__S(3681, __c230, 1)),
           msg_template_id: S.optional(S.String),
           newsletter_id: S.optional(S.NullOr(S.Number)),
           recipient: S.optional(S.String),
@@ -43194,16 +43487,16 @@ function __c228(j: number): any {
         }),
       ).annotate({ identifier: "GetPersonMessagesResponseMessagesItem" });
     case 3:
-      return S.Array(__S(3650, __c228, 2));
+      return S.Array(__S(3682, __c230, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          messages: S.optional(__S(3651, __c228, 3)),
+          messages: S.optional(__S(3683, __c230, 3)),
         }),
       ).annotate({ identifier: "GetPersonMessagesResponse" });
   }
 }
-function __c229(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43215,12 +43508,12 @@ function __c229(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          optouts: S.optional(__S(3505, __c219, 1)),
+          optouts: S.optional(__S(3489, __c218, 1)),
         }),
       ).annotate({ identifier: "GetPersonOptoutsResponse" });
   }
 }
-function __c230(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43237,23 +43530,23 @@ function __c230(j: number): any {
       return S.suspend(() =>
         S.Struct({
           attributes: S.optional(__S(16, __c1, 0)),
-          identifiers: S.optional(__S(3456, __c216, 0)),
+          identifiers: S.optional(__S(3440, __c215, 0)),
           object_type_id: S.optional(S.Number),
-          timestamps: S.optional(__S(3408, __c213, 0)),
+          timestamps: S.optional(__S(3392, __c212, 0)),
         }),
       ).annotate({ identifier: "GetPersonRelationshipsResponseCioRelationshipsItem" });
     case 2:
-      return S.Array(__S(3681, __c230, 1));
+      return S.Array(__S(3713, __c232, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          cio_relationships: S.optional(__S(3682, __c230, 2)),
+          cio_relationships: S.optional(__S(3714, __c232, 2)),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetPersonRelationshipsResponse" });
   }
 }
-function __c231(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43271,16 +43564,16 @@ function __c231(j: number): any {
         }),
       ).annotate({ identifier: "GetPersonSegmentsResponseSegmentsItem" });
     case 2:
-      return S.Array(__S(3697, __c231, 1));
+      return S.Array(__S(3729, __c233, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          segments: S.optional(__S(3698, __c231, 2)),
+          segments: S.optional(__S(3730, __c233, 2)),
         }),
       ).annotate({ identifier: "GetPersonSegmentsResponse" });
   }
 }
-function __c232(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43313,26 +43606,26 @@ function __c232(j: number): any {
         }),
       ).annotate({ identifier: "GetPersonSubscriptionPreferencesResponseCustomerTopicsItem" });
     case 3:
-      return S.Array(__S(3714, __c232, 2));
+      return S.Array(__S(3746, __c234, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          header: S.optional(__S(3713, __c232, 1)),
+          header: S.optional(__S(3745, __c234, 1)),
           id: S.optional(S.NullOr(S.String)),
-          identifiers: S.optional(__S(624, __c39, 0)),
-          topics: S.optional(__S(3715, __c232, 3)),
+          identifiers: S.optional(__S(800, __c50, 0)),
+          topics: S.optional(__S(3747, __c234, 3)),
           unsubscribed: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetPersonSubscriptionPreferencesResponseCustomer" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          customer: S.optional(__S(3716, __c232, 4)),
+          customer: S.optional(__S(3748, __c234, 4)),
         }),
       ).annotate({ identifier: "GetPersonSubscriptionPreferencesResponse" });
   }
 }
-function __c233(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43340,25 +43633,6 @@ function __c233(j: number): any {
           segment_id: S.Number.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/v1/segments/{segment_id}", code: 200 })),
       ).annotate({ identifier: "GetSegmentRequest" });
-  }
-}
-function __c234(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          segment_id: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/segments/{segment_id}/customer_count", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetSegmentCountRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.optional(S.Number),
-          segment_id: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GetSegmentCountResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
