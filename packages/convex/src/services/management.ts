@@ -795,8 +795,8 @@ export type ListAuditLogEventsRequestAction =
   | "team:wildcardDomain:delete"
   | "deployment:backups:create"
   | "deployment:backups:import"
-  | "deployment:backups:configurePeriodic"
-  | "deployment:backups:disablePeriodic"
+  | "deployment:backups:configureSchedule"
+  | "deployment:backups:disableSchedule"
   | "deployment:backups:delete"
   | "team:disableExceedingSpendingLimits"
   | "billing:spendingLimit:update"
@@ -830,7 +830,9 @@ export type ListAuditLogEventsRequestAction =
   | "customRole:update"
   | "customRole:delete"
   | "agent:authorize"
-  | "agent:delete";
+  | "agent:delete"
+  | "deployment:backups:configurePeriodic"
+  | "deployment:backups:disablePeriodic";
 export interface ListAuditLogEventsRequest {
   /** Team ID */
   teamId: number;
@@ -932,8 +934,8 @@ export type AuditLogEventResponseAction =
   | "team:wildcardDomain:delete"
   | "deployment:backups:create"
   | "deployment:backups:import"
-  | "deployment:backups:configurePeriodic"
-  | "deployment:backups:disablePeriodic"
+  | "deployment:backups:configureSchedule"
+  | "deployment:backups:disableSchedule"
   | "deployment:backups:delete"
   | "team:disableExceedingSpendingLimits"
   | "billing:spendingLimit:update"
