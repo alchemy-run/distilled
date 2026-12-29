@@ -848,3 +848,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-surrealdb-cloud.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/app-store-connect/specs/spec-mirror-app-store-connect"]
+	path = packages/app-store-connect/specs/spec-mirror-app-store-connect
+	url = https://github.com/distilled-mirror/spec-mirror-app-store-connect.git
+	ignore = dirty
+	shallow = true
