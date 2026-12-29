@@ -766,6 +766,8 @@ export interface GetVmResponse {
   rdpPort: number;
   rdpDisabled: boolean;
   rdpPasswordSet: boolean;
+  /** Why the machine is `failed`: a sentence from the step that failed it ("the create failed: ...", "Windows didn't report ready within 15 minutes ..."). "" when it isn't failed, failed with no reason given (before every node of the cluster could record one), or on a server from before this field. */
+  failureReason: string;
 }
 export interface CreateVmResponse {
   vmId: string;
@@ -1585,6 +1587,8 @@ export interface GetVmResponse2 {
   rdpPort: number;
   rdpDisabled: boolean;
   rdpPasswordSet: boolean;
+  /** Why the machine is `failed`: a sentence from the step that failed it ("the create failed: ...", "Windows didn't report ready within 15 minutes ..."). "" when it isn't failed, failed with no reason given (before every node of the cluster could record one), or on a server from before this field. */
+  failureReason: string;
 }
 export interface GetVmUsageRequest {
   /** Machine name or id. A machine that no longer exists is found in the usage history of `org`, by its id or a name it had; when several deleted machines had that name the call fails listing their ids. */
@@ -7215,6 +7219,7 @@ function __c88(j: number): any {
           rdpPort: S.Number,
           rdpDisabled: S.Boolean,
           rdpPasswordSet: S.Boolean,
+          failureReason: S.String,
         }),
       ).annotate({ identifier: "GetVmResponse" });
   }
