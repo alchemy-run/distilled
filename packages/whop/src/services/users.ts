@@ -936,6 +936,8 @@ export interface UserPreferences {
   bounty_worker_onboarding_dismissed: boolean;
   /** Whether incoming funds, including pending balance, are automatically moved to the user's personal cards balance. `false` when the user has no cards balance. */
   cards_auto_top_up: boolean;
+  /** First message that each new lead receives from the user as a Whop partner. `null` when Whop sends its standard message. */
+  partner_lead_message: string | null;
   /** Whether to show the whops the user joined on their profile. */
   show_joined_whops: boolean;
   /** Whether other people can see the user's Whop Level. Set to `false` to hide it. */
@@ -1265,6 +1267,8 @@ export interface UpdateUserPreferencesRequest {
   bounty_worker_onboarding_dismissed?: boolean | undefined;
   /** Whether incoming funds, including pending balance, are automatically moved to the user's personal cards balance. Requires a cards balance and the `payout:account:update` permission. */
   cards_auto_top_up?: boolean | undefined;
+  /** First message that each new lead receives from the user as a Whop partner. Use `null` to send Whop's standard message. */
+  partner_lead_message?: string | null | undefined;
   /** Whether to show the whops the user joined on their profile. */
   show_joined_whops?: boolean | undefined;
   /** Whether other people can see the user's Whop Level. Set to `false` to hide it. */
@@ -1823,6 +1827,7 @@ function __c4(j: number): any {
         S.Struct({
           bounty_worker_onboarding_dismissed: S.Boolean,
           cards_auto_top_up: S.Boolean,
+          partner_lead_message: S.NullOr(S.String),
           show_joined_whops: S.Boolean,
           show_level: S.Boolean,
           show_location: S.Boolean,
@@ -2150,6 +2155,7 @@ function __c18(j: number): any {
         S.Struct({
           bounty_worker_onboarding_dismissed: S.optional(S.Boolean),
           cards_auto_top_up: S.optional(S.Boolean),
+          partner_lead_message: S.optional(S.NullOr(S.String)),
           show_joined_whops: S.optional(S.Boolean),
           show_level: S.optional(S.Boolean),
           show_location: S.optional(S.Boolean),

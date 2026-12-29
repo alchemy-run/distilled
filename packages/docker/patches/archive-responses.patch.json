@@ -1,0 +1,86 @@
+{
+  "description": "The Docker Engine API v1.57 Swagger describes GET /containers/{id}/archive as application/x-tar and GET /containers/{id}/export as application/octet-stream but omits their response schemas. Moby's CopyFromContainer and ContainerStatPath read X-Docker-Container-Path-Stat on GET and HEAD archive responses; it is a base64-encoded JSON string. Model the tar streams and preserve that header without decoding it. HEAD is metadata only. See https://docs.docker.com/reference/api/engine/version/v1.57/, https://github.com/moby/moby/blob/21e3f5ed3f80b7a60086050a725a130227d4bffc/client/container_copy.go#L28-L142 and https://github.com/moby/moby/blob/21e3f5ed3f80b7a60086050a725a130227d4bffc/client/container_export.go#L20-L37.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ArchiveContainerResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Tar archive of the requested path."
+            }
+          },
+          "xDockerContainerPathStat": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "X-Docker-Container-Path-Stat",
+              "smithy.api#documentation": "Base64-encoded JSON filesystem information about the path."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.docker.engine#ContainerArchive/output/target",
+      "value": "com.docker.engine#ArchiveContainerResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ContainerArchiveInfoResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "xDockerContainerPathStat": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "X-Docker-Container-Path-Stat",
+              "smithy.api#documentation": "Base64-encoded JSON filesystem information about the path."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.docker.engine#ContainerArchiveInfo/output/target",
+      "value": "com.docker.engine#ContainerArchiveInfoResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ExportContainerResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Tar archive of the container filesystem."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.docker.engine#ContainerExport/output/target",
+      "value": "com.docker.engine#ExportContainerResponse"
+    }
+  ]
+}
