@@ -9683,6 +9683,16 @@ export interface AlertScheduleRestriction {
 export type AlertInvestigationInconclusiveActionEnum = "notify" | "suppress";
 /** When each infrastructure-as-code client last read or changed this alert, keyed by client name, such as `terraform`. A Terraform run reads every alert it manages, so a recent time means Terraform still manages the alert. Empty when no such client has read or changed it. A Terraform provider older than 1.1.6 also stamps an alert when a plan imports it, even if nobody applies that import. */
 export type AlertManagedViaMap = { [key: string]: string | undefined };
+export interface AlertSameCheck {
+  /** The oldest other enabled alert in the project that runs the same check. */
+  id: string;
+  /** That alert's name. */
+  name: string;
+  /** That alert's page. */
+  url: string;
+  /** How many enabled alerts in the project run this check, this one included. Counting stops at the limit of 5: a create past it is refused. */
+  copies: number;
+}
 export interface Alert {
   id?: string | undefined;
   created_by?: UserBasic | null | undefined;
@@ -9745,6 +9755,8 @@ export interface Alert {
   search_match_type?: SearchMatchTypeEnum | null | undefined;
   /** When each infrastructure-as-code client last read or changed this alert, keyed by client name, such as `terraform`. A Terraform run reads every alert it manages, so a recent time means Terraform still manages the alert. Empty when no such client has read or changed it. A Terraform provider older than 1.1.6 also stamps an alert when a plan imports it, even if nobody applies that import. */
   managed_via: AlertManagedViaMap;
+  /** Set on create when other enabled alerts in the project already run the same check: the same insight, threshold and schedule, whatever the names and destinations. Null otherwise. To send one check to more places, add destinations to one alert. A create past 5 copies is refused. */
+  same_check_as: AlertSameCheck | null;
 }
 export type ThresholdWithAlertAlertsList = Array<Alert>;
 export interface ThresholdWithAlert {
@@ -10344,7 +10356,7 @@ export const getInsightsThreshold: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<GetInsightsThresholdRequest>,
-  output: __S(173, __c5, 13) as any as S.Schema<ThresholdWithAlert>,
+  output: __S(174, __c5, 14) as any as S.Schema<ThresholdWithAlert>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -10818,6 +10830,15 @@ function __c5(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          name: S.String,
+          url: S.String,
+          copies: S.Number,
+        }),
+      ).annotate({ identifier: "AlertSameCheck" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
           id: S.optional(S.String),
           created_by: S.optional(S.NullOr(__S(864, __c27, 0))),
           created_at: S.optional(S.String),
@@ -10852,18 +10873,19 @@ function __c5(j: number): any {
           investigation_inconclusive_action: S.optional(S.String),
           search_match_type: S.optional(S.NullOr(S.String)),
           managed_via: __S(896, __c28, 0),
+          same_check_as: S.NullOr(__S(171, __c5, 11)),
         }),
       ).annotate({ identifier: "Alert" });
-    case 12:
-      return S.Array(__S(171, __c5, 11));
     case 13:
+      return S.Array(__S(172, __c5, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           created_at: S.optional(S.String),
           name: S.optional(S.String),
           configuration: S.optional(__S(161, __c5, 1)),
-          alerts: S.optional(__S(172, __c5, 12)),
+          alerts: S.optional(__S(173, __c5, 13)),
         }),
       ).annotate({ identifier: "ThresholdWithAlert" });
   }
@@ -11263,7 +11285,7 @@ function __c19(j: number): any {
         ),
       ).annotate({ identifier: "ListInsightsThresholdsRequest" });
     case 1:
-      return S.Array(__S(173, __c5, 13));
+      return S.Array(__S(174, __c5, 14));
     case 2:
       return S.suspend(() =>
         S.Struct({
