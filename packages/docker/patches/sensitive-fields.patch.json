@@ -1,0 +1,50 @@
+{
+  "description": "Docker Engine API v1.57 describes registry authentication configurations, Swarm join tokens and unlock keys, CA signing private keys, and secret payloads, but the generated model does not mark these nine fields sensitive. Mark only these members (including the separate Swarm update CA configuration shape). Evidence: the official Swagger at mirror 79418fbccaf4efba08539131627875b35f045e25, https://docs.docker.com/reference/api/engine/version/v1.57/, and controlled synthetic SDK telemetry and wire probes on 2026-12-29.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ImageBuildRequest/members/xRegistryConfig/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#JoinTokens/members/Worker/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#JoinTokens/members/Manager/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#SwarmUnlockkeyResponse/members/UnlockKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#SwarmUnlockRequest/members/UnlockKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#SwarmSpecCAConfig/members/SigningCAKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#SwarmUpdateRequestCAConfig/members/SigningCAKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#SecretCreateRequest/members/Data/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#SecretUpdateRequest/members/Data/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

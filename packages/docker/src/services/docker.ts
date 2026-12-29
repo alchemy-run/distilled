@@ -1436,7 +1436,7 @@ export interface CreateSecretRequest {
   /** User-defined key/value metadata. */
   Labels?: CreateSecretRequestLabelsMap | undefined;
   /** Data is the data to store as a secret, formatted as a standard base64-encoded ([RFC 4648](https://tools.ietf.org/html/rfc4648#section-4)) string. It must be empty if the Driver field is set, in which case the data is loaded from an external secret store. The maximum allowed size is 500KB, as defined in [MaxSecretSize](https://pkg.go.dev/github.com/moby/swarmkit/v2@v2.0.0/api/validation#MaxSecretSize). This field is only used to _create_ a secret, and is not returned by other endpoints. */
-  Data?: string | undefined;
+  Data?: Redacted.Redacted<string> | undefined;
   /** Name of the secrets driver used to fetch the secret's value from an external secret store. */
   Driver?: Driver | undefined;
   /** Templating driver, if applicable Templating controls whether and how to evaluate the config payload as a template. If no driver is set, no templating is used. */
@@ -2436,7 +2436,7 @@ export interface ImageBuildRequest {
   /** Version of the builder backend to use. - `1` is the first generation classic (deprecated) builder in the Docker daemon (default) - `2` is [BuildKit](https://github.com/moby/buildkit) */
   version?: ImageBuildRequestVersion | (string & {}) | undefined;
   /** This is a base64-encoded JSON object with auth configurations for multiple registries that a build may refer to. The key is a registry URL, and the value is an auth configuration object, [as described in the authentication section](#section/Authentication). For example: ``` { "docker.example.com": { "username": "janedoe", "password": "hunter2" }, "https://index.docker.io/v1/": { "username": "mobydock", "password": "conta1n3rize14" } } ``` Only the registry domain name (and port if not the default 443) are required. However, for legacy reasons, the Docker Hub registry must be specified with both a `https://` prefix and a `/v1/` suffix even though Docker will prefer to use the v2 registry API. */
-  xRegistryConfig?: string | undefined;
+  xRegistryConfig?: Redacted.Redacted<string> | undefined;
   body?: RawBody | undefined;
 }
 export interface ImageBuildResponse {}
@@ -3629,7 +3629,7 @@ export interface SwarmSpecCAConfig {
   /** The desired signing CA certificate for all swarm node TLS leaf certificates, in PEM format. */
   SigningCACert?: string | undefined;
   /** The desired signing CA key for all swarm node TLS leaf certificates, in PEM format. */
-  SigningCAKey?: string | undefined;
+  SigningCAKey?: Redacted.Redacted<string> | undefined;
   /** An integer whose purpose is to force swarm to generate a new signing CA certificate and key, if none have been specified in `SigningCACert` and `SigningCAKey` */
   ForceRotate?: number | undefined;
 }
@@ -3695,9 +3695,9 @@ export type SwarmInspectResponseDefaultAddrPoolList = Array<string>;
 /** JoinTokens contains the tokens workers and managers need to join the swarm. */
 export interface JoinTokens {
   /** The token workers can use to join the swarm. */
-  Worker?: string | undefined;
+  Worker?: Redacted.Redacted<string> | undefined;
   /** The token managers can use to join the swarm. */
-  Manager?: string | undefined;
+  Manager?: Redacted.Redacted<string> | undefined;
 }
 export interface SwarmInspectResponse {
   /** The ID of the swarm. */
@@ -3722,7 +3722,7 @@ export interface SwarmInspectResponse {
 export interface SwarmUnlockkeyRequest {}
 export interface SwarmUnlockkeyResponse {
   /** The swarm's unlock key. */
-  UnlockKey?: string | undefined;
+  UnlockKey?: Redacted.Redacted<string> | undefined;
 }
 export interface SystemAuthRequest {
   username?: string | undefined;
@@ -4225,7 +4225,7 @@ export interface TaskLogsResponse {
 }
 export interface UnlockSwarmRequest {
   /** The swarm's unlock key. */
-  UnlockKey?: string | undefined;
+  UnlockKey?: Redacted.Redacted<string> | undefined;
 }
 export interface UnlockSwarmResponse {}
 export interface UnpauseContainerRequest {
@@ -4375,7 +4375,7 @@ export interface UpdateSecretRequest {
   /** User-defined key/value metadata. */
   Labels?: UpdateSecretRequestLabelsMap | undefined;
   /** Data is the data to store as a secret, formatted as a standard base64-encoded ([RFC 4648](https://tools.ietf.org/html/rfc4648#section-4)) string. It must be empty if the Driver field is set, in which case the data is loaded from an external secret store. The maximum allowed size is 500KB, as defined in [MaxSecretSize](https://pkg.go.dev/github.com/moby/swarmkit/v2@v2.0.0/api/validation#MaxSecretSize). This field is only used to _create_ a secret, and is not returned by other endpoints. */
-  Data?: string | undefined;
+  Data?: Redacted.Redacted<string> | undefined;
   /** Name of the secrets driver used to fetch the secret's value from an external secret store. */
   Driver?: Driver | undefined;
   /** Templating driver, if applicable Templating controls whether and how to evaluate the config payload as a template. If no driver is set, no templating is used. */
@@ -4498,7 +4498,7 @@ export interface UpdateSwarmRequestCAConfig {
   /** The desired signing CA certificate for all swarm node TLS leaf certificates, in PEM format. */
   SigningCACert?: string | undefined;
   /** The desired signing CA key for all swarm node TLS leaf certificates, in PEM format. */
-  SigningCAKey?: string | undefined;
+  SigningCAKey?: Redacted.Redacted<string> | undefined;
   /** An integer whose purpose is to force swarm to generate a new signing CA certificate and key, if none have been specified in `SigningCACert` and `SigningCAKey` */
   ForceRotate?: number | undefined;
 }
@@ -6573,7 +6573,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          UnlockKey: S.optional(S.String),
+          UnlockKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "POST", uri: "/swarm/unlock", code: 200 })),
       ).annotate({ identifier: "UnlockSwarmRequest" });
   }
@@ -6678,7 +6678,7 @@ function __c8(j: number): any {
           version: S.Number.pipe(T.Query()),
           Name: S.optional(S.String),
           Labels: S.optional(__S(3616, __c113, 0)),
-          Data: S.optional(S.String),
+          Data: S.optional(S.String.pipe(T.SensitiveValue({}))),
           Driver: S.optional(__S(4032, __c126, 0)),
           Templating: S.optional(__S(4032, __c126, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/secrets/{id}/update", code: 200 })),
@@ -7632,7 +7632,7 @@ function __c40(j: number): any {
         S.Struct({
           Name: S.optional(S.String),
           Labels: S.optional(__S(3616, __c113, 0)),
-          Data: S.optional(S.String),
+          Data: S.optional(S.String.pipe(T.SensitiveValue({}))),
           Driver: S.optional(__S(4032, __c126, 0)),
           Templating: S.optional(__S(4032, __c126, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/secrets/create", code: 200 })),
@@ -8603,7 +8603,9 @@ function __c74(j: number): any {
           target: S.optional(S.String.pipe(T.Query())),
           outputs: S.optional(S.String.pipe(T.Query())),
           version: S.optional(S.String.pipe(T.Query())),
-          xRegistryConfig: S.optional(S.String.pipe(T.Header("X-Registry-Config"))),
+          xRegistryConfig: S.optional(
+            S.String.pipe(T.Header("X-Registry-Config"), T.SensitiveValue({})),
+          ),
           body: S.optional(RawBody.pipe(T.HttpBody())),
         }).pipe(
           T.Http({ method: "POST", uri: "/build", code: 200, bodyMediaType: "application/x-tar" }),
@@ -10035,7 +10037,7 @@ function __c140(j: number): any {
           NodeCertExpiry: S.optional(S.Number),
           ExternalCAs: S.optional(__S(4484, __c140, 4)),
           SigningCACert: S.optional(S.String),
-          SigningCAKey: S.optional(S.String),
+          SigningCAKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           ForceRotate: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SwarmSpecCAConfig" });
@@ -10106,8 +10108,8 @@ function __c143(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Worker: S.optional(S.String),
-          Manager: S.optional(S.String),
+          Worker: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          Manager: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "JoinTokens" });
     case 2:
@@ -10137,7 +10139,7 @@ function __c144(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          UnlockKey: S.optional(S.String),
+          UnlockKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "SwarmUnlockkeyResponse" });
   }
