@@ -1199,8 +1199,9 @@ export interface CreateGatewayProviderRequest {
   providerSlug?: CreateGatewayProviderRequestProviderSlug | (string & {}) | undefined;
   rateLimit?: number | undefined;
   rateLimitPeriod?: number | undefined;
-  /** Provider API key to store in the Secrets Store configured on the gateway, under the name the response's `secret_name` gives. Omit it to use a secret already stored under that name. */
+  /** Provider API key, to check against the secret in the gateway's Secrets Store. This request does not store the key: create the secret first, under the name the response's `secret_name` gives. The request fails if the secret's value differs. Omit it to check only that the secret exists. */
   secret?: Redacted.Redacted<string> | undefined;
+  /** ID of the key's secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID. */
   secretId?: string | undefined;
 }
 /** The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`. */
@@ -1239,6 +1240,7 @@ export interface CreateGatewayProviderResponse {
   providerSlug: string;
   rateLimit?: number | null | undefined;
   rateLimitPeriod?: number | null | undefined;
+  /** ID of the key's secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID. */
   secretId: string;
   /** The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key. */
   secretName?: string | null | undefined;
@@ -1664,6 +1666,7 @@ export interface DeleteGatewayProviderResponse {
   providerSlug: string;
   rateLimit?: number | null | undefined;
   rateLimitPeriod?: number | null | undefined;
+  /** ID of the key's secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID. */
   secretId: string;
   /** The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key. */
   secretName?: string | null | undefined;
@@ -2807,6 +2810,7 @@ export interface GetGatewayProviderResponse {
   providerSlug: string;
   rateLimit?: number | null | undefined;
   rateLimitPeriod?: number | null | undefined;
+  /** ID of the key's secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID. */
   secretId: string;
   /** The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key. */
   secretName?: string | null | undefined;
@@ -3537,6 +3541,7 @@ export interface GatewayProvider {
   providerSlug: string;
   rateLimit?: number | null | undefined;
   rateLimitPeriod?: number | null | undefined;
+  /** ID of the key's secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID. */
   secretId: string;
   /** The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key. */
   secretName?: string | null | undefined;
@@ -4536,21 +4541,25 @@ export interface UpdateGatewayResponse {
 }
 /** The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`. */
 export type UpdateGatewayProviderRequestAwsRoleSourceIdentity = "uuid" | "email";
-/** Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change. */
+/** Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change: leave them out, or send their current values. */
 export interface UpdateGatewayProviderRequestAwsRole {
   /** Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on. */
   identityTracking?: boolean | undefined;
+  /** ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe. */
+  roleArn?: string | undefined;
   /** The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`. */
   sourceIdentity?: UpdateGatewayProviderRequestAwsRoleSourceIdentity | (string & {}) | undefined;
+  /** AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region. */
+  stsRegion?: string | undefined;
 }
 export interface UpdateGatewayProviderRequest {
   accountId: string;
   /** Unique identifier of the AI Gateway within the account. */
   gatewayId: string;
   id: string;
-  /** Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change. */
+  /** Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change: leave them out, or send their current values. */
   awsRole?: UpdateGatewayProviderRequestAwsRole | undefined;
-  /** Provider API key to store in the Secrets Store configured on the gateway. Required for a config that holds a key. */
+  /** New provider API key, to check against the secret in the gateway's Secrets Store. This request does not store the key: update the secret first. Required for a config that holds a key. */
   secret?: Redacted.Redacted<string> | undefined;
 }
 /** The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`. */
@@ -4589,6 +4598,7 @@ export interface UpdateGatewayProviderResponse {
   providerSlug: string;
   rateLimit?: number | null | undefined;
   rateLimitPeriod?: number | null | undefined;
+  /** ID of the key's secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID. */
   secretId: string;
   /** The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key. */
   secretName?: string | null | undefined;
@@ -4838,7 +4848,7 @@ export type CreateGatewayProviderError =
   | ProviderConfigAlreadyExists
   | GatewayNotFound
   | CloudflareOpError;
-/** Store a provider key Stores an upstream AI provider API key for an AI Gateway in the Secrets Store configured on the gateway, with an optional rate limit. Pass `secret` to store a new key, or omit it to use an existing Secrets Store secret. For aws-bedrock, pass `aws_role` instead to have AI Gateway assume an IAM role in your AWS account. */
+/** Add a provider key Adds an upstream AI provider API key to an AI Gateway, with an optional rate limit. The key must already be a secret in the Secrets Store configured on the gateway. For aws-bedrock, pass `aws_role` instead to have AI Gateway assume an IAM role in your AWS account. */
 export const createGatewayProvider: API.OperationMethod<
   CreateGatewayProviderRequest,
   CreateGatewayProviderResponse,
@@ -5909,7 +5919,7 @@ export const updateGateway: API.OperationMethod<
 }));
 
 export type UpdateGatewayProviderError = CloudflareOpError;
-/** Update a provider config Replaces the stored API key of a provider key configuration, or changes the identity settings of one that holds an IAM role. Nothing else can change. */
+/** Update a provider config Checks a new API key against the gateway's Secrets Store and updates the provider config's key preview, or changes the identity settings of a config that holds an IAM role. Nothing else can change. */
 export const updateGatewayProvider: API.OperationMethod<
   UpdateGatewayProviderRequest,
   UpdateGatewayProviderResponse,
@@ -8806,7 +8816,9 @@ function __c89(j: number): any {
       return S.suspend(() =>
         S.Struct({
           identityTracking: S.optional(S.Boolean.pipe(T.Body("identity_tracking"))),
+          roleArn: S.optional(S.String.pipe(T.Body("role_arn"))),
           sourceIdentity: S.optional(S.String.pipe(T.Body("source_identity"))),
+          stsRegion: S.optional(S.String.pipe(T.Body("sts_region"))),
         }),
       ).annotate({ identifier: "UpdateGatewayProviderRequestAwsRole" });
     case 1:
