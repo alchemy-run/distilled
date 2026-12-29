@@ -349,13 +349,13 @@ export interface EvaluateExperimentExposuresRequestSubject {
 }
 export type EvaluateExperimentExposuresRequestFlagKeysList = Array<string>;
 export interface EvaluateExperimentExposuresRequest {
-  /** Bucketing subject: the user, member, account, or anonymous ID the experiment's `bucket_by` assigns on. Only the identity matching `bucket_by` is used. When it is missing, evaluating a single flag fails and a batch omits that experiment. Subjects outside every treatment range receive `control`. `subject[account_id]` also enables account-level targeting rules. Experiment ownership comes from the top-level `account_id`. */
+  /** Bucketing subject: the user, member, account, or anonymous ID the experiment's `bucket_by` assigns on. Only the identity matching `bucket_by` is used. When it is missing, evaluating a single flag fails and a `flag_keys` batch moves that experiment to `errors`. Subjects outside every treatment range receive `control`. `subject[account_id]` also enables account-level targeting rules. Experiment ownership comes from the top-level `account_id`. */
   subject?: EvaluateExperimentExposuresRequestSubject | undefined;
   /** Restricts batch evaluation to this related resource; omitted batches contain only unbound experiments. */
   related_resource?: ExperimentResourceReference | undefined;
   /** Flag or experiment to evaluate -- the flag_key handle or the `expt_` id. Omit to return all flags the caller qualifies for. */
   flag_key?: string | undefined;
-  /** Flags or experiments to evaluate in one request, as flag_key handles or `expt_` IDs. Each key gets the same evaluation and exposure as `flag_key`. The response leaves out a key it cannot assign to the subject. Do not send it with `flag_key`. */
+  /** Flags or experiments to evaluate in one request, as flag_key handles or `expt_` IDs. Each key gets the same evaluation and exposure as `flag_key`. The response leaves out of `exposures` a key it cannot assign to the subject and says why in `errors`. Do not send it with `flag_key`. */
   flag_keys?: EvaluateExperimentExposuresRequestFlagKeysList | undefined;
   /** Owning account ID. Required when evaluating by flag_key or in a batch; optional for an expt_ ID. */
   account_id?: string | undefined;
@@ -376,8 +376,17 @@ export interface ExperimentExposure {
   /** Treatment name, control, or null for an inactive flag or excluded subject. */
   variant: string | null;
 }
+export interface ExperimentExposureBatchErrorsValue {
+  message: string;
+}
+/** Why a listed key was left out of `exposures`, by key: the error evaluating that key alone with `flag_key` returns. Present only when a key was left out. */
+export type ExperimentExposureBatchErrorsMap = {
+  [key: string]: ExperimentExposureBatchErrorsValue | undefined;
+};
 export type ExperimentExposureBatchExposuresMap = { [key: string]: ExperimentExposure | undefined };
 export interface ExperimentExposureBatch {
+  /** Why a listed key was left out of `exposures`, by key: the error evaluating that key alone with `flag_key` returns. Present only when a key was left out. */
+  errors?: ExperimentExposureBatchErrorsMap | undefined;
   exposures: ExperimentExposureBatchExposuresMap;
 }
 export type EvaluateExperimentExposuresResponseBody = ExperimentExposure | ExperimentExposureBatch;

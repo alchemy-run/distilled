@@ -7,6 +7,7 @@ export * as adGroups from "./ad_groups.ts";
 export * as adPixels from "./ad_pixels.ts";
 export * as ads from "./ads.ts";
 export * as affiliates from "./affiliates.ts";
+export * as aiChatMessages from "./ai_chat_messages.ts";
 export * as aiChats from "./ai_chats.ts";
 export * as apiKeys from "./api_keys.ts";
 export * as apiLogs from "./api_logs.ts";
