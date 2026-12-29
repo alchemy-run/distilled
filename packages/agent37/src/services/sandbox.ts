@@ -108,6 +108,8 @@ export interface InstanceNetworkAllowList {
 /** Where the instance can connect: `"allow-all"`, `"deny-all"`, or `{ "allow": [...] }` with the stored domains and IPv4 networks. See Network access. */
 export type InstanceNetwork = string | InstanceNetworkAllowList;
 export interface CreateInstanceRequest {
+  /** Makes the create safe to retry. A key you choose, such as a UUID: 1 to 255 letters, digits, hyphens, or underscores. */
+  idempotencyKey?: string | undefined;
   budget?: CreateInstanceBudget | undefined;
   /** A system or workspace template name, or another workspace's public template as `{workspace_id}/{name}`. Defaults to `agent37-base`, a plain Linux sandbox with no agent; pass an agent template such as `agent37-hermes` for the Agent API. Add `@<version>` to pin a published release. See Template selection for harness requirements and version rules. */
   template?: string | undefined;
@@ -2896,6 +2898,9 @@ function __c28(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           budget: S.optional(__S(448, __c28, 0)),
           template: S.optional(S.String),
           resources: S.optional(__S(528, __c33, 0)),

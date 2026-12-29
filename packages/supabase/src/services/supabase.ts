@@ -114,6 +114,8 @@ export interface JitAccessResponseOutput {
 export interface V1ApplyAMigrationRequest {
   /** Project ref */
   ref: string;
+  /** A unique key to ensure the same migration is tracked only once. */
+  idempotencyKey?: string | undefined;
   query: string;
   name?: string | undefined;
   rollback?: string | undefined;
@@ -3829,6 +3831,8 @@ export interface V1UpdateStorageConfigResponse {}
 export interface V1UpsertAMigrationRequest {
   /** Project ref */
   ref: string;
+  /** A unique key to ensure the same migration is tracked only once. */
+  idempotencyKey?: string | undefined;
   query: string;
   name?: string | undefined;
   rollback?: string | undefined;
@@ -7360,6 +7364,9 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ref: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           query: S.String,
           name: S.optional(S.String),
           rollback: S.optional(S.String),
@@ -8163,6 +8170,9 @@ function __c81(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ref: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           query: S.String,
           name: S.optional(S.String),
           rollback: S.optional(S.String),

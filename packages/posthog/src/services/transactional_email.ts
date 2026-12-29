@@ -314,6 +314,8 @@ export type MessagingSendEmailCreateRequestTagsMap = { [key: string]: string | u
 export interface MessagingSendEmailCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
+  /** A unique key for this email, 1 to 255 visible ASCII characters. Retrying with the same key and the same request within 7 days sends nothing new and returns the first send's `message_id`. Reusing a key for a different request returns a 422. */
+  idempotencyKey?: string | undefined;
   /** Email address of the recipient. */
   to: string;
   /** Data for the template's Liquid placeholders, available as `variables`. For example `{"reset_link": "https://..."}` fills `{{ variables.reset_link }}`. */
@@ -618,6 +620,9 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           to: S.String,
           message_data: S.optional(__S(16, __c2, 0)),
           template_id: S.optional(S.String),

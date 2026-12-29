@@ -8594,6 +8594,8 @@ export interface CreateVirtualCurrenciesTransactionRequest {
   customer_id: string;
   /** Whether to include in-app currencies (virtual currencies) with a zero balance (default false). */
   include_empty_balances?: boolean | undefined;
+  /** This is an optional idempotency key to ensure exactly once execution of the request. Maximum length is 255 characters. */
+  idempotencyKey?: string | undefined;
   /** The adjustments to the in-app currencies (virtual currencies) */
   adjustments: CreateVirtualCurrenciesTransactionRequestAdjustmentsMap;
   /** The reference of the transaction */
@@ -12853,6 +12855,8 @@ export interface UpdateVirtualCurrenciesBalanceRequest {
   customer_id: string;
   /** Whether to include in-app currencies (virtual currencies) with a zero balance (default false). */
   include_empty_balances?: boolean | undefined;
+  /** This is an optional idempotency key to ensure exactly once execution of the request. Maximum length is 255 characters. */
+  idempotencyKey?: string | undefined;
   /** The adjustments to the in-app currencies (virtual currencies) */
   adjustments: UpdateVirtualCurrenciesBalanceRequestAdjustmentsMap;
   /** The reference of the transaction */
@@ -19125,6 +19129,9 @@ function __c86(j: number): any {
           project_id: S.String.pipe(T.Label()),
           customer_id: S.String.pipe(T.Label()),
           include_empty_balances: S.optional(S.Boolean.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           adjustments: __S(4096, __c128, 0),
           reference: S.optional(S.NullOr(S.String)),
         }).pipe(
@@ -19898,6 +19905,9 @@ function __c126(j: number): any {
           project_id: S.String.pipe(T.Label()),
           customer_id: S.String.pipe(T.Label()),
           include_empty_balances: S.optional(S.Boolean.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           adjustments: __S(4096, __c128, 0),
           reference: S.optional(S.NullOr(S.String)),
         }).pipe(
