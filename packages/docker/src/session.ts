@@ -5,7 +5,6 @@
 
 import * as API from "@distilled.cloud/core/api";
 import { ConfigError } from "@distilled.cloud/core/config";
-import { DEFAULT_MAX_MESSAGE_BYTES } from "@distilled.cloud/core/max-message-bytes";
 import { InvalidInput } from "@distilled.cloud/core/protocol-http";
 import { loadModule, SdkError } from "@distilled.cloud/core/sdk-error";
 import { execute, withoutCredentials } from "@distilled.cloud/core/send";
@@ -22,9 +21,7 @@ import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Url from "effect/http/Url";
 import * as Layer from "effect/Layer";
-import * as Num from "effect/Number";
 import * as Option from "effect/Option";
-import * as Pull from "effect/Pull";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
@@ -38,10 +35,11 @@ import type {
   ExecInspectRequest,
   ExecStartRequest,
 } from "./services/docker.ts";
+import * as StdCopy from "./stdcopy.ts";
 
 /** Bytes from the Engine, with the stdcopy channel or raw TTY output. */
 export interface Output {
-  readonly channel: "stdin" | "stdout" | "stderr" | "tty";
+  readonly channel: StdCopy.Frame["channel"] | "tty";
   readonly bytes: Uint8Array;
 }
 
@@ -151,78 +149,6 @@ const openUpgrade = <I, O, E, R>(operation: API.OperationMethod<I, O, E, R>, inp
     return yield* response.upgrade.pipe(Effect.mapError(withoutCredentials));
   });
 
-const stdcopyChannels = ["stdin", "stdout", "stderr"] as const;
-
-// Read one stdcopy record per pull. Retain at most the current upstream
-// batch, eight header bytes and a single capped payload; do not collect
-// complete frames while the downstream reader is stopped.
-const demultiplex = <E, R>(source: Stream.Stream<Uint8Array, E, R>) =>
-  Stream.transformPull(source, (pull) =>
-    Effect.sync(() => {
-      const header = new Uint8Array(8);
-      let headerOffset = 0;
-      let payload: Uint8Array | undefined;
-      let payloadOffset = 0;
-      let type = 0;
-      let chunks: ReadonlyArray<Uint8Array> = Arr.empty();
-      let chunkIndex = 0;
-      let chunkOffset = 0;
-      const nextChunks = pull.pipe(
-        Pull.catchDone((): Effect.Effect<never, SessionError | Cause.Done> =>
-          headerOffset !== 0 || payload !== undefined
-            ? Effect.fail(new SessionError({ reason: "TruncatedFrame" }))
-            : Cause.done(),
-        ),
-      );
-      return Effect.gen(function* () {
-        while (true) {
-          if (payload !== undefined && payloadOffset === payload.length) {
-            const bytes = payload;
-            payload = undefined;
-            payloadOffset = 0;
-            const channel = stdcopyChannels[type];
-            // The header already permits only 0-3; type 3 is a daemon error.
-            if (channel === undefined) return yield* new SessionError({ reason: "DaemonError" });
-            return Arr.of<Output>({ channel, bytes });
-          }
-          if (chunkIndex >= chunks.length) {
-            chunks = yield* nextChunks;
-            chunkIndex = 0;
-            chunkOffset = 0;
-          }
-          const chunk = chunks[chunkIndex]!;
-          if (chunkOffset >= chunk.length) {
-            chunkIndex++;
-            chunkOffset = 0;
-            continue;
-          }
-          if (payload === undefined) {
-            const count = Num.min(header.length - headerOffset, chunk.length - chunkOffset);
-            header.set(chunk.subarray(chunkOffset, chunkOffset + count), headerOffset);
-            headerOffset += count;
-            chunkOffset += count;
-            if (headerOffset !== header.length) continue;
-            type = header[0]!;
-            if (type > 3 || header[1] !== 0 || header[2] !== 0 || header[3] !== 0) {
-              return yield* new SessionError({ reason: "InvalidHeader" });
-            }
-            const size = new DataView(header.buffer).getUint32(4, false);
-            if (size > DEFAULT_MAX_MESSAGE_BYTES) {
-              return yield* new SessionError({ reason: "FrameTooLarge" });
-            }
-            payload = new Uint8Array(size);
-            headerOffset = 0;
-          } else {
-            const count = Num.min(payload.length - payloadOffset, chunk.length - chunkOffset);
-            payload.set(chunk.subarray(chunkOffset, chunkOffset + count), payloadOffset);
-            payloadOffset += count;
-            chunkOffset += count;
-          }
-        }
-      });
-    }),
-  );
-
 const connect = <I, O, E, R>(operation: API.OperationMethod<I, O, E, R>, input: I, tty: boolean) =>
   Effect.gen(function* () {
     const connectionScope = yield* Scope.fork(yield* Effect.scope);
@@ -250,7 +176,13 @@ const connect = <I, O, E, R>(operation: API.OperationMethod<I, O, E, R>, input: 
       );
       const output = tty
         ? Stream.map(bytes, (bytes): Output => ({ channel: "tty", bytes }))
-        : demultiplex(bytes);
+        : StdCopy.decode(bytes).pipe(
+            Stream.mapError((error) =>
+              error instanceof StdCopy.StdCopyError
+                ? new SessionError({ reason: error.reason })
+                : error,
+            ),
+          );
       return Session.of({
         output: Stream.suspend(() => {
           if (reading) return Stream.fail(new SessionError({ reason: "OutputAlreadyRead" }));

@@ -63,6 +63,12 @@
       "worker": "./src/session.ts",
       "default": "./lib/session.js"
     },
+    "./StdCopy": {
+      "types": "./lib/stdcopy.d.ts",
+      "bun": "./src/stdcopy.ts",
+      "worker": "./src/stdcopy.ts",
+      "default": "./lib/stdcopy.js"
+    },
     "./*": {
       "types": "./lib/services/*.d.ts",
       "bun": "./src/services/*.ts",

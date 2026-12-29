@@ -264,52 +264,21 @@ const socketLive = (chunks: ReadonlyArray<Uint8Array>, terminal = normal) => {
   );
 };
 
-it("keeps valid stdcopy prefixes across segmentation and refuses malformed, oversized, daemon-error or truncated frames", async () => {
+it("preserves frame errors as SessionError and socket failures as the original error", async () => {
   const good = frame(1, Uint8Array.of(0, 255, 7));
-  const oversized = Buffer.alloc(8);
-  oversized[0] = 1;
-  oversized.writeUInt32BE(16 * 1024 * 1024 + 1, 4);
-  const reserved = Buffer.from([1, 1, 0, 0, 0, 0, 0, 0]);
-  const cases = [
-    [reserved, "InvalidHeader"],
-    [oversized, "FrameTooLarge"],
-    [good.subarray(0, 7), "TruncatedFrame"],
-    [good.subarray(0, 9), "TruncatedFrame"],
-    [frame(3, Buffer.from("synthetic secret")), "DaemonError"],
-  ] as const;
-  for (const [bad, reason] of cases) {
-    const seen: Array<Session.Output> = [];
-    const bytes = Buffer.concat([good, bad]);
-    const chunks = Array.from(bytes, (value) => Uint8Array.of(value));
-    const error = await Effect.runPromise(
-      Session.output().pipe(
-        Stream.runForEach((value) =>
-          Effect.sync(() => {
-            seen.push(value);
-          }),
-        ),
-        Effect.provide(Session.attach({ id: "fixture", tty: false })),
-        Effect.provide(socketLive(chunks)),
-        Effect.flip,
-      ),
-    );
-    expect(seen).toEqual([{ channel: "stdout", bytes: Uint8Array.of(0, 255, 7) }]);
-    expect(error).toMatchObject({ reason });
-  }
-  const bytes = Buffer.concat([good, frame(2, Uint8Array.of()), frame(0, Uint8Array.of(1))]);
-  expect(
-    await Effect.runPromise(
-      Session.output().pipe(
-        Stream.runCollect,
-        Effect.provide(Session.exec({ id: "fixture" })),
-        Effect.provide(socketLive([bytes])),
-      ),
+  const bytes = Buffer.concat([good, good.subarray(0, 7)]);
+  const seen: Array<Session.Output> = [];
+  const truncated = await Effect.runPromise(
+    Session.output().pipe(
+      Stream.runForEach((value) => Effect.sync(() => seen.push(value))),
+      Effect.provide(Session.attach({ id: "fixture", tty: false })),
+      Effect.provide(socketLive([bytes])),
+      Effect.flip,
     ),
-  ).toEqual([
-    { channel: "stdout", bytes: Uint8Array.of(0, 255, 7) },
-    { channel: "stderr", bytes: Uint8Array.of() },
-    { channel: "stdin", bytes: Uint8Array.of(1) },
-  ]);
+  );
+  expect(seen).toEqual([{ channel: "stdout", bytes: Uint8Array.of(0, 255, 7) }]);
+  expect(truncated).toBeInstanceOf(Session.SessionError);
+  expect(truncated).toMatchObject({ _tag: "DockerSessionError", reason: "TruncatedFrame" });
   expect(
     await Effect.runPromise(
       Session.output().pipe(

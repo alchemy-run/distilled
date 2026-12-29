@@ -50,7 +50,33 @@ encoding of an omitted optional body (an empty JSON object) is unchanged.
 Archive, container export, image export and log operations return a
 `body` byte stream and an optional `contentType` header, rather than
 decoding the bytes as text. The caller consumes the stream using
-`effect/Stream`. Log frames are still in Docker's wire format.
+`effect/Stream`. For multiplexed output from a non-TTY container, use the
+same bounded stdcopy decoder as the session API:
+
+```ts
+import * as StdCopy from "@distilled.cloud/docker/StdCopy";
+import { Effect, Stream } from "effect";
+
+const firstFrame = Effect.gen(function* () {
+  const { body } = yield* Docker.containerLogs({
+    id: "container-id",
+    stdout: true,
+    stderr: true,
+    follow: true,
+  });
+  return yield* StdCopy.decode(body).pipe(Stream.runHead);
+}).pipe(Effect.provide(Live));
+```
+
+Use `Docker` and `Live` from the quick start. The result is the first
+frame (if present), with its `channel` and `bytes`; consume the whole
+stream with `Stream.runForEach` for continuous logs. The decoder also
+accepts multiplexed service and task logs. Do not pass raw TTY output to
+it: consume that byte stream directly. Frames are capped at 16 MiB;
+malformed, truncated or daemon-error frames fail with `StdCopyError`.
+Downstream interruption or early termination stops reads and releases
+the source according to its own scope.
+
 `archiveContainer` and the metadata-only `containerArchiveInfo` (HEAD)
 also expose the original optional `xDockerContainerPathStat`
 base64-encoded header.
