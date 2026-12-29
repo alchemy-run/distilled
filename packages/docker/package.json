@@ -51,6 +51,12 @@
       "worker": "./src/protocol.ts",
       "default": "./lib/protocol.js"
     },
+    "./Endpoint": {
+      "types": "./lib/Endpoint.d.ts",
+      "bun": "./src/Endpoint.ts",
+      "worker": "./src/Endpoint.ts",
+      "default": "./lib/Endpoint.js"
+    },
     "./NodeHttpClient": {
       "types": "./lib/NodeHttpClient.d.ts",
       "bun": "./src/NodeHttpClient.ts",
