@@ -132,20 +132,20 @@ export interface GenerateAccessTokenProjectsServiceAccountsRequest extends Gener
   name: string;
 }
 export interface GenerateAccessTokenResponse {
-  /** The OAuth 2.0 access token. */
-  accessToken?: Redacted.Redacted<string> | undefined;
   /** Token expiration time. The expiration time is always set. */
   expireTime?: string | undefined;
+  /** The OAuth 2.0 access token. */
+  accessToken?: Redacted.Redacted<string> | undefined;
 }
 export interface GenerateIdTokenRequest {
-  /** The sequence of service accounts in a delegation chain. Each service account must be granted the `roles/iam.serviceAccountTokenCreator` role on its next service account in the chain. The last service account in the chain must be granted the `roles/iam.serviceAccountTokenCreator` role on the service account that is specified in the `name` field of the request. The delegates must have the following format: `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is required; replacing it with a project ID is invalid. */
-  delegates?: StringList | undefined;
-  /** Include the service account email in the token. If set to `true`, the token will contain `email` and `email_verified` claims. */
-  includeEmail?: boolean | undefined;
-  /** Include the organization number of the service account in the token. If set to `true`, the token will contain a `google.organization_number` claim. The value of the claim will be `null` if the service account isn't associated with an organization. */
-  organizationNumberIncluded?: boolean | undefined;
   /** Required. The audience for the token, such as the API or account that this token grants access to. */
   audience?: string | undefined;
+  /** The sequence of service accounts in a delegation chain. Each service account must be granted the `roles/iam.serviceAccountTokenCreator` role on its next service account in the chain. The last service account in the chain must be granted the `roles/iam.serviceAccountTokenCreator` role on the service account that is specified in the `name` field of the request. The delegates must have the following format: `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is required; replacing it with a project ID is invalid. */
+  delegates?: StringList | undefined;
+  /** Include the organization number of the service account in the token. If set to `true`, the token will contain a `google.organization_number` claim. The value of the claim will be `null` if the service account isn't associated with an organization. */
+  organizationNumberIncluded?: boolean | undefined;
+  /** Include the service account email in the token. If set to `true`, the token will contain `email` and `email_verified` claims. */
+  includeEmail?: boolean | undefined;
 }
 export interface GenerateIdTokenProjectsServiceAccountsRequest extends GenerateIdTokenRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -165,10 +165,10 @@ export interface GetAllowedLocationsLocationsWorkforcePoolsRequest {
 }
 /** Represents a list of allowed locations for given workforce pool. */
 export interface WorkforcePoolAllowedLocations {
-  /** Output only. The human readable trust boundary locations. For example, ["us-central1", "europe-west1"] */
-  locations?: StringList | undefined;
   /** Output only. The hex encoded bitmap of the trust boundary locations */
   encodedLocations?: string | undefined;
+  /** Output only. The human readable trust boundary locations. For example, ["us-central1", "europe-west1"] */
+  locations?: StringList | undefined;
 }
 export interface GetAllowedLocationsProjectsLocationsWorkloadIdentityPoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -178,10 +178,10 @@ export interface GetAllowedLocationsProjectsLocationsWorkloadIdentityPoolsReques
 }
 /** Represents a list of allowed locations for given workload identity pool. */
 export interface WorkloadIdentityPoolAllowedLocations {
-  /** Output only. The human readable trust boundary locations. For example, ["us-central1", "europe-west1"] */
-  locations?: StringList | undefined;
   /** Output only. The hex encoded bitmap of the trust boundary locations */
   encodedLocations?: string | undefined;
+  /** Output only. The human readable trust boundary locations. For example, ["us-central1", "europe-west1"] */
+  locations?: StringList | undefined;
 }
 export interface GetAllowedLocationsProjectsServiceAccountsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -191,10 +191,10 @@ export interface GetAllowedLocationsProjectsServiceAccountsRequest {
 }
 /** Represents a list of allowed locations for given service account. */
 export interface ServiceAccountAllowedLocations {
-  /** Output only. The human readable trust boundary locations. For example, ["us-central1", "europe-west1"] */
-  locations?: StringList | undefined;
   /** Output only. The hex encoded bitmap of the trust boundary locations */
   encodedLocations?: string | undefined;
+  /** Output only. The human readable trust boundary locations. For example, ["us-central1", "europe-west1"] */
+  locations?: StringList | undefined;
 }
 export interface SignBlobRequest {
   /** The sequence of service accounts in a delegation chain. Each service account must be granted the `roles/iam.serviceAccountTokenCreator` role on its next service account in the chain. The last service account in the chain must be granted the `roles/iam.serviceAccountTokenCreator` role on the service account that is specified in the `name` field of the request. The delegates must have the following format: `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is required; replacing it with a project ID is invalid. */
@@ -215,10 +215,10 @@ export interface SignBlobResponse {
   keyId?: string | undefined;
 }
 export interface SignJwtRequest {
-  /** Required. The JWT payload to sign. Must be a serialized JSON object that contains a JWT Claims Set. For example: `{"sub": "user@example.com", "iat": 313435}` If the JWT Claims Set contains an expiration time (`exp`) claim, it must be an integer timestamp that is not in the past and no more than 12 hours in the future. */
-  payload?: string | undefined;
   /** The sequence of service accounts in a delegation chain. Each service account must be granted the `roles/iam.serviceAccountTokenCreator` role on its next service account in the chain. The last service account in the chain must be granted the `roles/iam.serviceAccountTokenCreator` role on the service account that is specified in the `name` field of the request. The delegates must have the following format: `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is required; replacing it with a project ID is invalid. */
   delegates?: StringList | undefined;
+  /** Required. The JWT payload to sign. Must be a serialized JSON object that contains a JWT Claims Set. For example: `{"sub": "user@example.com", "iat": 313435}` If the JWT Claims Set contains an expiration time (`exp`) claim, it must be an integer timestamp that is not in the past and no more than 12 hours in the future. */
+  payload?: string | undefined;
 }
 export interface SignJwtProjectsServiceAccountsRequest extends SignJwtRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -352,8 +352,8 @@ export const signBlobProjectsServiceAccounts: API.OperationMethod<
   SignBlobProjectsServiceAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(33, __c8, 1) as any as S.Schema<SignBlobProjectsServiceAccountsRequest>,
-  output: __S(34, __c8, 2) as any as S.Schema<SignBlobResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<SignBlobProjectsServiceAccountsRequest>,
+  output: __S(33, __c8, 1) as any as S.Schema<SignBlobResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -375,8 +375,8 @@ export const signJwtProjectsServiceAccounts: API.OperationMethod<
   SignJwtProjectsServiceAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1, __c0, 1) as any as S.Schema<SignJwtProjectsServiceAccountsRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<SignJwtResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<SignJwtProjectsServiceAccountsRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<SignJwtResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -390,15 +390,8 @@ function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          payload: S.optional(S.String),
-          delegates: S.optional(__S(8, __c2, 0)),
-        }),
-      ).annotate({ identifier: "SignJwtRequest" });
-    case 1:
-      return S.suspend(() =>
         S.Extend(
-          __S(0, __c0, 0),
+          __S(36, __c9, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -411,7 +404,7 @@ function __c0(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SignJwtProjectsServiceAccountsRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           keyId: S.optional(S.String),
@@ -449,8 +442,8 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          accessToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           expireTime: S.optional(S.String),
+          accessToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "GenerateAccessTokenResponse" });
   }
@@ -466,10 +459,10 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          delegates: S.optional(__S(8, __c2, 0)),
-          includeEmail: S.optional(S.Boolean),
-          organizationNumberIncluded: S.optional(S.Boolean),
           audience: S.optional(S.String),
+          delegates: S.optional(__S(8, __c2, 0)),
+          organizationNumberIncluded: S.optional(S.Boolean),
+          includeEmail: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GenerateIdTokenRequest" });
     case 1:
@@ -518,8 +511,8 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(8, __c2, 0)),
           encodedLocations: S.optional(S.String),
+          locations: S.optional(__S(8, __c2, 0)),
         }),
       ).annotate({ identifier: "WorkforcePoolAllowedLocations" });
   }
@@ -564,15 +557,8 @@ function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          delegates: S.optional(__S(8, __c2, 0)),
-          payload: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SignBlobRequest" });
-    case 1:
-      return S.suspend(() =>
         S.Extend(
-          __S(32, __c8, 0),
+          __S(36, __c9, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -585,13 +571,24 @@ function __c8(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SignBlobProjectsServiceAccountsRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           signedBlob: S.optional(S.String),
           keyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SignBlobResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          delegates: S.optional(__S(8, __c2, 0)),
+          payload: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SignBlobRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

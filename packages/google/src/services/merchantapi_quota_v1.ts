@@ -101,18 +101,18 @@ export interface ListAccountsLimitsRequest {
   parent: string;
   /** Optional. A page token, received from a previous `ListAccountLimits` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAccountLimits` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Required. A filter on the limit `type` is required, for example, `type = "products"`. */
-  filter?: string | undefined;
   /** Optional. The maximum number of limits to return. The service may return fewer than this value. If unspecified, at most 100 limits will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
+  /** Required. A filter on the limit `type` is required, for example, `type = "products"`. */
+  filter?: string | undefined;
 }
 export type AccountLimitList = Array<AccountLimit>;
 /** Response message for the `ListAccountLimits` method. */
 export interface ListAccountLimitsResponse {
-  /** The limits for the given account. */
-  accountLimits?: AccountLimitList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The limits for the given account. */
+  accountLimits?: AccountLimitList | undefined;
 }
 export interface ListAccountsQuotasRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -126,28 +126,28 @@ export interface ListAccountsQuotasRequest {
 }
 /** The method details per method in the Merchant API. */
 export interface MethodDetails {
-  /** Output only. The path for the method such as `products/v1/productInputs.insert` */
-  path?: string | undefined;
-  /** Output only. The name of the method for example `products.list`. */
-  method?: string | undefined;
   /** Output only. The sub-API that the method belongs to. */
   subapi?: string | undefined;
+  /** Output only. The name of the method for example `products.list`. */
+  method?: string | undefined;
   /** Output only. The API version that the method belongs to. */
   version?: string | undefined;
+  /** Output only. The path for the method such as `products/v1/productInputs.insert` */
+  path?: string | undefined;
 }
 export type MethodDetailsList = Array<MethodDetails>;
 /** The group information for methods in the Merchant API. The quota is shared between all methods in the group. Even if none of the methods within the group have usage the information for the group is returned. For more information, see [Quotas and limits overview](https://developers.google.com/merchant/api/guides/quotas-limits/overview) and [Quotas](https://developers.google.com/merchant/api/guides/quotas-limits/quotas). */
 export interface QuotaGroup {
+  /** Output only. The current quota usage, meaning the number of calls already made on a given day to the methods in the group. The daily quota limits reset at 12:00 PM midday UTC. */
+  quotaUsage?: string | undefined;
   /** Identifier. The resource name of the quota group. Format: accounts/{account}/quotas/{group} Note: There is no guarantee on the format of {group} */
   name?: string | undefined;
+  /** Output only. The maximum number of calls allowed per day for the group. */
+  quotaLimit?: string | undefined;
   /** Output only. The maximum number of calls allowed per minute for the group. */
   quotaMinuteLimit?: string | undefined;
   /** Output only. List of all methods group quota applies to. */
   methodDetails?: MethodDetailsList | undefined;
-  /** Output only. The maximum number of calls allowed per day for the group. */
-  quotaLimit?: string | undefined;
-  /** Output only. The current quota usage, meaning the number of calls already made on a given day to the methods in the group. The daily quota limits reset at 12:00 PM midday UTC. */
-  quotaUsage?: string | undefined;
 }
 export type QuotaGroupList = Array<QuotaGroup>;
 /** Response message for the ListMethodGroups method. */
@@ -259,8 +259,8 @@ function __c2(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -274,8 +274,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          accountLimits: S.optional(__S(17, __c2, 1)),
           nextPageToken: S.optional(S.String),
+          accountLimits: S.optional(__S(17, __c2, 1)),
         }),
       ).annotate({ identifier: "ListAccountLimitsResponse" });
   }
@@ -300,10 +300,10 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(S.String),
-          method: S.optional(S.String),
           subapi: S.optional(S.String),
+          method: S.optional(S.String),
           version: S.optional(S.String),
+          path: S.optional(S.String),
         }),
       ).annotate({ identifier: "MethodDetails" });
     case 2:
@@ -311,11 +311,11 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          quotaUsage: S.optional(S.String),
           name: S.optional(S.String),
+          quotaLimit: S.optional(S.String),
           quotaMinuteLimit: S.optional(S.String),
           methodDetails: S.optional(__S(26, __c3, 2)),
-          quotaLimit: S.optional(S.String),
-          quotaUsage: S.optional(S.String),
         }),
       ).annotate({ identifier: "QuotaGroup" });
     case 4:

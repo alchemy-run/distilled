@@ -149,6 +149,13 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
+export type ScopeTypeEnum = "TYPE_UNSPECIFIED" | "REGIONAL" | "GLOBAL" | "MULTI_REGIONAL";
+/** Scope of an application. */
+export interface Scope {
+  /** Required. Scope Type. */
+  type?: ScopeTypeEnum | (string & {}) | undefined;
+}
+export type ApplicationStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "ACTIVE" | "DELETING";
 export type DocumentMap = { [key: string]: unknown | undefined };
 /** Additional metadata for a Service or Workload. */
 export interface ExtendedMetadata {
@@ -161,21 +168,12 @@ export interface ApplicationProperties {
   /** Output only. Additional metadata specific to the App Hub application. The key is a string that identifies the type of metadata and the value is the metadata contents specific to that type. Key format: `apphub.googleapis.com/{metadataType}` */
   extendedMetadata?: ExtendedMetadataMap | undefined;
 }
-export type ApplicationStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "ACTIVE" | "DELETING";
-export type ScopeTypeEnum = "TYPE_UNSPECIFIED" | "REGIONAL" | "GLOBAL" | "MULTI_REGIONAL";
-/** Scope of an application. */
-export interface Scope {
-  /** Required. Scope Type. */
-  type?: ScopeTypeEnum | (string & {}) | undefined;
+export type ApplicationTypeTypeEnum = "TYPE_UNSPECIFIED" | "AI_APPLICATION";
+/** Application type. */
+export interface ApplicationType {
+  /** The type of the application. */
+  type?: ApplicationTypeTypeEnum | (string & {}) | undefined;
 }
-/** Contact information of stakeholders. */
-export interface ContactInfo {
-  /** Optional. Contact's name. Can have a maximum length of 63 characters. */
-  displayName?: string | undefined;
-  /** Required. Email address of the contacts. */
-  email?: string | undefined;
-}
-export type ContactInfoList = Array<ContactInfo>;
 export type EnvironmentTypeEnum =
   | "TYPE_UNSPECIFIED"
   | "PRODUCTION"
@@ -187,6 +185,14 @@ export interface Environment {
   /** Required. Environment Type. */
   type?: EnvironmentTypeEnum | (string & {}) | undefined;
 }
+/** Contact information of stakeholders. */
+export interface ContactInfo {
+  /** Optional. Contact's name. Can have a maximum length of 63 characters. */
+  displayName?: string | undefined;
+  /** Required. Email address of the contacts. */
+  email?: string | undefined;
+}
+export type ContactInfoList = Array<ContactInfo>;
 export type CriticalityTypeEnum =
   | "TYPE_UNSPECIFIED"
   | "MISSION_CRITICAL"
@@ -200,55 +206,49 @@ export interface Criticality {
 }
 /** Consumer provided attributes. */
 export interface Attributes {
-  /** Optional. Operator team that ensures runtime and operations. */
-  operatorOwners?: ContactInfoList | undefined;
-  /** Optional. Developer team that owns development and coding. */
-  developerOwners?: ContactInfoList | undefined;
-  /** Optional. Business team that ensures user needs are met and value is delivered */
-  businessOwners?: ContactInfoList | undefined;
   /** Optional. User-defined environment information. */
   environment?: Environment | undefined;
+  /** Optional. Business team that ensures user needs are met and value is delivered */
+  businessOwners?: ContactInfoList | undefined;
+  /** Optional. Developer team that owns development and coding. */
+  developerOwners?: ContactInfoList | undefined;
+  /** Optional. Operator team that ensures runtime and operations. */
+  operatorOwners?: ContactInfoList | undefined;
   /** Optional. User-defined criticality information. */
   criticality?: Criticality | undefined;
 }
-export type ApplicationTypeTypeEnum = "TYPE_UNSPECIFIED" | "AI_APPLICATION";
-/** Application type. */
-export interface ApplicationType {
-  /** The type of the application. */
-  type?: ApplicationTypeTypeEnum | (string & {}) | undefined;
-}
 /** Application defines the governance boundary for App Hub entities that perform a logical end-to-end business function. App Hub supports application level IAM permission to align with governance requirements. */
 export interface Application {
-  /** Output only. Properties of an underlying cloud resource that can comprise an Application. */
-  applicationProperties?: ApplicationProperties | undefined;
-  /** Output only. Create time. */
-  createTime?: string | undefined;
-  /** Output only. Application state. */
-  state?: ApplicationStateEnum | (string & {}) | undefined;
   /** Required. Immutable. Defines what data can be included into this Application. Limits which Services and Workloads can be registered. */
   scope?: Scope | undefined;
-  /** Output only. A universally unique identifier (in UUID4 format) for the `Application`. */
-  uid?: string | undefined;
-  /** Optional. User-defined name for the Application. Can have a maximum length of 63 characters. */
-  displayName?: string | undefined;
+  /** Output only. Application state. */
+  state?: ApplicationStateEnum | (string & {}) | undefined;
+  /** Output only. Create time. */
+  createTime?: string | undefined;
+  /** Output only. Properties of an underlying cloud resource that can comprise an Application. */
+  applicationProperties?: ApplicationProperties | undefined;
   /** Optional. User-defined description of an Application. Can have a maximum length of 2048 characters. */
   description?: string | undefined;
-  /** Optional. Consumer provided attributes. */
-  attributes?: Attributes | undefined;
-  /** Identifier. The resource name of an Application. Format: `"projects/{host-project-id}/locations/{location}/applications/{application-id}"` */
-  name?: string | undefined;
-  /** Output only. Application type. */
-  applicationType?: ApplicationType | undefined;
   /** Output only. Update time. */
   updateTime?: string | undefined;
+  /** Optional. User-defined name for the Application. Can have a maximum length of 63 characters. */
+  displayName?: string | undefined;
+  /** Identifier. The resource name of an Application. Format: `"projects/{host-project-id}/locations/{location}/applications/{application-id}"` */
+  name?: string | undefined;
+  /** Output only. A universally unique identifier (in UUID4 format) for the `Application`. */
+  uid?: string | undefined;
+  /** Output only. Application type. */
+  applicationType?: ApplicationType | undefined;
+  /** Optional. Consumer provided attributes. */
+  attributes?: Attributes | undefined;
 }
 export interface CreateProjectsLocationsApplicationsRequest extends Application {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The Application identifier. Must contain only lowercase letters, numbers or hyphens, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
-  applicationId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The Application identifier. Must contain only lowercase letters, numbers or hyphens, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
+  applicationId?: string | undefined;
   /** Required. Project and location to create Application in. Expected format: `projects/{project}/locations/{location}`. */
   parent: string;
 }
@@ -257,39 +257,45 @@ export type DocumentMapList = Array<DocumentMap>;
 export interface Status {
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
 /** Reference to an underlying networking resource that can comprise a Service. */
 export interface ServiceReference {
   /** Output only. The underlying resource URI. For example, URI of Forwarding Rule, URL Map, and Backend Service. */
   uri?: string | undefined;
 }
-/** The identity associated with a service or workload. */
-export interface Identity {
-  /** Output only. The principal of the identity. Supported formats: * `sa://my-sa@PROJECT_ID.iam.gserviceaccount.com` for GCP Service Account * `principal://POOL_ID.global.PROJECT_NUMBER.workload.id.goog/ns/NAMESPACE_ID/sa/MANAGED_IDENTITY_ID` for Managed Workload Identity */
-  principal?: string | undefined;
-}
+export type ServiceStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | "DETACHED";
 export type RegistrationTypeTypeEnum = "TYPE_UNSPECIFIED" | "EXCLUSIVE" | "SHARED";
 /** The registration type of a service. */
 export interface RegistrationType {
   /** Output only. The registration type of a service. */
   type?: RegistrationTypeTypeEnum | (string & {}) | undefined;
+}
+/** The identity associated with a service or workload. */
+export interface Identity {
+  /** Output only. The principal of the identity. Supported formats: * `sa://my-sa@PROJECT_ID.iam.gserviceaccount.com` for GCP Service Account * `principal://POOL_ID.global.PROJECT_NUMBER.workload.id.goog/ns/NAMESPACE_ID/sa/MANAGED_IDENTITY_ID` for Managed Workload Identity */
+  principal?: string | undefined;
 }
 export type FunctionalTypeTypeEnum = "TYPE_UNSPECIFIED" | "AGENT" | "MCP_SERVER" | "ENDPOINT";
 /** The functional type of a service or workload. */
@@ -299,66 +305,70 @@ export interface FunctionalType {
 }
 /** Properties of an underlying cloud resource that can comprise a Service. */
 export interface ServiceProperties {
-  /** Output only. The identity associated with the service. */
-  identity?: Identity | undefined;
-  /** Output only. Additional metadata specific to the resource type. The key is a string that identifies the type of metadata and the value is the metadata contents specific to that type. Key format: `apphub.googleapis.com/{metadataType}` */
-  extendedMetadata?: ExtendedMetadataMap | undefined;
-  /** Output only. The registration type of the service. */
-  registrationType?: RegistrationType | undefined;
+  /** Output only. The location that the underlying resource resides in, for example, us-west1. */
+  location?: string | undefined;
   /** Output only. The service project identifier that the underlying cloud resource resides in. */
   gcpProject?: string | undefined;
+  /** Output only. The registration type of the service. */
+  registrationType?: RegistrationType | undefined;
+  /** Output only. The identity associated with the service. */
+  identity?: Identity | undefined;
   /** Output only. The type of the service. */
   functionalType?: FunctionalType | undefined;
   /** Output only. The location that the underlying resource resides in if it is zonal, for example, us-west1-a). */
   zone?: string | undefined;
-  /** Output only. The location that the underlying resource resides in, for example, us-west1. */
-  location?: string | undefined;
+  /** Output only. Additional metadata specific to the resource type. The key is a string that identifies the type of metadata and the value is the metadata contents specific to that type. Key format: `apphub.googleapis.com/{metadataType}` */
+  extendedMetadata?: ExtendedMetadataMap | undefined;
 }
-export type ServiceStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "DELETING"
-  | "DETACHED";
 /** Service is an App Hub data model that contains a discovered service, which represents a network or API interface that exposes some functionality to clients for consumption over the network. */
 export interface Service {
-  /** Output only. A universally unique identifier (UUID) for the `Service` in the UUID4 format. */
-  uid?: string | undefined;
   /** Output only. Create time. */
   createTime?: string | undefined;
-  /** Output only. Reference to an underlying networking resource that can comprise a Service. These are immutable. */
-  serviceReference?: ServiceReference | undefined;
-  /** Optional. User-defined name for the Service. Can have a maximum length of 63 characters. */
-  displayName?: string | undefined;
-  /** Optional. User-defined description of a Service. Can have a maximum length of 2048 characters. */
-  description?: string | undefined;
-  /** Output only. Properties of an underlying compute resource that can comprise a Service. These are immutable. */
-  serviceProperties?: ServiceProperties | undefined;
-  /** Optional. Consumer provided attributes. */
-  attributes?: Attributes | undefined;
-  /** Required. Immutable. The resource name of the original discovered service. */
-  discoveredService?: string | undefined;
-  /** Output only. Service state. */
-  state?: ServiceStateEnum | (string & {}) | undefined;
   /** Output only. Update time. */
   updateTime?: string | undefined;
   /** Identifier. The resource name of a Service. Format: `"projects/{host-project-id}/locations/{location}/applications/{application-id}/services/{service-id}"` */
   name?: string | undefined;
+  /** Optional. User-defined description of a Service. Can have a maximum length of 2048 characters. */
+  description?: string | undefined;
+  /** Output only. Reference to an underlying networking resource that can comprise a Service. These are immutable. */
+  serviceReference?: ServiceReference | undefined;
+  /** Optional. User-defined name for the Service. Can have a maximum length of 63 characters. */
+  displayName?: string | undefined;
+  /** Output only. Service state. */
+  state?: ServiceStateEnum | (string & {}) | undefined;
+  /** Output only. A universally unique identifier (UUID) for the `Service` in the UUID4 format. */
+  uid?: string | undefined;
+  /** Optional. Consumer provided attributes. */
+  attributes?: Attributes | undefined;
+  /** Output only. Properties of an underlying compute resource that can comprise a Service. These are immutable. */
+  serviceProperties?: ServiceProperties | undefined;
+  /** Required. Immutable. The resource name of the original discovered service. */
+  discoveredService?: string | undefined;
 }
 export interface CreateProjectsLocationsApplicationsServicesRequest extends Service {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. Fully qualified name of the parent Application to create the Service in. Expected format: `projects/{project}/locations/{location}/applications/{application}`. */
+  parent: string;
   /** Required. The Service identifier. Must contain only lowercase letters, numbers or hyphens, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
   serviceId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. Fully qualified name of the parent Application to create the Service in. Expected format: `projects/{project}/locations/{location}/applications/{application}`. */
-  parent: string;
 }
-/** Reference of an underlying compute resource represented by the Workload. */
-export interface WorkloadReference {
-  /** Output only. The underlying compute resource uri. */
-  uri?: string | undefined;
+/** Properties of an underlying compute resource represented by the Workload. */
+export interface WorkloadProperties {
+  /** Output only. The location that the underlying compute resource resides in if it is zonal (for example, us-west1-a). */
+  zone?: string | undefined;
+  /** Output only. The service project identifier that the underlying cloud resource resides in. Empty for non-cloud resources. */
+  gcpProject?: string | undefined;
+  /** Output only. The type of the workload. */
+  functionalType?: FunctionalType | undefined;
+  /** Output only. The location that the underlying compute resource resides in (for example, us-west1). */
+  location?: string | undefined;
+  /** Output only. Additional metadata specific to the resource type. The key is a string that identifies the type of metadata and the value is the metadata contents specific to that type. Key format: `apphub.googleapis.com/{metadataType}` */
+  extendedMetadata?: ExtendedMetadataMap | undefined;
+  /** Output only. The identity associated with the workload. */
+  identity?: Identity | undefined;
 }
 export type WorkloadStateEnum =
   | "STATE_UNSPECIFIED"
@@ -366,55 +376,45 @@ export type WorkloadStateEnum =
   | "ACTIVE"
   | "DELETING"
   | "DETACHED";
-/** Properties of an underlying compute resource represented by the Workload. */
-export interface WorkloadProperties {
-  /** Output only. Additional metadata specific to the resource type. The key is a string that identifies the type of metadata and the value is the metadata contents specific to that type. Key format: `apphub.googleapis.com/{metadataType}` */
-  extendedMetadata?: ExtendedMetadataMap | undefined;
-  /** Output only. The location that the underlying compute resource resides in (for example, us-west1). */
-  location?: string | undefined;
-  /** Output only. The type of the workload. */
-  functionalType?: FunctionalType | undefined;
-  /** Output only. The service project identifier that the underlying cloud resource resides in. Empty for non-cloud resources. */
-  gcpProject?: string | undefined;
-  /** Output only. The identity associated with the workload. */
-  identity?: Identity | undefined;
-  /** Output only. The location that the underlying compute resource resides in if it is zonal (for example, us-west1-a). */
-  zone?: string | undefined;
+/** Reference of an underlying compute resource represented by the Workload. */
+export interface WorkloadReference {
+  /** Output only. The underlying compute resource uri. */
+  uri?: string | undefined;
 }
 /** Workload is an App Hub data model that contains a discovered workload, which represents a binary deployment (such as managed instance groups (MIGs) and GKE deployments) that performs the smallest logical subset of business functionality. */
 export interface Workload {
-  /** Output only. Update time. */
-  updateTime?: string | undefined;
-  /** Optional. Consumer provided attributes. */
-  attributes?: Attributes | undefined;
-  /** Required. Immutable. The resource name of the original discovered workload. */
-  discoveredWorkload?: string | undefined;
-  /** Identifier. The resource name of the Workload. Format: `"projects/{host-project-id}/locations/{location}/applications/{application-id}/workloads/{workload-id}"` */
-  name?: string | undefined;
-  /** Output only. Reference of an underlying compute resource represented by the Workload. These are immutable. */
-  workloadReference?: WorkloadReference | undefined;
-  /** Output only. Workload state. */
-  state?: WorkloadStateEnum | (string & {}) | undefined;
   /** Optional. User-defined name for the Workload. Can have a maximum length of 63 characters. */
   displayName?: string | undefined;
-  /** Optional. User-defined description of a Workload. Can have a maximum length of 2048 characters. */
-  description?: string | undefined;
   /** Output only. Create time. */
   createTime?: string | undefined;
+  /** Required. Immutable. The resource name of the original discovered workload. */
+  discoveredWorkload?: string | undefined;
+  /** Output only. Update time. */
+  updateTime?: string | undefined;
+  /** Identifier. The resource name of the Workload. Format: `"projects/{host-project-id}/locations/{location}/applications/{application-id}/workloads/{workload-id}"` */
+  name?: string | undefined;
   /** Output only. Properties of an underlying compute resource represented by the Workload. These are immutable. */
   workloadProperties?: WorkloadProperties | undefined;
   /** Output only. A universally unique identifier (UUID) for the `Workload` in the UUID4 format. */
   uid?: string | undefined;
+  /** Optional. Consumer provided attributes. */
+  attributes?: Attributes | undefined;
+  /** Output only. Workload state. */
+  state?: WorkloadStateEnum | (string & {}) | undefined;
+  /** Output only. Reference of an underlying compute resource represented by the Workload. These are immutable. */
+  workloadReference?: WorkloadReference | undefined;
+  /** Optional. User-defined description of a Workload. Can have a maximum length of 2048 characters. */
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsApplicationsWorkloadsRequest extends Workload {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Fully qualified name of the Application to create Workload in. Expected format: `projects/{project}/locations/{location}/applications/{application}`. */
-  parent: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The Workload identifier. Must contain only lowercase letters, numbers or hyphens, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
   workloadId?: string | undefined;
+  /** Required. Fully qualified name of the Application to create Workload in. Expected format: `projects/{project}/locations/{location}/applications/{application}`. */
+  parent: string;
 }
 export type ServiceProjectAttachmentStateEnum =
   | "STATE_UNSPECIFIED"
@@ -423,16 +423,16 @@ export type ServiceProjectAttachmentStateEnum =
   | "DELETING";
 /** ServiceProjectAttachment represents an attachment from a service project to a host project. Service projects contain the underlying cloud infrastructure resources, and expose these resources to the host project through a ServiceProjectAttachment. With the attachments, the host project can provide an aggregated view of resources across all service projects. */
 export interface ServiceProjectAttachment {
-  /** Identifier. The resource name of a ServiceProjectAttachment. Format: `"projects/{host-project-id}/locations/global/serviceProjectAttachments/{service-project-id}."` */
-  name?: string | undefined;
-  /** Output only. ServiceProjectAttachment state. */
-  state?: ServiceProjectAttachmentStateEnum | (string & {}) | undefined;
   /** Required. Immutable. Service project name in the format: `"projects/abc"` or `"projects/123"`. As input, project name with either project id or number are accepted. As output, this field will contain project number. */
   serviceProject?: string | undefined;
-  /** Output only. A globally unique identifier (in UUID4 format) for the `ServiceProjectAttachment`. */
-  uid?: string | undefined;
+  /** Output only. ServiceProjectAttachment state. */
+  state?: ServiceProjectAttachmentStateEnum | (string & {}) | undefined;
   /** Output only. Create time. */
   createTime?: string | undefined;
+  /** Identifier. The resource name of a ServiceProjectAttachment. Format: `"projects/{host-project-id}/locations/global/serviceProjectAttachments/{service-project-id}."` */
+  name?: string | undefined;
+  /** Output only. A globally unique identifier (in UUID4 format) for the `ServiceProjectAttachment`. */
+  uid?: string | undefined;
 }
 export interface CreateProjectsLocationsServiceProjectAttachmentsRequest extends ServiceProjectAttachment {
   /** Selector specifying which fields to include in a partial response. */
@@ -463,10 +463,10 @@ export interface DeleteProjectsLocationsApplicationsServicesRequest {
 export interface DeleteProjectsLocationsApplicationsWorkloadsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Fully qualified name of the Workload to delete from an Application. Expected format: `projects/{project}/locations/{location}/applications/{application}/workloads/{workload}`. */
-  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. Fully qualified name of the Workload to delete from an Application. Expected format: `projects/{project}/locations/{location}/applications/{application}/workloads/{workload}`. */
+  name: string;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -477,10 +477,10 @@ export interface DeleteProjectsLocationsOperationsRequest {
 export interface DeleteProjectsLocationsServiceProjectAttachmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Fully qualified name of the service project attachment to delete. Expected format: `projects/{project}/locations/{location}/serviceProjectAttachments/{serviceProjectAttachment}`. */
-  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. Fully qualified name of the service project attachment to delete. Expected format: `projects/{project}/locations/{location}/serviceProjectAttachments/{serviceProjectAttachment}`. */
+  name: string;
 }
 /** Request for DetachServiceProjectAttachment. */
 export type DetachServiceProjectAttachmentRequest = CancelOperationRequest;
@@ -505,14 +505,14 @@ export type BoundaryTypeEnum = "TYPE_UNSPECIFIED" | "AUTOMATIC" | "MANUAL" | "MA
 export interface Boundary {
   /** Output only. Create time. */
   createTime?: string | undefined;
-  /** Optional. The resource name of the CRM node being attached to the boundary. Format: `projects/{project-number}` or `projects/{project-id}` */
-  crmNode?: string | undefined;
-  /** Output only. Boundary type. */
-  type?: BoundaryTypeEnum | (string & {}) | undefined;
   /** Identifier. The resource name of the boundary. Format: "projects/{project}/locations/{location}/boundary" */
   name?: string | undefined;
   /** Output only. Update time. */
   updateTime?: string | undefined;
+  /** Optional. The resource name of the CRM node being attached to the boundary. Format: `projects/{project-number}` or `projects/{project-id}` */
+  crmNode?: string | undefined;
+  /** Output only. Boundary type. */
+  type?: BoundaryTypeEnum | (string & {}) | undefined;
 }
 export interface GetIamPolicyProjectsLocationsApplicationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -548,12 +548,12 @@ export type AuditConfigList = Array<AuditConfig>;
 export interface Expr {
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
@@ -567,12 +567,12 @@ export interface Binding {
 export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
   /** Specifies cloud audit logging configuration for this policy. */
   auditConfigs?: AuditConfigList | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: BindingList | undefined;
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
 }
@@ -585,16 +585,16 @@ export interface GetProjectsLocationsRequest {
 export type StringMap = { [key: string]: string | undefined };
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
 }
 export interface GetProjectsLocationsApplicationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -637,12 +637,12 @@ export interface GetProjectsLocationsDiscoveredWorkloadsRequest {
 }
 /** DiscoveredWorkload is a binary deployment (such as managed instance groups (MIGs) and GKE deployments) that performs the smallest logical subset of business functionality. A discovered workload can be registered to an App Hub Workload. */
 export interface DiscoveredWorkload {
-  /** Output only. Reference of an underlying compute resource represented by the Workload. These are immutable. */
-  workloadReference?: WorkloadReference | undefined;
-  /** Identifier. The resource name of the discovered workload. Format: `"projects/{host-project-id}/locations/{location}/discoveredWorkloads/{uuid}"` */
-  name?: string | undefined;
   /** Output only. Properties of an underlying compute resource represented by the Workload. These are immutable. */
   workloadProperties?: WorkloadProperties | undefined;
+  /** Identifier. The resource name of the discovered workload. Format: `"projects/{host-project-id}/locations/{location}/discoveredWorkloads/{uuid}"` */
+  name?: string | undefined;
+  /** Output only. Reference of an underlying compute resource represented by the Workload. These are immutable. */
+  workloadReference?: WorkloadReference | undefined;
 }
 export interface GetProjectsLocationsExtendedMetadataSchemasRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -652,12 +652,12 @@ export interface GetProjectsLocationsExtendedMetadataSchemasRequest {
 }
 /** ExtendedMetadataSchema represents a schema for extended metadata of a service or workload. */
 export interface ExtendedMetadataSchema {
-  /** Output only. The JSON schema as a string. */
-  jsonSchema?: string | undefined;
-  /** Output only. The version of the schema. New versions are required to be backwards compatible. */
-  schemaVersion?: string | undefined;
   /** Identifier. Resource name of the schema. Format: projects//locations//extendedMetadataSchemas/ */
   name?: string | undefined;
+  /** Output only. The version of the schema. New versions are required to be backwards compatible. */
+  schemaVersion?: string | undefined;
+  /** Output only. The JSON schema as a string. */
+  jsonSchema?: string | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -676,12 +676,12 @@ export interface ListProjectsLocationsRequest {
   fields?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
 }
@@ -698,62 +698,62 @@ export interface ListProjectsLocationsApplicationsRequest {
   fields?: string | undefined;
   /** Required. Project and location to list Applications on. Expected format: `projects/{project}/locations/{location}`. */
   parent: string;
-  /** Optional. Hint for how to order the results. */
-  orderBy?: string | undefined;
-  /** Optional. Filtering results. */
-  filter?: string | undefined;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
+  /** Optional. Filtering results. */
+  filter?: string | undefined;
+  /** Optional. Hint for how to order the results. */
+  orderBy?: string | undefined;
 }
 export type ApplicationList = Array<Application>;
 /** Response for ListApplications. */
 export interface ListApplicationsResponse {
-  /** List of Applications. */
-  applications?: ApplicationList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** List of Applications. */
+  applications?: ApplicationList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsApplicationsServicesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
-  /** Optional. Filtering results */
-  filter?: string | undefined;
-  /** Optional. Hint for how to order the results */
-  orderBy?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Required. Fully qualified name of the parent Application to list Services for. Expected format: `projects/{project}/locations/{location}/applications/{application}`. */
   parent: string;
+  /** Optional. Filtering results */
+  filter?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Optional. Hint for how to order the results */
+  orderBy?: string | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
 }
 export type ServiceList = Array<Service>;
 /** Response for ListServices. */
 export interface ListServicesResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** List of Services. */
   services?: ServiceList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsApplicationsWorkloadsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
-  /** Required. Fully qualified name of the parent Application to list Workloads for. Expected format: `projects/{project}/locations/{location}/applications/{application}`. */
-  parent: string;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
   /** Optional. Filtering results. */
   filter?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Required. Fully qualified name of the parent Application to list Workloads for. Expected format: `projects/{project}/locations/{location}/applications/{application}`. */
+  parent: string;
 }
 export type WorkloadList = Array<Workload>;
 /** Response for ListWorkloads. */
@@ -768,68 +768,68 @@ export interface ListWorkloadsResponse {
 export interface ListProjectsLocationsDiscoveredServicesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
-  /** Optional. Filtering results. */
-  filter?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. Filtering results. */
+  filter?: string | undefined;
   /** Required. Project and location to list Discovered Services on. Expected format: `projects/{project}/locations/{location}`. */
   parent: string;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
 }
 export type DiscoveredServiceList = Array<DiscoveredService>;
 /** Response for ListDiscoveredServices. */
 export interface ListDiscoveredServicesResponse {
+  /** List of Discovered Services. */
+  discoveredServices?: DiscoveredServiceList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
-  /** List of Discovered Services. */
-  discoveredServices?: DiscoveredServiceList | undefined;
 }
 export interface ListProjectsLocationsDiscoveredWorkloadsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Filtering results. */
-  filter?: string | undefined;
-  /** Optional. Hint for how to order the results. */
-  orderBy?: string | undefined;
-  /** Required. Project and location to list Discovered Workloads on. Expected format: `projects/{project}/locations/{location}`. */
-  parent: string;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. Hint for how to order the results. */
+  orderBy?: string | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
+  /** Optional. Filtering results. */
+  filter?: string | undefined;
+  /** Required. Project and location to list Discovered Workloads on. Expected format: `projects/{project}/locations/{location}`. */
+  parent: string;
 }
 export type DiscoveredWorkloadList = Array<DiscoveredWorkload>;
 /** Response for ListDiscoveredWorkloads. */
 export interface ListDiscoveredWorkloadsResponse {
-  /** List of Discovered Workloads. */
-  discoveredWorkloads?: DiscoveredWorkloadList | undefined;
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
+  /** List of Discovered Workloads. */
+  discoveredWorkloads?: DiscoveredWorkloadList | undefined;
 }
 export interface ListProjectsLocationsExtendedMetadataSchemasRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Required. Project and location to list Extended Metadata Schemas on. Expected format: `projects/{project}/locations/{location}`. */
   parent: string;
 }
 export type ExtendedMetadataSchemaList = Array<ExtendedMetadataSchema>;
 /** Response for ListExtendedMetadataSchemas. */
 export interface ListExtendedMetadataSchemasResponse {
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
   /** List of Extended Metadata Schemas. */
   extendedMetadataSchemas?: ExtendedMetadataSchemaList | undefined;
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -840,44 +840,44 @@ export interface ListProjectsLocationsOperationsRequest {
   filter?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
 }
 export interface ListProjectsLocationsServiceProjectAttachmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
-  /** Optional. Filtering results. */
-  filter?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Optional. Filtering results. */
+  filter?: string | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
   /** Required. Host project ID and location to list service project attachments. Only global location is supported. Expected format: `projects/{project}/locations/{location}`. */
   parent: string;
 }
 export type ServiceProjectAttachmentList = Array<ServiceProjectAttachment>;
 /** Response for ListServiceProjectAttachments. */
 export interface ListServiceProjectAttachmentsResponse {
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** List of service project attachments. */
   serviceProjectAttachments?: ServiceProjectAttachmentList | undefined;
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
 }
 export interface LookupProjectsLocationsDiscoveredServicesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -929,29 +929,29 @@ export interface PatchProjectsLocationsApplicationsRequest extends Omit<Applicat
 export interface PatchProjectsLocationsApplicationsServicesRequest extends Omit<Service, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the Service resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. The API changes the values of the fields as specified in the update_mask. The API ignores the values of all fields not covered by the update_mask. You can also unset a field by not specifying it in the updated message, but adding the field to the mask. This clears whatever value the field previously had. */
   updateMask?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Identifier. The resource name of a Service. Format: `"projects/{host-project-id}/locations/{location}/applications/{application-id}/services/{service-id}"` */
   name: string;
 }
 export interface PatchProjectsLocationsApplicationsWorkloadsRequest extends Omit<Workload, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the Workload resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. The API changes the values of the fields as specified in the update_mask. The API ignores the values of all fields not covered by the update_mask. You can also unset a field by not specifying it in the updated message, but adding the field to the mask. This clears whatever value the field previously had. */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the Workload. Format: `"projects/{host-project-id}/locations/{location}/applications/{application-id}/workloads/{workload-id}"` */
   name: string;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
 }
 /** Request message for `SetIamPolicy` method. */
 export interface SetIamPolicyRequest {
-  /** REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. */
-  policy?: Policy | undefined;
   /** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` */
   updateMask?: string | undefined;
+  /** REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. */
+  policy?: Policy | undefined;
 }
 export interface SetIamPolicyProjectsLocationsApplicationsRequest extends SetIamPolicyRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -978,12 +978,12 @@ export interface TestIamPermissionsResponse {
 export interface UpdateBoundaryProjectsLocationsRequest extends Omit<Boundary, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Field mask is used to specify the fields to be overwritten in the Boundary resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
-  updateMask?: string | undefined;
-  /** Identifier. The resource name of the boundary. Format: "projects/{project}/locations/{location}/boundary" */
-  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Identifier. The resource name of the boundary. Format: "projects/{project}/locations/{location}/boundary" */
+  name: string;
+  /** Optional. Field mask is used to specify the fields to be overwritten in the Boundary resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
+  updateMask?: string | undefined;
 }
 export type CancelProjectsLocationsOperationsError =
   | NotFound
@@ -1988,8 +1988,8 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2023,8 +2023,8 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2072,10 +2072,10 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createTime: S.optional(S.String),
-          crmNode: S.optional(S.String),
-          type: S.optional(S.String),
           name: S.optional(S.String),
           updateTime: S.optional(S.String),
+          crmNode: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Boundary" });
   }
@@ -2128,9 +2128,9 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           expression: S.optional(S.String),
+          description: S.optional(S.String),
           location: S.optional(S.String),
           title: S.optional(S.String),
-          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 5:
@@ -2146,9 +2146,9 @@ function __c10(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
+          etag: S.optional(S.String),
           auditConfigs: S.optional(__S(83, __c10, 3)),
           bindings: S.optional(__S(86, __c10, 6)),
-          etag: S.optional(S.String),
           version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Policy" });
@@ -2174,11 +2174,11 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          metadata: S.optional(__S(384, __c48, 0)),
-          locationId: S.optional(S.String),
-          name: S.optional(S.String),
           labels: S.optional(__S(96, __c12, 0)),
+          locationId: S.optional(S.String),
+          metadata: S.optional(__S(384, __c48, 0)),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -2265,9 +2265,9 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          workloadReference: S.optional(__S(424, __c53, 0)),
-          name: S.optional(S.String),
           workloadProperties: S.optional(__S(440, __c55, 0)),
+          name: S.optional(S.String),
+          workloadReference: S.optional(__S(424, __c53, 0)),
         }),
       ).annotate({ identifier: "DiscoveredWorkload" });
   }
@@ -2290,9 +2290,9 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          jsonSchema: S.optional(S.String),
-          schemaVersion: S.optional(S.String),
           name: S.optional(S.String),
+          schemaVersion: S.optional(S.String),
+          jsonSchema: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExtendedMetadataSchema" });
   }
@@ -2330,9 +2330,9 @@ function __c24(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(72, __c9, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          extraLocationTypes: S.optional(__S(72, __c9, 0).pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2360,10 +2360,10 @@ function __c25(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2377,8 +2377,8 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          applications: S.optional(__S(201, __c25, 1)),
           unreachable: S.optional(__S(72, __c9, 0)),
+          applications: S.optional(__S(201, __c25, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListApplicationsResponse" });
@@ -2390,11 +2390,11 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2408,9 +2408,9 @@ function __c26(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(72, __c9, 0)),
           services: S.optional(__S(209, __c26, 1)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(72, __c9, 0)),
         }),
       ).annotate({ identifier: "ListServicesResponse" });
   }
@@ -2421,11 +2421,11 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2452,11 +2452,11 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2470,9 +2470,9 @@ function __c28(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          discoveredServices: S.optional(__S(225, __c28, 1)),
           unreachable: S.optional(__S(72, __c9, 0)),
           nextPageToken: S.optional(S.String),
-          discoveredServices: S.optional(__S(225, __c28, 1)),
         }),
       ).annotate({ identifier: "ListDiscoveredServicesResponse" });
   }
@@ -2483,11 +2483,11 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2501,9 +2501,9 @@ function __c29(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          discoveredWorkloads: S.optional(__S(233, __c29, 1)),
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(72, __c9, 0)),
+          nextPageToken: S.optional(S.String),
+          discoveredWorkloads: S.optional(__S(233, __c29, 1)),
         }),
       ).annotate({ identifier: "ListDiscoveredWorkloadsResponse" });
   }
@@ -2514,8 +2514,8 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2530,8 +2530,8 @@ function __c30(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           extendedMetadataSchemas: S.optional(__S(241, __c30, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListExtendedMetadataSchemasResponse" });
   }
@@ -2545,8 +2545,8 @@ function __c31(j: number): any {
           name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2560,9 +2560,9 @@ function __c31(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          operations: S.optional(__S(249, __c31, 1)),
           unreachable: S.optional(__S(72, __c9, 0)),
           nextPageToken: S.optional(S.String),
-          operations: S.optional(__S(249, __c31, 1)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -2573,10 +2573,10 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2591,9 +2591,9 @@ function __c32(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(72, __c9, 0)),
           serviceProjectAttachments: S.optional(__S(257, __c32, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListServiceProjectAttachmentsResponse" });
   }
@@ -2695,8 +2695,8 @@ function __c37(j: number): any {
           __S(416, __c52, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2713,9 +2713,9 @@ function __c38(j: number): any {
           __S(448, __c56, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://apphub.googleapis.com/" }),
@@ -2728,8 +2728,8 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          policy: S.optional(__S(87, __c10, 7)),
           updateMask: S.optional(S.String),
+          policy: S.optional(__S(87, __c10, 7)),
         }),
       ).annotate({ identifier: "SetIamPolicyRequest" });
     case 1:
@@ -2784,9 +2784,9 @@ function __c41(j: number): any {
           __S(56, __c7, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://apphub.googleapis.com/" }),
@@ -2826,8 +2826,8 @@ function __c44(j: number): any {
           __S(361, __c45, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            applicationId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            applicationId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2845,23 +2845,23 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          extendedMetadata: S.optional(__S(369, __c46, 1)),
+          extendedMetadata: S.optional(__S(370, __c46, 2)),
         }),
       ).annotate({ identifier: "ApplicationProperties" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          applicationProperties: S.optional(__S(360, __c45, 0)),
-          createTime: S.optional(S.String),
+          scope: S.optional(__S(368, __c46, 0)),
           state: S.optional(S.String),
-          scope: S.optional(__S(370, __c46, 2)),
-          uid: S.optional(S.String),
-          displayName: S.optional(S.String),
+          createTime: S.optional(S.String),
+          applicationProperties: S.optional(__S(360, __c45, 0)),
           description: S.optional(S.String),
-          attributes: S.optional(__S(378, __c47, 2)),
-          name: S.optional(S.String),
-          applicationType: S.optional(__S(370, __c46, 2)),
           updateTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          uid: S.optional(S.String),
+          applicationType: S.optional(__S(368, __c46, 0)),
+          attributes: S.optional(__S(378, __c47, 2)),
         }),
       ).annotate({ identifier: "Application" });
   }
@@ -2871,17 +2871,17 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadataStruct: S.optional(__S(384, __c48, 0)),
-        }),
-      ).annotate({ identifier: "ExtendedMetadata" });
-    case 1:
-      return S.Record(S.String, __S(368, __c46, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Scope" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          metadataStruct: S.optional(__S(384, __c48, 0)),
+        }),
+      ).annotate({ identifier: "ExtendedMetadata" });
+    case 2:
+      return S.Record(S.String, __S(369, __c46, 1));
   }
 }
 function __c47(j: number): any {
@@ -2898,11 +2898,11 @@ function __c47(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operatorOwners: S.optional(__S(377, __c47, 1)),
-          developerOwners: S.optional(__S(377, __c47, 1)),
+          environment: S.optional(__S(368, __c46, 0)),
           businessOwners: S.optional(__S(377, __c47, 1)),
-          environment: S.optional(__S(370, __c46, 2)),
-          criticality: S.optional(__S(370, __c46, 2)),
+          developerOwners: S.optional(__S(377, __c47, 1)),
+          operatorOwners: S.optional(__S(377, __c47, 1)),
+          criticality: S.optional(__S(368, __c46, 0)),
         }),
       ).annotate({ identifier: "Attributes" });
   }
@@ -2921,18 +2921,18 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           details: S.optional(__S(392, __c49, 0)),
-          message: S.optional(S.String),
           code: S.optional(S.Number),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          done: S.optional(S.Boolean),
           metadata: S.optional(__S(384, __c48, 0)),
           name: S.optional(S.String),
-          response: S.optional(__S(384, __c48, 0)),
           error: S.optional(__S(393, __c49, 1)),
-          done: S.optional(S.Boolean),
+          response: S.optional(__S(384, __c48, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -2945,9 +2945,9 @@ function __c50(j: number): any {
           __S(416, __c52, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             serviceId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2964,13 +2964,13 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          identity: S.optional(__S(425, __c53, 1)),
-          extendedMetadata: S.optional(__S(369, __c46, 1)),
-          registrationType: S.optional(__S(370, __c46, 2)),
-          gcpProject: S.optional(S.String),
-          functionalType: S.optional(__S(370, __c46, 2)),
-          zone: S.optional(S.String),
           location: S.optional(S.String),
+          gcpProject: S.optional(S.String),
+          registrationType: S.optional(__S(368, __c46, 0)),
+          identity: S.optional(__S(425, __c53, 1)),
+          functionalType: S.optional(__S(368, __c46, 0)),
+          zone: S.optional(S.String),
+          extendedMetadata: S.optional(__S(370, __c46, 2)),
         }),
       ).annotate({ identifier: "ServiceProperties" });
   }
@@ -2980,17 +2980,17 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          uid: S.optional(S.String),
           createTime: S.optional(S.String),
-          serviceReference: S.optional(__S(424, __c53, 0)),
-          displayName: S.optional(S.String),
-          description: S.optional(S.String),
-          serviceProperties: S.optional(__S(408, __c51, 0)),
-          attributes: S.optional(__S(378, __c47, 2)),
-          discoveredService: S.optional(S.String),
-          state: S.optional(S.String),
           updateTime: S.optional(S.String),
           name: S.optional(S.String),
+          description: S.optional(S.String),
+          serviceReference: S.optional(__S(424, __c53, 0)),
+          displayName: S.optional(S.String),
+          state: S.optional(S.String),
+          uid: S.optional(S.String),
+          attributes: S.optional(__S(378, __c47, 2)),
+          serviceProperties: S.optional(__S(408, __c51, 0)),
+          discoveredService: S.optional(S.String),
         }),
       ).annotate({ identifier: "Service" });
   }
@@ -3019,9 +3019,9 @@ function __c54(j: number): any {
           __S(448, __c56, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
             workloadId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3038,12 +3038,12 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          extendedMetadata: S.optional(__S(369, __c46, 1)),
-          location: S.optional(S.String),
-          functionalType: S.optional(__S(370, __c46, 2)),
-          gcpProject: S.optional(S.String),
-          identity: S.optional(__S(425, __c53, 1)),
           zone: S.optional(S.String),
+          gcpProject: S.optional(S.String),
+          functionalType: S.optional(__S(368, __c46, 0)),
+          location: S.optional(S.String),
+          extendedMetadata: S.optional(__S(370, __c46, 2)),
+          identity: S.optional(__S(425, __c53, 1)),
         }),
       ).annotate({ identifier: "WorkloadProperties" });
   }
@@ -3053,17 +3053,17 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          attributes: S.optional(__S(378, __c47, 2)),
-          discoveredWorkload: S.optional(S.String),
-          name: S.optional(S.String),
-          workloadReference: S.optional(__S(424, __c53, 0)),
-          state: S.optional(S.String),
           displayName: S.optional(S.String),
-          description: S.optional(S.String),
           createTime: S.optional(S.String),
+          discoveredWorkload: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          name: S.optional(S.String),
           workloadProperties: S.optional(__S(440, __c55, 0)),
           uid: S.optional(S.String),
+          attributes: S.optional(__S(378, __c47, 2)),
+          state: S.optional(S.String),
+          workloadReference: S.optional(__S(424, __c53, 0)),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Workload" });
   }
@@ -3095,11 +3095,11 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          state: S.optional(S.String),
           serviceProject: S.optional(S.String),
-          uid: S.optional(S.String),
+          state: S.optional(S.String),
           createTime: S.optional(S.String),
+          name: S.optional(S.String),
+          uid: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceProjectAttachment" });
   }
