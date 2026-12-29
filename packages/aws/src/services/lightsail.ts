@@ -1951,6 +1951,7 @@ export interface DiskSnapshot {
   fromInstanceName?: string | undefined;
   fromInstanceArn?: string | undefined;
   isFromAutoSnapshot?: boolean | undefined;
+  fullSnapshotSizeInBytes?: number | undefined;
 }
 export interface GetDiskSnapshotResult {
   diskSnapshot?: DiskSnapshot | undefined;
@@ -2323,6 +2324,7 @@ export interface InstanceSnapshot {
   fromBundleId?: string | undefined;
   isFromAutoSnapshot?: boolean | undefined;
   sizeInGb?: number | undefined;
+  fullSnapshotSizeInBytes?: number | undefined;
 }
 export interface GetInstanceSnapshotResult {
   instanceSnapshot?: InstanceSnapshot | undefined;
@@ -3917,6 +3919,13 @@ export type CreateContainerServiceDeploymentError =
  * registry such as Amazon ECR Public, or from your local machine. For more information, see
  * Creating container images for your Amazon Lightsail container services in the
  * *Amazon Lightsail Developer Guide*.
+ *
+ * Amazon Lightsail container services run on the `x86_64` architecture. The
+ * container images you deploy must be built for the `linux/amd64` platform. This
+ * matters most if you build on an `arm64` machine, such as a Mac with Apple silicon
+ * or a Graviton instance. Add the `--platform linux/amd64` option to your
+ * `docker build` command. Containers built for another platform fail to start, and
+ * the deployment fails.
  */
 export const createContainerServiceDeployment: API.OperationMethod<
   CreateContainerServiceDeploymentRequest & RegionInput,
@@ -9078,6 +9087,12 @@ export type RegisterContainerImageError =
  * (lightsailctl) plugin to push container images to your Lightsail container service. For
  * more information, see Pushing and managing container images on your Amazon Lightsail container services
  * in the *Amazon Lightsail Developer Guide*.
+ *
+ * Amazon Lightsail container services run on the `x86_64` architecture. You
+ * must build a `linux/amd64` image. This matters most if you build on
+ * an `arm64` machine, such as a Mac with Apple silicon or a Graviton instance. Add
+ * the `--platform linux/amd64` option to your `docker build` command.
+ * Containers built for another platform fail to start, and the deployment fails.
  */
 export const registerContainerImage: API.OperationMethod<
   RegisterContainerImageRequest & RegionInput,
@@ -10745,6 +10760,7 @@ function __c13(j: number): any {
           fromBundleId: S.optional(S.String),
           isFromAutoSnapshot: S.optional(S.Boolean),
           sizeInGb: S.optional(S.Number),
+          fullSnapshotSizeInBytes: S.optional(S.Number),
         }),
       ).annotate({ identifier: "InstanceSnapshot" });
   }
@@ -15497,6 +15513,7 @@ function __c209(j: number): any {
           fromInstanceName: S.optional(S.String),
           fromInstanceArn: S.optional(S.String),
           isFromAutoSnapshot: S.optional(S.Boolean),
+          fullSnapshotSizeInBytes: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DiskSnapshot" });
   }
