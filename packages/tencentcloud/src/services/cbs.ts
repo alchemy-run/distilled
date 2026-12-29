@@ -226,6 +226,7 @@ export interface CreateRemoteDisksRequest {
   region?: string | undefined;
 }
 export interface CreateRemoteDisksResponse {
+  RemoteDiskIdSet?: StringList | undefined;
   RequestId?: string | undefined;
 }
 export interface CreateSnapshotRequest {
@@ -551,6 +552,7 @@ export interface DescribeRemoteDiskConfigQuotaResponse {
 }
 export interface DescribeRemoteDisksRequest {
   Filters?: FilterList | undefined;
+  RemoteDiskIds?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1189,7 +1191,7 @@ export const createRemoteDisks: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<CreateRemoteDisksRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<CreateRemoteDisksResponse>,
+  output: __S(57, __c7, 1) as any as S.Schema<CreateRemoteDisksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2170,6 +2172,13 @@ function __c7(j: number): any {
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cbs", version: "2017-03-12", action: "CreateRemoteDisks" })),
       ).annotate({ identifier: "CreateRemoteDisksRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          RemoteDiskIdSet: S.optional(__S(264, __c33, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRemoteDisksResponse" });
   }
 }
 function __c8(j: number): any {
@@ -2716,6 +2725,7 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Filters: S.optional(__S(137, __c17, 1)),
+          RemoteDiskIds: S.optional(__S(264, __c33, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cbs", version: "2017-03-12", action: "DescribeRemoteDisks" })),
       ).annotate({ identifier: "DescribeRemoteDisksRequest" });
