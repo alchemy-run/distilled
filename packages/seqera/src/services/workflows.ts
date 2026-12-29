@@ -2128,7 +2128,12 @@ export const listWorkflowTasks: API.PaginatedOperationMethod<
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListWorkflowTasks",
-    pagination: { inputToken: "offset", items: "tasks", pageSize: "max" } as const,
+    pagination: {
+      inputToken: "offset",
+      outputToken: "total",
+      items: "tasks",
+      pageSize: "max",
+    } as const,
   }),
   paginateOffset,
 ) as any;

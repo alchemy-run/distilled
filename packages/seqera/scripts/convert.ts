@@ -114,7 +114,7 @@ const PAGE_TOKENS = {
 
 /**
  * Stamp `smithy.api#paginated` on every GET that takes `offset` or a page
- * token and answers exactly one list. Offset pages end at `totalSize`, or at
+ * token and answers exactly one list. Offset pages end at the total, or at
  * an empty or short page where the response has no total.
  */
 const stampPagination = (model: { shapes: Record<string, any> }) => {
@@ -133,7 +133,7 @@ const stampPagination = (model: { shapes: Record<string, any> }) => {
       "smithy.api#paginated": {
         inputToken: token?.[0] ?? "offset",
         // For an offset list, the collection's size and not a token.
-        outputToken: token?.[1] ?? ("totalSize" in output ? "totalSize" : undefined),
+        outputToken: token?.[1] ?? ["totalSize", "total"].find((name) => name in output),
         items: lists[0]![0],
         ...(pageSize ? { pageSize } : {}),
       },

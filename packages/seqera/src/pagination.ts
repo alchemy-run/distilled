@@ -22,9 +22,9 @@ const toNumber = (v: unknown): number | undefined =>
 /**
  * Stream of pages using `offset`/`max`.
  *
- * Stops on whichever comes first: `offset` reaching `totalSize`, an empty
- * page, or a page shorter than the requested `max` (the only end marker on
- * operations that report no total).
+ * Stops at an empty page, or when `offset` reaches the total. A page shorter
+ * than the requested `max` ends the list only when the response has no total:
+ * an installation caps `max` (100 by default for workflows).
  */
 export const paginateOffset: PaginationStrategy = <
   Input extends Record<string, unknown>,
@@ -60,8 +60,7 @@ export const paginateOffset: PaginationStrategy = <
 
       const done =
         received === 0 ||
-        (total !== undefined && next >= total) ||
-        (requested !== undefined && received < requested);
+        (total !== undefined ? next >= total : requested !== undefined && received < requested);
 
       return [response, { offset: next, done }] as const;
     }),
