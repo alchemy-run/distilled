@@ -1127,6 +1127,7 @@ export interface ApplePayPayment {
 }
 export interface ApplePayRequest {
   merchantId: string;
+  /** Required if chargeback protection is enabled on your account. Send the value returned by the Coinflow Fraud SDK, unchanged. Without it, checkout can fail with a 400. */
   xDeviceId?: string | undefined;
   /** - The customer's public IP address. Required on server-side calls authenticated with an API key when proxy blocking is enabled for your account; without it the request is rejected with a 403. */
   xCoinflowClientIp?: string | undefined;
@@ -1156,6 +1157,8 @@ export interface ApplePayRequest {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   presentment?: Currency | (string & {}) | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
   destinationAuthKey?: Redacted.Redacted<string> | undefined;
   applePayPayment: ApplePayPayment;
@@ -1279,7 +1282,7 @@ export interface CardDataWithoutAddress {
 export type CardCheckoutArgsCard = CardData | CardDataWithoutAddress;
 export interface CardCheckoutRequest {
   merchantId: string;
-  /** - (Optional) If you are using Coinflow Chargeback Protection, you must pass the device id of the customer's device. */
+  /** Required if chargeback protection is enabled on your account. Send the value returned by the Coinflow Fraud SDK, unchanged. Without it, checkout can fail with a 400. */
   xDeviceId?: string | undefined;
   /** - The customer's public IP address. Required on server-side calls authenticated with an API key when proxy blocking is enabled for your account; without it the request is rejected with a 403. */
   xCoinflowClientIp?: string | undefined;
@@ -1308,6 +1311,8 @@ export interface CardCheckoutRequest {
   doNotReviewChargebackProtection?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
   authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   presentment?: Currency | (string & {}) | undefined;
   accountFundingTransaction?: AccountFundingTransaction | undefined;
   /** If the bank supports dynamic descriptors, this will appear on the customer's statement. */
@@ -1364,6 +1369,8 @@ export interface CardOnFileCheckoutArgsWithOriginalPaymentId {
   transactionData?: EvmTransactionData | undefined;
   presentment?: Currency | (string & {}) | undefined;
   authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
   destinationAuthKey?: Redacted.Redacted<string> | undefined;
   l2l3Data?: L2L3Data | undefined;
@@ -1399,6 +1406,8 @@ export interface CardOnFileCheckoutArgsWithExternalNetworkTransactionId {
   transactionData?: EvmTransactionData | undefined;
   presentment?: Currency | (string & {}) | undefined;
   authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
   destinationAuthKey?: Redacted.Redacted<string> | undefined;
   l2l3Data?: L2L3Data | undefined;
@@ -1438,6 +1447,8 @@ export interface CardOnFileCheckoutArgsWithToken {
   transactionData?: EvmTransactionData | undefined;
   presentment?: Currency | (string & {}) | undefined;
   authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
   destinationAuthKey?: Redacted.Redacted<string> | undefined;
   l2l3Data?: L2L3Data | undefined;
@@ -1449,6 +1460,7 @@ export type CardOnFileCheckoutArgs =
   | CardOnFileCheckoutArgsWithExternalNetworkTransactionId
   | CardOnFileCheckoutArgsWithToken;
 export interface CardOnFileCheckoutRequest {
+  /** Required if chargeback protection is enabled on your account. Send the value returned by the Coinflow Fraud SDK, unchanged. Without it, checkout can fail with a 400. */
   xDeviceId?: string | undefined;
   xCoinflowClientIp?: string | undefined;
   body?: CardOnFileCheckoutArgs | undefined;
@@ -1818,6 +1830,8 @@ export interface GetCheckoutJwtTokenRequest {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
   destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destination which is the address to send the USDC to. */
@@ -1892,6 +1906,8 @@ export interface GetCheckoutLinkRequest {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
   destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destination which is the address to send the USDC to. */
@@ -2341,6 +2357,7 @@ export interface GooglePayCheckoutArgsPaymentData {
 }
 export interface GooglePayRequest {
   merchantId: string;
+  /** Required if chargeback protection is enabled on your account. Send the value returned by the Coinflow Fraud SDK, unchanged. Without it, checkout can fail with a 400. */
   xDeviceId?: string | undefined;
   /** - The customer's public IP address. Required on server-side calls authenticated with an API key when proxy blocking is enabled for your account; without it the request is rejected with a 403. */
   xCoinflowClientIp?: string | undefined;
@@ -2369,6 +2386,8 @@ export interface GooglePayRequest {
   doNotReviewChargebackProtection?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
   authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   presentment?: Currency | (string & {}) | undefined;
   accountFundingTransaction?: AccountFundingTransaction | undefined;
   /** If the bank supports dynamic descriptors, this will appear on the customer's statement. */
@@ -2561,6 +2580,8 @@ export interface MerchantInitiatedStandardTransactionArgs {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   presentment?: Currency | (string & {}) | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
   destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** (Optional) Unique key to safely retry this request. A request reusing the key of a successful payment within 24 hours returns 409 with the original paymentId instead of charging again. A declined or failed request does not consume the key, so it can be retried with the same key. After 24 hours the key is forgotten and a request reusing it creates a new charge. */
@@ -2576,6 +2597,8 @@ export interface MerchantInitiatedSubscriptionTransactionArgs {
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
   doNotReviewChargebackProtection?: boolean | undefined;
   l2l3Data?: L2L3Data | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   /** Specify if using Subscription Plans that are Merchant Initiated - otherwise must specify originalPaymentId. */
   subscriptionPlanCode: string;
 }
@@ -2609,6 +2632,8 @@ export interface MerchantInitiatedExternalNetworkTransactionArgs {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   presentment?: Currency | (string & {}) | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
   destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** Token for the saved card. Must belong to this customer. */
@@ -2885,7 +2910,7 @@ export interface TokenCheckoutArgsAddress {
 }
 export interface TokenCheckoutRequest {
   merchantId: string;
-  /** - (Optional) If you are using Coinflow Chargeback Protection, you must pass the device id of the customer's device. */
+  /** Required if chargeback protection is enabled on your account. Send the value returned by the Coinflow Fraud SDK, unchanged. Without it, checkout can fail with a 400. */
   xDeviceId?: string | undefined;
   /** - The customer's public IP address. Required on server-side calls authenticated with an API key when proxy blocking is enabled for your account; without it the request is rejected with a 403. */
   xCoinflowClientIp?: string | undefined;
@@ -2914,6 +2939,8 @@ export interface TokenCheckoutRequest {
   doNotReviewChargebackProtection?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
   authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   presentment?: Currency | (string & {}) | undefined;
   accountFundingTransaction?: AccountFundingTransaction | undefined;
   /** If the bank supports dynamic descriptors, this will appear on the customer's statement. */
@@ -3146,6 +3173,8 @@ export interface ZeroAuthorizationCheckoutArgsNewCardWithoutReason {
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
   doNotReviewChargebackProtection?: boolean | undefined;
   authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
 }
 export interface ZeroAuthorizationCheckoutArgsSavedCardWithoutReason {
   token: Redacted.Redacted<string>;
@@ -3160,6 +3189,8 @@ export interface ZeroAuthorizationCheckoutArgsSavedCardWithoutReason {
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
   doNotReviewChargebackProtection?: boolean | undefined;
   authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
 }
 export type ZeroAuthorizationCheckoutArgsWithoutReason =
   | ZeroAuthorizationCheckoutArgsNewCardWithoutReason
@@ -4308,6 +4339,7 @@ function __c10(j: number): any {
           rent: S.optional(__S(16, __c1, 0)),
           transactionData: S.optional(S.Unknown),
           presentment: S.optional(S.String),
+          require3DS: S.optional(S.Boolean),
           destinationAuthKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           applePayPayment: __S(168, __c10, 8),
           authSessionKey: S.String.pipe(
@@ -4416,6 +4448,7 @@ function __c15(j: number): any {
           doNotReviewChargebackProtection: S.optional(S.Boolean),
           chargebackProtectionAccountType: S.optional(S.String),
           authentication3DS: S.optional(S.Unknown),
+          require3DS: S.optional(S.Boolean),
           presentment: S.optional(S.String),
           accountFundingTransaction: S.optional(__S(193, __c12, 1)),
           statementDescriptor: S.optional(S.String),
@@ -4739,6 +4772,7 @@ function __c27(j: number): any {
           rent: S.optional(__S(16, __c1, 0)),
           transactionData: S.optional(S.Unknown),
           authentication3DS: S.optional(S.Unknown),
+          require3DS: S.optional(S.Boolean),
           destinationAuthKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           destination: S.optional(S.String),
           idempotencyKey: S.optional(S.String),
@@ -4815,6 +4849,7 @@ function __c29(j: number): any {
           rent: S.optional(__S(16, __c1, 0)),
           transactionData: S.optional(S.Unknown),
           authentication3DS: S.optional(S.Unknown),
+          require3DS: S.optional(S.Boolean),
           destinationAuthKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           destination: S.optional(S.String),
           idempotencyKey: S.optional(S.String),
@@ -5166,6 +5201,7 @@ function __c35(j: number): any {
           doNotReviewChargebackProtection: S.optional(S.Boolean),
           chargebackProtectionAccountType: S.optional(S.String),
           authentication3DS: S.optional(S.Unknown),
+          require3DS: S.optional(S.Boolean),
           presentment: S.optional(S.String),
           accountFundingTransaction: S.optional(__S(193, __c12, 1)),
           statementDescriptor: S.optional(S.String),
@@ -5660,6 +5696,7 @@ function __c52(j: number): any {
           doNotReviewChargebackProtection: S.optional(S.Boolean),
           chargebackProtectionAccountType: S.optional(S.String),
           authentication3DS: S.optional(S.Unknown),
+          require3DS: S.optional(S.Boolean),
           presentment: S.optional(S.String),
           accountFundingTransaction: S.optional(__S(193, __c12, 1)),
           statementDescriptor: S.optional(S.String),
