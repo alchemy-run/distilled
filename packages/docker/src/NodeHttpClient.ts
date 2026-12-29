@@ -1,6 +1,3 @@
-import { homedir } from "node:os";
-import { join } from "node:path";
-import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 /**
  * Node/Bun transport for the generated Docker Engine SDK.
  *
@@ -11,18 +8,21 @@ import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
  * SSH transports and Docker CLI contexts are intentionally not emulated: the
  * Engine's HTTP protocol alone cannot implement either of them.
  */
+
+import { homedir } from "node:os";
+import { join } from "node:path";
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { lenient } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
+import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
-import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import { Credentials, DEFAULT_API_BASE_URL, fromApiKey } from "./credentials.ts";
-import { DockerProtocol } from "./protocol.ts";
 
 // Keep negotiation capped by the same Engine API version the generated SDK uses.
 const LATEST_GENERATED_API = DEFAULT_API_BASE_URL.split("/v").at(-1)!;
@@ -32,16 +32,12 @@ const DaemonVersion = Schema.Struct({
   MinAPIVersion: Schema.optional(ApiVersion),
 });
 
-/** Endpoint selection errors; never include credential material in messages. */
+/** The daemon and client support disjoint API versions. */
 export class DockerEndpointError extends Data.TaggedError("DockerEndpointError")<{
-  readonly reason:
-    | "UnsupportedHost"
-    | "InvalidHost"
-    | "UnsupportedContext"
-    | "InvalidContextConfiguration"
-    | "IncompatibleVersion"
-    | "InvalidTlsConfiguration";
+  readonly reason: "IncompatibleVersion";
 }> {}
+
+const invalidConfig = (message: string) => new EffectConfig.ConfigError({ message });
 
 /** Local transport options are independent of the remote Engine API model. */
 export const UnixSocketOptions = Schema.Struct({
@@ -75,7 +71,7 @@ export interface DockerHostOptions {
 
 const parsedVersion = (version: string) =>
   Schema.decodeUnknownEffect(ApiVersion)(version).pipe(
-    Effect.mapError(() => new DockerEndpointError({ reason: "IncompatibleVersion" })),
+    Effect.mapError(() => invalidConfig("Expected Docker API version in major.minor format")),
   );
 
 const versionNumber = (value: string) => {
@@ -88,19 +84,12 @@ const negotiatedCredentials = (origin: string, apiKey?: Redacted.Redacted<string
   Layer.effect(
     Credentials,
     Effect.gen(function* () {
-      const client = yield* HttpClient.HttpClient;
-      const request = HttpClientRequest.get(`${origin}/version`);
-      const response = yield* client.execute(
-        apiKey === undefined
-          ? request
-          : HttpClientRequest.setHeader(
-              request,
-              "authorization",
-              `Bearer ${Redacted.value(apiKey)}`,
-            ),
+      const { systemVersion2 } = yield* loadModule(() => import("./services/docker.ts"));
+      const version = yield* systemVersion2({}).pipe(
+        Effect.provide(fromApiKey({ apiBaseUrl: origin, apiKey })),
+        Effect.provide(lenient),
       );
-      const checked = yield* HttpClientResponse.filterStatusOk(response);
-      const daemon = yield* Schema.decodeUnknownEffect(DaemonVersion)(yield* checked.json);
+      const daemon = yield* Schema.decodeUnknownEffect(DaemonVersion)(version);
       const selected =
         versionNumber(daemon.ApiVersion) < versionNumber(LATEST_GENERATED_API)
           ? daemon.ApiVersion
@@ -123,16 +112,9 @@ const makeLayer = (
 ) => {
   const http = NodeHttpClient.layerNodeHttpOptions(agent);
   if (version === "auto") {
-    return Layer.provideMerge(
-      Layer.mergeAll(negotiatedCredentials(origin, apiKey), DockerProtocol),
-      http,
-    );
+    return Layer.provideMerge(negotiatedCredentials(origin, apiKey), http);
   }
-  return Layer.mergeAll(
-    http,
-    fromApiKey({ apiBaseUrl: `${origin}/v${version}`, apiKey }),
-    DockerProtocol,
-  );
+  return Layer.merge(http, fromApiKey({ apiBaseUrl: `${origin}/v${version}`, apiKey }));
 };
 
 /**
@@ -148,17 +130,46 @@ const makeLayer = (
  * const result = yield* Docker.systemVersion2({});
  * // Provide DockerNode.layerUnixSocket({ socketPath: "/var/run/docker.sock" })
  */
-export const layerUnixSocket = (options: UnixSocketOptions) => {
-  // Preserve the original explicit-base-URL behavior for existing callers.
-  if (options.apiBaseUrl !== undefined || options.apiVersion === undefined) {
-    return Layer.mergeAll(
-      NodeHttpClient.layerNodeHttpOptions({ socketPath: options.socketPath }),
-      fromApiKey({ apiBaseUrl: options.apiBaseUrl }),
-      DockerProtocol,
-    );
-  }
-  return makeLayer("http://localhost", { socketPath: options.socketPath }, options.apiVersion);
-};
+export const layerUnixSocket = (options: UnixSocketOptions) =>
+  Layer.unwrap(
+    Effect.gen(function* () {
+      if (
+        !options.socketPath ||
+        (!options.socketPath.startsWith("/") && !options.socketPath.startsWith("\\\\.\\pipe\\"))
+      ) {
+        return yield* invalidConfig("Expected an absolute Docker socket or named pipe path");
+      }
+      if (options.apiBaseUrl !== undefined) {
+        const url = URL.parse(options.apiBaseUrl);
+        if (!url || options.apiVersion !== undefined) {
+          return yield* invalidConfig("Specify a valid Docker API base URL or API version");
+        }
+        if (
+          !["http:", "https:"].includes(url.protocol) ||
+          url.username ||
+          url.password ||
+          url.search ||
+          url.hash
+        ) {
+          return yield* invalidConfig("Invalid Docker socket API base URL");
+        }
+      }
+      if (
+        options.apiVersion !== undefined &&
+        options.apiVersion !== "auto" &&
+        !Schema.is(ApiVersion)(options.apiVersion)
+      ) {
+        return yield* invalidConfig("Expected Docker API version in major.minor format");
+      }
+      if (options.apiBaseUrl !== undefined || options.apiVersion === undefined) {
+        return Layer.mergeAll(
+          NodeHttpClient.layerNodeHttpOptions({ socketPath: options.socketPath }),
+          fromApiKey({ apiBaseUrl: options.apiBaseUrl }),
+        );
+      }
+      return makeLayer("http://localhost", { socketPath: options.socketPath }, options.apiVersion);
+    }),
+  );
 
 /** Connect to a TCP Engine endpoint; TLS verification is enabled by default. */
 export const layerTcp = (options: TcpOptions) =>
@@ -166,7 +177,7 @@ export const layerTcp = (options: TcpOptions) =>
     Effect.gen(function* () {
       const url = yield* Effect.try({
         try: () => new URL(options.origin),
-        catch: () => new DockerEndpointError({ reason: "InvalidHost" }),
+        catch: () => invalidConfig("InvalidHost"),
       });
       if (
         (url.protocol !== "http:" && url.protocol !== "https:") ||
@@ -178,7 +189,7 @@ export const layerTcp = (options: TcpOptions) =>
         (options.tls !== undefined && url.protocol !== "https:") ||
         (options.apiKey !== undefined && url.protocol !== "https:")
       ) {
-        return yield* Effect.fail(new DockerEndpointError({ reason: "InvalidHost" }));
+        return yield* Effect.fail(invalidConfig("InvalidHost"));
       }
       const version = options.apiVersion ?? "auto";
       if (version !== "auto") yield* parsedVersion(version);
@@ -202,17 +213,17 @@ export const layerDockerHost = (options: DockerHostOptions) =>
           options.tls !== undefined ||
           options.apiKey !== undefined
         ) {
-          return yield* Effect.fail(new DockerEndpointError({ reason: "InvalidHost" }));
+          return yield* Effect.fail(invalidConfig("InvalidHost"));
         }
         return layerUnixSocket({ socketPath, apiVersion: version });
       }
       if (options.host.startsWith("npipe:////")) {
         if (options.tls !== undefined || options.apiKey !== undefined) {
-          return yield* Effect.fail(new DockerEndpointError({ reason: "InvalidHost" }));
+          return yield* Effect.fail(invalidConfig("InvalidHost"));
         }
         const rest = options.host.slice("npipe:////".length);
         if (!rest.startsWith("./pipe/") || rest.includes("..")) {
-          return yield* Effect.fail(new DockerEndpointError({ reason: "InvalidHost" }));
+          return yield* Effect.fail(invalidConfig("InvalidHost"));
         }
         const socketPath = `\\\\${rest.replaceAll("/", "\\")}`;
         return layerUnixSocket({ socketPath, apiVersion: version });
@@ -229,7 +240,7 @@ export const layerDockerHost = (options: DockerHostOptions) =>
           apiKey: options.apiKey,
         });
       }
-      return yield* Effect.fail(new DockerEndpointError({ reason: "UnsupportedHost" }));
+      return yield* Effect.fail(invalidConfig("UnsupportedHost"));
     }),
   );
 
@@ -239,7 +250,7 @@ export const layerDockerHost = (options: DockerHostOptions) =>
  * bundle; refusing it is safer than silently targeting the wrong daemon.
  *
  * `env` allows test or fiber-local callers to supply a configuration without
- * modifying global process state. The process environment is the default.
+ * modifying global process state. Otherwise use the caller's ConfigProvider.
  */
 export const layerFromEnvironment = (
   options: {
@@ -248,16 +259,27 @@ export const layerFromEnvironment = (
 ) =>
   Layer.unwrap(
     Effect.gen(function* () {
-      const env = options.env ?? process.env;
+      const env =
+        options.env ??
+        (yield* Effect.all({
+          DOCKER_CONTEXT: EffectConfig.get("DOCKER_CONTEXT"),
+          DOCKER_CONFIG: EffectConfig.get("DOCKER_CONFIG"),
+          DOCKER_HOST: EffectConfig.get("DOCKER_HOST"),
+          DOCKER_API_VERSION: EffectConfig.get("DOCKER_API_VERSION"),
+          DOCKER_API_KEY: EffectConfig.get("DOCKER_API_KEY"),
+          DOCKER_TLS_VERIFY: EffectConfig.get("DOCKER_TLS_VERIFY"),
+          DOCKER_TLS: EffectConfig.get("DOCKER_TLS"),
+          DOCKER_CERT_PATH: EffectConfig.get("DOCKER_CERT_PATH"),
+        }));
       if (
         env.DOCKER_CONTEXT !== undefined &&
         env.DOCKER_CONTEXT !== "default" &&
         env.DOCKER_CONTEXT !== ""
       ) {
-        return yield* Effect.fail(new DockerEndpointError({ reason: "UnsupportedContext" }));
+        return yield* Effect.fail(invalidConfig("UnsupportedContext"));
       }
       if (env.DOCKER_CONTEXT === "default" && env.DOCKER_HOST) {
-        return yield* Effect.fail(new DockerEndpointError({ reason: "UnsupportedContext" }));
+        return yield* Effect.fail(invalidConfig("UnsupportedContext"));
       }
       // Docker CLI also persists the selected context in config.json. A
       // library that ignored it could issue writes to the wrong daemon.
@@ -271,13 +293,9 @@ export const layerFromEnvironment = (
             Schema.fromJsonString(
               Schema.Struct({ currentContext: Schema.optional(Schema.String) }),
             ),
-          )(content).pipe(
-            Effect.mapError(
-              () => new DockerEndpointError({ reason: "InvalidContextConfiguration" }),
-            ),
-          );
+          )(content).pipe(Effect.mapError(() => invalidConfig("InvalidContextConfiguration")));
           if (config.currentContext && config.currentContext !== "default") {
-            return yield* Effect.fail(new DockerEndpointError({ reason: "UnsupportedContext" }));
+            return yield* Effect.fail(invalidConfig("UnsupportedContext"));
           }
         }
       }
@@ -293,14 +311,14 @@ export const layerFromEnvironment = (
         env.DOCKER_TLS_VERIFY !== "" &&
         env.DOCKER_TLS_VERIFY !== "0";
       if (env.DOCKER_TLS && !tlsVerify) {
-        return yield* Effect.fail(new DockerEndpointError({ reason: "InvalidTlsConfiguration" }));
+        return yield* Effect.fail(invalidConfig("InvalidTlsConfiguration"));
       }
       if (!tlsVerify && env.DOCKER_CERT_PATH && host.startsWith("tcp://")) {
-        return yield* Effect.fail(new DockerEndpointError({ reason: "InvalidTlsConfiguration" }));
+        return yield* Effect.fail(invalidConfig("InvalidTlsConfiguration"));
       }
       if (!tlsVerify) return layerDockerHost({ host, apiVersion, apiKey });
       if (!host.startsWith("tcp://")) {
-        return yield* Effect.fail(new DockerEndpointError({ reason: "InvalidTlsConfiguration" }));
+        return yield* Effect.fail(invalidConfig("InvalidTlsConfiguration"));
       }
       const fs = yield* FileSystem.FileSystem;
       const certDirectory = env.DOCKER_CERT_PATH || join(homedir(), ".docker");
@@ -308,9 +326,7 @@ export const layerFromEnvironment = (
         ["ca.pem", "cert.pem", "key.pem"].map((name) =>
           fs
             .readFileString(join(certDirectory, name))
-            .pipe(
-              Effect.mapError(() => new DockerEndpointError({ reason: "InvalidTlsConfiguration" })),
-            ),
+            .pipe(Effect.mapError(() => invalidConfig("InvalidTlsConfiguration"))),
         ),
         { concurrency: 3 },
       );

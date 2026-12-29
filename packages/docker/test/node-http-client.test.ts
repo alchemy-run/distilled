@@ -6,6 +6,7 @@ import { join } from "node:path";
 import * as Docker from "@distilled.cloud/docker";
 import * as DockerNode from "@distilled.cloud/docker/NodeHttpClient";
 import * as DockerStreams from "@distilled.cloud/docker/Streams";
+import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
@@ -196,7 +197,7 @@ it("rejects unsupported SSH and invalid TCP endpoints without silently falling b
       ),
     ),
   );
-  expect(ssh).toMatchObject({ _tag: "DockerEndpointError", reason: "UnsupportedHost" });
+  expect(ssh).toMatchObject({ _tag: "ConfigError", message: "UnsupportedHost" });
 
   const withCredentials = await Effect.runPromise(
     Effect.flip(
@@ -209,7 +210,7 @@ it("rejects unsupported SSH and invalid TCP endpoints without silently falling b
       ),
     ),
   );
-  expect(withCredentials).toMatchObject({ _tag: "DockerEndpointError", reason: "InvalidHost" });
+  expect(withCredentials).toMatchObject({ _tag: "ConfigError", message: "InvalidHost" });
 
   const token = await Effect.runPromise(
     Effect.flip(
@@ -223,7 +224,7 @@ it("rejects unsupported SSH and invalid TCP endpoints without silently falling b
       ),
     ),
   );
-  expect(token).toMatchObject({ _tag: "DockerEndpointError", reason: "InvalidHost" });
+  expect(token).toMatchObject({ _tag: "ConfigError", message: "InvalidHost" });
   expect(JSON.stringify(token)).not.toContain("example-sensitive-token");
 });
 
@@ -287,6 +288,42 @@ it("resolves a TCP DOCKER_HOST from the environment with version negotiation", a
   expect(requests).toEqual(["GET /version", "GET /v1.44/_ping"]);
 });
 
+it("resolves the endpoint and pinned version from the caller's ConfigProvider", async () => {
+  const requests: string[] = [];
+  await Effect.runPromise(
+    Effect.scoped(
+      Effect.gen(function* () {
+        const { origin } = yield* mockTcpEngine(requests);
+        yield* Docker.pingSystem({}).pipe(
+          Effect.provide(DockerNode.layerFromEnvironment()),
+          Effect.provide(
+            ConfigProvider.layer(
+              ConfigProvider.fromUnknown({
+                DOCKER_HOST: origin,
+                DOCKER_API_VERSION: "1.43",
+              }),
+            ),
+          ),
+        );
+      }),
+    ),
+  );
+  expect(requests).toEqual(["GET /v1.43/_ping"]);
+});
+
+it("rejects invalid socket configuration before connecting", async () => {
+  for (const options of [
+    { socketPath: "relative.sock" },
+    { socketPath: "/tmp/docker.sock", apiBaseUrl: "not a URL" },
+    { socketPath: "/tmp/docker.sock", apiVersion: "bad" },
+  ]) {
+    const failure = await Effect.runPromise(
+      Docker.pingSystem({}).pipe(Effect.provide(DockerNode.layerUnixSocket(options)), Effect.flip),
+    );
+    expect(failure._tag).toBe("ConfigError");
+  }
+});
+
 it("fails closed for unsupported contexts and incomplete TLS configuration", async () => {
   const context = await Effect.runPromise(
     Effect.flip(
@@ -299,7 +336,7 @@ it("fails closed for unsupported contexts and incomplete TLS configuration", asy
       ),
     ),
   );
-  expect(context).toMatchObject({ _tag: "DockerEndpointError", reason: "UnsupportedContext" });
+  expect(context).toMatchObject({ _tag: "ConfigError", message: "UnsupportedContext" });
 
   const defaultContextConflict = await Effect.runPromise(
     Effect.flip(
@@ -313,8 +350,8 @@ it("fails closed for unsupported contexts and incomplete TLS configuration", asy
     ),
   );
   expect(defaultContextConflict).toMatchObject({
-    _tag: "DockerEndpointError",
-    reason: "UnsupportedContext",
+    _tag: "ConfigError",
+    message: "UnsupportedContext",
   });
 
   const tls = await Effect.runPromise(
@@ -328,7 +365,7 @@ it("fails closed for unsupported contexts and incomplete TLS configuration", asy
       ),
     ),
   );
-  expect(tls).toMatchObject({ _tag: "DockerEndpointError", reason: "InvalidTlsConfiguration" });
+  expect(tls).toMatchObject({ _tag: "ConfigError", message: "InvalidTlsConfiguration" });
 });
 
 it("does not ignore the active Docker context from DOCKER_CONFIG", async () => {
@@ -349,7 +386,7 @@ it("does not ignore the active Docker context from DOCKER_CONFIG", async () => {
         ),
       ),
     );
-    expect(failure).toMatchObject({ _tag: "DockerEndpointError", reason: "UnsupportedContext" });
+    expect(failure).toMatchObject({ _tag: "ConfigError", message: "UnsupportedContext" });
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

@@ -10,14 +10,15 @@
  * deliberately not parsed or buffered in memory. Docker's attach/exec HTTP
  * connection upgrades require a separate bidirectional transport.
  */
+
 import type * as API from "@distilled.cloud/core/api";
-import * as Api from "@distilled.cloud/core/api";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
+import { DockerProtocol } from "./protocol.ts";
 
 /**
  * Run a generated Engine request while consuming its body as raw bytes.
@@ -39,9 +40,8 @@ export const response = <I, O, E, R>(operation: API.OperationMethod<I, O, E, R>,
   Stream.scoped(
     Stream.unwrap(
       Effect.gen(function* () {
-        const protocol = yield* Api.Protocol;
         const client = yield* HttpClient.HttpClient;
-        const request = yield* protocol.encode({
+        const request = yield* DockerProtocol.encode({
           input,
           inputAst: operation.input.ast,
           config: { input: operation.input, output: operation.output },
