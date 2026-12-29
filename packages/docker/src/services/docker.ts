@@ -2237,6 +2237,7 @@ export interface DisconnectNetworkResponse {}
 export interface DistributionInspectRequest {
   /** Image name or id */
   name: string;
+  xRegistryAuth?: Redacted.Redacted<string> | undefined;
 }
 /** An array containing all platforms supported by the image. */
 export type DistributionInspectPlatformsList = Array<OCIPlatform | null>;
@@ -2358,6 +2359,7 @@ export interface GetImageResponse {
 export interface GetPluginPrivilegesRequest {
   /** The name of the plugin. The `:latest` tag is optional, and is the default if omitted. */
   remote: string;
+  xRegistryAuth?: Redacted.Redacted<string> | undefined;
 }
 export type GetPluginPrivilegesResponseBodyList = Array<PluginPrivilege>;
 export type GetPluginPrivilegesResponse = GetPluginPrivilegesResponseBodyList;
@@ -3451,6 +3453,7 @@ export interface PluginPullResponse {}
 export interface PluginPushRequest {
   /** The name of the plugin. The `:latest` tag is optional, and is the default if omitted. */
   name: string;
+  xRegistryAuth?: Redacted.Redacted<string> | undefined;
 }
 export interface PluginPushResponse {}
 export type PluginUpgradeRequestBodyList = Array<PluginPrivilege>;
@@ -3508,6 +3511,7 @@ export interface SearchImageRequest {
   limit?: number | undefined;
   /** A JSON encoded value of the filters (a `map[string][]string`) to process on the images list. Available filters: - `is-official=(true|false)` - `stars=<number>` Matches images that has at least 'number' stars. */
   filters?: string | undefined;
+  xRegistryAuth?: Redacted.Redacted<string> | undefined;
 }
 export interface SearchImageResponseBodyItem {
   description?: string | undefined;
@@ -8384,6 +8388,9 @@ function __c63(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
+          xRegistryAuth: S.optional(
+            S.String.pipe(T.Header("X-Registry-Auth"), T.SensitiveValue({})),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/distribution/{name}/json", code: 200 })),
       ).annotate({ identifier: "DistributionInspectRequest" });
     case 1:
@@ -8538,6 +8545,9 @@ function __c72(j: number): any {
       return S.suspend(() =>
         S.Struct({
           remote: S.String.pipe(T.Query()),
+          xRegistryAuth: S.optional(
+            S.String.pipe(T.Header("X-Registry-Auth"), T.SensitiveValue({})),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/plugins/privileges", code: 200 })),
       ).annotate({ identifier: "GetPluginPrivilegesRequest" });
     case 1:
@@ -9725,6 +9735,9 @@ function __c120(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
+          xRegistryAuth: S.optional(
+            S.String.pipe(T.Header("X-Registry-Auth"), T.SensitiveValue({})),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/plugins/{name}/push", code: 200 })),
       ).annotate({ identifier: "PluginPushRequest" });
   }
@@ -9862,6 +9875,9 @@ function __c130(j: number): any {
           term: S.String.pipe(T.Query()),
           limit: S.optional(S.Number.pipe(T.Query())),
           filters: S.optional(S.String.pipe(T.Query())),
+          xRegistryAuth: S.optional(
+            S.String.pipe(T.Header("X-Registry-Auth"), T.SensitiveValue({})),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/images/search", code: 200 })),
       ).annotate({ identifier: "SearchImageRequest" });
     case 1:
