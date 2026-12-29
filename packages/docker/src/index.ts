@@ -9,7 +9,7 @@
  * ```ts
  * import * as Docker from "@distilled.cloud/docker";
  *
- * const containers = yield* Docker.Services.docker.containerList({});
+ * const containers = yield* Docker.listContainer({ all: true });
  * ```
  */
 export {
