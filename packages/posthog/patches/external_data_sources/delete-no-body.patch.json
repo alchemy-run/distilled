@@ -1,0 +1,13 @@
+{
+  "description": "externalDataSourcesDestroy returns 204 with no body for most sources, and 200 with a reminder only when the user should also remove PostHog's access outside PostHog (the spec's own operation description, with both a 200 and a 204 response). The generated output is the 200 shape, so reminder and url are absent after a 204 and must be optional.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.posthog.external_data_sources#ExternalDataSourceDeleteResponse/members/reminder/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.posthog.external_data_sources#ExternalDataSourceDeleteResponse/members/url/traits/smithy.api#required"
+    }
+  ]
+}

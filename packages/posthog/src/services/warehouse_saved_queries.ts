@@ -862,6 +862,8 @@ export interface WarehouseSavedQueriesDestroyRequest {
   project_id: string;
   /** A UUID string identifying this data warehouse saved query. */
   id: string;
+  /** Delete the view even though insights, notebooks or other consumers read it, after a person has seen the list in the refusal and agreed that they break. Views, endpoints and metrics built on the view, access rules on the view, and readers the caller can't see still block the delete. */
+  confirm_consumers?: boolean | undefined;
 }
 export interface WarehouseSavedQueriesDestroyResponse {}
 export interface WarehouseSavedQueriesRenameCreateRequest {
@@ -1948,6 +1950,7 @@ function __c14(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          confirm_consumers: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
