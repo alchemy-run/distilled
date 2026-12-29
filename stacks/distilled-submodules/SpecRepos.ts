@@ -129,6 +129,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "intercom" },
   { package: "jira" },
   { package: "kalshi" },
+  { package: "keenable" },
   { package: "kubernetes" },
   { package: "launchdarkly" },
   { package: "limrun" },

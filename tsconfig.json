@@ -972,6 +972,8 @@
     { "path": "./packages/surrealdb-cloud/tsconfig.json" },
     { "path": "./packages/surrealdb-cloud/tsconfig.test.json" },
     { "path": "./packages/surrealdb-cloud/tsconfig.scripts.json" },
+    { "path": "./packages/keenable/tsconfig.json" },
+    { "path": "./packages/keenable/tsconfig.scripts.json" },
     { "path": "./packages/hydradb/tsconfig.json" },
     { "path": "./packages/hydradb/tsconfig.scripts.json" },
     { "path": "./packages/tinybird/tsconfig.json" },
