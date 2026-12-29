@@ -125,20 +125,20 @@ export interface Price {
 export type StringList = Array<string>;
 /** The line items of the order. */
 export interface LineItemDetails {
-  /** Optional. The manufacturer part number. */
-  mpn?: string | undefined;
   /** Optional. The Global Trade Item Numbers. */
   gtins?: StringList | undefined;
-  /** Required. The quantity of the line item in the order. */
-  quantity?: string | undefined;
-  /** Optional. Plain text title of this product. */
-  productTitle?: string | undefined;
-  /** Required. The ID for this line item. */
-  lineItemId?: string | undefined;
   /** Optional. Brand of the product. */
   brand?: string | undefined;
   /** Required. The Content API REST ID of the product, in the form channel:contentLanguage:targetCountry:offerId. */
   productId?: string | undefined;
+  /** Optional. The manufacturer part number. */
+  mpn?: string | undefined;
+  /** Optional. Plain text title of this product. */
+  productTitle?: string | undefined;
+  /** Required. The quantity of the line item in the order. */
+  quantity?: string | undefined;
+  /** Required. The ID for this line item. */
+  lineItemId?: string | undefined;
 }
 export type LineItemDetailsList = Array<LineItemDetails>;
 /** Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones). */
@@ -152,82 +152,82 @@ export interface TimeZone {
 export interface DateTime {
   /** Optional. Seconds of minutes of the time. Must normally be from 0 to 59, defaults to 0. An API may allow the value 60 if it allows leap-seconds. */
   seconds?: number | undefined;
-  /** Optional. Hours of day in 24 hour format. Should be from 0 to 23, defaults to 0 (midnight). An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  hours?: number | undefined;
   /** Optional. Fractions of seconds in nanoseconds. Must be from 0 to 999,999,999, defaults to 0. */
   nanos?: number | undefined;
-  /** Optional. Minutes of hour of day. Must be from 0 to 59, defaults to 0. */
-  minutes?: number | undefined;
-  /** UTC offset. Must be whole seconds, between -18 hours and +18 hours. For example, a UTC offset of -4:00 would be represented as { seconds: -14400 }. */
-  utcOffset?: string | undefined;
-  /** Optional. Year of date. Must be from 1 to 9999, or 0 if specifying a datetime without a year. */
-  year?: number | undefined;
-  /** Time zone. */
-  timeZone?: TimeZone | undefined;
   /** Optional. Month of year. Must be from 1 to 12, or 0 if specifying a datetime without a month. */
   month?: number | undefined;
   /** Optional. Day of month. Must be from 1 to 31 and valid for the year and month, or 0 if specifying a datetime without a day. */
   day?: number | undefined;
+  /** Time zone. */
+  timeZone?: TimeZone | undefined;
+  /** UTC offset. Must be whole seconds, between -18 hours and +18 hours. For example, a UTC offset of -4:00 would be represented as { seconds: -14400 }. */
+  utcOffset?: string | undefined;
+  /** Optional. Year of date. Must be from 1 to 9999, or 0 if specifying a datetime without a year. */
+  year?: number | undefined;
+  /** Optional. Hours of day in 24 hour format. Should be from 0 to 23, defaults to 0 (midnight). An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
+  /** Optional. Minutes of hour of day. Must be from 0 to 59, defaults to 0. */
+  minutes?: number | undefined;
 }
-export type ShippingInfoShippingStatusEnum = "SHIPPING_STATE_UNSPECIFIED" | "SHIPPED" | "DELIVERED";
-/** The shipping information for the order. */
-export interface ShippingInfo {
-  /** Optional. The tracking ID of the shipment. This field is required if one of the following fields is absent: earliest_delivery_promise_time, latest_delivery_promise_time, and actual_delivery_time. */
-  trackingId?: string | undefined;
-  /** Optional. The latest delivery promised time. Include the year and timezone string, if available. This field is required, if one of the following fields is absent: tracking_id or carrier_name. */
-  latestDeliveryPromiseTime?: DateTime | undefined;
-  /** Optional. The earliest delivery promised time. Include the year and timezone string, if available. This field is required, if one of the following fields is absent: tracking_id or carrier_name. */
-  earliestDeliveryPromiseTime?: DateTime | undefined;
-  /** Required. The status of the shipment. */
-  shippingStatus?: ShippingInfoShippingStatusEnum | (string & {}) | undefined;
-  /** Optional. The time when the shipment was shipped. Include the year and timezone string, if available. */
-  shippedTime?: DateTime | undefined;
-  /** Optional. The name of the shipping carrier for the delivery. This field is required if one of the following fields is absent: earliest_delivery_promise_time, latest_delivery_promise_time, and actual_delivery_time. */
-  carrier?: string | undefined;
-  /** Required. The shipment ID. This field will be hashed in returned OrderTrackingSignal creation response. */
-  shipmentId?: string | undefined;
-  /** Optional. The service type for fulfillment, such as GROUND, FIRST_CLASS, etc. */
-  carrierService?: string | undefined;
-  /** Required. The origin postal code, as a continuous string without spaces or dashes, for example "95016". This field will be anonymized in returned OrderTrackingSignal creation response. */
-  originPostalCode?: string | undefined;
-  /** Optional. The time when the shipment was actually delivered. Include the year and timezone string, if available. This field is required, if one of the following fields is absent: tracking_id or carrier_name. */
-  actualDeliveryTime?: DateTime | undefined;
-  /** Required. The [CLDR territory code] (http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) for the shipping origin. */
-  originRegionCode?: string | undefined;
-}
-export type ShippingInfoList = Array<ShippingInfo>;
 /** Represents how many items are in the shipment for the given shipment_id and line_item_id. */
 export interface ShipmentLineItemMapping {
-  /** Required. The shipment ID. This field will be hashed in returned OrderTrackingSignal creation response. */
-  shipmentId?: string | undefined;
   /** Required. The line item quantity in the shipment. */
   quantity?: string | undefined;
+  /** Required. The shipment ID. This field will be hashed in returned OrderTrackingSignal creation response. */
+  shipmentId?: string | undefined;
   /** Required. The line item ID. */
   lineItemId?: string | undefined;
 }
 export type ShipmentLineItemMappingList = Array<ShipmentLineItemMapping>;
+export type ShippingInfoShippingStatusEnum = "SHIPPING_STATE_UNSPECIFIED" | "SHIPPED" | "DELIVERED";
+/** The shipping information for the order. */
+export interface ShippingInfo {
+  /** Required. The status of the shipment. */
+  shippingStatus?: ShippingInfoShippingStatusEnum | (string & {}) | undefined;
+  /** Optional. The time when the shipment was actually delivered. Include the year and timezone string, if available. This field is required, if one of the following fields is absent: tracking_id or carrier_name. */
+  actualDeliveryTime?: DateTime | undefined;
+  /** Optional. The service type for fulfillment, such as GROUND, FIRST_CLASS, etc. */
+  carrierService?: string | undefined;
+  /** Optional. The time when the shipment was shipped. Include the year and timezone string, if available. */
+  shippedTime?: DateTime | undefined;
+  /** Optional. The latest delivery promised time. Include the year and timezone string, if available. This field is required, if one of the following fields is absent: tracking_id or carrier_name. */
+  latestDeliveryPromiseTime?: DateTime | undefined;
+  /** Optional. The tracking ID of the shipment. This field is required if one of the following fields is absent: earliest_delivery_promise_time, latest_delivery_promise_time, and actual_delivery_time. */
+  trackingId?: string | undefined;
+  /** Optional. The earliest delivery promised time. Include the year and timezone string, if available. This field is required, if one of the following fields is absent: tracking_id or carrier_name. */
+  earliestDeliveryPromiseTime?: DateTime | undefined;
+  /** Required. The shipment ID. This field will be hashed in returned OrderTrackingSignal creation response. */
+  shipmentId?: string | undefined;
+  /** Optional. The name of the shipping carrier for the delivery. This field is required if one of the following fields is absent: earliest_delivery_promise_time, latest_delivery_promise_time, and actual_delivery_time. */
+  carrier?: string | undefined;
+  /** Required. The origin postal code, as a continuous string without spaces or dashes, for example "95016". This field will be anonymized in returned OrderTrackingSignal creation response. */
+  originPostalCode?: string | undefined;
+  /** Required. The [CLDR territory code] (http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) for the shipping origin. */
+  originRegionCode?: string | undefined;
+}
+export type ShippingInfoList = Array<ShippingInfo>;
 /** Represents a business trade from which signals are extracted, such as shipping. For more information, see [Manage order tracking signals](https://developers.google.com/merchant/api/guides/order/overview). */
 export interface OrderTrackingSignal {
-  /** Optional. The [CLDR territory code] (http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) for the shipping destination. */
-  deliveryRegionCode?: string | undefined;
   /** Optional. The shipping fee of the order; this value should be set to zero in the case of free shipping. */
   customerShippingFee?: Price | undefined;
   /** Required. Information about line items in the order. */
   lineItems?: LineItemDetailsList | undefined;
-  /** Required. The shipping information for the order. */
-  shippingInfo?: ShippingInfoList | undefined;
-  /** Optional. The Google Merchant Center ID of this order tracking signal. This value is optional. If left unset, the caller's Merchant Center ID is used. You must request access in order to provide data on behalf of another business. For more information, see [Manage order tracking signals](https://developers.google.com/merchant/api/guides/order/overview). */
-  merchantId?: string | undefined;
-  /** Required. The ID of the order on the businesses side. This field will be hashed in returned OrderTrackingSignal creation response. */
-  orderId?: string | undefined;
-  /** Output only. The ID that uniquely identifies this order tracking signal. */
-  orderTrackingSignalId?: string | undefined;
   /** Required. The time when the order was created on the businesses side. Include the year and timezone string, if available. */
   orderCreatedTime?: DateTime | undefined;
-  /** Optional. The delivery postal code, as a continuous string without spaces or dashes, for example "95016". This field will be anonymized in returned OrderTrackingSignal creation response. */
-  deliveryPostalCode?: string | undefined;
   /** Optional. The mapping of the line items to the shipment information. */
   shipmentLineItemMapping?: ShipmentLineItemMappingList | undefined;
+  /** Optional. The [CLDR territory code] (http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) for the shipping destination. */
+  deliveryRegionCode?: string | undefined;
+  /** Output only. The ID that uniquely identifies this order tracking signal. */
+  orderTrackingSignalId?: string | undefined;
+  /** Optional. The delivery postal code, as a continuous string without spaces or dashes, for example "95016". This field will be anonymized in returned OrderTrackingSignal creation response. */
+  deliveryPostalCode?: string | undefined;
+  /** Required. The ID of the order on the businesses side. This field will be hashed in returned OrderTrackingSignal creation response. */
+  orderId?: string | undefined;
+  /** Optional. The Google Merchant Center ID of this order tracking signal. This value is optional. If left unset, the caller's Merchant Center ID is used. You must request access in order to provide data on behalf of another business. For more information, see [Manage order tracking signals](https://developers.google.com/merchant/api/guides/order/overview). */
+  merchantId?: string | undefined;
+  /** Required. The shipping information for the order. */
+  shippingInfo?: ShippingInfoList | undefined;
 }
 export interface CreateAccountsOrderTrackingSignalsRequest extends Omit<
   OrderTrackingSignal,
@@ -235,10 +235,10 @@ export interface CreateAccountsOrderTrackingSignalsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The account of the business for which the order signal is created. Format: accounts/{account} */
-  parent: string;
   /** Output only. The ID that uniquely identifies this order tracking signal. */
   orderTrackingSignalId?: string | undefined;
+  /** Required. The account of the business for which the order signal is created. Format: accounts/{account} */
+  parent: string;
 }
 export type CreateAccountsOrderTrackingSignalsError =
   | NotFound
@@ -278,13 +278,13 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          mpn: S.optional(S.String),
           gtins: S.optional(__S(1, __c0, 1)),
-          quantity: S.optional(S.String),
-          productTitle: S.optional(S.String),
-          lineItemId: S.optional(S.String),
           brand: S.optional(S.String),
           productId: S.optional(S.String),
+          mpn: S.optional(S.String),
+          productTitle: S.optional(S.String),
+          quantity: S.optional(S.String),
+          lineItemId: S.optional(S.String),
         }),
       ).annotate({ identifier: "LineItemDetails" });
     case 3:
@@ -300,57 +300,57 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           seconds: S.optional(S.Number),
-          hours: S.optional(S.Number),
           nanos: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          utcOffset: S.optional(S.String),
-          year: S.optional(S.Number),
-          timeZone: S.optional(__S(4, __c0, 4)),
           month: S.optional(S.Number),
           day: S.optional(S.Number),
+          timeZone: S.optional(__S(4, __c0, 4)),
+          utcOffset: S.optional(S.String),
+          year: S.optional(S.Number),
+          hours: S.optional(S.Number),
+          minutes: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DateTime" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          trackingId: S.optional(S.String),
-          latestDeliveryPromiseTime: S.optional(__S(5, __c0, 5)),
-          earliestDeliveryPromiseTime: S.optional(__S(5, __c0, 5)),
-          shippingStatus: S.optional(S.String),
-          shippedTime: S.optional(__S(5, __c0, 5)),
-          carrier: S.optional(S.String),
+          quantity: S.optional(S.String),
           shipmentId: S.optional(S.String),
-          carrierService: S.optional(S.String),
-          originPostalCode: S.optional(S.String),
-          actualDeliveryTime: S.optional(__S(5, __c0, 5)),
-          originRegionCode: S.optional(S.String),
+          lineItemId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ShippingInfo" });
+      ).annotate({ identifier: "ShipmentLineItemMapping" });
     case 7:
       return S.Array(__S(6, __c0, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
+          shippingStatus: S.optional(S.String),
+          actualDeliveryTime: S.optional(__S(5, __c0, 5)),
+          carrierService: S.optional(S.String),
+          shippedTime: S.optional(__S(5, __c0, 5)),
+          latestDeliveryPromiseTime: S.optional(__S(5, __c0, 5)),
+          trackingId: S.optional(S.String),
+          earliestDeliveryPromiseTime: S.optional(__S(5, __c0, 5)),
           shipmentId: S.optional(S.String),
-          quantity: S.optional(S.String),
-          lineItemId: S.optional(S.String),
+          carrier: S.optional(S.String),
+          originPostalCode: S.optional(S.String),
+          originRegionCode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ShipmentLineItemMapping" });
+      ).annotate({ identifier: "ShippingInfo" });
     case 9:
       return S.Array(__S(8, __c0, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          deliveryRegionCode: S.optional(S.String),
           customerShippingFee: S.optional(__S(0, __c0, 0)),
           lineItems: S.optional(__S(3, __c0, 3)),
-          shippingInfo: S.optional(__S(7, __c0, 7)),
-          merchantId: S.optional(S.String),
-          orderId: S.optional(S.String),
-          orderTrackingSignalId: S.optional(S.String),
           orderCreatedTime: S.optional(__S(5, __c0, 5)),
+          shipmentLineItemMapping: S.optional(__S(7, __c0, 7)),
+          deliveryRegionCode: S.optional(S.String),
+          orderTrackingSignalId: S.optional(S.String),
           deliveryPostalCode: S.optional(S.String),
-          shipmentLineItemMapping: S.optional(__S(9, __c0, 9)),
+          orderId: S.optional(S.String),
+          merchantId: S.optional(S.String),
+          shippingInfo: S.optional(__S(9, __c0, 9)),
         }),
       ).annotate({ identifier: "OrderTrackingSignal" });
     case 11:
@@ -359,8 +359,8 @@ function __c0(j: number): any {
           __S(10, __c0, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             orderTrackingSignalId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
