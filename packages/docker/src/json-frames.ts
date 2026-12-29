@@ -1,23 +1,20 @@
 import { DEFAULT_MAX_MESSAGE_BYTES } from "@distilled.cloud/core/max-message-bytes";
 import type { StreamFraming } from "@distilled.cloud/core/protocol-rest";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Ndjson from "effect/encoding/Ndjson";
 import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
+import * as Str from "effect/String";
 import { DockerParseError } from "./errors.ts";
 
 /** Only the framing constructs this marker, never a JSON response body. */
-export class ProgressFailure {
+export class ProgressFailure extends Data.Class<{
   readonly code: number | undefined;
   readonly detail: Redacted.Redacted<string> | undefined;
-
-  constructor(code: number | undefined, detail: Redacted.Redacted<string> | undefined) {
-    this.code = code;
-    this.detail = detail;
-  }
-}
+}> {}
 
 /** Build the progress-envelope check once per opened progress stream.
  * Keeping it separate lets plain streams omit Effect Schema entirely. */
@@ -35,12 +32,12 @@ const progressClassifier = () => {
   );
   return (frame: unknown): ProgressFailure | "invalid" | undefined => {
     if (!isProgressEnvelope(frame)) return "invalid";
-    if (frame.errorDetail === undefined && !frame.error) return undefined;
+    if (frame.errorDetail === undefined && Str.isEmpty(frame.error ?? "")) return undefined;
     const detail = frame.errorDetail?.message ?? frame.error;
-    return new ProgressFailure(
-      frame.errorDetail?.code,
-      detail === undefined ? undefined : Redacted.make(detail),
-    );
+    return new ProgressFailure({
+      code: frame.errorDetail?.code,
+      detail: detail === undefined ? undefined : Redacted.make(detail),
+    });
   };
 };
 
@@ -60,8 +57,7 @@ const jsonFrames = (mediaType: string, classifier?: typeof progressClassifier): 
           // registry responses, logs or other records in their errors.
           Stream.catchIf(Ndjson.isNdjsonError, () => Stream.fail(invalid("[REDACTED]"))),
           Stream.mapEffect((frame) => {
-            if (!Predicate.isObject(frame)) return Effect.fail(invalid("[REDACTED]"));
-            const failure = classify?.(frame);
+            const failure = Predicate.isObject(frame) ? classify?.(frame) : "invalid";
             if (failure === "invalid") return Effect.fail(invalid("[REDACTED]"));
             if (failure !== undefined) {
               return Effect.fail(error(failure, "Docker progress stream failed"));
