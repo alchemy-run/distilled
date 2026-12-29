@@ -146,10 +146,10 @@ export interface Entitlement {
 export type EntitlementList = Array<Entitlement>;
 /** A singleton containing all of a reader's entitlements for a publication. */
 export interface ReaderEntitlements {
-  /** All of the entitlements for a publication reader. */
-  entitlements?: EntitlementList | undefined;
   /** Output only. The resource name of the singleton. */
   name?: string | undefined;
+  /** All of the entitlements for a publication reader. */
+  entitlements?: EntitlementList | undefined;
 }
 export interface GetPublicationsReadersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -159,16 +159,16 @@ export interface GetPublicationsReadersRequest {
 }
 /** A reader of a publication. */
 export interface Reader {
-  /** Output only. The publisher provided id of the reader. */
-  ppid?: string | undefined;
-  /** Output only. Time the publication reader was created and associated with a Google user. */
-  createTime?: string | undefined;
   /** Output only. The SwG publication id that the reader has linked their subscription to. */
   publicationId?: string | undefined;
-  /** Output only. The SwG publication id that the reader's subscription linking was originating from. */
-  originatingPublicationId?: string | undefined;
+  /** Output only. Time the publication reader was created and associated with a Google user. */
+  createTime?: string | undefined;
   /** Output only. The resource name of the reader. The last part of ppid in the resource name is the publisher provided id. */
   name?: string | undefined;
+  /** Output only. The publisher provided id of the reader. */
+  ppid?: string | undefined;
+  /** Output only. The SwG publication id that the reader's subscription linking was originating from. */
+  originatingPublicationId?: string | undefined;
 }
 export interface UpdateEntitlementsPublicationsReadersRequest extends Omit<
   ReaderEntitlements,
@@ -176,10 +176,10 @@ export interface UpdateEntitlementsPublicationsReadersRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The list of fields to update. Defaults to all fields. */
-  updateMask?: string | undefined;
   /** Output only. The resource name of the singleton. */
   name: string;
+  /** Optional. The list of fields to update. Defaults to all fields. */
+  updateMask?: string | undefined;
 }
 export type DeletePublicationsReadersError =
   | NotFound
@@ -317,8 +317,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          entitlements: S.optional(__S(9, __c2, 1)),
           name: S.optional(S.String),
+          entitlements: S.optional(__S(9, __c2, 1)),
         }),
       ).annotate({ identifier: "ReaderEntitlements" });
   }
@@ -341,11 +341,11 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ppid: S.optional(S.String),
-          createTime: S.optional(S.String),
           publicationId: S.optional(S.String),
-          originatingPublicationId: S.optional(S.String),
+          createTime: S.optional(S.String),
           name: S.optional(S.String),
+          ppid: S.optional(S.String),
+          originatingPublicationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Reader" });
   }
@@ -358,8 +358,8 @@ function __c4(j: number): any {
           __S(10, __c2, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
