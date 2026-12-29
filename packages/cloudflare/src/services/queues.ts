@@ -615,6 +615,10 @@ export interface EventDestinationQueue {
 }
 /** List of event types this subscription handles */
 export type CreateSubscriptionRequestEvents = Array<string>;
+export type EventSourceBrowserRunType = "browserRun";
+export interface EventSourceBrowserRun {
+  type: EventSourceBrowserRunType;
+}
 /** Type of source */
 export type EventSourceImagesType = "images";
 export interface EventSourceImages {
@@ -714,6 +718,7 @@ export interface SubscriptionsUpdateResponseSourceMqEventSourceEmailSending {
 }
 /** Source configuration for the subscription */
 export type EventSource =
+  | EventSourceBrowserRun
   | EventSourceImages
   | EventSourceKv
   | EventSourceR2
@@ -2214,7 +2219,7 @@ function __c18(j: number): any {
           enabled: S.optional(S.Boolean),
           events: S.optional(__S(0, __c0, 0)),
           name: S.optional(S.String),
-          source: S.optional(__S(328, __c20, 8)),
+          source: S.optional(__S(329, __c20, 9)),
         })
           .pipe(
             T.Http({
@@ -2239,7 +2244,7 @@ function __c19(j: number): any {
           id: S.String,
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
-          source: __S(328, __c20, 8),
+          source: __S(329, __c20, 9),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSubscriptionResponse" });
   }
@@ -2256,38 +2261,44 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "EventSourceBrowserRun" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           type: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "EventSourceImages" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           modelName: S.optional(S.NullOr(S.String).pipe(T.Body("model_name"))),
           type: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "EventSourceWorkersAiModel" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.NullOr(S.String)),
           workerName: S.optional(S.NullOr(S.String).pipe(T.Body("worker_name"))),
         }),
       ).annotate({ identifier: "EventSourceWorkersBuildsWorker" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           scriptTag: S.optional(S.NullOr(S.String).pipe(T.Body("script_tag"))),
           type: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "EventSourceWorkersScript" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.NullOr(S.String)),
           workflowName: S.optional(S.NullOr(S.String).pipe(T.Body("workflow_name"))),
         }),
       ).annotate({ identifier: "EventSourceWorkflow" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.NullOr(S.String)),
@@ -2295,7 +2306,7 @@ function __c20(j: number): any {
           repoName: S.String.pipe(T.Body("repo_name")),
         }),
       ).annotate({ identifier: "SubscriptionsUpdateResponseSourceMqEventSourceArtifactsRepo" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           domain: S.optional(S.NullOr(S.String)),
@@ -2303,20 +2314,21 @@ function __c20(j: number): any {
           zoneId: S.optional(S.NullOr(S.String).pipe(T.Body("zone_id"))),
         }),
       ).annotate({ identifier: "SubscriptionsUpdateResponseSourceMqEventSourceEmailSending" });
-    case 8:
+    case 9:
       return S.Union([
         __S(321, __c20, 1),
-        __S(321, __c20, 1),
-        __S(321, __c20, 1),
-        __S(321, __c20, 1),
-        __S(321, __c20, 1),
+        __S(322, __c20, 2),
+        __S(322, __c20, 2),
+        __S(322, __c20, 2),
+        __S(322, __c20, 2),
         __S(322, __c20, 2),
         __S(323, __c20, 3),
         __S(324, __c20, 4),
         __S(325, __c20, 5),
-        __S(321, __c20, 1),
         __S(326, __c20, 6),
+        __S(322, __c20, 2),
         __S(327, __c20, 7),
+        __S(328, __c20, 8),
       ]);
   }
 }
@@ -2662,7 +2674,7 @@ function __c35(j: number): any {
           id: S.String,
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
-          source: __S(328, __c20, 8),
+          source: __S(329, __c20, 9),
         }),
       ).annotate({ identifier: "EventSubscription" });
     case 2:
