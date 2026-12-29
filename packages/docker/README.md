@@ -61,3 +61,44 @@ a successful empty result when such a redirect is not followed; a
 non-replayed redirect does not establish that the upload completed.
 Retry policies for repeatable bodies have not changed. Progress events
 from image build/import/load are separate from these binary contracts.
+
+## Live exec and attach
+
+A live connection is a layer, with operations for output, stdin and its
+half-close. Start an existing exec ID (created with the generated
+`execContainer` operation), or use `Session.attach` with a running container
+ID or name.
+
+```ts
+import * as Session from "@distilled.cloud/docker/Session";
+import { Effect, Stream } from "effect";
+
+const run = Effect.gen(function* () {
+  yield* Session.write({ data: "hello\n" });
+  yield* Session.closeStdin();
+  return yield* Session.output().pipe(Stream.runCollect);
+}).pipe(Effect.provide(Session.exec({ id: execId, Tty: false })));
+
+const program = Effect.gen(function* () {
+  const output = yield* run;
+  const exitCode = yield* Session.inspectExit({ id: execId });
+  return { output, exitCode };
+}).pipe(Effect.provide(Live));
+```
+
+Use `Live` from the quick start and an exec configured for stdin, stdout
+and stderr. The TTY setting must match the existing exec or container:
+`Session.attach({ id, tty: false, stdin: true, stdout: true, stderr: true })`.
+TTY output is raw bytes; non-TTY output separates Docker's multiplexed
+channels, with a 16 MiB limit per frame. Read output once; consume it
+concurrently with stdin for a process that writes while it reads.
+
+The layer sends one generated request and requires a TCP HTTP 101 upgrade.
+Use an upgrade-capable native Effect HTTP client, such as
+`NodeHttpClient.layerNodeHttpOptions` above. Fetch (including Bun's native
+Fetch transport) cannot upgrade; HTTP 200 legacy hijacking is not supported.
+The supplied client must not redirect or retry session requests itself.
+Closing stdin leaves the read side open. Closing the layer releases the
+connection, not necessarily the remote process. EOF does not imply exit
+code zero: inspect the exact exec ID; if it is still running, arrange a
+bounded inspection policy yourself.
