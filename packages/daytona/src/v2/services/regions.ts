@@ -366,6 +366,8 @@ export interface CreateOrganizationRegionRequest {
 export type RegionStatus = "active" | "disabled";
 /** A region an organization created on its own infrastructure. */
 export interface OrganizationRegion {
+  /** Whether a new project can be given this region: no project runs in it and it is not the default region of the organization or of a project. Returned only by the region list. */
+  available_for_new_project?: boolean | null | undefined;
   /** When the region was created. */
   created_at: string;
   /** The region ID. Generated when the region is created; pass it as the region of a sandbox create. */
@@ -821,6 +823,7 @@ export type ApiErrorCode =
   | "NO_ACTIVE_RESERVATION"
   | "NO_FREE_SLOT"
   | "RESERVATION_NOT_FOUND"
+  | "RESERVATION_UNAVAILABLE"
   | "NO_MAC_AVAILABLE"
   | "MAC_DISK_FULL"
   | "DISK_NOT_READY"
@@ -1518,6 +1521,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          available_for_new_project: S.optional(S.NullOr(S.Boolean)),
           created_at: S.String,
           id: S.String,
           name: S.String,
