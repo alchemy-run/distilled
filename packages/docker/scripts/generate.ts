@@ -14,11 +14,13 @@
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { streamMediaTypeOf, streamsOutput } from "@distilled.cloud/dev/codegen/members";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
 const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
 const RAW_RESPONSE_TRAIT = "com.distilled.openapi#rawResponse";
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
+const PROGRESS_STREAM_TRAIT = "com.docker.engine#progressStream";
 
 /** Docker's provider spec for the shared smithy→SDK compiler. */
 const dockerSpec: SdkSpec = {
@@ -58,10 +60,19 @@ const dockerSpec: SdkSpec = {
     serviceErrors: "DockerServiceErrors",
     protocol: "DockerProtocol",
     retry: "Retry.Retry",
-    extraConfig: ({ op }) =>
-      op.def.traits?.["com.distilled.grpc#serverStreaming"] !== undefined
-        ? ["framing: T.progressFrames"]
-        : [],
+    extraConfig: ({ op }) => {
+      const traits = op.def.traits;
+      const progress = traits?.[PROGRESS_STREAM_TRAIT] !== undefined;
+      if (!streamsOutput(traits) && !progress) return [];
+      const mediaType = streamMediaTypeOf(traits);
+      if (mediaType === "application/json") {
+        return [progress ? "framing: T.progressFrames" : "framing: T.statsFrames"];
+      }
+      if (mediaType === "application/x-ndjson" && !progress) {
+        return ["framing: T.eventsFrames"];
+      }
+      throw new Error(op.id + ": unsupported Docker stream framing");
+    },
   },
 
   sourceNote: ".generated-specs (specs/spec-mirror-docker/specs/swagger.json)",

@@ -26,7 +26,7 @@ import {
   DockerProgressError,
   type DockerServiceError,
 } from "./errors.ts";
-import { ProgressFailure } from "./progress-frames.ts";
+import { ProgressFailure } from "./json-frames.ts";
 
 /**
  * What every generated Docker operation fails with besides its own errors: the

@@ -124,6 +124,11 @@
     },
     {
       "op": "add",
+      "path": "/shapes/com.docker.engine#ImageCreate/traits/com.docker.engine#progressStream",
+      "value": {}
+    },
+    {
+      "op": "add",
       "path": "/shapes/com.docker.engine#ImagePushResponse",
       "value": {
         "type": "structure",
@@ -151,6 +156,11 @@
       "value": {
         "mediaType": "application/json"
       }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ImagePush/traits/com.docker.engine#progressStream",
+      "value": {}
     },
     {
       "op": "add",
@@ -184,6 +194,11 @@
     },
     {
       "op": "add",
+      "path": "/shapes/com.docker.engine#ImageBuild/traits/com.docker.engine#progressStream",
+      "value": {}
+    },
+    {
+      "op": "add",
       "path": "/shapes/com.docker.engine#ImageLoadResponse",
       "value": {
         "type": "structure",
@@ -211,6 +226,11 @@
       "value": {
         "mediaType": "application/json"
       }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ImageLoad/traits/com.docker.engine#progressStream",
+      "value": {}
     }
   ]
 }

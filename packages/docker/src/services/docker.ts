@@ -1221,6 +1221,10 @@ export interface ContainerStatsResponse {
   preread?: string | undefined;
   precpu_stats?: ContainerCPUStats | null | undefined;
 }
+export type DockerStatsItems = Array<ContainerStatsResponse>;
+export interface ContainerStatsStreamResponse {
+  items: DockerStatsItems;
+}
 export interface ContainerTopRequest {
   /** ID or name of the container */
   id: string;
@@ -3889,6 +3893,10 @@ export interface EventMessage {
   /** Timestamp of event, with nanosecond accuracy */
   timeNano?: number | undefined;
 }
+export type DockerEventItems = Array<EventMessage>;
+export interface SystemEventsStreamResponse {
+  items: DockerEventItems;
+}
 export interface SystemInfo2Request {}
 export type SystemInfoDriverStatusItemList = Array<string>;
 /** Information specific to the storage driver, provided as "label" / "value" pairs. This information is provided by the storage driver, and formatted in a way consistent with the output of `docker info` on the command line. <p><br /></p> > **Note**: The information returned in this field, including the > formatting of values and labels, should not be considered stable, > and may change without notice. */
@@ -4845,18 +4853,19 @@ export const containerPrune: API.OperationMethod<
 
 export type ContainerStatsError = NotFound | DockerOpError;
 /** Get container stats based on resource usage This endpoint returns a live stream of a container's resource usage statistics. The `precpu_stats` is the CPU statistic of the *previous* read, and is used to calculate the CPU usage percentage. It is not an exact copy of the `cpu_stats` field. If either `precpu_stats.online_cpus` or `cpu_stats.online_cpus` is nil then for compatibility with older daemons the length of the corresponding `cpu_usage.percpu_usage` array should be used. On a cgroup v2 host, the following fields are not set * `blkio_stats`: all fields other than `io_service_bytes_recursive` * `cpu_stats`: `cpu_usage.percpu_usage` * `memory_stats`: `max_usage` and `failcnt` Also, `memory_stats.stats` fields are incompatible with cgroup v1. To calculate the values shown by the `stats` command of the docker cli tool the following formulas can be used: * used_memory = `memory_stats.usage - memory_stats.stats.cache` (cgroups v1) * used_memory = `memory_stats.usage - memory_stats.stats.inactive_file` (cgroups v2) * available_memory = `memory_stats.limit` * Memory usage % = `(used_memory / available_memory) * 100.0` * cpu_delta = `cpu_stats.cpu_usage.total_usage - precpu_stats.cpu_usage.total_usage` * system_cpu_delta = `cpu_stats.system_cpu_usage - precpu_stats.system_cpu_usage` * number_cpus = `length(cpu_stats.cpu_usage.percpu_usage)` or `cpu_stats.online_cpus` * CPU usage % = `(cpu_delta / system_cpu_delta) * number_cpus * 100.0` */
-export const containerStats: API.OperationMethod<
+export const containerStats: API.StreamingOperationMethod<
   ContainerStatsRequest,
-  ContainerStatsResponse,
+  ContainerStatsStreamResponse,
   ContainerStatsError,
   DockerOpContext
-> = /*@__PURE__*/ API.make(() => ({
+> = /*@__PURE__*/ API.makeStreaming(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<ContainerStatsRequest>,
-  output: __S(1037, __c32, 13) as any as S.Schema<ContainerStatsResponse>,
+  output: __S(1039, __c32, 15) as any as S.Schema<ContainerStatsStreamResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
   retry: Retry.Retry,
+  framing: T.statsFrames,
   telemetry: TELEMETRY,
   span: "ContainerStats",
 }));
@@ -6253,18 +6262,19 @@ export const systemDataUsage: API.OperationMethod<
 
 export type SystemEventsError = BadRequest | DockerOpError;
 /** Monitor events Stream real-time events from the server. Various objects within Docker report events when something happens to them. Containers report these events: `attach`, `commit`, `copy`, `create`, `destroy`, `detach`, `die`, `exec_create`, `exec_detach`, `exec_start`, `exec_die`, `export`, `health_status`, `kill`, `oom`, `pause`, `rename`, `resize`, `restart`, `start`, `stop`, `top`, `unpause`, `update`, and `prune` Images report these events: `create`, `delete`, `import`, `load`, `pull`, `push`, `save`, `tag`, `untag`, and `prune` Volumes report these events: `create`, `mount`, `unmount`, `destroy`, and `prune` Networks report these events: `create`, `connect`, `disconnect`, `destroy`, `update`, `remove`, and `prune` The Docker daemon reports these events: `reload` Services report these events: `create`, `update`, and `remove` Nodes report these events: `create`, `update`, and `remove` Secrets report these events: `create`, `update`, and `remove` Configs report these events: `create`, `update`, and `remove` The Builder reports `prune` events */
-export const systemEvents: API.OperationMethod<
+export const systemEvents: API.StreamingOperationMethod<
   SystemEventsRequest,
-  EventMessage,
+  SystemEventsStreamResponse,
   SystemEventsError,
   DockerOpContext
-> = /*@__PURE__*/ API.make(() => ({
+> = /*@__PURE__*/ API.makeStreaming(() => ({
   input: __S(4736, __c148, 0) as any as S.Schema<SystemEventsRequest>,
-  output: __S(4738, __c148, 2) as any as S.Schema<EventMessage>,
+  output: __S(4740, __c148, 4) as any as S.Schema<SystemEventsStreamResponse>,
   errors: [BadRequest],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
   retry: Retry.Retry,
+  framing: T.eventsFrames,
   telemetry: TELEMETRY,
   span: "SystemEvents",
 }));
@@ -7476,6 +7486,14 @@ function __c32(j: number): any {
           precpu_stats: S.optional(S.NullOr(__S(1027, __c32, 3))),
         }),
       ).annotate({ identifier: "ContainerStatsResponse" });
+    case 14:
+      return S.Array(__S(1037, __c32, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(1038, __c32, 14),
+        }),
+      ).annotate({ identifier: "ContainerStatsStreamResponse" });
   }
 }
 function __c33(j: number): any {
@@ -10305,6 +10323,14 @@ function __c148(j: number): any {
           timeNano: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EventMessage" });
+    case 3:
+      return S.Array(__S(4738, __c148, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(4739, __c148, 3),
+        }),
+      ).annotate({ identifier: "SystemEventsStreamResponse" });
   }
 }
 function __c149(j: number): any {

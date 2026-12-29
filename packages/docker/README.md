@@ -62,7 +62,14 @@ non-replayed redirect does not establish that the upload completed.
 Retry policies for repeatable bodies have not changed. Progress events
 from image build/import/load are separate from these binary contracts.
 
-## Image progress streams
+## Incremental JSON streams
+
+The Engine's newline-delimited JSON responses are consumed incrementally,
+with a 16 MiB limit per record. They produce an Effect `Stream`, not a
+buffered response. The normal response-validation policy applies to each
+record.
+
+### Image progress
 
 `createImage` (pull/import), `imagePush`, `imageBuild` and `imageLoad` return
 an Effect `Stream` of `DockerProgressEvent` records, rather than a single
@@ -81,9 +88,8 @@ const pull = Docker.createImage({ fromImage: "alpine:3.22" }).pipe(
 
 Use the credentials and HTTP client layers from the quick start to run it.
 `Stream.runDrain` discards progress; `Stream.runCollect` retains every record.
-The stream decodes each JSON line incrementally, with a 16 MiB limit per
-line. Cancelling consumption closes the response; it is not a guarantee
-that the daemon has rolled back any work.
+Cancelling consumption closes the response; it is not a guarantee that the
+daemon has rolled back any work.
 
 Docker can return HTTP 200 and then report a failure in a progress record.
 The stream fails with `DockerProgressError`: `status` is the actual HTTP
@@ -98,3 +104,34 @@ body, or return an unfollowed redirect as a completed stream. Neither
 proves the original operation finished. Reject redirects at the HTTP client
 when supported, as in the Fetch example above. Successful completion also
 requires consuming the whole stream.
+
+### Events and container statistics
+
+`systemEvents` returns a `Stream<EventMessage>`. It requests
+`application/x-ndjson` and also decodes newline-delimited JSON sent as
+`application/json` by older daemons. JSON text sequences (record separators,
+`application/json-seq`) are not supported.
+
+`containerStats` returns a `Stream<ContainerStatsResponse>`. Omitting
+`stream` or setting it to `true` leaves the daemon's continuous mode intact.
+Setting `stream: false` returns a finite stream; add `one_shot: true`
+to ask the daemon for one sample without waiting for a second collection
+cycle. Both query flags are passed through without rewriting them.
+
+```ts
+const events = Docker.systemEvents({}).pipe(
+  Stream.take(10),
+  Stream.runForEach((event) => Effect.log(event)),
+);
+const sample = Docker.containerStats({
+  id: "my-container",
+  stream: false,
+  one_shot: true,
+}).pipe(Stream.runHead);
+```
+
+`Stream.runHead` returns an Option for the first statistics sample. Event
+and statistics objects are not interpreted as image progress errors.
+Use `Stream.take` for a bounded prefix or `Stream.runForEach` to handle
+records as they arrive, and interrupt consumption to close the connection.
+No reconnect or automatic SDK retry is performed by these streams.

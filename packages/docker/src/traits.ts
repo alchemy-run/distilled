@@ -45,4 +45,4 @@ export {
   binaryResponseSymbol,
 } from "@distilled.cloud/core/protocol-rest";
 
-export { progressFrames } from "./progress-frames.ts";
+export { eventsFrames, progressFrames, statsFrames } from "./json-frames.ts";

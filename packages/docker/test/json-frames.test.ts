@@ -1,5 +1,6 @@
 import * as API from "@distilled.cloud/core/api";
-import { strict } from "@distilled.cloud/core/response-validation";
+import type { StreamFraming } from "@distilled.cloud/core/protocol-rest";
+import { lenient, strict } from "@distilled.cloud/core/response-validation";
 import * as S from "@distilled.cloud/core/schema";
 import * as T from "@distilled.cloud/core/trait";
 import * as Effect from "effect/Effect";
@@ -11,22 +12,33 @@ import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 import { fromApiKey } from "../src/credentials.ts";
 import { DockerProgressError, DockerServiceErrors } from "../src/errors.ts";
-import { progressFrames } from "../src/progress-frames.ts";
+import { eventsFrames, progressFrames, statsFrames } from "../src/json-frames.ts";
 import { DockerProtocol } from "../src/protocol.ts";
 
 // Exercise the shared protocol and framing, not a generated operation.
-const progress = API.makeStreaming(() => ({
-  input: S.Struct({}).pipe(T.Http({ method: "POST", uri: "/progress" })),
-  output: S.Struct({
-    items: S.Array(S.Struct({ status: S.optional(S.String), aux: S.optional(S.Unknown) })),
-  }),
-  errors: [],
-  serviceErrors: DockerServiceErrors,
-  protocol: DockerProtocol,
-  framing: progressFrames,
-}));
+const records = (framing: StreamFraming) =>
+  API.makeStreaming(() => ({
+    input: S.Struct({}).pipe(T.Http({ method: "GET", uri: "/records" })),
+    output: S.Struct({
+      items: S.Array(
+        S.Struct({
+          status: S.optional(S.String),
+          aux: S.optional(S.Unknown),
+          id: S.optional(S.String),
+          error: S.optional(S.String),
+          errorDetail: S.optional(S.Unknown),
+        }),
+      ),
+    }),
+    errors: [],
+    serviceErrors: DockerServiceErrors,
+    protocol: DockerProtocol,
+    framing,
+  }));
 
-const respond = (body: string, status = 200) =>
+const progress = records(progressFrames);
+
+const respond = (body: BodyInit, status = 200) =>
   Layer.mergeAll(
     Layer.succeed(
       HttpClient.HttpClient,
@@ -114,5 +126,58 @@ describe("Docker progress framing", () => {
       ),
     );
     expect(failure._tag).toBe("TooManyRequests");
+  });
+});
+
+describe("plain Docker JSON framing", () => {
+  test.each([eventsFrames, statsFrames])(
+    "accepts split UTF-8, CRLF and a last record without LF without interpreting progress fields",
+    async (framing) => {
+      const bytes = new TextEncoder().encode(
+        '{"id":"café"}\r\n{"error":"data","errorDetail":{"code":429}}',
+      );
+      const split = bytes.indexOf(0xc3) + 1;
+      const body = new ReadableStream<Uint8Array>({
+        start(controller) {
+          controller.enqueue(bytes.subarray(0, split));
+          controller.enqueue(bytes.subarray(split));
+          controller.close();
+        },
+      });
+      const items = await Effect.runPromise(
+        records(framing)({}).pipe(Stream.runCollect, Effect.provide(respond(body))),
+      );
+      expect(items).toEqual([{ id: "café" }, { error: "data", errorDetail: { code: 429 } }]);
+    },
+  );
+
+  test("preserves the generated item's strict and lenient response policies", async () => {
+    const plain = records(statsFrames);
+    const body = '{"id":3}';
+    const failure = await Effect.runPromise(
+      plain({}).pipe(Stream.runDrain, Effect.provide(respond(body)), Effect.flip),
+    );
+    expect(failure).toMatchObject({ _tag: "DockerParseError", body: "[REDACTED]" });
+    const items = await Effect.runPromise(
+      plain({}).pipe(Stream.runCollect, Effect.provide(lenient), Effect.provide(respond(body))),
+    );
+    expect(items).toEqual([{ id: 3 }]);
+  });
+
+  test("rejects non-object JSON, malformed lines and JSON-seq with a redacted error after the prefix", async () => {
+    for (const tail of ["null", "[]", '"private"', '{"id":"private"', '\x1e{"id":"private"}']) {
+      const seen: unknown[] = [];
+      const failure = await Effect.runPromise(
+        records(eventsFrames)({}).pipe(
+          Stream.runForEach((event) => Effect.sync(() => seen.push(event))),
+          Effect.provide(lenient),
+          Effect.provide(respond('{"id":"first"}\n' + tail)),
+          Effect.flip,
+        ),
+      );
+      expect(seen).toEqual([{ id: "first" }]);
+      expect(failure).toMatchObject({ _tag: "DockerParseError", body: "[REDACTED]" });
+      expect(JSON.stringify(failure)).not.toContain("private");
+    }
   });
 });
