@@ -848,3 +848,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-surrealdb-cloud.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/keenable/specs/spec-mirror-keenable"]
+	path = packages/keenable/specs/spec-mirror-keenable
+	url = https://github.com/distilled-mirror/spec-mirror-keenable.git
+	ignore = dirty
+	shallow = true
