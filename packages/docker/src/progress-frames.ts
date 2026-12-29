@@ -18,24 +18,27 @@ export class ProgressFailure {
   }
 }
 
-// Check the failure envelope even in lenient response validation mode. The
-// generated item schema owns the other members; pass the original record on.
-const isProgressEnvelope = /*@__PURE__*/ Schema.is(
-  Schema.Struct({
-    error: Schema.optional(Schema.String),
-    errorDetail: Schema.optional(
-      Schema.Struct({ code: Schema.optional(Schema.Int), message: Schema.optional(Schema.String) }),
-    ),
-  }),
-);
-
 /** Docker writes one JSON message per line, including terminal errors after HTTP 200. */
 export const progressFrames: StreamFraming = {
   mediaType: "application/json",
   stream: (open) =>
     Stream.unwrap(
-      Effect.map(open, ({ body, item, invalid, error }) =>
-        body.pipe(
+      Effect.map(open, ({ body, item, invalid, error }) => {
+        // Build the failure-envelope check once per opened stream, so plain
+        // REST operations need not bundle Effect Schema. Check it even in
+        // lenient mode and pass the original record to the generated schema.
+        const isProgressEnvelope = Schema.is(
+          Schema.Struct({
+            error: Schema.optional(Schema.String),
+            errorDetail: Schema.optional(
+              Schema.Struct({
+                code: Schema.optional(Schema.Int),
+                message: Schema.optional(Schema.String),
+              }),
+            ),
+          }),
+        );
+        return body.pipe(
           Stream.pipeThroughChannelOrFail(
             Ndjson.decode({ ignoreEmptyLines: true, maxLineBytes: DEFAULT_MAX_MESSAGE_BYTES }),
           ),
@@ -63,7 +66,7 @@ export const progressFrames: StreamFraming = {
               ),
             );
           }),
-        ),
-      ),
+        );
+      }),
     ),
 };
