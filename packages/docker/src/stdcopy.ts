@@ -46,44 +46,55 @@ export const decode = <E, R>(
             : Cause.done(),
         ),
       );
-      return Effect.gen(function* () {
-        while (true) {
-          if (target !== header && offset === target.length) {
-            const bytes = target;
-            target = header;
-            offset = 0;
-            const channel = stdcopyChannels[type];
-            // The header already permits only 0-3; type 3 is a daemon error.
-            if (channel === undefined) return yield* new StdCopyError({ reason: "DaemonError" });
-            return Arr.of<Frame>({ channel, bytes });
-          }
-          if (chunkIndex >= chunks.length) {
-            chunks = yield* nextChunks;
-            chunkIndex = 0;
-            chunkOffset = 0;
-          }
+      const copy = (chunk: Uint8Array) => {
+        const count = Num.min(target.length - offset, chunk.length - chunkOffset);
+        target.set(chunk.subarray(chunkOffset, chunkOffset + count), offset);
+        offset += count;
+        chunkOffset += count;
+      };
+      const drain = ():
+        | Effect.Effect<Arr.NonEmptyReadonlyArray<Frame>, StdCopyError>
+        | undefined => {
+        for (; chunkIndex < chunks.length; chunkIndex++, chunkOffset = 0) {
           const chunk = chunks[chunkIndex]!;
-          if (chunkOffset >= chunk.length) {
-            chunkIndex++;
-            chunkOffset = 0;
-            continue;
+          if (target === header) {
+            copy(chunk);
+            if (offset !== header.length) continue;
+            type = header[0]!;
+            if (type > 3 || header[1] !== 0 || header[2] !== 0 || header[3] !== 0) {
+              return Effect.fail(new StdCopyError({ reason: "InvalidHeader" }));
+            }
+            const size = view.getUint32(4, false);
+            if (size > DEFAULT_MAX_MESSAGE_BYTES) {
+              return Effect.fail(new StdCopyError({ reason: "FrameTooLarge" }));
+            }
+            target = new Uint8Array(size);
+            offset = 0;
           }
-          const count = Num.min(target.length - offset, chunk.length - chunkOffset);
-          target.set(chunk.subarray(chunkOffset, chunkOffset + count), offset);
-          offset += count;
-          chunkOffset += count;
-          if (target !== header || offset !== header.length) continue;
-          type = header[0]!;
-          if (type > 3 || header[1] !== 0 || header[2] !== 0 || header[3] !== 0) {
-            return yield* new StdCopyError({ reason: "InvalidHeader" });
-          }
-          const size = view.getUint32(4, false);
-          if (size > DEFAULT_MAX_MESSAGE_BYTES) {
-            return yield* new StdCopyError({ reason: "FrameTooLarge" });
-          }
-          target = new Uint8Array(size);
+          copy(chunk);
+          if (offset !== target.length) continue;
+          const bytes = target;
+          const channel = stdcopyChannels[type];
+          target = header;
           offset = 0;
+          // The header already permits only 0-3; type 3 is a daemon error.
+          return channel === undefined
+            ? Effect.fail(new StdCopyError({ reason: "DaemonError" }))
+            : Effect.succeed(Arr.of<Frame>({ channel, bytes }));
         }
-      });
+      };
+      const refill: Pull.Pull<Arr.NonEmptyReadonlyArray<Frame>, StdCopyError | E> = Effect.flatMap(
+        nextChunks,
+        (batch) => {
+          chunks = batch;
+          chunkIndex = 0;
+          chunkOffset = 0;
+          return read;
+        },
+      );
+      const read: Pull.Pull<Arr.NonEmptyReadonlyArray<Frame>, StdCopyError | E> = Effect.suspend(
+        () => drain() ?? refill,
+      );
+      return read;
     }),
   );
