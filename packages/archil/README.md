@@ -32,6 +32,26 @@ program.pipe(Effect.provide(Live), Effect.runPromise);
 
 Required: `ARCHIL_API_KEY`. Optional: `ARCHIL_API_BASE_URL`. Sent as `Authorization: Bearer`.
 
+## Sandbox processes
+
+`Process.run` starts a command in a sandbox and `Process.attach` re-attaches to
+one. Both are layers: the connection is open for the program you provide them
+to, and the process keeps running after it.
+
+```ts
+import * as Process from "@distilled.cloud/archil/Process";
+
+const program = Effect.gen(function* () {
+  yield* Process.write({ data: "hello\n" });
+  yield* Process.closeStdin();
+  yield* Process.output().pipe(Stream.runForEach((chunk) => Console.log(chunk.stream, chunk.data)));
+  return yield* Process.exit();
+}).pipe(Effect.provide(Process.run(sid, "cat")));
+```
+
+`Process.exec`, `kill`, `resize`, `uploadFile` and `downloadFile` need no
+connection of your own.
+
 ## Disk objects over S3
 
 Every disk is an S3-compatible bucket: the bucket is the disk id, or

@@ -4,7 +4,7 @@
  * Daytona's toolbox speaks two things besides JSON over HTTP:
  *
  *   * WebSockets, for anything that streams: a code interpreter run
- *     (`/process/interpreter/execute`), a terminal (`/process/pty/...`),
+ *     (`/process/interpreter/execute`), a terminal (`/process/pty/...`, `Pty`),
  *     and followed logs (`.../logs?follow=true`). Sockets authenticate
  *     with a preview token in the `DAYTONA_SANDBOX_AUTH_KEY` query
  *     parameter, not a header, so they work from any runtime -- browsers,
@@ -20,52 +20,46 @@
  * `WebSocket`).
  */
 
-import { toBase64Url } from "@distilled.cloud/core/base64";
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
-import { reveal } from "@distilled.cloud/core/redacted";
+import type { ConfigError } from "@distilled.cloud/core/errors";
+import { encodeLabel, type InvalidInput } from "@distilled.cloud/core/protocol-http";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 import * as Send from "@distilled.cloud/core/send";
-import type * as Cause from "effect/Cause";
-import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as HttpBody from "effect/http/HttpBody";
 import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Queue from "effect/Queue";
-import type * as Scope from "effect/Scope";
-import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
-import { Credentials, type Config } from "./credentials.ts";
-import { requestHeaders, SDK_VERSION, toolboxBaseUrl } from "./protocol.ts";
-import { deletePtySession, resizePtySession } from "./services/process.ts";
-import { getPortPreviewUrl, type GetPortPreviewUrlError } from "./services/sandbox.ts";
+import type { Credentials } from "./credentials.ts";
+import { requestHeaders } from "./protocol.ts";
+import {
+  bytesOf,
+  closeOf,
+  config,
+  isNormalClose,
+  open,
+  parseJsonObject,
+  socketFailure,
+  toolboxRoot,
+  type Frame,
+  type ToolboxSocketContext,
+  type ToolboxSocketOpenError,
+} from "./toolbox-socket.ts";
+
+export {
+  ToolboxSocketError,
+  type ToolboxSocketContext,
+  type ToolboxSocketOpenError,
+} from "./toolbox-socket.ts";
 
 // ---------------------------------------------------------------------------
 // Errors
 // ---------------------------------------------------------------------------
 
-/**
- * A toolbox WebSocket failed: the handshake was refused, the connection
- * dropped, or the daemon closed it with an error code.
- */
-export class ToolboxSocketError
-  extends /*@__PURE__*/ Schema.TaggedError<ToolboxSocketError>()("ToolboxSocketError", {
-    message: Schema.String,
-    /** The WebSocket close code, when the daemon closed the socket. */
-    closeCode: /*@__PURE__*/ Schema.optional(Schema.Number),
-  }) {}
-
 /** A code interpreter run exceeded its `timeout` (close code 4008). */
 export class InterpreterTimeout
   extends /*@__PURE__*/ Schema.TaggedError<InterpreterTimeout>()("InterpreterTimeout", {
-    message: Schema.String,
-  }) {}
-
-/** The daemon refused a terminal connection, e.g. an unknown session. */
-export class PtyConnectionRefused
-  extends /*@__PURE__*/ Schema.TaggedError<PtyConnectionRefused>()("PtyConnectionRefused", {
     message: Schema.String,
   }) {}
 
@@ -77,101 +71,14 @@ export class BulkTransferFailed
     code: /*@__PURE__*/ Schema.optional(Schema.String),
   }) {}
 
-/** What every socket function needs. */
-export type ToolboxSocketContext =
-  | Credentials
-  | HttpClient.HttpClient
-  | Socket.WebSocketConstructor;
-
-/** Errors opening any toolbox socket. */
-export type ToolboxSocketOpenError = ToolboxSocketError | ConfigError | GetPortPreviewUrlError;
-
 // ---------------------------------------------------------------------------
-// Sockets
+// Code interpreter
 // ---------------------------------------------------------------------------
-
-type Frame = Uint8Array | string;
-
-const config = Effect.flatMap(Credentials, (resolve) => resolve);
-
-const toolboxRoot = (creds: Config) => {
-  const base = toolboxBaseUrl(creds);
-  return typeof base === "string" ? Effect.succeed(base.replace(/\/$/, "")) : Effect.fail(base);
-};
-
-/**
- * Socket URL for a toolbox path, authenticated with a preview token.
- * Daytona's own SDKs authenticate the same way on runtimes that can't set
- * handshake headers.
- */
-const socketUrl = Effect.fn(function* (path: string, query: Record<string, string | undefined>) {
-  const creds = yield* config;
-  const root = yield* toolboxRoot(creds);
-  const sandboxId = creds.sandboxId;
-  if (sandboxId === undefined || sandboxId === "") {
-    return yield* new ConfigError({
-      message: "Daytona toolbox sockets need a sandbox: configure credentials({ sandboxId })",
-    });
-  }
-  // Any port's preview token authorizes the sandbox's toolbox.
-  const { token } = yield* getPortPreviewUrl({ sandboxIdOrName: sandboxId, port: 1 });
-  const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(query)) {
-    if (value !== undefined) params.set(key, value);
-  }
-  params.set("DAYTONA_SANDBOX_AUTH_KEY", reveal(token));
-  return `${root.replace(/^http/, "ws")}${path}?${params.toString()}`;
-});
-
-const SDK_PROTOCOL = `X-Daytona-SDK-Version~${SDK_VERSION}`;
-
-/** An open toolbox socket: pull frames, write frames. Lives in the ambient scope. */
-interface Connection {
-  readonly pull: Effect.Effect<readonly Frame[], Socket.SocketError>;
-  readonly write: (frame: Frame) => Effect.Effect<void, ToolboxSocketError>;
-}
-
-const socketFailure = (error: Socket.SocketError) =>
-  new ToolboxSocketError({
-    message: error.message,
-    closeCode: error.reason._tag === "SocketCloseError" ? error.reason.code : undefined,
-  });
-
-const open = Effect.fn(function* (
-  path: string,
-  options: { query?: Record<string, string | undefined>; protocols?: string[] } = {},
-) {
-  const url = yield* socketUrl(path, options.query ?? {});
-  const socket = yield* Socket.makeWebSocket(url, {
-    protocols: [SDK_PROTOCOL, ...(options.protocols ?? [])],
-    openTimeout: "15 seconds",
-  });
-  // The reader dials and waits for the socket to open; write after it.
-  const reader = yield* socket.reader.pipe(Effect.mapError(socketFailure));
-  const writer = yield* socket.writer;
-  return {
-    pull: reader.pull,
-    write: (frame: Frame) => writer.write(frame).pipe(Effect.mapError(socketFailure)),
-  } satisfies Connection;
-});
-
-/** The close a pull failed with, if it failed because the socket closed. */
-const closeOf = (error: Socket.SocketError) =>
-  error.reason._tag === "SocketCloseError" ? error.reason : undefined;
-
-const isNormalClose = (code: number) => code === 1000 || code === 1001;
 
 const decoder = () => new TextDecoder("utf-8");
 
 const textOf = (frame: Frame, decode: TextDecoder) =>
   typeof frame === "string" ? frame : decode.decode(frame);
-
-const bytesOf = (frame: Frame) =>
-  typeof frame === "string" ? new TextEncoder().encode(frame) : frame;
-
-// ---------------------------------------------------------------------------
-// Code interpreter
-// ---------------------------------------------------------------------------
 
 /** Input for a code interpreter run. */
 export interface InterpreterCodeRequest {
@@ -213,15 +120,6 @@ interface InterpreterChunk {
   readonly value?: string;
   readonly traceback?: string;
 }
-
-const parseChunk = (text: string): InterpreterChunk | undefined => {
-  try {
-    const value: unknown = JSON.parse(text);
-    return typeof value === "object" && value !== null ? (value as InterpreterChunk) : undefined;
-  } catch {
-    return undefined;
-  }
-};
 
 /**
  * Run code in an interpreter context and stream its output as it is
@@ -273,7 +171,7 @@ export const streamInterpreterCode = (
           return yield* Queue.fail(queue, socketFailure(pulled.failure));
         }
         for (const frame of pulled.success) {
-          const chunk = parseChunk(textOf(frame, decode));
+          const chunk = parseJsonObject(textOf(frame, decode)) as InterpreterChunk | undefined;
           if (!chunk) continue;
           if (chunk.type === "stdout" || chunk.type === "stderr") {
             yield* Queue.offer(queue, { type: chunk.type, text: chunk.text ?? "" });
@@ -434,186 +332,6 @@ export const followEntrypointLogs = (): Stream.Stream<
 > => followLogs("/process/session/entrypoint/logs");
 
 // ---------------------------------------------------------------------------
-// Terminals
-// ---------------------------------------------------------------------------
-
-/** How a terminal session ended. */
-export interface PtyExit {
-  readonly exitCode: number;
-  /** Why it exited, when not cleanly (e.g. `non-zero exit`). */
-  readonly reason?: string;
-}
-
-/**
- * A live connection to a terminal session. It closes with the scope it
- * was opened in; the session itself keeps running until it exits or is
- * killed.
- */
-export interface PtyConnection {
-  readonly sessionId: string;
-  /** Terminal output bytes, until the session exits or the connection closes. */
-  readonly output: Stream.Stream<Uint8Array, ToolboxSocketError>;
-  /** Type into the terminal (keystrokes, commands with `\n`, control bytes). */
-  readonly write: (data: string | Uint8Array) => Effect.Effect<void, ToolboxSocketError>;
-  /** Resize the terminal. */
-  readonly resize: (
-    cols: number,
-    rows: number,
-  ) => Effect.Effect<void, ToolboxSocketOpenError | HttpClientError.HttpClientError>;
-  /** Kill the session. */
-  readonly kill: Effect.Effect<void, ToolboxSocketOpenError | HttpClientError.HttpClientError>;
-  /** Wait for the session to exit. */
-  readonly exit: Effect.Effect<PtyExit, ToolboxSocketError>;
-}
-
-/** Input for {@link createPty}. */
-export interface CreatePtyRequest {
-  /** Session ID. */
-  readonly id: string;
-  /** Columns. @default 80 */
-  readonly cols?: number;
-  /** Rows. @default 24 */
-  readonly rows?: number;
-  /** Working directory. */
-  readonly cwd?: string;
-  /** Environment variables for the shell. */
-  readonly envs?: Record<string, string>;
-}
-
-export type PtyError = ToolboxSocketOpenError | PtyConnectionRefused;
-
-const PTY_EXIT_CONTROL = "X-Daytona-Pty-Exit-Control";
-
-interface PtyControl {
-  readonly type?: string;
-  readonly status?: string;
-  readonly exitCode?: number;
-  readonly exitReason?: string;
-  readonly error?: string;
-}
-
-const controlOf = (frame: string): PtyControl | undefined => {
-  const value = parseChunk(frame) as PtyControl | undefined;
-  return value?.type === "control" ? value : undefined;
-};
-
-const attachPty = Effect.fn(function* (
-  sessionId: string,
-  path: string,
-  options: { query?: Record<string, string | undefined>; protocols?: string[] },
-) {
-  const services = yield* Effect.context<Credentials | HttpClient.HttpClient>();
-  const connection = yield* open(path, {
-    query: options.query,
-    protocols: [...(options.protocols ?? []), PTY_EXIT_CONTROL],
-  });
-  const output = yield* Queue.unbounded<Uint8Array, ToolboxSocketError | Cause.Done>();
-  const connected = yield* Deferred.make<void, PtyConnectionRefused | ToolboxSocketError>();
-  const exited = yield* Deferred.make<PtyExit, ToolboxSocketError>();
-
-  const finish = (exit: PtyExit) =>
-    Effect.andThen(Deferred.succeed(exited, exit), Queue.end(output));
-
-  yield* Effect.gen(function* () {
-    while (true) {
-      const pulled = yield* Effect.result(connection.pull);
-      if (pulled._tag === "Failure") {
-        const close = closeOf(pulled.failure);
-        // The close reason carries the exit when no control frame did.
-        const reason = close?.closeReason
-          ? (parseChunk(close.closeReason) as PtyControl | undefined)
-          : undefined;
-        if (reason?.exitCode !== undefined) {
-          return yield* finish({ exitCode: reason.exitCode, reason: reason.exitReason });
-        }
-        if (close && isNormalClose(close.code)) return yield* finish({ exitCode: 0 });
-        const failure = socketFailure(pulled.failure);
-        yield* Deferred.fail(
-          connected,
-          reason?.error ? new PtyConnectionRefused({ message: reason.error }) : failure,
-        );
-        yield* Deferred.fail(exited, failure);
-        return yield* Queue.fail(output, failure);
-      }
-      for (const frame of pulled.success) {
-        const control = typeof frame === "string" ? controlOf(frame) : undefined;
-        if (control?.status === "connected") {
-          yield* Deferred.succeed(connected, undefined);
-        } else if (control?.status === "exited") {
-          yield* Deferred.succeed(connected, undefined);
-          return yield* finish({ exitCode: control.exitCode ?? 0, reason: control.exitReason });
-        } else if (control?.status === "error") {
-          const message = control.error ?? "PTY connection error";
-          yield* Deferred.fail(connected, new PtyConnectionRefused({ message }));
-          const failure = new ToolboxSocketError({ message });
-          yield* Deferred.fail(exited, failure);
-          return yield* Queue.fail(output, failure);
-        } else {
-          yield* Queue.offer(output, bytesOf(frame));
-        }
-      }
-    }
-  }).pipe(Effect.forkScoped);
-
-  yield* Deferred.await(connected).pipe(
-    Effect.timeoutOrElse({
-      duration: "15 seconds",
-      orElse: () =>
-        Effect.fail(new ToolboxSocketError({ message: "Timed out waiting for the terminal" })),
-    }),
-  );
-
-  const http = <A, E>(effect: Effect.Effect<A, E, Credentials | HttpClient.HttpClient>) =>
-    Effect.provideContext(effect, services);
-
-  return {
-    sessionId,
-    output: Stream.fromQueue(output),
-    write: (data: string | Uint8Array) =>
-      connection.write(typeof data === "string" ? new TextEncoder().encode(data) : data),
-    resize: (cols: number, rows: number) =>
-      http(resizePtySession({ sessionId, cols, rows })).pipe(Effect.asVoid),
-    kill: http(deletePtySession({ sessionId })).pipe(Effect.asVoid),
-    exit: Deferred.await(exited),
-  } satisfies PtyConnection;
-});
-
-/**
- * Create a terminal session and connect to it in one round trip. The
- * connection closes with the scope; the session keeps running until it
- * exits or is killed.
- */
-export const createPty = (
-  request: CreatePtyRequest,
-): Effect.Effect<PtyConnection, PtyError, ToolboxSocketContext | Scope.Scope> =>
-  attachPty(request.id, "/process/pty/create-connect", {
-    query: {
-      id: request.id,
-      cols: String(request.cols ?? 80),
-      rows: String(request.rows ?? 24),
-      cwd: request.cwd,
-    },
-    // Environment variables travel as a subprotocol token, as Daytona's SDKs send them.
-    protocols:
-      request.envs && Object.keys(request.envs).length > 0
-        ? // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `envs` is the caller's `Record<string, string>` by its type (`CreatePtyRequest`), which always serializes
-          [`X-Daytona-Pty-Envs~${toBase64Url(JSON.stringify(request.envs))}`]
-        : [],
-  });
-
-/**
- * Connect to an existing terminal session. The connection closes with the
- * scope; the session keeps running.
- */
-export const connectPty = (request: {
-  readonly sessionId: string;
-}): Effect.Effect<PtyConnection, PtyError | InvalidInput, ToolboxSocketContext | Scope.Scope> => {
-  return Effect.flatMap(encodeLabel("sessionId", request.sessionId), (sessionId) =>
-    attachPty(request.sessionId, `/process/pty/${sessionId}/connect`, {}),
-  );
-};
-
-// ---------------------------------------------------------------------------
 // Bulk file transfer
 // ---------------------------------------------------------------------------
 
@@ -661,7 +379,7 @@ const bulkRequest = Effect.fn(function* (path: string, body: HttpBody.HttpBody) 
   );
   if (response.status < 200 || response.status >= 300) {
     const text = yield* response.text;
-    const parsed = parseChunk(text) as { message?: string; code?: string } | undefined;
+    const parsed = parseJsonObject(text) as { message?: string; code?: string } | undefined;
     return yield* new BulkTransferFailed({
       status: response.status,
       message: parsed?.message ?? text,
@@ -799,7 +517,7 @@ export const downloadFiles = Effect.fn("Daytona.downloadFiles")(function* (reque
   for (const part of parseMultipart(body, boundary)) {
     const path = part.filename ?? "";
     if (part.name === "error") {
-      const error = parseChunk(new TextDecoder().decode(part.data)) as
+      const error = parseJsonObject(new TextDecoder().decode(part.data)) as
         | { statusCode?: number; message?: string; code?: string; path?: string }
         | undefined;
       errors.push({
