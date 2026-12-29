@@ -261,6 +261,7 @@ export type UpdateComposeRequestSourceType =
   | "raw";
 export type UpdateComposeRequestComposeType = "docker-compose" | "stack";
 export type UpdateComposeRequestTriggerType = "push" | "tag";
+export type UpdateComposeRequestTriggerTagsList = Array<string>;
 export type UpdateComposeRequestComposeStatus = "idle" | "running" | "done" | "error";
 export type UpdateComposeRequestWatchPathsList = Array<string>;
 export type UpdateComposeRequestServiceNetworksItemNetworkIdsList = Array<string>;
@@ -314,6 +315,7 @@ export interface UpdateComposeRequest {
   isolatedDeploymentsVolume?: boolean | undefined;
   pullImages?: boolean | undefined;
   triggerType?: UpdateComposeRequestTriggerType | (string & {}) | null | undefined;
+  triggerTags?: UpdateComposeRequestTriggerTagsList | null | undefined;
   composeStatus?: UpdateComposeRequestComposeStatus | (string & {}) | undefined;
   icon?: string | null | undefined;
   createdAt?: string | undefined;
@@ -1244,6 +1246,7 @@ function __c26(j: number): any {
           isolatedDeploymentsVolume: S.optional(S.Boolean),
           pullImages: S.optional(S.Boolean),
           triggerType: S.optional(S.NullOr(S.String)),
+          triggerTags: S.optional(S.NullOr(__S(104, __c26, 0))),
           composeStatus: S.optional(S.String),
           icon: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.String),

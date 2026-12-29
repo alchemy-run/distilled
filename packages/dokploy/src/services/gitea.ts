@@ -94,7 +94,6 @@ export interface CreateGiteaRequest {
   refreshToken?: Redacted.Redacted<string> | undefined;
   expiresAt?: number | undefined;
   scopes?: string | undefined;
-  lastAuthenticatedAt?: number | undefined;
   name: string;
   giteaUsername?: string | undefined;
   organizationName?: string | undefined;
@@ -137,7 +136,6 @@ export interface UpdateGiteaRequest {
   refreshToken?: Redacted.Redacted<string> | undefined;
   expiresAt?: number | undefined;
   scopes?: string | undefined;
-  lastAuthenticatedAt?: number | undefined;
   name: string;
   giteaUsername?: string | undefined;
   organizationName?: string | undefined;
@@ -354,7 +352,6 @@ function __c1(j: number): any {
           refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           expiresAt: S.optional(S.Number),
           scopes: S.optional(S.String),
-          lastAuthenticatedAt: S.optional(S.Number),
           name: S.String,
           giteaUsername: S.optional(S.String),
           organizationName: S.optional(S.String),
@@ -378,7 +375,6 @@ function __c2(j: number): any {
           refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           expiresAt: S.optional(S.Number),
           scopes: S.optional(S.String),
-          lastAuthenticatedAt: S.optional(S.Number),
           name: S.String,
           giteaUsername: S.optional(S.String),
           organizationName: S.optional(S.String),
