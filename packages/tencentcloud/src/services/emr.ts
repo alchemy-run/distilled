@@ -403,7 +403,6 @@ export interface ImageInfoV2 {
   NamespaceName?: string | undefined;
   RepoName?: string | undefined;
   Tag?: string | undefined;
-  Username?: string | undefined;
   Password?: Redacted.Redacted<string> | undefined;
   ImagePullSecret?: ImagePullSecret | undefined;
   ImagePullPolicy?: string | undefined;
@@ -505,8 +504,15 @@ export interface DynamicInstanceGroup {
   GooseFSVolumes?: GooseFSVolumeList | undefined;
   PreStartCommand?: string | undefined;
   RayStartParams?: string | undefined;
+  PodGpuCore?: number | undefined;
+  PodGpuMemory?: number | undefined;
 }
 export type DynamicInstanceGroupList = Array<DynamicInstanceGroup>;
+export interface ExistingPVCVolume {
+  VolumeName: string;
+  PVCName: string;
+}
+export type ExistingPVCVolumeList = Array<ExistingPVCVolume>;
 export interface DependService {
   ServiceName: string | null;
   InstanceId: string | null;
@@ -522,6 +528,7 @@ export interface DynamicInstanceForm {
   CBSVolumes?: CBSVolumeList | null | undefined;
   CFSVolumes?: CFSVolumeList | null | undefined;
   COSVolumes?: COSVolumeList | null | undefined;
+  ExistingPVCVolumes?: ExistingPVCVolumeList | undefined;
   VolumeMounts?: VolumeMountList | null | undefined;
   Labels?: TkeLabelList | null | undefined;
   Tolerations?: TolerationList | null | undefined;
@@ -1399,6 +1406,7 @@ export interface PersistentVolume {
   CBSVolumes?: CBSVolumeList | undefined;
   CFSVolumes?: CFSVolumeList | undefined;
   COSVolumes?: COSVolumeList | undefined;
+  ExistingPVCVolumes?: ExistingPVCVolumeList | undefined;
   StorageVolumeName?: StringList | undefined;
   VolumeMounts?: VolumeMountList | undefined;
   StorageVolumeDetail?: StorageVolumeDetailList | undefined;
@@ -1424,6 +1432,9 @@ export interface DynamicInstanceGroupSpec {
   PersistentVolume?: PersistentVolume | undefined;
   PreStartCommand?: string | undefined;
   RayStartParams?: string | undefined;
+  GpuCore?: number | undefined;
+  GpuMemory?: number | undefined;
+  GpuShareScheme?: string | undefined;
 }
 export type DynamicInstanceGroupSpecList = Array<DynamicInstanceGroupSpec>;
 export interface RedisInstance {
@@ -3085,7 +3096,7 @@ export interface ServiceDeployInfo {
 export type ServiceDeployInfoList = Array<ServiceDeployInfo>;
 export interface InstallSoftwareRequest {
   InstanceId: string;
-  SoftInfo: StringList;
+  SoftInfo?: StringList | undefined;
   CdbAutoRenew?: string | undefined;
   MetaType?: string | undefined;
   UnifyMetaInstanceId?: string | undefined;
@@ -3099,6 +3110,10 @@ export interface InstallSoftwareRequest {
   ContainerExtraConf?: ContainerExtraConf | undefined;
   CheckServiceDeployInfo?: boolean | undefined;
   MetaDBGroupInfo?: CustomMetaDBInfoList | undefined;
+  LogCollectionServices?: StringList | undefined;
+  MetricsCollectionServices?: StringList | undefined;
+  PrometheusInstanceId?: string | undefined;
+  LogStoreID?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3157,6 +3172,7 @@ export interface ModifyDynamicInstanceForm {
   CBSVolumes?: CBSVolumeList | undefined;
   CFSVolumes?: CFSVolumeList | undefined;
   COSVolumes?: COSVolumeList | undefined;
+  ExistingPVCVolumes?: ExistingPVCVolumeList | undefined;
   VolumeMounts?: VolumeMountList | undefined;
   Labels?: TkeLabelList | undefined;
   Tolerations?: TolerationList | undefined;
@@ -7053,6 +7069,7 @@ function __c45(j: number): any {
           CBSVolumes: S.optional(__S(3143, __c98, 7)),
           CFSVolumes: S.optional(__S(3009, __c94, 1)),
           COSVolumes: S.optional(__S(3145, __c98, 9)),
+          ExistingPVCVolumes: S.optional(__S(3155, __c98, 19)),
           StorageVolumeName: S.optional(__S(128, __c4, 0)),
           VolumeMounts: S.optional(__S(3147, __c98, 11)),
           StorageVolumeDetail: S.optional(__S(1442, __c45, 2)),
@@ -7081,6 +7098,9 @@ function __c45(j: number): any {
           PersistentVolume: S.optional(__S(1443, __c45, 3)),
           PreStartCommand: S.optional(S.String),
           RayStartParams: S.optional(S.String),
+          GpuCore: S.optional(S.Number),
+          GpuMemory: S.optional(S.Number),
+          GpuShareScheme: S.optional(S.String),
         }),
       ).annotate({ identifier: "DynamicInstanceGroupSpec" });
     case 5:
@@ -9423,7 +9443,6 @@ function __c98(j: number): any {
           NamespaceName: S.optional(S.String),
           RepoName: S.optional(S.String),
           Tag: S.optional(S.String),
-          Username: S.optional(S.String),
           Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           ImagePullSecret: S.optional(__S(3138, __c98, 2)),
           ImagePullPolicy: S.optional(S.String),
@@ -9523,6 +9542,15 @@ function __c98(j: number): any {
       ).annotate({ identifier: "GooseFSVolume" });
     case 17:
       return S.Array(__S(3152, __c98, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          VolumeName: S.String,
+          PVCName: S.String,
+        }),
+      ).annotate({ identifier: "ExistingPVCVolume" });
+    case 19:
+      return S.Array(__S(3154, __c98, 18));
   }
 }
 function __c99(j: number): any {
@@ -9541,6 +9569,7 @@ function __c99(j: number): any {
           CBSVolumes: S.optional(S.NullOr(__S(3143, __c98, 7))),
           CFSVolumes: S.optional(S.NullOr(__S(3009, __c94, 1))),
           COSVolumes: S.optional(S.NullOr(__S(3145, __c98, 9))),
+          ExistingPVCVolumes: S.optional(__S(3155, __c98, 19)),
           VolumeMounts: S.optional(S.NullOr(__S(3147, __c98, 11))),
           Labels: S.optional(S.NullOr(__S(193, __c6, 1))),
           Tolerations: S.optional(S.NullOr(__S(3137, __c98, 1))),
@@ -9584,6 +9613,8 @@ function __c100(j: number): any {
           GooseFSVolumes: S.optional(__S(3153, __c98, 17)),
           PreStartCommand: S.optional(S.String),
           RayStartParams: S.optional(S.String),
+          PodGpuCore: S.optional(S.Number),
+          PodGpuMemory: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DynamicInstanceGroup" });
   }
@@ -10465,7 +10496,7 @@ function __c122(j: number): any {
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String,
-          SoftInfo: __S(128, __c4, 0),
+          SoftInfo: S.optional(__S(128, __c4, 0)),
           CdbAutoRenew: S.optional(S.String),
           MetaType: S.optional(S.String),
           UnifyMetaInstanceId: S.optional(S.String),
@@ -10479,6 +10510,10 @@ function __c122(j: number): any {
           ContainerExtraConf: S.optional(__S(3098, __c96, 26)),
           CheckServiceDeployInfo: S.optional(S.Boolean),
           MetaDBGroupInfo: S.optional(__S(3744, __c117, 0)),
+          LogCollectionServices: S.optional(__S(128, __c4, 0)),
+          MetricsCollectionServices: S.optional(__S(128, __c4, 0)),
+          PrometheusInstanceId: S.optional(S.String),
+          LogStoreID: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "emr", version: "2019-01-03", action: "InstallSoftware" })),
       ).annotate({ identifier: "InstallSoftwareRequest" });
@@ -10562,6 +10597,7 @@ function __c127(j: number): any {
           CBSVolumes: S.optional(__S(3143, __c98, 7)),
           CFSVolumes: S.optional(__S(3009, __c94, 1)),
           COSVolumes: S.optional(__S(3145, __c98, 9)),
+          ExistingPVCVolumes: S.optional(__S(3155, __c98, 19)),
           VolumeMounts: S.optional(__S(3147, __c98, 11)),
           Labels: S.optional(__S(193, __c6, 1)),
           Tolerations: S.optional(__S(3137, __c98, 1)),

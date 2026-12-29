@@ -952,6 +952,7 @@ export type DvbDashAccessibility =
   | "DVBDASH_6_MAIN_PROGRAM"
   | "DVBDASH_7_CLEAN_FEED"
   | (string & {});
+export type __integerMin0Max3 = number;
 export interface AudioDescription {
   AudioNormalizationSettings?: AudioNormalizationSettings | undefined;
   AudioSelectorName?: string | undefined;
@@ -966,6 +967,7 @@ export interface AudioDescription {
   StreamName?: string | undefined;
   AudioDashRoles?: DashRoleAudio[] | undefined;
   DvbDashAccessibility?: DvbDashAccessibility | undefined;
+  AribDynamicAudioTrack?: number | undefined;
 }
 export type __listOfAudioDescription = AudioDescription[];
 const __listOfAudioDescription = /*@__PURE__*/ __L.at(__c50, 12);
@@ -2295,7 +2297,6 @@ export type __integerMin256Max3840 = number;
 export type H265TreeblockSize = "AUTO" | "TREE_SIZE_32X32" | (string & {});
 export type H265Deblocking = "DISABLED" | "ENABLED" | (string & {});
 export type H265GopBReference = "DISABLED" | "ENABLED" | (string & {});
-export type __integerMin0Max3 = number;
 export type __integerMin0Max40000000 = number;
 export type H265SubGopLength = "DYNAMIC" | "FIXED" | (string & {});
 export interface H265Settings {
@@ -15488,6 +15489,7 @@ function __c50(j: number): any {
           StreamName: S.optional(S.String),
           AudioDashRoles: S.optional(__listOfDashRoleAudio),
           DvbDashAccessibility: S.optional(S.String),
+          AribDynamicAudioTrack: S.optional(S.Number),
         }).pipe(
           S.encodeKeys({
             AudioNormalizationSettings: "audioNormalizationSettings",
@@ -15503,6 +15505,7 @@ function __c50(j: number): any {
             StreamName: "streamName",
             AudioDashRoles: "audioDashRoles",
             DvbDashAccessibility: "dvbDashAccessibility",
+            AribDynamicAudioTrack: "aribDynamicAudioTrack",
           }),
         ),
       ).annotate({ identifier: "AudioDescription" });

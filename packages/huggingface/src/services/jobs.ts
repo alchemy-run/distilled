@@ -312,8 +312,7 @@ export type CreateScheduledJobRequestJobSpecCase0VolumesItemType =
   | "bucket"
   | "model"
   | "dataset"
-  | "space"
-  | "container-creds";
+  | "space";
 export interface CreateScheduledJobRequestJobSpecCase0VolumesItem {
   type: CreateScheduledJobRequestJobSpecCase0VolumesItemType | (string & {});
   /** Source identifier, e.g. 'username/my-bucket' or 'username/my-model' */
@@ -322,12 +321,12 @@ export interface CreateScheduledJobRequestJobSpecCase0VolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
+  /** Read-only mount: the default for repos, `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;
 }
-/** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+/** HuggingFace Buckets or Repos to mount in the job container. */
 export type CreateScheduledJobRequestJobSpecCase0VolumesList =
   Array<CreateScheduledJobRequestJobSpecCase0VolumesItem>;
 export type CreateScheduledJobRequestJobSpecCase0ExposePortsList = Array<number>;
@@ -368,7 +367,7 @@ export interface CreateScheduledJobRequestJobSpecCase0 {
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: CreateScheduledJobRequestJobSpecCase0LabelsMap | undefined;
-  /** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+  /** HuggingFace Buckets or Repos to mount in the job container. */
   volumes?: CreateScheduledJobRequestJobSpecCase0VolumesList | undefined;
   /** Ports to expose publicly through the jobs proxy. Each port is reachable at `https://<job_id>--<port>.<jobs-public-domain>`. Access requires a HF token with read access to the job's namespace, except for ports also listed in `portsPublic`. */
   expose?: CreateScheduledJobRequestJobSpecCase0Expose | undefined;
@@ -421,8 +420,7 @@ export type CreateScheduledJobRequestJobSpecCase1VolumesItemType =
   | "bucket"
   | "model"
   | "dataset"
-  | "space"
-  | "container-creds";
+  | "space";
 export interface CreateScheduledJobRequestJobSpecCase1VolumesItem {
   type: CreateScheduledJobRequestJobSpecCase1VolumesItemType | (string & {});
   /** Source identifier, e.g. 'username/my-bucket' or 'username/my-model' */
@@ -431,12 +429,12 @@ export interface CreateScheduledJobRequestJobSpecCase1VolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
+  /** Read-only mount: the default for repos, `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;
 }
-/** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+/** HuggingFace Buckets or Repos to mount in the job container. */
 export type CreateScheduledJobRequestJobSpecCase1VolumesList =
   Array<CreateScheduledJobRequestJobSpecCase1VolumesItem>;
 export type CreateScheduledJobRequestJobSpecCase1ExposePortsList = Array<number>;
@@ -475,7 +473,7 @@ export interface CreateScheduledJobRequestJobSpecCase1 {
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: CreateScheduledJobRequestJobSpecCase1LabelsMap | undefined;
-  /** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+  /** HuggingFace Buckets or Repos to mount in the job container. */
   volumes?: CreateScheduledJobRequestJobSpecCase1VolumesList | undefined;
   /** Ports to expose publicly through the jobs proxy. Each port is reachable at `https://<job_id>--<port>.<jobs-public-domain>`. Access requires a HF token with read access to the job's namespace, except for ports also listed in `portsPublic`. */
   expose?: CreateScheduledJobRequestJobSpecCase1Expose | undefined;
@@ -1606,12 +1604,7 @@ export type StartJobRequestBodyCase0Flavor =
 export type StartJobRequestBodyCase0Arch = "amd64" | "arm64";
 /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
 export type StartJobRequestBodyCase0LabelsMap = { [key: string]: string | undefined };
-export type StartJobRequestBodyCase0VolumesItemType =
-  | "bucket"
-  | "model"
-  | "dataset"
-  | "space"
-  | "container-creds";
+export type StartJobRequestBodyCase0VolumesItemType = "bucket" | "model" | "dataset" | "space";
 export interface StartJobRequestBodyCase0VolumesItem {
   type: StartJobRequestBodyCase0VolumesItemType | (string & {});
   /** Source identifier, e.g. 'username/my-bucket' or 'username/my-model' */
@@ -1620,12 +1613,12 @@ export interface StartJobRequestBodyCase0VolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
+  /** Read-only mount: the default for repos, `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;
 }
-/** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+/** HuggingFace Buckets or Repos to mount in the job container. */
 export type StartJobRequestBodyCase0VolumesList = Array<StartJobRequestBodyCase0VolumesItem>;
 export type StartJobRequestBodyCase0ExposePortsList = Array<number>;
 /** Subset of `ports` reachable without any authentication. */
@@ -1663,7 +1656,7 @@ export interface StartJobRequestBodyCase0 {
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: StartJobRequestBodyCase0LabelsMap | undefined;
-  /** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+  /** HuggingFace Buckets or Repos to mount in the job container. */
   volumes?: StartJobRequestBodyCase0VolumesList | undefined;
   /** Ports to expose publicly through the jobs proxy. Each port is reachable at `https://<job_id>--<port>.<jobs-public-domain>`. Access requires a HF token with read access to the job's namespace, except for ports also listed in `portsPublic`. */
   expose?: StartJobRequestBodyCase0Expose | undefined;
@@ -1710,12 +1703,7 @@ export type StartJobRequestBodyCase1Flavor =
 export type StartJobRequestBodyCase1Arch = "amd64" | "arm64";
 /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
 export type StartJobRequestBodyCase1LabelsMap = { [key: string]: string | undefined };
-export type StartJobRequestBodyCase1VolumesItemType =
-  | "bucket"
-  | "model"
-  | "dataset"
-  | "space"
-  | "container-creds";
+export type StartJobRequestBodyCase1VolumesItemType = "bucket" | "model" | "dataset" | "space";
 export interface StartJobRequestBodyCase1VolumesItem {
   type: StartJobRequestBodyCase1VolumesItemType | (string & {});
   /** Source identifier, e.g. 'username/my-bucket' or 'username/my-model' */
@@ -1724,12 +1712,12 @@ export interface StartJobRequestBodyCase1VolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
+  /** Read-only mount: the default for repos, `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;
 }
-/** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+/** HuggingFace Buckets or Repos to mount in the job container. */
 export type StartJobRequestBodyCase1VolumesList = Array<StartJobRequestBodyCase1VolumesItem>;
 export type StartJobRequestBodyCase1ExposePortsList = Array<number>;
 /** Subset of `ports` reachable without any authentication. */
@@ -1767,7 +1755,7 @@ export interface StartJobRequestBodyCase1 {
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: StartJobRequestBodyCase1LabelsMap | undefined;
-  /** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+  /** HuggingFace Buckets or Repos to mount in the job container. */
   volumes?: StartJobRequestBodyCase1VolumesList | undefined;
   /** Ports to expose publicly through the jobs proxy. Each port is reachable at `https://<job_id>--<port>.<jobs-public-domain>`. Access requires a HF token with read access to the job's namespace, except for ports also listed in `portsPublic`. */
   expose?: StartJobRequestBodyCase1Expose | undefined;

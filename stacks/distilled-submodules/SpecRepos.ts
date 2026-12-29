@@ -61,6 +61,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "agent37" },
   { package: "anthropic" },
   { package: "apache-superset" },
+  { package: "app-store-connect" },
   { package: "archil" },
   { package: "argocd" },
   { package: "attio" },
@@ -128,6 +129,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "intercom" },
   { package: "jira" },
   { package: "kalshi" },
+  { package: "keenable" },
   { package: "kubernetes" },
   { package: "launchdarkly" },
   { package: "limrun" },
@@ -199,6 +201,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "s2" },
   { package: "scaleway" },
   { package: "sentry" },
+  { package: "seqera" },
   { package: "shotstack" },
   // Slack publishes no OpenAPI document; the mirror snapshots the JSON twins
   // of the docs.slack.dev reference pages.

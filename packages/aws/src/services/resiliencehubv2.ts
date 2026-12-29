@@ -1222,6 +1222,7 @@ export interface ListDependenciesRequest {
 export interface QueryDataPoint {
   timestamp: Date;
   queryCount: number;
+  attributedResourceCount?: number | undefined;
 }
 export type QueryDataPointList = QueryDataPoint[];
 export interface QueryRange {
@@ -1231,6 +1232,14 @@ export interface QueryRange {
   dataPoints: QueryDataPoint[];
 }
 export type DependencyCriticality = "HARD" | "SOFT" | "UNKNOWN" | (string & {});
+export interface AttributedResource {
+  identifier: string;
+  resourceType: string;
+  awsRegion: string;
+  name?: string | undefined;
+  queryCount: number;
+}
+export type TopAttributedResourceList = AttributedResource[];
 export interface DependencySummary {
   dependencyId: string;
   serviceArn: string;
@@ -1243,6 +1252,8 @@ export interface DependencySummary {
   queryRange: QueryRange;
   criticality: DependencyCriticality;
   comment?: string | undefined;
+  topAttributedResources?: AttributedResource[] | undefined;
+  attributedResourceCount?: number | undefined;
 }
 export type DependencySummaryList = DependencySummary[];
 export interface ListDependenciesResponse {
@@ -4048,7 +4059,7 @@ export const listDependencies: API.PaginatedOperationMethod<
   DependencySummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1824, __c57, 0) as any as S.Schema<ListDependenciesRequest>,
-  output: __S(1830, __c57, 6) as any as S.Schema<ListDependenciesResponse>,
+  output: __S(1832, __c57, 8) as any as S.Schema<ListDependenciesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6962,6 +6973,7 @@ function __c57(j: number): any {
         S.Struct({
           timestamp: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           queryCount: S.Number,
+          attributedResourceCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "QueryDataPoint" });
     case 2:
@@ -6978,6 +6990,18 @@ function __c57(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          identifier: S.String,
+          resourceType: S.String,
+          awsRegion: S.String,
+          name: S.optional(S.String),
+          queryCount: S.Number,
+        }),
+      ).annotate({ identifier: "AttributedResource" });
+    case 5:
+      return S.Array(__S(1828, __c57, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           dependencyId: S.String,
           serviceArn: S.String,
           dependencyName: S.String,
@@ -6989,13 +7013,15 @@ function __c57(j: number): any {
           queryRange: __S(1827, __c57, 3),
           criticality: S.String,
           comment: S.optional(S.String),
+          topAttributedResources: S.optional(__S(1829, __c57, 5)),
+          attributedResourceCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DependencySummary" });
-    case 5:
-      return S.Array(__S(1828, __c57, 4));
-    case 6:
+    case 7:
+      return S.Array(__S(1830, __c57, 6));
+    case 8:
       return S.suspend(() =>
-        S.Struct({ dependencySummaries: __S(1829, __c57, 5), nextToken: S.optional(S.String) }),
+        S.Struct({ dependencySummaries: __S(1831, __c57, 7), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListDependenciesResponse" });
   }
 }

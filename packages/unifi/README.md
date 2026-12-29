@@ -9,7 +9,6 @@ Effect-native UniFi SDK, generated from the OpenAPI specs Ubiquiti publishes at 
 | InnerSpace     | `@distilled.cloud/unifi/innerspace`     | on the console, local or via connector | `ApiKey`, and `Console` or a per-call `console` |
 | Site Manager   | `@distilled.cloud/unifi/site_manager`   | `api.ui.com` only                      | `ApiKey`          |
 | Mobility       | `@distilled.cloud/unifi/mobility`       | `api.ui.com` only                      | `ApiKey`          |
-| Carrier Fabric | `@distilled.cloud/unifi/carrier_fabric` | `api.ui.com` only                      | `ApiKey`          |
 
 ## Installation
 
@@ -45,11 +44,11 @@ program.pipe(Effect.provide(Live), Effect.runPromise);
 ```
 
 Each service has its own protocol: `UniFiNetworkProtocol`, `UniFiProtectProtocol`,
-`UniFiInnerSpaceProtocol` and `UniFiCloudProtocol` (Site Manager, Mobility, Carrier Fabric).
+`UniFiInnerSpaceProtocol` and `UniFiCloudProtocol` (Site Manager, Mobility).
 Every operation names the one it uses, so a program provides only an `HttpClient` and credentials.
 
-List operations (`get…Page`, `listDevices`, …) take `offset`/`limit`, `pageSize`/`nextToken`
-or `limit`/`cursor` as the API does, and `.pages()` / `.items()` stream every page
+List operations (`get…Page`, `listDevices`, …) take `offset`/`limit` or `pageSize`/`nextToken`
+as the API does, and `.pages()` / `.items()` stream every page
 (`Stream` is from `effect`):
 
 ```ts
@@ -62,10 +61,10 @@ const allClients = yield* Unifi.getConnectedClientOverviewPage
 
 A call is built from layers in a chain: `ApiKey` (who you are), `Console` (where the console
 is, for Network, Protect and InnerSpace only) and the service's protocol. Network, Protect and
-InnerSpace run **on the console**; Site Manager, Mobility and Carrier Fabric exist **only in
-the cloud** and need no `Console`.
+InnerSpace run **on the console**; Site Manager and Mobility exist **only in the cloud** and
+need no `Console`.
 
-| | Console-hosted (Network, Protect, InnerSpace) | Cloud-only (Site Manager, Mobility, Carrier Fabric) |
+| | Console-hosted (Network, Protect, InnerSpace) | Cloud-only (Site Manager, Mobility) |
 | --- | --- | --- |
 | Locally | `https://<console>/proxy/<app>/integration` with a key created in the app (Settings → Control Plane → Integrations) | not available |
 | Remotely | through the cloud connector: `https://api.ui.com/v1/connector/consoles/<consoleId>/proxy/<app>/integration` with a Site Manager key (unifi.ui.com/settings/api-keys) | `https://api.ui.com` with a Site Manager key |
@@ -93,7 +92,7 @@ const local = Unifi.fromApiKey({ apiKey, console: Unifi.ConsoleLocation.local("1
 // The same console through the cloud connector, with a Site Manager key.
 const remote = Unifi.fromApiKey({ apiKey, console: Unifi.ConsoleLocation.remote("<consoleId>") });
 
-// Site Manager, Mobility and Carrier Fabric need no console.
+// Site Manager and Mobility need no console.
 const cloud = Unifi.fromApiKey({ apiKey });
 
 program.pipe(Effect.provide(local)); // or remote
@@ -123,7 +122,7 @@ console ID that can't be a URL path segment, fails the layer with `ConfigError`.
 
 ### Another cloud origin
 
-Every cloud call, Site Manager, Mobility, Carrier Fabric and the connector, goes to
+Every cloud call, Site Manager, Mobility and the connector, goes to
 `https://api.ui.com` (`Unifi.DEFAULT_CLOUD_BASE_URL`). `fromApiKey`'s optional `apiBaseUrl`
 replaces it for all of them, for example to go through a proxy or reach a mock server. It must be
 a host or origin; anything else fails the layer with `ConfigError`:

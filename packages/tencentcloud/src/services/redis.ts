@@ -144,6 +144,11 @@ export interface PasswordPolicy {
   MinSpecialCount?: number | undefined;
   MinLength?: number | undefined;
 }
+export interface CloneCustomAccountPasswordConfig {
+  AccountName: string;
+  AccountPassword?: Redacted.Redacted<string> | undefined;
+}
+export type CloneCustomAccountPasswordConfigList = Array<CloneCustomAccountPasswordConfig>;
 export interface CloneInstancesRequest {
   InstanceId: string;
   GoodsNum: number;
@@ -170,6 +175,9 @@ export interface CloneInstancesRequest {
   EnableSSL?: boolean | undefined;
   SSLBindPrivateIPv4?: boolean | undefined;
   ProductVersion?: string | undefined;
+  CloneCustomAccounts?: boolean | undefined;
+  CustomAccountPasswordMode?: Redacted.Redacted<string> | undefined;
+  CustomAccountPasswordConfigs?: CloneCustomAccountPasswordConfigList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2497,7 +2505,7 @@ export const cloneInstances: API.OperationMethod<
   CloneInstancesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c132, 0) as any as S.Schema<CloneInstancesRequest>,
+  input: __S(2114, __c132, 2) as any as S.Schema<CloneInstancesRequest>,
   output: __S(2128, __c133, 0) as any as S.Schema<CloneInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -7963,6 +7971,15 @@ function __c132(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          AccountName: S.String,
+          AccountPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "CloneCustomAccountPasswordConfig" });
+    case 1:
+      return S.Array(__S(2112, __c132, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           InstanceId: S.String,
           GoodsNum: S.Number,
           ZoneId: S.Number,
@@ -7988,6 +8005,9 @@ function __c132(j: number): any {
           EnableSSL: S.optional(S.Boolean),
           SSLBindPrivateIPv4: S.optional(S.Boolean),
           ProductVersion: S.optional(S.String),
+          CloneCustomAccounts: S.optional(S.Boolean),
+          CustomAccountPasswordMode: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          CustomAccountPasswordConfigs: S.optional(__S(2113, __c132, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "redis", version: "2018-04-12", action: "CloneInstances" })),
       ).annotate({ identifier: "CloneInstancesRequest" });

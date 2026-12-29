@@ -17,7 +17,7 @@ jobs:
   fetch-and-commit:
     runs-on: ubuntu-latest
     env:
-      # Written into every mirror by stacks/distilled-monorepo. A mirror
+      # Written into every mirror by stacks/distilled-submodules. A mirror
       # without them skips the issue steps below and warns.
       HAS_ISSUE_APP: ${{ secrets.SPEC_MIRROR_APP_CLIENT_ID != '' && secrets.SPEC_MIRROR_APP_PRIVATE_KEY != '' }}
     steps:
@@ -76,7 +76,7 @@ jobs:
       # there with Issues: write and nothing else.
       - name: Warn that issue reporting is off
         if: ${{ !cancelled() && env.HAS_ISSUE_APP != 'true' }}
-        run: echo "::warning::SPEC_MIRROR_APP_CLIENT_ID or SPEC_MIRROR_APP_PRIVATE_KEY is not set, so this run reports nothing to alchemy-run/distilled. stacks/distilled-monorepo writes both."
+        run: echo "::warning::SPEC_MIRROR_APP_CLIENT_ID or SPEC_MIRROR_APP_PRIVATE_KEY is not set, so this run reports nothing to alchemy-run/distilled. stacks/distilled-submodules writes both."
 
       - name: Mint an issue token for alchemy-run/distilled
         id: issue-token
