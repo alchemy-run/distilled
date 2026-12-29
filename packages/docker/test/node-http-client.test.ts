@@ -1,5 +1,8 @@
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { once } from "node:events";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
+import { createServer as createHttpsServer } from "node:https";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -8,6 +11,7 @@ import * as DockerNode from "@distilled.cloud/docker/NodeHttpClient";
 import * as DockerStreams from "@distilled.cloud/docker/Streams";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
 import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
 import { expect, it } from "vitest";
@@ -422,6 +426,155 @@ unixTest("streams unmodified Docker Engine bytes using the generated request sch
     { channel: "stderr", bytes: Uint8Array.from([42]) },
   ]);
 });
+
+it("closes a cancelled response while the transport layer remains active", async () => {
+  const started = Promise.withResolvers<void>();
+  const closed = Promise.withResolvers<void>();
+  const server = createServer((req, res) => {
+    if (req.url?.endsWith("/_ping")) {
+      res.end("OK");
+      return;
+    }
+    res.once("close", () => closed.resolve());
+    res.writeHead(200, { "content-type": "application/json" });
+    res.write("{}\n");
+  });
+  server.listen(0, "127.0.0.1");
+  try {
+    await once(server, "listening");
+    const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const reader = yield* DockerStreams.response(Docker.systemEvents, {}).pipe(
+          Stream.runForEach(() => Effect.sync(() => started.resolve())),
+          Effect.forkChild,
+        );
+        yield* Effect.promise(() => started.promise);
+        yield* Fiber.interrupt(reader);
+        // Waiting inside the layer rules out agent shutdown as the cause of close.
+        yield* Effect.promise(() => closed.promise);
+        expect(yield* Docker.pingSystem({})).toBe("OK");
+      }).pipe(
+        Effect.provide(DockerNode.layerTcp({ origin, apiVersion: "1.44" })),
+        Effect.timeout("4 seconds"),
+      ),
+    );
+  } finally {
+    server.close();
+    server.closeAllConnections();
+  }
+});
+
+it.skipIf(process.platform !== "linux")(
+  "uses the configured CA and client identity for mutual TLS",
+  async () => {
+    const dir = await mkdtemp(join(tmpdir(), "docker-mtls-"));
+    const openssl = (...args: string[]) =>
+      execFileSync("openssl", args, { cwd: dir, stdio: "pipe", timeout: 5000 });
+    const pem = (name: string) => readFile(join(dir, name), "utf8");
+    try {
+      // Ephemeral identities avoid committing keys or time-sensitive fixtures.
+      openssl(
+        "req",
+        "-x509",
+        "-newkey",
+        "ec",
+        "-pkeyopt",
+        "ec_paramgen_curve:prime256v1",
+        "-nodes",
+        "-days",
+        "1",
+        "-subj",
+        "/CN=transport-test",
+        "-keyout",
+        "ca.key",
+        "-out",
+        "ca.pem",
+        "-addext",
+        "basicConstraints=critical,CA:TRUE",
+      );
+      for (const role of ["server", "client"]) {
+        openssl(
+          "req",
+          "-newkey",
+          "ec",
+          "-pkeyopt",
+          "ec_paramgen_curve:prime256v1",
+          "-nodes",
+          "-subj",
+          "/CN=" + role,
+          "-keyout",
+          role === "server" ? "server.key" : "key.pem",
+          "-out",
+          "request.csr",
+        );
+        await writeFile(
+          join(dir, "extensions"),
+          `extendedKeyUsage=${role}Auth\n` +
+            (role === "server" ? "subjectAltName=IP:127.0.0.1\n" : ""),
+        );
+        openssl(
+          "x509",
+          "-req",
+          "-in",
+          "request.csr",
+          "-CA",
+          "ca.pem",
+          "-CAkey",
+          "ca.key",
+          "-CAcreateserial",
+          "-days",
+          "1",
+          "-extfile",
+          "extensions",
+          "-out",
+          role === "server" ? "server.pem" : "cert.pem",
+        );
+      }
+      const requests: string[] = [];
+      const ca = await pem("ca.pem");
+      const server = createHttpsServer(
+        {
+          ca,
+          cert: await pem("server.pem"),
+          key: await pem("server.key"),
+          requestCert: true,
+          rejectUnauthorized: true,
+        },
+        engineHandler(requests),
+      );
+      server.listen(0, "127.0.0.1");
+      try {
+        await once(server, "listening");
+        const host = `127.0.0.1:${(server.address() as AddressInfo).port}`;
+        const layer = DockerNode.layerFromEnvironment({
+          env: { DOCKER_HOST: "tcp://" + host, DOCKER_TLS_VERIFY: "1", DOCKER_CERT_PATH: dir },
+        });
+        expect(await Effect.runPromise(Docker.pingSystem({}).pipe(Effect.provide(layer)))).toBe(
+          "OK",
+        );
+        const origin = "https://" + host;
+        for (const tls of [{ ca }, { cert: await pem("cert.pem"), key: await pem("key.pem") }]) {
+          const failure = await Effect.runPromise(
+            Docker.pingSystem({}).pipe(
+              Effect.provide(DockerNode.layerTcp({ origin, tls, apiVersion: "1.44" })),
+              Effect.flip,
+              Effect.timeout("4 seconds"),
+            ),
+          );
+          expect(failure._tag).toBe("HttpClientError");
+        }
+        expect(requests).toEqual(["GET /version", "GET /v1.44/_ping"]);
+      } finally {
+        server.close();
+        server.closeAllConnections();
+      }
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  },
+  15000,
+);
 
 it("decodes Docker frames across split headers and payloads without losing binary data", async () => {
   const bytes = Uint8Array.from([1, 0, 0, 0, 0, 0, 0, 3, 0, 255, 42, 2, 0, 0, 0, 0, 0, 0, 1, 19]);
