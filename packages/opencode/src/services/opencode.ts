@@ -1440,15 +1440,12 @@ export interface ConfigInfoEncodedExperimental {
   model_promotions?: boolean | undefined;
   model_speeds?: boolean | undefined;
   full_codemode?: boolean | undefined;
-  subagent_join?: boolean | undefined;
   codemode_repl?: boolean | undefined;
-  codemode_shell_timeout?: boolean | undefined;
   codemode_agents?: boolean | undefined;
   machines?: boolean | undefined;
   home_memory?: boolean | undefined;
   project_overlay?: boolean | undefined;
   opencode_api?: boolean | undefined;
-  compaction_jobs?: boolean | undefined;
   sqlite_fts?: boolean | undefined;
   portkey?: boolean | undefined;
   bifrost?: boolean | undefined;
