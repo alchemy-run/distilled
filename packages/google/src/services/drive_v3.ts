@@ -228,7 +228,7 @@ export interface DecryptionMetadata {
   /** Key format for the unwrapped key. Must be `tinkAesGcmKey`. */
   keyFormat?: string | undefined;
   /** The signed JSON Web Token (JWT) which can be used to authorize the requesting user with the Key ACL Service (KACLS). The JWT asserts that the requesting user has at least read permissions on the file. */
-  jwt?: string | undefined;
+  jwt?: Redacted.Redacted<string> | undefined;
   /** The URL-safe Base64 encoded wrapped key used to encrypt the contents of the file. */
   wrappedKey?: string | undefined;
   /** Chunk size used if content was encrypted with the AES 256 GCM Cipher. Possible values are: - default - small */
@@ -1203,7 +1203,7 @@ export interface GenerateCseTokenResponse {
   /** The fileId for which the JWT was generated. */
   fileId?: string | undefined;
   /** The signed JSON Web Token (JWT) for the file. */
-  jwt?: string | undefined;
+  jwt?: Redacted.Redacted<string> | undefined;
 }
 export interface GenerateIdsFilesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3756,7 +3756,7 @@ function __c18(j: number): any {
           kind: S.optional(S.String),
           currentKaclsId: S.optional(S.String),
           fileId: S.optional(S.String),
-          jwt: S.optional(S.String),
+          jwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "GenerateCseTokenResponse" });
   }
@@ -5266,7 +5266,7 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           keyFormat: S.optional(S.String),
-          jwt: S.optional(S.String),
+          jwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
           wrappedKey: S.optional(S.String),
           aes256GcmChunkSize: S.optional(S.String),
           kaclsName: S.optional(S.String),

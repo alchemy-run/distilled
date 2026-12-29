@@ -259,7 +259,7 @@ export interface Backup {
   /** Optional. Used for optimistic concurrency control as a way to help prevent simultaneous updates of a backup from overwriting each other. */
   etag?: string | undefined;
   /** Required. Immutable. Resource name of the Secret that this backup is for. The source Secret can be in a different region than the Backup. This field is immutable after creation. Formats: - `projects/{project}/locations/{location}/secrets/{secret}` (for regional secrets) - `projects/{project}/secrets/{secret}` (for global secrets) */
-  sourceSecret?: Redacted.Redacted<string> | undefined;
+  sourceSecret?: string | undefined;
   /** Optional. Labels with user-defined metadata. */
   labels?: StringMap | undefined;
   /** Output only. Current state of the Backup. */
@@ -1932,7 +1932,7 @@ function __c5(j: number): any {
           updateTime: S.optional(S.String),
           name: S.optional(S.String),
           etag: S.optional(S.String),
-          sourceSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          sourceSecret: S.optional(S.String),
           labels: S.optional(__S(48, __c3, 0)),
           state: S.optional(S.String),
           versionCount: S.optional(S.Number),

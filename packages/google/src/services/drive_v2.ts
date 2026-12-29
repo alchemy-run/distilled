@@ -215,7 +215,7 @@ export interface DecryptionMetadata {
   /** Key format for the unwrapped key. Must be `tinkAesGcmKey`. */
   keyFormat?: string | undefined;
   /** The signed JSON Web Token (JWT) which can be used to authorize the requesting user with the Key ACL Service (KACLS). The JWT asserts that the requesting user has at least read permissions on the file. */
-  jwt?: string | undefined;
+  jwt?: Redacted.Redacted<string> | undefined;
   /** The ID of the KACLS (Key ACL Service) used to encrypt the file. */
   kaclsId?: string | undefined;
 }
@@ -837,7 +837,7 @@ export interface GenerateCseTokenResponse {
   /** Output only. Identifies what kind of resource this is. Value: the fixed string `"drive#generateCseTokenResponse"`. */
   kind?: string | undefined;
   /** The signed JSON Web Token (JWT) for the file. */
-  jwt?: string | undefined;
+  jwt?: Redacted.Redacted<string> | undefined;
   /** Name of the KACLs that the returned KACLs ID points to. */
   currentKaclsName?: string | undefined;
   /** The fileId for which the JWT was generated. */
@@ -3946,7 +3946,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          jwt: S.optional(S.String),
+          jwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
           currentKaclsName: S.optional(S.String),
           fileId: S.optional(S.String),
           currentKaclsId: S.optional(S.String),
@@ -5035,7 +5035,7 @@ function __c50(j: number): any {
           encryptionResourceKeyHash: S.optional(S.String),
           kaclsName: S.optional(S.String),
           keyFormat: S.optional(S.String),
-          jwt: S.optional(S.String),
+          jwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
           kaclsId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DecryptionMetadata" });

@@ -139,7 +139,7 @@ export interface MysqlSslConfig {
   /** Output only. Indicates whether the ca_certificate field is set. */
   caCertificateSet?: boolean | undefined;
   /** Input only. PEM-encoded private key associated with the Client Certificate. If this field is used then the 'client_certificate' and the 'ca_certificate' fields are mandatory. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
   /** Output only. Indicates whether the client_key field is set. */
   clientKeySet?: boolean | undefined;
 }
@@ -2355,7 +2355,7 @@ function __c32(j: number): any {
           clientCertificateSet: S.optional(S.Boolean),
           clientCertificate: S.optional(S.String),
           caCertificateSet: S.optional(S.Boolean),
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           clientKeySet: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MysqlSslConfig" });

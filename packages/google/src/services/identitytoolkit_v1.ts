@@ -350,7 +350,7 @@ export interface GoogleCloudIdentitytoolkitV1UploadAccountRequest {
   /** One or more bytes to be inserted between the salt and plain text password. For stronger security, this should be a single non-printable character. */
   saltSeparator?: string | undefined;
   /** The signer key used to hash the password. Required for the following hashing functions: * SCRYPT, * HMAC_MD5, * HMAC_SHA1, * HMAC_SHA256, * HMAC_SHA512 */
-  signerKey?: string | undefined;
+  signerKey?: Redacted.Redacted<string> | undefined;
   /** Whether to overwrite an existing account in Identity Platform with a matching `local_id` in the request. If true, the existing account will be overwritten. If false, an error will be returned. */
   allowOverwrite?: boolean | undefined;
   /** A list of accounts to upload. `local_id` is required for each user; everything else is optional. */
@@ -556,7 +556,7 @@ export interface CreateSessionCookieProjectsRequest extends GoogleCloudIdentityt
 /** Response message for CreateSessionCookie. */
 export interface GoogleCloudIdentitytoolkitV1CreateSessionCookieResponse {
   /** The session cookie that has been created from the Identity Platform ID token specified in the request. It is in the form of a JSON Web Token (JWT). Always present. */
-  sessionCookie?: string | undefined;
+  sessionCookie?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateSessionCookieProjectsTenantsRequest extends Omit<
   GoogleCloudIdentitytoolkitV1CreateSessionCookieRequest,
@@ -2657,7 +2657,7 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sessionCookie: S.optional(S.String),
+          sessionCookie: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "GoogleCloudIdentitytoolkitV1CreateSessionCookieResponse" });
   }
@@ -3943,7 +3943,7 @@ function __c46(j: number): any {
           blockSize: S.optional(S.Number),
           cpuMemCost: S.optional(S.Number),
           saltSeparator: S.optional(S.String),
-          signerKey: S.optional(S.String),
+          signerKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           allowOverwrite: S.optional(S.Boolean),
           users: S.optional(__S(385, __c48, 1)),
           hashAlgorithm: S.optional(S.String),

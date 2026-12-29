@@ -367,7 +367,7 @@ export interface GoogleCloudIdentitytoolkitAdminV2HashConfig {
   /** Output only. How many rounds for hash calculation. Used by scrypt and other similar password derivation algorithms. */
   rounds?: number | undefined;
   /** Output only. Signer key in base64. */
-  signerKey?: string | undefined;
+  signerKey?: Redacted.Redacted<string> | undefined;
   /** Output only. Different password hash algorithms used in Identity Toolkit. */
   algorithm?: GoogleCloudIdentitytoolkitAdminV2HashConfigAlgorithmEnum | (string & {}) | undefined;
   /** Output only. Memory cost for hash calculation. Used by scrypt and other similar password derivation algorithms. See https://tools.ietf.org/html/rfc7914 for explanation of field. */
@@ -4367,7 +4367,7 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           rounds: S.optional(S.Number),
-          signerKey: S.optional(S.String),
+          signerKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           algorithm: S.optional(S.String),
           memoryCost: S.optional(S.Number),
           saltSeparator: S.optional(S.String),
