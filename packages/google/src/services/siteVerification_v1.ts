@@ -176,20 +176,20 @@ export interface GetWebResourceRequest {
   /** The id of a verified site or domain. */
   id: string;
 }
-export type StringList = Array<string>;
 export interface SiteVerificationWebResourceResourceSite {
   /** The site type. Can be SITE or INET_DOMAIN (domain name). */
   type?: string | undefined;
   /** The site identifier. If the type is set to SITE, the identifier is a URL. If the type is set to INET_DOMAIN, the site identifier is a domain name. */
   identifier?: string | undefined;
 }
+export type StringList = Array<string>;
 export interface SiteVerificationWebResourceResource {
-  /** The email addresses of all verified owners. */
-  owners?: StringList | undefined;
-  /** The string used to identify this site. This value should be used in the "id" portion of the REST URL for the Get, Update, and Delete operations. */
-  id?: string | undefined;
   /** The address and type of a site that is verified or will be verified. */
   site?: SiteVerificationWebResourceResourceSite | undefined;
+  /** The string used to identify this site. This value should be used in the "id" portion of the REST URL for the Get, Update, and Delete operations. */
+  id?: string | undefined;
+  /** The email addresses of all verified owners. */
+  owners?: StringList | undefined;
 }
 export interface InsertWebResourceRequest extends SiteVerificationWebResourceResource {
   /** Selector specifying which fields to include in a partial response. */
@@ -510,9 +510,9 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          owners: S.optional(__S(24, __c6, 0)),
-          id: S.optional(S.String),
           site: S.optional(__S(16, __c4, 0)),
+          id: S.optional(S.String),
+          owners: S.optional(__S(24, __c6, 0)),
         }),
       ).annotate({ identifier: "SiteVerificationWebResourceResource" });
   }
