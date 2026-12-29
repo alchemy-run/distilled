@@ -2663,7 +2663,7 @@ export interface AWSV4Signature {
   /** The identifier of an access key used for s3 bucket authentication. */
   accessKeyId?: Redacted.Redacted<string> | undefined;
   /** The access key used for s3 bucket authentication. Required for updating or creating a backend that uses AWS v4 signature authentication, but will not be returned as part of the configuration when queried with a REST API GET request. @InputOnly */
-  accessKey?: string | undefined;
+  accessKey?: Redacted.Redacted<string> | undefined;
 }
 /** The authentication and authorization settings for a BackendService. */
 export interface SecuritySettings {
@@ -3235,7 +3235,7 @@ export interface CustomerEncryptionKey {
   /** The service account being used for the encryption request for the given KMS key. If absent, the Compute Engine default service account is used. For example: "kmsKeyServiceAccount": "name@project_id.iam.gserviceaccount.com/ */
   kmsKeyServiceAccount?: string | undefined;
   /** [DEPRECATED] CSEK is no longer supported. Use CMEK instead. Specifies a 256-bit customer-supplied encryption key, encoded in RFC 4648 base64 to either encrypt or decrypt this resource. You can provide either the rawKey or thersaEncryptedKey. For example: "rawKey": "SGVsbG8gZnJvbSBHb29nbGUgQ2xvdWQgUGxhdGZvcm0=" */
-  rawKey?: string | undefined;
+  rawKey?: Redacted.Redacted<string> | undefined;
 }
 export type GuestOsFeatureTypeEnum =
   | "BARE_METAL_LINUX_COMPATIBLE"
@@ -77382,7 +77382,7 @@ function __c549(j: number): any {
           accessKeyVersion: S.optional(S.String),
           originRegion: S.optional(S.String),
           accessKeyId: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          accessKey: S.optional(S.String),
+          accessKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "AWSV4Signature" });
     case 5:
@@ -78329,7 +78329,7 @@ function __c578(j: number): any {
           sha256: S.optional(S.String),
           kmsKeyName: S.optional(S.String),
           kmsKeyServiceAccount: S.optional(S.String),
-          rawKey: S.optional(S.String),
+          rawKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "CustomerEncryptionKey" });
   }

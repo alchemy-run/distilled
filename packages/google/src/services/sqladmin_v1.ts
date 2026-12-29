@@ -1198,7 +1198,7 @@ export interface OnPremisesConfiguration {
   /** The dump file to create the Cloud SQL replica. */
   dumpFilePath?: string | undefined;
   /** PEM representation of the replica's private key. The corresponding public key is encoded in the client's certificate. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
   /** The password for connecting to on-premises instance. */
   password?: Redacted.Redacted<string> | undefined;
   /** PEM representation of the replica's x509 certificate. */
@@ -1360,9 +1360,9 @@ export interface SqlServerPasswordValidationPolicy {
   /** Optional. Specifies the minimum number of characters required for passwords on local logins. Allowed values range from 8 to 14 for SQL Server 2022, and 8 to 128 for SQL Server 2025. If unspecified, defaults to 8. Requires `enable_password_policy` to be `true`. */
   passwordMinimumLength?: number | undefined;
   /** Optional. Specifies the minimum duration that must pass before a password can be changed for a local login. Allowed values range from 1 to 999 days (must be a whole number of days; sub-day values are not supported). If set to `null`, minimum age validation is disabled for the instance. Requires `enable_password_policy` to be `true`. */
-  passwordMinimumAge?: Redacted.Redacted<string> | undefined;
+  passwordMinimumAge?: string | undefined;
   /** Optional. Specifies the maximum duration that a password remains valid before it expires for a local login. Allowed values range from 1 to 999 days (must be a whole number of days; sub-day values are not supported). If set to `null`, password expiration validation is disabled for the instance. Requires `enable_password_policy` to be `true`. */
-  passwordMaximumAge?: Redacted.Redacted<string> | undefined;
+  passwordMaximumAge?: string | undefined;
   /** Optional. Specifies the number of previously used passwords that cannot be reused when creating or updating a password for a local login. Allowed values range from 1 to 24. If set to `null`, password history validation is disabled for the instance. Requires `enable_password_policy` to be `true`. */
   passwordHistoryLength?: number | undefined;
 }
@@ -1807,7 +1807,7 @@ export interface MySqlReplicaConfiguration {
   /** PEM representation of the trusted CA's x509 certificate. */
   caCertificate?: string | undefined;
   /** PEM representation of the replica's private key. The corresponding public key is encoded in the client's certificate. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
   /** This is always `sql#mysqlReplicaConfiguration`. */
   kind?: string | undefined;
   /** The password for the replication connection. */
@@ -2363,7 +2363,7 @@ export interface DemoteMasterMySqlReplicaConfiguration {
   /** PEM representation of the replica's x509 certificate. */
   clientCertificate?: string | undefined;
   /** PEM representation of the replica's private key. The corresponding public key is encoded in the client's certificate. The format of the replica's private key can be either PKCS #1 or PKCS #8. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
   /** This is always `sql#demoteMasterMysqlReplicaConfiguration`. */
   kind?: string | undefined;
   /** PEM representation of the trusted CA's x509 certificate. */
@@ -2520,7 +2520,7 @@ export interface ExecuteSqlReadOnlyPayload {
   /** Optional. The name of an existing database user to connect to the database. When `auto_iam_authn` is set to true, this field is ignored and the API caller's IAM user is used. */
   user?: string | undefined;
   /** Optional. The resource name of the Secret Manager secret holding the password for the user to log into the database. The secret should be created using the regional endpoint (for API) or from the Regional Secrets page (for UI), and stored in the same region as the Cloud SQL instance. The expected resource name format is `projects/{project}/locations/{location}/secrets/{secret}/versions/{secret_version}`. This field is used together with the `user` field. The secret resource name will not be stored. */
-  passwordSecretVersion?: Redacted.Redacted<string> | undefined;
+  passwordSecretVersion?: string | undefined;
   /** Optional. When set to true, the API caller identity associated with the request is used for database authentication. The API caller must be an IAM user in the database. */
   autoIamAuthn?: boolean | undefined;
   /** Required. SQL statements to run on the database. It can be a single statement or a sequence of statements separated by semicolons. */
@@ -6474,7 +6474,7 @@ function __c11(j: number): any {
           username: S.optional(S.String),
           sslOption: S.optional(S.String),
           dumpFilePath: S.optional(S.String),
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           clientCertificate: S.optional(S.String),
           kind: S.optional(S.String),
@@ -6576,8 +6576,8 @@ function __c11(j: number): any {
         S.Struct({
           enablePasswordPolicy: S.optional(S.Boolean),
           passwordMinimumLength: S.optional(S.Number),
-          passwordMinimumAge: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          passwordMaximumAge: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordMinimumAge: S.optional(S.String),
+          passwordMaximumAge: S.optional(S.String),
           passwordHistoryLength: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SqlServerPasswordValidationPolicy" });
@@ -6827,7 +6827,7 @@ function __c12(j: number): any {
           masterHeartbeatPeriod: S.optional(S.String),
           clientCertificate: S.optional(S.String),
           caCertificate: S.optional(S.String),
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           kind: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           sslCipher: S.optional(S.String),
@@ -7291,7 +7291,7 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clientCertificate: S.optional(S.String),
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           kind: S.optional(S.String),
           caCertificate: S.optional(S.String),
           username: S.optional(S.String),
@@ -7462,7 +7462,7 @@ function __c30(j: number): any {
           database: S.optional(S.String),
           rowLimit: S.optional(S.String),
           user: S.optional(S.String),
-          passwordSecretVersion: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordSecretVersion: S.optional(S.String),
           autoIamAuthn: S.optional(S.Boolean),
           sqlStatement: S.optional(S.String),
         }),

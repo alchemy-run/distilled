@@ -2328,7 +2328,7 @@ export interface SignJwtProjectsServiceAccountsRequest extends SignJwtRequest {
 /** Deprecated. [Migrate to Service Account Credentials API](https://cloud.google.com/iam/help/credentials/migrate-api). The service account sign JWT response. */
 export interface SignJwtResponse {
   /** Deprecated. [Migrate to Service Account Credentials API](https://cloud.google.com/iam/help/credentials/migrate-api). The signed JWT. */
-  signedJwt?: string | undefined;
+  signedJwt?: Redacted.Redacted<string> | undefined;
   /** Deprecated. [Migrate to Service Account Credentials API](https://cloud.google.com/iam/help/credentials/migrate-api). The id of the key used to sign the JWT. */
   keyId?: string | undefined;
 }
@@ -6964,7 +6964,7 @@ function __c40(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          signedJwt: S.optional(S.String),
+          signedJwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
           keyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SignJwtResponse" });

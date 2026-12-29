@@ -1,0 +1,15 @@
+{
+  "description": "`InstagramCredentials.authCode` and `WhatsAppCredentials.authCode` are the Meta OAuth authorization codes provided by the embedded signup flow (\"Required. The Meta auth code provided by the embedded signup flow.\"), exchanged for credentials. The shared secret-name rule misses `authCode`, so it stays a plain string; mark it sensitive. Docs: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/reference/rest/v1/projects.locations.apps. Reported in #2980.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.ces_v1#InstagramCredentials/members/authCode/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.ces_v1#WhatsAppCredentials/members/authCode/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

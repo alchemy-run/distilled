@@ -2224,7 +2224,7 @@ export interface ClientCertificateConfig {
 /** The authentication information for accessing the master endpoint. Authentication can be done using HTTP basic auth or using client certificates. */
 export interface MasterAuth {
   /** Output only. Base64-encoded private key used by clients to authenticate to the cluster endpoint. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
   /** Output only. Base64-encoded public certificate that is the root of trust for the cluster. */
   clusterCaCertificate?: string | undefined;
   /** The password to use for HTTP basic authentication to the master endpoint. Because the master endpoint is open to the Internet, you should create a strong password. If a password is provided for cluster creation, username must be non-empty. Warning: basic authentication is deprecated, and will be removed in GKE control plane versions 1.19 and newer. For a list of recommended authentication methods, see: https://cloud.google.com/kubernetes-engine/docs/how-to/api-server-authentication */
@@ -7227,7 +7227,7 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           clusterCaCertificate: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           username: S.optional(S.String),

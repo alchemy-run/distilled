@@ -346,7 +346,7 @@ export interface GoogleCloudIdentitytoolkitV1UploadAccountRequest {
   /** The block size parameter used by the STANDARD_SCRYPT hashing function. This parameter, along with parallelization and cpu_mem_cost help tune the resources needed to hash a password, and should be tuned as processor speeds and memory technologies advance. */
   blockSize?: number | undefined;
   /** The signer key used to hash the password. Required for the following hashing functions: * SCRYPT, * HMAC_MD5, * HMAC_SHA1, * HMAC_SHA256, * HMAC_SHA512 */
-  signerKey?: string | undefined;
+  signerKey?: Redacted.Redacted<string> | undefined;
   /** If true, the service will do the following list of checks before an account is uploaded: * Duplicate emails * Duplicate federated IDs * Federated ID provider validation If the duplication exists within the list of accounts to be uploaded, it will prevent the entire list from being uploaded. If the email or federated ID is a duplicate of a user already within the project/tenant, the account will not be uploaded, but the rest of the accounts will be unaffected. If false, these checks will be skipped. */
   sanityCheck?: boolean | undefined;
   /** The number of rounds used for hash calculation. Only required for the following hashing functions: * MD5 * SHA1 * SHA256 * SHA512 * PBKDF_SHA1 * PBKDF2_SHA256 * SCRYPT */
@@ -556,7 +556,7 @@ export interface CreateSessionCookieProjectsRequest extends GoogleCloudIdentityt
 /** Response message for CreateSessionCookie. */
 export interface GoogleCloudIdentitytoolkitV1CreateSessionCookieResponse {
   /** The session cookie that has been created from the Identity Platform ID token specified in the request. It is in the form of a JSON Web Token (JWT). Always present. */
-  sessionCookie?: string | undefined;
+  sessionCookie?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateSessionCookieProjectsTenantsRequest extends Omit<
   GoogleCloudIdentitytoolkitV1CreateSessionCookieRequest,
@@ -2657,7 +2657,7 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sessionCookie: S.optional(S.String),
+          sessionCookie: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "GoogleCloudIdentitytoolkitV1CreateSessionCookieResponse" });
   }
@@ -3941,7 +3941,7 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           blockSize: S.optional(S.Number),
-          signerKey: S.optional(S.String),
+          signerKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           sanityCheck: S.optional(S.Boolean),
           rounds: S.optional(S.Number),
           users: S.optional(__S(385, __c48, 1)),

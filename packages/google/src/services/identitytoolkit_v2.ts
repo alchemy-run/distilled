@@ -427,7 +427,7 @@ export interface GoogleCloudIdentitytoolkitAdminV2HashConfig {
   /** Output only. Non-printable character to be inserted between the salt and plain text password in base64. */
   saltSeparator?: string | undefined;
   /** Output only. Signer key in base64. */
-  signerKey?: string | undefined;
+  signerKey?: Redacted.Redacted<string> | undefined;
   /** Output only. Memory cost for hash calculation. Used by scrypt and other similar password derivation algorithms. See https://tools.ietf.org/html/rfc7914 for explanation of field. */
   memoryCost?: number | undefined;
   /** Output only. Different password hash algorithms used in Identity Toolkit. */
@@ -4406,7 +4406,7 @@ function __c60(j: number): any {
         S.Struct({
           rounds: S.optional(S.Number),
           saltSeparator: S.optional(S.String),
-          signerKey: S.optional(S.String),
+          signerKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           memoryCost: S.optional(S.Number),
           algorithm: S.optional(S.String),
         }),

@@ -257,7 +257,7 @@ export interface Backup {
   /** Optional. Labels with user-defined metadata. */
   labels?: StringMap | undefined;
   /** Required. Immutable. Resource name of the Secret that this backup is for. The source Secret can be in a different region than the Backup. This field is immutable after creation. Formats: - `projects/{project}/locations/{location}/secrets/{secret}` (for regional secrets) - `projects/{project}/secrets/{secret}` (for global secrets) */
-  sourceSecret?: Redacted.Redacted<string> | undefined;
+  sourceSecret?: string | undefined;
   /** Output only. Time at which the backup resource was created. */
   createTime?: string | undefined;
   /** Output only. Creation time of the source Secret at the moment the backup was initiated. */
@@ -1931,7 +1931,7 @@ function __c5(j: number): any {
           name: S.optional(S.String),
           state: S.optional(S.String),
           labels: S.optional(__S(48, __c3, 0)),
-          sourceSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          sourceSecret: S.optional(S.String),
           createTime: S.optional(S.String),
           sourceSecretCreateTime: S.optional(S.String),
           updateTime: S.optional(S.String),

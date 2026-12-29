@@ -153,6 +153,50 @@ describe("OpenAPI discriminated hierarchies convert to unions", () => {
     expect(shape(model, "Dog").members.kind.target).toBe("smithy.api#String");
   });
 
+  test("a base that also lists its subtypes in a oneOf keeps each subtype's members apart", () => {
+    const ref = (name: string) => ({ $ref: `#/components/schemas/${name}` });
+    const model = convert3({
+      Pet: {
+        ...PET,
+        oneOf: [ref("Dog"), ref("Puppy"), ref("Cat")],
+        discriminator: {
+          propertyName: "kind",
+          mapping: { dog: ref("Dog").$ref, puppy: ref("Puppy").$ref, cat: ref("Cat").$ref },
+        },
+      },
+      Dog: sub({ bark: { type: "boolean" } }),
+      Puppy: {
+        allOf: [ref("Dog"), { type: "object", properties: { weeks: { type: "integer" } } }],
+      },
+      Cat: sub({ lives: { type: "integer" } }),
+    });
+    expect(arms(model, "Pet")).toEqual(["Dog", "Puppy", "Cat"]);
+    expect(members(model, "Dog")).toEqual(["kind", "name", "bark"]);
+    expect(members(model, "Puppy")).toEqual(["kind", "name", "bark", "weeks"]);
+    expect(members(model, "Cat")).toEqual(["kind", "name", "lives"]);
+    expect(enumValues(model, "Puppy", "kind")).toEqual(["puppy"]);
+  });
+
+  test("a subtype that several keys map to accepts all of them", () => {
+    const model = convert3({
+      Pet: {
+        ...PET,
+        discriminator: {
+          propertyName: "kind",
+          mapping: {
+            dog: "#/components/schemas/Dog",
+            hound: "#/components/schemas/Dog",
+            cat: "#/components/schemas/Cat",
+          },
+        },
+      },
+      Dog: sub({ bark: { type: "boolean" } }),
+      Cat: sub({ lives: { type: "integer" } }),
+    });
+    expect(arms(model, "Pet")).toEqual(["Dog", "Cat"]);
+    expect(enumValues(model, "Dog", "kind")).toEqual(["dog", "hound"]);
+  });
+
   test("a base that maps a key to itself gets its own arm", () => {
     const model = convert3({
       Pet: {

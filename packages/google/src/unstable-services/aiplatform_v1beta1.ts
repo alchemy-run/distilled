@@ -7209,7 +7209,7 @@ export interface GenaiMcpServer {
   /** The allowed tools. */
   allowedTools?: GenaiAllowedToolsList | undefined;
   /** Optional reference to a server-managed Credential resource by ID. */
-  credential?: Redacted.Redacted<string> | undefined;
+  credential?: string | undefined;
   /** The full URL for the MCPServer endpoint. Example: "https://api.example.com/mcp" */
   url?: string | undefined;
   /** The name of the MCPServer. */
@@ -81750,7 +81750,7 @@ function __c162(j: number): any {
         S.Struct({
           headers: S.optional(__S(28032, __c876, 0)),
           allowedTools: S.optional(__S(60161, __c1880, 1)),
-          credential: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          credential: S.optional(S.String),
           url: S.optional(S.String),
           name: S.optional(S.String),
           deferLoading: S.optional(S.Boolean),

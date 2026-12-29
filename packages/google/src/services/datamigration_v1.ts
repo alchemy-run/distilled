@@ -348,7 +348,7 @@ export interface SslConfig {
   /** Optional. SSL flags used for establishing SSL connection to the source database. Only source specific flags are supported. An object containing a list of "key": "value" pairs. Examples: { "server_certificate_dn": "CN=server.com,OU=RDS,O=Amazon.com,C=US"} or { "server_certificate_hostname": "server.com"}. */
   sslFlags?: StringMap | undefined;
   /** Input only. The unencrypted PKCS#1 or PKCS#8 PEM-encoded private key associated with the Client Certificate. If this field is used then the 'client_certificate' field is mandatory. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
   /** Optional. The ssl config type according to 'client_key', 'client_certificate' and 'ca_certificate'. */
   type?: SslConfigTypeEnum | (string & {}) | undefined;
   /** Required. Input only. The x509 PEM-encoded certificate of the CA that signed the source database server's certificate. The replica will use this certificate to verify it's connecting to the right host. */
@@ -7584,7 +7584,7 @@ function __c87(j: number): any {
         S.Struct({
           clientCertificate: S.optional(S.String),
           sslFlags: S.optional(__S(2816, __c88, 0)),
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           type: S.optional(S.String),
           caCertificate: S.optional(S.String),
         }),

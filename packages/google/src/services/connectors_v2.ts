@@ -266,9 +266,9 @@ export interface AuthCodeData {
   /** Scopes the connection will request when the user performs the auth code flow. */
   scopes?: StringList | undefined;
   /** OAuth PKCE verifier, needed if PKCE is enabled for this particular connection. */
-  pkceVerifier?: string | undefined;
+  pkceVerifier?: Redacted.Redacted<string> | undefined;
   /** OAuth authorization code. */
-  authCode?: string | undefined;
+  authCode?: Redacted.Redacted<string> | undefined;
 }
 export interface OAuth2Config {
   /** Client ID for the OAuth2 flow. */
@@ -1950,8 +1950,8 @@ function __c0(j: number): any {
         S.Struct({
           redirectUri: S.optional(S.String),
           scopes: S.optional(__S(304, __c38, 0)),
-          pkceVerifier: S.optional(S.String),
-          authCode: S.optional(S.String),
+          pkceVerifier: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          authCode: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "AuthCodeData" });
     case 1:

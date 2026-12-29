@@ -1,0 +1,10 @@
+{
+  "description": "`MasterAuth.clientKey` is the base64-encoded private key clients use to authenticate to the cluster endpoint: the Discovery document describes it as \"Output only. Base64-encoded private key used by clients to authenticate to the cluster endpoint.\" The shared secret-name rule does not match `clientKey`, so it stays a plain string; mark it sensitive. Docs: https://cloud.google.com/kubernetes-engine/docs/how-to/api-server-authentication. Reported in #2980.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.container_v1#MasterAuth/members/clientKey/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

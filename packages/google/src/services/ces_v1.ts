@@ -377,7 +377,7 @@ export interface ClientCertificateSettings {
   /** Required. The TLS certificate encoded in PEM format. This string must include the begin header and end footer lines. */
   tlsCertificate?: string | undefined;
   /** Required. The name of the SecretManager secret version resource storing the private key encoded in PEM format. Format: `projects/{project}/secrets/{secret}/versions/{version}` */
-  privateKey?: Redacted.Redacted<string> | undefined;
+  privateKey?: string | undefined;
   /** Optional. The name of the SecretManager secret version resource storing the passphrase to decrypt the private key. Should be left unset if the private key is not encrypted. Format: `projects/{project}/secrets/{secret}/versions/{version}` */
   passphrase?: string | undefined;
 }
@@ -1076,7 +1076,7 @@ export interface WhatsAppCredentials {
   /** Required. The 6-digit PIN created by the user for two-step verification. */
   pin?: string | undefined;
   /** Required. The Meta auth code provided by the embedded signup flow. */
-  authCode?: string | undefined;
+  authCode?: Redacted.Redacted<string> | undefined;
   /** Required. The Business Account ID to use for the phone number. */
   businessAccountId?: string | undefined;
   /** Optional. The Conversation Profile ID to use for the deployment. */
@@ -1092,7 +1092,7 @@ export interface InstagramCredentials {
   /** Optional. The Conversation Profile ID to use for the deployment. */
   conversationProfileId?: string | undefined;
   /** Required. The Meta auth code provided by the embedded signup flow. */
-  authCode?: string | undefined;
+  authCode?: Redacted.Redacted<string> | undefined;
 }
 export type DeploymentModalityEnum =
   | "MODALITY_UNSPECIFIED"
@@ -1824,7 +1824,7 @@ export interface ClientFunction {
 /** Oauth 2.0 Authorization Code authentication configuration. */
 export interface EndUserAuthConfigOauth2AuthCodeConfig {
   /** Required. Oauth token parameter name to pass through. Must be in the format `$context.variables.`. */
-  oauthToken?: Redacted.Redacted<string> | undefined;
+  oauthToken?: string | undefined;
 }
 /** JWT Profile Oauth 2.0 Authorization Grant authentication configuration. */
 export interface EndUserAuthConfigOauth2JwtBearerConfig {
@@ -5600,7 +5600,7 @@ function __c1(j: number): any {
           phoneNumber: S.optional(S.String),
           wabaId: S.optional(S.String),
           pin: S.optional(S.String),
-          authCode: S.optional(S.String),
+          authCode: S.optional(S.String.pipe(T.SensitiveValue({}))),
           businessAccountId: S.optional(S.String),
           conversationProfileId: S.optional(S.String),
         }),
@@ -5615,7 +5615,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           conversationProfileId: S.optional(S.String),
-          authCode: S.optional(S.String),
+          authCode: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "InstagramCredentials" });
     case 7:
@@ -5978,7 +5978,7 @@ function __c10(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          oauthToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          oauthToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "EndUserAuthConfigOauth2AuthCodeConfig" });
     case 6:
@@ -8994,7 +8994,7 @@ function __c107(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tlsCertificate: S.optional(S.String),
-          privateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          privateKey: S.optional(S.String),
           passphrase: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClientCertificateSettings" });

@@ -2530,7 +2530,7 @@ export interface AWSV4Signature {
   /** The name of the cloud region of your origin. This is a free-form field with the name of the region your cloud uses to host your origin. For example, "us-east-1" for AWS or "us-ashburn-1" for OCI. */
   originRegion?: string | undefined;
   /** The access key used for s3 bucket authentication. Required for updating or creating a backend that uses AWS v4 signature authentication, but will not be returned as part of the configuration when queried with a REST API GET request. @InputOnly */
-  accessKey?: string | undefined;
+  accessKey?: Redacted.Redacted<string> | undefined;
   /** The optional version identifier for the access key. You can use this to keep track of different iterations of your access key. */
   accessKeyVersion?: string | undefined;
   /** The identifier of an access key used for s3 bucket authentication. */
@@ -2960,7 +2960,7 @@ export interface CustomerEncryptionKey {
   /** The name of the encryption key that is stored in Google Cloud KMS. For example: "kmsKeyName": "projects/kms_project_id/locations/region/keyRings/ key_region/cryptoKeys/key The fully-qualifed key name may be returned for resource GET requests. For example: "kmsKeyName": "projects/kms_project_id/locations/region/keyRings/ key_region/cryptoKeys/key /cryptoKeyVersions/1 */
   kmsKeyName?: string | undefined;
   /** [DEPRECATED] CSEK is no longer supported. Use CMEK instead. Specifies a 256-bit customer-supplied encryption key, encoded in RFC 4648 base64 to either encrypt or decrypt this resource. You can provide either the rawKey or thersaEncryptedKey. For example: "rawKey": "SGVsbG8gZnJvbSBHb29nbGUgQ2xvdWQgUGxhdGZvcm0=" */
-  rawKey?: string | undefined;
+  rawKey?: Redacted.Redacted<string> | undefined;
   /** [DEPRECATED] CSEK is no longer supported. Use CMEK instead. Specifies an RFC 4648 base64 encoded, RSA-wrapped 2048-bit customer-supplied encryption key to either encrypt or decrypt this resource. You can provide either the rawKey or thersaEncryptedKey. For example: "rsaEncryptedKey": "ieCx/NcW06PcT7Ep1X6LUTc/hLvUDYyzSZPPVCVPTVEohpeHASqC8uw5TzyO9U+Fka9JFH z0mBibXUInrC/jEk014kCK/NPjYgEMOyssZ4ZINPKxlUh2zn1bV+MCaTICrdmuSBTWlUUiFoD D6PYznLwh8ZNdaheCeZ8ewEXgFQ8V+sDroLaN3Xs3MDTXQEMMoNUXMCZEIpg9Vtp9x2oe==" The key must meet the following requirements before you can provide it to Compute Engine: 1. The key is wrapped using a RSA public key certificate provided by Google. 2. After being wrapped, the key must be encoded in RFC 4648 base64 encoding. Gets the RSA public key certificate provided by Google at: https://cloud-certs.storage.googleapis.com/google-cloud-csek-ingress.pem */
   rsaEncryptedKey?: string | undefined;
   /** The service account being used for the encryption request for the given KMS key. If absent, the Compute Engine default service account is used. For example: "kmsKeyServiceAccount": "name@project_id.iam.gserviceaccount.com/ */
@@ -67298,7 +67298,7 @@ function __c367(j: number): any {
       return S.suspend(() =>
         S.Struct({
           originRegion: S.optional(S.String),
-          accessKey: S.optional(S.String),
+          accessKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           accessKeyVersion: S.optional(S.String),
           accessKeyId: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
@@ -68042,7 +68042,7 @@ function __c389(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kmsKeyName: S.optional(S.String),
-          rawKey: S.optional(S.String),
+          rawKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           rsaEncryptedKey: S.optional(S.String),
           kmsKeyServiceAccount: S.optional(S.String),
           sha256: S.optional(S.String),

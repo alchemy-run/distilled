@@ -1507,7 +1507,7 @@ export interface CustomerEncryptionKey {
   /** Optional. The service account being used for the encryption request for the given KMS key. If absent, the Compute Engine default service account is used. */
   kmsKeyServiceAccount?: string | undefined;
   /** Optional. Specifies a 256-bit customer-supplied encryption key. */
-  rawKey?: string | undefined;
+  rawKey?: Redacted.Redacted<string> | undefined;
 }
 export type AttachedDiskSavedStateEnum = "DISK_SAVED_STATE_UNSPECIFIED" | "PRESERVED";
 /** An instance-attached disk resource. */
@@ -7031,7 +7031,7 @@ function __c42(j: number): any {
           kmsKeyName: S.optional(S.String),
           rsaEncryptedKey: S.optional(S.String),
           kmsKeyServiceAccount: S.optional(S.String),
-          rawKey: S.optional(S.String),
+          rawKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "CustomerEncryptionKey" });
     case 8:

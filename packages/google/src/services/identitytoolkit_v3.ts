@@ -719,7 +719,7 @@ export interface IdentitytoolkitRelyingpartyUploadAccountRequest {
   /** Whether allow overwrite existing account when user local_id exists. */
   allowOverwrite?: boolean | undefined;
   /** The key for to hash the password. */
-  signerKey?: string | undefined;
+  signerKey?: Redacted.Redacted<string> | undefined;
   /** The salt separator. */
   saltSeparator?: string | undefined;
   /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
@@ -1814,7 +1814,7 @@ function __c10(j: number): any {
           sanityCheck: S.optional(S.Boolean),
           memoryCost: S.optional(S.Number),
           allowOverwrite: S.optional(S.Boolean),
-          signerKey: S.optional(S.String),
+          signerKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           saltSeparator: S.optional(S.String),
           delegatedProjectNumber: S.optional(S.String),
           parallelization: S.optional(S.Number),

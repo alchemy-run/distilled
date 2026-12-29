@@ -320,7 +320,7 @@ export interface DecryptionMetadata {
   /** Chunk size used if content was encrypted with the AES 256 GCM Cipher. Possible values are: - default - small */
   aes256GcmChunkSize?: string | undefined;
   /** The signed JSON Web Token (JWT) which can be used to authorize the requesting user with the Key ACL Service (KACLS). The JWT asserts that the requesting user has at least read permissions on the file. */
-  jwt?: string | undefined;
+  jwt?: Redacted.Redacted<string> | undefined;
   /** The name of the KACLS (Key ACL Service) used to encrypt the file. */
   kaclsName?: string | undefined;
   /** The URL-safe Base64 encoded HMAC-SHA256 digest of the resource metadata with its DEK (Data Encryption Key); see https://developers.google.com/workspace/cse/reference */
@@ -1203,7 +1203,7 @@ export interface GenerateCseTokenResponse {
   /** Output only. Identifies what kind of resource this is. Value: the fixed string `"drive#generateCseTokenResponse"`. */
   kind?: string | undefined;
   /** The signed JSON Web Token (JWT) for the file. */
-  jwt?: string | undefined;
+  jwt?: Redacted.Redacted<string> | undefined;
 }
 export interface GenerateIdsFilesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3756,7 +3756,7 @@ function __c18(j: number): any {
           currentKaclsName: S.optional(S.String),
           currentKaclsId: S.optional(S.String),
           kind: S.optional(S.String),
-          jwt: S.optional(S.String),
+          jwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "GenerateCseTokenResponse" });
   }
@@ -5289,7 +5289,7 @@ function __c76(j: number): any {
         S.Struct({
           keyFormat: S.optional(S.String),
           aes256GcmChunkSize: S.optional(S.String),
-          jwt: S.optional(S.String),
+          jwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
           kaclsName: S.optional(S.String),
           encryptionResourceKeyHash: S.optional(S.String),
           wrappedKey: S.optional(S.String),

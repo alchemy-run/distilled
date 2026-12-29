@@ -158,7 +158,7 @@ export interface SslConfig {
   /** Required. Input only. The x509 PEM-encoded certificate of the CA that signed the source database server's certificate. The replica will use this certificate to verify it's connecting to the right host. */
   caCertificate?: string | undefined;
   /** Input only. The unencrypted PKCS#1 or PKCS#8 PEM-encoded private key associated with the Client Certificate. If this field is used then the 'client_certificate' field is mandatory. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
   /** Output only. The ssl config type according to 'client_key', 'client_certificate' and 'ca_certificate'. */
   type?: SslConfigTypeEnum | (string & {}) | undefined;
 }
@@ -2086,7 +2086,7 @@ function __c31(j: number): any {
         S.Struct({
           clientCertificate: S.optional(S.String),
           caCertificate: S.optional(S.String),
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "SslConfig" });
