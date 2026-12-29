@@ -104,8 +104,8 @@ export interface ModelParams {
   Seed?: number | null | undefined;
   StopSequenceList?: StringList | undefined;
   Temperature?: number | null | undefined;
-  TopP?: number | null | undefined;
   TopK?: number | undefined;
+  TopP?: number | null | undefined;
 }
 export interface AgentModelConfig {
   ModelId?: string | undefined;
@@ -2110,6 +2110,7 @@ export interface DescribeConversationListRequest {
   ShareCode?: string | undefined;
   UserId?: string | undefined;
   AgentId?: string | undefined;
+  IgnoreAgentId?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2121,6 +2122,7 @@ export interface Conversation {
   UpdateTime?: string | undefined;
   Title?: string | undefined;
   AgentId?: string | undefined;
+  LastMessageTime?: string | undefined;
 }
 export type ConversationList = Array<Conversation>;
 export interface DescribeConversationListResponse {
@@ -9567,8 +9569,8 @@ function __c108(j: number): any {
           Seed: S.optional(S.NullOr(S.Number)),
           StopSequenceList: S.optional(__S(64, __c2, 0)),
           Temperature: S.optional(S.NullOr(S.Number)),
-          TopP: S.optional(S.NullOr(S.Number)),
           TopK: S.optional(S.Number),
+          TopP: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ModelParams" });
   }
@@ -11333,6 +11335,7 @@ function __c158(j: number): any {
           ShareCode: S.optional(S.String),
           UserId: S.optional(S.String),
           AgentId: S.optional(S.String),
+          IgnoreAgentId: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "adp", version: "2026-05-20", action: "DescribeConversationList" }),
@@ -11348,6 +11351,7 @@ function __c158(j: number): any {
           UpdateTime: S.optional(S.String),
           Title: S.optional(S.String),
           AgentId: S.optional(S.String),
+          LastMessageTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Conversation" });
     case 2:

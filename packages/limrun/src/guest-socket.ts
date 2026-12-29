@@ -18,12 +18,17 @@
 
 import * as Category from "@distilled.cloud/core/category";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
-import type { NonEmptyReadonlyArray } from "effect/Array";
+import {
+  closeOf,
+  openWebSocket,
+  toWebSocketUrl,
+  type Frame,
+} from "@distilled.cloud/core/websocket";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
 import type * as Scope from "effect/Scope";
-import * as Socket from "effect/socket/Socket";
+import type * as Socket from "effect/socket/Socket";
 import { InstanceConnection } from "./credentials.ts";
 import type { InstanceNotRunning, InstanceTokenRejected, Unauthorized } from "./errors.ts";
 import { listFiles, type ListFilesError } from "./services/macos.ts";
@@ -53,13 +58,13 @@ export type GuestSocketOpenError =
   | InstanceTokenRejected
   | Unauthorized;
 
-export type GuestFrame = Uint8Array | string;
+export type GuestFrame = Frame;
 
 /** An open guest API WebSocket. It closes with the scope it was opened in. */
 export interface GuestSocket {
   readonly path: string;
   /** The next frames, in order. Fails with {@link GuestSocketError} once the socket closes. */
-  readonly pull: Effect.Effect<NonEmptyReadonlyArray<GuestFrame>, GuestSocketError>;
+  readonly pull: Effect.Effect<ReadonlyArray<GuestFrame>, GuestSocketError>;
   readonly write: (frame: GuestFrame) => Effect.Effect<void, GuestSocketError>;
 }
 
@@ -67,7 +72,7 @@ const socketError = (path: string, error: Socket.SocketError, prefix: string) =>
   new GuestSocketError({
     path,
     message: `${prefix}: ${error.message}`,
-    closeCode: error.reason._tag === "SocketCloseError" ? error.reason.code : undefined,
+    closeCode: closeOf(error)?.code,
   });
 
 const isInstanceRefusal = (
@@ -99,7 +104,7 @@ export const guestSocketUrl = (
 ): string => {
   const params = new URLSearchParams(query);
   params.set("token", Redacted.value(connection.token));
-  return `${connection.apiUrl.replace(/^http/, "ws")}${path}?${params.toString()}`;
+  return `${toWebSocketUrl(connection.apiUrl)}${path}?${params.toString()}`;
 };
 
 /**
@@ -112,33 +117,15 @@ export const openGuestSocket = (
 ): Effect.Effect<GuestSocket, GuestSocketOpenError, Scope.Scope | GuestSocketContext> =>
   Effect.gen(function* () {
     const connection = yield* Effect.flatten(InstanceConnection);
-    const makeWebSocket = yield* Socket.WebSocketConstructor;
-    const url = guestSocketUrl(connection, path, query);
-    const socket = yield* Socket.fromWebSocket(
-      Effect.acquireRelease(
-        Effect.try({
-          try: () => makeWebSocket(url),
-          catch: (cause) =>
-            new Socket.SocketError({
-              reason: new Socket.SocketOpenError({ kind: "Unknown", cause }),
-            }),
-        }),
-        (ws) => Effect.sync(() => ws.close(1000)),
-      ),
-      { openTimeout: "15 seconds", disableReconnects: true },
-    );
-    const reader = yield* socket.reader.pipe(
+    const socket = yield* openWebSocket(guestSocketUrl(connection, path, query)).pipe(
       Effect.catch((error) => diagnoseOpenFailure(path, error)),
     );
-    const writer = yield* socket.writer;
     return {
       path,
-      pull: reader.pull.pipe(
-        Effect.mapError((error) => socketError(path, error, `${path} closed`)),
-      ),
+      pull: Effect.mapError(socket.pull, (error) => socketError(path, error, `${path} closed`)),
       write: (frame: GuestFrame) =>
-        writer
-          .write(frame)
-          .pipe(Effect.mapError((error) => socketError(path, error, `${path} write failed`))),
+        Effect.mapError(socket.write(frame), (error) =>
+          socketError(path, error, `${path} write failed`),
+        ),
     } satisfies GuestSocket;
   });

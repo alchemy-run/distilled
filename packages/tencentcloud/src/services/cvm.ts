@@ -1190,6 +1190,7 @@ export interface ResourcePoolPack {
   RenewFlag?: string | undefined;
   StartTime?: string | undefined;
   EndTime?: string | undefined;
+  PhysicalMachineId?: string | undefined;
 }
 export type ResourcePoolPackList = Array<ResourcePoolPack>;
 export interface DescribeResourcePoolPacksResponse {
@@ -2017,7 +2018,8 @@ export interface TerminateInstancesResponse {
   RequestId?: string | undefined;
 }
 export interface TerminateResourcePoolPacksRequest {
-  DedicatedResourcePackIds: StringList;
+  DedicatedResourcePackIds?: StringList | undefined;
+  PhysicalMachineIds?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -4348,7 +4350,8 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          DedicatedResourcePackIds: __S(16, __c1, 0),
+          DedicatedResourcePackIds: S.optional(__S(16, __c1, 0)),
+          PhysicalMachineIds: S.optional(__S(16, __c1, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cvm", version: "2017-03-12", action: "TerminateResourcePoolPacks" }),
@@ -5842,6 +5845,7 @@ function __c76(j: number): any {
           RenewFlag: S.optional(S.String),
           StartTime: S.optional(S.String),
           EndTime: S.optional(S.String),
+          PhysicalMachineId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourcePoolPack" });
     case 3:

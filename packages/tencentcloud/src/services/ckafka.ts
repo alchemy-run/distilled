@@ -1468,6 +1468,7 @@ export interface DescribeConnectResourcesRequest {
   Offset?: number | undefined;
   Limit?: number | undefined;
   ResourceRegion?: string | undefined;
+  SelfBuilt?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -6902,6 +6903,7 @@ function __c72(j: number): any {
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           ResourceRegion: S.optional(S.String),
+          SelfBuilt: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({

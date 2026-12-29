@@ -1148,12 +1148,14 @@ export interface RunDataRetrievalTaskResponse {
 export interface ScaleUpFileSystemRequest {
   FileSystemId: string;
   TargetCapacity: number;
+  TargetCacheSize?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
 export interface ScaleUpFileSystemResponse {
   FileSystemId?: string | undefined;
   TargetCapacity?: number | undefined;
+  TargetCacheSize?: number | undefined;
   RequestId?: string | undefined;
 }
 export interface SetUserQuotaRequest {
@@ -4275,6 +4277,7 @@ function __c67(j: number): any {
         S.Struct({
           FileSystemId: S.String,
           TargetCapacity: S.Number,
+          TargetCacheSize: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "ScaleUpFileSystem" })),
       ).annotate({ identifier: "ScaleUpFileSystemRequest" });
@@ -4283,6 +4286,7 @@ function __c67(j: number): any {
         S.Struct({
           FileSystemId: S.optional(S.String),
           TargetCapacity: S.optional(S.Number),
+          TargetCacheSize: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScaleUpFileSystemResponse" });

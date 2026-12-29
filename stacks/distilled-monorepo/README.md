@@ -50,6 +50,8 @@ it ever reaching a terminal or a CI log.
 | `ALCHEMY_VERSION_BOT_ID` | secret | public app id, default `3107227` | release, website |
 | `ALCHEMY_VERSION_BOT_PRIVATE_KEY` | secret | `ALCHEMY_VERSION_BOT_PRIVATE_KEY` | release, website |
 | `DISCORD_WEBHOOK_URL` | secret | `DISCORD_WEBHOOK_URL` | release |
+| `SPEC_MIRROR_APP_CLIENT_ID` | secret | `SPEC_MIRROR_APP_CLIENT_ID`, else left as it is | submodules stack |
+| `SPEC_MIRROR_APP_PRIVATE_KEY` | secret | `SPEC_MIRROR_APP_PRIVATE_KEY`, else left as it is | submodules stack |
 | `DISTILLED_REPOS_OWNER` | variable | `DISTILLED_REPOS_OWNER`, default `distilled-mirror` | submodules stack |
 
 Three credentials go to the mirrors, not to this repository:
@@ -59,18 +61,12 @@ Three credentials go to the mirrors, not to this repository:
 | `AWS_ACCESS_KEY_ID` | secret | `distilled-mirror/spec-mirror-aws` | minted here | `update-specs.yml` |
 | `AWS_SECRET_ACCESS_KEY` | secret | `distilled-mirror/spec-mirror-aws` | minted here | `update-specs.yml` |
 | `MOTHERDUCK_TOKEN` | secret | `distilled-mirror/spec-mirror-motherduck` | `MOTHERDUCK_SPEC_MIRROR_TOKEN`, else left as it is | `update-specs.yml` |
-| `SPEC_MIRROR_APP_CLIENT_ID` | secret | every mirror in `SPEC_REPOS` | `SPEC_MIRROR_APP_CLIENT_ID`, else left as it is | `update-specs.yml` |
-| `SPEC_MIRROR_APP_PRIVATE_KEY` | secret | every mirror in `SPEC_REPOS` | `SPEC_MIRROR_APP_PRIVATE_KEY`, else left as it is | `update-specs.yml` |
 
-Every mirror files its own issues in this repository: a failed nightly fetch
-(`Nightly spec fetch failed: spec-mirror-<pkg>`) and a pushed spec update
-(`Spec updated: spec-mirror-<pkg>`). A mirror's `GITHUB_TOKEN` cannot write
-here, so each run mints a token from the spec-mirror GitHub App: owned by
-alchemy-run, installed on `alchemy-run/distilled` only, with **Issues: Read
-and write** and nothing else. The stack reads the mirror list from
-`stacks/distilled-submodules/SpecRepos.ts` and writes the App's client id and
-private key into each mirror, so a new mirror gets them on the next deploy.
-Set both values or neither.
+The spec-mirror GitHub App is owned by alchemy-run and installed on
+`alchemy-run/distilled` only, with **Issues: Read and write** and nothing else.
+Every mirror files its issues here as the App. `stacks/distilled-submodules`
+copies the App's client id and private key into each mirror on every push to
+`main`. Set both values or neither.
 
 The AWS mirror also mirrors the EventBridge `aws.events` schema registry: the
 schemas of the events AWS services send, such as an SES bounce or complaint.
@@ -81,11 +77,11 @@ else, mints its access key, and writes the key into the mirror's Actions
 secrets. AWS returns the secret half only at creation, so to rotate the key,
 replace the `spec-mirror-aws-key` resource.
 
-The two sourced from the environment cannot be minted through any API, and
+The ones sourced from the environment cannot be minted through any API, and
 GitHub never hands an existing secret's value back, so the stack treats each as
 optional: a value present in the environment is written, an absent one leaves
 whatever the repository already holds and is listed under
-`secretsLeftUnchanged` in the deploy's output. Both resources are also
+`secretsLeftUnchanged` in the deploy's output. These resources are also
 `retain`-on-removal, so skipping one deletes nothing. Deploying with none of
 them set is therefore safe, and still converges the repository, the Cloudflare
 token, the app id and the variable.
@@ -172,6 +168,6 @@ The admin profile needs Cloudflare permission to *create API tokens* — the
 Global API Key, or a token with `User > API Tokens > Write` and
 `Account > API Tokens > Write`. A standard "Edit Cloudflare Workers" token
 cannot mint other tokens. It also needs admin on `alchemy-run/distilled`, to
-converge the repository settings, and on the `distilled-mirror` repositories,
-to write their secrets. Its AWS credentials need IAM permission to create a user,
-its inline policy and an access key.
+converge the repository settings, and on `spec-mirror-aws` and
+`spec-mirror-motherduck`, to write their secrets. Its AWS credentials need IAM
+permission to create a user, its inline policy and an access key.

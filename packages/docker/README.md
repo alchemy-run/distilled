@@ -5,32 +5,39 @@ Effect-native SDK for [docker](https://www.npmjs.com/package/@distilled.cloud/do
 ## Installation
 
 ```bash
-npm install @distilled.cloud/docker effect
+npm install @distilled.cloud/docker effect @effect/platform-node
 ```
 
 ## Quick start
 
+Docker listens on a Unix socket, so give the SDK an HTTP client that connects to it:
+
 ```ts
-import { Effect, Layer } from "effect";
-import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Docker from "@distilled.cloud/docker";
+import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
+import { Effect, Layer } from "effect";
 
 const program = Effect.gen(function* () {
-  const result = yield* Docker.containerList({});
-  return result;
+  const containers = yield* Docker.listContainer({ all: true });
+  return containers;
 });
 
 const Live = Layer.mergeAll(
-  FetchHttpClient.layer,
-  Docker.CredentialsFromEnv,
+  NodeHttpClient.layerNodeHttpOptions({ socketPath: "/var/run/docker.sock" }),
+  Docker.fromApiKey({ apiBaseUrl: "http://localhost" }),
 );
 
-program.pipe(Effect.provide(Live), Effect.runPromise);
+program.pipe(Effect.provide(Live), Effect.runPromise).then(console.log);
 ```
+
+With no version in `apiBaseUrl`, the daemon uses its own API version. To pin one, add it to the URL: `http://localhost/v1.56`.
 
 ## Auth
 
-Required: `DOCKER_API_KEY`. Optional: `DOCKER_API_BASE_URL`. Sent as `Authorization: Bearer`.
+The local socket needs no credentials. `Docker.CredentialsFromEnv` reads two optional variables:
+
+- `DOCKER_API_KEY`: sent as `Authorization: Bearer`, for a daemon behind a proxy that checks it.
+- `DOCKER_API_BASE_URL`: defaults to `http://localhost/v1.56`.
 
 ## Binary bodies
 
