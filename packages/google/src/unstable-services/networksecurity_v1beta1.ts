@@ -133,21 +133,21 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
@@ -199,31 +199,31 @@ export interface CloneItemsProjectsLocationsAddressGroupsRequest extends CloneAd
   addressGroup: string;
 }
 export type AddressGroupTypeEnum = "TYPE_UNSPECIFIED" | "IPV4" | "IPV6";
-export type StringMap = { [key: string]: string | undefined };
 export type AddressGroupPurposeItemEnum = "PURPOSE_UNSPECIFIED" | "DEFAULT" | "CLOUD_ARMOR";
 export type AddressGroupPurposeItemEnumList = Array<AddressGroupPurposeItemEnum | (string & {})>;
+export type StringMap = { [key: string]: string | undefined };
 /** AddressGroup is a resource that specifies how a collection of IP/DNS used in Firewall Policy. */
 export interface AddressGroup {
-  /** Required. The type of the Address Group. Possible values are "IPv4" or "IPV6". */
-  type?: AddressGroupTypeEnum | (string & {}) | undefined;
-  /** Optional. Free-text description of the resource. */
-  description?: string | undefined;
-  /** Optional. Set of label tags associated with the AddressGroup resource. */
-  labels?: StringMap | undefined;
-  /** Optional. List of supported purposes of the Address Group. */
-  purpose?: AddressGroupPurposeItemEnumList | undefined;
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
-  /** Required. Capacity of the Address Group */
-  capacity?: number | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** Optional. List of items. */
-  items?: StringList | undefined;
   /** Required. Name of the AddressGroup resource. It matches pattern `projects/*\/locations/{location}/addressGroups/`. */
   name?: string | undefined;
+  /** Required. The type of the Address Group. Possible values are "IPv4" or "IPV6". */
+  type?: AddressGroupTypeEnum | (string & {}) | undefined;
   /** Output only. Server-defined fully-qualified URL for this resource. */
   selfLink?: string | undefined;
+  /** Optional. List of items. */
+  items?: StringList | undefined;
+  /** Optional. Free-text description of the resource. */
+  description?: string | undefined;
+  /** Optional. List of supported purposes of the Address Group. */
+  purpose?: AddressGroupPurposeItemEnumList | undefined;
+  /** Required. Capacity of the Address Group */
+  capacity?: number | undefined;
+  /** Optional. Set of label tags associated with the AddressGroup resource. */
+  labels?: StringMap | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
 }
 export interface CreateOrganizationsLocationsAddressGroupsRequest extends AddressGroup {
   /** Selector specifying which fields to include in a partial response. */
@@ -235,6 +235,78 @@ export interface CreateOrganizationsLocationsAddressGroupsRequest extends Addres
   /** Required. The parent resource of the AddressGroup. Must be in the format `projects/*\/locations/{location}`. */
   parent: string;
 }
+export type FirewallEndpointStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | "INACTIVE";
+export type FirewallEndpointWildfireSettingsWildfireRegionEnum =
+  | "WILDFIRE_REGION_UNSPECIFIED"
+  | "CANADA"
+  | "UNITED_STATES"
+  | "JAPAN"
+  | "SINGAPORE"
+  | "UNITED_KINGDOM"
+  | "AUSTRALIA"
+  | "GERMANY"
+  | "INDIA"
+  | "SWITZERLAND"
+  | "POLAND"
+  | "INDONESIA"
+  | "TAIWAN"
+  | "FRANCE"
+  | "QATAR"
+  | "SOUTH_KOREA"
+  | "ISRAEL"
+  | "SAUDI_ARABIA"
+  | "SPAIN";
+export type FirewallEndpointWildfireSettingsWildfireInlineCloudAnalysisSettingsTimeoutActionEnum =
+  | "WILDFIRE_INLINE_CLOUD_ANALYSIS_TIMEOUT_ACTION_UNSPECIFIED"
+  | "ALLOW"
+  | "DENY";
+/** Settings for Advanced malware sandbox inline cloud analysis. */
+export interface FirewallEndpointWildfireSettingsWildfireInlineCloudAnalysisSettings {
+  /** Optional. Whether to disable Advanced malware sandbox submission log generation for files that time out during Advanced malware sandbox inline cloud analysis. */
+  submissionTimeoutLoggingDisabled?: boolean | undefined;
+  /** Optional. The action to take when Advanced malware sandbox inline cloud analysis times out. The default value is `ALLOW`. */
+  timeoutAction?:
+    | FirewallEndpointWildfireSettingsWildfireInlineCloudAnalysisSettingsTimeoutActionEnum
+    | (string & {})
+    | undefined;
+  /** Optional. The timeout that a file is held while Advanced malware sandbox inline cloud analysis is performed. Valid values are from 1 to 240000 milliseconds. In canonical JSON encoding, this is represented as a string ending in `s` (for example, `"0.001s"` to `"240s"`). The default value is `30000` milliseconds (`"30s"` in JSON). */
+  maxAnalysisDuration?: string | undefined;
+}
+export type FirewallEndpointWildfireSettingsWildfireRealtimeLookupTimeoutActionEnum =
+  | "WILDFIRE_REALTIME_SIGNATURE_LOOKUP_TIMEOUT_ACTION_UNSPECIFIED"
+  | "ALLOW"
+  | "DENY";
+/** Settings for Advanced malware sandbox analysis. */
+export interface FirewallEndpointWildfireSettings {
+  /** Optional. The region where Advanced malware sandbox analysis is performed. For a list of Palo Alto Networks supported regions, see [Advanced WildFire global cloud](https://docs.paloaltonetworks.com/advanced-wildfire/administration/advanced-wildfire-overview/advanced-wildfire-deployments/advanced-wildfire-global-cloud). */
+  wildfireRegion?: FirewallEndpointWildfireSettingsWildfireRegionEnum | (string & {}) | undefined;
+  /** Optional. Settings for Advanced malware sandbox inline cloud analysis. */
+  wildfireInlineCloudAnalysisSettings?:
+    | FirewallEndpointWildfireSettingsWildfireInlineCloudAnalysisSettings
+    | undefined;
+  /** Optional. Indicates whether Advanced malware sandbox analysis is enabled. The default value is `false`. */
+  enabled?: boolean | undefined;
+  /** Optional. The action to take on an Advanced malware sandbox real-time signature lookup timeout. The default value is `ALLOW`. */
+  wildfireRealtimeLookupTimeoutAction?:
+    | FirewallEndpointWildfireSettingsWildfireRealtimeLookupTimeoutActionEnum
+    | (string & {})
+    | undefined;
+  /** Optional. The duration that a file is held while the Advanced malware sandbox real-time signature cloud performs a signature lookup. Valid values are from 1 to 5000 milliseconds. In canonical JSON encoding, this is represented as a string ending in `s` (for example, `"0.001s"` to `"5s"`). The default value is `1000` milliseconds (`"1s"` in JSON). */
+  wildfireRealtimeLookupDuration?: string | undefined;
+}
+/** A subset of the `FirewallEndpointAssociation` message, containing fields to be used by the consumer. */
+export interface FirewallEndpointAssociationReference {
+  /** Output only. The resource name of the `FirewallEndpointAssociation`. Format: `projects/{project}/locations/{location}/firewallEndpointAssociations/{id}`. */
+  name?: string | undefined;
+  /** Output only. The associated VPC network. Format: `projects/{project}/global/networks/{name}`. */
+  network?: string | undefined;
+}
+export type FirewallEndpointAssociationReferenceList = Array<FirewallEndpointAssociationReference>;
 export type FirewallEndpointEndpointSettingsContentCloudRegionEnum =
   | "CONTENT_CLOUD_REGION_UNSPECIFIED"
   | "US_CENTRAL"
@@ -256,8 +328,6 @@ export type FirewallEndpointEndpointSettingsContentCloudRegionEnum =
   | "ITALY";
 /** Settings for the endpoint. */
 export interface FirewallEndpointEndpointSettings {
-  /** Optional. Immutable. Indicates whether jumbo frames are enabled. The default value is `false`. */
-  jumboFramesEnabled?: boolean | undefined;
   /** Optional. Whether to block HTTP partial responses for the endpoint. When set to `true`, the firewall blocks the resumption of HTTP file downloads. Setting this to `false` provides maximum availability, while `true` provides maximum security. */
   httpPartialResponseBlocked?: boolean | undefined;
   /** Optional. The content cloud region of the endpoint. */
@@ -265,133 +335,63 @@ export interface FirewallEndpointEndpointSettings {
     | FirewallEndpointEndpointSettingsContentCloudRegionEnum
     | (string & {})
     | undefined;
-}
-/** A subset of the `FirewallEndpointAssociation` message, containing fields to be used by the consumer. */
-export interface FirewallEndpointAssociationReference {
-  /** Output only. The associated VPC network. Format: `projects/{project}/global/networks/{name}`. */
-  network?: string | undefined;
-  /** Output only. The resource name of the `FirewallEndpointAssociation`. Format: `projects/{project}/locations/{location}/firewallEndpointAssociations/{id}`. */
-  name?: string | undefined;
-}
-export type FirewallEndpointAssociationReferenceList = Array<FirewallEndpointAssociationReference>;
-export type FirewallEndpointStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "DELETING"
-  | "INACTIVE";
-export type FirewallEndpointWildfireSettingsWildfireInlineCloudAnalysisSettingsTimeoutActionEnum =
-  | "WILDFIRE_INLINE_CLOUD_ANALYSIS_TIMEOUT_ACTION_UNSPECIFIED"
-  | "ALLOW"
-  | "DENY";
-/** Settings for Advanced malware sandbox inline cloud analysis. */
-export interface FirewallEndpointWildfireSettingsWildfireInlineCloudAnalysisSettings {
-  /** Optional. The action to take when Advanced malware sandbox inline cloud analysis times out. The default value is `ALLOW`. */
-  timeoutAction?:
-    | FirewallEndpointWildfireSettingsWildfireInlineCloudAnalysisSettingsTimeoutActionEnum
-    | (string & {})
-    | undefined;
-  /** Optional. The timeout that a file is held while Advanced malware sandbox inline cloud analysis is performed. Valid values are from 1 to 240000 milliseconds. In canonical JSON encoding, this is represented as a string ending in `s` (for example, `"0.001s"` to `"240s"`). The default value is `30000` milliseconds (`"30s"` in JSON). */
-  maxAnalysisDuration?: string | undefined;
-  /** Optional. Whether to disable Advanced malware sandbox submission log generation for files that time out during Advanced malware sandbox inline cloud analysis. */
-  submissionTimeoutLoggingDisabled?: boolean | undefined;
-}
-export type FirewallEndpointWildfireSettingsWildfireRegionEnum =
-  | "WILDFIRE_REGION_UNSPECIFIED"
-  | "CANADA"
-  | "UNITED_STATES"
-  | "JAPAN"
-  | "SINGAPORE"
-  | "UNITED_KINGDOM"
-  | "AUSTRALIA"
-  | "GERMANY"
-  | "INDIA"
-  | "SWITZERLAND"
-  | "POLAND"
-  | "INDONESIA"
-  | "TAIWAN"
-  | "FRANCE"
-  | "QATAR"
-  | "SOUTH_KOREA"
-  | "ISRAEL"
-  | "SAUDI_ARABIA"
-  | "SPAIN";
-export type FirewallEndpointWildfireSettingsWildfireRealtimeLookupTimeoutActionEnum =
-  | "WILDFIRE_REALTIME_SIGNATURE_LOOKUP_TIMEOUT_ACTION_UNSPECIFIED"
-  | "ALLOW"
-  | "DENY";
-/** Settings for Advanced malware sandbox analysis. */
-export interface FirewallEndpointWildfireSettings {
-  /** Optional. Settings for Advanced malware sandbox inline cloud analysis. */
-  wildfireInlineCloudAnalysisSettings?:
-    | FirewallEndpointWildfireSettingsWildfireInlineCloudAnalysisSettings
-    | undefined;
-  /** Optional. Indicates whether Advanced malware sandbox analysis is enabled. The default value is `false`. */
-  enabled?: boolean | undefined;
-  /** Optional. The region where Advanced malware sandbox analysis is performed. For a list of Palo Alto Networks supported regions, see [Advanced WildFire global cloud](https://docs.paloaltonetworks.com/advanced-wildfire/administration/advanced-wildfire-overview/advanced-wildfire-deployments/advanced-wildfire-global-cloud). */
-  wildfireRegion?: FirewallEndpointWildfireSettingsWildfireRegionEnum | (string & {}) | undefined;
-  /** Optional. The action to take on an Advanced malware sandbox real-time signature lookup timeout. The default value is `ALLOW`. */
-  wildfireRealtimeLookupTimeoutAction?:
-    | FirewallEndpointWildfireSettingsWildfireRealtimeLookupTimeoutActionEnum
-    | (string & {})
-    | undefined;
-  /** Optional. The duration that a file is held while the Advanced malware sandbox real-time signature cloud performs a signature lookup. Valid values are from 1 to 5000 milliseconds. In canonical JSON encoding, this is represented as a string ending in `s` (for example, `"0.001s"` to `"5s"`). The default value is `1000` milliseconds (`"1s"` in JSON). */
-  wildfireRealtimeLookupDuration?: string | undefined;
+  /** Optional. Immutable. Indicates whether jumbo frames are enabled. The default value is `false`. */
+  jumboFramesEnabled?: boolean | undefined;
 }
 /** Message describing a firewall endpoint. */
 export interface FirewallEndpoint {
-  /** Output only. Whether reconciling is in progress, recommended per https://google.aip.dev/128. */
-  reconciling?: boolean | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
+  /** Output only. Current state of the endpoint. */
+  state?: FirewallEndpointStateEnum | (string & {}) | undefined;
   /** Output only. Create timestamp. */
   createTime?: string | undefined;
-  /** Output only. Update timestamp. */
-  updateTime?: string | undefined;
-  /** Immutable. Identifier. The name of the resource. */
-  name?: string | undefined;
-  /** Optional. Settings for the endpoint. */
-  endpointSettings?: FirewallEndpointEndpointSettings | undefined;
-  /** Optional. Description of the firewall endpoint. The maximum length is 2048 characters. */
-  description?: string | undefined;
   /** Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
+  satisfiesPzi?: boolean | undefined;
+  /** Output only. Deprecated: Use the `network` field in the `associations` message instead. List of networks that are associated with this endpoint in the local zone. This is a projection of the firewall endpoint association resources pointing at this endpoint. A network only appears in this list after traffic routing is fully configured. Format: `projects/{project}/global/networks/{name}`. */
+  associatedNetworks?: StringList | undefined;
+  /** Optional. Settings for Advanced malware sandbox (WildFire) analysis. */
+  wildfireSettings?: FirewallEndpointWildfireSettings | undefined;
+  /** Optional. Project to charge for the deployed firewall endpoint. This field must be specified when creating the endpoint in the organization scope, and should be omitted otherwise. */
+  billingProjectId?: string | undefined;
+  /** Output only. Whether reconciling is in progress, recommended per https://google.aip.dev/128. */
+  reconciling?: boolean | undefined;
+  /** Optional. Immutable. The resource name of the KMS key used for CMEK encryption. If no key is specified, Google-managed encryption keys are used. The key must be in the same region as the endpoint. Format: `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{key}`. */
+  kmsKey?: string | undefined;
   /** Output only. List of firewall endpoint association resources that are associated with this endpoint. An association only appears in this list after traffic routing is fully configured. */
   associations?: FirewallEndpointAssociationReferenceList | undefined;
+  /** Immutable. Identifier. The name of the resource. */
+  name?: string | undefined;
+  /** Optional. Description of the firewall endpoint. The maximum length is 2048 characters. */
+  description?: string | undefined;
+  /** Optional. Settings for the endpoint. */
+  endpointSettings?: FirewallEndpointEndpointSettings | undefined;
   /** Output only. The resource name of the explicit Private Service Connect (PSC) attachment. Format: `projects/{project}/regions/{region}/serviceAttachments/{id}`. */
   explicitPrivateServiceConnectAttachment?: string | undefined;
   /** Optional. Labels as key-value pairs. */
   labels?: StringMap | undefined;
-  /** Optional. Immutable. The resource name of the KMS key used for CMEK encryption. If no key is specified, Google-managed encryption keys are used. The key must be in the same region as the endpoint. Format: `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{key}`. */
-  kmsKey?: string | undefined;
-  /** Optional. Project to charge for the deployed firewall endpoint. This field must be specified when creating the endpoint in the organization scope, and should be omitted otherwise. */
-  billingProjectId?: string | undefined;
-  /** Output only. Current state of the endpoint. */
-  state?: FirewallEndpointStateEnum | (string & {}) | undefined;
-  /** Optional. Settings for Advanced malware sandbox (WildFire) analysis. */
-  wildfireSettings?: FirewallEndpointWildfireSettings | undefined;
-  /** Output only. Deprecated: Use the `network` field in the `associations` message instead. List of networks that are associated with this endpoint in the local zone. This is a projection of the firewall endpoint association resources pointing at this endpoint. A network only appears in this list after traffic routing is fully configured. Format: `projects/{project}/global/networks/{name}`. */
-  associatedNetworks?: StringList | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
+  /** Output only. Update timestamp. */
+  updateTime?: string | undefined;
 }
 export interface CreateOrganizationsLocationsFirewallEndpointsRequest extends FirewallEndpoint {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The parent resource where this firewall endpoint is created. Format: `organizations/{organization}/locations/{location}` or `projects/{project}/locations/{location}`. */
   parent: string;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (`00000000-0000-0000-0000-000000000000`). */
+  requestId?: string | undefined;
   /** Optional. If set, validates the request and previews the endpoint, but does not actually create it. */
   validateOnly?: boolean | undefined;
   /** Required. The ID to use for the firewall endpoint, which becomes the final component of the endpoint's resource name. This value must be 1-63 characters long, start with a lowercase letter, contain only lowercase letters, numbers, and hyphens, and cannot end with a hyphen. */
   firewallEndpointId?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (`00000000-0000-0000-0000-000000000000`). */
-  requestId?: string | undefined;
 }
-export type WildfireVerdictChangeRequestNewVerdictEnum =
+export type WildfireVerdictChangeRequestFinalVerdictEnum =
   | "WILDFIRE_SAMPLE_VERDICT_UNKNOWN"
   | "BENIGN"
   | "MALWARE"
   | "GRAYWARE"
   | "PHISHING";
-export type WildfireVerdictChangeRequestFinalVerdictEnum =
+export type WildfireVerdictChangeRequestNewVerdictEnum =
   | "WILDFIRE_SAMPLE_VERDICT_UNKNOWN"
   | "BENIGN"
   | "MALWARE"
@@ -410,34 +410,34 @@ export type WildfireVerdictChangeRequestStateEnum =
   | "PENDING";
 /** Message for an Advanced malware sandbox verdict change request (`WildfireVerdictChangeRequest`). */
 export interface WildfireVerdictChangeRequest {
-  /** Output only. The ID of the `WildfireVerdictChangeRequest`. This is a unique identifier generated by the third-party API. Format: `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`. */
-  wildfireVerdictChangeRequestId?: string | undefined;
-  /** Required. The suggested verdict to apply to the malware sample. */
-  newVerdict?: WildfireVerdictChangeRequestNewVerdictEnum | (string & {}) | undefined;
-  /** Output only. The file type of the malware sample. */
-  fileType?: string | undefined;
-  /** Output only. The file name of the malware sample. */
-  fileName?: string | undefined;
-  /** Output only. The timestamp when the `WildfireVerdictChangeRequest` was resolved. */
-  resolutionTime?: string | undefined;
-  /** Output only. Identifier. The relative name of the `WildfireVerdictChangeRequest`. This is a unique identifier generated by the third-party API. Format: `organizations/{organization}/locations/{location}/firewallEndpoints/{firewall_endpoint}/wildfireVerdictChangeRequests/{wildfire_verdict_change_request_id}` or `projects/{project}/locations/{location}/firewallEndpoints/{firewall_endpoint}/wildfireVerdictChangeRequests/{wildfire_verdict_change_request_id}`. Where `{wildfire_verdict_change_request_id}` is an ID in the format `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`. */
-  name?: string | undefined;
-  /** Output only. The region of the file associated with the malware sample. */
-  sourceRegion?: string | undefined;
   /** Output only. The final verdict of the malware sample. */
   finalVerdict?: WildfireVerdictChangeRequestFinalVerdictEnum | (string & {}) | undefined;
+  /** Output only. The file type of the malware sample. */
+  fileType?: string | undefined;
+  /** Output only. The region of the file associated with the malware sample. */
+  sourceRegion?: string | undefined;
+  /** Required. The suggested verdict to apply to the malware sample. */
+  newVerdict?: WildfireVerdictChangeRequestNewVerdictEnum | (string & {}) | undefined;
+  /** Output only. The timestamp when the `WildfireVerdictChangeRequest` was resolved. */
+  resolutionTime?: string | undefined;
   /** Output only. The timestamp when the `WildfireVerdictChangeRequest` was last updated. */
   updateTime?: string | undefined;
-  /** Output only. The timestamp when the `WildfireVerdictChangeRequest` was created. */
-  createTime?: string | undefined;
   /** Required. The justification for the verdict change request. The maximum length is 2048 characters. */
   comment?: string | undefined;
+  /** Output only. The ID of the `WildfireVerdictChangeRequest`. This is a unique identifier generated by the third-party API. Format: `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`. */
+  wildfireVerdictChangeRequestId?: string | undefined;
   /** Output only. The original verdict of the malware sample. */
   oldVerdict?: WildfireVerdictChangeRequestOldVerdictEnum | (string & {}) | undefined;
-  /** Required. The SHA256 hash ([FIPS 180-4](https://csrc.nist.gov/publications/detail/fips/180/4/final)) of the malware sample that requires a verdict change. */
-  sha256?: string | undefined;
+  /** Output only. The file name of the malware sample. */
+  fileName?: string | undefined;
+  /** Output only. Identifier. The relative name of the `WildfireVerdictChangeRequest`. This is a unique identifier generated by the third-party API. Format: `organizations/{organization}/locations/{location}/firewallEndpoints/{firewall_endpoint}/wildfireVerdictChangeRequests/{wildfire_verdict_change_request_id}` or `projects/{project}/locations/{location}/firewallEndpoints/{firewall_endpoint}/wildfireVerdictChangeRequests/{wildfire_verdict_change_request_id}`. Where `{wildfire_verdict_change_request_id}` is an ID in the format `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`. */
+  name?: string | undefined;
   /** Output only. The review state of the `WildfireVerdictChangeRequest`. */
   state?: WildfireVerdictChangeRequestStateEnum | (string & {}) | undefined;
+  /** Output only. The timestamp when the `WildfireVerdictChangeRequest` was created. */
+  createTime?: string | undefined;
+  /** Required. The SHA256 hash ([FIPS 180-4](https://csrc.nist.gov/publications/detail/fips/180/4/final)) of the malware sample that requires a verdict change. */
+  sha256?: string | undefined;
 }
 export interface CreateOrganizationsLocationsFirewallEndpointsWildfireVerdictChangeRequestsRequest extends WildfireVerdictChangeRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -447,132 +447,116 @@ export interface CreateOrganizationsLocationsFirewallEndpointsWildfireVerdictCha
 }
 /** A resource that defines the behavior for various `ProfileType` values. */
 export interface SecurityProfileGroup {
-  /** Output only. Identifier used by the data path. Unique within `{container, location}`. */
-  dataPathId?: string | undefined;
-  /** Optional. Reference to a `SecurityProfile` with the threat prevention configuration. */
-  threatPreventionProfile?: string | undefined;
-  /** Output only. Last resource update timestamp. */
-  updateTime?: string | undefined;
-  /** Optional. Reference to a `SecurityProfile` with the custom mirroring configuration. */
-  customMirroringProfile?: string | undefined;
-  /** Output only. Resource creation timestamp. */
-  createTime?: string | undefined;
-  /** Optional. Reference to a `SecurityProfile` with the URL filtering configuration. */
-  urlFilteringProfile?: string | undefined;
-  /** Optional. Reference to a `SecurityProfile` with the custom intercept configuration. */
-  customInterceptProfile?: string | undefined;
-  /** Optional. Reference to a `SecurityProfile` with the Advanced malware sandbox (WildFire) configuration. */
-  wildfireAnalysisProfile?: string | undefined;
   /** Output only. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
   etag?: string | undefined;
+  /** Optional. Reference to a `SecurityProfile` with the Advanced malware sandbox (WildFire) configuration. */
+  wildfireAnalysisProfile?: string | undefined;
+  /** Optional. Reference to a `SecurityProfile` with the custom intercept configuration. */
+  customInterceptProfile?: string | undefined;
   /** Optional. An optional description of the profile group. The maximum length is 2048 characters. */
   description?: string | undefined;
-  /** Optional. Labels as key-value pairs. */
-  labels?: StringMap | undefined;
   /** Immutable. Identifier. Name of the `SecurityProfileGroup` resource. Format: `organizations/{organization}/locations/{location}/securityProfileGroups/{security_profile_group}` or `projects/{project}/locations/{location}/securityProfileGroups/{security_profile_group}`. */
   name?: string | undefined;
+  /** Optional. Reference to a `SecurityProfile` with the threat prevention configuration. */
+  threatPreventionProfile?: string | undefined;
+  /** Optional. Reference to a `SecurityProfile` with the URL filtering configuration. */
+  urlFilteringProfile?: string | undefined;
+  /** Output only. Resource creation timestamp. */
+  createTime?: string | undefined;
+  /** Output only. Last resource update timestamp. */
+  updateTime?: string | undefined;
+  /** Output only. Identifier used by the data path. Unique within `{container, location}`. */
+  dataPathId?: string | undefined;
+  /** Optional. Reference to a `SecurityProfile` with the custom mirroring configuration. */
+  customMirroringProfile?: string | undefined;
+  /** Optional. Labels as key-value pairs. */
+  labels?: StringMap | undefined;
 }
 export interface CreateOrganizationsLocationsSecurityProfileGroupsRequest extends SecurityProfileGroup {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Short name of the `SecurityProfileGroup` resource to be created. This value must be 1 to 63 characters long, contain only lowercase letters, numbers, and hyphens, and must not start with a number. For example, `security-profile-group1`. */
-  securityProfileGroupId?: string | undefined;
   /** Required. The parent resource of the `SecurityProfileGroup`. Format: `organizations/{organization}/locations/{location}` or `projects/{project}/locations/{location}`. */
   parent: string;
+  /** Required. Short name of the `SecurityProfileGroup` resource to be created. This value must be 1 to 63 characters long, contain only lowercase letters, numbers, and hyphens, and must not start with a number. For example, `security-profile-group1`. */
+  securityProfileGroupId?: string | undefined;
 }
 /** CustomMirroringProfile defines out-of-band integration behavior (mirroring). It is used by mirroring rules with a MIRROR action. */
 export interface CustomMirroringProfile {
   /** Required. Immutable. The target MirroringEndpointGroup. When a mirroring rule with this security profile attached matches a packet, a replica will be mirrored to the location-local target in this group. */
   mirroringEndpointGroup?: string | undefined;
 }
-export type SeverityOverrideActionEnum =
-  | "THREAT_ACTION_UNSPECIFIED"
-  | "DEFAULT_ACTION"
-  | "ALLOW"
-  | "ALERT"
-  | "DENY";
-export type SeverityOverrideSeverityEnum =
-  | "SEVERITY_UNSPECIFIED"
-  | "INFORMATIONAL"
-  | "LOW"
-  | "MEDIUM"
-  | "HIGH"
-  | "CRITICAL";
-/** Defines what action to take for a specific severity match. */
-export interface SeverityOverride {
-  /** Required. Threat action override. */
-  action?: SeverityOverrideActionEnum | (string & {}) | undefined;
-  /** Required. Severity level to match. */
-  severity?: SeverityOverrideSeverityEnum | (string & {}) | undefined;
-}
-export type SeverityOverrideList = Array<SeverityOverride>;
-export type AntivirusOverrideProtocolEnum =
-  | "PROTOCOL_UNSPECIFIED"
-  | "SMTP"
-  | "SMB"
-  | "POP3"
-  | "IMAP"
-  | "HTTP2"
-  | "HTTP"
-  | "FTP";
-export type AntivirusOverrideActionEnum =
-  | "THREAT_ACTION_UNSPECIFIED"
-  | "DEFAULT_ACTION"
-  | "ALLOW"
-  | "ALERT"
-  | "DENY";
-/** Defines what action to take for antivirus threats per protocol. */
-export interface AntivirusOverride {
+export type WildfireOverrideProtocolEnum =
+  | "WILDFIRE_PROTOCOL_UNSPECIFIED"
+  | "WILDFIRE_SMTP"
+  | "WILDFIRE_SMB"
+  | "WILDFIRE_POP3"
+  | "WILDFIRE_IMAP"
+  | "WILDFIRE_HTTP2"
+  | "WILDFIRE_HTTP"
+  | "WILDFIRE_FTP";
+export type WildfireOverrideActionEnum =
+  | "WILDFIRE_THREAT_ACTION_UNSPECIFIED"
+  | "WILDFIRE_DEFAULT_ACTION"
+  | "WILDFIRE_ALLOW"
+  | "WILDFIRE_ALERT"
+  | "WILDFIRE_DENY";
+/** Defines what action to take for Advanced malware sandbox threats per protocol. */
+export interface WildfireOverride {
   /** Required. Protocol to match. */
-  protocol?: AntivirusOverrideProtocolEnum | (string & {}) | undefined;
+  protocol?: WildfireOverrideProtocolEnum | (string & {}) | undefined;
   /** Required. Threat action override. For some threat types, only a subset of actions applies. */
-  action?: AntivirusOverrideActionEnum | (string & {}) | undefined;
+  action?: WildfireOverrideActionEnum | (string & {}) | undefined;
 }
-export type AntivirusOverrideList = Array<AntivirusOverride>;
-export type ThreatOverrideTypeEnum =
-  | "THREAT_TYPE_UNSPECIFIED"
-  | "UNKNOWN"
-  | "VULNERABILITY"
-  | "ANTIVIRUS"
-  | "SPYWARE"
-  | "DNS";
-export type ThreatOverrideActionEnum =
-  | "THREAT_ACTION_UNSPECIFIED"
-  | "DEFAULT_ACTION"
-  | "ALLOW"
+export type WildfireOverrideList = Array<WildfireOverride>;
+/** Defines the file to exclude from Advanced malware sandbox inline ML analysis. */
+export interface WildfireInlineMlFileException {
+  /** Required. Machine learning partial hash of the file to exclude from Advanced malware sandbox inline ML analysis. */
+  partialHash?: string | undefined;
+  /** Optional. Name of the file to exclude from Advanced malware sandbox inline ML analysis. */
+  filename?: string | undefined;
+}
+export type WildfireInlineMlFileExceptionList = Array<WildfireInlineMlFileException>;
+export type WildfireInlineMlSettingsInlineMlConfigFileTypeEnum =
+  | "INLINE_ML_CONFIG_UNSPECIFIED"
+  | "WINDOWS_EXECUTABLE"
+  | "POWERSHELL_SCRIPT1"
+  | "POWERSHELL_SCRIPT2"
+  | "ELF"
+  | "MS_OFFICE"
+  | "SHELL"
+  | "OOXML"
+  | "MACHO";
+export type WildfireInlineMlSettingsInlineMlConfigActionEnum =
+  | "INLINE_ML_ACTION_UNSPECIFIED"
+  | "DISABLE"
   | "ALERT"
-  | "DENY";
-/** Defines what action to take for a specific threat_id match. */
-export interface ThreatOverride {
-  /** Required. Vendor-specific ID of a threat to override. */
-  threatId?: string | undefined;
-  /** Output only. Type of the threat (read only). */
-  type?: ThreatOverrideTypeEnum | (string & {}) | undefined;
-  /** Required. Threat action override. For some threat types, only a subset of actions applies. */
-  action?: ThreatOverrideActionEnum | (string & {}) | undefined;
+  | "ENABLE";
+/** Configuration for Advanced malware sandbox inline ML analysis per file type. */
+export interface WildfireInlineMlSettingsInlineMlConfig {
+  /** Required. File type to configure inline ML for. */
+  fileType?: WildfireInlineMlSettingsInlineMlConfigFileTypeEnum | (string & {}) | undefined;
+  /** Required. Action to take when a threat is detected using inline ML. */
+  action?: WildfireInlineMlSettingsInlineMlConfigActionEnum | (string & {}) | undefined;
 }
-export type ThreatOverrideList = Array<ThreatOverride>;
-/** ThreatPreventionProfile defines an action for specific threat signatures or severity levels. */
-export interface ThreatPreventionProfile {
-  /** Optional. Configuration for overriding threats actions by severity match. */
-  severityOverrides?: SeverityOverrideList | undefined;
-  /** Optional. Configuration for overriding antivirus actions per protocol. */
-  antivirusOverrides?: AntivirusOverrideList | undefined;
-  /** Optional. Configuration for overriding threats actions by threat_id match. If a threat is matched both by configuration provided in severity_overrides and threat_overrides, the threat_overrides action is applied. */
-  threatOverrides?: ThreatOverrideList | undefined;
+export type WildfireInlineMlSettingsInlineMlConfigList =
+  Array<WildfireInlineMlSettingsInlineMlConfig>;
+/** Defines the settings for Advanced malware sandbox inline ML analysis. */
+export interface WildfireInlineMlSettings {
+  /** Optional. List of files to exclude from Advanced malware sandbox inline ML analysis. */
+  fileExceptions?: WildfireInlineMlFileExceptionList | undefined;
+  /** Optional. List of inline ML configurations to enable in Advanced malware sandbox inline ML analysis. */
+  inlineMlConfigs?: WildfireInlineMlSettingsInlineMlConfigList | undefined;
 }
-export type SecurityProfileTypeEnum =
-  | "PROFILE_TYPE_UNSPECIFIED"
-  | "THREAT_PREVENTION"
-  | "CUSTOM_MIRRORING"
-  | "CUSTOM_INTERCEPT"
-  | "URL_FILTERING"
-  | "WILDFIRE_ANALYSIS";
-/** CustomInterceptProfile defines in-band integration behavior (intercept). It is used by firewall rules with an APPLY_SECURITY_PROFILE_GROUP action. */
-export interface CustomInterceptProfile {
-  /** Required. The target InterceptEndpointGroup. When a firewall rule with this security profile attached matches a packet, the packet will be intercepted to the location-local target in this group. */
-  interceptEndpointGroup?: string | undefined;
-}
+export type WildfireInlineMlSettingsList = Array<WildfireInlineMlSettings>;
+export type WildfireInlineCloudAnalysisRuleDirectionEnum =
+  | "DIRECTION_UNSPECIFIED"
+  | "UPLOAD"
+  | "DOWNLOAD"
+  | "BOTH";
+export type WildfireInlineCloudAnalysisRuleFileSelectionModeEnum =
+  | "FILE_SELECTION_MODE_UNSPECIFIED"
+  | "ALL_FILE_TYPES"
+  | "CUSTOM_FILE_TYPES";
 export type WildfireInlineCloudAnalysisRuleCustomFileTypesFileTypesItemEnum =
   | "FILE_TYPE_UNSPECIFIED"
   | "PE";
@@ -584,144 +568,35 @@ export interface WildfireInlineCloudAnalysisRuleCustomFileTypes {
   /** Required. File types to be submitted for Advanced malware sandbox inline cloud analysis. */
   fileTypes?: WildfireInlineCloudAnalysisRuleCustomFileTypesFileTypesItemEnumList | undefined;
 }
-export type WildfireInlineCloudAnalysisRuleDirectionEnum =
-  | "DIRECTION_UNSPECIFIED"
-  | "UPLOAD"
-  | "DOWNLOAD"
-  | "BOTH";
 export type WildfireInlineCloudAnalysisRuleActionEnum =
   | "WILDFIRE_INLINE_CLOUD_ANALYSIS_ACTION_UNSPECIFIED"
   | "ALLOW"
   | "DENY"
   | "ALERT";
-export type WildfireInlineCloudAnalysisRuleFileSelectionModeEnum =
-  | "FILE_SELECTION_MODE_UNSPECIFIED"
-  | "ALL_FILE_TYPES"
-  | "CUSTOM_FILE_TYPES";
 /** The list of file type configurations to be scanned by Advanced malware sandbox inline cloud analysis. */
 export interface WildfireInlineCloudAnalysisRule {
-  /** Submit a custom list of file types for Advanced malware sandbox inline cloud analysis. */
-  customFileTypes?: WildfireInlineCloudAnalysisRuleCustomFileTypes | undefined;
   /** Required. Direction for the files to be analyzed by Advanced malware sandbox inline cloud analysis. */
   direction?: WildfireInlineCloudAnalysisRuleDirectionEnum | (string & {}) | undefined;
-  /** Required. Action to take when a threat is detected using Advanced malware sandbox inline cloud analysis. The default value is `DENY`. */
-  action?: WildfireInlineCloudAnalysisRuleActionEnum | (string & {}) | undefined;
   /** Required. File selection mode for Advanced malware sandbox inline cloud analysis. */
   fileSelectionMode?:
     | WildfireInlineCloudAnalysisRuleFileSelectionModeEnum
     | (string & {})
     | undefined;
+  /** Submit a custom list of file types for Advanced malware sandbox inline cloud analysis. */
+  customFileTypes?: WildfireInlineCloudAnalysisRuleCustomFileTypes | undefined;
+  /** Required. Action to take when a threat is detected using Advanced malware sandbox inline cloud analysis. The default value is `DENY`. */
+  action?: WildfireInlineCloudAnalysisRuleActionEnum | (string & {}) | undefined;
 }
 export type WildfireInlineCloudAnalysisRuleList = Array<WildfireInlineCloudAnalysisRule>;
-export type WildfireInlineMlOverrideActionEnum =
-  | "WILDFIRE_THREAT_ACTION_UNSPECIFIED"
-  | "WILDFIRE_DEFAULT_ACTION"
-  | "WILDFIRE_ALLOW"
-  | "WILDFIRE_ALERT"
-  | "WILDFIRE_DENY";
-export type WildfireInlineMlOverrideProtocolEnum =
-  | "WILDFIRE_PROTOCOL_UNSPECIFIED"
-  | "WILDFIRE_SMTP"
-  | "WILDFIRE_SMB"
-  | "WILDFIRE_POP3"
-  | "WILDFIRE_IMAP"
-  | "WILDFIRE_HTTP2"
-  | "WILDFIRE_HTTP"
-  | "WILDFIRE_FTP";
-/** Defines what action to take for Advanced malware sandbox inline ML threats per protocol. */
-export interface WildfireInlineMlOverride {
-  /** Required. The action to take for Advanced malware sandbox inline ML override. */
-  action?: WildfireInlineMlOverrideActionEnum | (string & {}) | undefined;
-  /** Required. Protocol to match for Advanced malware sandbox inline ML override. */
-  protocol?: WildfireInlineMlOverrideProtocolEnum | (string & {}) | undefined;
-}
-export type WildfireInlineMlOverrideList = Array<WildfireInlineMlOverride>;
-export type WildfireThreatOverrideActionEnum =
-  | "WILDFIRE_THREAT_ACTION_UNSPECIFIED"
-  | "WILDFIRE_DEFAULT_ACTION"
-  | "WILDFIRE_ALLOW"
-  | "WILDFIRE_ALERT"
-  | "WILDFIRE_DENY";
-/** Defines what action to take for a specific Advanced malware sandbox `threat_id` match. */
-export interface WildfireThreatOverride {
-  /** Required. Threat action override. */
-  action?: WildfireThreatOverrideActionEnum | (string & {}) | undefined;
-  /** Required. Threat ID to match. */
-  threatId?: string | undefined;
-}
-export type WildfireThreatOverrideList = Array<WildfireThreatOverride>;
-/** Defines the file to exclude from Advanced malware sandbox inline ML analysis. */
-export interface WildfireInlineMlFileException {
-  /** Required. Machine learning partial hash of the file to exclude from Advanced malware sandbox inline ML analysis. */
-  partialHash?: string | undefined;
-  /** Optional. Name of the file to exclude from Advanced malware sandbox inline ML analysis. */
-  filename?: string | undefined;
-}
-export type WildfireInlineMlFileExceptionList = Array<WildfireInlineMlFileException>;
-export type WildfireInlineMlSettingsInlineMlConfigActionEnum =
-  | "INLINE_ML_ACTION_UNSPECIFIED"
-  | "DISABLE"
-  | "ALERT"
-  | "ENABLE";
-export type WildfireInlineMlSettingsInlineMlConfigFileTypeEnum =
-  | "INLINE_ML_CONFIG_UNSPECIFIED"
-  | "WINDOWS_EXECUTABLE"
-  | "POWERSHELL_SCRIPT1"
-  | "POWERSHELL_SCRIPT2"
-  | "ELF"
-  | "MS_OFFICE"
-  | "SHELL"
-  | "OOXML"
-  | "MACHO";
-/** Configuration for Advanced malware sandbox inline ML analysis per file type. */
-export interface WildfireInlineMlSettingsInlineMlConfig {
-  /** Required. Action to take when a threat is detected using inline ML. */
-  action?: WildfireInlineMlSettingsInlineMlConfigActionEnum | (string & {}) | undefined;
-  /** Required. File type to configure inline ML for. */
-  fileType?: WildfireInlineMlSettingsInlineMlConfigFileTypeEnum | (string & {}) | undefined;
-}
-export type WildfireInlineMlSettingsInlineMlConfigList =
-  Array<WildfireInlineMlSettingsInlineMlConfig>;
-/** Defines the settings for Advanced malware sandbox inline ML analysis. */
-export interface WildfireInlineMlSettings {
-  /** Optional. List of files to exclude from Advanced malware sandbox inline ML analysis. */
-  fileExceptions?: WildfireInlineMlFileExceptionList | undefined;
-  /** Optional. List of inline ML configurations to enable in Advanced malware sandbox inline ML analysis. */
-  inlineMlConfigs?: WildfireInlineMlSettingsInlineMlConfigList | undefined;
-}
-export type WildfireOverrideActionEnum =
-  | "WILDFIRE_THREAT_ACTION_UNSPECIFIED"
-  | "WILDFIRE_DEFAULT_ACTION"
-  | "WILDFIRE_ALLOW"
-  | "WILDFIRE_ALERT"
-  | "WILDFIRE_DENY";
-export type WildfireOverrideProtocolEnum =
-  | "WILDFIRE_PROTOCOL_UNSPECIFIED"
-  | "WILDFIRE_SMTP"
-  | "WILDFIRE_SMB"
-  | "WILDFIRE_POP3"
-  | "WILDFIRE_IMAP"
-  | "WILDFIRE_HTTP2"
-  | "WILDFIRE_HTTP"
-  | "WILDFIRE_FTP";
-/** Defines what action to take for Advanced malware sandbox threats per protocol. */
-export interface WildfireOverride {
-  /** Required. Threat action override. For some threat types, only a subset of actions applies. */
-  action?: WildfireOverrideActionEnum | (string & {}) | undefined;
-  /** Required. Protocol to match. */
-  protocol?: WildfireOverrideProtocolEnum | (string & {}) | undefined;
-}
-export type WildfireOverrideList = Array<WildfireOverride>;
-export type WildfireInlineMlSettingsList = Array<WildfireInlineMlSettings>;
-export type WildfireSubmissionRuleFileSelectionModeEnum =
-  | "FILE_SELECTION_MODE_UNSPECIFIED"
-  | "ALL_FILE_TYPES"
-  | "CUSTOM_FILE_TYPES";
 export type WildfireSubmissionRuleDirectionEnum =
   | "DIRECTION_UNSPECIFIED"
   | "UPLOAD"
   | "DOWNLOAD"
   | "BOTH";
+export type WildfireSubmissionRuleFileSelectionModeEnum =
+  | "FILE_SELECTION_MODE_UNSPECIFIED"
+  | "ALL_FILE_TYPES"
+  | "CUSTOM_FILE_TYPES";
 export type WildfireSubmissionRuleCustomFileTypesFileTypesItemEnum =
   | "FILE_TYPE_UNSPECIFIED"
   | "APK"
@@ -744,42 +619,167 @@ export interface WildfireSubmissionRuleCustomFileTypes {
 }
 /** Defines the file types to be submitted for Advanced malware sandbox analysis and the direction of the traffic. */
 export interface WildfireSubmissionRule {
-  /** Required. File selection mode for Advanced malware sandbox analysis. */
-  fileSelectionMode?: WildfireSubmissionRuleFileSelectionModeEnum | (string & {}) | undefined;
   /** Required. Direction for the files to be analyzed by Advanced malware sandbox. */
   direction?: WildfireSubmissionRuleDirectionEnum | (string & {}) | undefined;
+  /** Required. File selection mode for Advanced malware sandbox analysis. */
+  fileSelectionMode?: WildfireSubmissionRuleFileSelectionModeEnum | (string & {}) | undefined;
   /** Submit a custom list of file types for Advanced malware sandbox analysis. */
   customFileTypes?: WildfireSubmissionRuleCustomFileTypes | undefined;
 }
 export type WildfireSubmissionRuleList = Array<WildfireSubmissionRule>;
+export type WildfireInlineMlOverrideProtocolEnum =
+  | "WILDFIRE_PROTOCOL_UNSPECIFIED"
+  | "WILDFIRE_SMTP"
+  | "WILDFIRE_SMB"
+  | "WILDFIRE_POP3"
+  | "WILDFIRE_IMAP"
+  | "WILDFIRE_HTTP2"
+  | "WILDFIRE_HTTP"
+  | "WILDFIRE_FTP";
+export type WildfireInlineMlOverrideActionEnum =
+  | "WILDFIRE_THREAT_ACTION_UNSPECIFIED"
+  | "WILDFIRE_DEFAULT_ACTION"
+  | "WILDFIRE_ALLOW"
+  | "WILDFIRE_ALERT"
+  | "WILDFIRE_DENY";
+/** Defines what action to take for Advanced malware sandbox inline ML threats per protocol. */
+export interface WildfireInlineMlOverride {
+  /** Required. Protocol to match for Advanced malware sandbox inline ML override. */
+  protocol?: WildfireInlineMlOverrideProtocolEnum | (string & {}) | undefined;
+  /** Required. The action to take for Advanced malware sandbox inline ML override. */
+  action?: WildfireInlineMlOverrideActionEnum | (string & {}) | undefined;
+}
+export type WildfireInlineMlOverrideList = Array<WildfireInlineMlOverride>;
+export type WildfireThreatOverrideActionEnum =
+  | "WILDFIRE_THREAT_ACTION_UNSPECIFIED"
+  | "WILDFIRE_DEFAULT_ACTION"
+  | "WILDFIRE_ALLOW"
+  | "WILDFIRE_ALERT"
+  | "WILDFIRE_DENY";
+/** Defines what action to take for a specific Advanced malware sandbox `threat_id` match. */
+export interface WildfireThreatOverride {
+  /** Required. Threat ID to match. */
+  threatId?: string | undefined;
+  /** Required. Threat action override. */
+  action?: WildfireThreatOverrideActionEnum | (string & {}) | undefined;
+}
+export type WildfireThreatOverrideList = Array<WildfireThreatOverride>;
 /** `WildfireAnalysisProfile` defines Palo Alto Networks WildFire behavior. */
 export interface WildfireAnalysisProfile {
-  /** Optional. Configuration for Advanced malware sandbox inline cloud analysis. */
-  wildfireInlineCloudAnalysisRules?: WildfireInlineCloudAnalysisRuleList | undefined;
-  /** Optional. Configuration for overriding inline ML Advanced malware sandbox actions per protocol. */
-  wildfireInlineMlOverrides?: WildfireInlineMlOverrideList | undefined;
-  /** Optional. Configuration for overriding the Advanced malware sandbox threat action by `threat_id` match. */
-  wildfireThreatOverrides?: WildfireThreatOverrideList | undefined;
-  /** Optional. Settings for Advanced malware sandbox inline ML analysis. */
-  wildfireInlineMlSetting?: WildfireInlineMlSettings | undefined;
+  /** Optional. Whether to hold the transfer of a file while the Advanced malware sandbox real-time signature cloud performs a signature lookup. The default value is `false`. */
+  wildfireRealtimeLookup?: boolean | undefined;
   /** Optional. Configuration for overriding Advanced malware sandbox actions per protocol. */
   wildfireOverrides?: WildfireOverrideList | undefined;
   /** Optional. Deprecated: Use `wildfire_inline_ml_setting` instead. Settings for Advanced malware sandbox inline ML analysis. */
   wildfireInlineMlSettings?: WildfireInlineMlSettingsList | undefined;
+  /** Optional. Configuration for Advanced malware sandbox inline cloud analysis. */
+  wildfireInlineCloudAnalysisRules?: WildfireInlineCloudAnalysisRuleList | undefined;
+  /** Optional. Settings for Advanced malware sandbox inline ML analysis. */
+  wildfireInlineMlSetting?: WildfireInlineMlSettings | undefined;
   /** Optional. Configurations for Advanced malware sandbox (WildFire) file submissions. */
   wildfireSubmissionRules?: WildfireSubmissionRuleList | undefined;
-  /** Optional. Whether to hold the transfer of a file while the Advanced malware sandbox real-time signature cloud performs a signature lookup. The default value is `false`. */
-  wildfireRealtimeLookup?: boolean | undefined;
+  /** Optional. Configuration for overriding inline ML Advanced malware sandbox actions per protocol. */
+  wildfireInlineMlOverrides?: WildfireInlineMlOverrideList | undefined;
+  /** Optional. Configuration for overriding the Advanced malware sandbox threat action by `threat_id` match. */
+  wildfireThreatOverrides?: WildfireThreatOverrideList | undefined;
 }
+export type SeverityOverrideActionEnum =
+  | "THREAT_ACTION_UNSPECIFIED"
+  | "DEFAULT_ACTION"
+  | "ALLOW"
+  | "ALERT"
+  | "DENY";
+export type SeverityOverrideSeverityEnum =
+  | "SEVERITY_UNSPECIFIED"
+  | "INFORMATIONAL"
+  | "LOW"
+  | "MEDIUM"
+  | "HIGH"
+  | "CRITICAL";
+/** Defines what action to take for a specific severity match. */
+export interface SeverityOverride {
+  /** Required. Threat action override. */
+  action?: SeverityOverrideActionEnum | (string & {}) | undefined;
+  /** Required. Severity level to match. */
+  severity?: SeverityOverrideSeverityEnum | (string & {}) | undefined;
+}
+export type SeverityOverrideList = Array<SeverityOverride>;
+export type ThreatOverrideTypeEnum =
+  | "THREAT_TYPE_UNSPECIFIED"
+  | "UNKNOWN"
+  | "VULNERABILITY"
+  | "ANTIVIRUS"
+  | "SPYWARE"
+  | "DNS";
+export type ThreatOverrideActionEnum =
+  | "THREAT_ACTION_UNSPECIFIED"
+  | "DEFAULT_ACTION"
+  | "ALLOW"
+  | "ALERT"
+  | "DENY";
+/** Defines what action to take for a specific threat_id match. */
+export interface ThreatOverride {
+  /** Output only. Type of the threat (read only). */
+  type?: ThreatOverrideTypeEnum | (string & {}) | undefined;
+  /** Required. Vendor-specific ID of a threat to override. */
+  threatId?: string | undefined;
+  /** Required. Threat action override. For some threat types, only a subset of actions applies. */
+  action?: ThreatOverrideActionEnum | (string & {}) | undefined;
+}
+export type ThreatOverrideList = Array<ThreatOverride>;
+export type AntivirusOverrideActionEnum =
+  | "THREAT_ACTION_UNSPECIFIED"
+  | "DEFAULT_ACTION"
+  | "ALLOW"
+  | "ALERT"
+  | "DENY";
+export type AntivirusOverrideProtocolEnum =
+  | "PROTOCOL_UNSPECIFIED"
+  | "SMTP"
+  | "SMB"
+  | "POP3"
+  | "IMAP"
+  | "HTTP2"
+  | "HTTP"
+  | "FTP";
+/** Defines what action to take for antivirus threats per protocol. */
+export interface AntivirusOverride {
+  /** Required. Threat action override. For some threat types, only a subset of actions applies. */
+  action?: AntivirusOverrideActionEnum | (string & {}) | undefined;
+  /** Required. Protocol to match. */
+  protocol?: AntivirusOverrideProtocolEnum | (string & {}) | undefined;
+}
+export type AntivirusOverrideList = Array<AntivirusOverride>;
+/** ThreatPreventionProfile defines an action for specific threat signatures or severity levels. */
+export interface ThreatPreventionProfile {
+  /** Optional. Configuration for overriding threats actions by severity match. */
+  severityOverrides?: SeverityOverrideList | undefined;
+  /** Optional. Configuration for overriding threats actions by threat_id match. If a threat is matched both by configuration provided in severity_overrides and threat_overrides, the threat_overrides action is applied. */
+  threatOverrides?: ThreatOverrideList | undefined;
+  /** Optional. Configuration for overriding antivirus actions per protocol. */
+  antivirusOverrides?: AntivirusOverrideList | undefined;
+}
+/** CustomInterceptProfile defines in-band integration behavior (intercept). It is used by firewall rules with an APPLY_SECURITY_PROFILE_GROUP action. */
+export interface CustomInterceptProfile {
+  /** Required. The target InterceptEndpointGroup. When a firewall rule with this security profile attached matches a packet, the packet will be intercepted to the location-local target in this group. */
+  interceptEndpointGroup?: string | undefined;
+}
+export type SecurityProfileTypeEnum =
+  | "PROFILE_TYPE_UNSPECIFIED"
+  | "THREAT_PREVENTION"
+  | "CUSTOM_MIRRORING"
+  | "CUSTOM_INTERCEPT"
+  | "URL_FILTERING"
+  | "WILDFIRE_ANALYSIS";
 export type UrlFilterFilteringActionEnum = "URL_FILTERING_ACTION_UNSPECIFIED" | "ALLOW" | "DENY";
 /** A URL filter defines an action to take for some URL match. */
 export interface UrlFilter {
+  /** Required. The action taken when this filter is applied. */
+  filteringAction?: UrlFilterFilteringActionEnum | (string & {}) | undefined;
   /** Required. The list of strings that a URL must match with for this filter to be applied. */
   urls?: StringList | undefined;
   /** Required. The priority of this filter within the URL Filtering Profile. Lower integers indicate higher priorities. The priority of a filter must be unique within a URL Filtering Profile. */
   priority?: number | undefined;
-  /** Required. The action taken when this filter is applied. */
-  filteringAction?: UrlFilterFilteringActionEnum | (string & {}) | undefined;
 }
 export type UrlFilterList = Array<UrlFilter>;
 /** UrlFilteringProfile defines filters based on URL. */
@@ -789,38 +789,38 @@ export interface UrlFilteringProfile {
 }
 /** A resource that defines the behavior for one of many `ProfileType` values. */
 export interface SecurityProfile {
-  /** Output only. Resource creation timestamp. */
-  createTime?: string | undefined;
   /** Output only. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
   etag?: string | undefined;
+  /** Output only. Resource creation timestamp. */
+  createTime?: string | undefined;
   /** Output only. Last resource update timestamp. */
   updateTime?: string | undefined;
-  /** Optional. Labels as key-value pairs. */
-  labels?: StringMap | undefined;
-  /** Optional. An optional description of the profile. The maximum length is 512 characters. */
-  description?: string | undefined;
   /** The custom network security out-of-band integration configuration for the `SecurityProfile`. */
   customMirroringProfile?: CustomMirroringProfile | undefined;
-  /** The threat prevention configuration for the `SecurityProfile`. */
-  threatPreventionProfile?: ThreatPreventionProfile | undefined;
-  /** Immutable. Identifier. Name of the `SecurityProfile` resource. Format: `organizations/{organization}/locations/{location}/securityProfiles/{security_profile}` or `projects/{project}/locations/{location}/securityProfiles/{security_profile}`. */
-  name?: string | undefined;
-  /** Immutable. The single `ProfileType` that the `SecurityProfile` resource configures. */
-  type?: SecurityProfileTypeEnum | (string & {}) | undefined;
-  /** The custom network security in-band integration configuration for the `SecurityProfile`. */
-  customInterceptProfile?: CustomInterceptProfile | undefined;
   /** The Advanced malware sandbox analysis configuration for the `SecurityProfile`. */
   wildfireAnalysisProfile?: WildfireAnalysisProfile | undefined;
+  /** The threat prevention configuration for the `SecurityProfile`. */
+  threatPreventionProfile?: ThreatPreventionProfile | undefined;
+  /** The custom network security in-band integration configuration for the `SecurityProfile`. */
+  customInterceptProfile?: CustomInterceptProfile | undefined;
+  /** Optional. Labels as key-value pairs. */
+  labels?: StringMap | undefined;
+  /** Immutable. The single `ProfileType` that the `SecurityProfile` resource configures. */
+  type?: SecurityProfileTypeEnum | (string & {}) | undefined;
   /** The URL filtering configuration for the `SecurityProfile`. */
   urlFilteringProfile?: UrlFilteringProfile | undefined;
+  /** Immutable. Identifier. Name of the `SecurityProfile` resource. Format: `organizations/{organization}/locations/{location}/securityProfiles/{security_profile}` or `projects/{project}/locations/{location}/securityProfiles/{security_profile}`. */
+  name?: string | undefined;
+  /** Optional. An optional description of the profile. The maximum length is 512 characters. */
+  description?: string | undefined;
 }
 export interface CreateOrganizationsLocationsSecurityProfilesRequest extends SecurityProfile {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Short name of the `SecurityProfile` resource to be created. This value must be 1 to 63 characters long, contain only lowercase letters, numbers, and hyphens, and must not start with a number. For example, `security-profile1`. */
-  securityProfileId?: string | undefined;
   /** Required. The parent resource of the `SecurityProfile`. Format: `organizations/{organization}/locations/{location}` or `projects/{project}/locations/{location}`. */
   parent: string;
+  /** Required. Short name of the `SecurityProfile` resource to be created. This value must be 1 to 63 characters long, contain only lowercase letters, numbers, and hyphens, and must not start with a number. For example, `security-profile1`. */
+  securityProfileId?: string | undefined;
 }
 export interface CreateProjectsLocationsAddressGroupsRequest extends AddressGroup {
   /** Selector specifying which fields to include in a partial response. */
@@ -833,24 +833,24 @@ export interface CreateProjectsLocationsAddressGroupsRequest extends AddressGrou
   parent: string;
 }
 export type AuthorizationPolicyActionEnum = "ACTION_UNSPECIFIED" | "ALLOW" | "DENY";
-export type IntegerList = Array<number>;
 /** Specification of HTTP header match attributes. */
 export interface HttpHeaderMatch {
-  /** Required. The value of the header must match the regular expression specified in regexMatch. For regular expression grammar, please see: en.cppreference.com/w/cpp/regex/ecmascript For matching against a port specified in the HTTP request, use a headerMatch with headerName set to Host and a regular expression that satisfies the RFC2616 Host header's port specifier. */
-  regexMatch?: string | undefined;
   /** Required. The name of the HTTP header to match. For matching against the HTTP request's authority, use a headerMatch with the header name ":authority". For matching a request's method, use the headerName ":method". */
   headerName?: string | undefined;
+  /** Required. The value of the header must match the regular expression specified in regexMatch. For regular expression grammar, please see: en.cppreference.com/w/cpp/regex/ecmascript For matching against a port specified in the HTTP request, use a headerMatch with headerName set to Host and a regular expression that satisfies the RFC2616 Host header's port specifier. */
+  regexMatch?: string | undefined;
 }
+export type IntegerList = Array<number>;
 /** Specification of traffic destination attributes. */
 export interface Destination {
   /** Optional. A list of HTTP methods to match. At least one method should match. Should not be set for gRPC services. */
   methods?: StringList | undefined;
+  /** Optional. Match against key:value pair in http header. Provides a flexible match based on HTTP headers, for potentially advanced use cases. At least one header should match. Avoid using header matches to make authorization decisions unless there is a strong guarantee that requests arrive through a trusted client or proxy. */
+  httpHeaderMatch?: HttpHeaderMatch | undefined;
   /** Required. List of host names to match. Matched against the ":authority" header in http requests. At least one host should match. Each host can be an exact match, or a prefix match (example "mydomain.*") or a suffix match (example "*.myorg.com") or a presence (any) match "*". */
   hosts?: StringList | undefined;
   /** Required. List of destination ports to match. At least one port should match. */
   ports?: IntegerList | undefined;
-  /** Optional. Match against key:value pair in http header. Provides a flexible match based on HTTP headers, for potentially advanced use cases. At least one header should match. Avoid using header matches to make authorization decisions unless there is a strong guarantee that requests arrive through a trusted client or proxy. */
-  httpHeaderMatch?: HttpHeaderMatch | undefined;
 }
 export type DestinationList = Array<Destination>;
 /** Specification of traffic source attributes. */
@@ -871,20 +871,20 @@ export interface Rule {
 export type RuleList = Array<Rule>;
 /** AuthorizationPolicy is a resource that specifies how a server should authorize incoming connections. This resource in itself does not change the configuration unless it's attached to a target https proxy or endpoint config selector resource. */
 export interface AuthorizationPolicy {
-  /** Required. The action to take when a rule match is found. Possible values are "ALLOW" or "DENY". */
-  action?: AuthorizationPolicyActionEnum | (string & {}) | undefined;
-  /** Optional. Free-text description of the resource. */
-  description?: string | undefined;
   /** Output only. The timestamp when the resource was created. */
   createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
+  /** Required. The action to take when a rule match is found. Possible values are "ALLOW" or "DENY". */
+  action?: AuthorizationPolicyActionEnum | (string & {}) | undefined;
   /** Required. Name of the AuthorizationPolicy resource. It matches pattern `projects/{project}/locations/{location}/authorizationPolicies/`. */
   name?: string | undefined;
+  /** Optional. Free-text description of the resource. */
+  description?: string | undefined;
   /** Optional. List of rules to match. Note that at least one of the rules must match in order for the action specified in the 'action' field to be taken. A rule is a match if there is a matching source and destination. If left blank, the action specified in the `action` field will be applied on every request. */
   rules?: RuleList | undefined;
   /** Optional. Set of label tags associated with the AuthorizationPolicy resource. */
   labels?: StringMap | undefined;
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsAuthorizationPoliciesRequest extends AuthorizationPolicy {
   /** Selector specifying which fields to include in a partial response. */
@@ -894,22 +894,20 @@ export interface CreateProjectsLocationsAuthorizationPoliciesRequest extends Aut
   /** Required. Short name of the AuthorizationPolicy resource to be created. This value should be 1-63 characters long, containing only letters, numbers, hyphens, and underscores, and should not start with a number. E.g. "authz_policy". */
   authorizationPolicyId?: string | undefined;
 }
-/** Represents a range of IP Addresses. */
-export interface AuthzPolicyAuthzRuleIpBlock {
-  /** Required. The address prefix. */
-  prefix?: string | undefined;
-  /** Required. The length of the address range. */
-  length?: number | undefined;
-}
-export type AuthzPolicyAuthzRuleIpBlockList = Array<AuthzPolicyAuthzRuleIpBlock>;
+export type AuthzPolicyActionEnum =
+  | "AUTHZ_ACTION_UNSPECIFIED"
+  | "ALLOW"
+  | "DENY"
+  | "CUSTOM"
+  | "DENY_BY_DEFAULT";
 /** Determines how a string value should be matched. */
 export interface AuthzPolicyAuthzRuleStringMatch {
   /** If true, indicates the exact/prefix/suffix/contains matching should be case insensitive. For example, the matcher ``data`` will match both input string ``Data`` and ``data`` if set to true. */
   ignoreCase?: boolean | undefined;
-  /** The input string must have the substring specified here. Note: empty contains match is not allowed, please use regex instead. Examples: * ``abc`` matches the value ``xyz.abc.def`` */
-  contains?: string | undefined;
   /** The input string must match exactly the string specified here. Examples: * ``abc`` only matches the value ``abc``. */
   exact?: string | undefined;
+  /** The input string must have the substring specified here. Note: empty contains match is not allowed, please use regex instead. Examples: * ``abc`` matches the value ``xyz.abc.def`` */
+  contains?: string | undefined;
   /** The input string must have the prefix specified here. Note: empty prefix is not allowed, please use regex instead. Examples: * ``abc`` matches the value ``abc.xyz`` */
   prefix?: string | undefined;
   /** The input string must have the suffix specified here. Note: empty prefix is not allowed, please use regex instead. Examples: * ``abc`` matches the value ``xyz.abc`` */
@@ -931,6 +929,14 @@ export interface AuthzPolicyAuthzRulePrincipal {
     | undefined;
 }
 export type AuthzPolicyAuthzRulePrincipalList = Array<AuthzPolicyAuthzRulePrincipal>;
+/** Represents a range of IP Addresses. */
+export interface AuthzPolicyAuthzRuleIpBlock {
+  /** Required. The address prefix. */
+  prefix?: string | undefined;
+  /** Required. The length of the address range. */
+  length?: number | undefined;
+}
+export type AuthzPolicyAuthzRuleIpBlockList = Array<AuthzPolicyAuthzRuleIpBlock>;
 /** Describes a set of resource tag value permanent IDs to match against the resource manager tags value associated with the source VM of a request. */
 export interface AuthzPolicyAuthzRuleRequestResourceTagValueIdSet {
   /** Required. A list of resource tag value permanent IDs to match against the resource manager tags value associated with the source VM of a request. The match follows AND semantics which means all the ids must match. Limited to 5 ids in the Tag value id set. */
@@ -946,10 +952,10 @@ export interface AuthzPolicyAuthzRuleRequestResource {
 export type AuthzPolicyAuthzRuleRequestResourceList = Array<AuthzPolicyAuthzRuleRequestResource>;
 /** Describes the properties of a single source. */
 export interface AuthzPolicyAuthzRuleFromRequestSource {
-  /** Optional. A list of IP addresses or IP address ranges to match against the source IP address of the request. Limited to 10 ip_blocks per Authorization Policy */
-  ipBlocks?: AuthzPolicyAuthzRuleIpBlockList | undefined;
   /** Optional. A list of identities derived from the client's certificate. This field will not match on a request unless frontend mutual TLS is enabled for the forwarding rule or Gateway and the client certificate has been successfully validated by mTLS. Each identity is a string whose value is matched against a list of URI SANs, DNS Name SANs, or the common name in the client's certificate. A match happens when any principal matches with the rule. Limited to 50 principals per Authorization Policy for regional internal Application Load Balancers, regional external Application Load Balancers, cross-region internal Application Load Balancers, and Cloud Service Mesh while 25 principals per Authorization Policy for global external Application Load Balancers. */
   principals?: AuthzPolicyAuthzRulePrincipalList | undefined;
+  /** Optional. A list of IP addresses or IP address ranges to match against the source IP address of the request. Limited to 10 ip_blocks per Authorization Policy */
+  ipBlocks?: AuthzPolicyAuthzRuleIpBlockList | undefined;
   /** Optional. A list of resources to match against the resource of the source VM of a request. Limited to 10 resources per Authorization Policy. */
   resources?: AuthzPolicyAuthzRuleRequestResourceList | undefined;
 }
@@ -1005,14 +1011,14 @@ export interface AuthzPolicyAuthzRuleToRequestOperation {
   mcp?: AuthzPolicyAuthzRuleToRequestOperationMCP | undefined;
   /** Optional. A list of HTTP Hosts to match against. The match can be one of exact, prefix, suffix, or contains (substring match). Matches are always case sensitive unless the ignoreCase is set. Limited to 10 hosts per Authorization Policy. */
   hosts?: AuthzPolicyAuthzRuleStringMatchList | undefined;
-  /** Optional. A list of headers to match against in http header. */
-  headerSet?: AuthzPolicyAuthzRuleToRequestOperationHeaderSet | undefined;
   /** Optional. A list of paths to match against. The match can be one of exact, prefix, suffix, or contains (substring match). Matches are always case sensitive unless the ignoreCase is set. Limited to 10 paths per Authorization Policy. Note that this path match includes the query parameters. For gRPC services, this should be a fully-qualified name of the form /package.service/method. */
   paths?: AuthzPolicyAuthzRuleStringMatchList | undefined;
-  /** Optional. A list of HTTP methods to match against. Each entry must be a valid HTTP method name (GET, PUT, POST, HEAD, PATCH, DELETE, OPTIONS). It only allows exact match and is always case sensitive. Limited to 10 methods per Authorization Policy. */
-  methods?: StringList | undefined;
   /** Optional. A list of SNIs to match against. The match can be one of exact, prefix, suffix, or contains (substring match). If there is no SNI (i.e. plaintext HTTP traffic), the request will be denied. Matches are always case sensitive unless the ignoreCase is set. Limited to 10 SNIs per Authorization Policy. */
   snis?: AuthzPolicyAuthzRuleStringMatchList | undefined;
+  /** Optional. A list of headers to match against in http header. */
+  headerSet?: AuthzPolicyAuthzRuleToRequestOperationHeaderSet | undefined;
+  /** Optional. A list of HTTP methods to match against. Each entry must be a valid HTTP method name (GET, PUT, POST, HEAD, PATCH, DELETE, OPTIONS). It only allows exact match and is always case sensitive. Limited to 10 methods per Authorization Policy. */
+  methods?: StringList | undefined;
 }
 export type AuthzPolicyAuthzRuleToRequestOperationList =
   Array<AuthzPolicyAuthzRuleToRequestOperation>;
@@ -1027,32 +1033,30 @@ export interface AuthzPolicyAuthzRuleTo {
 export interface AuthzPolicyAuthzRule {
   /** Optional. Describes properties of a source of a request. */
   from?: AuthzPolicyAuthzRuleFrom | undefined;
-  /** Optional. CEL expression that describes the conditions to be satisfied for the action. The result of the CEL expression is ANDed with the from and to. Refer to the CEL language reference for a list of available attributes. */
-  when?: string | undefined;
   /** Optional. Describes properties of a target of a request. */
   to?: AuthzPolicyAuthzRuleTo | undefined;
+  /** Optional. CEL expression that describes the conditions to be satisfied for the action. The result of the CEL expression is ANDed with the from and to. Refer to the CEL language reference for a list of available attributes. */
+  when?: string | undefined;
 }
 export type AuthzPolicyAuthzRuleList = Array<AuthzPolicyAuthzRule>;
-/** Optional. Delegates authorization decisions to Cloud IAP. Applicable only for managed load balancers. Enabling Cloud IAP at the AuthzPolicy level is not compatible with Cloud IAP settings in the BackendService. Enabling IAP in both places will result in request failure. Ensure that IAP is enabled in either the AuthzPolicy or the BackendService but not in both places. */
-export type AuthzPolicyCustomProviderCloudIap = CancelOperationRequest;
 /** Optional. Delegate authorization decision to user authored extension. Only one of cloudIap or authzExtension can be specified. */
 export interface AuthzPolicyCustomProviderAuthzExtension {
   /** Required. A list of references to authorization extensions that will be invoked for requests matching this policy. Limited to 1 custom provider. */
   resources?: StringList | undefined;
 }
+/** Optional. Delegates authorization decisions to Cloud IAP. Applicable only for managed load balancers. Enabling Cloud IAP at the AuthzPolicy level is not compatible with Cloud IAP settings in the BackendService. Enabling IAP in both places will result in request failure. Ensure that IAP is enabled in either the AuthzPolicy or the BackendService but not in both places. */
+export type AuthzPolicyCustomProviderCloudIap = CancelOperationRequest;
 /** Allows delegating authorization decisions to Cloud IAP or to Service Extensions. */
 export interface AuthzPolicyCustomProvider {
-  /** Optional. Delegates authorization decisions to Cloud IAP. Applicable only for managed load balancers. Enabling Cloud IAP at the AuthzPolicy level is not compatible with Cloud IAP settings in the BackendService. Enabling IAP in both places will result in request failure. Ensure that IAP is enabled in either the AuthzPolicy or the BackendService but not in both places. */
-  cloudIap?: CancelOperationRequest | undefined;
   /** Optional. Delegate authorization decision to user authored Service Extension. Only one of cloudIap or authzExtension can be specified. */
   authzExtension?: AuthzPolicyCustomProviderAuthzExtension | undefined;
+  /** Optional. Delegates authorization decisions to Cloud IAP. Applicable only for managed load balancers. Enabling Cloud IAP at the AuthzPolicy level is not compatible with Cloud IAP settings in the BackendService. Enabling IAP in both places will result in request failure. Ensure that IAP is enabled in either the AuthzPolicy or the BackendService but not in both places. */
+  cloudIap?: CancelOperationRequest | undefined;
 }
-export type AuthzPolicyActionEnum =
-  | "AUTHZ_ACTION_UNSPECIFIED"
-  | "ALLOW"
-  | "DENY"
-  | "CUSTOM"
-  | "DENY_BY_DEFAULT";
+export type AuthzPolicyPolicyProfileEnum =
+  | "POLICY_PROFILE_UNSPECIFIED"
+  | "REQUEST_AUTHZ"
+  | "CONTENT_AUTHZ";
 export type AuthzPolicyTargetLoadBalancingSchemeEnum =
   | "LOAD_BALANCING_SCHEME_UNSPECIFIED"
   | "INTERNAL_MANAGED"
@@ -1065,34 +1069,30 @@ export interface AuthzPolicyTarget {
   /** Required. A list of references to the Forwarding Rules, Secure Web Proxy Gateways, or Agent Gateways on which this policy will be applied. */
   resources?: StringList | undefined;
 }
-export type AuthzPolicyPolicyProfileEnum =
-  | "POLICY_PROFILE_UNSPECIFIED"
-  | "REQUEST_AUTHZ"
-  | "CONTENT_AUTHZ";
 /** `AuthzPolicy` is a resource that allows to forward traffic to a callout backend designed to scan the traffic for security purposes. */
 export interface AuthzPolicy {
-  /** Optional. A list of authorization HTTP rules to match against the incoming request. A policy match occurs when at least one HTTP rule matches the request or when no HTTP rules are specified in the policy. At least one HTTP Rule is required for Allow or Deny Action. Limited to 5 rules. */
-  httpRules?: AuthzPolicyAuthzRuleList | undefined;
-  /** Optional. A list of authorization network rules to match against the incoming request. A policy match occurs when at least one network rule matches the request. At least one network rule is required for Allow or Deny Action if no HTTP rules are provided. Network rules are mutually exclusive with HTTP rules. Limited to 5 rules. */
-  networkRules?: AuthzPolicyAuthzRuleList | undefined;
-  /** Required. Identifier. Name of the `AuthzPolicy` resource in the following format: `projects/{project}/locations/{location}/authzPolicies/{authz_policy}`. */
-  name?: string | undefined;
-  /** Optional. A human-readable description of the resource. */
-  description?: string | undefined;
-  /** Optional. Required if the action is `CUSTOM`. Allows delegating authorization decisions to Cloud IAP or to Service Extensions. One of `cloudIap` or `authzExtension` must be specified. */
-  customProvider?: AuthzPolicyCustomProvider | undefined;
   /** Required. Can be one of `ALLOW`, `DENY`, `CUSTOM`, `DENY_BY_DEFAULT`. When the action is `CUSTOM`, `customProvider` must be specified. When the action is `ALLOW`, only requests matching the policy will be allowed. When the action is `DENY`, only requests matching the policy will be denied. When the action is `DENY_BY_DEFAULT`, no `http_rules` or `network_rules` can be specified. When a request arrives, the policies are evaluated in the following order: 1. If there is a `CUSTOM` policy that matches the request, the `CUSTOM` policy is evaluated using the custom authorization providers and the request is denied if the provider rejects the request. 2. If there are any `DENY` policies that match the request, the request is denied. 3. If any of the `ALLOW` policies match the request, the request is allowed. 4. If a `DENY_BY_DEFAULT` policy is applied to the resource, the request is denied (unless it was explicitly allowed by a `CUSTOM` or `ALLOW` policy). 5. Else, the request is allowed by default if no other policies are configured. */
   action?: AuthzPolicyActionEnum | (string & {}) | undefined;
-  /** Optional. Set of labels associated with the `AuthzPolicy` resource. The format must comply with [the following requirements](/compute/docs/labeling-resources#requirements). */
-  labels?: StringMap | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** Required. Specifies the set of resources to which this policy should be applied to. */
-  target?: AuthzPolicyTarget | undefined;
+  /** Optional. A list of authorization network rules to match against the incoming request. A policy match occurs when at least one network rule matches the request. At least one network rule is required for Allow or Deny Action if no HTTP rules are provided. Network rules are mutually exclusive with HTTP rules. Limited to 5 rules. */
+  networkRules?: AuthzPolicyAuthzRuleList | undefined;
+  /** Optional. Required if the action is `CUSTOM`. Allows delegating authorization decisions to Cloud IAP or to Service Extensions. One of `cloudIap` or `authzExtension` must be specified. */
+  customProvider?: AuthzPolicyCustomProvider | undefined;
   /** Optional. Immutable. Defines the type of authorization being performed. If not specified, `REQUEST_AUTHZ` is applied. This field cannot be changed once AuthzPolicy is created. */
   policyProfile?: AuthzPolicyPolicyProfileEnum | (string & {}) | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
   /** Output only. The timestamp when the resource was updated. */
   updateTime?: string | undefined;
+  /** Optional. A list of authorization HTTP rules to match against the incoming request. A policy match occurs when at least one HTTP rule matches the request or when no HTTP rules are specified in the policy. At least one HTTP Rule is required for Allow or Deny Action. Limited to 5 rules. */
+  httpRules?: AuthzPolicyAuthzRuleList | undefined;
+  /** Required. Specifies the set of resources to which this policy should be applied to. */
+  target?: AuthzPolicyTarget | undefined;
+  /** Required. Identifier. Name of the `AuthzPolicy` resource in the following format: `projects/{project}/locations/{location}/authzPolicies/{authz_policy}`. */
+  name?: string | undefined;
+  /** Optional. Set of labels associated with the `AuthzPolicy` resource. The format must comply with [the following requirements](/compute/docs/labeling-resources#requirements). */
+  labels?: StringMap | undefined;
+  /** Optional. A human-readable description of the resource. */
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsAuthzPoliciesRequest extends AuthzPolicy {
   /** Selector specifying which fields to include in a partial response. */
@@ -1112,22 +1112,22 @@ export type BackendAuthenticationConfigWellKnownRootsEnum =
 export interface BackendAuthenticationConfig {
   /** Optional. A reference to a certificatemanager.googleapis.com.Certificate resource. This is a relative resource path following the form "projects/{project}/locations/{location}/certificates/{certificate}". Used by a BackendService to negotiate mTLS when the backend connection uses TLS and the backend requests a client certificate. Must have a CLIENT_AUTH scope. */
   clientCertificate?: string | undefined;
-  /** Set of label tags associated with the resource. */
-  labels?: StringMap | undefined;
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
-  /** Required. Name of the BackendAuthenticationConfig resource. It matches the pattern `projects/*\/locations/{location}/backendAuthenticationConfigs/{backend_authentication_config}` */
-  name?: string | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** Well known roots to use for server certificate validation. */
-  wellKnownRoots?: BackendAuthenticationConfigWellKnownRootsEnum | (string & {}) | undefined;
-  /** Optional. Free-text description of the resource. */
-  description?: string | undefined;
-  /** Output only. Etag of the resource. */
-  etag?: string | undefined;
   /** Optional. A reference to a TrustConfig resource from the certificatemanager.googleapis.com namespace. This is a relative resource path following the form "projects/{project}/locations/{location}/trustConfigs/{trust_config}". A BackendService uses the chain of trust represented by this TrustConfig, if specified, to validate the server certificates presented by the backend. Required unless wellKnownRoots is set to PUBLIC_ROOTS. */
   trustConfig?: string | undefined;
+  /** Well known roots to use for server certificate validation. */
+  wellKnownRoots?: BackendAuthenticationConfigWellKnownRootsEnum | (string & {}) | undefined;
+  /** Required. Name of the BackendAuthenticationConfig resource. It matches the pattern `projects/*\/locations/{location}/backendAuthenticationConfigs/{backend_authentication_config}` */
+  name?: string | undefined;
+  /** Optional. Free-text description of the resource. */
+  description?: string | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
+  /** Output only. Etag of the resource. */
+  etag?: string | undefined;
+  /** Set of label tags associated with the resource. */
+  labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsBackendAuthenticationConfigsRequest extends BackendAuthenticationConfig {
   /** Selector specifying which fields to include in a partial response. */
@@ -1147,6 +1147,13 @@ export interface CertificateProviderInstance {
   /** Required. Plugin instance name, used to locate and load CertificateProvider instance configuration. Set to "google_cloud_private_spiffe" to use Certificate Authority Service certificate provider instance. */
   pluginInstance?: string | undefined;
 }
+/** Specification of certificate provider. Defines the mechanism to obtain the certificate and private key for peer to peer authentication. */
+export interface GoogleCloudNetworksecurityV1beta1CertificateProvider {
+  /** gRPC specific configuration to access the gRPC server to obtain the cert and private key. */
+  grpcEndpoint?: GoogleCloudNetworksecurityV1beta1GrpcEndpoint | undefined;
+  /** The certificate provider instance specification that will be passed to the data plane, which will be used to load necessary credential information. */
+  certificateProviderInstance?: CertificateProviderInstance | undefined;
+}
 /** Specification of ValidationCA. Defines the mechanism to obtain the Certificate Authority certificate to validate the peer certificate. */
 export interface ValidationCA {
   /** gRPC specific configuration to access the gRPC server to obtain the CA certificate. */
@@ -1155,31 +1162,24 @@ export interface ValidationCA {
   certificateProviderInstance?: CertificateProviderInstance | undefined;
 }
 export type ValidationCAList = Array<ValidationCA>;
-/** Specification of certificate provider. Defines the mechanism to obtain the certificate and private key for peer to peer authentication. */
-export interface GoogleCloudNetworksecurityV1beta1CertificateProvider {
-  /** The certificate provider instance specification that will be passed to the data plane, which will be used to load necessary credential information. */
-  certificateProviderInstance?: CertificateProviderInstance | undefined;
-  /** gRPC specific configuration to access the gRPC server to obtain the cert and private key. */
-  grpcEndpoint?: GoogleCloudNetworksecurityV1beta1GrpcEndpoint | undefined;
-}
 /** ClientTlsPolicy is a resource that specifies how a client should authenticate connections to backends of a service. This resource itself does not affect configuration unless it is attached to a backend service resource. */
 export interface ClientTlsPolicy {
-  /** Required. Name of the ClientTlsPolicy resource. It matches the pattern `projects/{project}/locations/{location}/clientTlsPolicies/{client_tls_policy}` */
-  name?: string | undefined;
-  /** Optional. Defines the mechanism to obtain the Certificate Authority certificate to validate the server certificate. If empty, client does not validate the server certificate. */
-  serverValidationCa?: ValidationCAList | undefined;
-  /** Optional. Defines a mechanism to provision client identity (public and private keys) for peer to peer authentication. The presence of this dictates mTLS. */
-  clientCertificate?: GoogleCloudNetworksecurityV1beta1CertificateProvider | undefined;
-  /** Optional. Free-text description of the resource. */
-  description?: string | undefined;
-  /** Optional. Set of label tags associated with the resource. */
-  labels?: StringMap | undefined;
   /** Output only. The timestamp when the resource was created. */
   createTime?: string | undefined;
   /** Output only. The timestamp when the resource was updated. */
   updateTime?: string | undefined;
+  /** Optional. Free-text description of the resource. */
+  description?: string | undefined;
+  /** Optional. Defines a mechanism to provision client identity (public and private keys) for peer to peer authentication. The presence of this dictates mTLS. */
+  clientCertificate?: GoogleCloudNetworksecurityV1beta1CertificateProvider | undefined;
+  /** Optional. Set of label tags associated with the resource. */
+  labels?: StringMap | undefined;
+  /** Optional. Defines the mechanism to obtain the Certificate Authority certificate to validate the server certificate. If empty, client does not validate the server certificate. */
+  serverValidationCa?: ValidationCAList | undefined;
   /** Optional. Server Name Indication string to present to the server during TLS handshake. E.g: "secure.example.com". */
   sni?: string | undefined;
+  /** Required. Name of the ClientTlsPolicy resource. It matches the pattern `projects/{project}/locations/{location}/clientTlsPolicies/{client_tls_policy}` */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsClientTlsPoliciesRequest extends ClientTlsPolicy {
   /** Selector specifying which fields to include in a partial response. */
@@ -1192,18 +1192,18 @@ export interface CreateProjectsLocationsClientTlsPoliciesRequest extends ClientT
 export type DnsThreatDetectorProviderEnum = "PROVIDER_UNSPECIFIED" | "INFOBLOX";
 /** A DNS threat detector sends DNS query logs to a _provider_ that then analyzes the logs to identify threat events in the DNS queries. By default, all VPC networks in your projects are included. You can exclude specific networks by supplying `excluded_networks`. */
 export interface DnsThreatDetector {
-  /** Output only. Create time stamp. */
-  createTime?: string | undefined;
-  /** Immutable. Identifier. Name of the DnsThreatDetector resource. */
-  name?: string | undefined;
-  /** Output only. Update time stamp. */
-  updateTime?: string | undefined;
-  /** Optional. Any labels associated with the DnsThreatDetector, listed as key value pairs. */
-  labels?: StringMap | undefined;
   /** Required. The provider used for DNS threat analysis. */
   provider?: DnsThreatDetectorProviderEnum | (string & {}) | undefined;
+  /** Optional. Any labels associated with the DnsThreatDetector, listed as key value pairs. */
+  labels?: StringMap | undefined;
   /** Optional. A list of network resource names which aren't monitored by this DnsThreatDetector. Example: `projects/PROJECT_ID/global/networks/NETWORK_NAME`. */
   excludedNetworks?: StringList | undefined;
+  /** Output only. Create time stamp. */
+  createTime?: string | undefined;
+  /** Output only. Update time stamp. */
+  updateTime?: string | undefined;
+  /** Immutable. Identifier. Name of the DnsThreatDetector resource. */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsDnsThreatDetectorsRequest extends DnsThreatDetector {
   /** Selector specifying which fields to include in a partial response. */
@@ -1222,26 +1222,26 @@ export type FirewallEndpointAssociationStateEnum =
   | "ORPHAN";
 /** Message describing a firewall endpoint association. */
 export interface FirewallEndpointAssociation {
-  /** Output only. Update timestamp. */
-  updateTime?: string | undefined;
-  /** Output only. Create timestamp. */
-  createTime?: string | undefined;
-  /** Output only. Whether reconciliation is in progress. */
-  reconciling?: boolean | undefined;
-  /** Immutable. Identifier. The name of the resource. */
-  name?: string | undefined;
-  /** Optional. The URL of the `TlsInspectionPolicy` that is being associated. */
-  tlsInspectionPolicy?: string | undefined;
-  /** Required. The URL of the `FirewallEndpoint` that is being associated. */
-  firewallEndpoint?: string | undefined;
+  /** Optional. Labels as key-value pairs. */
+  labels?: StringMap | undefined;
+  /** Output only. Current state of the association. */
+  state?: FirewallEndpointAssociationStateEnum | (string & {}) | undefined;
   /** Optional. Whether the association is disabled. Setting this to `true` indicates that traffic isn't intercepted. The default value is `false`. */
   disabled?: boolean | undefined;
   /** Required. The URL of the network that is being associated. */
   network?: string | undefined;
-  /** Output only. Current state of the association. */
-  state?: FirewallEndpointAssociationStateEnum | (string & {}) | undefined;
-  /** Optional. Labels as key-value pairs. */
-  labels?: StringMap | undefined;
+  /** Output only. Create timestamp. */
+  createTime?: string | undefined;
+  /** Output only. Update timestamp. */
+  updateTime?: string | undefined;
+  /** Optional. The URL of the `TlsInspectionPolicy` that is being associated. */
+  tlsInspectionPolicy?: string | undefined;
+  /** Output only. Whether reconciliation is in progress. */
+  reconciling?: boolean | undefined;
+  /** Immutable. Identifier. The name of the resource. */
+  name?: string | undefined;
+  /** Required. The URL of the `FirewallEndpoint` that is being associated. */
+  firewallEndpoint?: string | undefined;
 }
 export interface CreateProjectsLocationsFirewallEndpointAssociationsRequest extends FirewallEndpointAssociation {
   /** Selector specifying which fields to include in a partial response. */
@@ -1256,14 +1256,14 @@ export interface CreateProjectsLocationsFirewallEndpointAssociationsRequest exte
 export interface CreateProjectsLocationsFirewallEndpointsRequest extends FirewallEndpoint {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent resource where this firewall endpoint is created. Format: `organizations/{organization}/locations/{location}` or `projects/{project}/locations/{location}`. */
-  parent: string;
   /** Required. The ID to use for the firewall endpoint, which becomes the final component of the endpoint's resource name. This value must be 1-63 characters long, start with a lowercase letter, contain only lowercase letters, numbers, and hyphens, and cannot end with a hyphen. */
   firewallEndpointId?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (`00000000-0000-0000-0000-000000000000`). */
-  requestId?: string | undefined;
   /** Optional. If set, validates the request and previews the endpoint, but does not actually create it. */
   validateOnly?: boolean | undefined;
+  /** Required. The parent resource where this firewall endpoint is created. Format: `organizations/{organization}/locations/{location}` or `projects/{project}/locations/{location}`. */
+  parent: string;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (`00000000-0000-0000-0000-000000000000`). */
+  requestId?: string | undefined;
 }
 export interface CreateProjectsLocationsFirewallEndpointsWildfireVerdictChangeRequestsRequest extends WildfireVerdictChangeRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1273,16 +1273,16 @@ export interface CreateProjectsLocationsFirewallEndpointsWildfireVerdictChangeRe
 }
 /** The GatewaySecurityPolicy resource contains a collection of GatewaySecurityPolicyRules and associated metadata. */
 export interface GatewaySecurityPolicy {
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
+  /** Optional. Name of a TLS Inspection Policy resource that defines how TLS inspection will be performed for any rule(s) which enables it. */
+  tlsInspectionPolicy?: string | undefined;
   /** Optional. Free-text description of the resource. */
   description?: string | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
   /** Output only. The timestamp when the resource was updated. */
   updateTime?: string | undefined;
   /** Required. Name of the resource. Name is of the form projects/{project}/locations/{location}/gatewaySecurityPolicies/{gateway_security_policy} gateway_security_policy should match the pattern:(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$). */
   name?: string | undefined;
-  /** Optional. Name of a TLS Inspection Policy resource that defines how TLS inspection will be performed for any rule(s) which enables it. */
-  tlsInspectionPolicy?: string | undefined;
 }
 export interface CreateProjectsLocationsGatewaySecurityPoliciesRequest extends GatewaySecurityPolicy {
   /** Selector specifying which fields to include in a partial response. */
@@ -1298,35 +1298,56 @@ export type GatewaySecurityPolicyRuleBasicProfileEnum =
   | "DENY";
 /** The GatewaySecurityPolicyRule resource is in a nested collection within a GatewaySecurityPolicy and represents a traffic matching condition and associated action to perform. */
 export interface GatewaySecurityPolicyRule {
-  /** Required. Priority of the rule. Lower number corresponds to higher precedence. */
-  priority?: number | undefined;
-  /** Required. CEL expression for matching on session criteria. */
-  sessionMatcher?: string | undefined;
   /** Required. Immutable. Name of the resource. ame is the full resource name so projects/{project}/locations/{location}/gatewaySecurityPolicies/{gateway_security_policy}/rules/{rule} rule should match the pattern: (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$). */
   name?: string | undefined;
   /** Required. Profile which tells what the primitive action should be. */
   basicProfile?: GatewaySecurityPolicyRuleBasicProfileEnum | (string & {}) | undefined;
-  /** Output only. Time when the rule was created. */
-  createTime?: string | undefined;
   /** Required. Whether the rule is enforced. */
   enabled?: boolean | undefined;
+  /** Required. Priority of the rule. Lower number corresponds to higher precedence. */
+  priority?: number | undefined;
   /** Optional. CEL expression for matching on L7/application level criteria. */
   applicationMatcher?: string | undefined;
-  /** Optional. Flag to enable TLS inspection of traffic matching on , can only be true if the parent GatewaySecurityPolicy references a TLSInspectionConfig. */
-  tlsInspectionEnabled?: boolean | undefined;
-  /** Output only. Time when the rule was updated. */
-  updateTime?: string | undefined;
   /** Optional. Free-text description of the resource. */
   description?: string | undefined;
+  /** Optional. Flag to enable TLS inspection of traffic matching on , can only be true if the parent GatewaySecurityPolicy references a TLSInspectionConfig. */
+  tlsInspectionEnabled?: boolean | undefined;
+  /** Required. CEL expression for matching on session criteria. */
+  sessionMatcher?: string | undefined;
+  /** Output only. Time when the rule was created. */
+  createTime?: string | undefined;
+  /** Output only. Time when the rule was updated. */
+  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsGatewaySecurityPoliciesRulesRequest extends GatewaySecurityPolicyRule {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID to use for the rule, which will become the final component of the rule's resource name. This value should be 4-63 characters, and valid characters are /a-z-/. */
-  gatewaySecurityPolicyRuleId?: string | undefined;
   /** Required. The parent where this rule will be created. Format : projects/{project}/location/{location}/gatewaySecurityPolicies/* */
   parent: string;
+  /** The ID to use for the rule, which will become the final component of the rule's resource name. This value should be 4-63 characters, and valid characters are /a-z-/. */
+  gatewaySecurityPolicyRuleId?: string | undefined;
 }
+export type InterceptLocationStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "OUT_OF_SYNC";
+/** Details about intercept in a specific cloud location. */
+export interface InterceptLocation {
+  /** Output only. The current state of the association in this location. */
+  state?: InterceptLocationStateEnum | (string & {}) | undefined;
+  /** Output only. The cloud location, e.g. "us-central1-a" or "asia-south1". */
+  location?: string | undefined;
+}
+export type InterceptLocationList = Array<InterceptLocation>;
+export type InterceptDeploymentGroupStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "CREATING"
+  | "DELETING";
+/** An endpoint group connected to this deployment group. */
+export interface InterceptDeploymentGroupConnectedEndpointGroup {
+  /** Output only. The connected endpoint group's resource name, for example: `projects/123456789/locations/global/interceptEndpointGroups/my-eg`. See https://google.aip.dev/124. */
+  name?: string | undefined;
+}
+export type InterceptDeploymentGroupConnectedEndpointGroupList =
+  Array<InterceptDeploymentGroupConnectedEndpointGroup>;
 export type InterceptDeploymentGroupDeploymentStateEnum =
   | "STATE_UNSPECIFIED"
   | "ACTIVE"
@@ -1336,67 +1357,46 @@ export type InterceptDeploymentGroupDeploymentStateEnum =
   | "DELETE_FAILED";
 /** A deployment belonging to this deployment group. */
 export interface InterceptDeploymentGroupDeployment {
-  /** Output only. Most recent known state of the deployment. */
-  state?: InterceptDeploymentGroupDeploymentStateEnum | (string & {}) | undefined;
   /** Output only. The name of the Intercept Deployment, in the format: `projects/{project}/locations/{location}/interceptDeployments/{intercept_deployment}`. */
   name?: string | undefined;
+  /** Output only. Most recent known state of the deployment. */
+  state?: InterceptDeploymentGroupDeploymentStateEnum | (string & {}) | undefined;
 }
 export type InterceptDeploymentGroupDeploymentList = Array<InterceptDeploymentGroupDeployment>;
-/** An endpoint group connected to this deployment group. */
-export interface InterceptDeploymentGroupConnectedEndpointGroup {
-  /** Output only. The connected endpoint group's resource name, for example: `projects/123456789/locations/global/interceptEndpointGroups/my-eg`. See https://google.aip.dev/124. */
-  name?: string | undefined;
-}
-export type InterceptDeploymentGroupConnectedEndpointGroupList =
-  Array<InterceptDeploymentGroupConnectedEndpointGroup>;
-export type InterceptLocationStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "OUT_OF_SYNC";
-/** Details about intercept in a specific cloud location. */
-export interface InterceptLocation {
-  /** Output only. The cloud location, e.g. "us-central1-a" or "asia-south1". */
-  location?: string | undefined;
-  /** Output only. The current state of the association in this location. */
-  state?: InterceptLocationStateEnum | (string & {}) | undefined;
-}
-export type InterceptLocationList = Array<InterceptLocation>;
-export type InterceptDeploymentGroupStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "CREATING"
-  | "DELETING";
 /** A deployment group aggregates many zonal intercept backends (deployments) into a single global intercept service. Consumers can connect this service using an endpoint group. */
 export interface InterceptDeploymentGroup {
-  /** Output only. The list of Intercept Deployments that belong to this group. */
-  nestedDeployments?: InterceptDeploymentGroupDeploymentList | undefined;
-  /** Immutable. Identifier. The resource name of this deployment group, for example: `projects/123456789/locations/global/interceptDeploymentGroups/my-dg`. See https://google.aip.dev/122 for more details. */
-  name?: string | undefined;
-  /** Output only. The list of endpoint groups that are connected to this resource. */
-  connectedEndpointGroups?: InterceptDeploymentGroupConnectedEndpointGroupList | undefined;
   /** Required. Immutable. The network that will be used for all child deployments, for example: `projects/{project}/global/networks/{network}`. See https://google.aip.dev/124. */
   network?: string | undefined;
   /** Optional. Labels are key/value pairs that help to organize and filter resources. */
   labels?: StringMap | undefined;
   /** Output only. The current state of the resource does not match the user's intended state, and the system is working to reconcile them. This is part of the normal operation (e.g. adding a new deployment to the group) See https://google.aip.dev/128. */
   reconciling?: boolean | undefined;
-  /** Output only. The timestamp when the resource was most recently updated. See https://google.aip.dev/148#timestamps. */
-  updateTime?: string | undefined;
-  /** Output only. The timestamp when the resource was created. See https://google.aip.dev/148#timestamps. */
-  createTime?: string | undefined;
   /** Output only. The list of locations where the deployment group is present. */
   locations?: InterceptLocationList | undefined;
   /** Optional. User-provided description of the deployment group. Used as additional context for the deployment group. */
   description?: string | undefined;
+  /** Output only. The timestamp when the resource was created. See https://google.aip.dev/148#timestamps. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was most recently updated. See https://google.aip.dev/148#timestamps. */
+  updateTime?: string | undefined;
   /** Output only. The current state of the deployment group. See https://google.aip.dev/216. */
   state?: InterceptDeploymentGroupStateEnum | (string & {}) | undefined;
+  /** Output only. The list of endpoint groups that are connected to this resource. */
+  connectedEndpointGroups?: InterceptDeploymentGroupConnectedEndpointGroupList | undefined;
+  /** Output only. The list of Intercept Deployments that belong to this group. */
+  nestedDeployments?: InterceptDeploymentGroupDeploymentList | undefined;
+  /** Immutable. Identifier. The resource name of this deployment group, for example: `projects/123456789/locations/global/interceptDeploymentGroups/my-dg`. See https://google.aip.dev/122 for more details. */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsInterceptDeploymentGroupsRequest extends InterceptDeploymentGroup {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The parent resource where this deployment group will be created. Format: projects/{project}/locations/{location} */
   parent: string;
-  /** Required. The ID to use for the new deployment group, which will become the final component of the deployment group's resource name. */
-  interceptDeploymentGroupId?: string | undefined;
   /** Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. */
   requestId?: string | undefined;
+  /** Required. The ID to use for the new deployment group, which will become the final component of the deployment group's resource name. */
+  interceptDeploymentGroupId?: string | undefined;
 }
 export type InterceptDeploymentStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1409,32 +1409,32 @@ export type InterceptDeploymentStateEnum =
 export interface InterceptDeployment {
   /** Optional. Labels are key/value pairs that help to organize and filter resources. */
   labels?: StringMap | undefined;
-  /** Optional. User-provided description of the deployment. Used as additional context for the deployment. */
-  description?: string | undefined;
-  /** Immutable. Identifier. The resource name of this deployment, for example: `projects/123456789/locations/us-central1-a/interceptDeployments/my-dep`. See https://google.aip.dev/122 for more details. */
-  name?: string | undefined;
   /** Output only. The timestamp when the resource was created. See https://google.aip.dev/148#timestamps. */
   createTime?: string | undefined;
-  /** Output only. The current state of the deployment. See https://google.aip.dev/216. */
-  state?: InterceptDeploymentStateEnum | (string & {}) | undefined;
   /** Output only. The timestamp when the resource was most recently updated. See https://google.aip.dev/148#timestamps. */
   updateTime?: string | undefined;
-  /** Output only. The current state of the resource does not match the user's intended state, and the system is working to reconcile them. This part of the normal operation (e.g. linking a new association to the parent group). See https://google.aip.dev/128. */
-  reconciling?: boolean | undefined;
-  /** Required. Immutable. The deployment group that this deployment is a part of, for example: `projects/123456789/locations/global/interceptDeploymentGroups/my-dg`. See https://google.aip.dev/124. */
-  interceptDeploymentGroup?: string | undefined;
+  /** Output only. The current state of the deployment. See https://google.aip.dev/216. */
+  state?: InterceptDeploymentStateEnum | (string & {}) | undefined;
+  /** Immutable. Identifier. The resource name of this deployment, for example: `projects/123456789/locations/us-central1-a/interceptDeployments/my-dep`. See https://google.aip.dev/122 for more details. */
+  name?: string | undefined;
   /** Required. Immutable. The regional forwarding rule that fronts the interceptors, for example: `projects/123456789/regions/us-central1/forwardingRules/my-rule`. See https://google.aip.dev/124. */
   forwardingRule?: string | undefined;
+  /** Required. Immutable. The deployment group that this deployment is a part of, for example: `projects/123456789/locations/global/interceptDeploymentGroups/my-dg`. See https://google.aip.dev/124. */
+  interceptDeploymentGroup?: string | undefined;
+  /** Optional. User-provided description of the deployment. Used as additional context for the deployment. */
+  description?: string | undefined;
+  /** Output only. The current state of the resource does not match the user's intended state, and the system is working to reconcile them. This part of the normal operation (e.g. linking a new association to the parent group). See https://google.aip.dev/128. */
+  reconciling?: boolean | undefined;
 }
 export interface CreateProjectsLocationsInterceptDeploymentsRequest extends InterceptDeployment {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The parent resource where this deployment will be created. Format: projects/{project}/locations/{location} */
   parent: string;
-  /** Required. The ID to use for the new deployment, which will become the final component of the deployment's resource name. */
-  interceptDeploymentId?: string | undefined;
   /** Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. */
   requestId?: string | undefined;
+  /** Required. The ID to use for the new deployment, which will become the final component of the deployment's resource name. */
+  interceptDeploymentId?: string | undefined;
 }
 export type InterceptEndpointGroupAssociationLocationDetailsStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1442,10 +1442,10 @@ export type InterceptEndpointGroupAssociationLocationDetailsStateEnum =
   | "OUT_OF_SYNC";
 /** Contains details about the state of an association in a specific cloud location. */
 export interface InterceptEndpointGroupAssociationLocationDetails {
-  /** Output only. The cloud location, e.g. "us-central1-a" or "asia-south1". */
-  location?: string | undefined;
   /** Output only. The current state of the association in this location. */
   state?: InterceptEndpointGroupAssociationLocationDetailsStateEnum | (string & {}) | undefined;
+  /** Output only. The cloud location, e.g. "us-central1-a" or "asia-south1". */
+  location?: string | undefined;
 }
 export type InterceptEndpointGroupAssociationLocationDetailsList =
   Array<InterceptEndpointGroupAssociationLocationDetails>;
@@ -1459,38 +1459,38 @@ export type InterceptEndpointGroupAssociationStateEnum =
   | "DELETE_FAILED";
 /** An endpoint group association represents a link between a network and an endpoint group in the organization. Creating an association creates the networking infrastructure linking the network to the endpoint group, but does not enable intercept by itself. To enable intercept, the user must also create a network firewall policy containing intercept rules and associate it with the network. */
 export interface InterceptEndpointGroupAssociation {
-  /** Required. Immutable. The endpoint group that this association is connected to, for example: `projects/123456789/locations/global/interceptEndpointGroups/my-eg`. See https://google.aip.dev/124. */
-  interceptEndpointGroup?: string | undefined;
+  /** Output only. The timestamp when the resource was created. See https://google.aip.dev/148#timestamps. */
+  createTime?: string | undefined;
   /** Output only. The timestamp when the resource was most recently updated. See https://google.aip.dev/148#timestamps. */
   updateTime?: string | undefined;
+  /** Output only. The list of locations where the association is configured. This information is retrieved from the linked endpoint group. */
+  locations?: InterceptLocationList | undefined;
   /** Output only. The list of locations where the association is present. This information is retrieved from the linked endpoint group, and not configured as part of the association itself. */
   locationsDetails?: InterceptEndpointGroupAssociationLocationDetailsList | undefined;
   /** Immutable. Identifier. The resource name of this endpoint group association, for example: `projects/123456789/locations/global/interceptEndpointGroupAssociations/my-eg-association`. See https://google.aip.dev/122 for more details. */
   name?: string | undefined;
-  /** Output only. The timestamp when the resource was created. See https://google.aip.dev/148#timestamps. */
-  createTime?: string | undefined;
   /** Output only. The current state of the resource does not match the user's intended state, and the system is working to reconcile them. This part of the normal operation (e.g. adding a new location to the target deployment group). See https://google.aip.dev/128. */
   reconciling?: boolean | undefined;
-  /** Output only. Identifier used by the data-path. See the NSI GENEVE format for more details: https://docs.cloud.google.com/network-security-integration/docs/understand-geneve#network_id */
-  networkCookie?: number | undefined;
-  /** Output only. The list of locations where the association is configured. This information is retrieved from the linked endpoint group. */
-  locations?: InterceptLocationList | undefined;
   /** Optional. Labels are key/value pairs that help to organize and filter resources. */
   labels?: StringMap | undefined;
-  /** Output only. Current state of the endpoint group association. */
-  state?: InterceptEndpointGroupAssociationStateEnum | (string & {}) | undefined;
+  /** Output only. Identifier used by the data-path. See the NSI GENEVE format for more details: https://docs.cloud.google.com/network-security-integration/docs/understand-geneve#network_id */
+  networkCookie?: number | undefined;
   /** Required. Immutable. The VPC network that is associated. for example: `projects/123456789/global/networks/my-network`. See https://google.aip.dev/124. */
   network?: string | undefined;
+  /** Required. Immutable. The endpoint group that this association is connected to, for example: `projects/123456789/locations/global/interceptEndpointGroups/my-eg`. See https://google.aip.dev/124. */
+  interceptEndpointGroup?: string | undefined;
+  /** Output only. Current state of the endpoint group association. */
+  state?: InterceptEndpointGroupAssociationStateEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsInterceptEndpointGroupAssociationsRequest extends InterceptEndpointGroupAssociation {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The ID to use for the new association, which will become the final component of the endpoint group's resource name. If not provided, the server will generate a unique ID. */
-  interceptEndpointGroupAssociationId?: string | undefined;
   /** Required. The parent resource where this association will be created. Format: projects/{project}/locations/{location} */
   parent: string;
   /** Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. */
   requestId?: string | undefined;
+  /** Optional. The ID to use for the new association, which will become the final component of the endpoint group's resource name. If not provided, the server will generate a unique ID. */
+  interceptEndpointGroupAssociationId?: string | undefined;
 }
 /** The endpoint group's view of a connected deployment group. */
 export interface InterceptEndpointGroupConnectedDeploymentGroup {
@@ -1499,6 +1499,14 @@ export interface InterceptEndpointGroupConnectedDeploymentGroup {
   /** Output only. The connected deployment group's resource name, for example: `projects/123456789/locations/global/interceptDeploymentGroups/my-dg`. See https://google.aip.dev/124. */
   name?: string | undefined;
 }
+export type InterceptEndpointGroupStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "CLOSED"
+  | "CREATING"
+  | "DELETING"
+  | "OUT_OF_SYNC"
+  | "DELETE_FAILED";
 export type InterceptEndpointGroupAssociationDetailsStateEnum =
   | "STATE_UNSPECIFIED"
   | "ACTIVE"
@@ -1509,63 +1517,48 @@ export type InterceptEndpointGroupAssociationDetailsStateEnum =
   | "DELETE_FAILED";
 /** The endpoint group's view of a connected association. */
 export interface InterceptEndpointGroupAssociationDetails {
-  /** Output only. The associated network, for example: projects/123456789/global/networks/my-network. See https://google.aip.dev/124. */
-  network?: string | undefined;
   /** Output only. Most recent known state of the association. */
   state?: InterceptEndpointGroupAssociationDetailsStateEnum | (string & {}) | undefined;
   /** Output only. The connected association's resource name, for example: `projects/123456789/locations/global/interceptEndpointGroupAssociations/my-ega`. See https://google.aip.dev/124. */
   name?: string | undefined;
+  /** Output only. The associated network, for example: projects/123456789/global/networks/my-network. See https://google.aip.dev/124. */
+  network?: string | undefined;
 }
 export type InterceptEndpointGroupAssociationDetailsList =
   Array<InterceptEndpointGroupAssociationDetails>;
-export type InterceptEndpointGroupStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "CLOSED"
-  | "CREATING"
-  | "DELETING"
-  | "OUT_OF_SYNC"
-  | "DELETE_FAILED";
 /** An endpoint group is a consumer frontend for a deployment group (backend). In order to configure intercept for a network, consumers must create: - An association between their network and the endpoint group. - A security profile that points to the endpoint group. - A firewall rule that references the security profile (group). */
 export interface InterceptEndpointGroup {
+  /** Immutable. Identifier. The resource name of this endpoint group, for example: `projects/123456789/locations/global/interceptEndpointGroups/my-eg`. See https://google.aip.dev/122 for more details. */
+  name?: string | undefined;
   /** Optional. User-provided description of the endpoint group. Used as additional context for the endpoint group. */
   description?: string | undefined;
   /** Output only. Details about the connected deployment group to this endpoint group. */
   connectedDeploymentGroup?: InterceptEndpointGroupConnectedDeploymentGroup | undefined;
-  /** Output only. The timestamp when the resource was most recently updated. See https://google.aip.dev/148#timestamps. */
-  updateTime?: string | undefined;
-  /** Output only. List of associations to this endpoint group. */
-  associations?: InterceptEndpointGroupAssociationDetailsList | undefined;
-  /** Immutable. Identifier. The resource name of this endpoint group, for example: `projects/123456789/locations/global/interceptEndpointGroups/my-eg`. See https://google.aip.dev/122 for more details. */
-  name?: string | undefined;
   /** Output only. The current state of the resource does not match the user's intended state, and the system is working to reconcile them. This is part of the normal operation (e.g. adding a new association to the group). See https://google.aip.dev/128. */
   reconciling?: boolean | undefined;
   /** Output only. The timestamp when the resource was created. See https://google.aip.dev/148#timestamps. */
   createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was most recently updated. See https://google.aip.dev/148#timestamps. */
+  updateTime?: string | undefined;
   /** Output only. The current state of the endpoint group. See https://google.aip.dev/216. */
   state?: InterceptEndpointGroupStateEnum | (string & {}) | undefined;
-  /** Required. Immutable. The deployment group that this endpoint group is connected to, for example: `projects/123456789/locations/global/interceptDeploymentGroups/my-dg`. See https://google.aip.dev/124. */
-  interceptDeploymentGroup?: string | undefined;
   /** Optional. Labels are key/value pairs that help to organize and filter resources. */
   labels?: StringMap | undefined;
+  /** Required. Immutable. The deployment group that this endpoint group is connected to, for example: `projects/123456789/locations/global/interceptDeploymentGroups/my-dg`. See https://google.aip.dev/124. */
+  interceptDeploymentGroup?: string | undefined;
+  /** Output only. List of associations to this endpoint group. */
+  associations?: InterceptEndpointGroupAssociationDetailsList | undefined;
 }
 export interface CreateProjectsLocationsInterceptEndpointGroupsRequest extends InterceptEndpointGroup {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent resource where this endpoint group will be created. Format: projects/{project}/locations/{location} */
-  parent: string;
   /** Required. The ID to use for the endpoint group, which will become the final component of the endpoint group's resource name. */
   interceptEndpointGroupId?: string | undefined;
+  /** Required. The parent resource where this endpoint group will be created. Format: projects/{project}/locations/{location} */
+  parent: string;
   /** Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. */
   requestId?: string | undefined;
 }
-/** An endpoint group connected to this deployment group. */
-export interface MirroringDeploymentGroupConnectedEndpointGroup {
-  /** Output only. The connected endpoint group's resource name, for example: `projects/123456789/locations/global/mirroringEndpointGroups/my-eg`. See https://google.aip.dev/124. */
-  name?: string | undefined;
-}
-export type MirroringDeploymentGroupConnectedEndpointGroupList =
-  Array<MirroringDeploymentGroupConnectedEndpointGroup>;
 export type MirroringDeploymentGroupDeploymentStateEnum =
   | "STATE_UNSPECIFIED"
   | "ACTIVE"
@@ -1575,19 +1568,26 @@ export type MirroringDeploymentGroupDeploymentStateEnum =
   | "DELETE_FAILED";
 /** A deployment belonging to this deployment group. */
 export interface MirroringDeploymentGroupDeployment {
-  /** Output only. Most recent known state of the deployment. */
-  state?: MirroringDeploymentGroupDeploymentStateEnum | (string & {}) | undefined;
   /** Output only. The name of the Mirroring Deployment, in the format: `projects/{project}/locations/{location}/mirroringDeployments/{mirroring_deployment}`. */
   name?: string | undefined;
+  /** Output only. Most recent known state of the deployment. */
+  state?: MirroringDeploymentGroupDeploymentStateEnum | (string & {}) | undefined;
 }
 export type MirroringDeploymentGroupDeploymentList = Array<MirroringDeploymentGroupDeployment>;
+/** An endpoint group connected to this deployment group. */
+export interface MirroringDeploymentGroupConnectedEndpointGroup {
+  /** Output only. The connected endpoint group's resource name, for example: `projects/123456789/locations/global/mirroringEndpointGroups/my-eg`. See https://google.aip.dev/124. */
+  name?: string | undefined;
+}
+export type MirroringDeploymentGroupConnectedEndpointGroupList =
+  Array<MirroringDeploymentGroupConnectedEndpointGroup>;
 export type MirroringLocationStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "OUT_OF_SYNC";
 /** Details about mirroring in a specific cloud location. */
 export interface MirroringLocation {
-  /** Output only. The cloud location, e.g. "us-central1-a" or "asia-south1". */
-  location?: string | undefined;
   /** Output only. The current state of the association in this location. */
   state?: MirroringLocationStateEnum | (string & {}) | undefined;
+  /** Output only. The cloud location, e.g. "us-central1-a" or "asia-south1". */
+  location?: string | undefined;
 }
 export type MirroringLocationList = Array<MirroringLocation>;
 export type MirroringDeploymentGroupStateEnum =
@@ -1598,38 +1598,38 @@ export type MirroringDeploymentGroupStateEnum =
   | "CLOSED";
 /** A deployment group aggregates many zonal mirroring backends (deployments) into a single global mirroring service. Consumers can connect this service using an endpoint group. */
 export interface MirroringDeploymentGroup {
-  /** Optional. User-provided description of the deployment group. Used as additional context for the deployment group. */
-  description?: string | undefined;
-  /** Required. Immutable. The network that will be used for all child deployments, for example: `projects/{project}/global/networks/{network}`. See https://google.aip.dev/124. */
-  network?: string | undefined;
-  /** Output only. The list of endpoint groups that are connected to this resource. */
-  connectedEndpointGroups?: MirroringDeploymentGroupConnectedEndpointGroupList | undefined;
+  /** Output only. The timestamp when the resource was created. See https://google.aip.dev/148#timestamps. */
+  createTime?: string | undefined;
   /** Output only. The timestamp when the resource was most recently updated. See https://google.aip.dev/148#timestamps. */
   updateTime?: string | undefined;
   /** Output only. The list of Mirroring Deployments that belong to this group. */
   nestedDeployments?: MirroringDeploymentGroupDeploymentList | undefined;
-  /** Output only. The timestamp when the resource was created. See https://google.aip.dev/148#timestamps. */
-  createTime?: string | undefined;
-  /** Output only. The list of locations where the deployment group is present. */
-  locations?: MirroringLocationList | undefined;
-  /** Output only. The current state of the resource does not match the user's intended state, and the system is working to reconcile them. This is part of the normal operation (e.g. adding a new deployment to the group) See https://google.aip.dev/128. */
-  reconciling?: boolean | undefined;
-  /** Optional. Labels are key/value pairs that help to organize and filter resources. */
-  labels?: StringMap | undefined;
-  /** Output only. The current state of the deployment group. See https://google.aip.dev/216. */
-  state?: MirroringDeploymentGroupStateEnum | (string & {}) | undefined;
   /** Immutable. Identifier. The resource name of this deployment group, for example: `projects/123456789/locations/global/mirroringDeploymentGroups/my-dg`. See https://google.aip.dev/122 for more details. */
   name?: string | undefined;
+  /** Optional. Labels are key/value pairs that help to organize and filter resources. */
+  labels?: StringMap | undefined;
+  /** Required. Immutable. The network that will be used for all child deployments, for example: `projects/{project}/global/networks/{network}`. See https://google.aip.dev/124. */
+  network?: string | undefined;
+  /** Output only. The list of endpoint groups that are connected to this resource. */
+  connectedEndpointGroups?: MirroringDeploymentGroupConnectedEndpointGroupList | undefined;
+  /** Output only. The current state of the resource does not match the user's intended state, and the system is working to reconcile them. This is part of the normal operation (e.g. adding a new deployment to the group) See https://google.aip.dev/128. */
+  reconciling?: boolean | undefined;
+  /** Output only. The list of locations where the deployment group is present. */
+  locations?: MirroringLocationList | undefined;
+  /** Output only. The current state of the deployment group. See https://google.aip.dev/216. */
+  state?: MirroringDeploymentGroupStateEnum | (string & {}) | undefined;
+  /** Optional. User-provided description of the deployment group. Used as additional context for the deployment group. */
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsMirroringDeploymentGroupsRequest extends MirroringDeploymentGroup {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The ID to use for the new deployment group, which will become the final component of the deployment group's resource name. */
+  mirroringDeploymentGroupId?: string | undefined;
   /** Required. The parent resource where this deployment group will be created. Format: projects/{project}/locations/{location} */
   parent: string;
   /** Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. */
   requestId?: string | undefined;
-  /** Required. The ID to use for the new deployment group, which will become the final component of the deployment group's resource name. */
-  mirroringDeploymentGroupId?: string | undefined;
 }
 export type MirroringDeploymentStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1640,34 +1640,34 @@ export type MirroringDeploymentStateEnum =
   | "DELETE_FAILED";
 /** A deployment represents a zonal mirroring backend ready to accept GENEVE-encapsulated replica traffic, e.g. a zonal instance group fronted by an internal passthrough load balancer. Deployments are always part of a global deployment group which represents a global mirroring service. */
 export interface MirroringDeployment {
-  /** Immutable. Identifier. The resource name of this deployment, for example: `projects/123456789/locations/us-central1-a/mirroringDeployments/my-dep`. See https://google.aip.dev/122 for more details. */
-  name?: string | undefined;
-  /** Output only. The current state of the deployment. See https://google.aip.dev/216. */
-  state?: MirroringDeploymentStateEnum | (string & {}) | undefined;
-  /** Optional. User-provided description of the deployment. Used as additional context for the deployment. */
-  description?: string | undefined;
   /** Optional. Labels are key/value pairs that help to organize and filter resources. */
   labels?: StringMap | undefined;
-  /** Output only. The timestamp when the resource was most recently updated. See https://google.aip.dev/148#timestamps. */
-  updateTime?: string | undefined;
-  /** Required. Immutable. The deployment group that this deployment is a part of, for example: `projects/123456789/locations/global/mirroringDeploymentGroups/my-dg`. See https://google.aip.dev/124. */
-  mirroringDeploymentGroup?: string | undefined;
   /** Required. Immutable. The regional forwarding rule that fronts the mirroring collectors, for example: `projects/123456789/regions/us-central1/forwardingRules/my-rule`. See https://google.aip.dev/124. */
   forwardingRule?: string | undefined;
+  /** Output only. The current state of the deployment. See https://google.aip.dev/216. */
+  state?: MirroringDeploymentStateEnum | (string & {}) | undefined;
+  /** Immutable. Identifier. The resource name of this deployment, for example: `projects/123456789/locations/us-central1-a/mirroringDeployments/my-dep`. See https://google.aip.dev/122 for more details. */
+  name?: string | undefined;
   /** Output only. The timestamp when the resource was created. See https://google.aip.dev/148#timestamps. */
   createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was most recently updated. See https://google.aip.dev/148#timestamps. */
+  updateTime?: string | undefined;
   /** Output only. The current state of the resource does not match the user's intended state, and the system is working to reconcile them. This part of the normal operation (e.g. linking a new association to the parent group). See https://google.aip.dev/128. */
   reconciling?: boolean | undefined;
+  /** Required. Immutable. The deployment group that this deployment is a part of, for example: `projects/123456789/locations/global/mirroringDeploymentGroups/my-dg`. See https://google.aip.dev/124. */
+  mirroringDeploymentGroup?: string | undefined;
+  /** Optional. User-provided description of the deployment. Used as additional context for the deployment. */
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsMirroringDeploymentsRequest extends MirroringDeployment {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The ID to use for the new deployment, which will become the final component of the deployment's resource name. */
-  mirroringDeploymentId?: string | undefined;
   /** Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. */
   requestId?: string | undefined;
   /** Required. The parent resource where this deployment will be created. Format: projects/{project}/locations/{location} */
   parent: string;
+  /** Required. The ID to use for the new deployment, which will become the final component of the deployment's resource name. */
+  mirroringDeploymentId?: string | undefined;
 }
 export type MirroringEndpointGroupAssociationLocationDetailsStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1692,39 +1692,49 @@ export type MirroringEndpointGroupAssociationStateEnum =
   | "DELETE_FAILED";
 /** An endpoint group association represents a link between a network and an endpoint group in the organization. Creating an association creates the networking infrastructure linking the network to the endpoint group, but does not enable mirroring by itself. To enable mirroring, the user must also create a network firewall policy containing mirroring rules and associate it with the network. */
 export interface MirroringEndpointGroupAssociation {
-  /** Output only. The timestamp when the resource was most recently updated. See https://google.aip.dev/148#timestamps. */
-  updateTime?: string | undefined;
-  /** Output only. The timestamp when the resource was created. See https://google.aip.dev/148#timestamps. */
-  createTime?: string | undefined;
-  /** Output only. The list of locations where the association is configured. This information is retrieved from the linked endpoint group. */
-  locations?: MirroringLocationList | undefined;
-  /** Immutable. The endpoint group that this association is connected to, for example: `projects/123456789/locations/global/mirroringEndpointGroups/my-eg`. See https://google.aip.dev/124. */
-  mirroringEndpointGroup?: string | undefined;
   /** Output only. The list of locations where the association is present. This information is retrieved from the linked endpoint group, and not configured as part of the association itself. */
   locationsDetails?: MirroringEndpointGroupAssociationLocationDetailsList | undefined;
-  /** Output only. Identifier used by the data-path. See the NSI GENEVE format for more details: https://docs.cloud.google.com/network-security-integration/docs/understand-geneve#network_id */
-  networkCookie?: number | undefined;
   /** Output only. The current state of the resource does not match the user's intended state, and the system is working to reconcile them. This part of the normal operation (e.g. adding a new location to the target deployment group). See https://google.aip.dev/128. */
   reconciling?: boolean | undefined;
+  /** Immutable. The endpoint group that this association is connected to, for example: `projects/123456789/locations/global/mirroringEndpointGroups/my-eg`. See https://google.aip.dev/124. */
+  mirroringEndpointGroup?: string | undefined;
   /** Output only. Current state of the endpoint group association. */
   state?: MirroringEndpointGroupAssociationStateEnum | (string & {}) | undefined;
+  /** Output only. The list of locations where the association is configured. This information is retrieved from the linked endpoint group. */
+  locations?: MirroringLocationList | undefined;
+  /** Output only. Identifier used by the data-path. See the NSI GENEVE format for more details: https://docs.cloud.google.com/network-security-integration/docs/understand-geneve#network_id */
+  networkCookie?: number | undefined;
   /** Optional. Labels are key/value pairs that help to organize and filter resources. */
   labels?: StringMap | undefined;
-  /** Immutable. The VPC network that is associated. for example: `projects/123456789/global/networks/my-network`. See https://google.aip.dev/124. */
-  network?: string | undefined;
   /** Immutable. Identifier. The resource name of this endpoint group association, for example: `projects/123456789/locations/global/mirroringEndpointGroupAssociations/my-eg-association`. See https://google.aip.dev/122 for more details. */
   name?: string | undefined;
+  /** Immutable. The VPC network that is associated. for example: `projects/123456789/global/networks/my-network`. See https://google.aip.dev/124. */
+  network?: string | undefined;
+  /** Output only. The timestamp when the resource was created. See https://google.aip.dev/148#timestamps. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was most recently updated. See https://google.aip.dev/148#timestamps. */
+  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsMirroringEndpointGroupAssociationsRequest extends MirroringEndpointGroupAssociation {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The parent resource where this association will be created. Format: projects/{project}/locations/{location} */
+  parent: string;
   /** Optional. The ID to use for the new association, which will become the final component of the endpoint group's resource name. If not provided, the server will generate a unique ID. */
   mirroringEndpointGroupAssociationId?: string | undefined;
   /** Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. */
   requestId?: string | undefined;
-  /** Required. The parent resource where this association will be created. Format: projects/{project}/locations/{location} */
-  parent: string;
 }
+export type MirroringEndpointGroupTypeEnum = "TYPE_UNSPECIFIED" | "DIRECT";
+/** The endpoint group's view of a connected deployment group. */
+export interface MirroringEndpointGroupConnectedDeploymentGroup {
+  /** Output only. The connected deployment group's resource name, for example: `projects/123456789/locations/global/mirroringDeploymentGroups/my-dg`. See https://google.aip.dev/124. */
+  name?: string | undefined;
+  /** Output only. The list of locations where the deployment group is present. */
+  locations?: MirroringLocationList | undefined;
+}
+export type MirroringEndpointGroupConnectedDeploymentGroupList =
+  Array<MirroringEndpointGroupConnectedDeploymentGroup>;
 export type MirroringEndpointGroupStateEnum =
   | "STATE_UNSPECIFIED"
   | "ACTIVE"
@@ -1733,16 +1743,6 @@ export type MirroringEndpointGroupStateEnum =
   | "DELETING"
   | "OUT_OF_SYNC"
   | "DELETE_FAILED";
-/** The endpoint group's view of a connected deployment group. */
-export interface MirroringEndpointGroupConnectedDeploymentGroup {
-  /** Output only. The list of locations where the deployment group is present. */
-  locations?: MirroringLocationList | undefined;
-  /** Output only. The connected deployment group's resource name, for example: `projects/123456789/locations/global/mirroringDeploymentGroups/my-dg`. See https://google.aip.dev/124. */
-  name?: string | undefined;
-}
-export type MirroringEndpointGroupConnectedDeploymentGroupList =
-  Array<MirroringEndpointGroupConnectedDeploymentGroup>;
-export type MirroringEndpointGroupTypeEnum = "TYPE_UNSPECIFIED" | "DIRECT";
 export type MirroringEndpointGroupAssociationDetailsStateEnum =
   | "STATE_UNSPECIFIED"
   | "ACTIVE"
@@ -1753,47 +1753,47 @@ export type MirroringEndpointGroupAssociationDetailsStateEnum =
   | "DELETE_FAILED";
 /** The endpoint group's view of a connected association. */
 export interface MirroringEndpointGroupAssociationDetails {
-  /** Output only. The connected association's resource name, for example: `projects/123456789/locations/global/mirroringEndpointGroupAssociations/my-ega`. See https://google.aip.dev/124. */
-  name?: string | undefined;
-  /** Output only. Most recent known state of the association. */
-  state?: MirroringEndpointGroupAssociationDetailsStateEnum | (string & {}) | undefined;
   /** Output only. The associated network, for example: projects/123456789/global/networks/my-network. See https://google.aip.dev/124. */
   network?: string | undefined;
+  /** Output only. Most recent known state of the association. */
+  state?: MirroringEndpointGroupAssociationDetailsStateEnum | (string & {}) | undefined;
+  /** Output only. The connected association's resource name, for example: `projects/123456789/locations/global/mirroringEndpointGroupAssociations/my-ega`. See https://google.aip.dev/124. */
+  name?: string | undefined;
 }
 export type MirroringEndpointGroupAssociationDetailsList =
   Array<MirroringEndpointGroupAssociationDetails>;
 /** An endpoint group is a consumer frontend for a deployment group (backend). In order to configure mirroring for a network, consumers must create: - An association between their network and the endpoint group. - A security profile that points to the endpoint group. - A mirroring rule that references the security profile (group). */
 export interface MirroringEndpointGroup {
-  /** Optional. Labels are key/value pairs that help to organize and filter resources. */
-  labels?: StringMap | undefined;
-  /** Output only. The current state of the endpoint group. See https://google.aip.dev/216. */
-  state?: MirroringEndpointGroupStateEnum | (string & {}) | undefined;
-  /** Output only. The timestamp when the resource was created. See https://google.aip.dev/148#timestamps. */
-  createTime?: string | undefined;
-  /** Output only. The timestamp when the resource was most recently updated. See https://google.aip.dev/148#timestamps. */
-  updateTime?: string | undefined;
-  /** Output only. List of details about the connected deployment groups to this endpoint group. */
-  connectedDeploymentGroups?: MirroringEndpointGroupConnectedDeploymentGroupList | undefined;
+  /** Immutable. Identifier. The resource name of this endpoint group, for example: `projects/123456789/locations/global/mirroringEndpointGroups/my-eg`. See https://google.aip.dev/122 for more details. */
+  name?: string | undefined;
   /** Optional. User-provided description of the endpoint group. Used as additional context for the endpoint group. */
   description?: string | undefined;
   /** Immutable. The type of the endpoint group. If left unspecified, defaults to DIRECT. */
   type?: MirroringEndpointGroupTypeEnum | (string & {}) | undefined;
-  /** Immutable. Identifier. The resource name of this endpoint group, for example: `projects/123456789/locations/global/mirroringEndpointGroups/my-eg`. See https://google.aip.dev/122 for more details. */
-  name?: string | undefined;
-  /** Immutable. The deployment group that this DIRECT endpoint group is connected to, for example: `projects/123456789/locations/global/mirroringDeploymentGroups/my-dg`. See https://google.aip.dev/124. */
-  mirroringDeploymentGroup?: string | undefined;
+  /** Output only. The timestamp when the resource was created. See https://google.aip.dev/148#timestamps. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was most recently updated. See https://google.aip.dev/148#timestamps. */
+  updateTime?: string | undefined;
   /** Output only. The current state of the resource does not match the user's intended state, and the system is working to reconcile them. This is part of the normal operation (e.g. adding a new association to the group). See https://google.aip.dev/128. */
   reconciling?: boolean | undefined;
+  /** Optional. Labels are key/value pairs that help to organize and filter resources. */
+  labels?: StringMap | undefined;
+  /** Output only. List of details about the connected deployment groups to this endpoint group. */
+  connectedDeploymentGroups?: MirroringEndpointGroupConnectedDeploymentGroupList | undefined;
+  /** Immutable. The deployment group that this DIRECT endpoint group is connected to, for example: `projects/123456789/locations/global/mirroringDeploymentGroups/my-dg`. See https://google.aip.dev/124. */
+  mirroringDeploymentGroup?: string | undefined;
+  /** Output only. The current state of the endpoint group. See https://google.aip.dev/216. */
+  state?: MirroringEndpointGroupStateEnum | (string & {}) | undefined;
   /** Output only. List of associations to this endpoint group. */
   associations?: MirroringEndpointGroupAssociationDetailsList | undefined;
 }
 export interface CreateProjectsLocationsMirroringEndpointGroupsRequest extends MirroringEndpointGroup {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The ID to use for the endpoint group, which will become the final component of the endpoint group's resource name. */
-  mirroringEndpointGroupId?: string | undefined;
   /** Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. */
   requestId?: string | undefined;
+  /** Required. The ID to use for the endpoint group, which will become the final component of the endpoint group's resource name. */
+  mirroringEndpointGroupId?: string | undefined;
   /** Required. The parent resource where this endpoint group will be created. Format: projects/{project}/locations/{location} */
   parent: string;
 }
@@ -1803,110 +1803,6 @@ export interface RateLimitPolicyTarget {
   resource?: string | undefined;
 }
 export type RateLimitPolicyTargetList = Array<RateLimitPolicyTarget>;
-export type RateLimitPolicyRateLimitBucketCountLimitIntervalUnitEnum =
-  | "INTERVAL_UNIT_UNSPECIFIED"
-  | "SECONDS"
-  | "MINUTES"
-  | "HOURS"
-  | "DAYS";
-/** Describes the count limit for enforcement. */
-export interface RateLimitPolicyRateLimitBucketCountLimit {
-  /** Required. Specifies the unit of the interval. Defaults to MINUTES. */
-  intervalUnit?:
-    | RateLimitPolicyRateLimitBucketCountLimitIntervalUnitEnum
-    | (string & {})
-    | undefined;
-  /** Required. Specifies the interval in units for which the count limit is enforced. Must be positive. */
-  interval?: string | undefined;
-  /** Required. Specifies the maximum number of costs allowed in the specified interval. Must be non-negative. */
-  count?: string | undefined;
-}
-/** Describes a limit for enforcement. */
-export interface RateLimitPolicyRateLimitBucketLimit {
-  /** Required. Defines the count limit to enforce. */
-  countLimit?: RateLimitPolicyRateLimitBucketCountLimit | undefined;
-}
-export type RateLimitPolicyRateLimitBucketKeyPrincipalTypeEnum =
-  | "PRINCIPAL_TYPE_UNSPECIFIED"
-  | "CLIENT_CERT_COMMON_NAME";
-export type RateLimitPolicyRateLimitBucketKeyKeyTypeEnum =
-  | "KEY_TYPE_UNSPECIFIED"
-  | "ALL"
-  | "SOURCE_IP"
-  | "HTTP_HEADER"
-  | "HTTP_PATH"
-  | "PRINCIPAL"
-  | "MCP_TOOL";
-/** Describes properties of a key to use for rate limiting. */
-export interface RateLimitPolicyRateLimitBucketKey {
-  /** Optional. Specifies the principal type if key_type is PRINCIPAL. */
-  principalType?: RateLimitPolicyRateLimitBucketKeyPrincipalTypeEnum | (string & {}) | undefined;
-  /** Optional. Specifies the header name if key_type is HTTP_HEADER. */
-  header?: string | undefined;
-  /** Required. Specifies the type of key to use for rate limiting. */
-  keyType?: RateLimitPolicyRateLimitBucketKeyKeyTypeEnum | (string & {}) | undefined;
-}
-export type RateLimitPolicyRateLimitBucketKeyList = Array<RateLimitPolicyRateLimitBucketKey>;
-/** Specifies the key in the type HTTP header to override. */
-export interface RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyHttpHeader {
-  /** Required. Specifies the header value of the key. */
-  value?: string | undefined;
-  /** Required. Specifies the header name of the key. */
-  header?: string | undefined;
-}
-export type RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyHttpHeaderList =
-  Array<RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyHttpHeader>;
-export type RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyPrincipalPrincipalTypeEnum =
-  | "PRINCIPAL_TYPE_UNSPECIFIED"
-  | "CLIENT_CERT_COMMON_NAME";
-/** Specifies the key in the type PRINCIPAL to override. */
-export interface RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyPrincipal {
-  /** Required. Specifies the principal value of the key. */
-  principal?: string | undefined;
-  /** Required. Specifies the principal type of the key. */
-  principalType?:
-    | RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyPrincipalPrincipalTypeEnum
-    | (string & {})
-    | undefined;
-}
-export type RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyPrincipalList =
-  Array<RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyPrincipal>;
-/** Specifies the key to override. Key fields must match the key types specified in the rate limit bucket. Key type ALL does not support overrides. */
-export interface RateLimitPolicyRateLimitBucketUserOverrideOverrideKey {
-  /** Optional. Specifies the HTTP headers if the rate limit bucket keys contain keys of type HTTP_HEADER. Number of headers and header names must match the rate limit bucket key. */
-  httpHeaders?: RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyHttpHeaderList | undefined;
-  /** Optional. Specifies the HTTP path if the rate limit bucket keys contain a key of type HTTP_PATH. */
-  httpPath?: string | undefined;
-  /** Optional. Specifies the MCP tool if the rate limit bucket keys contain a key of type MCP_TOOL. */
-  mcpTool?: string | undefined;
-  /** Optional. Specifies the principals if the rate limit bucket keys contain keys of PRINCIPAL. Number of principals and principal types must match the rate limit bucket key. */
-  principals?: RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyPrincipalList | undefined;
-  /** Optional. Specifies the source IP if the rate limit bucket keys contain a key of type SOURCE_IP. */
-  sourceIp?: string | undefined;
-}
-/** Describes properties of a user override for the rate limit bucket. */
-export interface RateLimitPolicyRateLimitBucketUserOverride {
-  /** Required. Specifies the limit to apply for this specific key. */
-  limit?: RateLimitPolicyRateLimitBucketLimit | undefined;
-  /** Required. Specifies the key to override. */
-  overrideKey?: RateLimitPolicyRateLimitBucketUserOverrideOverrideKey | undefined;
-}
-export type RateLimitPolicyRateLimitBucketUserOverrideList =
-  Array<RateLimitPolicyRateLimitBucketUserOverride>;
-/** Describes properties of a rate limit bucket. */
-export interface RateLimitPolicyRateLimitBucket {
-  /** Required. Specifies the default limit to apply for this rate limit bucket. */
-  defaultLimit?: RateLimitPolicyRateLimitBucketLimit | undefined;
-  /** Required. Specifies the keys to use for rate limiting. At least one key is required. If multiple keys are specified, the keys will be combined and used as a single key. */
-  keys?: RateLimitPolicyRateLimitBucketKeyList | undefined;
-  /** Optional. Specifies a list of user overrides to apply to the rate limit bucket. */
-  userOverrides?: RateLimitPolicyRateLimitBucketUserOverrideList | undefined;
-  /** Optional. Specifies whether the rate limit bucket is in dry-run mode. */
-  dryRun?: boolean | undefined;
-  /** Required. Specifies the name of the rate limit bucket. Name will be used to reference the bucket in the RateLimitAction. */
-  name?: string | undefined;
-}
-export type RateLimitPolicyRateLimitBucketList = Array<RateLimitPolicyRateLimitBucket>;
 /** Describes the action to take when the rate limit rule is matched. */
 export interface RateLimitPolicyRateLimitRuleRateLimitAction {
   /** Required. Specifies the name of the rate limit bucket to apply when this rule is matched. */
@@ -1916,39 +1812,25 @@ export type RateLimitPolicyRateLimitRuleRateLimitActionList =
   Array<RateLimitPolicyRateLimitRuleRateLimitAction>;
 /** Determines how a string value is matched. */
 export interface RateLimitPolicyRateLimitRuleStringMatch {
-  /** Checks if the input string has the prefix specified here. Note: empty prefix is not allowed, please use regex instead. Examples: * ``abc`` matches the value ``abc.xyz`` */
-  prefix?: string | undefined;
   /** Checks if the input string has the suffix specified here. Note: empty suffix is not allowed, please use regex instead. Examples: * ``abc`` matches the value ``xyz.abc`` */
   suffix?: string | undefined;
-  /** Matches the input string exactly to the string specified here. Examples: * ``abc`` only matches the value ``abc``. */
-  exact?: string | undefined;
   /** Optional. Indicates if the exact/prefix/suffix/contains matching should be case insensitive. For example, when true, the matcher ``data`` matches both input strings ``Data`` and ``data``. */
   ignoreCase?: boolean | undefined;
+  /** Checks if the input string has the prefix specified here. Note: empty prefix is not allowed, please use regex instead. Examples: * ``abc`` matches the value ``abc.xyz`` */
+  prefix?: string | undefined;
   /** Checks if the input string contains the substring specified here. Note: empty contains match is not allowed, please use regex instead. Examples: * ``abc`` matches the value ``xyz.abc.def`` */
   contains?: string | undefined;
-}
-/** Determines how an HTTP header is matched. */
-export interface RateLimitPolicyRateLimitRuleHeaderMatch {
-  /** Optional. Specifies the name of the header in the request. */
-  name?: string | undefined;
-  /** Optional. Specifies how the header match is performed. */
-  value?: RateLimitPolicyRateLimitRuleStringMatch | undefined;
-}
-export type RateLimitPolicyRateLimitRuleHeaderMatchList =
-  Array<RateLimitPolicyRateLimitRuleHeaderMatch>;
-/** Describes a set of HTTP headers to match against. */
-export interface RateLimitPolicyRateLimitRuleToDestinationHeaderSet {
-  /** Required. Contains a list of headers to match against in http header. The match can be one of exact, prefix, suffix, or contains (substring match). The match follows AND semantics which means all the headers must match. Matches are always case sensitive unless the ignoreCase is set. */
-  headers?: RateLimitPolicyRateLimitRuleHeaderMatchList | undefined;
+  /** Matches the input string exactly to the string specified here. Examples: * ``abc`` only matches the value ``abc``. */
+  exact?: string | undefined;
 }
 export type RateLimitPolicyRateLimitRuleStringMatchList =
   Array<RateLimitPolicyRateLimitRuleStringMatch>;
 /** Describes a set of MCP methods to match against. This field is only valid if the targeted Gateway or Forwarding Rule has an Agent Gateway attached to it. */
 export interface RateLimitPolicyRateLimitRuleToDestinationMCPMethod {
-  /** Required. Specifies the MCP method to match against. Allowed values are as follows: 1. `tools`, `prompts`, `resources` - these will match against all sub methods under the respective methods. 2. `prompts/list`, `tools/list`, `resources/list`, `resources/templates/list` 3. `prompts/get`, `tools/call`, `resources/subscribe`, `resources/unsubscribe`, `resources/read` Params cannot be specified for categories 1 and 2. */
-  name?: string | undefined;
   /** Optional. Specifies a list of MCP method parameter names to match against. The match can be one of exact, prefix, suffix, or contains (substring match). Matches are always case sensitive unless the ignoreCase is set. */
   params?: RateLimitPolicyRateLimitRuleStringMatchList | undefined;
+  /** Required. Specifies the MCP method to match against. Allowed values are as follows: 1. `tools`, `prompts`, `resources` - these will match against all sub methods under the respective methods. 2. `prompts/list`, `tools/list`, `resources/list`, `resources/templates/list` 3. `prompts/get`, `tools/call`, `resources/subscribe`, `resources/unsubscribe`, `resources/read` Params cannot be specified for categories 1 and 2. */
+  name?: string | undefined;
 }
 export type RateLimitPolicyRateLimitRuleToDestinationMCPMethodList =
   Array<RateLimitPolicyRateLimitRuleToDestinationMCPMethod>;
@@ -1966,25 +1848,39 @@ export interface RateLimitPolicyRateLimitRuleToDestinationMCP {
     | (string & {})
     | undefined;
 }
+/** Determines how an HTTP header is matched. */
+export interface RateLimitPolicyRateLimitRuleHeaderMatch {
+  /** Optional. Specifies how the header match is performed. */
+  value?: RateLimitPolicyRateLimitRuleStringMatch | undefined;
+  /** Optional. Specifies the name of the header in the request. */
+  name?: string | undefined;
+}
+export type RateLimitPolicyRateLimitRuleHeaderMatchList =
+  Array<RateLimitPolicyRateLimitRuleHeaderMatch>;
+/** Describes a set of HTTP headers to match against. */
+export interface RateLimitPolicyRateLimitRuleToDestinationHeaderSet {
+  /** Required. Contains a list of headers to match against in http header. The match can be one of exact, prefix, suffix, or contains (substring match). The match follows AND semantics which means all the headers must match. Matches are always case sensitive unless the ignoreCase is set. */
+  headers?: RateLimitPolicyRateLimitRuleHeaderMatchList | undefined;
+}
 /** Describes properties of a request target. */
 export interface RateLimitPolicyRateLimitRuleToDestination {
-  /** Optional. Specifies a list of headers to match against in http header. */
-  headerSet?: RateLimitPolicyRateLimitRuleToDestinationHeaderSet | undefined;
   /** Optional. Specifies a list of HTTP methods to match against. Each entry must be a valid HTTP method name (GET, PUT, POST, HEAD, PATCH, DELETE, OPTIONS). It only allows exact match and is always case sensitive. The match follows OR semantics which means that if any of the methods match, the operation is considered to be matched. */
   methods?: StringList | undefined;
-  /** Optional. Specifies a list of HTTP Hosts to match against. The match can be one of exact, prefix, suffix, or contains (substring match). Matches are always case sensitive unless the ignoreCase is set. The match follows OR semantics which means that if any of the hosts match, the operation is considered to be matched. */
-  hosts?: RateLimitPolicyRateLimitRuleStringMatchList | undefined;
-  /** Optional. Specifies the MCP protocol attributes to match against. This field is only valid if the targeted Gateway or Forwarding Rule has an Agent Gateway attached to it. */
-  mcp?: RateLimitPolicyRateLimitRuleToDestinationMCP | undefined;
   /** Optional. Specifies a list of paths to match against. The match can be one of exact, prefix, suffix, or contains (substring match). Matches are always case sensitive unless the ignoreCase is set. The match follows OR semantics which means that if any of the paths match, the operation is considered to be matched. Note that this path match includes the query parameters. For gRPC services, this should be a fully-qualified name of the form /package.service/method. */
   paths?: RateLimitPolicyRateLimitRuleStringMatchList | undefined;
+  /** Optional. Specifies the MCP protocol attributes to match against. This field is only valid if the targeted Gateway or Forwarding Rule has an Agent Gateway attached to it. */
+  mcp?: RateLimitPolicyRateLimitRuleToDestinationMCP | undefined;
+  /** Optional. Specifies a list of headers to match against in http header. */
+  headerSet?: RateLimitPolicyRateLimitRuleToDestinationHeaderSet | undefined;
+  /** Optional. Specifies a list of HTTP Hosts to match against. The match can be one of exact, prefix, suffix, or contains (substring match). Matches are always case sensitive unless the ignoreCase is set. The match follows OR semantics which means that if any of the hosts match, the operation is considered to be matched. */
+  hosts?: RateLimitPolicyRateLimitRuleStringMatchList | undefined;
 }
 /** Describes properties of the targets of a request. */
 export interface RateLimitPolicyRateLimitRuleTo {
-  /** Optional. Describes properties of a request's destination. At least one of destination or not_destination must be specified. A match occurs when ANY fields in either destination or not_destination matches the request. Within a destination, the match follows OR semantics across fields and AND semantics within a single field. */
-  destination?: RateLimitPolicyRateLimitRuleToDestination | undefined;
   /** Optional. Describes the negated properties of a request's destination. Matches requests for destination that does not match the criteria specified in this field. At least one of destination or not_destination must be specified. */
   notDestination?: RateLimitPolicyRateLimitRuleToDestination | undefined;
+  /** Optional. Describes properties of a request's destination. At least one of destination or not_destination must be specified. A match occurs when ANY fields in either destination or not_destination matches the request. Within a destination, the match follows OR semantics across fields and AND semantics within a single field. */
+  destination?: RateLimitPolicyRateLimitRuleToDestination | undefined;
 }
 export type RateLimitPolicyRateLimitRulePrincipalPrincipalSelectorEnum =
   | "PRINCIPAL_SELECTOR_UNSPECIFIED"
@@ -2025,41 +1921,145 @@ export interface RateLimitPolicyRateLimitRule {
   from?: RateLimitPolicyRateLimitRuleFrom | undefined;
 }
 export type RateLimitPolicyRateLimitRuleList = Array<RateLimitPolicyRateLimitRule>;
+/** Specifies the key in the type HTTP header to override. */
+export interface RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyHttpHeader {
+  /** Required. Specifies the header name of the key. */
+  header?: string | undefined;
+  /** Required. Specifies the header value of the key. */
+  value?: string | undefined;
+}
+export type RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyHttpHeaderList =
+  Array<RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyHttpHeader>;
+export type RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyPrincipalPrincipalTypeEnum =
+  | "PRINCIPAL_TYPE_UNSPECIFIED"
+  | "CLIENT_CERT_COMMON_NAME";
+/** Specifies the key in the type PRINCIPAL to override. */
+export interface RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyPrincipal {
+  /** Required. Specifies the principal value of the key. */
+  principal?: string | undefined;
+  /** Required. Specifies the principal type of the key. */
+  principalType?:
+    | RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyPrincipalPrincipalTypeEnum
+    | (string & {})
+    | undefined;
+}
+export type RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyPrincipalList =
+  Array<RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyPrincipal>;
+/** Specifies the key to override. Key fields must match the key types specified in the rate limit bucket. Key type ALL does not support overrides. */
+export interface RateLimitPolicyRateLimitBucketUserOverrideOverrideKey {
+  /** Optional. Specifies the MCP tool if the rate limit bucket keys contain a key of type MCP_TOOL. */
+  mcpTool?: string | undefined;
+  /** Optional. Specifies the HTTP headers if the rate limit bucket keys contain keys of type HTTP_HEADER. Number of headers and header names must match the rate limit bucket key. */
+  httpHeaders?: RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyHttpHeaderList | undefined;
+  /** Optional. Specifies the HTTP path if the rate limit bucket keys contain a key of type HTTP_PATH. */
+  httpPath?: string | undefined;
+  /** Optional. Specifies the principals if the rate limit bucket keys contain keys of PRINCIPAL. Number of principals and principal types must match the rate limit bucket key. */
+  principals?: RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyPrincipalList | undefined;
+  /** Optional. Specifies the source IP if the rate limit bucket keys contain a key of type SOURCE_IP. */
+  sourceIp?: string | undefined;
+}
+export type RateLimitPolicyRateLimitBucketCountLimitIntervalUnitEnum =
+  | "INTERVAL_UNIT_UNSPECIFIED"
+  | "SECONDS"
+  | "MINUTES"
+  | "HOURS"
+  | "DAYS";
+/** Describes the count limit for enforcement. */
+export interface RateLimitPolicyRateLimitBucketCountLimit {
+  /** Required. Specifies the unit of the interval. Defaults to MINUTES. */
+  intervalUnit?:
+    | RateLimitPolicyRateLimitBucketCountLimitIntervalUnitEnum
+    | (string & {})
+    | undefined;
+  /** Required. Specifies the interval in units for which the count limit is enforced. Must be positive. */
+  interval?: string | undefined;
+  /** Required. Specifies the maximum number of costs allowed in the specified interval. Must be non-negative. */
+  count?: string | undefined;
+}
+/** Describes a limit for enforcement. */
+export interface RateLimitPolicyRateLimitBucketLimit {
+  /** Required. Defines the count limit to enforce. */
+  countLimit?: RateLimitPolicyRateLimitBucketCountLimit | undefined;
+}
+/** Describes properties of a user override for the rate limit bucket. */
+export interface RateLimitPolicyRateLimitBucketUserOverride {
+  /** Required. Specifies the key to override. */
+  overrideKey?: RateLimitPolicyRateLimitBucketUserOverrideOverrideKey | undefined;
+  /** Required. Specifies the limit to apply for this specific key. */
+  limit?: RateLimitPolicyRateLimitBucketLimit | undefined;
+}
+export type RateLimitPolicyRateLimitBucketUserOverrideList =
+  Array<RateLimitPolicyRateLimitBucketUserOverride>;
+export type RateLimitPolicyRateLimitBucketKeyKeyTypeEnum =
+  | "KEY_TYPE_UNSPECIFIED"
+  | "ALL"
+  | "SOURCE_IP"
+  | "HTTP_HEADER"
+  | "HTTP_PATH"
+  | "PRINCIPAL"
+  | "MCP_TOOL";
+export type RateLimitPolicyRateLimitBucketKeyPrincipalTypeEnum =
+  | "PRINCIPAL_TYPE_UNSPECIFIED"
+  | "CLIENT_CERT_COMMON_NAME";
+/** Describes properties of a key to use for rate limiting. */
+export interface RateLimitPolicyRateLimitBucketKey {
+  /** Optional. Specifies the header name if key_type is HTTP_HEADER. */
+  header?: string | undefined;
+  /** Required. Specifies the type of key to use for rate limiting. */
+  keyType?: RateLimitPolicyRateLimitBucketKeyKeyTypeEnum | (string & {}) | undefined;
+  /** Optional. Specifies the principal type if key_type is PRINCIPAL. */
+  principalType?: RateLimitPolicyRateLimitBucketKeyPrincipalTypeEnum | (string & {}) | undefined;
+}
+export type RateLimitPolicyRateLimitBucketKeyList = Array<RateLimitPolicyRateLimitBucketKey>;
+/** Describes properties of a rate limit bucket. */
+export interface RateLimitPolicyRateLimitBucket {
+  /** Optional. Specifies a list of user overrides to apply to the rate limit bucket. */
+  userOverrides?: RateLimitPolicyRateLimitBucketUserOverrideList | undefined;
+  /** Required. Specifies the keys to use for rate limiting. At least one key is required. If multiple keys are specified, the keys will be combined and used as a single key. */
+  keys?: RateLimitPolicyRateLimitBucketKeyList | undefined;
+  /** Optional. Specifies whether the rate limit bucket is in dry-run mode. */
+  dryRun?: boolean | undefined;
+  /** Required. Specifies the default limit to apply for this rate limit bucket. */
+  defaultLimit?: RateLimitPolicyRateLimitBucketLimit | undefined;
+  /** Required. Specifies the name of the rate limit bucket. Name will be used to reference the bucket in the RateLimitAction. */
+  name?: string | undefined;
+}
+export type RateLimitPolicyRateLimitBucketList = Array<RateLimitPolicyRateLimitBucket>;
 /** Describes a `RateLimitPolicy` object. */
 export interface RateLimitPolicy {
   /** Output only. Represents the create timestamp. */
   createTime?: string | undefined;
-  /** Required. Specifies a list of targets to which this policy applies. */
-  targets?: RateLimitPolicyTargetList | undefined;
   /** Output only. Represents the update timestamp. */
   updateTime?: string | undefined;
+  /** Required. Specifies a list of targets to which this policy applies. */
+  targets?: RateLimitPolicyTargetList | undefined;
   /** Identifier. Specifies the name of the `RateLimitPolicy` resource. */
   name?: string | undefined;
+  /** Optional. Specifies a list of rate limit HTTP rules to match against the incoming request. */
+  httpRules?: RateLimitPolicyRateLimitRuleList | undefined;
+  /** Optional. Stores labels as key value pairs. */
+  labels?: StringMap | undefined;
   /** Optional. Specifies a list of rate limit buckets to be used for rate limiting. Rate limit buckets will be referenced by the rate limit actions by name. */
   rateLimitBuckets?: RateLimitPolicyRateLimitBucketList | undefined;
   /** Optional. Provides a human-readable description of the resource. */
   description?: string | undefined;
-  /** Optional. Stores labels as key value pairs. */
-  labels?: StringMap | undefined;
-  /** Optional. Specifies a list of rate limit HTTP rules to match against the incoming request. */
-  httpRules?: RateLimitPolicyRateLimitRuleList | undefined;
 }
 export interface CreateProjectsLocationsRateLimitPoliciesRequest extends RateLimitPolicy {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Specifies an optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. Specifies the value for parent. */
   parent: string;
+  /** Optional. Specifies an optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. Specifies the ID of the requesting object. If auto-generating Id server-side, remove this field and rate_limit_policy_id from the method_signature of Create RPC */
   rateLimitPolicyId?: string | undefined;
 }
 /** Fields specific to attachments associated with Symantec Cloud SWG. */
 export interface SACAttachmentSACAttachmentSymantecOptions {
-  /** Immutable. Symantec data center identifier that this attachment will connect to. */
-  symantecSite?: string | undefined;
   /** Immutable. Name to be used when creating a location on the customer's behalf in Symantec's Location API. Not to be confused with Google Cloud locations. */
   symantecLocationName?: string | undefined;
+  /** Immutable. Symantec data center identifier that this attachment will connect to. */
+  symantecSite?: string | undefined;
 }
 export type SACAttachmentStateEnum =
   | "STATE_UNSPECIFIED"
@@ -2070,22 +2070,22 @@ export type SACAttachmentStateEnum =
 export interface SACAttachment {
   /** Output only. Timestamp when the attachment was created. */
   createTime?: string | undefined;
-  /** Required. SAC Realm which owns the attachment. This can be input as an ID or a full resource name. The output always has the form `projects/{project_number}/locations/{location}/sacRealms/{sac_realm}`. */
-  sacRealm?: string | undefined;
   /** Output only. Timestamp when the attachment was last updated. */
   updateTime?: string | undefined;
-  /** Identifier. Resource name, in the form `projects/{project}/locations/{location}/sacAttachments/{sac_attachment}`. */
-  name?: string | undefined;
   /** Required. NCC Gateway associated with the attachment. This can be input as an ID or a full resource name. The output always has the form `projects/{project_number}/locations/{location}/spokes/{ncc_gateway}`. */
   nccGateway?: string | undefined;
+  /** Required. SAC Realm which owns the attachment. This can be input as an ID or a full resource name. The output always has the form `projects/{project_number}/locations/{location}/sacRealms/{sac_realm}`. */
+  sacRealm?: string | undefined;
   /** Optional. Configuration required for Symantec attachments. */
   symantecOptions?: SACAttachmentSACAttachmentSymantecOptions | undefined;
-  /** Optional. Optional list of labels applied to the resource. */
-  labels?: StringMap | undefined;
-  /** Optional. Case-insensitive ISO-3166 alpha-2 country code used for localization. Only valid for Symantec attachments. */
-  country?: string | undefined;
+  /** Identifier. Resource name, in the form `projects/{project}/locations/{location}/sacAttachments/{sac_attachment}`. */
+  name?: string | undefined;
   /** Optional. Case-sensitive tzinfo identifier used for localization. Only valid for Symantec attachments. */
   timeZone?: string | undefined;
+  /** Optional. Case-insensitive ISO-3166 alpha-2 country code used for localization. Only valid for Symantec attachments. */
+  country?: string | undefined;
+  /** Optional. Optional list of labels applied to the resource. */
+  labels?: StringMap | undefined;
   /** Output only. State of the attachment. */
   state?: SACAttachmentStateEnum | (string & {}) | undefined;
 }
@@ -2094,35 +2094,17 @@ export interface CreateProjectsLocationsSacAttachmentsRequest extends SACAttachm
   fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. ID of the created attachment. The ID must be 1-63 characters long, and comply with RFC1035. Specifically, it must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. */
-  sacAttachmentId?: string | undefined;
   /** Required. The parent, in the form `projects/{project}/locations/{location}`. */
   parent: string;
-}
-export type SACRealmSACRealmSymantecOptionsSymantecConnectionStateEnum =
-  | "SYMANTEC_CONNECTION_STATE_UNSPECIFIED"
-  | "SUCCEEDED"
-  | "READ_SECRET_FAILED"
-  | "REQUEST_TO_SYMANTEC_FAILED"
-  | "UNAVAILABLE_FOR_HISTORICAL_REQUESTS";
-/** Fields specific to realms using Symantec Cloud SWG. */
-export interface SACRealmSACRealmSymantecOptions {
-  /** Optional. API Key used to call Symantec APIs on the user's behalf. Required if using Symantec Cloud SWG. P4SA account needs permissions granted to read this secret. A secret ID, secret name, or secret URI can be specified, but it will be parsed and stored as a secret URI in the form `projects/{project_number}/secrets/my-secret`. */
-  secretPath?: string | undefined;
-  /** Output only. Connection status to Symantec API. */
-  symantecConnectionState?:
-    | SACRealmSACRealmSymantecOptionsSymantecConnectionStateEnum
-    | (string & {})
-    | undefined;
-  /** Output only. Symantec site IDs which the user can choose to connect to. */
-  availableSymantecSites?: StringList | undefined;
+  /** Required. ID of the created attachment. The ID must be 1-63 characters long, and comply with RFC1035. Specifically, it must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. */
+  sacAttachmentId?: string | undefined;
 }
 /** Key to be shared with SSE service provider to establish global handshake. */
 export interface SACRealmPairingKey {
-  /** Output only. Key value. */
-  key?: string | undefined;
   /** Output only. Timestamp in UTC of when this resource is considered expired. It expires 7 days after creation. */
   expireTime?: string | undefined;
+  /** Output only. Key value. */
+  key?: string | undefined;
 }
 export type SACRealmStateEnum =
   | "STATE_UNSPECIFIED"
@@ -2134,50 +2116,68 @@ export type SACRealmSecurityServiceEnum =
   | "SECURITY_SERVICE_UNSPECIFIED"
   | "PALO_ALTO_PRISMA_ACCESS"
   | "SYMANTEC_CLOUD_SWG";
+export type SACRealmSACRealmSymantecOptionsSymantecConnectionStateEnum =
+  | "SYMANTEC_CONNECTION_STATE_UNSPECIFIED"
+  | "SUCCEEDED"
+  | "READ_SECRET_FAILED"
+  | "REQUEST_TO_SYMANTEC_FAILED"
+  | "UNAVAILABLE_FOR_HISTORICAL_REQUESTS";
+/** Fields specific to realms using Symantec Cloud SWG. */
+export interface SACRealmSACRealmSymantecOptions {
+  /** Optional. API Key used to call Symantec APIs on the user's behalf. Required if using Symantec Cloud SWG. P4SA account needs permissions granted to read this secret. A secret ID, secret name, or secret URI can be specified, but it will be parsed and stored as a secret URI in the form `projects/{project_number}/secrets/my-secret`. */
+  secretPath?: string | undefined;
+  /** Output only. Symantec site IDs which the user can choose to connect to. */
+  availableSymantecSites?: StringList | undefined;
+  /** Output only. Connection status to Symantec API. */
+  symantecConnectionState?:
+    | SACRealmSACRealmSymantecOptionsSymantecConnectionStateEnum
+    | (string & {})
+    | undefined;
+}
 /** Represents a Secure Access Connect (SAC) realm resource. A Secure Access Connect realm establishes a connection between your Google Cloud project and an SSE service. */
 export interface SACRealm {
-  /** Optional. Configuration required for Symantec realms. */
-  symantecOptions?: SACRealmSACRealmSymantecOptions | undefined;
   /** Output only. Key to be shared with SSE service provider during pairing. */
   pairingKey?: SACRealmPairingKey | undefined;
-  /** Output only. State of the realm. */
-  state?: SACRealmStateEnum | (string & {}) | undefined;
   /** Optional. Optional list of labels applied to the resource. */
   labels?: StringMap | undefined;
   /** Output only. Timestamp when the realm was created. */
   createTime?: string | undefined;
-  /** Identifier. Resource name, in the form `projects/{project}/locations/global/sacRealms/{sacRealm}`. */
-  name?: string | undefined;
-  /** Immutable. SSE service provider associated with the realm. */
-  securityService?: SACRealmSecurityServiceEnum | (string & {}) | undefined;
   /** Output only. Timestamp when the realm was last updated. */
   updateTime?: string | undefined;
+  /** Identifier. Resource name, in the form `projects/{project}/locations/global/sacRealms/{sacRealm}`. */
+  name?: string | undefined;
+  /** Output only. State of the realm. */
+  state?: SACRealmStateEnum | (string & {}) | undefined;
+  /** Immutable. SSE service provider associated with the realm. */
+  securityService?: SACRealmSecurityServiceEnum | (string & {}) | undefined;
+  /** Optional. Configuration required for Symantec realms. */
+  symantecOptions?: SACRealmSACRealmSymantecOptions | undefined;
 }
 export interface CreateProjectsLocationsSacRealmsRequest extends SACRealm {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent, in the form `projects/{project}/locations/global`. */
-  parent: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. ID of the created realm. The ID must be 1-63 characters long, and comply with RFC1035. Specifically, it must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. */
   sacRealmId?: string | undefined;
+  /** Required. The parent, in the form `projects/{project}/locations/global`. */
+  parent: string;
 }
 export interface CreateProjectsLocationsSecurityProfileGroupsRequest extends SecurityProfileGroup {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent resource of the `SecurityProfileGroup`. Format: `organizations/{organization}/locations/{location}` or `projects/{project}/locations/{location}`. */
-  parent: string;
   /** Required. Short name of the `SecurityProfileGroup` resource to be created. This value must be 1 to 63 characters long, contain only lowercase letters, numbers, and hyphens, and must not start with a number. For example, `security-profile-group1`. */
   securityProfileGroupId?: string | undefined;
+  /** Required. The parent resource of the `SecurityProfileGroup`. Format: `organizations/{organization}/locations/{location}` or `projects/{project}/locations/{location}`. */
+  parent: string;
 }
 export interface CreateProjectsLocationsSecurityProfilesRequest extends SecurityProfile {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Short name of the `SecurityProfile` resource to be created. This value must be 1 to 63 characters long, contain only lowercase letters, numbers, and hyphens, and must not start with a number. For example, `security-profile1`. */
-  securityProfileId?: string | undefined;
   /** Required. The parent resource of the `SecurityProfile`. Format: `organizations/{organization}/locations/{location}` or `projects/{project}/locations/{location}`. */
   parent: string;
+  /** Required. Short name of the `SecurityProfile` resource to be created. This value must be 1 to 63 characters long, contain only lowercase letters, numbers, and hyphens, and must not start with a number. For example, `security-profile1`. */
+  securityProfileId?: string | undefined;
 }
 export type MTLSPolicyClientValidationModeEnum =
   | "CLIENT_VALIDATION_MODE_UNSPECIFIED"
@@ -2205,22 +2205,22 @@ export interface MTLSPolicy {
 }
 /** ServerTlsPolicy is a resource that specifies how a server should authenticate incoming requests. This resource itself does not affect configuration unless it is attached to a target HTTPS proxy or endpoint config selector resource. ServerTlsPolicy in the form accepted by Application Load Balancers can be attached only to TargetHttpsProxy with an `EXTERNAL`, `EXTERNAL_MANAGED` or `INTERNAL_MANAGED` load balancing scheme. Traffic Director compatible ServerTlsPolicies can be attached to EndpointPolicy and TargetHttpsProxy with Traffic Director `INTERNAL_SELF_MANAGED` load balancing scheme. */
 export interface ServerTlsPolicy {
-  /** Required. Name of the ServerTlsPolicy resource. It matches the pattern `projects/*\/locations/{location}/serverTlsPolicies/{server_tls_policy}` */
-  name?: string | undefined;
-  /** Free-text description of the resource. */
-  description?: string | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** This field applies only for Traffic Director policies. It is must be set to false for Application Load Balancer policies. Determines if server allows plaintext connections. If set to true, server allows plain text connections. By default, it is set to false. This setting is not exclusive of other encryption modes. For example, if `allow_open` and `mtls_policy` are set, server allows both plain text and mTLS connections. See documentation of other encryption modes to confirm compatibility. Consider using it if you wish to upgrade in place your deployment to TLS while having mixed TLS and non-TLS traffic reaching port :80. */
-  allowOpen?: boolean | undefined;
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
-  /** This field is required if the policy is used with Application Load Balancers. This field can be empty for Traffic Director. Defines a mechanism to provision peer validation certificates for peer to peer authentication (Mutual TLS - mTLS). If not specified, client certificate will not be requested. The connection is treated as TLS and not mTLS. If `allow_open` and `mtls_policy` are set, server allows both plain text and mTLS connections. */
-  mtlsPolicy?: MTLSPolicy | undefined;
   /** Optional if policy is to be used with Traffic Director. For Application Load Balancers must be empty. Defines a mechanism to provision server identity (public and private keys). Cannot be combined with `allow_open` as a permissive mode that allows both plain text and TLS is not supported. */
   serverCertificate?: GoogleCloudNetworksecurityV1beta1CertificateProvider | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
   /** Set of label tags associated with the resource. */
   labels?: StringMap | undefined;
+  /** This field is required if the policy is used with Application Load Balancers. This field can be empty for Traffic Director. Defines a mechanism to provision peer validation certificates for peer to peer authentication (Mutual TLS - mTLS). If not specified, client certificate will not be requested. The connection is treated as TLS and not mTLS. If `allow_open` and `mtls_policy` are set, server allows both plain text and mTLS connections. */
+  mtlsPolicy?: MTLSPolicy | undefined;
+  /** This field applies only for Traffic Director policies. It is must be set to false for Application Load Balancer policies. Determines if server allows plaintext connections. If set to true, server allows plain text connections. By default, it is set to false. This setting is not exclusive of other encryption modes. For example, if `allow_open` and `mtls_policy` are set, server allows both plain text and mTLS connections. See documentation of other encryption modes to confirm compatibility. Consider using it if you wish to upgrade in place your deployment to TLS while having mixed TLS and non-TLS traffic reaching port :80. */
+  allowOpen?: boolean | undefined;
+  /** Free-text description of the resource. */
+  description?: string | undefined;
+  /** Required. Name of the ServerTlsPolicy resource. It matches the pattern `projects/*\/locations/{location}/serverTlsPolicies/{server_tls_policy}` */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsServerTlsPoliciesRequest extends ServerTlsPolicy {
   /** Selector specifying which fields to include in a partial response. */
@@ -2230,16 +2230,16 @@ export interface CreateProjectsLocationsServerTlsPoliciesRequest extends ServerT
   /** Required. Short name of the ServerTlsPolicy resource to be created. This value should be 1-63 characters long, containing only letters, numbers, hyphens, and underscores, and should not start with a number. E.g. "server_mtls_policy". */
   serverTlsPolicyId?: string | undefined;
 }
+export type TlsInspectionPolicyCertificateIssuanceModeEnum =
+  | "CERTIFICATE_ISSUANCE_MODE_UNSPECIFIED"
+  | "DIRECT_LEAF_PROVISIONING"
+  | "LOCAL_INTERMEDIATE_CA_SIGNING";
 export type TlsInspectionPolicyMinTlsVersionEnum =
   | "TLS_VERSION_UNSPECIFIED"
   | "TLS_1_0"
   | "TLS_1_1"
   | "TLS_1_2"
   | "TLS_1_3";
-export type TlsInspectionPolicyCertificateIssuanceModeEnum =
-  | "CERTIFICATE_ISSUANCE_MODE_UNSPECIFIED"
-  | "DIRECT_LEAF_PROVISIONING"
-  | "LOCAL_INTERMEDIATE_CA_SIGNING";
 export type TlsInspectionPolicyTlsFeatureProfileEnum =
   | "PROFILE_UNSPECIFIED"
   | "PROFILE_COMPATIBLE"
@@ -2248,31 +2248,31 @@ export type TlsInspectionPolicyTlsFeatureProfileEnum =
   | "PROFILE_CUSTOM";
 /** The TlsInspectionPolicy resource contains references to CA pools in Certificate Authority Service and associated metadata. */
 export interface TlsInspectionPolicy {
-  /** Optional. Minimum TLS version that the firewall should use when negotiating connections with both clients and servers. If this is not set, then the default value is to allow the broadest set of clients and servers (TLS 1.0 or higher). Setting this to more restrictive values may improve security, but may also prevent the firewall from connecting to some clients or servers. Note that Secure Web Proxy does not yet honor this field. */
-  minTlsVersion?: TlsInspectionPolicyMinTlsVersionEnum | (string & {}) | undefined;
-  /** Required. A CA pool resource used to issue interception certificates. The CA pool string has a relative resource path following the form "projects/{project}/locations/{location}/caPools/{ca_pool}". */
-  caPool?: string | undefined;
-  /** Required. Name of the resource. Name is of the form projects/{project}/locations/{location}/tlsInspectionPolicies/{tls_inspection_policy} tls_inspection_policy should match the pattern: `(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$)`. */
-  name?: string | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
   /** Optional. The mode used to issue certificates (local CA signing vs direct leaf). */
   certificateIssuanceMode?:
     | TlsInspectionPolicyCertificateIssuanceModeEnum
     | (string & {})
     | undefined;
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
-  /** Optional. List of custom TLS cipher suites selected. This field is valid only if the selected tls_feature_profile is CUSTOM. The compute.SslPoliciesService.ListAvailableFeatures method returns the set of features that can be specified in this list. Note that Secure Web Proxy does not yet honor this field. */
-  customTlsFeatures?: StringList | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** Optional. Free-text description of the resource. */
-  description?: string | undefined;
+  /** Optional. Minimum TLS version that the firewall should use when negotiating connections with both clients and servers. If this is not set, then the default value is to allow the broadest set of clients and servers (TLS 1.0 or higher). Setting this to more restrictive values may improve security, but may also prevent the firewall from connecting to some clients or servers. Note that Secure Web Proxy does not yet honor this field. */
+  minTlsVersion?: TlsInspectionPolicyMinTlsVersionEnum | (string & {}) | undefined;
+  /** Required. Name of the resource. Name is of the form projects/{project}/locations/{location}/tlsInspectionPolicies/{tls_inspection_policy} tls_inspection_policy should match the pattern: `(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$)`. */
+  name?: string | undefined;
   /** Optional. If FALSE (the default), use our default set of public CAs in addition to any CAs specified in trust_config. These public CAs are currently based on the Mozilla Root Program and are subject to change over time. If TRUE, do not accept our default set of public CAs. Only CAs specified in trust_config will be accepted. This defaults to FALSE (use public CAs in addition to trust_config) for backwards compatibility, but trusting public root CAs is *not recommended* unless the traffic in question is outbound to public web servers. When possible, prefer setting this to "false" and explicitly specifying trusted CAs and certificates in a TrustConfig. Note that Secure Web Proxy does not yet honor this field. */
   excludePublicCaSet?: boolean | undefined;
   /** Optional. A TrustConfig resource used when making a connection to the TLS server. This is a relative resource path following the form "projects/{project}/locations/{location}/trustConfigs/{trust_config}". This is necessary to intercept TLS connections to servers with certificates signed by a private CA or self-signed certificates. Note that Secure Web Proxy does not yet honor this field. */
   trustConfig?: string | undefined;
+  /** Required. A CA pool resource used to issue interception certificates. The CA pool string has a relative resource path following the form "projects/{project}/locations/{location}/caPools/{ca_pool}". */
+  caPool?: string | undefined;
   /** Optional. The selected Profile. If this is not set, then the default value is to allow the broadest set of clients and servers ("PROFILE_COMPATIBLE"). Setting this to more restrictive values may improve security, but may also prevent the TLS inspection proxy from connecting to some clients or servers. Note that Secure Web Proxy does not yet honor this field. */
   tlsFeatureProfile?: TlsInspectionPolicyTlsFeatureProfileEnum | (string & {}) | undefined;
+  /** Optional. Free-text description of the resource. */
+  description?: string | undefined;
+  /** Optional. List of custom TLS cipher suites selected. This field is valid only if the selected tls_feature_profile is CUSTOM. The compute.SslPoliciesService.ListAvailableFeatures method returns the set of features that can be specified in this list. Note that Secure Web Proxy does not yet honor this field. */
+  customTlsFeatures?: StringList | undefined;
 }
 export interface CreateProjectsLocationsTlsInspectionPoliciesRequest extends TlsInspectionPolicy {
   /** Selector specifying which fields to include in a partial response. */
@@ -2284,16 +2284,16 @@ export interface CreateProjectsLocationsTlsInspectionPoliciesRequest extends Tls
 }
 /** UrlList proto helps users to set reusable, independently manageable lists of hosts, host patterns, URLs, URL patterns. */
 export interface UrlList {
-  /** Output only. Time when the security policy was created. */
-  createTime?: string | undefined;
-  /** Optional. Free-text description of the resource. */
-  description?: string | undefined;
-  /** Required. FQDNs and URLs. */
-  values?: StringList | undefined;
-  /** Output only. Time when the security policy was updated. */
-  updateTime?: string | undefined;
   /** Required. Name of the resource provided by the user. Name is of the form projects/{project}/locations/{location}/urlLists/{url_list} url_list should match the pattern:(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$). */
   name?: string | undefined;
+  /** Optional. Free-text description of the resource. */
+  description?: string | undefined;
+  /** Output only. Time when the security policy was created. */
+  createTime?: string | undefined;
+  /** Output only. Time when the security policy was updated. */
+  updateTime?: string | undefined;
+  /** Required. FQDNs and URLs. */
+  values?: StringList | undefined;
 }
 export interface CreateProjectsLocationsUrlListsRequest extends UrlList {
   /** Selector specifying which fields to include in a partial response. */
@@ -2314,10 +2314,10 @@ export interface DeleteOrganizationsLocationsAddressGroupsRequest {
 export interface DeleteOrganizationsLocationsFirewallEndpointsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the resource. */
-  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (`00000000-0000-0000-0000-000000000000`). */
   requestId?: string | undefined;
+  /** Required. The name of the resource. */
+  name: string;
 }
 export interface DeleteOrganizationsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2328,18 +2328,18 @@ export interface DeleteOrganizationsLocationsOperationsRequest {
 export interface DeleteOrganizationsLocationsSecurityProfileGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. If the client-provided `etag` is out of date, the delete request returns an `ABORTED` error. */
-  etag?: string | undefined;
   /** Required. The name of the `SecurityProfileGroup` to delete. Format: `organizations/{organization}/locations/{location}/securityProfileGroups/{security_profile_group}` or `projects/{project}/locations/{location}/securityProfileGroups/{security_profile_group}`. */
   name: string;
+  /** Optional. If the client-provided `etag` is out of date, the delete request returns an `ABORTED` error. */
+  etag?: string | undefined;
 }
 export interface DeleteOrganizationsLocationsSecurityProfilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the `SecurityProfile` to delete. Format: `organizations/{organization}/locations/{location}/securityProfiles/{security_profile}` or `projects/{project}/locations/{location}/securityProfiles/{security_profile}`. */
-  name: string;
   /** Optional. If the client-provided `etag` is out of date, the delete request returns an `ABORTED` error. */
   etag?: string | undefined;
+  /** Required. The name of the `SecurityProfile` to delete. Format: `organizations/{organization}/locations/{location}/securityProfiles/{security_profile}` or `projects/{project}/locations/{location}/securityProfiles/{security_profile}`. */
+  name: string;
 }
 export interface DeleteProjectsLocationsAddressGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2414,18 +2414,18 @@ export interface DeleteProjectsLocationsGatewaySecurityPoliciesRulesRequest {
 export interface DeleteProjectsLocationsInterceptDeploymentGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The deployment group to delete. */
-  name: string;
   /** Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. */
   requestId?: string | undefined;
+  /** Required. The deployment group to delete. */
+  name: string;
 }
 export interface DeleteProjectsLocationsInterceptDeploymentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Name of the resource */
-  name: string;
   /** Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. */
   requestId?: string | undefined;
+  /** Required. Name of the resource */
+  name: string;
 }
 export interface DeleteProjectsLocationsInterceptEndpointGroupAssociationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2494,10 +2494,10 @@ export interface DeleteProjectsLocationsSacAttachmentsRequest {
   fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. Name of the resource, in the form `projects/{project}/locations/{location}/sacAttachments/{sac_attachment}`. */
-  name: string;
   /** Optional. If set to true, the request will delete the SAC Attachment even if some steps fail (e.g. deleting the remote Symantec Location). This option is a no-op for partners where it does not apply (e.g. Palo Alto Networks). WARNING: Enabling this option may leave dangling resources in the Broadcom/Symantec customer portal that requires manual cleanup. */
   ignorePartnerDeletionErrors?: boolean | undefined;
+  /** Required. Name of the resource, in the form `projects/{project}/locations/{location}/sacAttachments/{sac_attachment}`. */
+  name: string;
 }
 export interface DeleteProjectsLocationsSacRealmsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2510,18 +2510,18 @@ export interface DeleteProjectsLocationsSacRealmsRequest {
 export interface DeleteProjectsLocationsSecurityProfileGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. If the client-provided `etag` is out of date, the delete request returns an `ABORTED` error. */
-  etag?: string | undefined;
   /** Required. The name of the `SecurityProfileGroup` to delete. Format: `organizations/{organization}/locations/{location}/securityProfileGroups/{security_profile_group}` or `projects/{project}/locations/{location}/securityProfileGroups/{security_profile_group}`. */
   name: string;
+  /** Optional. If the client-provided `etag` is out of date, the delete request returns an `ABORTED` error. */
+  etag?: string | undefined;
 }
 export interface DeleteProjectsLocationsSecurityProfilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the `SecurityProfile` to delete. Format: `organizations/{organization}/locations/{location}/securityProfiles/{security_profile}` or `projects/{project}/locations/{location}/securityProfiles/{security_profile}`. */
-  name: string;
   /** Optional. If the client-provided `etag` is out of date, the delete request returns an `ABORTED` error. */
   etag?: string | undefined;
+  /** Required. The name of the `SecurityProfile` to delete. Format: `organizations/{organization}/locations/{location}/securityProfiles/{security_profile}` or `projects/{project}/locations/{location}/securityProfiles/{security_profile}`. */
+  name: string;
 }
 export interface DeleteProjectsLocationsServerTlsPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2532,10 +2532,10 @@ export interface DeleteProjectsLocationsServerTlsPoliciesRequest {
 export interface DeleteProjectsLocationsTlsInspectionPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. A name of the TlsInspectionPolicy to delete. Must be in the format `projects/{project}/locations/{location}/tlsInspectionPolicies/{tls_inspection_policy}`. */
-  name: string;
   /** If set to true, any rules for this TlsInspectionPolicy will also be deleted. (Otherwise, the request will only work if the TlsInspectionPolicy has no rules.) */
   force?: boolean | undefined;
+  /** Required. A name of the TlsInspectionPolicy to delete. Must be in the format `projects/{project}/locations/{location}/tlsInspectionPolicies/{tls_inspection_policy}`. */
+  name: string;
 }
 export interface DeleteProjectsLocationsUrlListsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2546,11 +2546,32 @@ export interface DeleteProjectsLocationsUrlListsRequest {
 export interface GetIamPolicyProjectsLocationsAddressGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
+  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  "options.requestedPolicyVersion"?: number | undefined;
 }
+/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
+export interface Expr {
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
+}
+/** Associates `members`, or principals, with a `role`. */
+export interface GoogleIamV1Binding {
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
+  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
+  members?: StringList | undefined;
+  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  condition?: Expr | undefined;
+}
+export type GoogleIamV1BindingList = Array<GoogleIamV1Binding>;
 export type GoogleIamV1AuditLogConfigLogTypeEnum =
   | "LOG_TYPE_UNSPECIFIED"
   | "ADMIN_READ"
@@ -2558,51 +2579,30 @@ export type GoogleIamV1AuditLogConfigLogTypeEnum =
   | "DATA_READ";
 /** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
 export interface GoogleIamV1AuditLogConfig {
-  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
-  exemptedMembers?: StringList | undefined;
   /** The log type that this config enables. */
   logType?: GoogleIamV1AuditLogConfigLogTypeEnum | (string & {}) | undefined;
+  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
+  exemptedMembers?: StringList | undefined;
 }
 export type GoogleIamV1AuditLogConfigList = Array<GoogleIamV1AuditLogConfig>;
 /** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
 export interface GoogleIamV1AuditConfig {
-  /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
-  service?: string | undefined;
   /** The configuration for logging of each type of permission. */
   auditLogConfigs?: GoogleIamV1AuditLogConfigList | undefined;
+  /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
+  service?: string | undefined;
 }
 export type GoogleIamV1AuditConfigList = Array<GoogleIamV1AuditConfig>;
-/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
-export interface Expr {
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-}
-/** Associates `members`, or principals, with a `role`. */
-export interface GoogleIamV1Binding {
-  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  condition?: Expr | undefined;
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
-  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
-  members?: StringList | undefined;
-}
-export type GoogleIamV1BindingList = Array<GoogleIamV1Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface GoogleIamV1Policy {
-  /** Specifies cloud audit logging configuration for this policy. */
-  auditConfigs?: GoogleIamV1AuditConfigList | undefined;
-  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  version?: number | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: GoogleIamV1BindingList | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
+  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  version?: number | undefined;
+  /** Specifies cloud audit logging configuration for this policy. */
+  auditConfigs?: GoogleIamV1AuditConfigList | undefined;
 }
 export interface GetIamPolicyProjectsLocationsAuthorizationPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2623,18 +2623,18 @@ export interface GetIamPolicyProjectsLocationsAuthzPoliciesRequest {
 export interface GetIamPolicyProjectsLocationsClientTlsPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
+  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsServerTlsPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 export interface GetOrganizationsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2644,16 +2644,16 @@ export interface GetOrganizationsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
 }
 export interface GetOrganizationsLocationsAddressGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2868,34 +2868,34 @@ export interface GetProjectsLocationsUrlListsRequest {
 export interface ListOrganizationsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** A list of locations that matches the specified filter in the request. */
-  locations?: LocationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of locations that matches the specified filter in the request. */
+  locations?: LocationList | undefined;
 }
 export interface ListOrganizationsLocationsAddressGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The project and location from which the AddressGroups should be listed, specified in the format `projects/*\/locations/{location}`. */
-  parent: string;
-  /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. */
-  returnPartialSuccess?: boolean | undefined;
   /** The value returned by the last `ListAddressGroupsResponse` Indicates that this is a continuation of a prior `ListAddressGroups` call, and that the system should return the next page of data. */
   pageToken?: string | undefined;
+  /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. */
+  returnPartialSuccess?: boolean | undefined;
+  /** Required. The project and location from which the AddressGroups should be listed, specified in the format `projects/*\/locations/{location}`. */
+  parent: string;
   /** Maximum number of AddressGroups to return per call. */
   pageSize?: number | undefined;
 }
@@ -2904,24 +2904,24 @@ export type AddressGroupList = Array<AddressGroup>;
 export interface ListAddressGroupsResponse {
   /** List of AddressGroups resources. */
   addressGroups?: AddressGroupList | undefined;
-  /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
+  nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsLocationsFirewallEndpointsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Filtering results. */
-  filter?: string | undefined;
-  /** A page token, received from a previous `ListFirewallEndpoints` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListFirewallEndpoints` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. Hint for how to order the results. */
-  orderBy?: string | undefined;
   /** Optional. Requested page size. The server might return fewer items than requested. The maximum value is 1000; values above 1000 are coerced to 1000. If unspecified, the server picks an appropriate default. */
   pageSize?: number | undefined;
+  /** A page token, received from a previous `ListFirewallEndpoints` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListFirewallEndpoints` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The parent resource from which the firewall endpoints are listed. Format: `organizations/{organization}/locations/{location}` or `projects/{project}/locations/{location}`. */
   parent: string;
+  /** Optional. Hint for how to order the results. */
+  orderBy?: string | undefined;
+  /** Optional. Filtering results. */
+  filter?: string | undefined;
 }
 export type FirewallEndpointList = Array<FirewallEndpoint>;
 /** Message for response to listing endpoints. */
@@ -2936,122 +2936,122 @@ export interface ListFirewallEndpointsResponse {
 export interface ListOrganizationsLocationsFirewallEndpointsWildfireVerdictChangeRequestsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Filter expression to filter the results. Supported fields are: - `sha256` (string, equality only, for example, `sha256 = "..."`) - `state` (enum, equality only, valid values are `OPEN`, `CLOSED`, or `PENDING`, for example, `state = "PENDING"`) - `create_time` (timestamp, comparisons, for example, `create_time >= "2026-01-01T00:00:00Z" AND create_time <= "2026-01-31T23:59:59Z"`). If filtering by `create_time`, you must specify both a start time and an end time. If `create_time` is not specified, the query defaults to the past 30 days. */
-  filter?: string | undefined;
   /** Optional. Requested page size. The server might return fewer items than requested. If unspecified, the server picks an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListWildfireVerdictChangeRequests` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListWildfireVerdictChangeRequests` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. Parent value for `ListWildfireVerdictChangeRequestsRequest`. The parent is a firewall endpoint resource. Format: `organizations/{organization}/locations/{location}/firewallEndpoints/{firewall_endpoint}` or `projects/{project}/locations/{location}/firewallEndpoints/{firewall_endpoint}`. */
   parent: string;
+  /** Optional. Filter expression to filter the results. Supported fields are: - `sha256` (string, equality only, for example, `sha256 = "..."`) - `state` (enum, equality only, valid values are `OPEN`, `CLOSED`, or `PENDING`, for example, `state = "PENDING"`) - `create_time` (timestamp, comparisons, for example, `create_time >= "2026-01-01T00:00:00Z" AND create_time <= "2026-01-31T23:59:59Z"`). If filtering by `create_time`, you must specify both a start time and an end time. If `create_time` is not specified, the query defaults to the past 30 days. */
+  filter?: string | undefined;
 }
 export type WildfireVerdictChangeRequestList = Array<WildfireVerdictChangeRequest>;
 /** Message for response to listing `WildfireVerdictChangeRequest` resources. */
 export interface ListWildfireVerdictChangeRequestsResponse {
+  /** The list of `WildfireVerdictChangeRequest` resources. */
+  wildfireVerdictChangeRequests?: WildfireVerdictChangeRequestList | undefined;
   /** Unordered list. Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
-  /** The list of `WildfireVerdictChangeRequest` resources. */
-  wildfireVerdictChangeRequests?: WildfireVerdictChangeRequestList | undefined;
 }
 export interface ListOrganizationsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
 }
 export interface ListOrganizationsLocationsSecurityProfileGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. A page token, received from a previous `ListSecurityProfileGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSecurityProfileGroups` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Optional. Maximum number of `SecurityProfileGroup` resources to return per call. The maximum value is 1000; values above 1000 are coerced to 1000. If unspecified, the server picks an appropriate default. */
   pageSize?: number | undefined;
   /** Required. The project or organization and location from which the `SecurityProfileGroup` resources are listed. Format: `organizations/{organization}/locations/{location}` or `projects/{project}/locations/{location}`. */
   parent: string;
-  /** Optional. A page token, received from a previous `ListSecurityProfileGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSecurityProfileGroups` must match the call that provided the page token. */
-  pageToken?: string | undefined;
 }
 export type SecurityProfileGroupList = Array<SecurityProfileGroup>;
 /** Response returned by the `ListSecurityProfileGroups` method. */
 export interface ListSecurityProfileGroupsResponse {
-  /** List of `SecurityProfileGroup` resources. */
-  securityProfileGroups?: SecurityProfileGroupList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** List of `SecurityProfileGroup` resources. */
+  securityProfileGroups?: SecurityProfileGroupList | undefined;
 }
 export interface ListOrganizationsLocationsSecurityProfilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. Maximum number of `SecurityProfile` resources to return per call. The maximum value is 1000; values above 1000 are coerced to 1000. If unspecified, the server picks an appropriate default. */
+  pageSize?: number | undefined;
   /** Required. The project or organization and location from which the `SecurityProfile` resources are listed. Format: `organizations/{organization}/locations/{location}` or `projects/{project}/locations/{location}`. */
   parent: string;
   /** Optional. A page token, received from a previous `ListSecurityProfiles` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSecurityProfiles` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Optional. Maximum number of `SecurityProfile` resources to return per call. The maximum value is 1000; values above 1000 are coerced to 1000. If unspecified, the server picks an appropriate default. */
-  pageSize?: number | undefined;
 }
 export type SecurityProfileList = Array<SecurityProfile>;
 /** Response returned by the `ListSecurityProfiles` method. */
 export interface ListSecurityProfilesResponse {
-  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** List of `SecurityProfile` resources. */
   securityProfiles?: SecurityProfileList | undefined;
+  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsAddressGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Maximum number of AddressGroups to return per call. */
-  pageSize?: number | undefined;
-  /** The value returned by the last `ListAddressGroupsResponse` Indicates that this is a continuation of a prior `ListAddressGroups` call, and that the system should return the next page of data. */
-  pageToken?: string | undefined;
-  /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. */
-  returnPartialSuccess?: boolean | undefined;
   /** Required. The project and location from which the AddressGroups should be listed, specified in the format `projects/*\/locations/{location}`. */
   parent: string;
+  /** The value returned by the last `ListAddressGroupsResponse` Indicates that this is a continuation of a prior `ListAddressGroups` call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
+  /** Maximum number of AddressGroups to return per call. */
+  pageSize?: number | undefined;
+  /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. */
+  returnPartialSuccess?: boolean | undefined;
 }
 export interface ListProjectsLocationsAuthorizationPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The value returned by the last `ListAuthorizationPoliciesResponse` Indicates that this is a continuation of a prior `ListAuthorizationPolicies` call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
   /** Required. The project and location from which the AuthorizationPolicies should be listed, specified in the format `projects/{project}/locations/{location}`. */
   parent: string;
   /** Optional. Setting this field to `true` will opt the request into returning the resources that are reachable, and into including the names of those that were unreachable in the [ListAuthorizationPoliciesResponse.unreachable] field. This can only be `true` when reading across collections e.g. when `parent` is set to `"projects/example/locations/-"`. */
   returnPartialSuccess?: boolean | undefined;
   /** Maximum number of AuthorizationPolicies to return per call. */
   pageSize?: number | undefined;
-  /** The value returned by the last `ListAuthorizationPoliciesResponse` Indicates that this is a continuation of a prior `ListAuthorizationPolicies` call, and that the system should return the next page of data. */
-  pageToken?: string | undefined;
 }
 export type AuthorizationPolicyList = Array<AuthorizationPolicy>;
 /** Response returned by the ListAuthorizationPolicies method. */
@@ -3066,26 +3066,26 @@ export interface ListAuthorizationPoliciesResponse {
 export interface ListProjectsLocationsAuthzPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Requested page size. The server might return fewer items than requested. If unspecified, the server picks an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. Filtering results. */
   filter?: string | undefined;
+  /** Optional. Requested page size. The server might return fewer items than requested. If unspecified, the server picks an appropriate default. */
+  pageSize?: number | undefined;
+  /** Optional. A token identifying a page of results that the server returns. */
+  pageToken?: string | undefined;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
   /** Required. The project and location from which the `AuthzPolicy` resources are listed, specified in the following format: `projects/{project}/locations/{location}`. */
   parent: string;
-  /** Optional. A token identifying a page of results that the server returns. */
-  pageToken?: string | undefined;
 }
 export type AuthzPolicyList = Array<AuthzPolicy>;
 /** Message for response to listing `AuthzPolicy` resources. */
 export interface ListAuthzPoliciesResponse {
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** The list of `AuthzPolicy` resources. */
   authzPolicies?: AuthzPolicyList | undefined;
   /** A token identifying a page of results that the server returns. */
   nextPageToken?: string | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsBackendAuthenticationConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3110,10 +3110,10 @@ export interface ListBackendAuthenticationConfigsResponse {
 export interface ListProjectsLocationsClientTlsPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The project and location from which the ClientTlsPolicies should be listed, specified in the format `projects/*\/locations/{location}`. */
-  parent: string;
   /** Maximum number of ClientTlsPolicies to return per call. */
   pageSize?: number | undefined;
+  /** Required. The project and location from which the ClientTlsPolicies should be listed, specified in the format `projects/*\/locations/{location}`. */
+  parent: string;
   /** The value returned by the last `ListClientTlsPoliciesResponse` Indicates that this is a continuation of a prior `ListClientTlsPolicies` call, and that the system should return the next page of data. */
   pageToken?: string | undefined;
 }
@@ -3128,22 +3128,22 @@ export interface ListClientTlsPoliciesResponse {
 export interface ListProjectsLocationsDnsThreatDetectorsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. The requested page size. The server may return fewer items than requested. If unspecified, the server picks an appropriate default. */
+  pageSize?: number | undefined;
   /** Required. The parent value for `ListDnsThreatDetectorsRequest`. */
   parent: string;
   /** Optional. A page token received from a previous `ListDnsThreatDetectorsRequest` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
-  /** Optional. The requested page size. The server may return fewer items than requested. If unspecified, the server picks an appropriate default. */
-  pageSize?: number | undefined;
 }
 export type DnsThreatDetectorList = Array<DnsThreatDetector>;
 /** The response message to requesting a list of DnsThreatDetectors. */
 export interface ListDnsThreatDetectorsResponse {
+  /** The list of DnsThreatDetector resources. */
+  dnsThreatDetectors?: DnsThreatDetectorList | undefined;
   /** A token, which can be sent as `page_token`, to retrieve the next page. */
   nextPageToken?: string | undefined;
   /** Unordered list. Unreachable `DnsThreatDetector` resources. */
   unreachable?: StringList | undefined;
-  /** The list of DnsThreatDetector resources. */
-  dnsThreatDetectors?: DnsThreatDetectorList | undefined;
 }
 export interface ListProjectsLocationsFirewallEndpointAssociationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3154,64 +3154,64 @@ export interface ListProjectsLocationsFirewallEndpointAssociationsRequest {
   orderBy?: string | undefined;
   /** Optional. Filtering results. */
   filter?: string | undefined;
-  /** A page token, received from a previous `ListFirewallEndpointAssociations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListFirewallEndpointAssociations` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The parent resource from which the firewall endpoint associations are listed. Format: `projects/{project}/locations/{location}`. */
   parent: string;
+  /** A page token, received from a previous `ListFirewallEndpointAssociations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListFirewallEndpointAssociations` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type FirewallEndpointAssociationList = Array<FirewallEndpointAssociation>;
 /** Message for response to listing associations. */
 export interface ListFirewallEndpointAssociationsResponse {
-  /** Locations that could not be reached. The list of unreachable locations might expand in the future. */
-  unreachable?: StringList | undefined;
   /** The list of associations. */
   firewallEndpointAssociations?: FirewallEndpointAssociationList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. The list of unreachable locations might expand in the future. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsFirewallEndpointsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** A page token, received from a previous `ListFirewallEndpoints` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListFirewallEndpoints` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Optional. Requested page size. The server might return fewer items than requested. The maximum value is 1000; values above 1000 are coerced to 1000. If unspecified, the server picks an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. Filtering results. */
   filter?: string | undefined;
-  /** Required. The parent resource from which the firewall endpoints are listed. Format: `organizations/{organization}/locations/{location}` or `projects/{project}/locations/{location}`. */
-  parent: string;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
-  /** A page token, received from a previous `ListFirewallEndpoints` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListFirewallEndpoints` must match the call that provided the page token. */
-  pageToken?: string | undefined;
+  /** Required. The parent resource from which the firewall endpoints are listed. Format: `organizations/{organization}/locations/{location}` or `projects/{project}/locations/{location}`. */
+  parent: string;
 }
 export interface ListProjectsLocationsFirewallEndpointsWildfireVerdictChangeRequestsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. Filter expression to filter the results. Supported fields are: - `sha256` (string, equality only, for example, `sha256 = "..."`) - `state` (enum, equality only, valid values are `OPEN`, `CLOSED`, or `PENDING`, for example, `state = "PENDING"`) - `create_time` (timestamp, comparisons, for example, `create_time >= "2026-01-01T00:00:00Z" AND create_time <= "2026-01-31T23:59:59Z"`). If filtering by `create_time`, you must specify both a start time and an end time. If `create_time` is not specified, the query defaults to the past 30 days. */
+  filter?: string | undefined;
+  /** Optional. Requested page size. The server might return fewer items than requested. If unspecified, the server picks an appropriate default. */
+  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListWildfireVerdictChangeRequests` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListWildfireVerdictChangeRequests` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. Parent value for `ListWildfireVerdictChangeRequestsRequest`. The parent is a firewall endpoint resource. Format: `organizations/{organization}/locations/{location}/firewallEndpoints/{firewall_endpoint}` or `projects/{project}/locations/{location}/firewallEndpoints/{firewall_endpoint}`. */
   parent: string;
-  /** Optional. Requested page size. The server might return fewer items than requested. If unspecified, the server picks an appropriate default. */
-  pageSize?: number | undefined;
-  /** Optional. Filter expression to filter the results. Supported fields are: - `sha256` (string, equality only, for example, `sha256 = "..."`) - `state` (enum, equality only, valid values are `OPEN`, `CLOSED`, or `PENDING`, for example, `state = "PENDING"`) - `create_time` (timestamp, comparisons, for example, `create_time >= "2026-01-01T00:00:00Z" AND create_time <= "2026-01-31T23:59:59Z"`). If filtering by `create_time`, you must specify both a start time and an end time. If `create_time` is not specified, the query defaults to the past 30 days. */
-  filter?: string | undefined;
 }
 export interface ListProjectsLocationsGatewaySecurityPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The value returned by the last 'ListGatewaySecurityPoliciesResponse' Indicates that this is a continuation of a prior 'ListGatewaySecurityPolicies' call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
   /** Maximum number of GatewaySecurityPolicies to return per call. */
   pageSize?: number | undefined;
   /** Required. The project and location from which the GatewaySecurityPolicies should be listed, specified in the format `projects/{project}/locations/{location}`. */
   parent: string;
-  /** The value returned by the last 'ListGatewaySecurityPoliciesResponse' Indicates that this is a continuation of a prior 'ListGatewaySecurityPolicies' call, and that the system should return the next page of data. */
-  pageToken?: string | undefined;
 }
 export type GatewaySecurityPolicyList = Array<GatewaySecurityPolicy>;
 /** Response returned by the ListGatewaySecurityPolicies method. */
 export interface ListGatewaySecurityPoliciesResponse {
-  /** If there might be more results than those appearing in this response, then 'next_page_token' is included. To get the next set of results, call this method again using the value of 'next_page_token' as 'page_token'. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** If there might be more results than those appearing in this response, then 'next_page_token' is included. To get the next set of results, call this method again using the value of 'next_page_token' as 'page_token'. */
+  nextPageToken?: string | undefined;
   /** List of GatewaySecurityPolicies resources. */
   gatewaySecurityPolicies?: GatewaySecurityPolicyList | undefined;
 }
@@ -3220,54 +3220,54 @@ export interface ListProjectsLocationsGatewaySecurityPoliciesRulesRequest {
   fields?: string | undefined;
   /** Maximum number of GatewaySecurityPolicyRules to return per call. */
   pageSize?: number | undefined;
-  /** The value returned by the last 'ListGatewaySecurityPolicyRulesResponse' Indicates that this is a continuation of a prior 'ListGatewaySecurityPolicyRules' call, and that the system should return the next page of data. */
-  pageToken?: string | undefined;
   /** Required. The project, location and GatewaySecurityPolicy from which the GatewaySecurityPolicyRules should be listed, specified in the format `projects/{project}/locations/{location}/gatewaySecurityPolicies/{gatewaySecurityPolicy}`. */
   parent: string;
+  /** The value returned by the last 'ListGatewaySecurityPolicyRulesResponse' Indicates that this is a continuation of a prior 'ListGatewaySecurityPolicyRules' call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
 }
 export type GatewaySecurityPolicyRuleList = Array<GatewaySecurityPolicyRule>;
 /** Response returned by the ListGatewaySecurityPolicyRules method. */
 export interface ListGatewaySecurityPolicyRulesResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** List of GatewaySecurityPolicyRule resources. */
   gatewaySecurityPolicyRules?: GatewaySecurityPolicyRuleList | undefined;
   /** If there might be more results than those appearing in this response, then 'next_page_token' is included. To get the next set of results, call this method again using the value of 'next_page_token' as 'page_token'. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsInterceptDeploymentGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListInterceptDeploymentGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListInterceptDeploymentGroups` must match the call that provided the page token. See https://google.aip.dev/158 for more details. */
   pageToken?: string | undefined;
-  /** Optional. Filter expression. See https://google.aip.dev/160#filtering for more details. */
-  filter?: string | undefined;
   /** Optional. Sort expression. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
   /** Required. The parent, which owns this collection of deployment groups. Example: `projects/123456789/locations/global`. See https://google.aip.dev/132 for more details. */
   parent: string;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. See https://google.aip.dev/158 for more details. */
   pageSize?: number | undefined;
+  /** Optional. Filter expression. See https://google.aip.dev/160#filtering for more details. */
+  filter?: string | undefined;
 }
 export type InterceptDeploymentGroupList = Array<InterceptDeploymentGroup>;
 /** Response message for ListInterceptDeploymentGroups. */
 export interface ListInterceptDeploymentGroupsResponse {
-  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. See https://google.aip.dev/158 for more details. */
-  nextPageToken?: string | undefined;
   /** The deployment groups from the specified parent. */
   interceptDeploymentGroups?: InterceptDeploymentGroupList | undefined;
+  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. See https://google.aip.dev/158 for more details. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsInterceptDeploymentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token, received from a previous `ListInterceptDeployments` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListInterceptDeployments` must match the call that provided the page token. See https://google.aip.dev/158 for more details. */
-  pageToken?: string | undefined;
-  /** Required. The parent, which owns this collection of deployments. Example: `projects/123456789/locations/us-central1-a`. See https://google.aip.dev/132 for more details. */
-  parent: string;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. See https://google.aip.dev/158 for more details. */
-  pageSize?: number | undefined;
   /** Optional. Filter expression. See https://google.aip.dev/160#filtering for more details. */
   filter?: string | undefined;
+  /** Optional. A page token, received from a previous `ListInterceptDeployments` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListInterceptDeployments` must match the call that provided the page token. See https://google.aip.dev/158 for more details. */
+  pageToken?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. See https://google.aip.dev/158 for more details. */
+  pageSize?: number | undefined;
+  /** Required. The parent, which owns this collection of deployments. Example: `projects/123456789/locations/us-central1-a`. See https://google.aip.dev/132 for more details. */
+  parent: string;
   /** Optional. Sort expression. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
 }
@@ -3284,60 +3284,60 @@ export interface ListInterceptDeploymentsResponse {
 export interface ListProjectsLocationsInterceptEndpointGroupAssociationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Filter expression. See https://google.aip.dev/160#filtering for more details. */
-  filter?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. See https://google.aip.dev/158 for more details. */
   pageSize?: number | undefined;
   /** Optional. Sort expression. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
-  /** Optional. A page token, received from a previous `ListInterceptEndpointGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListInterceptEndpointGroups` must match the call that provided the page token. See https://google.aip.dev/158 for more details. */
-  pageToken?: string | undefined;
   /** Required. The parent, which owns this collection of associations. Example: `projects/123456789/locations/global`. See https://google.aip.dev/132 for more details. */
   parent: string;
+  /** Optional. Filter expression. See https://google.aip.dev/160#filtering for more details. */
+  filter?: string | undefined;
+  /** Optional. A page token, received from a previous `ListInterceptEndpointGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListInterceptEndpointGroups` must match the call that provided the page token. See https://google.aip.dev/158 for more details. */
+  pageToken?: string | undefined;
 }
 export type InterceptEndpointGroupAssociationList = Array<InterceptEndpointGroupAssociation>;
 /** Response message for ListInterceptEndpointGroupAssociations. */
 export interface ListInterceptEndpointGroupAssociationsResponse {
-  /** The associations from the specified parent. */
-  interceptEndpointGroupAssociations?: InterceptEndpointGroupAssociationList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. See https://google.aip.dev/158 for more details. */
   nextPageToken?: string | undefined;
+  /** The associations from the specified parent. */
+  interceptEndpointGroupAssociations?: InterceptEndpointGroupAssociationList | undefined;
 }
 export interface ListProjectsLocationsInterceptEndpointGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent, which owns this collection of endpoint groups. Example: `projects/123456789/locations/global`. See https://google.aip.dev/132 for more details. */
-  parent: string;
-  /** Optional. A page token, received from a previous `ListInterceptEndpointGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListInterceptEndpointGroups` must match the call that provided the page token. See https://google.aip.dev/158 for more details. */
-  pageToken?: string | undefined;
   /** Optional. Sort expression. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. See https://google.aip.dev/158 for more details. */
-  pageSize?: number | undefined;
   /** Optional. Filter expression. See https://google.aip.dev/160#filtering for more details. */
   filter?: string | undefined;
+  /** Required. The parent, which owns this collection of endpoint groups. Example: `projects/123456789/locations/global`. See https://google.aip.dev/132 for more details. */
+  parent: string;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. See https://google.aip.dev/158 for more details. */
+  pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListInterceptEndpointGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListInterceptEndpointGroups` must match the call that provided the page token. See https://google.aip.dev/158 for more details. */
+  pageToken?: string | undefined;
 }
 export type InterceptEndpointGroupList = Array<InterceptEndpointGroup>;
 /** Response message for ListInterceptEndpointGroups. */
 export interface ListInterceptEndpointGroupsResponse {
-  /** The endpoint groups from the specified parent. */
-  interceptEndpointGroups?: InterceptEndpointGroupList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. See https://google.aip.dev/158 for more details. */
   nextPageToken?: string | undefined;
+  /** The endpoint groups from the specified parent. */
+  interceptEndpointGroups?: InterceptEndpointGroupList | undefined;
 }
 export interface ListProjectsLocationsMirroringDeploymentGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The parent, which owns this collection of deployment groups. Example: `projects/123456789/locations/global`. See https://google.aip.dev/132 for more details. */
+  parent: string;
+  /** Optional. A page token, received from a previous `ListMirroringDeploymentGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListMirroringDeploymentGroups` must match the call that provided the page token. See https://google.aip.dev/158 for more details. */
+  pageToken?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. See https://google.aip.dev/158 for more details. */
+  pageSize?: number | undefined;
   /** Optional. Sort expression. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
   /** Optional. Filter expression. See https://google.aip.dev/160#filtering for more details. */
   filter?: string | undefined;
-  /** Required. The parent, which owns this collection of deployment groups. Example: `projects/123456789/locations/global`. See https://google.aip.dev/132 for more details. */
-  parent: string;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. See https://google.aip.dev/158 for more details. */
-  pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListMirroringDeploymentGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListMirroringDeploymentGroups` must match the call that provided the page token. See https://google.aip.dev/158 for more details. */
-  pageToken?: string | undefined;
 }
 export type MirroringDeploymentGroupList = Array<MirroringDeploymentGroup>;
 /** Response message for ListMirroringDeploymentGroups. */
@@ -3350,38 +3350,38 @@ export interface ListMirroringDeploymentGroupsResponse {
 export interface ListProjectsLocationsMirroringDeploymentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. Sort expression. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
   /** Required. The parent, which owns this collection of deployments. Example: `projects/123456789/locations/us-central1-a`. See https://google.aip.dev/132 for more details. */
   parent: string;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. See https://google.aip.dev/158 for more details. */
+  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListMirroringDeployments` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListMirroringDeployments` must match the call that provided the page token. See https://google.aip.dev/158 for more details. */
   pageToken?: string | undefined;
   /** Optional. Filter expression. See https://google.aip.dev/160#filtering for more details. */
   filter?: string | undefined;
-  /** Optional. Sort expression. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. See https://google.aip.dev/158 for more details. */
-  pageSize?: number | undefined;
 }
 export type MirroringDeploymentList = Array<MirroringDeployment>;
 /** Response message for ListMirroringDeployments. */
 export interface ListMirroringDeploymentsResponse {
-  /** Unordered list. Locations that could not be reached. See https://google.aip.dev/217 for more details. */
-  unreachable?: StringList | undefined;
-  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. See https://google.aip.dev/158 for more details. */
-  nextPageToken?: string | undefined;
   /** The deployments from the specified parent. */
   mirroringDeployments?: MirroringDeploymentList | undefined;
+  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. See https://google.aip.dev/158 for more details. */
+  nextPageToken?: string | undefined;
+  /** Unordered list. Locations that could not be reached. See https://google.aip.dev/217 for more details. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsMirroringEndpointGroupAssociationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. See https://google.aip.dev/158 for more details. */
-  pageSize?: number | undefined;
-  /** Optional. Filter expression. See https://google.aip.dev/160#filtering for more details. */
-  filter?: string | undefined;
-  /** Optional. Sort expression. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
   /** Optional. A page token, received from a previous `ListMirroringEndpointGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListMirroringEndpointGroups` must match the call that provided the page token. See https://google.aip.dev/158 for more details. */
   pageToken?: string | undefined;
+  /** Optional. Filter expression. See https://google.aip.dev/160#filtering for more details. */
+  filter?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. See https://google.aip.dev/158 for more details. */
+  pageSize?: number | undefined;
+  /** Optional. Sort expression. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
   /** Required. The parent, which owns this collection of associations. Example: `projects/123456789/locations/global`. See https://google.aip.dev/132 for more details. */
   parent: string;
 }
@@ -3396,16 +3396,16 @@ export interface ListMirroringEndpointGroupAssociationsResponse {
 export interface ListProjectsLocationsMirroringEndpointGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. See https://google.aip.dev/158 for more details. */
-  pageSize?: number | undefined;
-  /** Optional. Sort expression. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
   /** Optional. Filter expression. See https://google.aip.dev/160#filtering for more details. */
   filter?: string | undefined;
-  /** Required. The parent, which owns this collection of endpoint groups. Example: `projects/123456789/locations/global`. See https://google.aip.dev/132 for more details. */
-  parent: string;
+  /** Optional. Sort expression. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. See https://google.aip.dev/158 for more details. */
+  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListMirroringEndpointGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListMirroringEndpointGroups` must match the call that provided the page token. See https://google.aip.dev/158 for more details. */
   pageToken?: string | undefined;
+  /** Required. The parent, which owns this collection of endpoint groups. Example: `projects/123456789/locations/global`. See https://google.aip.dev/132 for more details. */
+  parent: string;
 }
 export type MirroringEndpointGroupList = Array<MirroringEndpointGroup>;
 /** Response message for ListMirroringEndpointGroups. */
@@ -3418,180 +3418,180 @@ export interface ListMirroringEndpointGroupsResponse {
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
 }
 export interface ListProjectsLocationsRateLimitPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Specifies the requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Required. Specifies the parent value for `ListRateLimitPoliciesRequest`. */
   parent: string;
-  /** Optional. Identifies a token for a page of results the server should return. */
-  pageToken?: string | undefined;
-  /** Optional. Provides a hint for how to order the results. */
-  orderBy?: string | undefined;
   /** Optional. Filters results. */
   filter?: string | undefined;
+  /** Optional. Specifies the requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Optional. Provides a hint for how to order the results. */
+  orderBy?: string | undefined;
+  /** Optional. Identifies a token for a page of results the server should return. */
+  pageToken?: string | undefined;
 }
 export type RateLimitPolicyList = Array<RateLimitPolicy>;
 /** Contains a response to listing `RateLimitPolicy` resources. */
 export interface ListRateLimitPoliciesResponse {
-  /** Contains a list of `RateLimitPolicy` resources. */
-  rateLimitPolicies?: RateLimitPolicyList | undefined;
   /** Identifies a token for a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** Contains a list of `RateLimitPolicy` resources. */
+  rateLimitPolicies?: RateLimitPolicyList | undefined;
   /** Unordered list. Lists locations that could not be reached. */
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsSacAttachmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Required. The parent, in the form `projects/{project}/locations/{location}`. */
+  parent: string;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
   /** Optional. Sort the results by a certain order. */
   orderBy?: string | undefined;
   /** Optional. An expression that filters the list of results. */
   filter?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
-  /** Required. The parent, in the form `projects/{project}/locations/{location}`. */
-  parent: string;
 }
 export type SACAttachmentList = Array<SACAttachment>;
 /** Response for `ListSACAttachments` method. */
 export interface ListSACAttachmentsResponse {
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** The list of SACAttachments. */
   sacAttachments?: SACAttachmentList | undefined;
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsSacRealmsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. An expression that filters the list of results. */
-  filter?: string | undefined;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
-  /** Optional. Sort the results by a certain order. */
-  orderBy?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. Sort the results by a certain order. */
+  orderBy?: string | undefined;
   /** Required. The parent, in the form `projects/{project}/locations/global`. */
   parent: string;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
+  /** Optional. An expression that filters the list of results. */
+  filter?: string | undefined;
 }
 export type SACRealmList = Array<SACRealm>;
 /** Response for `ListSACRealms` method. */
 export interface ListSACRealmsResponse {
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
-  /** The list of SACRealms. */
-  sacRealms?: SACRealmList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The list of SACRealms. */
+  sacRealms?: SACRealmList | undefined;
 }
 export interface ListProjectsLocationsSecurityProfileGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The project or organization and location from which the `SecurityProfileGroup` resources are listed. Format: `organizations/{organization}/locations/{location}` or `projects/{project}/locations/{location}`. */
-  parent: string;
-  /** Optional. Maximum number of `SecurityProfileGroup` resources to return per call. The maximum value is 1000; values above 1000 are coerced to 1000. If unspecified, the server picks an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListSecurityProfileGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSecurityProfileGroups` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. Maximum number of `SecurityProfileGroup` resources to return per call. The maximum value is 1000; values above 1000 are coerced to 1000. If unspecified, the server picks an appropriate default. */
+  pageSize?: number | undefined;
+  /** Required. The project or organization and location from which the `SecurityProfileGroup` resources are listed. Format: `organizations/{organization}/locations/{location}` or `projects/{project}/locations/{location}`. */
+  parent: string;
 }
 export interface ListProjectsLocationsSecurityProfilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. Maximum number of `SecurityProfile` resources to return per call. The maximum value is 1000; values above 1000 are coerced to 1000. If unspecified, the server picks an appropriate default. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListSecurityProfiles` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSecurityProfiles` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The project or organization and location from which the `SecurityProfile` resources are listed. Format: `organizations/{organization}/locations/{location}` or `projects/{project}/locations/{location}`. */
   parent: string;
+  /** Optional. A page token, received from a previous `ListSecurityProfiles` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSecurityProfiles` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsServerTlsPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Maximum number of ServerTlsPolicies to return per call. */
+  pageSize?: number | undefined;
+  /** The value returned by the last `ListServerTlsPoliciesResponse` Indicates that this is a continuation of a prior `ListServerTlsPolicies` call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
   /** Required. The project and location from which the ServerTlsPolicies should be listed, specified in the format `projects/*\/locations/{location}`. */
   parent: string;
   /** Optional. Setting this field to `true` will opt the request into returning the resources that are reachable, and into including the names of those that were unreachable in the [ListServerTlsPoliciesResponse.unreachable] field. This can only be `true` when reading across collections e.g. when `parent` is set to `"projects/example/locations/-"`. */
   returnPartialSuccess?: boolean | undefined;
-  /** The value returned by the last `ListServerTlsPoliciesResponse` Indicates that this is a continuation of a prior `ListServerTlsPolicies` call, and that the system should return the next page of data. */
-  pageToken?: string | undefined;
-  /** Maximum number of ServerTlsPolicies to return per call. */
-  pageSize?: number | undefined;
 }
 export type ServerTlsPolicyList = Array<ServerTlsPolicy>;
 /** Response returned by the ListServerTlsPolicies method. */
 export interface ListServerTlsPoliciesResponse {
-  /** Unreachable resources. Populated when the request opts into `return_partial_success` and reading across collections e.g. when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
   /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
   nextPageToken?: string | undefined;
   /** List of ServerTlsPolicy resources. */
   serverTlsPolicies?: ServerTlsPolicyList | undefined;
+  /** Unreachable resources. Populated when the request opts into `return_partial_success` and reading across collections e.g. when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsTlsInspectionPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Maximum number of TlsInspectionPolicies to return per call. */
-  pageSize?: number | undefined;
-  /** Required. The project and location from which the TlsInspectionPolicies should be listed, specified in the format `projects/{project}/locations/{location}`. */
-  parent: string;
   /** The value returned by the last 'ListTlsInspectionPoliciesResponse' Indicates that this is a continuation of a prior 'ListTlsInspectionPolicies' call, and that the system should return the next page of data. */
   pageToken?: string | undefined;
+  /** Required. The project and location from which the TlsInspectionPolicies should be listed, specified in the format `projects/{project}/locations/{location}`. */
+  parent: string;
+  /** Maximum number of TlsInspectionPolicies to return per call. */
+  pageSize?: number | undefined;
 }
 export type TlsInspectionPolicyList = Array<TlsInspectionPolicy>;
 /** Response returned by the ListTlsInspectionPolicies method. */
 export interface ListTlsInspectionPoliciesResponse {
+  /** If there might be more results than those appearing in this response, then 'next_page_token' is included. To get the next set of results, call this method again using the value of 'next_page_token' as 'page_token'. */
+  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** List of TlsInspectionPolicies resources. */
   tlsInspectionPolicies?: TlsInspectionPolicyList | undefined;
-  /** If there might be more results than those appearing in this response, then 'next_page_token' is included. To get the next set of results, call this method again using the value of 'next_page_token' as 'page_token'. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsUrlListsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Maximum number of UrlLists to return per call. */
+  pageSize?: number | undefined;
   /** The value returned by the last `ListUrlListsResponse` Indicates that this is a continuation of a prior `ListUrlLists` call, and that the system should return the next page of data. */
   pageToken?: string | undefined;
   /** Required. The project and location from which the UrlLists should be listed, specified in the format `projects/{project}/locations/{location}`. */
   parent: string;
-  /** Maximum number of UrlLists to return per call. */
-  pageSize?: number | undefined;
 }
 export type UrlListList = Array<UrlList>;
 /** Response returned by the ListUrlLists method. */
 export interface ListUrlListsResponse {
-  /** List of UrlList resources. */
-  urlLists?: UrlListList | undefined;
   /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
   nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** List of UrlList resources. */
+  urlLists?: UrlListList | undefined;
 }
 export interface ListReferencesOrganizationsLocationsAddressGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. A name of the AddressGroup to clone items to. Must be in the format `projects|organization/*\/locations/{location}/addressGroups/*`. */
   addressGroup: string;
-  /** The maximum number of references to return. If unspecified, server will pick an appropriate default. Server may return fewer items than requested. A caller should only rely on response's next_page_token to determine if there are more AddressGroupUsers left to be queried. */
-  pageSize?: number | undefined;
   /** The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
+  /** The maximum number of references to return. If unspecified, server will pick an appropriate default. Server may return fewer items than requested. A caller should only rely on response's next_page_token to determine if there are more AddressGroupUsers left to be queried. */
+  pageSize?: number | undefined;
 }
 /** The Reference of AddressGroup. */
 export interface ListAddressGroupReferencesResponseAddressGroupReference {
@@ -3606,10 +3606,10 @@ export type ListAddressGroupReferencesResponseAddressGroupReferenceList =
   Array<ListAddressGroupReferencesResponseAddressGroupReference>;
 /** Response of the ListAddressGroupReferences method. */
 export interface ListAddressGroupReferencesResponse {
-  /** A list of references that matches the specified filter in the request. */
-  addressGroupReferences?: ListAddressGroupReferencesResponseAddressGroupReferenceList | undefined;
   /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
   nextPageToken?: string | undefined;
+  /** A list of references that matches the specified filter in the request. */
+  addressGroupReferences?: ListAddressGroupReferencesResponseAddressGroupReferenceList | undefined;
 }
 export interface ListReferencesProjectsLocationsAddressGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3627,10 +3627,10 @@ export interface PatchOrganizationsLocationsAddressGroupsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the AddressGroup resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. Name of the AddressGroup resource. It matches pattern `projects/*\/locations/{location}/addressGroups/`. */
   name: string;
 }
@@ -3640,10 +3640,10 @@ export interface PatchOrganizationsLocationsFirewallEndpointsRequest extends Omi
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Immutable. Identifier. The name of the resource. */
-  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (`00000000-0000-0000-0000-000000000000`). */
   requestId?: string | undefined;
+  /** Immutable. Identifier. The name of the resource. */
+  name: string;
   /** Required. Field mask used to specify the fields to be overwritten in the `FirewallEndpoint` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field is overwritten if it is in the mask. If the user does not provide a mask, then all fields present in the request are overwritten. */
   updateMask?: string | undefined;
 }
@@ -3653,10 +3653,10 @@ export interface PatchOrganizationsLocationsSecurityProfileGroupsRequest extends
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Immutable. Identifier. Name of the `SecurityProfileGroup` resource. Format: `organizations/{organization}/locations/{location}/securityProfileGroups/{security_profile_group}` or `projects/{project}/locations/{location}/securityProfileGroups/{security_profile_group}`. */
-  name: string;
   /** Required. Field mask is used to specify the fields to be overwritten in the `SecurityProfileGroup` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field is overwritten if it is in the mask. */
   updateMask?: string | undefined;
+  /** Immutable. Identifier. Name of the `SecurityProfileGroup` resource. Format: `organizations/{organization}/locations/{location}/securityProfileGroups/{security_profile_group}` or `projects/{project}/locations/{location}/securityProfileGroups/{security_profile_group}`. */
+  name: string;
 }
 export interface PatchOrganizationsLocationsSecurityProfilesRequest extends Omit<
   SecurityProfile,
@@ -3674,10 +3674,10 @@ export interface PatchProjectsLocationsAddressGroupsRequest extends Omit<Address
   fields?: string | undefined;
   /** Required. Name of the AddressGroup resource. It matches pattern `projects/*\/locations/{location}/addressGroups/`. */
   name: string;
-  /** Optional. Field mask is used to specify the fields to be overwritten in the AddressGroup resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
-  updateMask?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Optional. Field mask is used to specify the fields to be overwritten in the AddressGroup resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsAuthorizationPoliciesRequest extends Omit<
   AuthorizationPolicy,
@@ -3693,12 +3693,12 @@ export interface PatchProjectsLocationsAuthorizationPoliciesRequest extends Omit
 export interface PatchProjectsLocationsAuthzPoliciesRequest extends Omit<AuthzPolicy, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. Identifier. Name of the `AuthzPolicy` resource in the following format: `projects/{project}/locations/{location}/authzPolicies/{authz_policy}`. */
   name: string;
   /** Required. Used to specify the fields to be overwritten in the `AuthzPolicy` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field is overwritten if it is in the mask. If the user does not specify a mask, then all fields are overwritten. */
   updateMask?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsBackendAuthenticationConfigsRequest extends Omit<
   BackendAuthenticationConfig,
@@ -3706,10 +3706,10 @@ export interface PatchProjectsLocationsBackendAuthenticationConfigsRequest exten
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Name of the BackendAuthenticationConfig resource. It matches the pattern `projects/*\/locations/{location}/backendAuthenticationConfigs/{backend_authentication_config}` */
-  name: string;
   /** Optional. Field mask is used to specify the fields to be overwritten in the BackendAuthenticationConfig resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
+  /** Required. Name of the BackendAuthenticationConfig resource. It matches the pattern `projects/*\/locations/{location}/backendAuthenticationConfigs/{backend_authentication_config}` */
+  name: string;
 }
 export interface PatchProjectsLocationsClientTlsPoliciesRequest extends Omit<
   ClientTlsPolicy,
@@ -3739,10 +3739,10 @@ export interface PatchProjectsLocationsFirewallEndpointAssociationsRequest exten
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (`00000000-0000-0000-0000-000000000000`). */
-  requestId?: string | undefined;
   /** Required. Field mask used to specify the fields to be overwritten in the `FirewallEndpointAssociation` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field is overwritten if it is in the mask. If the user does not provide a mask, then all fields present in the request are overwritten. */
   updateMask?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (`00000000-0000-0000-0000-000000000000`). */
+  requestId?: string | undefined;
   /** Immutable. Identifier. The name of the resource. */
   name: string;
 }
@@ -3752,10 +3752,10 @@ export interface PatchProjectsLocationsFirewallEndpointsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Immutable. Identifier. The name of the resource. */
-  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (`00000000-0000-0000-0000-000000000000`). */
   requestId?: string | undefined;
+  /** Immutable. Identifier. The name of the resource. */
+  name: string;
   /** Required. Field mask used to specify the fields to be overwritten in the `FirewallEndpoint` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field is overwritten if it is in the mask. If the user does not provide a mask, then all fields present in the request are overwritten. */
   updateMask?: string | undefined;
 }
@@ -3776,10 +3776,10 @@ export interface PatchProjectsLocationsGatewaySecurityPoliciesRulesRequest exten
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Field mask is used to specify the fields to be overwritten in the GatewaySecurityPolicy resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
-  updateMask?: string | undefined;
   /** Required. Immutable. Name of the resource. ame is the full resource name so projects/{project}/locations/{location}/gatewaySecurityPolicies/{gateway_security_policy}/rules/{rule} rule should match the pattern: (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$). */
   name: string;
+  /** Optional. Field mask is used to specify the fields to be overwritten in the GatewaySecurityPolicy resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsInterceptDeploymentGroupsRequest extends Omit<
   InterceptDeploymentGroup,
@@ -3789,10 +3789,10 @@ export interface PatchProjectsLocationsInterceptDeploymentGroupsRequest extends 
   fields?: string | undefined;
   /** Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. */
   requestId?: string | undefined;
-  /** Immutable. Identifier. The resource name of this deployment group, for example: `projects/123456789/locations/global/interceptDeploymentGroups/my-dg`. See https://google.aip.dev/122 for more details. */
-  name: string;
   /** Optional. The list of fields to update. Fields are specified relative to the deployment group (e.g. `description`; *not* `intercept_deployment_group.description`). See https://google.aip.dev/161 for more details. */
   updateMask?: string | undefined;
+  /** Immutable. Identifier. The resource name of this deployment group, for example: `projects/123456789/locations/global/interceptDeploymentGroups/my-dg`. See https://google.aip.dev/122 for more details. */
+  name: string;
 }
 export interface PatchProjectsLocationsInterceptDeploymentsRequest extends Omit<
   InterceptDeployment,
@@ -3800,12 +3800,12 @@ export interface PatchProjectsLocationsInterceptDeploymentsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. */
+  requestId?: string | undefined;
   /** Immutable. Identifier. The resource name of this deployment, for example: `projects/123456789/locations/us-central1-a/interceptDeployments/my-dep`. See https://google.aip.dev/122 for more details. */
   name: string;
   /** Optional. The list of fields to update. Fields are specified relative to the deployment (e.g. `description`; *not* `intercept_deployment.description`). See https://google.aip.dev/161 for more details. */
   updateMask?: string | undefined;
-  /** Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. */
-  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsInterceptEndpointGroupAssociationsRequest extends Omit<
   InterceptEndpointGroupAssociation,
@@ -3813,12 +3813,12 @@ export interface PatchProjectsLocationsInterceptEndpointGroupAssociationsRequest
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. */
-  requestId?: string | undefined;
-  /** Immutable. Identifier. The resource name of this endpoint group association, for example: `projects/123456789/locations/global/interceptEndpointGroupAssociations/my-eg-association`. See https://google.aip.dev/122 for more details. */
-  name: string;
   /** Optional. The list of fields to update. Fields are specified relative to the association (e.g. `description`; *not* `intercept_endpoint_group_association.description`). See https://google.aip.dev/161 for more details. */
   updateMask?: string | undefined;
+  /** Immutable. Identifier. The resource name of this endpoint group association, for example: `projects/123456789/locations/global/interceptEndpointGroupAssociations/my-eg-association`. See https://google.aip.dev/122 for more details. */
+  name: string;
+  /** Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. */
+  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsInterceptEndpointGroupsRequest extends Omit<
   InterceptEndpointGroup,
@@ -3839,12 +3839,12 @@ export interface PatchProjectsLocationsMirroringDeploymentGroupsRequest extends 
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. */
+  requestId?: string | undefined;
   /** Optional. The list of fields to update. Fields are specified relative to the deployment group (e.g. `description`; *not* `mirroring_deployment_group.description`). See https://google.aip.dev/161 for more details. */
   updateMask?: string | undefined;
   /** Immutable. Identifier. The resource name of this deployment group, for example: `projects/123456789/locations/global/mirroringDeploymentGroups/my-dg`. See https://google.aip.dev/122 for more details. */
   name: string;
-  /** Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. */
-  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsMirroringDeploymentsRequest extends Omit<
   MirroringDeployment,
@@ -3854,10 +3854,10 @@ export interface PatchProjectsLocationsMirroringDeploymentsRequest extends Omit<
   fields?: string | undefined;
   /** Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. */
   requestId?: string | undefined;
-  /** Optional. The list of fields to update. Fields are specified relative to the deployment (e.g. `description`; *not* `mirroring_deployment.description`). See https://google.aip.dev/161 for more details. */
-  updateMask?: string | undefined;
   /** Immutable. Identifier. The resource name of this deployment, for example: `projects/123456789/locations/us-central1-a/mirroringDeployments/my-dep`. See https://google.aip.dev/122 for more details. */
   name: string;
+  /** Optional. The list of fields to update. Fields are specified relative to the deployment (e.g. `description`; *not* `mirroring_deployment.description`). See https://google.aip.dev/161 for more details. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsMirroringEndpointGroupAssociationsRequest extends Omit<
   MirroringEndpointGroupAssociation,
@@ -3867,10 +3867,10 @@ export interface PatchProjectsLocationsMirroringEndpointGroupAssociationsRequest
   fields?: string | undefined;
   /** Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. */
   requestId?: string | undefined;
-  /** Immutable. Identifier. The resource name of this endpoint group association, for example: `projects/123456789/locations/global/mirroringEndpointGroupAssociations/my-eg-association`. See https://google.aip.dev/122 for more details. */
-  name: string;
   /** Optional. The list of fields to update. Fields are specified relative to the association (e.g. `description`; *not* `mirroring_endpoint_group_association.description`). See https://google.aip.dev/161 for more details. */
   updateMask?: string | undefined;
+  /** Immutable. Identifier. The resource name of this endpoint group association, for example: `projects/123456789/locations/global/mirroringEndpointGroupAssociations/my-eg-association`. See https://google.aip.dev/122 for more details. */
+  name: string;
 }
 export interface PatchProjectsLocationsMirroringEndpointGroupsRequest extends Omit<
   MirroringEndpointGroup,
@@ -3880,10 +3880,10 @@ export interface PatchProjectsLocationsMirroringEndpointGroupsRequest extends Om
   fields?: string | undefined;
   /** Immutable. Identifier. The resource name of this endpoint group, for example: `projects/123456789/locations/global/mirroringEndpointGroups/my-eg`. See https://google.aip.dev/122 for more details. */
   name: string;
-  /** Optional. The list of fields to update. Fields are specified relative to the endpoint group (e.g. `description`; *not* `mirroring_endpoint_group.description`). See https://google.aip.dev/161 for more details. */
-  updateMask?: string | undefined;
   /** Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. */
   requestId?: string | undefined;
+  /** Optional. The list of fields to update. Fields are specified relative to the endpoint group (e.g. `description`; *not* `mirroring_endpoint_group.description`). See https://google.aip.dev/161 for more details. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsRateLimitPoliciesRequest extends Omit<
   RateLimitPolicy,
@@ -3904,10 +3904,10 @@ export interface PatchProjectsLocationsSecurityProfileGroupsRequest extends Omit
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Field mask is used to specify the fields to be overwritten in the `SecurityProfileGroup` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field is overwritten if it is in the mask. */
-  updateMask?: string | undefined;
   /** Immutable. Identifier. Name of the `SecurityProfileGroup` resource. Format: `organizations/{organization}/locations/{location}/securityProfileGroups/{security_profile_group}` or `projects/{project}/locations/{location}/securityProfileGroups/{security_profile_group}`. */
   name: string;
+  /** Required. Field mask is used to specify the fields to be overwritten in the `SecurityProfileGroup` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field is overwritten if it is in the mask. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsSecurityProfilesRequest extends Omit<
   SecurityProfile,
@@ -3952,10 +3952,10 @@ export interface PatchProjectsLocationsUrlListsRequest extends Omit<UrlList, "na
 }
 /** Request used by the RemoveAddressGroupItems method. */
 export interface RemoveAddressGroupItemsRequest {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. List of items to remove. */
   items?: StringList | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface RemoveItemsOrganizationsLocationsAddressGroupsRequest extends RemoveAddressGroupItemsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -4442,7 +4442,7 @@ export const createProjectsLocationsClientTlsPolicies: API.OperationMethod<
   CreateProjectsLocationsClientTlsPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<CreateProjectsLocationsClientTlsPoliciesRequest>,
+  input: __S(3840, __c120, 0) as any as S.Schema<CreateProjectsLocationsClientTlsPoliciesRequest>,
   output: __S(5442, __c170, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4465,8 +4465,8 @@ export const createProjectsLocationsDnsThreatDetectors: API.OperationMethod<
   CreateProjectsLocationsDnsThreatDetectorsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<CreateProjectsLocationsDnsThreatDetectorsRequest>,
-  output: __S(4064, __c127, 0) as any as S.Schema<DnsThreatDetector>,
+  input: __S(4064, __c127, 0) as any as S.Schema<CreateProjectsLocationsDnsThreatDetectorsRequest>,
+  output: __S(4096, __c128, 0) as any as S.Schema<DnsThreatDetector>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4489,8 +4489,8 @@ export const createProjectsLocationsFirewallEndpointAssociations: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4096,
-    __c128,
+    4128,
+    __c129,
     0,
   ) as any as S.Schema<CreateProjectsLocationsFirewallEndpointAssociationsRequest>,
   output: __S(5442, __c170, 2) as any as S.Schema<Operation>,
@@ -4515,7 +4515,7 @@ export const createProjectsLocationsFirewallEndpoints: API.OperationMethod<
   CreateProjectsLocationsFirewallEndpointsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<CreateProjectsLocationsFirewallEndpointsRequest>,
+  input: __S(4192, __c131, 0) as any as S.Schema<CreateProjectsLocationsFirewallEndpointsRequest>,
   output: __S(5442, __c170, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4539,8 +4539,8 @@ export const createProjectsLocationsFirewallEndpointsWildfireVerdictChangeReques
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4192,
-    __c131,
+    4224,
+    __c132,
     0,
   ) as any as S.Schema<CreateProjectsLocationsFirewallEndpointsWildfireVerdictChangeRequestsRequest>,
   output: __S(1024, __c32, 0) as any as S.Schema<WildfireVerdictChangeRequest>,
@@ -4566,8 +4566,8 @@ export const createProjectsLocationsGatewaySecurityPolicies: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4224,
-    __c132,
+    4256,
+    __c133,
     0,
   ) as any as S.Schema<CreateProjectsLocationsGatewaySecurityPoliciesRequest>,
   output: __S(5442, __c170, 2) as any as S.Schema<Operation>,
@@ -4593,8 +4593,8 @@ export const createProjectsLocationsGatewaySecurityPoliciesRules: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4288,
-    __c134,
+    4320,
+    __c135,
     0,
   ) as any as S.Schema<CreateProjectsLocationsGatewaySecurityPoliciesRulesRequest>,
   output: __S(5442, __c170, 2) as any as S.Schema<Operation>,
@@ -4620,8 +4620,8 @@ export const createProjectsLocationsInterceptDeploymentGroups: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4352,
-    __c136,
+    4384,
+    __c137,
     0,
   ) as any as S.Schema<CreateProjectsLocationsInterceptDeploymentGroupsRequest>,
   output: __S(5442, __c170, 2) as any as S.Schema<Operation>,
@@ -4647,8 +4647,8 @@ export const createProjectsLocationsInterceptDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4480,
-    __c140,
+    4512,
+    __c141,
     0,
   ) as any as S.Schema<CreateProjectsLocationsInterceptDeploymentsRequest>,
   output: __S(5442, __c170, 2) as any as S.Schema<Operation>,
@@ -4674,8 +4674,8 @@ export const createProjectsLocationsInterceptEndpointGroupAssociations: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4544,
-    __c142,
+    4576,
+    __c143,
     0,
   ) as any as S.Schema<CreateProjectsLocationsInterceptEndpointGroupAssociationsRequest>,
   output: __S(5442, __c170, 2) as any as S.Schema<Operation>,
@@ -4701,8 +4701,8 @@ export const createProjectsLocationsInterceptEndpointGroups: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4608,
-    __c144,
+    4640,
+    __c145,
     0,
   ) as any as S.Schema<CreateProjectsLocationsInterceptEndpointGroupsRequest>,
   output: __S(5442, __c170, 2) as any as S.Schema<Operation>,
@@ -6170,7 +6170,7 @@ export const getProjectsLocationsClientTlsPolicies: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7456, __c233, 0) as any as S.Schema<GetProjectsLocationsClientTlsPoliciesRequest>,
-  output: __S(3872, __c121, 0) as any as S.Schema<ClientTlsPolicy>,
+  output: __S(3904, __c122, 0) as any as S.Schema<ClientTlsPolicy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6188,7 +6188,7 @@ export const getProjectsLocationsDnsThreatDetectors: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7488, __c234, 0) as any as S.Schema<GetProjectsLocationsDnsThreatDetectorsRequest>,
-  output: __S(4064, __c127, 0) as any as S.Schema<DnsThreatDetector>,
+  output: __S(4096, __c128, 0) as any as S.Schema<DnsThreatDetector>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6213,7 +6213,7 @@ export const getProjectsLocationsFirewallEndpointAssociations: API.OperationMeth
     __c235,
     0,
   ) as any as S.Schema<GetProjectsLocationsFirewallEndpointAssociationsRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<FirewallEndpointAssociation>,
+  output: __S(4160, __c130, 0) as any as S.Schema<FirewallEndpointAssociation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6278,7 +6278,7 @@ export const getProjectsLocationsGatewaySecurityPolicies: API.OperationMethod<
     __c238,
     0,
   ) as any as S.Schema<GetProjectsLocationsGatewaySecurityPoliciesRequest>,
-  output: __S(4256, __c133, 0) as any as S.Schema<GatewaySecurityPolicy>,
+  output: __S(4288, __c134, 0) as any as S.Schema<GatewaySecurityPolicy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6303,7 +6303,7 @@ export const getProjectsLocationsGatewaySecurityPoliciesRules: API.OperationMeth
     __c239,
     0,
   ) as any as S.Schema<GetProjectsLocationsGatewaySecurityPoliciesRulesRequest>,
-  output: __S(4320, __c135, 0) as any as S.Schema<GatewaySecurityPolicyRule>,
+  output: __S(4352, __c136, 0) as any as S.Schema<GatewaySecurityPolicyRule>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6325,7 +6325,7 @@ export const getProjectsLocationsInterceptDeploymentGroups: API.OperationMethod<
     __c240,
     0,
   ) as any as S.Schema<GetProjectsLocationsInterceptDeploymentGroupsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<InterceptDeploymentGroup>,
+  output: __S(4480, __c140, 0) as any as S.Schema<InterceptDeploymentGroup>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6343,7 +6343,7 @@ export const getProjectsLocationsInterceptDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7712, __c241, 0) as any as S.Schema<GetProjectsLocationsInterceptDeploymentsRequest>,
-  output: __S(4512, __c141, 0) as any as S.Schema<InterceptDeployment>,
+  output: __S(4544, __c142, 0) as any as S.Schema<InterceptDeployment>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6368,7 +6368,7 @@ export const getProjectsLocationsInterceptEndpointGroupAssociations: API.Operati
     __c4,
     0,
   ) as any as S.Schema<GetProjectsLocationsInterceptEndpointGroupAssociationsRequest>,
-  output: __S(4576, __c143, 0) as any as S.Schema<InterceptEndpointGroupAssociation>,
+  output: __S(4608, __c144, 0) as any as S.Schema<InterceptEndpointGroupAssociation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6386,7 +6386,7 @@ export const getProjectsLocationsInterceptEndpointGroups: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<GetProjectsLocationsInterceptEndpointGroupsRequest>,
-  output: __S(4642, __c145, 2) as any as S.Schema<InterceptEndpointGroup>,
+  output: __S(4675, __c146, 3) as any as S.Schema<InterceptEndpointGroup>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6447,7 +6447,7 @@ export const getProjectsLocationsMirroringEndpointGroupAssociations: API.Operati
     __c8,
     0,
   ) as any as S.Schema<GetProjectsLocationsMirroringEndpointGroupAssociationsRequest>,
-  output: __S(4866, __c152, 2) as any as S.Schema<MirroringEndpointGroupAssociation>,
+  output: __S(4864, __c152, 0) as any as S.Schema<MirroringEndpointGroupAssociation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6465,7 +6465,7 @@ export const getProjectsLocationsMirroringEndpointGroups: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<GetProjectsLocationsMirroringEndpointGroupsRequest>,
-  output: __S(4931, __c154, 3) as any as S.Schema<MirroringEndpointGroup>,
+  output: __S(4932, __c154, 4) as any as S.Schema<MirroringEndpointGroup>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7716,7 +7716,7 @@ export const patchProjectsLocationsDnsThreatDetectors: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2720, __c85, 0) as any as S.Schema<PatchProjectsLocationsDnsThreatDetectorsRequest>,
-  output: __S(4064, __c127, 0) as any as S.Schema<DnsThreatDetector>,
+  output: __S(4096, __c128, 0) as any as S.Schema<DnsThreatDetector>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8223,7 +8223,7 @@ export const removeItemsProjectsLocationsAddressGroups: API.OperationMethod<
   RemoveItemsProjectsLocationsAddressGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<RemoveItemsProjectsLocationsAddressGroupsRequest>,
+  input: __S(3520, __c110, 0) as any as S.Schema<RemoveItemsProjectsLocationsAddressGroupsRequest>,
   output: __S(5442, __c170, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -8246,7 +8246,7 @@ export const setIamPolicyProjectsLocationsAddressGroups: API.OperationMethod<
   SetIamPolicyProjectsLocationsAddressGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<SetIamPolicyProjectsLocationsAddressGroupsRequest>,
+  input: __S(3552, __c111, 0) as any as S.Schema<SetIamPolicyProjectsLocationsAddressGroupsRequest>,
   output: __S(6791, __c212, 7) as any as S.Schema<GoogleIamV1Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -8270,8 +8270,8 @@ export const setIamPolicyProjectsLocationsAuthorizationPolicies: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3584,
-    __c112,
+    3616,
+    __c113,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsAuthorizationPoliciesRequest>,
   output: __S(6791, __c212, 7) as any as S.Schema<GoogleIamV1Policy>,
@@ -8296,7 +8296,7 @@ export const setIamPolicyProjectsLocationsAuthzPolicies: API.OperationMethod<
   SetIamPolicyProjectsLocationsAuthzPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<SetIamPolicyProjectsLocationsAuthzPoliciesRequest>,
+  input: __S(3648, __c114, 0) as any as S.Schema<SetIamPolicyProjectsLocationsAuthzPoliciesRequest>,
   output: __S(6791, __c212, 7) as any as S.Schema<GoogleIamV1Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -8320,8 +8320,8 @@ export const setIamPolicyProjectsLocationsClientTlsPolicies: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3648,
-    __c114,
+    3680,
+    __c115,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsClientTlsPoliciesRequest>,
   output: __S(6791, __c212, 7) as any as S.Schema<GoogleIamV1Policy>,
@@ -8347,8 +8347,8 @@ export const setIamPolicyProjectsLocationsServerTlsPolicies: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3680,
-    __c115,
+    3712,
+    __c116,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsServerTlsPoliciesRequest>,
   output: __S(6791, __c212, 7) as any as S.Schema<GoogleIamV1Policy>,
@@ -8374,11 +8374,11 @@ export const testIamPermissionsOrganizationsLocationsAddressGroups: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3712,
-    __c116,
+    3744,
+    __c117,
     0,
   ) as any as S.Schema<TestIamPermissionsOrganizationsLocationsAddressGroupsRequest>,
-  output: __S(3744, __c117, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
+  output: __S(3776, __c118, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8401,11 +8401,11 @@ export const testIamPermissionsProjectsLocationsAddressGroups: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3776,
-    __c118,
+    3808,
+    __c119,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsAddressGroupsRequest>,
-  output: __S(3744, __c117, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
+  output: __S(3776, __c118, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8428,11 +8428,11 @@ export const testIamPermissionsProjectsLocationsAuthorizationPolicies: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3904,
-    __c122,
+    3936,
+    __c123,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsAuthorizationPoliciesRequest>,
-  output: __S(3744, __c117, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
+  output: __S(3776, __c118, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8455,11 +8455,11 @@ export const testIamPermissionsProjectsLocationsAuthzPolicies: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3936,
-    __c123,
+    3968,
+    __c124,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsAuthzPoliciesRequest>,
-  output: __S(3744, __c117, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
+  output: __S(3776, __c118, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8482,11 +8482,11 @@ export const testIamPermissionsProjectsLocationsClientTlsPolicies: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3968,
-    __c124,
+    4000,
+    __c125,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsClientTlsPoliciesRequest>,
-  output: __S(3744, __c117, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
+  output: __S(3776, __c118, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8509,11 +8509,11 @@ export const testIamPermissionsProjectsLocationsServerTlsPolicies: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4000,
-    __c125,
+    4032,
+    __c126,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsServerTlsPoliciesRequest>,
-  output: __S(3744, __c117, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
+  output: __S(3776, __c118, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8562,16 +8562,16 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          description: S.optional(S.String),
-          labels: S.optional(__S(32, __c1, 0)),
-          purpose: S.optional(__S(64, __c2, 0)),
-          updateTime: S.optional(S.String),
-          capacity: S.optional(S.Number),
-          createTime: S.optional(S.String),
-          items: S.optional(__S(5344, __c167, 0)),
           name: S.optional(S.String),
+          type: S.optional(S.String),
           selfLink: S.optional(S.String),
+          items: S.optional(__S(5376, __c168, 0)),
+          description: S.optional(S.String),
+          purpose: S.optional(__S(64, __c2, 0)),
+          capacity: S.optional(S.Number),
+          labels: S.optional(__S(32, __c1, 0)),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "AddressGroup" });
   }
@@ -8755,9 +8755,9 @@ function __c14(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             firewallEndpointId: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -8774,59 +8774,59 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          jumboFramesEnabled: S.optional(S.Boolean),
-          httpPartialResponseBlocked: S.optional(S.Boolean),
-          contentCloudRegion: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FirewallEndpointEndpointSettings" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          network: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FirewallEndpointAssociationReference" });
-    case 2:
-      return S.Array(__S(481, __c15, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
+          submissionTimeoutLoggingDisabled: S.optional(S.Boolean),
           timeoutAction: S.optional(S.String),
           maxAnalysisDuration: S.optional(S.String),
-          submissionTimeoutLoggingDisabled: S.optional(S.Boolean),
         }),
       ).annotate({
         identifier: "FirewallEndpointWildfireSettingsWildfireInlineCloudAnalysisSettings",
       });
-    case 4:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          wildfireInlineCloudAnalysisSettings: S.optional(__S(483, __c15, 3)),
-          enabled: S.optional(S.Boolean),
           wildfireRegion: S.optional(S.String),
+          wildfireInlineCloudAnalysisSettings: S.optional(__S(480, __c15, 0)),
+          enabled: S.optional(S.Boolean),
           wildfireRealtimeLookupTimeoutAction: S.optional(S.String),
           wildfireRealtimeLookupDuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "FirewallEndpointWildfireSettings" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          network: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FirewallEndpointAssociationReference" });
+    case 3:
+      return S.Array(__S(482, __c15, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          httpPartialResponseBlocked: S.optional(S.Boolean),
+          contentCloudRegion: S.optional(S.String),
+          jumboFramesEnabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "FirewallEndpointEndpointSettings" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          reconciling: S.optional(S.Boolean),
-          satisfiesPzi: S.optional(S.Boolean),
+          state: S.optional(S.String),
           createTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
+          satisfiesPzi: S.optional(S.Boolean),
+          associatedNetworks: S.optional(__S(5376, __c168, 0)),
+          wildfireSettings: S.optional(__S(481, __c15, 1)),
+          billingProjectId: S.optional(S.String),
+          reconciling: S.optional(S.Boolean),
+          kmsKey: S.optional(S.String),
+          associations: S.optional(__S(483, __c15, 3)),
           name: S.optional(S.String),
-          endpointSettings: S.optional(__S(480, __c15, 0)),
           description: S.optional(S.String),
-          satisfiesPzs: S.optional(S.Boolean),
-          associations: S.optional(__S(482, __c15, 2)),
+          endpointSettings: S.optional(__S(484, __c15, 4)),
           explicitPrivateServiceConnectAttachment: S.optional(S.String),
           labels: S.optional(__S(32, __c1, 0)),
-          kmsKey: S.optional(S.String),
-          billingProjectId: S.optional(S.String),
-          state: S.optional(S.String),
-          wildfireSettings: S.optional(__S(484, __c15, 4)),
-          associatedNetworks: S.optional(__S(5344, __c167, 0)),
+          satisfiesPzs: S.optional(S.Boolean),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "FirewallEndpoint" });
   }
@@ -8922,11 +8922,11 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(5376, __c168, 0).pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          extraLocationTypes: S.optional(__S(5344, __c167, 0).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8944,8 +8944,8 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(704, __c22, 0)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(704, __c22, 0)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -8956,9 +8956,9 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8978,8 +8978,8 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           addressGroups: S.optional(__S(768, __c24, 0)),
+          unreachable: S.optional(__S(5376, __c168, 0)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(5344, __c167, 0)),
         }),
       ).annotate({ identifier: "ListAddressGroupsResponse" });
   }
@@ -8990,11 +8990,11 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9013,7 +9013,7 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(5344, __c167, 0)),
+          unreachable: S.optional(__S(5376, __c168, 0)),
           firewallEndpoints: S.optional(__S(832, __c26, 0)),
         }),
       ).annotate({ identifier: "ListFirewallEndpointsResponse" });
@@ -9025,10 +9025,10 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9049,9 +9049,9 @@ function __c28(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(5344, __c167, 0)),
-          nextPageToken: S.optional(S.String),
           wildfireVerdictChangeRequests: S.optional(__S(896, __c28, 0)),
+          unreachable: S.optional(__S(5376, __c168, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWildfireVerdictChangeRequestsResponse" });
   }
@@ -9062,11 +9062,11 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9084,9 +9084,9 @@ function __c30(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(5376, __c168, 0)),
           operations: S.optional(__S(960, __c30, 0)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(5344, __c167, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -9119,20 +9119,20 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          wildfireVerdictChangeRequestId: S.optional(S.String),
-          newVerdict: S.optional(S.String),
-          fileType: S.optional(S.String),
-          fileName: S.optional(S.String),
-          resolutionTime: S.optional(S.String),
-          name: S.optional(S.String),
-          sourceRegion: S.optional(S.String),
           finalVerdict: S.optional(S.String),
+          fileType: S.optional(S.String),
+          sourceRegion: S.optional(S.String),
+          newVerdict: S.optional(S.String),
+          resolutionTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
           comment: S.optional(S.String),
+          wildfireVerdictChangeRequestId: S.optional(S.String),
           oldVerdict: S.optional(S.String),
-          sha256: S.optional(S.String),
+          fileName: S.optional(S.String),
+          name: S.optional(S.String),
           state: S.optional(S.String),
+          createTime: S.optional(S.String),
+          sha256: S.optional(S.String),
         }),
       ).annotate({ identifier: "WildfireVerdictChangeRequest" });
   }
@@ -9143,9 +9143,9 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9163,8 +9163,8 @@ function __c34(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          securityProfileGroups: S.optional(__S(1088, __c34, 0)),
           nextPageToken: S.optional(S.String),
+          securityProfileGroups: S.optional(__S(1088, __c34, 0)),
         }),
       ).annotate({ identifier: "ListSecurityProfileGroupsResponse" });
   }
@@ -9175,9 +9175,9 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9195,8 +9195,8 @@ function __c36(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           securityProfiles: S.optional(__S(1152, __c36, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSecurityProfilesResponse" });
   }
@@ -9207,10 +9207,10 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
+          extraLocationTypes: S.optional(__S(5376, __c168, 0).pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(5344, __c167, 0).pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -9228,10 +9228,10 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9248,10 +9248,10 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9266,7 +9266,7 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(5344, __c167, 0)),
+          unreachable: S.optional(__S(5376, __c168, 0)),
           authorizationPolicies: S.optional(__S(1249, __c39, 1)),
         }),
       ).annotate({ identifier: "ListAuthorizationPoliciesResponse" });
@@ -9278,11 +9278,11 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9296,9 +9296,9 @@ function __c40(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(5376, __c168, 0)),
           authzPolicies: S.optional(__S(1281, __c40, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(5344, __c167, 0)),
         }),
       ).annotate({ identifier: "ListAuthzPoliciesResponse" });
   }
@@ -9327,7 +9327,7 @@ function __c41(j: number): any {
         S.Struct({
           nextPageToken: S.optional(S.String),
           backendAuthenticationConfigs: S.optional(__S(1313, __c41, 1)),
-          unreachable: S.optional(__S(5344, __c167, 0)),
+          unreachable: S.optional(__S(5376, __c168, 0)),
         }),
       ).annotate({ identifier: "ListBackendAuthenticationConfigsResponse" });
   }
@@ -9338,8 +9338,8 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -9350,7 +9350,7 @@ function __c42(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsClientTlsPoliciesRequest" });
     case 1:
-      return S.Array(__S(3872, __c121, 0));
+      return S.Array(__S(3904, __c122, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9366,9 +9366,9 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9378,13 +9378,13 @@ function __c43(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsDnsThreatDetectorsRequest" });
     case 1:
-      return S.Array(__S(4064, __c127, 0));
+      return S.Array(__S(4096, __c128, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(5344, __c167, 0)),
           dnsThreatDetectors: S.optional(__S(1377, __c43, 1)),
+          nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(5376, __c168, 0)),
         }),
       ).annotate({ identifier: "ListDnsThreatDetectorsResponse" });
   }
@@ -9398,8 +9398,8 @@ function __c44(j: number): any {
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9409,13 +9409,13 @@ function __c44(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsFirewallEndpointAssociationsRequest" });
     case 1:
-      return S.Array(__S(4128, __c129, 0));
+      return S.Array(__S(4160, __c130, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(5344, __c167, 0)),
           firewallEndpointAssociations: S.optional(__S(1409, __c44, 1)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(5376, __c168, 0)),
         }),
       ).annotate({ identifier: "ListFirewallEndpointAssociationsResponse" });
   }
@@ -9428,8 +9428,8 @@ function __c45(j: number): any {
           __S(1472, __c46, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            securityProfileGroupId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            securityProfileGroupId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -9446,18 +9446,18 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dataPathId: S.optional(S.String),
-          threatPreventionProfile: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          customMirroringProfile: S.optional(S.String),
-          createTime: S.optional(S.String),
-          urlFilteringProfile: S.optional(S.String),
-          customInterceptProfile: S.optional(S.String),
-          wildfireAnalysisProfile: S.optional(S.String),
           etag: S.optional(S.String),
+          wildfireAnalysisProfile: S.optional(S.String),
+          customInterceptProfile: S.optional(S.String),
           description: S.optional(S.String),
-          labels: S.optional(__S(32, __c1, 0)),
           name: S.optional(S.String),
+          threatPreventionProfile: S.optional(S.String),
+          urlFilteringProfile: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          dataPathId: S.optional(S.String),
+          customMirroringProfile: S.optional(S.String),
+          labels: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "SecurityProfileGroup" });
   }
@@ -9468,11 +9468,11 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9489,10 +9489,10 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9511,9 +9511,9 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9523,12 +9523,12 @@ function __c49(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsGatewaySecurityPoliciesRequest" });
     case 1:
-      return S.Array(__S(4256, __c133, 0));
+      return S.Array(__S(4288, __c134, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(5376, __c168, 0)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(5344, __c167, 0)),
           gatewaySecurityPolicies: S.optional(__S(1569, __c49, 1)),
         }),
       ).annotate({ identifier: "ListGatewaySecurityPoliciesResponse" });
@@ -9541,8 +9541,8 @@ function __c50(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9552,13 +9552,13 @@ function __c50(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsGatewaySecurityPoliciesRulesRequest" });
     case 1:
-      return S.Array(__S(4320, __c135, 0));
+      return S.Array(__S(4352, __c136, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(5344, __c167, 0)),
           gatewaySecurityPolicyRules: S.optional(__S(1601, __c50, 1)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(5376, __c168, 0)),
         }),
       ).annotate({ identifier: "ListGatewaySecurityPolicyRulesResponse" });
   }
@@ -9570,10 +9570,10 @@ function __c51(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9583,12 +9583,12 @@ function __c51(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsInterceptDeploymentGroupsRequest" });
     case 1:
-      return S.Array(__S(4448, __c139, 0));
+      return S.Array(__S(4480, __c140, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           interceptDeploymentGroups: S.optional(__S(1633, __c51, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListInterceptDeploymentGroupsResponse" });
   }
@@ -9599,10 +9599,10 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -9613,13 +9613,13 @@ function __c52(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsInterceptDeploymentsRequest" });
     case 1:
-      return S.Array(__S(4512, __c141, 0));
+      return S.Array(__S(4544, __c142, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
           interceptDeployments: S.optional(__S(1665, __c52, 1)),
-          unreachable: S.optional(__S(5344, __c167, 0)),
+          unreachable: S.optional(__S(5376, __c168, 0)),
         }),
       ).annotate({ identifier: "ListInterceptDeploymentsResponse" });
   }
@@ -9630,11 +9630,11 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9644,12 +9644,12 @@ function __c53(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsInterceptEndpointGroupAssociationsRequest" });
     case 1:
-      return S.Array(__S(4576, __c143, 0));
+      return S.Array(__S(4608, __c144, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          interceptEndpointGroupAssociations: S.optional(__S(1697, __c53, 1)),
           nextPageToken: S.optional(S.String),
+          interceptEndpointGroupAssociations: S.optional(__S(1697, __c53, 1)),
         }),
       ).annotate({ identifier: "ListInterceptEndpointGroupAssociationsResponse" });
   }
@@ -9660,11 +9660,11 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9674,12 +9674,12 @@ function __c54(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsInterceptEndpointGroupsRequest" });
     case 1:
-      return S.Array(__S(4642, __c145, 2));
+      return S.Array(__S(4675, __c146, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          interceptEndpointGroups: S.optional(__S(1729, __c54, 1)),
           nextPageToken: S.optional(S.String),
+          interceptEndpointGroups: S.optional(__S(1729, __c54, 1)),
         }),
       ).annotate({ identifier: "ListInterceptEndpointGroupsResponse" });
   }
@@ -9690,11 +9690,11 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9720,11 +9720,11 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9738,9 +9738,9 @@ function __c56(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(5344, __c167, 0)),
-          nextPageToken: S.optional(S.String),
           mirroringDeployments: S.optional(__S(1793, __c56, 1)),
+          nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(5376, __c168, 0)),
         }),
       ).annotate({ identifier: "ListMirroringDeploymentsResponse" });
   }
@@ -9753,8 +9753,8 @@ function __c57(j: number): any {
           __S(1884, __c58, 28),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            securityProfileId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            securityProfileId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -9777,45 +9777,39 @@ function __c58(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          protocol: S.optional(S.String),
           action: S.optional(S.String),
-          severity: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SeverityOverride" });
+      ).annotate({ identifier: "WildfireOverride" });
     case 2:
       return S.Array(__S(1857, __c58, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          protocol: S.optional(S.String),
-          action: S.optional(S.String),
+          partialHash: S.optional(S.String),
+          filename: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AntivirusOverride" });
+      ).annotate({ identifier: "WildfireInlineMlFileException" });
     case 4:
       return S.Array(__S(1859, __c58, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          threatId: S.optional(S.String),
-          type: S.optional(S.String),
+          fileType: S.optional(S.String),
           action: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ThreatOverride" });
+      ).annotate({ identifier: "WildfireInlineMlSettingsInlineMlConfig" });
     case 6:
       return S.Array(__S(1861, __c58, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          severityOverrides: S.optional(__S(1858, __c58, 2)),
-          antivirusOverrides: S.optional(__S(1860, __c58, 4)),
-          threatOverrides: S.optional(__S(1862, __c58, 6)),
+          fileExceptions: S.optional(__S(1860, __c58, 4)),
+          inlineMlConfigs: S.optional(__S(1862, __c58, 6)),
         }),
-      ).annotate({ identifier: "ThreatPreventionProfile" });
+      ).annotate({ identifier: "WildfireInlineMlSettings" });
     case 8:
-      return S.suspend(() =>
-        S.Struct({
-          interceptEndpointGroup: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CustomInterceptProfile" });
+      return S.Array(__S(1863, __c58, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -9825,10 +9819,10 @@ function __c58(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          customFileTypes: S.optional(__S(1865, __c58, 9)),
           direction: S.optional(S.String),
-          action: S.optional(S.String),
           fileSelectionMode: S.optional(S.String),
+          customFileTypes: S.optional(__S(1865, __c58, 9)),
+          action: S.optional(S.String),
         }),
       ).annotate({ identifier: "WildfireInlineCloudAnalysisRule" });
     case 11:
@@ -9836,17 +9830,18 @@ function __c58(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(S.String),
-          protocol: S.optional(S.String),
+          direction: S.optional(S.String),
+          fileSelectionMode: S.optional(S.String),
+          customFileTypes: S.optional(__S(1865, __c58, 9)),
         }),
-      ).annotate({ identifier: "WildfireInlineMlOverride" });
+      ).annotate({ identifier: "WildfireSubmissionRule" });
     case 13:
       return S.Array(__S(1868, __c58, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(S.String),
           threatId: S.optional(S.String),
+          action: S.optional(S.String),
         }),
       ).annotate({ identifier: "WildfireThreatOverride" });
     case 15:
@@ -9854,59 +9849,64 @@ function __c58(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          partialHash: S.optional(S.String),
-          filename: S.optional(S.String),
+          wildfireRealtimeLookup: S.optional(S.Boolean),
+          wildfireOverrides: S.optional(__S(1858, __c58, 2)),
+          wildfireInlineMlSettings: S.optional(__S(1864, __c58, 8)),
+          wildfireInlineCloudAnalysisRules: S.optional(__S(1867, __c58, 11)),
+          wildfireInlineMlSetting: S.optional(__S(1863, __c58, 7)),
+          wildfireSubmissionRules: S.optional(__S(1869, __c58, 13)),
+          wildfireInlineMlOverrides: S.optional(__S(1858, __c58, 2)),
+          wildfireThreatOverrides: S.optional(__S(1871, __c58, 15)),
         }),
-      ).annotate({ identifier: "WildfireInlineMlFileException" });
+      ).annotate({ identifier: "WildfireAnalysisProfile" });
     case 17:
-      return S.Array(__S(1872, __c58, 16));
-    case 18:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          fileType: S.optional(S.String),
+          severity: S.optional(S.String),
         }),
-      ).annotate({ identifier: "WildfireInlineMlSettingsInlineMlConfig" });
+      ).annotate({ identifier: "SeverityOverride" });
+    case 18:
+      return S.Array(__S(1873, __c58, 17));
     case 19:
-      return S.Array(__S(1874, __c58, 18));
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          threatId: S.optional(S.String),
+          action: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ThreatOverride" });
     case 20:
-      return S.suspend(() =>
-        S.Struct({
-          fileExceptions: S.optional(__S(1873, __c58, 17)),
-          inlineMlConfigs: S.optional(__S(1875, __c58, 19)),
-        }),
-      ).annotate({ identifier: "WildfireInlineMlSettings" });
+      return S.Array(__S(1875, __c58, 19));
     case 21:
-      return S.Array(__S(1876, __c58, 20));
-    case 22:
       return S.suspend(() =>
         S.Struct({
-          fileSelectionMode: S.optional(S.String),
-          direction: S.optional(S.String),
-          customFileTypes: S.optional(__S(1865, __c58, 9)),
+          action: S.optional(S.String),
+          protocol: S.optional(S.String),
         }),
-      ).annotate({ identifier: "WildfireSubmissionRule" });
+      ).annotate({ identifier: "AntivirusOverride" });
+    case 22:
+      return S.Array(__S(1877, __c58, 21));
     case 23:
-      return S.Array(__S(1878, __c58, 22));
+      return S.suspend(() =>
+        S.Struct({
+          severityOverrides: S.optional(__S(1874, __c58, 18)),
+          threatOverrides: S.optional(__S(1876, __c58, 20)),
+          antivirusOverrides: S.optional(__S(1878, __c58, 22)),
+        }),
+      ).annotate({ identifier: "ThreatPreventionProfile" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          wildfireInlineCloudAnalysisRules: S.optional(__S(1867, __c58, 11)),
-          wildfireInlineMlOverrides: S.optional(__S(1869, __c58, 13)),
-          wildfireThreatOverrides: S.optional(__S(1871, __c58, 15)),
-          wildfireInlineMlSetting: S.optional(__S(1876, __c58, 20)),
-          wildfireOverrides: S.optional(__S(1869, __c58, 13)),
-          wildfireInlineMlSettings: S.optional(__S(1877, __c58, 21)),
-          wildfireSubmissionRules: S.optional(__S(1879, __c58, 23)),
-          wildfireRealtimeLookup: S.optional(S.Boolean),
+          interceptEndpointGroup: S.optional(S.String),
         }),
-      ).annotate({ identifier: "WildfireAnalysisProfile" });
+      ).annotate({ identifier: "CustomInterceptProfile" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          urls: S.optional(__S(5344, __c167, 0)),
-          priority: S.optional(S.Number),
           filteringAction: S.optional(S.String),
+          urls: S.optional(__S(5376, __c168, 0)),
+          priority: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UrlFilter" });
     case 26:
@@ -9920,18 +9920,18 @@ function __c58(j: number): any {
     case 28:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
           etag: S.optional(S.String),
+          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          labels: S.optional(__S(32, __c1, 0)),
-          description: S.optional(S.String),
           customMirroringProfile: S.optional(__S(1856, __c58, 0)),
-          threatPreventionProfile: S.optional(__S(1863, __c58, 7)),
-          name: S.optional(S.String),
+          wildfireAnalysisProfile: S.optional(__S(1872, __c58, 16)),
+          threatPreventionProfile: S.optional(__S(1879, __c58, 23)),
+          customInterceptProfile: S.optional(__S(1880, __c58, 24)),
+          labels: S.optional(__S(32, __c1, 0)),
           type: S.optional(S.String),
-          customInterceptProfile: S.optional(__S(1864, __c58, 8)),
-          wildfireAnalysisProfile: S.optional(__S(1880, __c58, 24)),
           urlFilteringProfile: S.optional(__S(1883, __c58, 27)),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecurityProfile" });
   }
@@ -9942,10 +9942,10 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9956,7 +9956,7 @@ function __c59(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsMirroringEndpointGroupAssociationsRequest" });
     case 1:
-      return S.Array(__S(4866, __c152, 2));
+      return S.Array(__S(4864, __c152, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9972,11 +9972,11 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9986,7 +9986,7 @@ function __c60(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsMirroringEndpointGroupsRequest" });
     case 1:
-      return S.Array(__S(4931, __c154, 3));
+      return S.Array(__S(4932, __c154, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -10002,10 +10002,10 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -10023,11 +10023,11 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10041,9 +10041,9 @@ function __c62(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          rateLimitPolicies: S.optional(__S(1985, __c62, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(5344, __c167, 0)),
+          rateLimitPolicies: S.optional(__S(1985, __c62, 1)),
+          unreachable: S.optional(__S(5376, __c168, 0)),
         }),
       ).annotate({ identifier: "ListRateLimitPoliciesResponse" });
   }
@@ -10054,11 +10054,11 @@ function __c63(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10072,9 +10072,9 @@ function __c63(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(5344, __c167, 0)),
-          sacAttachments: S.optional(__S(2017, __c63, 1)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(5376, __c168, 0)),
+          sacAttachments: S.optional(__S(2017, __c63, 1)),
         }),
       ).annotate({ identifier: "ListSACAttachmentsResponse" });
   }
@@ -10085,11 +10085,11 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10104,8 +10104,8 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(5376, __c168, 0)),
           sacRealms: S.optional(__S(2049, __c64, 1)),
-          unreachable: S.optional(__S(5344, __c167, 0)),
         }),
       ).annotate({ identifier: "ListSACRealmsResponse" });
   }
@@ -10116,9 +10116,9 @@ function __c65(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10136,8 +10136,8 @@ function __c66(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10154,10 +10154,10 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10171,9 +10171,9 @@ function __c67(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(5344, __c167, 0)),
           nextPageToken: S.optional(S.String),
           serverTlsPolicies: S.optional(__S(2145, __c67, 1)),
+          unreachable: S.optional(__S(5376, __c168, 0)),
         }),
       ).annotate({ identifier: "ListServerTlsPoliciesResponse" });
   }
@@ -10184,9 +10184,9 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10200,9 +10200,9 @@ function __c68(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(5344, __c167, 0)),
-          tlsInspectionPolicies: S.optional(__S(2177, __c68, 1)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(5376, __c168, 0)),
+          tlsInspectionPolicies: S.optional(__S(2177, __c68, 1)),
         }),
       ).annotate({ identifier: "ListTlsInspectionPoliciesResponse" });
   }
@@ -10235,9 +10235,9 @@ function __c70(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10251,9 +10251,9 @@ function __c70(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          urlLists: S.optional(__S(2241, __c70, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(5344, __c167, 0)),
+          unreachable: S.optional(__S(5376, __c168, 0)),
+          urlLists: S.optional(__S(2241, __c70, 1)),
         }),
       ).annotate({ identifier: "ListUrlListsResponse" });
   }
@@ -10265,8 +10265,8 @@ function __c71(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           addressGroup: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10292,8 +10292,8 @@ function __c72(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          addressGroupReferences: S.optional(__S(2305, __c72, 1)),
           nextPageToken: S.optional(S.String),
+          addressGroupReferences: S.optional(__S(2305, __c72, 1)),
         }),
       ).annotate({ identifier: "ListAddressGroupReferencesResponse" });
   }
@@ -10325,8 +10325,8 @@ function __c74(j: number): any {
           __S(96, __c3, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10347,8 +10347,8 @@ function __c75(j: number): any {
           __S(485, __c15, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -10369,8 +10369,8 @@ function __c76(j: number): any {
           __S(1472, __c46, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10412,8 +10412,8 @@ function __c78(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -10454,9 +10454,9 @@ function __c80(j: number): any {
           __S(3034, __c94, 26),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -10492,21 +10492,21 @@ function __c81(j: number): any {
 function __c82(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Number);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          regexMatch: S.optional(S.String),
           headerName: S.optional(S.String),
+          regexMatch: S.optional(S.String),
         }),
       ).annotate({ identifier: "HttpHeaderMatch" });
+    case 1:
+      return S.Array(S.Number);
     case 2:
       return S.suspend(() =>
         S.Struct({
-          methods: S.optional(__S(5344, __c167, 0)),
-          hosts: S.optional(__S(5344, __c167, 0)),
-          ports: S.optional(__S(2624, __c82, 0)),
-          httpHeaderMatch: S.optional(__S(2625, __c82, 1)),
+          methods: S.optional(__S(5376, __c168, 0)),
+          httpHeaderMatch: S.optional(__S(2624, __c82, 0)),
+          hosts: S.optional(__S(5376, __c168, 0)),
+          ports: S.optional(__S(2625, __c82, 1)),
         }),
       ).annotate({ identifier: "Destination" });
     case 3:
@@ -10514,8 +10514,8 @@ function __c82(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          ipBlocks: S.optional(__S(5344, __c167, 0)),
-          principals: S.optional(__S(5344, __c167, 0)),
+          ipBlocks: S.optional(__S(5376, __c168, 0)),
+          principals: S.optional(__S(5376, __c168, 0)),
         }),
       ).annotate({ identifier: "Source" });
     case 5:
@@ -10532,13 +10532,13 @@ function __c82(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(S.String),
-          description: S.optional(S.String),
           createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          action: S.optional(S.String),
           name: S.optional(S.String),
+          description: S.optional(S.String),
           rules: S.optional(__S(2631, __c82, 7)),
           labels: S.optional(__S(32, __c1, 0)),
-          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthorizationPolicy" });
   }
@@ -10551,8 +10551,8 @@ function __c83(j: number): any {
           __S(3392, __c106, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10569,7 +10569,7 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3872, __c121, 0),
+          __S(3904, __c122, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -10590,7 +10590,7 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4064, __c127, 0),
+          __S(4096, __c128, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -10611,11 +10611,11 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4128, __c129, 0),
+          __S(4160, __c130, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10636,8 +10636,8 @@ function __c87(j: number): any {
           __S(485, __c15, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -10655,7 +10655,7 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4256, __c133, 0),
+          __S(4288, __c134, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -10676,11 +10676,11 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4320, __c135, 0),
+          __S(4352, __c136, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -10697,12 +10697,12 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4448, __c139, 0),
+          __S(4480, __c140, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10719,12 +10719,12 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4512, __c141, 0),
+          __S(4544, __c142, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -10741,12 +10741,12 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4576, __c143, 0),
+          __S(4608, __c144, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -10785,41 +10785,41 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          prefix: S.optional(S.String),
-          length: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "AuthzPolicyAuthzRuleIpBlock" });
-    case 1:
-      return S.Array(__S(3008, __c94, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           ignoreCase: S.optional(S.Boolean),
-          contains: S.optional(S.String),
           exact: S.optional(S.String),
+          contains: S.optional(S.String),
           prefix: S.optional(S.String),
           suffix: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthzPolicyAuthzRuleStringMatch" });
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          principal: S.optional(__S(3010, __c94, 2)),
+          principal: S.optional(__S(3008, __c94, 0)),
           principalSelector: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthzPolicyAuthzRulePrincipal" });
+    case 2:
+      return S.Array(__S(3009, __c94, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          prefix: S.optional(S.String),
+          length: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AuthzPolicyAuthzRuleIpBlock" });
     case 4:
       return S.Array(__S(3011, __c94, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(5344, __c167, 0)),
+          ids: S.optional(__S(5376, __c168, 0)),
         }),
       ).annotate({ identifier: "AuthzPolicyAuthzRuleRequestResourceTagValueIdSet" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          iamServiceAccount: S.optional(__S(3010, __c94, 2)),
+          iamServiceAccount: S.optional(__S(3008, __c94, 0)),
           tagValueIdSet: S.optional(__S(3013, __c94, 5)),
         }),
       ).annotate({ identifier: "AuthzPolicyAuthzRuleRequestResource" });
@@ -10828,8 +10828,8 @@ function __c94(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          ipBlocks: S.optional(__S(3009, __c94, 1)),
-          principals: S.optional(__S(3012, __c94, 4)),
+          principals: S.optional(__S(3010, __c94, 2)),
+          ipBlocks: S.optional(__S(3012, __c94, 4)),
           resources: S.optional(__S(3015, __c94, 7)),
         }),
       ).annotate({ identifier: "AuthzPolicyAuthzRuleFromRequestSource" });
@@ -10843,7 +10843,7 @@ function __c94(j: number): any {
         }),
       ).annotate({ identifier: "AuthzPolicyAuthzRuleFrom" });
     case 11:
-      return S.Array(__S(3010, __c94, 2));
+      return S.Array(__S(3008, __c94, 0));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -10864,7 +10864,7 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          value: S.optional(__S(3010, __c94, 2)),
+          value: S.optional(__S(3008, __c94, 0)),
         }),
       ).annotate({ identifier: "AuthzPolicyAuthzRuleHeaderMatch" });
     case 16:
@@ -10880,10 +10880,10 @@ function __c94(j: number): any {
         S.Struct({
           mcp: S.optional(__S(3022, __c94, 14)),
           hosts: S.optional(__S(3019, __c94, 11)),
-          headerSet: S.optional(__S(3025, __c94, 17)),
           paths: S.optional(__S(3019, __c94, 11)),
-          methods: S.optional(__S(5344, __c167, 0)),
           snis: S.optional(__S(3019, __c94, 11)),
+          headerSet: S.optional(__S(3025, __c94, 17)),
+          methods: S.optional(__S(5376, __c168, 0)),
         }),
       ).annotate({ identifier: "AuthzPolicyAuthzRuleToRequestOperation" });
     case 19:
@@ -10899,8 +10899,8 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.Struct({
           from: S.optional(__S(3018, __c94, 10)),
-          when: S.optional(S.String),
           to: S.optional(__S(3028, __c94, 20)),
+          when: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthzPolicyAuthzRule" });
     case 22:
@@ -10908,37 +10908,37 @@ function __c94(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(5344, __c167, 0)),
+          resources: S.optional(__S(5376, __c168, 0)),
         }),
       ).annotate({ identifier: "AuthzPolicyCustomProviderAuthzExtension" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          cloudIap: S.optional(__S(6240, __c195, 0)),
           authzExtension: S.optional(__S(3031, __c94, 23)),
+          cloudIap: S.optional(__S(6240, __c195, 0)),
         }),
       ).annotate({ identifier: "AuthzPolicyCustomProvider" });
     case 25:
       return S.suspend(() =>
         S.Struct({
           loadBalancingScheme: S.optional(S.String),
-          resources: S.optional(__S(5344, __c167, 0)),
+          resources: S.optional(__S(5376, __c168, 0)),
         }),
       ).annotate({ identifier: "AuthzPolicyTarget" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          httpRules: S.optional(__S(3030, __c94, 22)),
-          networkRules: S.optional(__S(3030, __c94, 22)),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          customProvider: S.optional(__S(3032, __c94, 24)),
           action: S.optional(S.String),
-          labels: S.optional(__S(32, __c1, 0)),
-          createTime: S.optional(S.String),
-          target: S.optional(__S(3033, __c94, 25)),
+          networkRules: S.optional(__S(3030, __c94, 22)),
+          customProvider: S.optional(__S(3032, __c94, 24)),
           policyProfile: S.optional(S.String),
+          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
+          httpRules: S.optional(__S(3030, __c94, 22)),
+          target: S.optional(__S(3033, __c94, 25)),
+          name: S.optional(S.String),
+          labels: S.optional(__S(32, __c1, 0)),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthzPolicy" });
   }
@@ -10948,7 +10948,7 @@ function __c95(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4642, __c145, 2),
+          __S(4675, __c146, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -10973,9 +10973,9 @@ function __c96(j: number): any {
           __S(4736, __c148, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -10996,8 +10996,8 @@ function __c97(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -11014,12 +11014,12 @@ function __c98(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4866, __c152, 2),
+          __S(4864, __c152, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -11036,12 +11036,12 @@ function __c99(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4931, __c154, 3),
+          __S(4932, __c154, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -11083,8 +11083,8 @@ function __c101(j: number): any {
           __S(1472, __c46, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -11186,14 +11186,14 @@ function __c106(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clientCertificate: S.optional(S.String),
-          labels: S.optional(__S(32, __c1, 0)),
-          updateTime: S.optional(S.String),
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          wellKnownRoots: S.optional(S.String),
-          description: S.optional(S.String),
-          etag: S.optional(S.String),
           trustConfig: S.optional(S.String),
+          wellKnownRoots: S.optional(S.String),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          etag: S.optional(S.String),
+          labels: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "BackendAuthenticationConfig" });
   }
@@ -11224,7 +11224,7 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5376, __c168, 0),
+          __S(3488, __c109, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             addressGroup: S.String.pipe(T.Label()),
@@ -11243,8 +11243,19 @@ function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          items: S.optional(__S(5376, __c168, 0)),
+          requestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RemoveAddressGroupItemsRequest" });
+  }
+}
+function __c110(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(5376, __c168, 0),
+          __S(3488, __c109, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             addressGroup: S.String.pipe(T.Label()),
@@ -11259,12 +11270,12 @@ function __c109(j: number): any {
       ).annotate({ identifier: "RemoveItemsProjectsLocationsAddressGroupsRequest" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3552, __c111, 0),
+          __S(3584, __c112, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -11279,7 +11290,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsAddressGroupsRequest" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11290,12 +11301,12 @@ function __c111(j: number): any {
       ).annotate({ identifier: "GoogleIamV1SetIamPolicyRequest" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3552, __c111, 0),
+          __S(3584, __c112, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -11310,12 +11321,12 @@ function __c112(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsAuthorizationPoliciesRequest" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3552, __c111, 0),
+          __S(3584, __c112, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -11330,12 +11341,12 @@ function __c113(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsAuthzPoliciesRequest" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3552, __c111, 0),
+          __S(3584, __c112, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -11350,12 +11361,12 @@ function __c114(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsClientTlsPoliciesRequest" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3552, __c111, 0),
+          __S(3584, __c112, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -11370,12 +11381,12 @@ function __c115(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsServerTlsPoliciesRequest" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3744, __c117, 0),
+          __S(3776, __c118, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -11390,22 +11401,22 @@ function __c116(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsOrganizationsLocationsAddressGroupsRequest" });
   }
 }
-function __c117(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          permissions: S.optional(__S(5344, __c167, 0)),
-        }),
-      ).annotate({ identifier: "GoogleIamV1TestIamPermissionsRequest" });
-  }
-}
 function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          permissions: S.optional(__S(5376, __c168, 0)),
+        }),
+      ).annotate({ identifier: "GoogleIamV1TestIamPermissionsRequest" });
+  }
+}
+function __c119(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(3744, __c117, 0),
+          __S(3776, __c118, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -11420,12 +11431,12 @@ function __c118(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsAddressGroupsRequest" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3872, __c121, 0),
+          __S(3904, __c122, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -11441,7 +11452,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsClientTlsPoliciesRequest" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11458,44 +11469,37 @@ function __c120(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          grpcEndpoint: S.optional(__S(3840, __c120, 0)),
-          certificateProviderInstance: S.optional(__S(3841, __c120, 1)),
-        }),
-      ).annotate({ identifier: "ValidationCA" });
-    case 3:
-      return S.Array(__S(3842, __c120, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          certificateProviderInstance: S.optional(__S(3841, __c120, 1)),
-          grpcEndpoint: S.optional(__S(3840, __c120, 0)),
+          grpcEndpoint: S.optional(__S(3872, __c121, 0)),
+          certificateProviderInstance: S.optional(__S(3873, __c121, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudNetworksecurityV1beta1CertificateProvider" });
-  }
-}
-function __c121(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          serverValidationCa: S.optional(__S(3843, __c120, 3)),
-          clientCertificate: S.optional(__S(3844, __c120, 4)),
-          description: S.optional(S.String),
-          labels: S.optional(__S(32, __c1, 0)),
-          createTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          sni: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClientTlsPolicy" });
+    case 3:
+      return S.Array(__S(3874, __c121, 2));
   }
 }
 function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          description: S.optional(S.String),
+          clientCertificate: S.optional(__S(3874, __c121, 2)),
+          labels: S.optional(__S(32, __c1, 0)),
+          serverValidationCa: S.optional(__S(3875, __c121, 3)),
+          sni: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClientTlsPolicy" });
+  }
+}
+function __c123(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(3744, __c117, 0),
+          __S(3776, __c118, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -11510,12 +11514,12 @@ function __c122(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsAuthorizationPoliciesRequest" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3744, __c117, 0),
+          __S(3776, __c118, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -11530,12 +11534,12 @@ function __c123(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsAuthzPoliciesRequest" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3744, __c117, 0),
+          __S(3776, __c118, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -11550,12 +11554,12 @@ function __c124(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsClientTlsPoliciesRequest" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3744, __c117, 0),
+          __S(3776, __c118, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -11570,12 +11574,12 @@ function __c125(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsServerTlsPoliciesRequest" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4064, __c127, 0),
+          __S(4096, __c128, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -11591,27 +11595,27 @@ function __c126(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDnsThreatDetectorsRequest" });
   }
 }
-function __c127(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          createTime: S.optional(S.String),
-          name: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          labels: S.optional(__S(32, __c1, 0)),
-          provider: S.optional(S.String),
-          excludedNetworks: S.optional(__S(5344, __c167, 0)),
-        }),
-      ).annotate({ identifier: "DnsThreatDetector" });
-  }
-}
 function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          provider: S.optional(S.String),
+          labels: S.optional(__S(32, __c1, 0)),
+          excludedNetworks: S.optional(__S(5376, __c168, 0)),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DnsThreatDetector" });
+  }
+}
+function __c129(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(4128, __c129, 0),
+          __S(4160, __c130, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -11628,26 +11632,26 @@ function __c128(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsFirewallEndpointAssociationsRequest" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          reconciling: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          tlsInspectionPolicy: S.optional(S.String),
-          firewallEndpoint: S.optional(S.String),
+          labels: S.optional(__S(32, __c1, 0)),
+          state: S.optional(S.String),
           disabled: S.optional(S.Boolean),
           network: S.optional(S.String),
-          state: S.optional(S.String),
-          labels: S.optional(__S(32, __c1, 0)),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          tlsInspectionPolicy: S.optional(S.String),
+          reconciling: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          firewallEndpoint: S.optional(S.String),
         }),
       ).annotate({ identifier: "FirewallEndpointAssociation" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11655,10 +11659,10 @@ function __c130(j: number): any {
           __S(485, __c15, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             firewallEndpointId: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -11670,7 +11674,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsFirewallEndpointsRequest" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11692,12 +11696,12 @@ function __c131(j: number): any {
       });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4256, __c133, 0),
+          __S(4288, __c134, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -11713,30 +11717,30 @@ function __c132(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsGatewaySecurityPoliciesRequest" });
   }
 }
-function __c133(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          createTime: S.optional(S.String),
-          description: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          name: S.optional(S.String),
-          tlsInspectionPolicy: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GatewaySecurityPolicy" });
-  }
-}
 function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          tlsInspectionPolicy: S.optional(S.String),
+          description: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GatewaySecurityPolicy" });
+  }
+}
+function __c135(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(4320, __c135, 0),
+          __S(4352, __c136, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            gatewaySecurityPolicyRuleId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            gatewaySecurityPolicyRuleId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -11748,36 +11752,36 @@ function __c134(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsGatewaySecurityPoliciesRulesRequest" });
   }
 }
-function __c135(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          priority: S.optional(S.Number),
-          sessionMatcher: S.optional(S.String),
-          name: S.optional(S.String),
-          basicProfile: S.optional(S.String),
-          createTime: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          applicationMatcher: S.optional(S.String),
-          tlsInspectionEnabled: S.optional(S.Boolean),
-          updateTime: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GatewaySecurityPolicyRule" });
-  }
-}
 function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          basicProfile: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          priority: S.optional(S.Number),
+          applicationMatcher: S.optional(S.String),
+          description: S.optional(S.String),
+          tlsInspectionEnabled: S.optional(S.Boolean),
+          sessionMatcher: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GatewaySecurityPolicyRule" });
+  }
+}
+function __c137(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(4448, __c139, 0),
+          __S(4480, __c140, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            interceptDeploymentGroupId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            interceptDeploymentGroupId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -11789,38 +11793,17 @@ function __c136(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsInterceptDeploymentGroupsRequest" });
   }
 }
-function __c137(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          location: S.optional(S.String),
-          state: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InterceptLocation" });
-    case 1:
-      return S.Array(__S(4384, __c137, 0));
-  }
-}
 function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           state: S.optional(S.String),
-          name: S.optional(S.String),
+          location: S.optional(S.String),
         }),
-      ).annotate({ identifier: "InterceptDeploymentGroupDeployment" });
+      ).annotate({ identifier: "InterceptLocation" });
     case 1:
       return S.Array(__S(4416, __c138, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InterceptDeploymentGroupConnectedEndpointGroup" });
-    case 3:
-      return S.Array(__S(4418, __c138, 2));
   }
 }
 function __c139(j: number): any {
@@ -11828,32 +11811,53 @@ function __c139(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nestedDeployments: S.optional(__S(4417, __c138, 1)),
           name: S.optional(S.String),
-          connectedEndpointGroups: S.optional(__S(4419, __c138, 3)),
-          network: S.optional(S.String),
-          labels: S.optional(__S(32, __c1, 0)),
-          reconciling: S.optional(S.Boolean),
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          locations: S.optional(__S(4385, __c137, 1)),
-          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InterceptDeploymentGroupConnectedEndpointGroup" });
+    case 1:
+      return S.Array(__S(4448, __c139, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
           state: S.optional(S.String),
         }),
-      ).annotate({ identifier: "InterceptDeploymentGroup" });
+      ).annotate({ identifier: "InterceptDeploymentGroupDeployment" });
+    case 3:
+      return S.Array(__S(4450, __c139, 2));
   }
 }
 function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          network: S.optional(S.String),
+          labels: S.optional(__S(32, __c1, 0)),
+          reconciling: S.optional(S.Boolean),
+          locations: S.optional(__S(4417, __c138, 1)),
+          description: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          state: S.optional(S.String),
+          connectedEndpointGroups: S.optional(__S(4449, __c139, 1)),
+          nestedDeployments: S.optional(__S(4451, __c139, 3)),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InterceptDeploymentGroup" });
+  }
+}
+function __c141(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(4512, __c141, 0),
+          __S(4544, __c142, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            interceptDeploymentId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            interceptDeploymentId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -11865,35 +11869,35 @@ function __c140(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsInterceptDeploymentsRequest" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           labels: S.optional(__S(32, __c1, 0)),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
           createTime: S.optional(S.String),
-          state: S.optional(S.String),
           updateTime: S.optional(S.String),
-          reconciling: S.optional(S.Boolean),
-          interceptDeploymentGroup: S.optional(S.String),
+          state: S.optional(S.String),
+          name: S.optional(S.String),
           forwardingRule: S.optional(S.String),
+          interceptDeploymentGroup: S.optional(S.String),
+          description: S.optional(S.String),
+          reconciling: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "InterceptDeployment" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4576, __c143, 0),
+          __S(4608, __c144, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            interceptEndpointGroupAssociationId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            interceptEndpointGroupAssociationId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -11907,36 +11911,36 @@ function __c142(j: number): any {
       });
   }
 }
-function __c143(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          interceptEndpointGroup: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          locationsDetails: S.optional(__S(4385, __c137, 1)),
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          reconciling: S.optional(S.Boolean),
-          networkCookie: S.optional(S.Number),
-          locations: S.optional(__S(4385, __c137, 1)),
-          labels: S.optional(__S(32, __c1, 0)),
-          state: S.optional(S.String),
-          network: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InterceptEndpointGroupAssociation" });
-  }
-}
 function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          locations: S.optional(__S(4417, __c138, 1)),
+          locationsDetails: S.optional(__S(4417, __c138, 1)),
+          name: S.optional(S.String),
+          reconciling: S.optional(S.Boolean),
+          labels: S.optional(__S(32, __c1, 0)),
+          networkCookie: S.optional(S.Number),
+          network: S.optional(S.String),
+          interceptEndpointGroup: S.optional(S.String),
+          state: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InterceptEndpointGroupAssociation" });
+  }
+}
+function __c145(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(4642, __c145, 2),
+          __S(4675, __c146, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             interceptEndpointGroupId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -11949,44 +11953,40 @@ function __c144(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsInterceptEndpointGroupsRequest" });
   }
 }
-function __c145(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          network: S.optional(S.String),
-          state: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InterceptEndpointGroupAssociationDetails" });
-    case 1:
-      return S.Array(__S(4640, __c145, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          connectedDeploymentGroup: S.optional(__S(4672, __c146, 0)),
-          updateTime: S.optional(S.String),
-          associations: S.optional(__S(4641, __c145, 1)),
-          name: S.optional(S.String),
-          reconciling: S.optional(S.Boolean),
-          createTime: S.optional(S.String),
-          state: S.optional(S.String),
-          interceptDeploymentGroup: S.optional(S.String),
-          labels: S.optional(__S(32, __c1, 0)),
-        }),
-      ).annotate({ identifier: "InterceptEndpointGroup" });
-  }
-}
 function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(4385, __c137, 1)),
+          locations: S.optional(__S(4417, __c138, 1)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "InterceptEndpointGroupConnectedDeploymentGroup" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          name: S.optional(S.String),
+          network: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InterceptEndpointGroupAssociationDetails" });
+    case 2:
+      return S.Array(__S(4673, __c146, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          connectedDeploymentGroup: S.optional(__S(4672, __c146, 0)),
+          reconciling: S.optional(S.Boolean),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          state: S.optional(S.String),
+          labels: S.optional(__S(32, __c1, 0)),
+          interceptDeploymentGroup: S.optional(S.String),
+          associations: S.optional(__S(4674, __c146, 2)),
+        }),
+      ).annotate({ identifier: "InterceptEndpointGroup" });
   }
 }
 function __c147(j: number): any {
@@ -11997,9 +11997,9 @@ function __c147(j: number): any {
           __S(4736, __c148, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            mirroringDeploymentGroupId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
-            mirroringDeploymentGroupId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -12016,17 +12016,17 @@ function __c148(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          network: S.optional(S.String),
-          connectedEndpointGroups: S.optional(__S(4419, __c138, 3)),
-          updateTime: S.optional(S.String),
-          nestedDeployments: S.optional(__S(4417, __c138, 1)),
           createTime: S.optional(S.String),
-          locations: S.optional(__S(4385, __c137, 1)),
-          reconciling: S.optional(S.Boolean),
-          labels: S.optional(__S(32, __c1, 0)),
-          state: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          nestedDeployments: S.optional(__S(4451, __c139, 3)),
           name: S.optional(S.String),
+          labels: S.optional(__S(32, __c1, 0)),
+          network: S.optional(S.String),
+          connectedEndpointGroups: S.optional(__S(4449, __c139, 1)),
+          reconciling: S.optional(S.Boolean),
+          locations: S.optional(__S(4417, __c138, 1)),
+          state: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "MirroringDeploymentGroup" });
   }
@@ -12039,9 +12039,9 @@ function __c149(j: number): any {
           __S(4800, __c150, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            mirroringDeploymentId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            mirroringDeploymentId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -12058,15 +12058,15 @@ function __c150(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          state: S.optional(S.String),
-          description: S.optional(S.String),
           labels: S.optional(__S(32, __c1, 0)),
-          updateTime: S.optional(S.String),
-          mirroringDeploymentGroup: S.optional(S.String),
           forwardingRule: S.optional(S.String),
+          state: S.optional(S.String),
+          name: S.optional(S.String),
           createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
           reconciling: S.optional(S.Boolean),
+          mirroringDeploymentGroup: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "MirroringDeployment" });
   }
@@ -12076,12 +12076,12 @@ function __c151(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4866, __c152, 2),
+          __S(4864, __c152, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             mirroringEndpointGroupAssociationId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12100,26 +12100,17 @@ function __c152(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          location: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MirroringEndpointGroupAssociationLocationDetails" });
-    case 1:
-      return S.Array(__S(4864, __c152, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          locations: S.optional(__S(4385, __c137, 1)),
-          mirroringEndpointGroup: S.optional(S.String),
-          locationsDetails: S.optional(__S(4865, __c152, 1)),
-          networkCookie: S.optional(S.Number),
+          locationsDetails: S.optional(__S(4417, __c138, 1)),
           reconciling: S.optional(S.Boolean),
+          mirroringEndpointGroup: S.optional(S.String),
           state: S.optional(S.String),
+          locations: S.optional(__S(4417, __c138, 1)),
+          networkCookie: S.optional(S.Number),
           labels: S.optional(__S(32, __c1, 0)),
-          network: S.optional(S.String),
           name: S.optional(S.String),
+          network: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "MirroringEndpointGroupAssociation" });
   }
@@ -12129,11 +12120,11 @@ function __c153(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4931, __c154, 3),
+          __S(4932, __c154, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            mirroringEndpointGroupId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            mirroringEndpointGroupId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -12149,31 +12140,38 @@ function __c153(j: number): any {
 function __c154(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4672, __c146, 0));
-    case 1:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          state: S.optional(S.String),
+          locations: S.optional(__S(4417, __c138, 1)),
+        }),
+      ).annotate({ identifier: "MirroringEndpointGroupConnectedDeploymentGroup" });
+    case 1:
+      return S.Array(__S(4928, __c154, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           network: S.optional(S.String),
+          state: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "MirroringEndpointGroupAssociationDetails" });
-    case 2:
-      return S.Array(__S(4929, __c154, 1));
     case 3:
+      return S.Array(__S(4930, __c154, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(32, __c1, 0)),
-          state: S.optional(S.String),
-          createTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          connectedDeploymentGroups: S.optional(__S(4928, __c154, 0)),
+          name: S.optional(S.String),
           description: S.optional(S.String),
           type: S.optional(S.String),
-          name: S.optional(S.String),
-          mirroringDeploymentGroup: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
           reconciling: S.optional(S.Boolean),
-          associations: S.optional(__S(4930, __c154, 2)),
+          labels: S.optional(__S(32, __c1, 0)),
+          connectedDeploymentGroups: S.optional(__S(4929, __c154, 1)),
+          mirroringDeploymentGroup: S.optional(S.String),
+          state: S.optional(S.String),
+          associations: S.optional(__S(4931, __c154, 3)),
         }),
       ).annotate({ identifier: "MirroringEndpointGroup" });
   }
@@ -12186,8 +12184,8 @@ function __c155(j: number): any {
           __S(5025, __c157, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
             rateLimitPolicyId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -12213,174 +12211,174 @@ function __c156(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          intervalUnit: S.optional(S.String),
-          interval: S.optional(S.String),
-          count: S.optional(S.String),
+          rateLimitBucket: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RateLimitPolicyRateLimitBucketCountLimit" });
+      ).annotate({ identifier: "RateLimitPolicyRateLimitRuleRateLimitAction" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          countLimit: S.optional(__S(4994, __c156, 2)),
-        }),
-      ).annotate({ identifier: "RateLimitPolicyRateLimitBucketLimit" });
+      return S.Array(__S(4994, __c156, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          principalType: S.optional(S.String),
-          header: S.optional(S.String),
-          keyType: S.optional(S.String),
+          suffix: S.optional(S.String),
+          ignoreCase: S.optional(S.Boolean),
+          prefix: S.optional(S.String),
+          contains: S.optional(S.String),
+          exact: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RateLimitPolicyRateLimitBucketKey" });
+      ).annotate({ identifier: "RateLimitPolicyRateLimitRuleStringMatch" });
     case 5:
       return S.Array(__S(4996, __c156, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
-          header: S.optional(S.String),
+          params: S.optional(__S(4997, __c156, 5)),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyHttpHeader" });
+      ).annotate({ identifier: "RateLimitPolicyRateLimitRuleToDestinationMCPMethod" });
     case 7:
       return S.Array(__S(4998, __c156, 6));
     case 8:
+      return S.suspend(() =>
+        S.Struct({
+          methods: S.optional(__S(4999, __c156, 7)),
+          baseProtocolMethodsOption: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RateLimitPolicyRateLimitRuleToDestinationMCP" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(__S(4996, __c156, 4)),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RateLimitPolicyRateLimitRuleHeaderMatch" });
+    case 10:
+      return S.Array(__S(5001, __c156, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          headers: S.optional(__S(5002, __c156, 10)),
+        }),
+      ).annotate({ identifier: "RateLimitPolicyRateLimitRuleToDestinationHeaderSet" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          methods: S.optional(__S(5376, __c168, 0)),
+          paths: S.optional(__S(4997, __c156, 5)),
+          mcp: S.optional(__S(5000, __c156, 8)),
+          headerSet: S.optional(__S(5003, __c156, 11)),
+          hosts: S.optional(__S(4997, __c156, 5)),
+        }),
+      ).annotate({ identifier: "RateLimitPolicyRateLimitRuleToDestination" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          notDestination: S.optional(__S(5004, __c156, 12)),
+          destination: S.optional(__S(5004, __c156, 12)),
+        }),
+      ).annotate({ identifier: "RateLimitPolicyRateLimitRuleTo" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          principal: S.optional(__S(4996, __c156, 4)),
+          principalSelector: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RateLimitPolicyRateLimitRulePrincipal" });
+    case 15:
+      return S.Array(__S(5006, __c156, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          principals: S.optional(__S(5007, __c156, 15)),
+        }),
+      ).annotate({ identifier: "RateLimitPolicyRateLimitRuleFromSource" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          notSource: S.optional(__S(5008, __c156, 16)),
+          source: S.optional(__S(5008, __c156, 16)),
+        }),
+      ).annotate({ identifier: "RateLimitPolicyRateLimitRuleFrom" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          rateLimitActions: S.optional(__S(4995, __c156, 3)),
+          to: S.optional(__S(5005, __c156, 13)),
+          from: S.optional(__S(5009, __c156, 17)),
+        }),
+      ).annotate({ identifier: "RateLimitPolicyRateLimitRule" });
+    case 19:
+      return S.Array(__S(5010, __c156, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          header: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyHttpHeader" });
+    case 21:
+      return S.Array(__S(5012, __c156, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           principal: S.optional(S.String),
           principalType: S.optional(S.String),
         }),
       ).annotate({ identifier: "RateLimitPolicyRateLimitBucketUserOverrideOverrideKeyPrincipal" });
-    case 9:
-      return S.Array(__S(5000, __c156, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          httpHeaders: S.optional(__S(4999, __c156, 7)),
-          httpPath: S.optional(S.String),
-          mcpTool: S.optional(S.String),
-          principals: S.optional(__S(5001, __c156, 9)),
-          sourceIp: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RateLimitPolicyRateLimitBucketUserOverrideOverrideKey" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.optional(__S(4995, __c156, 3)),
-          overrideKey: S.optional(__S(5002, __c156, 10)),
-        }),
-      ).annotate({ identifier: "RateLimitPolicyRateLimitBucketUserOverride" });
-    case 12:
-      return S.Array(__S(5003, __c156, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          defaultLimit: S.optional(__S(4995, __c156, 3)),
-          keys: S.optional(__S(4997, __c156, 5)),
-          userOverrides: S.optional(__S(5004, __c156, 12)),
-          dryRun: S.optional(S.Boolean),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RateLimitPolicyRateLimitBucket" });
-    case 14:
-      return S.Array(__S(5005, __c156, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          rateLimitBucket: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RateLimitPolicyRateLimitRuleRateLimitAction" });
-    case 16:
-      return S.Array(__S(5007, __c156, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          prefix: S.optional(S.String),
-          suffix: S.optional(S.String),
-          exact: S.optional(S.String),
-          ignoreCase: S.optional(S.Boolean),
-          contains: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RateLimitPolicyRateLimitRuleStringMatch" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(__S(5009, __c156, 17)),
-        }),
-      ).annotate({ identifier: "RateLimitPolicyRateLimitRuleHeaderMatch" });
-    case 19:
-      return S.Array(__S(5010, __c156, 18));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          headers: S.optional(__S(5011, __c156, 19)),
-        }),
-      ).annotate({ identifier: "RateLimitPolicyRateLimitRuleToDestinationHeaderSet" });
-    case 21:
-      return S.Array(__S(5009, __c156, 17));
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          params: S.optional(__S(5013, __c156, 21)),
-        }),
-      ).annotate({ identifier: "RateLimitPolicyRateLimitRuleToDestinationMCPMethod" });
     case 23:
       return S.Array(__S(5014, __c156, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
-          methods: S.optional(__S(5015, __c156, 23)),
-          baseProtocolMethodsOption: S.optional(S.String),
+          mcpTool: S.optional(S.String),
+          httpHeaders: S.optional(__S(5013, __c156, 21)),
+          httpPath: S.optional(S.String),
+          principals: S.optional(__S(5015, __c156, 23)),
+          sourceIp: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RateLimitPolicyRateLimitRuleToDestinationMCP" });
+      ).annotate({ identifier: "RateLimitPolicyRateLimitBucketUserOverrideOverrideKey" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          headerSet: S.optional(__S(5012, __c156, 20)),
-          methods: S.optional(__S(5344, __c167, 0)),
-          hosts: S.optional(__S(5013, __c156, 21)),
-          mcp: S.optional(__S(5016, __c156, 24)),
-          paths: S.optional(__S(5013, __c156, 21)),
+          intervalUnit: S.optional(S.String),
+          interval: S.optional(S.String),
+          count: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RateLimitPolicyRateLimitRuleToDestination" });
+      ).annotate({ identifier: "RateLimitPolicyRateLimitBucketCountLimit" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          destination: S.optional(__S(5017, __c156, 25)),
-          notDestination: S.optional(__S(5017, __c156, 25)),
+          countLimit: S.optional(__S(5017, __c156, 25)),
         }),
-      ).annotate({ identifier: "RateLimitPolicyRateLimitRuleTo" });
+      ).annotate({ identifier: "RateLimitPolicyRateLimitBucketLimit" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          principal: S.optional(__S(5009, __c156, 17)),
-          principalSelector: S.optional(S.String),
+          overrideKey: S.optional(__S(5016, __c156, 24)),
+          limit: S.optional(__S(5018, __c156, 26)),
         }),
-      ).annotate({ identifier: "RateLimitPolicyRateLimitRulePrincipal" });
+      ).annotate({ identifier: "RateLimitPolicyRateLimitBucketUserOverride" });
     case 28:
       return S.Array(__S(5019, __c156, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
-          principals: S.optional(__S(5020, __c156, 28)),
+          header: S.optional(S.String),
+          keyType: S.optional(S.String),
+          principalType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RateLimitPolicyRateLimitRuleFromSource" });
+      ).annotate({ identifier: "RateLimitPolicyRateLimitBucketKey" });
     case 30:
-      return S.suspend(() =>
-        S.Struct({
-          notSource: S.optional(__S(5021, __c156, 29)),
-          source: S.optional(__S(5021, __c156, 29)),
-        }),
-      ).annotate({ identifier: "RateLimitPolicyRateLimitRuleFrom" });
+      return S.Array(__S(5021, __c156, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          rateLimitActions: S.optional(__S(5008, __c156, 16)),
-          to: S.optional(__S(5018, __c156, 26)),
-          from: S.optional(__S(5022, __c156, 30)),
+          userOverrides: S.optional(__S(5020, __c156, 28)),
+          keys: S.optional(__S(5022, __c156, 30)),
+          dryRun: S.optional(S.Boolean),
+          defaultLimit: S.optional(__S(5018, __c156, 26)),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RateLimitPolicyRateLimitRule" });
+      ).annotate({ identifier: "RateLimitPolicyRateLimitBucket" });
   }
 }
 function __c157(j: number): any {
@@ -12391,13 +12389,13 @@ function __c157(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createTime: S.optional(S.String),
-          targets: S.optional(__S(4993, __c156, 1)),
           updateTime: S.optional(S.String),
+          targets: S.optional(__S(4993, __c156, 1)),
           name: S.optional(S.String),
-          rateLimitBuckets: S.optional(__S(5006, __c156, 14)),
-          description: S.optional(S.String),
+          httpRules: S.optional(__S(5011, __c156, 19)),
           labels: S.optional(__S(32, __c1, 0)),
-          httpRules: S.optional(__S(5024, __c157, 0)),
+          rateLimitBuckets: S.optional(__S(5024, __c157, 0)),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "RateLimitPolicy" });
   }
@@ -12411,8 +12409,8 @@ function __c158(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            sacAttachmentId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            sacAttachmentId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -12429,22 +12427,22 @@ function __c159(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          symantecSite: S.optional(S.String),
           symantecLocationName: S.optional(S.String),
+          symantecSite: S.optional(S.String),
         }),
       ).annotate({ identifier: "SACAttachmentSACAttachmentSymantecOptions" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           createTime: S.optional(S.String),
-          sacRealm: S.optional(S.String),
           updateTime: S.optional(S.String),
-          name: S.optional(S.String),
           nccGateway: S.optional(S.String),
+          sacRealm: S.optional(S.String),
           symantecOptions: S.optional(__S(5088, __c159, 0)),
-          labels: S.optional(__S(32, __c1, 0)),
-          country: S.optional(S.String),
+          name: S.optional(S.String),
           timeZone: S.optional(S.String),
+          country: S.optional(S.String),
+          labels: S.optional(__S(32, __c1, 0)),
           state: S.optional(S.String),
         }),
       ).annotate({ identifier: "SACAttachment" });
@@ -12458,9 +12456,9 @@ function __c160(j: number): any {
           __S(5154, __c161, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
             sacRealmId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12477,29 +12475,29 @@ function __c161(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          secretPath: S.optional(S.String),
-          symantecConnectionState: S.optional(S.String),
-          availableSymantecSites: S.optional(__S(5344, __c167, 0)),
+          expireTime: S.optional(S.String),
+          key: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SACRealmSACRealmSymantecOptions" });
+      ).annotate({ identifier: "SACRealmPairingKey" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
-          expireTime: S.optional(S.String),
+          secretPath: S.optional(S.String),
+          availableSymantecSites: S.optional(__S(5376, __c168, 0)),
+          symantecConnectionState: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SACRealmPairingKey" });
+      ).annotate({ identifier: "SACRealmSACRealmSymantecOptions" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          symantecOptions: S.optional(__S(5152, __c161, 0)),
-          pairingKey: S.optional(__S(5153, __c161, 1)),
-          state: S.optional(S.String),
+          pairingKey: S.optional(__S(5152, __c161, 0)),
           labels: S.optional(__S(32, __c1, 0)),
           createTime: S.optional(S.String),
-          name: S.optional(S.String),
-          securityService: S.optional(S.String),
           updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          state: S.optional(S.String),
+          securityService: S.optional(S.String),
+          symantecOptions: S.optional(__S(5153, __c161, 1)),
         }),
       ).annotate({ identifier: "SACRealm" });
   }
@@ -12512,8 +12510,8 @@ function __c162(j: number): any {
           __S(1472, __c46, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             securityProfileGroupId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12533,8 +12531,8 @@ function __c163(j: number): any {
           __S(1884, __c58, 28),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            securityProfileId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            securityProfileId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -12573,7 +12571,7 @@ function __c165(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clientValidationMode: S.optional(S.String),
-          clientValidationCa: S.optional(__S(3843, __c120, 3)),
+          clientValidationCa: S.optional(__S(3875, __c121, 3)),
           clientValidationTrustConfig: S.optional(S.String),
           clientValidationRelaxations: S.optional(__S(64, __c2, 0)),
         }),
@@ -12581,14 +12579,14 @@ function __c165(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          description: S.optional(S.String),
+          serverCertificate: S.optional(__S(3874, __c121, 2)),
           createTime: S.optional(S.String),
-          allowOpen: S.optional(S.Boolean),
           updateTime: S.optional(S.String),
-          mtlsPolicy: S.optional(__S(5280, __c165, 0)),
-          serverCertificate: S.optional(__S(3844, __c120, 4)),
           labels: S.optional(__S(32, __c1, 0)),
+          mtlsPolicy: S.optional(__S(5280, __c165, 0)),
+          allowOpen: S.optional(S.Boolean),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServerTlsPolicy" });
   }
@@ -12598,7 +12596,7 @@ function __c166(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5376, __c168, 0),
+          __S(5344, __c167, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             addressGroup: S.String.pipe(T.Label()),
@@ -12616,18 +12614,18 @@ function __c166(j: number): any {
 function __c167(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          requestId: S.optional(S.String),
+          items: S.optional(__S(5376, __c168, 0)),
+        }),
+      ).annotate({ identifier: "AddAddressGroupItemsRequest" });
   }
 }
 function __c168(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          requestId: S.optional(S.String),
-          items: S.optional(__S(5344, __c167, 0)),
-        }),
-      ).annotate({ identifier: "AddAddressGroupItemsRequest" });
+      return S.Array(S.String);
   }
 }
 function __c169(j: number): any {
@@ -12643,17 +12641,17 @@ function __c170(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          code: S.optional(S.Number),
           message: S.optional(S.String),
           details: S.optional(__S(5440, __c170, 0)),
-          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
           response: S.optional(__S(5408, __c169, 0)),
           error: S.optional(__S(5441, __c170, 1)),
-          name: S.optional(S.String),
           done: S.optional(S.Boolean),
           metadata: S.optional(__S(5408, __c169, 0)),
         }),
@@ -12686,17 +12684,17 @@ function __c172(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          minTlsVersion: S.optional(S.String),
-          caPool: S.optional(S.String),
-          name: S.optional(S.String),
-          certificateIssuanceMode: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          customTlsFeatures: S.optional(__S(5344, __c167, 0)),
           createTime: S.optional(S.String),
-          description: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          certificateIssuanceMode: S.optional(S.String),
+          minTlsVersion: S.optional(S.String),
+          name: S.optional(S.String),
           excludePublicCaSet: S.optional(S.Boolean),
           trustConfig: S.optional(S.String),
+          caPool: S.optional(S.String),
           tlsFeatureProfile: S.optional(S.String),
+          description: S.optional(S.String),
+          customTlsFeatures: S.optional(__S(5376, __c168, 0)),
         }),
       ).annotate({ identifier: "TlsInspectionPolicy" });
   }
@@ -12727,11 +12725,11 @@ function __c174(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          description: S.optional(S.String),
-          values: S.optional(__S(5344, __c167, 0)),
-          updateTime: S.optional(S.String),
           name: S.optional(S.String),
+          description: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          values: S.optional(__S(5376, __c168, 0)),
         }),
       ).annotate({ identifier: "UrlList" });
   }
@@ -12760,8 +12758,8 @@ function __c176(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -12795,8 +12793,8 @@ function __c178(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -12813,8 +12811,8 @@ function __c179(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -12883,7 +12881,7 @@ function __c183(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5376, __c168, 0),
+          __S(5344, __c167, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             addressGroup: S.String.pipe(T.Label()),
@@ -13026,8 +13024,8 @@ function __c191(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -13044,8 +13042,8 @@ function __c192(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -13234,8 +13232,8 @@ function __c203(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           ignorePartnerDeletionErrors: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -13270,8 +13268,8 @@ function __c205(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -13306,8 +13304,8 @@ function __c207(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -13341,8 +13339,8 @@ function __c209(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -13376,8 +13374,8 @@ function __c211(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13393,47 +13391,47 @@ function __c212(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          exemptedMembers: S.optional(__S(5344, __c167, 0)),
-          logType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleIamV1AuditLogConfig" });
-    case 1:
-      return S.Array(__S(6784, __c212, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          service: S.optional(S.String),
-          auditLogConfigs: S.optional(__S(6785, __c212, 1)),
-        }),
-      ).annotate({ identifier: "GoogleIamV1AuditConfig" });
-    case 3:
-      return S.Array(__S(6786, __c212, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          location: S.optional(S.String),
-          expression: S.optional(S.String),
-          title: S.optional(S.String),
           description: S.optional(S.String),
+          expression: S.optional(S.String),
+          location: S.optional(S.String),
+          title: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.optional(S.String),
+          members: S.optional(__S(5376, __c168, 0)),
+          condition: S.optional(__S(6784, __c212, 0)),
+        }),
+      ).annotate({ identifier: "GoogleIamV1Binding" });
+    case 2:
+      return S.Array(__S(6785, __c212, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          logType: S.optional(S.String),
+          exemptedMembers: S.optional(__S(5376, __c168, 0)),
+        }),
+      ).annotate({ identifier: "GoogleIamV1AuditLogConfig" });
+    case 4:
+      return S.Array(__S(6787, __c212, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(__S(6788, __c212, 4)),
-          role: S.optional(S.String),
-          members: S.optional(__S(5344, __c167, 0)),
+          auditLogConfigs: S.optional(__S(6788, __c212, 4)),
+          service: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleIamV1Binding" });
+      ).annotate({ identifier: "GoogleIamV1AuditConfig" });
     case 6:
       return S.Array(__S(6789, __c212, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          auditConfigs: S.optional(__S(6787, __c212, 3)),
-          version: S.optional(S.Number),
-          bindings: S.optional(__S(6790, __c212, 6)),
+          bindings: S.optional(__S(6786, __c212, 2)),
           etag: S.optional(S.String),
+          version: S.optional(S.Number),
+          auditConfigs: S.optional(__S(6790, __c212, 6)),
         }),
       ).annotate({ identifier: "GoogleIamV1Policy" });
   }
@@ -13480,8 +13478,8 @@ function __c215(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13498,8 +13496,8 @@ function __c216(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13532,11 +13530,11 @@ function __c218(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
+          labels: S.optional(__S(32, __c1, 0)),
           metadata: S.optional(__S(5408, __c169, 0)),
           displayName: S.optional(S.String),
           locationId: S.optional(S.String),
-          name: S.optional(S.String),
-          labels: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }

@@ -138,10 +138,10 @@ export type StringList = Array<string>;
 export interface GoogleCloudAgentidentitycredentialsV1_RetrieveCredentialsRequest {
   /** Optional. Input only. Set this field only if the previous token was expired or invalid. This value must be the full, previously returned token string. Setting this field triggers a refresh of the access token with a stored refresh token, if possible, or a new consent flow. */
   forceRefreshToken?: Redacted.Redacted<string> | undefined;
-  /** Optional. The URI to redirect the user to after consent is completed. This field is required for auth providers using the 3-legged OAuth flow. For other auth provider types, this field is unused but not rejected. */
-  continueUri?: string | undefined;
   /** Required. The identity of the end user. */
   userId?: string | undefined;
+  /** Optional. The URI to redirect the user to after consent is completed. This field is required for auth providers using the 3-legged OAuth flow. For other auth provider types, this field is unused but not rejected. */
+  continueUri?: string | undefined;
   /** Optional. The OAuth scopes required for this access. */
   scopes?: StringList | undefined;
 }
@@ -162,14 +162,14 @@ export interface GoogleCloudAgentidentitycredentialsV1_UriConsentRequired {
 }
 /** Message indicating successful retrieval of credentials. */
 export interface GoogleCloudAgentidentitycredentialsV1_Success {
-  /** The expiration time of the token. This does not guarantee that the token will be valid until this time, since the token could be revoked earlier. There could also be clock skew between the auth provider and the client so it may expire slightly earlier. If not set, the token might be permanent or it may be that the service does not (or cannot) know when it will expire. */
-  expireTime?: string | undefined;
-  /** The scopes actually associated with the retrieved token. End users may have rejected some requested scopes, or the third-party authorization servers can return a different set of scopes than what was asked for. Callers should verify that all required scopes for their intended use are included in this list. */
-  scopes?: StringList | undefined;
   /** The retrieved access token or credential for the end user. On an MCP tool call, for an invalid token the OAuth spec states that this should return `401` or `403`, but MCP servers may implement this differently. If you get any flavor of `PERMISSION_DENIED`, retry your original request to `RetrieveCredentials` with force_refresh_token set to the expired/invalid token string, which will fetch a new token or initiate a new consent flow. */
   token?: Redacted.Redacted<string> | undefined;
+  /** The expiration time of the token. This does not guarantee that the token will be valid until this time, since the token could be revoked earlier. There could also be clock skew between the auth provider and the client so it may expire slightly earlier. If not set, the token might be permanent or it may be that the service does not (or cannot) know when it will expire. */
+  expireTime?: string | undefined;
   /** The HTTP header name where the token should be placed. */
   header?: string | undefined;
+  /** The scopes actually associated with the retrieved token. End users may have rejected some requested scopes, or the third-party authorization servers can return a different set of scopes than what was asked for. Callers should verify that all required scopes for their intended use are included in this list. */
+  scopes?: StringList | undefined;
 }
 /** Indicates that the credential retrieval is pending. The caller should retry the `RetrieveCredentials` request after some time. */
 export interface GoogleCloudAgentidentitycredentialsV1_Pending {}
@@ -292,8 +292,8 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           forceRefreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          continueUri: S.optional(S.String),
           userId: S.optional(S.String),
+          continueUri: S.optional(S.String),
           scopes: S.optional(__S(16, __c2, 0)),
         }),
       ).annotate({
@@ -326,10 +326,10 @@ function __c2(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          expireTime: S.optional(S.String),
-          scopes: S.optional(__S(16, __c2, 0)),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          expireTime: S.optional(S.String),
           header: S.optional(S.String),
+          scopes: S.optional(__S(16, __c2, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudAgentidentitycredentialsV1_Success" });
     case 5:

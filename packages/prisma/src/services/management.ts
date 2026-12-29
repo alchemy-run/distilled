@@ -2128,7 +2128,7 @@ export type CreateDatabaseRestoreError =
   | Conflict
   | UnprocessableEntity
   | PrismaOpError;
-/** Restore database (destructive) U+26A0 **Destructive operation** -- this immediately and irreversibly overwrites all data in the target database with the contents of the specified backup. Any data written since the backup was taken will be lost. Ensure you have a recent backup of the target database before proceeding. Replaces the data in an existing database from a backup. Connections and credentials are preserved -- only the data layer is replaced. */
+/** Restore database (destructive) U+26A0 **Destructive operation** -- this immediately and irreversibly overwrites all data in the target database with the contents of the specified backup. Any data written since the backup was taken will be lost. Ensure you have a recent backup of the target database before proceeding. Replaces the data in an existing database from a backup. An in-place restore closes open connections. You can reconnect with the same connection strings when the restore finishes. */
 export const createDatabaseRestore: API.OperationMethod<
   CreateDatabaseRestoreRequest,
   CreateDatabaseRestoreResponse,
@@ -2337,6 +2337,7 @@ export type DeleteDatabaseError =
   | BadRequest
   | Forbidden
   | NotFound
+  | Conflict
   | UnprocessableEntity
   | PrismaOpError;
 /** Delete database Deletes the database with the given ID. */
@@ -2348,7 +2349,7 @@ export const deleteDatabase: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c22, 0) as any as S.Schema<DeleteDatabaseRequest>,
   output: __S(96, __c12, 0) as any as S.Schema<DeleteDatabaseResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
   retry: Retry.Retry,

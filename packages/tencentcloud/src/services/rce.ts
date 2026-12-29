@@ -97,11 +97,17 @@ export interface Environment {
   Location?: IPLocation | undefined;
   Network?: IPNetwork | undefined;
 }
+export interface Cust {
+  Key?: string | undefined;
+  Value?: string | null | undefined;
+}
+export type CustList = Array<Cust>;
 export interface AssessDeviceRiskPremiumRsp {
   Decision?: Decision | undefined;
   Score?: DataScore | undefined;
   Device?: Device | undefined;
   Environment?: Environment | null | undefined;
+  ExtraInfo?: CustList | undefined;
 }
 export interface AssessDeviceRiskPremiumProResponse {
   Data?: AssessDeviceRiskPremiumRsp | undefined;
@@ -117,6 +123,7 @@ export interface AssessDeviceRiskRsp {
   Score?: DataScore | undefined;
   Device?: Device | undefined;
   Environment?: Environment | null | undefined;
+  ExtraInfo?: CustList | undefined;
 }
 export interface AssessDeviceRiskProResponse {
   Data?: AssessDeviceRiskRsp | undefined;
@@ -149,11 +156,6 @@ export interface Result {
   Status: string;
   FailureReason?: string | undefined;
 }
-export interface Cust {
-  Key?: string | undefined;
-  Value?: string | null | undefined;
-}
-export type CustList = Array<Cust>;
 export interface LoginEvent {
   UserInfo?: User | undefined;
   UserLoginName?: string | undefined;
@@ -699,8 +701,8 @@ export const assessDeviceRiskPro: API.OperationMethod<
   AssessDeviceRiskProError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<AssessDeviceRiskProRequest>,
-  output: __S(162, __c5, 2) as any as S.Schema<AssessDeviceRiskProResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<AssessDeviceRiskProRequest>,
+  output: __S(194, __c6, 2) as any as S.Schema<AssessDeviceRiskProResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -716,8 +718,8 @@ export const assessEnvironmentRisk: API.OperationMethod<
   AssessEnvironmentRiskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<AssessEnvironmentRiskRequest>,
-  output: __S(194, __c6, 2) as any as S.Schema<AssessEnvironmentRiskResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<AssessEnvironmentRiskRequest>,
+  output: __S(226, __c7, 2) as any as S.Schema<AssessEnvironmentRiskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -733,8 +735,8 @@ export const assessRisk: API.OperationMethod<
   AssessRiskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<AssessRiskRequest>,
-  output: __S(227, __c7, 3) as any as S.Schema<AssessRiskResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<AssessRiskRequest>,
+  output: __S(259, __c8, 3) as any as S.Schema<AssessRiskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -750,8 +752,8 @@ export const reportEvent: API.OperationMethod<
   ReportEventError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<ReportEventRequest>,
-  output: __S(321, __c10, 1) as any as S.Schema<ReportEventResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<ReportEventRequest>,
+  output: __S(353, __c11, 1) as any as S.Schema<ReportEventResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -776,10 +778,11 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Decision: S.optional(__S(128, __c4, 0)),
+          Decision: S.optional(__S(160, __c5, 0)),
           Score: S.optional(__S(64, __c2, 0)),
           Device: S.optional(__S(32, __c1, 0)),
           Environment: S.optional(S.NullOr(__S(67, __c2, 3))),
+          ExtraInfo: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "AssessDeviceRiskPremiumRsp" });
     case 2:
@@ -885,13 +888,26 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          Key: S.optional(S.String),
+          Value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "Cust" });
+    case 1:
+      return S.Array(__S(128, __c4, 0));
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           DecisionResult: S.optional(S.String),
           Disposition: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "Decision" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -907,18 +923,19 @@ function __c5(j: number): any {
           Score: S.optional(__S(64, __c2, 0)),
           Device: S.optional(__S(32, __c1, 0)),
           Environment: S.optional(S.NullOr(__S(67, __c2, 3))),
+          ExtraInfo: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "AssessDeviceRiskRsp" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(161, __c5, 1)),
+          Data: S.optional(__S(193, __c6, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "AssessDeviceRiskProResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -939,13 +956,13 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(193, __c6, 1)),
+          Data: S.optional(__S(225, __c7, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "AssessEnvironmentRiskResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -955,13 +972,13 @@ function __c7(j: number): any {
           SessionId: S.String,
           DeviceToken: S.String.pipe(T.SensitiveValue({})),
           UserIp: S.String,
-          EventDetail: S.optional(__S(314, __c9, 26)),
+          EventDetail: S.optional(__S(344, __c10, 24)),
           UserId: S.optional(S.String),
           UserEmail: S.optional(S.String),
           UserPhone: S.optional(S.String),
-          Browser: S.optional(__S(315, __c9, 27)),
-          App: S.optional(__S(316, __c9, 28)),
-          DataAuthorization: S.optional(__S(318, __c9, 30)),
+          Browser: S.optional(__S(345, __c10, 25)),
+          App: S.optional(__S(346, __c10, 26)),
+          DataAuthorization: S.optional(__S(348, __c10, 28)),
           UserPhoneEncrypt: S.optional(S.String),
           WeChatOpenId: S.optional(S.String),
           QQOpenId: S.optional(S.String),
@@ -980,21 +997,21 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Decision: S.optional(__S(128, __c4, 0)),
-          Score: S.optional(__S(225, __c7, 1)),
-          ExtraInfo: S.optional(S.NullOr(__S(260, __c8, 4))),
+          Decision: S.optional(__S(160, __c5, 0)),
+          Score: S.optional(__S(257, __c8, 1)),
+          ExtraInfo: S.optional(S.NullOr(__S(129, __c4, 1))),
         }),
       ).annotate({ identifier: "AssessRiskRsp" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(226, __c7, 2)),
+          Data: S.optional(__S(258, __c8, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "AssessRiskResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1007,7 +1024,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           UserLevel: S.optional(S.String),
-          UserPoint: S.optional(__S(256, __c8, 0)),
+          UserPoint: S.optional(__S(288, __c9, 0)),
           UserType: S.optional(S.String),
           IsPaid: S.optional(S.Boolean),
         }),
@@ -1022,24 +1039,15 @@ function __c8(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Key: S.optional(S.String),
-          Value: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "Cust" });
-    case 4:
-      return S.Array(__S(259, __c8, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          UserInfo: S.optional(__S(257, __c8, 1)),
+          UserInfo: S.optional(__S(289, __c9, 1)),
           UserLoginName: S.optional(S.String),
-          LoginResult: S.optional(__S(258, __c8, 2)),
+          LoginResult: S.optional(__S(290, __c9, 2)),
           RegisterTime: S.optional(S.String),
           IsPaidUser: S.optional(S.Boolean),
-          Cust: S.optional(__S(260, __c8, 4)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "LoginEvent" });
-    case 6:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
@@ -1049,7 +1057,7 @@ function __c8(j: number): any {
           Occupation: S.optional(S.String),
         }),
       ).annotate({ identifier: "Person" });
-    case 7:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           Country: S.optional(S.String),
@@ -1060,7 +1068,7 @@ function __c8(j: number): any {
           ZipCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Address" });
-    case 8:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           InviterUserId: S.String,
@@ -1069,19 +1077,19 @@ function __c8(j: number): any {
           InviteChannel: S.optional(S.String),
         }),
       ).annotate({ identifier: "Inviter" });
-    case 9:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          RegisterResult: S.optional(__S(258, __c8, 2)),
-          UserInfo: S.optional(__S(257, __c8, 1)),
-          Person: S.optional(__S(262, __c8, 6)),
-          BillingAddress: S.optional(__S(263, __c8, 7)),
-          DeliveryAddress: S.optional(__S(263, __c8, 7)),
-          Inviter: S.optional(__S(264, __c8, 8)),
-          Cust: S.optional(__S(260, __c8, 4)),
+          RegisterResult: S.optional(__S(290, __c9, 2)),
+          UserInfo: S.optional(__S(289, __c9, 1)),
+          Person: S.optional(__S(292, __c9, 4)),
+          BillingAddress: S.optional(__S(293, __c9, 5)),
+          DeliveryAddress: S.optional(__S(293, __c9, 5)),
+          Inviter: S.optional(__S(294, __c9, 6)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "RegisterEvent" });
-    case 10:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           Currency: S.String,
@@ -1090,7 +1098,7 @@ function __c8(j: number): any {
           ExchangeRateCNY: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Amount" });
-    case 11:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           MerchantId: S.String,
@@ -1100,30 +1108,30 @@ function __c8(j: number): any {
           Phone: S.optional(S.String),
           Email: S.optional(S.String),
           URL: S.optional(S.String),
-          Address: S.optional(__S(263, __c8, 7)),
+          Address: S.optional(__S(293, __c9, 5)),
           Level: S.optional(S.String),
           BusinessType: S.optional(S.String),
           GoodsQuantity: S.optional(S.Number),
           HistoricSalesQuantity: S.optional(S.Number),
-          HistoricSalesAmount: S.optional(__S(266, __c8, 10)),
+          HistoricSalesAmount: S.optional(__S(296, __c9, 8)),
         }),
       ).annotate({ identifier: "Merchant" });
-    case 12:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          Address: S.optional(__S(263, __c8, 7)),
+          Address: S.optional(__S(293, __c9, 5)),
           Phone: S.optional(S.String),
           Email: S.optional(S.String),
           Recipient: S.optional(S.String),
         }),
       ).annotate({ identifier: "Billing" });
-    case 13:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           ItemId: S.String,
           ItemName: S.optional(S.String),
           Category: S.optional(S.String),
-          Price: S.optional(__S(266, __c8, 10)),
+          Price: S.optional(__S(296, __c9, 8)),
           UPC: S.optional(S.String),
           EAN: S.optional(S.String),
           SKU: S.optional(S.String),
@@ -1134,14 +1142,14 @@ function __c8(j: number): any {
           Tags: S.optional(S.String),
         }),
       ).annotate({ identifier: "Item" });
-    case 14:
-      return S.Array(__S(269, __c8, 13));
-    case 15:
+    case 12:
+      return S.Array(__S(299, __c9, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           DeliveryMethod: S.optional(S.String),
-          DeliveryAmount: S.optional(__S(266, __c8, 10)),
-          DeliveryAddress: S.optional(__S(263, __c8, 7)),
+          DeliveryAmount: S.optional(__S(296, __c9, 8)),
+          DeliveryAddress: S.optional(__S(293, __c9, 5)),
           ConsigneePhone: S.optional(S.String),
           ConsigneeEmail: S.optional(S.String),
           ConsigneeName: S.optional(S.String),
@@ -1150,7 +1158,7 @@ function __c8(j: number): any {
           DeliveryTracking: S.optional(S.String),
         }),
       ).annotate({ identifier: "Delivery" });
-    case 16:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           CouponId: S.optional(S.String),
@@ -1158,39 +1166,39 @@ function __c8(j: number): any {
           StartTime: S.optional(S.String),
           ExpireTime: S.optional(S.String),
           PercentageRate: S.optional(S.Number),
-          DiscountAmount: S.optional(__S(266, __c8, 10)),
+          DiscountAmount: S.optional(__S(296, __c9, 8)),
           Threshold: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Coupon" });
-    case 17:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           PromotionId: S.String,
           PromotionName: S.optional(S.String),
           Description: S.optional(S.String),
           InviterUserId: S.optional(S.String),
-          Coupon: S.optional(__S(272, __c8, 16)),
-          CreditPoint: S.optional(__S(256, __c8, 0)),
+          Coupon: S.optional(__S(302, __c9, 14)),
+          CreditPoint: S.optional(__S(288, __c9, 0)),
         }),
       ).annotate({ identifier: "Promotion" });
-    case 18:
-      return S.Array(__S(273, __c8, 17));
-    case 19:
+    case 16:
+      return S.Array(__S(303, __c9, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           OrderId: S.String,
-          Amount: __S(266, __c8, 10),
-          Merchant: __S(267, __c8, 11),
-          Billing: S.optional(__S(268, __c8, 12)),
-          Items: S.optional(__S(270, __c8, 14)),
-          Delivery: S.optional(__S(271, __c8, 15)),
-          Promotions: S.optional(__S(274, __c8, 18)),
-          Cust: S.optional(__S(260, __c8, 4)),
+          Amount: __S(296, __c9, 8),
+          Merchant: __S(297, __c9, 9),
+          Billing: S.optional(__S(298, __c9, 10)),
+          Items: S.optional(__S(300, __c9, 12)),
+          Delivery: S.optional(__S(301, __c9, 13)),
+          Promotions: S.optional(__S(304, __c9, 16)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "CreateOrderEvent" });
-    case 20:
+    case 18:
       return S.Array(S.String);
-    case 21:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           CardBin: S.String,
@@ -1204,7 +1212,7 @@ function __c8(j: number): any {
           ExpireTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Card" });
-    case 22:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           WalletType: S.String,
@@ -1213,17 +1221,17 @@ function __c8(j: number): any {
           WalletProvider: S.optional(S.String),
         }),
       ).annotate({ identifier: "Wallet" });
-    case 23:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           PaymentType: S.String,
           PaymentChannel: S.optional(S.String),
-          Card: S.optional(__S(277, __c8, 21)),
+          Card: S.optional(__S(307, __c9, 19)),
           SEPADirectDebitMandate: S.optional(S.Boolean),
-          DigitalWallet: S.optional(__S(278, __c8, 22)),
+          DigitalWallet: S.optional(__S(308, __c9, 20)),
         }),
       ).annotate({ identifier: "PaymentMethod" });
-    case 24:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           Status: S.String,
@@ -1234,7 +1242,7 @@ function __c8(j: number): any {
           CVCCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "PaymentResult" });
-    case 25:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           DigitalAsset: S.optional(S.String),
@@ -1243,90 +1251,112 @@ function __c8(j: number): any {
           Volume: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DigitalOrder" });
+    case 24:
+      return S.Array(__S(311, __c9, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          TransactionId: S.String,
+          OrderId: __S(306, __c9, 18),
+          PaymentAmount: __S(296, __c9, 8),
+          PaymentMethod: __S(309, __c9, 21),
+          TransactionType: S.optional(S.String),
+          Billing: S.optional(__S(298, __c9, 10)),
+          Delivery: S.optional(__S(301, __c9, 13)),
+          Merchant: S.optional(__S(297, __c9, 9)),
+          PaymentResult: S.optional(__S(310, __c9, 22)),
+          TransferRecipientUserId: S.optional(S.String),
+          TransferSentAddress: S.optional(__S(293, __c9, 5)),
+          TransferReceivedAddress: S.optional(__S(293, __c9, 5)),
+          DigitalOrders: S.optional(__S(312, __c9, 24)),
+          ReceiverWallet: S.optional(__S(308, __c9, 20)),
+          Cust: S.optional(__S(129, __c4, 1)),
+        }),
+      ).annotate({ identifier: "TransactionEvent" });
     case 26:
-      return S.Array(__S(281, __c8, 25));
+      return S.suspend(() =>
+        S.Struct({
+          UserInfo: S.optional(__S(289, __c9, 1)),
+          SMSId: S.optional(S.String),
+          ReceivedTime: S.optional(S.String),
+          Action: S.optional(S.String),
+          SMSResult: S.optional(__S(290, __c9, 2)),
+          Cust: S.optional(__S(129, __c4, 1)),
+        }),
+      ).annotate({ identifier: "SMSEvent" });
     case 27:
       return S.suspend(() =>
         S.Struct({
           TransactionId: S.String,
-          OrderId: __S(276, __c8, 20),
-          PaymentAmount: __S(266, __c8, 10),
-          PaymentMethod: __S(279, __c8, 23),
-          TransactionType: S.optional(S.String),
-          Billing: S.optional(__S(268, __c8, 12)),
-          Delivery: S.optional(__S(271, __c8, 15)),
-          Merchant: S.optional(__S(267, __c8, 11)),
-          PaymentResult: S.optional(__S(280, __c8, 24)),
-          TransferRecipientUserId: S.optional(S.String),
-          TransferSentAddress: S.optional(__S(263, __c8, 7)),
-          TransferReceivedAddress: S.optional(__S(263, __c8, 7)),
-          DigitalOrders: S.optional(__S(282, __c8, 26)),
-          ReceiverWallet: S.optional(__S(278, __c8, 22)),
-          Cust: S.optional(__S(260, __c8, 4)),
-        }),
-      ).annotate({ identifier: "TransactionEvent" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          UserInfo: S.optional(__S(257, __c8, 1)),
-          SMSId: S.optional(S.String),
-          ReceivedTime: S.optional(S.String),
-          Action: S.optional(S.String),
-          SMSResult: S.optional(__S(258, __c8, 2)),
-          Cust: S.optional(__S(260, __c8, 4)),
-        }),
-      ).annotate({ identifier: "SMSEvent" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          TransactionId: S.String,
-          OrderId: __S(276, __c8, 20),
+          OrderId: __S(306, __c9, 18),
           ChargeBackCode: S.String,
           ChargeBackReason: S.String,
           ChargeBackProcess: S.optional(S.String),
-          ChargeBackAmount: S.optional(__S(266, __c8, 10)),
-          Cust: S.optional(__S(260, __c8, 4)),
+          ChargeBackAmount: S.optional(__S(296, __c9, 8)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "ChargeBackEvent" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          UserInfo: S.optional(__S(289, __c9, 1)),
+          UserLoginName: S.optional(S.String),
+          Cust: S.optional(__S(129, __c4, 1)),
+        }),
+      ).annotate({ identifier: "LogoutEvent" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          UserInfo: S.optional(__S(289, __c9, 1)),
+          Person: S.optional(__S(292, __c9, 4)),
+          BillingAddress: S.optional(__S(293, __c9, 5)),
+          DeliveryAddress: S.optional(__S(293, __c9, 5)),
+          Cust: S.optional(__S(129, __c4, 1)),
+        }),
+      ).annotate({ identifier: "ModifyAccountEvent" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          UserInfo: S.optional(__S(257, __c8, 1)),
-          UserLoginName: S.optional(S.String),
-          Cust: S.optional(__S(260, __c8, 4)),
-        }),
-      ).annotate({ identifier: "LogoutEvent" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          UserInfo: S.optional(__S(257, __c8, 1)),
-          Person: S.optional(__S(262, __c8, 6)),
-          BillingAddress: S.optional(__S(263, __c8, 7)),
-          DeliveryAddress: S.optional(__S(263, __c8, 7)),
-          Cust: S.optional(__S(260, __c8, 4)),
-        }),
-      ).annotate({ identifier: "ModifyAccountEvent" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           Reason: S.optional(S.String),
-          Cust: S.optional(__S(260, __c8, 4)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "ModifyPasswordEvent" });
-    case 1:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           VerificationEvent: S.String,
           VerificationType: S.String,
           VerificationContent: S.optional(S.String),
-          VerificationResult: S.optional(__S(258, __c8, 2)),
-          Cust: S.optional(__S(260, __c8, 4)),
+          VerificationResult: S.optional(__S(290, __c9, 2)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "SecurityVerificationEvent" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          PromotionId: S.String,
+          PromotionName: S.optional(S.String),
+          Description: S.optional(S.String),
+          InviterUserId: S.optional(S.String),
+          Coupon: S.optional(__S(302, __c9, 14)),
+          Point: S.optional(__S(288, __c9, 0)),
+          Result: S.optional(__S(290, __c9, 2)),
+          Cust: S.optional(__S(129, __c4, 1)),
+        }),
+      ).annotate({ identifier: "AddPromotionEvent" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          OrderId: S.String,
+          Amount: __S(296, __c9, 8),
+          Items: S.optional(__S(300, __c9, 12)),
+          Delivery: S.optional(__S(301, __c9, 13)),
+        }),
+      ).annotate({ identifier: "Order" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1334,72 +1364,50 @@ function __c9(j: number): any {
           PromotionName: S.optional(S.String),
           Description: S.optional(S.String),
           InviterUserId: S.optional(S.String),
-          Coupon: S.optional(__S(272, __c8, 16)),
-          Point: S.optional(__S(256, __c8, 0)),
-          Result: S.optional(__S(258, __c8, 2)),
-          Cust: S.optional(__S(260, __c8, 4)),
+          Order: S.optional(__S(321, __c10, 1)),
+          Result: S.optional(__S(290, __c9, 2)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
-      ).annotate({ identifier: "AddPromotionEvent" });
+      ).annotate({ identifier: "RedeemEvent" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          OrderId: S.String,
-          Amount: __S(266, __c8, 10),
-          Items: S.optional(__S(270, __c8, 14)),
-          Delivery: S.optional(__S(271, __c8, 15)),
+          Amount: __S(296, __c9, 8),
+          Method: S.String,
+          Card: S.optional(__S(307, __c9, 19)),
+          Wallet: S.optional(__S(308, __c9, 20)),
+          Result: S.optional(__S(290, __c9, 2)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
-      ).annotate({ identifier: "Order" });
+      ).annotate({ identifier: "WithdrawEvent" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          PromotionId: S.String,
-          PromotionName: S.optional(S.String),
-          Description: S.optional(S.String),
-          InviterUserId: S.optional(S.String),
-          Order: S.optional(__S(291, __c9, 3)),
-          Result: S.optional(__S(258, __c8, 2)),
-          Cust: S.optional(__S(260, __c8, 4)),
-        }),
-      ).annotate({ identifier: "RedeemEvent" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          Amount: __S(266, __c8, 10),
-          Method: S.String,
-          Card: S.optional(__S(277, __c8, 21)),
-          Wallet: S.optional(__S(278, __c8, 22)),
-          Result: S.optional(__S(258, __c8, 2)),
-          Cust: S.optional(__S(260, __c8, 4)),
-        }),
-      ).annotate({ identifier: "WithdrawEvent" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          Cust: S.optional(__S(260, __c8, 4)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "CustEvent" });
-    case 7:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           Id: S.String,
           Type: S.optional(S.String),
           ImageLink: S.optional(S.String),
-          Address: S.optional(__S(263, __c8, 7)),
-          Items: S.optional(__S(270, __c8, 14)),
+          Address: S.optional(__S(293, __c9, 5)),
+          Items: S.optional(__S(300, __c9, 12)),
         }),
       ).annotate({ identifier: "PromotionCode" });
-    case 8:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          PromotionCode: __S(295, __c9, 7),
+          PromotionCode: __S(325, __c10, 5),
           PromotionId: S.optional(S.String),
           PromotionName: S.optional(S.String),
           Description: S.optional(S.String),
           InviterUserId: S.optional(S.String),
-          Cust: S.optional(__S(260, __c8, 4)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "ScanCodeEvent" });
-    case 9:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           PromotionId: S.optional(S.String),
@@ -1408,10 +1416,10 @@ function __c9(j: number): any {
           InviterUserId: S.optional(S.String),
           LuckyDrawCount: S.optional(S.Number),
           LuckyDrawType: S.optional(S.String),
-          Cust: S.optional(__S(260, __c8, 4)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "LuckyDrawEvent" });
-    case 10:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           PromotionId: S.optional(S.String),
@@ -1422,10 +1430,10 @@ function __c9(j: number): any {
           TaskName: S.optional(S.String),
           TaskType: S.optional(S.String),
           TaskCostTime: S.optional(S.Number),
-          Cust: S.optional(__S(260, __c8, 4)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "TaskEvent" });
-    case 11:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           InviteeUserId: S.String,
@@ -1436,10 +1444,10 @@ function __c9(j: number): any {
           InvitationCode: S.optional(S.String),
           InvitationUrl: S.optional(S.String),
           InvitationChannel: S.optional(S.String),
-          Cust: S.optional(__S(260, __c8, 4)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "InvitationEvent" });
-    case 12:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           PromotionId: S.optional(S.String),
@@ -1448,11 +1456,11 @@ function __c9(j: number): any {
           InviterUserId: S.optional(S.String),
           RedPacketId: S.optional(S.String),
           RedPacketType: S.optional(S.String),
-          RedPacketAmount: S.optional(__S(266, __c8, 10)),
-          Cust: S.optional(__S(260, __c8, 4)),
+          RedPacketAmount: S.optional(__S(296, __c9, 8)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "ClaimRedPacketEvent" });
-    case 13:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           PageType: S.optional(S.String),
@@ -1463,10 +1471,10 @@ function __c9(j: number): any {
           ReferPageType: S.optional(S.String),
           ReferPageUrl: S.optional(S.String),
           GuestId: S.optional(S.String),
-          Cust: S.optional(__S(260, __c8, 4)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "BrowseEvent" });
-    case 14:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           ChatText: S.String,
@@ -1476,7 +1484,7 @@ function __c9(j: number): any {
           GroupAdministrator: S.optional(S.String),
         }),
       ).annotate({ identifier: "Chat" });
-    case 15:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           RoleId: S.optional(S.String),
@@ -1487,52 +1495,52 @@ function __c9(j: number): any {
           RoleCreateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Role" });
-    case 16:
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          UserInfo: S.optional(__S(257, __c8, 1)),
-          RoleInfo: S.optional(__S(303, __c9, 15)),
+          UserInfo: S.optional(__S(289, __c9, 1)),
+          RoleInfo: S.optional(__S(333, __c10, 13)),
         }),
       ).annotate({ identifier: "Sender" });
-    case 17:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           UserId: S.optional(S.String),
-          UserInfo: S.optional(__S(257, __c8, 1)),
-          RoleInfo: S.optional(__S(303, __c9, 15)),
+          UserInfo: S.optional(__S(289, __c9, 1)),
+          RoleInfo: S.optional(__S(333, __c10, 13)),
         }),
       ).annotate({ identifier: "Receiver" });
-    case 18:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          ChatInfo: __S(302, __c9, 14),
+          ChatInfo: __S(332, __c10, 12),
           ServerId: S.String,
-          Sender: S.optional(__S(304, __c9, 16)),
-          Receiver: S.optional(__S(305, __c9, 17)),
-          Cust: S.optional(__S(260, __c8, 4)),
+          Sender: S.optional(__S(334, __c10, 14)),
+          Receiver: S.optional(__S(335, __c10, 15)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "ChatEvent" });
-    case 19:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           RoleNameAfter: S.String,
           RoleSignatureAfter: S.String,
           ServerId: S.String,
-          UserInfo: S.optional(__S(257, __c8, 1)),
-          RoleInfo: S.optional(__S(303, __c9, 15)),
-          Cust: S.optional(__S(260, __c8, 4)),
+          UserInfo: S.optional(__S(289, __c9, 1)),
+          RoleInfo: S.optional(__S(333, __c10, 13)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "ModifyRoleEvent" });
-    case 20:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           ServerId: S.String,
-          Sender: S.optional(__S(304, __c9, 16)),
-          Receiver: S.optional(__S(305, __c9, 17)),
-          Cust: S.optional(__S(260, __c8, 4)),
+          Sender: S.optional(__S(334, __c10, 14)),
+          Receiver: S.optional(__S(335, __c10, 15)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "AddFriendEvent" });
-    case 21:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           GuildId: S.String,
@@ -1542,37 +1550,37 @@ function __c9(j: number): any {
           PresidentRoleId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Guild" });
-    case 22:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           GuildNameAfter: S.String,
           GuildSignatureAfter: S.String,
           ServerId: S.String,
-          UserInfo: S.optional(__S(257, __c8, 1)),
-          Guild: S.optional(__S(309, __c9, 21)),
-          Cust: S.optional(__S(260, __c8, 4)),
+          UserInfo: S.optional(__S(289, __c9, 1)),
+          Guild: S.optional(__S(339, __c10, 19)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "ModifyGuildEvent" });
-    case 23:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           SearchScene: S.optional(S.String),
           SearchParam: S.optional(S.String),
           ReferPageUrl: S.optional(S.String),
           GuestId: S.optional(S.String),
-          Cust: S.optional(__S(260, __c8, 4)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "SearchEvent" });
-    case 24:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           BookingScene: S.optional(S.String),
           BookingTime: S.optional(S.String),
           BookingId: S.optional(S.String),
-          Cust: S.optional(__S(260, __c8, 4)),
+          Cust: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "BookingEvent" });
-    case 25:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           ActivationType: S.optional(S.String),
@@ -1585,45 +1593,45 @@ function __c9(j: number): any {
           ChannelType: S.optional(S.String),
           ClickId: S.optional(S.String),
           ClickTimestamp: S.optional(S.Number),
-          Cust: S.optional(__S(260, __c8, 4)),
+          Cust: S.optional(__S(129, __c4, 1)),
           InstallTimestamp: S.optional(S.Number),
           SubChannelId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Activate" });
-    case 26:
+    case 24:
       return S.suspend(() =>
         S.Struct({
-          Login: S.optional(__S(261, __c8, 5)),
-          Register: S.optional(__S(265, __c8, 9)),
-          CreateOrder: S.optional(__S(275, __c8, 19)),
-          Transaction: S.optional(__S(283, __c8, 27)),
-          Sms: S.optional(__S(284, __c8, 28)),
-          ChargeBack: S.optional(__S(285, __c8, 29)),
-          Logout: S.optional(__S(286, __c8, 30)),
-          ModifyAccount: S.optional(__S(287, __c8, 31)),
-          ModifyPassword: S.optional(__S(288, __c9, 0)),
-          SecurityVerification: S.optional(__S(289, __c9, 1)),
-          AddPromotion: S.optional(__S(290, __c9, 2)),
-          Redeem: S.optional(__S(292, __c9, 4)),
-          Withdraw: S.optional(__S(293, __c9, 5)),
-          CustEvent: S.optional(__S(294, __c9, 6)),
-          ScanCode: S.optional(__S(296, __c9, 8)),
-          LuckyDraw: S.optional(__S(297, __c9, 9)),
-          Task: S.optional(__S(298, __c9, 10)),
-          Invitation: S.optional(__S(299, __c9, 11)),
-          ClaimRedPacket: S.optional(__S(300, __c9, 12)),
-          Browse: S.optional(__S(301, __c9, 13)),
-          Chat: S.optional(__S(306, __c9, 18)),
-          ModifyRole: S.optional(__S(307, __c9, 19)),
-          AddFriend: S.optional(__S(308, __c9, 20)),
-          ModifyGuild: S.optional(__S(310, __c9, 22)),
-          Search: S.optional(__S(311, __c9, 23)),
-          Booking: S.optional(__S(312, __c9, 24)),
-          AccountSecurity: S.optional(__S(294, __c9, 6)),
-          Activate: S.optional(__S(313, __c9, 25)),
+          Login: S.optional(__S(291, __c9, 3)),
+          Register: S.optional(__S(295, __c9, 7)),
+          CreateOrder: S.optional(__S(305, __c9, 17)),
+          Transaction: S.optional(__S(313, __c9, 25)),
+          Sms: S.optional(__S(314, __c9, 26)),
+          ChargeBack: S.optional(__S(315, __c9, 27)),
+          Logout: S.optional(__S(316, __c9, 28)),
+          ModifyAccount: S.optional(__S(317, __c9, 29)),
+          ModifyPassword: S.optional(__S(318, __c9, 30)),
+          SecurityVerification: S.optional(__S(319, __c9, 31)),
+          AddPromotion: S.optional(__S(320, __c10, 0)),
+          Redeem: S.optional(__S(322, __c10, 2)),
+          Withdraw: S.optional(__S(323, __c10, 3)),
+          CustEvent: S.optional(__S(324, __c10, 4)),
+          ScanCode: S.optional(__S(326, __c10, 6)),
+          LuckyDraw: S.optional(__S(327, __c10, 7)),
+          Task: S.optional(__S(328, __c10, 8)),
+          Invitation: S.optional(__S(329, __c10, 9)),
+          ClaimRedPacket: S.optional(__S(330, __c10, 10)),
+          Browse: S.optional(__S(331, __c10, 11)),
+          Chat: S.optional(__S(336, __c10, 16)),
+          ModifyRole: S.optional(__S(337, __c10, 17)),
+          AddFriend: S.optional(__S(338, __c10, 18)),
+          ModifyGuild: S.optional(__S(340, __c10, 20)),
+          Search: S.optional(__S(341, __c10, 21)),
+          Booking: S.optional(__S(342, __c10, 22)),
+          AccountSecurity: S.optional(__S(324, __c10, 4)),
+          Activate: S.optional(__S(343, __c10, 23)),
         }),
       ).annotate({ identifier: "EventDetail" });
-    case 27:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           UserAgent: S.optional(S.String),
@@ -1631,7 +1639,7 @@ function __c9(j: number): any {
           ContentLanguage: S.optional(S.String),
         }),
       ).annotate({ identifier: "Browser" });
-    case 28:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           OS: S.optional(S.String),
@@ -1644,14 +1652,14 @@ function __c9(j: number): any {
           ClientLanguage: S.optional(S.String),
         }),
       ).annotate({ identifier: "App" });
-    case 29:
+    case 27:
       return S.Array(S.Number);
-    case 30:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           DataProviderName: S.optional(S.String),
           DataRecipientName: S.optional(S.String),
-          UserDataType: S.optional(__S(317, __c9, 29)),
+          UserDataType: S.optional(__S(347, __c10, 27)),
           IsAuthorized: S.optional(S.Boolean),
           IsOrderHanding: S.optional(S.Boolean),
           AuthorizationDeadline: S.optional(S.Number),
@@ -1660,7 +1668,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DataAuthorization" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1670,13 +1678,13 @@ function __c10(j: number): any {
           SessionId: S.String,
           DeviceToken: S.String.pipe(T.SensitiveValue({})),
           UserIp: S.String,
-          EventDetail: S.optional(__S(314, __c9, 26)),
+          EventDetail: S.optional(__S(344, __c10, 24)),
           UserId: S.optional(S.String),
           UserEmail: S.optional(S.String),
           UserPhone: S.optional(S.String),
-          Browser: S.optional(__S(315, __c9, 27)),
-          App: S.optional(__S(316, __c9, 28)),
-          DataAuthorization: S.optional(__S(318, __c9, 30)),
+          Browser: S.optional(__S(345, __c10, 25)),
+          App: S.optional(__S(346, __c10, 26)),
+          DataAuthorization: S.optional(__S(348, __c10, 28)),
           UserPhoneEncrypt: S.optional(S.String),
           WeChatOpenId: S.optional(S.String),
           QQOpenId: S.optional(S.String),

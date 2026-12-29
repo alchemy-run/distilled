@@ -252,7 +252,6 @@ export * as LicenseManagerUserSubscriptions from "./license-manager-user-subscri
 export * as LicenseManager from "./license-manager.ts";
 export * as Lightsail from "./lightsail.ts";
 export * as Location from "./location.ts";
-export * as Lookoutequipment from "./lookoutequipment.ts";
 export * as M2 from "./m2.ts";
 export * as MachineLearning from "./machine-learning.ts";
 export * as Macie2 from "./macie2.ts";
@@ -335,7 +334,6 @@ export * as Pipes from "./pipes.ts";
 export * as Polly from "./polly.ts";
 export * as PricingPlanManager from "./pricing-plan-manager.ts";
 export * as Pricing from "./pricing.ts";
-export * as Proton from "./proton.ts";
 export * as Qapps from "./qapps.ts";
 export * as Qbusiness from "./qbusiness.ts";
 export * as Qconnect from "./qconnect.ts";

@@ -346,9 +346,9 @@ export interface CreateAvatarEditingLiveRequest {
   EditingType?: string | undefined;
   PublishCdnUrl?: string | undefined;
   Model?: string | undefined;
-  ImageUrls?: StringList | undefined;
+  Images?: StringList | undefined;
   Prompt?: string | undefined;
-  Enhance?: string | undefined;
+  Enhance?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -4808,8 +4808,8 @@ export interface SwitchAvatarEditingSceneRequest {
   ImageUrl?: string | undefined;
   Model?: string | undefined;
   Prompt?: string | undefined;
-  ImageUrls?: StringList | undefined;
-  Enhance?: string | undefined;
+  Images?: StringList | undefined;
+  Enhance?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -12888,9 +12888,9 @@ function __c114(j: number): any {
           EditingType: S.optional(S.String),
           PublishCdnUrl: S.optional(S.String),
           Model: S.optional(S.String),
-          ImageUrls: S.optional(__S(16, __c2, 0)),
+          Images: S.optional(__S(16, __c2, 0)),
           Prompt: S.optional(S.String),
-          Enhance: S.optional(S.String),
+          Enhance: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "live", version: "2018-08-01", action: "CreateAvatarEditingLive" }),
@@ -15849,8 +15849,8 @@ function __c234(j: number): any {
           ImageUrl: S.optional(S.String),
           Model: S.optional(S.String),
           Prompt: S.optional(S.String),
-          ImageUrls: S.optional(__S(16, __c2, 0)),
-          Enhance: S.optional(S.String),
+          Images: S.optional(__S(16, __c2, 0)),
+          Enhance: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "live", version: "2018-08-01", action: "SwitchAvatarEditingScene" }),

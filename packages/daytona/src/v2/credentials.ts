@@ -76,7 +76,7 @@ export interface Config {
    * `token` is a sandbox access token (`Sandboxes.mintSandboxAccessToken`),
    * set by {@link withSandbox} with a `sandboxToken` and by `withSandboxToken`
    * when it minted one. Only such a token travels in a URL
-   * (`attachPty`'s `?daytona_token=`).
+   * (`Pty.connect`'s `?daytona_token=`).
    */
   readonly isSandboxToken?: boolean;
 }
