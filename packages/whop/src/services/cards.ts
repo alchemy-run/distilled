@@ -190,17 +190,6 @@ export interface CreateCardResponseLimit {
   frequency: CreateCardResponseLimitFrequency;
 }
 export type CreateCardResponseObject = "card";
-/** Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved. */
-export interface CreateCardResponseSecrets {
-  /** Full card number. */
-  card_number: string;
-  /** Card verification code. */
-  cvc: string;
-  /** Cardholder name printed on the card. */
-  name_on_card: string | null;
-  /** The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys. */
-  pin: string | null;
-}
 /** The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued. */
 export type CreateCardResponseStatus =
   | "active"
@@ -236,8 +225,6 @@ export interface CreateCardResponse {
   /** Card display name. */
   name: string | null;
   object: CreateCardResponseObject;
-  /** Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved. */
-  secrets?: CreateCardResponseSecrets | null | undefined;
   /** Total spend in the last 30 days, in cents. */
   spent_last_month: number | null;
   /** The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued. */
@@ -246,6 +233,41 @@ export interface CreateCardResponse {
   type: CreateCardResponseType | null;
   /** Cardholder user ID, prefixed `user_`, when assigned. */
   user_id: string | null;
+}
+export interface CreateCardSessionRequest {
+  /** The ID of the card, prefixed `icrd_`. */
+  id: string;
+  /** The owning account ID: a biz_ identifier for a business, or a user_ identifier for a personal account. Provide this or user_id. */
+  account_id?: string | undefined;
+  /** The nonce of a Basis Theory session that your Elements client created. */
+  nonce: string;
+  /** The owning user ID (a user_ identifier). Provide this or account_id. */
+  user_id?: string | undefined;
+  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
+  idempotency_key?: string | undefined;
+}
+/** The type of this object. Always `card_session`. */
+export type CreateCardSessionResponseObject = "card_session";
+/** The Basis Theory token that holds the card details. */
+export interface CreateCardSessionResponseSession {
+  /** When the session and the token expire, as an ISO 8601 timestamp. */
+  expires_at: string;
+  /** Whether the card has a PIN, so you can offer to set one without reading the token. It is `null` when the token holds no PIN, or when the card issuer could not say. */
+  has_pin: boolean | null;
+  /** Whether the token holds the PIN. Only the cardholder of the card gets the PIN. */
+  pin_included: boolean;
+  /** The ID of the Basis Theory token. Retrieve it with your session key in Basis Theory Elements. Its data holds `number`, `cvc`, and `pin`. */
+  token_id: string;
+}
+export interface CreateCardSessionResponse {
+  /** The ID of the card, prefixed `icrd_`. */
+  card_id: string;
+  /** The cardholder name on the card. It is `null` when the card issuer could not return the name. */
+  name_on_card: string | null;
+  /** The type of this object. Always `card_session`. */
+  object: CreateCardSessionResponseObject;
+  /** The Basis Theory token that holds the card details. */
+  session: CreateCardSessionResponseSession;
 }
 export interface GetCardRequest {
   /** Card ID to retrieve, prefixed `icrd_`. */
@@ -275,8 +297,6 @@ export interface GetCardResponseLimit {
   frequency: GetCardResponseLimitFrequency;
 }
 export type GetCardResponseObject = "card";
-/** Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved. */
-export type GetCardResponseSecrets = CreateCardResponseSecrets;
 /** The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued. */
 export type GetCardResponseStatus =
   | "active"
@@ -312,8 +332,6 @@ export interface GetCardResponse {
   /** Card display name. */
   name: string | null;
   object: GetCardResponseObject;
-  /** Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved. */
-  secrets?: CreateCardResponseSecrets | null | undefined;
   /** Total spend in the last 30 days, in cents. */
   spent_last_month: number | null;
   /** The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued. */
@@ -400,8 +418,6 @@ export interface ListCardsResponseDataItemLimit {
   frequency: ListCardsResponseDataItemLimitFrequency;
 }
 export type ListCardsResponseDataItemObject = "card";
-/** Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved. */
-export type ListCardsResponseDataItemSecrets = CreateCardResponseSecrets;
 /** The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued. */
 export type ListCardsResponseDataItemStatus =
   | "active"
@@ -437,8 +453,6 @@ export interface ListCardsResponseDataItem {
   /** Card display name. */
   name: string | null;
   object: ListCardsResponseDataItemObject;
-  /** Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved. */
-  secrets?: CreateCardResponseSecrets | null | undefined;
   /** Total spend in the last 30 days, in cents. */
   spent_last_month: number | null;
   /** The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued. */
@@ -542,9 +556,7 @@ export interface UpdateCardRequest {
   frozen?: boolean | undefined;
   /** A display name for the card. */
   name?: string | undefined;
-  /** New 4-digit PIN. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope. */
-  pin?: string | undefined;
-  /** The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. The same cardholder rule as `pin` applies. Cannot be combined with `pin`. */
+  /** The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope. */
   pin_token?: Redacted.Redacted<string> | undefined;
   /** Pass `true` to remove the spending limit (make the card unlimited). */
   remove_limit?: boolean | undefined;
@@ -577,8 +589,6 @@ export interface UpdateCardResponseLimit {
   frequency: UpdateCardResponseLimitFrequency;
 }
 export type UpdateCardResponseObject = "card";
-/** Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved. */
-export type UpdateCardResponseSecrets = CreateCardResponseSecrets;
 /** The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued. */
 export type UpdateCardResponseStatus =
   | "active"
@@ -614,8 +624,6 @@ export interface UpdateCardResponse {
   /** Card display name. */
   name: string | null;
   object: UpdateCardResponseObject;
-  /** Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved. */
-  secrets?: CreateCardResponseSecrets | null | undefined;
   /** Total spend in the last 30 days, in cents. */
   spent_last_month: number | null;
   /** The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued. */
@@ -644,8 +652,8 @@ export const createCard: API.OperationMethod<
   CreateCardError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<CreateCardRequest>,
-  output: __S(20, __c2, 4) as any as S.Schema<CreateCardResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<CreateCardRequest>,
+  output: __S(35, __c4, 3) as any as S.Schema<CreateCardResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -654,16 +662,34 @@ export const createCard: API.OperationMethod<
   span: "CreateCard",
 }));
 
+export type CreateCardSessionError = BadRequest | Forbidden | NotFound | Conflict | WhopOpError;
+/** Create Card Session Creates a short session that shows the details of an active card in Basis Theory Elements. A Basis Theory token holds the card number and CVC, and the PIN when the caller is the cardholder. The values go from the card issuer to Basis Theory, so they never pass through your servers. The session and the token expire after 3 minutes. */
+export const createCardSession: API.OperationMethod<
+  CreateCardSessionRequest,
+  CreateCardSessionResponse,
+  CreateCardSessionError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(40, __c5, 0) as any as S.Schema<CreateCardSessionRequest>,
+  output: __S(42, __c5, 2) as any as S.Schema<CreateCardSessionResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateCardSession",
+}));
+
 export type GetCardError = NotFound | WhopOpError;
-/** Retrieve Card Retrieves a single card, including its `secrets` (card number, CVC, and PIN), which List Cards does not return. */
+/** Retrieve Card Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN. */
 export const getCard: API.OperationMethod<
   GetCardRequest,
   GetCardResponse,
   GetCardError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetCardRequest>,
-  output: __S(20, __c2, 4) as any as S.Schema<GetCardResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetCardRequest>,
+  output: __S(35, __c4, 3) as any as S.Schema<GetCardResponse>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -680,8 +706,8 @@ export const getCardTransaction: API.OperationMethod<
   GetCardTransactionError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetCardTransactionRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<CardTransaction>,
+  input: __S(56, __c7, 0) as any as S.Schema<GetCardTransactionRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<CardTransaction>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -698,8 +724,8 @@ export const listCards: API.OperationMethod<
   ListCardsError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<ListCardsRequest>,
-  output: __S(58, __c7, 2) as any as S.Schema<ListCardsResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<ListCardsRequest>,
+  output: __S(74, __c9, 2) as any as S.Schema<ListCardsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -718,8 +744,8 @@ export const listCardTransactions: API.PaginatedOperationMethod<
   CardTransaction
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(65, __c8, 1) as any as S.Schema<ListCardTransactionsRequest>,
-    output: __S(68, __c8, 4) as any as S.Schema<ListCardTransactionsResponse>,
+    input: __S(81, __c10, 1) as any as S.Schema<ListCardTransactionsRequest>,
+    output: __S(84, __c10, 4) as any as S.Schema<ListCardTransactionsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -746,8 +772,8 @@ export const updateCard: API.OperationMethod<
   UpdateCardError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<UpdateCardRequest>,
-  output: __S(20, __c2, 4) as any as S.Schema<UpdateCardResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<UpdateCardRequest>,
+  output: __S(35, __c4, 3) as any as S.Schema<UpdateCardResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -780,6 +806,28 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String.pipe(T.Label()),
+          account_id: S.optional(S.String),
+          billing: S.optional(__S(24, __c3, 0)),
+          canceled: S.optional(S.Boolean),
+          cardholder: S.optional(__S(25, __c3, 1)),
+          frozen: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          pin_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          remove_limit: S.optional(S.Boolean),
+          spend_limit: S.optional(S.Number),
+          spend_limit_frequency: S.optional(S.String),
+          transaction_limit: S.optional(S.Number),
+          user_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "PATCH", uri: "/cards/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateCardRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           account_id: S.optional(S.String),
           assigned_user_id: S.optional(S.String),
           billing: S.optional(__S(24, __c3, 0)),
@@ -795,61 +843,6 @@ function __c1(j: number): any {
           ),
         }).pipe(T.Http({ method: "POST", uri: "/cards", code: 200 })),
       ).annotate({ identifier: "CreateCardRequest" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          city: S.NullOr(S.String),
-          country_code: S.NullOr(S.String),
-          line1: S.NullOr(S.String),
-          line2: S.NullOr(S.String),
-          postal_code: S.NullOr(S.String),
-          region: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "CreateCardResponseBilling" });
-    case 1:
-      return S.Array(S.String);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          amount: S.Number,
-          frequency: S.String,
-        }),
-      ).annotate({ identifier: "CreateCardResponseLimit" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          card_number: S.String,
-          cvc: S.String,
-          name_on_card: S.NullOr(S.String),
-          pin: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "CreateCardResponseSecrets" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          billing: S.NullOr(__S(16, __c2, 0)),
-          canceled_at: S.NullOr(S.String),
-          created_at: S.NullOr(S.String),
-          digital_wallets: S.NullOr(__S(17, __c2, 1)),
-          expiration_month: S.NullOr(S.String),
-          expiration_year: S.NullOr(S.String),
-          id: S.String,
-          issued: S.Boolean,
-          last4: S.NullOr(S.String),
-          limit: S.NullOr(__S(18, __c2, 2)),
-          name: S.NullOr(S.String),
-          object: S.String,
-          secrets: S.optional(S.NullOr(__S(19, __c2, 3))),
-          spent_last_month: S.NullOr(S.Number),
-          status: S.NullOr(S.String),
-          type: S.NullOr(S.String),
-          user_id: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "CreateCardResponse" });
   }
 }
 function __c3(j: number): any {
@@ -881,6 +874,85 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          city: S.NullOr(S.String),
+          country_code: S.NullOr(S.String),
+          line1: S.NullOr(S.String),
+          line2: S.NullOr(S.String),
+          postal_code: S.NullOr(S.String),
+          region: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "CreateCardResponseBilling" });
+    case 1:
+      return S.Array(S.String);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.Number,
+          frequency: S.String,
+        }),
+      ).annotate({ identifier: "CreateCardResponseLimit" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          billing: S.NullOr(__S(32, __c4, 0)),
+          canceled_at: S.NullOr(S.String),
+          created_at: S.NullOr(S.String),
+          digital_wallets: S.NullOr(__S(33, __c4, 1)),
+          expiration_month: S.NullOr(S.String),
+          expiration_year: S.NullOr(S.String),
+          id: S.String,
+          issued: S.Boolean,
+          last4: S.NullOr(S.String),
+          limit: S.NullOr(__S(34, __c4, 2)),
+          name: S.NullOr(S.String),
+          object: S.String,
+          spent_last_month: S.NullOr(S.Number),
+          status: S.NullOr(S.String),
+          type: S.NullOr(S.String),
+          user_id: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "CreateCardResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          account_id: S.optional(S.String),
+          nonce: S.String,
+          user_id: S.optional(S.String),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/cards/{id}/session", code: 200 })),
+      ).annotate({ identifier: "CreateCardSessionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          expires_at: S.String,
+          has_pin: S.NullOr(S.Boolean),
+          pin_included: S.Boolean,
+          token_id: S.String,
+        }),
+      ).annotate({ identifier: "CreateCardSessionResponseSession" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          card_id: S.String,
+          name_on_card: S.NullOr(S.String),
+          object: S.String,
+          session: __S(41, __c5, 1),
+        }),
+      ).annotate({ identifier: "CreateCardSessionResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String.pipe(T.Label()),
           account_id: S.optional(S.String.pipe(T.Query())),
           user_id: S.optional(S.String.pipe(T.Query())),
@@ -888,7 +960,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetCardRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -900,7 +972,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetCardTransactionRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -927,7 +999,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CardTransaction" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -937,16 +1009,16 @@ function __c7(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/cards", code: 200 })),
       ).annotate({ identifier: "ListCardsRequest" });
     case 1:
-      return S.Array(__S(20, __c2, 4));
+      return S.Array(__S(35, __c4, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(57, __c7, 1),
+          data: __S(73, __c9, 1),
         }),
       ).annotate({ identifier: "ListCardsResponse" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -955,9 +1027,9 @@ function __c8(j: number): any {
         S.Struct({
           account_id: S.optional(S.String.pipe(T.Query())),
           user_id: S.optional(S.String.pipe(T.Query())),
-          transaction_ids: S.optional(__S(64, __c8, 0).pipe(T.Query())),
-          card_id: S.optional(__S(64, __c8, 0).pipe(T.Query())),
-          cardholder_id: S.optional(__S(64, __c8, 0).pipe(T.Query())),
+          transaction_ids: S.optional(__S(80, __c10, 0).pipe(T.Query())),
+          card_id: S.optional(__S(80, __c10, 0).pipe(T.Query())),
+          cardholder_id: S.optional(__S(80, __c10, 0).pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           created_after: S.optional(S.String.pipe(T.Query())),
           created_before: S.optional(S.String.pipe(T.Query())),
@@ -970,7 +1042,7 @@ function __c8(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/card_transactions", code: 200 })),
       ).annotate({ identifier: "ListCardTransactionsRequest" });
     case 2:
-      return S.Array(__S(48, __c6, 0));
+      return S.Array(__S(64, __c8, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -983,33 +1055,10 @@ function __c8(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(66, __c8, 2),
-          page_info: __S(67, __c8, 3),
+          data: __S(82, __c10, 2),
+          page_info: __S(83, __c10, 3),
         }),
       ).annotate({ identifier: "ListCardTransactionsResponse" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          account_id: S.optional(S.String),
-          billing: S.optional(__S(24, __c3, 0)),
-          canceled: S.optional(S.Boolean),
-          cardholder: S.optional(__S(25, __c3, 1)),
-          frozen: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          pin: S.optional(S.String),
-          pin_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          remove_limit: S.optional(S.Boolean),
-          spend_limit: S.optional(S.Number),
-          spend_limit_frequency: S.optional(S.String),
-          transaction_limit: S.optional(S.Number),
-          user_id: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/cards/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateCardRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

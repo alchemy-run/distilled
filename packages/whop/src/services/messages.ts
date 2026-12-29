@@ -149,7 +149,7 @@ export interface CreateMessageRequest {
   channel_id: string;
   /** Markdown content. May be empty when the message contains media or a poll. */
   content: string;
-  /** Also send this message as an email from this email address. Pass the address, like `support@example.com`, or its ID, prefixed `emaddr_`. */
+  /** Send this message as an email from this email address. The customer does not see it in the chat. Pass the address, like `support@example.com`, or its ID, prefixed `emaddr_`. */
   email_address?: string | undefined;
   /** Up to 10 GIFs to attach. URLs must use HTTPS on static.klipy.com, static1.klipy.com, or static2.klipy.com. Omit to preserve on edit; an empty list clears them. */
   gifs?: CreateMessageRequestGifsList | undefined;
@@ -643,7 +643,7 @@ export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
 export type CreateMessageError = BadRequest | Forbidden | Conflict | WhopOpError;
-/** Send Message Sends a Markdown message as the authenticated user or app agent. Channel access, posting restrictions, moderation, and delivery follow the existing chat services. Use Idempotency-Key to safely retry a send. The response and realtime message use the same message ID. Custom author presentation and embeds are read-only. With email_address, the message's text is also emailed to the customer of a support chat with that address's account, if they're a member with an email address. The email answers the email behind replying_to_message_id, or else continues the chat's latest email. The message is posted even when it isn't emailed. Files, GIFs and polls stay in the chat and are left out of the email, and a message with no text isn't emailed. Sending needs member:email:read, and the address's owner or, for a shared address, email:read and email:send. */
+/** Send Message Sends a Markdown message as the authenticated user or app agent. Channel access, posting restrictions, moderation, and delivery follow the existing chat services. Use Idempotency-Key to safely retry a send. The response and realtime message use the same message ID. Custom author presentation and embeds are read-only. With email_address, the message's text is emailed to the customer of a support chat with that address's account. The customer must be a member with an email address. The customer does not see an emailed message in the chat. The email answers the email behind replying_to_message_id, or else continues the chat's latest email. The message is posted even when it isn't emailed. Files, GIFs and polls stay in the chat and are left out of the email, and a message with no text isn't emailed. Sending needs member:email:read, and the address's owner or, for a shared address, email:read and email:send. */
 export const createMessage: API.OperationMethod<
   CreateMessageRequest,
   ChatMessage,
