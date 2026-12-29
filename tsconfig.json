@@ -662,6 +662,12 @@
       "path": "./packages/sentry/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/seqera/tsconfig.json"
+    },
+    {
+      "path": "./packages/seqera/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/shotstack/tsconfig.json"
     },
     {

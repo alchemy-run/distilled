@@ -13,6 +13,11 @@
 	url = https://github.com/distilled-mirror/spec-mirror-azure.git
 	shallow = true
 	ignore = dirty
+[submodule "packages/app-store-connect/specs/spec-mirror-app-store-connect"]
+	path = packages/app-store-connect/specs/spec-mirror-app-store-connect
+	url = https://github.com/distilled-mirror/spec-mirror-app-store-connect.git
+	ignore = dirty
+	shallow = true
 [submodule "packages/coinbase/specs/spec-mirror-coinbase"]
 	path = packages/coinbase/specs/spec-mirror-coinbase
 	url = https://github.com/distilled-mirror/spec-mirror-coinbase.git
@@ -848,8 +853,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-surrealdb-cloud.git
 	ignore = dirty
 	shallow = true
-[submodule "packages/app-store-connect/specs/spec-mirror-app-store-connect"]
-	path = packages/app-store-connect/specs/spec-mirror-app-store-connect
-	url = https://github.com/distilled-mirror/spec-mirror-app-store-connect.git
+[submodule "packages/seqera/specs/spec-mirror-seqera"]
+	path = packages/seqera/specs/spec-mirror-seqera
+	url = https://github.com/distilled-mirror/spec-mirror-seqera.git
 	ignore = dirty
 	shallow = true
