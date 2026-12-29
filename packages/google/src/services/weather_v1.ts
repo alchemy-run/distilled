@@ -80,29 +80,21 @@ export type LookupCurrentConditionsUnitsSystemEnum =
 export interface LookupCurrentConditionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The units system to use for the returned weather conditions. If not provided, the returned weather conditions will be in the metric system (default = METRIC). */
-  unitsSystem?: LookupCurrentConditionsUnitsSystemEnum | (string & {}) | undefined;
   /** Optional. Allows the client to choose the language for the response. If data cannot be provided for that language, the API uses the closest match. Allowed values rely on the IETF BCP-47 standard. The default value is "en". */
   languageCode?: string | undefined;
+  /** Optional. The units system to use for the returned weather conditions. If not provided, the returned weather conditions will be in the metric system (default = METRIC). */
+  unitsSystem?: LookupCurrentConditionsUnitsSystemEnum | (string & {}) | undefined;
   /** The latitude in degrees. It must be in the range [-90.0, +90.0]. */
   "location.latitude"?: number | undefined;
   /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
   "location.longitude"?: number | undefined;
 }
-export type VisibilityUnitEnum = "UNIT_UNSPECIFIED" | "KILOMETERS" | "MILES";
-/** Represents visibility conditions, the distance at which objects can be discerned. */
-export interface Visibility {
-  /** The visibility distance in the specified unit. */
-  distance?: number | undefined;
-  /** The code that represents the unit used to measure the distance. */
-  unit?: VisibilityUnitEnum | undefined;
-}
 /** Localized variant of a text in a particular language. */
 export interface LocalizedText {
-  /** Localized string in the language corresponding to language_code below. */
-  text?: string | undefined;
   /** The text's BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see http://www.unicode.org/reports/tr35/#Unicode_locale_identifier. */
   languageCode?: string | undefined;
+  /** Localized string in the language corresponding to language_code below. */
+  text?: string | undefined;
 }
 export type WeatherConditionTypeEnum =
   | "TYPE_UNSPECIFIED"
@@ -248,10 +240,57 @@ export type WeatherConditionTypeEnum =
 export interface WeatherCondition {
   /** The textual description for this weather condition (localized). */
   description?: LocalizedText | undefined;
-  /** The type of weather condition. */
-  type?: WeatherConditionTypeEnum | undefined;
   /** The base URI for the icon not including the file type extension. To display the icon, append a theme if desired and the file type extension (`.png` or `.svg`) to this URI. By default, the icon is light themed, but `_dark` can be appended for dark mode. For example: "https://maps.gstatic.com/weather/v1/dust.svg" or "https://maps.gstatic.com/weather/v1/dust_dark.svg", where `icon_base_uri` is "https://maps.gstatic.com/weather/v1/dust". **Note:** For weather condition types returned only in Japan and South Korea, `icon_base_uri` returns the `not_available` icon URI. */
   iconBaseUri?: string | undefined;
+  /** The type of weather condition. */
+  type?: WeatherConditionTypeEnum | undefined;
+}
+/** Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones). */
+export interface TimeZone {
+  /** Optional. IANA Time Zone Database version number. For example "2019a". */
+  version?: string | undefined;
+  /** IANA Time Zone Database time zone. For example "America/New_York". */
+  id?: string | undefined;
+}
+export type QuantitativePrecipitationForecastUnitEnum =
+  | "UNIT_UNSPECIFIED"
+  | "MILLIMETERS"
+  | "INCHES";
+/** Represents the expected amount of melted precipitation accumulated over a specified time period over a specified area (reference: https://en.wikipedia.org/wiki/Quantitative_precipitation_forecast) - usually abbreviated QPF for short. */
+export interface QuantitativePrecipitationForecast {
+  /** The amount of precipitation, measured as liquid water equivalent, that has accumulated over a period of time. */
+  quantity?: number | undefined;
+  /** The code of the unit used to measure the amount of accumulated precipitation. */
+  unit?: QuantitativePrecipitationForecastUnitEnum | undefined;
+}
+export type TemperatureUnitEnum = "UNIT_UNSPECIFIED" | "CELSIUS" | "FAHRENHEIT";
+/** Represents a temperature value. */
+export interface Temperature {
+  /** The temperature value (in degrees) in the specified unit. */
+  degrees?: number | undefined;
+  /** Optional. The code for the unit used to measure the temperature value. */
+  unit?: TemperatureUnitEnum | undefined;
+}
+/** Represents a set of changes in the current conditions over the last 24 hours. */
+export interface CurrentConditionsHistory {
+  /** The amount of snow that is predicted to fall over a period of time, assuming no melting or compaction. Note: This is the actual snow amount, not its liquid water equivalent. QPF is an abbreviation for Quantitative Precipitation Forecast (please see the QuantitativePrecipitationForecast definition for more details). */
+  snowQpf?: QuantitativePrecipitationForecast | undefined;
+  /** The total liquid water equivalent of all precipitation (rain, snow, ice, etc.) that is predicted to fall over a period of time. Note: QPF is an abbreviation for Quantitative Precipitation Forecast (please see the QuantitativePrecipitationForecast definition for more details). */
+  qpf?: QuantitativePrecipitationForecast | undefined;
+  /** The current temperature minus the temperature 24 hours ago. */
+  temperatureChange?: Temperature | undefined;
+  /** The maximum (high) temperature in the past 24 hours. */
+  maxTemperature?: Temperature | undefined;
+  /** The minimum (low) temperature in the past 24 hours. */
+  minTemperature?: Temperature | undefined;
+}
+export type VisibilityUnitEnum = "UNIT_UNSPECIFIED" | "KILOMETERS" | "MILES";
+/** Represents visibility conditions, the distance at which objects can be discerned. */
+export interface Visibility {
+  /** The code that represents the unit used to measure the distance. */
+  unit?: VisibilityUnitEnum | undefined;
+  /** The visibility distance in the specified unit. */
+  distance?: number | undefined;
 }
 export type WindSpeedUnitEnum = "UNIT_UNSPECIFIED" | "KILOMETERS_PER_HOUR" | "MILES_PER_HOUR";
 /** Represents the speed of the wind. */
@@ -288,56 +327,17 @@ export interface WindDirection {
 }
 /** Represents a set of wind properties. */
 export interface Wind {
-  /** The speed of the wind. */
-  speed?: WindSpeed | undefined;
   /** The wind gust (sudden increase in the wind speed). **Note:** Wind gust is not supported for locations in Japan and South Korea across the `currentConditions`, `forecast.hours`, and `forecast.days` endpoints. It is omitted from the `Wind` object. */
   gust?: WindSpeed | undefined;
   /** The direction of the wind, the angle it is coming from. */
   direction?: WindDirection | undefined;
-}
-export type TemperatureUnitEnum = "UNIT_UNSPECIFIED" | "CELSIUS" | "FAHRENHEIT";
-/** Represents a temperature value. */
-export interface Temperature {
-  /** The temperature value (in degrees) in the specified unit. */
-  degrees?: number | undefined;
-  /** Optional. The code for the unit used to measure the temperature value. */
-  unit?: TemperatureUnitEnum | undefined;
-}
-/** Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones). */
-export interface TimeZone {
-  /** IANA Time Zone Database time zone. For example "America/New_York". */
-  id?: string | undefined;
-  /** Optional. IANA Time Zone Database version number. For example "2019a". */
-  version?: string | undefined;
+  /** The speed of the wind. */
+  speed?: WindSpeed | undefined;
 }
 /** Represents the atmospheric air pressure conditions. */
 export interface AirPressure {
   /** The mean sea level air pressure in millibars. */
   meanSeaLevelMillibars?: number | undefined;
-}
-export type QuantitativePrecipitationForecastUnitEnum =
-  | "UNIT_UNSPECIFIED"
-  | "MILLIMETERS"
-  | "INCHES";
-/** Represents the expected amount of melted precipitation accumulated over a specified time period over a specified area (reference: https://en.wikipedia.org/wiki/Quantitative_precipitation_forecast) - usually abbreviated QPF for short. */
-export interface QuantitativePrecipitationForecast {
-  /** The amount of precipitation, measured as liquid water equivalent, that has accumulated over a period of time. */
-  quantity?: number | undefined;
-  /** The code of the unit used to measure the amount of accumulated precipitation. */
-  unit?: QuantitativePrecipitationForecastUnitEnum | undefined;
-}
-/** Represents a set of changes in the current conditions over the last 24 hours. */
-export interface CurrentConditionsHistory {
-  /** The amount of snow that is predicted to fall over a period of time, assuming no melting or compaction. Note: This is the actual snow amount, not its liquid water equivalent. QPF is an abbreviation for Quantitative Precipitation Forecast (please see the QuantitativePrecipitationForecast definition for more details). */
-  snowQpf?: QuantitativePrecipitationForecast | undefined;
-  /** The maximum (high) temperature in the past 24 hours. */
-  maxTemperature?: Temperature | undefined;
-  /** The current temperature minus the temperature 24 hours ago. */
-  temperatureChange?: Temperature | undefined;
-  /** The total liquid water equivalent of all precipitation (rain, snow, ice, etc.) that is predicted to fall over a period of time. Note: QPF is an abbreviation for Quantitative Precipitation Forecast (please see the QuantitativePrecipitationForecast definition for more details). */
-  qpf?: QuantitativePrecipitationForecast | undefined;
-  /** The minimum (low) temperature in the past 24 hours. */
-  minTemperature?: Temperature | undefined;
 }
 export type PrecipitationProbabilityTypeEnum =
   | "TYPE_UNSPECIFIED"
@@ -352,56 +352,56 @@ export type PrecipitationProbabilityTypeEnum =
   | "PRECIPITATION_TYPE_HAIL";
 /** Represents the probability of precipitation at a given location. */
 export interface PrecipitationProbability {
-  /** Optional. A code that indicates the type of precipitation. */
-  type?: PrecipitationProbabilityTypeEnum | undefined;
   /** A percentage from 0 to 100 that indicates the chances of precipitation. */
   percent?: number | undefined;
+  /** Optional. A code that indicates the type of precipitation. */
+  type?: PrecipitationProbabilityTypeEnum | undefined;
 }
 /** Represents a set of precipitation values at a given location. */
 export interface Precipitation {
+  /** The total liquid water equivalent of all precipitation (rain, snow, ice, etc.) that is predicted to fall over a period of time. Note: QPF is an abbreviation for Quantitative Precipitation Forecast (please see the QuantitativePrecipitationForecast definition for more details). */
+  qpf?: QuantitativePrecipitationForecast | undefined;
   /** The probability of precipitation (values from 0 to 100). */
   probability?: PrecipitationProbability | undefined;
   /** The amount of snow that is predicted to fall over a period of time, assuming no melting or compaction. Note: This is the actual snow amount, not its liquid water equivalent. QPF is an abbreviation for Quantitative Precipitation Forecast (please see the QuantitativePrecipitationForecast definition for more details). */
   snowQpf?: QuantitativePrecipitationForecast | undefined;
-  /** The total liquid water equivalent of all precipitation (rain, snow, ice, etc.) that is predicted to fall over a period of time. Note: QPF is an abbreviation for Quantitative Precipitation Forecast (please see the QuantitativePrecipitationForecast definition for more details). */
-  qpf?: QuantitativePrecipitationForecast | undefined;
 }
 /** Response for the LookupCurrentConditions RPC - represents the current weather conditions at the requested location. */
 export interface LookupCurrentConditionsResponse {
-  /** The current visibility. **Note:** This field returns an empty object for locations in Japan and South Korea. */
-  visibility?: Visibility | undefined;
-  /** The current ultraviolet (UV) index. */
-  uvIndex?: number | undefined;
   /** The current weather condition. */
   weatherCondition?: WeatherCondition | undefined;
-  /** The current wind conditions. */
-  wind?: Wind | undefined;
-  /** The current percentage of the sky covered by clouds (values from 0 to 100). **Note:** This field is omitted from the response for locations in Japan and South Korea. */
-  cloudCover?: number | undefined;
-  /** The current temperature. */
-  temperature?: Temperature | undefined;
-  /** The current dew point temperature. */
-  dewPoint?: Temperature | undefined;
-  /** The current thunderstorm probability (values from 0 to 100). **Note:** This field is omitted from the response for locations in Japan and South Korea. */
-  thunderstormProbability?: number | undefined;
-  /** The measure of how the temperature currently feels like at the requested location. */
-  feelsLikeTemperature?: Temperature | undefined;
-  /** The time zone at the requested location. */
-  timeZone?: TimeZone | undefined;
   /** The current percent of relative humidity (values from 0 to 100). */
   relativeHumidity?: number | undefined;
-  /** True if the current time at the requested location is between the local sunrise (inclusive) and the sunset (exclusive) times. Otherwise, it is nighttime (between the sunset and the next sunrise). */
-  isDaytime?: boolean | undefined;
-  /** The current air pressure conditions. */
-  airPressure?: AirPressure | undefined;
-  /** The current wind chill, air temperature exposed on the skin. **Note:** For locations in Japan and South Korea, `windChill` is returned for very low temperatures and omitted otherwise. */
-  windChill?: Temperature | undefined;
+  /** The time zone at the requested location. */
+  timeZone?: TimeZone | undefined;
+  /** The current thunderstorm probability (values from 0 to 100). **Note:** This field is omitted from the response for locations in Japan and South Korea. */
+  thunderstormProbability?: number | undefined;
   /** The changes in the current conditions over the last 24 hours. */
   currentConditionsHistory?: CurrentConditionsHistory | undefined;
+  /** The current visibility. **Note:** This field returns an empty object for locations in Japan and South Korea. */
+  visibility?: Visibility | undefined;
+  /** The current percentage of the sky covered by clouds (values from 0 to 100). **Note:** This field is omitted from the response for locations in Japan and South Korea. */
+  cloudCover?: number | undefined;
+  /** The current wind conditions. */
+  wind?: Wind | undefined;
+  /** The current air pressure conditions. */
+  airPressure?: AirPressure | undefined;
   /** Current time (UTC) associated with the returned data. */
   currentTime?: string | undefined;
   /** The current precipitation probability and amount of precipitation accumulated over the last hour. */
   precipitation?: Precipitation | undefined;
+  /** The current dew point temperature. */
+  dewPoint?: Temperature | undefined;
+  /** The current temperature. */
+  temperature?: Temperature | undefined;
+  /** The current wind chill, air temperature exposed on the skin. **Note:** For locations in Japan and South Korea, `windChill` is returned for very low temperatures and omitted otherwise. */
+  windChill?: Temperature | undefined;
+  /** The measure of how the temperature currently feels like at the requested location. */
+  feelsLikeTemperature?: Temperature | undefined;
+  /** The current ultraviolet (UV) index. */
+  uvIndex?: number | undefined;
+  /** True if the current time at the requested location is between the local sunrise (inclusive) and the sunset (exclusive) times. Otherwise, it is nighttime (between the sunset and the next sunrise). */
+  isDaytime?: boolean | undefined;
   /** The current heat index temperature. **Note:** For locations in Japan and South Korea, `heatIndex` is returned for high temperatures and omitted otherwise. */
   heatIndex?: Temperature | undefined;
 }
@@ -409,65 +409,28 @@ export type LookupForecastDaysUnitsSystemEnum = "UNITS_SYSTEM_UNSPECIFIED" | "IM
 export interface LookupForecastDaysRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The units system to use for the returned weather conditions. If not provided, the returned weather conditions will be in the metric system (default = METRIC). */
-  unitsSystem?: LookupForecastDaysUnitsSystemEnum | (string & {}) | undefined;
-  /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
-  "location.longitude"?: number | undefined;
   /** Optional. A page token received from a previous request. It is used to retrieve the subsequent page. */
   pageToken?: string | undefined;
-  /** Optional. Allows the client to choose the language for the response. If data cannot be provided for that language, the API uses the closest match. Allowed values rely on the IETF BCP-47 standard. The default value is "en". */
-  languageCode?: string | undefined;
   /** Optional. The maximum number of daily forecast records to return per page - a value from 1 to 10 (inclusive). The default value is 5. */
   pageSize?: number | undefined;
+  /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
+  "location.longitude"?: number | undefined;
+  /** Optional. Allows the client to choose the language for the response. If data cannot be provided for that language, the API uses the closest match. Allowed values rely on the IETF BCP-47 standard. The default value is "en". */
+  languageCode?: string | undefined;
   /** The latitude in degrees. It must be in the range [-90.0, +90.0]. */
   "location.latitude"?: number | undefined;
   /** Optional. Limits the amount of total days to fetch starting from the current day - a value from 1 to 10 (inclusive). The default value is the maximum allowed value of 10. */
   days?: number | undefined;
-}
-export type IceThicknessUnitEnum = "UNIT_UNSPECIFIED" | "MILLIMETERS" | "INCHES";
-/** Represents ice thickness conditions. */
-export interface IceThickness {
-  /** The code that represents the unit used to measure the ice thickness. */
-  unit?: IceThicknessUnitEnum | undefined;
-  /** The ice thickness value. */
-  thickness?: number | undefined;
-}
-/** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
-export interface Interval {
-  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
-  startTime?: string | undefined;
-  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
-  endTime?: string | undefined;
-}
-/** Represents a forecast record for a part of the day. */
-export interface ForecastDayPart {
-  /** The forecasted percent of relative humidity (values from 0 to 100). */
-  relativeHumidity?: number | undefined;
-  /** The accumulated amount of ice for the part of the day. */
-  iceThickness?: IceThickness | undefined;
-  /** The forecasted precipitation. */
-  precipitation?: Precipitation | undefined;
-  /** The forecasted weather condition. */
-  weatherCondition?: WeatherCondition | undefined;
-  /** The UTC date and time when this part of the day starts (inclusive) and ends (exclusive). A daytime part starts at 7am and ends at 7pm the same day, local time, and a nighttime part starts at 7pm and ends at 7am the next day, local time. For example: If the local time zone is UTC-7, then the daytime interval will start at the time `14:00:00.000Z` and end at `02:00:00.000Z` the next day and the nighttime interval will start at `02:00:00.000Z` the next day and end at `14:00:00.000Z` that same day. **Note:** When returned within `full_day_forecast` (for locations in Japan and South Korea), `interval` starts at 12am (midnight) and ends at 12am the next day, local time. */
-  interval?: Interval | undefined;
-  /** The average thunderstorm probability. **Note:** This field is omitted from the response for locations in Japan and South Korea. */
-  thunderstormProbability?: number | undefined;
-  /** The maximum forecasted ultraviolet (UV) index. */
-  uvIndex?: number | undefined;
-  /** Average cloud cover percent. **Note:** This field is omitted from the response for locations in Japan and South Korea. */
-  cloudCover?: number | undefined;
-  /** The average wind direction and maximum speed and gust. */
-  wind?: Wind | undefined;
+  /** Optional. The units system to use for the returned weather conditions. If not provided, the returned weather conditions will be in the metric system (default = METRIC). */
+  unitsSystem?: LookupForecastDaysUnitsSystemEnum | (string & {}) | undefined;
 }
 /** Represents the events related to the sun (e.g. sunrise, sunset). */
 export interface SunEvents {
-  /** The time when the sun sets. NOTE: In some unique cases (e.g. north of the artic circle) there may be no sunset time for a day. In these cases, this field will be unset. */
-  sunsetTime?: string | undefined;
   /** The time when the sun rises. NOTE: In some unique cases (e.g. north of the artic circle) there may be no sunrise time for a day. In these cases, this field will be unset. */
   sunriseTime?: string | undefined;
+  /** The time when the sun sets. NOTE: In some unique cases (e.g. north of the artic circle) there may be no sunset time for a day. In these cases, this field will be unset. */
+  sunsetTime?: string | undefined;
 }
-export type StringList = Array<string>;
 export type MoonEventsMoonPhaseEnum =
   | "PHASE_UNSPECIFIED"
   | "NEW_MOON"
@@ -478,151 +441,188 @@ export type MoonEventsMoonPhaseEnum =
   | "WANING_GIBBOUS"
   | "LAST_QUARTER"
   | "WANING_CRESCENT";
+export type StringList = Array<string>;
 /** Represents the events related to the moon (e.g. moonrise, moonset). */
 export interface MoonEvents {
+  /** Optional. The moon phase (a.k.a. lunar phase). */
+  moonPhase?: MoonEventsMoonPhaseEnum | undefined;
   /** The time when the upper limb of the moon appears above the horizon (see https://en.wikipedia.org/wiki/Moonrise_and_moonset). NOTE: For most cases, there'll be a single moon rise time per day. In other cases, the list might be empty (e.g. when the moon rises after next day midnight). However, in unique cases (e.g. in polar regions), the list may contain more than one value. In these cases, the values are sorted in ascending order. */
   moonriseTimes?: StringList | undefined;
   /** The time when the upper limb of the moon disappears below the horizon (see https://en.wikipedia.org/wiki/Moonrise_and_moonset). NOTE: For most cases, there'll be a single moon set time per day. In other cases, the list might be empty (e.g. when the moon sets after next day midnight). However, in unique cases (e.g. in polar regions), the list may contain more than one value. In these cases, the values are sorted in ascending order. */
   moonsetTimes?: StringList | undefined;
-  /** Optional. The moon phase (a.k.a. lunar phase). */
-  moonPhase?: MoonEventsMoonPhaseEnum | undefined;
+}
+/** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
+export interface Interval {
+  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
+  startTime?: string | undefined;
+  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
+  endTime?: string | undefined;
 }
 /** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
 export interface Weather_Date {
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
   month?: number | undefined;
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
   year?: number | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+}
+export type IceThicknessUnitEnum = "UNIT_UNSPECIFIED" | "MILLIMETERS" | "INCHES";
+/** Represents ice thickness conditions. */
+export interface IceThickness {
+  /** The code that represents the unit used to measure the ice thickness. */
+  unit?: IceThicknessUnitEnum | undefined;
+  /** The ice thickness value. */
+  thickness?: number | undefined;
+}
+/** Represents a forecast record for a part of the day. */
+export interface ForecastDayPart {
+  /** The average wind direction and maximum speed and gust. */
+  wind?: Wind | undefined;
+  /** The average thunderstorm probability. **Note:** This field is omitted from the response for locations in Japan and South Korea. */
+  thunderstormProbability?: number | undefined;
+  /** The maximum forecasted ultraviolet (UV) index. */
+  uvIndex?: number | undefined;
+  /** The UTC date and time when this part of the day starts (inclusive) and ends (exclusive). A daytime part starts at 7am and ends at 7pm the same day, local time, and a nighttime part starts at 7pm and ends at 7am the next day, local time. For example: If the local time zone is UTC-7, then the daytime interval will start at the time `14:00:00.000Z` and end at `02:00:00.000Z` the next day and the nighttime interval will start at `02:00:00.000Z` the next day and end at `14:00:00.000Z` that same day. **Note:** When returned within `full_day_forecast` (for locations in Japan and South Korea), `interval` starts at 12am (midnight) and ends at 12am the next day, local time. */
+  interval?: Interval | undefined;
+  /** Average cloud cover percent. **Note:** This field is omitted from the response for locations in Japan and South Korea. */
+  cloudCover?: number | undefined;
+  /** The forecasted weather condition. */
+  weatherCondition?: WeatherCondition | undefined;
+  /** The forecasted percent of relative humidity (values from 0 to 100). */
+  relativeHumidity?: number | undefined;
+  /** The forecasted precipitation. */
+  precipitation?: Precipitation | undefined;
+  /** The accumulated amount of ice for the part of the day. */
+  iceThickness?: IceThickness | undefined;
 }
 /** Represents a daily forecast record at a given location. */
 export interface ForecastDay {
-  /** The minimum (low) feels-like temperature throughout the day. **Note:** This field returns an empty object for locations in Japan and South Korea. */
-  feelsLikeMinTemperature?: Temperature | undefined;
-  /** The maximum (high) feels-like temperature throughout the day. **Note:** This field returns an empty object for locations in Japan and South Korea. */
-  feelsLikeMaxTemperature?: Temperature | undefined;
-  /** The forecasted weather conditions for the daytime part of the day (7am to 7pm local time). **Note:** This field is omitted for locations in Japan and South Korea. Use `full_day_forecast` instead. */
-  daytimeForecast?: ForecastDayPart | undefined;
-  /** The maximum (high) temperature throughout the day. */
-  maxTemperature?: Temperature | undefined;
   /** The events related to the sun (e.g. sunrise, sunset). */
   sunEvents?: SunEvents | undefined;
-  /** Output only. The forecasted weather conditions for the full 24-hour day (12am to 12am next day, local time). **Note:** This field is only populated for locations in Japan and South Korea. */
-  fullDayForecast?: ForecastDayPart | undefined;
+  /** The maximum (high) temperature throughout the day. */
+  maxTemperature?: Temperature | undefined;
   /** The events related to the moon (e.g. moonrise, moonset). */
   moonEvents?: MoonEvents | undefined;
-  /** The maximum heat index temperature throughout the day. **Note:** This field returns an empty object for locations in Japan and South Korea. */
-  maxHeatIndex?: Temperature | undefined;
-  /** The forecasted weather conditions for the nighttime part of the day (7pm to 7am next day, local time). **Note:** This field is omitted for locations in Japan and South Korea. Use `full_day_forecast` instead. */
-  nighttimeForecast?: ForecastDayPart | undefined;
-  /** The local date in the time zone of the location (civil time) which this daily forecast is calculated for. This field may be used for display purposes on the client. */
-  displayDate?: Weather_Date | undefined;
+  /** The maximum (high) feels-like temperature throughout the day. **Note:** This field returns an empty object for locations in Japan and South Korea. */
+  feelsLikeMaxTemperature?: Temperature | undefined;
   /** The minimum (low) temperature throughout the day. */
   minTemperature?: Temperature | undefined;
   /** The UTC time interval when this forecasted day is starts (inclusive) and ends (exclusive). A day starts at 7am and ends at 7am next day, local time. For example, if the local time zone is UTC-7, then the interval will start at the time `14:00:00.000Z` and end at the same hour the next day. **Note:** For locations in Japan and South Korea, `interval` spans the full 24-hour day from 12am (midnight) to 12am next day, local time, matching `full_day_forecast.interval`. */
   interval?: Interval | undefined;
+  /** The local date in the time zone of the location (civil time) which this daily forecast is calculated for. This field may be used for display purposes on the client. */
+  displayDate?: Weather_Date | undefined;
+  /** The maximum heat index temperature throughout the day. **Note:** This field returns an empty object for locations in Japan and South Korea. */
+  maxHeatIndex?: Temperature | undefined;
+  /** The forecasted weather conditions for the nighttime part of the day (7pm to 7am next day, local time). **Note:** This field is omitted for locations in Japan and South Korea. Use `full_day_forecast` instead. */
+  nighttimeForecast?: ForecastDayPart | undefined;
+  /** The forecasted weather conditions for the daytime part of the day (7am to 7pm local time). **Note:** This field is omitted for locations in Japan and South Korea. Use `full_day_forecast` instead. */
+  daytimeForecast?: ForecastDayPart | undefined;
+  /** The minimum (low) feels-like temperature throughout the day. **Note:** This field returns an empty object for locations in Japan and South Korea. */
+  feelsLikeMinTemperature?: Temperature | undefined;
+  /** Output only. The forecasted weather conditions for the full 24-hour day (12am to 12am next day, local time). **Note:** This field is only populated for locations in Japan and South Korea. */
+  fullDayForecast?: ForecastDayPart | undefined;
 }
 export type ForecastDayList = Array<ForecastDay>;
 /** Response for the LookupForecastDays RPC. */
 export interface LookupForecastDaysResponse {
+  /** The token to retrieve the next page. */
+  nextPageToken?: string | undefined;
   /** The time zone at the requested location. */
   timeZone?: TimeZone | undefined;
   /** The daily forecast records, according to the number of days and page size specified in the request. */
   forecastDays?: ForecastDayList | undefined;
-  /** The token to retrieve the next page. */
-  nextPageToken?: string | undefined;
 }
 export type LookupForecastHoursUnitsSystemEnum = "UNITS_SYSTEM_UNSPECIFIED" | "IMPERIAL" | "METRIC";
 export interface LookupForecastHoursRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Allows the client to choose the language for the response. If data cannot be provided for that language, the API uses the closest match. Allowed values rely on the IETF BCP-47 standard. The default value is "en". */
-  languageCode?: string | undefined;
-  /** Optional. A page token received from a previous request. It is used to retrieve the subsequent page. */
-  pageToken?: string | undefined;
-  /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
-  "location.longitude"?: number | undefined;
+  /** Optional. The units system to use for the returned weather conditions. If not provided, the returned weather conditions will be in the metric system (default = METRIC). */
+  unitsSystem?: LookupForecastHoursUnitsSystemEnum | (string & {}) | undefined;
   /** The latitude in degrees. It must be in the range [-90.0, +90.0]. */
   "location.latitude"?: number | undefined;
   /** Optional. Limits the amount of total hours to fetch starting from the current hour - a value from 1 to 240 (inclusive). The default is the maximum allowed value of 240. */
   hours?: number | undefined;
+  /** Optional. Allows the client to choose the language for the response. If data cannot be provided for that language, the API uses the closest match. Allowed values rely on the IETF BCP-47 standard. The default value is "en". */
+  languageCode?: string | undefined;
+  /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
+  "location.longitude"?: number | undefined;
   /** Optional. The maximum number of hourly forecast records to return per page - a value from 1 to 24 (inclusive). The default is the maximum allowed value of 24. */
   pageSize?: number | undefined;
-  /** Optional. The units system to use for the returned weather conditions. If not provided, the returned weather conditions will be in the metric system (default = METRIC). */
-  unitsSystem?: LookupForecastHoursUnitsSystemEnum | (string & {}) | undefined;
+  /** Optional. A page token received from a previous request. It is used to retrieve the subsequent page. */
+  pageToken?: string | undefined;
 }
 /** Represents civil time (or occasionally physical time). This type can represent a civil time in one of a few possible ways: * When utc_offset is set and time_zone is unset: a civil time on a calendar day with a particular offset from UTC. * When time_zone is set and utc_offset is unset: a civil time on a calendar day in a particular time zone. * When neither time_zone nor utc_offset is set: a civil time on a calendar day in local time. The date is relative to the Proleptic Gregorian Calendar. If year, month, or day are 0, the DateTime is considered not to have a specific year, month, or day respectively. This type may also be used to represent a physical time if all the date and time fields are set and either case of the `time_offset` oneof is set. Consider using `Timestamp` message for physical time instead. If your use case also would like to store the user's timezone, that can be done in another field. This type is more flexible than some applications may want. Make sure to document and validate your application's limitations. */
 export interface DateTime {
-  /** Optional. Seconds of minutes of the time. Must normally be from 0 to 59, defaults to 0. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
   /** Optional. Day of month. Must be from 1 to 31 and valid for the year and month, or 0 if specifying a datetime without a day. */
   day?: number | undefined;
-  /** Optional. Fractions of seconds in nanoseconds. Must be from 0 to 999,999,999, defaults to 0. */
-  nanos?: number | undefined;
-  /** Optional. Year of date. Must be from 1 to 9999, or 0 if specifying a datetime without a year. */
-  year?: number | undefined;
   /** Optional. Month of year. Must be from 1 to 12, or 0 if specifying a datetime without a month. */
   month?: number | undefined;
-  /** Optional. Minutes of hour of day. Must be from 0 to 59, defaults to 0. */
-  minutes?: number | undefined;
-  /** Time zone. */
-  timeZone?: TimeZone | undefined;
-  /** UTC offset. Must be whole seconds, between -18 hours and +18 hours. For example, a UTC offset of -4:00 would be represented as { seconds: -14400 }. */
-  utcOffset?: string | undefined;
   /** Optional. Hours of day in 24 hour format. Should be from 0 to 23, defaults to 0 (midnight). An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
   hours?: number | undefined;
+  /** Optional. Seconds of minutes of the time. Must normally be from 0 to 59, defaults to 0. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
+  /** Optional. Minutes of hour of day. Must be from 0 to 59, defaults to 0. */
+  minutes?: number | undefined;
+  /** Optional. Fractions of seconds in nanoseconds. Must be from 0 to 999,999,999, defaults to 0. */
+  nanos?: number | undefined;
+  /** UTC offset. Must be whole seconds, between -18 hours and +18 hours. For example, a UTC offset of -4:00 would be represented as { seconds: -14400 }. */
+  utcOffset?: string | undefined;
+  /** Optional. Year of date. Must be from 1 to 9999, or 0 if specifying a datetime without a year. */
+  year?: number | undefined;
+  /** Time zone. */
+  timeZone?: TimeZone | undefined;
 }
 /** Represents an hourly forecast record at a given location. */
 export interface ForecastHour {
-  /** The forecasted dew point temperature. */
-  dewPoint?: Temperature | undefined;
-  /** The forecasted thunderstorm probability (values from 0 to 100). **Note:** This field is omitted from the response for locations in Japan and South Korea. */
-  thunderstormProbability?: number | undefined;
-  /** The foreacasted weather condition. */
-  weatherCondition?: WeatherCondition | undefined;
-  /** The forecasted ultraviolet (UV) index. */
-  uvIndex?: number | undefined;
-  /** The forecasted temperature. */
-  temperature?: Temperature | undefined;
-  /** The one hour interval (in UTC time) this forecast data is valid for (the timestamps are rounded down to the closest hour). */
-  interval?: Interval | undefined;
-  /** The forecasted ice thickness. */
-  iceThickness?: IceThickness | undefined;
-  /** The local date and time in the time zone of the location (civil time) which this hourly forecast is calculated for. This field may be used for display purposes on the client. Note: this date will consist of the year, month, day, hour and offset from UTC. */
-  displayDateTime?: DateTime | undefined;
-  /** The measure of how the temperature will feel like at the requested location. */
-  feelsLikeTemperature?: Temperature | undefined;
-  /** The forecasted wet bulb temperature, lowest temperature achievable by evaporating water. */
-  wetBulbTemperature?: Temperature | undefined;
-  /** The forecasted air pressure conditions. */
-  airPressure?: AirPressure | undefined;
-  /** True if this hour is between the local sunrise (inclusive) and sunset (exclusive) times. Otherwise, it is nighttime (between the sunset and the next sunrise). Note: this hour will be considered as daytime or nighttime if the interval intersects with the local sunrise and sunset times respectively (e.g.: if the interval is from 5am to 6am and sunrise is at 5:59am, then is_daytime will be true). */
-  isDaytime?: boolean | undefined;
-  /** The forecasted percent of relative humidity (values from 0 to 100). */
-  relativeHumidity?: number | undefined;
-  /** The forecasted wind conditions. */
-  wind?: Wind | undefined;
-  /** The forecasted percentage of the sky covered by clouds (values from 0 to 100). **Note:** This field is omitted from the response for locations in Japan and South Korea. */
-  cloudCover?: number | undefined;
   /** The forecasted precipitation probability and amount of precipitation accumulated over the last hour. */
   precipitation?: Precipitation | undefined;
-  /** The forecasted wind chill, air temperature exposed on the skin. **Note:** For locations in Japan and South Korea, `windChill` is returned for very low temperatures and omitted otherwise. */
-  windChill?: Temperature | undefined;
+  /** The foreacasted weather condition. */
+  weatherCondition?: WeatherCondition | undefined;
+  /** The forecasted percent of relative humidity (values from 0 to 100). */
+  relativeHumidity?: number | undefined;
+  /** The one hour interval (in UTC time) this forecast data is valid for (the timestamps are rounded down to the closest hour). */
+  interval?: Interval | undefined;
+  /** The forecasted dew point temperature. */
+  dewPoint?: Temperature | undefined;
+  /** The forecasted temperature. */
+  temperature?: Temperature | undefined;
+  /** The local date and time in the time zone of the location (civil time) which this hourly forecast is calculated for. This field may be used for display purposes on the client. Note: this date will consist of the year, month, day, hour and offset from UTC. */
+  displayDateTime?: DateTime | undefined;
+  /** The forecasted wet bulb temperature, lowest temperature achievable by evaporating water. */
+  wetBulbTemperature?: Temperature | undefined;
   /** The forecasted visibility. **Note:** This field returns an empty object for locations in Japan and South Korea. */
   visibility?: Visibility | undefined;
+  /** The forecasted percentage of the sky covered by clouds (values from 0 to 100). **Note:** This field is omitted from the response for locations in Japan and South Korea. */
+  cloudCover?: number | undefined;
+  /** The measure of how the temperature will feel like at the requested location. */
+  feelsLikeTemperature?: Temperature | undefined;
+  /** The forecasted thunderstorm probability (values from 0 to 100). **Note:** This field is omitted from the response for locations in Japan and South Korea. */
+  thunderstormProbability?: number | undefined;
+  /** The forecasted wind conditions. */
+  wind?: Wind | undefined;
+  /** The forecasted wind chill, air temperature exposed on the skin. **Note:** For locations in Japan and South Korea, `windChill` is returned for very low temperatures and omitted otherwise. */
+  windChill?: Temperature | undefined;
+  /** The forecasted air pressure conditions. */
+  airPressure?: AirPressure | undefined;
+  /** The forecasted ice thickness. */
+  iceThickness?: IceThickness | undefined;
+  /** True if this hour is between the local sunrise (inclusive) and sunset (exclusive) times. Otherwise, it is nighttime (between the sunset and the next sunrise). Note: this hour will be considered as daytime or nighttime if the interval intersects with the local sunrise and sunset times respectively (e.g.: if the interval is from 5am to 6am and sunrise is at 5:59am, then is_daytime will be true). */
+  isDaytime?: boolean | undefined;
+  /** The forecasted ultraviolet (UV) index. */
+  uvIndex?: number | undefined;
   /** The forecasted heat index temperature. **Note:** For locations in Japan and South Korea, `heatIndex` is returned for high temperatures and omitted otherwise. */
   heatIndex?: Temperature | undefined;
 }
 export type ForecastHourList = Array<ForecastHour>;
 /** Response for the LookupForecastHours RPC. */
 export interface LookupForecastHoursResponse {
+  /** The hourly forecast records, according to the number of hours and page size specified in the request. */
+  forecastHours?: ForecastHourList | undefined;
   /** The token to retrieve the next page. **Note:** For locations in Japan and South Korea, pagination terminates after 72 hours of forecast data have been returned. */
   nextPageToken?: string | undefined;
   /** The time zone at the requested location. */
   timeZone?: TimeZone | undefined;
-  /** The hourly forecast records, according to the number of hours and page size specified in the request. */
-  forecastHours?: ForecastHourList | undefined;
 }
 export type LookupForecastMinutesUnitsSystemEnum =
   | "UNITS_SYSTEM_UNSPECIFIED"
@@ -631,16 +631,16 @@ export type LookupForecastMinutesUnitsSystemEnum =
 export interface LookupForecastMinutesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token received from a previous request. It is used to retrieve the subsequent page. */
-  pageToken?: string | undefined;
-  /** The latitude in degrees. It must be in the range [-90.0, +90.0]. */
-  "location.latitude"?: number | undefined;
-  /** Optional. The maximum number of forecast records to return per page. */
-  pageSize?: number | undefined;
-  /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
-  "location.longitude"?: number | undefined;
   /** Optional. The units system to use for the returned weather conditions. If not provided, the returned weather conditions will be in the metric system (default = METRIC). */
   unitsSystem?: LookupForecastMinutesUnitsSystemEnum | (string & {}) | undefined;
+  /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
+  "location.longitude"?: number | undefined;
+  /** Optional. The maximum number of forecast records to return per page. */
+  pageSize?: number | undefined;
+  /** The latitude in degrees. It must be in the range [-90.0, +90.0]. */
+  "location.latitude"?: number | undefined;
+  /** Optional. A page token received from a previous request. It is used to retrieve the subsequent page. */
+  pageToken?: string | undefined;
 }
 export type PrecipitationSegmentIntensityEnum =
   | "PRECIPITATION_INTENSITY_UNSPECIFIED"
@@ -661,88 +661,88 @@ export type PrecipitationSegmentTypeEnum =
 export interface PrecipitationSegment {
   /** The chance of precipitation. Values are in percentages ranging from 0 to 100. */
   probability?: number | undefined;
-  /** Quantitative precipitation forecast */
-  qpf?: QuantitativePrecipitationForecast | undefined;
-  /** The timeframe relevant to the segment. */
-  timeFrame?: Interval | undefined;
   /** Precipitation intensity of the segment. */
   intensity?: PrecipitationSegmentIntensityEnum | undefined;
-  /** Snow quantitative precipitation forecast */
-  snowfallAmount?: QuantitativePrecipitationForecast | undefined;
+  /** Quantitative precipitation forecast */
+  qpf?: QuantitativePrecipitationForecast | undefined;
   /** The type of precipitation. */
   type?: PrecipitationSegmentTypeEnum | undefined;
+  /** The timeframe relevant to the segment. */
+  timeFrame?: Interval | undefined;
+  /** Snow quantitative precipitation forecast */
+  snowfallAmount?: QuantitativePrecipitationForecast | undefined;
 }
 export type PrecipitationSegmentList = Array<PrecipitationSegment>;
 /** Response for the LookupForecastMinutes RPC. */
 export interface LookupForecastMinutesResponse {
   /** The token to retrieve the next page. */
   nextPageToken?: string | undefined;
+  /** The time zone at the requested location. */
+  timeZone?: TimeZone | undefined;
   /** The minute-level prediction segments. */
   segments?: PrecipitationSegmentList | undefined;
   /** The overall timeframe for the predictions. */
   overallPredictionTimeframe?: Interval | undefined;
-  /** The time zone at the requested location. */
-  timeZone?: TimeZone | undefined;
 }
 export type LookupHistoryHoursUnitsSystemEnum = "UNITS_SYSTEM_UNSPECIFIED" | "IMPERIAL" | "METRIC";
 export interface LookupHistoryHoursRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The latitude in degrees. It must be in the range [-90.0, +90.0]. */
-  "location.latitude"?: number | undefined;
-  /** Optional. Allows the client to choose the language for the response. If data cannot be provided for that language, the API uses the closest match. Allowed values rely on the IETF BCP-47 standard. The default value is "en". */
-  languageCode?: string | undefined;
+  /** Optional. A page token received from a previous request. It is used to retrieve the subsequent page. */
+  pageToken?: string | undefined;
   /** Optional. Limits the amount of total hours to fetch starting from the last hour - a from 1 to 24 (inclusive). The default is the maximum allowed value of 24. */
   hours?: number | undefined;
-  /** Optional. The units system to use for the returned weather conditions. If not provided, the returned weather conditions will be in the metric system (default = METRIC). */
-  unitsSystem?: LookupHistoryHoursUnitsSystemEnum | (string & {}) | undefined;
   /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
   "location.longitude"?: number | undefined;
   /** Optional. The maximum number of hourly historical records to return per page - a value from 1 to 24 (inclusive). The default is the maximum allowed value of 24. */
   pageSize?: number | undefined;
-  /** Optional. A page token received from a previous request. It is used to retrieve the subsequent page. */
-  pageToken?: string | undefined;
+  /** Optional. The units system to use for the returned weather conditions. If not provided, the returned weather conditions will be in the metric system (default = METRIC). */
+  unitsSystem?: LookupHistoryHoursUnitsSystemEnum | (string & {}) | undefined;
+  /** Optional. Allows the client to choose the language for the response. If data cannot be provided for that language, the API uses the closest match. Allowed values rely on the IETF BCP-47 standard. The default value is "en". */
+  languageCode?: string | undefined;
+  /** The latitude in degrees. It must be in the range [-90.0, +90.0]. */
+  "location.latitude"?: number | undefined;
 }
 /** Represents an hourly history record at a given location. */
 export interface HistoryHour {
-  /** The historical heat index temperature. */
-  heatIndex?: Temperature | undefined;
-  /** The historical wet bulb temperature, lowest temperature achievable by evaporating water. */
-  wetBulbTemperature?: Temperature | undefined;
-  /** The historical temperature. */
-  temperature?: Temperature | undefined;
-  /** The historical precipitation probability and amount of precipitation accumulated over the last hour. */
-  precipitation?: Precipitation | undefined;
   /** The historical thunderstorm probability (values from 0 to 100). */
   thunderstormProbability?: number | undefined;
-  /** The historical wind conditions. */
-  wind?: Wind | undefined;
-  /** The historical wind chill, air temperature exposed on the skin. */
-  windChill?: Temperature | undefined;
-  /** True if this hour is between the local sunrise (inclusive) and sunset (exclusive) times. Otherwise, it is nighttime (between the sunset and the next sunrise). Note: this hour will be considered as daytime or nighttime if the interval intersects with the local sunrise and sunset times respectively (e.g.: if the interval is from 5am to 6am and sunrise is at 5:59am, then is_daytime will be true). */
-  isDaytime?: boolean | undefined;
-  /** The historical percent of relative humidity (values from 0 to 100). */
-  relativeHumidity?: number | undefined;
-  /** The historical visibility. */
-  visibility?: Visibility | undefined;
+  /** The historical precipitation probability and amount of precipitation accumulated over the last hour. */
+  precipitation?: Precipitation | undefined;
   /** The historical ultraviolet (UV) index. */
   uvIndex?: number | undefined;
-  /** The local date and time in the time zone of the location (civil time) which this hourly record is calculated for. This field may be used for display purposes on the client. Note: this date will consist of the year, month, day, hour and offset from UTC. */
-  displayDateTime?: DateTime | undefined;
-  /** The historical dew point temperature. */
-  dewPoint?: Temperature | undefined;
+  /** The historical visibility. */
+  visibility?: Visibility | undefined;
+  /** The historical percentage of the sky covered by clouds (values from 0 to 100). */
+  cloudCover?: number | undefined;
   /** The historical air pressure conditions. */
   airPressure?: AirPressure | undefined;
   /** The one hour interval (in UTC time) this historical data is valid for (the timestamps are rounded down to the closest hour). */
   interval?: Interval | undefined;
-  /** The historical ice thickness. */
-  iceThickness?: IceThickness | undefined;
-  /** The historical percentage of the sky covered by clouds (values from 0 to 100). */
-  cloudCover?: number | undefined;
+  /** The historical dew point temperature. */
+  dewPoint?: Temperature | undefined;
   /** The measure of how the temperature felt like at the requested location. */
   feelsLikeTemperature?: Temperature | undefined;
+  /** The local date and time in the time zone of the location (civil time) which this hourly record is calculated for. This field may be used for display purposes on the client. Note: this date will consist of the year, month, day, hour and offset from UTC. */
+  displayDateTime?: DateTime | undefined;
+  /** The historical heat index temperature. */
+  heatIndex?: Temperature | undefined;
+  /** The historical temperature. */
+  temperature?: Temperature | undefined;
+  /** True if this hour is between the local sunrise (inclusive) and sunset (exclusive) times. Otherwise, it is nighttime (between the sunset and the next sunrise). Note: this hour will be considered as daytime or nighttime if the interval intersects with the local sunrise and sunset times respectively (e.g.: if the interval is from 5am to 6am and sunrise is at 5:59am, then is_daytime will be true). */
+  isDaytime?: boolean | undefined;
   /** The historical weather condition. */
   weatherCondition?: WeatherCondition | undefined;
+  /** The historical percent of relative humidity (values from 0 to 100). */
+  relativeHumidity?: number | undefined;
+  /** The historical wet bulb temperature, lowest temperature achievable by evaporating water. */
+  wetBulbTemperature?: Temperature | undefined;
+  /** The historical ice thickness. */
+  iceThickness?: IceThickness | undefined;
+  /** The historical wind chill, air temperature exposed on the skin. */
+  windChill?: Temperature | undefined;
+  /** The historical wind conditions. */
+  wind?: Wind | undefined;
 }
 export type HistoryHourList = Array<HistoryHour>;
 /** Response for the LookupHistoryHours RPC. */
@@ -764,16 +764,16 @@ export type LookupMapTileMapTypesMapTilesMapTypeEnum =
 export interface LookupMapTileMapTypesMapTilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The map's zoom level. Defines how large or small the contents of a map appear in a map view. Zoom level 0 is the entire world in a single tile. Zoom level 1 is the entire world in 4 tiles. Zoom level 2 is the entire world in 16 tiles. Zoom level 16 is the entire world in 65,536 tiles. Allowed values: 0-16 */
+  zoom: number;
   /** Required. The type of the weather map. Defines the weather event that the map will graphically represent. */
   mapType: LookupMapTileMapTypesMapTilesMapTypeEnum | (string & {});
   /** Required. Defines the north-south point in the requested tile. Must be non-negative. */
   y: number;
-  /** Required. Defines the east-west point in the requested tile. Must be non-negative. */
-  x: number;
   /** Optional. The UTC timestamp of the weather map tile to retrieve. If not provided, defaults to the current time. Must be within the [now, now + 6h] forecast window; values outside this range return `INVALID_ARGUMENT`. */
   forecastTime?: string | undefined;
-  /** Required. The map's zoom level. Defines how large or small the contents of a map appear in a map view. Zoom level 0 is the entire world in a single tile. Zoom level 1 is the entire world in 4 tiles. Zoom level 2 is the entire world in 16 tiles. Zoom level 16 is the entire world in 65,536 tiles. Allowed values: 0-16 */
-  zoom: number;
+  /** Required. Defines the east-west point in the requested tile. Must be non-negative. */
+  x: number;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
@@ -781,38 +781,25 @@ export type DocumentMapList = Array<DocumentMap>;
 export interface HttpBody {
   /** Application specific response metadata. Must be set in the first response for streaming APIs. */
   extensions?: DocumentMapList | undefined;
-  /** The HTTP Content-Type header value specifying the content type of the body. */
-  contentType?: string | undefined;
   /** The HTTP request/response body as raw binary. */
   data?: string | undefined;
+  /** The HTTP Content-Type header value specifying the content type of the body. */
+  contentType?: string | undefined;
 }
 export interface LookupPublicAlertsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The latitude in degrees. It must be in the range [-90.0, +90.0]. */
-  "location.latitude"?: number | undefined;
-  /** Optional. The maximum number of public weather alert records to return per page. */
-  pageSize?: number | undefined;
-  /** Optional. Allows the client to choose the language for the response. If data cannot be provided for that language, the API uses the closest match. Allowed values rely on the IETF BCP-47 standard. The default value is "en". */
-  languageCode?: string | undefined;
-  /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
-  "location.longitude"?: number | undefined;
   /** Optional. A page token received from a previous `LookupPublicAlerts` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `LookupPublicAlerts` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. Allows the client to choose the language for the response. If data cannot be provided for that language, the API uses the closest match. Allowed values rely on the IETF BCP-47 standard. The default value is "en". */
+  languageCode?: string | undefined;
+  /** Optional. The maximum number of public weather alert records to return per page. */
+  pageSize?: number | undefined;
+  /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
+  "location.longitude"?: number | undefined;
+  /** The latitude in degrees. It must be in the range [-90.0, +90.0]. */
+  "location.latitude"?: number | undefined;
 }
-export type PublicAlertsCertaintyEnum =
-  | "CERTAINTY_UNKNOWN"
-  | "OBSERVED"
-  | "VERY_LIKELY"
-  | "LIKELY"
-  | "POSSIBLE"
-  | "UNLIKELY";
-export type PublicAlertsSeverityEnum =
-  | "SEVERITY_UNKNOWN"
-  | "EXTREME"
-  | "SEVERE"
-  | "MODERATE"
-  | "MINOR";
 export type PublicAlertsUrgencyEnum =
   | "URGENCY_UNKNOWN"
   | "IMMEDIATE"
@@ -884,12 +871,18 @@ export type PublicAlertsEventTypeEnum =
   | "WIND_CHILL"
   | "WIND_WAVE"
   | "WINTER_STORM";
+export type PublicAlertsSeverityEnum =
+  | "SEVERITY_UNKNOWN"
+  | "EXTREME"
+  | "SEVERE"
+  | "MODERATE"
+  | "MINOR";
 /** Represents a safety recommendation. */
 export interface SafetyRecommendation {
-  /** An optional subtext for the directive, which may contain additional context for the user. Please note that while this field should be localized, it is not guaranteed that it will be. */
-  subtext?: string | undefined;
   /** A directive to the user. Please note that while this field should be localized, it is not guaranteed that it will be. */
   directive?: string | undefined;
+  /** An optional subtext for the directive, which may contain additional context for the user. Please note that while this field should be localized, it is not guaranteed that it will be. */
+  subtext?: string | undefined;
 }
 export type SafetyRecommendationList = Array<SafetyRecommendation>;
 export type DataSourcePublisherEnum =
@@ -945,55 +938,62 @@ export type DataSourcePublisherEnum =
   | "WCATWC";
 /** Represents a link to a data source. */
 export interface DataSource {
-  /** Official publisher name. Please note that while this field should be localized, it is not guaranteed that it will be. */
-  name?: string | undefined;
-  /** The URL of the authority's website. */
-  authorityUri?: string | undefined;
   /** Optional. The publisher of the alert. */
   publisher?: DataSourcePublisherEnum | undefined;
+  /** The URL of the authority's website. */
+  authorityUri?: string | undefined;
+  /** Official publisher name. Please note that while this field should be localized, it is not guaranteed that it will be. */
+  name?: string | undefined;
 }
+export type PublicAlertsCertaintyEnum =
+  | "CERTAINTY_UNKNOWN"
+  | "OBSERVED"
+  | "VERY_LIKELY"
+  | "LIKELY"
+  | "POSSIBLE"
+  | "UNLIKELY";
 /** Represents the public weather alerts. */
 export interface PublicAlerts {
-  /** Optional. The certainty of the alert. */
-  certainty?: PublicAlertsCertaintyEnum | undefined;
-  /** Optional. The severity level of the alert. */
-  severity?: PublicAlertsSeverityEnum | undefined;
-  /** The expiration time of the event. */
-  expirationTime?: string | undefined;
-  /** A GeoJSON representation of the areas where the alert is issued. The GeoJSON data must be in RFC 7946 format and represent either a Polygon (for a single contiguous area) or a MultiPolygon (for multiple distinct areas). Example: { "type": "Polygon", "coordinates": [ [ [-1, -1], [-1, 0], [0, 0], [-1, -1] ] ] } A sample MultiPolygon GeoJson string looks like: { "type": "MultiPolygon", "coordinates": [ [ [0, 0], [-1, 0], [-1, 1], [0, 0] ], [ [0, 0], [-2, 0], [-2, 2], [0, 0] ] ] } */
-  polygon?: string | undefined;
-  /** The localized title for the alert. */
-  alertTitle?: LocalizedText | undefined;
-  /** The name of the area where the alert is issued. */
-  areaName?: string | undefined;
-  /** Optional. The urgency of the alert. */
-  urgency?: PublicAlertsUrgencyEnum | undefined;
-  /** The unique identifier for this alert. */
-  alertId?: string | undefined;
-  /** Optional. The type of weather event. */
-  eventType?: PublicAlertsEventTypeEnum | undefined;
   /** Instructions recommended by the publisher. Please note that while this field should be localized, it is not guaranteed that it will be. */
   instruction?: StringList | undefined;
-  /** The time zone offset from UTC for the location of the alert. The value is formatted as a string ending in 's', e.g., "-14400s" for 4 hours behind UTC. */
-  timezoneOffset?: string | undefined;
+  /** The unique identifier for this alert. */
+  alertId?: string | undefined;
+  /** Optional. The urgency of the alert. */
+  urgency?: PublicAlertsUrgencyEnum | undefined;
+  /** The localized title for the alert. */
+  alertTitle?: LocalizedText | undefined;
+  /** Optional. The type of weather event. */
+  eventType?: PublicAlertsEventTypeEnum | undefined;
+  /** Optional. The severity level of the alert. */
+  severity?: PublicAlertsSeverityEnum | undefined;
   /** Safety recommendations directive to the user, these can be provided by the publisher or other authorities. */
   safetyRecommendations?: SafetyRecommendationList | undefined;
-  /** The latest text describing the alert as issued by the official authority. Please note that while this field should be localized, it is not guaranteed that it will be. */
-  description?: string | undefined;
-  /** Details of the publisher that issued the alert. */
-  dataSource?: DataSource | undefined;
+  /** The name of the area where the alert is issued. */
+  areaName?: string | undefined;
+  /** A GeoJSON representation of the areas where the alert is issued. The GeoJSON data must be in RFC 7946 format and represent either a Polygon (for a single contiguous area) or a MultiPolygon (for multiple distinct areas). Example: { "type": "Polygon", "coordinates": [ [ [-1, -1], [-1, 0], [0, 0], [-1, -1] ] ] } A sample MultiPolygon GeoJson string looks like: { "type": "MultiPolygon", "coordinates": [ [ [0, 0], [-1, 0], [-1, 1], [0, 0] ], [ [0, 0], [-2, 0], [-2, 2], [0, 0] ] ] } */
+  polygon?: string | undefined;
+  /** The expiration time of the event. */
+  expirationTime?: string | undefined;
+  /** The time zone offset from UTC for the location of the alert. The value is formatted as a string ending in 's', e.g., "-14400s" for 4 hours behind UTC. */
+  timezoneOffset?: string | undefined;
   /** The start time of the event. */
   startTime?: string | undefined;
+  /** Details of the publisher that issued the alert. */
+  dataSource?: DataSource | undefined;
+  /** The latest text describing the alert as issued by the official authority. Please note that while this field should be localized, it is not guaranteed that it will be. */
+  description?: string | undefined;
+  /** Optional. The certainty of the alert. */
+  certainty?: PublicAlertsCertaintyEnum | undefined;
 }
 export type PublicAlertsList = Array<PublicAlerts>;
 /** Response for the LookupPublicAlerts RPC. */
 export interface LookupPublicAlertsResponse {
-  /** The public weather alert records, according to the number of alerts and page size specified in the request. */
-  weatherAlerts?: PublicAlertsList | undefined;
-  /** The ISO_3166-1 alpha-2 code of the region corresponding to the location provided in the request. The region is stated using ISO_3166-1_alpha-2. */
-  regionCode?: string | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The ISO_3166-1 alpha-2 code of the region corresponding to the location provided in the request. The region is stated using ISO_3166-1_alpha-2. */
+  regionCode?: string | undefined;
+  /** The public weather alert records, according to the number of alerts and page size specified in the request. */
+  weatherAlerts?: PublicAlertsList | undefined;
 }
 export type LookupCurrentConditionsError = NotFound | Forbidden | GcpOpError;
 /** Returns the current weather conditions at a given location. */
@@ -1138,8 +1138,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          unitsSystem: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
+          unitsSystem: S.optional(S.String.pipe(T.Query())),
           "location.latitude": S.optional(S.Number.pipe(T.Query())),
           "location.longitude": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -1154,33 +1154,33 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           snowQpf: S.optional(__S(9, __c1, 1)),
-          maxTemperature: S.optional(__S(20, __c2, 4)),
-          temperatureChange: S.optional(__S(20, __c2, 4)),
           qpf: S.optional(__S(9, __c1, 1)),
-          minTemperature: S.optional(__S(20, __c2, 4)),
+          temperatureChange: S.optional(__S(17, __c2, 1)),
+          maxTemperature: S.optional(__S(17, __c2, 1)),
+          minTemperature: S.optional(__S(17, __c2, 1)),
         }),
       ).annotate({ identifier: "CurrentConditionsHistory" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          visibility: S.optional(__S(32, __c4, 0)),
-          uvIndex: S.optional(S.Number),
           weatherCondition: S.optional(__S(16, __c2, 0)),
-          wind: S.optional(__S(19, __c2, 3)),
-          cloudCover: S.optional(S.Number),
-          temperature: S.optional(__S(20, __c2, 4)),
-          dewPoint: S.optional(__S(20, __c2, 4)),
-          thunderstormProbability: S.optional(S.Number),
-          feelsLikeTemperature: S.optional(__S(20, __c2, 4)),
-          timeZone: S.optional(__S(8, __c1, 0)),
           relativeHumidity: S.optional(S.Number),
-          isDaytime: S.optional(S.Boolean),
-          airPressure: S.optional(__S(33, __c4, 1)),
-          windChill: S.optional(__S(20, __c2, 4)),
+          timeZone: S.optional(__S(8, __c1, 0)),
+          thunderstormProbability: S.optional(S.Number),
           currentConditionsHistory: S.optional(__S(1, __c0, 1)),
+          visibility: S.optional(__S(32, __c4, 0)),
+          cloudCover: S.optional(S.Number),
+          wind: S.optional(__S(20, __c2, 4)),
+          airPressure: S.optional(__S(33, __c4, 1)),
           currentTime: S.optional(S.String),
           precipitation: S.optional(__S(22, __c2, 6)),
-          heatIndex: S.optional(__S(20, __c2, 4)),
+          dewPoint: S.optional(__S(17, __c2, 1)),
+          temperature: S.optional(__S(17, __c2, 1)),
+          windChill: S.optional(__S(17, __c2, 1)),
+          feelsLikeTemperature: S.optional(__S(17, __c2, 1)),
+          uvIndex: S.optional(S.Number),
+          isDaytime: S.optional(S.Boolean),
+          heatIndex: S.optional(__S(17, __c2, 1)),
         }),
       ).annotate({ identifier: "LookupCurrentConditionsResponse" });
   }
@@ -1190,8 +1190,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
           version: S.optional(S.String),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "TimeZone" });
     case 1:
@@ -1209,52 +1209,52 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           description: S.optional(__S(24, __c3, 0)),
-          type: S.optional(S.String),
           iconBaseUri: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "WeatherCondition" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.Number),
-          unit: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WindSpeed" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          degrees: S.optional(S.Number),
-          cardinal: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WindDirection" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          speed: S.optional(__S(17, __c2, 1)),
-          gust: S.optional(__S(17, __c2, 1)),
-          direction: S.optional(__S(18, __c2, 2)),
-        }),
-      ).annotate({ identifier: "Wind" });
-    case 4:
       return S.suspend(() =>
         S.Struct({
           degrees: S.optional(S.Number),
           unit: S.optional(S.String),
         }),
       ).annotate({ identifier: "Temperature" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.Number),
+          unit: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WindSpeed" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          degrees: S.optional(S.Number),
+          cardinal: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WindDirection" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          gust: S.optional(__S(18, __c2, 2)),
+          direction: S.optional(__S(19, __c2, 3)),
+          speed: S.optional(__S(18, __c2, 2)),
+        }),
+      ).annotate({ identifier: "Wind" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
           percent: S.optional(S.Number),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "PrecipitationProbability" });
     case 6:
       return S.suspend(() =>
         S.Struct({
+          qpf: S.optional(__S(9, __c1, 1)),
           probability: S.optional(__S(21, __c2, 5)),
           snowQpf: S.optional(__S(9, __c1, 1)),
-          qpf: S.optional(__S(9, __c1, 1)),
         }),
       ).annotate({ identifier: "Precipitation" });
   }
@@ -1264,8 +1264,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          text: S.optional(S.String),
           languageCode: S.optional(S.String),
+          text: S.optional(S.String),
         }),
       ).annotate({ identifier: "LocalizedText" });
   }
@@ -1275,8 +1275,8 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          distance: S.optional(S.Number),
           unit: S.optional(S.String),
+          distance: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Visibility" });
     case 1:
@@ -1293,13 +1293,13 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          unitsSystem: S.optional(S.String.pipe(T.Query())),
-          "location.longitude": S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          languageCode: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          "location.longitude": S.optional(S.Number.pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
           "location.latitude": S.optional(S.Number.pipe(T.Query())),
           days: S.optional(S.Number.pipe(T.Query())),
+          unitsSystem: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1311,55 +1311,55 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          relativeHumidity: S.optional(S.Number),
-          iceThickness: S.optional(__S(56, __c7, 0)),
-          precipitation: S.optional(__S(22, __c2, 6)),
-          weatherCondition: S.optional(__S(16, __c2, 0)),
-          interval: S.optional(__S(48, __c6, 0)),
-          thunderstormProbability: S.optional(S.Number),
-          uvIndex: S.optional(S.Number),
-          cloudCover: S.optional(S.Number),
-          wind: S.optional(__S(19, __c2, 3)),
+          sunriseTime: S.optional(S.String),
+          sunsetTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ForecastDayPart" });
+      ).annotate({ identifier: "SunEvents" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sunsetTime: S.optional(S.String),
-          sunriseTime: S.optional(S.String),
+          moonPhase: S.optional(S.String),
+          moonriseTimes: S.optional(__S(64, __c8, 0)),
+          moonsetTimes: S.optional(__S(64, __c8, 0)),
         }),
-      ).annotate({ identifier: "SunEvents" });
+      ).annotate({ identifier: "MoonEvents" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          moonriseTimes: S.optional(__S(64, __c8, 0)),
-          moonsetTimes: S.optional(__S(64, __c8, 0)),
-          moonPhase: S.optional(S.String),
+          month: S.optional(S.Number),
+          year: S.optional(S.Number),
+          day: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "MoonEvents" });
+      ).annotate({ identifier: "Weather_Date" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.Number),
-          month: S.optional(S.Number),
-          year: S.optional(S.Number),
+          wind: S.optional(__S(20, __c2, 4)),
+          thunderstormProbability: S.optional(S.Number),
+          uvIndex: S.optional(S.Number),
+          interval: S.optional(__S(48, __c6, 0)),
+          cloudCover: S.optional(S.Number),
+          weatherCondition: S.optional(__S(16, __c2, 0)),
+          relativeHumidity: S.optional(S.Number),
+          precipitation: S.optional(__S(22, __c2, 6)),
+          iceThickness: S.optional(__S(56, __c7, 0)),
         }),
-      ).annotate({ identifier: "Weather_Date" });
+      ).annotate({ identifier: "ForecastDayPart" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          feelsLikeMinTemperature: S.optional(__S(20, __c2, 4)),
-          feelsLikeMaxTemperature: S.optional(__S(20, __c2, 4)),
-          daytimeForecast: S.optional(__S(41, __c5, 1)),
-          maxTemperature: S.optional(__S(20, __c2, 4)),
-          sunEvents: S.optional(__S(42, __c5, 2)),
-          fullDayForecast: S.optional(__S(41, __c5, 1)),
-          moonEvents: S.optional(__S(43, __c5, 3)),
-          maxHeatIndex: S.optional(__S(20, __c2, 4)),
-          nighttimeForecast: S.optional(__S(41, __c5, 1)),
-          displayDate: S.optional(__S(44, __c5, 4)),
-          minTemperature: S.optional(__S(20, __c2, 4)),
+          sunEvents: S.optional(__S(41, __c5, 1)),
+          maxTemperature: S.optional(__S(17, __c2, 1)),
+          moonEvents: S.optional(__S(42, __c5, 2)),
+          feelsLikeMaxTemperature: S.optional(__S(17, __c2, 1)),
+          minTemperature: S.optional(__S(17, __c2, 1)),
           interval: S.optional(__S(48, __c6, 0)),
+          displayDate: S.optional(__S(43, __c5, 3)),
+          maxHeatIndex: S.optional(__S(17, __c2, 1)),
+          nighttimeForecast: S.optional(__S(44, __c5, 4)),
+          daytimeForecast: S.optional(__S(44, __c5, 4)),
+          feelsLikeMinTemperature: S.optional(__S(17, __c2, 1)),
+          fullDayForecast: S.optional(__S(44, __c5, 4)),
         }),
       ).annotate({ identifier: "ForecastDay" });
     case 6:
@@ -1367,9 +1367,9 @@ function __c5(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           timeZone: S.optional(__S(8, __c1, 0)),
           forecastDays: S.optional(__S(46, __c5, 6)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "LookupForecastDaysResponse" });
   }
@@ -1408,13 +1408,13 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          languageCode: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          "location.longitude": S.optional(S.Number.pipe(T.Query())),
+          unitsSystem: S.optional(S.String.pipe(T.Query())),
           "location.latitude": S.optional(S.Number.pipe(T.Query())),
           hours: S.optional(S.Number.pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
+          "location.longitude": S.optional(S.Number.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          unitsSystem: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1426,25 +1426,25 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dewPoint: S.optional(__S(20, __c2, 4)),
-          thunderstormProbability: S.optional(S.Number),
-          weatherCondition: S.optional(__S(16, __c2, 0)),
-          uvIndex: S.optional(S.Number),
-          temperature: S.optional(__S(20, __c2, 4)),
-          interval: S.optional(__S(48, __c6, 0)),
-          iceThickness: S.optional(__S(56, __c7, 0)),
-          displayDateTime: S.optional(__S(80, __c10, 0)),
-          feelsLikeTemperature: S.optional(__S(20, __c2, 4)),
-          wetBulbTemperature: S.optional(__S(20, __c2, 4)),
-          airPressure: S.optional(__S(33, __c4, 1)),
-          isDaytime: S.optional(S.Boolean),
-          relativeHumidity: S.optional(S.Number),
-          wind: S.optional(__S(19, __c2, 3)),
-          cloudCover: S.optional(S.Number),
           precipitation: S.optional(__S(22, __c2, 6)),
-          windChill: S.optional(__S(20, __c2, 4)),
+          weatherCondition: S.optional(__S(16, __c2, 0)),
+          relativeHumidity: S.optional(S.Number),
+          interval: S.optional(__S(48, __c6, 0)),
+          dewPoint: S.optional(__S(17, __c2, 1)),
+          temperature: S.optional(__S(17, __c2, 1)),
+          displayDateTime: S.optional(__S(80, __c10, 0)),
+          wetBulbTemperature: S.optional(__S(17, __c2, 1)),
           visibility: S.optional(__S(32, __c4, 0)),
-          heatIndex: S.optional(__S(20, __c2, 4)),
+          cloudCover: S.optional(S.Number),
+          feelsLikeTemperature: S.optional(__S(17, __c2, 1)),
+          thunderstormProbability: S.optional(S.Number),
+          wind: S.optional(__S(20, __c2, 4)),
+          windChill: S.optional(__S(17, __c2, 1)),
+          airPressure: S.optional(__S(33, __c4, 1)),
+          iceThickness: S.optional(__S(56, __c7, 0)),
+          isDaytime: S.optional(S.Boolean),
+          uvIndex: S.optional(S.Number),
+          heatIndex: S.optional(__S(17, __c2, 1)),
         }),
       ).annotate({ identifier: "ForecastHour" });
     case 2:
@@ -1452,9 +1452,9 @@ function __c9(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          forecastHours: S.optional(__S(74, __c9, 2)),
           nextPageToken: S.optional(S.String),
           timeZone: S.optional(__S(8, __c1, 0)),
-          forecastHours: S.optional(__S(74, __c9, 2)),
         }),
       ).annotate({ identifier: "LookupForecastHoursResponse" });
   }
@@ -1464,15 +1464,15 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          seconds: S.optional(S.Number),
           day: S.optional(S.Number),
-          nanos: S.optional(S.Number),
-          year: S.optional(S.Number),
           month: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          timeZone: S.optional(__S(8, __c1, 0)),
-          utcOffset: S.optional(S.String),
           hours: S.optional(S.Number),
+          seconds: S.optional(S.Number),
+          minutes: S.optional(S.Number),
+          nanos: S.optional(S.Number),
+          utcOffset: S.optional(S.String),
+          year: S.optional(S.Number),
+          timeZone: S.optional(__S(8, __c1, 0)),
         }),
       ).annotate({ identifier: "DateTime" });
   }
@@ -1483,11 +1483,11 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          "location.latitude": S.optional(S.Number.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          "location.longitude": S.optional(S.Number.pipe(T.Query())),
           unitsSystem: S.optional(S.String.pipe(T.Query())),
+          "location.longitude": S.optional(S.Number.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          "location.latitude": S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1500,11 +1500,11 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           probability: S.optional(S.Number),
-          qpf: S.optional(__S(9, __c1, 1)),
-          timeFrame: S.optional(__S(48, __c6, 0)),
           intensity: S.optional(S.String),
-          snowfallAmount: S.optional(__S(9, __c1, 1)),
+          qpf: S.optional(__S(9, __c1, 1)),
           type: S.optional(S.String),
+          timeFrame: S.optional(__S(48, __c6, 0)),
+          snowfallAmount: S.optional(__S(9, __c1, 1)),
         }),
       ).annotate({ identifier: "PrecipitationSegment" });
     case 2:
@@ -1513,9 +1513,9 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
+          timeZone: S.optional(__S(8, __c1, 0)),
           segments: S.optional(__S(90, __c11, 2)),
           overallPredictionTimeframe: S.optional(__S(48, __c6, 0)),
-          timeZone: S.optional(__S(8, __c1, 0)),
         }),
       ).annotate({ identifier: "LookupForecastMinutesResponse" });
   }
@@ -1526,13 +1526,13 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "location.latitude": S.optional(S.Number.pipe(T.Query())),
-          languageCode: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           hours: S.optional(S.Number.pipe(T.Query())),
-          unitsSystem: S.optional(S.String.pipe(T.Query())),
           "location.longitude": S.optional(S.Number.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          unitsSystem: S.optional(S.String.pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
+          "location.latitude": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1544,25 +1544,25 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          heatIndex: S.optional(__S(20, __c2, 4)),
-          wetBulbTemperature: S.optional(__S(20, __c2, 4)),
-          temperature: S.optional(__S(20, __c2, 4)),
-          precipitation: S.optional(__S(22, __c2, 6)),
           thunderstormProbability: S.optional(S.Number),
-          wind: S.optional(__S(19, __c2, 3)),
-          windChill: S.optional(__S(20, __c2, 4)),
-          isDaytime: S.optional(S.Boolean),
-          relativeHumidity: S.optional(S.Number),
-          visibility: S.optional(__S(32, __c4, 0)),
+          precipitation: S.optional(__S(22, __c2, 6)),
           uvIndex: S.optional(S.Number),
-          displayDateTime: S.optional(__S(80, __c10, 0)),
-          dewPoint: S.optional(__S(20, __c2, 4)),
+          visibility: S.optional(__S(32, __c4, 0)),
+          cloudCover: S.optional(S.Number),
           airPressure: S.optional(__S(33, __c4, 1)),
           interval: S.optional(__S(48, __c6, 0)),
-          iceThickness: S.optional(__S(56, __c7, 0)),
-          cloudCover: S.optional(S.Number),
-          feelsLikeTemperature: S.optional(__S(20, __c2, 4)),
+          dewPoint: S.optional(__S(17, __c2, 1)),
+          feelsLikeTemperature: S.optional(__S(17, __c2, 1)),
+          displayDateTime: S.optional(__S(80, __c10, 0)),
+          heatIndex: S.optional(__S(17, __c2, 1)),
+          temperature: S.optional(__S(17, __c2, 1)),
+          isDaytime: S.optional(S.Boolean),
           weatherCondition: S.optional(__S(16, __c2, 0)),
+          relativeHumidity: S.optional(S.Number),
+          wetBulbTemperature: S.optional(__S(17, __c2, 1)),
+          iceThickness: S.optional(__S(56, __c7, 0)),
+          windChill: S.optional(__S(17, __c2, 1)),
+          wind: S.optional(__S(20, __c2, 4)),
         }),
       ).annotate({ identifier: "HistoryHour" });
     case 2:
@@ -1583,11 +1583,11 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          zoom: S.Number.pipe(T.Label()),
           mapType: S.String.pipe(T.Label()),
           y: S.Number.pipe(T.Label()),
-          x: S.Number.pipe(T.Label()),
           forecastTime: S.optional(S.String.pipe(T.Query())),
-          zoom: S.Number.pipe(T.Label()),
+          x: S.Number.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1604,8 +1604,8 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           extensions: S.optional(__S(106, __c13, 2)),
-          contentType: S.optional(S.String),
           data: S.optional(S.String),
+          contentType: S.optional(S.String),
         }),
       ).annotate({ identifier: "HttpBody" });
   }
@@ -1616,11 +1616,11 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "location.latitude": S.optional(S.Number.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          languageCode: S.optional(S.String.pipe(T.Query())),
-          "location.longitude": S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          "location.longitude": S.optional(S.Number.pipe(T.Query())),
+          "location.latitude": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1632,8 +1632,8 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          subtext: S.optional(S.String),
           directive: S.optional(S.String),
+          subtext: S.optional(S.String),
         }),
       ).annotate({ identifier: "SafetyRecommendation" });
     case 2:
@@ -1641,29 +1641,29 @@ function __c14(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          authorityUri: S.optional(S.String),
           publisher: S.optional(S.String),
+          authorityUri: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataSource" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          certainty: S.optional(S.String),
-          severity: S.optional(S.String),
-          expirationTime: S.optional(S.String),
-          polygon: S.optional(S.String),
-          alertTitle: S.optional(__S(24, __c3, 0)),
-          areaName: S.optional(S.String),
-          urgency: S.optional(S.String),
-          alertId: S.optional(S.String),
-          eventType: S.optional(S.String),
           instruction: S.optional(__S(64, __c8, 0)),
-          timezoneOffset: S.optional(S.String),
+          alertId: S.optional(S.String),
+          urgency: S.optional(S.String),
+          alertTitle: S.optional(__S(24, __c3, 0)),
+          eventType: S.optional(S.String),
+          severity: S.optional(S.String),
           safetyRecommendations: S.optional(__S(114, __c14, 2)),
-          description: S.optional(S.String),
-          dataSource: S.optional(__S(115, __c14, 3)),
+          areaName: S.optional(S.String),
+          polygon: S.optional(S.String),
+          expirationTime: S.optional(S.String),
+          timezoneOffset: S.optional(S.String),
           startTime: S.optional(S.String),
+          dataSource: S.optional(__S(115, __c14, 3)),
+          description: S.optional(S.String),
+          certainty: S.optional(S.String),
         }),
       ).annotate({ identifier: "PublicAlerts" });
     case 5:
@@ -1671,9 +1671,9 @@ function __c14(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          weatherAlerts: S.optional(__S(117, __c14, 5)),
-          regionCode: S.optional(S.String),
           nextPageToken: S.optional(S.String),
+          regionCode: S.optional(S.String),
+          weatherAlerts: S.optional(__S(117, __c14, 5)),
         }),
       ).annotate({ identifier: "LookupPublicAlertsResponse" });
   }

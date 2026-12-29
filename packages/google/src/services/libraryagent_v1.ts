@@ -123,14 +123,14 @@ export interface BorrowShelvesBooksRequest {
 }
 /** A single book in the library. */
 export interface GoogleExampleLibraryagentV1Book {
-  /** The name of the book author. */
-  author?: string | undefined;
   /** Value indicating whether the book has been read. */
   read?: boolean | undefined;
   /** The resource name of the book. Book names have the form `shelves/{shelf_id}/books/{book_id}`. The name is ignored when creating a book. */
   name?: string | undefined;
   /** The title of the book. */
   title?: string | undefined;
+  /** The name of the book author. */
+  author?: string | undefined;
 }
 export interface GetShelvesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -140,10 +140,10 @@ export interface GetShelvesRequest {
 }
 /** A Shelf contains a collection of books with a theme. */
 export interface GoogleExampleLibraryagentV1Shelf {
-  /** Output only. The resource name of the shelf. Shelf names have the form `shelves/{shelf_id}`. The name is ignored when creating a shelf. */
-  name?: string | undefined;
   /** The theme of the shelf */
   theme?: string | undefined;
+  /** Output only. The resource name of the shelf. Shelf names have the form `shelves/{shelf_id}`. The name is ignored when creating a shelf. */
+  name?: string | undefined;
 }
 export interface GetShelvesBooksRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -326,10 +326,10 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          author: S.optional(S.String),
           read: S.optional(S.Boolean),
           name: S.optional(S.String),
           title: S.optional(S.String),
+          author: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleExampleLibraryagentV1Book" });
   }
@@ -356,8 +356,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           theme: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleExampleLibraryagentV1Shelf" });
   }

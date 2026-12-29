@@ -791,6 +791,7 @@ export type FunctionType =
   | "SEQUENTIAL_EXECUTOR"
   | "VAST_REQUEST"
   | "HLS_TAG_PROCESSOR"
+  | "DASH_NODE_PROCESSOR"
   | (string & {});
 export type RuntimeType = "JSONATA" | (string & {});
 export type MethodType = "GET" | "POST" | (string & {});
@@ -865,6 +866,14 @@ export interface HlsTagProcessorConfiguration {
   TagFilter: HlsTagName[];
   RunCondition?: string | undefined;
 }
+export type DashNodeFilter = "EVENT_SCTE_35_BINARY" | "EVENT_SCTE_35_SPLICE_INFO" | (string & {});
+export type DashNodeFilterList = DashNodeFilter[];
+export interface DashNodeProcessorConfiguration {
+  Runtime: RuntimeType;
+  Output?: { [key: string]: string | undefined } | undefined;
+  NodeFilter: DashNodeFilter[];
+  RunCondition?: string | undefined;
+}
 export interface GetFunctionResponse {
   FunctionId: string;
   FunctionType: FunctionType;
@@ -876,6 +885,7 @@ export interface GetFunctionResponse {
   SequentialExecutorConfiguration?: SequentialExecutorConfiguration | undefined;
   VastRequestConfiguration?: VastRequestConfiguration | undefined;
   HlsTagProcessorConfiguration?: HlsTagProcessorConfiguration | undefined;
+  DashNodeProcessorConfiguration?: DashNodeProcessorConfiguration | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
   Arn?: string | undefined;
 }
@@ -1113,6 +1123,7 @@ export interface Function {
   SequentialExecutorConfiguration?: SequentialExecutorConfiguration | undefined;
   VastRequestConfiguration?: VastRequestConfiguration | undefined;
   HlsTagProcessorConfiguration?: HlsTagProcessorConfiguration | undefined;
+  DashNodeProcessorConfiguration?: DashNodeProcessorConfiguration | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
   Arn?: string | undefined;
 }
@@ -1280,6 +1291,7 @@ export interface PutFunctionRequest {
   SequentialExecutorConfiguration?: SequentialExecutorConfiguration | undefined;
   VastRequestConfiguration?: VastRequestConfiguration | undefined;
   HlsTagProcessorConfiguration?: HlsTagProcessorConfiguration | undefined;
+  DashNodeProcessorConfiguration?: DashNodeProcessorConfiguration | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface PutFunctionResponse {
@@ -1293,6 +1305,7 @@ export interface PutFunctionResponse {
   SequentialExecutorConfiguration?: SequentialExecutorConfiguration | undefined;
   VastRequestConfiguration?: VastRequestConfiguration | undefined;
   HlsTagProcessorConfiguration?: HlsTagProcessorConfiguration | undefined;
+  DashNodeProcessorConfiguration?: DashNodeProcessorConfiguration | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
   Arn?: string | undefined;
 }
@@ -2009,7 +2022,7 @@ export const getFunction: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(864, __c27, 0) as any as S.Schema<GetFunctionRequest>,
-  output: __S(905, __c28, 9) as any as S.Schema<GetFunctionResponse>,
+  output: __S(906, __c28, 10) as any as S.Schema<GetFunctionResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2344,7 +2357,7 @@ export const putFunction: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1344, __c42, 0) as any as S.Schema<PutFunctionRequest>,
-  output: __S(905, __c28, 9) as any as S.Schema<PutFunctionResponse>,
+  output: __S(906, __c28, 10) as any as S.Schema<PutFunctionResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3349,6 +3362,15 @@ function __c28(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
+          Runtime: S.String,
+          Output: S.optional(__mapOf__string),
+          NodeFilter: __S(1632, __c51, 0),
+          RunCondition: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DashNodeProcessorConfiguration" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
           FunctionId: S.String,
           FunctionType: S.String,
           Description: S.optional(S.String),
@@ -3359,6 +3381,7 @@ function __c28(j: number): any {
           SequentialExecutorConfiguration: S.optional(__S(903, __c28, 7)),
           VastRequestConfiguration: S.optional(__S(897, __c28, 1)),
           HlsTagProcessorConfiguration: S.optional(__S(904, __c28, 8)),
+          DashNodeProcessorConfiguration: S.optional(__S(905, __c28, 9)),
           Tags: S.optional(__mapOf__string),
           Arn: S.optional(S.String),
         }).pipe(S.encodeKeys({ Tags: "tags" })),
@@ -3656,7 +3679,7 @@ function __c34(j: number): any {
         }).pipe(T.all(T.Http({ method: "GET", uri: "/functions" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListFunctionsRequest" });
     case 1:
-      return S.Array(__S(905, __c28, 9));
+      return S.Array(__S(906, __c28, 10));
     case 2:
       return S.suspend(() =>
         S.Struct({ Items: S.optional(__listOfFunctionsResponse), NextToken: S.optional(S.String) }),
@@ -3899,6 +3922,7 @@ function __c42(j: number): any {
           SequentialExecutorConfiguration: S.optional(__S(903, __c28, 7)),
           VastRequestConfiguration: S.optional(__S(897, __c28, 1)),
           HlsTagProcessorConfiguration: S.optional(__S(904, __c28, 8)),
+          DashNodeProcessorConfiguration: S.optional(__S(905, __c28, 9)),
           Tags: S.optional(__mapOf__string),
         })
           .pipe(S.encodeKeys({ Tags: "tags" }))

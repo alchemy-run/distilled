@@ -1544,7 +1544,7 @@ export interface MigrateLbRequest {
   /** Load Balancer type to migrate to (use the List all Load Balancer offer types endpoint to get a list of available offer types). */
   type: string;
 }
-export type MoveIpamRegionalIPRequestZone =
+export type MoveRegionalIpamIPRequestZone =
   | "fr-par-1"
   | "fr-par-2"
   | "nl-ams-1"
@@ -1553,15 +1553,15 @@ export type MoveIpamRegionalIPRequestZone =
   | "pl-waw-1"
   | "pl-waw-2"
   | "pl-waw-3";
-export interface MoveIpamRegionalIPRequest {
+export interface MoveRegionalIpamIPRequest {
   /** The zone you want to target */
-  zone?: MoveIpamRegionalIPRequestZone | (string & {}) | undefined;
+  zone?: MoveRegionalIpamIPRequestZone | (string & {}) | undefined;
   /** Load Balancer ID. */
   lb_id: string;
   /** Ipam ID. */
   ipam_id: string;
 }
-export interface MoveIpamRegionalIPResponse {}
+export interface MoveRegionalIpamIPResponse {}
 export type ReleaseIpRequestZone =
   | "fr-par-1"
   | "fr-par-2"
@@ -2780,21 +2780,21 @@ export const migrateLb: API.OperationMethod<
   span: "MigrateLb",
 }));
 
-export type MoveIpamRegionalIPError = ScalewayOpError;
-export const moveIpamRegionalIP: API.OperationMethod<
-  MoveIpamRegionalIPRequest,
-  MoveIpamRegionalIPResponse,
-  MoveIpamRegionalIPError,
+export type MoveRegionalIpamIPError = ScalewayOpError;
+export const moveRegionalIpamIP: API.OperationMethod<
+  MoveRegionalIpamIPRequest,
+  MoveRegionalIpamIPResponse,
+  MoveRegionalIpamIPError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<MoveIpamRegionalIPRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<MoveIpamRegionalIPResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<MoveRegionalIpamIPRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<MoveRegionalIpamIPResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "MoveIpamRegionalIP",
+  span: "MoveRegionalIpamIP",
 }));
 
 export type ReleaseIpError = ScalewayOpError;
@@ -4262,12 +4262,12 @@ function __c47(j: number): any {
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/lb/v1/zones/{zone}/lbs/{lb_id}/move-ipam",
+            uri: "/lb/v1/zones/{zone}/lbs/{lb_id}/move-regional-ipam-ip",
             code: 200,
             baseUrl: "https://api.scaleway.com",
           }),
         ),
-      ).annotate({ identifier: "MoveIpamRegionalIPRequest" });
+      ).annotate({ identifier: "MoveRegionalIpamIPRequest" });
   }
 }
 function __c48(j: number): any {

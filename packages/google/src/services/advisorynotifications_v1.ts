@@ -138,10 +138,15 @@ export type GoogleCloudAdvisorynotificationsV1TextLocalizationStateEnum =
 export interface GoogleCloudAdvisorynotificationsV1Text {
   /** The requested localized copy (if applicable). */
   localizedText?: string | undefined;
-  /** The English copy. */
-  enText?: string | undefined;
   /** Status of the localization. */
   localizationState?: GoogleCloudAdvisorynotificationsV1TextLocalizationStateEnum | undefined;
+  /** The English copy. */
+  enText?: string | undefined;
+}
+/** A subject line of a notification. */
+export interface GoogleCloudAdvisorynotificationsV1Subject {
+  /** The text content. */
+  text?: GoogleCloudAdvisorynotificationsV1Text | undefined;
 }
 /** A message body containing text. */
 export interface GoogleCloudAdvisorynotificationsV1MessageBody {
@@ -174,34 +179,29 @@ export type GoogleCloudAdvisorynotificationsV1AttachmentList =
   Array<GoogleCloudAdvisorynotificationsV1Attachment>;
 /** A message which contains notification details. */
 export interface GoogleCloudAdvisorynotificationsV1Message {
+  /** Time when Message was localized */
+  localizationTime?: string | undefined;
   /** The message content. */
   body?: GoogleCloudAdvisorynotificationsV1MessageBody | undefined;
   /** The attachments to download. */
   attachments?: GoogleCloudAdvisorynotificationsV1AttachmentList | undefined;
   /** The Message creation timestamp. */
   createTime?: string | undefined;
-  /** Time when Message was localized */
-  localizationTime?: string | undefined;
 }
 export type GoogleCloudAdvisorynotificationsV1MessageList =
   Array<GoogleCloudAdvisorynotificationsV1Message>;
-/** A subject line of a notification. */
-export interface GoogleCloudAdvisorynotificationsV1Subject {
-  /** The text content. */
-  text?: GoogleCloudAdvisorynotificationsV1Text | undefined;
-}
 /** A notification object for notifying customers about security and privacy issues. */
 export interface GoogleCloudAdvisorynotificationsV1Notification {
   /** Output only. Time the notification was created. */
   createTime?: string | undefined;
-  /** Type of notification */
-  notificationType?: GoogleCloudAdvisorynotificationsV1NotificationNotificationTypeEnum | undefined;
   /** The resource name of the notification. Format: organizations/{organization}/locations/{location}/notifications/{notification} or projects/{project}/locations/{location}/notifications/{notification}. */
   name?: string | undefined;
-  /** A list of messages in the notification. */
-  messages?: GoogleCloudAdvisorynotificationsV1MessageList | undefined;
+  /** Type of notification */
+  notificationType?: GoogleCloudAdvisorynotificationsV1NotificationNotificationTypeEnum | undefined;
   /** The subject line of the notification. */
   subject?: GoogleCloudAdvisorynotificationsV1Subject | undefined;
+  /** A list of messages in the notification. */
+  messages?: GoogleCloudAdvisorynotificationsV1MessageList | undefined;
 }
 export interface GetProjectsLocationsNotificationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -247,27 +247,27 @@ export type ListOrganizationsLocationsNotificationsViewEnum =
 export interface ListOrganizationsLocationsNotificationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** A page token returned from a previous request. When paginating, all other parameters provided in the request must match the call that returned the page token. */
+  pageToken?: string | undefined;
+  /** ISO code for requested localization language. If unset, will be interpereted as "en". If the requested language is valid, but not supported for this notification, English will be returned with an "Not applicable" LocalizationState. If the ISO code is invalid (i.e. not a real language), this RPC will throw an error. */
+  languageCode?: string | undefined;
   /** Specifies which parts of the notification resource should be returned in the response. */
   view?: ListOrganizationsLocationsNotificationsViewEnum | (string & {}) | undefined;
   /** Required. The parent, which owns this collection of notifications. Must be of the form "organizations/{organization}/locations/{location}" or "projects/{project}/locations/{location}". */
   parent: string;
   /** The maximum number of notifications to return. The service may return fewer than this value. If unspecified or equal to 0, at most 50 notifications will be returned. The maximum value is 50; values above 50 will be coerced to 50. */
   pageSize?: number | undefined;
-  /** A page token returned from a previous request. When paginating, all other parameters provided in the request must match the call that returned the page token. */
-  pageToken?: string | undefined;
-  /** ISO code for requested localization language. If unset, will be interpereted as "en". If the requested language is valid, but not supported for this notification, English will be returned with an "Not applicable" LocalizationState. If the ISO code is invalid (i.e. not a real language), this RPC will throw an error. */
-  languageCode?: string | undefined;
 }
 export type GoogleCloudAdvisorynotificationsV1NotificationList =
   Array<GoogleCloudAdvisorynotificationsV1Notification>;
 /** Response of ListNotifications endpoint. */
 export interface GoogleCloudAdvisorynotificationsV1ListNotificationsResponse {
-  /** Estimation of a total number of notifications. */
-  totalSize?: number | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
   /** List of notifications under a given parent. */
   notifications?: GoogleCloudAdvisorynotificationsV1NotificationList | undefined;
+  /** Estimation of a total number of notifications. */
+  totalSize?: number | undefined;
 }
 export type ListProjectsLocationsNotificationsViewEnum =
   | "NOTIFICATION_VIEW_UNSPECIFIED"
@@ -276,14 +276,14 @@ export type ListProjectsLocationsNotificationsViewEnum =
 export interface ListProjectsLocationsNotificationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Specifies which parts of the notification resource should be returned in the response. */
-  view?: ListProjectsLocationsNotificationsViewEnum | (string & {}) | undefined;
+  /** The maximum number of notifications to return. The service may return fewer than this value. If unspecified or equal to 0, at most 50 notifications will be returned. The maximum value is 50; values above 50 will be coerced to 50. */
+  pageSize?: number | undefined;
   /** ISO code for requested localization language. If unset, will be interpereted as "en". If the requested language is valid, but not supported for this notification, English will be returned with an "Not applicable" LocalizationState. If the ISO code is invalid (i.e. not a real language), this RPC will throw an error. */
   languageCode?: string | undefined;
   /** A page token returned from a previous request. When paginating, all other parameters provided in the request must match the call that returned the page token. */
   pageToken?: string | undefined;
-  /** The maximum number of notifications to return. The service may return fewer than this value. If unspecified or equal to 0, at most 50 notifications will be returned. The maximum value is 50; values above 50 will be coerced to 50. */
-  pageSize?: number | undefined;
+  /** Specifies which parts of the notification resource should be returned in the response. */
+  view?: ListProjectsLocationsNotificationsViewEnum | (string & {}) | undefined;
   /** Required. The parent, which owns this collection of notifications. Must be of the form "organizations/{organization}/locations/{location}" or "projects/{project}/locations/{location}". */
   parent: string;
 }
@@ -536,8 +536,8 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           localizedText: S.optional(S.String),
-          enText: S.optional(S.String),
           localizationState: S.optional(S.String),
+          enText: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudAdvisorynotificationsV1Text" });
     case 1:
@@ -545,7 +545,7 @@ function __c3(j: number): any {
         S.Struct({
           text: S.optional(__S(48, __c3, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudAdvisorynotificationsV1MessageBody" });
+      ).annotate({ identifier: "GoogleCloudAdvisorynotificationsV1Subject" });
     case 2:
       return S.Array(S.String);
     case 3:
@@ -575,10 +575,10 @@ function __c3(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          localizationTime: S.optional(S.String),
           body: S.optional(__S(49, __c3, 1)),
           attachments: S.optional(__S(55, __c3, 7)),
           createTime: S.optional(S.String),
-          localizationTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudAdvisorynotificationsV1Message" });
     case 9:
@@ -587,10 +587,10 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createTime: S.optional(S.String),
-          notificationType: S.optional(S.String),
           name: S.optional(S.String),
-          messages: S.optional(__S(57, __c3, 9)),
+          notificationType: S.optional(S.String),
           subject: S.optional(__S(49, __c3, 1)),
+          messages: S.optional(__S(57, __c3, 9)),
         }),
       ).annotate({ identifier: "GoogleCloudAdvisorynotificationsV1Notification" });
   }
@@ -673,11 +673,11 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          languageCode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -695,9 +695,9 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          totalSize: S.optional(S.Number),
           nextPageToken: S.optional(S.String),
           notifications: S.optional(__S(144, __c9, 0)),
+          totalSize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudAdvisorynotificationsV1ListNotificationsResponse" });
   }
@@ -708,10 +708,10 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
