@@ -1,0 +1,17 @@
+{
+  "description": "Align organizations#OrganizationProfileUpdate with distilled cloudflare/organizations putOrganizationProfile",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.organizations#UpdateProfile/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.organizations#OrganizationNotFound"
+        },
+        {
+          "target": "com.cloudflare.organizations#Forbidden"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Align intel#IndicatorFeedsPermissionsDelete with distilled cloudflare/intel deleteIndicatorFeedPermission",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.intel#RevokeIndicatorFeedPermissions/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.intel#IndicatorFeedNotFound"
+        },
+        {
+          "target": "com.cloudflare.intel#Forbidden"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "description": "Align zero_trust#AccessInfrastructureTargetsCreate with distilled cloudflare/zero-trust createAccessInfrastructureTarget",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessTarget/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zero_trust#Forbidden"
+        }
+      ]
+    }
+  ]
+}

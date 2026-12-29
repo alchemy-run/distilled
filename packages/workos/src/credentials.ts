@@ -2,9 +2,10 @@
  * WorkOS credentials -- hand-written.
  *
  * Port of the distilled v0 workos credentials module: the `Credentials`
- * service resolves `{ apiKey, apiBaseUrl }` per request; the protocol layer
+ * service resolves `{ apiKey, apiBaseUrl }` per request; the protocol
  * formats the `Authorization: Bearer <apiKey>` header from it.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
@@ -26,9 +27,21 @@ export interface Config {
 }
 
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, ConfigError>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
     "WorkosCredentials",
   ) {}
+
+/** Base URL of the operations that send no credentials; `credentials` and `CredentialsFromEnv` set it. */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "WorkosApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const layerOf = (config: Config): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(config)),
+    Layer.succeed(ApiBaseUrl, Effect.succeed(config.apiBaseUrl)),
+  );
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   apiKey: /*@__PURE__*/ EffectConfig.String("WORKOS_API_KEY"),
@@ -37,19 +50,25 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
   ),
 });
 
-export const CredentialsFromEnv = /*@__PURE__*/ Layer.succeed(
-  Credentials,
-  /*@__PURE__*/ envConfig.pipe(
-    /*@__PURE__*/ Effect.mapError(
-      () =>
-        new ConfigError({
-          message: "WORKOS_API_KEY environment variable is required",
-        }),
+/**
+ * Its configuration is read and checked once, when the layer is built: a
+ * problem there fails the layer with `ConfigError`.
+ */
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
+  /*@__PURE__*/ Effect.map(
+    /*@__PURE__*/ envConfig.pipe(
+      /*@__PURE__*/ Effect.mapError(
+        () =>
+          new ConfigError({
+            message: "WORKOS_API_KEY environment variable is required",
+          }),
+      ),
+      /*@__PURE__*/ Effect.map(({ apiKey, apiBaseUrl }) => ({
+        apiKey: Redacted.make(apiKey),
+        apiBaseUrl,
+      })),
     ),
-    /*@__PURE__*/ Effect.map(({ apiKey, apiBaseUrl }) => ({
-      apiKey: Redacted.make(apiKey),
-      apiBaseUrl,
-    })),
+    layerOf,
   ),
 );
 
@@ -58,10 +77,7 @@ export const credentials = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
 }): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
-  );
+  layerOf({
+    apiKey: config.apiKey,
+    apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+  });

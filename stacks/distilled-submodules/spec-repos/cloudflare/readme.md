@@ -1,25 +1,23 @@
 # spec-mirror-cloudflare
 
-A mirror of the [Cloudflare API documentation](https://developers.cloudflare.com/api/), reduced to the files the
-[`@distilled.cloud/cloudflare`](https://github.com/alchemy-run/distilled) generator reads:
+A mirror of Cloudflare's [OpenAPI description](https://github.com/cloudflare/api-schemas) and its
+[API documentation](https://developers.cloudflare.com/api/), for the
+[`@distilled.cloud/cloudflare`](https://github.com/alchemy-run/distilled) generator:
 
-- `specs/api/resources/**/index.md` — the Markdown twin of every page in the API sidebar
-- `specs/_manifest.json` — every page URL, the pages rendered from HTML, the ones missing upstream and the ones only present here
+- `specs/openapi.json` — Cloudflare's official OpenAPI description, which the generator reads
+- `specs/api/**/index.md` — the Markdown twin of every page in the API docs' page index, kept for comparison
+- `specs/_manifest.json` — every page URL, the ones missing upstream and the ones only present here
 
-Cloudflare publishes no machine-readable description of this surface that the
-generator can consume, so the documentation is the spec. Each page has a
-Markdown twin at `<page>/index.md`, and the entire navigation tree is
-server-rendered into the single index page — one fetch of the index yields
-every page URL.
+Each docs page has a Markdown twin at `<page>/index.md`, and the docs publish
+their page index as a tree of `llms.txt` files: `/api/llms.txt` lists the
+top-level sections, and each section's `llms.txt` lists its pages and
+subsections. The fetch script walks that tree.
 
-Two upstream quirks the fetch script handles:
-
-- The Markdown endpoint truncates the largest pages mid-stream, ending the
-  response with `<details>` elements left unclosed. The HTML for those pages is
-  served complete, so the script renders the HTML into the same Markdown.
-- Some pages the sidebar links 404. Those are reported and any previously
-  fetched copy is kept, as are pages the sidebar no longer lists: a page
-  disappearing from the docs is not evidence that its API is gone.
+Until December 2026 the docs lived under `/api/resources/…/subresources/…` in
+another Markdown format. Those pages now 404; their last copies stay under
+`specs/api/resources/`. Pages that fail to download, or that the index no
+longer lists, are reported and any previously fetched copy is kept: a page
+disappearing from the docs is not evidence that its API is gone.
 
 The mirror is updated every 24 hours by
 [`.github/workflows/update-specs.yml`](./.github/workflows/update-specs.yml).

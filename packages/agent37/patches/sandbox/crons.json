@@ -1,0 +1,71 @@
+{
+  "description": "Cron facts the page gives in prose (https://www.agent37.com/docs/agents-api/crons). Under \"List, read, edit, delete\" it lists `GET` and `PATCH /v1/instances/{id}/crons/{cronId}` with no example; both answer the cron object: the live run of 2026-12-07 decoded each as it under `ResponseValidation.strict`, with `agent` and `profile` on every cron it read. `POST /v1/instances/{id}/crons/{cronId}/run`: \"It answers `202` with the run record\". A run's `status`: \"`triggered` (the turn was started) or `skipped` (nothing was sent)\". An edit sets `agent` and `profile` to `null`: \"`PATCH` takes any of the create fields and changes only the keys you send: `\\\"agent\\\": null` hands the firing back to the template's own agent, and `\\\"profile\\\": null` hands it back to the agent's own setup\". The cron keeps the key it was sent, so its `agent` is then `null`, as the create example already answers `\\\"profile\\\": null`; `profile` is \"the same `profile` as on `POST /v1/responses`\", a string.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#GetInstanceCron/output/target",
+      "value": "com.agent37.sandbox#Cron"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#EditInstanceCron/output/target",
+      "value": "com.agent37.sandbox#Cron"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#RunInstanceCron/output/target",
+      "value": "com.agent37.sandbox#CronRun"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#CronRunStatus",
+      "value": {
+        "type": "enum",
+        "members": {
+          "TRIGGERED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "triggered"
+            }
+          },
+          "SKIPPED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "skipped"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#CronRun/members/status/target",
+      "value": "com.agent37.sandbox#CronRunStatus"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#Cron/members/agent/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#Cron/members/profile/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#EditInstanceCronRequest/members/agent/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#EditInstanceCronRequest/members/profile/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    }
+  ]
+}

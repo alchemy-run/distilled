@@ -1,0 +1,19 @@
+{
+  "description": "`POST /orgs/{slugOrId}/settings` takes `allowedInviteDomains` as an array of strings, the shape `GET /orgs/{slugOrId}/settings` answers it in (`FormattedApiOrgSettings.allowedInviteDomains`), but the spec types the request member as a string. A live call on 2026-12-18 with `{\"allowedInviteDomains\": \"example.org,example.com\"}`, as the spec has it, was refused with 409 `allowedInviteDomains must be an array`. The same call with a list of two domains succeeded, and `GET /orgs/{slugOrId}/settings` then answered `allowedInviteDomains` as that list (same day). The request member becomes a list of strings, still nullable.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#UpdateOrgSettingsRequestAllowedInviteDomainsList",
+      "value": {
+        "type": "list",
+        "member": { "target": "smithy.api#String" },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.cloud#UpdateOrgSettingsRequest/members/allowedInviteDomains/target",
+      "value": "com.grafana.cloud#UpdateOrgSettingsRequestAllowedInviteDomainsList"
+    }
+  ]
+}

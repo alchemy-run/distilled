@@ -1,0 +1,17 @@
+{
+  "description": "Align images#V1Edit with distilled cloudflare/images patchV1",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.images#EditImage/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.images#ImagesAccessNotEnabled"
+        },
+        {
+          "target": "com.cloudflare.images#ImageNotFound"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "description": "Cloudflare's Workers observability destination endpoint paginates with a `page` query but omits `result_info` (verified live 2026-10-18); mark it page-paginated and align the operation name and forbidden error.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.observability#ListDestinations/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "items": "result",
+        "inputToken": "page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.observability#ListDestinations/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.observability#Forbidden"
+        }
+      ]
+    }
+  ]
+}

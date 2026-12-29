@@ -1,0 +1,14 @@
+{
+  "description": "Align workers#ScriptsTailCreate with distilled cloudflare/workers createScriptTail",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#StartTail/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#WorkerNotFound"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "description": "Align cloudforce_one#RequestsMessageGet with distilled cloudflare/cloudforce-one getRequestMessage",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.cloudforce_one#CloudforceOneRequestMessageList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

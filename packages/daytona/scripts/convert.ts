@@ -29,6 +29,7 @@
  *
  * `scripts/generate.ts` then compiles the models.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";

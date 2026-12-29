@@ -236,7 +236,7 @@ describe("output members and provider rules", () => {
       header: "x-ms-request-id",
       name: "azure.service.request.id",
     });
-    const gcp = providerDefaults(join(import.meta.dirname, "../../../gcp"));
+    const gcp = providerDefaults(join(import.meta.dirname, "../../../google"));
     expect(
       gcp.modelAttributes!({ metadata: { baseUrl: "https://compute.googleapis.com/compute/v1/" } }),
     ).toEqual({ "gcp.client.service": "compute" });

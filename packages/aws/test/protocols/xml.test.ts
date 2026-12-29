@@ -21,6 +21,7 @@ import { ParseError } from "../../src/errors.ts";
 import { awsQueryProtocol as awsQuery } from "../../src/protocols/aws-query.ts";
 import { ec2QueryProtocol as ec2Query } from "../../src/protocols/ec2-query.ts";
 import * as Region from "../../src/region.ts";
+import * as Retry from "../../src/retry.ts";
 import * as S3Control from "../../src/services/s3-control.ts";
 import * as S3 from "../../src/services/s3.ts";
 import * as SigV4 from "../../src/sigv4.ts";
@@ -472,6 +473,59 @@ describe("AwsProtocol REST-XML empty values", () => {
     assert.deepEqual(output.Endpoints, {});
     assert.equal(String(output.CreationDate), "");
     assert.deepEqual(output.PublicAccessBlockConfiguration, {});
+  });
+});
+
+describe("AwsProtocol REST-XML 2xx bodies that are not the output", () => {
+  const complete = S3.completeMultipartUpload({ ...bucket, Key: "k", UploadId: "u" });
+  const errorXml = "<Error><Code>InternalError</Code><Message>Please try again.</Message></Error>";
+
+  for (const [name, body] of [
+    ["an <Error> body", `<?xml version="1.0" encoding="UTF-8"?>\n${errorXml}`],
+    [
+      "an <Error> body after keep-alive whitespace",
+      `<?xml version="1.0" encoding="UTF-8"?>\n   \n${errorXml}`,
+    ],
+  ] as const) {
+    it(`fails a 200 with ${name} as S3's error`, async () => {
+      const error = await Effect.runPromise(Effect.flip(capture(complete, body).pipe(Retry.none)));
+      assert.equal(error._tag, "InternalError");
+      assert.equal(error.message, "Please try again.");
+    });
+  }
+
+  it("keeps the real 200 status on an error code the operation does not declare", async () => {
+    const body = "<Error><Code>SomethingNew</Code><Message>m</Message></Error>";
+    const error = await Effect.runPromise(Effect.flip(capture(complete, body).pipe(Retry.none)));
+    assert.equal(error._tag, "UnknownAwsError");
+    assert.equal((error as { status?: number }).status, 200);
+    assert.equal((error as { code?: string }).code, "SomethingNew");
+  });
+
+  for (const [name, body] of [
+    ["another root element", `<Something xmlns="${xmlns}"><Bucket>b</Bucket></Something>`],
+    ["an HTML page", "<html><head><title>Proxy</title></head><body>hello</body></html>"],
+  ] as const) {
+    it(`fails a 200 with ${name} with ParseError`, async () => {
+      const error = await Effect.runPromise(
+        Effect.flip(
+          capture(S3.listObjectsV2(bucket), body).pipe(Effect.provide(ResponseValidation.strict)),
+        ),
+      );
+      assert.ok(error instanceof ParseError);
+      assert.match(error.message, /root element <ListBucketResult>/);
+    });
+  }
+
+  it("reads the output's own root element as before", async () => {
+    const { output } = await Effect.runPromise(
+      capture(
+        complete,
+        `<CompleteMultipartUploadResult xmlns="${xmlns}"><Bucket>b</Bucket><Key>k</Key></CompleteMultipartUploadResult>`,
+      ),
+    );
+    assert.equal(output.Bucket, "b");
+    assert.equal(output.Key, "k");
   });
 });
 

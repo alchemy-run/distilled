@@ -4,6 +4,7 @@
  * `skipLibCheck`), the way an application that depends on the SDK sees it.
  * The program is not cast, so a type error here is a real consumer error.
  */
+
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { resolveImports, type Target } from "./targets.ts";

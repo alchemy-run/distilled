@@ -1,0 +1,225 @@
+{
+  "description": "Keep JSON request bodies in the body. Since the 2026-12-03 spec, every operation with a JSON requestBody also lists each body property again as a query parameter, so convert binds them to the URL. The previous spec sent these fields only in the JSON body, which is what the Sprites API reads (alchemy's live Sprite tests create sprites with a JSON body). Affects POST /sprites, PUT /sprites/{name}, and the POST/PUT/PATCH /oauth/connections routes.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateApiKeyConnectorRequest/members/access_policy/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateApiKeyConnectorRequest/members/api_key/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateApiKeyConnectorRequest/members/base_api_url/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateApiKeyConnectorRequest/members/provider/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateApiKeyConnectorRequest/members/region/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateCustomApiConnectorRequest/members/access_policy/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateCustomApiConnectorRequest/members/access_token/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateCustomApiConnectorRequest/members/auth_custom_header_name/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateCustomApiConnectorRequest/members/auth_header_prefix/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateCustomApiConnectorRequest/members/auth_method/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateCustomApiConnectorRequest/members/auth_query_param_name/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateCustomApiConnectorRequest/members/auth_url_path_template/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateCustomApiConnectorRequest/members/base_api_url/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateCustomApiConnectorRequest/members/description/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateCustomApiConnectorRequest/members/name/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateCustomApiConnectorRequest/members/refresh_token/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateCustomApiConnectorRequest/members/test_url/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#TestCustomApiConnectorRequest/members/access_token/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#TestCustomApiConnectorRequest/members/auth_custom_header_name/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#TestCustomApiConnectorRequest/members/auth_header_prefix/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#TestCustomApiConnectorRequest/members/auth_method/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#TestCustomApiConnectorRequest/members/auth_query_param_name/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#TestCustomApiConnectorRequest/members/auth_url_path_template/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#TestCustomApiConnectorRequest/members/base_api_url/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#TestCustomApiConnectorRequest/members/connection_id/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#TestCustomApiConnectorRequest/members/test_url/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#UpdateCustomApiConnectorRequest/members/access_token/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#UpdateCustomApiConnectorRequest/members/auth_custom_header_name/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#UpdateCustomApiConnectorRequest/members/auth_header_prefix/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#UpdateCustomApiConnectorRequest/members/auth_method/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#UpdateCustomApiConnectorRequest/members/auth_query_param_name/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#UpdateCustomApiConnectorRequest/members/auth_url_path_template/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#UpdateCustomApiConnectorRequest/members/base_api_url/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#UpdateCustomApiConnectorRequest/members/description/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#UpdateCustomApiConnectorRequest/members/name/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#UpdateCustomApiConnectorRequest/members/refresh_token/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#UpdateCustomApiConnectorRequest/members/test_url/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#ProvisionConnectorRequest/members/provider/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#UpdateConnectorRequest/members/access_policy/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#PutConnectorRequest/members/access_policy/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CompleteOauthConnectorRequest/members/access_policy/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CompleteOauthConnectorRequest/members/code/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CompleteOauthConnectorRequest/members/credential/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CompleteOauthConnectorRequest/members/payload/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CompleteOauthConnectorRequest/members/redirect_uri/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CompleteOauthConnectorRequest/members/state/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CompleteOauthConnectorRequest/members/user_id/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateSpriteRequest/members/labels/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateSpriteRequest/members/name/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateSpriteRequest/members/runtime/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateSpriteRequest/members/start/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateSpriteRequest/members/url_settings/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#CreateSpriteRequest/members/wait_for_capacity/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#UpdateSpriteRequest/members/labels/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.sprites#UpdateSpriteRequest/members/url_settings/traits/smithy.api#httpQuery"
+    }
+  ]
+}

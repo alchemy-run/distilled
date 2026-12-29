@@ -14,6 +14,7 @@
  *   files — the site build runs this step. Without a browser it warns and
  *   skips, and `build/site-data.ts` falls back to the generic card.
  */
+
 import { spawn } from "node:child_process";
 import { constants, existsSync } from "node:fs";
 import { access, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
@@ -48,6 +49,9 @@ const HEIGHT = 630;
 
 /** Width left for the provider name beside its mark, at the card's margins. */
 const NAME_SLOT = 878;
+
+/** One card renders in under a second; a run this long is stuck. */
+const SHOT_TIMEOUT_MS = 30_000;
 
 /** First executable named `bin` on `PATH`, like `which`. */
 const which = async (bin: string): Promise<string | undefined> => {
@@ -103,12 +107,27 @@ const shoot = async (chromium: string, src: string, out: string) => {
   await new Promise<void>((resolve, reject) => {
     const proc = spawn(chromium, args, { stdio: ["ignore", "ignore", "pipe"] });
     let stderr = "";
+    // `close` waits for every holder of stderr, and Chromium's crash handler
+    // can outlive Chromium and keep it open, so a card can wait forever
+    // (run 45166791588 waited 6 h). Give up on the card instead.
+    const timer = setTimeout(() => {
+      proc.kill("SIGKILL");
+      proc.stderr.destroy();
+      reject(
+        new Error(`${chromium} did not finish ${src} in ${SHOT_TIMEOUT_MS / 1000} s\n${stderr}`),
+      );
+    }, SHOT_TIMEOUT_MS);
     proc.stderr.setEncoding("utf8");
     proc.stderr.on("data", (chunk: string) => (stderr += chunk));
-    proc.on("error", reject);
-    proc.on("close", (code) =>
-      code === 0 ? resolve() : reject(new Error(stderr || `${chromium} exited with ${code}`)),
-    );
+    proc.on("error", (error) => {
+      clearTimeout(timer);
+      reject(error);
+    });
+    proc.on("close", (code) => {
+      clearTimeout(timer);
+      if (code === 0) resolve();
+      else reject(new Error(stderr || `${chromium} exited with ${code}`));
+    });
   });
   // Chromium reports success even when the window it screenshots is not the
   // size asked for, so read the dimensions back out of the PNG header (IHDR
@@ -141,24 +160,25 @@ const escapeHtml = (value: string) =>
 /** How a provider's patch record reads on its card. */
 const standing = (stats: CatalogPackage["stats"]) => {
   const ops = `${fmt.format(stats.operations)} OPERATIONS`;
+  const usedBy = `USED BY ${stats.usedBy.map((c) => c.name.toUpperCase()).join(", ")}`;
   if (stats.honour) {
     return {
       tone: "honour",
       badge: "HONOUR ROLL · ZERO PATCHES",
-      tags: `${ops} · WORKS AS PUBLISHED · USED IN ALCHEMY`,
+      tags: `${ops} · WORKS AS PUBLISHED · ${usedBy}`,
     };
   }
   if (stats.rank !== null) {
     return {
       tone: "ranked",
       badge: `RANK ${String(stats.rank).padStart(2, "0")} OF ${stats.ranked} · WALL OF SHAME`,
-      tags: `${ops} · ${fmt.format(stats.fixes)} PATCHES${stats.used ? " · USED IN ALCHEMY" : ""}`,
+      tags: `${ops} · ${fmt.format(stats.fixes)} PATCHES${stats.used ? ` · ${usedBy}` : ""}`,
     };
   }
   return {
     tone: "clean",
     badge: "ZERO PATCHES",
-    tags: `${ops} · NO PATCHES YET · NOT USED IN ALCHEMY`,
+    tags: `${ops} · NO PATCHES YET · NOT USED YET`,
   };
 };
 

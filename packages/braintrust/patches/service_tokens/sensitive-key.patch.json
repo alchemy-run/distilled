@@ -1,0 +1,10 @@
+{
+  "description": "Mark newly minted service token key sensitive so it decodes as Redacted<string>.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.service_tokens#CreateServiceTokenOutput/members/key/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

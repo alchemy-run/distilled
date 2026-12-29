@@ -1,0 +1,17 @@
+{
+  "description": "Align ai_search#NamespacesRead with distilled cloudflare/aisearch readNamespace",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ai_search#GetNamespace/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ai_search#NamespaceNotFound"
+        },
+        {
+          "target": "com.cloudflare.ai_search#Forbidden"
+        }
+      ]
+    }
+  ]
+}

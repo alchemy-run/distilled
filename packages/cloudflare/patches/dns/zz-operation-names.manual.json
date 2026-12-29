@@ -1,0 +1,35 @@
+{
+  "description": "Operation names the spec does not give: 6 operation(s) have no `x-fern-sdk-group-name` / `x-fern-sdk-method-name` and no dotted operationId. Convert names each such operation PascalCase(operationId) and fails until a patch names it; these moves name them. Account / zone twins of one route take ForAccount / ForZone. Source: Cloudflare's openapi.json (spec mirror), 2026-12-14.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.dns#DnsRecordsForAnAccountGetUsage",
+      "path": "/shapes/com.cloudflare.dns#GetRecordUsageForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.dns#DnsSettingsForAnAccountListDnsSettings",
+      "path": "/shapes/com.cloudflare.dns#GetSettingsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.dns#DnsSettingsForAnAccountUpdateDnsSettings",
+      "path": "/shapes/com.cloudflare.dns#EditSettingsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.dns#DnsRecordsForAZoneGetUsage",
+      "path": "/shapes/com.cloudflare.dns#GetRecordUsageForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.dns#DnsSettingsForAZoneListDnsSettings",
+      "path": "/shapes/com.cloudflare.dns#GetSettingsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.dns#DnsSettingsForAZoneUpdateDnsSettings",
+      "path": "/shapes/com.cloudflare.dns#EditSettingsForZone"
+    }
+  ]
+}

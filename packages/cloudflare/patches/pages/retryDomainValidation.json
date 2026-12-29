@@ -1,0 +1,20 @@
+{
+  "description": "Align pages#ProjectsDomainsEdit with distilled cloudflare/pages patchProjectDomain",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.pages#RetryDomainValidation/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.pages#ProjectNotFound"
+        },
+        {
+          "target": "com.cloudflare.pages#PagesDomainNotFound"
+        },
+        {
+          "target": "com.cloudflare.pages#Forbidden"
+        }
+      ]
+    }
+  ]
+}

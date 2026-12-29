@@ -1,0 +1,23 @@
+{
+  "description": "Align origin_tls_client_auth#Create with distilled cloudflare/origin-tls-client-auth createOriginTlsClientAuth",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#CreateOriginTlsClientAuthZoneCertificate/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#CertificateAlreadyExists"
+        },
+        {
+          "target": "com.cloudflare.ssl#InvalidCertificate"
+        },
+        {
+          "target": "com.cloudflare.ssl#ZoneClientCertConflict"
+        },
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

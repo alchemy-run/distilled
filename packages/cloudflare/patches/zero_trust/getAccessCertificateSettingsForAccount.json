@@ -1,0 +1,13 @@
+{
+  "description": "Align zero_trust#AccessCertificatesSettingsGetForAccount with distilled cloudflare/zero-trust getAccessCertificateSettingForAccount",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessMtlsAuthenticationListMtlsCertificatesHostnameSettings/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

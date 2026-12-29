@@ -40,6 +40,7 @@
  *     JSON — its output converts as a bare Document and the protocol hands
  *     back the raw bytes.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";

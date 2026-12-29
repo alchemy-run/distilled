@@ -1,0 +1,92 @@
+{
+  "description": "Response facts the page gives in prose (https://www.agent37.com/docs/agents-api/chat). The cancel has no example; its table row reads \"`POST` | `/v1/responses/{id}/cancel` | `200` the current response object\". `status`: \"`in_progress`, then a terminal `completed`, `failed`, or `cancelled`.\" `reasoning_effort` on the response comes only from a recent gateway: \"Needs gateway `0.18.0`; older instances omit the field.\" `metadata` on the response is the request's map: \"Your request metadata, echoed back verbatim.\"; the request's is \"Up to 16 key/value pairs\", and no sentence types a value: its example sends the string `{ \"user\": \"u_882\" }`, which types the request's values and so these. `error` (shown only as `null`): \"Set when the turn failed: `{ code, message, param?, hint? }`. See Errors\"; https://www.agent37.com/docs/agents-api/errors types `error.code`, `error.message`, `error.param` and `error.hint` as `string`.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.agent#CancelResponse/output/target",
+      "value": "com.agent37.agent#AgentResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.agent#AgentResponseStatus",
+      "value": {
+        "type": "enum",
+        "members": {
+          "IN_PROGRESS": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "in_progress"
+            }
+          },
+          "COMPLETED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "completed"
+            }
+          },
+          "FAILED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "failed"
+            }
+          },
+          "CANCELLED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "cancelled"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.agent#AgentResponse/members/status/target",
+      "value": "com.agent37.agent#AgentResponseStatus"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.agent#AgentResponseMetadataMap",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.agent#AgentResponse/members/metadata/target",
+      "value": "com.agent37.agent#AgentResponseMetadataMap"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.agent#AgentResponseError/members/code/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.agent#AgentResponseError/members/message/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.agent#AgentResponseError/members/param/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.agent#AgentResponseError/members/hint/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.agent37.agent#AgentResponse/members/reasoning_effort/traits/smithy.api#required"
+    }
+  ]
+}

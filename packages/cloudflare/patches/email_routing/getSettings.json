@@ -1,0 +1,14 @@
+{
+  "description": "Align email_routing#Get with distilled cloudflare/email-routing getEmailRouting",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.email_routing#GetSettings/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.email_routing#Forbidden"
+        }
+      ]
+    }
+  ]
+}

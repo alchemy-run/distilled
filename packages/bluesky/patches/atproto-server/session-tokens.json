@@ -1,0 +1,35 @@
+{
+  "description": "Mark the session tokens that com.atproto.server.createSession, refreshSession and createAccount return sensitive, so they decode as Redacted. accessJwt is the bearer token of every authenticated call and refreshJwt mints new ones (https://docs.bsky.app/docs/api/com-atproto-server-create-session); the Lexicons carry no sensitive marks and the names match no default pattern.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/bluesky.atproto_server#CreateSessionResponse/members/accessJwt/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/bluesky.atproto_server#CreateSessionResponse/members/refreshJwt/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/bluesky.atproto_server#RefreshSessionResponse/members/accessJwt/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/bluesky.atproto_server#RefreshSessionResponse/members/refreshJwt/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/bluesky.atproto_server#CreateAccountResponse/members/accessJwt/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/bluesky.atproto_server#CreateAccountResponse/members/refreshJwt/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

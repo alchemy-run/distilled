@@ -1,0 +1,28 @@
+{
+  "description": "Align origin_tls_client_auth#HostnamesUpdate with distilled cloudflare/origin-tls-client-auth putHostname",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#UpdateOriginTlsClientAuthHostname/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#UpdateOriginTlsClientAuthHostname/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#HostnameCertificateIdRequired"
+        },
+        {
+          "target": "com.cloudflare.ssl#InvalidHostnameConfig"
+        },
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

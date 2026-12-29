@@ -1,11 +1,3 @@
-import {
-  GqlTransport,
-  GraphQLTransportError,
-  type CompiledOperation,
-  type RawGraphQLError,
-} from "@distilled.cloud/core/graphql";
-import * as Send from "@distilled.cloud/core/send";
-import type * as Context from "effect/Context";
 /**
  * Fly {@link GqlTransport}: POST https://api.fly.io/graphql with the same
  * {@link Credentials} (`FLY_API_TOKEN`) the REST services use, as
@@ -17,6 +9,15 @@ import type * as Context from "effect/Context";
  * `extensions.code`) into the typed tags declared in `patches/graphql/`.
  * Failures that never produce a GraphQL body are {@link GraphQLTransportError}.
  */
+
+import {
+  GqlTransport,
+  GraphQLTransportError,
+  type CompiledOperation,
+  type RawGraphQLError,
+} from "@distilled.cloud/core/graphql";
+import * as Send from "@distilled.cloud/core/send";
+import type * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
@@ -24,6 +25,7 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import { Credentials, DEFAULT_FLY_API_BASE_URL } from "./credentials.ts";
 import { TELEMETRY } from "./graphql-telemetry.ts";
+import { Retry } from "./retry.ts";
 
 export type GraphQLRequirements = Credentials | HttpClient.HttpClient;
 
@@ -37,9 +39,7 @@ export const GraphQLLive = /*@__PURE__*/ Layer.succeed(GqlTransport, {
   execute: (request: CompiledOperation) =>
     Effect.gen(function* () {
       const resolve = yield* Credentials;
-      const credentials = yield* resolve.pipe(
-        Effect.mapError((cause) => new GraphQLTransportError({ message: cause.message, cause })),
-      );
+      const credentials = yield* resolve;
       const http = yield* HttpClient.HttpClient;
       const context = yield* Effect.withFiber((fiber) =>
         Effect.succeed(fiber.context as Context.Context<any>),
@@ -119,4 +119,5 @@ export const GraphQLLive = /*@__PURE__*/ Layer.succeed(GqlTransport, {
       };
     }),
   telemetry: TELEMETRY,
+  retry: Retry,
 });

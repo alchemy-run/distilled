@@ -1,0 +1,36 @@
+{
+  "description": "The message callback's sample shows a text message, so `contact` and `sticker_id` are only rows of its parameters table, which the converter types as strings. The table says `contact` is an object: \"`name` - contact’s username, `phone_number` - contact’s phone number and `avatar` as the avatar URL\" (https://developers.viber.com/docs/api/rest-bot-api/#receive-message-from-user), as viber-bot-python's Contact reads it (from_dict reads name, phone_number and avatar, https://github.com/Viber/viber-bot-python/blob/master/viberbot/api/messages/data_types/contact.py). A sticker id is a number, as in the sticker message sample (\"sticker_id\":46105, https://developers.viber.com/docs/api/rest-bot-api/#sticker-message).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.viber.chatapi#MessageCallbackRequestMessageContact",
+      "value": {
+        "type": "structure",
+        "members": {
+          "name": {
+            "target": "smithy.api#String",
+            "traits": { "smithy.api#documentation": "The contact's username. Max 128 characters." }
+          },
+          "phone_number": {
+            "target": "smithy.api#String",
+            "traits": { "smithy.api#documentation": "The contact's phone number." }
+          },
+          "avatar": {
+            "target": "smithy.api#String",
+            "traits": { "smithy.api#documentation": "The contact's avatar URL." }
+          }
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.viber.chatapi#MessageCallbackRequestMessage/members/contact/target",
+      "value": "com.viber.chatapi#MessageCallbackRequestMessageContact"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.viber.chatapi#MessageCallbackRequestMessage/members/sticker_id/target",
+      "value": "smithy.api#Integer"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "description": "Align logs#LogExplorerQuerySqlForZone with distilled cloudflare/logs sqlLogExplorerQueryForZone",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.logs#ZonesLogsExplorerQueryPost/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

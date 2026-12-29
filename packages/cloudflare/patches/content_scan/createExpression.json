@@ -1,0 +1,28 @@
+{
+  "description": "Align content_scanning#PayloadsCreate with distilled cloudflare/content-scanning createPayload",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.content_scan#CreateExpression/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.content_scan#CreateExpression/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.content_scan#ContentScanningNotEnabled"
+        },
+        {
+          "target": "com.cloudflare.content_scan#ContentScanningNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.content_scan#Forbidden"
+        }
+      ]
+    }
+  ]
+}

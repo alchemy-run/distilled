@@ -1,0 +1,14 @@
+{
+  "description": "Align workers#ScriptsSchedulesUpdate with distilled cloudflare/workers putScriptSchedule",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#UpdateScriptSchedule/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#WorkerNotFound"
+        }
+      ]
+    }
+  ]
+}

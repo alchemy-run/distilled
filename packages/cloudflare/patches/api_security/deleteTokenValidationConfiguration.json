@@ -1,0 +1,20 @@
+{
+  "description": "Align token_validation#ConfigurationDelete with distilled cloudflare/token-validation deleteConfiguration",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.api_security#DeleteTokenValidationConfiguration/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.api_security#TokenConfigurationNotFound"
+        },
+        {
+          "target": "com.cloudflare.api_security#TokenValidationNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.api_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

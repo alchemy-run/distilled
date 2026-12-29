@@ -1,0 +1,17 @@
+{
+  "description": "Align workers#ObservabilityDestinationsCreate with distilled cloudflare/workers createObservabilityDestination",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.observability#CreateDestination/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.observability#ObservabilityDestinationCreateFailed"
+        },
+        {
+          "target": "com.cloudflare.observability#Forbidden"
+        }
+      ]
+    }
+  ]
+}

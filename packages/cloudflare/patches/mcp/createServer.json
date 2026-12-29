@@ -1,0 +1,14 @@
+{
+  "description": "Align zero_trust#AccessAiControlsMcpServersCreate with distilled cloudflare/zero-trust createAccessAiControlMcpServer",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.mcp#CreateServer/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.mcp#Forbidden"
+        }
+      ]
+    }
+  ]
+}

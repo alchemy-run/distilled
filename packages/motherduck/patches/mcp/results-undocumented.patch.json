@@ -1,0 +1,355 @@
+{
+  "description": "Type the results of seven tools that have no documentation page, from live `tools/call` responses on 2026-12-13 (structuredContent, values left out). get_connection_info `{}` returned `{ success, user: { username, email, name, role, is_service_account }, organization: { name, app_url } }`. get_short_lived_token `{}` returned `{ shortLivedToken, region, regionalApiEndpoint, pgEndpoint, success }`; `shortLivedToken` is a credential, so it is sensitive. dive_query `{ sql: \"select 42 as answer\" }` returned `{ columns: string[], columnTypes: string[], rows: [[42]], rowCount, durationMs, success }`. get_flight_run `{ id, run_number }` for a finished run returned `{ run: { run_id, flight_id, flight_name, flight_version, config: {...}, run_number, is_scheduled, status, created_at, started_at, ended_at, scheduled_at, cancelled_at: null, exit_code }, success }`; `started_at`, `ended_at`, `cancelled_at` and `exit_code` are nullable as the get_flight_logs page gives them for the same run object (https://motherduck.com/docs/sql-reference/mcp/flights/get-flight-run-logs). On a Dive created for the purpose and deleted afterwards: edit_dive_content `{ id, edits: [{ old_string, new_string }] }` returned `{ success, dive: { id }, dive_app_url, next_steps: string[], edits_applied: 1, total_replacements: 1 }`; mint_dive_state_reference `{ dive_id, state: { probe: 1 } }` returned `{ reference_id, success }`; log_dive_viewer_event `{ event_name, dive_id }` returned no structuredContent, which McpProtocol reads as `{}`, so its result has no members. One response does not show which members are always present, so every member is optional.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetConnectionInfoResponseUser",
+      "value": {
+        "type": "structure",
+        "members": {
+          "username": {
+            "target": "smithy.api#String"
+          },
+          "email": {
+            "target": "smithy.api#String"
+          },
+          "name": {
+            "target": "smithy.api#String"
+          },
+          "role": {
+            "target": "smithy.api#String"
+          },
+          "is_service_account": {
+            "target": "smithy.api#Boolean"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetConnectionInfoResponseOrganization",
+      "value": {
+        "type": "structure",
+        "members": {
+          "name": {
+            "target": "smithy.api#String"
+          },
+          "app_url": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.motherduck.mcp#GetConnectionInfoResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "success": {
+            "target": "smithy.api#Boolean"
+          },
+          "user": {
+            "target": "com.motherduck.mcp#GetConnectionInfoResponseUser"
+          },
+          "organization": {
+            "target": "com.motherduck.mcp#GetConnectionInfoResponseOrganization"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.motherduck.mcp#GetConnectionInfoResponseBodyMap"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.motherduck.mcp#GetShortLivedTokenResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "success": {
+            "target": "smithy.api#Boolean"
+          },
+          "shortLivedToken": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {}
+            }
+          },
+          "region": {
+            "target": "smithy.api#String"
+          },
+          "regionalApiEndpoint": {
+            "target": "smithy.api#String"
+          },
+          "pgEndpoint": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.motherduck.mcp#GetShortLivedTokenResponseBodyMap"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#DiveQueryResponseColumnsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#DiveQueryResponseColumnTypesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#DiveQueryResponseRowsItemList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#Document"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#DiveQueryResponseRowsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.motherduck.mcp#DiveQueryResponseRowsItemList"
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.motherduck.mcp#DiveQueryResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "success": {
+            "target": "smithy.api#Boolean"
+          },
+          "columns": {
+            "target": "com.motherduck.mcp#DiveQueryResponseColumnsList"
+          },
+          "columnTypes": {
+            "target": "com.motherduck.mcp#DiveQueryResponseColumnTypesList"
+          },
+          "rows": {
+            "target": "com.motherduck.mcp#DiveQueryResponseRowsList"
+          },
+          "rowCount": {
+            "target": "smithy.api#Double"
+          },
+          "durationMs": {
+            "target": "smithy.api#Double"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.motherduck.mcp#DiveQueryResponseBodyMap"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GetFlightRunResponseRun",
+      "value": {
+        "type": "structure",
+        "members": {
+          "run_id": {
+            "target": "smithy.api#String"
+          },
+          "flight_id": {
+            "target": "smithy.api#String"
+          },
+          "flight_name": {
+            "target": "smithy.api#String"
+          },
+          "flight_version": {
+            "target": "smithy.api#Double"
+          },
+          "config": {
+            "target": "smithy.api#Document"
+          },
+          "run_number": {
+            "target": "smithy.api#Double"
+          },
+          "is_scheduled": {
+            "target": "smithy.api#Boolean"
+          },
+          "status": {
+            "target": "smithy.api#String"
+          },
+          "created_at": {
+            "target": "smithy.api#String"
+          },
+          "started_at": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "ended_at": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "scheduled_at": {
+            "target": "smithy.api#String"
+          },
+          "cancelled_at": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "exit_code": {
+            "target": "smithy.api#Double",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.motherduck.mcp#GetFlightRunResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "success": {
+            "target": "smithy.api#Boolean"
+          },
+          "run": {
+            "target": "com.motherduck.mcp#GetFlightRunResponseRun"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.motherduck.mcp#GetFlightRunResponseBodyMap"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#EditDiveContentResponseDive",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#EditDiveContentResponseNextStepsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.motherduck.mcp#EditDiveContentResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "success": {
+            "target": "smithy.api#Boolean"
+          },
+          "dive": {
+            "target": "com.motherduck.mcp#EditDiveContentResponseDive"
+          },
+          "dive_app_url": {
+            "target": "smithy.api#String"
+          },
+          "next_steps": {
+            "target": "com.motherduck.mcp#EditDiveContentResponseNextStepsList"
+          },
+          "edits_applied": {
+            "target": "smithy.api#Double"
+          },
+          "total_replacements": {
+            "target": "smithy.api#Double"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.motherduck.mcp#EditDiveContentResponseBodyMap"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.motherduck.mcp#MintDiveStateReferenceResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "success": {
+            "target": "smithy.api#Boolean"
+          },
+          "reference_id": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.motherduck.mcp#MintDiveStateReferenceResponseBodyMap"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.motherduck.mcp#LogDiveViewerEventResponse",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.motherduck.mcp#LogDiveViewerEventResponseBodyMap"
+    }
+  ]
+}

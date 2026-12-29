@@ -1,0 +1,14 @@
+{
+  "description": "Align network_interconnects#SettingsGet with distilled cloudflare/network-interconnects getSetting",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.network_interconnects#GetSettings/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.network_interconnects#Forbidden"
+        }
+      ]
+    }
+  ]
+}

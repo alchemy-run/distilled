@@ -1,0 +1,16 @@
+{
+  "description": "Align zero_trust#DexCommandsDevicesList with distilled cloudflare/zero-trust listDexCommandDevices",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ListDexCommandEligibleDevices/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "resultInfo.page",
+        "items": "result.items",
+        "pageSize": "perPage"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "description": "Live native-GraphQL lifecycle failures on 2026-11-22: Mutation.serviceDomainDelete returned BAD_USER_INPUT \"Failed to delete service domain, please try again\" and Mutation.customDomainDelete returned BAD_USER_INPUT \"Failed to delete custom domain, please try again\" (traceId 2673243054354834191). Match both exact messages without locking to one code so they outrank global code-only errors. Callers must observe whether the domain is already absent before retrying deletion.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/errors/RailwayDomainDeleteFailed",
+      "value": {
+        "description": "Railway could not delete the domain. Observe whether it is already gone before retrying the mutation.",
+        "category": "server",
+        "retryable": true,
+        "matchers": [
+          {
+            "message": "Failed to delete custom domain, please try again"
+          },
+          {
+            "message": "Failed to delete service domain, please try again"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/customDomainDelete/errors/-",
+      "value": "RailwayDomainDeleteFailed"
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/serviceDomainDelete/errors/-",
+      "value": "RailwayDomainDeleteFailed"
+    }
+  ]
+}

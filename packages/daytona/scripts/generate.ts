@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the
  * Daytona Effect SDK.
@@ -19,6 +18,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * mapping. Module files are named after the tag slug (`api_keys.ts`) while
  * the barrel exports them camelCased (`apiKeys.listApiKeys`).
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,
@@ -53,35 +54,11 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (API key values): Redacted on the way out,
-  // `string | Redacted` accepted on the way in (the REST protocol unwraps).
+  // Sensitive strings (API key values): Redacted both ways: decoded values
+  // arrive Redacted, and a caller sends Redacted (the REST protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  // A Blob payload (file upload) is the raw request body: text or bytes,
-  // sent verbatim under the operation's bodyMediaType.
-  memberSchema: (m) =>
-    m.target === "smithy.api#Blob" && "smithy.api#httpPayload" in m.traits
-      ? "S.Union([S.String, S.instanceOf(Uint8Array)])"
-      : undefined,
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : m.target === "smithy.api#Blob" && "smithy.api#httpPayload" in m.traits
-        ? "string | Uint8Array"
-        : undefined,
-
-  // A Blob raw response (file download) decodes as bytes.
-  shapeOverride: ({ name, def }) =>
-    def.type === "structure" &&
-    Object.keys(def.members ?? {}).length === 1 &&
-    def.members.body?.target === "smithy.api#Blob" &&
-    RAW_RESPONSE_TRAIT in (def.members.body.traits ?? {})
-      ? [
-          `export type ${name} = Uint8Array;`,
-          `export const ${name} = S.instanceOf(Uint8Array).pipe(T.BinaryResponse()) as S.Codec<${name}>;`,
-        ]
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS
@@ -121,10 +98,7 @@ const spec: SdkSpec = {
   operationDecl: {
     contextType: "DaytonaOpContext",
     commonErrorType: "DaytonaOpError",
-    // No per-operation error classes: the specs type failures only as a
-    // status list against a shared `{ message }` envelope, so every status
-    // rides DaytonaOpError and the protocol picks the class.
-    commonErrorClasses: ["UnknownDaytonaError"],
+    serviceErrors: "DaytonaServiceErrors",
     protocol: "DaytonaProtocol",
     retry: "Retry.Retry",
   },

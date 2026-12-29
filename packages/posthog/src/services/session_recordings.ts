@@ -4,6 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
+import { PosthogServiceErrors } from "../errors.ts";
 import { PosthogProtocol, type PosthogOpError, type PosthogOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -34,7 +35,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -45,7 +52,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -54,9 +67,15 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateSessionRecordingsSharingPasswordRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -65,6 +84,8 @@ export interface CreateSessionRecordingsSharingPasswordRequest {
   enabled?: boolean | undefined;
   settings?: unknown | undefined;
   password_required?: boolean | undefined;
+  /** When the public link stops working, as an ISO 8601 datetime in the future. Null means the link never expires. A request that turns sharing on without this field gets a link that expires 30 days later. */
+  link_expires_at?: string | null | undefined;
 }
 export interface SharePassword {
   id?: number | undefined;
@@ -78,7 +99,7 @@ export type SharingConfigurationSharePasswordsList = Array<SharePassword>;
 export interface SharingConfiguration {
   created_at?: string | undefined;
   enabled?: boolean | undefined;
-  access_token?: string | Redacted.Redacted<string> | null | undefined;
+  access_token?: Redacted.Redacted<string> | null | undefined;
   settings?: unknown | undefined;
   password_required?: boolean | undefined;
   share_passwords?: SharingConfigurationSharePasswordsList | undefined;
@@ -86,6 +107,8 @@ export interface SharingConfiguration {
   user_access_level?: string | null | undefined;
   /** Whether the project has configured access controls for shared content or its underlying data. */
   has_relevant_access_controls: boolean;
+  /** When the public link stops working, as an ISO 8601 datetime in the future. Null means the link never expires. A request that turns sharing on without this field gets a link that expires 30 days later. */
+  link_expires_at?: string | null | undefined;
 }
 export interface ListSessionRecordingsSharingRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -108,6 +131,8 @@ export interface SessionRecordingsSharingRefreshCreateRequest {
   enabled?: boolean | undefined;
   settings?: unknown | undefined;
   password_required?: boolean | undefined;
+  /** When the public link stops working, as an ISO 8601 datetime in the future. Null means the link never expires. A request that turns sharing on without this field gets a link that expires 30 days later. */
+  link_expires_at?: string | null | undefined;
 }
 export type CreateSessionRecordingsSharingPasswordError =
   | BadRequest
@@ -124,6 +149,7 @@ export const createSessionRecordingsSharingPassword: API.OperationMethod<
   input: __S(0, __c0, 0) as any as S.Schema<CreateSessionRecordingsSharingPasswordRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<SharingConfiguration>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -140,6 +166,7 @@ export const listSessionRecordingsSharing: API.OperationMethod<
   input: __S(8, __c2, 0) as any as S.Schema<ListSessionRecordingsSharingRequest>,
   output: __S(10, __c2, 2) as any as S.Schema<ListSessionRecordingsSharingResponse>,
   errors: [Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -157,6 +184,7 @@ export const sessionRecordingsSharingPasswordsDestroy: API.OperationMethod<
   input: __S(12, __c3, 0) as any as S.Schema<SessionRecordingsSharingPasswordsDestroyRequest>,
   output: __S(13, __c3, 1) as any as S.Schema<SessionRecordingsSharingPasswordsDestroyResponse>,
   errors: [Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -177,6 +205,7 @@ export const sessionRecordingsSharingRefreshCreate: API.OperationMethod<
   input: __S(16, __c4, 0) as any as S.Schema<SessionRecordingsSharingRefreshCreateRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<SharingConfiguration>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -194,6 +223,7 @@ function __c0(j: number): any {
           enabled: S.optional(S.Boolean),
           settings: S.optional(S.Unknown),
           password_required: S.optional(S.Boolean),
+          link_expires_at: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -229,6 +259,7 @@ function __c1(j: number): any {
           share_passwords: S.optional(__S(5, __c1, 1)),
           user_access_level: S.optional(S.NullOr(S.String)),
           has_relevant_access_controls: S.Boolean,
+          link_expires_at: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SharingConfiguration" });
   }
@@ -288,6 +319,7 @@ function __c4(j: number): any {
           enabled: S.optional(S.Boolean),
           settings: S.optional(S.Unknown),
           password_required: S.optional(S.Boolean),
+          link_expires_at: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "POST",

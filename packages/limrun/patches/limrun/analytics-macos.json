@@ -1,0 +1,49 @@
+{
+  "description": "Analytics covers macOS and has a summary the spec omits. On 2026-12-03, `GET /v1/analytics?bucket=day&startedAt[gte]=2026-11-01T00:00:00Z` returned a `macos` region map in every `series[]` entry, beside `android`, `ios`, `xcode` and `gradle`, and a top-level `summary` with the same five region maps totalled over the range. `GET /v1/analytics/instances` returned instances with `platform: \"macos\"`, a value outside the spec's enum.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#AnalyticsEntryMacosMap",
+      "value": {
+        "type": "map",
+        "key": { "target": "smithy.api#String" },
+        "value": { "target": "com.limrun#AnalyticsRegionStats" },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#AnalyticsEntry/members/macos",
+      "before": "instances",
+      "value": { "target": "com.limrun#AnalyticsEntryMacosMap" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#AnalyticsSummary",
+      "value": {
+        "type": "structure",
+        "members": {
+          "android": { "target": "com.limrun#AnalyticsEntryAndroidMap" },
+          "ios": { "target": "com.limrun#AnalyticsEntryIosMap" },
+          "xcode": { "target": "com.limrun#AnalyticsEntryXcodeMap" },
+          "gradle": { "target": "com.limrun#AnalyticsEntryGradleMap" },
+          "macos": { "target": "com.limrun#AnalyticsEntryMacosMap" }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#AnalyticsResponse/members/summary",
+      "value": { "target": "com.limrun#AnalyticsSummary" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#AnalyticsInstancePlatform/members/MACOS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": { "smithy.api#enumValue": "macos" }
+      }
+    }
+  ]
+}

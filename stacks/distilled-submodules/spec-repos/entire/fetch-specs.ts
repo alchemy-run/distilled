@@ -16,13 +16,14 @@
  * Usage:
  *   node fetch-specs.ts
  */
+
 import { existsSync, mkdirSync } from "fs";
 import { writeFile } from "fs/promises";
 
 const SPECS_DIR = "../specs";
 
 const SPECS = [
-  { file: "core.json", url: "https://us.console.entire.io/api/v1/openapi.json" },
+  { file: "core.json", url: "https://us.auth.entire.io/api/v1/openapi.json" },
   { file: "cell.json", url: "https://aws-us-east-2.api.entire.io/api/v1/openapi.json" },
 ] as const;
 

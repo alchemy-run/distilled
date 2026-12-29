@@ -1,0 +1,14 @@
+{
+  "description": "Align client_certificates#List with distilled cloudflare/client-certificates listClientCertificates",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#ListClientCertificates/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

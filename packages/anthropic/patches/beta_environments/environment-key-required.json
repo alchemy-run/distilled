@@ -1,0 +1,46 @@
+{
+  "description": "A self-hosted environment's worker endpoints authenticate with the environment key (generated in the Console, `sk-ant-oat01-…`) sent as a bearer token, not with a Claude API key. Called with a Claude API key and no `authorization` header, `GET /v1/environments/{environment_id}/work/poll` answers 401 `authentication_error` with the message \"Invalid bearer token. Send the environment key as a bearer token.\" (probed 2026-12-17). The spec gives it the same 401 as a wrong API key, so a caller cannot tell \"this endpoint wants the other credential\" from \"your key is bad\". Give it its own class on the worker endpoints: poll (observed), and acknowledge, heartbeat and list, which the docs say take the same credential (https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes, fetched 2026-12-17; the spec's own text on list: \"accepts the environment key as a bearer token. It rejects a Claude API key\").",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.beta_environments#EnvironmentKeyRequired",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": { "target": "smithy.api#String" }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 401,
+          "com.distilled.openapi#errorMatchers": [
+            { "status": 401, "message": { "includes": "environment key" } }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.beta_environments#BetaPollWorkV1EnvironmentsEnvironmentIdWorkPollGet/errors",
+      "before": "traits",
+      "value": [{ "target": "com.anthropic.beta_environments#EnvironmentKeyRequired" }]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.beta_environments#BetaAcknowledgeWorkV1EnvironmentsEnvironmentIdWorkWorkIdAckPost/errors",
+      "before": "traits",
+      "value": [{ "target": "com.anthropic.beta_environments#EnvironmentKeyRequired" }]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.beta_environments#BetaRecordHeartbeatV1EnvironmentsEnvironmentIdWorkWorkIdHeartbeatPost/errors",
+      "before": "traits",
+      "value": [{ "target": "com.anthropic.beta_environments#EnvironmentKeyRequired" }]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.beta_environments#BetaListWorkV1EnvironmentsEnvironmentIdWorkGet/errors",
+      "before": "traits",
+      "value": [{ "target": "com.anthropic.beta_environments#EnvironmentKeyRequired" }]
+    }
+  ]
+}

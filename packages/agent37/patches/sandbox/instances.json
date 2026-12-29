@@ -1,0 +1,199 @@
+{
+  "description": "Instance facts the pages give in prose. `status` (https://www.agent37.com/docs/agents-api/concepts): \"An instance's `status` is one of `provisioning`, `running`, `stopping`, `stopped`, `starting`, `restarting`, `updating`, `sleeping`, `waking`, `failed`, `deleting`, or `deleted`\". The acks of the lifecycle calls carry that field: the examples answer `\"status\": \"running\"` (https://www.agent37.com/docs/agents-api/instances/start, https://www.agent37.com/docs/agents-api/instances/restart, https://www.agent37.com/docs/agents-api/instances/restore, https://www.agent37.com/docs/agents-api/instances/resize), `\"status\": \"stopped\"` (https://www.agent37.com/docs/agents-api/instances/stop: \"`status` becomes `stopped`\") and `\"status\": \"sleeping\"` (https://www.agent37.com/docs/agents-api/instances/sleep), and on update \"The ack carries the resulting `status`\". `network` (https://www.agent37.com/docs/agents-api/instances/object): \"`\\\"allow-all\\\"`, `\\\"deny-all\\\"`, or `{ \\\"allow\\\": [...] }` with the stored domains and IPv4 networks\", so the object form always has `allow`, a list of strings. `status_reason` (https://www.agent37.com/docs/agents-api/instances/object): \"as `{ code, message, detail?, operation, at }` [...] The failing request's own `502` already carries the same `message` and `detail` (see errors) [...] `at` is an epoch-second timestamp. It also reads `instance_limit_reached`\"; https://www.agent37.com/docs/agents-api/errors types `error.code`, `error.message` and `error.detail` as `string`. Nothing types `operation`. Sleep (https://www.agent37.com/docs/agents-api/instances/sleep): \"calling sleep again returns `200` with that `status_reason` in the body\". Fork (https://www.agent37.com/docs/agents-api/instances/fork) names its body fields in a table of defaults, not as field lines: \"`name`, `metadata` | the source's\" and \"`auto_sleep`, `idle_timeout_seconds`, `auto_delete_seconds` | the source's\"; they are the create fields, where `metadata` is \"Your own key/value pairs\" (no sentence types a value; the create and fork examples send the string `{ \"plan\": \"pro\" }`) and `auto_delete_seconds` is `integer | null`. Update (https://www.agent37.com/docs/agents-api/instances/update) answers `template` only sometimes, and its first example leaves it out: \"The ack carries the resulting `status`, the applied `template` when one was passed, `image_ref`, `image_digest`, and `template_revision`\"; the live run of 2026-12-07 updated with no body and read no `template` key. It shows `template_revision` only as `null`; it is the revision number: \"a workspace instance installs the template's current image and `revision`\", \"a published revision number on a workspace template\".",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#InstanceStatus",
+      "value": {
+        "type": "enum",
+        "members": {
+          "PROVISIONING": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "provisioning"
+            }
+          },
+          "RUNNING": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "running"
+            }
+          },
+          "STOPPING": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "stopping"
+            }
+          },
+          "STOPPED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "stopped"
+            }
+          },
+          "STARTING": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "starting"
+            }
+          },
+          "RESTARTING": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "restarting"
+            }
+          },
+          "UPDATING": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "updating"
+            }
+          },
+          "SLEEPING": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "sleeping"
+            }
+          },
+          "WAKING": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "waking"
+            }
+          },
+          "FAILED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "failed"
+            }
+          },
+          "DELETING": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "deleting"
+            }
+          },
+          "DELETED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "deleted"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#Instance/members/status/target",
+      "value": "com.agent37.sandbox#InstanceStatus"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#InstanceAck/members/status/target",
+      "value": "com.agent37.sandbox#InstanceStatus"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#ResizeInstanceResponse/members/status/target",
+      "value": "com.agent37.sandbox#InstanceStatus"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#SleepInstanceResponse/members/status/target",
+      "value": "com.agent37.sandbox#InstanceStatus"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#UpdateInstanceResponse/members/status/target",
+      "value": "com.agent37.sandbox#InstanceStatus"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#InstanceNetworkAllowList/members/allow/traits",
+      "value": {
+        "smithy.api#required": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#InstanceNetworkAllowListAllowList/member/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#InstanceStatusReason/members/code/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#InstanceStatusReason/members/message/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#InstanceStatusReason/members/detail/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#InstanceStatusReason/members/at/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#SleepInstanceResponse/members/status_reason",
+      "value": {
+        "target": "com.agent37.sandbox#InstanceStatusReason",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#ForkInstanceRequestMetadataMap",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#ForkInstanceRequest/members/metadata/target",
+      "value": "com.agent37.sandbox#ForkInstanceRequestMetadataMap"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.agent37.sandbox#ForkInstanceRequestMetadata"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#ForkInstanceRequest/members/auto_delete_seconds",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#UpdateInstanceResponse/members/template_revision/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#UpdateInstanceResponse/members/template",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    }
+  ]
+}

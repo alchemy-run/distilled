@@ -1,0 +1,13 @@
+{
+  "description": "Align zero_trust#AccessInfrastructureTargetsBulkUpdate with distilled cloudflare/zero-trust bulkPutAccessInfrastructureTargets",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#BulkCreateAccessTargets/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

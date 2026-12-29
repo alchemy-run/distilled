@@ -25,9 +25,9 @@ session's events back:
 import { Effect, Layer } from "effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Anthropic from "@distilled.cloud/anthropic";
-import * as BetaAgents from "@distilled.cloud/anthropic/beta_agents";
-import * as BetaEnvironments from "@distilled.cloud/anthropic/beta_environments";
-import * as BetaSessions from "@distilled.cloud/anthropic/beta_sessions";
+import * as BetaAgents from "@distilled.cloud/anthropic/unstable/beta_agents";
+import * as BetaEnvironments from "@distilled.cloud/anthropic/unstable/beta_environments";
+import * as BetaSessions from "@distilled.cloud/anthropic/unstable/beta_sessions";
 
 // Every managed agents call names its beta.
 const anthropicBeta = ["managed-agents-2026-04-01"];
@@ -75,7 +75,6 @@ const program = Effect.gen(function* () {
 const Live = Layer.mergeAll(
   FetchHttpClient.layer,
   Anthropic.CredentialsFromEnv,
-  Anthropic.AnthropicProtocol,
 );
 
 program.pipe(Effect.provide(Live), Effect.runPromise);
@@ -101,6 +100,20 @@ carries `anthropic-version`: `2026-10-21` by default, or `ANTHROPIC_VERSION`.
 `Anthropic.credentials({ apiKey: Redacted.make(key), apiBaseUrl?, version? })` builds the same
 layer in code.
 
+Some endpoints take a bearer token and answer 401 to an API key: a self-hosted environment's
+worker endpoints (poll, acknowledge, heartbeat and list work) take the environment key, and
+the service-account and federation operations take an OAuth access token with the `org:admin`
+scope. Set `ANTHROPIC_AUTH_TOKEN` with `ANTHROPIC_API_KEY` unset (the key wins when both are
+set, as in Anthropic's own SDKs), or pass `Anthropic.credentials({ authToken })`: the token is
+sent as `Authorization: Bearer` and no `x-api-key` goes with it.
+
+A workload with no stored credential signs in by workload identity federation.
+`Anthropic.fromFederation({ identityToken, federationRuleId, organizationId })` reads the
+workload's own signed OIDC token, exchanges it at `/v1/oauth/token` for a short-lived access
+token, and reuses that until a minute before it expires. Every operation can then fail with
+`FederationTokenRefused` when the rule does not accept the token, or `FederationExchangeFailed`
+for any other failed exchange.
+
 Each operation also takes the request headers the spec declares as optional members:
 `anthropicBeta` (sent comma-separated as `anthropic-beta`), `anthropicWorkspaceId`,
 `anthropicUserProfileId`, and `anthropicVersion`, which overrides the version for one call.
@@ -115,15 +128,19 @@ One module per API area: `messages`, `models`, `files`, `skills`, `userProfiles`
 `betaMemoryStores`, `betaDeployments`, `betaOrganizations`, …), as the official SDKs put
 them under `client.beta`.
 
+A module that holds only beta routes is unstable: it is imported from
+`@distilled.cloud/anthropic/unstable/<module>`, for example
+`@distilled.cloud/anthropic/unstable/beta_messages`. Today every `beta*` module is one.
+
 Lists paginate with `.pages()` / `.items()`: models and message batches follow `last_id`
 while `has_more` is true, and every other list follows `next_page`.
 
 ## Files and binary responses
 
 `uploadFile` takes the file as a `Blob`, `Uint8Array` or `ArrayBuffer` and sends it as a
-multipart part. Downloads come back as a `Uint8Array`: `downloadFile`,
-`downloadSkillVersionContent`, `getPluginVersionContent`, and `getMessageBatchResults` (the
-`.jsonl` file; split it on newlines).
+multipart part. Downloads come back as `{ body, contentType }`: the bytes as a `Stream<Uint8Array>`
+read as they arrive (`Stream.mkUint8Array` collects them) and the response's `Content-Type`. They are `downloadFile`, `downloadSkillVersionContent`,
+`getPluginVersionContent`, and `getMessageBatchResults` (the `.jsonl` file; split it on newlines).
 
 ## Not supported
 

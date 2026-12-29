@@ -6,6 +6,7 @@ import type * as HttpClient from "effect/http/HttpClient";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -214,6 +215,7 @@ export type ClusterState =
   | "UPDATE_IN_PROGRESS"
   | "MODIFY_IN_PROGRESS"
   | "ROLLBACK_IN_PROGRESS"
+  | "PENDING_ROLLBACK"
   | "DELETE_IN_PROGRESS"
   | "DELETED"
   | "DEGRADED"
@@ -436,6 +438,7 @@ export const copyBackupToRegion: API.OperationMethod<
     CloudHsmServiceException,
     CloudHsmTagException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CopyBackupToRegion",
@@ -473,6 +476,7 @@ export const createCluster: API.OperationMethod<
     CloudHsmServiceException,
     CloudHsmTagException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateCluster",
@@ -508,6 +512,7 @@ export const createHsm: API.OperationMethod<
     CloudHsmResourceNotFoundException,
     CloudHsmServiceException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateHsm",
@@ -544,6 +549,7 @@ export const deleteBackup: API.OperationMethod<
     CloudHsmResourceNotFoundException,
     CloudHsmServiceException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBackup",
@@ -581,6 +587,7 @@ export const deleteCluster: API.OperationMethod<
     CloudHsmServiceException,
     CloudHsmTagException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteCluster",
@@ -617,6 +624,7 @@ export const deleteHsm: API.OperationMethod<
     CloudHsmResourceNotFoundException,
     CloudHsmServiceException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteHsm",
@@ -653,6 +661,7 @@ export const deleteResourcePolicy: API.OperationMethod<
     CloudHsmResourceNotFoundException,
     CloudHsmServiceException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteResourcePolicy",
@@ -696,6 +705,7 @@ export const describeBackups: API.PaginatedOperationMethod<
     CloudHsmServiceException,
     CloudHsmTagException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeBackups",
@@ -742,6 +752,7 @@ export const describeClusters: API.PaginatedOperationMethod<
     CloudHsmServiceException,
     CloudHsmTagException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeClusters",
@@ -781,6 +792,7 @@ export const getResourcePolicy: API.OperationMethod<
     CloudHsmResourceNotFoundException,
     CloudHsmServiceException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetResourcePolicy",
@@ -818,6 +830,7 @@ export const initializeCluster: API.OperationMethod<
     CloudHsmResourceNotFoundException,
     CloudHsmServiceException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "InitializeCluster",
@@ -861,6 +874,7 @@ export const listTags: API.PaginatedOperationMethod<
     CloudHsmServiceException,
     CloudHsmTagException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTags",
@@ -900,6 +914,7 @@ export const modifyBackupAttributes: API.OperationMethod<
     CloudHsmResourceNotFoundException,
     CloudHsmServiceException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ModifyBackupAttributes",
@@ -934,6 +949,7 @@ export const modifyCluster: API.OperationMethod<
     CloudHsmResourceNotFoundException,
     CloudHsmServiceException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ModifyCluster",
@@ -982,6 +998,7 @@ export const putResourcePolicy: API.OperationMethod<
     CloudHsmResourceNotFoundException,
     CloudHsmServiceException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutResourcePolicy",
@@ -1018,6 +1035,7 @@ export const restoreBackup: API.OperationMethod<
     CloudHsmResourceNotFoundException,
     CloudHsmServiceException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RestoreBackup",
@@ -1056,6 +1074,7 @@ export const tagResource: API.OperationMethod<
     CloudHsmServiceException,
     CloudHsmTagException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -1092,6 +1111,7 @@ export const untagResource: API.OperationMethod<
     CloudHsmServiceException,
     CloudHsmTagException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",

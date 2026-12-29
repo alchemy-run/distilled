@@ -1,0 +1,364 @@
+{
+  "description": "Auth0 answers every missing object with 404, which the spec types as one generic NotFound (and omits from UpdateRole, UpdateOrganization, UpdateResourceServer, DeleteRolePermissionAssignment), so callers cannot tell a missing client from a missing connection in a call that names both. Body `{ statusCode, error, message, errorCode? }`. Observed live on the test tenant, 2026-12-11, with ids that do not exist: GET/PATCH /clients/{id} -> 404 errorCode inexistent_client; GET/PATCH /client-grants/{id} -> 404 inexistent_client_grant; GET/PATCH /resource-servers/{id or URL-encoded identifier} and POST /roles/{id}/permissions naming a missing API -> 404 inexistent_resource_server; GET/PATCH /connections/{id}, GET/PATCH /connections/{id}/clients, POST /organizations/{id}/enabled_connections and PATCH .../enabled_connections/{connectionId} naming a missing connection -> 404 inexistent_connection; GET/DELETE /roles/{id}, GET/DELETE /roles/{id}/permissions -> 404 'The role does not exist.' and PATCH /roles/{id} -> 404 'No such role.', no errorCode; GET/PATCH/DELETE /organizations/{id} and GET /organizations/name/{name} -> 404 'No organization found by that id or name', GET /organizations/{id}/enabled_connections and DELETE .../enabled_connections/{connectionId} -> 404 'No organization found by that id', no errorCode. DELETE /clients, /client-grants, /resource-servers and /connections on a missing id answer 204, so their delete operations get no tag.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ClientNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The client (application) does not exist: 404 `inexistent_client`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/errorCode": "inexistent_client"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ClientGrantNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The client grant does not exist: 404 `inexistent_client_grant`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/errorCode": "inexistent_client_grant"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ResourceServerNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The resource server (API) does not exist, by id or identifier: 404 `inexistent_resource_server`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/errorCode": "inexistent_resource_server"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ConnectionNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The connection does not exist: 404 `inexistent_connection`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/errorCode": "inexistent_connection"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#RoleNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The role does not exist: 404 with no `errorCode`, message \"The role does not exist.\" (PATCH says \"No such role.\").",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": "The role does not exist."
+            },
+            {
+              "status": 404,
+              "message": "No such role."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#OrganizationNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The organization does not exist: 404 with no `errorCode`, message \"No organization found by that id or name\" (sub-resources: \"No organization found by that id\").",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "includes": "No organization found by that id"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetClientsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#ClientNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchClientsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#ClientNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetClientGrant/errors/-",
+      "value": {
+        "target": "com.auth0.api#ClientGrantNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchClientGrantsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#ClientGrantNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetResourceServersById/errors/-",
+      "value": {
+        "target": "com.auth0.api#ResourceServerNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchResourceServersById/errors/-",
+      "value": {
+        "target": "com.auth0.api#ResourceServerNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostRolePermissionAssignment/errors/-",
+      "value": {
+        "target": "com.auth0.api#ResourceServerNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetConnectionsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchConnectionsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetConnectionClients/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchClients/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostEnabledConnections/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchEnabledConnectionsByConnectionId/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetRolesById/errors/-",
+      "value": {
+        "target": "com.auth0.api#RoleNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchRolesById/errors/-",
+      "value": {
+        "target": "com.auth0.api#RoleNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteRolesById/errors/-",
+      "value": {
+        "target": "com.auth0.api#RoleNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetRolePermission/errors/-",
+      "value": {
+        "target": "com.auth0.api#RoleNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostRolePermissionAssignment/errors/-",
+      "value": {
+        "target": "com.auth0.api#RoleNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteRolePermissionAssignment/errors/-",
+      "value": {
+        "target": "com.auth0.api#RoleNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetOrganizationsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetNameByName/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchOrganizationsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteOrganizationsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetEnabledConnections/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostEnabledConnections/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchEnabledConnectionsByConnectionId/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteEnabledConnectionsByConnectionId/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    }
+  ]
+}

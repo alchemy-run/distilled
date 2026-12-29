@@ -1,0 +1,22 @@
+{
+  "description": "Align r2#BucketsCorsUpdate with distilled cloudflare/r2 putBucketCors",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.r2#ReplaceBucketCors/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.r2#NoSuchBucket"
+        },
+        {
+          "target": "com.cloudflare.r2#InvalidRoute"
+        }
+      ]
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.r2#ReplaceBucketCorsRequest/members/cfR2Jurisdiction",
+      "path": "/shapes/com.cloudflare.r2#ReplaceBucketCorsRequest/members/jurisdiction"
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "description": "App operations the official TypeScript SDK (`@archildata/postgres` over `disk/internal/apps`) calls but the published OpenAPI document omits: the app catalog and app instances, such as Postgres databases. Shapes are copied from `@archildata/api-types@0.0.129`. Merged into the published spec by scripts/convert.ts; a path the published spec already has wins.",
+  "paths": {
+    "/api/apps": {
+      "get": {
+        "operationId": "listApps",
+        "summary": "List apps",
+        "description": "Lists the apps an instance can be created from, with the params each one takes. The catalog is the same for every account, so this needs no credentials.\n",
+        "tags": ["Apps"],
+        "responses": {
+          "200": {
+            "description": "Apps",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AppListApiResponse" }
+              }
+            }
+          },
+          "500": { "$ref": "#/components/responses/InternalError" }
+        }
+      }
+    },
+    "/api/apps/{app}/instances": {
+      "get": {
+        "operationId": "listAppInstancesOfApp",
+        "summary": "List an app's instances",
+        "description": "Lists the account's instances of the app, without secrets.\n",
+        "tags": ["Apps"],
+        "parameters": [
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "description": "App ID, such as `postgres`",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "App instances",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AppInstanceListApiResponse" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "500": { "$ref": "#/components/responses/InternalError" }
+        }
+      },
+      "post": {
+        "operationId": "createAppInstance",
+        "summary": "Create an app instance",
+        "description": "Creates an instance of the app: a disk of its own and the services the app runs on it. Returns once they exist, without waiting for the services to start. The response includes the outputs' secrets, such as a database password.\n",
+        "tags": ["Apps"],
+        "parameters": [
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "description": "App ID, such as `postgres`",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateAppInstanceRequest" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "App instance created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AppInstanceApiResponse" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/ValidationError" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "409": {
+            "description": "An instance of this app already has this name",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          },
+          "500": { "$ref": "#/components/responses/InternalError" }
+        }
+      }
+    },
+    "/api/app-instances": {
+      "get": {
+        "operationId": "listAppInstances",
+        "summary": "List app instances",
+        "description": "Lists the account's instances of every app, without secrets.\n",
+        "tags": ["Apps"],
+        "responses": {
+          "200": {
+            "description": "App instances",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AppInstanceListApiResponse" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "500": { "$ref": "#/components/responses/InternalError" }
+        }
+      }
+    },
+    "/api/app-instances/{instance_id}": {
+      "get": {
+        "operationId": "getAppInstance",
+        "summary": "Get an app instance",
+        "description": "Returns an app instance. With `include_secrets=true` its outputs include their secrets, which an API key needs the `app:secrets:read:{instance_id}` permission for.\n",
+        "tags": ["Apps"],
+        "parameters": [
+          {
+            "name": "instance_id",
+            "in": "path",
+            "required": true,
+            "description": "App instance ID (format `app-{uuid}`)",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "include_secrets",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "boolean" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "App instance",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AppInstanceApiResponse" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": {
+            "description": "The API key may not read this instance's secrets",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "500": { "$ref": "#/components/responses/InternalError" }
+        }
+      },
+      "delete": {
+        "operationId": "deleteAppInstance",
+        "summary": "Delete an app instance",
+        "description": "Deletes an app instance with its disk and services.\n",
+        "tags": ["Apps"],
+        "parameters": [
+          {
+            "name": "instance_id",
+            "in": "path",
+            "required": true,
+            "description": "App instance ID (format `app-{uuid}`)",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "App instance deleted" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "500": { "$ref": "#/components/responses/InternalError" }
+        }
+      }
+    }
+  },
+  "schemas": {
+    "AppParam": {
+      "type": "object",
+      "required": ["name", "title", "type"],
+      "properties": {
+        "name": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["string", "bool", "secret", "enum"] },
+        "default": { "description": "Value used when the param is omitted." },
+        "generated": {
+          "type": "boolean",
+          "description": "A secret generated when the param is omitted."
+        },
+        "advanced": {
+          "type": "boolean",
+          "description": "A param clients can tuck away, such as under an Advanced section."
+        },
+        "options": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "An enum param's values; any other value is rejected."
+        }
+      }
+    },
+    "App": {
+      "type": "object",
+      "required": ["id", "title", "description", "params"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "params": { "type": "array", "items": { "$ref": "#/components/schemas/AppParam" } }
+      }
+    },
+    "AppListApiResponse": {
+      "type": "object",
+      "required": ["success", "data"],
+      "properties": {
+        "success": { "type": "boolean" },
+        "data": {
+          "type": "object",
+          "required": ["apps"],
+          "properties": {
+            "apps": { "type": "array", "items": { "$ref": "#/components/schemas/App" } }
+          }
+        }
+      }
+    },
+    "CreateAppInstanceRequest": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Optional; unique among the account's live instances of the app. 1-63 letters, digits, hyphens or underscores."
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "The app's params; omitted ones take their defaults."
+        }
+      }
+    },
+    "AppInstance": {
+      "type": "object",
+      "required": ["id", "app", "outputs", "status", "created_at"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "app": { "type": "string" },
+        "params": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "The app's params, without secrets, for an app that takes any."
+        },
+        "outputs": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "Values a client connects with, such as a database's host and username. Secrets among them, such as its password, are included only in the create response and in a get with `include_secrets=true`."
+        },
+        "status": {
+          "type": "string",
+          "description": "The live state of the instance's services: `running` when every service runs, else the state of one that does not, such as `pending`, `paused` or `stopped`. A running instance stops when idle and starts again on the next connection."
+        },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "AppInstanceApiResponse": {
+      "type": "object",
+      "required": ["success", "data"],
+      "properties": {
+        "success": { "type": "boolean" },
+        "data": { "$ref": "#/components/schemas/AppInstance" }
+      }
+    },
+    "AppInstanceListApiResponse": {
+      "type": "object",
+      "required": ["success", "data"],
+      "properties": {
+        "success": { "type": "boolean" },
+        "data": {
+          "type": "object",
+          "required": ["instances"],
+          "properties": {
+            "instances": {
+              "type": "array",
+              "items": { "$ref": "#/components/schemas/AppInstance" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

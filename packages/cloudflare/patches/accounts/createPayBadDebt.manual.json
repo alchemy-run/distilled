@@ -1,0 +1,72 @@
+{
+  "description": "openapi.json leaves out POST /accounts/{account_id}/pay-bad-debt, which the SDK exported as createPayBadDebt before the OpenAPI move. Evidence: the official docs page frozen in specs/spec-mirror-cloudflare/specs/api/resources/accounts/subresources/pay_bad_debt/methods/create/index.md. An unauthenticated call on 2026-12-13 answers 9106 (missing auth headers) on POST …/pay-bad-debt, while a made-up route under the same prefix (GET /accounts/{id}/no-such-route-xyz) answers 10404 No route for that URI, so the route exists. Operation and shapes copied from the SDK's model before the move, so the export name and types stay the same.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.accounts#CreatePayBadDebt",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.cloudflare.accounts#CreatePayBadDebtRequest"
+        },
+        "output": {
+          "target": "com.cloudflare.accounts#CreatePayBadDebtResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/accounts/{account_id}/pay-bad-debt",
+            "code": 200
+          },
+          "smithy.api#documentation": "Pays outstanding bad debt for an account. Discovers all debt automatically and handles invoice deduplication."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.accounts#CreatePayBadDebtRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "account_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Identifier",
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {}
+            }
+          },
+          "payment_method_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The payment method to use. If omitted, the default payment method is used."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.accounts#CreatePayBadDebtResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "client_secret": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The Stripe client secret for frontend payment confirmation.",
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {},
+          "smithy.api#documentation": "Unwrapped `result` payload of the Cloudflare v4 response envelope."
+        }
+      }
+    }
+  ]
+}

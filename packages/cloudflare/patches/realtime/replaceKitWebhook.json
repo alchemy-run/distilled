@@ -1,0 +1,17 @@
+{
+  "description": "Align realtime_kit#WebhooksReplaceWebhook with distilled cloudflare/realtime-kit replaceWebhookWebhook",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#ReplaceKitWebhook/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.realtime#RealtimeKitWebhookNotFound"
+        },
+        {
+          "target": "com.cloudflare.realtime#Forbidden"
+        }
+      ]
+    }
+  ]
+}

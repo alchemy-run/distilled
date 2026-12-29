@@ -1,0 +1,39 @@
+{
+  "description": "Android and iOS instance creation takes `spec.tunnelHeaders`, which the spec leaves out; the official TypeScript SDK declares it on both (limrun-inc/typescript-sdk@1b7fd5d src/resources/android-instances.ts and ios-instances.ts, `Spec.tunnelHeaders`). Observed on 2026-12-04, `POST /v1/ios_instances` and `POST /v1/android_instances` with `jurisdiction: \"zz\"`: an unknown spec field (`bogusField: 1`) and `tunnelHeaders: {\"X-Probe\":\"1\"}` both reached the jurisdiction check (400 `{\"message\":\"unknown jurisdiction \\\"zz\\\"; accepted values are us, eu and as\"}`), while `tunnelHeaders: 3` answered 400 `Invalid request body`, so the field is read as a string map.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#TunnelHeadersMap",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PostV1AndroidInstancesRequestSpec/members/tunnelHeaders",
+      "value": {
+        "target": "com.limrun#TunnelHeadersMap",
+        "traits": {
+          "smithy.api#documentation": "HTTP headers the instance adds, next to `Limrun-Instance-Id`, to every inspected request it sends through a tunnel, so a service behind one shared tunnel can tell instances apart. The network capture shows them, so do not put secrets here."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PostV1IosInstancesRequestSpec/members/tunnelHeaders",
+      "value": {
+        "target": "com.limrun#TunnelHeadersMap",
+        "traits": {
+          "smithy.api#documentation": "HTTP headers the instance adds, next to `Limrun-Instance-Id`, to every inspected request it sends through a tunnel, so a service behind one shared tunnel can tell instances apart. The network capture shows them, so do not put secrets here."
+        }
+      }
+    }
+  ]
+}

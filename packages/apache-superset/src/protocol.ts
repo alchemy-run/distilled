@@ -1,12 +1,8 @@
-import type * as API from "@distilled.cloud/core/api";
-import type { API_ERRORS, ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
-import { makeRestProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
-import type { SdkError } from "@distilled.cloud/core/sdk-error";
 /**
  * ApacheSupersetProtocol -- hand-written.
  *
  * Apache Superset speaks plain bearer-authenticated JSON REST (no response
- * envelope), so the whole protocol is one `makeRestProtocol` call from
+ * envelope), so the whole protocol is one `restProtocol` call from
  * `core/protocol-rest`:
  *
  *   request:  credentials -> `Authorization: Bearer <apiKey>` + instance origin
@@ -19,42 +15,62 @@ import type { SdkError } from "@distilled.cloud/core/sdk-error";
  *             shared HTTP-status classes, then
  *             {@link UnknownApacheSupersetError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
-import type * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import { Credentials, type Config } from "./credentials.ts";
-import { UnknownApacheSupersetError, ApacheSupersetParseError } from "./errors.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
+import {
+  UnknownApacheSupersetError,
+  ApacheSupersetParseError,
+  type ApacheSupersetServiceError,
+} from "./errors.ts";
 
 /**
- * Error channel shared by every generated Apache Superset operation.
- * Generated service files annotate operations with
+ * What every generated Apache Superset operation fails with besides its own
+ * errors: the service's errors, the protocol's, and what resolving the
+ * credentials fails with. Generated service files annotate operations with
  * `API.OperationMethod<I, O, ApacheSupersetOpError, ApacheSupersetOpContext>`
  * explicitly so the compiler never infers these back out of the schema
  * generics.
  */
 export type ApacheSupersetOpError =
-  | InstanceType<(typeof API_ERRORS)[number]>
-  | UnknownApacheSupersetError
-  | ConfigError
-  | HttpClientError.HttpClientError
-  | ApacheSupersetParseError
-  | InvalidInput
-  | SdkError;
+  | ApacheSupersetServiceError
+  | ErrorOf<typeof ApacheSupersetProtocol | typeof ApacheSupersetPublicProtocol>;
 
-/** Context (requirements) shared by every generated Apache Superset operation. */
+/** Context (requirements) of every Apache Superset operation that sends credentials. */
 export type ApacheSupersetOpContext = Credentials | HttpClient.HttpClient;
 
-export const ApacheSupersetProtocol: Layer.Layer<API.Protocol> =
-  /*@__PURE__*/ makeRestProtocol<Config>({
-    // The Credentials service holds an effect -- resolving it here (per
-    // request, on the calling fiber) picks up context-provided credentials.
-    credentials: /*@__PURE__*/ Effect.flatMap(Credentials, (resolve) => resolve),
-    baseUrl: (creds) => creds.apiBaseUrl,
-    headers: (creds) => ({
-      Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
-    }),
-    unknownError: (info) => new UnknownApacheSupersetError(unknownErrorProps(info)),
-    parseError: ({ body, cause }) => new ApacheSupersetParseError({ body, cause }),
-  });
+/** Context of the operations the spec marks public, which send no credentials. */
+export type ApacheSupersetPublicOpContext = HttpClient.HttpClient;
+
+const failures = {
+  unknownError: (info: RestErrorInfo) => new UnknownApacheSupersetError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) =>
+    new ApacheSupersetParseError({ body, cause }),
+};
+
+export const ApacheSupersetProtocol = /*@__PURE__*/ restProtocol({
+  // The Credentials service holds an effect -- resolving it here (per
+  // request, on the calling fiber) picks up context-provided credentials.
+  credentials: /*@__PURE__*/ Effect.flatten(Credentials),
+  baseUrl: (creds) => creds.apiBaseUrl,
+  headers: (creds) => ({
+    Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
+  }),
+  ...failures,
+});
+
+export const ApacheSupersetPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...failures,
+});

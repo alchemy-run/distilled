@@ -1,17 +1,18 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn Smithy JSON models in .generated-specs into Effect SDKs.
  *
  *   machines.json  → src/services/machines.ts   FlyIoProtocol (Machines REST)
- *   sprites.json   → src/services/sprites.ts    SpritesProtocol (mint from FLY_API_TOKEN)
+ *   sprites.json   → src/services/sprites.ts    SpritesProtocol (SpritesCredentials token)
  *   mpg.json       → src/services/mpg.ts        FlyApiProtocol (api.fly.io REST)
  *
  * Patches and model stamps apply in scripts/convert.ts. Generate only
  * compiles the already-patched Smithy models. The GraphQL Query SDK
  * (src/graphql.ts) comes from scripts/generate-graphql.ts, which runs first.
  */
-import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
+import { errorCategories, type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,
   NULLABLE_TRAIT,
@@ -30,6 +31,12 @@ const CORE_ERROR_CLASSES = [
   "UnprocessableEntity",
 ];
 
+/** The errors declared on the service: the list `src/errors.ts` exports. */
+const SERVICE_ERRORS = "FlyIoServiceErrors";
+
+/** Every name a generated module can import from `../errors.ts`, sorted. */
+const ERROR_IMPORTS = [...CORE_ERROR_CLASSES, SERVICE_ERRORS].sort();
+
 const namespaceOf = (model: any): string => {
   for (const id of Object.keys(model.shapes ?? {})) {
     const ns = String(id).split("#")[0] ?? "";
@@ -39,9 +46,9 @@ const namespaceOf = (model: any): string => {
 };
 
 const pruneCoreErrorImport = (code: string): string => {
-  const importLine = `import { ${CORE_ERROR_CLASSES.join(", ")} } from "../errors.ts";`;
+  const importLine = `import { ${ERROR_IMPORTS.join(", ")} } from "../errors.ts";`;
   const rest = code.replace(importLine, "");
-  const used = CORE_ERROR_CLASSES.filter((n) => new RegExp(`\\b${n}\\b`).test(rest));
+  const used = ERROR_IMPORTS.filter((n) => new RegExp(`\\b${n}\\b`).test(rest));
   return code.replace(
     importLine,
     used.length
@@ -50,18 +57,33 @@ const pruneCoreErrorImport = (code: string): string => {
   );
 };
 
+const hasNoAuthOperation = (model: any): boolean =>
+  Object.values(model.shapes ?? {}).some((shape: any) => {
+    const auth = shape?.type === "operation" ? shape.traits?.["smithy.api#auth"] : undefined;
+    return Array.isArray(auth) && auth.length === 0;
+  });
+
+const hasCategorizedError = (model: any): boolean =>
+  Object.entries(model.shapes ?? {}).some(
+    ([id, shape]: [string, any]) =>
+      shape?.traits?.["smithy.api#error"] !== undefined &&
+      !CORE_ERROR_CLASSES.includes(id.split("#")[1] ?? "") &&
+      errorCategories(shape.traits).length > 0,
+  );
+
 const restSpec = (opts: {
   protocol: string;
   contextType: string;
   errorType: string;
   sourceNote: string;
   pagination?: boolean;
-  /** Surface sensitive strings as `string | Redacted`. */
-  sensitiveTs?: boolean;
-  /** Type httpPayload Blob members as `Uint8Array | string` (Sprites writeFile / exec stdin). */
-  blobBody?: boolean;
+  /** Sprites error bodies are `oneOf` object unions; the rest are primitive. */
+  unionStyle?: SdkSpec["unionStyle"];
+  traitProtocol?: { trait: string; protocol: string; framing: string };
+  noAuth?: { protocol: string; contextType: string };
 }): SdkSpec => ({
-  unionStyle: "primitive",
+  unionStyle: opts.unionStyle ?? "primitive",
+  ...(opts.traitProtocol ? { streams: true } : {}),
   nullableTrait: NULLABLE_TRAIT,
   sourceNote: opts.sourceNote,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
@@ -76,19 +98,6 @@ const restSpec = (opts: {
   memberTraitPipes: {
     "smithy.api#sensitive": "T.SensitiveValue",
   },
-  ...(opts.sensitiveTs || opts.blobBody
-    ? {
-        memberTsType: (m: { traits?: Record<string, unknown>; nullable?: boolean }) => {
-          if (opts.sensitiveTs && "smithy.api#sensitive" in (m.traits ?? {})) {
-            return `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`;
-          }
-          if (opts.blobBody && "smithy.api#httpPayload" in (m.traits ?? {})) {
-            return "Uint8Array | string";
-          }
-          return undefined;
-        },
-      }
-    : {}),
   errors: {
     override: ({ name }) => (CORE_ERROR_CLASSES.includes(name) ? [] : undefined),
   },
@@ -106,23 +115,42 @@ const restSpec = (opts: {
     contextType: opts.contextType,
     commonErrorType: opts.errorType,
     commonErrorClasses: [],
+    serviceErrors: SERVICE_ERRORS,
     protocol: opts.protocol,
     retry: "Retry.Retry",
+    ...(opts.noAuth ? { noAuth: opts.noAuth } : {}),
+    ...(opts.traitProtocol
+      ? {
+          overrides: ({ op }) =>
+            op.def.traits?.[opts.traitProtocol!.trait] !== undefined
+              ? { protocol: opts.traitProtocol!.protocol }
+              : undefined,
+          extraConfig: ({ op }) =>
+            op.def.traits?.[opts.traitProtocol!.trait] !== undefined
+              ? [`framing: ${opts.traitProtocol!.framing}`]
+              : [],
+        }
+      : {}),
   },
-  header: ({ hasPaginated }) =>
+  header: ({ hasPaginated, model }) =>
     `// AUTO-GENERATED by scripts/generate.ts from .generated-specs. Do not edit.\n` +
     `import * as S from "@distilled.cloud/core/schema-lite";\n` +
     `import * as API from "@distilled.cloud/core/api";\n` +
+    (hasCategorizedError(model) ? `import * as C from "@distilled.cloud/core/category";\n` : "") +
     `import * as T from "../traits.ts";\n` +
     `import {\n` +
     `  ${opts.protocol},\n` +
+    (opts.traitProtocol ? `  ${opts.traitProtocol.protocol},\n` : "") +
+    (opts.noAuth && hasNoAuthOperation(model)
+      ? `  ${opts.noAuth.protocol},\n  type ${opts.noAuth.contextType},\n`
+      : "") +
     `  type ${opts.errorType},\n` +
     `  type ${opts.contextType},\n` +
     `} from "../protocol.ts";\n` +
     (hasPaginated && opts.pagination
       ? `import { paginateCursor } from "../pagination.ts";\n`
       : "") +
-    `import { ${CORE_ERROR_CLASSES.join(", ")} } from "../errors.ts";\n` +
+    `import { ${ERROR_IMPORTS.join(", ")} } from "../errors.ts";\n` +
     `import * as Retry from "../retry.ts";\n\n` +
     `export type { ${opts.errorType}, ${opts.contextType} };\n\n`,
   postProcess: (code) => {
@@ -143,7 +171,8 @@ const machinesSpec = restSpec({
   contextType: "FlyIoOpContext",
   errorType: "FlyIoOpError",
   sourceNote: ".generated-specs",
-  sensitiveTs: true,
+  pagination: true,
+  noAuth: { protocol: "FlyIoPublicProtocol", contextType: "FlyIoPublicOpContext" },
 });
 
 runGeneratorCli({
@@ -161,8 +190,12 @@ runGeneratorCli({
         errorType: "SpritesOpError",
         sourceNote: ".generated-specs (sprites OpenAPI)",
         pagination: true,
-        sensitiveTs: true,
-        blobBody: true,
+        unionStyle: "untagged",
+        traitProtocol: {
+          trait: "com.distilled.flyio#execFrames",
+          protocol: "SpritesExecProtocol",
+          framing: "T.execFrames",
+        },
       });
     }
     if (ns === "com.flyio.mpg") {
@@ -171,7 +204,6 @@ runGeneratorCli({
         contextType: "FlyIoOpContext",
         errorType: "FlyIoOpError",
         sourceNote: ".generated-specs (mpg UI-EX OpenAPI)",
-        sensitiveTs: true,
       });
     }
     return machinesSpec;

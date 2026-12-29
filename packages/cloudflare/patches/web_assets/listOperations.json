@@ -1,0 +1,14 @@
+{
+  "description": "Align api_gateway#OperationsList with distilled cloudflare/api-gateway listOperations",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.web_assets#ListOperations/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.web_assets#Forbidden"
+        }
+      ]
+    }
+  ]
+}

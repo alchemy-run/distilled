@@ -1,0 +1,15 @@
+{
+  "description": "POST /databases/{uuid}/imports/uploads and POST /services/{uuid}/databases/{database_uuid}/imports/uploads take the backup chunk as the multipart part `file` (`DatabaseImportUpload.file`, `format: binary`). The Coolify convert does not enable `binaryTypes`, so the member becomes a `String` and a caller cannot send the bytes or the file name that the server checks for a backup extension. Type it as a `Blob`, so the multipart encoder sends it as a file part. Evidence: the spec itself (`DatabaseImportUpload.file` is `type: string, format: binary`, spec-mirror-coolify 425d635).",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.coolify.api#UploadDatabaseImportRequest/members/file/target",
+      "value": "smithy.api#Blob"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.coolify.api#UploadServiceDatabaseImportRequest/members/file/target",
+      "value": "smithy.api#Blob"
+    }
+  ]
+}

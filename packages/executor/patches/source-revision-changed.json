@@ -1,0 +1,26 @@
+{
+  "description": "appManagement.commit against an expected revision that is no longer the working branch's head answers 409 with SourceError and reason \"conflict\", not AppVersionChanged, so it is typed apart from the other SourceError reasons (observed 2026-12-02 on executor-selfhost 2.0.0-beta.79).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.executor.api#SourceRevisionChanged",
+      "value": {
+        "type": "structure",
+        "members": { "message": { "target": "smithy.api#String" } },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The app's source changed since it was read. Read the latest source, reapply the change, then commit against the new revision.",
+          "com.distilled.openapi#errorMatchers": [
+            { "status": 409, "body": { "/_tag": "SourceError", "/reason": "conflict" } }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.executor.api#AppManagementCommit/errors/-",
+      "value": { "target": "com.executor.api#SourceRevisionChanged" }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "description": "Align vectorize#IndexesMetadataIndexCreate with distilled cloudflare/vectorize createIndexMetadataIndex",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.vectorize#CreateMetadataIndex/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.vectorize#NotFound"
+        },
+        {
+          "target": "com.cloudflare.vectorize#MetadataIndexAlreadyExists"
+        },
+        {
+          "target": "com.cloudflare.vectorize#MetadataIndexInvalidType"
+        }
+      ]
+    }
+  ]
+}

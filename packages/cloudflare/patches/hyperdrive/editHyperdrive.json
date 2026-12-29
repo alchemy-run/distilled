@@ -1,0 +1,23 @@
+{
+  "description": "Align hyperdrive#ConfigsEdit with distilled cloudflare/hyperdrive patchConfig",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.hyperdrive#EditHyperdrive/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.hyperdrive#PrivateHostNotAllowed"
+        },
+        {
+          "target": "com.cloudflare.hyperdrive#HyperdriveConfigNotFound"
+        },
+        {
+          "target": "com.cloudflare.hyperdrive#InvalidObjectIdentifier"
+        },
+        {
+          "target": "com.cloudflare.hyperdrive#MethodNotAllowed"
+        }
+      ]
+    }
+  ]
+}

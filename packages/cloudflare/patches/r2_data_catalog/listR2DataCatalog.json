@@ -1,0 +1,14 @@
+{
+  "description": "Align r2_data_catalog#List with distilled cloudflare/r2-data-catalog listR2DataCatalogs",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.r2_data_catalog#ListR2DataCatalog/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.r2_data_catalog#InvalidRoute"
+        }
+      ]
+    }
+  ]
+}

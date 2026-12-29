@@ -5,6 +5,7 @@
  * using the category system. This module provides base error types and utilities
  * that are used across all SDKs.
  */
+
 import * as Duration from "effect/Duration";
 import * as Category from "./category.ts";
 import * as Schema from "./schema-lite-typed.ts";
@@ -217,6 +218,16 @@ export const DEFAULT_ERROR_STATUSES = /*@__PURE__*/ new Set([401, 429, 500, 502,
  * stale field on the instance and pollute serialized output.
  */
 export const RETRYABLE_HTTP_STATUSES = /*@__PURE__*/ new Set([408, 423, 429, 500, 502, 503, 504]);
+
+/**
+ * Whether a 5xx status that no declared error class matched is a server
+ * fault worth a retry, and so becomes {@link InternalServerError}. 501 (Not
+ * Implemented) and 505 (HTTP Version Not Supported) say the server can never
+ * serve this request; protocols send them to their unknown error, which
+ * carries the status and is not retried.
+ */
+export const isRetryableServerStatus = (status: number): boolean =>
+  status >= 500 && status !== 501 && status !== 505;
 
 /**
  * All common API error classes.

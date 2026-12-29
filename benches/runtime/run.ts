@@ -11,6 +11,7 @@
  * Case names are `provider/service/op/stage`. See README.md for what each
  * stage measures and how to read the table.
  */
+
 import { awsCases } from "./src/aws.ts";
 import { baselineCases } from "./src/baseline.ts";
 import { cloudflareCases } from "./src/cloudflare.ts";

@@ -1,0 +1,14 @@
+{
+  "description": "Align zero_trust#TunnelsWarpConnectorList with distilled cloudflare/zero-trust listTunnelWarpConnectors",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.mesh#ListNodes/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.mesh#Forbidden"
+        }
+      ]
+    }
+  ]
+}

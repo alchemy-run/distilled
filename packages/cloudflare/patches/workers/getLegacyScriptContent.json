@@ -1,0 +1,14 @@
+{
+  "description": "Align workers#ScriptsContentGet with distilled cloudflare/workers getScriptContent",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#GetLegacyScriptContent/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#WorkerNotFound"
+        }
+      ]
+    }
+  ]
+}

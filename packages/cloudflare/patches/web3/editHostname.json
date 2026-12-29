@@ -1,0 +1,17 @@
+{
+  "description": "Align web3#HostnamesEdit with distilled cloudflare/web3 patchHostname",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.web3#EditHostname/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.web3#Web3HostnameNotFound"
+        },
+        {
+          "target": "com.cloudflare.web3#Forbidden"
+        }
+      ]
+    }
+  ]
+}

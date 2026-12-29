@@ -1,0 +1,17 @@
+{
+  "description": "Align acm#CustomTrustStoreList with distilled cloudflare/acm listCustomTrustStores",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.acm#ListCustomTrustStore/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.acm#AdvancedCertificateManagerRequired"
+        },
+        {
+          "target": "com.cloudflare.acm#Forbidden"
+        }
+      ]
+    }
+  ]
+}

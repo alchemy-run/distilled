@@ -1,0 +1,10 @@
+{
+  "description": "The command router JWT is a credential: `withTaskCommandRouter` (src/credentials.ts) sends it as `authorization: Bearer <jwt>` to the task's command router, which serves exec, stdio and the file system of the task to whoever holds it. Mark it sensitive so it comes back Redacted.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.modal.task#TaskGetCommandRouterAccessResponse/members/jwt/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

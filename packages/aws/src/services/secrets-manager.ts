@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -209,8 +210,8 @@ export interface BatchGetSecretValueRequest {
 }
 export type SecretNameType = string;
 export type SecretVersionIdType = string;
-export type SecretBinaryType = Uint8Array | redacted.Redacted<Uint8Array>;
-export type SecretStringType = string | redacted.Redacted<string>;
+export type SecretBinaryType = redacted.Redacted<Uint8Array>;
+export type SecretStringType = redacted.Redacted<string>;
 export type SecretVersionStageType = string;
 export type SecretVersionStagesType = string[];
 export type CreatedDateType = Date;
@@ -218,8 +219,8 @@ export interface SecretValueEntry {
   ARN?: string | undefined;
   Name?: string | undefined;
   VersionId?: string | undefined;
-  SecretBinary?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
-  SecretString?: string | redacted.Redacted<string> | undefined;
+  SecretBinary?: redacted.Redacted<Uint8Array> | undefined;
+  SecretString?: redacted.Redacted<string> | undefined;
   VersionStages?: string[] | undefined;
   CreatedDate?: Date | undefined;
 }
@@ -268,8 +269,8 @@ export interface CreateSecretRequest {
   ClientRequestToken?: string | undefined;
   Description?: string | undefined;
   KmsKeyId?: string | undefined;
-  SecretBinary?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
-  SecretString?: string | redacted.Redacted<string> | undefined;
+  SecretBinary?: redacted.Redacted<Uint8Array> | undefined;
+  SecretString?: redacted.Redacted<string> | undefined;
   Tags?: Tag[] | undefined;
   AddReplicaRegions?: ReplicaRegionType[] | undefined;
   ForceOverwriteReplicaSecret?: boolean | undefined;
@@ -403,9 +404,9 @@ export interface GetRandomPasswordRequest {
   IncludeSpace?: boolean | undefined;
   RequireEachIncludedType?: boolean | undefined;
 }
-export type RandomPasswordType = string | redacted.Redacted<string>;
+export type RandomPasswordType = redacted.Redacted<string>;
 export interface GetRandomPasswordResponse {
-  RandomPassword?: string | redacted.Redacted<string> | undefined;
+  RandomPassword?: redacted.Redacted<string> | undefined;
 }
 export interface GetResourcePolicyRequest {
   SecretId: string;
@@ -427,8 +428,8 @@ export interface GetSecretValueResponse {
   ARN?: string | undefined;
   Name?: string | undefined;
   VersionId?: string | undefined;
-  SecretBinary?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
-  SecretString?: string | redacted.Redacted<string> | undefined;
+  SecretBinary?: redacted.Redacted<Uint8Array> | undefined;
+  SecretString?: redacted.Redacted<string> | undefined;
   VersionStages?: string[] | undefined;
   CreatedDate?: Date | undefined;
 }
@@ -520,14 +521,14 @@ export interface PutResourcePolicyResponse {
   Name?: string | undefined;
   PolicyName?: string | undefined;
 }
-export type RotationTokenType = string | redacted.Redacted<string>;
+export type RotationTokenType = redacted.Redacted<string>;
 export interface PutSecretValueRequest {
   SecretId: string;
   ClientRequestToken?: string | undefined;
-  SecretBinary?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
-  SecretString?: string | redacted.Redacted<string> | undefined;
+  SecretBinary?: redacted.Redacted<Uint8Array> | undefined;
+  SecretString?: redacted.Redacted<string> | undefined;
   VersionStages?: string[] | undefined;
-  RotationToken?: string | redacted.Redacted<string> | undefined;
+  RotationToken?: redacted.Redacted<string> | undefined;
 }
 export interface PutSecretValueResponse {
   ARN?: string | undefined;
@@ -596,8 +597,8 @@ export interface UpdateSecretRequest {
   ClientRequestToken?: string | undefined;
   Description?: string | undefined;
   KmsKeyId?: string | undefined;
-  SecretBinary?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
-  SecretString?: string | redacted.Redacted<string> | undefined;
+  SecretBinary?: redacted.Redacted<Uint8Array> | undefined;
+  SecretString?: redacted.Redacted<string> | undefined;
   Type?: string | undefined;
 }
 export interface UpdateSecretResponse {
@@ -679,6 +680,7 @@ export const associateCrossAccountReplica: API.OperationMethod<
     LimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateCrossAccountReplica",
@@ -740,6 +742,7 @@ export const batchGetSecretValue: API.PaginatedOperationMethod<
     InvalidRequestException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetSecretValue",
@@ -794,6 +797,7 @@ export const cancelRotateSecret: API.OperationMethod<
     InvalidRequestException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelRotateSecret",
@@ -900,6 +904,7 @@ export const createSecret: API.OperationMethod<
     ResourceExistsException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateSecret",
@@ -942,6 +947,7 @@ export const deleteResourcePolicy: API.OperationMethod<
     InvalidRequestException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteResourcePolicy",
@@ -1020,6 +1026,7 @@ export const deleteSecret: API.OperationMethod<
     InvalidRequestException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteSecret",
@@ -1063,6 +1070,7 @@ export const describeSecret: API.OperationMethod<
   input: __S(112, __c14, 0) as any as S.Schema<DescribeSecretRequest>,
   output: __S(116, __c14, 4) as any as S.Schema<DescribeSecretResponse>,
   errors: [InternalServiceError, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeSecret",
@@ -1118,6 +1126,7 @@ export const disassociateCrossAccountReplica: API.OperationMethod<
     InvalidRequestException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateCrossAccountReplica",
@@ -1159,6 +1168,7 @@ export const getRandomPassword: API.OperationMethod<
   input: __S(144, __c18, 0) as any as S.Schema<GetRandomPasswordRequest>,
   output: __S(145, __c18, 1) as any as S.Schema<GetRandomPasswordResponse>,
   errors: [InternalServiceError, InvalidParameterException, InvalidRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetRandomPassword",
@@ -1198,6 +1208,7 @@ export const getResourcePolicy: API.OperationMethod<
     InvalidRequestException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetResourcePolicy",
@@ -1255,6 +1266,7 @@ export const getSecretValue: API.OperationMethod<
     InvalidRequestException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSecretValue",
@@ -1304,6 +1316,7 @@ export const listResourcePolicies: API.PaginatedOperationMethod<
     InvalidRequestException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListResourcePolicies",
@@ -1366,6 +1379,7 @@ export const listSecrets: API.PaginatedOperationMethod<
     InvalidParameterException,
     InvalidRequestException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSecrets",
@@ -1419,6 +1433,7 @@ export const listSecretVersionIds: API.PaginatedOperationMethod<
     InvalidParameterException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSecretVersionIds",
@@ -1473,6 +1488,7 @@ export const putResourcePolicy: API.OperationMethod<
     PublicPolicyException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutResourcePolicy",
@@ -1552,6 +1568,7 @@ export const putSecretValue: API.OperationMethod<
     ResourceExistsException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutSecretValue",
@@ -1596,6 +1613,7 @@ export const removeRegionsFromReplication: API.OperationMethod<
     InvalidRequestException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RemoveRegionsFromReplication",
@@ -1643,6 +1661,7 @@ export const replicateSecretToRegions: API.OperationMethod<
     InvalidRequestException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ReplicateSecretToRegions",
@@ -1686,6 +1705,7 @@ export const restoreSecret: API.OperationMethod<
     InvalidRequestException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RestoreSecret",
@@ -1745,6 +1765,7 @@ export const rotateSecret: API.OperationMethod<
     InvalidRequestException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RotateSecret",
@@ -1801,6 +1822,7 @@ export const stopReplicationToReplica: API.OperationMethod<
     InvalidRequestException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopReplicationToReplica",
@@ -1853,6 +1875,7 @@ export const tagResource: API.OperationMethod<
     InvalidRequestException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -1902,6 +1925,7 @@ export const untagResource: API.OperationMethod<
     InvalidRequestException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -1991,6 +2015,7 @@ export const updateSecret: API.OperationMethod<
     ResourceExistsException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateSecret",
@@ -2054,6 +2079,7 @@ export const updateSecretVersionStage: API.OperationMethod<
     LimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateSecretVersionStage",
@@ -2110,6 +2136,7 @@ export const validateResourcePolicy: API.OperationMethod<
     MalformedPolicyDocumentException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ValidateResourcePolicy",

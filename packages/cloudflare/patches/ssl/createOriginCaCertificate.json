@@ -1,0 +1,17 @@
+{
+  "description": "Align origin_ca_certificates#Create with distilled cloudflare/origin-ca-certificates createOriginCaCertificate",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#CreateOriginCaCertificate/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#HostnameNotAuthorized"
+        },
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

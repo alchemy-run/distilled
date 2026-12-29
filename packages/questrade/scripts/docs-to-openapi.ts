@@ -39,6 +39,7 @@
  * wrong nesting depth), and every such fix is an RFC-6902 patch in
  * `patches/`, applied to the converted Smithy model.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 

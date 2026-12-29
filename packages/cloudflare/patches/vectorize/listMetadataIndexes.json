@@ -1,0 +1,17 @@
+{
+  "description": "Align vectorize#IndexesMetadataIndexList with distilled cloudflare/vectorize listIndexMetadataIndexes",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.vectorize#ListMetadataIndexes/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.vectorize#NotFound"
+        },
+        {
+          "target": "com.cloudflare.vectorize#Gone"
+        }
+      ]
+    }
+  ]
+}

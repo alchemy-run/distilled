@@ -8,6 +8,7 @@
  * Values come from the caller's input (bucket names, object keys, table
  * names, queue URLs) and can hold user data.
  */
+
 import type {
   AttributeRule,
   OperationTrait,

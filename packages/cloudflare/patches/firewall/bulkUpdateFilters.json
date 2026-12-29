@@ -1,0 +1,13 @@
+{
+  "description": "Align filters#BulkUpdate with distilled cloudflare/filters bulkPutFilters",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#BulkUpdateFilters/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

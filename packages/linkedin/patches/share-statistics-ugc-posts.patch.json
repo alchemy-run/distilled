@@ -1,0 +1,13 @@
+{
+  "description": "The organizational entity share statistics finder takes `ugcPosts` beside `shares` (share-statistics page, Parameters: `ugcPosts`, ugcPost URN, multiple allowed; its sample request lists two). A post made as a ugcPost has no statistics without it.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#FindOrganizationalEntityShareStatisticsByOrganizationalEntityRequest/members/ugcPosts",
+      "value": {
+        "target": "com.linkedin#FindOrganizationalEntityShareStatisticsByOrganizationalEntityRequestSharesList",
+        "traits": { "smithy.api#httpQuery": "ugcPosts" }
+      }
+    }
+  ]
+}

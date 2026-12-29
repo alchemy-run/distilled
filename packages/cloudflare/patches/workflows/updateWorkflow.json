@@ -1,0 +1,17 @@
+{
+  "description": "Align workflows#Update with distilled cloudflare/workflows putWorkflow",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workflows#UpdateWorkflow/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workflows#WorkflowInternalError"
+        },
+        {
+          "target": "com.cloudflare.workflows#InvalidRoute"
+        }
+      ]
+    }
+  ]
+}

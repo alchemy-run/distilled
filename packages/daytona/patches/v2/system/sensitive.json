@@ -1,0 +1,14 @@
+{
+  "description": "`AnalyticsConfig.api_key` is not a secret: the spec calls it the \"Public browser analytics key\", served by the unauthenticated `GET /config` for the browser to send with its events. The converter marks it sensitive by its name; return it as a plain string. Source: daytona/clients contract/api-openapi.json.",
+  "patches": [
+    {
+      "op": "test",
+      "path": "/shapes/com.daytona.system#AnalyticsConfig/members/api_key/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.daytona.system#AnalyticsConfig/members/api_key/traits/smithy.api#sensitive"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -113,7 +114,7 @@ export class ResourceNotFoundException
     "ResourceNotFoundException",
     { message: /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -157,24 +158,24 @@ export interface ApprovalTeamRequestApprover {
   PrimaryIdentitySourceArn: string;
 }
 export type ApprovalTeamRequestApprovers = ApprovalTeamRequestApprover[];
-export type Description = string | redacted.Redacted<string>;
+export type Description = redacted.Redacted<string>;
 export type QualifiedPolicyArn = string;
 export interface PolicyReference {
   PolicyArn: string;
 }
 export type PoliciesReferences = PolicyReference[];
 export type ApprovalTeamName = string;
-export type TagKey = string | redacted.Redacted<string>;
-export type TagValue = string | redacted.Redacted<string>;
-export type Tags = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type TagKey = redacted.Redacted<string>;
+export type TagValue = redacted.Redacted<string>;
+export type Tags = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CreateApprovalTeamRequest {
   ClientToken?: string | undefined;
   ApprovalStrategy: ApprovalStrategy;
   Approvers: ApprovalTeamRequestApprover[];
-  Description: string | redacted.Redacted<string>;
+  Description: redacted.Redacted<string>;
   Policies: PolicyReference[];
   Name: string;
-  Tags?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type IsoTimestamp = Date;
 export type ApprovalTeamArn = string;
@@ -195,7 +196,7 @@ export interface IdentitySourceParameters {
 export interface CreateIdentitySourceRequest {
   IdentitySourceParameters: IdentitySourceParameters;
   ClientToken?: string | undefined;
-  Tags?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type IdentitySourceType = "IAM_IDENTITY_CENTER" | (string & {});
 export interface CreateIdentitySourceResponse {
@@ -253,6 +254,7 @@ export type ApprovalTeamStatusCode =
   | "UPDATE_FAILED_APPROVAL"
   | "UPDATE_FAILED_ACTIVATION"
   | "UPDATE_FAILED_VALIDATION"
+  | "DELETE_PENDING_LOCKING"
   | "DELETE_PENDING_APPROVAL"
   | "DELETE_FAILED_APPROVAL"
   | "DELETE_FAILED_VALIDATION"
@@ -269,13 +271,17 @@ export interface PendingUpdate {
   Approvers?: GetApprovalTeamResponseApprover[] | undefined;
   UpdateInitiationTime?: Date | undefined;
 }
+export interface DeletionFailureDetail {
+  ServiceName?: string | undefined;
+}
+export type DeletionFailureDetailsList = DeletionFailureDetail[];
 export interface GetApprovalTeamResponse {
   CreationTime?: Date | undefined;
   ApprovalStrategy?: ApprovalStrategyResponse | undefined;
   NumberOfApprovers?: number | undefined;
   Approvers?: GetApprovalTeamResponseApprover[] | undefined;
   Arn?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
   Status?: ApprovalTeamStatus | undefined;
   StatusCode?: ApprovalTeamStatusCode | undefined;
@@ -285,6 +291,7 @@ export interface GetApprovalTeamResponse {
   Policies?: PolicyReference[] | undefined;
   LastUpdateTime?: Date | undefined;
   PendingUpdate?: PendingUpdate | undefined;
+  DeletionFailureDetails?: DeletionFailureDetail[] | undefined;
 }
 export interface GetIdentitySourceRequest {
   IdentitySourceArn: string;
@@ -319,7 +326,7 @@ export type PolicyVersionId = number;
 export type PolicyType = "AWS_MANAGED" | "AWS_RAM" | (string & {});
 export type PolicyName = string;
 export type PolicyStatus = "ATTACHABLE" | "DEPRECATED" | (string & {});
-export type PolicyDocument = string | redacted.Redacted<string>;
+export type PolicyDocument = redacted.Redacted<string>;
 export interface PolicyVersion {
   Arn: string;
   PolicyArn: string;
@@ -330,7 +337,7 @@ export interface PolicyVersion {
   Status: PolicyStatus;
   CreationTime: Date;
   LastUpdatedTime: Date;
-  Document: string | redacted.Redacted<string>;
+  Document: redacted.Redacted<string>;
 }
 export interface GetPolicyVersionResponse {
   PolicyVersion: PolicyVersion;
@@ -345,14 +352,14 @@ export interface GetResourcePolicyResponse {
   PolicyType: PolicyType;
   PolicyVersionArn?: string | undefined;
   PolicyName: string;
-  PolicyDocument: string | redacted.Redacted<string>;
+  PolicyDocument: redacted.Redacted<string>;
 }
 export interface GetSessionRequest {
   SessionArn: string;
 }
-export type SessionKey = string | redacted.Redacted<string>;
-export type SessionValue = string | redacted.Redacted<string>;
-export type SessionMetadata = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type SessionKey = redacted.Redacted<string>;
+export type SessionValue = redacted.Redacted<string>;
+export type SessionMetadata = { [key: string]: redacted.Redacted<string> | undefined };
 export type SessionStatus =
   | "PENDING"
   | "CANCELLED"
@@ -371,7 +378,7 @@ export type ActionName = string;
 export type ServicePrincipal = string;
 export type AccountId = string;
 export type Region = string;
-export type RequesterComment = string | redacted.Redacted<string>;
+export type RequesterComment = redacted.Redacted<string>;
 export type ActionCompletionStrategy = "AUTO_COMPLETION_UPON_APPROVAL" | (string & {});
 export type SessionResponse = "APPROVED" | "REJECTED" | "NO_RESPONSE" | (string & {});
 export interface GetSessionResponseApproverResponse {
@@ -394,8 +401,8 @@ export interface GetSessionResponse {
   InitiationTime?: Date | undefined;
   ExpirationTime?: Date | undefined;
   CompletionTime?: Date | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
-  Metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Description?: redacted.Redacted<string> | undefined;
+  Metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   Status?: SessionStatus | undefined;
   StatusCode?: SessionStatusCode | undefined;
   StatusMessage?: string | undefined;
@@ -405,7 +412,7 @@ export interface GetSessionResponse {
   RequesterPrincipalArn?: string | undefined;
   RequesterAccountId?: string | undefined;
   RequesterRegion?: string | undefined;
-  RequesterComment?: string | redacted.Redacted<string> | undefined;
+  RequesterComment?: redacted.Redacted<string> | undefined;
   ActionCompletionStrategy?: ActionCompletionStrategy | undefined;
   ApproverResponses?: GetSessionResponseApproverResponse[] | undefined;
   AdditionalSecurityRequirements?: AdditionalSecurityRequirement[] | undefined;
@@ -421,7 +428,7 @@ export interface ListApprovalTeamsResponseApprovalTeam {
   NumberOfApprovers?: number | undefined;
   Arn?: string | undefined;
   Name?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Status?: ApprovalTeamStatus | undefined;
   StatusCode?: ApprovalTeamStatusCode | undefined;
   StatusMessage?: string | undefined;
@@ -545,7 +552,7 @@ export interface ListSessionsResponseSession {
   InitiationTime?: Date | undefined;
   ExpirationTime?: Date | undefined;
   CompletionTime?: Date | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   ActionName?: string | undefined;
   ProtectedResourceArn?: string | undefined;
   RequesterServicePrincipal?: string | undefined;
@@ -567,7 +574,7 @@ export interface ListTagsForResourceRequest {
   ResourceArn: string;
 }
 export interface ListTagsForResourceResponse {
-  Tags?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface StartActiveApprovalTeamDeletionRequest {
   PendingWindowDays?: number | undefined;
@@ -587,13 +594,13 @@ export interface StartApprovalTeamBaselineResponse {
 }
 export interface TagResourceRequest {
   ResourceArn: string;
-  Tags: { [key: string]: string | redacted.Redacted<string> | undefined };
+  Tags: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export interface TagResourceResponse {}
-export type TagKeyList = (string | redacted.Redacted<string>)[];
+export type TagKeyList = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
   ResourceArn: string;
-  TagKeys: (string | redacted.Redacted<string>)[];
+  TagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export type UpdateAction = "SYNCHRONIZE_MFA_DEVICES" | (string & {});
@@ -601,7 +608,7 @@ export type UpdateActions = UpdateAction[];
 export interface UpdateApprovalTeamRequest {
   ApprovalStrategy?: ApprovalStrategy | undefined;
   Approvers?: ApprovalTeamRequestApprover[] | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Arn: string;
   UpdateActions?: UpdateAction[] | undefined;
 }
@@ -625,8 +632,8 @@ export const cancelSession: API.OperationMethod<
   CancelSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<CancelSessionRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<CancelSessionResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<CancelSessionRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<CancelSessionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -635,6 +642,7 @@ export const cancelSession: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelSession",
@@ -669,6 +677,7 @@ export const createApprovalTeam: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateApprovalTeam",
@@ -692,8 +701,8 @@ export const createIdentitySource: API.OperationMethod<
   CreateIdentitySourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(42, __c5, 2) as any as S.Schema<CreateIdentitySourceRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<CreateIdentitySourceResponse>,
+  input: __S(82, __c5, 2) as any as S.Schema<CreateIdentitySourceRequest>,
+  output: __S(83, __c5, 3) as any as S.Schema<CreateIdentitySourceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -701,6 +710,7 @@ export const createIdentitySource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateIdentitySource",
@@ -724,8 +734,8 @@ export const deleteIdentitySource: API.OperationMethod<
   DeleteIdentitySourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<DeleteIdentitySourceRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<DeleteIdentitySourceResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<DeleteIdentitySourceRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<DeleteIdentitySourceResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -733,6 +743,7 @@ export const deleteIdentitySource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteIdentitySource",
@@ -759,8 +770,8 @@ export const deleteInactiveApprovalTeamVersion: API.OperationMethod<
   DeleteInactiveApprovalTeamVersionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<DeleteInactiveApprovalTeamVersionRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<DeleteInactiveApprovalTeamVersionResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<DeleteInactiveApprovalTeamVersionRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<DeleteInactiveApprovalTeamVersionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -769,6 +780,7 @@ export const deleteInactiveApprovalTeamVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteInactiveApprovalTeamVersion",
@@ -792,8 +804,8 @@ export const getApprovalTeam: API.OperationMethod<
   GetApprovalTeamError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetApprovalTeamRequest>,
-  output: __S(70, __c8, 6) as any as S.Schema<GetApprovalTeamResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetApprovalTeamRequest>,
+  output: __S(136, __c8, 8) as any as S.Schema<GetApprovalTeamResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -801,6 +813,7 @@ export const getApprovalTeam: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetApprovalTeam",
@@ -824,8 +837,8 @@ export const getIdentitySource: API.OperationMethod<
   GetIdentitySourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetIdentitySourceRequest>,
-  output: __S(82, __c10, 2) as any as S.Schema<GetIdentitySourceResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetIdentitySourceRequest>,
+  output: __S(162, __c10, 2) as any as S.Schema<GetIdentitySourceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -833,6 +846,7 @@ export const getIdentitySource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetIdentitySource",
@@ -856,8 +870,8 @@ export const getPolicyVersion: API.OperationMethod<
   GetPolicyVersionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetPolicyVersionRequest>,
-  output: __S(90, __c11, 2) as any as S.Schema<GetPolicyVersionResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<GetPolicyVersionRequest>,
+  output: __S(178, __c11, 2) as any as S.Schema<GetPolicyVersionResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -865,6 +879,7 @@ export const getPolicyVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPolicyVersion",
@@ -888,8 +903,8 @@ export const getResourcePolicy: API.OperationMethod<
   GetResourcePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetResourcePolicyRequest>,
-  output: __S(97, __c12, 1) as any as S.Schema<GetResourcePolicyResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<GetResourcePolicyRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<GetResourcePolicyResponse>,
   errors: [
     AccessDeniedException,
     InvalidParameterException,
@@ -897,6 +912,7 @@ export const getResourcePolicy: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetResourcePolicy",
@@ -920,8 +936,8 @@ export const getSession: API.OperationMethod<
   GetSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GetSessionRequest>,
-  output: __S(107, __c13, 3) as any as S.Schema<GetSessionResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<GetSessionRequest>,
+  output: __S(211, __c13, 3) as any as S.Schema<GetSessionResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -929,6 +945,7 @@ export const getSession: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSession",
@@ -952,14 +969,15 @@ export const listApprovalTeams: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ListApprovalTeamsResponseApprovalTeam
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<ListApprovalTeamsRequest>,
-  output: __S(123, __c15, 3) as any as S.Schema<ListApprovalTeamsResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<ListApprovalTeamsRequest>,
+  output: __S(243, __c15, 3) as any as S.Schema<ListApprovalTeamsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListApprovalTeams",
@@ -989,14 +1007,15 @@ export const listIdentitySources: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   IdentitySourceForList
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<ListIdentitySourcesRequest>,
-  output: __S(130, __c16, 2) as any as S.Schema<ListIdentitySourcesResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<ListIdentitySourcesRequest>,
+  output: __S(258, __c16, 2) as any as S.Schema<ListIdentitySourcesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListIdentitySources",
@@ -1026,14 +1045,15 @@ export const listPolicies: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Policy
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<ListPoliciesRequest>,
-  output: __S(139, __c17, 3) as any as S.Schema<ListPoliciesResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<ListPoliciesRequest>,
+  output: __S(275, __c17, 3) as any as S.Schema<ListPoliciesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPolicies",
@@ -1064,8 +1084,8 @@ export const listPolicyVersions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PolicyVersionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<ListPolicyVersionsRequest>,
-  output: __S(147, __c18, 3) as any as S.Schema<ListPolicyVersionsResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<ListPolicyVersionsRequest>,
+  output: __S(291, __c18, 3) as any as S.Schema<ListPolicyVersionsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1073,6 +1093,7 @@ export const listPolicyVersions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPolicyVersions",
@@ -1103,8 +1124,8 @@ export const listResourcePolicies: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ListResourcePoliciesResponseResourcePolicy
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<ListResourcePoliciesRequest>,
-  output: __S(155, __c19, 3) as any as S.Schema<ListResourcePoliciesResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<ListResourcePoliciesRequest>,
+  output: __S(307, __c19, 3) as any as S.Schema<ListResourcePoliciesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1112,6 +1133,7 @@ export const listResourcePolicies: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListResourcePolicies",
@@ -1142,8 +1164,8 @@ export const listSessions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ListSessionsResponseSession
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(162, __c20, 2) as any as S.Schema<ListSessionsRequest>,
-  output: __S(165, __c20, 5) as any as S.Schema<ListSessionsResponse>,
+  input: __S(322, __c20, 2) as any as S.Schema<ListSessionsRequest>,
+  output: __S(325, __c20, 5) as any as S.Schema<ListSessionsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1151,6 +1173,7 @@ export const listSessions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSessions",
@@ -1180,8 +1203,8 @@ export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<ListTagsForResourceRequest>,
-  output: __S(169, __c21, 1) as any as S.Schema<ListTagsForResourceResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<ListTagsForResourceRequest>,
+  output: __S(337, __c21, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1189,6 +1212,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -1217,8 +1241,8 @@ export const startActiveApprovalTeamDeletion: API.OperationMethod<
   StartActiveApprovalTeamDeletionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<StartActiveApprovalTeamDeletionRequest>,
-  output: __S(177, __c22, 1) as any as S.Schema<StartActiveApprovalTeamDeletionResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<StartActiveApprovalTeamDeletionRequest>,
+  output: __S(353, __c22, 1) as any as S.Schema<StartActiveApprovalTeamDeletionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1227,6 +1251,7 @@ export const startActiveApprovalTeamDeletion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartActiveApprovalTeamDeletion",
@@ -1250,8 +1275,8 @@ export const startApprovalTeamBaseline: API.OperationMethod<
   StartApprovalTeamBaselineError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(185, __c23, 1) as any as S.Schema<StartApprovalTeamBaselineRequest>,
-  output: __S(186, __c23, 2) as any as S.Schema<StartApprovalTeamBaselineResponse>,
+  input: __S(369, __c23, 1) as any as S.Schema<StartApprovalTeamBaselineRequest>,
+  output: __S(370, __c23, 2) as any as S.Schema<StartApprovalTeamBaselineResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1259,6 +1284,7 @@ export const startApprovalTeamBaseline: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartApprovalTeamBaseline",
@@ -1283,8 +1309,8 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<TagResourceRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<TagResourceResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<TagResourceRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<TagResourceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1293,6 +1319,7 @@ export const tagResource: API.OperationMethod<
     TooManyTagsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -1316,8 +1343,8 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(201, __c25, 1) as any as S.Schema<UntagResourceRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<UntagResourceResponse>,
+  input: __S(401, __c25, 1) as any as S.Schema<UntagResourceRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1325,6 +1352,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -1354,8 +1382,8 @@ export const updateApprovalTeam: API.OperationMethod<
   UpdateApprovalTeamError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<UpdateApprovalTeamRequest>,
-  output: __S(209, __c26, 1) as any as S.Schema<UpdateApprovalTeamResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<UpdateApprovalTeamRequest>,
+  output: __S(417, __c26, 1) as any as S.Schema<UpdateApprovalTeamResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1365,6 +1393,7 @@ export const updateApprovalTeam: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateApprovalTeam",
@@ -1379,12 +1408,12 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          ApprovalStrategy: __S(25, __c3, 1),
-          Approvers: __S(33, __c4, 1),
+          ApprovalStrategy: __S(49, __c3, 1),
+          Approvers: __S(65, __c4, 1),
           Description: SensitiveString,
-          Policies: __S(17, __c2, 1),
+          Policies: __S(33, __c2, 1),
           Name: S.String,
-          Tags: S.optional(__S(8, __c1, 0)),
+          Tags: S.optional(__S(16, __c1, 0)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/approval-teams" }), svc, auth, proto, ver, rules),
         ),
@@ -1413,7 +1442,7 @@ function __c2(j: number): any {
         identifier: "PolicyReference",
       });
     case 1:
-      return S.Array(__S(16, __c2, 0));
+      return S.Array(__S(32, __c2, 0));
   }
 }
 function __c3(j: number): any {
@@ -1423,7 +1452,7 @@ function __c3(j: number): any {
         identifier: "MofNApprovalStrategy",
       });
     case 1:
-      return S.Union([/*@__PURE__*/ S.Struct({ MofN: __S(24, __c3, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ MofN: __S(48, __c3, 0) })]);
   }
 }
 function __c4(j: number): any {
@@ -1433,7 +1462,7 @@ function __c4(j: number): any {
         S.Struct({ PrimaryIdentityId: S.String, PrimaryIdentitySourceArn: S.String }),
       ).annotate({ identifier: "ApprovalTeamRequestApprover" });
     case 1:
-      return S.Array(__S(32, __c4, 0));
+      return S.Array(__S(64, __c4, 0));
   }
 }
 function __c5(j: number): any {
@@ -1444,14 +1473,14 @@ function __c5(j: number): any {
       });
     case 1:
       return S.suspend(() =>
-        S.Struct({ IamIdentityCenter: S.optional(__S(40, __c5, 0)) }),
+        S.Struct({ IamIdentityCenter: S.optional(__S(80, __c5, 0)) }),
       ).annotate({ identifier: "IdentitySourceParameters" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          IdentitySourceParameters: __S(41, __c5, 1),
+          IdentitySourceParameters: __S(81, __c5, 1),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          Tags: S.optional(__S(8, __c1, 0)),
+          Tags: S.optional(__S(16, __c1, 0)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/identity-sources" }), svc, auth, proto, ver, rules),
         ),
@@ -1523,7 +1552,7 @@ function __c8(j: number): any {
         identifier: "MfaMethod",
       });
     case 2:
-      return S.Array(__S(65, __c8, 1));
+      return S.Array(__S(129, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1535,32 +1564,38 @@ function __c8(j: number): any {
           LastActivity: S.optional(S.String),
           LastActivityTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           PendingBaselineSessionArn: S.optional(S.String),
-          MfaMethods: S.optional(__S(66, __c8, 2)),
+          MfaMethods: S.optional(__S(130, __c8, 2)),
         }),
       ).annotate({ identifier: "GetApprovalTeamResponseApprover" });
     case 4:
-      return S.Array(__S(67, __c8, 3));
+      return S.Array(__S(131, __c8, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           VersionId: S.optional(S.String),
           Description: S.optional(S.String),
-          ApprovalStrategy: S.optional(__S(25, __c3, 1)),
+          ApprovalStrategy: S.optional(__S(49, __c3, 1)),
           NumberOfApprovers: S.optional(S.Number),
           Status: S.optional(S.String),
           StatusCode: S.optional(S.String),
           StatusMessage: S.optional(S.String),
-          Approvers: S.optional(__S(68, __c8, 4)),
+          Approvers: S.optional(__S(132, __c8, 4)),
           UpdateInitiationTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
         }),
       ).annotate({ identifier: "PendingUpdate" });
     case 6:
+      return S.suspend(() => S.Struct({ ServiceName: S.optional(S.String) })).annotate({
+        identifier: "DeletionFailureDetail",
+      });
+    case 7:
+      return S.Array(__S(134, __c8, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           CreationTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          ApprovalStrategy: S.optional(__S(25, __c3, 1)),
+          ApprovalStrategy: S.optional(__S(49, __c3, 1)),
           NumberOfApprovers: S.optional(S.Number),
-          Approvers: S.optional(__S(68, __c8, 4)),
+          Approvers: S.optional(__S(132, __c8, 4)),
           Arn: S.optional(S.String),
           Description: S.optional(SensitiveString),
           Name: S.optional(S.String),
@@ -1569,9 +1604,10 @@ function __c8(j: number): any {
           StatusMessage: S.optional(S.String),
           UpdateSessionArn: S.optional(S.String),
           VersionId: S.optional(S.String),
-          Policies: S.optional(__S(17, __c2, 1)),
+          Policies: S.optional(__S(33, __c2, 1)),
           LastUpdateTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          PendingUpdate: S.optional(__S(69, __c8, 5)),
+          PendingUpdate: S.optional(__S(133, __c8, 5)),
+          DeletionFailureDetails: S.optional(__S(135, __c8, 7)),
         }),
       ).annotate({ identifier: "GetApprovalTeamResponse" });
   }
@@ -1604,12 +1640,12 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "IamIdentityCenterForGet" });
     case 1:
-      return S.Union([/*@__PURE__*/ S.Struct({ IamIdentityCenter: __S(80, __c10, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ IamIdentityCenter: __S(160, __c10, 0) })]);
     case 2:
       return S.suspend(() =>
         S.Struct({
           IdentitySourceType: S.optional(S.String),
-          IdentitySourceParameters: S.optional(__S(81, __c10, 1)),
+          IdentitySourceParameters: S.optional(__S(161, __c10, 1)),
           IdentitySourceArn: S.optional(S.String),
           CreationTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           Status: S.optional(S.String),
@@ -1650,7 +1686,7 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "PolicyVersion" });
     case 2:
-      return S.suspend(() => S.Struct({ PolicyVersion: __S(89, __c11, 1) })).annotate({
+      return S.suspend(() => S.Struct({ PolicyVersion: __S(177, __c11, 1) })).annotate({
         identifier: "GetPolicyVersionResponse",
       });
   }
@@ -1708,7 +1744,7 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "GetSessionResponseApproverResponse" });
     case 2:
-      return S.Array(__S(105, __c13, 1));
+      return S.Array(__S(209, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1716,13 +1752,13 @@ function __c13(j: number): any {
           ApprovalTeamArn: S.optional(S.String),
           ApprovalTeamName: S.optional(S.String),
           ProtectedResourceArn: S.optional(S.String),
-          ApprovalStrategy: S.optional(__S(25, __c3, 1)),
+          ApprovalStrategy: S.optional(__S(49, __c3, 1)),
           NumberOfApprovers: S.optional(S.Number),
           InitiationTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           ExpirationTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           CompletionTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           Description: S.optional(SensitiveString),
-          Metadata: S.optional(__S(8, __c1, 0)),
+          Metadata: S.optional(__S(16, __c1, 0)),
           Status: S.optional(S.String),
           StatusCode: S.optional(S.String),
           StatusMessage: S.optional(S.String),
@@ -1734,8 +1770,8 @@ function __c13(j: number): any {
           RequesterRegion: S.optional(S.String),
           RequesterComment: S.optional(SensitiveString),
           ActionCompletionStrategy: S.optional(S.String),
-          ApproverResponses: S.optional(__S(106, __c13, 2)),
-          AdditionalSecurityRequirements: S.optional(__S(112, __c14, 0)),
+          ApproverResponses: S.optional(__S(210, __c13, 2)),
+          AdditionalSecurityRequirements: S.optional(__S(224, __c14, 0)),
         }),
       ).annotate({ identifier: "GetSessionResponse" });
   }
@@ -1768,7 +1804,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           CreationTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          ApprovalStrategy: S.optional(__S(25, __c3, 1)),
+          ApprovalStrategy: S.optional(__S(49, __c3, 1)),
           NumberOfApprovers: S.optional(S.Number),
           Arn: S.optional(S.String),
           Name: S.optional(S.String),
@@ -1779,12 +1815,12 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "ListApprovalTeamsResponseApprovalTeam" });
     case 2:
-      return S.Array(__S(121, __c15, 1));
+      return S.Array(__S(241, __c15, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          ApprovalTeams: S.optional(__S(122, __c15, 2)),
+          ApprovalTeams: S.optional(__S(242, __c15, 2)),
         }),
       ).annotate({ identifier: "ListApprovalTeamsResponse" });
   }
@@ -1808,12 +1844,12 @@ function __c16(j: number): any {
         ),
       ).annotate({ identifier: "ListIdentitySourcesRequest" });
     case 1:
-      return S.Array(__S(82, __c10, 2));
+      return S.Array(__S(162, __c10, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          IdentitySources: S.optional(__S(129, __c16, 1)),
+          IdentitySources: S.optional(__S(257, __c16, 1)),
         }),
       ).annotate({ identifier: "ListIdentitySourcesResponse" });
   }
@@ -1834,10 +1870,10 @@ function __c17(j: number): any {
         S.Struct({ Arn: S.String, DefaultVersion: S.Number, PolicyType: S.String, Name: S.String }),
       ).annotate({ identifier: "Policy" });
     case 2:
-      return S.Array(__S(137, __c17, 1));
+      return S.Array(__S(273, __c17, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ NextToken: S.optional(S.String), Policies: S.optional(__S(138, __c17, 2)) }),
+        S.Struct({ NextToken: S.optional(S.String), Policies: S.optional(__S(274, __c17, 2)) }),
       ).annotate({ identifier: "ListPoliciesResponse" });
   }
 }
@@ -1875,12 +1911,12 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "PolicyVersionSummary" });
     case 2:
-      return S.Array(__S(145, __c18, 1));
+      return S.Array(__S(289, __c18, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          PolicyVersions: S.optional(__S(146, __c18, 2)),
+          PolicyVersions: S.optional(__S(290, __c18, 2)),
         }),
       ).annotate({ identifier: "ListPolicyVersionsResponse" });
   }
@@ -1913,12 +1949,12 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "ListResourcePoliciesResponseResourcePolicy" });
     case 2:
-      return S.Array(__S(153, __c19, 1));
+      return S.Array(__S(305, __c19, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          ResourcePolicies: S.optional(__S(154, __c19, 2)),
+          ResourcePolicies: S.optional(__S(306, __c19, 2)),
         }),
       ).annotate({ identifier: "ListResourcePoliciesResponse" });
   }
@@ -1934,14 +1970,14 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "Filter" });
     case 1:
-      return S.Array(__S(160, __c20, 0));
+      return S.Array(__S(320, __c20, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ApprovalTeamArn: S.String.pipe(T.HttpLabel("ApprovalTeamArn")),
           MaxResults: S.optional(S.Number),
           NextToken: S.optional(S.String),
-          Filters: S.optional(__S(161, __c20, 1)),
+          Filters: S.optional(__S(321, __c20, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/approval-teams/{ApprovalTeamArn}/sessions/?List" }),
@@ -1973,14 +2009,14 @@ function __c20(j: number): any {
           StatusCode: S.optional(S.String),
           StatusMessage: S.optional(S.String),
           ActionCompletionStrategy: S.optional(S.String),
-          AdditionalSecurityRequirements: S.optional(__S(112, __c14, 0)),
+          AdditionalSecurityRequirements: S.optional(__S(224, __c14, 0)),
         }),
       ).annotate({ identifier: "ListSessionsResponseSession" });
     case 4:
-      return S.Array(__S(163, __c20, 3));
+      return S.Array(__S(323, __c20, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ NextToken: S.optional(S.String), Sessions: S.optional(__S(164, __c20, 4)) }),
+        S.Struct({ NextToken: S.optional(S.String), Sessions: S.optional(__S(324, __c20, 4)) }),
       ).annotate({ identifier: "ListSessionsResponse" });
   }
 }
@@ -2000,7 +2036,7 @@ function __c21(j: number): any {
         ),
       ).annotate({ identifier: "ListTagsForResourceRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ Tags: S.optional(__S(8, __c1, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ Tags: S.optional(__S(16, __c1, 0)) })).annotate({
         identifier: "ListTagsForResourceResponse",
       });
   }
@@ -2040,7 +2076,7 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Arn: S.String.pipe(T.HttpLabel("Arn")),
-          ApproverIds: S.optional(__S(184, __c23, 0)),
+          ApproverIds: S.optional(__S(368, __c23, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/approval-teams/{Arn}/baseline" }),
@@ -2064,7 +2100,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ResourceArn: S.String.pipe(T.HttpLabel("ResourceArn")),
-          Tags: __S(8, __c1, 0),
+          Tags: __S(16, __c1, 0),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/tags/{ResourceArn}" }),
@@ -2086,7 +2122,7 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ResourceArn: S.String.pipe(T.HttpLabel("ResourceArn")),
-          TagKeys: __S(200, __c25, 0),
+          TagKeys: __S(400, __c25, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/tags/{ResourceArn}" }),
@@ -2105,11 +2141,11 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ApprovalStrategy: S.optional(__S(25, __c3, 1)),
-          Approvers: S.optional(__S(33, __c4, 1)),
+          ApprovalStrategy: S.optional(__S(49, __c3, 1)),
+          Approvers: S.optional(__S(65, __c4, 1)),
           Description: S.optional(SensitiveString),
           Arn: S.String.pipe(T.HttpLabel("Arn")),
-          UpdateActions: S.optional(__S(112, __c14, 0)),
+          UpdateActions: S.optional(__S(224, __c14, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PATCH", uri: "/approval-teams/{Arn}" }),

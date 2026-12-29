@@ -1,0 +1,14 @@
+{
+  "description": "Align origin_ca_certificates#List with distilled cloudflare/origin-ca-certificates listOriginCaCertificates",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#ListOriginCaCertificates/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

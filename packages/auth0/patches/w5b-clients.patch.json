@@ -1,0 +1,619 @@
+{
+  "description": "W5b organizations and clients. Observed live on the test tenant, 2026-12-11. Organization client grants: GET/DELETE /organizations/{id}/client-grants on a missing organization -> 404 'No organization found by that id'; POST naming a missing grant -> 404 inexistent_client_grant; POST of a grant without organization_usage allow/require -> 400 'Only client grants with organization_usage set to allow or require can be associated with an organization'; a second POST -> 409 'The client grant has already been added to this organization.'; DELETE of an unassociated grant -> 204. Discovery domains: on a missing organization -> 404 'No organization found by that id'; GET by id of a missing domain -> 404 'No organization domain found by that id', by name -> 'No organization domain found by that name', PATCH -> 'Organization Domain not found'; a second POST of a domain -> 409 'Domain \"…\" already exists for this organization' (unique per organization only); DELETE of a missing domain -> 204. Client credentials: on a missing client -> 404 inexistent_client; GET/PATCH of a missing credential -> 404 inexistent_credential 'Credential does not exist'; DELETE of a missing credential -> 204; a third credential on one client -> 403 too_many_entities; the same public key twice -> 400 invalid_body 'credentials contains public keys that already exist in client'. CIMD: POST /clients/cimd/register with an unreachable document -> 400 client_metadata_unavailable. Organization clients (EA): on a missing organization -> 404 'No organization found by that id'; GET of an unassociated client -> 404 'No client found by that id', PATCH -> 'No client association found by that id'; POST of a missing client -> 404 inexistent_client; POST of an associated client -> 409 'One or more clients are already associated with this organization.'; DELETE of an unassociated client -> 204. Client profiles (EA): GET/PATCH of a deleted profile -> 404 resource_not_found 'Client profile not found.'; a second profile -> 403 too_many_entities; DELETE of a deleted profile -> 204.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetOrganizationClientGrants/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#CreateOrganizationClientGrants/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteClientGrantsByGrantId/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#CreateOrganizationClientGrants/errors/-",
+      "value": {
+        "target": "com.auth0.api#ClientGrantNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ClientGrantOrganizationUsageRequired",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "Only a client grant whose `organization_usage` is `allow` or `require` can be associated with an organization: 400 \"Only client grants with organization_usage set to allow or require can be associated with an organization\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "Only client grants with organization_usage"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#CreateOrganizationClientGrants/errors/-",
+      "value": {
+        "target": "com.auth0.api#ClientGrantOrganizationUsageRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#OrganizationClientGrantAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The client grant is already associated with the organization: 409 \"The client grant has already been added to this organization.\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "message": {
+                "includes": "already been added to this organization"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#CreateOrganizationClientGrants/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationClientGrantAlreadyExists"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetDiscoveryDomains/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostDiscoveryDomains/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetDiscoveryDomainsByDiscoveryDomainId/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetNameByDiscoveryDomain/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchDiscoveryDomainsByDiscoveryDomainId/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteDiscoveryDomainsByDiscoveryDomainId/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#OrganizationDiscoveryDomainNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The organization has no such discovery domain: 404 with no `errorCode`, \"No organization domain found by that id\" (by name: \"…by that name\"; PATCH: \"Organization Domain not found\").",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "includes": "No organization domain found"
+              }
+            },
+            {
+              "status": 404,
+              "message": {
+                "includes": "Organization Domain not found"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetDiscoveryDomainsByDiscoveryDomainId/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationDiscoveryDomainNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetNameByDiscoveryDomain/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationDiscoveryDomainNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchDiscoveryDomainsByDiscoveryDomainId/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationDiscoveryDomainNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#OrganizationDiscoveryDomainAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The organization already has the discovery domain: 409 \"Domain \\\"…\\\" already exists for this organization\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "message": {
+                "includes": "already exists for this organization"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostDiscoveryDomains/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationDiscoveryDomainAlreadyExists"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetCredentials/errors/-",
+      "value": {
+        "target": "com.auth0.api#ClientNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostCredentials/errors/-",
+      "value": {
+        "target": "com.auth0.api#ClientNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetCredentialsByCredentialId/errors/-",
+      "value": {
+        "target": "com.auth0.api#ClientNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchCredentialsByCredentialId/errors/-",
+      "value": {
+        "target": "com.auth0.api#ClientNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteCredentialsByCredentialId/errors/-",
+      "value": {
+        "target": "com.auth0.api#ClientNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ClientCredentialNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The client has no such credential: 404 `inexistent_credential` \"Credential does not exist\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/errorCode": "inexistent_credential"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetCredentialsByCredentialId/errors/-",
+      "value": {
+        "target": "com.auth0.api#ClientCredentialNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchCredentialsByCredentialId/errors/-",
+      "value": {
+        "target": "com.auth0.api#ClientCredentialNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ClientCredentialLimitExceeded",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "smithy.api#documentation": "The client already holds as many credentials as allowed (two): 403 `too_many_entities` \"You reached the limit of entities of this type for this tenant.\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "body": {
+                "/errorCode": "too_many_entities"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostCredentials/errors/-",
+      "value": {
+        "target": "com.auth0.api#ClientCredentialLimitExceeded"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ClientCredentialAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The client already holds a credential with this public key: 400 `invalid_body` \"credentials contains public keys that already exist in client: …\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "already exist in client"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostCredentials/errors/-",
+      "value": {
+        "target": "com.auth0.api#ClientCredentialAlreadyExists"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ClientMetadataUnavailable",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "Auth0 could not retrieve the Client ID Metadata Document: 400 `client_metadata_unavailable` \"The Client Metadata at … could not be retrieved.\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/errorCode": "client_metadata_unavailable"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostClientsCimdRegister/errors/-",
+      "value": {
+        "target": "com.auth0.api#ClientMetadataUnavailable"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetOrganizationClients/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostOrganizationClients/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetOrganizationClient/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchOrganizationClient/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteOrganizationClients/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostOrganizationClients/errors/-",
+      "value": {
+        "target": "com.auth0.api#ClientNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#OrganizationClientNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The client is not associated with the organization: 404 with no `errorCode`, \"No client found by that id\" (PATCH: \"No client association found by that id\").",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "includes": "No client found by that id"
+              }
+            },
+            {
+              "status": 404,
+              "message": {
+                "includes": "No client association found"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetOrganizationClient/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationClientNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchOrganizationClient/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationClientNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#OrganizationClientAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "A client is already associated with the organization: 409 \"One or more clients are already associated with this organization.\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "message": {
+                "includes": "already associated with this organization"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostOrganizationClients/errors/-",
+      "value": {
+        "target": "com.auth0.api#OrganizationClientAlreadyExists"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ClientProfileNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The client profile does not exist: 404 `resource_not_found` \"Client profile not found.\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "includes": "Client profile not found"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetClientProfile/errors/-",
+      "value": {
+        "target": "com.auth0.api#ClientProfileNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchClientProfile/errors/-",
+      "value": {
+        "target": "com.auth0.api#ClientProfileNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ClientProfileLimitExceeded",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "smithy.api#documentation": "The tenant already holds a client profile (one per tenant): 403 `too_many_entities` \"You reached the limit of entities of this type for this tenant.\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "body": {
+                "/errorCode": "too_many_entities"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostClientProfile/errors/-",
+      "value": {
+        "target": "com.auth0.api#ClientProfileLimitExceeded"
+      }
+    }
+  ]
+}

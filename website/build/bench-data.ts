@@ -8,6 +8,7 @@
  * site never fails on bench data. `seed` is kept on the types so an ad-hoc
  * snapshot can still be flagged as interim if one is ever needed.
  */
+
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 

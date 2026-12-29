@@ -1,0 +1,17 @@
+{
+  "description": "Align zero_trust#TunnelsWarpConnectorDelete with distilled cloudflare/zero-trust deleteTunnelWarpConnector",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.mesh#DeleteNode/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.mesh#TunnelNotFound"
+        },
+        {
+          "target": "com.cloudflare.mesh#Forbidden"
+        }
+      ]
+    }
+  ]
+}

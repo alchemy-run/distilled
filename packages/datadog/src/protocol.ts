@@ -1,16 +1,8 @@
-import type * as API from "@distilled.cloud/core/api";
-import type { API_ERRORS, ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
-import {
-  makeRestProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
-import type { SdkError } from "@distilled.cloud/core/sdk-error";
 /**
  * DatadogProtocol -- hand-written.
  *
  * Datadog speaks plain JSON REST (no response envelope), so the whole
- * protocol is one `makeRestProtocol` call from `core/protocol-rest`:
+ * protocol is one `restProtocol` call from `core/protocol-rest`:
  *
  *   request:  credentials -> `DD-API-KEY` + optional `DD-APPLICATION-KEY` +
  *             base URL (default https://api.datadoghq.com), resolved from
@@ -21,31 +13,37 @@ import type { SdkError } from "@distilled.cloud/core/sdk-error";
  *             map to the operation's typed error classes by status, then the
  *             shared HTTP-status classes, then {@link UnknownDatadogError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
-import type * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import { Credentials, type Config } from "./credentials.ts";
-import { UnknownDatadogError, DatadogParseError } from "./errors.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
+import { UnknownDatadogError, DatadogParseError, type DatadogServiceError } from "./errors.ts";
 
 /**
- * Error channel shared by every generated Datadog operation. Generated
- * service files annotate operations with `API.OperationMethod<I, O,
- * DatadogOpError, DatadogOpContext>` explicitly so the compiler never infers
- * these back out of the schema generics.
+ * What every generated Datadog operation fails with besides its own errors:
+ * the service's errors, the protocol's, and what resolving the credentials
+ * fails with. Generated service files annotate operations with
+ * `API.OperationMethod<I, O, DatadogOpError, DatadogOpContext>` explicitly so
+ * the compiler never infers these back out of the schema generics.
  */
 export type DatadogOpError =
-  | InstanceType<(typeof API_ERRORS)[number]>
-  | UnknownDatadogError
-  | ConfigError
-  | HttpClientError.HttpClientError
-  | DatadogParseError
-  | InvalidInput
-  | SdkError;
+  | DatadogServiceError
+  | ErrorOf<typeof DatadogProtocol | typeof DatadogPublicProtocol>;
 
 /** Context (requirements) shared by every generated Datadog operation. */
 export type DatadogOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations the spec marks public, which send no credentials. */
+export type DatadogPublicOpContext = HttpClient.HttpClient;
 
 /**
  * Datadog error bodies are typically `{ errors: string[] }` or JSON:API
@@ -78,22 +76,32 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   return message !== undefined || code !== undefined ? { code, message } : undefined;
 };
 
-export const DatadogProtocol: Layer.Layer<API.Protocol> = /*@__PURE__*/ makeRestProtocol<Config>({
+const failures = {
+  errorEnvelope,
+  unknownError: (info: RestErrorInfo) => new UnknownDatadogError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new DatadogParseError({ body, cause }),
+};
+
+export const DatadogProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
   // request, on the calling fiber) picks up context-provided credentials.
-  credentials: /*@__PURE__*/ Effect.flatMap(Credentials, (resolve) => resolve),
+  credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => {
     const headers: Record<string, string> = {
       "DD-API-KEY": Redacted.value(creds.apiKey),
-      Accept: "application/json",
     };
     if (creds.applicationKey !== undefined) {
       headers["DD-APPLICATION-KEY"] = Redacted.value(creds.applicationKey);
     }
     return headers;
   },
-  errorEnvelope,
-  unknownError: (info) => new UnknownDatadogError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new DatadogParseError({ body, cause }),
+  ...failures,
+});
+
+export const DatadogPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...failures,
 });

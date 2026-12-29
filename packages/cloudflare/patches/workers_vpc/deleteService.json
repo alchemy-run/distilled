@@ -1,0 +1,17 @@
+{
+  "description": "Align connectivity#DirectoryServicesDelete with distilled cloudflare/connectivity deleteDirectoryService",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_vpc#DeleteService/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers_vpc#VpcServiceNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers_vpc#Forbidden"
+        }
+      ]
+    }
+  ]
+}

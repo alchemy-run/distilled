@@ -1,0 +1,15 @@
+{
+  "description": "Name one AI Gateway provider configuration. openapi.json defines the items of the gateway providers list inline, so the SDK named them `ListGatewayProvidersResponseResultItem`; they are now `GatewayProvider`.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.ai_gateway#ListGatewayProvidersResponseBodyList/member/target",
+      "value": "com.cloudflare.ai_gateway#GatewayProvider"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_gateway#ListGatewayProvidersResponseBodyItem",
+      "path": "/shapes/com.cloudflare.ai_gateway#GatewayProvider"
+    }
+  ]
+}

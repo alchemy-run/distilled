@@ -1,0 +1,17 @@
+{
+  "description": "POST /v1/files/{id}/uploaded takes the file id twice: in the path and as `id` in the body (FileUploadCompleted). The converter folds both into the `id` path label, so the body goes without it and Polar answers 422 `body.id: Field required`. `file_id` carries the body's `id`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.polar.api#FilesUploadedRequest/members/file_id",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#required": {},
+          "smithy.api#jsonName": "id",
+          "smithy.api#documentation": "The file ID, again, as the body's `id` (the same value as `id`)."
+        }
+      }
+    }
+  ]
+}

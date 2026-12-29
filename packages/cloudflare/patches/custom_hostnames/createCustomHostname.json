@@ -1,30 +1,54 @@
 {
-  "description": "Align custom_hostnames#Create with distilled cloudflare/custom-hostnames createCustomHostname",
+  "description": "Align custom_hostnames#Create with distilled cloudflare/custom-hostnames createCustomHostname; type its duplicate (409 \"Duplicate custom hostname found.\") and refused-name (400 on example.com/.net/.org and reserved TLDs) answers, measured live",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.custom_hostnames#Create",
-      "path": "/shapes/com.cloudflare.custom_hostnames#CreateCustomHostname"
+      "op": "add",
+      "path": "/shapes/com.cloudflare.custom_hostnames#CustomHostnameAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 1406
+            }
+          ]
+        }
+      }
     },
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.custom_hostnames#CreateRequest",
-      "path": "/shapes/com.cloudflare.custom_hostnames#CreateCustomHostnameRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.custom_hostnames#CreateCustomHostname/input/target",
-      "value": "com.cloudflare.custom_hostnames#CreateCustomHostnameRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.custom_hostnames#CreateResponse",
-      "path": "/shapes/com.cloudflare.custom_hostnames#CreateCustomHostnameResponse"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.custom_hostnames#CreateCustomHostname/output/target",
-      "value": "com.cloudflare.custom_hostnames#CreateCustomHostnameResponse"
+      "op": "add",
+      "path": "/shapes/com.cloudflare.custom_hostnames#InvalidCustomHostname",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 1411
+            },
+            {
+              "code": 1409
+            }
+          ]
+        }
+      }
     },
     {
       "op": "add",
@@ -32,6 +56,12 @@
       "value": [
         {
           "target": "com.cloudflare.custom_hostnames#SaasQuotaNotAllocated"
+        },
+        {
+          "target": "com.cloudflare.custom_hostnames#CustomHostnameAlreadyExists"
+        },
+        {
+          "target": "com.cloudflare.custom_hostnames#InvalidCustomHostname"
         }
       ]
     }

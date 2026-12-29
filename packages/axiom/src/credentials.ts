@@ -3,9 +3,10 @@
  *
  * API-compatible port of the distilled v0 axiom credentials module: the
  * `Credentials` service holds an *effect* that resolves the current
- * credentials on every request (the protocol layer resolves it per request
+ * credentials on every request (the protocol resolves it per request
  * on the calling fiber).
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
@@ -29,24 +30,32 @@ export interface Config {
 }
 
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, ConfigError>>()(
-    "AxiomCredentials",
-  ) {}
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("AxiomCredentials") {}
+
+/**
+ * The API base URL for operations that send no credentials. The credentials
+ * layers set it to their `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "AxiomApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
 
 /** Layer from a redacted API token + optional base URL / org ID. */
 export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string | undefined;
   readonly orgId?: string | undefined;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-      orgId: config.orgId,
-    }),
+}): Layer.Layer<Credentials> => {
+  const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
+  return Layer.mergeAll(
+    Layer.succeed(
+      Credentials,
+      Effect.succeed({ apiKey: config.apiKey, apiBaseUrl, orgId: config.orgId }),
+    ),
+    Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl)),
   );
+};
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   apiToken: /*@__PURE__*/ EffectConfig.option(/*@__PURE__*/ EffectConfig.String("AXIOM_TOKEN")),
@@ -64,9 +73,11 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  * - `AXIOM_URL` (optional) -- override the API base URL (for self-hosted or
  *   regional edge deployments). Defaults to `https://api.axiom.co`.
  * - `AXIOM_ORG_ID` (optional) -- organization ID, required for PATs.
+ *
+ * Its configuration is read and checked once, when the layer is built: a
+ * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials> = /*@__PURE__*/ Layer.succeed(
-  Credentials,
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.gen(function* () {
     const config = yield* envConfig.pipe(
       Effect.mapError(
@@ -84,10 +95,10 @@ export const CredentialsFromEnv: Layer.Layer<Credentials> = /*@__PURE__*/ Layer.
       });
     }
 
-    return {
+    return fromApiKey({
       apiKey: Redacted.make(apiKey),
       apiBaseUrl: config.apiBaseUrl,
       orgId: Option.getOrUndefined(config.orgId),
-    };
+    });
   }),
 );

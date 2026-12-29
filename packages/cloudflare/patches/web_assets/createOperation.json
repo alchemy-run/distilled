@@ -1,0 +1,17 @@
+{
+  "description": "Align api_gateway#OperationsCreate with distilled cloudflare/api-gateway createOperation",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.web_assets#CreateOperation/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.web_assets#InvalidObjectIdentifier"
+        },
+        {
+          "target": "com.cloudflare.web_assets#Forbidden"
+        }
+      ]
+    }
+  ]
+}

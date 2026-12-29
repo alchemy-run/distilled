@@ -24,6 +24,7 @@
  * `Process.StreamInput`, `Filesystem.WatchDir`) are skipped here; the
  * server-streaming ones are hand-written in `src/connect.ts`.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";
@@ -162,24 +163,20 @@ const renameOperations = (model: Record<string, any>, names: Record<string, stri
  * File bodies the OpenAPI converter cannot express. It flattens JSON, form
  * and multipart bodies only, so `application/octet-stream` downloads come out
  * as empty outputs and uploads with no body member. These are stamped onto
- * the converted model: downloads get a raw `Blob` body (decoded as bytes),
- * uploads a `Blob` `httpPayload` sent as `application/octet-stream`, and a
- * multipart upload a binary `file` part.
+ * the converted model: downloads get a raw `Blob` body (decoded as a
+ * stream), uploads a `Blob` `httpPayload` sent as `application/octet-stream`.
  */
-const BINARY_BODIES: Record<
-  string,
-  { readonly download?: true; readonly upload?: true; readonly multipartFile?: true }
-> = {
+const BINARY_BODIES: Record<string, { readonly download?: true; readonly upload?: true }> = {
   "GET /files": { download: true },
-  // envd takes octet-stream only from 0.5.7; multipart works on every
-  // version (and is what E2B's SDK sends for buffers).
-  "POST /files": { multipartFile: true },
+  // envd also takes multipart, but only octet-stream can carry a stream
+  // (envd 0.5.7 and later, as for E2B's SDK's stream uploads).
+  "POST /files": { upload: true },
   "GET /volumecontent/{volumeID}/file": { download: true },
   "PUT /volumecontent/{volumeID}/file": { upload: true },
 };
 
-/** A multipart file part; generate binds it with `T.FormDataFile()`. */
-const FORM_DATA_FILE_TRAIT = "com.e2b#formDataFile";
+/** Traits that bind a member outside the request body. */
+const HTTP_BINDINGS = ["smithy.api#httpQuery", "smithy.api#httpHeader", "smithy.api#httpLabel"];
 
 const stampBinaryBodies = (model: Record<string, any>) => {
   const shapes: Record<string, any> = model.shapes;
@@ -206,27 +203,23 @@ const stampBinaryBodies = (model: Record<string, any>) => {
         shape.output = { target: outputId };
       }
     }
-    if (kind.multipartFile) {
-      const input = shapes[shape.input?.target];
-      if (input?.type !== "structure" || input.members?.file === undefined) {
-        throw new Error(`${http.uri}: no multipart file member to stamp`);
-      }
-      input.members.file = {
-        target: "smithy.api#Document",
-        traits: { [FORM_DATA_FILE_TRAIT]: {}, "smithy.api#required": {} },
-      };
-    }
     if (kind.upload) {
       const input = shapes[shape.input?.target];
       if (input?.type !== "structure") throw new Error(`${http.uri}: no input structure to stamp`);
+      // The raw body replaces any body member the converter read from
+      // another media type (envd's multipart `file` part).
+      const bound = Object.entries<any>(input.members ?? {}).filter(([, member]) =>
+        HTTP_BINDINGS.some((trait) => trait in (member.traits ?? {})),
+      );
       input.members = {
-        ...input.members,
+        ...Object.fromEntries(bound),
         body: {
           target: "smithy.api#Blob",
           traits: { "smithy.api#httpPayload": {}, "smithy.api#required": {} },
         },
       };
       http.bodyMediaType = "application/octet-stream";
+      delete http.contentType;
     }
   }
 };
@@ -286,41 +279,15 @@ const stampHeaderPagination = (model: Record<string, any>, spec: Record<string, 
   }
 };
 
-/** Generate maps it to `T.CommaDelimited()`. */
-const COMMA_DELIMITED_TRAIT = "com.e2b#commaDelimited";
-
 /**
- * Query lists the spec sends as ONE comma-separated value (`style: form,
- * explode: false`, e.g. `?state=running,paused`): E2B rejects them repeated.
- * The Smithy model has no such serialization, so stamp a trait on the member.
+ * The route prefix and tag of E2B's not-yet-stable APIs, which "may change
+ * or disappear without notice".
  */
-const stampCommaDelimited = (model: Record<string, any>, spec: Record<string, any>) => {
-  const shapes: Record<string, any> = model.shapes;
-  const resolve = (node: Record<string, any>) =>
-    node.$ref ? spec.components?.parameters?.[node.$ref.split("/").at(-1)] : node;
-  for (const shape of Object.values<any>(shapes)) {
-    if (shape.type !== "operation") continue;
-    const http = shape.traits?.["smithy.api#http"];
-    if (!http) continue;
-    const pathItem = spec.paths?.[http.uri];
-    const specOp = pathItem?.[String(http.method).toLowerCase()];
-    if (!specOp) continue;
-    for (const param of [...(pathItem.parameters ?? []), ...(specOp.parameters ?? [])].map(
-      resolve,
-    )) {
-      if (param?.in !== "query" || param.explode !== false || param.schema?.type !== "array") {
-        continue;
-      }
-      const member = Object.values<any>(shapes[shape.input?.target]?.members ?? {}).find(
-        (m) => m.traits?.["smithy.api#httpQuery"] === param.name,
-      );
-      if (member === undefined) {
-        throw new Error(`${http.method} ${http.uri}: no input member for query ${param.name}`);
-      }
-      member.traits[COMMA_DELIMITED_TRAIT] = {};
-    }
-  }
-};
+const UNSTABLE_PREFIX = "/unstable/";
+const UNSTABLE_TAG = "unstable";
+
+const isUnstable = (op: Record<string, any>, { path }: { readonly path: string }): boolean =>
+  path.startsWith(UNSTABLE_PREFIX) || (Array.isArray(op.tags) && op.tags.includes(UNSTABLE_TAG));
 
 type PathBucket = Record<string, Record<string, unknown>>;
 
@@ -370,11 +337,12 @@ const writeOpenApi = (slug: string, spec: Record<string, any>, paths: PathBucket
       // Failures share a `{ code, message }` envelope; no operation narrows
       // which codes it produces in a way worth a class per status.
       statusToErrorClass: {},
+      // Generate puts each marked operation in `unstable/<module>`.
+      unstableOperation: isUnstable,
     },
   );
   stampBinaryBodies(model);
   stampHeaderPagination(model, spec);
-  stampCommaDelimited(model, spec);
   const operations = Object.values<any>(model.shapes).filter((s) => s.type === "operation");
   if (operations.length === 0) {
     console.warn(`   ⚠️  ${slug}: no operations — bucket dropped`);

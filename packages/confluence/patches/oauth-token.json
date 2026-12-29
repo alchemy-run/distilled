@@ -1,0 +1,111 @@
+{
+  "description": "Add Atlassian's OAuth 2.0 (3LO) refresh-token exchange, `POST https://auth.atlassian.com/oauth/token`, which the refresh-token credentials call. The Confluence REST v2 spec leaves it out. Request and response from https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/ (\"Use a refresh token to get another access token and refresh token pair\"): a JSON body `{ grant_type: \"refresh_token\", client_id, client_secret, refresh_token }`, answered with `{ access_token, refresh_token, expires_in, scope }`. The operation takes no API credentials (`smithy.api#auth: []`): the client ID, secret and refresh token in the body are the credential, and the docs' `curl` example sends no `Authorization` header. It is on another host, `https://auth.atlassian.com`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#Confluence/operations/-",
+      "value": {
+        "target": "com.atlassian.confluence#RefreshOAuthToken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#RefreshOAuthTokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "grant_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Set to `refresh_token`."
+            }
+          },
+          "client_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The app's Client ID, from the developer console."
+            }
+          },
+          "client_secret": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The app's Secret, from the developer console."
+            }
+          },
+          "refresh_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The refresh token from the last exchange. Atlassian rotates refresh tokens: this one stops working once it is used."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#RefreshOAuthTokenResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "access_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "refresh_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The refresh token to use next."
+            }
+          },
+          "expires_in": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Seconds until the access token expires."
+            }
+          },
+          "scope": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#RefreshOAuthToken",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.atlassian.confluence#RefreshOAuthTokenRequest"
+        },
+        "output": {
+          "target": "com.atlassian.confluence#RefreshOAuthTokenResponse"
+        },
+        "traits": {
+          "smithy.api#auth": [],
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/oauth/token",
+            "code": 200
+          },
+          "smithy.api#documentation": "Exchange an OAuth 2.0 (3LO) refresh token for a new access token and refresh token, at `https://auth.atlassian.com/oauth/token`. Atlassian answers `403` with `{\"error\": \"invalid_grant\"}` for a spent, expired or unknown refresh token."
+        }
+      }
+    }
+  ]
+}

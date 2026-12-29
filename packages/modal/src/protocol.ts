@@ -1,9 +1,3 @@
-import type * as API from "@distilled.cloud/core/api";
-import type { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
-import { makeGrpcProtocol } from "@distilled.cloud/core/protocol-grpc";
-import type { RestErrorEnvelope } from "@distilled.cloud/core/protocol-rest";
-import { unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
-import type { SdkError } from "@distilled.cloud/core/sdk-error";
 /**
  * ModalProtocol -- binary gRPC at Modal's method paths.
  *
@@ -18,14 +12,21 @@ import type { SdkError } from "@distilled.cloud/core/sdk-error";
  * credentials carry a bearer token (a sandbox's task command router; see
  * {@link withTaskCommandRouter}).
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { grpcProtocol } from "@distilled.cloud/core/protocol-grpc";
+import {
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
-import type * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import { type AuthTokenError, Credentials, type Config } from "./credentials.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
 import { descriptors } from "./descriptors.ts";
-import { UnknownModalError, type DefaultErrors, ModalParseError } from "./errors.ts";
+import { UnknownModalError, ModalParseError, type ModalServiceError } from "./errors.ts";
 
 /**
  * The Python SDK version this client reports in `x-modal-client-version`.
@@ -50,21 +51,21 @@ export const CLIENT_TYPE_CONTAINER = "3";
 export const LIBMODAL_JS_VERSION = "0.11.1";
 
 /**
- * Error channel shared by every generated Modal operation. Generated service
- * files annotate operations with `API.OperationMethod<I, O, ModalOpError,
- * ModalOpContext>` explicitly so the compiler never infers these back out of
- * the schema generics.
+ * What every generated Modal operation fails with besides its own errors:
+ * the service's errors, the protocol's, and what resolving the credentials
+ * fails with. Generated service files annotate operations with
+ * `API.OperationMethod<I, O, ModalOpError, ModalOpContext>` explicitly so
+ * the compiler never infers these back out of the schema generics.
  */
 export type ModalOpError =
-  | DefaultErrors
-  | ConfigError
-  | AuthTokenError
-  | HttpClientError.HttpClientError
-  | InvalidInput
-  | SdkError;
+  | ModalServiceError
+  | ErrorOf<typeof ModalProtocol | typeof ModalPublicProtocol>;
 
-/** Context (requirements) shared by every generated Modal operation. */
+/** Context (requirements) of every Modal operation that sends credentials. */
 export type ModalOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the browser token flow, which sends no credentials. */
+export type ModalPublicOpContext = HttpClient.HttpClient;
 
 const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   if (body === null || typeof body !== "object") return undefined;
@@ -79,9 +80,26 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   return { code, message };
 };
 
-export const ModalProtocol: Layer.Layer<API.Protocol> = /*@__PURE__*/ makeGrpcProtocol<Config>({
+const clientHeaders = (clientType: string) => ({
+  "x-modal-client-type": clientType,
+  "x-modal-client-version": CLIENT_VERSION,
+  "x-modal-libmodal-version": `modal-js/${LIBMODAL_JS_VERSION}`,
+});
+
+const failures = {
+  errorEnvelope,
+  // Modal's own client accepts messages up to 100 MiB (libmodal
+  // `grpc.max_receive_message_length`).
+  maxMessageBytes: 100 * 1024 * 1024,
+  unknownError: (info: RestErrorInfo) => new UnknownModalError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new ModalParseError({ body, cause }),
+};
+
+export const ModalProtocol = /*@__PURE__*/ grpcProtocol({
   descriptors,
-  credentials: /*@__PURE__*/ Effect.flatMap(Credentials, (resolve) => resolve),
+  // The Credentials service holds an effect -- resolving it here (per
+  // request, on the calling fiber) picks up context-provided credentials.
+  credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({
     ...(creds.bearerToken !== undefined
@@ -91,21 +109,22 @@ export const ModalProtocol: Layer.Layer<API.Protocol> = /*@__PURE__*/ makeGrpcPr
           creds.authToken !== undefined
           ? { "x-modal-auth-token": Redacted.value(creds.authToken) }
           : {}
-        : Redacted.value(creds.tokenId) === ""
-          ? // Anonymous (see `anonymous`): the token flow runs before a token exists.
-            {}
-          : {
-              "x-modal-token-id": Redacted.value(creds.tokenId),
-              "x-modal-token-secret": Redacted.value(creds.tokenSecret),
-              ...(creds.authToken !== undefined
-                ? { "x-modal-auth-token": Redacted.value(creds.authToken) }
-                : {}),
-            }),
-    "x-modal-client-type": creds.container ? CLIENT_TYPE_CONTAINER : CLIENT_TYPE_LIBMODAL_JS,
-    "x-modal-client-version": CLIENT_VERSION,
-    "x-modal-libmodal-version": `modal-js/${LIBMODAL_JS_VERSION}`,
+        : {
+            "x-modal-token-id": Redacted.value(creds.tokenId),
+            "x-modal-token-secret": Redacted.value(creds.tokenSecret),
+            ...(creds.authToken !== undefined
+              ? { "x-modal-auth-token": Redacted.value(creds.authToken) }
+              : {}),
+          }),
+    ...clientHeaders(creds.container ? CLIENT_TYPE_CONTAINER : CLIENT_TYPE_LIBMODAL_JS),
   }),
-  errorEnvelope,
-  unknownError: (info) => new UnknownModalError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new ModalParseError({ body, cause }),
+  ...failures,
+});
+
+export const ModalPublicProtocol = /*@__PURE__*/ grpcProtocol({
+  descriptors,
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => clientHeaders(CLIENT_TYPE_LIBMODAL_JS),
+  ...failures,
 });

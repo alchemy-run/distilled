@@ -1,0 +1,120 @@
+{
+  "description": "Type the guest API's refusals, which share statuses across causes. Guest errors are `{\"reason\": string, \"error\": true}`. Observed on 2026-12-04 against a running macOS instance: `POST /exec` without `commandLine` answered 400 `{\"reason\":\"commandLine is required\",\"error\":true}` and with `command: \"nope\"` 400 `{\"reason\":\"only the run command is supported\",\"error\":true}`; `GET /exec/nope/events` and `POST /exec/nope/cancel` answered 404 `{\"reason\":\"no execution nope\",\"error\":true}`; `GET /files`, `DELETE /files` and `GET /files/list` on a missing path answered 404 `{\"reason\":\"/Users/limrun/probe/missing: No such file or directory\",\"error\":true}`; `GET /files?path=probe` on a folder answered 400 `{\"reason\":\"/Users/limrun/probe is a folder; pull it with archive=tar\",\"error\":true}`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#InvalidExecRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": { "target": "smithy.api#String" }
+        },
+        "traits": {
+          "smithy.api#documentation": "The guest refused the execution request: a missing `commandLine`, or a `command` other than `run`.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [{ "status": 400 }]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#ExecNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": { "target": "smithy.api#String" }
+        },
+        "traits": {
+          "smithy.api#documentation": "The instance has no execution with this id.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            { "status": 404, "body": { "/reason": { "matches": "^no execution " } } }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#FileNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": { "target": "smithy.api#String" }
+        },
+        "traits": {
+          "smithy.api#documentation": "Nothing exists at the path.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": { "/reason": { "includes": ": No such file or directory" } }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#IsADirectory",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": { "target": "smithy.api#String" }
+        },
+        "traits": {
+          "smithy.api#documentation": "The path is a folder, which downloads only with `archive: \"tar\"`.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": { "/reason": { "includes": "is a folder; pull it with archive=tar" } }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#CreateExec/errors",
+      "before": "traits",
+      "value": [{ "target": "com.limrun.macos#InvalidExecRequest" }]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#GetExecEvents/errors",
+      "before": "traits",
+      "value": [{ "target": "com.limrun.macos#ExecNotFound" }]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#CancelExec/errors",
+      "before": "traits",
+      "value": [{ "target": "com.limrun.macos#ExecNotFound" }]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#GetFile/errors",
+      "before": "traits",
+      "value": [
+        { "target": "com.limrun.macos#FileNotFound" },
+        { "target": "com.limrun.macos#IsADirectory" }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#DeleteFile/errors",
+      "before": "traits",
+      "value": [{ "target": "com.limrun.macos#FileNotFound" }]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#ListFiles/errors",
+      "before": "traits",
+      "value": [{ "target": "com.limrun.macos#FileNotFound" }]
+    }
+  ]
+}

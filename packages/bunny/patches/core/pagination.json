@@ -1,0 +1,194 @@
+{
+  "description": "`GET /pullzone`, `GET /storagezone` and `GET /videolibrary` answer with two different bodies, and the spec gives each one schema. The response descriptions say so: \"When the page parameter is set to a value greater than 0, the response will be a paginated object with Items, CurrentPage, TotalItems and HasMoreItems properties instead of a plain array.\" Observed live (2026-12-19): without `page` (or with `page=0`) each returns a JSON array; with `page=1&perPage=5` each returns `{\"Items\":[...],\"CurrentPage\":1,\"TotalItems\":n,\"HasMoreItems\":false}`, and `GET /pullzone` also does for any `search`, with or without `page`. The spec models the pull zone and storage zone lists as the array (a call with `page` then fails response validation: \"Expected array, got object\") and the video library list as the object (a call without `page` fails: \"Expected object, got array\"). All three are modeled as the paginated object, the form the other core lists use (`GET /dnszone` answers with it even without `page`), and `page` becomes required so the response always has that shape. The spec marks no list as paginated either. Every paged core list takes `page` (from 1) and `perPage` and answers `{ Items, CurrentPage, TotalItems, HasMoreItems }`, where `CurrentPage` echoes the page asked for and a page past the end is 200 with `Items: []` and `HasMoreItems: false` (live, 2026-12-19: DNS zones, DNS records, pull zones, storage zones, video libraries, pull zone tags, API keys and scoped API keys). Declare page-number pagination on the eight: core `paginatePageNumber` adds one per page and stops at the empty page.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PaginationListModelOfStorageZoneModelItemsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "net.bunny.core#StorageZoneModel"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PaginationListModelOfStorageZoneModel",
+      "value": {
+        "type": "structure",
+        "members": {
+          "Items": {
+            "target": "net.bunny.core#PaginationListModelOfStorageZoneModelItemsList",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "CurrentPage": {
+            "target": "smithy.api#Integer"
+          },
+          "TotalItems": {
+            "target": "smithy.api#Integer"
+          },
+          "HasMoreItems": {
+            "target": "smithy.api#Boolean"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.core#StorageZonePublicIndexAll/output/target",
+      "value": "net.bunny.core#PaginationListModelOfStorageZoneModel"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#StorageZonePublicIndexAllRequest/members/page/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.core#StorageZonePublicIndexAllRequest/members/page/traits/smithy.api#documentation",
+      "value": "The page to return, from 1. bunny.net answers a request without it (or with 0) with a plain array of every item instead of this operation's paginated object, so it is required."
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#ListVideoLibrariesEndpointListVideoLibrariesRequest/members/page/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#ListVideoLibrariesEndpointListVideoLibrariesRequest/members/page/traits/smithy.api#documentation",
+      "value": "The page to return, from 1. bunny.net answers a request without it (or with 0) with a plain array of every item instead of this operation's paginated object, so it is required."
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PaginationListModelOfPullZoneModel",
+      "value": {
+        "type": "structure",
+        "members": {
+          "Items": {
+            "target": "net.bunny.core#PullZonePublicIndexAllResponseBodyList",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "CurrentPage": {
+            "target": "smithy.api#Integer"
+          },
+          "TotalItems": {
+            "target": "smithy.api#Integer"
+          },
+          "HasMoreItems": {
+            "target": "smithy.api#Boolean"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.core#PullZonePublicIndexAll/output/target",
+      "value": "net.bunny.core#PaginationListModelOfPullZoneModel"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicIndexAllRequest/members/page/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicIndexAllRequest/members/page/traits/smithy.api#documentation",
+      "value": "The page to return, from 1. bunny.net answers a request without it (or with 0) with a plain array of every item instead of this operation's paginated object, so it is required."
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZonePublicIndex/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "CurrentPage",
+        "items": "Items",
+        "pageSize": "perPage"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZonePublicListDnsZoneRecords/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "CurrentPage",
+        "items": "Items",
+        "pageSize": "perPage"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicIndexAll/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "CurrentPage",
+        "items": "Items",
+        "pageSize": "perPage"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#StorageZonePublicIndexAll/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "CurrentPage",
+        "items": "Items",
+        "pageSize": "perPage"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#ListVideoLibrariesEndpointListVideoLibraries/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "CurrentPage",
+        "items": "Items",
+        "pageSize": "perPage"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#ListPullZoneTagsEndpointListTags/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "CurrentPage",
+        "items": "Items",
+        "pageSize": "perPage"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#ApiKeyPublicGetApiKeysByAccountEndpoint/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "CurrentPage",
+        "items": "Items",
+        "pageSize": "perPage"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#ListScopedApiKeysEndpointListScopedApiKeys/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "CurrentPage",
+        "items": "Items",
+        "pageSize": "perPage"
+      }
+    }
+  ]
+}

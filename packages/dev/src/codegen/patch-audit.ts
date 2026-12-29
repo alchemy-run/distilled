@@ -23,6 +23,7 @@
  * Every verdict is one-at-a-time: two patches that add the same thing each
  * look unused alone, and only the second deletion changes the model.
  */
+
 import { spawn } from "node:child_process";
 import {
   cpSync,
@@ -357,8 +358,8 @@ const auditConvertStage = async (
         },
       );
       if (!result.ok) baselineError ??= result.error;
-      // A key is complete once its convert has exited: GCP judges one
-      // patch dir against both its stable and unstable model.
+      // A key is complete once its convert has exited: one patch dir can
+      // apply to several models.
       for (const key of keys) {
         const vs = verdicts.get(key);
         if (vs) report({ file: byKey.get(key)!, ...mergeVerdicts(vs) });

@@ -1,0 +1,17 @@
+{
+  "description": "Align workers#ScriptsDeploymentsCreate with distilled cloudflare/workers createScriptDeployment",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#CreateDeployment/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#WorkerNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers#DurableObjectExportNotInCode"
+        }
+      ]
+    }
+  ]
+}

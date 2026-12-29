@@ -1,0 +1,20 @@
+{
+  "description": "Redact the credentials the sandbox routes return that the converter's name rules do not mark. `SandboxEventTicket.ticket` is the \"One-time value presented when opening the event stream\": the events WebSocket authenticates with it alone (`Sec-WebSocket-Protocol: daytona.events.v1, daytona.ticket.<ticket>`, contract/sandbox-events-protocol.json). `SignedFileUrl.signature` is \"The link's signature\" of a pre-signed file URL, and `SignedFileUrl.url` is \"The full pre-signed file URL\", which carries it: either one reads or writes the sandbox file without other credentials. Source: daytona/clients contract/api-openapi.json.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.sandboxes#SandboxEventTicket/members/ticket/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.sandboxes#SignedFileUrl/members/signature/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.sandboxes#SignedFileUrl/members/url/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "description": "Align zero_trust#DevicesSettingsUpdate with distilled cloudflare/zero-trust putDeviceSetting",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateDeviceV1Settings/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zero_trust#Forbidden"
+        }
+      ]
+    }
+  ]
+}

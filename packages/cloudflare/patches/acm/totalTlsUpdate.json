@@ -3,7 +3,7 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.acm#TotalTlsUpdate/errors",
+      "path": "/shapes/com.cloudflare.acm#EditTotalTls/errors",
       "value": [
         {
           "target": "com.cloudflare.acm#InvalidObjectIdentifier"

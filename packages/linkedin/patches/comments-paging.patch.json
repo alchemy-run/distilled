@@ -1,0 +1,15 @@
+{
+  "description": "A comment list is a Rest.li collection, paged with `start` and `count` (shared/api-guide/concepts/pagination.md: `count` defaults to 10; the comments-api page's sample answers `paging: { count: 10, start: 0 }`). Without them a caller reads ten comments of a post and no more.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ListSocialActionCommentsRequest/members/start",
+      "value": { "target": "smithy.api#Integer", "traits": { "smithy.api#httpQuery": "start" } }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ListSocialActionCommentsRequest/members/count",
+      "value": { "target": "smithy.api#Integer", "traits": { "smithy.api#httpQuery": "count" } }
+    }
+  ]
+}

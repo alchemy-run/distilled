@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -205,7 +206,7 @@ export interface AssignTapePoolOutput {
   TapeARN?: string | undefined;
 }
 export type DomainUserName = string;
-export type DomainUserPassword = string | redacted.Redacted<string>;
+export type DomainUserPassword = redacted.Redacted<string>;
 export type ClientToken = string;
 export type FileSystemLocationARN = string;
 export type AuditDestinationARN = string;
@@ -220,7 +221,7 @@ export interface EndpointNetworkConfiguration {
 }
 export interface AssociateFileSystemInput {
   UserName: string;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
   ClientToken: string;
   GatewayARN: string;
   LocationARN: string;
@@ -667,12 +668,12 @@ export interface DescribeCacheReportOutput {
 export interface DescribeChapCredentialsInput {
   TargetARN: string;
 }
-export type ChapSecret = string | redacted.Redacted<string>;
+export type ChapSecret = redacted.Redacted<string>;
 export interface ChapInfo {
   TargetARN?: string | undefined;
-  SecretToAuthenticateInitiator?: string | redacted.Redacted<string> | undefined;
+  SecretToAuthenticateInitiator?: redacted.Redacted<string> | undefined;
   InitiatorName?: string | undefined;
-  SecretToAuthenticateTarget?: string | redacted.Redacted<string> | undefined;
+  SecretToAuthenticateTarget?: redacted.Redacted<string> | undefined;
 }
 export type ChapCredentials = ChapInfo[];
 export interface DescribeChapCredentialsOutput {
@@ -875,6 +876,19 @@ export type SMBSecurityStrategy =
 export interface SMBLocalGroups {
   GatewayAdmins?: string[] | undefined;
 }
+export type LdapTransport = "LDAP" | "LDAPS" | (string & {});
+export type SMBLdapsCertificateName = string;
+export interface SMBLdapsCertificateInfo {
+  CommonName?: string | undefined;
+  Issuer?: string | undefined;
+  ExpiresAt?: Date | undefined;
+  ImportedAt?: Date | undefined;
+}
+export type SMBLdapsCertificateInfoList = SMBLdapsCertificateInfo[];
+export interface SMBLdapsSettings {
+  Transport?: LdapTransport | undefined;
+  Certificates?: SMBLdapsCertificateInfo[] | undefined;
+}
 export interface DescribeSMBSettingsOutput {
   GatewayARN?: string | undefined;
   DomainName?: string | undefined;
@@ -883,6 +897,7 @@ export interface DescribeSMBSettingsOutput {
   SMBSecurityStrategy?: SMBSecurityStrategy | undefined;
   FileSharesVisible?: boolean | undefined;
   SMBLocalGroups?: SMBLocalGroups | undefined;
+  SMBLdapsSettings?: SMBLdapsSettings | undefined;
 }
 export interface DescribeSnapshotScheduleInput {
   VolumeARN: string;
@@ -1080,7 +1095,7 @@ export interface JoinDomainInput {
   DomainControllers?: string[] | undefined;
   TimeoutInSeconds?: number | undefined;
   UserName: string;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
 }
 export interface JoinDomainOutput {
   GatewayARN?: string | undefined;
@@ -1334,18 +1349,18 @@ export interface RetrieveTapeRecoveryPointInput {
 export interface RetrieveTapeRecoveryPointOutput {
   TapeARN?: string | undefined;
 }
-export type LocalConsolePassword = string | redacted.Redacted<string>;
+export type LocalConsolePassword = redacted.Redacted<string>;
 export interface SetLocalConsolePasswordInput {
   GatewayARN: string;
-  LocalConsolePassword: string | redacted.Redacted<string>;
+  LocalConsolePassword: redacted.Redacted<string>;
 }
 export interface SetLocalConsolePasswordOutput {
   GatewayARN?: string | undefined;
 }
-export type SMBGuestPassword = string | redacted.Redacted<string>;
+export type SMBGuestPassword = redacted.Redacted<string>;
 export interface SetSMBGuestPasswordInput {
   GatewayARN: string;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
 }
 export interface SetSMBGuestPasswordOutput {
   GatewayARN?: string | undefined;
@@ -1406,9 +1421,9 @@ export interface UpdateBandwidthRateLimitScheduleOutput {
 }
 export interface UpdateChapCredentialsInput {
   TargetARN: string;
-  SecretToAuthenticateInitiator: string | redacted.Redacted<string>;
+  SecretToAuthenticateInitiator: redacted.Redacted<string>;
   InitiatorName: string;
-  SecretToAuthenticateTarget?: string | redacted.Redacted<string> | undefined;
+  SecretToAuthenticateTarget?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateChapCredentialsOutput {
   TargetARN?: string | undefined;
@@ -1417,7 +1432,7 @@ export interface UpdateChapCredentialsOutput {
 export interface UpdateFileSystemAssociationInput {
   FileSystemAssociationARN: string;
   UserName?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   AuditDestinationARN?: string | undefined;
   CacheAttributes?: CacheAttributes | undefined;
 }
@@ -1435,11 +1450,14 @@ export interface UpdateGatewayInformationOutput {
   GatewayARN?: string | undefined;
   GatewayName?: string | undefined;
 }
+export type TargetSoftwareVersion = string;
 export interface UpdateGatewaySoftwareNowInput {
   GatewayARN: string;
+  TargetSoftwareVersion?: string | undefined;
 }
 export interface UpdateGatewaySoftwareNowOutput {
   GatewayARN?: string | undefined;
+  TargetSoftwareVersion?: string | undefined;
 }
 export interface UpdateMaintenanceStartTimeInput {
   GatewayARN: string;
@@ -1503,6 +1521,15 @@ export interface UpdateSMBFileShareVisibilityInput {
   FileSharesVisible: boolean;
 }
 export interface UpdateSMBFileShareVisibilityOutput {
+  GatewayARN?: string | undefined;
+}
+export type LdapsCaCertificateBundle = redacted.Redacted<string>;
+export interface UpdateSMBLdapsSettingsInput {
+  GatewayARN: string;
+  Transport: LdapTransport;
+  LdapsCaCertificateBundle?: redacted.Redacted<string> | undefined;
+}
+export interface UpdateSMBLdapsSettingsOutput {
   GatewayARN?: string | undefined;
 }
 export interface UpdateSMBLocalGroupsInput {
@@ -1570,6 +1597,9 @@ export type ErrorCode =
   | "LunAlreadyAllocated "
   | "LunInvalid"
   | "JoinDomainInProgress"
+  | "LdapsCertificateExpired"
+  | "LdapsCertificateInvalid"
+  | "LdapsCertificateNotFound"
   | "MaximumContentLengthExceeded"
   | "MaximumTapeCartridgeCountExceeded"
   | "MaximumVolumeCountExceeded"
@@ -1628,6 +1658,7 @@ export const activateGateway: API.OperationMethod<
   input: __S(224, __c28, 0) as any as S.Schema<ActivateGatewayInput>,
   output: __S(232, __c29, 0) as any as S.Schema<ActivateGatewayOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ActivateGateway",
@@ -1652,6 +1683,7 @@ export const addCache: API.OperationMethod<
   input: __S(360, __c45, 0) as any as S.Schema<AddCacheInput>,
   output: __S(232, __c29, 0) as any as S.Schema<AddCacheOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AddCache",
@@ -1691,6 +1723,7 @@ export const addTagsToResource: API.OperationMethod<
   input: __S(472, __c59, 0) as any as S.Schema<AddTagsToResourceInput>,
   output: __S(480, __c60, 0) as any as S.Schema<AddTagsToResourceOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AddTagsToResource",
@@ -1720,6 +1753,7 @@ export const addUploadBuffer: API.OperationMethod<
   input: __S(568, __c71, 0) as any as S.Schema<AddUploadBufferInput>,
   output: __S(232, __c29, 0) as any as S.Schema<AddUploadBufferOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AddUploadBuffer",
@@ -1753,6 +1787,7 @@ export const addWorkingStorage: API.OperationMethod<
   input: __S(664, __c83, 0) as any as S.Schema<AddWorkingStorageInput>,
   output: __S(232, __c29, 0) as any as S.Schema<AddWorkingStorageOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AddWorkingStorage",
@@ -1779,6 +1814,7 @@ export const assignTapePool: API.OperationMethod<
   input: __S(760, __c95, 0) as any as S.Schema<AssignTapePoolInput>,
   output: __S(768, __c96, 0) as any as S.Schema<AssignTapePoolOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssignTapePool",
@@ -1805,6 +1841,7 @@ export const associateFileSystem: API.OperationMethod<
   input: __S(856, __c107, 0) as any as S.Schema<AssociateFileSystemInput>,
   output: __S(880, __c110, 0) as any as S.Schema<AssociateFileSystemOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateFileSystem",
@@ -1828,6 +1865,7 @@ export const attachVolume: API.OperationMethod<
   input: __S(8, __c1, 0) as any as S.Schema<AttachVolumeInput>,
   output: __S(16, __c2, 0) as any as S.Schema<AttachVolumeOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AttachVolume",
@@ -1852,6 +1890,7 @@ export const cancelArchival: API.OperationMethod<
   input: __S(24, __c3, 0) as any as S.Schema<CancelArchivalInput>,
   output: __S(768, __c96, 0) as any as S.Schema<CancelArchivalOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelArchival",
@@ -1879,6 +1918,7 @@ export const cancelCacheReport: API.OperationMethod<
   input: __S(32, __c4, 0) as any as S.Schema<CancelCacheReportInput>,
   output: __S(40, __c5, 0) as any as S.Schema<CancelCacheReportOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelCacheReport",
@@ -1904,6 +1944,7 @@ export const cancelRetrieval: API.OperationMethod<
   input: __S(48, __c6, 0) as any as S.Schema<CancelRetrievalInput>,
   output: __S(768, __c96, 0) as any as S.Schema<CancelRetrievalOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelRetrieval",
@@ -1942,6 +1983,7 @@ export const createCachediSCSIVolume: API.OperationMethod<
   input: __S(56, __c7, 0) as any as S.Schema<CreateCachediSCSIVolumeInput>,
   output: __S(16, __c2, 0) as any as S.Schema<CreateCachediSCSIVolumeOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateCachediSCSIVolume",
@@ -1979,6 +2021,7 @@ export const createNFSFileShare: API.OperationMethod<
   input: __S(64, __c8, 0) as any as S.Schema<CreateNFSFileShareInput>,
   output: __S(72, __c9, 0) as any as S.Schema<CreateNFSFileShareOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateNFSFileShare",
@@ -2016,6 +2059,7 @@ export const createSMBFileShare: API.OperationMethod<
   input: __S(88, __c11, 0) as any as S.Schema<CreateSMBFileShareInput>,
   output: __S(72, __c9, 0) as any as S.Schema<CreateSMBFileShareOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateSMBFileShare",
@@ -2063,6 +2107,7 @@ export const createSnapshot: API.OperationMethod<
   input: __S(96, __c12, 0) as any as S.Schema<CreateSnapshotInput>,
   output: __S(97, __c12, 1) as any as S.Schema<CreateSnapshotOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException, ServiceUnavailableError],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateSnapshot",
@@ -2105,6 +2150,7 @@ export const createSnapshotFromVolumeRecoveryPoint: API.OperationMethod<
   input: __S(104, __c13, 0) as any as S.Schema<CreateSnapshotFromVolumeRecoveryPointInput>,
   output: __S(105, __c13, 1) as any as S.Schema<CreateSnapshotFromVolumeRecoveryPointOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException, ServiceUnavailableError],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateSnapshotFromVolumeRecoveryPoint",
@@ -2139,6 +2185,7 @@ export const createStorediSCSIVolume: API.OperationMethod<
   input: __S(112, __c14, 0) as any as S.Schema<CreateStorediSCSIVolumeInput>,
   output: __S(113, __c14, 1) as any as S.Schema<CreateStorediSCSIVolumeOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateStorediSCSIVolume",
@@ -2163,6 +2210,7 @@ export const createTapePool: API.OperationMethod<
   input: __S(120, __c15, 0) as any as S.Schema<CreateTapePoolInput>,
   output: __S(128, __c16, 0) as any as S.Schema<CreateTapePoolOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateTapePool",
@@ -2187,6 +2235,7 @@ export const createTapes: API.OperationMethod<
   input: __S(136, __c17, 0) as any as S.Schema<CreateTapesInput>,
   output: __S(137, __c17, 1) as any as S.Schema<CreateTapesOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateTapes",
@@ -2216,6 +2265,7 @@ export const createTapeWithBarcode: API.OperationMethod<
   input: __S(144, __c18, 0) as any as S.Schema<CreateTapeWithBarcodeInput>,
   output: __S(768, __c96, 0) as any as S.Schema<CreateTapeWithBarcodeOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateTapeWithBarcode",
@@ -2241,6 +2291,7 @@ export const deleteAutomaticTapeCreationPolicy: API.OperationMethod<
   input: __S(152, __c19, 0) as any as S.Schema<DeleteAutomaticTapeCreationPolicyInput>,
   output: __S(232, __c29, 0) as any as S.Schema<DeleteAutomaticTapeCreationPolicyOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAutomaticTapeCreationPolicy",
@@ -2268,6 +2319,7 @@ export const deleteBandwidthRateLimit: API.OperationMethod<
   input: __S(160, __c20, 0) as any as S.Schema<DeleteBandwidthRateLimitInput>,
   output: __S(232, __c29, 0) as any as S.Schema<DeleteBandwidthRateLimitOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBandwidthRateLimit",
@@ -2295,6 +2347,7 @@ export const deleteCacheReport: API.OperationMethod<
   input: __S(168, __c21, 0) as any as S.Schema<DeleteCacheReportInput>,
   output: __S(40, __c5, 0) as any as S.Schema<DeleteCacheReportOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteCacheReport",
@@ -2320,6 +2373,7 @@ export const deleteChapCredentials: API.OperationMethod<
   input: __S(176, __c22, 0) as any as S.Schema<DeleteChapCredentialsInput>,
   output: __S(184, __c23, 0) as any as S.Schema<DeleteChapCredentialsOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteChapCredentials",
@@ -2344,6 +2398,7 @@ export const deleteFileShare: API.OperationMethod<
   input: __S(192, __c24, 0) as any as S.Schema<DeleteFileShareInput>,
   output: __S(72, __c9, 0) as any as S.Schema<DeleteFileShareOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteFileShare",
@@ -2382,6 +2437,7 @@ export const deleteGateway: API.OperationMethod<
   input: __S(200, __c25, 0) as any as S.Schema<DeleteGatewayInput>,
   output: __S(232, __c29, 0) as any as S.Schema<DeleteGatewayOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteGateway",
@@ -2416,6 +2472,7 @@ export const deleteSnapshotSchedule: API.OperationMethod<
   input: __S(208, __c26, 0) as any as S.Schema<DeleteSnapshotScheduleInput>,
   output: __S(216, __c27, 0) as any as S.Schema<DeleteSnapshotScheduleOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteSnapshotSchedule",
@@ -2437,6 +2494,7 @@ export const deleteTape: API.OperationMethod<
   input: __S(248, __c31, 0) as any as S.Schema<DeleteTapeInput>,
   output: __S(768, __c96, 0) as any as S.Schema<DeleteTapeOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteTape",
@@ -2461,6 +2519,7 @@ export const deleteTapeArchive: API.OperationMethod<
   input: __S(256, __c32, 0) as any as S.Schema<DeleteTapeArchiveInput>,
   output: __S(768, __c96, 0) as any as S.Schema<DeleteTapeArchiveOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteTapeArchive",
@@ -2486,6 +2545,7 @@ export const deleteTapePool: API.OperationMethod<
   input: __S(264, __c33, 0) as any as S.Schema<DeleteTapePoolInput>,
   output: __S(128, __c16, 0) as any as S.Schema<DeleteTapePoolOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteTapePool",
@@ -2518,6 +2578,7 @@ export const deleteVolume: API.OperationMethod<
   input: __S(272, __c34, 0) as any as S.Schema<DeleteVolumeInput>,
   output: __S(216, __c27, 0) as any as S.Schema<DeleteVolumeOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteVolume",
@@ -2543,6 +2604,7 @@ export const describeAvailabilityMonitorTest: API.OperationMethod<
   input: __S(280, __c35, 0) as any as S.Schema<DescribeAvailabilityMonitorTestInput>,
   output: __S(281, __c35, 1) as any as S.Schema<DescribeAvailabilityMonitorTestOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeAvailabilityMonitorTest",
@@ -2574,6 +2636,7 @@ export const describeBandwidthRateLimit: API.OperationMethod<
   input: __S(288, __c36, 0) as any as S.Schema<DescribeBandwidthRateLimitInput>,
   output: __S(289, __c36, 1) as any as S.Schema<DescribeBandwidthRateLimitOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeBandwidthRateLimit",
@@ -2613,6 +2676,7 @@ export const describeBandwidthRateLimitSchedule: API.OperationMethod<
   input: __S(296, __c37, 0) as any as S.Schema<DescribeBandwidthRateLimitScheduleInput>,
   output: __S(297, __c37, 1) as any as S.Schema<DescribeBandwidthRateLimitScheduleOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeBandwidthRateLimitSchedule",
@@ -2640,6 +2704,7 @@ export const describeCache: API.OperationMethod<
   input: __S(312, __c39, 0) as any as S.Schema<DescribeCacheInput>,
   output: __S(313, __c39, 1) as any as S.Schema<DescribeCacheOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeCache",
@@ -2668,6 +2733,7 @@ export const describeCachediSCSIVolumes: API.OperationMethod<
   input: __S(320, __c40, 0) as any as S.Schema<DescribeCachediSCSIVolumesInput>,
   output: __S(323, __c40, 3) as any as S.Schema<DescribeCachediSCSIVolumesOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeCachediSCSIVolumes",
@@ -2692,6 +2758,7 @@ export const describeCacheReport: API.OperationMethod<
   input: __S(336, __c42, 0) as any as S.Schema<DescribeCacheReportInput>,
   output: __S(337, __c42, 1) as any as S.Schema<DescribeCacheReportOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeCacheReport",
@@ -2717,6 +2784,7 @@ export const describeChapCredentials: API.OperationMethod<
   input: __S(376, __c47, 0) as any as S.Schema<DescribeChapCredentialsInput>,
   output: __S(379, __c47, 3) as any as S.Schema<DescribeChapCredentialsOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeChapCredentials",
@@ -2741,6 +2809,7 @@ export const describeFileSystemAssociations: API.OperationMethod<
   input: __S(384, __c48, 0) as any as S.Schema<DescribeFileSystemAssociationsInput>,
   output: __S(389, __c48, 5) as any as S.Schema<DescribeFileSystemAssociationsOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeFileSystemAssociations",
@@ -2766,6 +2835,7 @@ export const describeGatewayInformation: API.OperationMethod<
   input: __S(392, __c49, 0) as any as S.Schema<DescribeGatewayInformationInput>,
   output: __S(396, __c49, 4) as any as S.Schema<DescribeGatewayInformationOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeGatewayInformation",
@@ -2791,6 +2861,7 @@ export const describeMaintenanceStartTime: API.OperationMethod<
   input: __S(400, __c50, 0) as any as S.Schema<DescribeMaintenanceStartTimeInput>,
   output: __S(401, __c50, 1) as any as S.Schema<DescribeMaintenanceStartTimeOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeMaintenanceStartTime",
@@ -2815,6 +2886,7 @@ export const describeNFSFileShares: API.OperationMethod<
   input: __S(416, __c52, 0) as any as S.Schema<DescribeNFSFileSharesInput>,
   output: __S(419, __c52, 3) as any as S.Schema<DescribeNFSFileSharesOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeNFSFileShares",
@@ -2839,6 +2911,7 @@ export const describeSMBFileShares: API.OperationMethod<
   input: __S(424, __c53, 0) as any as S.Schema<DescribeSMBFileSharesInput>,
   output: __S(427, __c53, 3) as any as S.Schema<DescribeSMBFileSharesOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeSMBFileShares",
@@ -2861,8 +2934,9 @@ export const describeSMBSettings: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(432, __c54, 0) as any as S.Schema<DescribeSMBSettingsInput>,
-  output: __S(433, __c54, 1) as any as S.Schema<DescribeSMBSettingsOutput>,
+  output: __S(436, __c54, 4) as any as S.Schema<DescribeSMBSettingsOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeSMBSettings",
@@ -2889,6 +2963,7 @@ export const describeSnapshotSchedule: API.OperationMethod<
   input: __S(448, __c56, 0) as any as S.Schema<DescribeSnapshotScheduleInput>,
   output: __S(449, __c56, 1) as any as S.Schema<DescribeSnapshotScheduleOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeSnapshotSchedule",
@@ -2914,6 +2989,7 @@ export const describeStorediSCSIVolumes: API.OperationMethod<
   input: __S(456, __c57, 0) as any as S.Schema<DescribeStorediSCSIVolumesInput>,
   output: __S(459, __c57, 3) as any as S.Schema<DescribeStorediSCSIVolumesOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeStorediSCSIVolumes",
@@ -2942,6 +3018,7 @@ export const describeTapeArchives: API.PaginatedOperationMethod<
   input: __S(464, __c58, 0) as any as S.Schema<DescribeTapeArchivesInput>,
   output: __S(467, __c58, 3) as any as S.Schema<DescribeTapeArchivesOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeTapeArchives",
@@ -2978,6 +3055,7 @@ export const describeTapeRecoveryPoints: API.PaginatedOperationMethod<
   input: __S(488, __c61, 0) as any as S.Schema<DescribeTapeRecoveryPointsInput>,
   output: __S(491, __c61, 3) as any as S.Schema<DescribeTapeRecoveryPointsOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeTapeRecoveryPoints",
@@ -3018,6 +3096,7 @@ export const describeTapes: API.PaginatedOperationMethod<
   input: __S(496, __c62, 0) as any as S.Schema<DescribeTapesInput>,
   output: __S(499, __c62, 3) as any as S.Schema<DescribeTapesOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeTapes",
@@ -3051,6 +3130,7 @@ export const describeUploadBuffer: API.OperationMethod<
   input: __S(504, __c63, 0) as any as S.Schema<DescribeUploadBufferInput>,
   output: __S(505, __c63, 1) as any as S.Schema<DescribeUploadBufferOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeUploadBuffer",
@@ -3078,6 +3158,7 @@ export const describeVTLDevices: API.PaginatedOperationMethod<
   input: __S(512, __c64, 0) as any as S.Schema<DescribeVTLDevicesInput>,
   output: __S(516, __c64, 4) as any as S.Schema<DescribeVTLDevicesOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeVTLDevices",
@@ -3115,6 +3196,7 @@ export const describeWorkingStorage: API.OperationMethod<
   input: __S(520, __c65, 0) as any as S.Schema<DescribeWorkingStorageInput>,
   output: __S(521, __c65, 1) as any as S.Schema<DescribeWorkingStorageOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeWorkingStorage",
@@ -3139,6 +3221,7 @@ export const detachVolume: API.OperationMethod<
   input: __S(528, __c66, 0) as any as S.Schema<DetachVolumeInput>,
   output: __S(216, __c27, 0) as any as S.Schema<DetachVolumeOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DetachVolume",
@@ -3168,6 +3251,7 @@ export const disableGateway: API.OperationMethod<
   input: __S(536, __c67, 0) as any as S.Schema<DisableGatewayInput>,
   output: __S(232, __c29, 0) as any as S.Schema<DisableGatewayOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisableGateway",
@@ -3193,6 +3277,7 @@ export const disassociateFileSystem: API.OperationMethod<
   input: __S(544, __c68, 0) as any as S.Schema<DisassociateFileSystemInput>,
   output: __S(880, __c110, 0) as any as S.Schema<DisassociateFileSystemOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateFileSystem",
@@ -3227,6 +3312,7 @@ export const evictFilesFailingUpload: API.OperationMethod<
   input: __S(552, __c69, 0) as any as S.Schema<EvictFilesFailingUploadInput>,
   output: __S(553, __c69, 1) as any as S.Schema<EvictFilesFailingUploadOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "EvictFilesFailingUpload",
@@ -3257,6 +3343,7 @@ export const joinDomain: API.OperationMethod<
   input: __S(560, __c70, 0) as any as S.Schema<JoinDomainInput>,
   output: __S(561, __c70, 1) as any as S.Schema<JoinDomainOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "JoinDomain",
@@ -3283,6 +3370,7 @@ export const listAutomaticTapeCreationPolicies: API.OperationMethod<
   input: __S(576, __c72, 0) as any as S.Schema<ListAutomaticTapeCreationPoliciesInput>,
   output: __S(579, __c72, 3) as any as S.Schema<ListAutomaticTapeCreationPoliciesOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAutomaticTapeCreationPolicies",
@@ -3310,6 +3398,7 @@ export const listCacheReports: API.PaginatedOperationMethod<
   input: __S(592, __c74, 0) as any as S.Schema<ListCacheReportsInput>,
   output: __S(594, __c74, 2) as any as S.Schema<ListCacheReportsOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListCacheReports",
@@ -3337,6 +3426,7 @@ export const listFileShares: API.PaginatedOperationMethod<
   input: __S(600, __c75, 0) as any as S.Schema<ListFileSharesInput>,
   output: __S(603, __c75, 3) as any as S.Schema<ListFileSharesOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFileShares",
@@ -3369,6 +3459,7 @@ export const listFileSystemAssociations: API.PaginatedOperationMethod<
   input: __S(608, __c76, 0) as any as S.Schema<ListFileSystemAssociationsInput>,
   output: __S(611, __c76, 3) as any as S.Schema<ListFileSystemAssociationsOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFileSystemAssociations",
@@ -3406,6 +3497,7 @@ export const listGateways: API.PaginatedOperationMethod<
   input: __S(616, __c77, 0) as any as S.Schema<ListGatewaysInput>,
   output: __S(619, __c77, 3) as any as S.Schema<ListGatewaysOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListGateways",
@@ -3443,6 +3535,7 @@ export const listLocalDisks: API.OperationMethod<
   input: __S(624, __c78, 0) as any as S.Schema<ListLocalDisksInput>,
   output: __S(627, __c78, 3) as any as S.Schema<ListLocalDisksOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListLocalDisks",
@@ -3468,6 +3561,7 @@ export const listTagsForResource: API.PaginatedOperationMethod<
   input: __S(632, __c79, 0) as any as S.Schema<ListTagsForResourceInput>,
   output: __S(633, __c79, 1) as any as S.Schema<ListTagsForResourceOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -3506,6 +3600,7 @@ export const listTapePools: API.PaginatedOperationMethod<
   input: __S(640, __c80, 0) as any as S.Schema<ListTapePoolsInput>,
   output: __S(643, __c80, 3) as any as S.Schema<ListTapePoolsOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTapePools",
@@ -3543,6 +3638,7 @@ export const listTapes: API.PaginatedOperationMethod<
   input: __S(648, __c81, 0) as any as S.Schema<ListTapesInput>,
   output: __S(651, __c81, 3) as any as S.Schema<ListTapesOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTapes",
@@ -3574,6 +3670,7 @@ export const listVolumeInitiators: API.OperationMethod<
   input: __S(656, __c82, 0) as any as S.Schema<ListVolumeInitiatorsInput>,
   output: __S(657, __c82, 1) as any as S.Schema<ListVolumeInitiatorsOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListVolumeInitiators",
@@ -3603,6 +3700,7 @@ export const listVolumeRecoveryPoints: API.OperationMethod<
   input: __S(672, __c84, 0) as any as S.Schema<ListVolumeRecoveryPointsInput>,
   output: __S(675, __c84, 3) as any as S.Schema<ListVolumeRecoveryPointsOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListVolumeRecoveryPoints",
@@ -3633,6 +3731,7 @@ export const listVolumes: API.PaginatedOperationMethod<
   input: __S(680, __c85, 0) as any as S.Schema<ListVolumesInput>,
   output: __S(683, __c85, 3) as any as S.Schema<ListVolumesOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListVolumes",
@@ -3674,6 +3773,7 @@ export const notifyWhenUploaded: API.OperationMethod<
   input: __S(688, __c86, 0) as any as S.Schema<NotifyWhenUploadedInput>,
   output: __S(696, __c87, 0) as any as S.Schema<NotifyWhenUploadedOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "NotifyWhenUploaded",
@@ -3731,6 +3831,7 @@ export const refreshCache: API.OperationMethod<
   input: __S(704, __c88, 0) as any as S.Schema<RefreshCacheInput>,
   output: __S(696, __c87, 0) as any as S.Schema<RefreshCacheOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RefreshCache",
@@ -3755,6 +3856,7 @@ export const removeTagsFromResource: API.OperationMethod<
   input: __S(712, __c89, 0) as any as S.Schema<RemoveTagsFromResourceInput>,
   output: __S(480, __c60, 0) as any as S.Schema<RemoveTagsFromResourceOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RemoveTagsFromResource",
@@ -3785,6 +3887,7 @@ export const resetCache: API.OperationMethod<
   input: __S(720, __c90, 0) as any as S.Schema<ResetCacheInput>,
   output: __S(232, __c29, 0) as any as S.Schema<ResetCacheOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ResetCache",
@@ -3815,6 +3918,7 @@ export const retrieveTapeArchive: API.OperationMethod<
   input: __S(728, __c91, 0) as any as S.Schema<RetrieveTapeArchiveInput>,
   output: __S(768, __c96, 0) as any as S.Schema<RetrieveTapeArchiveOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RetrieveTapeArchive",
@@ -3847,6 +3951,7 @@ export const retrieveTapeRecoveryPoint: API.OperationMethod<
   input: __S(736, __c92, 0) as any as S.Schema<RetrieveTapeRecoveryPointInput>,
   output: __S(768, __c96, 0) as any as S.Schema<RetrieveTapeRecoveryPointOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RetrieveTapeRecoveryPoint",
@@ -3873,6 +3978,7 @@ export const setLocalConsolePassword: API.OperationMethod<
   input: __S(744, __c93, 0) as any as S.Schema<SetLocalConsolePasswordInput>,
   output: __S(232, __c29, 0) as any as S.Schema<SetLocalConsolePasswordOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SetLocalConsolePassword",
@@ -3898,6 +4004,7 @@ export const setSMBGuestPassword: API.OperationMethod<
   input: __S(752, __c94, 0) as any as S.Schema<SetSMBGuestPasswordInput>,
   output: __S(232, __c29, 0) as any as S.Schema<SetSMBGuestPasswordOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SetSMBGuestPassword",
@@ -3943,6 +4050,7 @@ export const shutdownGateway: API.OperationMethod<
   input: __S(776, __c97, 0) as any as S.Schema<ShutdownGatewayInput>,
   output: __S(232, __c29, 0) as any as S.Schema<ShutdownGatewayOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ShutdownGateway",
@@ -3972,6 +4080,7 @@ export const startAvailabilityMonitorTest: API.OperationMethod<
   input: __S(784, __c98, 0) as any as S.Schema<StartAvailabilityMonitorTestInput>,
   output: __S(232, __c29, 0) as any as S.Schema<StartAvailabilityMonitorTestOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartAvailabilityMonitorTest",
@@ -4022,6 +4131,7 @@ export const startCacheReport: API.OperationMethod<
   input: __S(792, __c99, 0) as any as S.Schema<StartCacheReportInput>,
   output: __S(40, __c5, 0) as any as S.Schema<StartCacheReportOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartCacheReport",
@@ -4052,6 +4162,7 @@ export const startGateway: API.OperationMethod<
   input: __S(800, __c100, 0) as any as S.Schema<StartGatewayInput>,
   output: __S(232, __c29, 0) as any as S.Schema<StartGatewayOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartGateway",
@@ -4081,6 +4192,7 @@ export const updateAutomaticTapeCreationPolicy: API.OperationMethod<
   input: __S(808, __c101, 0) as any as S.Schema<UpdateAutomaticTapeCreationPolicyInput>,
   output: __S(232, __c29, 0) as any as S.Schema<UpdateAutomaticTapeCreationPolicyOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAutomaticTapeCreationPolicy",
@@ -4115,6 +4227,7 @@ export const updateBandwidthRateLimit: API.OperationMethod<
   input: __S(816, __c102, 0) as any as S.Schema<UpdateBandwidthRateLimitInput>,
   output: __S(232, __c29, 0) as any as S.Schema<UpdateBandwidthRateLimitOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateBandwidthRateLimit",
@@ -4143,6 +4256,7 @@ export const updateBandwidthRateLimitSchedule: API.OperationMethod<
   input: __S(824, __c103, 0) as any as S.Schema<UpdateBandwidthRateLimitScheduleInput>,
   output: __S(232, __c29, 0) as any as S.Schema<UpdateBandwidthRateLimitScheduleOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateBandwidthRateLimitSchedule",
@@ -4172,6 +4286,7 @@ export const updateChapCredentials: API.OperationMethod<
   input: __S(832, __c104, 0) as any as S.Schema<UpdateChapCredentialsInput>,
   output: __S(184, __c23, 0) as any as S.Schema<UpdateChapCredentialsOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateChapCredentials",
@@ -4196,6 +4311,7 @@ export const updateFileSystemAssociation: API.OperationMethod<
   input: __S(840, __c105, 0) as any as S.Schema<UpdateFileSystemAssociationInput>,
   output: __S(880, __c110, 0) as any as S.Schema<UpdateFileSystemAssociationOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateFileSystemAssociation",
@@ -4225,6 +4341,7 @@ export const updateGatewayInformation: API.OperationMethod<
   input: __S(848, __c106, 0) as any as S.Schema<UpdateGatewayInformationInput>,
   output: __S(849, __c106, 1) as any as S.Schema<UpdateGatewayInformationOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateGatewayInformation",
@@ -4238,7 +4355,15 @@ export type UpdateGatewaySoftwareNowError =
   | CommonErrors;
 /**
  * Updates the gateway virtual machine (VM) software. The request immediately triggers the
- * software update.
+ * software update. By default, the gateway updates to the latest software version that is
+ * available to it. To update the gateway to a specific software version that was already made available to it instead, specify
+ * `TargetSoftwareVersion`. You can't specify
+ * `TargetSoftwareVersion` for Amazon FSx File Gateway.
+ *
+ * For information about the software versions for each gateway type, see the release
+ * notes in the Amazon S3 File Gateway User Guide, the Volume Gateway User Guide,
+ * or the Tape
+ * Gateway User Guide.
  *
  * When you make this request, you get a `200 OK` success response
  * immediately. However, it might take some time for the update to complete. You can call
@@ -4257,8 +4382,9 @@ export const updateGatewaySoftwareNow: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(888, __c111, 0) as any as S.Schema<UpdateGatewaySoftwareNowInput>,
-  output: __S(232, __c29, 0) as any as S.Schema<UpdateGatewaySoftwareNowOutput>,
+  output: __S(889, __c111, 1) as any as S.Schema<UpdateGatewaySoftwareNowOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateGatewaySoftwareNow",
@@ -4297,6 +4423,7 @@ export const updateMaintenanceStartTime: API.OperationMethod<
   input: __S(896, __c112, 0) as any as S.Schema<UpdateMaintenanceStartTimeInput>,
   output: __S(232, __c29, 0) as any as S.Schema<UpdateMaintenanceStartTimeOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateMaintenanceStartTime",
@@ -4336,6 +4463,7 @@ export const updateNFSFileShare: API.OperationMethod<
   input: __S(904, __c113, 0) as any as S.Schema<UpdateNFSFileShareInput>,
   output: __S(72, __c9, 0) as any as S.Schema<UpdateNFSFileShareOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateNFSFileShare",
@@ -4374,6 +4502,7 @@ export const updateSMBFileShare: API.OperationMethod<
   input: __S(912, __c114, 0) as any as S.Schema<UpdateSMBFileShareInput>,
   output: __S(72, __c9, 0) as any as S.Schema<UpdateSMBFileShareOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateSMBFileShare",
@@ -4398,11 +4527,103 @@ export const updateSMBFileShareVisibility: API.OperationMethod<
   input: __S(920, __c115, 0) as any as S.Schema<UpdateSMBFileShareVisibilityInput>,
   output: __S(232, __c29, 0) as any as S.Schema<UpdateSMBFileShareVisibilityOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateSMBFileShareVisibility",
   telemetry: TELEMETRY,
   span: "UpdateSMBFileShareVisibility",
+}));
+
+export type UpdateSMBLdapsSettingsError =
+  | InternalServerError
+  | InvalidGatewayRequestException
+  | CommonErrors;
+/**
+ * Sets the transport that an Amazon S3 file gateway uses to communicate with your
+ * Active Directory domain controllers, and optionally sets the certificate authority (CA)
+ * certificates that the gateway trusts for LDAPS. With `LDAPS`, the gateway sends
+ * LDAP traffic to the domain controller over TCP port 636 and no longer needs port 389. It
+ * checks that each domain controller's certificate chains to a CA certificate in the
+ * bundle and contains the domain controller's fully qualified domain name (FQDN). It
+ * doesn't check whether a certificate has been revoked. To stop trusting a CA, replace
+ * the bundle with one that doesn't contain it. This action is only supported for
+ * Amazon S3 file gateways.
+ *
+ * You can call this operation before or after the gateway joins the domain. If your
+ * network blocks port 389, set `LDAPS` before you join the gateway to the domain.
+ * A join over LDAP needs port 389. Applying a change doesn't require you to join the
+ * gateway to the domain again.
+ *
+ * On a joined gateway, setting `LDAPS` or switching from `LDAPS` to
+ * `LDAP` briefly restarts the gateway service that looks up Active Directory
+ * users and groups. Existing SMB connections stay open.
+ *
+ * `UpdateSMBLdapsSettings` doesn't test the connection to your domain
+ * controllers. If the bundle doesn't contain the CA that issued their certificates, the
+ * call succeeds, but the gateway can't look up Active Directory users and groups over
+ * LDAPS, and a later `JoinDomain` fails.
+ *
+ * The CA certificate bundle is replace-only. If you specify
+ * `LdapsCaCertificateBundle`, it replaces the bundle that the gateway stores.
+ * If you omit it, the gateway keeps the stored bundle. Switching the transport to
+ * `LDAP` keeps the stored bundle, so you can switch back to `LDAPS`
+ * later without supplying it again. The gateway reuses the stored bundle as it is and
+ * doesn't check whether its certificates have expired. To rotate CA certificates, first
+ * specify a bundle that contains both the old and the new CA certificates. After all your
+ * domain controllers use certificates from the new CA, specify a bundle that contains only
+ * the new CA certificates.
+ *
+ * Supply the certificates of the root CA and of every intermediate CA that issued your
+ * domain controllers' certificates, not a domain controller's own certificate.
+ * If a domain controller uses a self-signed certificate, supply that certificate. If your
+ * domain controller certificates were issued by AWS Private CA, use the
+ * `Certificate` value and, if it is present, the
+ * `CertificateChain` value that the
+ * `GetCertificateAuthorityCertificate` operation returns. Don't use a
+ * domain controller certificate that `GetCertificate` returns. LDAPS stops
+ * working when that certificate is renewed.
+ *
+ * This operation can return the following `errorCode` values in a
+ * StorageGatewayError:
+ *
+ * - `LdapsCertificateInvalid`: The bundle isn't in PEM format, contains
+ * no certificate or more than 10 certificates, contains a certificate that can't be
+ * parsed, or contains a private key or another block that isn't a certificate.
+ * Nothing is changed.
+ *
+ * - `LdapsCertificateExpired`: At least one certificate in the bundle has
+ * expired. Nothing is changed.
+ *
+ * - `LdapsCertificateNotFound`: You specified `LDAPS`, but the
+ * request has no bundle and the gateway has none stored. Nothing is changed.
+ *
+ * - `OutdatedGateway` or `NotSupported`: The gateway software
+ * version doesn't support LDAPS. Update the gateway software. Nothing is
+ * changed.
+ *
+ * If the call fails with an `InternalServerError`, the change might be partly
+ * applied. Call `UpdateSMBLdapsSettings` again with the same parameters.
+ *
+ * For information about the network ports that LDAPS requires, see Use LDAPS with
+ * Active Directory in the Amazon S3 File Gateway User
+ * Guide.
+ */
+export const updateSMBLdapsSettings: API.OperationMethod<
+  UpdateSMBLdapsSettingsInput & RegionInput,
+  UpdateSMBLdapsSettingsOutput,
+  UpdateSMBLdapsSettingsError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(928, __c116, 0) as any as S.Schema<UpdateSMBLdapsSettingsInput>,
+  output: __S(232, __c29, 0) as any as S.Schema<UpdateSMBLdapsSettingsOutput>,
+  errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "UpdateSMBLdapsSettings",
+  telemetry: TELEMETRY,
+  span: "UpdateSMBLdapsSettings",
 }));
 
 export type UpdateSMBLocalGroupsError =
@@ -4419,9 +4640,10 @@ export const updateSMBLocalGroups: API.OperationMethod<
   UpdateSMBLocalGroupsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c116, 0) as any as S.Schema<UpdateSMBLocalGroupsInput>,
+  input: __S(936, __c117, 0) as any as S.Schema<UpdateSMBLocalGroupsInput>,
   output: __S(232, __c29, 0) as any as S.Schema<UpdateSMBLocalGroupsOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateSMBLocalGroups",
@@ -4449,9 +4671,10 @@ export const updateSMBSecurityStrategy: API.OperationMethod<
   UpdateSMBSecurityStrategyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(936, __c117, 0) as any as S.Schema<UpdateSMBSecurityStrategyInput>,
+  input: __S(944, __c118, 0) as any as S.Schema<UpdateSMBSecurityStrategyInput>,
   output: __S(232, __c29, 0) as any as S.Schema<UpdateSMBSecurityStrategyOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateSMBSecurityStrategy",
@@ -4481,9 +4704,10 @@ export const updateSnapshotSchedule: API.OperationMethod<
   UpdateSnapshotScheduleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c118, 0) as any as S.Schema<UpdateSnapshotScheduleInput>,
+  input: __S(952, __c119, 0) as any as S.Schema<UpdateSnapshotScheduleInput>,
   output: __S(216, __c27, 0) as any as S.Schema<UpdateSnapshotScheduleOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateSnapshotSchedule",
@@ -4507,9 +4731,10 @@ export const updateVTLDeviceType: API.OperationMethod<
   UpdateVTLDeviceTypeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(952, __c119, 0) as any as S.Schema<UpdateVTLDeviceTypeInput>,
-  output: __S(953, __c119, 1) as any as S.Schema<UpdateVTLDeviceTypeOutput>,
+  input: __S(960, __c120, 0) as any as S.Schema<UpdateVTLDeviceTypeInput>,
+  output: __S(961, __c120, 1) as any as S.Schema<UpdateVTLDeviceTypeOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateVTLDeviceType",
@@ -5434,6 +5659,21 @@ function __c54(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          CommonName: S.optional(S.String),
+          Issuer: S.optional(S.String),
+          ExpiresAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          ImportedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+        }),
+      ).annotate({ identifier: "SMBLdapsCertificateInfo" });
+    case 2:
+      return S.Array(__S(433, __c54, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({ Transport: S.optional(S.String), Certificates: S.optional(__S(434, __c54, 2)) }),
+      ).annotate({ identifier: "SMBLdapsSettings" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           GatewayARN: S.optional(S.String),
           DomainName: S.optional(S.String),
           ActiveDirectoryStatus: S.optional(S.String),
@@ -5441,6 +5681,7 @@ function __c54(j: number): any {
           SMBSecurityStrategy: S.optional(S.String),
           FileSharesVisible: S.optional(S.Boolean),
           SMBLocalGroups: S.optional(__S(440, __c55, 0)),
+          SMBLdapsSettings: S.optional(__S(435, __c54, 3)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeSMBSettingsOutput" });
   }
@@ -6431,10 +6672,17 @@ function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ GatewayARN: S.String }).pipe(
+        S.Struct({ GatewayARN: S.String, TargetSoftwareVersion: S.optional(S.String) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "UpdateGatewaySoftwareNowInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          GatewayARN: S.optional(S.String),
+          TargetSoftwareVersion: S.optional(S.String),
+        }).pipe(ns),
+      ).annotate({ identifier: "UpdateGatewaySoftwareNowOutput" });
   }
 }
 function __c112(j: number): any {
@@ -6520,13 +6768,25 @@ function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          GatewayARN: S.String,
+          Transport: S.String,
+          LdapsCaCertificateBundle: S.optional(SensitiveString),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "UpdateSMBLdapsSettingsInput" });
+  }
+}
+function __c117(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({ GatewayARN: S.String, SMBLocalGroups: __S(440, __c55, 0) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "UpdateSMBLocalGroupsInput" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6536,7 +6796,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "UpdateSMBSecurityStrategyInput" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6550,7 +6810,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "UpdateSnapshotScheduleInput" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

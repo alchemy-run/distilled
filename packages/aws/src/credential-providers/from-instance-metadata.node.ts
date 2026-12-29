@@ -2,6 +2,7 @@
  * The instance metadata provider with the active profile's IMDS settings
  * (`ec2_metadata_service_endpoint` and friends) read from `~/.aws/config`.
  */
+
 import { createLazyProvider } from "../credentials-service.ts";
 import type { CredentialSource } from "./credential-source.ts";
 import {

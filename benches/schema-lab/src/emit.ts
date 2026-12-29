@@ -3,6 +3,7 @@
  * same shapes and the same wire metadata; each module exports one const per
  * shape and a `validate(name, value)` entry point the lab calls.
  */
+
 import type { Corpus, Meta, Node, Ref } from "./ir.ts";
 
 export type Candidate =

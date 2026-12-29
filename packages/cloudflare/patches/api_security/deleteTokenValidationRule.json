@@ -1,0 +1,20 @@
+{
+  "description": "Align token_validation#RulesDelete with distilled cloudflare/token-validation deleteRule",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.api_security#DeleteTokenValidationRule/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.api_security#TokenValidationRuleNotFound"
+        },
+        {
+          "target": "com.cloudflare.api_security#TokenValidationNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.api_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

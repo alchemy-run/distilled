@@ -1,5 +1,3 @@
-import { spawnSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
 /**
  * The committed results artifact, `results/latest.json`.
  *
@@ -13,6 +11,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
  * reader can tell which box and when; the hostname is deliberately not
  * recorded (this file is public), cpu + os identify the box well enough.
  */
+
+import { spawnSync } from "node:child_process";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { cpus, platform, release, arch } from "node:os";
 import { dirname } from "node:path";
 import type { Result } from "./harness.ts";

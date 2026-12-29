@@ -1,0 +1,13 @@
+{
+  "description": "Align zaraz#HistoryList with distilled cloudflare/zaraz listHistories",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zaraz#ListHistory/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

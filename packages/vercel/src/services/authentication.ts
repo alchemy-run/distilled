@@ -4,7 +4,14 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { VercelProtocol, type VercelOpError, type VercelOpContext } from "../protocol.ts";
+import { VercelServiceErrors } from "../errors.ts";
+import {
+  VercelProtocol,
+  VercelPublicProtocol,
+  type VercelPublicOpContext,
+  type VercelOpError,
+  type VercelOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -35,7 +42,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -46,7 +59,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -61,7 +80,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error401Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -71,9 +93,15 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** How often the quota refreshes. */
 export type CreateApiKeysRequestAiGatewayQuotaRefreshPeriod =
@@ -97,7 +125,7 @@ export interface CreateApiKeysRequestAiGatewayQuota {
   /** Spend percentages (a subset of [50, 75, 100]) at which to send a spend alert. */
   alertThresholds?: CreateApiKeysRequestAiGatewayQuotaAlertThresholdsList | undefined;
 }
-/** Optional generic metadata for the API key. The accepted shape depends on the key's `purpose` and is validated on creation; for `ai-gateway` keys this accepts `environment`. */
+/** Optional generic metadata for the API key. The accepted shape depends on the key's `purpose` and is validated on creation; for `ai-gateway` keys this accepts `environment` and `budgetGroupId`. `budgetGroupId` is the ID of a budget group in the key's team (`grp_` followed by a 26-character ULID). Once group budgets are on for the team, the key's spend counts toward that group's budget, in addition to the key's other budgets. A change to a key's group can take a few minutes to apply. Setting it requires permission to manage AI Gateway budgets, the group must exist and not be archived, and it can't be set when `exchange` is true. */
 export type CreateApiKeysRequestMetadataMap = { [key: string]: unknown | undefined };
 export interface CreateApiKeysRequest {
   /** The API key's purpose, which restricts how it can be used. */
@@ -110,7 +138,7 @@ export interface CreateApiKeysRequest {
   expiresAt?: number | undefined;
   /** Optional AI Gateway quota configuration for the API key. */
   aiGatewayQuota?: CreateApiKeysRequestAiGatewayQuota | undefined;
-  /** Optional generic metadata for the API key. The accepted shape depends on the key's `purpose` and is validated on creation; for `ai-gateway` keys this accepts `environment`. */
+  /** Optional generic metadata for the API key. The accepted shape depends on the key's `purpose` and is validated on creation; for `ai-gateway` keys this accepts `environment` and `budgetGroupId`. `budgetGroupId` is the ID of a budget group in the key's team (`grp_` followed by a 26-character ULID). Once group budgets are on for the team, the key's spend counts toward that group's budget, in addition to the key's other budgets. A change to a key's group can take a few minutes to apply. Setting it requires permission to manage AI Gateway budgets, the group must exist and not be archived, and it can't be set when `exchange` is true. */
   metadata?: CreateApiKeysRequestMetadataMap | undefined;
 }
 /** Spend percentages (a subset of [50, 75, 100]) at which to send a spend alert. Empty or undefined disables alerts. */
@@ -169,12 +197,12 @@ export interface APIKey {
   /** The ID of the app that created the API key, if any */
   createdByAppId: string | null;
   quota?: APIKeyQuota | undefined;
-  /** Generic metadata attached to the API key. The accepted shape depends on the key's `purpose` and is validated when the key is created. For `ai-gateway` keys this carries `environment` and `spendAttribution`. */
+  /** Generic metadata attached to the API key. The accepted shape depends on the key's `purpose` and is validated when the key is created. For `ai-gateway` keys this carries `environment` and `spendAttribution`, plus `budgetGroupId` when the key is bound to a budget group: the ID of a budget group in the key's team. Once group budgets are on for the team, the key's spend counts toward that group's budget, in addition to its other budgets. */
   metadata?: unknown | undefined;
 }
 export interface CreateApiKeysResponse {
   /** The API key's actual value. This value is only provided in this response, and can never be retrieved again in the future. Be sure to save it somewhere safe! */
-  apiKeyString: string;
+  apiKeyString: Redacted.Redacted<string>;
   apiKey: APIKey;
 }
 export interface CreateAuthTokenRequest {
@@ -187,11 +215,14 @@ export interface CreateAuthTokenRequest {
   /** The ID of the project to scope this token to */
   projectId?: string | undefined;
 }
+/** The user-facing kind of the token. */
+export type AuthTokenKind = "access-token" | "app" | "other" | "sign-in-session";
 export type AuthTokenScopesItemCase0Origin =
   | "app"
   | "apple"
   | "bitbucket"
   | "chatgpt"
+  | "claude"
   | "email"
   | "emu"
   | "github"
@@ -213,6 +244,8 @@ export type AuthTokenScopesItemCase0SudoOrigin =
   | "totp"
   | "webauthn";
 export interface AuthTokenScopesItemCase0Sudo {
+  /** The address an `email-otp` sudo code was sent to. */
+  email?: string | undefined;
   expiresAt: number;
   /** Possible step-up auth origins */
   origin: AuthTokenScopesItemCase0SudoOrigin;
@@ -221,8 +254,11 @@ export interface AuthTokenScopesItemCase0Sudo {
 export type AuthTokenScopesItemCase0Type = "user";
 /** The access scopes granted to the token. */
 export interface AuthTokenScopesItemCase0 {
+  /** When the scope was first added to the token. Sensitive-action recency (`fresh_user_scope`, `fresh_team_scope`) reads this, so a sign-in that renews an existing scope leaves it alone. */
   createdAt: number;
   expiresAt?: number | undefined;
+  /** When a sign-in last renewed this scope on the token, if one has since `createdAt`. On a token minted from another credential, the sign-in time of the scope it derives from, which may predate `createdAt`. Token invalidation cutoffs compare against `getScopeAuthTime`, which prefers this. Only sign-ins set it: sudo verification is a step-up on an existing session, not a sign-in, and must not lift a team's cutoff. */
+  lastAuthenticatedAt?: number | undefined;
   origin?: AuthTokenScopesItemCase0Origin | undefined;
   sudo?: AuthTokenScopesItemCase0Sudo | undefined;
   type: AuthTokenScopesItemCase0Type;
@@ -232,6 +268,7 @@ export type AuthTokenScopesItemCase1Origin =
   | "apple"
   | "bitbucket"
   | "chatgpt"
+  | "claude"
   | "email"
   | "emu"
   | "github"
@@ -248,8 +285,11 @@ export type AuthTokenScopesItemCase1Origin =
 export type AuthTokenScopesItemCase1Type = "team";
 /** The access scopes granted to the token. */
 export interface AuthTokenScopesItemCase1 {
+  /** When the scope was first added to the token. Sensitive-action recency (`fresh_user_scope`, `fresh_team_scope`) reads this, so a sign-in that renews an existing scope leaves it alone. */
   createdAt: number;
   expiresAt?: number | undefined;
+  /** When a sign-in last renewed this scope on the token, if one has since `createdAt`. On a token minted from another credential, the sign-in time of the scope it derives from, which may predate `createdAt`. Token invalidation cutoffs compare against `getScopeAuthTime`, which prefers this. Only sign-ins set it: sudo verification is a step-up on an existing session, not a sign-in, and must not lift a team's cutoff. */
+  lastAuthenticatedAt?: number | undefined;
   origin?: AuthTokenScopesItemCase1Origin | undefined;
   teamId: string;
   type: AuthTokenScopesItemCase1Type;
@@ -267,12 +307,16 @@ export interface AuthToken {
   expiresAt?: number | undefined;
   /** The unique identifier of the token. */
   id: string;
+  /** The user-facing kind of the token. */
+  kind: AuthTokenKind;
   /** Timestamp (in milliseconds) of when the token was marked as leaked. */
   leakedAt?: number | undefined;
   /** URL where the token was discovered as leaked. */
   leakedUrl?: string | undefined;
   /** The human-readable name of the token. */
   name: string;
+  /** The identifier of the Organization that the token belongs to. Only present on Organization tokens. */
+  organizationId?: string | undefined;
   /** The origin of how the token was created. */
   origin?: string | undefined;
   /** The token's prefix, for identification purposes. */
@@ -288,7 +332,7 @@ export interface AuthToken {
 }
 export interface CreateAuthTokenResponse {
   /** The authentication token's actual value. This token is only provided in this response, and can never be retrieved again in the future. Be sure to save it somewhere safe! */
-  bearerToken: string;
+  bearerToken: Redacted.Redacted<string>;
   token: AuthToken;
 }
 /** Identifies an explicit logout for the deletion event. Only applies when tokenId is current. */
@@ -317,7 +361,7 @@ export interface ExchangeSsoTokenRequestBodyCase0 {
   /** The integration client id */
   client_id: string;
   /** The integration client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The integration redirect URI */
   redirect_uri?: string | undefined;
   /** The grant type, when using x-www-form-urlencoded content type */
@@ -327,11 +371,11 @@ export interface ExchangeSsoTokenRequestBodyCase0 {
 export type ExchangeSsoTokenRequestBodyCase1GrantType = "refresh_token";
 export interface ExchangeSsoTokenRequestBodyCase1 {
   /** The refresh token received from previous token exchange */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** The integration client id */
   client_id: string;
   /** The integration client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The grant type, when using x-www-form-urlencoded content type */
   grant_type: ExchangeSsoTokenRequestBodyCase1GrantType;
 }
@@ -342,17 +386,17 @@ export interface ExchangeSsoTokenRequest {
   body: ExchangeSsoTokenRequestBody;
 }
 export interface ExchangeSsoTokenResponseBodyCase0 {
-  access_token: string | Redacted.Redacted<string> | null;
+  access_token: Redacted.Redacted<string> | null;
   expires_in?: number | undefined;
-  id_token: string;
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  id_token: Redacted.Redacted<string>;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   token_type: string | null;
 }
 export interface ExchangeSsoTokenResponseBodyCase1 {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   expires_in: number;
-  id_token: string;
-  refresh_token: string | Redacted.Redacted<string>;
+  id_token: Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   token_type: string;
 }
 export type ExchangeSsoTokenResponseBody =
@@ -366,7 +410,16 @@ export interface GetAuthTokenRequest {
 export interface GetAuthTokenResponse {
   token: AuthToken;
 }
-export interface ListAuthTokensRequest {}
+/** Filter by token kind. Omit or use `all` to include every kind. */
+export type ListAuthTokensRequestKind = "access-token" | "all" | "app" | "sign-in-session";
+/** Filter by token status. Omit or use `all` to include every status. */
+export type ListAuthTokensRequestStatus = "active" | "all" | "expired" | "revoked";
+export interface ListAuthTokensRequest {
+  /** Filter by token kind. Omit or use `all` to include every kind. */
+  kind?: ListAuthTokensRequestKind | (string & {}) | undefined;
+  /** Filter by token status. Omit or use `all` to include every status. */
+  status?: ListAuthTokensRequestStatus | (string & {}) | undefined;
+}
 export interface ListAuthTokensResponseBodyCase0Pagination {
   count: number;
   next: string | null;
@@ -412,6 +465,7 @@ export const createApiKeys: API.OperationMethod<
   input: __S(11, __c1, 3) as any as S.Schema<CreateApiKeysRequest>,
   output: __S(15, __c1, 7) as any as S.Schema<CreateApiKeysResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -429,6 +483,7 @@ export const createAuthToken: API.OperationMethod<
   input: __S(16, __c2, 0) as any as S.Schema<CreateAuthTokenRequest>,
   output: __S(17, __c2, 1) as any as S.Schema<CreateAuthTokenResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -446,6 +501,7 @@ export const deleteAuthToken: API.OperationMethod<
   input: __S(32, __c4, 0) as any as S.Schema<DeleteAuthTokenRequest>,
   output: __S(33, __c4, 1) as any as S.Schema<DeleteAuthTokenResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -458,12 +514,13 @@ export const exchangeSsoToken: API.OperationMethod<
   ExchangeSsoTokenRequest,
   ExchangeSsoTokenResponse,
   ExchangeSsoTokenError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<ExchangeSsoTokenRequest>,
   output: __S(41, __c5, 1) as any as S.Schema<ExchangeSsoTokenResponse>,
   errors: [BadRequest, Forbidden],
-  protocol: VercelProtocol,
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExchangeSsoToken",
@@ -480,6 +537,7 @@ export const getAuthToken: API.OperationMethod<
   input: __S(48, __c6, 0) as any as S.Schema<GetAuthTokenRequest>,
   output: __S(49, __c6, 1) as any as S.Schema<GetAuthTokenResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -497,6 +555,7 @@ export const listAuthTokens: API.OperationMethod<
   input: __S(56, __c7, 0) as any as S.Schema<ListAuthTokensRequest>,
   output: __S(57, __c7, 1) as any as S.Schema<ListAuthTokensResponse>,
   errors: [BadRequest, Forbidden],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -545,7 +604,7 @@ function __c1(j: number): any {
           expiresAt: S.optional(S.Number),
           aiGatewayQuota: S.optional(__S(9, __c1, 1)),
           metadata: S.optional(__S(10, __c1, 2)),
-        }).pipe(T.Http({ method: "POST", uri: "/api-keys", code: 200 })),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/api-keys", code: 200 })),
       ).annotate({ identifier: "CreateApiKeysRequest" });
     case 4:
       return S.Array(S.Number);
@@ -588,7 +647,7 @@ function __c1(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          apiKeyString: S.String,
+          apiKeyString: S.String.pipe(T.SensitiveValue({})),
           apiKey: __S(14, __c1, 6),
         }),
       ).annotate({ identifier: "CreateApiKeysResponse" });
@@ -609,7 +668,7 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bearerToken: S.String,
+          bearerToken: S.String.pipe(T.SensitiveValue({})),
           token: __S(25, __c3, 1),
         }),
       ).annotate({ identifier: "CreateAuthTokenResponse" });
@@ -626,9 +685,11 @@ function __c3(j: number): any {
           createdAt: S.Number,
           expiresAt: S.optional(S.Number),
           id: S.String,
+          kind: S.String,
           leakedAt: S.optional(S.Number),
           leakedUrl: S.optional(S.String),
           name: S.String,
+          organizationId: S.optional(S.String),
           origin: S.optional(S.String),
           prefix: S.optional(S.String),
           revokedAt: S.optional(S.Number),
@@ -691,7 +752,10 @@ function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v6/user/tokens", code: 200 })),
+        S.Struct({
+          kind: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v6/user/tokens", code: 200 })),
       ).annotate({ identifier: "ListAuthTokensRequest" });
     case 1:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({

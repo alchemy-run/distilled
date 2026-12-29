@@ -3,9 +3,8 @@
  * the same request on the wire and the same result or error, for operations
  * of every wire protocol, with and without strict validation.
  */
-import * as API from "@distilled.cloud/core/api";
+
 import * as ResponseValidation from "@distilled.cloud/core/response-validation";
-import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as HttpClient from "effect/http/HttpClient";
@@ -18,11 +17,13 @@ import * as Credentials from "../src/credentials.ts";
 import * as Endpoint from "../src/endpoint.ts";
 import { AwsProtocol } from "../src/protocol.ts";
 import * as Retry from "../src/retry.ts";
+import * as CognitoIdentity from "../src/services/cognito-identity.ts";
 import * as DynamoDB from "../src/services/dynamodb.ts";
 import * as EC2 from "../src/services/ec2.ts";
 import * as KMS from "../src/services/kms.ts";
 import * as Lambda from "../src/services/lambda.ts";
 import * as S3 from "../src/services/s3.ts";
+import * as SSOOIDC from "../src/services/sso-oidc.ts";
 import * as STS from "../src/services/sts.ts";
 
 interface Canned {
@@ -100,9 +101,11 @@ const run = async (
   };
 };
 
-const protocol = Effect.runSync(
-  Effect.scoped(Effect.map(Layer.build(AwsProtocol), (ctx) => Context.get(ctx, API.Protocol))),
-);
+const protocol = AwsProtocol;
+
+/** The classes an operation's service declares (`op.errors` is the operation's own). */
+const serviceErrorsOf = (op: any): ReadonlyArray<any> =>
+  op[Symbol.for("@distilled.cloud/core/api/OperationState")].configFn().serviceErrors ?? [];
 
 /** The operation through encode -> HttpClient -> decode, as before `call`. */
 const viaEncodeDecode = (op: any, input: unknown) => {
@@ -112,10 +115,12 @@ const viaEncodeDecode = (op: any, input: unknown) => {
     errors: op.errors,
     operationName: op.operationName,
   };
+  // What `API.make` hands a protocol: the operation's classes, then its service's.
+  const errors = [...op.errors, ...serviceErrorsOf(op)];
   return Effect.flatMap(HttpClient.HttpClient, (client) =>
     Effect.flatMap(protocol.encode({ input, inputAst: op.input.ast, config }), (request) =>
       Effect.flatMap(client.execute(request), (response) =>
-        protocol.decode({ response, outputAst: op.output.ast, errors: op.errors, config }),
+        protocol.decode({ response, outputAst: op.output.ast, errors, config }),
       ),
     ),
   );
@@ -299,4 +304,55 @@ describe("S3 InvalidAccessKeyId", () => {
       expect((exit as { value: { _tag: string } }).value._tag).toBe("InvalidAccessKeyId");
     });
   }
+});
+
+describe("operations whose model lists no auth scheme (smithy.api#auth: [])", () => {
+  const headersOf = async (call: () => Effect.Effect<unknown, unknown, any>) => {
+    const { sent } = await run(() => Effect.exit(call()), { status: 200, body: "{}" });
+    expect(sent.length).toBe(1);
+    return (sent[0] as { headers: Record<string, string> }).headers;
+  };
+
+  for (const [name, call, contentType] of [
+    [
+      "SSO OIDC createToken (restJson1)",
+      () =>
+        SSOOIDC.createToken({
+          clientId: "client",
+          clientSecret: Redacted.make("secret"),
+          grantType: "refresh_token",
+          refreshToken: Redacted.make("refresh"),
+        }),
+      "application/json",
+    ],
+    [
+      "Cognito Identity getId (awsJson1_1)",
+      () => CognitoIdentity.getId({ IdentityPoolId: "us-west-2:pool" }),
+      "application/x-amz-json-1.1",
+    ],
+    [
+      "STS assumeRoleWithWebIdentity (awsQuery)",
+      () =>
+        STS.assumeRoleWithWebIdentity({
+          RoleArn: "arn:aws:iam::123456789012:role/r",
+          RoleSessionName: "s",
+          WebIdentityToken: Redacted.make("a.b.c"),
+        }),
+      "application/x-www-form-urlencoded",
+    ],
+  ] as const) {
+    test(`${name} is sent without a signature`, async () => {
+      const headers = await headersOf(call);
+      expect(headers.authorization).toBeUndefined();
+      expect(headers["x-amz-date"]).toBeUndefined();
+      expect(headers["x-amz-security-token"]).toBeUndefined();
+      expect(headers["content-type"]).toBe(contentType);
+    });
+  }
+
+  test("an operation of the same service without the mark is signed", async () => {
+    const headers = await headersOf(() => STS.getCallerIdentity({}));
+    expect(headers.authorization).toMatch(/^AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE\//);
+    expect(headers["x-amz-security-token"]).toBe("token");
+  });
 });

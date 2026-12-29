@@ -1,0 +1,104 @@
+{
+  "description": "Adds `POST /oauth/access_token`, which exchanges the authorization code from the Threads login for a short-lived user token (\"Step 2: Exchange the code for a token\", https://developers.facebook.com/documentation/threads/get-started/get-access-tokens-and-permissions). The reference pages leave it out, and the guide gives it as a code block, so the docs converter does not see it. The parameters go in the request body (\"Include the following parameters in your `POST` request body\"); Meta's sample app sends them as an `application/x-www-form-urlencoded` body (`/callback` route of https://github.com/fbsamples/threads_api/blob/main/src/index.js), which also keeps the app secret and the code out of the URL. `client_secret` and `code` are credentials, so they are sensitive, as is the returned `access_token`. The response's `user_id` is left out: it is a bare JSON number of 17 digits, above 2^53, so `JSON.parse` rounds it (17841405793187219 decodes as 17841405793187220), and the sample app parses it from the raw text (`parseUserIdResponse`) for that reason. Read the user ID with `getUser` and `threads_user_id: \"me\"`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.threads#MetaThreads/operations/-",
+      "value": {
+        "target": "com.meta.threads#CreateOauthAccessToken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.threads#CreateOauthAccessToken",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.meta.threads#CreateOauthAccessTokenRequest"
+        },
+        "output": {
+          "target": "com.meta.threads#CreateOauthAccessTokenResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/oauth/access_token",
+            "code": 200,
+            "contentType": "form-urlencoded"
+          },
+          "smithy.api#documentation": "Exchange the authorization code that Threads passed to your `redirect_uri` for a short-lived Threads user access token. Send the parameters in the `POST` request body."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.threads#CreateOauthAccessTokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "client_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Your Threads app ID displayed in **App Dashboard** > **App settings** > **Basic** > **Threads App ID**.  \n**Example:** `990602627938098`"
+            }
+          },
+          "client_secret": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Your Threads app secret displayed in **App Dashboard** > **App settings** > **Basic** > **Threads App secret**.  \n**Example:** `a1b2C3D4`",
+              "smithy.api#sensitive": {}
+            }
+          },
+          "code": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The authorization code that Threads passed in the `code` parameter when redirecting the user to your `redirect_uri`.  \n**Example:** `AQBx-hBsH3...`",
+              "smithy.api#sensitive": {}
+            }
+          },
+          "grant_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Set this value to `authorization_code`."
+            }
+          },
+          "redirect_uri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The `redirect_uri` value you used in the Authorization Window request. It must match exactly, or the request is rejected.  \n**Example:** https://socialsizzle.herokuapp.com/auth/"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.threads#CreateOauthAccessTokenResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "access_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {}
+            }
+          },
+          "token_type": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    }
+  ]
+}

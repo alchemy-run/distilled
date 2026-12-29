@@ -1,0 +1,13 @@
+{
+  "description": "Xcode instances carry `metadata.name`, which the spec leaves out. On 2026-12-03, `POST /v1/xcode_instances?wait=true`, `GET /v1/xcode_instances/{id}` and `GET /v1/xcode_instances` returned `metadata.name` (`users/<user-id>/<instance-id>`); strict decoding rejected it at `metadata.name`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#XcodeInstanceMetadata/members/name",
+      "before": "organizationId",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@
  * The HTTP credential endpoint provider with file-system access, so
  * `AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE` can be read.
  */
+
 import { createLazyProvider } from "../credentials-service.ts";
 import type { CredentialSource } from "./credential-source.ts";
 import { httpSource as browserHttpSource } from "./from-http.ts";

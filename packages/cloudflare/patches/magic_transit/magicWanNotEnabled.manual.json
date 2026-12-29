@@ -162,35 +162,35 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.magic_transit#PatchApp/errors/-",
+      "path": "/shapes/com.cloudflare.magic_transit#EditApp/errors/-",
       "value": {
         "target": "com.cloudflare.magic_transit#MagicWanNotEnabled"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.magic_transit#PatchSite/errors/-",
+      "path": "/shapes/com.cloudflare.magic_transit#EditSite/errors/-",
       "value": {
         "target": "com.cloudflare.magic_transit#MagicWanNotEnabled"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.magic_transit#PatchSiteAcl/errors/-",
+      "path": "/shapes/com.cloudflare.magic_transit#EditSiteAcl/errors/-",
       "value": {
         "target": "com.cloudflare.magic_transit#MagicWanNotEnabled"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.magic_transit#PatchSiteLan/errors/-",
+      "path": "/shapes/com.cloudflare.magic_transit#EditSiteLan/errors/-",
       "value": {
         "target": "com.cloudflare.magic_transit#MagicWanNotEnabled"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.magic_transit#PatchSiteWan/errors/-",
+      "path": "/shapes/com.cloudflare.magic_transit#EditSiteWan/errors/-",
       "value": {
         "target": "com.cloudflare.magic_transit#MagicWanNotEnabled"
       }

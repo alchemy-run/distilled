@@ -41,7 +41,7 @@ program.«f:pipe»(Effect.«f:provide»(AwsLive), Effect.runPromise)`,
 «k:import» { CredentialsFromEnv } «k:from»
   «s:"@distilled.cloud/cloudflare/Credentials"»
 
-«k:const» «v:program» = Workers.«f:getScript»({
+«k:const» «v:program» = Workers.«f:getLegacyScript»({
   accountId,
   scriptName: «s:"api"»,
 }).«f:pipe»(
@@ -59,14 +59,14 @@ program.«f:pipe»(Effect.«f:provide»(AwsLive), Effect.runPromise)`,
 program.«f:pipe»(Effect.«f:provide»(CfLive), Effect.runPromise)`,
   },
   {
-    pkg: "gcp",
+    pkg: "google",
     file: "list-buckets.ts",
     src: `«k:import» { Effect, Layer } «k:from» «s:"effect"»
 «k:import» * «k:as» Stream «k:from» «s:"effect/Stream"»
 «k:import» { FetchHttpClient } «k:from» «s:"effect/http"»
-«k:import» * «k:as» Storage «k:from» «s:"@distilled.cloud/gcp/storage_v1"»
+«k:import» * «k:as» Storage «k:from» «s:"@distilled.cloud/google/storage_v1"»
 «k:import» { CredentialsFromEnv } «k:from»
-  «s:"@distilled.cloud/gcp/Credentials"»
+  «s:"@distilled.cloud/google/Credentials"»
 
 «m:// Paginated ops are Streams: pages fetch on demand.»
 «k:const» «v:program» = Storage.listBuckets

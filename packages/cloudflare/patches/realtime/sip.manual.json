@@ -1,0 +1,2286 @@
+{
+  "description": "Add the Realtime SFU SIP dial-in API (beta, announced 2026-12-17): SIP configurations and call control under https://rtc.live.cloudflare.com/v1/apps/{appId}/sip. It is served by the SFU's own host, authenticates with the app's App Secret as the bearer token rather than a Cloudflare API token, and is published only in the SFU's own OpenAPI document (developers.cloudflare.com/realtime/static/realtime-api-2024-05-21.yaml), not in Cloudflare's api-schemas openapi.json. Shapes, statuses and error codes are transcribed from that document and developers.cloudflare.com/realtime/sfu/features/sip/api/. Responses carry no v4 envelope; failures are { errorCode, errorDescription }, matched on /errorCode. sip_config_limit_exceeded, backend_error and outcome_unknown carry no smithy.api#httpError, so the retry policy leaves them to the caller: the first is a quota, and after the other two a change may already have been applied (creation is not idempotent). Call-state timestamps and desiredMixRevision are decimal strings; configuration timestamps are numbers.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#SipNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "body": {
+                "/errorCode": "not_found"
+              }
+            }
+          ],
+          "smithy.api#documentation": "not_found: the app, SIP configuration or call does not exist.",
+          "smithy.api#httpError": 404
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#SipInvalidParams",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "body": {
+                "/errorCode": "invalid_params"
+              }
+            }
+          ],
+          "smithy.api#documentation": "invalid_params: the body, query parameters, call ID or HTTP method is not valid, or the JSON body is over 256 KiB.",
+          "smithy.api#httpError": 400
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#SipUnauthorized",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "body": {
+                "/errorCode": "unauthorized"
+              }
+            }
+          ],
+          "smithy.api#documentation": "unauthorized: the bearer token is missing or is not the App Secret.",
+          "smithy.api#httpError": 401
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#SipInvalidState",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "body": {
+                "/errorCode": "invalid_state"
+              }
+            }
+          ],
+          "smithy.api#documentation": "invalid_state: the action conflicts with the call state, an earlier decision, or a newer mix.",
+          "smithy.api#httpError": 409
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#SipConfigConflict",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "body": {
+                "/errorCode": "conflict"
+              }
+            }
+          ],
+          "smithy.api#documentation": "conflict: the app changed during the configuration request.",
+          "smithy.api#httpError": 409
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#SipConfigLimitExceeded",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "body": {
+                "/errorCode": "sip_config_limit_exceeded"
+              }
+            }
+          ],
+          "smithy.api#documentation": "sip_config_limit_exceeded (HTTP 429): the app has reached maxConfigsPerApp (10 by default). A quota, not a rate limit: retrying does not help.",
+          "distilled.errors#categories": ["QuotaError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#SipMixAttachmentFailed",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "body": {
+                "/errorCode": "mix_attachment_failed"
+              }
+            }
+          ],
+          "smithy.api#documentation": "mix_attachment_failed: a requested track is unavailable or unsupported; the previous mix keeps playing.",
+          "smithy.api#httpError": 422
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#SipBackendError",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "server",
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "body": {
+                "/errorCode": "backend_error"
+              }
+            }
+          ],
+          "smithy.api#documentation": "backend_error (HTTP 503): not retried, because a change may have been applied; check the call or configuration state before retrying a change."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#SipOutcomeUnknown",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "server",
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "body": {
+                "/errorCode": "outcome_unknown"
+              }
+            }
+          ],
+          "smithy.api#documentation": "outcome_unknown (HTTP 503 or 504): not retried, because creation is not idempotent; the request timed out and may have taken effect; read the state before retrying."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#SipWebhookSettings",
+      "value": {
+        "type": "structure",
+        "members": {
+          "url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "HTTPS endpoint for signed call events. At most 16,384 bytes, without credentials or a fragment.",
+              "smithy.api#required": {}
+            }
+          },
+          "signingSecret": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "64 lowercase hexadecimal characters, used as UTF-8 text for the HMAC-SHA256 key. Never returned.",
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#SipConfigWebhook",
+      "value": {
+        "type": "structure",
+        "members": {
+          "url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "HTTPS endpoint for signed call events.",
+              "smithy.api#required": {}
+            }
+          },
+          "signingSecretConfigured": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Whether the webhook has a signing secret. The API never returns the secret.",
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#SipConfig",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "SIP configuration id, 32 lowercase hexadecimal characters.",
+              "smithy.api#required": {}
+            }
+          },
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The Realtime SFU app the configuration belongs to.",
+              "smithy.api#required": {}
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Configuration name, 1 to 128 UTF-8 bytes.",
+              "smithy.api#required": {}
+            }
+          },
+          "version": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Incremented by every update.",
+              "smithy.api#required": {}
+            }
+          },
+          "createdAtMs": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "Creation time in Unix milliseconds.",
+              "smithy.api#required": {}
+            }
+          },
+          "updatedAtMs": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "Last update time in Unix milliseconds.",
+              "smithy.api#required": {}
+            }
+          },
+          "username": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Generated SIP digest username.",
+              "smithy.api#required": {}
+            }
+          },
+          "sipUri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Dial-in address for the SIP provider. Keep the generated username intact.",
+              "smithy.api#required": {}
+            }
+          },
+          "previousSecretExpiresAtMs": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "Expiration time in Unix milliseconds. Present only while the previous password is valid."
+            }
+          },
+          "webhook": {
+            "target": "com.cloudflare.realtime#SipConfigWebhook",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "A SIP dial-in address, without its password or webhook signing secret."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#SipConfigList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.cloudflare.realtime#SipConfig"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#SipTrack",
+      "value": {
+        "type": "structure",
+        "members": {
+          "sessionId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Session that publishes the track. 1 to 256 UTF-8 bytes, without whitespace or : / \\ ? # & % + = ;.",
+              "smithy.api#required": {}
+            }
+          },
+          "trackName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Name of the published audio track. Same constraints as sessionId.",
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#SipTrackList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.cloudflare.realtime#SipTrack"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#SipMixConfig",
+      "value": {
+        "type": "structure",
+        "members": {
+          "inputs": {
+            "target": "com.cloudflare.realtime#SipTrackList",
+            "traits": {
+              "smithy.api#documentation": "Up to 32 distinct audio tracks in the same SFU app (Opus, PCMA or PCMU, no variants), excluding the caller's own callsIngress track. An empty array is silence.",
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#SipCallStatus",
+      "value": {
+        "type": "enum",
+        "members": {
+          "PENDING": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "SIP_CALL_STATUS_PENDING"
+            }
+          },
+          "ACCEPTED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "SIP_CALL_STATUS_ACCEPTED"
+            }
+          },
+          "CONNECTED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "SIP_CALL_STATUS_CONNECTED"
+            }
+          },
+          "TERMINATED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "SIP_CALL_STATUS_TERMINATED"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#CreateSipConfigRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Realtime SFU App ID. The call authenticates with the matching App Secret.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Configuration name, 1 to 128 UTF-8 bytes.",
+              "smithy.api#required": {}
+            }
+          },
+          "webhook": {
+            "target": "com.cloudflare.realtime#SipWebhookSettings",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#CreateSipConfigResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "SIP configuration id, 32 lowercase hexadecimal characters.",
+              "smithy.api#required": {}
+            }
+          },
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The Realtime SFU app the configuration belongs to.",
+              "smithy.api#required": {}
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Configuration name, 1 to 128 UTF-8 bytes.",
+              "smithy.api#required": {}
+            }
+          },
+          "version": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Incremented by every update.",
+              "smithy.api#required": {}
+            }
+          },
+          "createdAtMs": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "Creation time in Unix milliseconds.",
+              "smithy.api#required": {}
+            }
+          },
+          "updatedAtMs": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "Last update time in Unix milliseconds.",
+              "smithy.api#required": {}
+            }
+          },
+          "username": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Generated SIP digest username.",
+              "smithy.api#required": {}
+            }
+          },
+          "sipUri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Dial-in address for the SIP provider. Keep the generated username intact.",
+              "smithy.api#required": {}
+            }
+          },
+          "previousSecretExpiresAtMs": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "Expiration time in Unix milliseconds. Present only while the previous password is valid."
+            }
+          },
+          "webhook": {
+            "target": "com.cloudflare.realtime#SipConfigWebhook",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "password": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "SIP digest password. Only creation and rotation return it.",
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#CreateSipConfig",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.cloudflare.realtime#CreateSipConfigRequest"
+        },
+        "output": {
+          "target": "com.cloudflare.realtime#CreateSipConfigResponse"
+        },
+        "errors": [
+          {
+            "target": "com.cloudflare.realtime#SipInvalidParams"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipUnauthorized"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipNotFound"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipConfigConflict"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipBackendError"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipOutcomeUnknown"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipConfigLimitExceeded"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/apps/{appId}/sip/configs",
+            "code": 201
+          },
+          "com.cloudflare.protocols#host": "https://rtc.live.cloudflare.com/v1",
+          "smithy.api#documentation": "Create a SIP dial-in address on a Realtime SFU app. The address is active immediately. Authenticate with the App Secret. Creation is not idempotent: if the response is lost, list configurations before retrying."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#ListSipConfigsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Realtime SFU App ID. The call authenticates with the matching App Secret.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "limit": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Maximum number of configurations on this page, 1 to 100 (default 50).",
+              "smithy.api#httpQuery": "limit"
+            }
+          },
+          "cursor": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "nextCursor from the previous page for the same app.",
+              "smithy.api#httpQuery": "cursor"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#ListSipConfigsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "configs": {
+            "target": "com.cloudflare.realtime#SipConfigList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "configCount": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Total number of configurations for the app, not just this page.",
+              "smithy.api#required": {}
+            }
+          },
+          "maxConfigsPerApp": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "The app's configuration limit, normally 10. Null means no limit.",
+              "com.cloudflare.protocols#nullable": {}
+            }
+          },
+          "nextCursor": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Opaque cursor for the next page. Omitted on the last page."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#ListSipConfigs",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.cloudflare.realtime#ListSipConfigsRequest"
+        },
+        "output": {
+          "target": "com.cloudflare.realtime#ListSipConfigsResponse"
+        },
+        "errors": [
+          {
+            "target": "com.cloudflare.realtime#SipInvalidParams"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipUnauthorized"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipNotFound"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipConfigConflict"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipBackendError"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipOutcomeUnknown"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/apps/{appId}/sip/configs",
+            "code": 200
+          },
+          "com.cloudflare.protocols#host": "https://rtc.live.cloudflare.com/v1",
+          "smithy.api#documentation": "List the SIP configurations of a Realtime SFU app, without passwords or webhook signing secrets."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#GetSipConfigRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Realtime SFU App ID. The call authenticates with the matching App Secret.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "sipConfigId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The id returned when the SIP configuration was created.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#GetSipConfigResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "SIP configuration id, 32 lowercase hexadecimal characters.",
+              "smithy.api#required": {}
+            }
+          },
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The Realtime SFU app the configuration belongs to.",
+              "smithy.api#required": {}
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Configuration name, 1 to 128 UTF-8 bytes.",
+              "smithy.api#required": {}
+            }
+          },
+          "version": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Incremented by every update.",
+              "smithy.api#required": {}
+            }
+          },
+          "createdAtMs": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "Creation time in Unix milliseconds.",
+              "smithy.api#required": {}
+            }
+          },
+          "updatedAtMs": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "Last update time in Unix milliseconds.",
+              "smithy.api#required": {}
+            }
+          },
+          "username": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Generated SIP digest username.",
+              "smithy.api#required": {}
+            }
+          },
+          "sipUri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Dial-in address for the SIP provider. Keep the generated username intact.",
+              "smithy.api#required": {}
+            }
+          },
+          "previousSecretExpiresAtMs": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "Expiration time in Unix milliseconds. Present only while the previous password is valid."
+            }
+          },
+          "webhook": {
+            "target": "com.cloudflare.realtime#SipConfigWebhook",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#GetSipConfig",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.cloudflare.realtime#GetSipConfigRequest"
+        },
+        "output": {
+          "target": "com.cloudflare.realtime#GetSipConfigResponse"
+        },
+        "errors": [
+          {
+            "target": "com.cloudflare.realtime#SipInvalidParams"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipUnauthorized"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipNotFound"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipConfigConflict"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipBackendError"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipOutcomeUnknown"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/apps/{appId}/sip/configs/{sipConfigId}",
+            "code": 200
+          },
+          "com.cloudflare.protocols#host": "https://rtc.live.cloudflare.com/v1",
+          "smithy.api#documentation": "Get a SIP configuration."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#UpdateSipConfigRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Realtime SFU App ID. The call authenticates with the matching App Secret.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "sipConfigId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The id returned when the SIP configuration was created.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Configuration name, 1 to 128 UTF-8 bytes."
+            }
+          },
+          "webhook": {
+            "target": "com.cloudflare.realtime#SipWebhookSettings",
+            "traits": {
+              "smithy.api#documentation": "Replaces the webhook; url and signingSecret are both required."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#UpdateSipConfigResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "SIP configuration id, 32 lowercase hexadecimal characters.",
+              "smithy.api#required": {}
+            }
+          },
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The Realtime SFU app the configuration belongs to.",
+              "smithy.api#required": {}
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Configuration name, 1 to 128 UTF-8 bytes.",
+              "smithy.api#required": {}
+            }
+          },
+          "version": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Incremented by every update.",
+              "smithy.api#required": {}
+            }
+          },
+          "createdAtMs": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "Creation time in Unix milliseconds.",
+              "smithy.api#required": {}
+            }
+          },
+          "updatedAtMs": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "Last update time in Unix milliseconds.",
+              "smithy.api#required": {}
+            }
+          },
+          "username": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Generated SIP digest username.",
+              "smithy.api#required": {}
+            }
+          },
+          "sipUri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Dial-in address for the SIP provider. Keep the generated username intact.",
+              "smithy.api#required": {}
+            }
+          },
+          "previousSecretExpiresAtMs": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "Expiration time in Unix milliseconds. Present only while the previous password is valid."
+            }
+          },
+          "webhook": {
+            "target": "com.cloudflare.realtime#SipConfigWebhook",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#UpdateSipConfig",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.cloudflare.realtime#UpdateSipConfigRequest"
+        },
+        "output": {
+          "target": "com.cloudflare.realtime#UpdateSipConfigResponse"
+        },
+        "errors": [
+          {
+            "target": "com.cloudflare.realtime#SipInvalidParams"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipUnauthorized"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipNotFound"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipConfigConflict"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipBackendError"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipOutcomeUnknown"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "PATCH",
+            "uri": "/apps/{appId}/sip/configs/{sipConfigId}",
+            "code": 200
+          },
+          "com.cloudflare.protocols#host": "https://rtc.live.cloudflare.com/v1",
+          "smithy.api#documentation": "Rename a SIP configuration or replace its webhook. Send name, webhook, or both. Each update increments version. Existing calls keep the webhook URL and signing secret in use when they arrived."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#DeleteSipConfigRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Realtime SFU App ID. The call authenticates with the matching App Secret.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "sipConfigId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The id returned when the SIP configuration was created.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#DeleteSipConfigResponse",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#DeleteSipConfig",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.cloudflare.realtime#DeleteSipConfigRequest"
+        },
+        "output": {
+          "target": "com.cloudflare.realtime#DeleteSipConfigResponse"
+        },
+        "errors": [
+          {
+            "target": "com.cloudflare.realtime#SipInvalidParams"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipUnauthorized"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipNotFound"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipConfigConflict"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipBackendError"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipOutcomeUnknown"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "DELETE",
+            "uri": "/apps/{appId}/sip/configs/{sipConfigId}",
+            "code": 204
+          },
+          "com.cloudflare.protocols#host": "https://rtc.live.cloudflare.com/v1",
+          "smithy.api#documentation": "Delete a SIP configuration. Stops new calls and frees a configuration slot; active calls continue. Repeating the delete succeeds."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#RotateSipConfigCredentialsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Realtime SFU App ID. The call authenticates with the matching App Secret.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "sipConfigId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The id returned when the SIP configuration was created.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "previousSecretTtlSeconds": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Seconds to keep the previous password valid, 0 to 604800. Zero (the default) revokes it immediately."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#RotateSipConfigCredentialsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "SIP configuration id, 32 lowercase hexadecimal characters.",
+              "smithy.api#required": {}
+            }
+          },
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The Realtime SFU app the configuration belongs to.",
+              "smithy.api#required": {}
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Configuration name, 1 to 128 UTF-8 bytes.",
+              "smithy.api#required": {}
+            }
+          },
+          "version": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Incremented by every update.",
+              "smithy.api#required": {}
+            }
+          },
+          "createdAtMs": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "Creation time in Unix milliseconds.",
+              "smithy.api#required": {}
+            }
+          },
+          "updatedAtMs": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "Last update time in Unix milliseconds.",
+              "smithy.api#required": {}
+            }
+          },
+          "username": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Generated SIP digest username.",
+              "smithy.api#required": {}
+            }
+          },
+          "sipUri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Dial-in address for the SIP provider. Keep the generated username intact.",
+              "smithy.api#required": {}
+            }
+          },
+          "previousSecretExpiresAtMs": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "Expiration time in Unix milliseconds. Present only while the previous password is valid."
+            }
+          },
+          "webhook": {
+            "target": "com.cloudflare.realtime#SipConfigWebhook",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "password": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "SIP digest password. Only creation and rotation return it.",
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#RotateSipConfigCredentials",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.cloudflare.realtime#RotateSipConfigCredentialsRequest"
+        },
+        "output": {
+          "target": "com.cloudflare.realtime#RotateSipConfigCredentialsResponse"
+        },
+        "errors": [
+          {
+            "target": "com.cloudflare.realtime#SipInvalidParams"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipUnauthorized"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipNotFound"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipConfigConflict"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipBackendError"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipOutcomeUnknown"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/apps/{appId}/sip/configs/{sipConfigId}/rotate-credentials",
+            "code": 200
+          },
+          "com.cloudflare.protocols#host": "https://rtc.live.cloudflare.com/v1",
+          "smithy.api#documentation": "Generate a new SIP password without changing the username, SIP address, or webhook signing secret."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#RevokeSipConfigPreviousCredentialsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Realtime SFU App ID. The call authenticates with the matching App Secret.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "sipConfigId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The id returned when the SIP configuration was created.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#RevokeSipConfigPreviousCredentialsResponse",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#RevokeSipConfigPreviousCredentials",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.cloudflare.realtime#RevokeSipConfigPreviousCredentialsRequest"
+        },
+        "output": {
+          "target": "com.cloudflare.realtime#RevokeSipConfigPreviousCredentialsResponse"
+        },
+        "errors": [
+          {
+            "target": "com.cloudflare.realtime#SipInvalidParams"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipUnauthorized"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipNotFound"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipConfigConflict"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipBackendError"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipOutcomeUnknown"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "DELETE",
+            "uri": "/apps/{appId}/sip/configs/{sipConfigId}/previous-credentials",
+            "code": 204
+          },
+          "com.cloudflare.protocols#host": "https://rtc.live.cloudflare.com/v1",
+          "smithy.api#documentation": "End the SIP password grace period early without changing the current password."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#GetSipCallRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Realtime SFU App ID. The call authenticates with the matching App Secret.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "callId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Cloudflare callId from the signed webhook, not the provider's SIP Call-ID.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#GetSipCallResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "callId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Cloudflare call id, 64 lowercase hexadecimal characters.",
+              "smithy.api#required": {}
+            }
+          },
+          "sipConfigId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "destination": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The destination parameter of the dialed SIP address, when it has one."
+            }
+          },
+          "status": {
+            "target": "com.cloudflare.realtime#SipCallStatus",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "sipFrom": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Caller address from the SIP From header.",
+              "smithy.api#required": {}
+            }
+          },
+          "sipTo": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Dialed address from the SIP To header.",
+              "smithy.api#required": {}
+            }
+          },
+          "createdAtMs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix milliseconds as a decimal string.",
+              "smithy.api#required": {}
+            }
+          },
+          "desiredMixConfig": {
+            "target": "com.cloudflare.realtime#SipMixConfig",
+            "traits": {
+              "smithy.api#documentation": "The last requested mix, not necessarily the one playing on the phone.",
+              "smithy.api#required": {}
+            }
+          },
+          "desiredMixRevision": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Revision of the last requested mix as a decimal string, even if installation failed or is unconfirmed.",
+              "smithy.api#required": {}
+            }
+          },
+          "answeredAtMs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix milliseconds as a decimal string."
+            }
+          },
+          "connectedAtMs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix milliseconds as a decimal string."
+            }
+          },
+          "terminatedAtMs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix milliseconds as a decimal string."
+            }
+          },
+          "terminatedReason": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Why the call ended, for example caller_bye or pending_timeout."
+            }
+          },
+          "callsIngress": {
+            "target": "com.cloudflare.realtime#SipTrack",
+            "traits": {
+              "smithy.api#documentation": "The caller's published audio track in the SFU app, once the call is connected."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#GetSipCall",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.cloudflare.realtime#GetSipCallRequest"
+        },
+        "output": {
+          "target": "com.cloudflare.realtime#GetSipCallResponse"
+        },
+        "errors": [
+          {
+            "target": "com.cloudflare.realtime#SipInvalidParams"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipUnauthorized"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipNotFound"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipBackendError"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipOutcomeUnknown"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/apps/{appId}/sip/calls/{callId}",
+            "code": 200
+          },
+          "com.cloudflare.protocols#host": "https://rtc.live.cloudflare.com/v1",
+          "smithy.api#documentation": "Get SIP call state. Check it before retrying accept, reject, or terminate after a timeout or HTTP 503."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#AcceptSipCallRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Realtime SFU App ID. The call authenticates with the matching App Secret.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "callId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Cloudflare callId from the signed webhook, not the provider's SIP Call-ID.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "initialMixConfig": {
+            "target": "com.cloudflare.realtime#SipMixConfig",
+            "traits": {
+              "smithy.api#documentation": "The audio the caller hears as soon as the call connects."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#AcceptSipCallResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "callId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Cloudflare call id, 64 lowercase hexadecimal characters.",
+              "smithy.api#required": {}
+            }
+          },
+          "sipConfigId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "destination": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The destination parameter of the dialed SIP address, when it has one."
+            }
+          },
+          "status": {
+            "target": "com.cloudflare.realtime#SipCallStatus",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "sipFrom": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Caller address from the SIP From header.",
+              "smithy.api#required": {}
+            }
+          },
+          "sipTo": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Dialed address from the SIP To header.",
+              "smithy.api#required": {}
+            }
+          },
+          "createdAtMs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix milliseconds as a decimal string.",
+              "smithy.api#required": {}
+            }
+          },
+          "desiredMixConfig": {
+            "target": "com.cloudflare.realtime#SipMixConfig",
+            "traits": {
+              "smithy.api#documentation": "The last requested mix, not necessarily the one playing on the phone.",
+              "smithy.api#required": {}
+            }
+          },
+          "desiredMixRevision": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Revision of the last requested mix as a decimal string, even if installation failed or is unconfirmed.",
+              "smithy.api#required": {}
+            }
+          },
+          "answeredAtMs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix milliseconds as a decimal string."
+            }
+          },
+          "connectedAtMs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix milliseconds as a decimal string."
+            }
+          },
+          "terminatedAtMs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix milliseconds as a decimal string."
+            }
+          },
+          "terminatedReason": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Why the call ended, for example caller_bye or pending_timeout."
+            }
+          },
+          "callsIngress": {
+            "target": "com.cloudflare.realtime#SipTrack",
+            "traits": {
+              "smithy.api#documentation": "The caller's published audio track in the SFU app, once the call is connected."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#AcceptSipCall",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.cloudflare.realtime#AcceptSipCallRequest"
+        },
+        "output": {
+          "target": "com.cloudflare.realtime#AcceptSipCallResponse"
+        },
+        "errors": [
+          {
+            "target": "com.cloudflare.realtime#SipInvalidParams"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipUnauthorized"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipNotFound"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipInvalidState"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipBackendError"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipOutcomeUnknown"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/apps/{appId}/sip/calls/{callId}/accept",
+            "code": 200
+          },
+          "com.cloudflare.protocols#host": "https://rtc.live.cloudflare.com/v1",
+          "smithy.api#documentation": "Answer a pending SIP call. Without initialMixConfig the caller hears silence. The connected call state includes callsIngress for the caller's incoming audio."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#RejectSipCallRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Realtime SFU App ID. The call authenticates with the matching App Secret.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "callId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Cloudflare callId from the signed webhook, not the provider's SIP Call-ID.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "statusCode": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "SIP response code to send to the provider, 400 to 699.",
+              "smithy.api#required": {}
+            }
+          },
+          "reason": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Single line of 1 to 256 UTF-8 bytes.",
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#RejectSipCallResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "callId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Cloudflare call id, 64 lowercase hexadecimal characters.",
+              "smithy.api#required": {}
+            }
+          },
+          "sipConfigId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "destination": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The destination parameter of the dialed SIP address, when it has one."
+            }
+          },
+          "status": {
+            "target": "com.cloudflare.realtime#SipCallStatus",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "sipFrom": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Caller address from the SIP From header.",
+              "smithy.api#required": {}
+            }
+          },
+          "sipTo": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Dialed address from the SIP To header.",
+              "smithy.api#required": {}
+            }
+          },
+          "createdAtMs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix milliseconds as a decimal string.",
+              "smithy.api#required": {}
+            }
+          },
+          "desiredMixConfig": {
+            "target": "com.cloudflare.realtime#SipMixConfig",
+            "traits": {
+              "smithy.api#documentation": "The last requested mix, not necessarily the one playing on the phone.",
+              "smithy.api#required": {}
+            }
+          },
+          "desiredMixRevision": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Revision of the last requested mix as a decimal string, even if installation failed or is unconfirmed.",
+              "smithy.api#required": {}
+            }
+          },
+          "answeredAtMs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix milliseconds as a decimal string."
+            }
+          },
+          "connectedAtMs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix milliseconds as a decimal string."
+            }
+          },
+          "terminatedAtMs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix milliseconds as a decimal string."
+            }
+          },
+          "terminatedReason": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Why the call ended, for example caller_bye or pending_timeout."
+            }
+          },
+          "callsIngress": {
+            "target": "com.cloudflare.realtime#SipTrack",
+            "traits": {
+              "smithy.api#documentation": "The caller's published audio track in the SFU app, once the call is connected."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#RejectSipCall",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.cloudflare.realtime#RejectSipCallRequest"
+        },
+        "output": {
+          "target": "com.cloudflare.realtime#RejectSipCallResponse"
+        },
+        "errors": [
+          {
+            "target": "com.cloudflare.realtime#SipInvalidParams"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipUnauthorized"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipNotFound"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipInvalidState"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipBackendError"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipOutcomeUnknown"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/apps/{appId}/sip/calls/{callId}/reject",
+            "code": 200
+          },
+          "com.cloudflare.protocols#host": "https://rtc.live.cloudflare.com/v1",
+          "smithy.api#documentation": "Reject a pending SIP call with a SIP status code and reason."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#UpdateSipCallMixRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Realtime SFU App ID. The call authenticates with the matching App Secret.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "callId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Cloudflare callId from the signed webhook, not the provider's SIP Call-ID.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "requestId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Nonblank idempotency key of 1 to 256 UTF-8 bytes. Use a new value for each change on this call.",
+              "smithy.api#required": {}
+            }
+          },
+          "mixConfig": {
+            "target": "com.cloudflare.realtime#SipMixConfig",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#UpdateSipCallMixResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "callId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Cloudflare call id, 64 lowercase hexadecimal characters.",
+              "smithy.api#required": {}
+            }
+          },
+          "sipConfigId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "destination": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The destination parameter of the dialed SIP address, when it has one."
+            }
+          },
+          "status": {
+            "target": "com.cloudflare.realtime#SipCallStatus",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "sipFrom": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Caller address from the SIP From header.",
+              "smithy.api#required": {}
+            }
+          },
+          "sipTo": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Dialed address from the SIP To header.",
+              "smithy.api#required": {}
+            }
+          },
+          "createdAtMs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix milliseconds as a decimal string.",
+              "smithy.api#required": {}
+            }
+          },
+          "desiredMixConfig": {
+            "target": "com.cloudflare.realtime#SipMixConfig",
+            "traits": {
+              "smithy.api#documentation": "The last requested mix, not necessarily the one playing on the phone.",
+              "smithy.api#required": {}
+            }
+          },
+          "desiredMixRevision": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Revision of the last requested mix as a decimal string, even if installation failed or is unconfirmed.",
+              "smithy.api#required": {}
+            }
+          },
+          "answeredAtMs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix milliseconds as a decimal string."
+            }
+          },
+          "connectedAtMs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix milliseconds as a decimal string."
+            }
+          },
+          "terminatedAtMs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix milliseconds as a decimal string."
+            }
+          },
+          "terminatedReason": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Why the call ended, for example caller_bye or pending_timeout."
+            }
+          },
+          "callsIngress": {
+            "target": "com.cloudflare.realtime#SipTrack",
+            "traits": {
+              "smithy.api#documentation": "The caller's published audio track in the SFU app, once the call is connected."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#UpdateSipCallMix",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.cloudflare.realtime#UpdateSipCallMixRequest"
+        },
+        "output": {
+          "target": "com.cloudflare.realtime#UpdateSipCallMixResponse"
+        },
+        "errors": [
+          {
+            "target": "com.cloudflare.realtime#SipInvalidParams"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipUnauthorized"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipNotFound"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipInvalidState"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipBackendError"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipOutcomeUnknown"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipMixAttachmentFailed"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/apps/{appId}/sip/calls/{callId}/mix",
+            "code": 200
+          },
+          "com.cloudflare.protocols#host": "https://rtc.live.cloudflare.com/v1",
+          "smithy.api#documentation": "Replace the audio mix on a connected SIP call. Include every track the caller should hear. After a timeout or HTTP 503, retry with the same requestId and inputs."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#TerminateSipCallRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Realtime SFU App ID. The call authenticates with the matching App Secret.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "callId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Cloudflare callId from the signed webhook, not the provider's SIP Call-ID.",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "reason": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Single line of 1 to 256 UTF-8 bytes.",
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#TerminateSipCallResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "appId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "callId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Cloudflare call id, 64 lowercase hexadecimal characters.",
+              "smithy.api#required": {}
+            }
+          },
+          "sipConfigId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "destination": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The destination parameter of the dialed SIP address, when it has one."
+            }
+          },
+          "status": {
+            "target": "com.cloudflare.realtime#SipCallStatus",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "sipFrom": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Caller address from the SIP From header.",
+              "smithy.api#required": {}
+            }
+          },
+          "sipTo": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Dialed address from the SIP To header.",
+              "smithy.api#required": {}
+            }
+          },
+          "createdAtMs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix milliseconds as a decimal string.",
+              "smithy.api#required": {}
+            }
+          },
+          "desiredMixConfig": {
+            "target": "com.cloudflare.realtime#SipMixConfig",
+            "traits": {
+              "smithy.api#documentation": "The last requested mix, not necessarily the one playing on the phone.",
+              "smithy.api#required": {}
+            }
+          },
+          "desiredMixRevision": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Revision of the last requested mix as a decimal string, even if installation failed or is unconfirmed.",
+              "smithy.api#required": {}
+            }
+          },
+          "answeredAtMs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix milliseconds as a decimal string."
+            }
+          },
+          "connectedAtMs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix milliseconds as a decimal string."
+            }
+          },
+          "terminatedAtMs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix milliseconds as a decimal string."
+            }
+          },
+          "terminatedReason": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Why the call ended, for example caller_bye or pending_timeout."
+            }
+          },
+          "callsIngress": {
+            "target": "com.cloudflare.realtime#SipTrack",
+            "traits": {
+              "smithy.api#documentation": "The caller's published audio track in the SFU app, once the call is connected."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#TerminateSipCall",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.cloudflare.realtime#TerminateSipCallRequest"
+        },
+        "output": {
+          "target": "com.cloudflare.realtime#TerminateSipCallResponse"
+        },
+        "errors": [
+          {
+            "target": "com.cloudflare.realtime#SipInvalidParams"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipUnauthorized"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipNotFound"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipInvalidState"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipBackendError"
+          },
+          {
+            "target": "com.cloudflare.realtime#SipOutcomeUnknown"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/apps/{appId}/sip/calls/{callId}/terminate",
+            "code": 200
+          },
+          "com.cloudflare.protocols#host": "https://rtc.live.cloudflare.com/v1",
+          "smithy.api#documentation": "End an accepted or connected SIP call. A pending call returns invalid_state; reject it instead."
+        }
+      }
+    }
+  ]
+}

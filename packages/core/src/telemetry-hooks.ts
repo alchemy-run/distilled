@@ -23,6 +23,7 @@
  * span is recorded (an exporter is installed). A program that never
  * imports this module never bundles it.
  */
+
 import * as Layer from "effect/Layer";
 import { Hooks, type SpanHooks } from "./telemetry.ts";
 

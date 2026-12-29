@@ -1,0 +1,16 @@
+{
+  "description": "`PUT /library/{libraryId}/videos/{videoId}` refuses a chunked body, and the spec models no `Content-Length`, so a `Stream` body (which core sends chunked unless the operation models that header) can never be uploaded. Observed live on video.bunnycdn.com, 2026-12-19, with a library's own API key and a 1717-byte MP4: `curl -X PUT --data-binary @tiny.mp4` (sent with `Content-Length: 1717`) answers 200 `{\"success\":true,\"message\":\"OK\",\"statusCode\":200}` and the video moves to `status: 2`; the same file with `-H 'Transfer-Encoding: chunked'` answers 500 `{\"success\":false,\"message\":\"Internal Server Error\",\"statusCode\":500}` and the video is left at `status: 6` (upload failed). Adds an optional `content-length` header member so a video read as a stream goes out with its size.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoUploadVideoRequest/members/contentLength",
+      "value": {
+        "target": "smithy.api#Long",
+        "traits": {
+          "smithy.api#httpHeader": "content-length",
+          "smithy.api#documentation": "Size of the video in bytes. Give it with a `Stream` body: bunny.net answers a chunked upload with 500 and marks the video as failed, so a stream has to go out with its length."
+        }
+      }
+    }
+  ]
+}

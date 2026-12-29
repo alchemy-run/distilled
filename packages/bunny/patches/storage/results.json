@@ -1,0 +1,109 @@
+{
+  "description": "The spec gives the upload and the delete no response body, and the delete only a 400. Observed live on storage.bunnycdn.com, 2026-12-18/19, in a throwaway zone. `PUT /<zone>/<path>` answers 201 `{\"HttpCode\":201,\"Message\":\"File uploaded.\"}`; `DELETE /<zone>/<path>` answers 200 `{\"HttpCode\":200,\"Message\":\"File deleted successfully.\"}` for a file and `\"Directory deleted successfully.\"` for a directory: model both as `StorageStatus`. Deleting a path that does not exist (a file or a directory, also right after deleting it) answers 404 `{\"HttpCode\":404,\"Message\":\"Object Not Found\"}`, the body a download of a missing file gets too (the spec says that one is an array): `ObjectNotFound` on both. An upload whose `Checksum` header is not the body's SHA-256 (`000...0`, or `zz`) answers 400 `{\"HttpCode\":400,\"Message\":\"Unable to upload file: Exception when writing file: Checksum missmatch, skipping commit\"}` and stores nothing: `ChecksumMismatch`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.storage#StorageStatus",
+      "value": {
+        "type": "structure",
+        "members": {
+          "HttpCode": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "The response's HTTP status code"
+            }
+          },
+          "Message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "What happened, e.g. `File uploaded.`"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The outcome of an upload or a delete."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.storage#PutStorageZoneNamePathFileName/output/target",
+      "value": "net.bunny.storage#StorageStatus"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.storage#DeleteStorageZoneNamePathFileName/output/target",
+      "value": "net.bunny.storage#StorageStatus"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.storage#ObjectNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "distilled.errors#categories": ["NotFoundError"],
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": "Object Not Found"
+            }
+          ],
+          "smithy.api#documentation": "No file or directory exists at the path."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.storage#ChecksumMismatch",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "Checksum missmatch"
+              }
+            }
+          ],
+          "smithy.api#documentation": "The uploaded body's SHA-256 is not the `Checksum` sent with it; nothing was stored."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.storage#DeleteStorageZoneNamePathFileName/errors/-",
+      "value": {
+        "target": "net.bunny.storage#ObjectNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.storage#GetStorageZoneNamePathFileName/errors/-",
+      "value": {
+        "target": "net.bunny.storage#ObjectNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.storage#PutStorageZoneNamePathFileName/errors/-",
+      "value": {
+        "target": "net.bunny.storage#ChecksumMismatch"
+      }
+    }
+  ]
+}

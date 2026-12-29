@@ -1,0 +1,20 @@
+{
+  "description": "Mark `client_assertion` sensitive, as `client_secret` already is. It is a JWT the channel signs with the private key of its Assertion Signing Key, and LINE issues a channel access token to whoever presents it while it is valid (up to 30 minutes, its `exp`): https://developers.line.biz/en/docs/messaging-api/generate-json-web-token/ and https://developers.line.biz/en/reference/messaging-api/#issue-channel-access-token-v2-1. The converter's name patterns do not catch `assertion`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.line.channelaccesstoken#IssueChannelTokenByJWTRequest/members/client_assertion/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.line.channelaccesstoken#GetsAllValidChannelAccessTokenKeyIdsRequest/members/client_assertion/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.line.channelaccesstoken#IssueStatelessChannelTokenByJWTAssertionRequest/members/client_assertion/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

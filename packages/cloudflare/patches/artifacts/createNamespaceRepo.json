@@ -1,0 +1,20 @@
+{
+  "description": "Type the errors CreateNamespaceRepo returns",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.artifacts#CreateNamespaceRepo/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.artifacts#InvalidRepoName"
+        },
+        {
+          "target": "com.cloudflare.artifacts#NamespaceNotActive"
+        },
+        {
+          "target": "com.cloudflare.artifacts#RepoAlreadyExists"
+        }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,7 @@
  * Subscriptions, …). Each file becomes one service module. `scripts/generate.ts`
  * compiles the models into src/services.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 

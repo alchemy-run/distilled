@@ -12,5 +12,11 @@
 export * from "./credentials.ts";
 export * from "./errors.ts";
 export * as T from "./traits.ts";
-export { PosthogProtocol, type PosthogOpError, type PosthogOpContext } from "./protocol.ts";
+export {
+  PosthogProtocol,
+  PosthogPublicProtocol,
+  type PosthogOpError,
+  type PosthogOpContext,
+  type PosthogPublicOpContext,
+} from "./protocol.ts";
 export * as Retry from "./retry.ts";

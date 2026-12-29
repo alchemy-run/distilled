@@ -1,6 +1,7 @@
 {
   "name": "@distilled.cloud/gcp",
-  "version": "1.0.0-rc.20",
+  "version": "1.0.0-rc.25",
+  "description": "The old name of @distilled.cloud/google. Re-exports every module of it.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -13,15 +14,11 @@
   ],
   "type": "module",
   "sideEffects": false,
-  "browser": {
-    "./lib/_bundle/sdk.js": "./lib/_browser/_bundle/sdk.js"
-  },
   "exports": {
     "./Credentials": {
       "types": "./lib/credentials.d.ts",
       "bun": "./src/credentials.ts",
       "worker": "./src/credentials.ts",
-      "browser": "./lib/credentials.browser.js",
       "default": "./lib/credentials.js"
     },
     "./Errors": {
@@ -60,49 +57,45 @@
       "worker": "./src/traits.ts",
       "default": "./lib/traits.js"
     },
+    "./ResumableUpload": {
+      "types": "./lib/resumable-upload.d.ts",
+      "bun": "./src/resumable-upload.ts",
+      "worker": "./src/resumable-upload.ts",
+      "default": "./lib/resumable-upload.js"
+    },
     "./unstable/*": {
       "types": "./lib/unstable-services/*.d.ts",
       "bun": "./src/unstable-services/*.ts",
       "worker": "./src/unstable-services/*.ts",
-      "distilled-lazy": "./lib/unstable-services.lazy/*.js",
       "default": "./lib/unstable-services/*.js"
     },
     ".": {
       "types": "./lib/index.d.ts",
       "bun": "./src/index.ts",
       "worker": "./src/index.ts",
-      "browser": "./lib/index.browser.js",
       "default": "./lib/index.js"
     },
     "./*": {
       "types": "./lib/services/*.d.ts",
       "bun": "./src/services/*.ts",
       "worker": "./src/services/*.ts",
-      "distilled-lazy": "./lib/services.lazy/*.js",
       "default": "./lib/services/*.js"
     }
   },
   "scripts": {
     "build": "tsrs -b",
-    "convert": "node --conditions=bun scripts/convert.ts",
-    "generate": "node --conditions=bun scripts/generate.ts",
-    "typecheck": "tsrs -p tsconfig.json",
-    "typecheck:strict": "tsrs -p tsconfig.strict.json",
-    "specs:fetch": "git submodule update --force --init --depth=1 specs/spec-mirror-gcp",
-    "specs:update": "git submodule update --remote --force --depth=1 specs/spec-mirror-gcp"
+    "typecheck": "tsrs -p tsconfig.json"
   },
   "dependencies": {
-    "@distilled.cloud/core": "workspace:*"
+    "@distilled.cloud/google": "workspace:*"
   },
   "devDependencies": {
-    "@distilled.cloud/dev": "workspace:*",
     "@types/node": "catalog:"
   },
   "peerDependencies": {
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-11-15",
-    "specUpdatedAt": "2026-11-12"
+    "renamedTo": "@distilled.cloud/google"
   }
 }

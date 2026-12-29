@@ -1,0 +1,54 @@
+{
+  "description": "Type the Directory API's refusal to change a user it is still creating. For a moment after users.insert, a mutation of the new user fails with HTTP 412, reason conditionNotMet, location If-Match, message 'User creation is not complete.' (captured live 2026-12-03 on a Google Workspace: users.update returned this 412 twice in the first second after users.insert, then 200; users.delete was seen failing with the same message). 412 is outside the core status map, so it landed as UnknownGCPError with no catchable tag. users.insert's own description in the Directory API discovery document says mutate calls immediately following user creation can fail this way and should be retried after some time, so the class also goes on users.patch and users.makeAdmin. The matcher needs both the 412 and the message, so other 412s are untouched.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.admin_directory_v1#UserCreationNotComplete",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 412,
+          "smithy.api#documentation": "The user was created moments ago and the Directory API has not finished creating it (HTTP 412 'User creation is not complete.'). Retryable after a short wait.",
+          "com.gcp.protocols#errorMatchers": [
+            {
+              "status": 412,
+              "message": {
+                "includes": "User creation is not complete"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.admin_directory_v1#UpdateUsers/errors/-",
+      "value": {
+        "target": "com.gcp.admin_directory_v1#UserCreationNotComplete"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.admin_directory_v1#PatchUsers/errors/-",
+      "value": {
+        "target": "com.gcp.admin_directory_v1#UserCreationNotComplete"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.admin_directory_v1#DeleteUsers/errors/-",
+      "value": {
+        "target": "com.gcp.admin_directory_v1#UserCreationNotComplete"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.admin_directory_v1#MakeAdminUsers/errors/-",
+      "value": {
+        "target": "com.gcp.admin_directory_v1#UserCreationNotComplete"
+      }
+    }
+  ]
+}

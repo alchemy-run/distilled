@@ -1,0 +1,14 @@
+{
+  "description": "Align rum#SiteInfoList with distilled cloudflare/rum listSiteInfos",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.rum#ListSiteInfo/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.rum#Forbidden"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "description": "Align pages#ProjectsList with distilled cloudflare/pages listProjects",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.pages#ListPages/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.pages#Forbidden"
+        }
+      ]
+    }
+  ]
+}

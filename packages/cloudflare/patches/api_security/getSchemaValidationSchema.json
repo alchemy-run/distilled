@@ -1,0 +1,17 @@
+{
+  "description": "Align schema_validation#SchemasGet with distilled cloudflare/schema-validation getSchema",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.api_security#GetSchemaValidationSchema/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.api_security#SchemaNotFound"
+        },
+        {
+          "target": "com.cloudflare.api_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

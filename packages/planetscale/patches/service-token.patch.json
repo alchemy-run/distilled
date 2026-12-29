@@ -3,18 +3,6 @@
   "patches": [
     {
       "op": "remove",
-      "path": "/shapes/com.planetscale.api#PaginatedServiceTokenDataItem/members/name/traits/smithy.api#required"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.planetscale.api#PaginatedServiceTokenDataItem/members/expires_at/traits/smithy.api#required"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.planetscale.api#PaginatedServiceTokenDataItem/members/last_used_at/traits/smithy.api#required"
-    },
-    {
-      "op": "remove",
       "path": "/shapes/com.planetscale.api#ServiceToken/members/name/traits/smithy.api#required"
     },
     {

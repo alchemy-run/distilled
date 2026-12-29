@@ -177,28 +177,6 @@
         "victimCountries": "victim_countries",
         "wordCount": "word_count"
       }
-    },
-    {
-      "op": "add",
-      "path": "/metadata/opAliases",
-      "value": [
-        {
-          "alias": "createAiToMarkdown",
-          "target": "transformToMarkdown"
-        },
-        {
-          "alias": "summaryV2AiBot",
-          "target": "summaryAiTimeseriesGroup"
-        },
-        {
-          "alias": "timeseriesAiTimeseriesGroup",
-          "target": "timeseriesAiBot"
-        },
-        {
-          "alias": "timeseriesGroupsAiTimeseriesGroup",
-          "target": "timeseriesGroupsAiBot"
-        }
-      ]
     }
   ]
 }

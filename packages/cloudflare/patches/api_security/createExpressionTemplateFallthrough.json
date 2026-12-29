@@ -1,0 +1,14 @@
+{
+  "description": "Align api_gateway#ExpressionTemplateFallthroughCreate with distilled cloudflare/api-gateway createExpressionTemplateFallthrough",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.api_security#CreateExpressionTemplateFallthrough/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.api_security#InvalidObjectIdentifier"
+        }
+      ]
+    }
+  ]
+}

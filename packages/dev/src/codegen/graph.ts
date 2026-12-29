@@ -6,6 +6,7 @@
  * dependency extractor; reachability, topological ordering, and cycle
  * analysis are generic.
  */
+
 import { isPrelude } from "./naming.ts";
 
 export type ShapeMap = Record<string, any>;

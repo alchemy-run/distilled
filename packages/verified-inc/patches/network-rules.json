@@ -1,0 +1,282 @@
+{
+  "description": "Model the Network Rules endpoints the way the Settings section of https://docs.verified.inc/reference/api/endpoints.md describes them in prose. (1) \"Rule Object\": every endpoint returns network rules as `NetworkRule` objects with four more properties, `number`, `enabled`, `createdAt` and `updatedAt`. (2) \"Rule Body\": `POST` (create) and `POST .../replace` take rule bodies (`status` and `conditions` required; `name`, `notes`, `metadata`, `enabled`, `startDate`, `endDate` optional), and `PATCH` takes any subset of the same properties. The pages give these bodies only as JSON examples, which leave members out and type `metadata` as the example's keys. (3) `GET`, `PATCH` and `DELETE .../network-rules/{uuid}` answer \"`200` with the rule\" and `POST` (create) \"`201` with the created rule\": the pages show no body for the first three, and an example for the last. (4) The rule body table gives `notes`, `startDate` and `endDate` as `string | null`, default `null`, and the create example answers `\"notes\": null`, `\"startDate\": null`: the `NetworkRule` type leaves the `null` out.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/inc.verified#NetworkRule/members/number",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#documentation": "Per-brand sequence number in creation order. Assigned by Verified, never changes, never reused. Used for the default `name` (`\"Rule 7\"`)"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/inc.verified#NetworkRule/members/enabled",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "smithy.api#documentation": "Whether the rule is applied. A disabled rule is stored but never matches"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/inc.verified#NetworkRule/members/createdAt",
+      "value": {
+        "target": "smithy.api#Long",
+        "traits": {
+          "smithy.api#documentation": "When the rule was created (Unix epoch, milliseconds)"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/inc.verified#NetworkRule/members/updatedAt",
+      "value": {
+        "target": "smithy.api#Long",
+        "traits": {
+          "smithy.api#documentation": "When the rule was last updated (Unix epoch, milliseconds)"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/inc.verified#NetworkRule/members/notes/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/inc.verified#NetworkRule/members/startDate/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/inc.verified#NetworkRule/members/endDate/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/inc.verified#NetworkRuleBody",
+      "value": {
+        "type": "structure",
+        "members": {
+          "status": {
+            "target": "inc.verified#NetworkRuleStatus",
+            "traits": {
+              "smithy.api#documentation": "Network status the rule returns when it matches a health insurance plan",
+              "smithy.api#required": {}
+            }
+          },
+          "conditions": {
+            "target": "inc.verified#NetworkRuleConditionsList",
+            "traits": {
+              "smithy.api#documentation": "Conditions that must all hold (AND) for the rule to match. At least one",
+              "smithy.api#required": {}
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Name for the rule. Defaults to `\"Rule {number}\"`"
+            }
+          },
+          "notes": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Free text, returned with the decision so your app can branch on it",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "metadata": {
+            "target": "inc.verified#NetworkRuleMetadataMap",
+            "traits": {
+              "smithy.api#documentation": "Your own key/value pairs, returned with the decision as `network.rules[i].metadata`: a flat object of up to 20 entries; keys up to 64 characters; values `string` (up to 200 characters), `number` or `boolean`"
+            }
+          },
+          "enabled": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Whether the rule is applied. Defaults to `true`"
+            }
+          },
+          "startDate": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Date the rule starts applying (yyyy-MM-dd, at start of day, UTC, inclusive)",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "endDate": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Date the rule stops applying (yyyy-MM-dd, after `startDate`, at start of day, UTC, exclusive)",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "A network rule as `POST` (create) and `POST .../replace` take it."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/inc.verified#PostV2SettingsBrandHealthNetworkRulesRequest/members",
+      "value": {
+        "status": {
+          "target": "inc.verified#NetworkRuleStatus",
+          "traits": {
+            "smithy.api#documentation": "Network status the rule returns when it matches a health insurance plan",
+            "smithy.api#required": {}
+          }
+        },
+        "conditions": {
+          "target": "inc.verified#NetworkRuleConditionsList",
+          "traits": {
+            "smithy.api#documentation": "Conditions that must all hold (AND) for the rule to match. At least one",
+            "smithy.api#required": {}
+          }
+        },
+        "name": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#documentation": "Name for the rule. Defaults to `\"Rule {number}\"`"
+          }
+        },
+        "notes": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#documentation": "Free text, returned with the decision so your app can branch on it",
+            "com.distilled.openapi#nullable": {}
+          }
+        },
+        "metadata": {
+          "target": "inc.verified#NetworkRuleMetadataMap",
+          "traits": {
+            "smithy.api#documentation": "Your own key/value pairs, returned with the decision as `network.rules[i].metadata`"
+          }
+        },
+        "enabled": {
+          "target": "smithy.api#Boolean",
+          "traits": {
+            "smithy.api#documentation": "Whether the rule is applied. Defaults to `true`"
+          }
+        },
+        "startDate": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#documentation": "Date the rule starts applying (yyyy-MM-dd, UTC, inclusive)",
+            "com.distilled.openapi#nullable": {}
+          }
+        },
+        "endDate": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#documentation": "Date the rule stops applying (yyyy-MM-dd, UTC, exclusive)",
+            "com.distilled.openapi#nullable": {}
+          }
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/inc.verified#PatchV2SettingsBrandHealthNetworkRulesUuidRequest/members/metadata",
+      "value": {
+        "target": "inc.verified#NetworkRuleMetadataMap",
+        "traits": {
+          "smithy.api#documentation": "Your own key/value pairs. Replaces the whole stored object"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/inc.verified#PatchV2SettingsBrandHealthNetworkRulesUuidRequest/members/status",
+      "value": {
+        "target": "inc.verified#NetworkRuleStatus",
+        "traits": {
+          "smithy.api#documentation": "Network status the rule returns when it matches a health insurance plan"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/inc.verified#PatchV2SettingsBrandHealthNetworkRulesUuidRequest/members/conditions",
+      "value": {
+        "target": "inc.verified#NetworkRuleConditionsList",
+        "traits": {
+          "smithy.api#documentation": "Conditions that must all hold (AND) for the rule to match. Replaces the stored conditions"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/inc.verified#PatchV2SettingsBrandHealthNetworkRulesUuidRequest/members/name",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Name for the rule"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/inc.verified#PatchV2SettingsBrandHealthNetworkRulesUuidRequest/members/notes",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Free text, returned with the decision so your app can branch on it",
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/inc.verified#PatchV2SettingsBrandHealthNetworkRulesUuidRequest/members/startDate",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Date the rule starts applying (yyyy-MM-dd, UTC, inclusive)",
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/inc.verified#PatchV2SettingsBrandHealthNetworkRulesUuidRequest/members/endDate",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Date the rule stops applying (yyyy-MM-dd, UTC, exclusive)",
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/inc.verified#PostV2SettingsBrandHealthNetworkRulesReplaceRequestRulesList/member/target",
+      "value": "inc.verified#NetworkRuleBody"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/inc.verified#PostV2SettingsBrandHealthNetworkRules/output/target",
+      "value": "inc.verified#NetworkRule"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/inc.verified#GetV2SettingsBrandHealthNetworkRulesUuid/output/target",
+      "value": "inc.verified#NetworkRule"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/inc.verified#PatchV2SettingsBrandHealthNetworkRulesUuid/output/target",
+      "value": "inc.verified#NetworkRule"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/inc.verified#DeleteV2SettingsBrandHealthNetworkRulesUuid/output/target",
+      "value": "inc.verified#NetworkRule"
+    }
+  ]
+}

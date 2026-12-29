@@ -15,8 +15,14 @@
 export * from "./credentials.ts";
 export * from "./errors.ts";
 export * as T from "./traits.ts";
-export { Auth0Protocol, type Auth0OpError, type Auth0OpContext } from "./protocol.ts";
-export { paginateCursor, paginatePageNumber } from "./pagination.ts";
+export {
+  Auth0Protocol,
+  Auth0PublicProtocol,
+  type Auth0OpError,
+  type Auth0OpContext,
+  type Auth0PublicOpContext,
+} from "./protocol.ts";
+export { paginateCursor, paginateOffset } from "./pagination.ts";
 export * as Retry from "./retry.ts";
 export * as Services from "./services/index.ts";
 // Operations (and their request/response types) are importable straight off

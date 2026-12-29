@@ -1,0 +1,115 @@
+{
+  "description": "Operation names the spec does not give: 22 operation(s) have no `x-fern-sdk-group-name` / `x-fern-sdk-method-name` and no dotted operationId. Convert names each such operation PascalCase(operationId) and fails until a patch names it; these moves name them. Account / zone twins of one route take ForAccount / ForZone. Source: Cloudflare's openapi.json (spec mirror), 2026-12-14.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#GetSecurityCenterInsights",
+      "path": "/shapes/com.cloudflare.security_insights#ListInsightsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#GetSecurityCenterIssueAuditLog",
+      "path": "/shapes/com.cloudflare.security_insights#ListInsightIssueAuditLogsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#UpdateSecurityCenterInsightClassification",
+      "path": "/shapes/com.cloudflare.security_insights#EditInsightClassificationForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#ArchiveSecurityCenterInsight",
+      "path": "/shapes/com.cloudflare.security_insights#DismissInsightForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#GetSecurityCenterAccountAuditLog",
+      "path": "/shapes/com.cloudflare.security_insights#ListInsightAuditLogsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#GetSecurityCenterInsightCountsByClass",
+      "path": "/shapes/com.cloudflare.security_insights#GetInsightCountsByClassForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#GetSecurityCenterPartnerInsightCount",
+      "path": "/shapes/com.cloudflare.security_insights#GetPartnerInsightCountForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#GetSecurityCenterAccountScans",
+      "path": "/shapes/com.cloudflare.security_insights#ListInsightScansForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#StartSecurityCenterAccountScan",
+      "path": "/shapes/com.cloudflare.security_insights#StartInsightScanForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#GetSecurityCenterInsightCountsBySeverity",
+      "path": "/shapes/com.cloudflare.security_insights#GetInsightCountsBySeverityForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#GetSecurityCenterInsightCountsByType",
+      "path": "/shapes/com.cloudflare.security_insights#GetInsightCountsByTypeForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#GetZoneSecurityCenterInsights",
+      "path": "/shapes/com.cloudflare.security_insights#ListInsightsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#GetZoneSecurityCenterIssueAuditLog",
+      "path": "/shapes/com.cloudflare.security_insights#ListInsightIssueAuditLogsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#UpdateZoneSecurityCenterInsightClassification",
+      "path": "/shapes/com.cloudflare.security_insights#EditInsightClassificationForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#ArchiveZoneSecurityCenterInsight",
+      "path": "/shapes/com.cloudflare.security_insights#DismissInsightForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#GetZoneSecurityCenterAuditLog",
+      "path": "/shapes/com.cloudflare.security_insights#ListInsightAuditLogsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#GetZoneSecurityCenterInsightCountsByClass",
+      "path": "/shapes/com.cloudflare.security_insights#GetInsightCountsByClassForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#GetZoneSecurityCenterPartnerInsightCount",
+      "path": "/shapes/com.cloudflare.security_insights#GetPartnerInsightCountForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#GetSecurityCenterZoneScans",
+      "path": "/shapes/com.cloudflare.security_insights#ListInsightScansForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#StartSecurityCenterZoneScan",
+      "path": "/shapes/com.cloudflare.security_insights#StartInsightScanForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#GetZoneSecurityCenterInsightCountsBySeverity",
+      "path": "/shapes/com.cloudflare.security_insights#GetInsightCountsBySeverityForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.security_insights#GetZoneSecurityCenterInsightCountsByType",
+      "path": "/shapes/com.cloudflare.security_insights#GetInsightCountsByTypeForZone"
+    }
+  ]
+}

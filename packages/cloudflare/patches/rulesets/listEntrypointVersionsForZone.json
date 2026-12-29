@@ -1,0 +1,13 @@
+{
+  "description": "Align rulesets#PhasesVersionsListForZone with distilled cloudflare/rulesets listPhasVersionsForZone",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.rulesets#ListZoneEntrypointRulesetVersions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

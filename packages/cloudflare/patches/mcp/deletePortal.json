@@ -1,0 +1,17 @@
+{
+  "description": "Align zero_trust#AccessAiControlsMcpPortalsDelete with distilled cloudflare/zero-trust deleteAccessAiControlMcpPortal",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.mcp#DeletePortal/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.mcp#McpPortalNotFound"
+        },
+        {
+          "target": "com.cloudflare.mcp#Forbidden"
+        }
+      ]
+    }
+  ]
+}

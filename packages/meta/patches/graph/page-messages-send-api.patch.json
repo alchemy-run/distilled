@@ -1,0 +1,439 @@
+{
+  "description": "Type the Send API's `message` and `tag`, and its response. The Page node spec types `message` and `tag` on `POST /{page_id}/messages` as `Object` (free-form maps), and its return as `Page`. The Send API takes `message` as an object with `text`, an `attachment` (`image`, `audio`, `video` or `file` by `url` or `attachment_id`, or a `template` whose payload is a generic, button or media template), `attachments` (up to 30 images), `quick_replies` and `metadata` (https://developers.facebook.com/documentation/business-messaging/messenger-platform/send-messages, .../send-messages/quick-replies, .../send-messages/saving-assets, .../send-messages/template/generic (`image_aspect_ratio`), .../send-messages/template/button, .../send-messages/template/media, .../send-messages/buttons/url, .../buttons/postback, .../buttons/call). `tag` is the tag's name as a string (`HUMAN_AGENT`; `CUSTOMER_FEEDBACK` with the customer feedback template, .../send-messages/templates/customer-feedback-template), an open enum here. It answers `{ \"recipient_id\": \"PAGE-SCOPED-ID\", \"message_id\": \"AG5Hz2U...\" }` (.../send-messages), not a Page.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#CreatePageMessagesRequest/members/message/target",
+      "value": "com.meta.business#PageMessagesMessage"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#CreatePageMessagesRequest/members/tag/target",
+      "value": "com.meta.business#PageMessagesTag"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#CreatePageMessages/output/target",
+      "value": "com.meta.business#PageMessagesSent"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#PageMessagesSent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "recipient_id": {
+            "target": "smithy.api#String"
+          },
+          "message_id": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#PageMessagesTag",
+      "value": {
+        "type": "enum",
+        "members": {
+          "ACCOUNT_UPDATE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "ACCOUNT_UPDATE"
+            }
+          },
+          "CONFIRMED_EVENT_UPDATE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "CONFIRMED_EVENT_UPDATE"
+            }
+          },
+          "CUSTOMER_FEEDBACK": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "CUSTOMER_FEEDBACK"
+            }
+          },
+          "HUMAN_AGENT": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "HUMAN_AGENT"
+            }
+          },
+          "POST_PURCHASE_UPDATE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "POST_PURCHASE_UPDATE"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#PageMessagesMessage",
+      "value": {
+        "type": "structure",
+        "members": {
+          "text": {
+            "target": "smithy.api#String"
+          },
+          "attachment": {
+            "target": "com.meta.business#PageMessagesAttachment"
+          },
+          "attachments": {
+            "target": "com.meta.business#PageMessagesAttachmentList"
+          },
+          "quick_replies": {
+            "target": "com.meta.business#PageMessagesQuickReplyList"
+          },
+          "metadata": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#PageMessagesAttachmentList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.meta.business#PageMessagesAttachment"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#PageMessagesAttachment",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "com.meta.business#PageMessagesAttachmentType",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "payload": {
+            "target": "com.meta.business#PageMessagesAttachmentPayload",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#PageMessagesAttachmentType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "audio": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "audio"
+            }
+          },
+          "file": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "file"
+            }
+          },
+          "image": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "image"
+            }
+          },
+          "template": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "template"
+            }
+          },
+          "video": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "video"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#PageMessagesAttachmentPayload",
+      "value": {
+        "type": "structure",
+        "members": {
+          "url": {
+            "target": "smithy.api#String"
+          },
+          "is_reusable": {
+            "target": "smithy.api#Boolean"
+          },
+          "attachment_id": {
+            "target": "smithy.api#String"
+          },
+          "template_type": {
+            "target": "com.meta.business#PageMessagesTemplateType"
+          },
+          "text": {
+            "target": "smithy.api#String"
+          },
+          "elements": {
+            "target": "com.meta.business#PageMessagesTemplateElementList"
+          },
+          "buttons": {
+            "target": "com.meta.business#PageMessagesButtonList"
+          },
+          "sharable": {
+            "target": "smithy.api#Boolean"
+          },
+          "image_aspect_ratio": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#PageMessagesTemplateType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "button": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "button"
+            }
+          },
+          "generic": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "generic"
+            }
+          },
+          "media": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "media"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#PageMessagesTemplateElementList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.meta.business#PageMessagesTemplateElement"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#PageMessagesTemplateElement",
+      "value": {
+        "type": "structure",
+        "members": {
+          "title": {
+            "target": "smithy.api#String"
+          },
+          "subtitle": {
+            "target": "smithy.api#String"
+          },
+          "image_url": {
+            "target": "smithy.api#String"
+          },
+          "default_action": {
+            "target": "com.meta.business#PageMessagesButton"
+          },
+          "media_type": {
+            "target": "smithy.api#String"
+          },
+          "url": {
+            "target": "smithy.api#String"
+          },
+          "attachment_id": {
+            "target": "smithy.api#String"
+          },
+          "buttons": {
+            "target": "com.meta.business#PageMessagesButtonList"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#PageMessagesButtonList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.meta.business#PageMessagesButton"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#PageMessagesButton",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "com.meta.business#PageMessagesButtonType"
+          },
+          "title": {
+            "target": "smithy.api#String"
+          },
+          "url": {
+            "target": "smithy.api#String"
+          },
+          "payload": {
+            "target": "smithy.api#String"
+          },
+          "webview_height_ratio": {
+            "target": "smithy.api#String"
+          },
+          "messenger_extensions": {
+            "target": "smithy.api#Boolean"
+          },
+          "fallback_url": {
+            "target": "smithy.api#String"
+          },
+          "webview_share_button": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#PageMessagesButtonType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "account_link": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "account_link"
+            }
+          },
+          "account_unlink": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "account_unlink"
+            }
+          },
+          "game_play": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "game_play"
+            }
+          },
+          "phone_number": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "phone_number"
+            }
+          },
+          "postback": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "postback"
+            }
+          },
+          "web_url": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "web_url"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#PageMessagesQuickReplyList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.meta.business#PageMessagesQuickReply"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#PageMessagesQuickReply",
+      "value": {
+        "type": "structure",
+        "members": {
+          "content_type": {
+            "target": "com.meta.business#PageMessagesQuickReplyContentType",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "title": {
+            "target": "smithy.api#String"
+          },
+          "payload": {
+            "target": "smithy.api#String"
+          },
+          "image_url": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#PageMessagesQuickReplyContentType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "text": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "text"
+            }
+          },
+          "user_email": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "user_email"
+            }
+          },
+          "user_phone_number": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "user_phone_number"
+            }
+          }
+        },
+        "traits": {}
+      }
+    }
+  ]
+}

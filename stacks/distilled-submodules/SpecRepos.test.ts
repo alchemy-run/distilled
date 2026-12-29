@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { mirrorId, repositoryName, SPEC_REPOS } from "./SpecRepos.ts";
+import { mirrorId, repositoryName, sourceDir, SPEC_REPOS } from "./SpecRepos.ts";
 
 describe("mirror identity", () => {
   test("defaults to the package name", () => {
@@ -24,17 +24,63 @@ describe("mirror identity", () => {
     expect(SPEC_REPOS.some((r) => r.package === "prisma-postgres")).toBe(false);
   });
 
+  test("WeChat keeps its existing mirror and logical IDs", () => {
+    const wechat = SPEC_REPOS.find((r) => r.package === "wechat")!;
+    expect(wechat).toEqual({ package: "wechat", mirror: "wechat-official-account" });
+    expect(repositoryName(wechat)).toBe("spec-mirror-wechat-official-account");
+    expect(SPEC_REPOS.some((r) => r.package === "wechat-official-account")).toBe(false);
+  });
+
+  test("Reddit keeps its existing mirror and logical IDs", () => {
+    const reddit = SPEC_REPOS.find((r) => r.package === "reddit")!;
+    expect(reddit).toEqual({ package: "reddit", mirror: "reddit-ads" });
+    expect(repositoryName(reddit)).toBe("spec-mirror-reddit-ads");
+    expect(SPEC_REPOS.some((r) => r.package === "reddit-ads")).toBe(false);
+  });
+
+  test("Expo keeps its existing mirror and logical IDs", () => {
+    const expo = SPEC_REPOS.find((r) => r.package === "expo")!;
+    expect(expo).toEqual({ package: "expo", mirror: "expo-eas" });
+    expect(repositoryName(expo)).toBe("spec-mirror-expo-eas");
+    expect(SPEC_REPOS.some((r) => r.package === "expo-eas")).toBe(false);
+  });
+
+  test("Google keeps its existing mirror and logical IDs", () => {
+    const google = SPEC_REPOS.find((r) => r.package === "google")!;
+    expect(google).toEqual({ package: "google", mirror: "gcp" });
+    expect(repositoryName(google)).toBe("spec-mirror-gcp");
+    expect(SPEC_REPOS.some((r) => r.package === "gcp")).toBe(false);
+  });
+
+  test("Microsoft keeps its existing mirror and logical IDs", () => {
+    const microsoft = SPEC_REPOS.find((r) => r.package === "microsoft")!;
+    expect(microsoft).toEqual({ package: "microsoft", mirror: "microsoft-graph" });
+    expect(repositoryName(microsoft)).toBe("spec-mirror-microsoft-graph");
+    expect(SPEC_REPOS.some((r) => r.package === "microsoft-graph")).toBe(false);
+  });
+
+  test("Meta keeps the three mirrors of the packages it replaced", () => {
+    const meta = SPEC_REPOS.filter((r) => r.package === "meta");
+    expect(meta.map(repositoryName)).toEqual([
+      "spec-mirror-meta-business",
+      "spec-mirror-meta-threads",
+      "spec-mirror-whatsapp",
+    ]);
+    expect(meta.map(sourceDir)).toEqual(["meta-business", "meta-threads", "whatsapp"]);
+  });
+
   test("all other providers retain their package-based identity", () => {
+    const renamed = new Set(["prisma", "wechat", "reddit", "expo", "google", "meta", "microsoft"]);
     for (const specRepo of SPEC_REPOS) {
-      if (specRepo.package === "prisma") continue;
+      if (renamed.has(specRepo.package)) continue;
       expect(specRepo.mirror).toBeUndefined();
       expect(mirrorId(specRepo)).toBe(specRepo.package);
       expect(repositoryName(specRepo)).toBe(`spec-mirror-${specRepo.package}`);
     }
   });
 
-  test("manifest packages and mirror identities are unique", () => {
-    expect(new Set(SPEC_REPOS.map((r) => r.package)).size).toBe(SPEC_REPOS.length);
+  test("fetch scripts and mirror identities are unique", () => {
+    expect(new Set(SPEC_REPOS.map(sourceDir)).size).toBe(SPEC_REPOS.length);
     expect(new Set(SPEC_REPOS.map(mirrorId)).size).toBe(SPEC_REPOS.length);
   });
 });

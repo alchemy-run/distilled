@@ -1,0 +1,22 @@
+{
+  "description": "Align resource_tagging#AccountTagsUpdate with distilled cloudflare/resource-tagging putAccountTag",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.tags#TagsSet/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.tags#Forbidden"
+        },
+        {
+          "target": "com.cloudflare.tags#TagPreconditionFailed"
+        }
+      ]
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.tags#TagsSetRequest/members/ifMatch",
+      "path": "/shapes/com.cloudflare.tags#TagsSetRequest/members/ifMatch"
+    }
+  ]
+}

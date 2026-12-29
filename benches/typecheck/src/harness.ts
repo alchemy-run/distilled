@@ -13,6 +13,7 @@
  * `--extendedDiagnostics` is passed so tsc's own phase split (parse / check /
  * emit) can be read off stdout; the flag itself costs nothing measurable.
  */
+
 import { spawn, spawnSync } from "node:child_process";
 import { readFileSync, rmSync, existsSync } from "node:fs";
 import { join } from "node:path";

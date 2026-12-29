@@ -13,6 +13,7 @@ import * as Credentials from "../src/credentials.ts";
 import * as Endpoint from "../src/endpoint.ts";
 import * as Presign from "../src/presign.ts";
 import * as Region from "../src/region.ts";
+import * as S3 from "../src/services/s3.ts";
 import * as SigV4 from "../src/sigv4.ts";
 import * as Reference from "./fixtures/sigv4-reference.ts";
 
@@ -571,6 +572,36 @@ describe("Presign", () => {
     expect(parsed.searchParams.get("X-Amz-SignedHeaders")).toBe("content-type;host");
     expect(parsed.searchParams.get("X-Amz-Expires")).toBe("60");
     expect(parsed.searchParams.get("X-Amz-Signature")).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  test("presignOperation takes the operation's input plus expiresIn", async () => {
+    const presignPutObject = Presign.presignOperation(S3.putObject);
+    const upload = await Effect.runPromise(
+      presignPutObject({
+        Bucket: "examplebucket",
+        Key: "dir/a b.png",
+        ContentType: "image/png",
+        ContentLength: 1024,
+        IfNoneMatch: "*",
+        Metadata: { owner: "u1" },
+        expiresIn: 300,
+      }).pipe(Effect.provide(layer)),
+    );
+    expect(upload.method).toBe("PUT");
+    const url = new URL(upload.url);
+    expect(url.host).toBe("examplebucket.s3.us-east-1.amazonaws.com");
+    expect(url.pathname).toBe("/dir/a%20b.png");
+    expect(url.searchParams.get("X-Amz-Expires")).toBe("300");
+    expect(url.searchParams.get("x-amz-meta-owner")).toBe("u1");
+    expect(url.searchParams.has("expiresIn")).toBe(false);
+    expect(upload.headers).toEqual({
+      "content-length": "1024",
+      "content-type": "image/png",
+      "if-none-match": "*",
+    });
+    expect(url.searchParams.get("X-Amz-SignedHeaders")).toBe(
+      "content-length;content-type;host;if-none-match",
+    );
   });
 });
 

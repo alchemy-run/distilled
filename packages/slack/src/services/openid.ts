@@ -3,8 +3,14 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { SlackError, SlackRateLimited } from "../errors.ts";
-import { SlackProtocol, type SlackOpError, type SlackOpContext } from "../protocol.ts";
+import { SlackServiceErrors } from "../errors.ts";
+import {
+  SlackProtocol,
+  SlackPublicProtocol,
+  type SlackPublicOpContext,
+  type SlackOpError,
+  type SlackOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -31,7 +37,7 @@ export interface ConnectTokenRequest {
   /** Issued when you created your application. */
   client_id?: string | undefined;
   /** Issued when you created your application. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The `code` param returned via the OAuth callback. */
   code?: string | undefined;
   /** This must match the originally submitted URI (if one was sent). */
@@ -39,7 +45,7 @@ export interface ConnectTokenRequest {
   /** The `grant_type` param as described in the OAuth spec. */
   grant_type?: ConnectTokenRequestGrantType | (string & {}) | undefined;
   /** The `refresh_token` param as described in the OAuth spec. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** PKCE code verifier (RFC 7636). Required when the authorization request included a `code_challenge`. */
   code_verifier?: string | undefined;
 }
@@ -47,14 +53,14 @@ export type ConnectTokenResponseTokenType = "Bearer";
 export interface ConnectTokenResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   token_type: ConnectTokenResponseTokenType;
-  id_token?: string | undefined;
+  id_token?: Redacted.Redacted<string> | undefined;
   state?: string | undefined;
   /** Time until this credential expires, if it expires at all */
   expires_in?: number | undefined;
   /** Refresh token for this credential */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 export interface UserInfoRequest {}
 export interface UserInfoResponse {
@@ -93,17 +99,18 @@ export interface UserInfoResponse {
   https___slack_com_team_image_default?: boolean | undefined;
 }
 export type ConnectTokenError = SlackOpError;
-/** Exchanges a temporary OAuth verifier code for an access token for Sign in with Slack. Rate limit tier: 4 Method-specific errors (the `error` slug on the SlackError): - `bad_client_secret` -- The value passed for `client_secret` was invalid. - `bad_redirect_uri` -- The value passed for `redirect_uri` did not match the `redirect_uri` in the original request. - `cannot_install_an_org_installed_app` -- An org-installed app cannot be installed on a workspace. - `invalid_client` -- Client authentication failed (unknown `client_id` or bad `client_secret`). - `invalid_client_id` -- The value passed for `client_id` was invalid. - `invalid_code` -- The value passed for `code` was invalid. - `invalid_grant` -- The authorization code is invalid, expired, revoked, or the PKCE `code_verifier` does not match. - `invalid_grant_type` -- The value passed for `grant_type` was invalid. - `invalid_refresh_token` -- The given refresh token is invalid. - `invalid_request` -- The request is missing a required parameter or includes an invalid parameter value. - `oauth_authorization_url_mismatch` -- The OAuth flow was initiated on an incorrect version of the authorization URL. The flow must be initiated via /openid/connect/authorize . - `preview_feature_not_available` -- The API method is not yet available on the team. - `unsupported_grant_type` -- The `grant_type` is not supported by this endpoint. See https://docs.slack.dev/reference/methods/openid.connect.token */
+/** Exchanges a temporary OAuth verifier code for an access token for Sign in with Slack. Rate limit tier: 4 Method-specific errors (the `error` slug on the SlackError): - `bad_client_secret` -- The value passed for `client_secret` was invalid. - `bad_redirect_uri` -- The value passed for `redirect_uri` did not match the `redirect_uri` in the original request. - `cannot_install_an_org_installed_app` -- An org-installed app cannot be installed on a workspace. - `workspace_denied_app` -- Returned when the org-installed app is denied for a workspace the install would add it to, by that workspace or by the org, so it can't be added there. - `invalid_client` -- Client authentication failed (unknown `client_id` or bad `client_secret`). - `invalid_client_id` -- The value passed for `client_id` was invalid. - `invalid_code` -- The value passed for `code` was invalid. - `invalid_grant` -- The authorization code is invalid, expired, revoked, or the PKCE `code_verifier` does not match. - `invalid_grant_type` -- The value passed for `grant_type` was invalid. - `invalid_refresh_token` -- The given refresh token is invalid. - `invalid_request` -- The request is missing a required parameter or includes an invalid parameter value. - `oauth_authorization_url_mismatch` -- The OAuth flow was initiated on an incorrect version of the authorization URL. The flow must be initiated via /openid/connect/authorize . - `preview_feature_not_available` -- The API method is not yet available on the team. - `unsupported_grant_type` -- The `grant_type` is not supported by this endpoint. See https://docs.slack.dev/reference/methods/openid.connect.token */
 export const connectToken: API.OperationMethod<
   ConnectTokenRequest,
   ConnectTokenResponse,
   ConnectTokenError,
-  SlackOpContext
+  SlackPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ConnectTokenRequest>,
   output: __S(1, __c0, 1) as any as S.Schema<ConnectTokenResponse>,
-  errors: [SlackError, SlackRateLimited],
-  protocol: SlackProtocol,
+  errors: [],
+  serviceErrors: SlackServiceErrors,
+  protocol: SlackPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ConnectToken",
@@ -119,7 +126,8 @@ export const userInfo: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2, __c1, 0) as any as S.Schema<UserInfoRequest>,
   output: __S(3, __c1, 1) as any as S.Schema<UserInfoResponse>,
-  errors: [SlackError, SlackRateLimited],
+  errors: [],
+  serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -154,7 +162,7 @@ function __c0(j: number): any {
           ok: S.Boolean,
           access_token: S.String.pipe(T.SensitiveValue({})),
           token_type: S.String,
-          id_token: S.optional(S.String),
+          id_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           state: S.optional(S.String),
           expires_in: S.optional(S.Number),
           refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),

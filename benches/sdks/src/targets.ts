@@ -8,10 +8,10 @@
  * typecheck fixtures, so every suite measures the same program.
  *
  * Every SDK gets one target per protocol its operations use: each distinct
- * `protocol:` layer in the generated operations (Cloudflare's paginated
- * layer, Fly.io's Machines / API / Sprites / GraphQL layers, …) and, for
- * AWS, each wire family (`restXml`, `restJson1`, `awsJson1_0`,
- * `awsJson1_1`, `awsQuery`, `ec2Query`) the single AwsProtocol layer
+ * `protocol:` in the generated operations (Cloudflare's paginated
+ * protocol, Fly.io's Machines / API / Sprites / GraphQL protocols, …) and,
+ * for AWS, each wire family (`restXml`, `restJson1`, `awsJson1_0`,
+ * `awsJson1_1`, `awsQuery`, `ec2Query`) the single AwsProtocol
  * dispatches on. One target per SDK is `primary`: its numbers are the
  * SDK-level numbers, so history stays comparable when protocols are added.
  *
@@ -20,8 +20,9 @@
  * so later runs stay comparable. `OVERRIDES` / `PROTOCOL_OVERRIDES` pin the
  * picks that the generic ranking would get wrong or unrepresentative.
  */
+
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { BENCH_DIR, PACKAGES, readJson } from "./util.ts";
 
 /**
@@ -88,8 +89,8 @@ const OP_RE = /^export const (\w+): API\.(?:Paginated)?OperationMethod<\s*(\w+),
 const AWS_FAMILY_RE = /^const proto = (?:\/\*[@#]__PURE__\*\/ )?T\.AwsProtocols(\w+)\(/m;
 const awsFamily = (trait: string): string => trait.charAt(0).toLowerCase() + trait.slice(1);
 
-/** Name of the `protocol:` layer in the operation definition that starts at `index`. */
-const protocolLayerAt = (source: string, index: number): string | undefined => {
+/** Name of the `protocol:` in the operation definition that starts at `index`. */
+const protocolAt = (source: string, index: number): string | undefined => {
   const end = source.indexOf("\nexport const ", index + 1);
   const block = source.slice(index, end === -1 ? index + 4000 : Math.min(end, index + 4000));
   return /\bprotocol: (\w+),/.exec(block)?.[1];
@@ -128,13 +129,18 @@ const parseRequired = (source: string, request: string): Record<string, unknown>
   return required;
 };
 
+/** Generated modules under a package's `src/services`, subdirectories included. */
+const serviceFiles = (dir: string): string[] =>
+  readdirSync(dir, { recursive: true, encoding: "utf8" })
+    .filter((f) => f.endsWith(".ts") && basename(f) !== "index.ts")
+    .sort();
+
 /** Every operation in a package, with its required input members. */
 export const listOperations = (pkg: string): OpInfo[] => {
   const dir = join(PACKAGES, pkg, "src", "services");
   if (!existsSync(dir)) return [];
   const ops: OpInfo[] = [];
-  for (const file of readdirSync(dir).sort()) {
-    if (!file.endsWith(".ts") || file === "index.ts") continue;
+  for (const file of serviceFiles(dir)) {
     const source = readFileSync(join(dir, file), "utf8");
     const family = AWS_FAMILY_RE.exec(source)?.[1];
     for (const m of source.matchAll(OP_RE)) {
@@ -150,7 +156,7 @@ export const listOperations = (pkg: string): OpInfo[] => {
         required,
         requiredCount: Object.keys(required).length,
         method,
-        protocol: family ? awsFamily(family) : (protocolLayerAt(source, m.index) ?? "unknown"),
+        protocol: family ? awsFamily(family) : (protocolAt(source, m.index) ?? "unknown"),
       });
     }
   }
@@ -169,8 +175,7 @@ export const countOperations = (pkg: string): { services: number; operations: nu
   if (!existsSync(dir)) return { services: 0, operations: 0 };
   let services = 0;
   let operations = 0;
-  for (const file of readdirSync(dir)) {
-    if (!file.endsWith(".ts") || file === "index.ts") continue;
+  for (const file of serviceFiles(dir)) {
     services++;
     operations += readFileSync(join(dir, file), "utf8").match(OP_RE)?.length ?? 0;
   }
@@ -265,7 +270,7 @@ export const OVERRIDES: Record<string, Partial<Target> & { module?: string; op?:
     env: {},
     pinned: true,
   },
-  gcp: {
+  google: {
     module: "services/storage_v1",
     op: "listBuckets",
     imports: { Credentials: "pkg:credentials" },
@@ -276,7 +281,7 @@ export const OVERRIDES: Record<string, Partial<Target> & { module?: string; op?:
   },
   cloudflare: {
     module: "services/workers",
-    op: "listScripts",
+    op: "listLegacyScripts",
     imports: { Credentials: "pkg:credentials" },
     auth: `Credentials.fromApiToken({ apiToken: Redacted.make("bench-token") })`,
     response: json({ success: true, errors: [], messages: [], result: [] }),
@@ -309,7 +314,7 @@ export const OVERRIDES: Record<string, Partial<Target> & { module?: string; op?:
     auth: `Credentials.fromAccessToken({ accessToken: Redacted.make("bench-token") })`,
     env: {},
   },
-  "expo-eas": {
+  expo: {
     label: "Eas.me().username",
     imports: {
       Credentials: "pkg:credentials",

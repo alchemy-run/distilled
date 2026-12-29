@@ -11,6 +11,7 @@
  * The token is optional: search and bulk audit need none, and the registry
  * answers `401` on an operation that does.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
@@ -30,11 +31,21 @@ export interface Config {
 }
 
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, ConfigError>>()(
-    "NpmCredentials",
-  ) {}
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("NpmCredentials") {}
 
 const trimSlash = (url: string): string => url.replace(/\/+$/, "");
+
+/** Registry of the operations that send no credentials; every credentials layer sets it. */
+export const RegistryUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "NpmRegistryUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_REGISTRY_URL) },
+);
+
+const layer = (config: Config): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(config)),
+    Layer.succeed(RegistryUrl, Effect.succeed(config.registryUrl)),
+  );
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   token: /*@__PURE__*/ EffectConfig.Redacted("NPM_TOKEN").pipe(EffectConfig.option),
@@ -46,18 +57,23 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
 /**
  * Reads `NPM_TOKEN` (optional) and `NPM_API_BASE_URL` (optional, default
  * {@link DEFAULT_REGISTRY_URL}).
+ *
+ * Its configuration is read and checked once, when the layer is built: a
+ * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials> = /*@__PURE__*/ Layer.succeed(
-  Credentials,
-  /*@__PURE__*/ envConfig.pipe(
-    /*@__PURE__*/ Effect.mapError(
-      (error) =>
-        new ConfigError({ message: `npm credentials could not be read: ${error.message}` }),
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
+  /*@__PURE__*/ Effect.map(
+    /*@__PURE__*/ envConfig.pipe(
+      /*@__PURE__*/ Effect.mapError(
+        (error) =>
+          new ConfigError({ message: `npm credentials could not be read: ${error.message}` }),
+      ),
+      /*@__PURE__*/ Effect.map(({ token, registryUrl }) => ({
+        token: Option.getOrUndefined(token),
+        registryUrl: trimSlash(registryUrl),
+      })),
     ),
-    /*@__PURE__*/ Effect.map(({ token, registryUrl }) => ({
-      token: Option.getOrUndefined(token),
-      registryUrl: trimSlash(registryUrl),
-    })),
+    layer,
   ),
 );
 
@@ -69,10 +85,7 @@ export const credentials = (config: {
   readonly token?: Redacted.Redacted<string>;
   readonly registryUrl?: string;
 }): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      token: config.token,
-      registryUrl: trimSlash(config.registryUrl ?? DEFAULT_REGISTRY_URL),
-    }),
-  );
+  layer({
+    token: config.token,
+    registryUrl: trimSlash(config.registryUrl ?? DEFAULT_REGISTRY_URL),
+  });

@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into the Doppler
  * Effect SDK.
@@ -12,20 +11,14 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * Doppler keeps the wire's snake_case member names on the TS surface, so no
  * member renaming or wire dictionaries appear here.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
 const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
 const RAW_RESPONSE_TRAIT = "com.distilled.openapi#rawResponse";
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
-
-/** Operations served without credentials — see `DopplerPublicProtocol`. */
-const PUBLIC_OPERATIONS = new Set([
-  "AuthOidc",
-  "GenerateCliAuth",
-  "AuthorizeCliAuth",
-  "RevokeCliAuth",
-]);
 
 /** Doppler's provider spec for the shared smithy→SDK compiler. */
 const dopplerSpec: SdkSpec = {
@@ -43,16 +36,12 @@ const dopplerSpec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (tokens, secrets, API keys): the schema member
-  // carries T.SensitiveValue; the REST protocol delivers Redacted values
-  // and accepts string | Redacted on input.
+  // Sensitive strings (tokens, secrets, API keys): the schema member carries
+  // T.SensitiveValue; the protocol wraps decoded values in Redacted and unwraps
+  // the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS
@@ -75,28 +64,16 @@ const dopplerSpec: SdkSpec = {
   operationDecl: {
     contextType: "DopplerOpContext",
     commonErrorType: "DopplerOpError",
-    commonErrorClasses: ["UnknownDopplerError"],
+    serviceErrors: "DopplerServiceErrors",
     protocol: "DopplerProtocol",
     retry: "Retry.Retry",
-    // The browser-login endpoints are public (`security: []` in the
-    // OpenAPI patch); they must never resolve or send a bearer token.
-    overrides: (ctx) =>
-      PUBLIC_OPERATIONS.has(ctx.opName)
-        ? {
-            protocol: "DopplerPublicProtocol",
-            contextType: "DopplerPublicOpContext",
-          }
-        : undefined,
+    noAuth: { protocol: "DopplerPublicProtocol", contextType: "DopplerPublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/distilled-spec-doppler)",
 
   // Sensitive member types reference Redacted; pull the import in when used.
-  postProcess: (source) => {
-    const code = source.replace(
-      `  DopplerProtocol,`,
-      `  DopplerProtocol,\n  DopplerPublicProtocol,\n  type DopplerPublicOpContext,`,
-    );
+  postProcess: (code) => {
     return code.includes("Redacted.Redacted<")
       ? code.replace(
           `import * as S from "@distilled.cloud/core/schema-lite";\n`,

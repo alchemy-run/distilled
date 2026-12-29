@@ -1,0 +1,26 @@
+{
+  "description": "Align rulesets#PhasesUpdateForAccount with distilled cloudflare/rulesets putPhasForAccount",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.rulesets#UpdateAccountEntrypointRuleset/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.rulesets#GlobalRateLimitNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.rulesets#InvalidRateLimitCharacteristics"
+        },
+        {
+          "target": "com.cloudflare.rulesets#RulesetNotFound"
+        },
+        {
+          "target": "com.cloudflare.rulesets#PhaseNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.rulesets#Forbidden"
+        }
+      ]
+    }
+  ]
+}

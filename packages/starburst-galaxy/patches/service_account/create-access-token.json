@@ -1,0 +1,99 @@
+{
+  "description": "Adds `createAccessToken`, the OAuth 2.0 client-credentials exchange that every other operation's bearer token comes from. The spec describes it only in its `Access Tokens` tag text, with no path: `POST https://{account-domain}/oauth/v2/token`, a Basic `Authorization` header with `base64(clientId:clientSecret)`, and the form body `grant_type=client_credentials`; the returned access token is sent as `Authorization: Bearer {access token}` (https://galaxy.starburst.io/public/openapi/v1/json, tag `Access Tokens`). The response is `{ access_token, token_type, expires_in }` in Starburst's Terraform provider (`TokenResponse`, `internal/client/client.go`, starburstdata/terraform-provider-galaxy), and access tokens last 10 minutes (https://docs.starburst.io/starburst-galaxy/developer-tools/api/api-auth-token.html). The `authorization` member carries the Basic credentials and replaces the protocol's bearer header on this one call. No typed errors: no failing exchange response has been recorded.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.starburst.galaxy.service_account#ServiceAccountService/operations/-",
+      "value": {
+        "target": "com.starburst.galaxy.service_account#CreateAccessToken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.starburst.galaxy.service_account#CreateAccessToken",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.starburst.galaxy.service_account#CreateAccessTokenRequest"
+        },
+        "output": {
+          "target": "com.starburst.galaxy.service_account#AccessToken"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/oauth/v2/token",
+            "code": 200,
+            "contentType": "form-urlencoded"
+          },
+          "smithy.api#documentation": "Exchange a service account's client ID and secret (an API authentication token) for an access token. Access tokens expire after 10 minutes.",
+          "com.distilled.telemetry#operation": {
+            "name": "StarburstGalaxy.CreateAccessToken",
+            "method": "ServiceAccountService/CreateAccessToken",
+            "attributes": {
+              "url.template": "/oauth/v2/token"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.starburst.galaxy.service_account#CreateAccessTokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "authorization": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "Authorization",
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "`Basic ` followed by `base64(clientId:clientSecret)`."
+            }
+          },
+          "grant_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Always `client_credentials`."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.starburst.galaxy.service_account#AccessToken",
+      "value": {
+        "type": "structure",
+        "members": {
+          "access_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The access token, sent as `Authorization: Bearer <access token>`."
+            }
+          },
+          "token_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The token type."
+            }
+          },
+          "expires_in": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Seconds until the access token expires."
+            }
+          }
+        }
+      }
+    }
+  ]
+}

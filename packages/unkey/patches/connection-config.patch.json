@@ -1,0 +1,185 @@
+{
+  "description": "ConnectionConfig (connections.createConnection, connections.updateConnection, Connection.config) is an object with `planetscaleDatabase` and `app` properties plus a `oneOf` of two branches that only say which property is `required` (\"exactly one member\"). The converter cannot map that `oneOf` and turns the whole schema into a Document, so `config` became `unknown` and its shapes were dropped. This patch restores the object shape and its member shapes exactly as the spec declares them (spec-mirror-unkey f4447f1, 2026-12-12). The one-member rule is not enforced in the type.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.unkey.api#ConnectionConfig",
+      "value": {
+        "type": "structure",
+        "members": {
+          "planetscaleDatabase": {
+            "target": "com.unkey.api#PlanetscaleDatabaseConnectionConfig"
+          },
+          "app": {
+            "target": "com.unkey.api#AppConnectionConfig"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The config of a connection. It has exactly one member, named after the type of the resource."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.unkey.api#PlanetscaleDatabaseConnectionConfig",
+      "value": {
+        "type": "structure",
+        "members": {
+          "branch": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The branch in PlanetScale that the environment connects to. A request takes its id or its name, such as `main`. A response has its id, so a renamed branch keeps its connection. `databases.listBranches` has both.\n",
+              "smithy.api#required": {}
+            }
+          },
+          "envVars": {
+            "target": "com.unkey.api#PlanetscaleConnectionEnvVars",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "How an environment connects to a PlanetScale database."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.unkey.api#PlanetscaleConnectionEnvVars",
+      "value": {
+        "type": "structure",
+        "members": {
+          "url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The variable with the read-write URL. On Postgres it goes through PgBouncer.",
+              "smithy.api#required": {}
+            }
+          },
+          "unpooledUrl": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The variable with the read-write URL that skips PgBouncer. Only Postgres databases have it."
+            }
+          },
+          "replicaUrl": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The variable with the read-only URL that reads from the replicas. The branch must have replicas."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The names of the environment variables that each deployment of the environment gets. Each one has a connection URL. Leave out an optional member and deployments do not get that URL.\n"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.unkey.api#AppConnectionConfig",
+      "value": {
+        "type": "structure",
+        "members": {
+          "envVars": {
+            "target": "com.unkey.api#AppConnectionEnvVars",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "target": {
+            "target": "com.unkey.api#ConnectionTarget",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "How an environment connects to another app of the project over private networking."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.unkey.api#AppConnectionEnvVars",
+      "value": {
+        "type": "structure",
+        "members": {
+          "host": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The variable with the hostname. `UNKEY`, `self`, and names that start with `UNKEY_` or `KUBERNETES_` are reserved. No variable or other connection of the environment can use the same name.",
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The name of the environment variable that each deployment of the environment gets. Its value is the private hostname of the target app, unique to each deployment.\n"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.unkey.api#ConnectionTarget",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "com.unkey.api#ConnectionTargetType",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "environmentId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The environment of the target app that the connection reaches. Present only when `type` is `environment`."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Which deployment of the target app the connection reaches."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.unkey.api#ConnectionTargetType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "AUTOMATIC": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "automatic"
+            }
+          },
+          "ENVIRONMENT": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "environment"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Automatic environment selection or an explicit target environment."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.unkey.api#ConnectionsCreateConnectionRequest/members/config/target",
+      "value": "com.unkey.api#ConnectionConfig"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.unkey.api#ConnectionsUpdateConnectionRequest/members/config/target",
+      "value": "com.unkey.api#ConnectionConfig"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.unkey.api#Connection/members/config/target",
+      "value": "com.unkey.api#ConnectionConfig"
+    }
+  ]
+}

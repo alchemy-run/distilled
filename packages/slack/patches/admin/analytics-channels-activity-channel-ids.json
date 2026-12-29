@@ -1,0 +1,10 @@
+{
+  "description": "admin.analytics.channels.activity: the `channel_ids` items declare `\"type\": \"string\"` with the named schema `channel_or_group_id`, which convert does not list as an ID string, so the list became a list of Document. The method page gives the items as strings and the example `C0123ABCD,C0456EFGH` (https://docs.slack.dev/reference/methods/admin.analytics.channels.activity). The items become strings.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.slack.admin#AnalyticsChannelsActivityRequestChannelIdsList/member/target",
+      "value": "smithy.api#String"
+    }
+  ]
+}

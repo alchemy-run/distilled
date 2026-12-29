@@ -1,0 +1,17 @@
+{
+  "description": "Align images#V1KeysDelete with distilled cloudflare/images deleteV1Key",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.images#DeleteKey/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.images#ImagesAccessNotEnabled"
+        },
+        {
+          "target": "com.cloudflare.images#KeyNotFound"
+        }
+      ]
+    }
+  ]
+}

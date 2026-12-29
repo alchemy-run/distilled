@@ -1,0 +1,593 @@
+{
+  "description": "W5a custom domains, Universal Login template and partials, BYOK encryption keys and directory provisioning. Observed live on the test tenant (trial), 2026-12-11: every write on /custom-domains (POST, PATCH, DELETE, POST .../verify, PATCH /custom-domains/default) answers 403 operation_not_supported 'There must be a verified credit card on file to perform this operation' (VerifiedCreditCardRequired), for any domain and either certificate type; GET /custom-domains/{id} of a missing domain answers 404 inexistent_custom_domain (CustomDomainNotFound). Without a custom domain, GET/PUT/DELETE /branding/templates/universal-login and PUT /prompts/{prompt}/partials answer 403 'This feature requires at least one custom domain to be configured for the tenant.' (CustomDomainRequired, from plan-gated.patch.json); a tenant without a template answers 404 on the GET (catalog; UniversalLoginTemplateNotFound). GET /keys/encryption/{kid} of a missing key answers 404 inexistent_encryption_key 'The key does not exist.'. Directory provisioning (google-apps connections only): GET/PATCH/default-mapping/synchronized-groups before POST answer 404 'Directory provisioning configuration not found' (no errorCode); a second POST answers 409 'Directory provisioning is already enabled on the specified connection'; an okta connection answers 400 operation_not_supported 'The connection strategy does not support inbound directory provisioning', a google-apps one without api_enable_users/api_enable_groups answers 400 operation_not_supported 'The Google Workspace Users/Groups API is not enabled on the connection…'; synchronize_automatically: true without a completed Google Workspace admin setup answers 400 'The connection cannot be synchronized because setup is incomplete…' (no errorCode); on a deleted connection every operation answers 404 inexistent_connection (ConnectionNotFound, from not-found.patch.json). DELETE .../directory-provisioning answers 204 even when none exists. With a card on file (2026-12-11): POST /custom-domains with a special-use name (example.com and its subdomains) answers 409 'The specified custom domain is prohibited by IANA special use domain names. Please select a different domain name.' (CustomDomainNameProhibited). GET /branding/templates/universal-login on a tenant with a custom domain and no template answers 404 'Template does not exist.' (no errorCode; matched by message so it wins over the spec's generic NotFound).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#CustomDomainNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The custom domain does not exist: 404 `inexistent_custom_domain` \"The custom domain cd_… does not exist\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/errorCode": "inexistent_custom_domain"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetCustomDomainsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#CustomDomainNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchCustomDomainsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#CustomDomainNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteCustomDomainsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#CustomDomainNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostVerify/errors/-",
+      "value": {
+        "target": "com.auth0.api#CustomDomainNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#VerifiedCreditCardRequired",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "smithy.api#documentation": "Custom domains need a verified credit card on the tenant's account: 403 `operation_not_supported` \"There must be a verified credit card on file to perform this operation\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "message": {
+                "includes": "verified credit card"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostCustomDomains/errors/-",
+      "value": {
+        "target": "com.auth0.api#VerifiedCreditCardRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchCustomDomainsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#VerifiedCreditCardRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteCustomDomainsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#VerifiedCreditCardRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostVerify/errors/-",
+      "value": {
+        "target": "com.auth0.api#VerifiedCreditCardRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchDefault/errors/-",
+      "value": {
+        "target": "com.auth0.api#VerifiedCreditCardRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetUniversalLogin/errors/-",
+      "value": {
+        "target": "com.auth0.api#CustomDomainRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PutUniversalLogin/errors/-",
+      "value": {
+        "target": "com.auth0.api#CustomDomainRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteUniversalLogin/errors/-",
+      "value": {
+        "target": "com.auth0.api#CustomDomainRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetPartials/errors/-",
+      "value": {
+        "target": "com.auth0.api#CustomDomainRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PutPartials/errors/-",
+      "value": {
+        "target": "com.auth0.api#CustomDomainRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#UniversalLoginTemplateNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The tenant has no Universal Login page template: 404 \"Template does not exist.\" on `GET /branding/templates/universal-login`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "includes": "Template does not exist"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetUniversalLogin/errors/-",
+      "value": {
+        "target": "com.auth0.api#UniversalLoginTemplateNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#EncryptionKeyNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The encryption key does not exist: 404 `inexistent_encryption_key` \"The key does not exist.\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/errorCode": "inexistent_encryption_key"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetEncryptionKey/errors/-",
+      "value": {
+        "target": "com.auth0.api#EncryptionKeyNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteEncryptionKey/errors/-",
+      "value": {
+        "target": "com.auth0.api#EncryptionKeyNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostEncryptionKey/errors/-",
+      "value": {
+        "target": "com.auth0.api#EncryptionKeyNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostEncryptionWrappingKey/errors/-",
+      "value": {
+        "target": "com.auth0.api#EncryptionKeyNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetDirectoryProvisioning/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostDirectoryProvisioning/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchDirectoryProvisioning/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteDirectoryProvisioning/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetDirectoryProvisioningDefaultMapping/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetSynchronizedGroups/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PutSynchronizedGroups/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostSynchronizedGroups/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteSynchronizedGroups/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DirectoryProvisioningNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The connection has no directory provisioning configuration: 404 with no `errorCode`, \"Directory provisioning configuration not found\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "includes": "Directory provisioning configuration not found"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetDirectoryProvisioning/errors/-",
+      "value": {
+        "target": "com.auth0.api#DirectoryProvisioningNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchDirectoryProvisioning/errors/-",
+      "value": {
+        "target": "com.auth0.api#DirectoryProvisioningNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetDirectoryProvisioningDefaultMapping/errors/-",
+      "value": {
+        "target": "com.auth0.api#DirectoryProvisioningNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetSynchronizedGroups/errors/-",
+      "value": {
+        "target": "com.auth0.api#DirectoryProvisioningNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PutSynchronizedGroups/errors/-",
+      "value": {
+        "target": "com.auth0.api#DirectoryProvisioningNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostSynchronizedGroups/errors/-",
+      "value": {
+        "target": "com.auth0.api#DirectoryProvisioningNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteSynchronizedGroups/errors/-",
+      "value": {
+        "target": "com.auth0.api#DirectoryProvisioningNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DirectoryProvisioningAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The connection already has directory provisioning: 409 \"Directory provisioning is already enabled on the specified connection\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "message": {
+                "includes": "Directory provisioning is already enabled"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostDirectoryProvisioning/errors/-",
+      "value": {
+        "target": "com.auth0.api#DirectoryProvisioningAlreadyExists"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DirectoryProvisioningNotSupported",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The connection can't do directory provisioning: 400 `operation_not_supported`, \"The connection strategy does not support inbound directory provisioning\" (only `google-apps` does), or \"The Google Workspace Users API is not enabled on the connection…\" / \"…Groups API is not enabled…\" (the connection's `api_enable_users` / `api_enable_groups` options).",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/errorCode": "operation_not_supported"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetDirectoryProvisioning/errors/-",
+      "value": {
+        "target": "com.auth0.api#DirectoryProvisioningNotSupported"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostDirectoryProvisioning/errors/-",
+      "value": {
+        "target": "com.auth0.api#DirectoryProvisioningNotSupported"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchDirectoryProvisioning/errors/-",
+      "value": {
+        "target": "com.auth0.api#DirectoryProvisioningNotSupported"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteDirectoryProvisioning/errors/-",
+      "value": {
+        "target": "com.auth0.api#DirectoryProvisioningNotSupported"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetDirectoryProvisioningDefaultMapping/errors/-",
+      "value": {
+        "target": "com.auth0.api#DirectoryProvisioningNotSupported"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetSynchronizedGroups/errors/-",
+      "value": {
+        "target": "com.auth0.api#DirectoryProvisioningNotSupported"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PutSynchronizedGroups/errors/-",
+      "value": {
+        "target": "com.auth0.api#DirectoryProvisioningNotSupported"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostSynchronizedGroups/errors/-",
+      "value": {
+        "target": "com.auth0.api#DirectoryProvisioningNotSupported"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteSynchronizedGroups/errors/-",
+      "value": {
+        "target": "com.auth0.api#DirectoryProvisioningNotSupported"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DirectorySetupIncomplete",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "Automatic synchronization needs the connection's Google Workspace administrator setup done: 400 with no `errorCode`, \"The connection cannot be synchronized because setup is incomplete. Please complete the Google Workspace connection administrator setup and try again.\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "setup is incomplete"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostDirectoryProvisioning/errors/-",
+      "value": {
+        "target": "com.auth0.api#DirectorySetupIncomplete"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchDirectoryProvisioning/errors/-",
+      "value": {
+        "target": "com.auth0.api#DirectorySetupIncomplete"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#CustomDomainNameProhibited",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The domain is an IANA special-use name (example.com, its subdomains): 409 \"The specified custom domain is prohibited by IANA special use domain names. Please select a different domain name.\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "message": {
+                "includes": "prohibited by IANA special use domain names"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostCustomDomains/errors/-",
+      "value": {
+        "target": "com.auth0.api#CustomDomainNameProhibited"
+      }
+    }
+  ]
+}

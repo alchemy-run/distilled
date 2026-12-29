@@ -1,0 +1,17 @@
+{
+  "description": "Align zero_trust#IdentityProvidersGetForAccount with distilled cloudflare/zero-trust getIdentityProviderForAccount",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessIdentityProvidersGetAnAccessIdentityProvider/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zero_trust#AccessIdentityProviderNotFound"
+        },
+        {
+          "target": "com.cloudflare.zero_trust#Forbidden"
+        }
+      ]
+    }
+  ]
+}

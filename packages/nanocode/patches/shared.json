@@ -1,0 +1,386 @@
+{
+  "description": "Shapes shared by the runner's operations. Nanocode publishes no API description for the HTTP API that App.create serves; these come from its contracts, nanocodexyz/nanocode-ts@build-405c3b6 src/Contracts.ts:88-94, 45, 328, 363-370, and the turn validation, nanocodexyz/nanocode-ts@build-405c3b6 src/cloudflare/internal/AppRunner.ts:685-850 (invalidTurn).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Provider",
+      "value": {
+        "type": "enum",
+        "members": {
+          "ANTIGRAVITY": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "antigravity"
+            }
+          },
+          "CLAUDE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "claude"
+            }
+          },
+          "CODEX": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "codex"
+            }
+          },
+          "PI": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "pi"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Thinking",
+      "value": {
+        "type": "enum",
+        "members": {
+          "NONE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "none"
+            }
+          },
+          "LOW": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "low"
+            }
+          },
+          "MEDIUM": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "medium"
+            }
+          },
+          "HIGH": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "high"
+            }
+          },
+          "XHIGH": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "xhigh"
+            }
+          },
+          "MAX": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "max"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Payer",
+      "value": {
+        "type": "enum",
+        "members": {
+          "DEPLOYMENT": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "deployment"
+            }
+          },
+          "WALLET": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "wallet"
+            }
+          },
+          "PLAN": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "plan"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#ClaudeOrchestration",
+      "value": {
+        "type": "enum",
+        "members": {
+          "CODE_MODE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "code_mode"
+            }
+          },
+          "DIRECT": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "direct"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#CodexOrchestration",
+      "value": {
+        "type": "enum",
+        "members": {
+          "CODE_MODE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "code_mode"
+            }
+          },
+          "DIRECT": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "direct"
+            }
+          },
+          "JOBS": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "jobs"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#RefusalFallback",
+      "value": {
+        "type": "enum",
+        "members": {
+          "RETURN_ONCE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "return_once"
+            }
+          },
+          "SESSION": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "session"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Deadline",
+      "value": {
+        "type": "structure",
+        "members": {
+          "at_ms": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Deadline, in milliseconds since the epoch."
+            }
+          },
+          "limit_ms": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Longest the turn may run, in milliseconds."
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#ImagePathList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#TurnReport",
+      "value": {
+        "type": "structure",
+        "members": {
+          "request_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "status": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "`queued`, `running`, `steered`, `cancelling`, `cancelled`, `completed`, `failed` or another state the runner reports."
+            }
+          },
+          "ok": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#documentation": "The turn's result once it completes: its final message and usage.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "error": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#documentation": "Why the turn failed.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#LoggedEvent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "seq": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Position in the session's event log."
+            }
+          },
+          "request_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The turn that logged the event, or null for session events.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "created_at": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Milliseconds since the epoch."
+            }
+          },
+          "event": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The event as the harness logged it."
+            }
+          },
+          "streamed_at": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "Milliseconds since the epoch when the runner sent it on a stream."
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#LoggedEventList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "xyz.nanocode.api#LoggedEvent"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#EventFrame",
+      "value": {
+        "type": "structure",
+        "members": {
+          "event": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "`message` for a logged event, `live` for a delta that is not logged and does not advance the cursor."
+            }
+          },
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The `seq` of the last logged event the stream sent; a `live` frame repeats it.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "data": {
+            "target": "xyz.nanocode.api#LoggedEvent",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#EventFrameList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "xyz.nanocode.api#EventFrame"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#EventStreamMediaType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "TEXT_EVENT_STREAM": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "text/event-stream"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#LiveFlag",
+      "value": {
+        "type": "enum",
+        "members": {
+          "1": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "1"
+            }
+          }
+        },
+        "traits": {}
+      }
+    }
+  ]
+}

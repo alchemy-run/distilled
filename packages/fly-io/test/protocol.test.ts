@@ -1,13 +1,11 @@
-import { inspect } from "node:util";
-import * as ResponseValidation from "@distilled.cloud/core/response-validation";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import { describe, expect, test } from "vitest";
-import { credentials } from "../src/credentials.ts";
-import { BadRequest, FlyIoParseError, UnknownFlyIoError } from "../src/errors.ts";
+import { credentials, spritesCredentials } from "../src/credentials.ts";
+import { BadRequest, UnknownFlyIoError } from "../src/errors.ts";
 import type { FlyIoOpContext } from "../src/protocol.ts";
 import * as Retry from "../src/retry.ts";
 import {
@@ -17,12 +15,11 @@ import {
   stopMachine,
   waitMachine,
 } from "../src/services/machines.ts";
-import { createOrganizationToken, deleteSprite } from "../src/services/sprites.ts";
+import { getSprite } from "../src/services/sprites.ts";
 
 const recordedMessage =
   "failed_precondition: unable to start machine from current state: 'created'";
 const machine = { app_name: "decoder-test", machine_id: "machine-test" };
-const SECRET = "sentinel-secret-7f3a";
 
 const respondWith = (status: number, body: string) =>
   Layer.mergeAll(
@@ -159,68 +156,141 @@ describe("Machines wait timeout decoding", () => {
 });
 
 describe("Sprites success decoding", () => {
-  const mint = createOrganizationToken({ org: "personal" });
-
-  test("a body cut off mid-secret fails in both modes without exposing it", async () => {
-    for (const mode of [ResponseValidation.lenient, ResponseValidation.strict]) {
-      const error = await decodeError(mint.pipe(Effect.provide(mode)), 200, `{"token":"${SECRET}`);
-      expect(error).toBeInstanceOf(FlyIoParseError);
-      expect(error).toMatchObject({ body: "[REDACTED]" });
-      expect(inspect(error, { depth: Infinity })).not.toContain(SECRET);
-    }
-  });
-
-  test("a strict mismatch with a sensitive output fails without exposing the body", async () => {
-    const error = await decodeError(
-      mint.pipe(Effect.provide(ResponseValidation.strict)),
-      200,
-      JSON.stringify({ token: [SECRET] }),
-    );
-    expect(error).toBeInstanceOf(FlyIoParseError);
-    expect(error).toMatchObject({ body: "[REDACTED]" });
-    expect(inspect(error, { depth: Infinity })).not.toContain(SECRET);
-  });
-
-  test("an operation whose token mint reply is cut off fails without exposing it", async () => {
-    // Every Sprites operation but the mint itself first mints a bearer.
-    const mintCutOff = Layer.mergeAll(
-      Layer.succeed(
-        HttpClient.HttpClient,
-        HttpClient.make((request) =>
-          Effect.sync(() => {
-            const body = request.url.endsWith("/v1/tokens/current")
-              ? JSON.stringify({ tokens: [{ org_slug: "personal" }] })
-              : `{"token":"${SECRET}`;
-            return HttpClientResponse.fromWeb(request, new Response(body, { status: 200 }));
-          }),
-        ),
-      ),
-      credentials({
-        apiKey: Redacted.make("decoder-test-mint"),
-        apiBaseUrl: "https://fly.test",
-      }),
-    );
-    for (const mode of [ResponseValidation.lenient, ResponseValidation.strict]) {
-      const error = await Effect.runPromise(
-        deleteSprite({ name: "decoder-test" }).pipe(
-          Retry.none,
-          Effect.provide(mode),
-          Effect.provide(mintCutOff),
-          Effect.flip,
-        ),
-      );
-      expect(error).toBeInstanceOf(FlyIoParseError);
-      expect(error).toMatchObject({ body: "[REDACTED]" });
-      expect(inspect(error, { depth: Infinity })).not.toContain(SECRET);
-    }
-  });
-
   test("a 200 response whose body is JSON null returns null", async () => {
     const result = await Effect.runPromise(
-      createOrganizationToken({ org: "decoder-test" }).pipe(
-        Effect.provide(respondWith(200, "null")),
+      getSprite({ name: "decoder-test" }).pipe(
+        Effect.provide(
+          Layer.mergeAll(
+            Layer.succeed(
+              HttpClient.HttpClient,
+              HttpClient.make((request) =>
+                Effect.sync(() =>
+                  HttpClientResponse.fromWeb(request, new Response("null", { status: 200 })),
+                ),
+              ),
+            ),
+            spritesCredentials({ token: Redacted.make("decoder-test") }),
+          ),
+        ),
       ),
     );
     expect(result).toBeNull();
+  });
+});
+
+describe("Sprites error decoding", () => {
+  const failWith = (status: number, body: string, contentType: string) =>
+    Effect.runPromise(
+      getSprite({ name: "decoder-test" }).pipe(
+        Retry.none,
+        Effect.provide(
+          Layer.mergeAll(
+            Layer.succeed(
+              HttpClient.HttpClient,
+              HttpClient.make((request) =>
+                Effect.sync(() =>
+                  HttpClientResponse.fromWeb(
+                    request,
+                    new Response(body, {
+                      status,
+                      headers: { "content-type": contentType, "x-request-id": "req-1" },
+                    }),
+                  ),
+                ),
+              ),
+            ),
+            spritesCredentials({ token: Redacted.make("decoder-test") }),
+          ),
+        ),
+        Effect.flip,
+      ),
+    ) as Promise<{
+      _tag: string;
+      message?: string;
+      code?: string;
+      body?: unknown;
+      headers?: Record<string, string>;
+    }>;
+
+  const json = "application/json";
+  const cases = [
+    {
+      status: 400,
+      body: { errors: ["invalid sprite name format"] },
+      tag: "BadRequest",
+      message: "invalid sprite name format",
+    },
+    {
+      status: 422,
+      body: { errors: { name: ["is too long", "is invalid"] } },
+      tag: "UnprocessableEntity",
+      message: "name: is too long, is invalid",
+    },
+    {
+      status: 400,
+      body: { error: { code: "not_provider_sprite", message: "not a provider sprite" } },
+      tag: "BadRequest",
+      message: "not a provider sprite",
+    },
+    {
+      status: 404,
+      body: { error: "sprite not found", code: "not_found" },
+      tag: "NotFound",
+      message: "sprite not found",
+    },
+    {
+      status: 409,
+      body: { error: "conflict_code", message: "sprite is busy" },
+      tag: "Conflict",
+      message: "sprite is busy",
+    },
+    {
+      status: 401,
+      body: { error: "Sprites not enabled for this org" },
+      tag: "SpritesNotEnabled",
+      message: "Sprites not enabled for this org",
+    },
+  ];
+
+  for (const c of cases) {
+    test(`${c.status} ${JSON.stringify(c.body)} → ${c.tag} "${c.message}"`, async () => {
+      const error = await failWith(c.status, JSON.stringify(c.body), json);
+      expect(error._tag).toBe(c.tag);
+      expect(error.message).toBe(c.message);
+      expect(error.body).toEqual(c.body);
+      expect(error.headers?.["x-request-id"]).toBe("req-1");
+    });
+  }
+
+  test("a Problem body uses its detail", async () => {
+    const body = { title: "Payment Required", detail: "Add a card to continue" };
+    const error = await failWith(402, JSON.stringify(body), json);
+    expect(error._tag).toBe("UnknownFlyIoError");
+    expect(error.message).toBe("Add a card to continue");
+    expect(error.body).toEqual(body);
+  });
+
+  test("an unknown error keeps the body's string code", async () => {
+    const error = await failWith(
+      418,
+      JSON.stringify({ error: "slow down", code: "rate_limited" }),
+      json,
+    );
+    expect(error._tag).toBe("UnknownFlyIoError");
+    expect(error.message).toBe("slow down");
+    expect(error.code).toBe("rate_limited");
+  });
+
+  test("an HTML error page is the body, not the message", async () => {
+    const page = "<html><body>Bad gateway</body></html>";
+    const error = await failWith(502, page, "text/html");
+    expect(error._tag).toBe("BadGateway");
+    expect(error.message).toBe("HTTP 502");
+    expect(error.body).toBe(page);
+  });
+
+  test("a plain-text error body is the message", async () => {
+    const error = await failWith(418, "plain text reason", "text/plain");
+    expect(error.message).toBe("plain text reason");
   });
 });

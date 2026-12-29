@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into an Effect SDK.
  *
@@ -13,6 +12,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * no envelope, no pagination profiles (the API exposes raw `page`/`page_size`
  * fields on its one pageable endpoint; v0 emitted no paginated ops either).
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,
@@ -42,11 +43,6 @@ const spec: SdkSpec = {
     // Sensitive strings: Redacted-wrapped on decode by the REST protocol.
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  // ...so their TS type is the Redacted the protocol actually delivers.
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // The spec's few oneOf unions (e.g. `Extensions` = "all" | extension list)
   // are plain value alternatives, not key-discriminated object cases — emit
@@ -63,6 +59,7 @@ const spec: SdkSpec = {
     contextType: "TursoOpContext",
     commonErrorType: "TursoOpError",
     commonErrorClasses: [],
+    serviceErrors: "TursoServiceErrors",
     protocol: "TursoProtocol",
     retry: "Retry.Retry",
   },

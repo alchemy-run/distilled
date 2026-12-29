@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -123,7 +124,7 @@ export class ResourceNotFoundException
     "ResourceNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class SessionExpiredException
   extends /*@__PURE__*/ S.TaggedError<SessionExpiredException>()(
     "SessionExpiredException",
@@ -147,7 +148,7 @@ export type Ttl = number;
 export interface IceServer {
   Uris?: string[] | undefined;
   Username?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   Ttl?: number | undefined;
 }
 export type IceServerList = IceServer[];
@@ -207,6 +208,7 @@ export const getIceServerConfig: API.OperationMethod<
     ResourceNotFoundException,
     SessionExpiredException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetIceServerConfig",
@@ -242,6 +244,7 @@ export const sendAlexaOfferToMaster: API.OperationMethod<
     NotAuthorizedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SendAlexaOfferToMaster",

@@ -28,31 +28,6 @@
       }
     },
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zones#Create",
-      "path": "/shapes/com.cloudflare.zones#CreateZone"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zones#CreateRequest",
-      "path": "/shapes/com.cloudflare.zones#CreateZoneRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zones#CreateZone/input/target",
-      "value": "com.cloudflare.zones#CreateZoneRequest"
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.zones#CreateResponse",
-      "path": "/shapes/com.cloudflare.zones#CreateZoneResponse"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zones#CreateZone/output/target",
-      "value": "com.cloudflare.zones#CreateZoneResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zones#CreateZone/errors",
       "value": [

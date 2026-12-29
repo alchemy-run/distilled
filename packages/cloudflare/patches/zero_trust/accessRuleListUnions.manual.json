@@ -3,63 +3,63 @@
   "patches": [
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessGroupForAccountRequest/members/exclude/target",
-      "value": "com.cloudflare.zero_trust#AccessGroupsCreateForAccountRequestIncludeList"
+      "path": "/shapes/com.cloudflare.zero_trust#AccessGroupsCreateAnAccessGroupRequest/members/exclude/target",
+      "value": "com.cloudflare.zero_trust#AccessInclude"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessGroupForAccountRequest/members/require/target",
-      "value": "com.cloudflare.zero_trust#AccessGroupsCreateForAccountRequestIncludeList"
+      "path": "/shapes/com.cloudflare.zero_trust#AccessGroupsCreateAnAccessGroupRequest/members/require/target",
+      "value": "com.cloudflare.zero_trust#AccessInclude"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessGroupForAccountRequest/members/exclude/target",
-      "value": "com.cloudflare.zero_trust#AccessGroupsUpdateForAccountRequestIncludeList"
+      "path": "/shapes/com.cloudflare.zero_trust#AccessGroupsUpdateAnAccessGroupRequest/members/exclude/target",
+      "value": "com.cloudflare.zero_trust#AccessInclude"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessGroupForAccountRequest/members/require/target",
-      "value": "com.cloudflare.zero_trust#AccessGroupsUpdateForAccountRequestIncludeList"
+      "path": "/shapes/com.cloudflare.zero_trust#AccessGroupsUpdateAnAccessGroupRequest/members/require/target",
+      "value": "com.cloudflare.zero_trust#AccessInclude"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessGroupForZoneRequest/members/exclude/target",
-      "value": "com.cloudflare.zero_trust#AccessGroupsCreateForZoneRequestIncludeList"
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessGroupsCreateAnAccessGroupRequest/members/exclude/target",
+      "value": "com.cloudflare.zero_trust#AccessInclude"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessGroupForZoneRequest/members/require/target",
-      "value": "com.cloudflare.zero_trust#AccessGroupsCreateForZoneRequestIncludeList"
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessGroupsCreateAnAccessGroupRequest/members/require/target",
+      "value": "com.cloudflare.zero_trust#AccessInclude"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessGroupForZoneRequest/members/exclude/target",
-      "value": "com.cloudflare.zero_trust#AccessGroupsUpdateForZoneRequestIncludeList"
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessGroupsUpdateAnAccessGroupRequest/members/exclude/target",
+      "value": "com.cloudflare.zero_trust#AccessInclude"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessGroupForZoneRequest/members/require/target",
-      "value": "com.cloudflare.zero_trust#AccessGroupsUpdateForZoneRequestIncludeList"
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessGroupsUpdateAnAccessGroupRequest/members/require/target",
+      "value": "com.cloudflare.zero_trust#AccessInclude"
     },
     {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#CreateAccessPolicyRequest/members/exclude/target",
-      "value": "com.cloudflare.zero_trust#AccessPoliciesCreateRequestIncludeList"
+      "value": "com.cloudflare.zero_trust#AccessInclude2"
     },
     {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#CreateAccessPolicyRequest/members/require/target",
-      "value": "com.cloudflare.zero_trust#AccessPoliciesCreateRequestIncludeList"
+      "value": "com.cloudflare.zero_trust#AccessInclude2"
     },
     {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessPolicyRequest/members/exclude/target",
-      "value": "com.cloudflare.zero_trust#AccessPoliciesUpdateRequestIncludeList"
+      "value": "com.cloudflare.zero_trust#AccessInclude2"
     },
     {
       "op": "replace",
       "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessPolicyRequest/members/require/target",
-      "value": "com.cloudflare.zero_trust#AccessPoliciesUpdateRequestIncludeList"
+      "value": "com.cloudflare.zero_trust#AccessInclude2"
     }
   ]
 }

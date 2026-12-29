@@ -1,0 +1,14 @@
+{
+  "description": "Align mtls_certificates#Create with distilled cloudflare/mtls-certificates createMtlsCertificate",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#CreateMtlsCertificate/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#CertificateAlreadyExists"
+        }
+      ]
+    }
+  ]
+}

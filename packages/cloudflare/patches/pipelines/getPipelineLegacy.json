@@ -1,0 +1,14 @@
+{
+  "description": "Align pipelines#Get with distilled cloudflare/pipelines getPipeline",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.pipelines#GetPipelineLegacy/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.pipelines#PipelineNotExists"
+        }
+      ]
+    }
+  ]
+}

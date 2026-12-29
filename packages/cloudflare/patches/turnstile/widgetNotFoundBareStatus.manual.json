@@ -4,7 +4,9 @@
     {
       "op": "add",
       "path": "/shapes/com.cloudflare.turnstile#WidgetNotFound/traits/com.cloudflare.protocols#errorMatchers/-",
-      "value": { "status": 404 }
+      "value": {
+        "status": 404
+      }
     }
   ]
 }

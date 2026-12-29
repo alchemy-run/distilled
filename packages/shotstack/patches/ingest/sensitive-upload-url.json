@@ -1,0 +1,10 @@
+{
+  "description": "POST /upload (getUploadSignedUrl) returns `data.attributes.url` as a presigned AWS S3 SigV4 PUT URL carrying `X-Amz-Credential`, `X-Amz-Security-Token`, and `X-Amz-Signature` query parameters (observed live 2026-12-04). Anyone holding the URL can upload bytes into the account's ingest bucket until it expires. Mark `UploadResponseAttributes.url` sensitive so it decodes as `Redacted<string>`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.shotstack.ingest#UploadResponseAttributes/members/url/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

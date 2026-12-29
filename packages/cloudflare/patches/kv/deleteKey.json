@@ -1,0 +1,17 @@
+{
+  "description": "Align kv#NamespacesValuesDelete with distilled cloudflare/kv deleteNamespaceValue",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.kv#DeleteKey/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.kv#NamespaceNotFound"
+        },
+        {
+          "target": "com.cloudflare.kv#InvalidObjectIdentifier"
+        }
+      ]
+    }
+  ]
+}

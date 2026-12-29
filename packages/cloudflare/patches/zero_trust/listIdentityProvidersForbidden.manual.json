@@ -3,7 +3,7 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#ListIdentityProvidersForAccount/errors",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessIdentityProvidersListAccessIdentityProviders/errors",
       "value": [
         {
           "target": "com.cloudflare.zero_trust#Forbidden"
@@ -12,7 +12,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#ListIdentityProvidersForZone/errors",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessIdentityProvidersListAccessIdentityProviders/errors",
       "value": [
         {
           "target": "com.cloudflare.zero_trust#Forbidden"

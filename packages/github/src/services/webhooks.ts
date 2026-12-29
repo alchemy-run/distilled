@@ -217,7 +217,7 @@ export interface RepositoryWebhooksTemplateRepository {
   permissions?: RepositoryWebhooksTemplateRepositoryPermissions | undefined;
   allow_rebase_merge?: boolean | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   allow_squash_merge?: boolean | undefined;
   allow_auto_merge?: boolean | undefined;
   delete_branch_on_merge?: boolean | undefined;
@@ -350,7 +350,7 @@ export interface RepositoryWebhooks {
   allow_rebase_merge?: boolean | undefined;
   template_repository?: RepositoryWebhooksTemplateRepository | null | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   /** Whether to allow squash merges for pull requests. */
   allow_squash_merge?: boolean | undefined;
   /** Whether to allow Auto-merge to be used on pull requests. */
@@ -808,7 +808,7 @@ export interface MinimalRepository {
   permissions?: RepositoryWebhooksTemplateRepositoryPermissions | undefined;
   role_name?: string | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   delete_branch_on_merge?: boolean | undefined;
   subscribers_count?: number | undefined;
   network_count?: number | undefined;
@@ -2715,6 +2715,63 @@ export interface CodeScanningAlertUpdatedAssignmentEvent {
   repository: RepositoryWebhooks;
   sender: NullableSimpleUser;
 }
+export type CodeScanningAnalysisCompletedEventAction = "completed";
+/** The result of processing the uploaded SARIF file. */
+export type CodeScanningAnalysisCompletedEventCodeScanningAnalysisConclusion =
+  | "success"
+  | "failure";
+export interface CodeScanningAnalysisCompletedEventCodeScanningAnalysisToolsItem {
+  /** The name of a tool represented in the uploaded SARIF file. */
+  name: string;
+}
+/** The unordered set of distinct tool names in the uploaded SARIF file. If this property is omitted, the tools are unknown. An empty array indicates that the upload authoritatively contained no tools. */
+export type CodeScanningAnalysisCompletedEventCodeScanningAnalysisToolsList =
+  Array<CodeScanningAnalysisCompletedEventCodeScanningAnalysisToolsItem>;
+/** Information about the workflow run that uploaded the SARIF file. This property is omitted for uploads that did not originate from GitHub Actions. */
+export interface CodeScanningAnalysisCompletedEventCodeScanningAnalysisWorkflowRun {
+  /** The identifier of the workflow run. */
+  id: number;
+  /** The attempt number of the workflow run. */
+  run_attempt: number;
+  /** The identifier of the workflow definition. This can be `null` if the workflow run is no longer available when the event is processed. */
+  workflow_id: number | null;
+}
+/** Sanitized error messages associated with the failed SARIF processing operation. */
+export type CodeScanningAnalysisCompletedEventCodeScanningAnalysisFailureErrorsList = Array<string>;
+/** Information about why processing failed. */
+export interface CodeScanningAnalysisCompletedEventCodeScanningAnalysisFailure {
+  /** Sanitized error messages associated with the failed SARIF processing operation. */
+  errors?: CodeScanningAnalysisCompletedEventCodeScanningAnalysisFailureErrorsList | undefined;
+}
+/** The completed SARIF upload processing operation. */
+export interface CodeScanningAnalysisCompletedEventCodeScanningAnalysis {
+  /** The result of processing the uploaded SARIF file. */
+  conclusion: CodeScanningAnalysisCompletedEventCodeScanningAnalysisConclusion;
+  /** The identifier of the uploaded SARIF file. Together with `repository.id`, this value identifies the upload. */
+  sarif_id: string;
+  /** The full Git reference of the code analyzed by the uploaded SARIF file. */
+  ref: string;
+  /** The SHA of the commit analyzed by the uploaded SARIF file. */
+  commit_sha: string;
+  /** The unordered set of distinct tool names in the uploaded SARIF file. If this property is omitted, the tools are unknown. An empty array indicates that the upload authoritatively contained no tools. */
+  tools?: CodeScanningAnalysisCompletedEventCodeScanningAnalysisToolsList | undefined;
+  /** Information about the workflow run that uploaded the SARIF file. This property is omitted for uploads that did not originate from GitHub Actions. */
+  workflow_run?: CodeScanningAnalysisCompletedEventCodeScanningAnalysisWorkflowRun | undefined;
+  /** The URL for retrieving code scanning analyses associated with the SARIF upload. */
+  analyses_url?: string | undefined;
+  /** Information about why processing failed. */
+  failure?: CodeScanningAnalysisCompletedEventCodeScanningAnalysisFailure | undefined;
+}
+export interface CodeScanningAnalysisCompletedEvent {
+  action: CodeScanningAnalysisCompletedEventAction;
+  /** The completed SARIF upload processing operation. */
+  code_scanning_analysis: CodeScanningAnalysisCompletedEventCodeScanningAnalysis;
+  repository?: RepositoryWebhooks | undefined;
+  enterprise?: EnterpriseWebhooks | undefined;
+  installation?: SimpleInstallation | undefined;
+  organization?: OrganizationSimpleWebhooks | undefined;
+  sender?: NullableSimpleUser | undefined;
+}
 /** The action performed. Can be `created`. */
 export type CommitCommentCreatedEventAction = "created";
 /** How the author is associated with the repository. */
@@ -3877,7 +3934,7 @@ export interface Repository {
   /** Whether to allow rebase merges for pull requests. */
   allow_rebase_merge?: boolean | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   /** Whether to allow squash merges for pull requests. */
   allow_squash_merge?: boolean | undefined;
   /** Whether to allow Auto-merge to be used on pull requests. */
@@ -6314,7 +6371,7 @@ export type AppPermissionsOrganizationCustomProperties = "read" | "write" | "adm
 export type AppPermissionsOrganizationCopilotSeatManagement = "read" | "write";
 /** The level of permission to grant the access token to view and manage Copilot cloud agent settings for an organization. */
 export type AppPermissionsOrganizationCopilotAgentSettings = "read" | "write";
-/** The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed. This property is in public preview and is subject to change. */
+/** The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed. */
 export type AppPermissionsOrganizationCopilotRequests = "read";
 /** The level of permission to grant the access token for managing external custom properties for repositories in an organization. */
 export type AppPermissionsOrganizationExternalPropertiesForRepos = "read" | "write" | "admin";
@@ -6432,7 +6489,7 @@ export interface AppPermissions {
     | undefined;
   /** The level of permission to grant the access token to view and manage Copilot cloud agent settings for an organization. */
   organization_copilot_agent_settings?: AppPermissionsOrganizationCopilotAgentSettings | undefined;
-  /** The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed. This property is in public preview and is subject to change. */
+  /** The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed. */
   organization_copilot_requests?: AppPermissionsOrganizationCopilotRequests | undefined;
   /** The level of permission to grant the access token for managing external custom properties for repositories in an organization. */
   organization_external_properties_for_repos?:
@@ -9251,6 +9308,15 @@ export interface IssueCommentUnpinnedEvent {
   sender: NullableSimpleUser;
 }
 export type IssueDependenciesBlockedByAddedEventAction = "blocked_by_added";
+/** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+export interface IssueStatus {
+  /** The stable identifier of the planning status. */
+  id: number;
+  /** The display name of the planning status, which may change in the future. */
+  name: string;
+  /** A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added. */
+  category: string;
+}
 /** The reason for the current state */
 export type IssueStateReason = "completed" | "reopened" | "not_planned" | "duplicate";
 export interface IssueLabelsItemCase1 {
@@ -9357,6 +9423,8 @@ export interface Issue {
   number: number;
   /** State of the issue; either 'open' or 'closed' */
   state: string;
+  /** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+  status?: IssueStatus | null | undefined;
   /** The reason for the current state */
   state_reason?: IssueStateReason | null | undefined;
   /** Title of the issue */
@@ -9791,6 +9859,8 @@ export interface WebhooksIssuePerformedViaGithubApp {
 export type WebhooksIssuePullRequest = IssueCommentCreatedEventIssuePullRequest;
 export type WebhooksIssueReactions = CommitCommentCreatedEventCommentReactions;
 export type WebhooksIssueIssueFieldValuesList = Array<IssueFieldValue>;
+/** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+export type WebhooksIssueStatus = IssueStatus;
 /** State of the issue; either 'open' or 'closed' */
 export type WebhooksIssueState = "open" | "closed";
 export type WebhooksIssueUserType = "Bot" | "User" | "Organization" | "Mannequin";
@@ -9851,6 +9921,8 @@ export interface WebhooksIssue {
   sub_issues_summary?: SubIssuesSummary | undefined;
   issue_dependencies_summary?: IssueDependenciesSummary | undefined;
   issue_field_values?: WebhooksIssueIssueFieldValuesList | undefined;
+  /** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+  status?: IssueStatus | null | undefined;
   /** State of the issue; either 'open' or 'closed' */
   state?: WebhooksIssueState | undefined;
   state_reason?: string | null | undefined;
@@ -10226,6 +10298,8 @@ export interface IssuesClosedEventIssuePerformedViaGithubApp {
 export type IssuesClosedEventIssuePullRequest = IssueCommentCreatedEventIssuePullRequest;
 export type IssuesClosedEventIssueReactions = CommitCommentCreatedEventCommentReactions;
 export type IssuesClosedEventIssueIssueFieldValuesList = Array<IssueFieldValue>;
+/** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+export type IssuesClosedEventIssueStatus = IssueStatus;
 /** State of the issue; either 'open' or 'closed' */
 export type IssuesClosedEventIssueState = "open" | "closed";
 export type IssuesClosedEventIssueUserType = "Bot" | "User" | "Organization" | "Mannequin";
@@ -10286,6 +10360,8 @@ export interface IssuesClosedEventIssue {
   sub_issues_summary?: SubIssuesSummary | undefined;
   issue_dependencies_summary?: IssueDependenciesSummary | undefined;
   issue_field_values?: IssuesClosedEventIssueIssueFieldValuesList | undefined;
+  /** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+  status?: IssueStatus | null | undefined;
   /** State of the issue; either 'open' or 'closed' */
   state: IssuesClosedEventIssueState;
   state_reason?: string | null | undefined;
@@ -10661,6 +10737,8 @@ export interface IssuesDeletedEventIssuePerformedViaGithubApp {
 export type IssuesDeletedEventIssuePullRequest = IssueCommentCreatedEventIssuePullRequest;
 export type IssuesDeletedEventIssueReactions = CommitCommentCreatedEventCommentReactions;
 export type IssuesDeletedEventIssueIssueFieldValuesList = Array<IssueFieldValue>;
+/** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+export type IssuesDeletedEventIssueStatus = IssueStatus;
 /** State of the issue; either 'open' or 'closed' */
 export type IssuesDeletedEventIssueState = "open" | "closed";
 export type IssuesDeletedEventIssueUserType = "Bot" | "User" | "Organization";
@@ -10721,6 +10799,8 @@ export interface IssuesDeletedEventIssue {
   sub_issues_summary?: SubIssuesSummary | undefined;
   issue_dependencies_summary?: IssueDependenciesSummary | undefined;
   issue_field_values?: IssuesDeletedEventIssueIssueFieldValuesList | undefined;
+  /** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+  status?: IssueStatus | null | undefined;
   /** State of the issue; either 'open' or 'closed' */
   state?: IssuesDeletedEventIssueState | undefined;
   state_reason?: string | null | undefined;
@@ -11125,6 +11205,8 @@ export interface IssuesDemilestonedEventIssuePerformedViaGithubApp {
 export type IssuesDemilestonedEventIssuePullRequest = IssueCommentCreatedEventIssuePullRequest;
 export type IssuesDemilestonedEventIssueReactions = CommitCommentCreatedEventCommentReactions;
 export type IssuesDemilestonedEventIssueIssueFieldValuesList = Array<IssueFieldValue>;
+/** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+export type IssuesDemilestonedEventIssueStatus = IssueStatus;
 /** State of the issue; either 'open' or 'closed' */
 export type IssuesDemilestonedEventIssueState = "open" | "closed";
 export type IssuesDemilestonedEventIssueUserType = "Bot" | "User" | "Organization" | "Mannequin";
@@ -11185,6 +11267,8 @@ export interface IssuesDemilestonedEventIssue {
   sub_issues_summary?: SubIssuesSummary | undefined;
   issue_dependencies_summary?: IssueDependenciesSummary | undefined;
   issue_field_values?: IssuesDemilestonedEventIssueIssueFieldValuesList | undefined;
+  /** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+  status?: IssueStatus | null | undefined;
   /** State of the issue; either 'open' or 'closed' */
   state?: IssuesDemilestonedEventIssueState | undefined;
   state_reason?: string | null | undefined;
@@ -11617,6 +11701,8 @@ export interface IssuesEditedEventIssuePerformedViaGithubApp {
 export type IssuesEditedEventIssuePullRequest = IssueCommentCreatedEventIssuePullRequest;
 export type IssuesEditedEventIssueReactions = CommitCommentCreatedEventCommentReactions;
 export type IssuesEditedEventIssueIssueFieldValuesList = Array<IssueFieldValue>;
+/** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+export type IssuesEditedEventIssueStatus = IssueStatus;
 /** State of the issue; either 'open' or 'closed' */
 export type IssuesEditedEventIssueState = "open" | "closed";
 export type IssuesEditedEventIssueUserType = "Bot" | "User" | "Organization" | "Mannequin";
@@ -11677,6 +11763,8 @@ export interface IssuesEditedEventIssue {
   sub_issues_summary?: SubIssuesSummary | undefined;
   issue_dependencies_summary?: IssueDependenciesSummary | undefined;
   issue_field_values?: IssuesEditedEventIssueIssueFieldValuesList | undefined;
+  /** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+  status?: IssueStatus | null | undefined;
   /** State of the issue; either 'open' or 'closed' */
   state?: IssuesEditedEventIssueState | undefined;
   state_reason?: string | null | undefined;
@@ -12220,6 +12308,8 @@ export interface IssuesLabeledEventIssuePerformedViaGithubApp {
 export type IssuesLabeledEventIssuePullRequest = IssueCommentCreatedEventIssuePullRequest;
 export type IssuesLabeledEventIssueReactions = CommitCommentCreatedEventCommentReactions;
 export type IssuesLabeledEventIssueIssueFieldValuesList = Array<IssueFieldValue>;
+/** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+export type IssuesLabeledEventIssueStatus = IssueStatus;
 /** State of the issue; either 'open' or 'closed' */
 export type IssuesLabeledEventIssueState = "open" | "closed";
 export type IssuesLabeledEventIssueUserType = "Bot" | "User" | "Organization" | "Mannequin";
@@ -12280,6 +12370,8 @@ export interface IssuesLabeledEventIssue {
   sub_issues_summary?: SubIssuesSummary | undefined;
   issue_dependencies_summary?: IssueDependenciesSummary | undefined;
   issue_field_values?: IssuesLabeledEventIssueIssueFieldValuesList | undefined;
+  /** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+  status?: IssueStatus | null | undefined;
   /** State of the issue; either 'open' or 'closed' */
   state?: IssuesLabeledEventIssueState | undefined;
   state_reason?: string | null | undefined;
@@ -12650,6 +12742,8 @@ export interface IssuesLockedEventIssuePerformedViaGithubApp {
 export type IssuesLockedEventIssuePullRequest = IssueCommentCreatedEventIssuePullRequest;
 export type IssuesLockedEventIssueReactions = CommitCommentCreatedEventCommentReactions;
 export type IssuesLockedEventIssueIssueFieldValuesList = Array<IssueFieldValue>;
+/** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+export type IssuesLockedEventIssueStatus = IssueStatus;
 /** State of the issue; either 'open' or 'closed' */
 export type IssuesLockedEventIssueState = "open" | "closed";
 export type IssuesLockedEventIssueUserType = "Bot" | "User" | "Organization";
@@ -12710,6 +12804,8 @@ export interface IssuesLockedEventIssue {
   sub_issues_summary?: SubIssuesSummary | undefined;
   issue_dependencies_summary?: IssueDependenciesSummary | undefined;
   issue_field_values?: IssuesLockedEventIssueIssueFieldValuesList | undefined;
+  /** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+  status?: IssueStatus | null | undefined;
   /** State of the issue; either 'open' or 'closed' */
   state?: IssuesLockedEventIssueState | undefined;
   state_reason?: string | null | undefined;
@@ -13101,6 +13197,8 @@ export interface IssuesMilestonedEventIssuePerformedViaGithubApp {
 export type IssuesMilestonedEventIssuePullRequest = IssueCommentCreatedEventIssuePullRequest;
 export type IssuesMilestonedEventIssueReactions = CommitCommentCreatedEventCommentReactions;
 export type IssuesMilestonedEventIssueIssueFieldValuesList = Array<IssueFieldValue>;
+/** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+export type IssuesMilestonedEventIssueStatus = IssueStatus;
 /** State of the issue; either 'open' or 'closed' */
 export type IssuesMilestonedEventIssueState = "open" | "closed";
 export type IssuesMilestonedEventIssueUserType = "Bot" | "User" | "Organization";
@@ -13161,6 +13259,8 @@ export interface IssuesMilestonedEventIssue {
   sub_issues_summary?: SubIssuesSummary | undefined;
   issue_dependencies_summary?: IssueDependenciesSummary | undefined;
   issue_field_values?: IssuesMilestonedEventIssueIssueFieldValuesList | undefined;
+  /** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+  status?: IssueStatus | null | undefined;
   /** State of the issue; either 'open' or 'closed' */
   state?: IssuesMilestonedEventIssueState | undefined;
   state_reason?: string | null | undefined;
@@ -13583,6 +13683,8 @@ export interface IssuesOpenedEventChangesOldIssuePerformedViaGithubApp {
 export type IssuesOpenedEventChangesOldIssuePullRequest = IssueCommentCreatedEventIssuePullRequest;
 export type IssuesOpenedEventChangesOldIssueReactions = CommitCommentCreatedEventCommentReactions;
 export type IssuesOpenedEventChangesOldIssueIssueFieldValuesList = Array<IssueFieldValue>;
+/** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+export type IssuesOpenedEventChangesOldIssueStatus = IssueStatus;
 /** State of the issue; either 'open' or 'closed' */
 export type IssuesOpenedEventChangesOldIssueState = "open" | "closed";
 export type IssuesOpenedEventChangesOldIssueUserType = "Bot" | "User" | "Organization";
@@ -13645,6 +13747,8 @@ export interface IssuesOpenedEventChangesOldIssue {
   sub_issues_summary?: SubIssuesSummary | undefined;
   issue_dependencies_summary?: IssueDependenciesSummary | undefined;
   issue_field_values?: IssuesOpenedEventChangesOldIssueIssueFieldValuesList | undefined;
+  /** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+  status?: IssueStatus | null | undefined;
   /** State of the issue; either 'open' or 'closed' */
   state?: IssuesOpenedEventChangesOldIssueState | undefined;
   state_reason?: string | null | undefined;
@@ -14174,6 +14278,8 @@ export interface IssuesOpenedEventIssuePerformedViaGithubApp {
 export type IssuesOpenedEventIssuePullRequest = IssueCommentCreatedEventIssuePullRequest;
 export type IssuesOpenedEventIssueReactions = CommitCommentCreatedEventCommentReactions;
 export type IssuesOpenedEventIssueIssueFieldValuesList = Array<IssueFieldValue>;
+/** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+export type IssuesOpenedEventIssueStatus = IssueStatus;
 /** State of the issue; either 'open' or 'closed' */
 export type IssuesOpenedEventIssueState = "open" | "closed";
 export type IssuesOpenedEventIssueUserType = "Bot" | "User" | "Organization";
@@ -14233,6 +14339,8 @@ export interface IssuesOpenedEventIssue {
   sub_issues_summary?: SubIssuesSummary | undefined;
   issue_dependencies_summary?: IssueDependenciesSummary | undefined;
   issue_field_values?: IssuesOpenedEventIssueIssueFieldValuesList | undefined;
+  /** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+  status?: IssueStatus | null | undefined;
   /** State of the issue; either 'open' or 'closed' */
   state?: IssuesOpenedEventIssueState | undefined;
   state_reason?: string | null | undefined;
@@ -14564,6 +14672,8 @@ export interface WebhooksIssue2PerformedViaGithubApp {
 export type WebhooksIssue2PullRequest = IssueCommentCreatedEventIssuePullRequest;
 export type WebhooksIssue2Reactions = CommitCommentCreatedEventCommentReactions;
 export type WebhooksIssue2IssueFieldValuesList = Array<IssueFieldValue>;
+/** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+export type WebhooksIssue2Status = IssueStatus;
 /** State of the issue; either 'open' or 'closed' */
 export type WebhooksIssue2State = "open" | "closed";
 export type WebhooksIssue2UserType = "Bot" | "User" | "Organization";
@@ -14624,6 +14734,8 @@ export interface WebhooksIssue2 {
   sub_issues_summary?: SubIssuesSummary | undefined;
   issue_dependencies_summary?: IssueDependenciesSummary | undefined;
   issue_field_values?: WebhooksIssue2IssueFieldValuesList | undefined;
+  /** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+  status?: IssueStatus | null | undefined;
   /** State of the issue; either 'open' or 'closed' */
   state?: WebhooksIssue2State | undefined;
   state_reason?: string | null | undefined;
@@ -15024,6 +15136,8 @@ export interface IssuesReopenedEventIssuePerformedViaGithubApp {
 export type IssuesReopenedEventIssuePullRequest = IssueCommentCreatedEventIssuePullRequest;
 export type IssuesReopenedEventIssueReactions = CommitCommentCreatedEventCommentReactions;
 export type IssuesReopenedEventIssueIssueFieldValuesList = Array<IssueFieldValue>;
+/** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+export type IssuesReopenedEventIssueStatus = IssueStatus;
 /** State of the issue; either 'open' or 'closed' */
 export type IssuesReopenedEventIssueState = "open" | "closed";
 export type IssuesReopenedEventIssueUserType = "Bot" | "User" | "Organization" | "Mannequin";
@@ -15084,6 +15198,8 @@ export interface IssuesReopenedEventIssue {
   sub_issues_summary?: SubIssuesSummary | undefined;
   issue_dependencies_summary?: IssueDependenciesSummary | undefined;
   issue_field_values?: IssuesReopenedEventIssueIssueFieldValuesList | undefined;
+  /** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+  status?: IssueStatus | null | undefined;
   /** State of the issue; either 'open' or 'closed' */
   state: IssuesReopenedEventIssueState;
   state_reason?: string | null | undefined;
@@ -15105,6 +15221,44 @@ export interface IssuesReopenedEvent {
   organization?: OrganizationSimpleWebhooks | undefined;
   repository: RepositoryWebhooks;
   sender: NullableSimpleUser;
+}
+export type IssuesStatusChangedEventAction = "status_changed";
+/** The status the issue had before the change, or `null` if it had none. */
+export type IssuesStatusChangedEventChangesStatusFrom = IssueStatus;
+export interface IssuesStatusChangedEventChangesStatus {
+  /** The status the issue had before the change, or `null` if it had none. */
+  from: IssueStatus | null;
+}
+/** The state of the issue before the change. */
+export type IssuesStatusChangedEventChangesStateFrom = "open" | "closed";
+export interface IssuesStatusChangedEventChangesState {
+  /** The state of the issue before the change. */
+  from: IssuesStatusChangedEventChangesStateFrom;
+}
+export interface IssuesStatusChangedEventChangesStateReason {
+  /** The reason for the state of the issue before the change. */
+  from: string | null;
+}
+/** The changes to the issue. `state` and `state_reason` are only included when the status change also closed or reopened the issue, or changed the reason it was closed. */
+export interface IssuesStatusChangedEventChanges {
+  status: IssuesStatusChangedEventChangesStatus;
+  state?: IssuesStatusChangedEventChangesState | undefined;
+  state_reason?: IssuesStatusChangedEventChangesStateReason | undefined;
+}
+/** The status the issue changed to. */
+export type IssuesStatusChangedEventStatus = IssueStatus;
+export interface IssuesStatusChangedEvent {
+  action: IssuesStatusChangedEventAction;
+  /** The changes to the issue. `state` and `state_reason` are only included when the status change also closed or reopened the issue, or changed the reason it was closed. */
+  changes: IssuesStatusChangedEventChanges;
+  enterprise?: EnterpriseWebhooks | undefined;
+  installation?: SimpleInstallation | undefined;
+  issue: WebhooksIssue;
+  organization?: OrganizationSimpleWebhooks | undefined;
+  repository: RepositoryWebhooks;
+  sender: NullableSimpleUser;
+  /** The status the issue changed to. */
+  status: IssueStatus;
 }
 export type IssuesTransferredEventAction = "transferred";
 export type IssuesTransferredEventChangesNewIssueActiveLockReason =
@@ -15532,6 +15686,8 @@ export type IssuesTransferredEventChangesNewIssuePullRequest =
 export type IssuesTransferredEventChangesNewIssueReactions =
   CommitCommentCreatedEventCommentReactions;
 export type IssuesTransferredEventChangesNewIssueIssueFieldValuesList = Array<IssueFieldValue>;
+/** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+export type IssuesTransferredEventChangesNewIssueStatus = IssueStatus;
 /** State of the issue; either 'open' or 'closed' */
 export type IssuesTransferredEventChangesNewIssueState = "open" | "closed";
 export type IssuesTransferredEventChangesNewIssueUserType = "Bot" | "User" | "Organization";
@@ -15595,6 +15751,8 @@ export interface IssuesTransferredEventChangesNewIssue {
   sub_issues_summary?: SubIssuesSummary | undefined;
   issue_dependencies_summary?: IssueDependenciesSummary | undefined;
   issue_field_values?: IssuesTransferredEventChangesNewIssueIssueFieldValuesList | undefined;
+  /** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+  status?: IssueStatus | null | undefined;
   /** State of the issue; either 'open' or 'closed' */
   state?: IssuesTransferredEventChangesNewIssueState | undefined;
   state_reason?: string | null | undefined;
@@ -16200,6 +16358,8 @@ export interface IssuesUnlockedEventIssuePerformedViaGithubApp {
 export type IssuesUnlockedEventIssuePullRequest = IssueCommentCreatedEventIssuePullRequest;
 export type IssuesUnlockedEventIssueReactions = CommitCommentCreatedEventCommentReactions;
 export type IssuesUnlockedEventIssueIssueFieldValuesList = Array<IssueFieldValue>;
+/** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+export type IssuesUnlockedEventIssueStatus = IssueStatus;
 /** State of the issue; either 'open' or 'closed' */
 export type IssuesUnlockedEventIssueState = "open" | "closed";
 export type IssuesUnlockedEventIssueUserType = "Bot" | "User" | "Organization";
@@ -16260,6 +16420,8 @@ export interface IssuesUnlockedEventIssue {
   sub_issues_summary?: SubIssuesSummary | undefined;
   issue_dependencies_summary?: IssueDependenciesSummary | undefined;
   issue_field_values?: IssuesUnlockedEventIssueIssueFieldValuesList | undefined;
+  /** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+  status?: IssueStatus | null | undefined;
   /** State of the issue; either 'open' or 'closed' */
   state?: IssuesUnlockedEventIssueState | undefined;
   state_reason?: string | null | undefined;
@@ -16849,7 +17011,7 @@ export type MetaDeletedEventHookConfigContentType = "json" | "form";
 export interface MetaDeletedEventHookConfig {
   content_type: MetaDeletedEventHookConfigContentType;
   insecure_ssl: string;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   url: string;
 }
 export type MetaDeletedEventHookEventsItem =
@@ -17022,7 +17184,7 @@ export interface NullableRepositoryWebhooksTemplateRepository {
   permissions?: RepositoryWebhooksTemplateRepositoryPermissions | undefined;
   allow_rebase_merge?: boolean | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   allow_squash_merge?: boolean | undefined;
   allow_auto_merge?: boolean | undefined;
   delete_branch_on_merge?: boolean | undefined;
@@ -17158,7 +17320,7 @@ export interface NullableRepositoryWebhooks {
   allow_rebase_merge?: boolean | undefined;
   template_repository?: NullableRepositoryWebhooksTemplateRepository | null | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   /** Whether to allow squash merges for pull requests. */
   allow_squash_merge?: boolean | undefined;
   /** Whether to allow Auto-merge to be used on pull requests. */
@@ -18100,7 +18262,7 @@ export type WebhookConfigInsecureSsl = string | number;
 export interface PingEventHookConfig {
   content_type?: string | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   url?: string | undefined;
 }
 /** Determines what events the hook is triggered for. Default: ['push']. */
@@ -43403,13 +43565,13 @@ export interface RepositoryRuleCodeScanning {
   parameters?: RepositoryRuleCodeScanningParameters | undefined;
 }
 export type RepositoryRuleCodeQualityType = "code_quality";
-/** The lowest severity level at which code quality reviews need to be resolved before commits can be merged. */
+/** The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity. */
 export type RepositoryRuleCodeQualityParametersSeverity = "errors" | "warnings" | "notes" | "all";
 export interface RepositoryRuleCodeQualityParameters {
-  /** The lowest severity level at which code quality reviews need to be resolved before commits can be merged. */
+  /** The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity. */
   severity: RepositoryRuleCodeQualityParametersSeverity;
 }
-/** Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged. */
+/** Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect. */
 export interface RepositoryRuleCodeQuality {
   type: RepositoryRuleCodeQualityType;
   parameters?: RepositoryRuleCodeQualityParameters | undefined;
@@ -43421,7 +43583,7 @@ export interface RepositoryRuleCodeCoverageParameters {
   /** The absolute minimum line coverage percentage required. Pull requests with line coverage below this threshold will be blocked. */
   minimum_coverage?: number | undefined;
 }
-/** Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check. */
+/** Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request. */
 export interface RepositoryRuleCodeCoverage {
   type: RepositoryRuleCodeCoverageType;
   parameters?: RepositoryRuleCodeCoverageParameters | undefined;
@@ -44005,11 +44167,11 @@ export interface SecretScanningLocationCommit {
   start_column: number;
   /** The column at which the secret ends within the end line when the file is interpreted as 8BIT ASCII */
   end_column: number;
-  /** SHA-1 hash ID of the associated blob */
+  /** Object ID of the associated blob */
   blob_sha: string;
   /** The API URL to get the associated blob resource */
   blob_url: string;
-  /** SHA-1 hash ID of the associated commit */
+  /** Object ID of the associated commit */
   commit_sha: string;
   /** The API URL to get the associated commit resource */
   commit_url: string;
@@ -44028,11 +44190,11 @@ export interface SecretScanningLocationWikiCommit {
   start_column: number;
   /** The column at which the secret ends within the end line when the file is interpreted as 8-bit ASCII. */
   end_column: number;
-  /** SHA-1 hash ID of the associated blob */
+  /** Object ID of the associated blob */
   blob_sha: string;
   /** The GitHub URL to get the associated wiki page */
   page_url: string;
-  /** SHA-1 hash ID of the associated commit */
+  /** Object ID of the associated commit */
   commit_sha: string;
   /** The GitHub URL to get the associated wiki commit */
   commit_url: string;
@@ -44070,7 +44232,7 @@ export interface SecretScanningLocationDiscussionBody {
 }
 /** Represents a 'discussion_comment' secret scanning location type. This location type shows that a secret was detected in a comment on a discussion. */
 export interface SecretScanningLocationDiscussionComment {
-  /** The API URL to get the discussion comment where the secret was detected. */
+  /** The browser URL for the discussion comment where the secret was detected. */
   discussion_comment_url: string;
 }
 /** Represents a 'pull_request_title' secret scanning location type. This location type shows that a secret was detected in the title of a pull request. */
@@ -44120,6 +44282,14 @@ export interface SecretScanningLocationActionsLog {
   start_column: number;
   /** The one-based column at which the secret ends within the end line of the raw job log. */
   end_column: number;
+  /** The head commit SHA captured for the workflow run, or null when unavailable. */
+  commit_sha?: string | null | undefined;
+  /** The ID of the workflow run containing the log, or null when unavailable. */
+  workflow_run_id?: number | null | undefined;
+  /** The ID of the job containing the log. */
+  job_id?: number | undefined;
+  /** The GitHub URL for the job log, including the step and line fragment when available, or null when the workflow run ID is unavailable. */
+  html_url?: string | null | undefined;
 }
 export type SecretScanningLocationDetails =
   | SecretScanningLocationCommit
@@ -44221,19 +44391,77 @@ export interface SecretScanningAlertValidatedEvent {
   repository: RepositoryWebhooks;
   sender?: NullableSimpleUser | undefined;
 }
+export type BulkSecretScanningCustomPatternDryRunCompletedEventAction = "bulk_dry_run_completed";
+/** The overall status of the dry run. */
+export type SecretScanningCustomPatternBulkDryRunStatusStatus =
+  | "pending"
+  | "in_progress"
+  | "completed"
+  | "failed"
+  | "cancelled";
+/** The status of the dry run for this pattern. */
+export type SecretScanningCustomPatternDryRunResultStatus =
+  | "pending"
+  | "in_progress"
+  | "completed"
+  | "failed"
+  | "cancelled";
+/** The result of a dry run for a single secret scanning custom pattern. */
+export interface SecretScanningCustomPatternDryRunResult {
+  /** The ID of the custom pattern. */
+  id: number;
+  /** The current name of the custom pattern. */
+  name: string;
+  custom_pattern_version: string | null;
+  /** The status of the dry run for this pattern. */
+  status: SecretScanningCustomPatternDryRunResultStatus;
+  /** The number of matches found so far. */
+  match_count: number;
+  /** Why the dry run for this pattern finished early. `result_cap_reached` means the match count reached the maximum that is recorded. `null` otherwise. */
+  reason: string | null;
+}
+/** The results for each custom pattern in the dry run. Deleted patterns are not included. */
+export type SecretScanningCustomPatternBulkDryRunStatusPatternsList =
+  Array<SecretScanningCustomPatternDryRunResult>;
+/** The status of a bulk dry run, including the dry run result for each custom pattern in the run. */
+export interface SecretScanningCustomPatternBulkDryRunStatus {
+  /** The ID of the dry run. */
+  dry_run_id: number;
+  /** The overall status of the dry run. */
+  status: SecretScanningCustomPatternBulkDryRunStatusStatus;
+  /** The number of repositories being scanned by the dry run. */
+  total_repos: number;
+  /** The date and time the dry run started in ISO 8601 format. `null` if it has not started. */
+  started_at: string | null;
+  /** The date and time the dry run finished in ISO 8601 format. `null` if it has not finished. */
+  finished_at: string | null;
+  /** The results for each custom pattern in the dry run. Deleted patterns are not included. */
+  patterns: SecretScanningCustomPatternBulkDryRunStatusPatternsList;
+}
+export interface BulkSecretScanningCustomPatternDryRunCompletedEvent {
+  action: BulkSecretScanningCustomPatternDryRunCompletedEventAction;
+  dry_run: SecretScanningCustomPatternBulkDryRunStatus;
+  enterprise?: EnterpriseWebhooks | undefined;
+  installation?: SimpleInstallation | undefined;
+  organization?: OrganizationSimpleWebhooks | undefined;
+  repository?: RepositoryWebhooks | undefined;
+  sender: NullableSimpleUser;
+}
 export type SecretScanningScanCompletedEventAction = "completed";
 /** What type of scan was completed */
 export type SecretScanningScanCompletedEventType =
   | "backfill"
   | "custom-pattern-backfill"
-  | "pattern-version-backfill";
+  | "pattern-version-backfill"
+  | "generic-secrets-backfill";
 /** What type of content was scanned */
 export type SecretScanningScanCompletedEventSource =
   | "git"
   | "issues"
   | "pull-requests"
   | "discussions"
-  | "wiki";
+  | "wiki"
+  | "mixed";
 /** List of patterns that were updated. This will be empty for normal backfill scans or custom pattern updates */
 export type SecretScanningScanCompletedEventSecretTypesList = Array<string>;
 /** If the scan was triggered by a custom pattern update, this will be the scope of the pattern that was updated */
@@ -44247,9 +44475,9 @@ export interface SecretScanningScanCompletedEvent {
   type: SecretScanningScanCompletedEventType;
   /** What type of content was scanned */
   source: SecretScanningScanCompletedEventSource;
-  /** The time that the alert was resolved in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
+  /** The time that the scan started in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
   started_at: string;
-  /** The time that the alert was resolved in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
+  /** The time that the scan completed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
   completed_at: string;
   /** List of patterns that were updated. This will be empty for normal backfill scans or custom pattern updates */
   secret_types?: SecretScanningScanCompletedEventSecretTypesList | null | undefined;
@@ -44511,7 +44739,7 @@ export interface NullableRepository {
   /** Whether to allow rebase merges for pull requests. */
   allow_rebase_merge?: boolean | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   /** Whether to allow squash merges for pull requests. */
   allow_squash_merge?: boolean | undefined;
   /** Whether to allow Auto-merge to be used on pull requests. */
@@ -44647,7 +44875,7 @@ export interface FullRepository {
   allow_rebase_merge?: boolean | undefined;
   template_repository?: NullableRepository | null | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | null | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | null | undefined;
   allow_squash_merge?: boolean | undefined;
   allow_auto_merge?: boolean | undefined;
   delete_branch_on_merge?: boolean | undefined;
@@ -47215,6 +47443,7 @@ export interface WebhookEvents {
     | CodeScanningAlertReopenedByUserEvent
     | CodeScanningAlertReopenedEvent
     | CodeScanningAlertUpdatedAssignmentEvent;
+  code_scanning_analysis: CodeScanningAnalysisCompletedEvent;
   commit_comment: CommitCommentCreatedEvent;
   create: CreateEvent;
   custom_property:
@@ -47300,6 +47529,7 @@ export interface WebhookEvents {
     | IssuesOpenedEvent
     | IssuesPinnedEvent
     | IssuesReopenedEvent
+    | IssuesStatusChangedEvent
     | IssuesTransferredEvent
     | IssuesTypedEvent
     | IssuesUnassignedEvent
@@ -47457,6 +47687,7 @@ export interface WebhookEvents {
     | SecretScanningAlertUnassignedEvent
     | SecretScanningAlertValidatedEvent;
   secret_scanning_alert_location: SecretScanningAlertLocationCreatedEvent;
+  secret_scanning_custom_pattern: BulkSecretScanningCustomPatternDryRunCompletedEvent;
   secret_scanning_scan: SecretScanningScanCompletedEvent;
   security_advisory:
     | SecurityAdvisoryPublishedEvent

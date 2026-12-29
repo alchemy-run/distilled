@@ -1,0 +1,13 @@
+{
+  "description": "Align firewall#RulesBulkUpdate with distilled cloudflare/firewall bulkPutRules",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#BulkUpdateRules/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

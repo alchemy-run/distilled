@@ -1,0 +1,12 @@
+{
+  "description": "Xcode snapshots report when they expire, which the spec omits. On 2026-12-03, `GET /v1/organizations/{organizationId}/xcode_snapshots` and `GET .../xcode_snapshots/{key}` returned `expiresAt` (`publishedAt` plus the snapshot's `ttlSeconds`); strict decoding rejected it. The official TypeScript SDK has it (typescript-sdk src/resources/snapshots.ts, `XcodeSnapshot.expiresAt?: string`).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#BackendXcodeSnapshot/members/expiresAt",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    }
+  ]
+}

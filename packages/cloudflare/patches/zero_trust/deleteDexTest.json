@@ -1,0 +1,17 @@
+{
+  "description": "Align zero_trust#DevicesDexTestsDelete with distilled cloudflare/zero-trust deleteDeviceDexTest",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteDexTest/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zero_trust#DexTestNotFound"
+        },
+        {
+          "target": "com.cloudflare.zero_trust#Forbidden"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "description": "The POST /accounts/{account_id}/teamnet/routes and PATCH /accounts/{account_id}/teamnet/routes/{route_id} bodies list `tunnel_id` in openapi.json (required on create: `required: [network, tunnel_id]`), but the property references `tunnel_tunnel_id`, which is marked `readOnly` because tunnel responses share it. The converter drops read-only members from requests, so a route could not name the tunnel it routes to. `tunnel_id` is added back: required on create, optional on patch.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.network#TunnelRouteCreateATunnelRouteRequest/members/tunnel_id",
+      "before": "virtual_network_id",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "UUID of the tunnel.",
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.network#TunnelRouteUpdateATunnelRouteRequest/members/tunnel_id",
+      "before": "virtual_network_id",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "UUID of the tunnel."
+        }
+      }
+    }
+  ]
+}

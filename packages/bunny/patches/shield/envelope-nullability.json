@@ -1,0 +1,248 @@
+{
+  "description": "Every Shield response carries the failure next to the payload, as `error` or `errorResponse` (a `GenericRequestResponse`), and a successful call answers it as `null` (live, 2026-12-18, e.g. `GET /shield/shield-zone/defaults` -> 200 `{\"data\":{...},\"error\":null}`, `POST /shield/rate-limit` -> 200 `{\"id\":81514,...,\"errorResponse\":null}`, `GET /shield/event-logs/{id}/{date}/x` -> 200 `{\"logs\":[],...,\"errorResponse\":null}`). The spec declares the member as a plain `$ref`, so it is not nullable, and leaves it out of four envelopes that return it all the same (`GET /shield/shield-zone/{id}` and `/get-by-pullzone/{id}`, `/shield/waf/enums`, `/shield/ddos/enums`, `/shield/waf/profiles`, `/shield/waf/engine-config`: each answered 200 with `\"error\":null`). Mark the member nullable on the 29 shapes a live success returned it `null` for, and add it, nullable, to the four that lack it. `CustomWafRule.errorResponse` was seen `null` in `GET /shield/rate-limit/{id}` and the items of `GET /shield/rate-limits/{id}`, which the spec declares as `CustomWafRule`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#AccessListsDetailsResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#BotCategorizationListResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CreateShieldZoneResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CustomAccessListResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CustomWafRule/members/errorResponse/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#EventLogsSearchResponse/members/errorResponse/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetApiGuardianEndpointMetricsResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetApiGuardianMetricsResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetCustomWafRulesResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetRatelimitMetricsResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetShieldZoneBotDetectionMetricsResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetShieldZoneDefaultsResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetShieldZoneMetricsOverviewResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetShieldZoneRatelimitMetricsResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetShieldZoneUploadScanningMetricsResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetTriggeredRulesResponse/members/errorResponse/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetWafRuleMetricsResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetWafRulesSegmentedByPlanResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#RateLimitRule/members/errorResponse/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#ShieldOverviewMetrics/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#ShieldZoneMonthlyOveragesResult/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateAccessListConfigurationResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateBotCategorizationConfigurationResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateBotCategoryConfigurationResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateReviewTriggeredRuleResponse/members/errorResponse/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateShieldZoneResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateUploadScanningConfigurationResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UploadScanningConfigurationResponse/members/error/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#WafLoggingResponse/members/errorResponse/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetShieldZoneResponse/members/error",
+      "value": {
+        "target": "net.bunny.shield#GenericRequestResponse",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetWafEngineConfigResponse/members/error",
+      "value": {
+        "target": "net.bunny.shield#GenericRequestResponse",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetWafEnumsResponse/members/error",
+      "value": {
+        "target": "net.bunny.shield#GenericRequestResponse",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetWafProfilesResponse/members/error",
+      "value": {
+        "target": "net.bunny.shield#GenericRequestResponse",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    }
+  ]
+}

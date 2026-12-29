@@ -1,0 +1,96 @@
+{
+  "description": "Type the branding theme errors. A tenant holds at most one Universal Login theme. Observed live on the test tenant, 2026-12-11: GET /branding/themes/default with no theme, and GET, PATCH and DELETE /branding/themes/{themeId} on a deleted theme's id answer 404 errorCode theme_not_found ('There was an error retrieving|updating|deleting branding settings: invalid theme ID'); POST /branding/themes when a theme exists answers 409 errorCode theme_already_exists ('There was an error creating branding settings: theme already exists').",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#BrandingThemeNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The tenant has no branding theme, or none with this id: 404 `theme_not_found`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/errorCode": "theme_not_found"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#BrandingThemeAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The tenant already has a branding theme (a tenant holds one): 409 `theme_already_exists`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "body": {
+                "/errorCode": "theme_already_exists"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetDefaultBrandingTheme/errors/-",
+      "value": {
+        "target": "com.auth0.api#BrandingThemeNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetBrandingTheme/errors/-",
+      "value": {
+        "target": "com.auth0.api#BrandingThemeNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchBrandingTheme/errors/-",
+      "value": {
+        "target": "com.auth0.api#BrandingThemeNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteBrandingTheme/errors/-",
+      "value": {
+        "target": "com.auth0.api#BrandingThemeNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostBrandingTheme/errors/-",
+      "value": {
+        "target": "com.auth0.api#BrandingThemeAlreadyExists"
+      }
+    }
+  ]
+}

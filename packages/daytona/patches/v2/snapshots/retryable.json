@@ -1,0 +1,10 @@
+{
+  "description": "`SANDBOX_TRANSITION_IN_PROGRESS` (409) is a refusal to try again later: every response that cites it says \"retry after the delay in the Retry-After header\" and declares that header, and the code's catalogue entry carries `retry_after_seconds` (x-daytona-error-codes). The converter marks only 429 and 503 retryable, so this code gets the retryable trait. Source: daytona/clients contract/api-openapi.json.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.snapshots#SandboxTransitionInProgress/traits/smithy.api#retryable",
+      "value": {}
+    }
+  ]
+}

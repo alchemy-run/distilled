@@ -4,7 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownCoinflowError } from "../errors.ts";
+import { CoinflowServiceErrors } from "../errors.ts";
 import { CoinflowProtocol, type CoinflowOpError, type CoinflowOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -31,24 +31,36 @@ export class PreconditionRequired
     /*@__PURE__*/ S.TaggedError<PreconditionRequired>()("PreconditionRequired", {
       message: S.String,
       body: S.Unknown,
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 428 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnprocessableEntity
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<UnprocessableEntity>()("UnprocessableEntity", {
       message: S.String,
       body: S.Unknown,
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CancelCustomerSubscriptionRequest {
   merchantId: string;
   subscriptionId: string;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface CancelCustomerSubscriptionResponse {}
 export interface Cents {
@@ -150,7 +162,7 @@ export interface TransactionHistoryItem {
   txType: string;
   chain: string;
   paymentAmount: string;
-  paymentToken: string;
+  paymentToken: Redacted.Redacted<string>;
   to: string;
   from: string;
   registryContract: string;
@@ -500,12 +512,14 @@ export interface CreateSubscriptionAchRequest {
   chargebackProtectionData?: CartClassOmitted | undefined;
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
+  /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
+  jwtToken?: Redacted.Redacted<string> | undefined;
   /** The code of the plan to use for the subscription */
   planCode: string;
   /** Token for the bank account to be used for the subscription */
-  token: string;
+  token: Redacted.Redacted<string>;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export type CreateSubscriptionAchResponse = string;
 export interface VersionInfo {
@@ -556,7 +570,7 @@ export interface AccountFundingTransaction {
 }
 export interface CardData {
   /** This is the card token received from the `CoinflowCardNumberInput` */
-  cardToken: string;
+  cardToken: Redacted.Redacted<string>;
   /** The Cards Expiration Year ex: 2026 => 26 */
   expYear: string;
   /** The Cards Expiration Month ex: January => 01 December => 12 */
@@ -575,7 +589,7 @@ export interface CardData {
 }
 export interface CardDataWithoutAddress {
   /** This is the card token received from the `CoinflowCardNumberInput` */
-  cardToken: string;
+  cardToken: Redacted.Redacted<string>;
   /** The Cards Expiration Year ex: 2026 => 26 */
   expYear: string;
   /** The Cards Expiration Month ex: January => 01 December => 12 */
@@ -599,6 +613,8 @@ export interface CreateSubscriptionCardRequest {
   chargebackProtectionData?: CartClassOmitted | undefined;
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
+  /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
+  jwtToken?: Redacted.Redacted<string> | undefined;
   /** The code of the plan to use for the subscription */
   planCode: string;
   authentication3DS?: Authentication3DS | undefined;
@@ -607,7 +623,7 @@ export interface CreateSubscriptionCardRequest {
   /** Credit card information. <b>Always</b> pass address unless explicitly told that you may not */
   card: SubscriptionCardSetupCard;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export type CreateSubscriptionCardResponse = string;
 /** The address field is not needed here unless explicitly given instructions to do so. */
@@ -628,23 +644,25 @@ export interface CreateSubscriptionTokenRequest {
   chargebackProtectionData?: CartClassOmitted | undefined;
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
+  /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
+  jwtToken?: Redacted.Redacted<string> | undefined;
   /** The code of the plan to use for the subscription */
   planCode: string;
   authentication3DS?: Authentication3DS | undefined;
   threeDsChallengePreference?: ThreeDsChallengePreference | (string & {}) | undefined;
   accountFundingTransaction?: AccountFundingTransaction | undefined;
   /** Token for the card to be used for the subscription */
-  token: string;
+  token: Redacted.Redacted<string>;
   /** The address field is not needed here unless explicitly given instructions to do so. */
   address?: SubscriptionTokenSetupAddress | undefined;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export type CreateSubscriptionTokenResponse = string;
 export interface GetAvailablePlansRequest {
   merchantId: string;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export type SubscriptionInterval = "Daily" | "Weekly" | "Monthly" | "Yearly";
 export type Currency =
@@ -813,7 +831,6 @@ export type BlockchainETH = "eth";
 export type BlockchainPOLYGON = "polygon";
 export type BlockchainBASE = "base";
 export type BlockchainARBITRUM = "arbitrum";
-export type BlockchainSTELLAR = "stellar";
 export type BlockchainMONAD = "monad";
 export type BlockchainTEMPO = "tempo";
 export type OperationalBlockchain =
@@ -822,7 +839,6 @@ export type OperationalBlockchain =
   | BlockchainPOLYGON
   | BlockchainBASE
   | BlockchainARBITRUM
-  | BlockchainSTELLAR
   | BlockchainMONAD
   | BlockchainTEMPO;
 export interface SubscriptionPlan {
@@ -844,7 +860,7 @@ export type GetAvailablePlansResponse = GetAvailablePlansResponseBodyList;
 export interface GetCustomerSubscriptionsRequest {
   merchantId: string;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export type Blockchain =
   | "solana"
@@ -880,7 +896,7 @@ export interface GetPlanRequest {
   merchantId: string;
   code: string;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authSessionKey: string | Redacted.Redacted<string>;
+  authSessionKey: Redacted.Redacted<string>;
 }
 export type CancelCustomerSubscriptionError = CoinflowOpError;
 /** Customer Cancel Subscription Cancel a subscription (by customer) */
@@ -892,7 +908,8 @@ export const cancelCustomerSubscription: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CancelCustomerSubscriptionRequest>,
   output: __S(1, __c0, 1) as any as S.Schema<CancelCustomerSubscriptionResponse>,
-  errors: [UnknownCoinflowError],
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -909,7 +926,8 @@ export const createSubscriptionAch: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c1, 0) as any as S.Schema<CreateSubscriptionAchRequest>,
   output: __S(11, __c2, 3) as any as S.Schema<CreateSubscriptionAchResponse>,
-  errors: [PreconditionRequired, UnknownCoinflowError],
+  errors: [PreconditionRequired],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -926,7 +944,8 @@ export const createSubscriptionCard: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12, __c3, 0) as any as S.Schema<CreateSubscriptionCardRequest>,
   output: __S(11, __c2, 3) as any as S.Schema<CreateSubscriptionCardResponse>,
-  errors: [UnknownCoinflowError],
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -943,7 +962,8 @@ export const createSubscriptionToken: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21, __c5, 1) as any as S.Schema<CreateSubscriptionTokenRequest>,
   output: __S(11, __c2, 3) as any as S.Schema<CreateSubscriptionTokenResponse>,
-  errors: [UnprocessableEntity, UnknownCoinflowError],
+  errors: [UnprocessableEntity],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -960,7 +980,8 @@ export const getAvailablePlans: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c6, 0) as any as S.Schema<GetAvailablePlansRequest>,
   output: __S(26, __c6, 2) as any as S.Schema<GetAvailablePlansResponse>,
-  errors: [UnknownCoinflowError],
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -977,7 +998,8 @@ export const getCustomerSubscriptions: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c8, 0) as any as S.Schema<GetCustomerSubscriptionsRequest>,
   output: __S(35, __c8, 3) as any as S.Schema<GetCustomerSubscriptionsResponse>,
-  errors: [UnknownCoinflowError],
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -994,7 +1016,8 @@ export const getPlan: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(36, __c9, 0) as any as S.Schema<GetPlanRequest>,
   output: __S(29, __c7, 1) as any as S.Schema<SubscriptionPlan>,
-  errors: [UnknownCoinflowError],
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1038,8 +1061,9 @@ function __c1(j: number): any {
           webhookInfo: S.optional(__S(9, __c2, 1)),
           chargebackProtectionData: S.optional(__S(10, __c2, 2)),
           feePercentage: S.optional(S.Number),
+          jwtToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           planCode: S.String,
-          token: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),
@@ -1084,6 +1108,7 @@ function __c3(j: number): any {
           webhookInfo: S.optional(__S(9, __c2, 1)),
           chargebackProtectionData: S.optional(__S(10, __c2, 2)),
           feePercentage: S.optional(S.Number),
+          jwtToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           planCode: S.String,
           authentication3DS: S.optional(S.Unknown),
           threeDsChallengePreference: S.optional(S.String),
@@ -1146,11 +1171,12 @@ function __c5(j: number): any {
           webhookInfo: S.optional(__S(9, __c2, 1)),
           chargebackProtectionData: S.optional(__S(10, __c2, 2)),
           feePercentage: S.optional(S.Number),
+          jwtToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           planCode: S.String,
           authentication3DS: S.optional(S.Unknown),
           threeDsChallengePreference: S.optional(S.String),
           accountFundingTransaction: S.optional(__S(17, __c4, 1)),
-          token: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
           address: S.optional(__S(20, __c5, 0)),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),

@@ -7,12 +7,15 @@
  * operation's `T.Http({ ... baseUrl })` pipe. `StackitProtocol` reads it
  * and applies the configured region.
  */
+
 import { httpSymbol, makeAnnotation, type HttpTrait } from "@distilled.cloud/core/trait";
 
 export {
   Body,
   Header,
   Query,
+  CommaDelimited,
+  DeepObject,
   Label,
   HttpBody,
   FormDataFile,

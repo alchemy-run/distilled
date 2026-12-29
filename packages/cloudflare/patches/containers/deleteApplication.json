@@ -1,0 +1,21 @@
+{
+  "description": "Keep the SDK's name deleteContainerApplication. The docs promise a `message` in the result; Wrangler types the result as an empty object (EmptyResponse in https://github.com/cloudflare/workers-sdk/blob/main/packages/containers-shared/src/client/services/ApplicationsService.ts), so the message is optional.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.cloudflare.containers#DeleteApplicationResponse/members/message/traits/smithy.api#required"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#DeleteApplication/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.containers#InvalidRoute"
+        },
+        {
+          "target": "com.cloudflare.containers#ContainerApplicationNotFound"
+        }
+      ]
+    }
+  ]
+}

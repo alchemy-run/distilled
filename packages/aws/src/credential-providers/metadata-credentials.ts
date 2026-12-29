@@ -1,9 +1,11 @@
-import * as Effect from "effect/Effect";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
 /**
  * The credentials document the container, HTTP and instance metadata
  * endpoints all return, and the GET that fetches it.
  */
+
+import * as Effect from "effect/Effect";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as Redacted from "effect/Redacted";
 import type { AwsCredentialIdentity } from "../credentials-service.ts";
 import { type CredentialSource, CredentialSourceError } from "./credential-source.ts";
 import { requestText } from "./http-client.ts";
@@ -28,8 +30,8 @@ const isImdsCredentials = (arg: unknown): arg is ImdsCredentials =>
 
 const fromImdsCredentials = (creds: ImdsCredentials): AwsCredentialIdentity => ({
   accessKeyId: creds.AccessKeyId,
-  secretAccessKey: creds.SecretAccessKey,
-  sessionToken: creds.Token,
+  secretAccessKey: Redacted.make(creds.SecretAccessKey),
+  ...(creds.Token && { sessionToken: Redacted.make(creds.Token) }),
   expiration: new Date(creds.Expiration),
   ...(creds.AccountId && { accountId: creds.AccountId }),
 });

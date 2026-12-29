@@ -1,0 +1,15 @@
+{
+  "description": "Mark the credential data n8n stores as sensitive, so a debug log of the request redacts it. `data` on `POST /credentials` and `PATCH /credentials/{credentialId}` is a map of the credential's fields, which hold third-party secrets: the spec's own example is `{ \"accessToken\": \"ada612vad6fa5df4adf5a5dsf4389adsf76da7s\" }`, and the schema is `writeOnly` (no response returns it). The converter marks string members by name, so it misses a map. The TypeScript type stays the map.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.n8n#CreateCredentialRequest/members/data/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.n8n#UpdateCredentialRequest/members/data/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

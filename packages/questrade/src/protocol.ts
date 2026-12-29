@@ -1,7 +1,3 @@
-import type * as API from "@distilled.cloud/core/api";
-import type { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
-import { makeRestProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
-import type { SdkError } from "@distilled.cloud/core/sdk-error";
 /**
  * Questrade protocol -- the shared REST protocol with Questrade's auth.
  *
@@ -15,36 +11,57 @@ import type { SdkError } from "@distilled.cloud/core/sdk-error";
  * reads both, and the factory maps the status to core's shared classes, then
  * {@link UnknownQuestradeError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
-import type * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import { Credentials, type Config } from "./credentials.ts";
-import { QuestradeParseError, UnknownQuestradeError, type DefaultErrors } from "./errors.ts";
+import { Credentials, DEFAULT_LOGIN_URL, LoginUrl } from "./credentials.ts";
+import {
+  QuestradeParseError,
+  UnknownQuestradeError,
+  type QuestradeServiceError,
+} from "./errors.ts";
 
 /**
- * Error channel shared by every generated Questrade operation. Generated
- * service files annotate operations with `API.OperationMethod<I, O,
- * QuestradeOpError, QuestradeOpContext>` explicitly so the compiler never
- * infers these back out of the schema generics.
+ * What every generated Questrade operation fails with besides its own errors:
+ * the service's errors, the protocol's, and what resolving the credentials
+ * fails with. Generated service files annotate operations with
+ * `API.OperationMethod<I, O, QuestradeOpError, QuestradeOpContext>` explicitly
+ * so the compiler never infers these back out of the schema generics.
  */
 export type QuestradeOpError =
-  | DefaultErrors
-  | ConfigError
-  | HttpClientError.HttpClientError
-  | InvalidInput
-  | SdkError;
+  | QuestradeServiceError
+  | ErrorOf<typeof QuestradeProtocol | typeof QuestradePublicProtocol>;
 
 /** Context (requirements) shared by every generated Questrade operation. */
 export type QuestradeOpContext = Credentials | HttpClient.HttpClient;
 
-export const QuestradeProtocol: Layer.Layer<API.Protocol> = /*@__PURE__*/ makeRestProtocol<Config>({
-  // Resolved on the calling fiber per request, so a refreshed token is
-  // picked up without rebuilding the layer.
-  credentials: /*@__PURE__*/ Effect.flatMap(Credentials, (resolve) => resolve),
+export type QuestradePublicOpContext = HttpClient.HttpClient;
+
+const failures = {
+  unknownError: (info: RestErrorInfo) => new UnknownQuestradeError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new QuestradeParseError({ body, cause }),
+};
+
+export const QuestradeProtocol = /*@__PURE__*/ restProtocol({
+  // Resolved on the calling fiber per request, so a refreshed token is picked
+  // up.
+  credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   baseUrl: (creds) => creds.apiServer,
   headers: (creds) => ({ authorization: `Bearer ${Redacted.value(creds.accessToken)}` }),
-  unknownError: (info) => new UnknownQuestradeError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new QuestradeParseError({ body, cause }),
+  ...failures,
+});
+
+export const QuestradePublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.map(LoginUrl, (url) => url ?? DEFAULT_LOGIN_URL),
+  baseUrl: (loginUrl: string) => loginUrl.replace(/\/+$/, ""),
+  headers: () => ({}),
+  ...failures,
 });

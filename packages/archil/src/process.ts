@@ -19,6 +19,7 @@
  * with `attach({ offset })` resumes without duplicating output. Processes
  * keep running when a socket closes.
  */
+
 import * as Category from "@distilled.cloud/core/category";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
@@ -143,6 +144,24 @@ const parseOutput = (data: ArrayBuffer): ProcessOutput | ProcessError => {
   };
 };
 
+/**
+ * A text frame as an event, or the error for a frame that is none: text that
+ * is not JSON, or JSON with no `type` to read (`null`, a number, an array).
+ */
+const parseEvent = (data: unknown): Event | ProcessError => {
+  const text = String(data);
+  const invalid = () =>
+    new ProcessError({ message: `Invalid process event frame: ${text.slice(0, 200)}` });
+  try {
+    const event: unknown = JSON.parse(text);
+    return typeof (event as { readonly type?: unknown } | null)?.type === "string"
+      ? (event as Event)
+      : invalid();
+  } catch {
+    return invalid();
+  }
+};
+
 const connect = Effect.fn(function* (sid: string, request: Record<string, unknown>) {
   const url = yield* connectionUrl(sid);
   const socket = yield* openSocket(url);
@@ -176,7 +195,14 @@ const connect = Effect.fn(function* (sid: string, request: Record<string, unknow
         });
         return;
       }
-      const event = JSON.parse(message.data) as Event;
+      const event = parseEvent(message.data);
+      if (event instanceof ProcessError) {
+        // Nothing more can be read from this connection.
+        settle(Effect.fail(event));
+        Queue.failCauseUnsafe(output, Cause.fail(event));
+        socket.close();
+        return;
+      }
       switch (event.type) {
         case "started":
         case "attached":
@@ -208,6 +234,7 @@ const connect = Effect.fn(function* (sid: string, request: Record<string, unknow
         );
       }
     });
+    // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- the request holds the caller's strings, numbers and booleans, by their types (`RunOptions`, a process id, an offset, a size): they always serialize
     socket.send(JSON.stringify(request));
   });
 
@@ -235,7 +262,7 @@ const connect = Effect.fn(function* (sid: string, request: Record<string, unknow
         yield* send(bytes.subarray(offset, offset + STDIN_CHUNK_BYTES));
       }
     }),
-    closeStdin: send(JSON.stringify({ type: "close_stdin" })),
+    closeStdin: send('{"type":"close_stdin"}'),
   };
   return process;
 });
@@ -279,8 +306,10 @@ const control = Effect.fn(function* (
         socket.addEventListener(
           "message",
           (message) => {
-            const event = JSON.parse(String(message.data)) as Event;
-            if (event.type === "error") {
+            const event = parseEvent(message.data);
+            if (event instanceof ProcessError) {
+              resume(Effect.fail(event));
+            } else if (event.type === "error") {
               resume(Effect.fail(new ProcessError({ message: event.message, error: event.error })));
             } else if (event.type !== expected) {
               resume(
@@ -299,6 +328,7 @@ const control = Effect.fn(function* (
             Effect.fail(new ProcessError({ message: `Process ${request.type} connection closed` })),
           ),
         );
+        // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- the request holds the caller's strings, numbers and booleans, by their types (`RunOptions`, a process id, an offset, a size): they always serialize
         socket.send(JSON.stringify(request));
       });
     }),

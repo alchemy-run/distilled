@@ -1,0 +1,13 @@
+{
+  "description": "Align calls#SfuList with distilled cloudflare/calls listSfus",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#ListSfuApps/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

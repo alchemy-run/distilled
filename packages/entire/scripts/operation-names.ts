@@ -25,6 +25,7 @@ export const OPERATION_NAMES: Readonly<Record<string, string>> = {
   repoCheckpointResolve: "getCheckpoint",
   repoCheckpoints: "listCheckpoints",
   repoCheckpointStatus: "getCheckpointStatus",
+  repoCheckpointStorage: "resolveRepoCheckpointStorage",
   repoCheckpointTranscript: "getCheckpointTranscript",
   repoCheckpointTranscriptRaw: "getCheckpointTranscriptRaw",
   repoCommitCheckpoints: "listCommitCheckpoints",
@@ -187,6 +188,7 @@ export const OPERATION_NAMES: Readonly<Record<string, string>> = {
   changesGatesByRepoID: "listChangeGates",
   changesGateSettingsGetByRepoID: "getChangeGateSettings",
   changesGateSettingsPatchByRepoID: "updateChangeGateSettings",
+  changeDeclareFindingContribution: "declareChangeFindingContribution",
   // trail-reviews
   reviewCommentGetByRepoID: "getReviewComment",
   reviewCommentPatch: "updateReviewCommentBySlug",

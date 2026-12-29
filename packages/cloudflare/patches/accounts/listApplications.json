@@ -1,0 +1,13 @@
+{
+  "description": "Align zero_trust#ResourceLibraryApplicationsList with distilled cloudflare/zero-trust listResourceLibraryApplications",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.accounts#ListApplications/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

@@ -1,12 +1,3 @@
-import { createHash, createPrivateKey, createPublicKey, randomUUID, sign } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
-import { loadModule } from "@distilled.cloud/core/sdk-error";
-import * as Effect from "effect/Effect";
-import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientError from "effect/http/HttpClientError";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as Redacted from "effect/Redacted";
 /**
  * Credentials cached by `aws login`. The CLI writes a token document under
  * `~/.aws/login/cache`, named after the profile's `login_session`, that
@@ -18,16 +9,24 @@ import * as Redacted from "effect/Redacted";
  * document. Node only -- the cache is a file and the proof needs
  * `node:crypto`.
  */
+
+import { createHash, createPrivateKey, createPublicKey, randomUUID, sign } from "node:crypto";
+import { dirname, join } from "node:path";
+import { toBase64Url } from "@distilled.cloud/core/base64";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
+import * as Effect from "effect/Effect";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientError from "effect/http/HttpClientError";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as Redacted from "effect/Redacted";
 import type { AwsCredentialIdentity } from "../credentials-service.ts";
-import {
-  createLazyProvider,
-  Credentials,
-  fromAwsCredentialIdentity,
-} from "../credentials-service.ts";
+import { createLazyProvider } from "../credentials-service.ts";
 import type * as Region from "../region.ts";
 import { getHomeDir } from "../util/shared-config.ts";
 import { type CredentialSource, CredentialSourceError, env } from "./credential-source.ts";
-import { withHttpClient } from "./http-client.ts";
+import { withDefaultRegion, withHttpClient } from "./http-client.ts";
+import { nodeFileSystem } from "./node-file-system.ts";
 import { getProfileName, loadProfiles, profileRegion } from "./profile.ts";
 import { stsRegion } from "./sts.ts";
 
@@ -53,15 +52,25 @@ interface LoginToken {
   idToken?: string;
 }
 
+const homeDirectory = () =>
+  Effect.mapError(
+    getHomeDir(),
+    (cause) => new CredentialSourceError({ message: cause.message, cause, tryNextLink: false }),
+  );
+
 /**
  * The cache file for a login session: a sha256 of the session name under
  * `~/.aws/login/cache`, as the CLI writes it.
  */
-const tokenFilePath = (loginSession: string): string =>
-  join(
-    env(ENV_CACHE_DIRECTORY) ?? join(getHomeDir(), ".aws", "login", "cache"),
-    `${createHash("sha256").update(Buffer.from(loginSession, "utf8")).digest("hex")}.json`,
-  );
+const tokenFilePath = (loginSession: string): Effect.Effect<string, CredentialSourceError> =>
+  Effect.gen(function* () {
+    const directory =
+      (yield* env(ENV_CACHE_DIRECTORY)) ?? join(yield* homeDirectory(), ".aws", "login", "cache");
+    return join(
+      directory,
+      `${createHash("sha256").update(Buffer.from(loginSession, "utf8")).digest("hex")}.json`,
+    );
+  });
 
 const invalidToken = (message: string, cause?: unknown) =>
   new CredentialSourceError({
@@ -89,52 +98,57 @@ const isLoginToken = (value: unknown): value is LoginToken => {
   );
 };
 
-const loadToken = (loginSession: string): Effect.Effect<LoginToken, CredentialSourceError> => {
-  const path = tokenFilePath(loginSession);
-  return Effect.tryPromise({
-    try: () => readFile(path, "utf8"),
-    catch: (cause) => invalidToken(`Failed to load the login token at ${path}.`, cause),
-  }).pipe(
-    Effect.flatMap((contents) =>
-      Effect.try({
-        try: () => JSON.parse(contents) as unknown,
-        catch: (cause) => invalidToken(`The login token at ${path} is not valid JSON.`, cause),
-      }),
-    ),
-    Effect.flatMap((parsed) =>
-      isLoginToken(parsed)
-        ? Effect.succeed(parsed)
-        : Effect.fail(invalidToken(`The login token at ${path} is missing fields.`)),
+const loadToken = (loginSession: string): Effect.Effect<LoginToken, CredentialSourceError> =>
+  Effect.flatMap(tokenFilePath(loginSession), (path) =>
+    nodeFileSystem.readFileString(path).pipe(
+      Effect.mapError((cause) => invalidToken(`Failed to load the login token at ${path}.`, cause)),
+      Effect.flatMap((contents) =>
+        Effect.try({
+          try: () => JSON.parse(contents) as unknown,
+          catch: (cause) => invalidToken(`The login token at ${path} is not valid JSON.`, cause),
+        }),
+      ),
+      Effect.flatMap((parsed) =>
+        isLoginToken(parsed)
+          ? Effect.succeed(parsed)
+          : Effect.fail(invalidToken(`The login token at ${path} is missing fields.`)),
+      ),
     ),
   );
-};
 
 /**
  * Best effort: the refreshed token stays in use when the cache can't be
  * written. The failure is logged, as the AWS SDK does, because the file may
  * now hold a refresh token that no longer works.
  */
-const saveToken = (loginSession: string, token: LoginToken) => {
-  const path = tokenFilePath(loginSession);
-  return Effect.tryPromise(() =>
-    mkdir(dirname(path), { recursive: true }).then(() =>
-      writeFile(path, JSON.stringify(token, null, 2), "utf8"),
-    ),
-  ).pipe(
-    Effect.ignore({
-      log: "Warn",
-      message: `Could not save the refreshed AWS login token to ${path}`,
-    }),
-  );
-};
-
-const unredact = (value: string | Redacted.Redacted<string>): string =>
-  Redacted.isRedacted(value) ? Redacted.value(value) : value;
+const saveToken = (loginSession: string, token: LoginToken) =>
+  Effect.flatMap(tokenFilePath(loginSession), (path) => {
+    // Only the owner may read the token: a new folder is 700 and the file 600.
+    // `mode` applies only when the write creates the file, so an existing file
+    // is tightened first.
+    return nodeFileSystem.makeDirectory(dirname(path), { recursive: true, mode: 0o700 }).pipe(
+      Effect.andThen(
+        nodeFileSystem
+          .chmod(path, 0o600)
+          .pipe(Effect.catchReason("PlatformError", "NotFound", () => Effect.void)),
+      ),
+      // The cache file and the refresh response are not checked member by
+      // member: a token can hold a value JSON cannot write (one nested too deep).
+      Effect.andThen(
+        Effect.try({ try: () => JSON.stringify(token, null, 2), catch: (cause) => cause }),
+      ),
+      Effect.flatMap((text) => nodeFileSystem.writeFileString(path, text, { mode: 0o600 })),
+      Effect.ignore({
+        log: "Warn",
+        message: `Could not save the refreshed AWS login token to ${path}`,
+      }),
+    );
+  });
 
 const toCredentials = (token: LoginAccessToken): AwsCredentialIdentity => ({
   accessKeyId: token.accessKeyId,
-  secretAccessKey: token.secretAccessKey,
-  sessionToken: token.sessionToken,
+  secretAccessKey: Redacted.make(token.secretAccessKey),
+  ...(token.sessionToken && { sessionToken: Redacted.make(token.sessionToken) }),
   expiration: new Date(token.expiresAt),
   ...(token.accountId && { accountId: token.accountId }),
 });
@@ -144,25 +158,6 @@ const expiresAt = (token: LoginToken): number => new Date(token.accessToken.expi
 // ---------------------------------------------------------------------------
 // DPoP
 // ---------------------------------------------------------------------------
-
-const base64url = (value: string): string => Buffer.from(value).toString("base64url");
-
-/** ES256 signatures are DER from `node:crypto` but raw `r || s` in a JWT. */
-const derToRaw = (der: Buffer): Buffer => {
-  if (der[0] !== 0x30 || der[2] !== 0x02) {
-    throw new Error("Invalid DER signature");
-  }
-  const rLength = der[3];
-  let r = der.subarray(4, 4 + rLength);
-  if (der[4 + rLength] !== 0x02) {
-    throw new Error("Invalid DER signature");
-  }
-  const sLength = der[5 + rLength];
-  let s = der.subarray(6 + rLength, 6 + rLength + sLength);
-  r = r[0] === 0x00 ? r.subarray(1) : r;
-  s = s[0] === 0x00 ? s.subarray(1) : s;
-  return Buffer.concat([Buffer.alloc(32 - r.length), r, Buffer.alloc(32 - s.length), s]);
-};
 
 type DpopProof = (method: string, endpoint: string) => string;
 
@@ -184,20 +179,20 @@ const dpopProof = (dpopKey: string): Effect.Effect<DpopProof, CredentialSourceEr
       });
       // The uncompressed EC point (0x04 || x || y) at the end of the SPKI.
       const point = publicKey.indexOf(0x04, publicKey.length - 66);
-      const header = base64url(
+      const header = toBase64Url(
         JSON.stringify({
           alg: "ES256",
           typ: "dpop+jwt",
           jwk: {
             kty: "EC",
             crv: "P-256",
-            x: publicKey.subarray(point + 1, point + 33).toString("base64url"),
-            y: publicKey.subarray(point + 33, point + 65).toString("base64url"),
+            x: toBase64Url(publicKey.subarray(point + 1, point + 33)),
+            y: toBase64Url(publicKey.subarray(point + 33, point + 65)),
           },
         }),
       );
       return (method: string, endpoint: string) => {
-        const payload = base64url(
+        const payload = toBase64Url(
           JSON.stringify({
             jti: randomUUID(),
             htm: method,
@@ -206,18 +201,31 @@ const dpopProof = (dpopKey: string): Effect.Effect<DpopProof, CredentialSourceEr
           }),
         );
         const message = `${header}.${payload}`;
-        const signature = derToRaw(sign("sha256", Buffer.from(message), privateKey));
-        return `${message}.${signature.toString("base64url")}`;
+        // ES256 signatures are DER from `node:crypto` but raw `r || s` in a JWT.
+        const der = sign("sha256", Buffer.from(message), privateKey);
+        if (der[0] !== 0x30 || der[2] !== 0x02) {
+          throw new Error("Invalid DER signature");
+        }
+        const rLength = der[3];
+        let r = der.subarray(4, 4 + rLength);
+        if (der[4 + rLength] !== 0x02) {
+          throw new Error("Invalid DER signature");
+        }
+        const sLength = der[5 + rLength];
+        let s = der.subarray(6 + rLength, 6 + rLength + sLength);
+        r = r[0] === 0x00 ? r.subarray(1) : r;
+        s = s[0] === 0x00 ? s.subarray(1) : s;
+        const signature = Buffer.concat([
+          Buffer.alloc(32 - r.length),
+          r,
+          Buffer.alloc(32 - s.length),
+          s,
+        ]);
+        return `${message}.${toBase64Url(signature)}`;
       };
     },
     catch: (cause) => invalidToken("Failed to generate a DPoP proof from the login token.", cause),
   });
-
-/** The proof covers the method and the URL without its query string. */
-const endpoint = (url: string): string => {
-  const parsed = new URL(url);
-  return `${parsed.origin}${parsed.pathname}`;
-};
 
 const withDpop =
   (proof: DpopProof) =>
@@ -230,12 +238,15 @@ const withDpop =
           // Signing the proof can fail (a bad DER signature, a URL that does
           // not parse); the request then fails to encode.
           Effect.try({
-            try: () =>
-              HttpClientRequest.setHeader(
+            try: () => {
+              // The proof covers the method and the URL without its query string.
+              const url = new URL(request.url);
+              return HttpClientRequest.setHeader(
                 request,
                 "DPoP",
-                proof(request.method, endpoint(request.url)),
-              ),
+                proof(request.method, `${url.origin}${url.pathname}`),
+              );
+            },
             catch: (cause) =>
               new HttpClientError.HttpClientError({
                 reason: new HttpClientError.EncodeError({
@@ -269,9 +280,7 @@ const accessDeniedMessage = (code: string, message: string): string => {
 
 /**
  * Exchange the refresh token for a new set of credentials. The call is
- * authorised by the DPoP proof, but the generated operation still requires
- * a `Credentials` service, so a placeholder identity is supplied; only its
- * region is used.
+ * authorised by the DPoP proof.
  */
 const refresh = (
   loginSession: string,
@@ -293,13 +302,10 @@ const refresh = (
       tokenInput: {
         clientId: token.clientId,
         grantType: "refresh_token",
-        refreshToken: token.refreshToken,
+        refreshToken: Redacted.make(token.refreshToken),
       },
     }).pipe(
-      Effect.provideService(
-        Credentials,
-        Effect.succeed(fromAwsCredentialIdentity({ accessKeyId: "", secretAccessKey: "" }, region)),
-      ),
+      withDefaultRegion(region),
       withDpop(proof),
       withHttpClient,
       Effect.flatMap((response) => {
@@ -309,10 +315,13 @@ const refresh = (
         // Lenient response validation passes a malformed body through as read.
         const accessToken = output.accessToken as Partial<typeof output.accessToken> | undefined;
         const expiry = new Date(Date.now() + (output.expiresIn || 900) * 1000);
+        // The secret members arrive as Redacted.
+        const secretAccessKey = accessToken?.secretAccessKey && reveal(accessToken.secretAccessKey);
+        const sessionToken = accessToken?.sessionToken && reveal(accessToken.sessionToken);
         if (
           typeof accessToken?.accessKeyId !== "string" ||
-          typeof accessToken.secretAccessKey !== "string" ||
-          typeof accessToken.sessionToken !== "string" ||
+          typeof secretAccessKey !== "string" ||
+          typeof sessionToken !== "string" ||
           Number.isNaN(expiry.getTime())
         ) {
           return Effect.fail(
@@ -324,11 +333,11 @@ const refresh = (
           accessToken: {
             ...token.accessToken,
             accessKeyId: accessToken.accessKeyId,
-            secretAccessKey: accessToken.secretAccessKey,
-            sessionToken: accessToken.sessionToken,
+            secretAccessKey,
+            sessionToken,
             expiresAt: expiry.toISOString(),
           },
-          refreshToken: unredact(output.refreshToken),
+          refreshToken: reveal(output.refreshToken),
         };
         return Effect.succeed(updated);
       }),
@@ -345,7 +354,12 @@ const refresh = (
             expiresAt(token) > Date.now()
             ? Effect.succeed(undefined)
             : Effect.fail(
-                invalidToken(`Failed to refresh the login token: ${String(cause)}.`, cause),
+                cause._tag === "AWS::CredentialSourceError"
+                  ? cause
+                  : invalidToken(
+                      `Failed to refresh the login token: ${cause._tag}${cause.message ? `: ${cause.message}` : ""}.`,
+                      cause,
+                    ),
               ),
       ),
     );
@@ -378,7 +392,7 @@ export const loginCredentialsSource = (
   options: FromLoginCredentialsOptions = {},
 ): CredentialSource =>
   Effect.gen(function* () {
-    const profileName = getProfileName(options.profile);
+    const profileName = yield* getProfileName(options.profile);
     const profiles = yield* loadProfiles();
     const profile = profiles[profileName];
     const loginSession = profile?.login_session;

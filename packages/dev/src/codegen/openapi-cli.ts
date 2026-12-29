@@ -13,6 +13,7 @@
  * `scripts/generate.ts` compiles the already-patched models and does not
  * apply patches.
  */
+
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import { writeModel } from "./models.ts";

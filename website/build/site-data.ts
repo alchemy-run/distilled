@@ -1,13 +1,14 @@
 /**
  * Everything the site renders that comes from the repository rather than
  * from copy: the package catalogue, per-package spec-patch statistics, the
- * benchmark artifacts and the list of packages Alchemy runs on.
+ * benchmark artifacts and the projects that use each package.
  *
  * `collectSiteData` runs once per build (see `plugin.ts`). Each page gets its
  * own slice as a virtual module (`site:home`, `site:shame`, `site:bench`) so a
  * route's client chunk only carries the data it renders; the brand marks are
  * written out once as an SVG sprite and referenced by `<use>`.
  */
+
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -20,6 +21,7 @@ import {
 } from "./bench-data.ts";
 import { groupPackages, readPackages, SEARCH_HINTS } from "./packages.ts";
 import { readPatchStats, type PatchStats } from "./patch-stats.ts";
+import { ALCHEMY, readUsedBy, type Consumer } from "./used-by.ts";
 
 // ───────────── Shapes the pages import ─────────────
 
@@ -34,13 +36,15 @@ export interface ProviderStats {
   readonly operations: number;
   /** Fixes per 100 SDK operations; `null` when there are no operations. */
   readonly per100: number | null;
-  /** Imported by Alchemy on `main`. */
+  /** At least one project in `usedBy`. */
   readonly used: boolean;
+  /** Alchemy, if it imports the package on `main`, then `data/used-by.json`. */
+  readonly usedBy: ReadonlyArray<Consumer>;
   /** Place on the wall of shame, worst first; `null` when never patched. */
   readonly rank: number | null;
   /** How many providers are ranked, so `rank` reads as "N of <ranked>". */
   readonly ranked: number;
-  /** Never patched and Alchemy runs on it — the honour roll. */
+  /** Never patched and used by a project — the honour roll. */
   readonly honour: boolean;
 }
 
@@ -95,8 +99,8 @@ export interface RankedPackage extends PatchStats {
   readonly name: string;
   readonly short: string;
   readonly hasIcon: boolean;
-  /** Imported by Alchemy on `main`. */
   readonly used: boolean;
+  readonly usedBy: ReadonlyArray<Consumer>;
 }
 
 export interface ShameData {
@@ -109,7 +113,7 @@ export interface ShameData {
   };
   /** Patched packages, worst first. */
   readonly offenders: ReadonlyArray<RankedPackage>;
-  /** Zero patches and used in Alchemy, most operations first. */
+  /** Zero patches and used by a project, most operations first. */
   readonly honour: ReadonlyArray<RankedPackage>;
   /** Zero patches, no consumer yet. */
   readonly unproven: ReadonlyArray<RankedPackage>;
@@ -187,7 +191,7 @@ const spriteOf = (icons: Record<string, BrandIcon>): string =>
  * files. Rates come from the providers Alchemy uses, so they reflect real use.
  */
 const factsOf = (ranked: ReadonlyArray<RankedPackage>): Fact[] => {
-  const used = ranked.filter((s) => s.used);
+  const used = ranked.filter((s) => s.usedBy.includes(ALCHEMY));
   const usedPatched = used.filter((s) => s.fixes > 0).length;
   const fixes = ranked.reduce((n, s) => n + s.fixes, 0);
   const patchedAll = ranked.filter((s) => s.fixes > 0).length;
@@ -240,16 +244,17 @@ const shameOf = (
     .filter((s) => s.fixes > 0)
     .sort((a, b) => (b.per100 ?? 0) - (a.per100 ?? 0) || b.fixes - a.fixes);
   const zeroPatch = ranked.filter((s) => s.fixes === 0).sort((a, b) => b.operations - a.operations);
+  const honour = zeroPatch.filter((s) => s.used);
   return {
     alchemy,
     totals: {
       fixes: ranked.reduce((n, s) => n + s.fixes, 0),
       files: ranked.reduce((n, s) => n + s.files, 0),
       patched: offenders.length,
-      clean: zeroPatch.filter((s) => s.used).length,
+      clean: honour.length,
     },
     offenders,
-    honour: zeroPatch.filter((s) => s.used),
+    honour,
     unproven: zeroPatch.filter((s) => !s.used),
     card: cardOf(websiteRoot, "shame"),
   };
@@ -270,17 +275,16 @@ const collect = async (websiteRoot: string): Promise<SiteData> => {
   const packagesDir = join(repoRoot, "packages");
   const dataDir = join(websiteRoot, "build", "data");
 
-  const [packages, alchemy, icons, runtime, bundle] = await Promise.all([
+  const [packages, alchemy, listed, icons, runtime, bundle] = await Promise.all([
     readPackages(packagesDir),
     readAlchemyUsage(join(dataDir, "alchemy-providers.json")),
+    readUsedBy(join(dataDir, "used-by.json")),
     readBrandIcons(websiteRoot),
     readRuntimeBench(repoRoot),
     readBundleBench(repoRoot),
   ]);
-  const used = new Set(alchemy.used);
+  const inAlchemy = new Set(alchemy.used);
 
-  // Nothing is on the honour roll yet — every provider Alchemy runs on has
-  // needed at least one patch — so that treatment has no live example.
   // `DISTILLED_HONOUR=<dir>` pretends one provider qualifies, consistently
   // everywhere the numbers are read. For looking at it locally, never CI.
   const pretend = process.env.DISTILLED_HONOUR;
@@ -288,6 +292,10 @@ const collect = async (websiteRoot: string): Promise<SiteData> => {
   const stats = await Promise.all(
     packages.map(async (pkg) => {
       const patch = await readPatchStats(packagesDir, pkg.dir);
+      const usedBy = [
+        ...(inAlchemy.has(pkg.dir) || pkg.dir === pretend ? [ALCHEMY] : []),
+        ...(listed[pkg.dir] ?? []),
+      ];
       return {
         ...patch,
         ...(pkg.dir === pretend
@@ -301,7 +309,8 @@ const collect = async (websiteRoot: string): Promise<SiteData> => {
         name: pkg.name,
         short: pkg.short,
         hasIcon: pkg.dir in icons,
-        used: used.has(pkg.dir) || pkg.dir === pretend,
+        used: usedBy.length > 0,
+        usedBy,
       };
     }),
   );
@@ -322,6 +331,7 @@ const collect = async (websiteRoot: string): Promise<SiteData> => {
       operations: s.operations,
       per100: s.per100,
       used: s.used,
+      usedBy: s.usedBy,
       rank: rankOf.get(dir) ?? null,
       ranked: shame.offenders.length,
       honour: s.fixes === 0 && s.used,

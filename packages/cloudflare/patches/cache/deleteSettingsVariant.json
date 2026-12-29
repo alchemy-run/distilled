@@ -1,0 +1,17 @@
+{
+  "description": "Align cache#VariantsDelete with distilled cloudflare/cache deleteVariant",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.cache#DeleteSettingsVariant/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.cache#VariantsNotConfigured"
+        },
+        {
+          "target": "com.cloudflare.cache#Forbidden"
+        }
+      ]
+    }
+  ]
+}

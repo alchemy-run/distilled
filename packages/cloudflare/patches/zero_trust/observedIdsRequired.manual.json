@@ -1,5 +1,5 @@
 {
-  "description": "these responses always carry the resource id (consumer-proven)",
+  "description": "These responses always carry the resource id (consumer-proven, per the patch the SDK carried before the OpenAPI move). openapi.json leaves id optional on the Access bookmark, WARP connector and Access service token responses.",
   "patches": [
     {
       "op": "add",
@@ -18,32 +18,13 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateTunnelWarpConnectorResponse/members/id/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessServiceTokensGetAServiceTokenResponse/members/id/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#PatchTunnelWarpConnectorResponse/members/id/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessServiceTokensGetAServiceTokenResponse/members/id/traits/smithy.api#required",
       "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#GetTunnelWarpConnectorResponse/members/id/traits/smithy.api#required",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessServiceTokenForAccountResponse/members/id/traits",
-      "value": {
-        "smithy.api#required": {}
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessServiceTokenForZoneResponse/members/id/traits",
-      "value": {
-        "smithy.api#required": {}
-      }
     }
   ]
 }

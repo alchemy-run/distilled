@@ -27,6 +27,7 @@
  * typed error class carrying the parsed `body`. 401/429/500/503 stay on the
  * shared status classes.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";

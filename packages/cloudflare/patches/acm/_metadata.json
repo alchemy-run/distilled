@@ -14,16 +14,6 @@
         "uploadedOn": "uploaded_on",
         "validityPeriod": "validity_period"
       }
-    },
-    {
-      "op": "add",
-      "path": "/metadata/opAliases",
-      "value": [
-        {
-          "alias": "editTotalTl",
-          "target": "updateTotalTl"
-        }
-      ]
     }
   ]
 }

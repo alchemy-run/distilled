@@ -1,0 +1,20 @@
+{
+  "description": "Align d1#DatabaseEdit with distilled cloudflare/d1 patchDatabase",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.d1#EditD1/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.d1#InvalidObjectIdentifier"
+        },
+        {
+          "target": "com.cloudflare.d1#InternalError"
+        },
+        {
+          "target": "com.cloudflare.d1#DatabaseNotFound"
+        }
+      ]
+    }
+  ]
+}

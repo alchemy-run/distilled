@@ -1,0 +1,103 @@
+{
+  "description": "openapi.json leaves out PUT /accounts/{account_id}/registrar/domains/{domain_name}, which the SDK exported as putDomain before the OpenAPI move. Evidence: the official docs page frozen in specs/spec-mirror-cloudflare/specs/api/resources/registrar/subresources/domains/methods/update/index.md. An unauthenticated call on 2026-12-13 answers 9106 on PUT …/registrar/domains/{domain_name}; a made-up route under the same prefix (GET …/registrar/no-such-route-xyz) answers 9106 too, so the probe cannot tell whether the route still exists. Not proven gone. Operation and shapes copied from the SDK's model before the move, so the export name and types stay the same.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.registrar#PutDomain",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.cloudflare.registrar#PutDomainRequest"
+        },
+        "output": {
+          "target": "com.cloudflare.registrar#PutDomainResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "PUT",
+            "uri": "/accounts/{account_id}/registrar/domains/{domain_name}",
+            "code": 200
+          },
+          "smithy.api#documentation": "Updates an individual domain.",
+          "smithy.api#idempotent": {}
+        },
+        "errors": [
+          {
+            "target": "com.cloudflare.registrar#RegistrarDomainNotOwned"
+          },
+          {
+            "target": "com.cloudflare.registrar#RegistrarUpdateNotAllowed"
+          },
+          {
+            "target": "com.cloudflare.registrar#Forbidden"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.registrar#PutDomainRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "account_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Identifier.",
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {}
+            }
+          },
+          "domain_name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Provides a fully qualified domain name (FQDN), including the extension (e.g., `example.com`, `mybrand.app`). The domain name uniquely identifies a registration. Cloudflare permits only one registration per domain, making the domain name a natural idempotency key for registration requests.",
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {}
+            }
+          },
+          "auto_renew": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Auto-renew controls whether subscription is automatically renewed upon domain expiration."
+            }
+          },
+          "locked": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Shows whether a registrar lock is in place for a domain."
+            }
+          },
+          "privacy": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Privacy option controls redacting WHOIS information."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.registrar#PutDomainResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "result": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "com.cloudflare.protocols#envelopePayload": {},
+              "smithy.api#documentation": "The unwrapped `result` payload of the v4 response envelope."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    }
+  ]
+}

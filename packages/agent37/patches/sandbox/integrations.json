@@ -1,0 +1,21 @@
+{
+  "description": "Integration facts the page gives in prose (https://www.agent37.com/docs/agents-api/integrations). The app catalog pages by cursor: \"`GET /v1/instances/{id}/integrations/toolkits` lists the apps you can connect, newest-relevant first, paginated by cursor\", with `limit` (\"Page size, clamped to `1`–`24`.\"), `items` (\"The page of toolkits.\"), `cursor` (\"The `nextCursor` from a previous page. Omit for the first page.\") and `nextCursor` (\"Pass back as `cursor` to fetch the next page. `null` on the last page.\"); the converter's detection does not recognise `nextCursor`. A connection's `statusReason` is text: \"`statusReason` is Composio's explanation when `status` is not `ACTIVE`, such as `\\\"Authorization was denied at the provider (provider_error: access_denied)\\\"` [...] and `null` otherwise.\"",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#ListInstanceIntegrationToolkits/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "nextCursor",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#IntegrationConnection/members/statusReason/target",
+      "value": "smithy.api#String"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Align fraud#Update with distilled cloudflare/fraud putFraud",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.fraud#UpdateFraud/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.fraud#Forbidden"
+        },
+        {
+          "target": "com.cloudflare.fraud#FraudDetectionNotEntitled"
+        }
+      ]
+    }
+  ]
+}

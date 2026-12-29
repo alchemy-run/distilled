@@ -1,0 +1,16 @@
+{
+  "description": "Align memberships#List with distilled cloudflare/memberships listMemberships",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.user#ListMemberships/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "resultInfo.page",
+        "items": "result",
+        "pageSize": "perPage"
+      }
+    }
+  ]
+}

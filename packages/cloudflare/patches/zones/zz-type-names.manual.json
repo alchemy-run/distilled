@@ -1,0 +1,15 @@
+{
+  "description": "Name one per-hostname TLS setting. openapi.json defines the items of GET /zones/{zone_id}/hostnames/settings/{setting_id} inline, so the SDK named them `GetHostnameSettingsTlsResponseResultItem`; they are now `HostnameTlsSetting`.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.zones#GetHostnameSettingsTlsResponseBodyList/member/target",
+      "value": "com.cloudflare.zones#HostnameTlsSetting"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zones#GetHostnameSettingsTlsResponseBodyItem",
+      "path": "/shapes/com.cloudflare.zones#HostnameTlsSetting"
+    }
+  ]
+}

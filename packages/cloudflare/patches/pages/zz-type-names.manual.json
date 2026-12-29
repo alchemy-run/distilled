@@ -1,0 +1,35 @@
+{
+  "description": "Name the Pages project deployment configs once. The create, get, edit, connect-source and disconnect-source responses each carry an identical inline `deployment_configs` object; the generator merged the copies under the first name it met, `ConnectSourceResponseDeploymentConfigs`, so getPage callers read a type named after another operation. All five responses now point at `ProjectDeploymentConfigs`.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.pages#CreatePageResponse/members/deployment_configs/target",
+      "value": "com.cloudflare.pages#ProjectDeploymentConfigs"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.pages#GetPageResponse/members/deployment_configs/target",
+      "value": "com.cloudflare.pages#ProjectDeploymentConfigs"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.pages#EditPageResponse/members/deployment_configs/target",
+      "value": "com.cloudflare.pages#ProjectDeploymentConfigs"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.pages#ConnectSourceResponse/members/deployment_configs/target",
+      "value": "com.cloudflare.pages#ProjectDeploymentConfigs"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.pages#DisconnectSourceResponse/members/deployment_configs/target",
+      "value": "com.cloudflare.pages#ProjectDeploymentConfigs"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.pages#CreatePageResponseDeploymentConfigs",
+      "path": "/shapes/com.cloudflare.pages#ProjectDeploymentConfigs"
+    }
+  ]
+}

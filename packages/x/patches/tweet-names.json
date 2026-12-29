@@ -1,0 +1,4795 @@
+{
+  "description": "Use the names X API v2 takes and answers with on its `/2/tweets` and `/2/users` routes. X's OpenAPI document (2.175) renames them after Posts: the `tweet.fields` query parameter is `post.fields`, and the Post, User, DM event, `includes` and counts objects carry `referenced_posts`, `edit_history_post_ids`, `note_post`, `repost_count`, `pinned_post_id`, `most_recent_post_id`, `post_count`, `total_post_count` and `includes.posts`. X's reference names them `tweet.fields`, `referenced_tweets`, `edit_history_tweet_ids`, `note_tweet`, `retweet_count`, `pinned_tweet_id`, `most_recent_tweet_id`, `tweet_count`, `total_tweet_count` and `includes.tweets`: the data dictionary (https://docs.x.com/x-api/fundamentals/data-dictionary), the fields and expansions guides (https://docs.x.com/x-api/fundamentals/fields, https://docs.x.com/x-api/fundamentals/expansions), the edit guide (https://docs.x.com/x-api/fundamentals/edit-posts), the counts quickstart (https://docs.x.com/x-api/posts/counts/quickstart), the consistency page (https://docs.x.com/x-api/fundamentals/consistency: \"`retweet_count`, not `repost_count` in fields\") and X's samples (https://github.com/xdevplatform/samples, `tweet.fields` throughout). The same document keeps the tweet names on its streaming operations (`tweet.fields`, `referenced_tweets`, `pinned_tweet_id`). With the spec's names a lookup asking for `public_metrics` fails decoding on the required `post_count` / `repost_count`, and the referenced, pinned and expanded posts are dropped. The member `post_fields` becomes `tweet_fields`, as on the streams. The fields and expansions lists get the tweet names too, with the `tweet.fields` values X's list has and these lists lost (`author_id`, `in_reply_to_user_id`, `referenced_tweets`, `edit_history_tweet_ids`), `pinned_tweet_id` and `most_recent_tweet_id` in `user.fields`, `referenced_tweets` in `dm_event.fields`, and `referenced_tweets.id` for the `referenced_posts` expansion.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetBotsRequest/members/post_fields",
+      "path": "/shapes/com.x#GetBotsRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetBotsRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetChatModeratorsRequest/members/post_fields",
+      "path": "/shapes/com.x#GetChatModeratorsRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetChatModeratorsRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetChatGroupAdminRequestsRequest/members/post_fields",
+      "path": "/shapes/com.x#GetChatGroupAdminRequestsRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetChatGroupAdminRequestsRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetDirectMessagesEventsByParticipantIdRequest/members/post_fields",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByParticipantIdRequest/members/tweet_fields",
+      "before": "media_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByParticipantIdRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetDirectMessagesEventsByConversationIdRequest/members/post_fields",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByConversationIdRequest/members/tweet_fields",
+      "before": "media_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByConversationIdRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetDirectMessagesEventsRequest/members/post_fields",
+      "path": "/shapes/com.x#GetDirectMessagesEventsRequest/members/tweet_fields",
+      "before": "media_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetDirectMessagesEventsRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetDirectMessagesEventsByIdRequest/members/post_fields",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByIdRequest/members/tweet_fields",
+      "before": "media_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByIdRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetListsFollowersRequest/members/post_fields",
+      "path": "/shapes/com.x#GetListsFollowersRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetListsFollowersRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetListsMembersRequest/members/post_fields",
+      "path": "/shapes/com.x#GetListsMembersRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetListsMembersRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetListsPostsRequest/members/post_fields",
+      "path": "/shapes/com.x#GetListsPostsRequest/members/tweet_fields",
+      "before": "expansions"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetListsPostsRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#SearchEligiblePostsRequest/members/post_fields",
+      "path": "/shapes/com.x#SearchEligiblePostsRequest/members/tweet_fields",
+      "before": "expansions"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#SearchEligiblePostsRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetSpacesBuyersRequest/members/post_fields",
+      "path": "/shapes/com.x#GetSpacesBuyersRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetSpacesBuyersRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetSpacesPostsRequest/members/post_fields",
+      "path": "/shapes/com.x#GetSpacesPostsRequest/members/tweet_fields",
+      "before": "expansions"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetSpacesPostsRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsByIdsRequest/members/post_fields",
+      "path": "/shapes/com.x#GetPostsByIdsRequest/members/tweet_fields",
+      "before": "expansions"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsByIdsRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#SearchPostsAllRequest/members/post_fields",
+      "path": "/shapes/com.x#SearchPostsAllRequest/members/tweet_fields",
+      "before": "expansions"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#SearchPostsAllRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#SearchPostsRecentRequest/members/post_fields",
+      "path": "/shapes/com.x#SearchPostsRecentRequest/members/tweet_fields",
+      "before": "expansions"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#SearchPostsRecentRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsByIdRequest/members/post_fields",
+      "path": "/shapes/com.x#GetPostsByIdRequest/members/tweet_fields",
+      "before": "expansions"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsByIdRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsLikingUsersRequest/members/post_fields",
+      "path": "/shapes/com.x#GetPostsLikingUsersRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsLikingUsersRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsQuotedPostsRequest/members/post_fields",
+      "path": "/shapes/com.x#GetPostsQuotedPostsRequest/members/tweet_fields",
+      "before": "expansions"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsQuotedPostsRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsRepostedByRequest/members/post_fields",
+      "path": "/shapes/com.x#GetPostsRepostedByRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsRepostedByRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsRepostsRequest/members/post_fields",
+      "path": "/shapes/com.x#GetPostsRepostsRequest/members/tweet_fields",
+      "before": "expansions"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsRepostsRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersByIdsRequest/members/post_fields",
+      "path": "/shapes/com.x#GetUsersByIdsRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersByIdsRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersByUsernamesRequest/members/post_fields",
+      "path": "/shapes/com.x#GetUsersByUsernamesRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersByUsernamesRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersByUsernameRequest/members/post_fields",
+      "path": "/shapes/com.x#GetUsersByUsernameRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersByUsernameRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersMeRequest/members/post_fields",
+      "path": "/shapes/com.x#GetUsersMeRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersMeRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersMeFollowersRequest/members/post_fields",
+      "path": "/shapes/com.x#GetUsersMeFollowersRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersMeFollowersRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersMeFollowingRequest/members/post_fields",
+      "path": "/shapes/com.x#GetUsersMeFollowingRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersMeFollowingRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersRepostsOfMeRequest/members/post_fields",
+      "path": "/shapes/com.x#GetUsersRepostsOfMeRequest/members/tweet_fields",
+      "before": "expansions"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersRepostsOfMeRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#SearchUsersRequest/members/post_fields",
+      "path": "/shapes/com.x#SearchUsersRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#SearchUsersRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersByIdRequest/members/post_fields",
+      "path": "/shapes/com.x#GetUsersByIdRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersByIdRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersAffiliatesRequest/members/post_fields",
+      "path": "/shapes/com.x#GetUsersAffiliatesRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersAffiliatesRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersBlockingRequest/members/post_fields",
+      "path": "/shapes/com.x#GetUsersBlockingRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersBlockingRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersBookmarksRequest/members/post_fields",
+      "path": "/shapes/com.x#GetUsersBookmarksRequest/members/tweet_fields",
+      "before": "expansions"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersBookmarksRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersFollowersRequest/members/post_fields",
+      "path": "/shapes/com.x#GetUsersFollowersRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersFollowersRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersFollowingRequest/members/post_fields",
+      "path": "/shapes/com.x#GetUsersFollowingRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersFollowingRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersLikedPostsRequest/members/post_fields",
+      "path": "/shapes/com.x#GetUsersLikedPostsRequest/members/tweet_fields",
+      "before": "expansions"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersLikedPostsRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersMentionsRequest/members/post_fields",
+      "path": "/shapes/com.x#GetUsersMentionsRequest/members/tweet_fields",
+      "before": "expansions"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersMentionsRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersMutingRequest/members/post_fields",
+      "path": "/shapes/com.x#GetUsersMutingRequest/members/tweet_fields"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersMutingRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersTimelineRequest/members/post_fields",
+      "path": "/shapes/com.x#GetUsersTimelineRequest/members/tweet_fields",
+      "before": "expansions"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersTimelineRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersPostsRequest/members/post_fields",
+      "path": "/shapes/com.x#GetUsersPostsRequest/members/tweet_fields",
+      "before": "expansions"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersPostsRequest/members/tweet_fields/traits/smithy.api#httpQuery",
+      "value": "tweet.fields"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetBotsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetBotsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetBotsRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#GetBotsRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetBotsRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetBotsRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#GetBotsRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetBotsRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetBotsRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetBotsRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetBotsRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetBotsRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetBotsRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetBotsRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetBotsRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatModeratorsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatModeratorsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetChatModeratorsRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#GetChatModeratorsRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetChatModeratorsRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetChatModeratorsRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#GetChatModeratorsRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetChatModeratorsRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetChatModeratorsRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetChatModeratorsRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetChatModeratorsRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatModeratorsRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatModeratorsRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatModeratorsRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatModeratorsRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatMutedUsersRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatMutedUsersRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetBroadcastChatRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetBroadcastChatRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#ListScheduledCallsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#ListScheduledCallsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetScheduledCallRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetScheduledCallRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetCallRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetCallRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatConversationsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatConversationsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatConversationRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatConversationRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatGroupAdminRequestsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatGroupAdminRequestsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetChatGroupAdminRequestsRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#GetChatGroupAdminRequestsRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetChatGroupAdminRequestsRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetChatGroupAdminRequestsRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#GetChatGroupAdminRequestsRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetChatGroupAdminRequestsRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetChatGroupAdminRequestsRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetChatGroupAdminRequestsRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetChatGroupAdminRequestsRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatGroupAdminRequestsRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatGroupAdminRequestsRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatGroupAdminRequestsRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatGroupAdminRequestsRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByParticipantIdRequestDmEventFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "TEXT"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetDirectMessagesEventsByParticipantIdRequestExpansionsItem/members/REFERENCED_POSTS",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByParticipantIdRequestExpansionsItem/members/REFERENCED_TWEETS_ID",
+      "before": "SENDER_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByParticipantIdRequestExpansionsItem/members/REFERENCED_TWEETS_ID/traits/smithy.api#enumValue",
+      "value": "referenced_tweets.id"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByParticipantIdRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByParticipantIdRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetDirectMessagesEventsByParticipantIdRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByParticipantIdRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByParticipantIdRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByParticipantIdRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByParticipantIdRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByParticipantIdRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByParticipantIdRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByConversationIdRequestDmEventFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "TEXT"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetDirectMessagesEventsByConversationIdRequestExpansionsItem/members/REFERENCED_POSTS",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByConversationIdRequestExpansionsItem/members/REFERENCED_TWEETS_ID",
+      "before": "SENDER_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByConversationIdRequestExpansionsItem/members/REFERENCED_TWEETS_ID/traits/smithy.api#enumValue",
+      "value": "referenced_tweets.id"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByConversationIdRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByConversationIdRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetDirectMessagesEventsByConversationIdRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByConversationIdRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByConversationIdRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByConversationIdRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByConversationIdRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByConversationIdRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByConversationIdRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsRequestDmEventFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "TEXT"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetDirectMessagesEventsRequestExpansionsItem/members/REFERENCED_POSTS",
+      "path": "/shapes/com.x#GetDirectMessagesEventsRequestExpansionsItem/members/REFERENCED_TWEETS_ID",
+      "before": "SENDER_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetDirectMessagesEventsRequestExpansionsItem/members/REFERENCED_TWEETS_ID/traits/smithy.api#enumValue",
+      "value": "referenced_tweets.id"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetDirectMessagesEventsRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetDirectMessagesEventsRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetDirectMessagesEventsRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByIdRequestDmEventFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "TEXT"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetDirectMessagesEventsByIdRequestExpansionsItem/members/REFERENCED_POSTS",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByIdRequestExpansionsItem/members/REFERENCED_TWEETS_ID",
+      "before": "SENDER_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByIdRequestExpansionsItem/members/REFERENCED_TWEETS_ID/traits/smithy.api#enumValue",
+      "value": "referenced_tweets.id"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByIdRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByIdRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetDirectMessagesEventsByIdRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByIdRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByIdRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByIdRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByIdRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByIdRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByIdRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsByIdRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsByIdRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsFollowersRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsFollowersRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetListsFollowersRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#GetListsFollowersRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetListsFollowersRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetListsFollowersRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#GetListsFollowersRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetListsFollowersRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetListsFollowersRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetListsFollowersRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetListsFollowersRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsFollowersRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsFollowersRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsFollowersRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsFollowersRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsMembersRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsMembersRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetListsMembersRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#GetListsMembersRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetListsMembersRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetListsMembersRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#GetListsMembersRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetListsMembersRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetListsMembersRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetListsMembersRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetListsMembersRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsMembersRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsMembersRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsMembersRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsMembersRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetListsPostsRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetListsPostsRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetListsPostsRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsPostsRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsPostsRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsPostsRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsPostsRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetListsPostsRequestExpansionsItem/members/EDIT_HISTORY_POST_IDS",
+      "path": "/shapes/com.x#GetListsPostsRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "before": "ENTITIES_MENTIONS_USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetListsPostsRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS/traits/smithy.api#enumValue",
+      "value": "edit_history_tweet_ids"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetListsPostsRequestExpansionsItem/members/REFERENCED_POSTS",
+      "path": "/shapes/com.x#GetListsPostsRequestExpansionsItem/members/REFERENCED_TWEETS_ID",
+      "before": "USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetListsPostsRequestExpansionsItem/members/REFERENCED_TWEETS_ID/traits/smithy.api#enumValue",
+      "value": "referenced_tweets.id"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsPostsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsPostsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#SearchEligiblePostsRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#SearchEligiblePostsRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#SearchEligiblePostsRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchEligiblePostsRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchEligiblePostsRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchEligiblePostsRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchEligiblePostsRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#SearchEligiblePostsRequestExpansionsItem/members/EDIT_HISTORY_POST_IDS",
+      "path": "/shapes/com.x#SearchEligiblePostsRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "before": "ENTITIES_MENTIONS_USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#SearchEligiblePostsRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS/traits/smithy.api#enumValue",
+      "value": "edit_history_tweet_ids"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#SearchEligiblePostsRequestExpansionsItem/members/REFERENCED_POSTS",
+      "path": "/shapes/com.x#SearchEligiblePostsRequestExpansionsItem/members/REFERENCED_TWEETS_ID",
+      "before": "USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#SearchEligiblePostsRequestExpansionsItem/members/REFERENCED_TWEETS_ID/traits/smithy.api#enumValue",
+      "value": "referenced_tweets.id"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchEligiblePostsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchEligiblePostsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSpacesByIdsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSpacesByIdsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSpacesByCreatorIdsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSpacesByCreatorIdsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchSpacesRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchSpacesRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSpacesByIdRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSpacesByIdRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSpacesBuyersRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSpacesBuyersRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetSpacesBuyersRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#GetSpacesBuyersRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetSpacesBuyersRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetSpacesBuyersRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#GetSpacesBuyersRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetSpacesBuyersRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetSpacesBuyersRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetSpacesBuyersRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetSpacesBuyersRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSpacesBuyersRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSpacesBuyersRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSpacesBuyersRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSpacesBuyersRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetSpacesPostsRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetSpacesPostsRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetSpacesPostsRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSpacesPostsRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSpacesPostsRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSpacesPostsRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSpacesPostsRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetSpacesPostsRequestExpansionsItem/members/EDIT_HISTORY_POST_IDS",
+      "path": "/shapes/com.x#GetSpacesPostsRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "before": "ENTITIES_MENTIONS_USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetSpacesPostsRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS/traits/smithy.api#enumValue",
+      "value": "edit_history_tweet_ids"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetSpacesPostsRequestExpansionsItem/members/REFERENCED_POSTS",
+      "path": "/shapes/com.x#GetSpacesPostsRequestExpansionsItem/members/REFERENCED_TWEETS_ID",
+      "before": "USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetSpacesPostsRequestExpansionsItem/members/REFERENCED_TWEETS_ID/traits/smithy.api#enumValue",
+      "value": "referenced_tweets.id"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSpacesPostsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSpacesPostsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsByIdsRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetPostsByIdsRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsByIdsRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsByIdsRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsByIdsRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsByIdsRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsByIdsRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsByIdsRequestExpansionsItem/members/EDIT_HISTORY_POST_IDS",
+      "path": "/shapes/com.x#GetPostsByIdsRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "before": "ENTITIES_MENTIONS_USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsByIdsRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS/traits/smithy.api#enumValue",
+      "value": "edit_history_tweet_ids"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsByIdsRequestExpansionsItem/members/REFERENCED_POSTS",
+      "path": "/shapes/com.x#GetPostsByIdsRequestExpansionsItem/members/REFERENCED_TWEETS_ID",
+      "before": "USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsByIdsRequestExpansionsItem/members/REFERENCED_TWEETS_ID/traits/smithy.api#enumValue",
+      "value": "referenced_tweets.id"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsByIdsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsByIdsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#SearchPostsAllRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#SearchPostsAllRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#SearchPostsAllRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchPostsAllRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchPostsAllRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchPostsAllRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchPostsAllRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#SearchPostsAllRequestExpansionsItem/members/EDIT_HISTORY_POST_IDS",
+      "path": "/shapes/com.x#SearchPostsAllRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "before": "ENTITIES_MENTIONS_USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#SearchPostsAllRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS/traits/smithy.api#enumValue",
+      "value": "edit_history_tweet_ids"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#SearchPostsAllRequestExpansionsItem/members/REFERENCED_POSTS",
+      "path": "/shapes/com.x#SearchPostsAllRequestExpansionsItem/members/REFERENCED_TWEETS_ID",
+      "before": "USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#SearchPostsAllRequestExpansionsItem/members/REFERENCED_TWEETS_ID/traits/smithy.api#enumValue",
+      "value": "referenced_tweets.id"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchPostsAllRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchPostsAllRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#SearchPostsRecentRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#SearchPostsRecentRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#SearchPostsRecentRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchPostsRecentRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchPostsRecentRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchPostsRecentRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchPostsRecentRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#SearchPostsRecentRequestExpansionsItem/members/EDIT_HISTORY_POST_IDS",
+      "path": "/shapes/com.x#SearchPostsRecentRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "before": "ENTITIES_MENTIONS_USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#SearchPostsRecentRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS/traits/smithy.api#enumValue",
+      "value": "edit_history_tweet_ids"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#SearchPostsRecentRequestExpansionsItem/members/REFERENCED_POSTS",
+      "path": "/shapes/com.x#SearchPostsRecentRequestExpansionsItem/members/REFERENCED_TWEETS_ID",
+      "before": "USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#SearchPostsRecentRequestExpansionsItem/members/REFERENCED_TWEETS_ID/traits/smithy.api#enumValue",
+      "value": "referenced_tweets.id"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchPostsRecentRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchPostsRecentRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsByIdRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetPostsByIdRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsByIdRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsByIdRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsByIdRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsByIdRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsByIdRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsByIdRequestExpansionsItem/members/EDIT_HISTORY_POST_IDS",
+      "path": "/shapes/com.x#GetPostsByIdRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "before": "ENTITIES_MENTIONS_USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsByIdRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS/traits/smithy.api#enumValue",
+      "value": "edit_history_tweet_ids"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsByIdRequestExpansionsItem/members/REFERENCED_POSTS",
+      "path": "/shapes/com.x#GetPostsByIdRequestExpansionsItem/members/REFERENCED_TWEETS_ID",
+      "before": "USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsByIdRequestExpansionsItem/members/REFERENCED_TWEETS_ID/traits/smithy.api#enumValue",
+      "value": "referenced_tweets.id"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsByIdRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsByIdRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsLikingUsersRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsLikingUsersRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsLikingUsersRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#GetPostsLikingUsersRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsLikingUsersRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsLikingUsersRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#GetPostsLikingUsersRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsLikingUsersRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsLikingUsersRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetPostsLikingUsersRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsLikingUsersRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsLikingUsersRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsLikingUsersRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsLikingUsersRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsLikingUsersRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsQuotedPostsRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetPostsQuotedPostsRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsQuotedPostsRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsQuotedPostsRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsQuotedPostsRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsQuotedPostsRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsQuotedPostsRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsQuotedPostsRequestExpansionsItem/members/EDIT_HISTORY_POST_IDS",
+      "path": "/shapes/com.x#GetPostsQuotedPostsRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "before": "ENTITIES_MENTIONS_USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsQuotedPostsRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS/traits/smithy.api#enumValue",
+      "value": "edit_history_tweet_ids"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsQuotedPostsRequestExpansionsItem/members/REFERENCED_POSTS",
+      "path": "/shapes/com.x#GetPostsQuotedPostsRequestExpansionsItem/members/REFERENCED_TWEETS_ID",
+      "before": "USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsQuotedPostsRequestExpansionsItem/members/REFERENCED_TWEETS_ID/traits/smithy.api#enumValue",
+      "value": "referenced_tweets.id"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsQuotedPostsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsQuotedPostsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsRepostedByRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsRepostedByRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsRepostedByRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#GetPostsRepostedByRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsRepostedByRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsRepostedByRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#GetPostsRepostedByRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsRepostedByRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsRepostedByRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetPostsRepostedByRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsRepostedByRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsRepostedByRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsRepostedByRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsRepostedByRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsRepostedByRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsRepostsRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetPostsRepostsRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsRepostsRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsRepostsRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsRepostsRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsRepostsRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsRepostsRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsRepostsRequestExpansionsItem/members/EDIT_HISTORY_POST_IDS",
+      "path": "/shapes/com.x#GetPostsRepostsRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "before": "ENTITIES_MENTIONS_USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsRepostsRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS/traits/smithy.api#enumValue",
+      "value": "edit_history_tweet_ids"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsRepostsRequestExpansionsItem/members/REFERENCED_POSTS",
+      "path": "/shapes/com.x#GetPostsRepostsRequestExpansionsItem/members/REFERENCED_TWEETS_ID",
+      "before": "USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetPostsRepostsRequestExpansionsItem/members/REFERENCED_TWEETS_ID/traits/smithy.api#enumValue",
+      "value": "referenced_tweets.id"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsRepostsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsRepostsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByIdsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByIdsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersByIdsRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#GetUsersByIdsRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersByIdsRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersByIdsRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#GetUsersByIdsRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersByIdsRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersByIdsRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetUsersByIdsRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersByIdsRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByIdsRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByIdsRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByIdsRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByIdsRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByUsernamesRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByUsernamesRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersByUsernamesRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#GetUsersByUsernamesRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersByUsernamesRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersByUsernamesRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#GetUsersByUsernamesRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersByUsernamesRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersByUsernamesRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetUsersByUsernamesRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersByUsernamesRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByUsernamesRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByUsernamesRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByUsernamesRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByUsernamesRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByUsernameRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByUsernameRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersByUsernameRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#GetUsersByUsernameRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersByUsernameRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersByUsernameRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#GetUsersByUsernameRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersByUsernameRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersByUsernameRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetUsersByUsernameRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersByUsernameRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByUsernameRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByUsernameRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByUsernameRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByUsernameRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMeRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMeRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersMeRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#GetUsersMeRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersMeRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersMeRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#GetUsersMeRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersMeRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersMeRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetUsersMeRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersMeRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMeRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMeRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMeRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMeRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMeFollowersRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMeFollowersRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersMeFollowersRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#GetUsersMeFollowersRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersMeFollowersRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersMeFollowersRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#GetUsersMeFollowersRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersMeFollowersRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersMeFollowersRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetUsersMeFollowersRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersMeFollowersRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMeFollowersRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMeFollowersRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMeFollowersRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMeFollowersRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMeFollowingRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMeFollowingRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersMeFollowingRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#GetUsersMeFollowingRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersMeFollowingRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersMeFollowingRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#GetUsersMeFollowingRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersMeFollowingRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersMeFollowingRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetUsersMeFollowingRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersMeFollowingRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMeFollowingRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMeFollowingRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMeFollowingRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMeFollowingRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersRepostsOfMeRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetUsersRepostsOfMeRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersRepostsOfMeRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersRepostsOfMeRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersRepostsOfMeRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersRepostsOfMeRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersRepostsOfMeRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersRepostsOfMeRequestExpansionsItem/members/EDIT_HISTORY_POST_IDS",
+      "path": "/shapes/com.x#GetUsersRepostsOfMeRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "before": "ENTITIES_MENTIONS_USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersRepostsOfMeRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS/traits/smithy.api#enumValue",
+      "value": "edit_history_tweet_ids"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersRepostsOfMeRequestExpansionsItem/members/REFERENCED_POSTS",
+      "path": "/shapes/com.x#GetUsersRepostsOfMeRequestExpansionsItem/members/REFERENCED_TWEETS_ID",
+      "before": "USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersRepostsOfMeRequestExpansionsItem/members/REFERENCED_TWEETS_ID/traits/smithy.api#enumValue",
+      "value": "referenced_tweets.id"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersRepostsOfMeRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersRepostsOfMeRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchUsersRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchUsersRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#SearchUsersRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#SearchUsersRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#SearchUsersRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#SearchUsersRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#SearchUsersRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#SearchUsersRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#SearchUsersRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#SearchUsersRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#SearchUsersRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchUsersRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchUsersRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchUsersRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchUsersRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByIdRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByIdRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersByIdRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#GetUsersByIdRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersByIdRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersByIdRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#GetUsersByIdRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersByIdRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersByIdRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetUsersByIdRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersByIdRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByIdRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByIdRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByIdRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersByIdRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersAffiliatesRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersAffiliatesRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersAffiliatesRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#GetUsersAffiliatesRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersAffiliatesRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersAffiliatesRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#GetUsersAffiliatesRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersAffiliatesRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersAffiliatesRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetUsersAffiliatesRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersAffiliatesRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersAffiliatesRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersAffiliatesRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersAffiliatesRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersAffiliatesRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersBlockingRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersBlockingRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersBlockingRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#GetUsersBlockingRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersBlockingRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersBlockingRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#GetUsersBlockingRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersBlockingRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersBlockingRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetUsersBlockingRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersBlockingRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersBlockingRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersBlockingRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersBlockingRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersBlockingRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersBookmarksRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetUsersBookmarksRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersBookmarksRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersBookmarksRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersBookmarksRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersBookmarksRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersBookmarksRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersBookmarksRequestExpansionsItem/members/EDIT_HISTORY_POST_IDS",
+      "path": "/shapes/com.x#GetUsersBookmarksRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "before": "ENTITIES_MENTIONS_USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersBookmarksRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS/traits/smithy.api#enumValue",
+      "value": "edit_history_tweet_ids"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersBookmarksRequestExpansionsItem/members/REFERENCED_POSTS",
+      "path": "/shapes/com.x#GetUsersBookmarksRequestExpansionsItem/members/REFERENCED_TWEETS_ID",
+      "before": "USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersBookmarksRequestExpansionsItem/members/REFERENCED_TWEETS_ID/traits/smithy.api#enumValue",
+      "value": "referenced_tweets.id"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersBookmarksRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersBookmarksRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersFollowedListsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersFollowedListsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersFollowersRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersFollowersRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersFollowersRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#GetUsersFollowersRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersFollowersRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersFollowersRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#GetUsersFollowersRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersFollowersRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersFollowersRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetUsersFollowersRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersFollowersRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersFollowersRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersFollowersRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersFollowersRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersFollowersRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersFollowingRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersFollowingRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersFollowingRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#GetUsersFollowingRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersFollowingRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersFollowingRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#GetUsersFollowingRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersFollowingRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersFollowingRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetUsersFollowingRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersFollowingRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersFollowingRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersFollowingRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersFollowingRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersFollowingRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersLikedPostsRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetUsersLikedPostsRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersLikedPostsRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersLikedPostsRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersLikedPostsRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersLikedPostsRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersLikedPostsRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersLikedPostsRequestExpansionsItem/members/EDIT_HISTORY_POST_IDS",
+      "path": "/shapes/com.x#GetUsersLikedPostsRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "before": "ENTITIES_MENTIONS_USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersLikedPostsRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS/traits/smithy.api#enumValue",
+      "value": "edit_history_tweet_ids"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersLikedPostsRequestExpansionsItem/members/REFERENCED_POSTS",
+      "path": "/shapes/com.x#GetUsersLikedPostsRequestExpansionsItem/members/REFERENCED_TWEETS_ID",
+      "before": "USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersLikedPostsRequestExpansionsItem/members/REFERENCED_TWEETS_ID/traits/smithy.api#enumValue",
+      "value": "referenced_tweets.id"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersLikedPostsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersLikedPostsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersListMembershipsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersListMembershipsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersMentionsRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetUsersMentionsRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersMentionsRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMentionsRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMentionsRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMentionsRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMentionsRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersMentionsRequestExpansionsItem/members/EDIT_HISTORY_POST_IDS",
+      "path": "/shapes/com.x#GetUsersMentionsRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "before": "ENTITIES_MENTIONS_USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersMentionsRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS/traits/smithy.api#enumValue",
+      "value": "edit_history_tweet_ids"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersMentionsRequestExpansionsItem/members/REFERENCED_POSTS",
+      "path": "/shapes/com.x#GetUsersMentionsRequestExpansionsItem/members/REFERENCED_TWEETS_ID",
+      "before": "USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersMentionsRequestExpansionsItem/members/REFERENCED_TWEETS_ID/traits/smithy.api#enumValue",
+      "value": "referenced_tweets.id"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMentionsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMentionsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMutingRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMutingRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersMutingRequestExpansionsItem/members/MOST_RECENT_POST_ID",
+      "path": "/shapes/com.x#GetUsersMutingRequestExpansionsItem/members/MOST_RECENT_TWEET_ID",
+      "before": "PINNED_POST_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersMutingRequestExpansionsItem/members/MOST_RECENT_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "most_recent_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersMutingRequestExpansionsItem/members/PINNED_POST_ID",
+      "path": "/shapes/com.x#GetUsersMutingRequestExpansionsItem/members/PINNED_TWEET_ID"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersMutingRequestExpansionsItem/members/PINNED_TWEET_ID/traits/smithy.api#enumValue",
+      "value": "pinned_tweet_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersMutingRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetUsersMutingRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersMutingRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMutingRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMutingRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMutingRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMutingRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersOwnedListsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersOwnedListsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersPinnedListsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersPinnedListsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersTimelineRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetUsersTimelineRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersTimelineRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersTimelineRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersTimelineRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersTimelineRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersTimelineRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersTimelineRequestExpansionsItem/members/EDIT_HISTORY_POST_IDS",
+      "path": "/shapes/com.x#GetUsersTimelineRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "before": "ENTITIES_MENTIONS_USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersTimelineRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS/traits/smithy.api#enumValue",
+      "value": "edit_history_tweet_ids"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersTimelineRequestExpansionsItem/members/REFERENCED_POSTS",
+      "path": "/shapes/com.x#GetUsersTimelineRequestExpansionsItem/members/REFERENCED_TWEETS_ID",
+      "before": "USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersTimelineRequestExpansionsItem/members/REFERENCED_TWEETS_ID/traits/smithy.api#enumValue",
+      "value": "referenced_tweets.id"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersTimelineRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersTimelineRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersPostsRequestPostFieldsItem/members/NOTE_POST",
+      "path": "/shapes/com.x#GetUsersPostsRequestPostFieldsItem/members/NOTE_TWEET",
+      "before": "NOTE_REQUEST_SUGGESTIONS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersPostsRequestPostFieldsItem/members/NOTE_TWEET/traits/smithy.api#enumValue",
+      "value": "note_tweet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersPostsRequestPostFieldsItem/members/AUTHOR_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "author_id"
+        }
+      },
+      "before": "CARD_URI"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersPostsRequestPostFieldsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "edit_history_tweet_ids"
+        }
+      },
+      "before": "ENTITIES"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersPostsRequestPostFieldsItem/members/IN_REPLY_TO_USER_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "in_reply_to_user_id"
+        }
+      },
+      "before": "LANG"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersPostsRequestPostFieldsItem/members/REFERENCED_TWEETS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "referenced_tweets"
+        }
+      },
+      "before": "REPLY_SETTINGS"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersPostsRequestExpansionsItem/members/EDIT_HISTORY_POST_IDS",
+      "path": "/shapes/com.x#GetUsersPostsRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS",
+      "before": "ENTITIES_MENTIONS_USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersPostsRequestExpansionsItem/members/EDIT_HISTORY_TWEET_IDS/traits/smithy.api#enumValue",
+      "value": "edit_history_tweet_ids"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetUsersPostsRequestExpansionsItem/members/REFERENCED_POSTS",
+      "path": "/shapes/com.x#GetUsersPostsRequestExpansionsItem/members/REFERENCED_TWEETS_ID",
+      "before": "USERNAME"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#GetUsersPostsRequestExpansionsItem/members/REFERENCED_TWEETS_ID/traits/smithy.api#enumValue",
+      "value": "referenced_tweets.id"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersPostsRequestUserFieldsItem/members/MOST_RECENT_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "most_recent_tweet_id"
+        }
+      },
+      "before": "NAME"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersPostsRequestUserFieldsItem/members/PINNED_TWEET_ID",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "pinned_tweet_id"
+        }
+      },
+      "before": "PROFILE_BANNER_URL"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#Post/members/edit_history_post_ids",
+      "path": "/shapes/com.x#Post/members/edit_history_tweet_ids",
+      "before": "entities"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#Post/members/note_post",
+      "path": "/shapes/com.x#Post/members/note_tweet",
+      "before": "note_request_suggestions"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#Post/members/referenced_posts",
+      "path": "/shapes/com.x#Post/members/referenced_tweets",
+      "before": "reply_settings"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#PostPublicMetrics/members/repost_count",
+      "path": "/shapes/com.x#PostPublicMetrics/members/retweet_count"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#User/members/most_recent_post_id",
+      "path": "/shapes/com.x#User/members/most_recent_tweet_id",
+      "before": "name"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#User/members/pinned_post_id",
+      "path": "/shapes/com.x#User/members/pinned_tweet_id",
+      "before": "profile_banner_url"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#UserPublicMetrics/members/post_count",
+      "path": "/shapes/com.x#UserPublicMetrics/members/tweet_count"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#Expansions/members/posts",
+      "path": "/shapes/com.x#Expansions/members/tweets",
+      "before": "topics"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#DmEvent/members/referenced_posts",
+      "path": "/shapes/com.x#DmEvent/members/referenced_tweets",
+      "before": "sender_id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#CreatePostsResponseData/members/edit_history_post_ids",
+      "path": "/shapes/com.x#CreatePostsResponseData/members/edit_history_tweet_ids",
+      "before": "id"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsCountsAllResponseData/members/post_count",
+      "path": "/shapes/com.x#GetPostsCountsAllResponseData/members/tweet_count",
+      "before": "start"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsCountsAllResponseMeta/members/total_post_count",
+      "path": "/shapes/com.x#GetPostsCountsAllResponseMeta/members/total_tweet_count"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsCountsRecentResponseData/members/post_count",
+      "path": "/shapes/com.x#GetPostsCountsRecentResponseData/members/tweet_count",
+      "before": "start"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.x#GetPostsCountsRecentResponseMeta/members/total_post_count",
+      "path": "/shapes/com.x#GetPostsCountsRecentResponseMeta/members/total_tweet_count"
+    }
+  ]
+}

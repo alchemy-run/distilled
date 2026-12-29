@@ -3,7 +3,7 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownNotionError } from "../errors.ts";
+import { NotionServiceErrors } from "../errors.ts";
 import { NotionProtocol, type NotionOpError, type NotionOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -48,6 +48,18 @@ export type CreatePageRequestParent =
   | CreatePageRequestParentCase1
   | CreatePageRequestParentCase2
   | CreatePageRequestParentCase3;
+export type CustomBlockDataSourceRequestPropertyIdsByKeyMap = { [key: string]: string | undefined };
+export interface CustomBlockDataSourceRequest {
+  /** Stable key declared by the custom block's manifest. Identifies which slot in the block this binding fills. */
+  key: string;
+  data_source_id: string;
+  property_ids_by_key?: CustomBlockDataSourceRequestPropertyIdsByKeyMap | undefined;
+}
+export type CustomBlockConfigurationRequestDataSourcesList = Array<CustomBlockDataSourceRequest>;
+export interface CustomBlockConfigurationRequest {
+  data_sources?: CustomBlockConfigurationRequestDataSourcesList | undefined;
+  definition_id?: string | undefined;
+}
 /** One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`, `default_background`, `gray_background`, `brown_background`, `orange_background`, `yellow_background`, `green_background`, `blue_background`, `purple_background`, `pink_background`, `red_background` */
 export type ApiColor =
   | "default"
@@ -746,28 +758,33 @@ export interface BlockObjectRequestWithoutChildrenCase14 {
   type?: string | undefined;
   object?: string | undefined;
 }
+export interface BlockObjectRequestWithoutChildrenCase15 {
+  custom_block: CustomBlockConfigurationRequest;
+  type?: string | undefined;
+  object?: string | undefined;
+}
 export type HeaderContentWithRichTextAndColorRequestRichTextList = Array<RichTextItemRequest>;
 export interface HeaderContentWithRichTextAndColorRequest {
   rich_text: HeaderContentWithRichTextAndColorRequestRichTextList;
   color?: ApiColor | (string & {}) | undefined;
   is_toggleable?: boolean | undefined;
 }
-export interface BlockObjectRequestWithoutChildrenCase15 {
+export interface BlockObjectRequestWithoutChildrenCase16 {
   heading_1: HeaderContentWithRichTextAndColorRequest;
   type?: string | undefined;
   object?: string | undefined;
 }
-export interface BlockObjectRequestWithoutChildrenCase16 {
+export interface BlockObjectRequestWithoutChildrenCase17 {
   heading_2: HeaderContentWithRichTextAndColorRequest;
   type?: string | undefined;
   object?: string | undefined;
 }
-export interface BlockObjectRequestWithoutChildrenCase17 {
+export interface BlockObjectRequestWithoutChildrenCase18 {
   heading_3: HeaderContentWithRichTextAndColorRequest;
   type?: string | undefined;
   object?: string | undefined;
 }
-export interface BlockObjectRequestWithoutChildrenCase18 {
+export interface BlockObjectRequestWithoutChildrenCase19 {
   heading_4: HeaderContentWithRichTextAndColorRequest;
   type?: string | undefined;
   object?: string | undefined;
@@ -778,7 +795,7 @@ export interface ContentWithRichTextColorAndIconRequest {
   color?: ApiColor | (string & {}) | undefined;
   icon?: PageIconRequest | undefined;
 }
-export interface BlockObjectRequestWithoutChildrenCase19 {
+export interface BlockObjectRequestWithoutChildrenCase20 {
   paragraph: ContentWithRichTextColorAndIconRequest;
   type?: string | undefined;
   object?: string | undefined;
@@ -788,33 +805,33 @@ export interface ContentWithRichTextAndColorRequest {
   rich_text: ContentWithRichTextAndColorRequestRichTextList;
   color?: ApiColor | (string & {}) | undefined;
 }
-export interface BlockObjectRequestWithoutChildrenCase20 {
+export interface BlockObjectRequestWithoutChildrenCase21 {
   bulleted_list_item: ContentWithRichTextAndColorRequest;
   type?: string | undefined;
   object?: string | undefined;
 }
-export interface BlockObjectRequestWithoutChildrenCase21 {
+export interface BlockObjectRequestWithoutChildrenCase22 {
   numbered_list_item: ContentWithRichTextAndColorRequest;
   type?: string | undefined;
   object?: string | undefined;
 }
-export interface BlockObjectRequestWithoutChildrenCase22 {
+export interface BlockObjectRequestWithoutChildrenCase23 {
   quote: ContentWithRichTextAndColorRequest;
   type?: string | undefined;
   object?: string | undefined;
 }
-export type BlockObjectRequestWithoutChildrenCase23ToDoRichTextList = Array<RichTextItemRequest>;
-export interface BlockObjectRequestWithoutChildrenCase23ToDo {
-  rich_text: BlockObjectRequestWithoutChildrenCase23ToDoRichTextList;
+export type BlockObjectRequestWithoutChildrenCase24ToDoRichTextList = Array<RichTextItemRequest>;
+export interface BlockObjectRequestWithoutChildrenCase24ToDo {
+  rich_text: BlockObjectRequestWithoutChildrenCase24ToDoRichTextList;
   checked?: boolean | undefined;
   color?: ApiColor | (string & {}) | undefined;
 }
-export interface BlockObjectRequestWithoutChildrenCase23 {
-  to_do: BlockObjectRequestWithoutChildrenCase23ToDo;
+export interface BlockObjectRequestWithoutChildrenCase24 {
+  to_do: BlockObjectRequestWithoutChildrenCase24ToDo;
   type?: string | undefined;
   object?: string | undefined;
 }
-export interface BlockObjectRequestWithoutChildrenCase24 {
+export interface BlockObjectRequestWithoutChildrenCase25 {
   toggle: ContentWithRichTextAndColorRequest;
   type?: string | undefined;
   object?: string | undefined;
@@ -823,31 +840,31 @@ export type ContentWithRichTextRequestRichTextList = Array<RichTextItemRequest>;
 export interface ContentWithRichTextRequest {
   rich_text: ContentWithRichTextRequestRichTextList;
 }
-export interface BlockObjectRequestWithoutChildrenCase25 {
+export interface BlockObjectRequestWithoutChildrenCase26 {
   template: ContentWithRichTextRequest;
   type?: string | undefined;
   object?: string | undefined;
 }
-export type BlockObjectRequestWithoutChildrenCase26CalloutRichTextList = Array<RichTextItemRequest>;
-export interface BlockObjectRequestWithoutChildrenCase26Callout {
-  rich_text: BlockObjectRequestWithoutChildrenCase26CalloutRichTextList;
+export type BlockObjectRequestWithoutChildrenCase27CalloutRichTextList = Array<RichTextItemRequest>;
+export interface BlockObjectRequestWithoutChildrenCase27Callout {
+  rich_text: BlockObjectRequestWithoutChildrenCase27CalloutRichTextList;
   icon?: PageIconRequest | undefined;
   color?: ApiColor | (string & {}) | undefined;
 }
-export interface BlockObjectRequestWithoutChildrenCase26 {
-  callout: BlockObjectRequestWithoutChildrenCase26Callout;
+export interface BlockObjectRequestWithoutChildrenCase27 {
+  callout: BlockObjectRequestWithoutChildrenCase27Callout;
   type?: string | undefined;
   object?: string | undefined;
 }
-export interface BlockObjectRequestWithoutChildrenCase27SyncedBlockSyncedFrom {
+export interface BlockObjectRequestWithoutChildrenCase28SyncedBlockSyncedFrom {
   block_id: string;
   type?: string | undefined;
 }
-export interface BlockObjectRequestWithoutChildrenCase27SyncedBlock {
-  synced_from: BlockObjectRequestWithoutChildrenCase27SyncedBlockSyncedFrom | null;
+export interface BlockObjectRequestWithoutChildrenCase28SyncedBlock {
+  synced_from: BlockObjectRequestWithoutChildrenCase28SyncedBlockSyncedFrom | null;
 }
-export interface BlockObjectRequestWithoutChildrenCase27 {
-  synced_block: BlockObjectRequestWithoutChildrenCase27SyncedBlock;
+export interface BlockObjectRequestWithoutChildrenCase28 {
+  synced_block: BlockObjectRequestWithoutChildrenCase28SyncedBlock;
   type?: string | undefined;
   object?: string | undefined;
 }
@@ -879,7 +896,8 @@ export type BlockObjectRequestWithoutChildren =
   | BlockObjectRequestWithoutChildrenCase24
   | BlockObjectRequestWithoutChildrenCase25
   | BlockObjectRequestWithoutChildrenCase26
-  | BlockObjectRequestWithoutChildrenCase27;
+  | BlockObjectRequestWithoutChildrenCase27
+  | BlockObjectRequestWithoutChildrenCase28;
 export type ParagraphWithSingleLevelOfChildrenRequestChildrenList =
   Array<BlockObjectRequestWithoutChildren>;
 export interface ParagraphWithSingleLevelOfChildrenRequest {
@@ -920,6 +938,7 @@ export interface BlockObjectRequestCase13 {
   object?: string | undefined;
 }
 export type BlockObjectRequestCase14 = BlockObjectRequestWithoutChildrenCase14;
+export type BlockObjectRequestCase15 = BlockObjectRequestWithoutChildrenCase15;
 export type TableRowRequest = BlockObjectRequestWithoutChildrenCase14;
 export type TableRequestWithTableRowChildrenChildrenList =
   Array<BlockObjectRequestWithoutChildrenCase14>;
@@ -929,7 +948,7 @@ export interface TableRequestWithTableRowChildren {
   has_column_header?: boolean | undefined;
   has_row_header?: boolean | undefined;
 }
-export interface BlockObjectRequestCase15 {
+export interface BlockObjectRequestCase16 {
   table: TableRequestWithTableRowChildren;
   type?: string | undefined;
   object?: string | undefined;
@@ -965,9 +984,9 @@ export interface BlockObjectWithSingleLevelOfChildrenRequestCase7 {
 export type BlockObjectWithSingleLevelOfChildrenRequestCase8 = BlockObjectRequestCase8;
 export type BlockObjectWithSingleLevelOfChildrenRequestCase9 = BlockObjectRequestCase9;
 export type BlockObjectWithSingleLevelOfChildrenRequestCase10 = BlockObjectRequestCase10;
-export type TabItemRequestWithoutChildren = BlockObjectRequestWithoutChildrenCase19;
+export type TabItemRequestWithoutChildren = BlockObjectRequestWithoutChildrenCase20;
 export type TabRequestWithTabItemChildrenChildrenList =
-  Array<BlockObjectRequestWithoutChildrenCase19>;
+  Array<BlockObjectRequestWithoutChildrenCase20>;
 export interface TabRequestWithTabItemChildren {
   children: TabRequestWithTabItemChildrenChildrenList;
 }
@@ -997,6 +1016,8 @@ export interface BlockObjectWithSingleLevelOfChildrenRequestCase13 {
 }
 export type BlockObjectWithSingleLevelOfChildrenRequestCase14 =
   BlockObjectRequestWithoutChildrenCase14;
+export type BlockObjectWithSingleLevelOfChildrenRequestCase15 =
+  BlockObjectRequestWithoutChildrenCase15;
 export type HeaderContentWithSingleLevelOfChildrenRequestRichTextList = Array<RichTextItemRequest>;
 export type HeaderContentWithSingleLevelOfChildrenRequestChildrenList =
   Array<BlockObjectRequestWithoutChildren>;
@@ -1006,27 +1027,27 @@ export interface HeaderContentWithSingleLevelOfChildrenRequest {
   is_toggleable?: boolean | undefined;
   children?: HeaderContentWithSingleLevelOfChildrenRequestChildrenList | undefined;
 }
-export interface BlockObjectWithSingleLevelOfChildrenRequestCase15 {
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase16 {
   heading_1: HeaderContentWithSingleLevelOfChildrenRequest;
   type?: string | undefined;
   object?: string | undefined;
 }
-export interface BlockObjectWithSingleLevelOfChildrenRequestCase16 {
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase17 {
   heading_2: HeaderContentWithSingleLevelOfChildrenRequest;
   type?: string | undefined;
   object?: string | undefined;
 }
-export interface BlockObjectWithSingleLevelOfChildrenRequestCase17 {
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase18 {
   heading_3: HeaderContentWithSingleLevelOfChildrenRequest;
   type?: string | undefined;
   object?: string | undefined;
 }
-export interface BlockObjectWithSingleLevelOfChildrenRequestCase18 {
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase19 {
   heading_4: HeaderContentWithSingleLevelOfChildrenRequest;
   type?: string | undefined;
   object?: string | undefined;
 }
-export type BlockObjectWithSingleLevelOfChildrenRequestCase19 =
+export type BlockObjectWithSingleLevelOfChildrenRequestCase20 =
   TabItemRequestWithSingleLevelOfChildren;
 export type ContentWithSingleLevelOfChildrenRequestRichTextList = Array<RichTextItemRequest>;
 export type ContentWithSingleLevelOfChildrenRequestChildrenList =
@@ -1036,80 +1057,80 @@ export interface ContentWithSingleLevelOfChildrenRequest {
   color?: ApiColor | (string & {}) | undefined;
   children?: ContentWithSingleLevelOfChildrenRequestChildrenList | undefined;
 }
-export interface BlockObjectWithSingleLevelOfChildrenRequestCase20 {
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase21 {
   bulleted_list_item: ContentWithSingleLevelOfChildrenRequest;
   type?: string | undefined;
   object?: string | undefined;
 }
-export interface BlockObjectWithSingleLevelOfChildrenRequestCase21 {
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase22 {
   numbered_list_item: ContentWithSingleLevelOfChildrenRequest;
   type?: string | undefined;
   object?: string | undefined;
 }
-export interface BlockObjectWithSingleLevelOfChildrenRequestCase22 {
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase23 {
   quote: ContentWithSingleLevelOfChildrenRequest;
   type?: string | undefined;
   object?: string | undefined;
 }
-export type BlockObjectWithSingleLevelOfChildrenRequestCase23 = BlockObjectRequestCase15;
-export type BlockObjectWithSingleLevelOfChildrenRequestCase24ToDoRichTextList =
+export type BlockObjectWithSingleLevelOfChildrenRequestCase24 = BlockObjectRequestCase16;
+export type BlockObjectWithSingleLevelOfChildrenRequestCase25ToDoRichTextList =
   Array<RichTextItemRequest>;
-export type BlockObjectWithSingleLevelOfChildrenRequestCase24ToDoChildrenList =
+export type BlockObjectWithSingleLevelOfChildrenRequestCase25ToDoChildrenList =
   Array<BlockObjectRequestWithoutChildren>;
-export interface BlockObjectWithSingleLevelOfChildrenRequestCase24ToDo {
-  rich_text: BlockObjectWithSingleLevelOfChildrenRequestCase24ToDoRichTextList;
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase25ToDo {
+  rich_text: BlockObjectWithSingleLevelOfChildrenRequestCase25ToDoRichTextList;
   color?: ApiColor | (string & {}) | undefined;
-  children?: BlockObjectWithSingleLevelOfChildrenRequestCase24ToDoChildrenList | undefined;
+  children?: BlockObjectWithSingleLevelOfChildrenRequestCase25ToDoChildrenList | undefined;
   checked?: boolean | undefined;
 }
-export interface BlockObjectWithSingleLevelOfChildrenRequestCase24 {
-  to_do: BlockObjectWithSingleLevelOfChildrenRequestCase24ToDo;
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase25 {
+  to_do: BlockObjectWithSingleLevelOfChildrenRequestCase25ToDo;
   type?: string | undefined;
   object?: string | undefined;
 }
-export interface BlockObjectWithSingleLevelOfChildrenRequestCase25 {
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase26 {
   toggle: ContentWithSingleLevelOfChildrenRequest;
   type?: string | undefined;
   object?: string | undefined;
 }
-export type BlockObjectWithSingleLevelOfChildrenRequestCase26TemplateRichTextList =
+export type BlockObjectWithSingleLevelOfChildrenRequestCase27TemplateRichTextList =
   Array<RichTextItemRequest>;
-export type BlockObjectWithSingleLevelOfChildrenRequestCase26TemplateChildrenList =
+export type BlockObjectWithSingleLevelOfChildrenRequestCase27TemplateChildrenList =
   Array<BlockObjectRequestWithoutChildren>;
-export interface BlockObjectWithSingleLevelOfChildrenRequestCase26Template {
-  rich_text: BlockObjectWithSingleLevelOfChildrenRequestCase26TemplateRichTextList;
-  children?: BlockObjectWithSingleLevelOfChildrenRequestCase26TemplateChildrenList | undefined;
-}
-export interface BlockObjectWithSingleLevelOfChildrenRequestCase26 {
-  template: BlockObjectWithSingleLevelOfChildrenRequestCase26Template;
-  type?: string | undefined;
-  object?: string | undefined;
-}
-export type BlockObjectWithSingleLevelOfChildrenRequestCase27CalloutRichTextList =
-  Array<RichTextItemRequest>;
-export type BlockObjectWithSingleLevelOfChildrenRequestCase27CalloutChildrenList =
-  Array<BlockObjectRequestWithoutChildren>;
-export interface BlockObjectWithSingleLevelOfChildrenRequestCase27Callout {
-  rich_text: BlockObjectWithSingleLevelOfChildrenRequestCase27CalloutRichTextList;
-  color?: ApiColor | (string & {}) | undefined;
-  children?: BlockObjectWithSingleLevelOfChildrenRequestCase27CalloutChildrenList | undefined;
-  icon?: PageIconRequest | undefined;
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase27Template {
+  rich_text: BlockObjectWithSingleLevelOfChildrenRequestCase27TemplateRichTextList;
+  children?: BlockObjectWithSingleLevelOfChildrenRequestCase27TemplateChildrenList | undefined;
 }
 export interface BlockObjectWithSingleLevelOfChildrenRequestCase27 {
-  callout: BlockObjectWithSingleLevelOfChildrenRequestCase27Callout;
+  template: BlockObjectWithSingleLevelOfChildrenRequestCase27Template;
   type?: string | undefined;
   object?: string | undefined;
 }
-export type BlockObjectWithSingleLevelOfChildrenRequestCase28SyncedBlockSyncedFrom =
-  BlockObjectRequestWithoutChildrenCase27SyncedBlockSyncedFrom;
-export type BlockObjectWithSingleLevelOfChildrenRequestCase28SyncedBlockChildrenList =
+export type BlockObjectWithSingleLevelOfChildrenRequestCase28CalloutRichTextList =
+  Array<RichTextItemRequest>;
+export type BlockObjectWithSingleLevelOfChildrenRequestCase28CalloutChildrenList =
   Array<BlockObjectRequestWithoutChildren>;
-export interface BlockObjectWithSingleLevelOfChildrenRequestCase28SyncedBlock {
-  synced_from: BlockObjectRequestWithoutChildrenCase27SyncedBlockSyncedFrom | null;
-  children?: BlockObjectWithSingleLevelOfChildrenRequestCase28SyncedBlockChildrenList | undefined;
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase28Callout {
+  rich_text: BlockObjectWithSingleLevelOfChildrenRequestCase28CalloutRichTextList;
+  color?: ApiColor | (string & {}) | undefined;
+  children?: BlockObjectWithSingleLevelOfChildrenRequestCase28CalloutChildrenList | undefined;
+  icon?: PageIconRequest | undefined;
 }
 export interface BlockObjectWithSingleLevelOfChildrenRequestCase28 {
-  synced_block: BlockObjectWithSingleLevelOfChildrenRequestCase28SyncedBlock;
+  callout: BlockObjectWithSingleLevelOfChildrenRequestCase28Callout;
+  type?: string | undefined;
+  object?: string | undefined;
+}
+export type BlockObjectWithSingleLevelOfChildrenRequestCase29SyncedBlockSyncedFrom =
+  BlockObjectRequestWithoutChildrenCase28SyncedBlockSyncedFrom;
+export type BlockObjectWithSingleLevelOfChildrenRequestCase29SyncedBlockChildrenList =
+  Array<BlockObjectRequestWithoutChildren>;
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase29SyncedBlock {
+  synced_from: BlockObjectRequestWithoutChildrenCase28SyncedBlockSyncedFrom | null;
+  children?: BlockObjectWithSingleLevelOfChildrenRequestCase29SyncedBlockChildrenList | undefined;
+}
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase29 {
+  synced_block: BlockObjectWithSingleLevelOfChildrenRequestCase29SyncedBlock;
   type?: string | undefined;
   object?: string | undefined;
 }
@@ -1129,20 +1150,21 @@ export type BlockObjectWithSingleLevelOfChildrenRequest =
   | BlockObjectRequestWithoutChildrenCase12
   | BlockObjectWithSingleLevelOfChildrenRequestCase13
   | BlockObjectRequestWithoutChildrenCase14
-  | BlockObjectWithSingleLevelOfChildrenRequestCase15
+  | BlockObjectRequestWithoutChildrenCase15
   | BlockObjectWithSingleLevelOfChildrenRequestCase16
   | BlockObjectWithSingleLevelOfChildrenRequestCase17
   | BlockObjectWithSingleLevelOfChildrenRequestCase18
+  | BlockObjectWithSingleLevelOfChildrenRequestCase19
   | TabItemRequestWithSingleLevelOfChildren
-  | BlockObjectWithSingleLevelOfChildrenRequestCase20
   | BlockObjectWithSingleLevelOfChildrenRequestCase21
   | BlockObjectWithSingleLevelOfChildrenRequestCase22
-  | BlockObjectRequestCase15
-  | BlockObjectWithSingleLevelOfChildrenRequestCase24
+  | BlockObjectWithSingleLevelOfChildrenRequestCase23
+  | BlockObjectRequestCase16
   | BlockObjectWithSingleLevelOfChildrenRequestCase25
   | BlockObjectWithSingleLevelOfChildrenRequestCase26
   | BlockObjectWithSingleLevelOfChildrenRequestCase27
-  | BlockObjectWithSingleLevelOfChildrenRequestCase28;
+  | BlockObjectWithSingleLevelOfChildrenRequestCase28
+  | BlockObjectWithSingleLevelOfChildrenRequestCase29;
 export type ColumnWithChildrenRequestChildrenList =
   Array<BlockObjectWithSingleLevelOfChildrenRequest>;
 export interface ColumnWithChildrenRequest {
@@ -1159,184 +1181,184 @@ export type ColumnListRequestChildrenList = Array<ColumnBlockWithChildrenRequest
 export interface ColumnListRequest {
   children: ColumnListRequestChildrenList;
 }
-export interface BlockObjectRequestCase16 {
+export interface BlockObjectRequestCase17 {
   column_list: ColumnListRequest;
   type?: string | undefined;
   object?: string | undefined;
 }
-export type BlockObjectRequestCase17 = ColumnBlockWithChildrenRequest;
-export type BlockObjectRequestCase18Heading1RichTextList = Array<RichTextItemRequest>;
-export type BlockObjectRequestCase18Heading1ChildrenList =
+export type BlockObjectRequestCase18 = ColumnBlockWithChildrenRequest;
+export type BlockObjectRequestCase19Heading1RichTextList = Array<RichTextItemRequest>;
+export type BlockObjectRequestCase19Heading1ChildrenList =
   Array<BlockObjectWithSingleLevelOfChildrenRequest>;
-export interface BlockObjectRequestCase18Heading1 {
-  rich_text: BlockObjectRequestCase18Heading1RichTextList;
+export interface BlockObjectRequestCase19Heading1 {
+  rich_text: BlockObjectRequestCase19Heading1RichTextList;
   color?: ApiColor | (string & {}) | undefined;
   is_toggleable?: boolean | undefined;
-  children?: BlockObjectRequestCase18Heading1ChildrenList | undefined;
-}
-export interface BlockObjectRequestCase18 {
-  heading_1: BlockObjectRequestCase18Heading1;
-  type?: string | undefined;
-  object?: string | undefined;
-}
-export type BlockObjectRequestCase19Heading2RichTextList = Array<RichTextItemRequest>;
-export type BlockObjectRequestCase19Heading2ChildrenList =
-  Array<BlockObjectWithSingleLevelOfChildrenRequest>;
-export interface BlockObjectRequestCase19Heading2 {
-  rich_text: BlockObjectRequestCase19Heading2RichTextList;
-  color?: ApiColor | (string & {}) | undefined;
-  is_toggleable?: boolean | undefined;
-  children?: BlockObjectRequestCase19Heading2ChildrenList | undefined;
+  children?: BlockObjectRequestCase19Heading1ChildrenList | undefined;
 }
 export interface BlockObjectRequestCase19 {
-  heading_2: BlockObjectRequestCase19Heading2;
+  heading_1: BlockObjectRequestCase19Heading1;
   type?: string | undefined;
   object?: string | undefined;
 }
-export type BlockObjectRequestCase20Heading3RichTextList = Array<RichTextItemRequest>;
-export type BlockObjectRequestCase20Heading3ChildrenList =
+export type BlockObjectRequestCase20Heading2RichTextList = Array<RichTextItemRequest>;
+export type BlockObjectRequestCase20Heading2ChildrenList =
   Array<BlockObjectWithSingleLevelOfChildrenRequest>;
-export interface BlockObjectRequestCase20Heading3 {
-  rich_text: BlockObjectRequestCase20Heading3RichTextList;
+export interface BlockObjectRequestCase20Heading2 {
+  rich_text: BlockObjectRequestCase20Heading2RichTextList;
   color?: ApiColor | (string & {}) | undefined;
   is_toggleable?: boolean | undefined;
-  children?: BlockObjectRequestCase20Heading3ChildrenList | undefined;
+  children?: BlockObjectRequestCase20Heading2ChildrenList | undefined;
 }
 export interface BlockObjectRequestCase20 {
-  heading_3: BlockObjectRequestCase20Heading3;
+  heading_2: BlockObjectRequestCase20Heading2;
   type?: string | undefined;
   object?: string | undefined;
 }
-export type BlockObjectRequestCase21Heading4RichTextList = Array<RichTextItemRequest>;
-export type BlockObjectRequestCase21Heading4ChildrenList =
+export type BlockObjectRequestCase21Heading3RichTextList = Array<RichTextItemRequest>;
+export type BlockObjectRequestCase21Heading3ChildrenList =
   Array<BlockObjectWithSingleLevelOfChildrenRequest>;
-export interface BlockObjectRequestCase21Heading4 {
-  rich_text: BlockObjectRequestCase21Heading4RichTextList;
+export interface BlockObjectRequestCase21Heading3 {
+  rich_text: BlockObjectRequestCase21Heading3RichTextList;
   color?: ApiColor | (string & {}) | undefined;
   is_toggleable?: boolean | undefined;
-  children?: BlockObjectRequestCase21Heading4ChildrenList | undefined;
+  children?: BlockObjectRequestCase21Heading3ChildrenList | undefined;
 }
 export interface BlockObjectRequestCase21 {
-  heading_4: BlockObjectRequestCase21Heading4;
+  heading_3: BlockObjectRequestCase21Heading3;
   type?: string | undefined;
   object?: string | undefined;
 }
-export type BlockObjectRequestCase22ParagraphRichTextList = Array<RichTextItemRequest>;
-export type BlockObjectRequestCase22ParagraphChildrenList =
+export type BlockObjectRequestCase22Heading4RichTextList = Array<RichTextItemRequest>;
+export type BlockObjectRequestCase22Heading4ChildrenList =
   Array<BlockObjectWithSingleLevelOfChildrenRequest>;
-export interface BlockObjectRequestCase22Paragraph {
-  rich_text: BlockObjectRequestCase22ParagraphRichTextList;
+export interface BlockObjectRequestCase22Heading4 {
+  rich_text: BlockObjectRequestCase22Heading4RichTextList;
   color?: ApiColor | (string & {}) | undefined;
-  icon?: PageIconRequest | undefined;
-  children?: BlockObjectRequestCase22ParagraphChildrenList | undefined;
+  is_toggleable?: boolean | undefined;
+  children?: BlockObjectRequestCase22Heading4ChildrenList | undefined;
 }
 export interface BlockObjectRequestCase22 {
-  paragraph: BlockObjectRequestCase22Paragraph;
+  heading_4: BlockObjectRequestCase22Heading4;
   type?: string | undefined;
   object?: string | undefined;
 }
-export type BlockObjectRequestCase23BulletedListItemRichTextList = Array<RichTextItemRequest>;
-export type BlockObjectRequestCase23BulletedListItemChildrenList =
+export type BlockObjectRequestCase23ParagraphRichTextList = Array<RichTextItemRequest>;
+export type BlockObjectRequestCase23ParagraphChildrenList =
   Array<BlockObjectWithSingleLevelOfChildrenRequest>;
-export interface BlockObjectRequestCase23BulletedListItem {
-  rich_text: BlockObjectRequestCase23BulletedListItemRichTextList;
+export interface BlockObjectRequestCase23Paragraph {
+  rich_text: BlockObjectRequestCase23ParagraphRichTextList;
   color?: ApiColor | (string & {}) | undefined;
-  children?: BlockObjectRequestCase23BulletedListItemChildrenList | undefined;
+  icon?: PageIconRequest | undefined;
+  children?: BlockObjectRequestCase23ParagraphChildrenList | undefined;
 }
 export interface BlockObjectRequestCase23 {
-  bulleted_list_item: BlockObjectRequestCase23BulletedListItem;
+  paragraph: BlockObjectRequestCase23Paragraph;
   type?: string | undefined;
   object?: string | undefined;
 }
-export type BlockObjectRequestCase24NumberedListItemRichTextList = Array<RichTextItemRequest>;
-export type BlockObjectRequestCase24NumberedListItemChildrenList =
+export type BlockObjectRequestCase24BulletedListItemRichTextList = Array<RichTextItemRequest>;
+export type BlockObjectRequestCase24BulletedListItemChildrenList =
   Array<BlockObjectWithSingleLevelOfChildrenRequest>;
-export interface BlockObjectRequestCase24NumberedListItem {
-  rich_text: BlockObjectRequestCase24NumberedListItemRichTextList;
+export interface BlockObjectRequestCase24BulletedListItem {
+  rich_text: BlockObjectRequestCase24BulletedListItemRichTextList;
   color?: ApiColor | (string & {}) | undefined;
-  children?: BlockObjectRequestCase24NumberedListItemChildrenList | undefined;
+  children?: BlockObjectRequestCase24BulletedListItemChildrenList | undefined;
 }
 export interface BlockObjectRequestCase24 {
-  numbered_list_item: BlockObjectRequestCase24NumberedListItem;
+  bulleted_list_item: BlockObjectRequestCase24BulletedListItem;
   type?: string | undefined;
   object?: string | undefined;
 }
-export type BlockObjectRequestCase25QuoteRichTextList = Array<RichTextItemRequest>;
-export type BlockObjectRequestCase25QuoteChildrenList =
+export type BlockObjectRequestCase25NumberedListItemRichTextList = Array<RichTextItemRequest>;
+export type BlockObjectRequestCase25NumberedListItemChildrenList =
   Array<BlockObjectWithSingleLevelOfChildrenRequest>;
-export interface BlockObjectRequestCase25Quote {
-  rich_text: BlockObjectRequestCase25QuoteRichTextList;
+export interface BlockObjectRequestCase25NumberedListItem {
+  rich_text: BlockObjectRequestCase25NumberedListItemRichTextList;
   color?: ApiColor | (string & {}) | undefined;
-  children?: BlockObjectRequestCase25QuoteChildrenList | undefined;
+  children?: BlockObjectRequestCase25NumberedListItemChildrenList | undefined;
 }
 export interface BlockObjectRequestCase25 {
-  quote: BlockObjectRequestCase25Quote;
+  numbered_list_item: BlockObjectRequestCase25NumberedListItem;
   type?: string | undefined;
   object?: string | undefined;
 }
-export type BlockObjectRequestCase26ToDoRichTextList = Array<RichTextItemRequest>;
-export type BlockObjectRequestCase26ToDoChildrenList =
+export type BlockObjectRequestCase26QuoteRichTextList = Array<RichTextItemRequest>;
+export type BlockObjectRequestCase26QuoteChildrenList =
   Array<BlockObjectWithSingleLevelOfChildrenRequest>;
-export interface BlockObjectRequestCase26ToDo {
-  rich_text: BlockObjectRequestCase26ToDoRichTextList;
+export interface BlockObjectRequestCase26Quote {
+  rich_text: BlockObjectRequestCase26QuoteRichTextList;
   color?: ApiColor | (string & {}) | undefined;
-  children?: BlockObjectRequestCase26ToDoChildrenList | undefined;
-  checked?: boolean | undefined;
+  children?: BlockObjectRequestCase26QuoteChildrenList | undefined;
 }
 export interface BlockObjectRequestCase26 {
-  to_do: BlockObjectRequestCase26ToDo;
+  quote: BlockObjectRequestCase26Quote;
   type?: string | undefined;
   object?: string | undefined;
 }
-export type BlockObjectRequestCase27ToggleRichTextList = Array<RichTextItemRequest>;
-export type BlockObjectRequestCase27ToggleChildrenList =
+export type BlockObjectRequestCase27ToDoRichTextList = Array<RichTextItemRequest>;
+export type BlockObjectRequestCase27ToDoChildrenList =
   Array<BlockObjectWithSingleLevelOfChildrenRequest>;
-export interface BlockObjectRequestCase27Toggle {
-  rich_text: BlockObjectRequestCase27ToggleRichTextList;
+export interface BlockObjectRequestCase27ToDo {
+  rich_text: BlockObjectRequestCase27ToDoRichTextList;
   color?: ApiColor | (string & {}) | undefined;
-  children?: BlockObjectRequestCase27ToggleChildrenList | undefined;
+  children?: BlockObjectRequestCase27ToDoChildrenList | undefined;
+  checked?: boolean | undefined;
 }
 export interface BlockObjectRequestCase27 {
-  toggle: BlockObjectRequestCase27Toggle;
+  to_do: BlockObjectRequestCase27ToDo;
   type?: string | undefined;
   object?: string | undefined;
 }
-export type BlockObjectRequestCase28TemplateRichTextList = Array<RichTextItemRequest>;
-export type BlockObjectRequestCase28TemplateChildrenList =
+export type BlockObjectRequestCase28ToggleRichTextList = Array<RichTextItemRequest>;
+export type BlockObjectRequestCase28ToggleChildrenList =
   Array<BlockObjectWithSingleLevelOfChildrenRequest>;
-export interface BlockObjectRequestCase28Template {
-  rich_text: BlockObjectRequestCase28TemplateRichTextList;
-  children?: BlockObjectRequestCase28TemplateChildrenList | undefined;
+export interface BlockObjectRequestCase28Toggle {
+  rich_text: BlockObjectRequestCase28ToggleRichTextList;
+  color?: ApiColor | (string & {}) | undefined;
+  children?: BlockObjectRequestCase28ToggleChildrenList | undefined;
 }
 export interface BlockObjectRequestCase28 {
-  template: BlockObjectRequestCase28Template;
+  toggle: BlockObjectRequestCase28Toggle;
   type?: string | undefined;
   object?: string | undefined;
 }
-export type BlockObjectRequestCase29CalloutRichTextList = Array<RichTextItemRequest>;
-export type BlockObjectRequestCase29CalloutChildrenList =
+export type BlockObjectRequestCase29TemplateRichTextList = Array<RichTextItemRequest>;
+export type BlockObjectRequestCase29TemplateChildrenList =
   Array<BlockObjectWithSingleLevelOfChildrenRequest>;
-export interface BlockObjectRequestCase29Callout {
-  rich_text: BlockObjectRequestCase29CalloutRichTextList;
-  color?: ApiColor | (string & {}) | undefined;
-  children?: BlockObjectRequestCase29CalloutChildrenList | undefined;
-  icon?: PageIconRequest | undefined;
+export interface BlockObjectRequestCase29Template {
+  rich_text: BlockObjectRequestCase29TemplateRichTextList;
+  children?: BlockObjectRequestCase29TemplateChildrenList | undefined;
 }
 export interface BlockObjectRequestCase29 {
-  callout: BlockObjectRequestCase29Callout;
+  template: BlockObjectRequestCase29Template;
   type?: string | undefined;
   object?: string | undefined;
 }
-export type BlockObjectRequestCase30SyncedBlockSyncedFrom =
-  BlockObjectRequestWithoutChildrenCase27SyncedBlockSyncedFrom;
-export type BlockObjectRequestCase30SyncedBlockChildrenList =
+export type BlockObjectRequestCase30CalloutRichTextList = Array<RichTextItemRequest>;
+export type BlockObjectRequestCase30CalloutChildrenList =
   Array<BlockObjectWithSingleLevelOfChildrenRequest>;
-export interface BlockObjectRequestCase30SyncedBlock {
-  synced_from: BlockObjectRequestWithoutChildrenCase27SyncedBlockSyncedFrom | null;
-  children?: BlockObjectRequestCase30SyncedBlockChildrenList | undefined;
+export interface BlockObjectRequestCase30Callout {
+  rich_text: BlockObjectRequestCase30CalloutRichTextList;
+  color?: ApiColor | (string & {}) | undefined;
+  children?: BlockObjectRequestCase30CalloutChildrenList | undefined;
+  icon?: PageIconRequest | undefined;
 }
 export interface BlockObjectRequestCase30 {
-  synced_block: BlockObjectRequestCase30SyncedBlock;
+  callout: BlockObjectRequestCase30Callout;
+  type?: string | undefined;
+  object?: string | undefined;
+}
+export type BlockObjectRequestCase31SyncedBlockSyncedFrom =
+  BlockObjectRequestWithoutChildrenCase28SyncedBlockSyncedFrom;
+export type BlockObjectRequestCase31SyncedBlockChildrenList =
+  Array<BlockObjectWithSingleLevelOfChildrenRequest>;
+export interface BlockObjectRequestCase31SyncedBlock {
+  synced_from: BlockObjectRequestWithoutChildrenCase28SyncedBlockSyncedFrom | null;
+  children?: BlockObjectRequestCase31SyncedBlockChildrenList | undefined;
+}
+export interface BlockObjectRequestCase31 {
+  synced_block: BlockObjectRequestCase31SyncedBlock;
   type?: string | undefined;
   object?: string | undefined;
 }
@@ -1356,10 +1378,10 @@ export type BlockObjectRequest =
   | BlockObjectRequestWithoutChildrenCase12
   | BlockObjectRequestCase13
   | BlockObjectRequestWithoutChildrenCase14
-  | BlockObjectRequestCase15
+  | BlockObjectRequestWithoutChildrenCase15
   | BlockObjectRequestCase16
+  | BlockObjectRequestCase17
   | ColumnBlockWithChildrenRequest
-  | BlockObjectRequestCase18
   | BlockObjectRequestCase19
   | BlockObjectRequestCase20
   | BlockObjectRequestCase21
@@ -1371,10 +1393,11 @@ export type BlockObjectRequest =
   | BlockObjectRequestCase27
   | BlockObjectRequestCase28
   | BlockObjectRequestCase29
-  | BlockObjectRequestCase30;
+  | BlockObjectRequestCase30
+  | BlockObjectRequestCase31;
 export type CreatePageRequestContentList = Array<BlockObjectRequest>;
 export type CreatePageRequestChildrenList = Array<BlockObjectRequest>;
-/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
 export type CreatePageRequestMarkdownVersion = "v1" | "v2";
 export interface CreatePageRequestTemplateCase0 {
   type: string;
@@ -1411,16 +1434,17 @@ export interface PageWriteNotificationsSchema {
 export interface CreatePageRequest {
   filter_properties?: CreatePageRequestFilterPropertiesList | undefined;
   parent?: CreatePageRequestParent | undefined;
+  custom_page?: CustomBlockConfigurationRequest | undefined;
   properties?: PagePropertiesRequest | undefined;
   icon?: PageIconRequest | null | undefined;
   cover?: PageCoverRequest | null | undefined;
   content?: CreatePageRequestContentList | undefined;
   children?: CreatePageRequestChildrenList | undefined;
-  /** Page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions). Mutually exclusive with content/children. */
+  /** Page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older). Mutually exclusive with content/children. */
   markdown?: string | undefined;
   /** Set to true to receive an async_task response for markdown page creation. Only supported when markdown is provided. */
   allow_async?: boolean | undefined;
-  /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+  /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
   markdown_version?: CreatePageRequestMarkdownVersion | (string & {}) | undefined;
   template?: CreatePageRequestTemplate | undefined;
   position?: PagePositionSchema | undefined;
@@ -1594,6 +1618,8 @@ export interface UserObjectResponse {
   name: string | null;
   /** The avatar URL of the user. */
   avatar_url: string | null;
+  /** The ID of the Custom Agent this bot acts for. Only present when the user is a Custom Agent's bot. */
+  agent_id?: string | undefined;
   /** Indicates this user is a person. */
   type?: string | undefined;
   /** Details about the person, when the `type` of the user is `person`. */
@@ -1790,7 +1816,7 @@ export type RichTextItemResponseMention =
 export type RichTextItemResponseEquation = RichTextItemRequestEquation;
 export interface RichTextItemResponse {
   /** The plain text content of the rich text object, without any styling. */
-  plain_text: string | Redacted.Redacted<string>;
+  plain_text: Redacted.Redacted<string>;
   /** A URL that the rich text object links to or mentions. */
   href: string | null;
   /** All rich text objects contain an annotations object that sets the styling for the rich text. */
@@ -1982,6 +2008,8 @@ export interface RelationArrayBasedPropertyValueResponse {
   /** Always `relation` */
   type: string;
   relation: RelationArrayBasedPropertyValueResponseRelationList;
+  /** Whether the relation has more than 25 page references. Present on page property values; omitted in rollup array elements. */
+  has_more?: boolean | undefined;
 }
 export type ArrayBasedPropertyValueResponse =
   | TitleArrayBasedPropertyValueResponse
@@ -2029,6 +2057,8 @@ export interface PagePropertyValueWithIdResponse {
   rich_text?: PagePropertyValueWithIdResponseRichTextList | undefined;
   people?: PagePropertyValueWithIdResponsePeopleList | undefined;
   relation?: PagePropertyValueWithIdResponseRelationList | undefined;
+  /** Whether the relation has more than 25 page references. Present on page property values; omitted in rollup array elements. */
+  has_more?: boolean | undefined;
   rollup?: PartialRollupValueResponse | undefined;
 }
 /** Property values of this page. */
@@ -2094,6 +2124,19 @@ export interface ExternalPageCoverResponse {
   external: InternalOrExternalFileWithNameResponseExternal;
 }
 export type PageCoverResponse = FilePageCoverResponse | ExternalPageCoverResponse;
+export type CustomBlockDataSourceResponsePropertyIdsByKeyMap = {
+  [key: string]: string | undefined;
+};
+export interface CustomBlockDataSourceResponse {
+  key: string;
+  data_source_id: string;
+  property_ids_by_key?: CustomBlockDataSourceResponsePropertyIdsByKeyMap | undefined;
+}
+export type CustomBlockConfigurationResponseDataSourcesList = Array<CustomBlockDataSourceResponse>;
+export interface CustomBlockConfigurationResponse {
+  data_sources: CustomBlockConfigurationResponseDataSourcesList;
+  definition_id?: string | undefined;
+}
 export interface PageObjectResponse {
   /** The page object type name. */
   object: string;
@@ -2125,6 +2168,8 @@ export interface PageObjectResponse {
   created_by: PartialUserObjectResponse;
   /** User who last edited the page. */
   last_edited_by: PartialUserObjectResponse;
+  /** Definition and data source bindings for a custom page. */
+  custom_page?: CustomBlockConfigurationResponse | undefined;
 }
 export interface PartialPageObjectResponse {
   /** The page object type name. */
@@ -2142,7 +2187,7 @@ export interface GetPageRequest {
 }
 export type GetPageResponseBody = PartialPageObjectResponse | PageObjectResponse;
 export type GetPageResponse = GetPageResponseBody;
-/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
 export type GetPageMarkdownRequestMarkdownVersion = "v1" | "v2";
 export interface GetPageMarkdownRequest {
   page_id: string;
@@ -2164,7 +2209,7 @@ export interface PageMarkdownResponse {
   object: string;
   /** The ID of the page or block. */
   id: string;
-  /** The page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions). */
+  /** The page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older). */
   markdown: string;
   /** Whether the content was truncated due to exceeding the record count limit. */
   truncated: boolean;
@@ -2347,7 +2392,12 @@ export interface RichTextPropertyItemObjectResponse {
   object: string;
   id: string;
 }
-export type PeoplePropertyItemObjectResponsePeople = PartialUserObjectResponse | UserObjectResponse;
+export type PeoplePropertyItemObjectResponsePeopleCase0 =
+  | PartialUserObjectResponse
+  | UserObjectResponse;
+export type PeoplePropertyItemObjectResponsePeople =
+  | PeoplePropertyItemObjectResponsePeopleCase0
+  | GroupObjectResponse;
 export interface PeoplePropertyItemObjectResponse {
   type: string;
   people: PeoplePropertyItemObjectResponsePeople;
@@ -2508,10 +2558,14 @@ export interface MovePageRequestParentCase1 {
 }
 /** The new parent of the page. */
 export type MovePageRequestParent = MovePageRequestParentCase0 | MovePageRequestParentCase1;
+/** Applies to moves into a data source. `add` (default) adds supported properties with values when you can edit the destination schema. `omit` skips adding properties, as does `add` without schema edit permission. Both modes carry supported values into compatible properties. Relations need a unique match by name and target data source, and both sides must be one-way. Moves don't copy unique IDs or verification values to a different property. */
+export type MovePageRequestMissingProperties = "add" | "omit";
 export interface MovePageRequest {
   page_id: string;
   /** The new parent of the page. */
   parent: MovePageRequestParent;
+  /** Applies to moves into a data source. `add` (default) adds supported properties with values when you can edit the destination schema. `omit` skips adding properties, as does `add` without schema edit permission. Both modes carry supported values into compatible properties. Relations need a unique match by name and target data source, and both sides must be one-way. Moves don't copy unique IDs or verification values to a different property. */
+  missing_properties?: MovePageRequestMissingProperties | (string & {}) | undefined;
 }
 export type MovePageResponseBody = PartialPageObjectResponse | PageObjectResponse;
 export type MovePageResponse = MovePageResponseBody;
@@ -2526,6 +2580,7 @@ export interface UpdatePageRequest {
   page_id: string;
   filter_properties?: UpdatePageRequestFilterPropertiesList | undefined;
   properties?: PagePropertiesRequest | undefined;
+  custom_page?: CustomBlockConfigurationRequest | undefined;
   icon?: PageIconRequest | null | undefined;
   cover?: PageCoverRequest | null | undefined;
   /** Whether the page should be locked from editing in the Notion app UI. If not provided, the locked state will not be updated. */
@@ -2539,7 +2594,7 @@ export interface UpdatePageRequest {
 }
 export type UpdatePageResponseBody = PageObjectResponse | PartialPageObjectResponse;
 export type UpdatePageResponse = UpdatePageResponseBody;
-/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
 export type UpdatePageMarkdownRequestMarkdownVersion = "v1" | "v2";
 export interface UpdatePageMarkdownRequestInsertContentPositionCase0 {
   /** Insert the content at the start of the page. */
@@ -2549,22 +2604,36 @@ export interface UpdatePageMarkdownRequestInsertContentPositionCase1 {
   /** Insert the content at the end of the page. */
   type: string;
 }
-/** Explicit position for inserted content. Use {"type":"start"} to prepend or {"type":"end"} to append. Cannot be combined with after. */
+export interface UpdatePageMarkdownRequestInsertContentPositionCase2 {
+  /** Insert the content after the block where the anchor ends, at that block's nesting level, so anchoring on a parent block inserts after its children. */
+  type: string;
+  /** Text copied exactly from the page, starting at the beginning of a line with its leading syntax, such as `## ` or `- `, and keeping its inline formatting and escapes. It doesn't need the whole line, only enough to match exactly one place on the page. If the target's text repeats, extend the anchor without moving its end for after_content or its start for before_content: start after_content at an earlier unique line, and continue before_content into the lines after it. */
+  anchor: string;
+}
+export interface UpdatePageMarkdownRequestInsertContentPositionCase3 {
+  /** Insert the content before the block where the anchor starts, at that block's nesting level. */
+  type: string;
+  /** Text copied exactly from the page, starting at the beginning of a line with its leading syntax, such as `## ` or `- `, and keeping its inline formatting and escapes. It doesn't need the whole line, only enough to match exactly one place on the page. If the target's text repeats, extend the anchor without moving its end for after_content or its start for before_content: start after_content at an earlier unique line, and continue before_content into the lines after it. */
+  anchor: string;
+}
+/** Where to insert the content. Use `{"type":"start"}` to prepend or `{"type":"end"}` to append. Use `{"type":"after_content","anchor":"..."}` or `{"type":"before_content","anchor":"..."}` to insert next to the block that the anchor matches; anchored positions require `markdown_version: "v2"`. Omit to append at the end of the page. */
 export type UpdatePageMarkdownRequestInsertContentPosition =
   | UpdatePageMarkdownRequestInsertContentPositionCase0
-  | UpdatePageMarkdownRequestInsertContentPositionCase1;
+  | UpdatePageMarkdownRequestInsertContentPositionCase1
+  | UpdatePageMarkdownRequestInsertContentPositionCase2
+  | UpdatePageMarkdownRequestInsertContentPositionCase3;
 /** Insert new content into the page. */
 export interface UpdatePageMarkdownRequestInsertContent {
-  /** The Markdown content to insert into the page, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions). */
+  /** The Markdown content to insert into the page, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older). */
   content: string;
-  /** Selection of existing content to insert after, using the ellipsis format ("start text...end text"). Omit to append at the end of the page. */
+  /** Deprecated: use `position` with `{"type":"after_content","anchor":"..."}` instead. Selection of existing content to insert after, using the ellipsis format ("start text...end text"). Cannot be combined with `position`. */
   after?: string | undefined;
-  /** Explicit position for inserted content. Use {"type":"start"} to prepend or {"type":"end"} to append. Cannot be combined with after. */
+  /** Where to insert the content. Use `{"type":"start"}` to prepend or `{"type":"end"}` to append. Use `{"type":"after_content","anchor":"..."}` or `{"type":"before_content","anchor":"..."}` to insert next to the block that the anchor matches; anchored positions require `markdown_version: "v2"`. Omit to append at the end of the page. */
   position?: UpdatePageMarkdownRequestInsertContentPosition | undefined;
 }
 /** Replace a range of content in the page. */
 export interface UpdatePageMarkdownRequestReplaceContentRange {
-  /** The new Markdown content to replace the matched range, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions). */
+  /** The new Markdown content to replace the matched range, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older). */
   content: string;
   /** Selection of existing content to replace, using the ellipsis format ("start text...end text"). */
   content_range: string;
@@ -2591,7 +2660,7 @@ export interface UpdatePageMarkdownRequestUpdateContent {
 }
 /** Replace the entire page content with new markdown. */
 export interface UpdatePageMarkdownRequestReplaceContent {
-  /** The new Markdown content to replace the entire page content, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions). */
+  /** The new Markdown content to replace the entire page content, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older). */
   new_str: string;
   /** Set to true to allow the operation to delete child pages or databases. Defaults to false. */
   allow_deleting_content?: boolean | undefined;
@@ -2600,7 +2669,7 @@ export interface UpdatePageMarkdownRequest {
   page_id: string;
   /** Set to true to opt into receiving an async_task result when this update operation is accepted for background execution. If omitted or false, the endpoint keeps the existing synchronous response shape. */
   allow_async?: boolean | undefined;
-  /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+  /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
   markdown_version?: UpdatePageMarkdownRequestMarkdownVersion | (string & {}) | undefined;
   /** Always `insert_content` */
   type?: string | undefined;
@@ -2623,7 +2692,8 @@ export const createPage: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1, __c0, 1) as any as S.Schema<CreatePageRequest>,
   output: __S(2, __c0, 2) as any as S.Schema<CreatePageResponse>,
-  errors: [UnknownNotionError],
+  errors: [],
+  serviceErrors: NotionServiceErrors,
   protocol: NotionProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2640,7 +2710,8 @@ export const getPage: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<GetPageRequest>,
   output: __S(25, __c3, 1) as any as S.Schema<GetPageResponse>,
-  errors: [UnknownNotionError],
+  errors: [],
+  serviceErrors: NotionServiceErrors,
   protocol: NotionProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2657,7 +2728,8 @@ export const getPageMarkdown: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<GetPageMarkdownRequest>,
   output: __S(42, __c5, 2) as any as S.Schema<PageMarkdownResponse>,
-  errors: [UnknownNotionError],
+  errors: [],
+  serviceErrors: NotionServiceErrors,
   protocol: NotionProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2674,7 +2746,8 @@ export const getPageProperty: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<GetPagePropertyRequest>,
   output: __S(49, __c6, 1) as any as S.Schema<GetPagePropertyResponse>,
-  errors: [UnknownNotionError],
+  errors: [],
+  serviceErrors: NotionServiceErrors,
   protocol: NotionProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2691,7 +2764,8 @@ export const movePage: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<MovePageRequest>,
   output: __S(57, __c7, 1) as any as S.Schema<MovePageResponse>,
-  errors: [UnknownNotionError],
+  errors: [],
+  serviceErrors: NotionServiceErrors,
   protocol: NotionProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2708,7 +2782,8 @@ export const updatePage: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<UpdatePageRequest>,
   output: __S(65, __c8, 1) as any as S.Schema<UpdatePageResponse>,
-  errors: [UnknownNotionError],
+  errors: [],
+  serviceErrors: NotionServiceErrors,
   protocol: NotionProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2725,7 +2800,8 @@ export const updatePageMarkdown: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(78, __c9, 6) as any as S.Schema<UpdatePageMarkdownRequest>,
   output: __S(42, __c5, 2) as any as S.Schema<PageMarkdownResponse>,
-  errors: [UnknownNotionError],
+  errors: [],
+  serviceErrors: NotionServiceErrors,
   protocol: NotionProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2742,7 +2818,8 @@ function __c0(j: number): any {
         S.Struct({
           filter_properties: S.optional(__S(8, __c1, 0).pipe(T.Query())),
           parent: S.optional(S.Unknown),
-          properties: S.optional(__S(16, __c2, 0)),
+          custom_page: S.optional(__S(19, __c2, 3)),
+          properties: S.optional(__S(20, __c2, 4)),
           icon: S.optional(S.NullOr(S.Unknown)),
           cover: S.optional(S.NullOr(S.Unknown)),
           content: S.optional(__S(0, __c0, 0)),
@@ -2752,7 +2829,7 @@ function __c0(j: number): any {
           markdown_version: S.optional(S.String),
           template: S.optional(S.Unknown),
           position: S.optional(S.Unknown),
-          notifications: S.optional(__S(17, __c2, 1)),
+          notifications: S.optional(__S(21, __c2, 5)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/pages", code: 200 })),
       ).annotate({ identifier: "CreatePageRequest" });
     case 2:
@@ -2770,8 +2847,27 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.Record(S.String, S.String);
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          data_source_id: S.String,
+          property_ids_by_key: S.optional(__S(16, __c2, 0)),
+        }),
+      ).annotate({ identifier: "CustomBlockDataSourceRequest" });
+    case 2:
+      return S.Array(__S(17, __c2, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data_sources: S.optional(__S(18, __c2, 2)),
+          definition_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CustomBlockConfigurationRequest" });
+    case 4:
+      return S.Record(S.String, S.Unknown);
+    case 5:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
@@ -2856,6 +2952,7 @@ function __c7(j: number): any {
         S.Struct({
           page_id: S.String.pipe(T.Label()),
           parent: S.Unknown,
+          missing_properties: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v1/pages/{page_id}/move", code: 200 })),
       ).annotate({ identifier: "MovePageRequest" });
     case 1:
@@ -2871,13 +2968,14 @@ function __c8(j: number): any {
         S.Struct({
           page_id: S.String.pipe(T.Label()),
           filter_properties: S.optional(__S(8, __c1, 0).pipe(T.Query())),
-          properties: S.optional(__S(16, __c2, 0)),
+          properties: S.optional(__S(20, __c2, 4)),
+          custom_page: S.optional(__S(19, __c2, 3)),
           icon: S.optional(S.NullOr(S.Unknown)),
           cover: S.optional(S.NullOr(S.Unknown)),
           is_locked: S.optional(S.Boolean),
           template: S.optional(S.Unknown),
           erase_content: S.optional(S.Boolean),
-          notifications: S.optional(__S(17, __c2, 1)),
+          notifications: S.optional(__S(21, __c2, 5)),
           in_trash: S.optional(S.Boolean),
           is_archived: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/pages/{page_id}", code: 200 })),

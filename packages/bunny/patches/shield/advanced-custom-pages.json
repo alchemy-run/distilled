@@ -1,0 +1,61 @@
+{
+  "description": "Custom response pages, seen on a Shield Zone of the Advanced plan (live, 2026-12-19, zone 247779). (1) `PUT /shield/shield-zone/{shieldZoneId}/custom-page/{pageType}` declares no request body, so the page could not be sent. The body is the page's HTML, stored verbatim: with no body -> 400 `{\"statusCode\":400,\"success\":false,\"message\":\"Request body must contain HTML content.\",\"errorKey\":\"empty_content\"}`; `PUT .../custom-page/block` with `content-type: text/html` and body `<h1>Blocked</h1>` -> 200 `{\"statusCode\":200,\"success\":true,\"message\":\"Custom response page uploaded successfully.\",\"errorKey\":null}`, after which `GET .../custom-page/block` -> 200 `content-type: text/html`, body `<h1>Blocked</h1>`. A JSON body is stored as it is too (`{\"content\":\"<h1>Blocked json</h1>\"}` came back from the GET verbatim), so there is no JSON envelope. The request gets a required raw `body`, sent as `text/html`. (2) A page type that has no custom page: `GET .../custom-page/block` -> 404 `{\"statusCode\":404,\"success\":false,\"message\":\"No custom response page found for the specified type.\",\"errorKey\":\"custom_page_not_found\"}`, which only the bare `NotFound` covered: `CustomResponsePageNotFound`. Deleting a page that does not exist is a 200 (\"Custom response page deleted successfully.\"). (3) The upload reports a missing zone like the read and the delete do, but did not declare it: `PUT /shield/shield-zone/999999999/custom-page/block` -> 404 `{\"statusCode\":404,\"success\":false,\"message\":\"Shield Zone not found or unauthorized access.\",\"errorKey\":\"not_found_or_unauthorised_access.shieldzone\"}`. An unknown page type is 400 `invalid_page_type` (\"Must be one of: block, ratelimit, challenge\"), already `BadRequest`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UploadCustomResponsePageRequest/members/body",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpPayload": {},
+          "smithy.api#required": {},
+          "smithy.api#documentation": "The page's HTML: what goes inside `<body>`. Stored and served verbatim."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UploadCustomResponsePage/traits/smithy.api#http/bodyMediaType",
+      "value": "text/html"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CustomResponsePageNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The Shield Zone has no custom response page of that type: HTTP 404 `custom_page_not_found`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/errorKey": "custom_page_not_found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetCustomResponsePage/errors/-",
+      "value": {
+        "target": "net.bunny.shield#CustomResponsePageNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UploadCustomResponsePage/errors/-",
+      "value": {
+        "target": "net.bunny.shield#ShieldZoneNotFound"
+      }
+    }
+  ]
+}

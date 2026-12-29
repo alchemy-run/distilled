@@ -1,0 +1,17 @@
+{
+  "description": "Align images#V1Delete with distilled cloudflare/images deleteV1",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.images#DeleteImage/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.images#ImagesAccessNotEnabled"
+        },
+        {
+          "target": "com.cloudflare.images#ImageNotFound"
+        }
+      ]
+    }
+  ]
+}

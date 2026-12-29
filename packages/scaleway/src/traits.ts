@@ -7,6 +7,7 @@
  * `https://api.scaleway.com` for everything but Generative APIs, which
  * answer on `https://api.scaleway.ai`. `ScalewayProtocol` reads it.
  */
+
 import { httpSymbol, makeAnnotation, type HttpTrait } from "@distilled.cloud/core/trait";
 
 export {

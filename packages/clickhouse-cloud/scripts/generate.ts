@@ -1,12 +1,12 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the
  * ClickHouse Cloud Effect SDK.
  *
  * Input:  .generated-specs/<tag>.json  (one model per ClickHouse Cloud tag,
  *         written by scripts/convert.ts)
- * Output: src/services/<tag>.ts  +  src/services/index.ts
+ * Output: src/services/<tag>.ts  +  src/services/index.ts, and
+ *         src/unstable-services/ for models convert marks unstable
  *
  * The smithy→SDK compiler and CLI pipeline live in
  * `@distilled.cloud/dev/codegen`; this script is ClickHouse Cloud's provider
@@ -19,6 +19,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * after the tag slug (`click_pipes.ts`) while the barrel exports them
  * camelCased (`clickPipes.createClickPipe`).
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,
@@ -55,16 +57,12 @@ const clickHouseCloudSpec: SdkSpec = {
 
   // Sensitive strings — the `keySecret` a key creation answers with, service
   // and Postgres passwords, ClickPipes source credentials, backup bucket
-  // secrets, ClickStack webhook URLs: Redacted wherever a response carries
-  // one, `string | Redacted` accepted on the way in (the REST protocol
-  // unwraps).
+  // secrets, ClickStack webhook URLs: Redacted both ways. The protocol wraps
+  // decoded values in Redacted and unwraps the Redacted values a caller
+  // sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // `oneOf`/`anyOf` unions (ClickPipes sources, ClickStack sources, tiles
   // and webhooks, backup buckets per cloud) get a schema per arm. Wire names
@@ -91,10 +89,7 @@ const clickHouseCloudSpec: SdkSpec = {
   operationDecl: {
     contextType: "ClickHouseCloudOpContext",
     commonErrorType: "ClickHouseCloudOpError",
-    // No per-operation error classes: every failure is the shared envelope,
-    // so every status rides ClickHouseCloudOpError and the protocol picks
-    // the class (see src/errors.ts).
-    commonErrorClasses: ["UnknownClickHouseCloudError"],
+    serviceErrors: "ClickHouseCloudServiceErrors",
     protocol: "ClickHouseCloudProtocol",
     retry: "Retry.Retry",
   },
@@ -117,6 +112,7 @@ runGeneratorCli({
   // Patches are Smithy ops applied by finalizeConvert in scripts/convert.ts;
   // generate only compiles the patched models.
   patchesDir: false,
+  unstableOutDir: "src/unstable-services",
   barrelExportName: camel,
   spec: () => clickHouseCloudSpec,
 });

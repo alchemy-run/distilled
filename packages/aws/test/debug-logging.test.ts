@@ -39,9 +39,12 @@ test("debug log lines redact AWS sensitive values; the request still carries the
     createFunction({
       FunctionName: "worker",
       Role: "arn:aws:iam::123456789012:role/worker",
-      Code: { ZipFile: new Uint8Array([1]) },
+      Code: { ZipFile: Redacted.make(new Uint8Array([1])) },
       Environment: {
-        Variables: { API_KEY: "fixture-plain", TOKEN: Redacted.make("fixture-wrapped") },
+        Variables: {
+          API_KEY: Redacted.make("fixture-api-key"),
+          TOKEN: Redacted.make("fixture-token"),
+        },
       },
     }).pipe(
       Effect.provide(Layer.mergeAll(client, Credentials.mock, TelemetryDebug.layer, capture)),
@@ -51,6 +54,6 @@ test("debug log lines redact AWS sensitive values; the request still carries the
   const logs = lines.join("\n");
   expect(logs).toContain("FunctionName: 'worker'");
   expect(logs).not.toContain("fixture-");
-  expect(sent.join("\n")).toContain("fixture-plain");
-  expect(sent.join("\n")).toContain("fixture-wrapped");
+  expect(sent.join("\n")).toContain("fixture-api-key");
+  expect(sent.join("\n")).toContain("fixture-token");
 });

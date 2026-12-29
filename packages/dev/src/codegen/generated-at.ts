@@ -10,6 +10,7 @@
  * commit as the regenerated code and ship to npm with the package. Dates (not
  * timestamps) keep repeat runs on the same day from churning the manifest.
  */
+
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

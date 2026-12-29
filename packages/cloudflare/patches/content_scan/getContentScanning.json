@@ -1,0 +1,14 @@
+{
+  "description": "Align content_scanning#Get with distilled cloudflare/content-scanning getContentScanning",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.content_scan#GetContentScan/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.content_scan#Forbidden"
+        }
+      ]
+    }
+  ]
+}

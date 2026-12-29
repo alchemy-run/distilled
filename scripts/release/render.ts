@@ -11,6 +11,7 @@
  * `&nbsp;` spacing) is kept byte-compatible with changelogithub so output
  * for single-segment scopes is identical to the upstream renderer.
  */
+
 import type { ChangelogOptions, Commit } from "changelogithub";
 
 export type RenderConfig = Required<

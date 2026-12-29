@@ -13,6 +13,7 @@
  * in practice — typographic punctuation becomes its ASCII form and anything
  * else becomes `U+XXXX`.
  */
+
 import { parseAst } from "rolldown/parseAst";
 
 const NON_LATIN1 = /[^\x00-\xff]/;

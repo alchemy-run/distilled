@@ -1,0 +1,423 @@
+{
+  "description": "Page CircleCI v3's 38 cursor-paginated GET list operations, which the converter does not detect. Each takes `page[cursor]` and `page[limit]` query parameters and returns `{ data, page: { next, prev } }`. The spec's conventions (https://circleci.com/fullopenapi.json, info.description, \"A collection\") say: `page.next` and `page.prev` are opaque cursor values, send one back as `page[cursor]` unmodified, and stop when `page.next` is null. The 8 POST search and analysis operations carry the cursor inside a required `page` body object, which core cursor pagination cannot set, so they stay unpaginated.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetAuditConfigs/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetContexts/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetContextsByIdEnvVars/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetDeployComponents/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetDeployComponentsByIdVersions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetDeployDeployments/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetDeployEnvironments/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetFactoryBlueprintRevisions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetFactoryBlueprints/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetFactoryCheckRuns/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetFactoryComments/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetFactoryEnvironments/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetFactoryFactories/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetFactoryFlows/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetFactoryPlanRevisions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetFactoryPlans/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetFactoryWorkers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetJobs/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetNotificationChannelConfigs/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetNotificationIntegrations/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetNotificationLinks/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetNotificationPreferences/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetOrbCategories/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetOrbPackages/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetOrbVersions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetOrgs/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetProjects/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetProviderBranches/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetProviderRepositories/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetRunnerAgents/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetRunnerFleets/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetRuns/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetRunsFacetValues/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetTestFlakes/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetTestResults/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetWebhookDeliveries/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetWebhookEndpoints/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetWorkflows/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "page_cursor_",
+        "outputToken": "page.next",
+        "items": "data",
+        "pageSize": "page_limit_"
+      }
+    }
+  ]
+}

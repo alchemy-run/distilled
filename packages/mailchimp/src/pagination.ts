@@ -1,8 +1,3 @@
-import {
-  getPath,
-  type PaginatedTrait,
-  type PaginationStrategy,
-} from "@distilled.cloud/core/pagination";
 /**
  * Mailchimp pagination -- hand-written.
  *
@@ -11,6 +6,12 @@ import {
  * resource. Nothing in the response points at the next page, so the traversal
  * advances `offset` by what it received.
  */
+
+import {
+  getPath,
+  type PaginatedTrait,
+  type PaginationStrategy,
+} from "@distilled.cloud/core/pagination";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 

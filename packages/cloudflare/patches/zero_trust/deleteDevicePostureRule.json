@@ -1,0 +1,17 @@
+{
+  "description": "Align zero_trust#DevicesPostureDelete with distilled cloudflare/zero-trust deleteDevicePosture",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteDevicePostureRule/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zero_trust#PostureRuleNotFound"
+        },
+        {
+          "target": "com.cloudflare.zero_trust#Forbidden"
+        }
+      ]
+    }
+  ]
+}

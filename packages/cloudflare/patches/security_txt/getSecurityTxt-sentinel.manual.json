@@ -20,7 +20,9 @@
             }
           }
         },
-        "traits": { "smithy.api#output": {} }
+        "traits": {
+          "smithy.api#output": {}
+        }
       }
     }
   ]

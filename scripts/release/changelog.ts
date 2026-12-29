@@ -18,6 +18,7 @@
  * log itself, streaming, and hands the result to the same parser — no
  * reimplementation of the changelog format, and no fork.
  */
+
 import { spawn } from "node:child_process";
 import type { ChangelogOptions, Commit } from "changelogithub";
 import { generateMarkdown, parseCommits, resolveAuthors, resolveConfig } from "changelogithub";

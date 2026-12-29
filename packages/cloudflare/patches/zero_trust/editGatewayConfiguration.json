@@ -1,0 +1,14 @@
+{
+  "description": "Align zero_trust#GatewayConfigurationsEdit with distilled cloudflare/zero-trust patchGatewayConfiguration",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#EditGatewayConfiguration/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zero_trust#Forbidden"
+        }
+      ]
+    }
+  ]
+}

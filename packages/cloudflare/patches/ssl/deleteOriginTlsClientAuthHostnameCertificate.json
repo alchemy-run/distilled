@@ -1,0 +1,29 @@
+{
+  "description": "Align origin_tls_client_auth#HostnameCertificatesDelete with distilled cloudflare/origin-tls-client-auth deleteHostnameCertificate",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#DeleteOriginTlsClientAuthHostnameCertificate/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#HostnameCertificateNotFound"
+        },
+        {
+          "target": "com.cloudflare.ssl#HostnameCertificateInUse"
+        },
+        {
+          "target": "com.cloudflare.ssl#CertificatePendingDeletion"
+        },
+        {
+          "target": "com.cloudflare.ssl#CertificatePendingDeployment"
+        },
+        {
+          "target": "com.cloudflare.ssl#InvalidCertificateId"
+        },
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

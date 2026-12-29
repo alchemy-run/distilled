@@ -1,0 +1,45 @@
+{
+  "description": "ListFunctionKeys and ListFunctionKeysSlot answer with a flat JSON object of key name to key value ({\"default\":\"\u2026\",\"my-key\":\"\u2026\"}), not the spec's StringDictionary envelope ({ id, name, properties }), so every key decoded into nothing and `properties` was always empty. Decode the whole body as the key map (the response is that map), and mark its values sensitive (they are the function's access keys). Observed live 2026-12-03 on a Flex Consumption app: PUT functions/HttpTrigger/keys/<name> then POST functions/HttpTrigger/listkeys returned {\"default\":\"<v>\",\"<name>\":\"<v>\"}.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.web#WebAppsListFunctionKeysResponse/members",
+      "value": {
+        "keys": {
+          "target": "com.azure.web#WebAppsListFunctionKeysResponsePropertiesMap",
+          "traits": {
+            "com.distilled.openapi#rawResponse": {},
+            "smithy.api#documentation": "The function's keys: key name to key value."
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.web#WebAppsListFunctionKeysResponsePropertiesMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.web#WebAppsListFunctionKeysSlotResponse/members",
+      "value": {
+        "keys": {
+          "target": "com.azure.web#WebAppsListFunctionKeysSlotResponsePropertiesMap",
+          "traits": {
+            "com.distilled.openapi#rawResponse": {},
+            "smithy.api#documentation": "The function's keys: key name to key value."
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.web#WebAppsListFunctionKeysSlotResponsePropertiesMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    }
+  ]
+}

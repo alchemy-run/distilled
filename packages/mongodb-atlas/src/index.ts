@@ -17,8 +17,10 @@ export * from "./errors.ts";
 export * as T from "./traits.ts";
 export {
   MongodbAtlasProtocol,
+  MongodbAtlasPublicProtocol,
   type MongodbAtlasOpError,
   type MongodbAtlasOpContext,
+  type MongodbAtlasPublicOpContext,
 } from "./protocol.ts";
 export * as Retry from "./retry.ts";
 export * as Services from "./services/index.ts";

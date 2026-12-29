@@ -1,0 +1,14 @@
+{
+  "description": "Align pipelines#Update with distilled cloudflare/pipelines updatePipeline",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.pipelines#UpdatePipelineLegacy/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.pipelines#PipelineNotExists"
+        }
+      ]
+    }
+  ]
+}

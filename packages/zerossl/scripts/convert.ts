@@ -25,6 +25,7 @@
  * error, `success` being a boolean, the HMAC key being a secret) is in
  * `patches/`.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { writeModel } from "@distilled.cloud/dev/codegen/models";
@@ -366,4 +367,4 @@ console.log(
   `✅ zerossl: ${operations.length} operations from ${manifest.repository}@${manifest.commit.slice(0, 7)}`,
 );
 
-await finalizeConvert({ root, operationNaming: "as-is", patchesFor: () => "" });
+await finalizeConvert({ root, operationNaming: "as-is" });

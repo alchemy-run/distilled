@@ -1,17 +1,9 @@
-import type * as API from "@distilled.cloud/core/api";
-import type { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
-import {
-  makeRestProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
-import type { SdkError } from "@distilled.cloud/core/sdk-error";
 /**
  * PrismaProtocol -- hand-written.
  *
  * The Prisma Management API (api.prisma.io) is a plain bearer-auth
  * JSON REST API with no response envelope, so this is a thin
- * `makeRestProtocol` instantiation (see `@distilled.cloud/core/protocol-rest`
+ * `restProtocol` instantiation (see `@distilled.cloud/core/protocol-rest`
  * for the shared request/response machinery). What is Prisma's own:
  *
  *   request:  `Authorization: Bearer <apiToken>` when a token is set, +
@@ -25,29 +17,37 @@ import type { SdkError } from "@distilled.cloud/core/sdk-error";
  *             {@link UnknownPrismaError} carrying code/message/hint/
  *             body as the fallback.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
-import type * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import { Credentials, type Config } from "./credentials.ts";
-import { type DefaultErrors, UnknownPrismaError, PrismaParseError } from "./errors.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
+import { UnknownPrismaError, PrismaParseError, type PrismaServiceError } from "./errors.ts";
 
 /**
- * Error channel shared by every generated Prisma operation.
- * Generated service files annotate operations with `API.OperationMethod<I, O,
- * PrismaOpError, PrismaOpContext>` explicitly so the compiler
- * never infers these back out of the schema generics.
+ * What every generated Prisma operation fails with besides its own errors: the
+ * service's errors, the protocol's, and what resolving the credentials fails
+ * with. Generated service files annotate operations with
+ * `API.OperationMethod<I, O, PrismaOpError, PrismaOpContext>` explicitly so
+ * the compiler never infers these back out of the schema generics.
  */
 export type PrismaOpError =
-  | DefaultErrors
-  | ConfigError
-  | HttpClientError.HttpClientError
-  | InvalidInput
-  | SdkError;
+  | PrismaServiceError
+  | ErrorOf<typeof PrismaProtocol | typeof PrismaPublicProtocol>;
 
 /** Context (requirements) shared by every generated Prisma operation. */
 export type PrismaOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the GitHub Actions and Sandbox token exchanges, which send no credentials. */
+export type PrismaPublicOpContext = HttpClient.HttpClient;
 
 /** The `{ error: { code, message, hint? } }` envelope, read leniently. */
 const envelopeOf = (
@@ -69,22 +69,9 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   return env && { code: env.code, message: env.message };
 };
 
-export const PrismaProtocol: Layer.Layer<API.Protocol> = /*@__PURE__*/ makeRestProtocol<Config>({
-  // Resolved per request on the calling fiber -- the Credentials service
-  // holds an effect, so rotated tokens are picked up. Its ConfigError
-  // channel is erased at this boundary (Protocol effects carry none) and
-  // reintroduced for callers by `PrismaOpError`.
-  credentials: /*@__PURE__*/ Effect.flatMap(Credentials, (resolve) => resolve),
-  baseUrl: (creds) => creds.apiBaseUrl,
-  headers: (creds) => {
-    const headers: Record<string, string> = {};
-    if (creds.apiToken !== undefined) {
-      headers.Authorization = `Bearer ${Redacted.value(creds.apiToken)}`;
-    }
-    return headers;
-  },
+const failures = {
   errorEnvelope,
-  unknownError: (info) => {
+  unknownError: (info: RestErrorInfo) => {
     const env = envelopeOf(info.body);
     return new UnknownPrismaError({
       ...unknownErrorProps(info),
@@ -93,5 +80,29 @@ export const PrismaProtocol: Layer.Layer<API.Protocol> = /*@__PURE__*/ makeRestP
       hint: env?.hint,
     });
   },
-  parseError: ({ body, cause }) => new PrismaParseError({ body, cause }),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new PrismaParseError({ body, cause }),
+};
+
+export const PrismaProtocol = /*@__PURE__*/ restProtocol({
+  // Resolved per request on the calling fiber -- the Credentials service
+  // holds an effect, so rotated tokens are picked up. Its ConfigError
+  // channel is erased at this boundary (Protocol effects carry none) and
+  // reintroduced for callers by `PrismaOpError`.
+  credentials: /*@__PURE__*/ Effect.flatten(Credentials),
+  baseUrl: (creds) => creds.apiBaseUrl,
+  headers: (creds) => {
+    const headers: Record<string, string> = {};
+    if (creds.apiToken !== undefined) {
+      headers.Authorization = `Bearer ${Redacted.value(creds.apiToken)}`;
+    }
+    return headers;
+  },
+  ...failures,
+});
+
+export const PrismaPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...failures,
 });

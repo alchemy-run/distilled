@@ -1,0 +1,13 @@
+{
+  "description": "Align iam#SsoList with distilled cloudflare/iam listSsos",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.iam#ListSso/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

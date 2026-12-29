@@ -1,0 +1,13 @@
+{
+  "description": "POST /api/v1/statuses takes status text, media, or both. The page marks both `status` and `media_ids[]` required, and its own text says otherwise: `status` \"If `media_ids` is provided, this becomes optional\", and `media_ids[]` \"If provided, `status` becomes optional\" (https://docs.joinmastodon.org/methods/statuses/#create). As required members, a media-only post and a text-only post could not be written. Both become optional; the server answers 422 when neither is given.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/org.joinmastodon#PostNewStatusRequest/members/status/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/org.joinmastodon#PostNewStatusRequest/members/media_ids/traits/smithy.api#required"
+    }
+  ]
+}

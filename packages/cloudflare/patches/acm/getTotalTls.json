@@ -1,0 +1,20 @@
+{
+  "description": "Align acm#TotalTlsGet with distilled cloudflare/acm getTotalTl",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.acm#GetTotalTls/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.acm#InvalidObjectIdentifier"
+        },
+        {
+          "target": "com.cloudflare.acm#AdvancedCertificateManagerRequired"
+        },
+        {
+          "target": "com.cloudflare.acm#Forbidden"
+        }
+      ]
+    }
+  ]
+}

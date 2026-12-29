@@ -1,0 +1,17 @@
+{
+  "description": "Align zero_trust#NetworksVirtualNetworksGet with distilled cloudflare/zero-trust getNetworkVirtualNetwork",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.network#GetVirtualNetwork/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.network#VirtualNetworkNotFound"
+        },
+        {
+          "target": "com.cloudflare.network#Forbidden"
+        }
+      ]
+    }
+  ]
+}

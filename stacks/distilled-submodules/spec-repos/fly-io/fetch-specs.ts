@@ -7,6 +7,8 @@
  *                           https://docs.fly.io/api/machines/openapi.json
  *   ../specs/sprites.json   Sprites API (OpenAPI 3.1)
  *                           https://api.sprites.dev/openapi.json
+ *   ../specs/sprites-v2.json  Sprites 2.0 API (OpenAPI 3.1, version 2026-12-01)
+ *                           https://api.sprites.dev/openapi.json?version=2026-12-01
  *   ../specs/graphql.json   Fly GraphQL API, the standard introspection
  *                           result from https://api.fly.io/graphql (open to
  *                           unauthenticated introspection)
@@ -54,13 +56,38 @@ fragment TypeRef on __Type {
     ofType { kind name ofType { kind name ofType { kind name } } } } } } }
 }`;
 
+const MAX_ATTEMPTS = 3;
+const FETCH_TIMEOUT_MS = 30_000;
+
+class HttpError extends Error {
+  readonly status: number;
+  constructor(status: number, statusText: string) {
+    super(`HTTP ${status} ${statusText}`);
+    this.status = status;
+  }
+}
+
+const isTransient = (e: unknown): boolean =>
+  !(e instanceof HttpError) || e.status === 408 || e.status === 429 || e.status >= 500;
+
 async function fetchJson(url: string, init: RequestInit = {}): Promise<any> {
-  const res = await fetch(url, {
-    ...init,
-    headers: { accept: "application/json", "user-agent": USER_AGENT, ...init.headers },
-  });
-  if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status} ${res.statusText}`);
-  return res.json();
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await fetch(url, {
+        ...init,
+        headers: { accept: "application/json", "user-agent": USER_AGENT, ...init.headers },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      });
+      if (!res.ok) throw new HttpError(res.status, res.statusText);
+      return await res.json();
+    } catch (e) {
+      if (attempt >= MAX_ATTEMPTS || !isTransient(e)) {
+        throw new Error(`Failed to fetch ${url}: ${(e as Error).message}`, { cause: e });
+      }
+      console.log(`  attempt ${attempt} failed (${(e as Error).message}), retrying...`);
+      await new Promise((r) => setTimeout(r, 2000 * attempt));
+    }
+  }
 }
 
 function assertOpenApi(url: string, doc: any) {
@@ -78,6 +105,7 @@ async function main() {
   for (const [file, url] of [
     ["openapi.json", "https://docs.fly.io/api/machines/openapi.json"],
     ["sprites.json", "https://api.sprites.dev/openapi.json"],
+    ["sprites-v2.json", "https://api.sprites.dev/openapi.json?version=2026-12-01"],
   ] as const) {
     console.log(`Fetching ${url}...`);
     const doc = await fetchJson(url);

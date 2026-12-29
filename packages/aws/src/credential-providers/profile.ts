@@ -5,6 +5,7 @@
  * Profiles come from `../util/shared-config.ts`, the same loader `auth.ts`
  * uses, so both agree on which files and which profile name apply.
  */
+
 import * as Effect from "effect/Effect";
 import {
   type CredentialsError,
@@ -13,7 +14,7 @@ import {
   type SharedConfigError,
 } from "../credentials-service.ts";
 import type * as Region from "../region.ts";
-import { loadSharedConfigFiles, parseKnownFiles } from "../util/shared-config.ts";
+import { loadSharedConfigFiles, parseKnownFiles, readEnv } from "../util/shared-config.ts";
 import { CredentialSourceError, env } from "./credential-source.ts";
 import { stsRegion } from "./sts.ts";
 
@@ -24,8 +25,10 @@ export const ENV_PROFILE = "AWS_PROFILE";
 const DEFAULT_PROFILE = "default";
 
 /** `profile`, else `AWS_PROFILE`, else `default` -- as the AWS CLI. */
-export const getProfileName = (profile?: string): string =>
-  profile || env(ENV_PROFILE) || DEFAULT_PROFILE;
+export const getProfileName = (profile?: string): Effect.Effect<string, CredentialSourceError> =>
+  profile
+    ? Effect.succeed(profile)
+    : Effect.map(env(ENV_PROFILE), (name) => name || DEFAULT_PROFILE);
 
 const sourceError = (error: SharedConfigError) =>
   new CredentialSourceError({ message: error.message, cause: error });
@@ -42,8 +45,10 @@ export const loadConfigProfile = (
   profile?: string,
 ): Effect.Effect<Profile | undefined, CredentialSourceError> =>
   loadSharedConfigFiles.pipe(
-    Effect.map((files) => files.configFile[getProfileName(profile)] as Profile | undefined),
     Effect.mapError(sourceError),
+    Effect.flatMap((files) =>
+      Effect.map(getProfileName(profile), (name) => files.configFile[name] as Profile | undefined),
+    ),
   );
 
 /**
@@ -74,21 +79,24 @@ export const profileRegion = (
     ? Effect.succeed(region as Region.RegionName)
     : regionFromEnv.pipe(
         Effect.catchTag("Alchemy::AWS::MissingRegion", (missing) =>
-          Effect.flatMap(loadSharedConfigFiles, (files) => {
-            const profileName =
-              profile ?? env(ENV_PROFILE) ?? env("AWS_DEFAULT_PROFILE") ?? DEFAULT_PROFILE;
-            const configured = files.configFile[profileName]?.region;
-            return configured === undefined
-              ? Effect.fail(
-                  new MissingRegion({
+          Effect.flatMap(loadSharedConfigFiles, (files) =>
+            Effect.gen(function* () {
+              const profileName =
+                profile ??
+                (yield* readEnv(ENV_PROFILE)) ??
+                (yield* readEnv("AWS_DEFAULT_PROFILE")) ??
+                DEFAULT_PROFILE;
+              const configured = files.configFile[profileName]?.region;
+              return configured === undefined
+                ? yield* new MissingRegion({
                     message: missing.message,
                     hints: [
                       ...(missing.hints ?? []),
                       `Or set \`region\` on the [profile ${profileName}] section of ~/.aws/config.`,
                     ],
-                  }),
-                )
-              : Effect.succeed(configured as Region.RegionName);
-          }),
+                  })
+                : (configured as Region.RegionName);
+            }),
+          ),
         ),
       );

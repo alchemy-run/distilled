@@ -1,0 +1,22 @@
+{
+  "description": "Align stream#KeysGet with distilled cloudflare/stream getKey",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.stream#ListKeys/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.stream#ListKeys/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.stream#Forbidden"
+        }
+      ]
+    }
+  ]
+}

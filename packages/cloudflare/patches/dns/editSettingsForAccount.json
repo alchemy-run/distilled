@@ -1,0 +1,14 @@
+{
+  "description": "Align dns#SettingsAccountEdit with distilled cloudflare/dns patchSettingAccount",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.dns#DnsSettingsForAnAccountUpdateDnsSettings/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.dns#DnsSettingNotAvailable"
+        }
+      ]
+    }
+  ]
+}

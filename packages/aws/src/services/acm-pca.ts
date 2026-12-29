@@ -6,6 +6,7 @@ import type * as HttpClient from "effect/http/HttpClient";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -101,6 +102,11 @@ export class ConcurrentModificationException
     "ConcurrentModificationException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
   ) {}
+export class ConflictException
+  extends /*@__PURE__*/ S.TaggedError<ConflictException>()("ConflictException", {
+    message: /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.ErrorMessage()),
+    resourceId: S.String,
+  }) {}
 export class InvalidArgsException
   extends /*@__PURE__*/ S.TaggedError<InvalidArgsException>()("InvalidArgsException", {
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
@@ -164,6 +170,10 @@ export class RequestInProgressException
   extends /*@__PURE__*/ S.TaggedError<RequestInProgressException>()("RequestInProgressException", {
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }) {}
+export class ResourceInUseException
+  extends /*@__PURE__*/ S.TaggedError<ResourceInUseException>()("ResourceInUseException", {
+    message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+  }) {}
 export class ResourceNotFoundException
   extends /*@__PURE__*/ S.TaggedError<ResourceNotFoundException>()("ResourceNotFoundException", {
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
@@ -172,6 +182,62 @@ export class TooManyTagsException
   extends /*@__PURE__*/ S.TaggedError<TooManyTagsException>()("TooManyTagsException", {
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }) {}
+export type Arn = string;
+export type AwsRegion = string;
+export type TagKey = string;
+export type TagValue = string;
+export interface Tag {
+  Key: string;
+  Value?: string | undefined;
+}
+export type TagList = Tag[];
+export type ClientToken = string;
+export interface BatchCreateCertificateAuthorityReplicaRequestEntry {
+  ReplicaRegion: string;
+  Tags?: Tag[] | undefined;
+  IdempotencyToken: string;
+}
+export type BatchCreateCertificateAuthorityReplicaRequestEntryList =
+  BatchCreateCertificateAuthorityReplicaRequestEntry[];
+export interface BatchCreateCertificateAuthorityReplicaRequest {
+  CertificateAuthorityArn: string;
+  Replicas: BatchCreateCertificateAuthorityReplicaRequestEntry[];
+}
+export type CertificateAuthorityStatus =
+  | "CREATING"
+  | "PENDING_CERTIFICATE"
+  | "ACTIVE"
+  | "DELETED"
+  | "DISABLED"
+  | "EXPIRED"
+  | "FAILED"
+  | (string & {});
+export type FailureReason = "REQUEST_TIMED_OUT" | "UNSUPPORTED_ALGORITHM" | "OTHER" | (string & {});
+export interface Replica {
+  Arn?: string | undefined;
+  Region?: string | undefined;
+  Status?: CertificateAuthorityStatus | undefined;
+  FailureReason?: FailureReason | undefined;
+}
+export type Replicas = Replica[];
+export type ReplicaFailureReason =
+  | "REQUEST_TIMED_OUT"
+  | "LIMIT_EXCEEDED"
+  | "INVALID_TAG"
+  | "CONFLICT"
+  | "REQUEST_IN_PROGRESS"
+  | "OTHER"
+  | (string & {});
+export interface FailedReplica {
+  Region: string;
+  FailureReason: ReplicaFailureReason;
+  Message: string;
+}
+export type FailedReplicas = FailedReplica[];
+export interface BatchCreateCertificateAuthorityReplicaResponse {
+  Successful?: Replica[] | undefined;
+  Failed?: FailedReplica[] | undefined;
+}
 export type KeyAlgorithm =
   | "RSA_2048"
   | "RSA_3072"
@@ -323,17 +389,15 @@ export type KeyStorageSecurityStandard =
   | "FIPS_140_2_LEVEL_3_OR_HIGHER"
   | "CCPC_LEVEL_1_OR_HIGHER"
   | (string & {});
-export type TagKey = string;
-export type TagValue = string;
-export interface Tag {
-  Key: string;
-  Value?: string | undefined;
-}
-export type TagList = Tag[];
 export type CertificateAuthorityUsageMode =
   | "GENERAL_PURPOSE"
   | "SHORT_LIVED_CERTIFICATE"
+  | "SERVICE_AFFILIATED"
   | (string & {});
+export type ServiceAffiliationCode = string;
+export interface ServiceAffiliation {
+  ServiceAffiliationCode: string;
+}
 export interface CreateCertificateAuthorityRequest {
   CertificateAuthorityConfiguration: CertificateAuthorityConfiguration;
   RevocationConfiguration?: RevocationConfiguration | undefined;
@@ -342,11 +406,17 @@ export interface CreateCertificateAuthorityRequest {
   KeyStorageSecurityStandard?: KeyStorageSecurityStandard | undefined;
   Tags?: Tag[] | undefined;
   UsageMode?: CertificateAuthorityUsageMode | undefined;
+  ServiceAffiliation?: ServiceAffiliation | undefined;
 }
-export type Arn = string;
 export interface CreateCertificateAuthorityResponse {
   CertificateAuthorityArn?: string | undefined;
 }
+export type AssociatedResourceArn = string;
+export interface CreateCertificateAuthorityAssociationRequest {
+  CertificateAuthorityArn: string;
+  AssociatedResourceArn: string;
+}
+export interface CreateCertificateAuthorityAssociationResponse {}
 export type S3BucketName = string;
 export type AuditReportResponseFormat = "JSON" | "CSV" | (string & {});
 export interface CreateCertificateAuthorityAuditReportRequest {
@@ -360,9 +430,26 @@ export interface CreateCertificateAuthorityAuditReportResponse {
   AuditReportId?: string | undefined;
   S3Key?: string | undefined;
 }
+export interface CreateCertificateAuthorityReplicaRequest {
+  CertificateAuthorityArn: string;
+  ReplicaRegion: string;
+  Tags?: Tag[] | undefined;
+  IdempotencyToken?: string | undefined;
+}
+export interface CreateCertificateAuthorityReplicaResponse {
+  Replica?: Replica | undefined;
+}
 export type Principal = string;
 export type AccountId = string;
-export type ActionType = "IssueCertificate" | "GetCertificate" | "ListPermissions" | (string & {});
+export type ActionType =
+  | "IssueCertificate"
+  | "GetCertificate"
+  | "ListPermissions"
+  | "CreateCertificateAuthorityAssociation"
+  | "DescribeCertificateAuthority"
+  | "GetCertificateAuthorityCertificate"
+  | "DeleteCertificateAuthorityAssociation"
+  | (string & {});
 export type ActionList = ActionType[];
 export interface CreatePermissionRequest {
   CertificateAuthorityArn: string;
@@ -377,6 +464,11 @@ export interface DeleteCertificateAuthorityRequest {
   PermanentDeletionTimeInDays?: number | undefined;
 }
 export interface DeleteCertificateAuthorityResponse {}
+export interface DeleteCertificateAuthorityAssociationRequest {
+  CertificateAuthorityArn: string;
+  AssociatedResourceArn: string;
+}
+export interface DeleteCertificateAuthorityAssociationResponse {}
 export interface DeletePermissionRequest {
   CertificateAuthorityArn: string;
   Principal: string;
@@ -390,16 +482,10 @@ export interface DeletePolicyResponse {}
 export interface DescribeCertificateAuthorityRequest {
   CertificateAuthorityArn: string;
 }
-export type CertificateAuthorityStatus =
-  | "CREATING"
-  | "PENDING_CERTIFICATE"
-  | "ACTIVE"
-  | "DELETED"
-  | "DISABLED"
-  | "EXPIRED"
-  | "FAILED"
-  | (string & {});
-export type FailureReason = "REQUEST_TIMED_OUT" | "UNSUPPORTED_ALGORITHM" | "OTHER" | (string & {});
+export type MultiRegionType = "PRIMARY" | "REPLICA" | (string & {});
+export interface MultiRegionConfiguration {
+  MultiRegionType?: MultiRegionType | undefined;
+}
 export interface CertificateAuthority {
   Arn?: string | undefined;
   OwnerAccount?: string | undefined;
@@ -416,6 +502,8 @@ export interface CertificateAuthority {
   RestorableUntil?: Date | undefined;
   KeyStorageSecurityStandard?: KeyStorageSecurityStandard | undefined;
   UsageMode?: CertificateAuthorityUsageMode | undefined;
+  ServiceAffiliation?: ServiceAffiliation | undefined;
+  MultiRegionConfiguration?: MultiRegionConfiguration | undefined;
 }
 export interface DescribeCertificateAuthorityResponse {
   CertificateAuthority?: CertificateAuthority | undefined;
@@ -532,6 +620,7 @@ export interface Validity {
   Value: number;
   Type: ValidityPeriodType;
 }
+export type IssueCertificateReturnValue = "ARN" | "CERTIFICATE" | (string & {});
 export interface IssueCertificateRequest {
   ApiPassthrough?: ApiPassthrough | undefined;
   CertificateAuthorityArn: string;
@@ -541,9 +630,12 @@ export interface IssueCertificateRequest {
   Validity: Validity;
   ValidityNotBefore?: Validity | undefined;
   IdempotencyToken?: string | undefined;
+  ReturnValues?: IssueCertificateReturnValue | undefined;
 }
 export interface IssueCertificateResponse {
   CertificateArn?: string | undefined;
+  Certificate?: string | undefined;
+  CertificateChain?: string | undefined;
 }
 export type MaxResults = number;
 export type NextToken = string;
@@ -557,6 +649,31 @@ export type CertificateAuthorities = CertificateAuthority[];
 export interface ListCertificateAuthoritiesResponse {
   NextToken?: string | undefined;
   CertificateAuthorities?: CertificateAuthority[] | undefined;
+}
+export interface ListCertificateAuthorityAssociationsRequest {
+  MaxResults?: number | undefined;
+  NextToken?: string | undefined;
+  CertificateAuthorityArn: string;
+}
+export interface Association {
+  CertificateAuthorityArn?: string | undefined;
+  AssociatedResourceArn?: string | undefined;
+  CreatedAt?: Date | undefined;
+}
+export type AssociationList = Association[];
+export interface ListCertificateAuthorityAssociationsResponse {
+  NextToken?: string | undefined;
+  Associations?: Association[] | undefined;
+  ServiceAffiliation?: ServiceAffiliation | undefined;
+}
+export interface ListCertificateAuthorityReplicasRequest {
+  MaxResults?: number | undefined;
+  NextToken?: string | undefined;
+  CertificateAuthorityArn: string;
+}
+export interface ListCertificateAuthorityReplicasResponse {
+  NextToken?: string | undefined;
+  Replicas?: Replica[] | undefined;
 }
 export interface ListPermissionsRequest {
   MaxResults?: number | undefined;
@@ -626,6 +743,45 @@ export interface UpdateCertificateAuthorityRequest {
   Status?: CertificateAuthorityStatus | undefined;
 }
 export interface UpdateCertificateAuthorityResponse {}
+export type BatchCreateCertificateAuthorityReplicaError =
+  | InvalidArgsException
+  | InvalidArnException
+  | InvalidStateException
+  | ResourceNotFoundException
+  | CommonErrors;
+/**
+ * Creates replicas of an `ACTIVE` multi-Region private certificate authority (CA) in up to 20 Amazon Web Services Regions. Call this operation in the Region of the primary CA. Each replica has the same Amazon Resource Name (ARN) as the primary CA, except for the Region, and counts against the CA quota of its Region.
+ *
+ * If the request is not valid, for example because the primary CA is not `ACTIVE`, the operation returns an error and creates no replicas.
+ *
+ * Amazon Web Services Private CA processes each Region independently and lists the results under `Successful` or `Failed`. For more information about failure reasons, see `FailedReplica`.
+ *
+ * To use this operation, you must have the `acm-pca:CreateCertificateAuthorityReplica` permission on the primary CA, and the `acm-pca:CreateCertificateAuthority` permission in each replica Region. If you tag the replicas, you must also have the `acm-pca:TagCertificateAuthority` permission in each replica Region. Amazon Web Services Private CA checks `acm-pca:CreateCertificateAuthorityReplica` once for each replica. If any replica is denied, the whole request is denied and Amazon Web Services Private CA creates no replicas.
+ *
+ * Amazon Web Services Private CA creates replicas asynchronously. To check the status of each replica, use the `ListCertificateAuthorityReplicas` operation.
+ */
+export const batchCreateCertificateAuthorityReplica: API.OperationMethod<
+  BatchCreateCertificateAuthorityReplicaRequest & RegionInput,
+  BatchCreateCertificateAuthorityReplicaResponse,
+  BatchCreateCertificateAuthorityReplicaError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2, __c0, 2) as any as S.Schema<BatchCreateCertificateAuthorityReplicaRequest>,
+  output: __S(5, __c0, 5) as any as S.Schema<BatchCreateCertificateAuthorityReplicaResponse>,
+  errors: [
+    InvalidArgsException,
+    InvalidArnException,
+    InvalidStateException,
+    ResourceNotFoundException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "BatchCreateCertificateAuthorityReplica",
+  telemetry: TELEMETRY,
+  span: "BatchCreateCertificateAuthorityReplica",
+}));
+
 export type CreateCertificateAuthorityError =
   | InvalidArgsException
   | InvalidPolicyException
@@ -645,14 +801,15 @@ export const createCertificateAuthority: API.OperationMethod<
   CreateCertificateAuthorityError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateCertificateAuthorityRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<CreateCertificateAuthorityResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<CreateCertificateAuthorityRequest>,
+  output: __S(65, __c4, 1) as any as S.Schema<CreateCertificateAuthorityResponse>,
   errors: [
     InvalidArgsException,
     InvalidPolicyException,
     InvalidTagException,
     LimitExceededException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateCertificateAuthority",
@@ -660,9 +817,43 @@ export const createCertificateAuthority: API.OperationMethod<
   span: "CreateCertificateAuthority",
 }));
 
+export type CreateCertificateAuthorityAssociationError =
+  | ConflictException
+  | InvalidArgsException
+  | InvalidArnException
+  | InvalidStateException
+  | ResourceNotFoundException
+  | CommonErrors;
+/**
+ * Associates an Amazon Web Services resource with a service-affiliated private certificate authority (CA), authorizing the affiliated Amazon Web Services service to use the CA to issue certificates for that resource. The association is identified by the private CA and the Amazon Resource Name (ARN) of the associated resource. This operation is idempotent; associating a resource that is already associated with the private CA succeeds.
+ */
+export const createCertificateAuthorityAssociation: API.OperationMethod<
+  CreateCertificateAuthorityAssociationRequest & RegionInput,
+  CreateCertificateAuthorityAssociationResponse,
+  CreateCertificateAuthorityAssociationError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(144, __c9, 0) as any as S.Schema<CreateCertificateAuthorityAssociationRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<CreateCertificateAuthorityAssociationResponse>,
+  errors: [
+    ConflictException,
+    InvalidArgsException,
+    InvalidArnException,
+    InvalidStateException,
+    ResourceNotFoundException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "CreateCertificateAuthorityAssociation",
+  telemetry: TELEMETRY,
+  span: "CreateCertificateAuthorityAssociation",
+}));
+
 export type CreateCertificateAuthorityAuditReportError =
   | InvalidArgsException
   | InvalidArnException
+  | InvalidRequestException
   | InvalidStateException
   | RequestFailedException
   | RequestInProgressException
@@ -683,16 +874,18 @@ export const createCertificateAuthorityAuditReport: API.OperationMethod<
   CreateCertificateAuthorityAuditReportError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<CreateCertificateAuthorityAuditReportRequest>,
-  output: __S(81, __c5, 1) as any as S.Schema<CreateCertificateAuthorityAuditReportResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<CreateCertificateAuthorityAuditReportRequest>,
+  output: __S(177, __c11, 1) as any as S.Schema<CreateCertificateAuthorityAuditReportResponse>,
   errors: [
     InvalidArgsException,
     InvalidArnException,
+    InvalidRequestException,
     InvalidStateException,
     RequestFailedException,
     RequestInProgressException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateCertificateAuthorityAuditReport",
@@ -700,8 +893,52 @@ export const createCertificateAuthorityAuditReport: API.OperationMethod<
   span: "CreateCertificateAuthorityAuditReport",
 }));
 
+export type CreateCertificateAuthorityReplicaError =
+  | ConflictException
+  | InvalidArgsException
+  | InvalidArnException
+  | InvalidStateException
+  | InvalidTagException
+  | LimitExceededException
+  | RequestInProgressException
+  | ResourceNotFoundException
+  | CommonErrors;
+/**
+ * Creates a replica of an `ACTIVE` multi-Region private certificate authority (CA) in the Amazon Web Services Region that you specify. Call this operation in the Region of the primary CA. The replica has the same Amazon Resource Name (ARN) as the primary CA, except for the Region, and counts against the CA quota of its Region. If the Region already has a replica, the operation returns a `ConflictException`.
+ *
+ * Amazon Web Services Private CA creates the replica in its Region with your credentials. To use this operation, you must also have the `acm-pca:CreateCertificateAuthority` permission in the replica Region, and the `acm-pca:TagCertificateAuthority` permission there if you tag the replica.
+ *
+ * Amazon Web Services Private CA creates replicas asynchronously. To check the status of the replica, use the `ListCertificateAuthorityReplicas` operation.
+ */
+export const createCertificateAuthorityReplica: API.OperationMethod<
+  CreateCertificateAuthorityReplicaRequest & RegionInput,
+  CreateCertificateAuthorityReplicaResponse,
+  CreateCertificateAuthorityReplicaError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c12, 0) as any as S.Schema<CreateCertificateAuthorityReplicaRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<CreateCertificateAuthorityReplicaResponse>,
+  errors: [
+    ConflictException,
+    InvalidArgsException,
+    InvalidArnException,
+    InvalidStateException,
+    InvalidTagException,
+    LimitExceededException,
+    RequestInProgressException,
+    ResourceNotFoundException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "CreateCertificateAuthorityReplica",
+  telemetry: TELEMETRY,
+  span: "CreateCertificateAuthorityReplica",
+}));
+
 export type CreatePermissionError =
   | InvalidArnException
+  | InvalidRequestException
   | InvalidStateException
   | LimitExceededException
   | PermissionAlreadyExistsException
@@ -726,16 +963,18 @@ export const createPermission: API.OperationMethod<
   CreatePermissionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<CreatePermissionRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<CreatePermissionResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<CreatePermissionRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<CreatePermissionResponse>,
   errors: [
     InvalidArnException,
+    InvalidRequestException,
     InvalidStateException,
     LimitExceededException,
     PermissionAlreadyExistsException,
     RequestFailedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreatePermission",
@@ -747,6 +986,7 @@ export type DeleteCertificateAuthorityError =
   | ConcurrentModificationException
   | InvalidArnException
   | InvalidStateException
+  | ResourceInUseException
   | ResourceNotFoundException
   | CommonErrors;
 /**
@@ -768,19 +1008,46 @@ export const deleteCertificateAuthority: API.OperationMethod<
   DeleteCertificateAuthorityError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<DeleteCertificateAuthorityRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<DeleteCertificateAuthorityResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<DeleteCertificateAuthorityRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<DeleteCertificateAuthorityResponse>,
   errors: [
     ConcurrentModificationException,
     InvalidArnException,
     InvalidStateException,
+    ResourceInUseException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteCertificateAuthority",
   telemetry: TELEMETRY,
   span: "DeleteCertificateAuthority",
+}));
+
+export type DeleteCertificateAuthorityAssociationError =
+  | InvalidArnException
+  | InvalidStateException
+  | ResourceNotFoundException
+  | CommonErrors;
+/**
+ * Removes the association between an Amazon Web Services resource and a service-affiliated private certificate authority (CA). After the association is removed, the affiliated Amazon Web Services service can no longer use the CA to issue certificates for that resource. This operation is idempotent; removing an association that does not exist succeeds.
+ */
+export const deleteCertificateAuthorityAssociation: API.OperationMethod<
+  DeleteCertificateAuthorityAssociationRequest & RegionInput,
+  DeleteCertificateAuthorityAssociationResponse,
+  DeleteCertificateAuthorityAssociationError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(256, __c16, 0) as any as S.Schema<DeleteCertificateAuthorityAssociationRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<DeleteCertificateAuthorityAssociationResponse>,
+  errors: [InvalidArnException, InvalidStateException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DeleteCertificateAuthorityAssociation",
+  telemetry: TELEMETRY,
+  span: "DeleteCertificateAuthorityAssociation",
 }));
 
 export type DeletePermissionError =
@@ -809,14 +1076,15 @@ export const deletePermission: API.OperationMethod<
   DeletePermissionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<DeletePermissionRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<DeletePermissionResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<DeletePermissionRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<DeletePermissionResponse>,
   errors: [
     InvalidArnException,
     InvalidStateException,
     RequestFailedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeletePermission",
@@ -827,6 +1095,7 @@ export const deletePermission: API.OperationMethod<
 export type DeletePolicyError =
   | ConcurrentModificationException
   | InvalidArnException
+  | InvalidRequestException
   | InvalidStateException
   | LockoutPreventedException
   | RequestFailedException
@@ -856,16 +1125,18 @@ export const deletePolicy: API.OperationMethod<
   DeletePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<DeletePolicyRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<DeletePolicyResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<DeletePolicyRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<DeletePolicyResponse>,
   errors: [
     ConcurrentModificationException,
     InvalidArnException,
+    InvalidRequestException,
     InvalidStateException,
     LockoutPreventedException,
     RequestFailedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeletePolicy",
@@ -900,9 +1171,10 @@ export const describeCertificateAuthority: API.OperationMethod<
   DescribeCertificateAuthorityError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<DescribeCertificateAuthorityRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<DescribeCertificateAuthorityResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<DescribeCertificateAuthorityRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<DescribeCertificateAuthorityResponse>,
   errors: [InvalidArnException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeCertificateAuthority",
@@ -924,9 +1196,10 @@ export const describeCertificateAuthorityAuditReport: API.OperationMethod<
   DescribeCertificateAuthorityAuditReportError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<DescribeCertificateAuthorityAuditReportRequest>,
-  output: __S(225, __c14, 1) as any as S.Schema<DescribeCertificateAuthorityAuditReportResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<DescribeCertificateAuthorityAuditReportRequest>,
+  output: __S(337, __c21, 1) as any as S.Schema<DescribeCertificateAuthorityAuditReportResponse>,
   errors: [InvalidArgsException, InvalidArnException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeCertificateAuthorityAuditReport",
@@ -950,8 +1223,8 @@ export const getCertificate: API.OperationMethod<
   GetCertificateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<GetCertificateRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<GetCertificateResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<GetCertificateRequest>,
+  output: __S(368, __c23, 0) as any as S.Schema<GetCertificateResponse>,
   errors: [
     InvalidArnException,
     InvalidStateException,
@@ -959,6 +1232,7 @@ export const getCertificate: API.OperationMethod<
     RequestInProgressException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetCertificate",
@@ -980,9 +1254,10 @@ export const getCertificateAuthorityCertificate: API.OperationMethod<
   GetCertificateAuthorityCertificateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<GetCertificateAuthorityCertificateRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<GetCertificateAuthorityCertificateResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<GetCertificateAuthorityCertificateRequest>,
+  output: __S(368, __c23, 0) as any as S.Schema<GetCertificateAuthorityCertificateResponse>,
   errors: [InvalidArnException, InvalidStateException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetCertificateAuthorityCertificate",
@@ -1006,8 +1281,8 @@ export const getCertificateAuthorityCsr: API.OperationMethod<
   GetCertificateAuthorityCsrError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<GetCertificateAuthorityCsrRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<GetCertificateAuthorityCsrResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<GetCertificateAuthorityCsrRequest>,
+  output: __S(401, __c25, 1) as any as S.Schema<GetCertificateAuthorityCsrResponse>,
   errors: [
     InvalidArnException,
     InvalidStateException,
@@ -1015,6 +1290,7 @@ export const getCertificateAuthorityCsr: API.OperationMethod<
     RequestInProgressException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetCertificateAuthorityCsr",
@@ -1048,14 +1324,15 @@ export const getPolicy: API.OperationMethod<
   GetPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<GetPolicyRequest>,
-  output: __S(305, __c19, 1) as any as S.Schema<GetPolicyResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<GetPolicyRequest>,
+  output: __S(417, __c26, 1) as any as S.Schema<GetPolicyResponse>,
   errors: [
     InvalidArnException,
     InvalidStateException,
     RequestFailedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPolicy",
@@ -1157,8 +1434,8 @@ export const importCertificateAuthorityCertificate: API.OperationMethod<
   ImportCertificateAuthorityCertificateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<ImportCertificateAuthorityCertificateRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<ImportCertificateAuthorityCertificateResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<ImportCertificateAuthorityCertificateRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<ImportCertificateAuthorityCertificateResponse>,
   errors: [
     CertificateMismatchException,
     ConcurrentModificationException,
@@ -1170,6 +1447,7 @@ export const importCertificateAuthorityCertificate: API.OperationMethod<
     RequestInProgressException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ImportCertificateAuthorityCertificate",
@@ -1178,11 +1456,14 @@ export const importCertificateAuthorityCertificate: API.OperationMethod<
 }));
 
 export type IssueCertificateError =
+  | ConflictException
   | InvalidArgsException
   | InvalidArnException
   | InvalidStateException
   | LimitExceededException
   | MalformedCSRException
+  | RequestFailedException
+  | RequestInProgressException
   | ResourceNotFoundException
   | CommonErrors;
 /**
@@ -1196,16 +1477,20 @@ export const issueCertificate: API.OperationMethod<
   IssueCertificateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(349, __c21, 13) as any as S.Schema<IssueCertificateRequest>,
-  output: __S(350, __c21, 14) as any as S.Schema<IssueCertificateResponse>,
+  input: __S(461, __c28, 13) as any as S.Schema<IssueCertificateRequest>,
+  output: __S(462, __c28, 14) as any as S.Schema<IssueCertificateResponse>,
   errors: [
+    ConflictException,
     InvalidArgsException,
     InvalidArnException,
     InvalidStateException,
     LimitExceededException,
     MalformedCSRException,
+    RequestFailedException,
+    RequestInProgressException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "IssueCertificate",
@@ -1224,9 +1509,10 @@ export const listCertificateAuthorities: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   CertificateAuthority
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<ListCertificateAuthoritiesRequest>,
-  output: __S(354, __c22, 2) as any as S.Schema<ListCertificateAuthoritiesResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<ListCertificateAuthoritiesRequest>,
+  output: __S(466, __c29, 2) as any as S.Schema<ListCertificateAuthoritiesResponse>,
   errors: [InvalidNextTokenException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListCertificateAuthorities",
@@ -1238,6 +1524,76 @@ export const listCertificateAuthorities: API.PaginatedOperationMethod<
   } as const,
   telemetry: TELEMETRY,
   span: "ListCertificateAuthorities",
+})) as any;
+
+export type ListCertificateAuthorityAssociationsError =
+  | InvalidArnException
+  | InvalidNextTokenException
+  | ResourceNotFoundException
+  | CommonErrors;
+/**
+ * Lists the resource associations for a service-affiliated private certificate authority (CA). Each entry pairs the private CA with an associated Amazon Web Services resource. The results can be paginated.
+ */
+export const listCertificateAuthorityAssociations: API.PaginatedOperationMethod<
+  ListCertificateAuthorityAssociationsRequest & RegionInput,
+  ListCertificateAuthorityAssociationsResponse,
+  ListCertificateAuthorityAssociationsError,
+  Credentials | HttpClient.HttpClient,
+  Association
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(480, __c30, 0) as any as S.Schema<ListCertificateAuthorityAssociationsRequest>,
+  output: __S(483, __c30, 3) as any as S.Schema<ListCertificateAuthorityAssociationsResponse>,
+  errors: [InvalidArnException, InvalidNextTokenException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListCertificateAuthorityAssociations",
+  pagination: {
+    inputToken: "NextToken",
+    outputToken: "NextToken",
+    items: "Associations",
+    pageSize: "MaxResults",
+  } as const,
+  telemetry: TELEMETRY,
+  span: "ListCertificateAuthorityAssociations",
+})) as any;
+
+export type ListCertificateAuthorityReplicasError =
+  | InvalidArgsException
+  | InvalidArnException
+  | InvalidNextTokenException
+  | ResourceNotFoundException
+  | CommonErrors;
+/**
+ * Lists the replicas of a multi-Region private certificate authority (CA). Call this operation in the Region of the primary CA, and specify the ARN of the primary CA. The response does not include deleted replicas. We recommend using pagination to ensure that the operation returns quickly and successfully. To retrieve additional replicas, use the `NextToken` value from the response in a subsequent request.
+ */
+export const listCertificateAuthorityReplicas: API.PaginatedOperationMethod<
+  ListCertificateAuthorityReplicasRequest & RegionInput,
+  ListCertificateAuthorityReplicasResponse,
+  ListCertificateAuthorityReplicasError,
+  Credentials | HttpClient.HttpClient,
+  Replica
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(496, __c31, 0) as any as S.Schema<ListCertificateAuthorityReplicasRequest>,
+  output: __S(497, __c31, 1) as any as S.Schema<ListCertificateAuthorityReplicasResponse>,
+  errors: [
+    InvalidArgsException,
+    InvalidArnException,
+    InvalidNextTokenException,
+    ResourceNotFoundException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListCertificateAuthorityReplicas",
+  pagination: {
+    inputToken: "NextToken",
+    outputToken: "NextToken",
+    items: "Replicas",
+    pageSize: "MaxResults",
+  } as const,
+  telemetry: TELEMETRY,
+  span: "ListCertificateAuthorityReplicas",
 })) as any;
 
 export type ListPermissionsError =
@@ -1268,8 +1624,8 @@ export const listPermissions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Permission
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<ListPermissionsRequest>,
-  output: __S(371, __c23, 3) as any as S.Schema<ListPermissionsResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<ListPermissionsRequest>,
+  output: __S(515, __c32, 3) as any as S.Schema<ListPermissionsResponse>,
   errors: [
     InvalidArnException,
     InvalidNextTokenException,
@@ -1277,6 +1633,7 @@ export const listPermissions: API.PaginatedOperationMethod<
     RequestFailedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPermissions",
@@ -1306,14 +1663,15 @@ export const listTags: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Tag
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<ListTagsRequest>,
-  output: __S(385, __c24, 1) as any as S.Schema<ListTagsResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<ListTagsRequest>,
+  output: __S(529, __c33, 1) as any as S.Schema<ListTagsResponse>,
   errors: [
     InvalidArnException,
     InvalidStateException,
     RequestFailedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTags",
@@ -1331,6 +1689,7 @@ export type PutPolicyError =
   | ConcurrentModificationException
   | InvalidArnException
   | InvalidPolicyException
+  | InvalidRequestException
   | InvalidStateException
   | LockoutPreventedException
   | RequestFailedException
@@ -1358,17 +1717,19 @@ export const putPolicy: API.OperationMethod<
   PutPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<PutPolicyRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<PutPolicyResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<PutPolicyRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<PutPolicyResponse>,
   errors: [
     ConcurrentModificationException,
     InvalidArnException,
     InvalidPolicyException,
+    InvalidRequestException,
     InvalidStateException,
     LockoutPreventedException,
     RequestFailedException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutPolicy",
@@ -1390,9 +1751,10 @@ export const restoreCertificateAuthority: API.OperationMethod<
   RestoreCertificateAuthorityError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<RestoreCertificateAuthorityRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<RestoreCertificateAuthorityResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<RestoreCertificateAuthorityRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<RestoreCertificateAuthorityResponse>,
   errors: [InvalidArnException, InvalidStateException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RestoreCertificateAuthority",
@@ -1426,8 +1788,8 @@ export const revokeCertificate: API.OperationMethod<
   RevokeCertificateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<RevokeCertificateRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<RevokeCertificateResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<RevokeCertificateRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<RevokeCertificateResponse>,
   errors: [
     ConcurrentModificationException,
     InvalidArnException,
@@ -1439,6 +1801,7 @@ export const revokeCertificate: API.OperationMethod<
     RequestInProgressException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RevokeCertificate",
@@ -1464,8 +1827,8 @@ export const tagCertificateAuthority: API.OperationMethod<
   TagCertificateAuthorityError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<TagCertificateAuthorityRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<TagCertificateAuthorityResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<TagCertificateAuthorityRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<TagCertificateAuthorityResponse>,
   errors: [
     InvalidArnException,
     InvalidStateException,
@@ -1473,6 +1836,7 @@ export const tagCertificateAuthority: API.OperationMethod<
     ResourceNotFoundException,
     TooManyTagsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagCertificateAuthority",
@@ -1495,14 +1859,15 @@ export const untagCertificateAuthority: API.OperationMethod<
   UntagCertificateAuthorityError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<UntagCertificateAuthorityRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<UntagCertificateAuthorityResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<UntagCertificateAuthorityRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<UntagCertificateAuthorityResponse>,
   errors: [
     InvalidArnException,
     InvalidStateException,
     InvalidTagException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagCertificateAuthority",
@@ -1529,8 +1894,8 @@ export const updateCertificateAuthority: API.OperationMethod<
   UpdateCertificateAuthorityError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<UpdateCertificateAuthorityRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<UpdateCertificateAuthorityResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<UpdateCertificateAuthorityRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<UpdateCertificateAuthorityResponse>,
   errors: [
     ConcurrentModificationException,
     InvalidArgsException,
@@ -1539,6 +1904,7 @@ export const updateCertificateAuthority: API.OperationMethod<
     InvalidStateException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateCertificateAuthority",
@@ -1552,13 +1918,73 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          CertificateAuthorityConfiguration: __S(36, __c2, 4),
-          RevocationConfiguration: S.optional(__S(51, __c3, 3)),
+          ReplicaRegion: S.String,
+          Tags: S.optional(__S(17, __c1, 1)),
+          IdempotencyToken: S.String,
+        }),
+      ).annotate({ identifier: "BatchCreateCertificateAuthorityReplicaRequestEntry" });
+    case 1:
+      return S.Array(__S(0, __c0, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({ CertificateAuthorityArn: S.String, Replicas: __S(1, __c0, 1) }).pipe(
+          T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "BatchCreateCertificateAuthorityReplicaRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({ Region: S.String, FailureReason: S.String, Message: S.String }),
+      ).annotate({ identifier: "FailedReplica" });
+    case 4:
+      return S.Array(__S(3, __c0, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({ Successful: S.optional(__S(48, __c3, 0)), Failed: S.optional(__S(4, __c0, 4)) }),
+      ).annotate({ identifier: "BatchCreateCertificateAuthorityReplicaResponse" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ Key: S.String, Value: S.optional(S.String) })).annotate({
+        identifier: "Tag",
+      });
+    case 1:
+      return S.Array(__S(16, __c1, 0));
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Arn: S.optional(S.String),
+          Region: S.optional(S.String),
+          Status: S.optional(S.String),
+          FailureReason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Replica" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(32, __c2, 0));
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CertificateAuthorityConfiguration: __S(100, __c6, 4),
+          RevocationConfiguration: S.optional(__S(131, __c8, 3)),
           CertificateAuthorityType: S.String,
           IdempotencyToken: S.optional(S.String),
           KeyStorageSecurityStandard: S.optional(S.String),
-          Tags: S.optional(__S(65, __c4, 1)),
+          Tags: S.optional(__S(17, __c1, 1)),
           UsageMode: S.optional(S.String),
+          ServiceAffiliation: S.optional(__S(112, __c7, 0)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateCertificateAuthorityRequest" });
     case 1:
@@ -1567,14 +1993,14 @@ function __c0(j: number): any {
       });
   }
 }
-function __c1(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ObjectIdentifier: S.String, Value: S.String })).annotate({
         identifier: "CustomAttribute",
       });
     case 1:
-      return S.Array(__S(16, __c1, 0));
+      return S.Array(__S(80, __c5, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1592,7 +2018,7 @@ function __c1(j: number): any {
           Initials: S.optional(S.String),
           Pseudonym: S.optional(S.String),
           GenerationQualifier: S.optional(S.String),
-          CustomAttributes: S.optional(__S(17, __c1, 1)),
+          CustomAttributes: S.optional(__S(81, __c5, 1)),
         }),
       ).annotate({ identifier: "ASN1Subject" });
     case 3:
@@ -1620,11 +2046,11 @@ function __c1(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          OtherName: S.optional(__S(20, __c1, 4)),
+          OtherName: S.optional(__S(84, __c5, 4)),
           Rfc822Name: S.optional(S.String),
           DnsName: S.optional(S.String),
-          DirectoryName: S.optional(__S(18, __c1, 2)),
-          EdiPartyName: S.optional(__S(21, __c1, 5)),
+          DirectoryName: S.optional(__S(82, __c5, 2)),
+          EdiPartyName: S.optional(__S(85, __c5, 5)),
           UniformResourceIdentifier: S.optional(S.String),
           IpAddress: S.optional(S.String),
           RegisteredId: S.optional(S.String),
@@ -1632,7 +2058,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "GeneralName" });
   }
 }
-function __c2(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1643,15 +2069,15 @@ function __c2(j: number): any {
       ).annotate({ identifier: "AccessMethod" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ AccessMethod: __S(32, __c2, 0), AccessLocation: __S(22, __c1, 6) }),
+        S.Struct({ AccessMethod: __S(96, __c6, 0), AccessLocation: __S(86, __c5, 6) }),
       ).annotate({ identifier: "AccessDescription" });
     case 2:
-      return S.Array(__S(33, __c2, 1));
+      return S.Array(__S(97, __c6, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          KeyUsage: S.optional(__S(19, __c1, 3)),
-          SubjectInformationAccess: S.optional(__S(34, __c2, 2)),
+          KeyUsage: S.optional(__S(83, __c5, 3)),
+          SubjectInformationAccess: S.optional(__S(98, __c6, 2)),
         }),
       ).annotate({ identifier: "CsrExtensions" });
     case 4:
@@ -1659,13 +2085,21 @@ function __c2(j: number): any {
         S.Struct({
           KeyAlgorithm: S.String,
           SigningAlgorithm: S.String,
-          Subject: __S(18, __c1, 2),
-          CsrExtensions: S.optional(__S(35, __c2, 3)),
+          Subject: __S(82, __c5, 2),
+          CsrExtensions: S.optional(__S(99, __c6, 3)),
         }),
       ).annotate({ identifier: "CertificateAuthorityConfiguration" });
   }
 }
-function __c3(j: number): any {
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ ServiceAffiliationCode: S.String })).annotate({
+        identifier: "ServiceAffiliation",
+      });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ OmitExtension: S.Boolean })).annotate({
@@ -1679,7 +2113,7 @@ function __c3(j: number): any {
           CustomCname: S.optional(S.String),
           S3BucketName: S.optional(S.String),
           S3ObjectAcl: S.optional(S.String),
-          CrlDistributionPointExtensionConfiguration: S.optional(__S(48, __c3, 0)),
+          CrlDistributionPointExtensionConfiguration: S.optional(__S(128, __c8, 0)),
           CrlType: S.optional(S.String),
           CustomPath: S.optional(S.String),
         }),
@@ -1691,23 +2125,31 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          CrlConfiguration: S.optional(__S(49, __c3, 1)),
-          OcspConfiguration: S.optional(__S(50, __c3, 2)),
+          CrlConfiguration: S.optional(__S(129, __c8, 1)),
+          OcspConfiguration: S.optional(__S(130, __c8, 2)),
         }),
       ).annotate({ identifier: "RevocationConfiguration" });
   }
 }
-function __c4(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ Key: S.String, Value: S.optional(S.String) })).annotate({
-        identifier: "Tag",
-      });
-    case 1:
-      return S.Array(__S(64, __c4, 0));
+      return S.suspend(() =>
+        S.Struct({ CertificateAuthorityArn: S.String, AssociatedResourceArn: S.String }).pipe(
+          T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "CreateCertificateAuthorityAssociationRequest" });
   }
 }
-function __c5(j: number): any {
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "CreateCertificateAuthorityAssociationResponse",
+      });
+  }
+}
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1723,7 +2165,24 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateCertificateAuthorityAuditReportResponse" });
   }
 }
-function __c6(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CertificateAuthorityArn: S.String,
+          ReplicaRegion: S.String,
+          Tags: S.optional(__S(17, __c1, 1)),
+          IdempotencyToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "CreateCertificateAuthorityReplicaRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({ Replica: S.optional(__S(32, __c2, 0)) })).annotate({
+        identifier: "CreateCertificateAuthorityReplicaResponse",
+      });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1731,24 +2190,18 @@ function __c6(j: number): any {
           CertificateAuthorityArn: S.String,
           Principal: S.String,
           SourceAccount: S.optional(S.String),
-          Actions: __S(128, __c8, 0),
+          Actions: __S(224, __c14, 0),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreatePermissionRequest" });
   }
 }
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "CreatePermissionResponse" });
-  }
-}
-function __c8(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c9(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1759,7 +2212,17 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DeleteCertificateAuthorityRequest" });
   }
 }
-function __c10(j: number): any {
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ CertificateAuthorityArn: S.String, AssociatedResourceArn: S.String }).pipe(
+          T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "DeleteCertificateAuthorityAssociationRequest" });
+  }
+}
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1771,7 +2234,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "DeletePermissionRequest" });
   }
 }
-function __c11(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1781,7 +2244,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeletePolicyRequest" });
   }
 }
-function __c12(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1791,13 +2254,17 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DescribeCertificateAuthorityRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ CertificateAuthority: S.optional(__S(208, __c13, 0)) }),
+        S.Struct({ CertificateAuthority: S.optional(__S(321, __c20, 1)) }),
       ).annotate({ identifier: "DescribeCertificateAuthorityResponse" });
   }
 }
-function __c13(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({ MultiRegionType: S.optional(S.String) })).annotate({
+        identifier: "MultiRegionConfiguration",
+      });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           Arn: S.optional(S.String),
@@ -1810,16 +2277,18 @@ function __c13(j: number): any {
           NotBefore: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           NotAfter: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           FailureReason: S.optional(S.String),
-          CertificateAuthorityConfiguration: S.optional(__S(36, __c2, 4)),
-          RevocationConfiguration: S.optional(__S(51, __c3, 3)),
+          CertificateAuthorityConfiguration: S.optional(__S(100, __c6, 4)),
+          RevocationConfiguration: S.optional(__S(131, __c8, 3)),
           RestorableUntil: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           KeyStorageSecurityStandard: S.optional(S.String),
           UsageMode: S.optional(S.String),
+          ServiceAffiliation: S.optional(__S(112, __c7, 0)),
+          MultiRegionConfiguration: S.optional(__S(320, __c20, 0)),
         }),
       ).annotate({ identifier: "CertificateAuthority" });
   }
 }
-function __c14(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1838,7 +2307,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DescribeCertificateAuthorityAuditReportResponse" });
   }
 }
-function __c15(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1848,7 +2317,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetCertificateRequest" });
   }
 }
-function __c16(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1856,7 +2325,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetCertificateResponse" });
   }
 }
-function __c17(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1866,7 +2335,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetCertificateAuthorityCertificateRequest" });
   }
 }
-function __c18(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1880,7 +2349,7 @@ function __c18(j: number): any {
       });
   }
 }
-function __c19(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1894,7 +2363,7 @@ function __c19(j: number): any {
       });
   }
 }
-function __c20(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1906,22 +2375,22 @@ function __c20(j: number): any {
       ).annotate({ identifier: "ImportCertificateAuthorityCertificateRequest" });
   }
 }
-function __c21(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ CpsUri: S.String })).annotate({ identifier: "Qualifier" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ PolicyQualifierId: S.String, Qualifier: __S(336, __c21, 0) }),
+        S.Struct({ PolicyQualifierId: S.String, Qualifier: __S(448, __c28, 0) }),
       ).annotate({ identifier: "PolicyQualifierInfo" });
     case 2:
-      return S.Array(__S(337, __c21, 1));
+      return S.Array(__S(449, __c28, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ CertPolicyId: S.String, PolicyQualifiers: S.optional(__S(338, __c21, 2)) }),
+        S.Struct({ CertPolicyId: S.String, PolicyQualifiers: S.optional(__S(450, __c28, 2)) }),
       ).annotate({ identifier: "PolicyInformation" });
     case 4:
-      return S.Array(__S(339, __c21, 3));
+      return S.Array(__S(451, __c28, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -1930,30 +2399,30 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "ExtendedKeyUsage" });
     case 6:
-      return S.Array(__S(341, __c21, 5));
+      return S.Array(__S(453, __c28, 5));
     case 7:
-      return S.Array(__S(22, __c1, 6));
+      return S.Array(__S(86, __c5, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({ ObjectIdentifier: S.String, Value: S.String, Critical: S.optional(S.Boolean) }),
       ).annotate({ identifier: "CustomExtension" });
     case 9:
-      return S.Array(__S(344, __c21, 8));
+      return S.Array(__S(456, __c28, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          CertificatePolicies: S.optional(__S(340, __c21, 4)),
-          ExtendedKeyUsage: S.optional(__S(342, __c21, 6)),
-          KeyUsage: S.optional(__S(19, __c1, 3)),
-          SubjectAlternativeNames: S.optional(__S(343, __c21, 7)),
-          CustomExtensions: S.optional(__S(345, __c21, 9)),
+          CertificatePolicies: S.optional(__S(452, __c28, 4)),
+          ExtendedKeyUsage: S.optional(__S(454, __c28, 6)),
+          KeyUsage: S.optional(__S(83, __c5, 3)),
+          SubjectAlternativeNames: S.optional(__S(455, __c28, 7)),
+          CustomExtensions: S.optional(__S(457, __c28, 9)),
         }),
       ).annotate({ identifier: "Extensions" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          Extensions: S.optional(__S(346, __c21, 10)),
-          Subject: S.optional(__S(18, __c1, 2)),
+          Extensions: S.optional(__S(458, __c28, 10)),
+          Subject: S.optional(__S(82, __c5, 2)),
         }),
       ).annotate({ identifier: "ApiPassthrough" });
     case 12:
@@ -1963,23 +2432,28 @@ function __c21(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          ApiPassthrough: S.optional(__S(347, __c21, 11)),
+          ApiPassthrough: S.optional(__S(459, __c28, 11)),
           CertificateAuthorityArn: S.String,
           Csr: T.Blob,
           SigningAlgorithm: S.String,
           TemplateArn: S.optional(S.String),
-          Validity: __S(348, __c21, 12),
-          ValidityNotBefore: S.optional(__S(348, __c21, 12)),
+          Validity: __S(460, __c28, 12),
+          ValidityNotBefore: S.optional(__S(460, __c28, 12)),
           IdempotencyToken: S.optional(S.String),
+          ReturnValues: S.optional(S.String),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "IssueCertificateRequest" });
     case 14:
-      return S.suspend(() => S.Struct({ CertificateArn: S.optional(S.String) })).annotate({
-        identifier: "IssueCertificateResponse",
-      });
+      return S.suspend(() =>
+        S.Struct({
+          CertificateArn: S.optional(S.String),
+          Certificate: S.optional(S.String),
+          CertificateChain: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IssueCertificateResponse" });
   }
 }
-function __c22(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1990,17 +2464,63 @@ function __c22(j: number): any {
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListCertificateAuthoritiesRequest" });
     case 1:
-      return S.Array(__S(208, __c13, 0));
+      return S.Array(__S(321, __c20, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          CertificateAuthorities: S.optional(__S(353, __c22, 1)),
+          CertificateAuthorities: S.optional(__S(465, __c29, 1)),
         }),
       ).annotate({ identifier: "ListCertificateAuthoritiesResponse" });
   }
 }
-function __c23(j: number): any {
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          MaxResults: S.optional(S.Number),
+          NextToken: S.optional(S.String),
+          CertificateAuthorityArn: S.String,
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ListCertificateAuthorityAssociationsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          CertificateAuthorityArn: S.optional(S.String),
+          AssociatedResourceArn: S.optional(S.String),
+          CreatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+        }),
+      ).annotate({ identifier: "Association" });
+    case 2:
+      return S.Array(__S(481, __c30, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          NextToken: S.optional(S.String),
+          Associations: S.optional(__S(482, __c30, 2)),
+          ServiceAffiliation: S.optional(__S(112, __c7, 0)),
+        }),
+      ).annotate({ identifier: "ListCertificateAuthorityAssociationsResponse" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          MaxResults: S.optional(S.Number),
+          NextToken: S.optional(S.String),
+          CertificateAuthorityArn: S.String,
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ListCertificateAuthorityReplicasRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ NextToken: S.optional(S.String), Replicas: S.optional(__S(48, __c3, 0)) }),
+      ).annotate({ identifier: "ListCertificateAuthorityReplicasResponse" });
+  }
+}
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2017,19 +2537,19 @@ function __c23(j: number): any {
           CreatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           Principal: S.optional(S.String),
           SourceAccount: S.optional(S.String),
-          Actions: S.optional(__S(128, __c8, 0)),
+          Actions: S.optional(__S(224, __c14, 0)),
           Policy: S.optional(S.String),
         }),
       ).annotate({ identifier: "Permission" });
     case 2:
-      return S.Array(__S(369, __c23, 1));
+      return S.Array(__S(513, __c32, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ NextToken: S.optional(S.String), Permissions: S.optional(__S(370, __c23, 2)) }),
+        S.Struct({ NextToken: S.optional(S.String), Permissions: S.optional(__S(514, __c32, 2)) }),
       ).annotate({ identifier: "ListPermissionsResponse" });
   }
 }
-function __c24(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2041,11 +2561,11 @@ function __c24(j: number): any {
       ).annotate({ identifier: "ListTagsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ NextToken: S.optional(S.String), Tags: S.optional(__S(65, __c4, 1)) }),
+        S.Struct({ NextToken: S.optional(S.String), Tags: S.optional(__S(17, __c1, 1)) }),
       ).annotate({ identifier: "ListTagsResponse" });
   }
 }
-function __c25(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2055,7 +2575,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "PutPolicyRequest" });
   }
 }
-function __c26(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2065,7 +2585,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "RestoreCertificateAuthorityRequest" });
   }
 }
-function __c27(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2077,33 +2597,33 @@ function __c27(j: number): any {
       ).annotate({ identifier: "RevokeCertificateRequest" });
   }
 }
-function __c28(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ CertificateAuthorityArn: S.String, Tags: __S(65, __c4, 1) }).pipe(
+        S.Struct({ CertificateAuthorityArn: S.String, Tags: __S(17, __c1, 1) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "TagCertificateAuthorityRequest" });
   }
 }
-function __c29(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ CertificateAuthorityArn: S.String, Tags: __S(65, __c4, 1) }).pipe(
+        S.Struct({ CertificateAuthorityArn: S.String, Tags: __S(17, __c1, 1) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "UntagCertificateAuthorityRequest" });
   }
 }
-function __c30(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           CertificateAuthorityArn: S.String,
-          RevocationConfiguration: S.optional(__S(51, __c3, 3)),
+          RevocationConfiguration: S.optional(__S(131, __c8, 3)),
           Status: S.optional(S.String),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateCertificateAuthorityRequest" });

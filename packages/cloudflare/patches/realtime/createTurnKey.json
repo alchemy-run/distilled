@@ -1,0 +1,14 @@
+{
+  "description": "Align calls#TurnCreate with distilled cloudflare/calls createTurn",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#CreateTurnKey/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.realtime#Forbidden"
+        }
+      ]
+    }
+  ]
+}

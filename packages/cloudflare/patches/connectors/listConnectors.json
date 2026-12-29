@@ -1,0 +1,13 @@
+{
+  "description": "Align magic_transit#ConnectorsList with distilled cloudflare/magic-transit listConnectors",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.connectors#ListConnectors/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "description": "Align web3#HostnamesIpfsUniversalPathsContentListsUpdate with distilled cloudflare/web3 putHostnameIpfsUniversalPathContentList",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.web3#UpdateHostnameIpfsUniversalPathContentList/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.web3#Web3HostnameNotFound"
+        },
+        {
+          "target": "com.cloudflare.web3#InvalidWeb3HostnameTarget"
+        },
+        {
+          "target": "com.cloudflare.web3#Forbidden"
+        }
+      ]
+    }
+  ]
+}

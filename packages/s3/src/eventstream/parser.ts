@@ -5,19 +5,21 @@
  * Handles message framing, CRC validation, and event parsing.
  */
 
+import { toBase64 } from "@distilled.cloud/core/base64";
 import { ResponseValidation } from "@distilled.cloud/core/response-validation";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
 import type * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { decode, decodeFailure, fitsWire, holdsSensitive } from "../util/codec.ts";
+import { decodeFailure, decodeOrThrow, fitsWire, holdsSensitive } from "../util/codec.ts";
 import { bodyStream, type StreamBody } from "../util/stream.ts";
 import {
   decodeMessage,
   EventParseError,
   EventStreamDecodeError,
   getMessageLength,
+  MAX_MESSAGE_LENGTH,
   parseEvent,
   type StreamEvent,
 } from "./codec.ts";
@@ -72,6 +74,20 @@ export const parseEventStream = (
             let buffer = yield* Ref.get(bufferRef);
 
             while (true) {
+              // Refuse an oversized message as soon as its length arrives,
+              // before buffering the rest of it.
+              if (buffer.length >= 4) {
+                const announced = new DataView(
+                  buffer.buffer,
+                  buffer.byteOffset,
+                  buffer.byteLength,
+                ).getUint32(0, false);
+                if (announced > MAX_MESSAGE_LENGTH) {
+                  return yield* new EventStreamDecodeError({
+                    message: `Message length ${announced} is over the ${MAX_MESSAGE_LENGTH}-byte maximum`,
+                  });
+                }
+              }
               const messageLength = getMessageLength(buffer);
               if (messageLength === 0) {
                 break;
@@ -141,16 +157,6 @@ export const rawPayloadParser: PayloadParser = (payload: Uint8Array) => {
   return text ? { payload: text } : {};
 };
 
-/** Encode raw event payload bytes to the base64 wire form blob schemas decode from. */
-const uint8ToBase64 = (bytes: Uint8Array): string => {
-  let binary = "";
-  const chunkSize = 0x8000;
-  for (let i = 0; i < bytes.length; i += chunkSize) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
-  }
-  return btoa(binary);
-};
-
 /**
  * Default JSON payload parser
  */
@@ -194,7 +200,8 @@ export const transformEventStreamToUnion = (
         if (payloadMember !== undefined) {
           return {
             [eventType]: {
-              [payloadMember]: uint8ToBase64(streamEvent.payload),
+              // The base64 wire form that blob schemas decode from.
+              [payloadMember]: toBase64(streamEvent.payload),
             },
           };
         }
@@ -242,9 +249,11 @@ export const decodeEventStreamUnion = (
   const ast = eventSchema.ast as any;
   const lenient = Stream.map(eventStream, (event) => {
     try {
-      return decode(ast, event, true) as ParsedEvent;
+      // oxlint-disable-next-line distilled/or-throw -- a plain try: Effect.try would add an Effect step to every event
+      return decodeOrThrow(ast, event, true) as ParsedEvent;
     } catch {
-      return fitsWire(ast, event) ? (decode(ast, event) as ParsedEvent) : event;
+      // oxlint-disable-next-line distilled/or-throw -- lenient: it keeps a value that does not fit as read, and throws nothing
+      return fitsWire(ast, event) ? (decodeOrThrow(ast, event) as ParsedEvent) : event;
     }
   });
   return Stream.unwrap(
@@ -253,7 +262,8 @@ export const decodeEventStreamUnion = (
         ? lenient
         : Stream.mapEffect(eventStream, (event) => {
             try {
-              return Effect.succeed(decode(ast, event, true) as ParsedEvent);
+              // oxlint-disable-next-line distilled/or-throw -- a plain try: Effect.try would add an Effect step to every event
+              return Effect.succeed(decodeOrThrow(ast, event, true) as ParsedEvent);
             } catch (error) {
               return fitsWire(ast, event)
                 ? Effect.fail(

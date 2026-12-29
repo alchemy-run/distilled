@@ -6,6 +6,7 @@ import type * as HttpClient from "effect/http/HttpClient";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -146,7 +147,7 @@ export interface ConfigureLogsForChannelResponse {
 }
 export type LoggingStrategy = "VENDED_LOGS" | "LEGACY_CLOUDWATCH" | (string & {});
 export type __listOfLoggingStrategies = LoggingStrategy[];
-const __listOfLoggingStrategies = __S(1600, __c50, 0) as any as S.Schema<__listOfLoggingStrategies>;
+const __listOfLoggingStrategies = __S(1632, __c51, 0) as any as S.Schema<__listOfLoggingStrategies>;
 export type AdsInteractionPublishOptInEventType =
   | "RAW_ADS_RESPONSE"
   | "RAW_ADS_REQUEST"
@@ -161,8 +162,8 @@ export type AdsInteractionPublishOptInEventType =
   | (string & {});
 export type __adsInteractionPublishOptInEventTypesList = AdsInteractionPublishOptInEventType[];
 const __adsInteractionPublishOptInEventTypesList = __S(
-  1600,
-  __c50,
+  1632,
+  __c51,
   0,
 ) as any as S.Schema<__adsInteractionPublishOptInEventTypesList>;
 export type AdsInteractionExcludeEventType =
@@ -217,8 +218,8 @@ export type AdsInteractionExcludeEventType =
   | (string & {});
 export type __adsInteractionExcludeEventTypesList = AdsInteractionExcludeEventType[];
 const __adsInteractionExcludeEventTypesList = __S(
-  1600,
-  __c50,
+  1632,
+  __c51,
   0,
 ) as any as S.Schema<__adsInteractionExcludeEventTypesList>;
 export interface AdsInteractionLog {
@@ -314,7 +315,7 @@ export interface RequestOutputItem {
 export type RequestOutputs = RequestOutputItem[];
 export type PlaybackMode = "LOOP" | "LINEAR" | (string & {});
 export type __mapOf__string = { [key: string]: string | undefined };
-const __mapOf__string = /*@__PURE__*/ __L.at(__c62, 0);
+const __mapOf__string = /*@__PURE__*/ __L.at(__c63, 0);
 export type Tier = "BASIC" | "STANDARD" | (string & {});
 export interface TimeShiftConfiguration {
   MaxTimeDelaySeconds: number;
@@ -383,7 +384,7 @@ export interface AvailMatchingCriteria {
   Operator: Operator;
 }
 export type __listOfAvailMatchingCriteria = AvailMatchingCriteria[];
-const __listOfAvailMatchingCriteria = /*@__PURE__*/ __L.at(__c67, 1);
+const __listOfAvailMatchingCriteria = /*@__PURE__*/ __L.at(__c68, 1);
 export interface PrefetchConsumption {
   AvailMatchingCriteria?: AvailMatchingCriteria[] | undefined;
   EndTime: Date;
@@ -479,7 +480,7 @@ export interface AdBreak {
   AdBreakMetadata?: KeyValuePair[] | undefined;
 }
 export type __listOfAdBreak = AdBreak[];
-const __listOfAdBreak = /*@__PURE__*/ __L.at(__c2, 7);
+const __listOfAdBreak = /*@__PURE__*/ __L.at(__c3, 7);
 export type RelativePosition = "BEFORE_PROGRAM" | "AFTER_PROGRAM" | (string & {});
 export interface Transition {
   DurationMillis?: number | undefined;
@@ -496,6 +497,14 @@ export interface ScheduleConfiguration {
   Transition: Transition;
   ClipRange?: ClipRange | undefined;
 }
+export type SegmentationUpidTypeValue = number;
+export interface ProgramStartEndMarkers {
+  SegmentationUpidType: number;
+  SegmentationUpid: string;
+}
+export interface Scte35Markers {
+  ProgramStartEndMarkers?: ProgramStartEndMarkers | undefined;
+}
 export interface AlternateMedia {
   SourceLocationName?: string | undefined;
   LiveSourceName?: string | undefined;
@@ -504,15 +513,16 @@ export interface AlternateMedia {
   ScheduledStartTimeMillis?: number | undefined;
   AdBreaks?: AdBreak[] | undefined;
   DurationMillis?: number | undefined;
+  Scte35Markers?: Scte35Markers | undefined;
 }
 export type __listOfAlternateMedia = AlternateMedia[];
-const __listOfAlternateMedia = /*@__PURE__*/ __L.at(__c2, 10);
+const __listOfAlternateMedia = /*@__PURE__*/ __L.at(__c3, 10);
 export interface AudienceMedia {
   Audience?: string | undefined;
   AlternateMedia?: AlternateMedia[] | undefined;
 }
 export type __listOfAudienceMedia = AudienceMedia[];
-const __listOfAudienceMedia = /*@__PURE__*/ __L.at(__c2, 12);
+const __listOfAudienceMedia = /*@__PURE__*/ __L.at(__c3, 12);
 export interface CreateProgramRequest {
   AdBreaks?: AdBreak[] | undefined;
   ChannelName: string;
@@ -522,6 +532,7 @@ export interface CreateProgramRequest {
   SourceLocationName: string;
   VodSourceName?: string | undefined;
   AudienceMedia?: AudienceMedia[] | undefined;
+  Scte35Markers?: Scte35Markers | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface CreateProgramResponse {
@@ -537,6 +548,7 @@ export interface CreateProgramResponse {
   ClipRange?: ClipRange | undefined;
   DurationMillis?: number | undefined;
   AudienceMedia?: AudienceMedia[] | undefined;
+  Scte35Markers?: Scte35Markers | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export type AccessType =
@@ -564,7 +576,7 @@ export interface SegmentDeliveryConfiguration {
   Name?: string | undefined;
 }
 export type __listOfSegmentDeliveryConfiguration = SegmentDeliveryConfiguration[];
-const __listOfSegmentDeliveryConfiguration = /*@__PURE__*/ __L.at(__c4, 5);
+const __listOfSegmentDeliveryConfiguration = /*@__PURE__*/ __L.at(__c5, 5);
 export interface CreateSourceLocationRequest {
   AccessConfiguration?: AccessConfiguration | undefined;
   DefaultSegmentDeliveryConfiguration?: DefaultSegmentDeliveryConfiguration | undefined;
@@ -690,6 +702,7 @@ export interface DescribeProgramResponse {
   ClipRange?: ClipRange | undefined;
   DurationMillis?: number | undefined;
   AudienceMedia?: AudienceMedia[] | undefined;
+  Scte35Markers?: Scte35Markers | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface DescribeSourceLocationRequest {
@@ -745,7 +758,7 @@ export interface ScheduleAdBreak {
   VodSourceName?: string | undefined;
 }
 export type __listOfScheduleAdBreak = ScheduleAdBreak[];
-const __listOfScheduleAdBreak = /*@__PURE__*/ __L.at(__c25, 2);
+const __listOfScheduleAdBreak = /*@__PURE__*/ __L.at(__c26, 2);
 export type ScheduleEntryType = "PROGRAM" | "FILLER_SLATE" | "ALTERNATE_MEDIA" | (string & {});
 export interface ScheduleEntry {
   ApproximateDurationSeconds?: number | undefined;
@@ -759,9 +772,10 @@ export interface ScheduleEntry {
   SourceLocationName: string;
   VodSourceName?: string | undefined;
   Audiences?: string[] | undefined;
+  Scte35Markers?: Scte35Markers | undefined;
 }
 export type __listOfScheduleEntry = ScheduleEntry[];
-const __listOfScheduleEntry = /*@__PURE__*/ __L.at(__c25, 4);
+const __listOfScheduleEntry = /*@__PURE__*/ __L.at(__c26, 4);
 export interface GetChannelScheduleResponse {
   Items?: ScheduleEntry[] | undefined;
   NextToken?: string | undefined;
@@ -819,7 +833,7 @@ export interface FunctionRef {
   Alias?: string | undefined;
 }
 export type __listOfFunctionsRef = FunctionRef[];
-const __listOfFunctionsRef = /*@__PURE__*/ __L.at(__c27, 5);
+const __listOfFunctionsRef = /*@__PURE__*/ __L.at(__c28, 5);
 export interface ConcurrentExecutorConfiguration {
   Runtime: RuntimeType;
   Output: { [key: string]: string | undefined };
@@ -1044,7 +1058,7 @@ export interface ListAlertsRequest {
   ResourceArn: string;
 }
 export type __listOf__string = string[];
-const __listOf__string = __S(1856, __c58, 0) as any as S.Schema<__listOf__string>;
+const __listOf__string = __S(1888, __c59, 0) as any as S.Schema<__listOf__string>;
 export type AlertCategory = "SCHEDULING_ERROR" | "PLAYBACK_WARNING" | "INFO" | (string & {});
 export interface Alert {
   AlertCode: string;
@@ -1055,7 +1069,7 @@ export interface Alert {
   Category?: AlertCategory | undefined;
 }
 export type __listOfAlert = Alert[];
-const __listOfAlert = /*@__PURE__*/ __L.at(__c31, 2);
+const __listOfAlert = /*@__PURE__*/ __L.at(__c32, 2);
 export interface ListAlertsResponse {
   Items?: Alert[] | undefined;
   NextToken?: string | undefined;
@@ -1079,7 +1093,7 @@ export interface Channel {
   Audiences?: string[] | undefined;
 }
 export type __listOfChannel = Channel[];
-const __listOfChannel = /*@__PURE__*/ __L.at(__c32, 2);
+const __listOfChannel = /*@__PURE__*/ __L.at(__c33, 2);
 export interface ListChannelsResponse {
   Items?: Channel[] | undefined;
   NextToken?: string | undefined;
@@ -1103,7 +1117,7 @@ export interface Function {
   Arn?: string | undefined;
 }
 export type __listOfFunctionsResponse = Function[];
-const __listOfFunctionsResponse = /*@__PURE__*/ __L.at(__c33, 1);
+const __listOfFunctionsResponse = /*@__PURE__*/ __L.at(__c34, 1);
 export interface ListFunctionsResponse {
   Items?: Function[] | undefined;
   NextToken?: string | undefined;
@@ -1123,7 +1137,7 @@ export interface LiveSource {
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export type __listOfLiveSource = LiveSource[];
-const __listOfLiveSource = /*@__PURE__*/ __L.at(__c34, 2);
+const __listOfLiveSource = /*@__PURE__*/ __L.at(__c35, 2);
 export interface ListLiveSourcesResponse {
   Items?: LiveSource[] | undefined;
   NextToken?: string | undefined;
@@ -1166,7 +1180,7 @@ export interface PlaybackConfiguration {
   BeaconingConfiguration?: BeaconingConfiguration | undefined;
 }
 export type __listOfPlaybackConfiguration = PlaybackConfiguration[];
-const __listOfPlaybackConfiguration = /*@__PURE__*/ __L.at(__c35, 1);
+const __listOfPlaybackConfiguration = /*@__PURE__*/ __L.at(__c36, 1);
 export interface ListPlaybackConfigurationsResponse {
   Items?:
     | (PlaybackConfiguration & {
@@ -1198,7 +1212,7 @@ export interface PrefetchSchedule {
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export type __listOfPrefetchSchedule = PrefetchSchedule[];
-const __listOfPrefetchSchedule = /*@__PURE__*/ __L.at(__c36, 2);
+const __listOfPrefetchSchedule = /*@__PURE__*/ __L.at(__c37, 2);
 export interface ListPrefetchSchedulesResponse {
   Items?: PrefetchSchedule[] | undefined;
   NextToken?: string | undefined;
@@ -1219,7 +1233,7 @@ export interface SourceLocation {
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export type __listOfSourceLocation = SourceLocation[];
-const __listOfSourceLocation = /*@__PURE__*/ __L.at(__c37, 2);
+const __listOfSourceLocation = /*@__PURE__*/ __L.at(__c38, 2);
 export interface ListSourceLocationsResponse {
   Items?: SourceLocation[] | undefined;
   NextToken?: string | undefined;
@@ -1245,7 +1259,7 @@ export interface VodSource {
   VodSourceName: string;
 }
 export type __listOfVodSource = VodSource[];
-const __listOfVodSource = /*@__PURE__*/ __L.at(__c39, 2);
+const __listOfVodSource = /*@__PURE__*/ __L.at(__c40, 2);
 export interface ListVodSourcesResponse {
   Items?: VodSource[] | undefined;
   NextToken?: string | undefined;
@@ -1417,6 +1431,7 @@ export interface UpdateProgramRequest {
   ProgramName: string;
   ScheduleConfiguration: UpdateProgramScheduleConfiguration;
   AudienceMedia?: AudienceMedia[] | undefined;
+  Scte35Markers?: Scte35Markers | undefined;
 }
 export interface UpdateProgramResponse {
   AdBreaks?: AdBreak[] | undefined;
@@ -1431,6 +1446,7 @@ export interface UpdateProgramResponse {
   DurationMillis?: number | undefined;
   ScheduledStartTime?: Date | undefined;
   AudienceMedia?: AudienceMedia[] | undefined;
+  Scte35Markers?: Scte35Markers | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface UpdateSourceLocationRequest {
@@ -1475,9 +1491,10 @@ export const configureLogsForChannel: API.OperationMethod<
   ConfigureLogsForChannelError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<ConfigureLogsForChannelRequest>,
-  output: __S(1569, __c49, 1) as any as S.Schema<ConfigureLogsForChannelResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<ConfigureLogsForChannelRequest>,
+  output: __S(1601, __c50, 1) as any as S.Schema<ConfigureLogsForChannelResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ConfigureLogsForChannel",
@@ -1495,9 +1512,10 @@ export const configureLogsForPlaybackConfiguration: API.OperationMethod<
   ConfigureLogsForPlaybackConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<ConfigureLogsForPlaybackConfigurationRequest>,
-  output: __S(1729, __c54, 1) as any as S.Schema<ConfigureLogsForPlaybackConfigurationResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<ConfigureLogsForPlaybackConfigurationRequest>,
+  output: __S(1761, __c55, 1) as any as S.Schema<ConfigureLogsForPlaybackConfigurationResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ConfigureLogsForPlaybackConfiguration",
@@ -1515,9 +1533,10 @@ export const createChannel: API.OperationMethod<
   CreateChannelError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<CreateChannelRequest>,
-  output: __S(1954, __c61, 2) as any as S.Schema<CreateChannelResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<CreateChannelRequest>,
+  output: __S(1986, __c62, 2) as any as S.Schema<CreateChannelResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateChannel",
@@ -1535,9 +1554,10 @@ export const createLiveSource: API.OperationMethod<
   CreateLiveSourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<CreateLiveSourceRequest>,
-  output: __S(2080, __c65, 0) as any as S.Schema<CreateLiveSourceResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<CreateLiveSourceRequest>,
+  output: __S(2112, __c66, 0) as any as S.Schema<CreateLiveSourceResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateLiveSource",
@@ -1558,9 +1578,10 @@ export const createPrefetchSchedule: API.OperationMethod<
   CreatePrefetchScheduleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<CreatePrefetchScheduleRequest>,
-  output: __S(2113, __c66, 1) as any as S.Schema<CreatePrefetchScheduleResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<CreatePrefetchScheduleRequest>,
+  output: __S(2145, __c67, 1) as any as S.Schema<CreatePrefetchScheduleResponse>,
   errors: [BadRequestException, PlaybackConfigurationNotFound],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreatePrefetchSchedule",
@@ -1581,6 +1602,7 @@ export const createProgram: API.OperationMethod<
   input: __S(2, __c0, 2) as any as S.Schema<CreateProgramRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateProgramResponse>,
   errors: [BadRequestException, ChannelNotFound],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateProgram",
@@ -1598,9 +1620,10 @@ export const createSourceLocation: API.OperationMethod<
   CreateSourceLocationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<CreateSourceLocationRequest>,
-  output: __S(160, __c5, 0) as any as S.Schema<CreateSourceLocationResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<CreateSourceLocationRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<CreateSourceLocationResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateSourceLocation",
@@ -1618,9 +1641,10 @@ export const createVodSource: API.OperationMethod<
   CreateVodSourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<CreateVodSourceRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<CreateVodSourceResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<CreateVodSourceRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<CreateVodSourceResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateVodSource",
@@ -1638,9 +1662,10 @@ export const deleteChannel: API.OperationMethod<
   DeleteChannelError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<DeleteChannelRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<DeleteChannelResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<DeleteChannelRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<DeleteChannelResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteChannel",
@@ -1658,9 +1683,10 @@ export const deleteChannelPolicy: API.OperationMethod<
   DeleteChannelPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<DeleteChannelPolicyRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<DeleteChannelPolicyResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<DeleteChannelPolicyRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<DeleteChannelPolicyResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteChannelPolicy",
@@ -1678,9 +1704,10 @@ export const deleteFunction: API.OperationMethod<
   DeleteFunctionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<DeleteFunctionRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<DeleteFunctionResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<DeleteFunctionRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<DeleteFunctionResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteFunction",
@@ -1698,9 +1725,10 @@ export const deleteLiveSource: API.OperationMethod<
   DeleteLiveSourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<DeleteLiveSourceRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<DeleteLiveSourceResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<DeleteLiveSourceRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<DeleteLiveSourceResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteLiveSource",
@@ -1718,9 +1746,10 @@ export const deletePlaybackConfiguration: API.OperationMethod<
   DeletePlaybackConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<DeletePlaybackConfigurationRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<DeletePlaybackConfigurationResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<DeletePlaybackConfigurationRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<DeletePlaybackConfigurationResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeletePlaybackConfiguration",
@@ -1741,9 +1770,10 @@ export const deletePrefetchSchedule: API.OperationMethod<
   DeletePrefetchScheduleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<DeletePrefetchScheduleRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<DeletePrefetchScheduleResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<DeletePrefetchScheduleRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<DeletePrefetchScheduleResponse>,
   errors: [BadRequestException, PrefetchScheduleNotFound],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeletePrefetchSchedule",
@@ -1761,9 +1791,10 @@ export const deleteProgram: API.OperationMethod<
   DeleteProgramError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<DeleteProgramRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<DeleteProgramResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<DeleteProgramRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<DeleteProgramResponse>,
   errors: [BadRequestException, ProgramNotFound],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteProgram",
@@ -1781,9 +1812,10 @@ export const deleteSourceLocation: API.OperationMethod<
   DeleteSourceLocationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<DeleteSourceLocationRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<DeleteSourceLocationResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<DeleteSourceLocationRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<DeleteSourceLocationResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteSourceLocation",
@@ -1801,9 +1833,10 @@ export const deleteVodSource: API.OperationMethod<
   DeleteVodSourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<DeleteVodSourceRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<DeleteVodSourceResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<DeleteVodSourceRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<DeleteVodSourceResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteVodSource",
@@ -1821,9 +1854,10 @@ export const describeChannel: API.OperationMethod<
   DescribeChannelError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<DescribeChannelRequest>,
-  output: __S(577, __c18, 1) as any as S.Schema<DescribeChannelResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<DescribeChannelRequest>,
+  output: __S(609, __c19, 1) as any as S.Schema<DescribeChannelResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeChannel",
@@ -1841,9 +1875,10 @@ export const describeLiveSource: API.OperationMethod<
   DescribeLiveSourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<DescribeLiveSourceRequest>,
-  output: __S(2080, __c65, 0) as any as S.Schema<DescribeLiveSourceResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<DescribeLiveSourceRequest>,
+  output: __S(2112, __c66, 0) as any as S.Schema<DescribeLiveSourceResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeLiveSource",
@@ -1861,9 +1896,10 @@ export const describeProgram: API.OperationMethod<
   DescribeProgramError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<DescribeProgramRequest>,
+  input: __S(704, __c22, 0) as any as S.Schema<DescribeProgramRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DescribeProgramResponse>,
   errors: [BadRequestException, ProgramNotFound],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeProgram",
@@ -1881,9 +1917,10 @@ export const describeSourceLocation: API.OperationMethod<
   DescribeSourceLocationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<DescribeSourceLocationRequest>,
-  output: __S(160, __c5, 0) as any as S.Schema<DescribeSourceLocationResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<DescribeSourceLocationRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<DescribeSourceLocationResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeSourceLocation",
@@ -1901,9 +1938,10 @@ export const describeVodSource: API.OperationMethod<
   DescribeVodSourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<DescribeVodSourceRequest>,
-  output: __S(739, __c23, 3) as any as S.Schema<DescribeVodSourceResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<DescribeVodSourceRequest>,
+  output: __S(771, __c24, 3) as any as S.Schema<DescribeVodSourceResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeVodSource",
@@ -1921,9 +1959,10 @@ export const getChannelPolicy: API.OperationMethod<
   GetChannelPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<GetChannelPolicyRequest>,
-  output: __S(769, __c24, 1) as any as S.Schema<GetChannelPolicyResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<GetChannelPolicyRequest>,
+  output: __S(801, __c25, 1) as any as S.Schema<GetChannelPolicyResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetChannelPolicy",
@@ -1942,9 +1981,10 @@ export const getChannelSchedule: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ScheduleEntry
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<GetChannelScheduleRequest>,
-  output: __S(805, __c25, 5) as any as S.Schema<GetChannelScheduleResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<GetChannelScheduleRequest>,
+  output: __S(837, __c26, 5) as any as S.Schema<GetChannelScheduleResponse>,
   errors: [BadRequestException, ChannelNotFound],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetChannelSchedule",
@@ -1968,9 +2008,10 @@ export const getFunction: API.OperationMethod<
   GetFunctionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<GetFunctionRequest>,
-  output: __S(873, __c27, 9) as any as S.Schema<GetFunctionResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetFunctionRequest>,
+  output: __S(905, __c28, 9) as any as S.Schema<GetFunctionResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetFunction",
@@ -1988,9 +2029,10 @@ export const getPlaybackConfiguration: API.OperationMethod<
   GetPlaybackConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetPlaybackConfigurationRequest>,
-  output: __S(949, __c29, 21) as any as S.Schema<GetPlaybackConfigurationResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<GetPlaybackConfigurationRequest>,
+  output: __S(981, __c30, 21) as any as S.Schema<GetPlaybackConfigurationResponse>,
   errors: [PlaybackConfigurationNotFound],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPlaybackConfiguration",
@@ -2011,9 +2053,10 @@ export const getPrefetchSchedule: API.OperationMethod<
   GetPrefetchScheduleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<GetPrefetchScheduleRequest>,
-  output: __S(961, __c30, 1) as any as S.Schema<GetPrefetchScheduleResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<GetPrefetchScheduleRequest>,
+  output: __S(993, __c31, 1) as any as S.Schema<GetPrefetchScheduleResponse>,
   errors: [BadRequestException, PrefetchScheduleNotFound],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPrefetchSchedule",
@@ -2032,9 +2075,10 @@ export const listAlerts: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Alert
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<ListAlertsRequest>,
-  output: __S(995, __c31, 3) as any as S.Schema<ListAlertsResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<ListAlertsRequest>,
+  output: __S(1027, __c32, 3) as any as S.Schema<ListAlertsResponse>,
   errors: [BadRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAlerts",
@@ -2059,9 +2103,10 @@ export const listChannels: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Channel
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<ListChannelsRequest>,
-  output: __S(1027, __c32, 3) as any as S.Schema<ListChannelsResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<ListChannelsRequest>,
+  output: __S(1059, __c33, 3) as any as S.Schema<ListChannelsResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListChannels",
@@ -2086,9 +2131,10 @@ export const listFunctions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Function
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<ListFunctionsRequest>,
-  output: __S(1058, __c33, 2) as any as S.Schema<ListFunctionsResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<ListFunctionsRequest>,
+  output: __S(1090, __c34, 2) as any as S.Schema<ListFunctionsResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFunctions",
@@ -2113,9 +2159,10 @@ export const listLiveSources: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   LiveSource
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<ListLiveSourcesRequest>,
-  output: __S(1091, __c34, 3) as any as S.Schema<ListLiveSourcesResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<ListLiveSourcesRequest>,
+  output: __S(1123, __c35, 3) as any as S.Schema<ListLiveSourcesResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListLiveSources",
@@ -2140,9 +2187,10 @@ export const listPlaybackConfigurations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PlaybackConfiguration
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<ListPlaybackConfigurationsRequest>,
-  output: __S(1122, __c35, 2) as any as S.Schema<ListPlaybackConfigurationsResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<ListPlaybackConfigurationsRequest>,
+  output: __S(1154, __c36, 2) as any as S.Schema<ListPlaybackConfigurationsResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPlaybackConfigurations",
@@ -2170,9 +2218,10 @@ export const listPrefetchSchedules: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PrefetchSchedule
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<ListPrefetchSchedulesRequest>,
-  output: __S(1155, __c36, 3) as any as S.Schema<ListPrefetchSchedulesResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<ListPrefetchSchedulesRequest>,
+  output: __S(1187, __c37, 3) as any as S.Schema<ListPrefetchSchedulesResponse>,
   errors: [BadRequestException, PlaybackConfigurationNotFound],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPrefetchSchedules",
@@ -2197,9 +2246,10 @@ export const listSourceLocations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   SourceLocation
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<ListSourceLocationsRequest>,
-  output: __S(1187, __c37, 3) as any as S.Schema<ListSourceLocationsResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<ListSourceLocationsRequest>,
+  output: __S(1219, __c38, 3) as any as S.Schema<ListSourceLocationsResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSourceLocations",
@@ -2223,9 +2273,10 @@ export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<ListTagsForResourceRequest>,
-  output: __S(1217, __c38, 1) as any as S.Schema<ListTagsForResourceResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<ListTagsForResourceRequest>,
+  output: __S(1249, __c39, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [BadRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -2244,9 +2295,10 @@ export const listVodSources: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   VodSource
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<ListVodSourcesRequest>,
-  output: __S(1251, __c39, 3) as any as S.Schema<ListVodSourcesResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<ListVodSourcesRequest>,
+  output: __S(1283, __c40, 3) as any as S.Schema<ListVodSourcesResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListVodSources",
@@ -2270,9 +2322,10 @@ export const putChannelPolicy: API.OperationMethod<
   PutChannelPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<PutChannelPolicyRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<PutChannelPolicyResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<PutChannelPolicyRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<PutChannelPolicyResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutChannelPolicy",
@@ -2290,9 +2343,10 @@ export const putFunction: API.OperationMethod<
   PutFunctionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<PutFunctionRequest>,
-  output: __S(873, __c27, 9) as any as S.Schema<PutFunctionResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<PutFunctionRequest>,
+  output: __S(905, __c28, 9) as any as S.Schema<PutFunctionResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutFunction",
@@ -2310,9 +2364,10 @@ export const putPlaybackConfiguration: API.OperationMethod<
   PutPlaybackConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1345, __c42, 1) as any as S.Schema<PutPlaybackConfigurationRequest>,
-  output: __S(949, __c29, 21) as any as S.Schema<PutPlaybackConfigurationResponse>,
+  input: __S(1377, __c43, 1) as any as S.Schema<PutPlaybackConfigurationRequest>,
+  output: __S(981, __c30, 21) as any as S.Schema<PutPlaybackConfigurationResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutPlaybackConfiguration",
@@ -2330,9 +2385,10 @@ export const startChannel: API.OperationMethod<
   StartChannelError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<StartChannelRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<StartChannelResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<StartChannelRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<StartChannelResponse>,
   errors: [BadRequestException, ChannelNotFound],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartChannel",
@@ -2350,9 +2406,10 @@ export const stopChannel: API.OperationMethod<
   StopChannelError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<StopChannelRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<StopChannelResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<StopChannelRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<StopChannelResponse>,
   errors: [BadRequestException, ChannelNotFound],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopChannel",
@@ -2370,9 +2427,10 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<TagResourceRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<TagResourceResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<TagResourceRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<TagResourceResponse>,
   errors: [BadRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -2390,9 +2448,10 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<UntagResourceRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<UntagResourceResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<UntagResourceRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [BadRequestException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -2410,9 +2469,10 @@ export const updateChannel: API.OperationMethod<
   UpdateChannelError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<UpdateChannelRequest>,
-  output: __S(1954, __c61, 2) as any as S.Schema<UpdateChannelResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<UpdateChannelRequest>,
+  output: __S(1986, __c62, 2) as any as S.Schema<UpdateChannelResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateChannel",
@@ -2430,9 +2490,10 @@ export const updateLiveSource: API.OperationMethod<
   UpdateLiveSourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<UpdateLiveSourceRequest>,
-  output: __S(2080, __c65, 0) as any as S.Schema<UpdateLiveSourceResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<UpdateLiveSourceRequest>,
+  output: __S(2112, __c66, 0) as any as S.Schema<UpdateLiveSourceResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateLiveSource",
@@ -2450,9 +2511,10 @@ export const updateProgram: API.OperationMethod<
   UpdateProgramError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1634, __c51, 2) as any as S.Schema<UpdateProgramRequest>,
-  output: __S(1635, __c51, 3) as any as S.Schema<UpdateProgramResponse>,
+  input: __S(1666, __c52, 2) as any as S.Schema<UpdateProgramRequest>,
+  output: __S(1667, __c52, 3) as any as S.Schema<UpdateProgramResponse>,
   errors: [BadRequestException, ProgramNotFound],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateProgram",
@@ -2470,9 +2532,10 @@ export const updateSourceLocation: API.OperationMethod<
   UpdateSourceLocationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<UpdateSourceLocationRequest>,
-  output: __S(160, __c5, 0) as any as S.Schema<UpdateSourceLocationResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<UpdateSourceLocationRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<UpdateSourceLocationResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateSourceLocation",
@@ -2490,9 +2553,10 @@ export const updateVodSource: API.OperationMethod<
   UpdateVodSourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<UpdateVodSourceRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<UpdateVodSourceResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<UpdateVodSourceRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<UpdateVodSourceResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateVodSource",
@@ -2515,7 +2579,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "Transition" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Transition: __S(0, __c0, 0), ClipRange: S.optional(__S(72, __c2, 8)) }),
+        S.Struct({ Transition: __S(0, __c0, 0), ClipRange: S.optional(__S(104, __c3, 8)) }),
       ).annotate({ identifier: "ScheduleConfiguration" });
     case 2:
       return S.suspend(() =>
@@ -2528,6 +2592,7 @@ function __c0(j: number): any {
           SourceLocationName: S.String,
           VodSourceName: S.optional(S.String),
           AudienceMedia: S.optional(__listOfAudienceMedia),
+          Scte35Markers: S.optional(__S(65, __c2, 1)),
           Tags: S.optional(__mapOf__string),
         })
           .pipe(S.encodeKeys({ Tags: "tags" }))
@@ -2558,15 +2623,28 @@ function __c1(j: number): any {
           ScheduledStartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           SourceLocationName: S.optional(S.String),
           VodSourceName: S.optional(S.String),
-          ClipRange: S.optional(__S(72, __c2, 8)),
+          ClipRange: S.optional(__S(104, __c3, 8)),
           DurationMillis: S.optional(S.Number),
           AudienceMedia: S.optional(__listOfAudienceMedia),
+          Scte35Markers: S.optional(__S(65, __c2, 1)),
           Tags: S.optional(__mapOf__string),
         }).pipe(S.encodeKeys({ Tags: "tags" })),
       ).annotate({ identifier: "CreateProgramResponse" });
   }
 }
 function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ SegmentationUpidType: S.Number, SegmentationUpid: S.String }),
+      ).annotate({ identifier: "ProgramStartEndMarkers" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ ProgramStartEndMarkers: S.optional(__S(64, __c2, 0)) }),
+      ).annotate({ identifier: "Scte35Markers" });
+  }
+}
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2591,30 +2669,30 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "SegmentationDescriptor" });
     case 2:
-      return S.Array(__S(65, __c2, 1));
+      return S.Array(__S(97, __c3, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ SegmentationDescriptors: S.optional(__S(66, __c2, 2)) }),
+        S.Struct({ SegmentationDescriptors: S.optional(__S(98, __c3, 2)) }),
       ).annotate({ identifier: "TimeSignalMessage" });
     case 4:
       return S.suspend(() => S.Struct({ Key: S.String, Value: S.String })).annotate({
         identifier: "KeyValuePair",
       });
     case 5:
-      return S.Array(__S(68, __c2, 4));
+      return S.Array(__S(100, __c3, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           MessageType: S.optional(S.String),
           OffsetMillis: S.Number,
-          Slate: S.optional(__S(1824, __c57, 0)),
-          SpliceInsertMessage: S.optional(__S(64, __c2, 0)),
-          TimeSignalMessage: S.optional(__S(67, __c2, 3)),
-          AdBreakMetadata: S.optional(__S(69, __c2, 5)),
+          Slate: S.optional(__S(1856, __c58, 0)),
+          SpliceInsertMessage: S.optional(__S(96, __c3, 0)),
+          TimeSignalMessage: S.optional(__S(99, __c3, 3)),
+          AdBreakMetadata: S.optional(__S(101, __c3, 5)),
         }),
       ).annotate({ identifier: "AdBreak" });
     case 7:
-      return S.Array(__S(70, __c2, 6));
+      return S.Array(__S(102, __c3, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -2628,14 +2706,15 @@ function __c2(j: number): any {
           SourceLocationName: S.optional(S.String),
           LiveSourceName: S.optional(S.String),
           VodSourceName: S.optional(S.String),
-          ClipRange: S.optional(__S(72, __c2, 8)),
+          ClipRange: S.optional(__S(104, __c3, 8)),
           ScheduledStartTimeMillis: S.optional(S.Number),
           AdBreaks: S.optional(__listOfAdBreak),
           DurationMillis: S.optional(S.Number),
+          Scte35Markers: S.optional(__S(65, __c2, 1)),
         }),
       ).annotate({ identifier: "AlternateMedia" });
     case 10:
-      return S.Array(__S(73, __c2, 9));
+      return S.Array(__S(105, __c3, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -2644,17 +2723,17 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "AudienceMedia" });
     case 12:
-      return S.Array(__S(75, __c2, 11));
+      return S.Array(__S(107, __c3, 11));
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          AccessConfiguration: S.optional(__S(129, __c4, 1)),
-          DefaultSegmentDeliveryConfiguration: S.optional(__S(130, __c4, 2)),
-          HttpConfiguration: __S(131, __c4, 3),
+          AccessConfiguration: S.optional(__S(161, __c5, 1)),
+          DefaultSegmentDeliveryConfiguration: S.optional(__S(162, __c5, 2)),
+          HttpConfiguration: __S(163, __c5, 3),
           SegmentDeliveryConfigurations: S.optional(__listOfSegmentDeliveryConfiguration),
           SourceLocationName: S.String.pipe(T.HttpLabel("SourceLocationName")),
           Tags: S.optional(__mapOf__string),
@@ -2673,7 +2752,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CreateSourceLocationRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2687,7 +2766,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AccessType: S.optional(S.String),
-          SecretsManagerAccessTokenConfiguration: S.optional(__S(128, __c4, 0)),
+          SecretsManagerAccessTokenConfiguration: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "AccessConfiguration" });
     case 2:
@@ -2703,19 +2782,19 @@ function __c4(j: number): any {
         S.Struct({ BaseUrl: S.optional(S.String), Name: S.optional(S.String) }),
       ).annotate({ identifier: "SegmentDeliveryConfiguration" });
     case 5:
-      return S.Array(__S(132, __c4, 4));
+      return S.Array(__S(164, __c5, 4));
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          AccessConfiguration: S.optional(__S(129, __c4, 1)),
+          AccessConfiguration: S.optional(__S(161, __c5, 1)),
           Arn: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          DefaultSegmentDeliveryConfiguration: S.optional(__S(130, __c4, 2)),
-          HttpConfiguration: S.optional(__S(131, __c4, 3)),
+          DefaultSegmentDeliveryConfiguration: S.optional(__S(162, __c5, 2)),
+          HttpConfiguration: S.optional(__S(163, __c5, 3)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           SegmentDeliveryConfigurations: S.optional(__listOfSegmentDeliveryConfiguration),
           SourceLocationName: S.optional(S.String),
@@ -2724,12 +2803,12 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateSourceLocationResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          HttpPackageConfigurations: __S(2049, __c64, 1),
+          HttpPackageConfigurations: __S(2081, __c65, 1),
           SourceLocationName: S.String.pipe(T.HttpLabel("SourceLocationName")),
           Tags: S.optional(__mapOf__string),
           VodSourceName: S.String.pipe(T.HttpLabel("VodSourceName")),
@@ -2751,14 +2830,14 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateVodSourceRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Arn: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          HttpPackageConfigurations: S.optional(__S(2049, __c64, 1)),
+          HttpPackageConfigurations: S.optional(__S(2081, __c65, 1)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           SourceLocationName: S.optional(S.String),
           Tags: S.optional(__mapOf__string),
@@ -2767,7 +2846,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateVodSourceResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2784,13 +2863,13 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DeleteChannelRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteChannelResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2807,7 +2886,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "DeleteChannelPolicyRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2824,7 +2903,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteFunctionRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2847,7 +2926,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteLiveSourceRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2864,7 +2943,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeletePlaybackConfigurationRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2887,7 +2966,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeletePrefetchScheduleRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2907,7 +2986,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "DeleteProgramRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2924,7 +3003,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteSourceLocationRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2947,7 +3026,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteVodSourceRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2969,28 +3048,28 @@ function __c18(j: number): any {
           ChannelName: S.optional(S.String),
           ChannelState: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          FillerSlate: S.optional(__S(1824, __c57, 0)),
+          FillerSlate: S.optional(__S(1856, __c58, 0)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          Outputs: S.optional(__S(1891, __c59, 3)),
+          Outputs: S.optional(__S(1923, __c60, 3)),
           PlaybackMode: S.optional(S.String),
           Tags: S.optional(__mapOf__string),
           Tier: S.optional(S.String),
-          LogConfiguration: __S(608, __c19, 0),
-          TimeShiftConfiguration: S.optional(__S(1920, __c60, 0)),
-          Audiences: S.optional(__S(1856, __c58, 0)),
+          LogConfiguration: __S(640, __c20, 0),
+          TimeShiftConfiguration: S.optional(__S(1952, __c61, 0)),
+          Audiences: S.optional(__S(1888, __c59, 0)),
         }).pipe(S.encodeKeys({ Tags: "tags" })),
       ).annotate({ identifier: "DescribeChannelResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ LogTypes: S.optional(__S(1600, __c50, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ LogTypes: S.optional(__S(1632, __c51, 0)) })).annotate({
         identifier: "LogConfigurationForChannel",
       });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3013,7 +3092,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DescribeLiveSourceRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3033,7 +3112,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DescribeProgramRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3050,7 +3129,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DescribeSourceLocationRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3076,14 +3155,14 @@ function __c23(j: number): any {
         identifier: "AdBreakOpportunity",
       });
     case 2:
-      return S.Array(__S(737, __c23, 1));
+      return S.Array(__S(769, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          AdBreakOpportunities: S.optional(__S(738, __c23, 2)),
+          AdBreakOpportunities: S.optional(__S(770, __c24, 2)),
           Arn: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          HttpPackageConfigurations: S.optional(__S(2049, __c64, 1)),
+          HttpPackageConfigurations: S.optional(__S(2081, __c65, 1)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           SourceLocationName: S.optional(S.String),
           Tags: S.optional(__mapOf__string),
@@ -3092,7 +3171,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "DescribeVodSourceResponse" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3113,7 +3192,7 @@ function __c24(j: number): any {
       });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3144,7 +3223,7 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "ScheduleAdBreak" });
     case 2:
-      return S.Array(__S(801, __c25, 1));
+      return S.Array(__S(833, __c26, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3158,18 +3237,19 @@ function __c25(j: number): any {
           ScheduleEntryType: S.optional(S.String),
           SourceLocationName: S.String,
           VodSourceName: S.optional(S.String),
-          Audiences: S.optional(__S(1856, __c58, 0)),
+          Audiences: S.optional(__S(1888, __c59, 0)),
+          Scte35Markers: S.optional(__S(65, __c2, 1)),
         }),
       ).annotate({ identifier: "ScheduleEntry" });
     case 4:
-      return S.Array(__S(803, __c25, 3));
+      return S.Array(__S(835, __c26, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({ Items: S.optional(__listOfScheduleEntry), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "GetChannelScheduleResponse" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3186,7 +3266,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetFunctionRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3206,7 +3286,7 @@ function __c27(j: number): any {
           Url: S.String,
           Body: S.optional(S.String),
           Headers: S.optional(__mapOf__string),
-          Cache: S.optional(__S(864, __c27, 0)),
+          Cache: S.optional(__S(896, __c28, 0)),
         }),
       ).annotate({ identifier: "HttpRequestConfiguration" });
     case 2:
@@ -3219,7 +3299,7 @@ function __c27(j: number): any {
           Url: S.String,
           Body: S.optional(S.String),
           Headers: S.optional(__mapOf__string),
-          Cache: S.optional(__S(864, __c27, 0)),
+          Cache: S.optional(__S(896, __c28, 0)),
           TargetService: S.String,
           TargetRegion: S.String,
         }),
@@ -3237,7 +3317,7 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "FunctionRef" });
     case 5:
-      return S.Array(__S(868, __c27, 4));
+      return S.Array(__S(900, __c28, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -3262,7 +3342,7 @@ function __c27(j: number): any {
         S.Struct({
           Runtime: S.String,
           Output: S.optional(__mapOf__string),
-          TagFilter: __S(1600, __c50, 0),
+          TagFilter: __S(1632, __c51, 0),
           RunCondition: S.optional(S.String),
         }),
       ).annotate({ identifier: "HlsTagProcessorConfiguration" });
@@ -3272,20 +3352,20 @@ function __c27(j: number): any {
           FunctionId: S.String,
           FunctionType: S.String,
           Description: S.optional(S.String),
-          HttpRequestConfiguration: S.optional(__S(865, __c27, 1)),
-          AwsServiceRequestConfiguration: S.optional(__S(866, __c27, 2)),
-          CustomOutputConfiguration: S.optional(__S(867, __c27, 3)),
-          ConcurrentExecutorConfiguration: S.optional(__S(870, __c27, 6)),
-          SequentialExecutorConfiguration: S.optional(__S(871, __c27, 7)),
-          VastRequestConfiguration: S.optional(__S(865, __c27, 1)),
-          HlsTagProcessorConfiguration: S.optional(__S(872, __c27, 8)),
+          HttpRequestConfiguration: S.optional(__S(897, __c28, 1)),
+          AwsServiceRequestConfiguration: S.optional(__S(898, __c28, 2)),
+          CustomOutputConfiguration: S.optional(__S(899, __c28, 3)),
+          ConcurrentExecutorConfiguration: S.optional(__S(902, __c28, 6)),
+          SequentialExecutorConfiguration: S.optional(__S(903, __c28, 7)),
+          VastRequestConfiguration: S.optional(__S(897, __c28, 1)),
+          HlsTagProcessorConfiguration: S.optional(__S(904, __c28, 8)),
           Tags: S.optional(__mapOf__string),
           Arn: S.optional(S.String),
         }).pipe(S.encodeKeys({ Tags: "tags" })),
       ).annotate({ identifier: "GetFunctionResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3302,7 +3382,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetPlaybackConfigurationRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3346,7 +3426,7 @@ function __c29(j: number): any {
         identifier: "PreRollVastResponse",
       });
     case 7:
-      return S.suspend(() => S.Struct({ VastResponse: S.optional(__S(934, __c29, 6)) })).annotate({
+      return S.suspend(() => S.Struct({ VastResponse: S.optional(__S(966, __c30, 6)) })).annotate({
         identifier: "PreRollAdDecisionServerConfiguration",
       });
     case 8:
@@ -3354,7 +3434,7 @@ function __c29(j: number): any {
         S.Struct({
           AdDecisionServerUrl: S.optional(S.String),
           MaxDurationSeconds: S.optional(S.Number),
-          AdDecisionServerConfiguration: S.optional(__S(935, __c29, 7)),
+          AdDecisionServerConfiguration: S.optional(__S(967, __c30, 7)),
         }),
       ).annotate({ identifier: "LivePreRollConfiguration" });
     case 9:
@@ -3362,8 +3442,8 @@ function __c29(j: number): any {
         S.Struct({
           PercentEnabled: S.Number,
           EnabledLoggingStrategies: S.optional(__listOfLoggingStrategies),
-          AdsInteractionLog: S.optional(__S(1760, __c55, 0)),
-          ManifestServiceInteractionLog: S.optional(__S(1760, __c55, 0)),
+          AdsInteractionLog: S.optional(__S(1792, __c56, 0)),
+          ManifestServiceInteractionLog: S.optional(__S(1792, __c56, 0)),
         }),
       ).annotate({ identifier: "LogConfiguration" });
     case 10:
@@ -3372,7 +3452,7 @@ function __c29(j: number): any {
       });
     case 11:
       return S.suspend(() =>
-        S.Struct({ AdMarkerPassthrough: S.optional(__S(938, __c29, 10)) }),
+        S.Struct({ AdMarkerPassthrough: S.optional(__S(970, __c30, 10)) }),
       ).annotate({ identifier: "ManifestProcessingRules" });
     case 12:
       return S.suspend(() => S.Struct({ StreamingMediaFileConditioning: S.String })).annotate({
@@ -3390,8 +3470,8 @@ function __c29(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          HttpRequest: S.optional(__S(941, __c29, 13)),
-          VastResponse: S.optional(__S(934, __c29, 6)),
+          HttpRequest: S.optional(__S(973, __c30, 13)),
+          VastResponse: S.optional(__S(966, __c30, 6)),
         }),
       ).annotate({ identifier: "AdDecisionServerConfiguration" });
     case 15:
@@ -3426,27 +3506,27 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ReportingMode: S.String,
-          AdditionalEventTypes: S.optional(__S(1600, __c50, 0)),
+          AdditionalEventTypes: S.optional(__S(1632, __c51, 0)),
         }),
       ).annotate({ identifier: "ClientSideBeaconingConfiguration" });
     case 20:
-      return S.suspend(() => S.Struct({ ClientSide: S.optional(__S(947, __c29, 19)) })).annotate({
+      return S.suspend(() => S.Struct({ ClientSide: S.optional(__S(979, __c30, 19)) })).annotate({
         identifier: "BeaconingConfiguration",
       });
     case 21:
       return S.suspend(() =>
         S.Struct({
           AdDecisionServerUrl: S.optional(S.String),
-          AvailSuppression: S.optional(__S(928, __c29, 0)),
-          Bumper: S.optional(__S(929, __c29, 1)),
-          CdnConfiguration: S.optional(__S(930, __c29, 2)),
-          ConfigurationAliases: S.optional(__S(931, __c29, 3)),
-          DashConfiguration: S.optional(__S(932, __c29, 4)),
-          HlsConfiguration: S.optional(__S(933, __c29, 5)),
+          AvailSuppression: S.optional(__S(960, __c30, 0)),
+          Bumper: S.optional(__S(961, __c30, 1)),
+          CdnConfiguration: S.optional(__S(962, __c30, 2)),
+          ConfigurationAliases: S.optional(__S(963, __c30, 3)),
+          DashConfiguration: S.optional(__S(964, __c30, 4)),
+          HlsConfiguration: S.optional(__S(965, __c30, 5)),
           InsertionMode: S.optional(S.String),
-          LivePreRollConfiguration: S.optional(__S(936, __c29, 8)),
-          LogConfiguration: S.optional(__S(937, __c29, 9)),
-          ManifestProcessingRules: S.optional(__S(939, __c29, 11)),
+          LivePreRollConfiguration: S.optional(__S(968, __c30, 8)),
+          LogConfiguration: S.optional(__S(969, __c30, 9)),
+          ManifestProcessingRules: S.optional(__S(971, __c30, 11)),
           Name: S.optional(S.String),
           PersonalizationThresholdSeconds: S.optional(S.Number),
           PlaybackConfigurationArn: S.optional(S.String),
@@ -3458,18 +3538,18 @@ function __c29(j: number): any {
           Tags: S.optional(__mapOf__string),
           TranscodeProfileName: S.optional(S.String),
           VideoContentSourceUrl: S.optional(S.String),
-          AdConditioningConfiguration: S.optional(__S(940, __c29, 12)),
-          AdDecisionServerConfiguration: S.optional(__S(942, __c29, 14)),
-          YieldOptimizationConfiguration: S.optional(__S(943, __c29, 15)),
-          FunctionMapping: S.optional(__S(944, __c29, 16)),
-          AdsPersonalizationTimeouts: S.optional(__S(945, __c29, 17)),
-          AdsPersonalizationConcurrency: S.optional(__S(946, __c29, 18)),
-          BeaconingConfiguration: S.optional(__S(948, __c29, 20)),
+          AdConditioningConfiguration: S.optional(__S(972, __c30, 12)),
+          AdDecisionServerConfiguration: S.optional(__S(974, __c30, 14)),
+          YieldOptimizationConfiguration: S.optional(__S(975, __c30, 15)),
+          FunctionMapping: S.optional(__S(976, __c30, 16)),
+          AdsPersonalizationTimeouts: S.optional(__S(977, __c30, 17)),
+          AdsPersonalizationConcurrency: S.optional(__S(978, __c30, 18)),
+          BeaconingConfiguration: S.optional(__S(980, __c30, 20)),
         }).pipe(S.encodeKeys({ Tags: "tags" })),
       ).annotate({ identifier: "GetPlaybackConfigurationResponse" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3491,19 +3571,19 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Arn: S.optional(S.String),
-          Consumption: S.optional(__S(2146, __c67, 2)),
+          Consumption: S.optional(__S(2178, __c68, 2)),
           Name: S.optional(S.String),
           PlaybackConfigurationName: S.optional(S.String),
-          Retrieval: S.optional(__S(2149, __c67, 5)),
+          Retrieval: S.optional(__S(2181, __c68, 5)),
           ScheduleType: S.optional(S.String),
-          RecurringPrefetchConfiguration: S.optional(__S(2152, __c67, 8)),
+          RecurringPrefetchConfiguration: S.optional(__S(2184, __c68, 8)),
           StreamId: S.optional(S.String),
           Tags: S.optional(__mapOf__string),
         }).pipe(S.encodeKeys({ Tags: "tags" })),
       ).annotate({ identifier: "GetPrefetchScheduleResponse" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3525,14 +3605,14 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "Alert" });
     case 2:
-      return S.Array(__S(993, __c31, 1));
+      return S.Array(__S(1025, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({ Items: S.optional(__listOfAlert), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListAlertsResponse" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3548,25 +3628,25 @@ function __c32(j: number): any {
           ChannelName: S.String,
           ChannelState: S.String,
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          FillerSlate: S.optional(__S(1824, __c57, 0)),
+          FillerSlate: S.optional(__S(1856, __c58, 0)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          Outputs: __S(1891, __c59, 3),
+          Outputs: __S(1923, __c60, 3),
           PlaybackMode: S.String,
           Tags: S.optional(__mapOf__string),
           Tier: S.String,
-          LogConfiguration: __S(608, __c19, 0),
-          Audiences: S.optional(__S(1856, __c58, 0)),
+          LogConfiguration: __S(640, __c20, 0),
+          Audiences: S.optional(__S(1888, __c59, 0)),
         }).pipe(S.encodeKeys({ Tags: "tags" })),
       ).annotate({ identifier: "Channel" });
     case 2:
-      return S.Array(__S(1025, __c32, 1));
+      return S.Array(__S(1057, __c33, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({ Items: S.optional(__listOfChannel), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListChannelsResponse" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3576,14 +3656,14 @@ function __c33(j: number): any {
         }).pipe(T.all(T.Http({ method: "GET", uri: "/functions" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListFunctionsRequest" });
     case 1:
-      return S.Array(__S(873, __c27, 9));
+      return S.Array(__S(905, __c28, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({ Items: S.optional(__listOfFunctionsResponse), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListFunctionsResponse" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3607,7 +3687,7 @@ function __c34(j: number): any {
         S.Struct({
           Arn: S.String,
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          HttpPackageConfigurations: __S(2049, __c64, 1),
+          HttpPackageConfigurations: __S(2081, __c65, 1),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LiveSourceName: S.String,
           SourceLocationName: S.String,
@@ -3615,14 +3695,14 @@ function __c34(j: number): any {
         }).pipe(S.encodeKeys({ Tags: "tags" })),
       ).annotate({ identifier: "LiveSource" });
     case 2:
-      return S.Array(__S(1089, __c34, 1));
+      return S.Array(__S(1121, __c35, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({ Items: S.optional(__listOfLiveSource), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListLiveSourcesResponse" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3641,7 +3721,7 @@ function __c35(j: number): any {
         ),
       ).annotate({ identifier: "ListPlaybackConfigurationsRequest" });
     case 1:
-      return S.Array(__S(949, __c29, 21));
+      return S.Array(__S(981, __c30, 21));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3651,7 +3731,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "ListPlaybackConfigurationsResponse" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3676,25 +3756,25 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Arn: S.String,
-          Consumption: S.optional(__S(2146, __c67, 2)),
+          Consumption: S.optional(__S(2178, __c68, 2)),
           Name: S.String,
           PlaybackConfigurationName: S.String,
-          Retrieval: S.optional(__S(2149, __c67, 5)),
+          Retrieval: S.optional(__S(2181, __c68, 5)),
           ScheduleType: S.optional(S.String),
-          RecurringPrefetchConfiguration: S.optional(__S(2152, __c67, 8)),
+          RecurringPrefetchConfiguration: S.optional(__S(2184, __c68, 8)),
           StreamId: S.optional(S.String),
           Tags: S.optional(__mapOf__string),
         }).pipe(S.encodeKeys({ Tags: "tags" })),
       ).annotate({ identifier: "PrefetchSchedule" });
     case 2:
-      return S.Array(__S(1153, __c36, 1));
+      return S.Array(__S(1185, __c37, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({ Items: S.optional(__listOfPrefetchSchedule), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListPrefetchSchedulesResponse" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3708,11 +3788,11 @@ function __c37(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          AccessConfiguration: S.optional(__S(129, __c4, 1)),
+          AccessConfiguration: S.optional(__S(161, __c5, 1)),
           Arn: S.String,
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          DefaultSegmentDeliveryConfiguration: S.optional(__S(130, __c4, 2)),
-          HttpConfiguration: __S(131, __c4, 3),
+          DefaultSegmentDeliveryConfiguration: S.optional(__S(162, __c5, 2)),
+          HttpConfiguration: __S(163, __c5, 3),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           SegmentDeliveryConfigurations: S.optional(__listOfSegmentDeliveryConfiguration),
           SourceLocationName: S.String,
@@ -3720,14 +3800,14 @@ function __c37(j: number): any {
         }).pipe(S.encodeKeys({ Tags: "tags" })),
       ).annotate({ identifier: "SourceLocation" });
     case 2:
-      return S.Array(__S(1185, __c37, 1));
+      return S.Array(__S(1217, __c38, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({ Items: S.optional(__listOfSourceLocation), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListSourceLocationsResponse" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3748,7 +3828,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "ListTagsForResourceResponse" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3772,7 +3852,7 @@ function __c39(j: number): any {
         S.Struct({
           Arn: S.String,
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          HttpPackageConfigurations: __S(2049, __c64, 1),
+          HttpPackageConfigurations: __S(2081, __c65, 1),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           SourceLocationName: S.String,
           Tags: S.optional(__mapOf__string),
@@ -3780,14 +3860,14 @@ function __c39(j: number): any {
         }).pipe(S.encodeKeys({ Tags: "tags" })),
       ).annotate({ identifier: "VodSource" });
     case 2:
-      return S.Array(__S(1249, __c39, 1));
+      return S.Array(__S(1281, __c40, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({ Items: S.optional(__listOfVodSource), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListVodSourcesResponse" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3804,7 +3884,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "PutChannelPolicyRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3812,13 +3892,13 @@ function __c41(j: number): any {
           FunctionId: S.String.pipe(T.HttpLabel("FunctionId")),
           FunctionType: S.String,
           Description: S.optional(S.String),
-          HttpRequestConfiguration: S.optional(__S(865, __c27, 1)),
-          AwsServiceRequestConfiguration: S.optional(__S(866, __c27, 2)),
-          CustomOutputConfiguration: S.optional(__S(867, __c27, 3)),
-          ConcurrentExecutorConfiguration: S.optional(__S(870, __c27, 6)),
-          SequentialExecutorConfiguration: S.optional(__S(871, __c27, 7)),
-          VastRequestConfiguration: S.optional(__S(865, __c27, 1)),
-          HlsTagProcessorConfiguration: S.optional(__S(872, __c27, 8)),
+          HttpRequestConfiguration: S.optional(__S(897, __c28, 1)),
+          AwsServiceRequestConfiguration: S.optional(__S(898, __c28, 2)),
+          CustomOutputConfiguration: S.optional(__S(899, __c28, 3)),
+          ConcurrentExecutorConfiguration: S.optional(__S(902, __c28, 6)),
+          SequentialExecutorConfiguration: S.optional(__S(903, __c28, 7)),
+          VastRequestConfiguration: S.optional(__S(897, __c28, 1)),
+          HlsTagProcessorConfiguration: S.optional(__S(904, __c28, 8)),
           Tags: S.optional(__mapOf__string),
         })
           .pipe(S.encodeKeys({ Tags: "tags" }))
@@ -3835,7 +3915,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "PutFunctionRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3845,27 +3925,27 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AdDecisionServerUrl: S.optional(S.String),
-          AvailSuppression: S.optional(__S(928, __c29, 0)),
-          Bumper: S.optional(__S(929, __c29, 1)),
-          CdnConfiguration: S.optional(__S(930, __c29, 2)),
-          ConfigurationAliases: S.optional(__S(931, __c29, 3)),
-          DashConfiguration: S.optional(__S(1344, __c42, 0)),
+          AvailSuppression: S.optional(__S(960, __c30, 0)),
+          Bumper: S.optional(__S(961, __c30, 1)),
+          CdnConfiguration: S.optional(__S(962, __c30, 2)),
+          ConfigurationAliases: S.optional(__S(963, __c30, 3)),
+          DashConfiguration: S.optional(__S(1376, __c43, 0)),
           InsertionMode: S.optional(S.String),
-          LivePreRollConfiguration: S.optional(__S(936, __c29, 8)),
-          ManifestProcessingRules: S.optional(__S(939, __c29, 11)),
+          LivePreRollConfiguration: S.optional(__S(968, __c30, 8)),
+          ManifestProcessingRules: S.optional(__S(971, __c30, 11)),
           Name: S.String,
           PersonalizationThresholdSeconds: S.optional(S.Number),
           SlateAdUrl: S.optional(S.String),
           Tags: S.optional(__mapOf__string),
           TranscodeProfileName: S.optional(S.String),
           VideoContentSourceUrl: S.optional(S.String),
-          AdConditioningConfiguration: S.optional(__S(940, __c29, 12)),
-          AdDecisionServerConfiguration: S.optional(__S(942, __c29, 14)),
-          YieldOptimizationConfiguration: S.optional(__S(943, __c29, 15)),
-          FunctionMapping: S.optional(__S(944, __c29, 16)),
-          AdsPersonalizationTimeouts: S.optional(__S(945, __c29, 17)),
-          AdsPersonalizationConcurrency: S.optional(__S(946, __c29, 18)),
-          BeaconingConfiguration: S.optional(__S(948, __c29, 20)),
+          AdConditioningConfiguration: S.optional(__S(972, __c30, 12)),
+          AdDecisionServerConfiguration: S.optional(__S(974, __c30, 14)),
+          YieldOptimizationConfiguration: S.optional(__S(975, __c30, 15)),
+          FunctionMapping: S.optional(__S(976, __c30, 16)),
+          AdsPersonalizationTimeouts: S.optional(__S(977, __c30, 17)),
+          AdsPersonalizationConcurrency: S.optional(__S(978, __c30, 18)),
+          BeaconingConfiguration: S.optional(__S(980, __c30, 20)),
         })
           .pipe(S.encodeKeys({ Tags: "tags" }))
           .pipe(
@@ -3881,7 +3961,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "PutPlaybackConfigurationRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3898,7 +3978,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "StartChannelRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3915,7 +3995,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "StopChannelRequest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3934,7 +4014,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "TagResourceRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3954,16 +4034,16 @@ function __c46(j: number): any {
       ).annotate({ identifier: "UntagResourceRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ChannelName: S.String.pipe(T.HttpLabel("ChannelName")),
-          FillerSlate: S.optional(__S(1824, __c57, 0)),
-          Outputs: __S(1953, __c61, 1),
-          TimeShiftConfiguration: S.optional(__S(1920, __c60, 0)),
-          Audiences: S.optional(__S(1856, __c58, 0)),
+          FillerSlate: S.optional(__S(1856, __c58, 0)),
+          Outputs: __S(1985, __c62, 1),
+          TimeShiftConfiguration: S.optional(__S(1952, __c61, 0)),
+          Audiences: S.optional(__S(1888, __c59, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/channel/{ChannelName}" }),
@@ -3977,12 +4057,12 @@ function __c47(j: number): any {
       ).annotate({ identifier: "UpdateChannelRequest" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          HttpPackageConfigurations: __S(2049, __c64, 1),
+          HttpPackageConfigurations: __S(2081, __c65, 1),
           LiveSourceName: S.String.pipe(T.HttpLabel("LiveSourceName")),
           SourceLocationName: S.String.pipe(T.HttpLabel("SourceLocationName")),
         }).pipe(
@@ -4001,11 +4081,11 @@ function __c48(j: number): any {
       ).annotate({ identifier: "UpdateLiveSourceRequest" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ChannelName: S.String, LogTypes: __S(1600, __c50, 0) }).pipe(
+        S.Struct({ ChannelName: S.String, LogTypes: __S(1632, __c51, 0) }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/configureLogs/channel" }),
             svc,
@@ -4018,17 +4098,17 @@ function __c49(j: number): any {
       ).annotate({ identifier: "ConfigureLogsForChannelRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ ChannelName: S.optional(S.String), LogTypes: S.optional(__S(1600, __c50, 0)) }),
+        S.Struct({ ChannelName: S.optional(S.String), LogTypes: S.optional(__S(1632, __c51, 0)) }),
       ).annotate({ identifier: "ConfigureLogsForChannelResponse" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4040,8 +4120,8 @@ function __c51(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Transition: S.optional(__S(1632, __c51, 0)),
-          ClipRange: S.optional(__S(72, __c2, 8)),
+          Transition: S.optional(__S(1664, __c52, 0)),
+          ClipRange: S.optional(__S(104, __c3, 8)),
         }),
       ).annotate({ identifier: "UpdateProgramScheduleConfiguration" });
     case 2:
@@ -4050,8 +4130,9 @@ function __c51(j: number): any {
           AdBreaks: S.optional(__listOfAdBreak),
           ChannelName: S.String.pipe(T.HttpLabel("ChannelName")),
           ProgramName: S.String.pipe(T.HttpLabel("ProgramName")),
-          ScheduleConfiguration: __S(1633, __c51, 1),
+          ScheduleConfiguration: __S(1665, __c52, 1),
           AudienceMedia: S.optional(__listOfAudienceMedia),
+          Scte35Markers: S.optional(__S(65, __c2, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/channel/{ChannelName}/program/{ProgramName}" }),
@@ -4074,23 +4155,24 @@ function __c51(j: number): any {
           SourceLocationName: S.optional(S.String),
           VodSourceName: S.optional(S.String),
           LiveSourceName: S.optional(S.String),
-          ClipRange: S.optional(__S(72, __c2, 8)),
+          ClipRange: S.optional(__S(104, __c3, 8)),
           DurationMillis: S.optional(S.Number),
           ScheduledStartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           AudienceMedia: S.optional(__listOfAudienceMedia),
+          Scte35Markers: S.optional(__S(65, __c2, 1)),
           Tags: S.optional(__mapOf__string),
         }).pipe(S.encodeKeys({ Tags: "tags" })),
       ).annotate({ identifier: "UpdateProgramResponse" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          AccessConfiguration: S.optional(__S(129, __c4, 1)),
-          DefaultSegmentDeliveryConfiguration: S.optional(__S(130, __c4, 2)),
-          HttpConfiguration: __S(131, __c4, 3),
+          AccessConfiguration: S.optional(__S(161, __c5, 1)),
+          DefaultSegmentDeliveryConfiguration: S.optional(__S(162, __c5, 2)),
+          HttpConfiguration: __S(163, __c5, 3),
           SegmentDeliveryConfigurations: S.optional(__listOfSegmentDeliveryConfiguration),
           SourceLocationName: S.String.pipe(T.HttpLabel("SourceLocationName")),
         }).pipe(
@@ -4106,12 +4188,12 @@ function __c52(j: number): any {
       ).annotate({ identifier: "UpdateSourceLocationRequest" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          HttpPackageConfigurations: __S(2049, __c64, 1),
+          HttpPackageConfigurations: __S(2081, __c65, 1),
           SourceLocationName: S.String.pipe(T.HttpLabel("SourceLocationName")),
           VodSourceName: S.String.pipe(T.HttpLabel("VodSourceName")),
         }).pipe(
@@ -4130,7 +4212,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "UpdateVodSourceRequest" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4138,8 +4220,8 @@ function __c54(j: number): any {
           PercentEnabled: S.Number,
           PlaybackConfigurationName: S.String,
           EnabledLoggingStrategies: S.optional(__listOfLoggingStrategies),
-          AdsInteractionLog: S.optional(__S(1760, __c55, 0)),
-          ManifestServiceInteractionLog: S.optional(__S(1760, __c55, 0)),
+          AdsInteractionLog: S.optional(__S(1792, __c56, 0)),
+          ManifestServiceInteractionLog: S.optional(__S(1792, __c56, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/configureLogs/playbackConfiguration" }),
@@ -4157,13 +4239,13 @@ function __c54(j: number): any {
           PercentEnabled: S.Number,
           PlaybackConfigurationName: S.optional(S.String),
           EnabledLoggingStrategies: S.optional(__listOfLoggingStrategies),
-          AdsInteractionLog: S.optional(__S(1760, __c55, 0)),
-          ManifestServiceInteractionLog: S.optional(__S(1760, __c55, 0)),
+          AdsInteractionLog: S.optional(__S(1792, __c56, 0)),
+          ManifestServiceInteractionLog: S.optional(__S(1792, __c56, 0)),
         }),
       ).annotate({ identifier: "ConfigureLogsForPlaybackConfigurationResponse" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4174,19 +4256,19 @@ function __c55(j: number): any {
       ).annotate({ identifier: "AdsInteractionLog" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ChannelName: S.String.pipe(T.HttpLabel("ChannelName")),
-          FillerSlate: S.optional(__S(1824, __c57, 0)),
-          Outputs: __S(1953, __c61, 1),
+          FillerSlate: S.optional(__S(1856, __c58, 0)),
+          Outputs: __S(1985, __c62, 1),
           PlaybackMode: S.String,
           Tags: S.optional(__mapOf__string),
           Tier: S.optional(S.String),
-          TimeShiftConfiguration: S.optional(__S(1920, __c60, 0)),
-          Audiences: S.optional(__S(1856, __c58, 0)),
+          TimeShiftConfiguration: S.optional(__S(1952, __c61, 0)),
+          Audiences: S.optional(__S(1888, __c59, 0)),
         })
           .pipe(S.encodeKeys({ Tags: "tags" }))
           .pipe(
@@ -4202,7 +4284,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "CreateChannelRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4210,13 +4292,13 @@ function __c57(j: number): any {
       ).annotate({ identifier: "SlateSource" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4231,14 +4313,14 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ManifestWindowSeconds: S.optional(S.Number),
-          AdMarkupType: S.optional(__S(1600, __c50, 0)),
+          AdMarkupType: S.optional(__S(1632, __c51, 0)),
         }),
       ).annotate({ identifier: "HlsPlaylistSettings" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          DashPlaylistSettings: S.optional(__S(1888, __c59, 0)),
-          HlsPlaylistSettings: S.optional(__S(1889, __c59, 1)),
+          DashPlaylistSettings: S.optional(__S(1920, __c60, 0)),
+          HlsPlaylistSettings: S.optional(__S(1921, __c60, 1)),
           ManifestName: S.String,
           PlaybackUrl: S.String,
           DualStackPlaybackUrl: S.optional(S.String),
@@ -4246,10 +4328,10 @@ function __c59(j: number): any {
         }),
       ).annotate({ identifier: "ResponseOutputItem" });
     case 3:
-      return S.Array(__S(1890, __c59, 2));
+      return S.Array(__S(1922, __c60, 2));
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ MaxTimeDelaySeconds: S.Number })).annotate({
@@ -4257,19 +4339,19 @@ function __c60(j: number): any {
       });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          DashPlaylistSettings: S.optional(__S(1888, __c59, 0)),
-          HlsPlaylistSettings: S.optional(__S(1889, __c59, 1)),
+          DashPlaylistSettings: S.optional(__S(1920, __c60, 0)),
+          HlsPlaylistSettings: S.optional(__S(1921, __c60, 1)),
           ManifestName: S.String,
           SourceGroup: S.String,
         }),
       ).annotate({ identifier: "RequestOutputItem" });
     case 1:
-      return S.Array(__S(1952, __c61, 0));
+      return S.Array(__S(1984, __c62, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4277,30 +4359,30 @@ function __c61(j: number): any {
           ChannelName: S.optional(S.String),
           ChannelState: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          FillerSlate: S.optional(__S(1824, __c57, 0)),
+          FillerSlate: S.optional(__S(1856, __c58, 0)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          Outputs: S.optional(__S(1891, __c59, 3)),
+          Outputs: S.optional(__S(1923, __c60, 3)),
           PlaybackMode: S.optional(S.String),
           Tags: S.optional(__mapOf__string),
           Tier: S.optional(S.String),
-          TimeShiftConfiguration: S.optional(__S(1920, __c60, 0)),
-          Audiences: S.optional(__S(1856, __c58, 0)),
+          TimeShiftConfiguration: S.optional(__S(1952, __c61, 0)),
+          Audiences: S.optional(__S(1888, __c59, 0)),
         }).pipe(S.encodeKeys({ Tags: "tags" })),
       ).annotate({ identifier: "CreateChannelResponse" });
-  }
-}
-function __c62(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
   }
 }
 function __c63(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+  }
+}
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          HttpPackageConfigurations: __S(2049, __c64, 1),
+          HttpPackageConfigurations: __S(2081, __c65, 1),
           LiveSourceName: S.String.pipe(T.HttpLabel("LiveSourceName")),
           SourceLocationName: S.String.pipe(T.HttpLabel("SourceLocationName")),
           Tags: S.optional(__mapOf__string),
@@ -4322,24 +4404,24 @@ function __c63(j: number): any {
       ).annotate({ identifier: "CreateLiveSourceRequest" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ Path: S.String, SourceGroup: S.String, Type: S.String }),
       ).annotate({ identifier: "HttpPackageConfiguration" });
     case 1:
-      return S.Array(__S(2048, __c64, 0));
+      return S.Array(__S(2080, __c65, 0));
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Arn: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          HttpPackageConfigurations: S.optional(__S(2049, __c64, 1)),
+          HttpPackageConfigurations: S.optional(__S(2081, __c65, 1)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LiveSourceName: S.optional(S.String),
           SourceLocationName: S.optional(S.String),
@@ -4348,16 +4430,16 @@ function __c65(j: number): any {
       ).annotate({ identifier: "CreateLiveSourceResponse" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Consumption: S.optional(__S(2146, __c67, 2)),
+          Consumption: S.optional(__S(2178, __c68, 2)),
           Name: S.String.pipe(T.HttpLabel("Name")),
           PlaybackConfigurationName: S.String.pipe(T.HttpLabel("PlaybackConfigurationName")),
-          Retrieval: S.optional(__S(2149, __c67, 5)),
-          RecurringPrefetchConfiguration: S.optional(__S(2152, __c67, 8)),
+          Retrieval: S.optional(__S(2181, __c68, 5)),
+          RecurringPrefetchConfiguration: S.optional(__S(2184, __c68, 8)),
           ScheduleType: S.optional(S.String),
           StreamId: S.optional(S.String),
           Tags: S.optional(__mapOf__string),
@@ -4381,11 +4463,11 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Arn: S.optional(S.String),
-          Consumption: S.optional(__S(2146, __c67, 2)),
+          Consumption: S.optional(__S(2178, __c68, 2)),
           Name: S.optional(S.String),
           PlaybackConfigurationName: S.optional(S.String),
-          Retrieval: S.optional(__S(2149, __c67, 5)),
-          RecurringPrefetchConfiguration: S.optional(__S(2152, __c67, 8)),
+          Retrieval: S.optional(__S(2181, __c68, 5)),
+          RecurringPrefetchConfiguration: S.optional(__S(2184, __c68, 8)),
           ScheduleType: S.optional(S.String),
           StreamId: S.optional(S.String),
           Tags: S.optional(__mapOf__string),
@@ -4393,14 +4475,14 @@ function __c66(j: number): any {
       ).annotate({ identifier: "CreatePrefetchScheduleResponse" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ DynamicVariable: S.String, Operator: S.String })).annotate({
         identifier: "AvailMatchingCriteria",
       });
     case 1:
-      return S.Array(__S(2144, __c67, 0));
+      return S.Array(__S(2176, __c68, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4424,8 +4506,8 @@ function __c67(j: number): any {
           EndTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           StartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           TrafficShapingType: S.optional(S.String),
-          TrafficShapingRetrievalWindow: S.optional(__S(2147, __c67, 3)),
-          TrafficShapingTpsConfiguration: S.optional(__S(2148, __c67, 4)),
+          TrafficShapingRetrievalWindow: S.optional(__S(2179, __c68, 3)),
+          TrafficShapingTpsConfiguration: S.optional(__S(2180, __c68, 4)),
         }),
       ).annotate({ identifier: "PrefetchRetrieval" });
     case 6:
@@ -4441,8 +4523,8 @@ function __c67(j: number): any {
           DynamicVariables: S.optional(__mapOf__string),
           DelayAfterAvailEndSeconds: S.optional(S.Number),
           TrafficShapingType: S.optional(S.String),
-          TrafficShapingRetrievalWindow: S.optional(__S(2147, __c67, 3)),
-          TrafficShapingTpsConfiguration: S.optional(__S(2148, __c67, 4)),
+          TrafficShapingRetrievalWindow: S.optional(__S(2179, __c68, 3)),
+          TrafficShapingTpsConfiguration: S.optional(__S(2180, __c68, 4)),
         }),
       ).annotate({ identifier: "RecurringRetrieval" });
     case 8:
@@ -4450,8 +4532,8 @@ function __c67(j: number): any {
         S.Struct({
           StartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           EndTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          RecurringConsumption: __S(2150, __c67, 6),
-          RecurringRetrieval: __S(2151, __c67, 7),
+          RecurringConsumption: __S(2182, __c68, 6),
+          RecurringRetrieval: __S(2183, __c68, 7),
         }),
       ).annotate({ identifier: "RecurringPrefetchConfiguration" });
   }

@@ -1,0 +1,20 @@
+{
+  "description": "The spec says deleting one alert rule, recording rule or rule sequence answers a meta/v1 `Status`. It answers the deleted object: `DELETE …/alertrules/{name}` answered 200 with `kind: \"AlertRule\"` and the rule's metadata and spec, `DELETE …/recordingrules/{name}` with `kind: \"RecordingRule\"`, and `DELETE …/rulesequences/{name}` with `kind: \"RuleSequence\"` (Grafana 13.4.0, 2026-12-18, rechecked 2026-12-19). Under strict response validation, `deleteRuleSequence` failed with `GrafanaParseError` without this patch's third op, and `deleteAlertRule` and `deleteRecordingRule` decoded with the patch (2026-12-19). A second delete answers 404.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#DeleteAlertRule/output/target",
+      "value": "com.grafana.rules.alerting.v1beta1#AlertRule"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#DeleteRecordingRule/output/target",
+      "value": "com.grafana.rules.alerting.v1beta1#RecordingRule"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#DeleteRuleSequence/output/target",
+      "value": "com.grafana.rules.alerting.v1beta1#RuleSequence"
+    }
+  ]
+}

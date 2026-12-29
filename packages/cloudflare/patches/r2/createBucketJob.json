@@ -1,0 +1,10 @@
+{
+  "description": "Name the cf-r2-jurisdiction header member `jurisdiction` on createBucketsJob, as on the other R2 operations",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.r2#CreateBucketJobRequest/members/cfR2Jurisdiction",
+      "path": "/shapes/com.cloudflare.r2#CreateBucketJobRequest/members/jurisdiction"
+    }
+  ]
+}

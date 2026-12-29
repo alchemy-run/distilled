@@ -1,0 +1,17 @@
+{
+  "description": "Align waiting_rooms#SettingsUpdate with distilled cloudflare/waiting-rooms putSetting",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.waiting_rooms#UpdateSettings/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.waiting_rooms#ZoneNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.waiting_rooms#Forbidden"
+        }
+      ]
+    }
+  ]
+}

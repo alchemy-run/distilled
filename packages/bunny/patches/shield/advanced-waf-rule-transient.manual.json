@@ -1,0 +1,40 @@
+{
+  "description": "bunny.net refuses a custom WAF rule created while another one is being created on the same Shield zone, the way it refuses a rate limit (`rate-limit-transient.json`), with a 400 that asks for a retry. Live, 2026-12-19 17:07 UTC, Shield zone 247779 (Advanced plan, no custom rules), two requests sent at the same moment: `POST /shield/waf/custom-rule` `{\"shieldZoneId\":247779,\"ruleName\":\"probe a\",\"ruleDescription\":\"\",\"ruleConfiguration\":{\"actionType\":2,\"variableTypes\":{\"REQUEST_URI\":\"\"},\"operatorType\":0,\"value\":\"/a\",\"isNegated\":false,\"severityType\":0,\"transformationTypes\":[],\"chainedRuleConditions\":[]}}` -> 400 `{\"id\":0,\"shieldZoneId\":0,\"userId\":null,\"ruleName\":null,\"ruleDescription\":null,\"ruleJson\":null,\"ruleConfiguration\":null,\"errorResponse\":{\"statusCode\":400,\"success\":false,\"message\":\"Unexpected error, please try again.\",\"errorKey\":\"unknown.error\"}}`, while the same body with `probe b` and `/b` -> 200 with rule 81774. The refused rule was not created, and the same `probe a` request sent a second later -> 200 with rule 81775 (`GET /shield/waf/custom-rules/247779` then listed both). The same happened to one of two `Bunny.Shield.WafRule` resources deployed together. Type the response on the create and mark it retryable, so a retry policy sends the request again. (A `.manual.json`: the operation's `errors` list is declared by `errors.json`, which applies before it.)",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CustomWafRuleCreateInterrupted",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#retryable": {},
+          "smithy.api#documentation": "bunny.net could not create the custom WAF rule because another one was being created on the same Shield zone: `unknown.error` \"Unexpected error, please try again.\", answered with HTTP 400. Nothing was created; the same request succeeds when sent again.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "please try again"
+              },
+              "body": {
+                "/errorResponse/errorKey": "unknown.error"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CreateCustomWAFRule/errors/-",
+      "value": {
+        "target": "net.bunny.shield#CustomWafRuleCreateInterrupted"
+      }
+    }
+  ]
+}

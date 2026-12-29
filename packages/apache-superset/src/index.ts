@@ -17,8 +17,10 @@ export * from "./errors.ts";
 export * as T from "./traits.ts";
 export {
   ApacheSupersetProtocol,
+  ApacheSupersetPublicProtocol,
   type ApacheSupersetOpError,
   type ApacheSupersetOpContext,
+  type ApacheSupersetPublicOpContext,
 } from "./protocol.ts";
 export { paginateCursor } from "./pagination.ts";
 export * as Retry from "./retry.ts";

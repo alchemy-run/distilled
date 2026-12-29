@@ -1,0 +1,20 @@
+{
+  "description": "Align zero_trust#TunnelsWarpConnectorEdit with distilled cloudflare/zero-trust patchTunnelWarpConnector",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.mesh#EditNode/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.mesh#TunnelNotFound"
+        },
+        {
+          "target": "com.cloudflare.mesh#DuplicateTunnelName"
+        },
+        {
+          "target": "com.cloudflare.mesh#Forbidden"
+        }
+      ]
+    }
+  ]
+}

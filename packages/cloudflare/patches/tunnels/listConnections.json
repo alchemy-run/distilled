@@ -1,0 +1,13 @@
+{
+  "description": "Align zero_trust#TunnelsCloudflaredConnectionsGet with distilled cloudflare/zero-trust getTunnelCloudflaredConnection",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.tunnels#ListConnections/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

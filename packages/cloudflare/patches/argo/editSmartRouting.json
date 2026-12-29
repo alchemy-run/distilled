@@ -1,0 +1,20 @@
+{
+  "description": "Align argo#SmartRoutingEdit with distilled cloudflare/argo patchSmartRouting",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.argo#EditSmartRouting/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.argo#InvalidObjectIdentifier"
+        },
+        {
+          "target": "com.cloudflare.argo#NotAuthorized"
+        },
+        {
+          "target": "com.cloudflare.argo#Forbidden"
+        }
+      ]
+    }
+  ]
+}

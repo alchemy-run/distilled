@@ -1,0 +1,14 @@
+{
+  "description": "Align pipelines#Delete with distilled cloudflare/pipelines deletePipeline",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.pipelines#DeletePipelineLegacy/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.pipelines#PipelineNotExists"
+        }
+      ]
+    }
+  ]
+}

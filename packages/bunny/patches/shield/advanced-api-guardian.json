@@ -1,0 +1,106 @@
+{
+  "description": "API Guardian failures seen on a Shield Zone of the Advanced plan (live, 2026-12-19, zone 247779), none of them declared. (1) `POST /shield/shield-zone/{id}/api-guardian/spec` on a zone that already has a specification -> 202 `{\"error\":{\"statusCode\":202,\"success\":false,\"message\":\"OpenAPI specification has already been uploaded to API Guardian, please use the Update OpenAPI spec endpoint.\",\"errorKey\":\"api_guardian.upsert_openapi_specification.already_exists\"},\"data\":null}`: `OpenApiSpecificationAlreadyExists`. The 202 decoded as a success with no data. (`PATCH .../api-guardian/spec` is an upsert: on a zone with no specification it answered 200 with the new configuration and its endpoints.) (2) A specification bunny.net can't read, on the POST and the PATCH: `PATCH .../api-guardian/spec` `{\"content\":\"hello: world\"}` -> 202 `{\"error\":{\"statusCode\":202,\"success\":false,\"message\":\"Failed to parse OpenAPI schema. Errors: Only OpenAPI 3.0.x specifications are supported.\",\"errorKey\":\"api_guardian.upsert_openapi_specification.parse_error\"},\"data\":null}`: `OpenApiSpecificationInvalid`. (3) `PATCH .../api-guardian/endpoint/999999 {\"isEnabled\":true}` -> 404 `{\"error\":{\"statusCode\":404,\"success\":false,\"message\":\"API Guardian endpoint not found.\",\"errorKey\":\"api_guardian.update_api_guardian_endpoint.endpoint_not_found\"},\"data\":null}`: `ApiGuardianEndpointNotFound`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#OpenApiSpecificationAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The Shield Zone already has an OpenAPI specification; update it instead: HTTP 202 `api_guardian.upsert_openapi_specification.already_exists` in the body.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/error/errorKey": "api_guardian.upsert_openapi_specification.already_exists"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["AlreadyExistsError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#OpenApiSpecificationInvalid",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "bunny.net could not read the OpenAPI specification (only OpenAPI 3.0.x is supported); `message` lists what it found: HTTP 202 `api_guardian.upsert_openapi_specification.parse_error` in the body.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/error/errorKey": "api_guardian.upsert_openapi_specification.parse_error"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["BadRequestError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#ApiGuardianEndpointNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The Shield Zone's API Guardian has no endpoint with that id: HTTP 404 `api_guardian.update_api_guardian_endpoint.endpoint_not_found`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/error/errorKey": "api_guardian.update_api_guardian_endpoint.endpoint_not_found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UploadOpenAPISpecification/errors/-",
+      "value": {
+        "target": "net.bunny.shield#OpenApiSpecificationAlreadyExists"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UploadOpenAPISpecification/errors/-",
+      "value": {
+        "target": "net.bunny.shield#OpenApiSpecificationInvalid"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateOpenAPISpecification/errors/-",
+      "value": {
+        "target": "net.bunny.shield#OpenApiSpecificationInvalid"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateAPIGuardianEndpoint/errors/-",
+      "value": {
+        "target": "net.bunny.shield#ApiGuardianEndpointNotFound"
+      }
+    }
+  ]
+}

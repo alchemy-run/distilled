@@ -1,0 +1,25 @@
+{
+  "description": "GET /assets/{id} (getAsset) and GET /assets/render/{id} (getAssetByRenderId) return `provider` and `filesize` inside `attributes`: live calls on 2026-12-04 returned `\"provider\": \"shotstack\"` and `\"filesize\": 5701` for a hosted MP4 asset, neither of which is declared on AssetResponseAttributes.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.shotstack.serve#AssetResponseAttributes/members/provider",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The hosting provider for the asset, such as `shotstack`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.shotstack.serve#AssetResponseAttributes/members/filesize",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#documentation": "The size of the asset file in bytes."
+        }
+      }
+    }
+  ]
+}

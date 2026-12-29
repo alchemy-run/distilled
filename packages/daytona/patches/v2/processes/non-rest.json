@@ -1,0 +1,32 @@
+{
+  "description": "Remove `GET /processes/{id}/attach` (attach_process): it answers only `101 Switching Protocols` to a WebSocket upgrade, so a REST call can never succeed; `src/toolbox.ts` implements it. On `GET /processes/{id}/logs` (process_logs), drop `follow` and `Last-Event-ID`: with them the route answers a `text/event-stream` follow stream (\"When true, answer an SSE follow stream instead of a JSON page\"; \"Optional resume cursor for SSE reconnects\"), not the `ProcessLogsResponse` page the operation decodes. Source: daytona/clients contract/toolbox-openapi.json.",
+  "patches": [
+    {
+      "op": "test",
+      "path": "/shapes/com.daytona.processes#Processes/operations/4",
+      "value": {
+        "target": "com.daytona.processes#AttachProcess"
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.daytona.processes#Processes/operations/4"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.daytona.processes#AttachProcess"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.daytona.processes#AttachProcessRequest"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.daytona.processes#ProcessLogsRequest/members/follow"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.daytona.processes#ProcessLogsRequest/members/lastEventID"
+    }
+  ]
+}

@@ -1,8 +1,3 @@
-import {
-  getPath,
-  missingPaginationConfig,
-  type PaginationStrategy,
-} from "@distilled.cloud/core/pagination";
 /**
  * STACKIT pagination -- hand-written.
  *
@@ -13,6 +8,12 @@ import {
  * pointing it at `totalPages` would jump to the last page; this strategy
  * advances by one until `page >= totalPages`.
  */
+
+import {
+  getPath,
+  missingPaginationConfig,
+  type PaginationStrategy,
+} from "@distilled.cloud/core/pagination";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 

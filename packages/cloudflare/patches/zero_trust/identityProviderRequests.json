@@ -1,0 +1,99 @@
+{
+  "description": "Type the `config` of the Access identity provider create and update bodies (account and zone). openapi.json gives each request body as a union of the 17 identity provider types, and the converter merges that union into one object whose `config` it can only type as a document, so callers lose the config fields. The response union (`IdentityProviders`) has one config shape per type; the request `config` is now `IdentityProviderConfig`, the union of those 14 distinct config shapes, as the SDK typed it before #2807 (`IdentityProvidersCreateRequestConfig`). The frozen docs page (`api/resources/zero_trust/subresources/identity_providers/methods/create/index.md`) lists the same per-type config objects. The zone-level create and update bodies also lose `saml_certificate_set_id`, which the account twins and that docs page (one `{accounts_or_zones}` route) carry; it is added back.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#IdentityProviderConfig",
+      "value": {
+        "type": "union",
+        "members": {
+          "AzureADConfig": {
+            "target": "com.cloudflare.zero_trust#AccessAzureADConfig"
+          },
+          "AccessCentrifyConfig": {
+            "target": "com.cloudflare.zero_trust#AccessCentrifyConfig"
+          },
+          "GenericOauthConfig": {
+            "target": "com.cloudflare.zero_trust#AccessGenericOauthConfig"
+          },
+          "AccessGoogleConfig": {
+            "target": "com.cloudflare.zero_trust#AccessGoogleConfig"
+          },
+          "GoogleAppsConfig": {
+            "target": "com.cloudflare.zero_trust#AccessGoogleAppsConfig"
+          },
+          "AccessOidcConfig": {
+            "target": "com.cloudflare.zero_trust#AccessOidcConfig"
+          },
+          "AccessDuoConfig": {
+            "target": "com.cloudflare.zero_trust#AccessDuoConfig"
+          },
+          "AccessOktaConfig": {
+            "target": "com.cloudflare.zero_trust#AccessOktaConfig"
+          },
+          "AccessOneloginConfig": {
+            "target": "com.cloudflare.zero_trust#AccessOneloginConfig"
+          },
+          "AccessPingoneConfig": {
+            "target": "com.cloudflare.zero_trust#AccessPingoneConfig"
+          },
+          "AccessSamlConfig": {
+            "target": "com.cloudflare.zero_trust#AccessSamlConfig"
+          },
+          "AccessOnetimepinConfig": {
+            "target": "com.cloudflare.zero_trust#AccessOnetimepinConfig"
+          },
+          "AccessCloudflareConfig": {
+            "target": "com.cloudflare.zero_trust#AccessCloudflareConfig"
+          },
+          "AccessPasskeysConfig": {
+            "target": "com.cloudflare.zero_trust#AccessPasskeysConfig"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The configuration parameters for the identity provider, one form per identity provider type. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/)."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessIdentityProvidersAddAnAccessIdentityProviderRequest/members/config/target",
+      "value": "com.cloudflare.zero_trust#IdentityProviderConfig"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessIdentityProvidersUpdateAnAccessIdentityProviderRequest/members/config/target",
+      "value": "com.cloudflare.zero_trust#IdentityProviderConfig"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessIdentityProvidersAddAnAccessIdentityProviderRequest/members/config/target",
+      "value": "com.cloudflare.zero_trust#IdentityProviderConfig"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessIdentityProvidersUpdateAnAccessIdentityProviderRequest/members/config/target",
+      "value": "com.cloudflare.zero_trust#IdentityProviderConfig"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessIdentityProvidersAddAnAccessIdentityProviderRequest/members/saml_certificate_set_id",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The UID of the SAML encryption certificate set assigned to this Identity Provider.\nOnly present for SAML identity providers with encryption configured.\nCreate a certificate set via POST to `/identity_providers/{id}/saml_certificate`.\n"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessIdentityProvidersUpdateAnAccessIdentityProviderRequest/members/saml_certificate_set_id",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The UID of the SAML encryption certificate set assigned to this Identity Provider.\nOnly present for SAML identity providers with encryption configured.\nCreate a certificate set via POST to `/identity_providers/{id}/saml_certificate`.\n"
+        }
+      }
+    }
+  ]
+}

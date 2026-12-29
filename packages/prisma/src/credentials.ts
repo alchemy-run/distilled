@@ -7,6 +7,7 @@
  * (`Authorization: Bearer <apiToken>`) against `https://api.prisma.io`,
  * or none when the `HttpClient` authenticates requests itself.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
@@ -23,22 +24,31 @@ export interface Config {
 }
 
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, ConfigError, never>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
     "PrismaCredentials",
   ) {}
+
+/** Base URL of the operations that send no credentials; `fromApiToken` sets it. */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "PrismaApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const layerOf = (config: Config): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(config)),
+    Layer.succeed(ApiBaseUrl, Effect.succeed(config.apiBaseUrl)),
+  );
 
 /** Layer from a redacted token + optional base URL. */
 export const fromApiToken = (config: {
   readonly apiToken: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
 }): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiToken: config.apiToken,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
-  );
+  layerOf({
+    apiToken: config.apiToken,
+    apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+  });
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   apiToken: /*@__PURE__*/ EffectConfig.Redacted("PRISMA_API_TOKEN").pipe(
@@ -50,20 +60,26 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  * Layer resolving credentials from `PRISMA_API_TOKEN`, with
  * `PRISMA_POSTGRES_API_TOKEN` as a backwards-compatible fallback.
  * The base URL is fixed to {@link DEFAULT_API_BASE_URL}.
+ *
+ * Its configuration is read and checked once, when the layer is built: a
+ * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials> = /*@__PURE__*/ Layer.succeed(
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
   Credentials,
-  /*@__PURE__*/ envConfig.pipe(
-    /*@__PURE__*/ Effect.mapError(
-      () =>
-        new ConfigError({
-          message:
-            "PRISMA_API_TOKEN (or PRISMA_POSTGRES_API_TOKEN) environment variable is required",
-        }),
+  /*@__PURE__*/ Effect.map(
+    /*@__PURE__*/ envConfig.pipe(
+      /*@__PURE__*/ Effect.mapError(
+        () =>
+          new ConfigError({
+            message:
+              "PRISMA_API_TOKEN (or PRISMA_POSTGRES_API_TOKEN) environment variable is required",
+          }),
+      ),
+      /*@__PURE__*/ Effect.map(({ apiToken }) => ({
+        apiToken,
+        apiBaseUrl: DEFAULT_API_BASE_URL,
+      })),
     ),
-    /*@__PURE__*/ Effect.map(({ apiToken }) => ({
-      apiToken,
-      apiBaseUrl: DEFAULT_API_BASE_URL,
-    })),
+    (config) => Effect.succeed(config),
   ),
 );

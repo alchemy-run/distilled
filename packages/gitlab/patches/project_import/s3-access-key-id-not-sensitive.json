@@ -1,0 +1,9 @@
+{
+  "description": "createProjectsRemoteImportS3 takes the AWS credentials of the bucket to import from. `access_key_id` is the public half of the pair: AWS calls the access key ID an identifier and shows it in the console, logs and signed requests (https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html). The converter marks it sensitive for its `key` noun; this removes the mark. `secret_access_key` keeps it.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.gitlab.project_import#PostApiV4ProjectsRemoteImportS3Request/members/access_key_id/traits/smithy.api#sensitive"
+    }
+  ]
+}

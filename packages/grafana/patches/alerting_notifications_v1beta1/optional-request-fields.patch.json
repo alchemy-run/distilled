@@ -1,0 +1,85 @@
+{
+  "description": "The spec requires `apiVersion` and `kind` in a create or replace body, but the route already names both. `POST` with only `{ metadata, spec }` answered 201 on `…/receivers`, `…/routingtrees`, `…/templategroups`, `…/timeintervals` and `…/inhibitionrules`, and `PUT …/receivers/{name}`, `…/routingtrees/{name}`, `…/timeintervals/{name}`, `…/templategroups/{name}` and `…/inhibitionrules/{name}` with only `{ metadata, spec }` and `metadata.resourceVersion` answered 200 (Grafana 13.4.0, 2026-12-18). Rechecked 2026-12-19: the four creates other than the routing tree and the five replaces through the SDK under strict response validation, and the routing tree create as a raw request (201). The two members are optional on those create and replace requests. Configs keep them: a config can't be created (403, `Config is a singleton seeded automatically`), and a fresh Grafana lists none to replace.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#CreateInhibitionRuleRequest/members/apiVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#CreateInhibitionRuleRequest/members/kind/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#ReplaceInhibitionRuleRequest/members/apiVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#ReplaceInhibitionRuleRequest/members/kind/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#CreateReceiverRequest/members/apiVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#CreateReceiverRequest/members/kind/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#ReplaceReceiverRequest/members/apiVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#ReplaceReceiverRequest/members/kind/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#CreateRoutingTreeRequest/members/apiVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#CreateRoutingTreeRequest/members/kind/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#ReplaceRoutingTreeRequest/members/apiVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#ReplaceRoutingTreeRequest/members/kind/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#CreateTemplateGroupRequest/members/apiVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#CreateTemplateGroupRequest/members/kind/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#ReplaceTemplateGroupRequest/members/apiVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#ReplaceTemplateGroupRequest/members/kind/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#CreateTimeIntervalRequest/members/apiVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#CreateTimeIntervalRequest/members/kind/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#ReplaceTimeIntervalRequest/members/apiVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#ReplaceTimeIntervalRequest/members/kind/traits/smithy.api#required"
+    }
+  ]
+}

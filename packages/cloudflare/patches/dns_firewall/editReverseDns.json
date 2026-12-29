@@ -1,0 +1,17 @@
+{
+  "description": "Align dns_firewall#ReverseDnsEdit with distilled cloudflare/dns-firewall patchReverseDn",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.dns_firewall#EditReverseDns/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.dns_firewall#DnsFirewallNotFound"
+        },
+        {
+          "target": "com.cloudflare.dns_firewall#Forbidden"
+        }
+      ]
+    }
+  ]
+}

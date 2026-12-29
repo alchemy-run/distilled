@@ -1,0 +1,9 @@
+{
+  "description": "Drop listTailnetDevices' '<field>=<value> filters' query member. The spec's parameter is a prose placeholder for free-form filters (hostname=..., tags=...), not a parameter named '<field>=<value> filters'; the member sent that literal name as the query key, which the API ignores (live, 2026-12-13).",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.tailscale.api#ListTailnetDevicesRequest/members/_field___value__filters"
+    }
+  ]
+}

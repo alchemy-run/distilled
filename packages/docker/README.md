@@ -101,7 +101,7 @@ Neither API performs bidirectional connection hijacking (`attach`/interactive
 
 ## Auth
 
-When composing `DockerProtocol` with `CredentialsFromEnv`, the
+When using a custom HTTP client with `CredentialsFromEnv`, the
 `DOCKER_API_BASE_URL` variable selects the API endpoint, and the optional
 `DOCKER_API_KEY` supplies a bearer token. `layerFromEnvironment` instead
 resolves `DOCKER_HOST` and its transport options, permitting bearer tokens

@@ -6,6 +6,7 @@ import type * as HttpClient from "effect/http/HttpClient";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -890,6 +891,10 @@ export type AutoScalingGroupProcessesToSuspendList = AutoScalingGroupProcess[];
 export interface EC2DeploymentOptions {
   autoScalingGroupProcessesToSuspend?: AutoScalingGroupProcess[] | undefined;
 }
+export type DeploymentQueueStatus = "ENABLED" | "DISABLED" | (string & {});
+export interface DeploymentQueue {
+  status?: DeploymentQueueStatus | undefined;
+}
 export interface DeploymentGroupInfo {
   applicationName?: string | undefined;
   deploymentGroupId?: string | undefined;
@@ -914,6 +919,7 @@ export interface DeploymentGroupInfo {
   computePlatform?: ComputePlatform | undefined;
   ecsServices?: ECSService[] | undefined;
   ec2DeploymentOptions?: EC2DeploymentOptions | undefined;
+  deploymentQueue?: DeploymentQueue | undefined;
   terminationHookEnabled?: boolean | undefined;
 }
 export type DeploymentGroupInfoList = DeploymentGroupInfo[];
@@ -1023,6 +1029,7 @@ export type ErrorCode =
   | "THROTTLED"
   | "TIMEOUT"
   | "CLOUDFORMATION_STACK_FAILURE"
+  | "DEPLOYMENT_PREEMPTED"
   | (string & {});
 export interface ErrorInformation {
   code?: ErrorCode | undefined;
@@ -1067,6 +1074,12 @@ export interface RelatedDeployments {
   autoUpdateOutdatedInstancesRootDeploymentId?: string | undefined;
   autoUpdateOutdatedInstancesDeploymentIds?: string[] | undefined;
 }
+export type DeploymentWaitReason = "TARGET_BUSY" | (string & {});
+export interface DeploymentWaitInfo {
+  reason: DeploymentWaitReason;
+  waitingBehindDeploymentId?: string | undefined;
+}
+export type DeploymentPriority = "NORMAL" | "EXPEDITED" | (string & {});
 export interface DeploymentInfo {
   applicationName?: string | undefined;
   deploymentGroupName?: string | undefined;
@@ -1100,6 +1113,8 @@ export interface DeploymentInfo {
   relatedDeployments?: RelatedDeployments | undefined;
   overrideAlarmConfiguration?: AlarmConfiguration | undefined;
   ec2DeploymentOptions?: EC2DeploymentOptions | undefined;
+  waitInfo?: DeploymentWaitInfo | undefined;
+  priority?: DeploymentPriority | undefined;
 }
 export type DeploymentsInfoList = DeploymentInfo[];
 export interface BatchGetDeploymentsOutput {
@@ -1248,6 +1263,7 @@ export interface CreateDeploymentInput {
   deploymentMode?: DeploymentMode | undefined;
   overrideAlarmConfiguration?: AlarmConfiguration | undefined;
   ec2DeploymentOptions?: EC2DeploymentOptions | undefined;
+  priority?: DeploymentPriority | undefined;
 }
 export interface CreateDeploymentOutput {
   deploymentId?: string | undefined;
@@ -1321,6 +1337,7 @@ export interface CreateDeploymentGroupInput {
   onPremisesTagSet?: OnPremisesTagSet | undefined;
   tags?: Tag[] | undefined;
   ec2DeploymentOptions?: EC2DeploymentOptions | undefined;
+  deploymentQueue?: DeploymentQueue | undefined;
   terminationHookEnabled?: boolean | undefined;
 }
 export interface CreateDeploymentGroupOutput {
@@ -1608,6 +1625,7 @@ export interface UpdateDeploymentGroupInput {
   ecsServices?: ECSService[] | undefined;
   onPremisesTagSet?: OnPremisesTagSet | undefined;
   ec2DeploymentOptions?: EC2DeploymentOptions | undefined;
+  deploymentQueue?: DeploymentQueue | undefined;
   terminationHookEnabled?: boolean | undefined;
 }
 export interface UpdateDeploymentGroupOutput {
@@ -1642,6 +1660,7 @@ export const addTagsToOnPremisesInstances: API.OperationMethod<
     TagLimitExceededException,
     TagRequiredException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AddTagsToOnPremisesInstances",
@@ -1677,6 +1696,7 @@ export const batchGetApplicationRevisions: API.OperationMethod<
     InvalidRevisionException,
     RevisionRequiredException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetApplicationRevisions",
@@ -1708,6 +1728,7 @@ export const batchGetApplications: API.OperationMethod<
     BatchLimitExceededException,
     InvalidApplicationNameException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetApplications",
@@ -1744,6 +1765,7 @@ export const batchGetDeploymentGroups: API.OperationMethod<
     InvalidApplicationNameException,
     InvalidDeploymentGroupNameException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetDeploymentGroups",
@@ -1786,6 +1808,7 @@ export const batchGetDeploymentInstances: API.OperationMethod<
     InvalidDeploymentIdException,
     InvalidInstanceNameException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetDeploymentInstances",
@@ -1815,6 +1838,7 @@ export const batchGetDeployments: API.OperationMethod<
     DeploymentIdRequiredException,
     InvalidDeploymentIdException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetDeployments",
@@ -1872,6 +1896,7 @@ export const batchGetDeploymentTargets: API.OperationMethod<
     InvalidDeploymentIdException,
     InvalidDeploymentTargetIdException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetDeploymentTargets",
@@ -1901,6 +1926,7 @@ export const batchGetOnPremisesInstances: API.OperationMethod<
     InstanceNameRequiredException,
     InvalidInstanceNameException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetOnPremisesInstances",
@@ -1943,6 +1969,7 @@ export const continueDeployment: API.OperationMethod<
     InvalidDeploymentWaitTypeException,
     UnsupportedActionForDeploymentTypeException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ContinueDeployment",
@@ -1979,6 +2006,7 @@ export const createApplication: API.OperationMethod<
     InvalidTagsToAddException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateApplication",
@@ -2061,6 +2089,7 @@ export const createDeployment: API.OperationMethod<
     RevisionRequiredException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateDeployment",
@@ -2099,6 +2128,7 @@ export const createDeploymentConfig: API.OperationMethod<
     InvalidTrafficRoutingConfigurationException,
     InvalidZonalDeploymentConfigurationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateDeploymentConfig",
@@ -2189,6 +2219,7 @@ export const createDeploymentGroup: API.OperationMethod<
     ThrottlingException,
     TriggerTargetsLimitExceededException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateDeploymentGroup",
@@ -2213,6 +2244,7 @@ export const deleteApplication: API.OperationMethod<
   input: __S(560, __c35, 0) as any as S.Schema<DeleteApplicationInput>,
   output: __S(48, __c3, 0) as any as S.Schema<DeleteApplicationResponse>,
   errors: [ApplicationNameRequiredException, InvalidApplicationNameException, InvalidRoleException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteApplication",
@@ -2246,6 +2278,7 @@ export const deleteDeploymentConfig: API.OperationMethod<
     InvalidDeploymentConfigNameException,
     InvalidOperationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDeploymentConfig",
@@ -2278,6 +2311,7 @@ export const deleteDeploymentGroup: API.OperationMethod<
     InvalidDeploymentGroupNameException,
     InvalidRoleException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDeploymentGroup",
@@ -2310,6 +2344,7 @@ export const deleteGitHubAccountToken: API.OperationMethod<
     OperationNotSupportedException,
     ResourceValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteGitHubAccountToken",
@@ -2336,6 +2371,7 @@ export const deleteResourcesByExternalId: API.OperationMethod<
   input: __S(640, __c40, 0) as any as S.Schema<DeleteResourcesByExternalIdInput>,
   output: __S(48, __c3, 0) as any as S.Schema<DeleteResourcesByExternalIdOutput>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteResourcesByExternalId",
@@ -2359,6 +2395,7 @@ export const deregisterOnPremisesInstance: API.OperationMethod<
   input: __S(656, __c41, 0) as any as S.Schema<DeregisterOnPremisesInstanceInput>,
   output: __S(48, __c3, 0) as any as S.Schema<DeregisterOnPremisesInstanceResponse>,
   errors: [InstanceNameRequiredException, InvalidInstanceNameException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeregisterOnPremisesInstance",
@@ -2387,6 +2424,7 @@ export const getApplication: API.OperationMethod<
     ApplicationNameRequiredException,
     InvalidApplicationNameException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetApplication",
@@ -2421,6 +2459,7 @@ export const getApplicationRevision: API.OperationMethod<
     RevisionDoesNotExistException,
     RevisionRequiredException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetApplicationRevision",
@@ -2454,6 +2493,7 @@ export const getDeployment: API.OperationMethod<
     DeploymentIdRequiredException,
     InvalidDeploymentIdException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDeployment",
@@ -2484,6 +2524,7 @@ export const getDeploymentConfig: API.OperationMethod<
     InvalidComputePlatformException,
     InvalidDeploymentConfigNameException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDeploymentConfig",
@@ -2520,6 +2561,7 @@ export const getDeploymentGroup: API.OperationMethod<
     InvalidApplicationNameException,
     InvalidDeploymentGroupNameException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDeploymentGroup",
@@ -2556,6 +2598,7 @@ export const getDeploymentInstance: API.OperationMethod<
     InvalidDeploymentIdException,
     InvalidInstanceNameException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDeploymentInstance",
@@ -2594,6 +2637,7 @@ export const getDeploymentTarget: API.OperationMethod<
     InvalidDeploymentTargetIdException,
     InvalidInstanceNameException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDeploymentTarget",
@@ -2622,6 +2666,7 @@ export const getOnPremisesInstance: API.OperationMethod<
     InstanceNotRegisteredException,
     InvalidInstanceNameException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetOnPremisesInstance",
@@ -2665,6 +2710,7 @@ export const listApplicationRevisions: API.PaginatedOperationMethod<
     InvalidSortByException,
     InvalidSortOrderException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListApplicationRevisions",
@@ -2687,6 +2733,7 @@ export const listApplications: API.PaginatedOperationMethod<
   input: __S(816, __c51, 0) as any as S.Schema<ListApplicationsInput>,
   output: __S(817, __c51, 1) as any as S.Schema<ListApplicationsOutput>,
   errors: [InvalidNextTokenException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListApplications",
@@ -2709,6 +2756,7 @@ export const listDeploymentConfigs: API.PaginatedOperationMethod<
   input: __S(832, __c52, 0) as any as S.Schema<ListDeploymentConfigsInput>,
   output: __S(833, __c52, 1) as any as S.Schema<ListDeploymentConfigsOutput>,
   errors: [InvalidNextTokenException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDeploymentConfigs",
@@ -2746,6 +2794,7 @@ export const listDeploymentGroups: API.PaginatedOperationMethod<
     InvalidApplicationNameException,
     InvalidNextTokenException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDeploymentGroups",
@@ -2803,6 +2852,7 @@ export const listDeploymentInstances: API.PaginatedOperationMethod<
     InvalidNextTokenException,
     InvalidTargetFilterNameException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDeploymentInstances",
@@ -2854,6 +2904,7 @@ export const listDeployments: API.PaginatedOperationMethod<
     InvalidNextTokenException,
     InvalidTimeRangeException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDeployments",
@@ -2899,6 +2950,7 @@ export const listDeploymentTargets: API.OperationMethod<
     InvalidNextTokenException,
     InvalidTargetFilterNameException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDeploymentTargets",
@@ -2923,6 +2975,7 @@ export const listGitHubAccountTokenNames: API.OperationMethod<
   input: __S(912, __c57, 0) as any as S.Schema<ListGitHubAccountTokenNamesInput>,
   output: __S(913, __c57, 1) as any as S.Schema<ListGitHubAccountTokenNamesOutput>,
   errors: [InvalidNextTokenException, OperationNotSupportedException, ResourceValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListGitHubAccountTokenNames",
@@ -2955,6 +3008,7 @@ export const listOnPremisesInstances: API.OperationMethod<
     InvalidRegistrationStatusException,
     InvalidTagFilterException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListOnPremisesInstances",
@@ -2980,6 +3034,7 @@ export const listTagsForResource: API.OperationMethod<
   input: __S(944, __c59, 0) as any as S.Schema<ListTagsForResourceInput>,
   output: __S(945, __c59, 1) as any as S.Schema<ListTagsForResourceOutput>,
   errors: [ArnNotSupportedException, InvalidArnException, ResourceArnRequiredException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -3024,6 +3079,7 @@ export const putLifecycleEventHookExecutionStatus: API.OperationMethod<
     LifecycleEventAlreadyCompletedException,
     UnsupportedActionForDeploymentTypeException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutLifecycleEventHookExecutionStatus",
@@ -3058,6 +3114,7 @@ export const registerApplicationRevision: API.OperationMethod<
     InvalidRevisionException,
     RevisionRequiredException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RegisterApplicationRevision",
@@ -3102,6 +3159,7 @@ export const registerOnPremisesInstance: API.OperationMethod<
     InvalidInstanceNameException,
     MultipleIamArnsProvidedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RegisterOnPremisesInstance",
@@ -3138,6 +3196,7 @@ export const removeTagsFromOnPremisesInstances: API.OperationMethod<
     TagLimitExceededException,
     TagRequiredException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RemoveTagsFromOnPremisesInstances",
@@ -3173,6 +3232,7 @@ export const skipWaitTimeForInstanceTermination: API.OperationMethod<
     InvalidDeploymentIdException,
     UnsupportedActionForDeploymentTypeException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SkipWaitTimeForInstanceTermination",
@@ -3189,7 +3249,7 @@ export type StopDeploymentError =
   | UnsupportedActionForDeploymentTypeException
   | CommonErrors;
 /**
- * Attempts to stop an ongoing deployment.
+ * Attempts to stop an ongoing deployment, or a deployment that is waiting to start.
  */
 export const stopDeployment: API.OperationMethod<
   StopDeploymentInput & RegionInput,
@@ -3207,6 +3267,7 @@ export const stopDeployment: API.OperationMethod<
     InvalidDeploymentIdException,
     UnsupportedActionForDeploymentTypeException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopDeployment",
@@ -3246,6 +3307,7 @@ export const tagResource: API.OperationMethod<
     ResourceArnRequiredException,
     TagRequiredException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -3286,6 +3348,7 @@ export const untagResource: API.OperationMethod<
     ResourceArnRequiredException,
     TagRequiredException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -3316,6 +3379,7 @@ export const updateApplication: API.OperationMethod<
     ApplicationNameRequiredException,
     InvalidApplicationNameException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateApplication",
@@ -3402,6 +3466,7 @@ export const updateDeploymentGroup: API.OperationMethod<
     ThrottlingException,
     TriggerTargetsLimitExceededException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateDeploymentGroup",
@@ -3707,6 +3772,10 @@ function __c16(j: number): any {
       ).annotate({ identifier: "ECSService" });
     case 4:
       return S.Array(__S(259, __c16, 3));
+    case 5:
+      return S.suspend(() => S.Struct({ status: S.optional(S.String) })).annotate({
+        identifier: "DeploymentQueue",
+      });
   }
 }
 function __c17(j: number): any {
@@ -3760,6 +3829,7 @@ function __c18(j: number): any {
           computePlatform: S.optional(S.String),
           ecsServices: S.optional(__S(260, __c16, 4)),
           ec2DeploymentOptions: S.optional(__S(229, __c14, 5)),
+          deploymentQueue: S.optional(__S(261, __c16, 5)),
           terminationHookEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DeploymentGroupInfo" });
@@ -3833,7 +3903,7 @@ function __c22(j: number): any {
         ),
       ).annotate({ identifier: "BatchGetDeploymentsInput" });
     case 1:
-      return S.Array(__S(388, __c24, 4));
+      return S.Array(__S(389, __c24, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({ deploymentsInfo: S.optional(__S(353, __c22, 1)) }).pipe(ns),
@@ -3886,6 +3956,10 @@ function __c24(j: number): any {
       ).annotate({ identifier: "RelatedDeployments" });
     case 4:
       return S.suspend(() =>
+        S.Struct({ reason: S.String, waitingBehindDeploymentId: S.optional(S.String) }),
+      ).annotate({ identifier: "DeploymentWaitInfo" });
+    case 5:
+      return S.suspend(() =>
         S.Struct({
           applicationName: S.optional(S.String),
           deploymentGroupName: S.optional(S.String),
@@ -3919,6 +3993,8 @@ function __c24(j: number): any {
           relatedDeployments: S.optional(__S(387, __c24, 3)),
           overrideAlarmConfiguration: S.optional(__S(225, __c14, 1)),
           ec2DeploymentOptions: S.optional(__S(229, __c14, 5)),
+          waitInfo: S.optional(__S(388, __c24, 4)),
+          priority: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeploymentInfo" });
   }
@@ -4103,6 +4179,7 @@ function __c31(j: number): any {
           deploymentMode: S.optional(S.String),
           overrideAlarmConfiguration: S.optional(__S(225, __c14, 1)),
           ec2DeploymentOptions: S.optional(__S(229, __c14, 5)),
+          priority: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateDeploymentInput" });
     case 1:
@@ -4185,6 +4262,7 @@ function __c34(j: number): any {
           onPremisesTagSet: S.optional(__S(258, __c16, 2)),
           tags: S.optional(__S(33, __c2, 1)),
           ec2DeploymentOptions: S.optional(__S(229, __c14, 5)),
+          deploymentQueue: S.optional(__S(261, __c16, 5)),
           terminationHookEnabled: S.optional(S.Boolean),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateDeploymentGroupInput" });
@@ -4308,7 +4386,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetDeploymentInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ deploymentInfo: S.optional(__S(388, __c24, 4)) }).pipe(ns),
+        S.Struct({ deploymentInfo: S.optional(__S(389, __c24, 5)) }).pipe(ns),
       ).annotate({ identifier: "GetDeploymentOutput" });
   }
 }
@@ -4717,6 +4795,7 @@ function __c69(j: number): any {
           ecsServices: S.optional(__S(260, __c16, 4)),
           onPremisesTagSet: S.optional(__S(258, __c16, 2)),
           ec2DeploymentOptions: S.optional(__S(229, __c14, 5)),
+          deploymentQueue: S.optional(__S(261, __c16, 5)),
           terminationHookEnabled: S.optional(S.Boolean),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateDeploymentGroupInput" });

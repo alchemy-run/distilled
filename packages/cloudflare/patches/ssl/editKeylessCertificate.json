@@ -1,0 +1,17 @@
+{
+  "description": "Align keyless_certificates#Edit with distilled cloudflare/keyless-certificates patchKeylessCertificate",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#EditKeylessCertificate/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#KeylessCertificateNotFound"
+        },
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

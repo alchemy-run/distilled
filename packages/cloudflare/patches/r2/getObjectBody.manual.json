@@ -24,7 +24,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.r2#GetBucketObjectResponse",
+      "path": "/shapes/com.cloudflare.r2#GetObjectResponse",
       "value": {
         "type": "structure",
         "members": {
@@ -117,13 +117,8 @@
       }
     },
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#GetBucketObject/output/target",
-      "value": "com.cloudflare.r2#GetBucketObjectResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.r2#GetBucketObject/errors",
+      "path": "/shapes/com.cloudflare.r2#GetObject/errors",
       "value": [
         {
           "target": "com.cloudflare.r2#NoSuchBucket"

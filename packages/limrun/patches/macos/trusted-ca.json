@@ -1,0 +1,69 @@
+{
+  "description": "`POST /trusted-cas` takes one PEM certificate as the body, which the OpenAPI converter drops (it reads JSON, form and multipart bodies only), and refuses a body that is not one CA certificate with 400. The official TypeScript SDK sends `Content-Type: application/x-pem-file` (limrun-inc/typescript-sdk src/internal/trusted-ca.ts, `postTrustedCaCertificate`). Observed on 2026-12-04 against a running macOS instance: a self-signed CA certificate answered 200 `{\"sha256\":\"86e30f64...\"}`, the SHA-256 of its DER encoding, and again 200 on a second post; a certificate with `CA:FALSE` answered 400 `{\"error\":true,\"reason\":\"the certificate is not a CA certificate\"}`; `not a pem` answered 400 `{\"error\":true,\"reason\":\"the body must be one PEM-encoded CERTIFICATE\"}`; an empty body 400 `{\"error\":true,\"reason\":\"the body must be one PEM-encoded CA certificate\"}`; two certificates 400 `{\"error\":true,\"reason\":\"the body must hold exactly one certificate\"}`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#AddTrustedCaCertificateRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "certificate": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpPayload": {},
+              "smithy.api#required": {},
+              "smithy.api#documentation": "One PEM-encoded CA certificate (`-----BEGIN CERTIFICATE-----`)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#AddTrustedCaCertificate/input",
+      "value": {
+        "target": "com.limrun.macos#AddTrustedCaCertificateRequest"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#AddTrustedCaCertificate/traits/smithy.api#http/bodyMediaType",
+      "value": "application/x-pem-file"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#InvalidCaCertificate",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The body is not exactly one PEM-encoded CA certificate.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#AddTrustedCaCertificate/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun.macos#InvalidCaCertificate"
+        }
+      ]
+    }
+  ]
+}

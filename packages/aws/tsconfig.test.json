@@ -20,6 +20,7 @@
     "paths": {
       "@distilled.cloud/core/*": ["../core/src/*"],
       "@distilled.cloud/aws4signer": ["../aws4signer/src/index.ts"],
+      "@distilled.cloud/upload": ["../upload/src/index.ts"],
       "@distilled.cloud/s3": ["../s3/src/index.ts"],
       "@distilled.cloud/s3/Category": ["../s3/src/category.ts"],
       "@distilled.cloud/s3/Credentials": ["../s3/src/credentials.ts"],
@@ -32,6 +33,7 @@
       "@distilled.cloud/s3/Retry": ["../s3/src/retry.ts"],
       "@distilled.cloud/s3/Sensitive": ["../s3/src/sensitive.ts"],
       "@distilled.cloud/s3/SigV4": ["../s3/src/sigv4.ts"],
+      "@distilled.cloud/s3/Signer": ["../s3/src/signer.ts"],
       "@distilled.cloud/s3/Traits": ["../s3/src/traits.ts"],
       "@distilled.cloud/s3/client/*": ["../s3/src/client/*.ts"],
       "@distilled.cloud/s3/eventstream/*": ["../s3/src/eventstream/*.ts"],
@@ -49,6 +51,7 @@
     { "path": "../core" },
     { "path": "../dev" },
     { "path": "../aws4signer" },
+    { "path": "../upload" },
     { "path": "../s3" }
   ]
 }

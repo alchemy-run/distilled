@@ -1,0 +1,14 @@
+{
+  "description": "`GET /shield/metrics/shield-zone/{shieldZoneId}/api-guardian/endpoint/{endpointId}` declares no error, but it reports a missing Shield Zone like the other metrics reads do: HTTP 202 with the failure in the body beside an all-zero `data`. Live, 2026-12-19, account API key: `GET /shield/metrics/shield-zone/999999999/api-guardian/endpoint/1` -> 202 `{\"error\":{\"statusCode\":202,\"success\":false,\"message\":\"Shield Zone not found or Unauthorized access.\",\"errorKey\":\"not_found_or_unauthorised_access.shieldzone\"},\"data\":{\"totalBlockedRequests\":0,\"totalLoggedRequests\":0,\"totalRateLimited\":0,\"totalRequestsInspected\":0,\"totalFailedRequestValidation\":0,\"totalFailedAuthenticationEnforcement\":0,\"overviewPastTwentyEightDays\":{}}}`. Without the error a caller reads the zeros as the endpoint's metrics. Attach the existing `ShieldZoneNotFound`, whose matchers already cover `/error/errorKey` = `not_found_or_unauthorised_access.shieldzone`. (An existing zone with an unknown endpoint id answers 200, `error: null` and zeros: `GET /shield/metrics/shield-zone/247683/api-guardian/endpoint/1`.)",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetAPIGuardianEndpointMetrics/errors",
+      "value": [
+        {
+          "target": "net.bunny.shield#ShieldZoneNotFound"
+        }
+      ]
+    }
+  ]
+}

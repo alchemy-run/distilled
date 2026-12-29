@@ -1,0 +1,17 @@
+{
+  "description": "Align workers#ScriptsDeploymentsDelete with distilled cloudflare/workers deleteScriptDeployment",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#DeleteDeployment/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#WorkerNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers#DeploymentNotFound"
+        }
+      ]
+    }
+  ]
+}

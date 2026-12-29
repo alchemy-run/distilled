@@ -1,0 +1,74 @@
+{
+  "description": "Domain facts the page gives in prose (https://www.agent37.com/docs/agents-api/domains). The reads have no example: \"`GET /v1/domains` lists the workspace's domains as `{ \\\"data\\\": [...] }`, each entry in the full shape above (including the `dns` block, so you can always re-read the nameservers to set). `GET /v1/domains/{domain}` reads one.\" `status`: \"`pending` until verification passes, then `active`.\"",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#GetDomain/output/target",
+      "value": "com.agent37.sandbox#Domain"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#ListDomainsResponseDataList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.agent37.sandbox#Domain"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#ListDomainsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "data": {
+            "target": "com.agent37.sandbox#ListDomainsResponseDataList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#ListDomains/output/target",
+      "value": "com.agent37.sandbox#ListDomainsResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#DomainStatus",
+      "value": {
+        "type": "enum",
+        "members": {
+          "PENDING": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "pending"
+            }
+          },
+          "ACTIVE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "active"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#Domain/members/status/target",
+      "value": "com.agent37.sandbox#DomainStatus"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#VerifyDomainResponse/members/status/target",
+      "value": "com.agent37.sandbox#DomainStatus"
+    }
+  ]
+}

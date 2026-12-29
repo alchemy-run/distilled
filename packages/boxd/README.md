@@ -26,7 +26,7 @@ const program = Effect.gen(function* () {
   return machine.status;
 });
 
-const Live = Layer.mergeAll(FetchHttpClient.layer, Boxd.CredentialsFromEnv, Boxd.BoxdProtocol);
+const Live = Layer.mergeAll(FetchHttpClient.layer, Boxd.CredentialsFromEnv);
 
 program.pipe(Effect.provide(Live), Effect.runPromise);
 ```
@@ -54,13 +54,14 @@ browsers. A non-OK gRPC status becomes a typed error: `NOT_FOUND` is
 `ServiceUnavailable` (retried), and so on.
 
 Server-streaming RPCs (`StreamLogs`, `DownloadFileStream`, `FsRead`,
-`FsList`) collect the stream into `{ items }` when called, and emit each
-message with `.stream(input)`:
+`FsList`, `AgentEvents`) return a stream that emits each message as it
+arrives. Collect a finite one with `Stream.runCollect`:
 
 ```ts
 import * as Stream from "effect/Stream";
 
-Boxd.streamLogs.stream({ vmId }).pipe(Stream.runForEach(Effect.log));
+Boxd.streamLogs({ vmId }).pipe(Stream.runForEach(Effect.log));
+const files = yield* Stream.runCollect(Boxd.fsList({ vmId, path: "/" }));
 ```
 
 Not in this SDK yet:

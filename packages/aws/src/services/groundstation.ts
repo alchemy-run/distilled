@@ -6,6 +6,7 @@ import type * as HttpClient from "effect/http/HttpClient";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -192,6 +193,7 @@ export interface AntennaDownlinkDemodDecodeConfig {
 export interface UplinkSpectrumConfig {
   centerFrequency: Frequency;
   polarization?: Polarization | undefined;
+  bandwidth?: FrequencyBandwidth | undefined;
 }
 export type EirpUnits = "dBW" | (string & {});
 export interface Eirp {
@@ -308,6 +310,8 @@ export type ConfigTypeData =
       s3RecordingConfig?: undefined;
       telemetrySinkConfig: TelemetrySinkConfig;
     };
+export type TagKey = string;
+export type TagValue = string;
 export type TagsMap = { [key: string]: string | undefined };
 export interface CreateConfigRequest {
   name: string;
@@ -637,6 +641,7 @@ export interface DataflowDetail {
   source?: Source | undefined;
   destination?: Destination | undefined;
   errorMessage?: string | undefined;
+  dataflowId?: string | undefined;
 }
 export type DataflowList = DataflowDetail[];
 export interface AzElProgramTrackSettings {
@@ -1258,6 +1263,7 @@ export const cancelContact: API.OperationMethod<
   input: __S(736, __c46, 0) as any as S.Schema<CancelContactRequest>,
   output: __S(752, __c47, 0) as any as S.Schema<ContactIdResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelContact",
@@ -1273,6 +1279,8 @@ export type CreateConfigError =
   | CommonErrors;
 /**
  * Creates a `Config` with the specified `configData` parameters.
+ *
+ * If you omit `bandwidth` from an `antennaUplinkConfig`, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning.
  *
  * Only one type of `configData` can be specified.
  */
@@ -1290,6 +1298,7 @@ export const createConfig: API.OperationMethod<
     ResourceLimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateConfig",
@@ -1318,6 +1327,7 @@ export const createDataflowEndpointGroup: API.OperationMethod<
   input: __S(832, __c52, 0) as any as S.Schema<CreateDataflowEndpointGroupRequest>,
   output: __S(912, __c57, 0) as any as S.Schema<DataflowEndpointGroupIdResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateDataflowEndpointGroup",
@@ -1352,6 +1362,7 @@ export const createDataflowEndpointGroupV2: API.OperationMethod<
     ResourceNotFoundException,
     ServiceQuotaExceededException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateDataflowEndpointGroupV2",
@@ -1376,6 +1387,7 @@ export const createEphemeris: API.OperationMethod<
   input: __S(14, __c0, 14) as any as S.Schema<CreateEphemerisRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<EphemerisIdResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateEphemeris",
@@ -1402,6 +1414,7 @@ export const createMissionProfile: API.OperationMethod<
   input: __S(48, __c3, 0) as any as S.Schema<CreateMissionProfileRequest>,
   output: __S(64, __c4, 0) as any as S.Schema<MissionProfileIdResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateMissionProfile",
@@ -1426,6 +1439,7 @@ export const deleteConfig: API.OperationMethod<
   input: __S(96, __c6, 0) as any as S.Schema<DeleteConfigRequest>,
   output: __S(784, __c49, 0) as any as S.Schema<ConfigIdResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteConfig",
@@ -1450,6 +1464,7 @@ export const deleteDataflowEndpointGroup: API.OperationMethod<
   input: __S(112, __c7, 0) as any as S.Schema<DeleteDataflowEndpointGroupRequest>,
   output: __S(912, __c57, 0) as any as S.Schema<DataflowEndpointGroupIdResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDataflowEndpointGroup",
@@ -1480,6 +1495,7 @@ export const deleteEphemeris: API.OperationMethod<
     ResourceInUseException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteEphemeris",
@@ -1504,6 +1520,7 @@ export const deleteMissionProfile: API.OperationMethod<
   input: __S(144, __c9, 0) as any as S.Schema<DeleteMissionProfileRequest>,
   output: __S(64, __c4, 0) as any as S.Schema<MissionProfileIdResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteMissionProfile",
@@ -1528,6 +1545,7 @@ export const describeContact: API.OperationMethod<
   input: __S(160, __c10, 0) as any as S.Schema<DescribeContactRequest>,
   output: __S(183, __c11, 7) as any as S.Schema<DescribeContactResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeContact",
@@ -1552,6 +1570,7 @@ export const describeContactVersion: API.OperationMethod<
   input: __S(240, __c15, 0) as any as S.Schema<DescribeContactVersionRequest>,
   output: __S(183, __c11, 7) as any as S.Schema<DescribeContactVersionResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeContactVersion",
@@ -1576,6 +1595,7 @@ export const describeEphemeris: API.OperationMethod<
   input: __S(256, __c16, 0) as any as S.Schema<DescribeEphemerisRequest>,
   output: __S(261, __c16, 5) as any as S.Schema<DescribeEphemerisResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeEphemeris",
@@ -1602,6 +1622,7 @@ export const getAgentConfiguration: API.OperationMethod<
   input: __S(272, __c17, 0) as any as S.Schema<GetAgentConfigurationRequest>,
   output: __S(273, __c17, 1) as any as S.Schema<GetAgentConfigurationResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAgentConfiguration",
@@ -1628,6 +1649,7 @@ export const getAgentTaskResponseUrl: API.OperationMethod<
   input: __S(288, __c18, 0) as any as S.Schema<GetAgentTaskResponseUrlRequest>,
   output: __S(289, __c18, 1) as any as S.Schema<GetAgentTaskResponseUrlResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAgentTaskResponseUrl",
@@ -1654,6 +1676,7 @@ export const getConfig: API.OperationMethod<
   input: __S(304, __c19, 0) as any as S.Schema<GetConfigRequest>,
   output: __S(305, __c19, 1) as any as S.Schema<GetConfigResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetConfig",
@@ -1678,6 +1701,7 @@ export const getDataflowEndpointGroup: API.OperationMethod<
   input: __S(320, __c20, 0) as any as S.Schema<GetDataflowEndpointGroupRequest>,
   output: __S(321, __c20, 1) as any as S.Schema<GetDataflowEndpointGroupResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDataflowEndpointGroup",
@@ -1702,6 +1726,7 @@ export const getMinuteUsage: API.OperationMethod<
   input: __S(336, __c21, 0) as any as S.Schema<GetMinuteUsageRequest>,
   output: __S(337, __c21, 1) as any as S.Schema<GetMinuteUsageResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetMinuteUsage",
@@ -1726,6 +1751,7 @@ export const getMissionProfile: API.OperationMethod<
   input: __S(352, __c22, 0) as any as S.Schema<GetMissionProfileRequest>,
   output: __S(353, __c22, 1) as any as S.Schema<GetMissionProfileResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetMissionProfile",
@@ -1750,6 +1776,7 @@ export const getSatellite: API.OperationMethod<
   input: __S(368, __c23, 0) as any as S.Schema<GetSatelliteRequest>,
   output: __S(385, __c24, 1) as any as S.Schema<GetSatelliteResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSatellite",
@@ -1771,6 +1798,7 @@ export const listAntennas: API.PaginatedOperationMethod<
   input: __S(400, __c25, 0) as any as S.Schema<ListAntennasRequest>,
   output: __S(403, __c25, 3) as any as S.Schema<ListAntennasResponse>,
   errors: [DependencyException, InvalidParameterException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAntennas",
@@ -1802,6 +1830,7 @@ export const listConfigs: API.PaginatedOperationMethod<
   input: __S(416, __c26, 0) as any as S.Schema<ListConfigsRequest>,
   output: __S(419, __c26, 3) as any as S.Schema<ListConfigsResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListConfigs",
@@ -1835,6 +1864,7 @@ export const listContacts: API.PaginatedOperationMethod<
   input: __S(434, __c27, 2) as any as S.Schema<ListContactsRequest>,
   output: __S(437, __c27, 5) as any as S.Schema<ListContactsResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListContacts",
@@ -1866,6 +1896,7 @@ export const listContactVersions: API.PaginatedOperationMethod<
   input: __S(448, __c28, 0) as any as S.Schema<ListContactVersionsRequest>,
   output: __S(450, __c28, 2) as any as S.Schema<ListContactVersionsResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListContactVersions",
@@ -1897,6 +1928,7 @@ export const listDataflowEndpointGroups: API.PaginatedOperationMethod<
   input: __S(464, __c29, 0) as any as S.Schema<ListDataflowEndpointGroupsRequest>,
   output: __S(467, __c29, 3) as any as S.Schema<ListDataflowEndpointGroupsResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDataflowEndpointGroups",
@@ -1928,6 +1960,7 @@ export const listEphemerides: API.PaginatedOperationMethod<
   input: __S(480, __c30, 0) as any as S.Schema<ListEphemeridesRequest>,
   output: __S(483, __c30, 3) as any as S.Schema<ListEphemeridesResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListEphemerides",
@@ -1958,6 +1991,7 @@ export const listGroundStationReservations: API.PaginatedOperationMethod<
   input: __S(496, __c31, 0) as any as S.Schema<ListGroundStationReservationsRequest>,
   output: __S(502, __c31, 6) as any as S.Schema<ListGroundStationReservationsResponse>,
   errors: [DependencyException, InvalidParameterException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListGroundStationReservations",
@@ -1989,6 +2023,7 @@ export const listGroundStations: API.PaginatedOperationMethod<
   input: __S(512, __c32, 0) as any as S.Schema<ListGroundStationsRequest>,
   output: __S(515, __c32, 3) as any as S.Schema<ListGroundStationsResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListGroundStations",
@@ -2020,6 +2055,7 @@ export const listMissionProfiles: API.PaginatedOperationMethod<
   input: __S(528, __c33, 0) as any as S.Schema<ListMissionProfilesRequest>,
   output: __S(531, __c33, 3) as any as S.Schema<ListMissionProfilesResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListMissionProfiles",
@@ -2051,6 +2087,7 @@ export const listSatellites: API.PaginatedOperationMethod<
   input: __S(544, __c34, 0) as any as S.Schema<ListSatellitesRequest>,
   output: __S(546, __c34, 2) as any as S.Schema<ListSatellitesResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSatellites",
@@ -2081,6 +2118,7 @@ export const listTagsForResource: API.OperationMethod<
   input: __S(560, __c35, 0) as any as S.Schema<ListTagsForResourceRequest>,
   output: __S(561, __c35, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -2107,6 +2145,7 @@ export const registerAgent: API.OperationMethod<
   input: __S(581, __c36, 5) as any as S.Schema<RegisterAgentRequest>,
   output: __S(582, __c36, 6) as any as S.Schema<RegisterAgentResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RegisterAgent",
@@ -2137,6 +2176,7 @@ export const reserveContact: API.OperationMethod<
     ResourceLimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ReserveContact",
@@ -2161,6 +2201,7 @@ export const tagResource: API.OperationMethod<
   input: __S(608, __c38, 0) as any as S.Schema<TagResourceRequest>,
   output: __S(624, __c39, 0) as any as S.Schema<TagResourceResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -2185,6 +2226,7 @@ export const untagResource: API.OperationMethod<
   input: __S(640, __c40, 0) as any as S.Schema<UntagResourceRequest>,
   output: __S(624, __c39, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -2211,6 +2253,7 @@ export const updateAgentStatus: API.OperationMethod<
   input: __S(660, __c41, 4) as any as S.Schema<UpdateAgentStatusRequest>,
   output: __S(661, __c41, 5) as any as S.Schema<UpdateAgentStatusResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAgentStatus",
@@ -2237,6 +2280,7 @@ export const updateConfig: API.OperationMethod<
   input: __S(672, __c42, 0) as any as S.Schema<UpdateConfigRequest>,
   output: __S(784, __c49, 0) as any as S.Schema<ConfigIdResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateConfig",
@@ -2267,6 +2311,7 @@ export const updateContact: API.OperationMethod<
     ResourceLimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateContact",
@@ -2291,6 +2336,7 @@ export const updateEphemeris: API.OperationMethod<
   input: __S(704, __c44, 0) as any as S.Schema<UpdateEphemerisRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<EphemerisIdResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateEphemeris",
@@ -2317,6 +2363,7 @@ export const updateMissionProfile: API.OperationMethod<
   input: __S(720, __c45, 0) as any as S.Schema<UpdateMissionProfileRequest>,
   output: __S(64, __c4, 0) as any as S.Schema<MissionProfileIdResponse>,
   errors: [DependencyException, InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateMissionProfile",
@@ -2596,6 +2643,7 @@ function __c11(j: number): any {
           source: S.optional(__S(179, __c11, 3)),
           destination: S.optional(__S(180, __c11, 4)),
           errorMessage: S.optional(S.String),
+          dataflowId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataflowDetail" });
     case 6:
@@ -3639,7 +3687,11 @@ function __c50(j: number): any {
       ).annotate({ identifier: "AntennaDownlinkDemodDecodeConfig" });
     case 7:
       return S.suspend(() =>
-        S.Struct({ centerFrequency: __S(800, __c50, 0), polarization: S.optional(S.String) }),
+        S.Struct({
+          centerFrequency: __S(800, __c50, 0),
+          polarization: S.optional(S.String),
+          bandwidth: S.optional(__S(800, __c50, 0)),
+        }),
       ).annotate({ identifier: "UplinkSpectrumConfig" });
     case 8:
       return S.suspend(() =>

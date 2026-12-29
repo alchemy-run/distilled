@@ -1,0 +1,17 @@
+{
+  "description": "Align calls#TurnGet with distilled cloudflare/calls getTurn",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#GetTurnKey/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.realtime#TurnKeyNotFound"
+        },
+        {
+          "target": "com.cloudflare.realtime#Forbidden"
+        }
+      ]
+    }
+  ]
+}

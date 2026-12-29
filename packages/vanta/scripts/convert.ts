@@ -12,6 +12,7 @@
  * file becomes one service module. `scripts/generate.ts` compiles the models
  * into src/services.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 
@@ -58,5 +59,7 @@ await runOpenApiConvert({
     namespace: "com.vanta.api",
     serviceName: "Vanta",
     skipDeprecated: true,
+    successStatuses: ["200", "201", "202", "204"],
+    operationNames: { RerunTest: "rerunTest" },
   },
 });

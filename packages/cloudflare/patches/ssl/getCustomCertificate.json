@@ -1,0 +1,20 @@
+{
+  "description": "Align custom_certificates#Get with distilled cloudflare/custom-certificates getCustomCertificate",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#GetCustomCertificate/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#CustomCertificateNotFound"
+        },
+        {
+          "target": "com.cloudflare.ssl#PlanLevelNotAllowed"
+        },
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

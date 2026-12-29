@@ -1,5 +1,6 @@
 #!/usr/bin/env -S node --conditions=bun
 /** Compile GitHub's public GraphQL schema, then apply field error contracts. */
+
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import {

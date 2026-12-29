@@ -1,0 +1,13 @@
+{
+  "description": "Align logs#LogExplorerQuerySqlForAccount with distilled cloudflare/logs sqlLogExplorerQueryForAccount",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.logs#AccountsLogsExplorerQueryPost/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Type a missing device invite as DeviceInviteNotFound. getDeviceInvite and deleteDeviceInvite answer a deleted or unknown invite with 400 'invalid invite' (sometimes prefixed '[unexpected]: '), not the declared 404 (live, 2026-10-03).",
+  "description": "Type a missing device invite as DeviceInviteNotFound. getDeviceInvite, deleteDeviceInvite, and resendDeviceInvite answer a deleted or unknown invite with 400 'invalid invite' (sometimes prefixed '[unexpected]: '), not the declared 404 (live, 2026-10-03 and 2026-12-13).",
   "patches": [
     {
       "op": "add",
@@ -7,7 +7,9 @@
       "value": {
         "type": "structure",
         "members": {
-          "message": { "target": "smithy.api#String" }
+          "message": {
+            "target": "smithy.api#String"
+          }
         },
         "traits": {
           "smithy.api#error": "client",
@@ -16,7 +18,9 @@
           "com.distilled.openapi#errorMatchers": [
             {
               "status": 400,
-              "message": { "includes": "invalid invite" }
+              "message": {
+                "includes": "invalid invite"
+              }
             }
           ]
         }
@@ -25,12 +29,23 @@
     {
       "op": "add",
       "path": "/shapes/com.tailscale.api#GetDeviceInvite/errors/-",
-      "value": { "target": "com.tailscale.api#DeviceInviteNotFound" }
+      "value": {
+        "target": "com.tailscale.api#DeviceInviteNotFound"
+      }
     },
     {
       "op": "add",
       "path": "/shapes/com.tailscale.api#DeleteDeviceInvite/errors/-",
-      "value": { "target": "com.tailscale.api#DeviceInviteNotFound" }
+      "value": {
+        "target": "com.tailscale.api#DeviceInviteNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#ResendDeviceInvite/errors/-",
+      "value": {
+        "target": "com.tailscale.api#DeviceInviteNotFound"
+      }
     }
   ]
 }

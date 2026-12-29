@@ -1,0 +1,14 @@
+{
+  "description": "Align page_shield#Get with distilled cloudflare/page-shield getPageShield",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.client_side_security#GetSettings/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.client_side_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

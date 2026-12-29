@@ -1,0 +1,124 @@
+{
+  "description": "Braintrust's OpenTelemetry endpoint, POST /otel/v1/traces, which the OpenAPI spec leaves out (https://www.braintrust.dev/docs/integrations/sdk-integrations/opentelemetry). It takes an OTLP/HTTP JSON ExportTraceServiceRequest, with the destination in the x-bt-parent header (project_id:, project_name: or experiment_id:). Live on 2026-12-18 against api-eu.braintrust.dev: a valid span returned 200 with {}; a batch of one valid and one invalid span returned 200 with {\"partialSuccess\":{\"rejectedSpans\":1,\"errorMessage\":\"...\"}}; a batch with no valid span returned 400 {\"code\":3,\"message\":\"No valid spans in this request: 1 rejected, 0 valid ...\"}; an unknown project returned 403 {\"code\":7,\"message\":\"Missing update access to span id trace, or the span does not exist ...\"}. The response follows OTLP's ExportTraceServiceResponse (https://opentelemetry.io/docs/specs/otlp/#partial-success-1).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.logs#Logs/operations/-",
+      "value": {
+        "target": "dev.braintrust.logs#ExportOtelTraces"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.logs#ExportOtelTraces",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "dev.braintrust.logs#ExportOtelTracesRequest"
+        },
+        "output": {
+          "target": "dev.braintrust.logs#ExportOtelTracesResponse"
+        },
+        "errors": [
+          {
+            "target": "dev.braintrust.logs#BadRequest"
+          },
+          {
+            "target": "dev.braintrust.logs#Forbidden"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/otel/v1/traces",
+            "code": 200
+          },
+          "smithy.api#documentation": "Export OpenTelemetry traces\n\nLog OTLP spans, with their own trace and span IDs and timestamps, to a project or an experiment. A `partialSuccess` in the response means the server rejected `rejectedSpans` of them; OTLP does not say which.",
+          "com.distilled.telemetry#operation": {
+            "name": "Braintrust.ExportOtelTraces",
+            "method": "Logs/ExportOtelTraces",
+            "attributes": {
+              "url.template": "/otel/v1/traces"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.logs#ExportOtelTracesRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "parent": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "x-bt-parent",
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Where the spans are logged: `project_id:<id>`, `project_name:<name>` or `experiment_id:<id>`."
+            }
+          },
+          "resourceSpans": {
+            "target": "dev.braintrust.logs#ExportOtelTracesRequestResourceSpansList",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "OTLP/JSON `ResourceSpans`, as in an `ExportTraceServiceRequest`."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.logs#ExportOtelTracesRequestResourceSpansList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#Document"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.logs#ExportOtelTracesResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "partialSuccess": {
+            "target": "dev.braintrust.logs#ExportOtelTracesPartialSuccess",
+            "traits": {
+              "smithy.api#documentation": "Present when the server rejected some spans or has a warning. Absent when every span was accepted."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.logs#ExportOtelTracesPartialSuccess",
+      "value": {
+        "type": "structure",
+        "members": {
+          "rejectedSpans": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "How many spans were rejected. 0 with an `errorMessage` is a warning on a full acceptance."
+            }
+          },
+          "errorMessage": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Why spans were rejected, or a warning."
+            }
+          }
+        }
+      }
+    }
+  ]
+}

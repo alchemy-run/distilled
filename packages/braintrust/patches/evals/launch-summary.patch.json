@@ -1,0 +1,46 @@
+{
+  "description": "Live evalLaunch on 2026-12-10 returns the JavaScript SDK summary shape with camelCase projectName, experimentName, projectUrl and experimentUrl, plus projectId and experimentId. The upstream OpenAPI incorrectly reuses the snake_case REST summarize response. The optional comparisonExperimentName is confirmed by the official braintrust-sdk-javascript js/src/logger/experiments.ts summarize implementation.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/dev.braintrust.evals#SummarizeExperimentResponse/members/project_name",
+      "path": "/shapes/dev.braintrust.evals#SummarizeExperimentResponse/members/projectName"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/dev.braintrust.evals#SummarizeExperimentResponse/members/experiment_name",
+      "path": "/shapes/dev.braintrust.evals#SummarizeExperimentResponse/members/experimentName"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/dev.braintrust.evals#SummarizeExperimentResponse/members/project_url",
+      "path": "/shapes/dev.braintrust.evals#SummarizeExperimentResponse/members/projectUrl"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/dev.braintrust.evals#SummarizeExperimentResponse/members/experiment_url",
+      "path": "/shapes/dev.braintrust.evals#SummarizeExperimentResponse/members/experimentUrl"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.evals#SummarizeExperimentResponse/members/projectId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": { "smithy.api#documentation": "ID of the evaluated project." }
+      }
+    },
+    {
+      "op": "move",
+      "from": "/shapes/dev.braintrust.evals#SummarizeExperimentResponse/members/comparison_experiment_name",
+      "path": "/shapes/dev.braintrust.evals#SummarizeExperimentResponse/members/comparisonExperimentName"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.evals#SummarizeExperimentResponse/members/experimentId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": { "smithy.api#documentation": "ID of the experiment created by the evaluation." }
+      }
+    }
+  ]
+}

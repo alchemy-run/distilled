@@ -1,13 +1,15 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Infisical credentials -- hand-written.
  *
  * The `Credentials` service holds an *effect* that resolves the current
- * credentials on every request (the protocol layer resolves it per request
+ * credentials on every request (the protocol resolves it per request
  * on the calling fiber). Auth is an Infisical machine-identity access token
  * sent as `Authorization: Bearer <apiKey>`. Self-hosted instances override
  * the US Cloud default base URL.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -16,13 +18,13 @@ import * as Redacted from "effect/Redacted";
 export const DEFAULT_API_BASE_URL = "https://us.infisical.com";
 
 export interface Config {
-  /** Absent for the unauthenticated login endpoints (see {@link anonymous}). */
+  /** Absent with {@link anonymous}: no Authorization header is sent. */
   readonly apiKey?: Redacted.Redacted<string> | undefined;
   readonly apiBaseUrl: string;
 }
 
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, ConfigError>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
     "InfisicalCredentials",
   ) {}
 
@@ -40,9 +42,9 @@ export const fromApiKey = (config: {
   );
 
 /**
- * Layer for the unauthenticated endpoints, such as the machine-identity
- * login operations that mint an access token. No Authorization header is
- * sent.
+ * Layer that sends no Authorization header, only a base URL. The
+ * machine-identity login operations send no credentials with any layer, and
+ * take their base URL from this one when it is provided.
  */
 export const anonymous = (
   config: {
@@ -56,21 +58,29 @@ export const anonymous = (
     }),
   );
 
-/** Reads INFISICAL_TOKEN (required) and INFISICAL_API_BASE_URL (optional). */
-export const CredentialsFromEnv: Layer.Layer<Credentials> = /*@__PURE__*/ Layer.succeed(
+/**
+ * Reads INFISICAL_TOKEN (required) and INFISICAL_API_BASE_URL (optional).
+ *
+ * Its configuration is read and checked once, when the layer is built: a
+ * problem there fails the layer with `ConfigError`.
+ */
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
   Credentials,
-  /*@__PURE__*/ Effect.gen(function* () {
-    const apiKey = process.env.INFISICAL_TOKEN;
+  /*@__PURE__*/ Effect.map(
+    /*@__PURE__*/ Effect.gen(function* () {
+      const apiKey = yield* EffectConfig.get("INFISICAL_TOKEN");
 
-    if (!apiKey) {
-      return yield* new ConfigError({
-        message: "INFISICAL_TOKEN environment variable is required",
-      });
-    }
+      if (!apiKey) {
+        return yield* new ConfigError({
+          message: "INFISICAL_TOKEN environment variable is required",
+        });
+      }
 
-    return {
-      apiKey: Redacted.make(apiKey),
-      apiBaseUrl: process.env.INFISICAL_API_BASE_URL ?? DEFAULT_API_BASE_URL,
-    };
-  }),
+      return {
+        apiKey: Redacted.make(apiKey),
+        apiBaseUrl: (yield* EffectConfig.get("INFISICAL_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+      };
+    }),
+    (config) => Effect.succeed(config),
+  ),
 );

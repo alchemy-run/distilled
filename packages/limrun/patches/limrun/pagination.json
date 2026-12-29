@@ -1,0 +1,82 @@
+{
+  "description": "Page Limrun's list operations, which the converter's detection does not recognise. Instance lists (`GET /v1/{android,ios,xcode,gradle,macos}_instances`) answer a bare array and take `startingAfter`, the `metadata.id` of the last instance seen, with `limit` up to 500: the official TypeScript SDK pages them this way (limrun-inc/typescript-sdk@ad8496e src/resources/xcode-instances.ts:24, `getAPIList(..., Items<XcodeInstance>)`; src/core/pagination.ts:118-148, `Items.nextPageRequestOptions` sets `startingAfter` to the last item's `metadata.id`). Snapshot lists (`GET /v1/organizations/{organizationId}/{ios,xcode}_snapshots`) take `offset` and return `nextOffset` beside `snapshots`, omitted on the last page (spec `BackendIOSSnapshotList.nextOffset`; observed 2026-12-03: an empty list answers `{\"snapshots\":[]}`). Assets are unpaged.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1AndroidInstances/traits/smithy.api#paginated",
+      "value": {
+        "mode": "keyset",
+        "inputToken": "startingAfter",
+        "outputToken": "metadata.id",
+        "items": "body",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1IosInstances/traits/smithy.api#paginated",
+      "value": {
+        "mode": "keyset",
+        "inputToken": "startingAfter",
+        "outputToken": "metadata.id",
+        "items": "body",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1XcodeInstances/traits/smithy.api#paginated",
+      "value": {
+        "mode": "keyset",
+        "inputToken": "startingAfter",
+        "outputToken": "metadata.id",
+        "items": "body",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1GradleInstances/traits/smithy.api#paginated",
+      "value": {
+        "mode": "keyset",
+        "inputToken": "startingAfter",
+        "outputToken": "metadata.id",
+        "items": "body",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1MacosInstances/traits/smithy.api#paginated",
+      "value": {
+        "mode": "keyset",
+        "inputToken": "startingAfter",
+        "outputToken": "metadata.id",
+        "items": "body",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1OrganizationsOrganizationIdIosSnapshots/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "offset",
+        "outputToken": "nextOffset",
+        "items": "snapshots",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1OrganizationsOrganizationIdXcodeSnapshots/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "offset",
+        "outputToken": "nextOffset",
+        "items": "snapshots",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "description": "Type the unverified-domain refusal on POST /v1/organizations/{id}/domains/{domain_id}/verify. Against sandbox-api.polar.sh (2026-12-09), verifying a domain without its TXT record returned 400 `{\"error\":\"OrganizationDomainVerificationFailed\",\"detail\":\"No TXT record matching the verification token was found at _polar-challenge.<domain>. DNS changes can take a few minutes to propagate.\"}`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.polar.api#OrganizationDomainVerificationFailed",
+      "value": {
+        "type": "structure",
+        "members": { "message": { "target": "smithy.api#String" } },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "No TXT record matching the verification token was found yet. DNS changes can take a few minutes to propagate.",
+          "com.distilled.openapi#errorMatchers": [
+            { "status": 400, "body": { "/error": "OrganizationDomainVerificationFailed" } }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.polar.api#OrganizationDomainsVerify/errors/-",
+      "value": { "target": "com.polar.api#OrganizationDomainVerificationFailed" }
+    }
+  ]
+}

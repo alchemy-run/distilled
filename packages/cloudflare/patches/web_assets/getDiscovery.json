@@ -1,0 +1,17 @@
+{
+  "description": "Align api_gateway#DiscoveryGet with distilled cloudflare/api-gateway getDiscovery",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.web_assets#GetDiscovery/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.web_assets#InvalidObjectIdentifier"
+        },
+        {
+          "target": "com.cloudflare.web_assets#NotEntitled"
+        }
+      ]
+    }
+  ]
+}

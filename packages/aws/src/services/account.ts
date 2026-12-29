@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -167,7 +168,7 @@ export class ResourceNotFoundException
       ),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ResourceUnavailableException
   extends /*@__PURE__*/ S.TaggedError<ResourceUnavailableException>()(
     "ResourceUnavailableException",
@@ -200,7 +201,7 @@ export class ValidationException
       message: /*@__PURE__*/ SensitiveString.pipe(/*@__PURE__*/ T.ErrorMessage()),
       reason: /*@__PURE__*/ S.optional(S.String),
       fieldList: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.suspend(() => __S(65, __c16, 1)).annotate({
+        /*@__PURE__*/ S.suspend(() => __S(81, __c20, 1)).annotate({
           identifier: "ValidationExceptionFieldList",
         }),
       ),
@@ -208,16 +209,20 @@ export class ValidationException
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export type AccountId = string;
-export type PrimaryEmailAddress = string | redacted.Redacted<string>;
-export type Otp = string | redacted.Redacted<string>;
+export type PrimaryEmailAddress = redacted.Redacted<string>;
+export type Otp = redacted.Redacted<string>;
+export type RequesterComment = redacted.Redacted<string>;
 export interface AcceptPrimaryEmailUpdateRequest {
-  AccountId: string;
-  PrimaryEmail: string | redacted.Redacted<string>;
-  Otp: string | redacted.Redacted<string>;
+  AccountId?: string | undefined;
+  PrimaryEmail: redacted.Redacted<string>;
+  Otp: redacted.Redacted<string>;
+  RequesterComment?: redacted.Redacted<string> | undefined;
 }
 export type PrimaryEmailUpdateStatus = string;
+export type MpaSessionArn = string;
 export interface AcceptPrimaryEmailUpdateResponse {
   Status?: string | undefined;
+  MpaSessionArn?: string | undefined;
 }
 export type AlternateContactType = string;
 export interface DeleteAlternateContactRequest {
@@ -225,6 +230,13 @@ export interface DeleteAlternateContactRequest {
   AccountId?: string | undefined;
 }
 export interface DeleteAlternateContactResponse {}
+export interface DeleteMpaConfigurationRequest {
+  ClientToken?: string | undefined;
+  RequesterComment?: redacted.Redacted<string> | undefined;
+}
+export interface DeleteMpaConfigurationResponse {
+  MpaSessionArn?: string | undefined;
+}
 export type RegionName = string;
 export interface DisableRegionRequest {
   AccountId?: string | undefined;
@@ -239,12 +251,12 @@ export interface EnableRegionResponse {}
 export interface GetAccountInformationRequest {
   AccountId?: string | undefined;
 }
-export type AccountName = string | redacted.Redacted<string>;
+export type AccountName = redacted.Redacted<string>;
 export type AccountCreatedDate = Date;
 export type AccountState = string;
 export interface GetAccountInformationResponse {
   AccountId?: string | undefined;
-  AccountName?: string | redacted.Redacted<string> | undefined;
+  AccountName?: redacted.Redacted<string> | undefined;
   AccountCreatedDate?: Date | undefined;
   AccountState?: string | undefined;
 }
@@ -252,15 +264,15 @@ export interface GetAlternateContactRequest {
   AlternateContactType: string;
   AccountId?: string | undefined;
 }
-export type Name = string | redacted.Redacted<string>;
-export type Title = string | redacted.Redacted<string>;
-export type EmailAddress = string | redacted.Redacted<string>;
-export type PhoneNumber = string | redacted.Redacted<string>;
+export type Name = redacted.Redacted<string>;
+export type Title = redacted.Redacted<string>;
+export type EmailAddress = redacted.Redacted<string>;
+export type PhoneNumber = redacted.Redacted<string>;
 export interface AlternateContact {
-  Name?: string | redacted.Redacted<string> | undefined;
-  Title?: string | redacted.Redacted<string> | undefined;
-  EmailAddress?: string | redacted.Redacted<string> | undefined;
-  PhoneNumber?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Title?: redacted.Redacted<string> | undefined;
+  EmailAddress?: redacted.Redacted<string> | undefined;
+  PhoneNumber?: redacted.Redacted<string> | undefined;
   AlternateContactType?: string | undefined;
 }
 export interface GetAlternateContactResponse {
@@ -269,29 +281,29 @@ export interface GetAlternateContactResponse {
 export interface GetContactInformationRequest {
   AccountId?: string | undefined;
 }
-export type FullName = string | redacted.Redacted<string>;
-export type AddressLine = string | redacted.Redacted<string>;
-export type City = string | redacted.Redacted<string>;
-export type StateOrRegion = string | redacted.Redacted<string>;
-export type DistrictOrCounty = string | redacted.Redacted<string>;
-export type PostalCode = string | redacted.Redacted<string>;
-export type CountryCode = string | redacted.Redacted<string>;
-export type ContactInformationPhoneNumber = string | redacted.Redacted<string>;
-export type CompanyName = string | redacted.Redacted<string>;
-export type WebsiteUrl = string | redacted.Redacted<string>;
+export type FullName = redacted.Redacted<string>;
+export type AddressLine = redacted.Redacted<string>;
+export type City = redacted.Redacted<string>;
+export type StateOrRegion = redacted.Redacted<string>;
+export type DistrictOrCounty = redacted.Redacted<string>;
+export type PostalCode = redacted.Redacted<string>;
+export type CountryCode = redacted.Redacted<string>;
+export type ContactInformationPhoneNumber = redacted.Redacted<string>;
+export type CompanyName = redacted.Redacted<string>;
+export type WebsiteUrl = redacted.Redacted<string>;
 export interface ContactInformation {
-  FullName: string | redacted.Redacted<string>;
-  AddressLine1: string | redacted.Redacted<string>;
-  AddressLine2?: string | redacted.Redacted<string> | undefined;
-  AddressLine3?: string | redacted.Redacted<string> | undefined;
-  City: string | redacted.Redacted<string>;
-  StateOrRegion?: string | redacted.Redacted<string> | undefined;
-  DistrictOrCounty?: string | redacted.Redacted<string> | undefined;
-  PostalCode: string | redacted.Redacted<string>;
-  CountryCode: string | redacted.Redacted<string>;
-  PhoneNumber: string | redacted.Redacted<string>;
-  CompanyName?: string | redacted.Redacted<string> | undefined;
-  WebsiteUrl?: string | redacted.Redacted<string> | undefined;
+  FullName: redacted.Redacted<string>;
+  AddressLine1: redacted.Redacted<string>;
+  AddressLine2?: redacted.Redacted<string> | undefined;
+  AddressLine3?: redacted.Redacted<string> | undefined;
+  City: redacted.Redacted<string>;
+  StateOrRegion?: redacted.Redacted<string> | undefined;
+  DistrictOrCounty?: redacted.Redacted<string> | undefined;
+  PostalCode: redacted.Redacted<string>;
+  CountryCode: redacted.Redacted<string>;
+  PhoneNumber: redacted.Redacted<string>;
+  CompanyName?: redacted.Redacted<string> | undefined;
+  WebsiteUrl?: redacted.Redacted<string> | undefined;
 }
 export type PhoneNumberVerificationStatus = string;
 export interface GetContactInformationResponse {
@@ -306,18 +318,45 @@ export interface GetGovCloudAccountInformationResponse {
   GovCloudAccountId: string;
   AccountState: string;
 }
+export interface GetMpaConfigurationRequest {}
+export type MpaApprovalTeamArn = string;
+export type ProtectedActionsVersion = string;
+export type Operation = string;
+export type RequestStatus = string;
+export type IsoTimestamp = Date;
+export interface ConfigurationRequestDetails {
+  CurrentTeamSessionArn?: string | undefined;
+  NewTeamSessionArn?: string | undefined;
+  Operation?: string | undefined;
+  Status?: string | undefined;
+  RequestedTeamArn?: string | undefined;
+  RequestedProtectedActionsVersion?: string | undefined;
+  StartedAt?: Date | undefined;
+  CompletedAt?: Date | undefined;
+}
+export interface GetMpaConfigurationResponse {
+  MpaApprovalTeamArn?: string | undefined;
+  ProtectedActionsVersion?: string | undefined;
+  ConfigurationRequest?: ConfigurationRequestDetails | undefined;
+}
 export interface GetPrimaryEmailRequest {
-  AccountId: string;
+  AccountId?: string | undefined;
 }
 export interface GetPrimaryEmailResponse {
-  PrimaryEmail?: string | redacted.Redacted<string> | undefined;
+  PrimaryEmail?: redacted.Redacted<string> | undefined;
 }
 export interface GetPrimaryEmailUpdateStatusRequest {
   AccountId?: string | undefined;
 }
+export type PrimaryEmailMpaSessionStatus = string;
+export interface PrimaryEmailMpaStatus {
+  SessionArn?: string | undefined;
+  Status?: string | undefined;
+}
 export interface GetPrimaryEmailUpdateStatusResponse {
   Status: string;
   UpdatedAt?: Date | undefined;
+  MpaStatus?: PrimaryEmailMpaStatus | undefined;
 }
 export interface GetRegionOptStatusRequest {
   AccountId?: string | undefined;
@@ -339,22 +378,22 @@ export interface Region {
   RegionName?: string | undefined;
   RegionOptStatus?: string | undefined;
 }
-const Region = __S(76, __c19, 0) as any as S.Schema<Region>;
+const Region = __S(88, __c22, 0) as any as S.Schema<Region>;
 export type RegionOptList = Region[];
 export interface ListRegionsResponse {
   NextToken?: string | undefined;
   Regions?: Region[] | undefined;
 }
 export interface PutAccountNameRequest {
-  AccountName: string | redacted.Redacted<string>;
+  AccountName: redacted.Redacted<string>;
   AccountId?: string | undefined;
 }
 export interface PutAccountNameResponse {}
 export interface PutAlternateContactRequest {
-  Name: string | redacted.Redacted<string>;
-  Title: string | redacted.Redacted<string>;
-  EmailAddress: string | redacted.Redacted<string>;
-  PhoneNumber: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
+  Title: redacted.Redacted<string>;
+  EmailAddress: redacted.Redacted<string>;
+  PhoneNumber: redacted.Redacted<string>;
   AlternateContactType: string;
   AccountId?: string | undefined;
 }
@@ -364,6 +403,16 @@ export interface PutContactInformationRequest {
   AccountId?: string | undefined;
 }
 export interface PutContactInformationResponse {}
+export interface PutMpaConfigurationRequest {
+  MpaApprovalTeamArn: string;
+  ProtectedActionsVersion: string;
+  ClientToken?: string | undefined;
+  RequesterComment?: redacted.Redacted<string> | undefined;
+}
+export interface PutMpaConfigurationResponse {
+  CurrentTeamSessionArn?: string | undefined;
+  NewTeamSessionArn?: string | undefined;
+}
 export interface SendPhoneNumberVerificationRequest {
   AccountId?: string | undefined;
 }
@@ -371,24 +420,24 @@ export interface SendPhoneNumberVerificationResponse {
   Status?: string | undefined;
 }
 export interface StartPrimaryEmailUpdateRequest {
-  AccountId: string;
-  PrimaryEmail: string | redacted.Redacted<string>;
+  AccountId?: string | undefined;
+  PrimaryEmail: redacted.Redacted<string>;
 }
 export interface StartPrimaryEmailUpdateResponse {
   Status?: string | undefined;
 }
 export interface VerifyPhoneNumberRequest {
   AccountId?: string | undefined;
-  Otp: string | redacted.Redacted<string>;
+  Otp: redacted.Redacted<string>;
 }
 export interface VerifyPhoneNumberResponse {
   Status?: string | undefined;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export type ValidationExceptionReason = string;
 export interface ValidationExceptionField {
   name: string;
-  message: string | redacted.Redacted<string>;
+  message: redacted.Redacted<string>;
 }
 export type ValidationExceptionFieldList = ValidationExceptionField[];
 export type AcceptPrimaryEmailUpdateError =
@@ -408,8 +457,8 @@ export const acceptPrimaryEmailUpdate: API.OperationMethod<
   AcceptPrimaryEmailUpdateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<AcceptPrimaryEmailUpdateRequest>,
-  output: __S(72, __c18, 0) as any as S.Schema<AcceptPrimaryEmailUpdateResponse>,
+  input: __S(84, __c21, 0) as any as S.Schema<AcceptPrimaryEmailUpdateRequest>,
+  output: __S(85, __c21, 1) as any as S.Schema<AcceptPrimaryEmailUpdateResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -418,6 +467,7 @@ export const acceptPrimaryEmailUpdate: API.OperationMethod<
     TooManyRequestsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AcceptPrimaryEmailUpdate",
@@ -445,8 +495,8 @@ export const deleteAlternateContact: API.OperationMethod<
   DeleteAlternateContactError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<DeleteAlternateContactRequest>,
-  output: __S(84, __c21, 0) as any as S.Schema<DeleteAlternateContactResponse>,
+  input: __S(92, __c23, 0) as any as S.Schema<DeleteAlternateContactRequest>,
+  output: __S(96, __c24, 0) as any as S.Schema<DeleteAlternateContactResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -454,11 +504,45 @@ export const deleteAlternateContact: API.OperationMethod<
     TooManyRequestsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAlternateContact",
   telemetry: TELEMETRY,
   span: "DeleteAlternateContact",
+}));
+
+export type DeleteMpaConfigurationError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | TooManyRequestsException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Removes multi-party approval from the calling management account. This operation starts an approval session for the currently associated team and returns an HTTP 202 response. Multi-party approval stays in effect for your account until the team approves the session.
+ */
+export const deleteMpaConfiguration: API.OperationMethod<
+  DeleteMpaConfigurationRequest & RegionInput,
+  DeleteMpaConfigurationResponse,
+  DeleteMpaConfigurationError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(100, __c25, 0) as any as S.Schema<DeleteMpaConfigurationRequest>,
+  output: __S(101, __c25, 1) as any as S.Schema<DeleteMpaConfigurationResponse>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    TooManyRequestsException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DeleteMpaConfiguration",
+  telemetry: TELEMETRY,
+  span: "DeleteMpaConfiguration",
 }));
 
 export type DisableRegionError =
@@ -479,8 +563,8 @@ export const disableRegion: API.OperationMethod<
   DisableRegionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c22, 0) as any as S.Schema<DisableRegionRequest>,
-  output: __S(84, __c21, 0) as any as S.Schema<DisableRegionResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<DisableRegionRequest>,
+  output: __S(96, __c24, 0) as any as S.Schema<DisableRegionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -488,6 +572,7 @@ export const disableRegion: API.OperationMethod<
     TooManyRequestsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisableRegion",
@@ -511,8 +596,8 @@ export const enableRegion: API.OperationMethod<
   EnableRegionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<EnableRegionRequest>,
-  output: __S(84, __c21, 0) as any as S.Schema<EnableRegionResponse>,
+  input: __S(4, __c1, 0) as any as S.Schema<EnableRegionRequest>,
+  output: __S(96, __c24, 0) as any as S.Schema<EnableRegionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -520,6 +605,7 @@ export const enableRegion: API.OperationMethod<
     TooManyRequestsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "EnableRegion",
@@ -542,14 +628,15 @@ export const getAccountInformation: API.OperationMethod<
   GetAccountInformationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<GetAccountInformationRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<GetAccountInformationResponse>,
+  input: __S(8, __c2, 0) as any as S.Schema<GetAccountInformationRequest>,
+  output: __S(9, __c2, 1) as any as S.Schema<GetAccountInformationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
     TooManyRequestsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAccountInformation",
@@ -577,8 +664,8 @@ export const getAlternateContact: API.OperationMethod<
   GetAlternateContactError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<GetAlternateContactRequest>,
-  output: __S(10, __c2, 2) as any as S.Schema<GetAlternateContactResponse>,
+  input: __S(12, __c3, 0) as any as S.Schema<GetAlternateContactRequest>,
+  output: __S(14, __c3, 2) as any as S.Schema<GetAlternateContactResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -586,6 +673,7 @@ export const getAlternateContact: API.OperationMethod<
     TooManyRequestsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAlternateContact",
@@ -611,8 +699,8 @@ export const getContactInformation: API.OperationMethod<
   GetContactInformationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<GetContactInformationRequest>,
-  output: __S(13, __c3, 1) as any as S.Schema<GetContactInformationResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<GetContactInformationRequest>,
+  output: __S(17, __c4, 1) as any as S.Schema<GetContactInformationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -620,6 +708,7 @@ export const getContactInformation: API.OperationMethod<
     TooManyRequestsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetContactInformation",
@@ -644,8 +733,8 @@ export const getGovCloudAccountInformation: API.OperationMethod<
   GetGovCloudAccountInformationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetGovCloudAccountInformationRequest>,
-  output: __S(21, __c5, 1) as any as S.Schema<GetGovCloudAccountInformationResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<GetGovCloudAccountInformationRequest>,
+  output: __S(25, __c6, 1) as any as S.Schema<GetGovCloudAccountInformationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -654,11 +743,37 @@ export const getGovCloudAccountInformation: API.OperationMethod<
     TooManyRequestsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetGovCloudAccountInformation",
   telemetry: TELEMETRY,
   span: "GetGovCloudAccountInformation",
+}));
+
+export type GetMpaConfigurationError =
+  | AccessDeniedException
+  | InternalServerException
+  | TooManyRequestsException
+  | CommonErrors;
+/**
+ * Returns the multi-party approval configuration of the calling account, which must be the management account of an organization. A call from any other account returns an `AccessDeniedException`.
+ */
+export const getMpaConfiguration: API.OperationMethod<
+  GetMpaConfigurationRequest & RegionInput,
+  GetMpaConfigurationResponse,
+  GetMpaConfigurationError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(28, __c7, 0) as any as S.Schema<GetMpaConfigurationRequest>,
+  output: __S(30, __c7, 2) as any as S.Schema<GetMpaConfigurationResponse>,
+  errors: [AccessDeniedException, InternalServerException, TooManyRequestsException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetMpaConfiguration",
+  telemetry: TELEMETRY,
+  span: "GetMpaConfiguration",
 }));
 
 export type GetPrimaryEmailError =
@@ -677,8 +792,8 @@ export const getPrimaryEmail: API.OperationMethod<
   GetPrimaryEmailError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<GetPrimaryEmailRequest>,
-  output: __S(25, __c6, 1) as any as S.Schema<GetPrimaryEmailResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<GetPrimaryEmailRequest>,
+  output: __S(33, __c8, 1) as any as S.Schema<GetPrimaryEmailResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -686,6 +801,7 @@ export const getPrimaryEmail: API.OperationMethod<
     TooManyRequestsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPrimaryEmail",
@@ -701,7 +817,7 @@ export type GetPrimaryEmailUpdateStatusError =
   | ValidationException
   | CommonErrors;
 /**
- * Retrieves the status of the most recent primary email update for the specified account. For complete details about how to update the primary email address, see Update the primary email address for your AWS account.
+ * Retrieves the status of the most recent primary email update for the specified account. For more information about updating the primary email address, see Update the primary email address for your AWS account.
  */
 export const getPrimaryEmailUpdateStatus: API.OperationMethod<
   GetPrimaryEmailUpdateStatusRequest & RegionInput,
@@ -709,8 +825,8 @@ export const getPrimaryEmailUpdateStatus: API.OperationMethod<
   GetPrimaryEmailUpdateStatusError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetPrimaryEmailUpdateStatusRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<GetPrimaryEmailUpdateStatusResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<GetPrimaryEmailUpdateStatusRequest>,
+  output: __S(38, __c9, 2) as any as S.Schema<GetPrimaryEmailUpdateStatusResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -718,6 +834,7 @@ export const getPrimaryEmailUpdateStatus: API.OperationMethod<
     TooManyRequestsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPrimaryEmailUpdateStatus",
@@ -740,14 +857,15 @@ export const getRegionOptStatus: API.OperationMethod<
   GetRegionOptStatusError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetRegionOptStatusRequest>,
-  output: __S(76, __c19, 0) as any as S.Schema<GetRegionOptStatusResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<GetRegionOptStatusRequest>,
+  output: __S(88, __c22, 0) as any as S.Schema<GetRegionOptStatusResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
     TooManyRequestsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetRegionOptStatus",
@@ -771,14 +889,15 @@ export const listRegions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Region
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(37, __c9, 1) as any as S.Schema<ListRegionsRequest>,
-  output: __S(39, __c9, 3) as any as S.Schema<ListRegionsResponse>,
+  input: __S(45, __c11, 1) as any as S.Schema<ListRegionsRequest>,
+  output: __S(47, __c11, 3) as any as S.Schema<ListRegionsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
     TooManyRequestsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListRegions",
@@ -807,14 +926,15 @@ export const putAccountName: API.OperationMethod<
   PutAccountNameError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<PutAccountNameRequest>,
-  output: __S(84, __c21, 0) as any as S.Schema<PutAccountNameResponse>,
+  input: __S(48, __c12, 0) as any as S.Schema<PutAccountNameRequest>,
+  output: __S(96, __c24, 0) as any as S.Schema<PutAccountNameResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
     TooManyRequestsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutAccountName",
@@ -841,14 +961,15 @@ export const putAlternateContact: API.OperationMethod<
   PutAlternateContactError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<PutAlternateContactRequest>,
-  output: __S(84, __c21, 0) as any as S.Schema<PutAlternateContactResponse>,
+  input: __S(52, __c13, 0) as any as S.Schema<PutAlternateContactRequest>,
+  output: __S(96, __c24, 0) as any as S.Schema<PutAlternateContactResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
     TooManyRequestsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutAlternateContact",
@@ -865,6 +986,8 @@ export type PutContactInformationError =
 /**
  * Updates the primary contact information of an Amazon Web Services account.
  *
+ * Changing the phone number doesn't send a verification code. To verify the new phone number, call SendPhoneNumberVerification.
+ *
  * For complete details about how to use the primary contact operations, see Update the primary contact for your Amazon Web Services account.
  */
 export const putContactInformation: API.OperationMethod<
@@ -873,19 +996,59 @@ export const putContactInformation: API.OperationMethod<
   PutContactInformationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<PutContactInformationRequest>,
-  output: __S(84, __c21, 0) as any as S.Schema<PutContactInformationResponse>,
+  input: __S(56, __c14, 0) as any as S.Schema<PutContactInformationRequest>,
+  output: __S(96, __c24, 0) as any as S.Schema<PutContactInformationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
     TooManyRequestsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutContactInformation",
   telemetry: TELEMETRY,
   span: "PutContactInformation",
+}));
+
+export type PutMpaConfigurationError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | TooManyRequestsException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Enables multi-party approval for the calling management account, or changes its approval team. The operation starts the required approval sessions and returns an HTTP 202 response. The change takes effect only after every session is approved.
+ *
+ * To enable multi-party approval, the new team must approve. To change the team, both the new team and the currently associated team must approve.
+ *
+ * Each approval session lasts 24 hours. If a session is rejected or expires, the configuration doesn't change. The account can have only one pending configuration request at a time.
+ *
+ * When multi-party approval isn't yet enabled, the request must come from the root user of the management account.
+ */
+export const putMpaConfiguration: API.OperationMethod<
+  PutMpaConfigurationRequest & RegionInput,
+  PutMpaConfigurationResponse,
+  PutMpaConfigurationError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(60, __c15, 0) as any as S.Schema<PutMpaConfigurationRequest>,
+  output: __S(61, __c15, 1) as any as S.Schema<PutMpaConfigurationResponse>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    TooManyRequestsException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "PutMpaConfiguration",
+  telemetry: TELEMETRY,
+  span: "PutMpaConfiguration",
 }));
 
 export type SendPhoneNumberVerificationError =
@@ -897,7 +1060,7 @@ export type SendPhoneNumberVerificationError =
   | ValidationException
   | CommonErrors;
 /**
- * Sends a one-time passcode to the phone number in the primary contact information of an Amazon Web Services account. Use VerifyPhoneNumber to submit the passcode and complete the verification.
+ * Sends a one-time passcode (OTP) by SMS to the primary contact phone number that is currently associated with the specified Amazon Web Services account, to begin verifying that phone number. You do not supply a phone number in the request; the operation uses the number currently on file for the account. To use this operation, you must have the `account:SendPhoneNumberVerification` IAM permission. After the code is delivered, call VerifyPhoneNumber with that code to complete verification.
  *
  * For complete details about how to use the primary contact operations, see Update the primary contact for your Amazon Web Services account.
  */
@@ -907,8 +1070,8 @@ export const sendPhoneNumberVerification: API.OperationMethod<
   SendPhoneNumberVerificationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<SendPhoneNumberVerificationRequest>,
-  output: __S(72, __c18, 0) as any as S.Schema<SendPhoneNumberVerificationResponse>,
+  input: __S(64, __c16, 0) as any as S.Schema<SendPhoneNumberVerificationRequest>,
+  output: __S(68, __c17, 0) as any as S.Schema<SendPhoneNumberVerificationResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -917,6 +1080,7 @@ export const sendPhoneNumberVerification: API.OperationMethod<
     TooManyRequestsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SendPhoneNumberVerification",
@@ -941,8 +1105,8 @@ export const startPrimaryEmailUpdate: API.OperationMethod<
   StartPrimaryEmailUpdateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<StartPrimaryEmailUpdateRequest>,
-  output: __S(72, __c18, 0) as any as S.Schema<StartPrimaryEmailUpdateResponse>,
+  input: __S(72, __c18, 0) as any as S.Schema<StartPrimaryEmailUpdateRequest>,
+  output: __S(68, __c17, 0) as any as S.Schema<StartPrimaryEmailUpdateResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -951,6 +1115,7 @@ export const startPrimaryEmailUpdate: API.OperationMethod<
     TooManyRequestsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartPrimaryEmailUpdate",
@@ -967,7 +1132,9 @@ export type VerifyPhoneNumberError =
   | ValidationException
   | CommonErrors;
 /**
- * Verifies the phone number in the primary contact information of an Amazon Web Services account by submitting the one-time passcode that SendPhoneNumberVerification sent to that phone number.
+ * Completes verification of the primary contact phone number for the specified Amazon Web Services account by submitting the one-time passcode (OTP) that was delivered by SendPhoneNumberVerification. You do not supply a phone number in the request; the operation verifies the number that the code was sent to. To use this operation, you must have the `account:VerifyPhoneNumber` IAM permission.
+ *
+ * If the primary contact phone number changes after you call SendPhoneNumberVerification, this operation returns a `ConflictException`. Call SendPhoneNumberVerification again to send a code to the current phone number. If the code is incorrect or has expired, request a new code and try again.
  *
  * For complete details about how to use the primary contact operations, see Update the primary contact for your Amazon Web Services account.
  */
@@ -977,8 +1144,8 @@ export const verifyPhoneNumber: API.OperationMethod<
   VerifyPhoneNumberError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<VerifyPhoneNumberRequest>,
-  output: __S(72, __c18, 0) as any as S.Schema<VerifyPhoneNumberResponse>,
+  input: __S(76, __c19, 0) as any as S.Schema<VerifyPhoneNumberRequest>,
+  output: __S(68, __c17, 0) as any as S.Schema<VerifyPhoneNumberResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -987,6 +1154,7 @@ export const verifyPhoneNumber: API.OperationMethod<
     TooManyRequestsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "VerifyPhoneNumber",
@@ -1000,12 +1168,22 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({ AccountId: S.optional(S.String), RegionName: S.String }).pipe(
+          T.all(T.Http({ method: "POST", uri: "/disableRegion" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "DisableRegionRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ AccountId: S.optional(S.String), RegionName: S.String }).pipe(
           T.all(T.Http({ method: "POST", uri: "/enableRegion" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "EnableRegionRequest" });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1031,7 +1209,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "GetAccountInformationResponse" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1057,12 +1235,12 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "AlternateContact" });
     case 2:
-      return S.suspend(() => S.Struct({ AlternateContact: S.optional(__S(9, __c2, 1)) })).annotate({
-        identifier: "GetAlternateContactResponse",
-      });
+      return S.suspend(() => S.Struct({ AlternateContact: S.optional(__S(13, __c3, 1)) })).annotate(
+        { identifier: "GetAlternateContactResponse" },
+      );
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1080,13 +1258,13 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ContactInformation: S.optional(__S(16, __c4, 0)),
+          ContactInformation: S.optional(__S(20, __c5, 0)),
           VerificationStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetContactInformationResponse" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1107,7 +1285,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "ContactInformation" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1128,11 +1306,49 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetGovCloudAccountInformationResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ AccountId: S.String }).pipe(
+        S.Struct({}).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/getMpaConfiguration" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "GetMpaConfigurationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          CurrentTeamSessionArn: S.optional(S.String),
+          NewTeamSessionArn: S.optional(S.String),
+          Operation: S.optional(S.String),
+          Status: S.optional(S.String),
+          RequestedTeamArn: S.optional(S.String),
+          RequestedProtectedActionsVersion: S.optional(S.String),
+          StartedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
+          CompletedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
+        }),
+      ).annotate({ identifier: "ConfigurationRequestDetails" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          MpaApprovalTeamArn: S.optional(S.String),
+          ProtectedActionsVersion: S.optional(S.String),
+          ConfigurationRequest: S.optional(__S(29, __c7, 1)),
+        }),
+      ).annotate({ identifier: "GetMpaConfigurationResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ AccountId: S.optional(S.String) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/getPrimaryEmail" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "GetPrimaryEmailRequest" });
@@ -1142,7 +1358,7 @@ function __c6(j: number): any {
       });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1159,14 +1375,19 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetPrimaryEmailUpdateStatusRequest" });
     case 1:
       return S.suspend(() =>
+        S.Struct({ SessionArn: S.optional(S.String), Status: S.optional(S.String) }),
+      ).annotate({ identifier: "PrimaryEmailMpaStatus" });
+    case 2:
+      return S.suspend(() =>
         S.Struct({
           Status: S.String,
           UpdatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          MpaStatus: S.optional(__S(37, __c9, 1)),
         }),
       ).annotate({ identifier: "GetPrimaryEmailUpdateStatusResponse" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1183,7 +1404,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetRegionOptStatusRequest" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1193,7 +1414,7 @@ function __c9(j: number): any {
           AccountId: S.optional(S.String),
           MaxResults: S.optional(S.Number),
           NextToken: S.optional(S.String),
-          RegionOptStatusContains: S.optional(__S(36, __c9, 0)),
+          RegionOptStatusContains: S.optional(__S(44, __c11, 0)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/listRegions" }), svc, auth, proto, ver, rules),
         ),
@@ -1202,11 +1423,11 @@ function __c9(j: number): any {
       return S.Array(Region);
     case 3:
       return S.suspend(() =>
-        S.Struct({ NextToken: S.optional(S.String), Regions: S.optional(__S(38, __c9, 2)) }),
+        S.Struct({ NextToken: S.optional(S.String), Regions: S.optional(__S(46, __c11, 2)) }),
       ).annotate({ identifier: "ListRegionsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1216,7 +1437,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "PutAccountNameRequest" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1240,11 +1461,11 @@ function __c11(j: number): any {
       ).annotate({ identifier: "PutAlternateContactRequest" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ContactInformation: __S(16, __c4, 0), AccountId: S.optional(S.String) }).pipe(
+        S.Struct({ ContactInformation: __S(20, __c5, 0), AccountId: S.optional(S.String) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/putContactInformation" }),
             svc,
@@ -1257,7 +1478,36 @@ function __c12(j: number): any {
       ).annotate({ identifier: "PutContactInformationRequest" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          MpaApprovalTeamArn: S.String,
+          ProtectedActionsVersion: S.String,
+          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+          RequesterComment: S.optional(SensitiveString),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/putMpaConfiguration" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "PutMpaConfigurationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          CurrentTeamSessionArn: S.optional(S.String),
+          NewTeamSessionArn: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PutMpaConfigurationResponse" });
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1274,11 +1524,19 @@ function __c13(j: number): any {
       ).annotate({ identifier: "SendPhoneNumberVerificationRequest" });
   }
 }
-function __c14(j: number): any {
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ Status: S.optional(S.String) })).annotate({
+        identifier: "SendPhoneNumberVerificationResponse",
+      });
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ AccountId: S.String, PrimaryEmail: SensitiveString }).pipe(
+        S.Struct({ AccountId: S.optional(S.String), PrimaryEmail: SensitiveString }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/startPrimaryEmailUpdate" }),
             svc,
@@ -1291,7 +1549,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "StartPrimaryEmailUpdateRequest" });
   }
 }
-function __c15(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1308,21 +1566,26 @@ function __c15(j: number): any {
       ).annotate({ identifier: "VerifyPhoneNumberRequest" });
   }
 }
-function __c16(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ name: S.String, message: SensitiveString })).annotate({
         identifier: "ValidationExceptionField",
       });
     case 1:
-      return S.Array(__S(64, __c16, 0));
+      return S.Array(__S(80, __c20, 0));
   }
 }
-function __c17(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ AccountId: S.String, PrimaryEmail: SensitiveString, Otp: SensitiveString }).pipe(
+        S.Struct({
+          AccountId: S.optional(S.String),
+          PrimaryEmail: SensitiveString,
+          Otp: SensitiveString,
+          RequesterComment: S.optional(SensitiveString),
+        }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/acceptPrimaryEmailUpdate" }),
             svc,
@@ -1333,17 +1596,13 @@ function __c17(j: number): any {
           ),
         ),
       ).annotate({ identifier: "AcceptPrimaryEmailUpdateRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ Status: S.optional(S.String), MpaSessionArn: S.optional(S.String) }),
+      ).annotate({ identifier: "AcceptPrimaryEmailUpdateResponse" });
   }
 }
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({ Status: S.optional(S.String) })).annotate({
-        identifier: "AcceptPrimaryEmailUpdateResponse",
-      });
-  }
-}
-function __c19(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1351,7 +1610,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetRegionOptStatusResponse" });
   }
 }
-function __c20(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1368,7 +1627,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteAlternateContactRequest" });
   }
 }
-function __c21(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -1376,14 +1635,28 @@ function __c21(j: number): any {
       });
   }
 }
-function __c22(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ AccountId: S.optional(S.String), RegionName: S.String }).pipe(
-          T.all(T.Http({ method: "POST", uri: "/disableRegion" }), svc, auth, proto, ver, rules),
+        S.Struct({
+          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+          RequesterComment: S.optional(SensitiveString),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/deleteMpaConfiguration" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
         ),
-      ).annotate({ identifier: "DisableRegionRequest" });
+      ).annotate({ identifier: "DeleteMpaConfigurationRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({ MpaSessionArn: S.optional(S.String) })).annotate({
+        identifier: "DeleteMpaConfigurationResponse",
+      });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

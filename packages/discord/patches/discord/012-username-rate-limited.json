@@ -1,0 +1,36 @@
+{
+  "description": "Type Discord's refusal of a username change past its limit (two per hour). PATCH /users/@me with a new `username` answered 400 `{ code: 50035, message: \"Invalid Form Body\", errors: { username: { _errors: [{ code: \"USERNAME_RATE_LIMIT\", message: \"You are changing your username or Discord Tag too fast. Try again later.\" }] } } }` live on 2026-12-17, the third change within the hour. The matcher pins code 50035 and the body code, so it outranks a bare Invalid Form Body. Alchemy's Bot resource surfaces it on deploy and destroy, and the next deploy or destroy after the window converges.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UsernameRateLimited",
+      "before": "com.discord.api#Discord",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "code": 50035,
+              "body": {
+                "/errors/username/_errors/0/code": "USERNAME_RATE_LIMIT"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UpdateMyUser/errors",
+      "value": [
+        {
+          "target": "com.discord.api#UsernameRateLimited"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "description": "Align schema_validation#SettingsOperationsDelete with distilled cloudflare/schema-validation deleteSettingOperation",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.api_security#DeleteSchemaValidationSettingsOperation/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.api_security#OperationNotFound"
+        }
+      ]
+    }
+  ]
+}

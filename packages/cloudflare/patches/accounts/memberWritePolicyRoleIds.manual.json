@@ -3,23 +3,7 @@
   "patches": [
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.accounts#MembersCreateRequestPoliciesItem/members/id"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.accounts#MembersUpdateRequestPoliciesItem/members/id/traits/smithy.api#required"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.accounts#MembersUpdateRequestRolesItem/members/description/traits/smithy.api#required"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.accounts#MembersUpdateRequestRolesItem/members/name/traits/smithy.api#required"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.accounts#MembersUpdateRequestRolesItem/members/permissions/traits/smithy.api#required"
+      "path": "/shapes/com.cloudflare.accounts#IamRoleInput/members/permissions/traits/smithy.api#required"
     }
   ]
 }

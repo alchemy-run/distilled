@@ -5,6 +5,7 @@
  * import everything from one place, plus {@link Action}: the API 3.0 routing
  * every operation's input carries.
  */
+
 import { makeAnnotation } from "@distilled.cloud/core/trait";
 
 export {

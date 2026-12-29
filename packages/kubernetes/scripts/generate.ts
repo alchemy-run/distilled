@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the
  * Kubernetes Effect SDK.
@@ -7,6 +6,7 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * Input:  .generated-specs/<group>.json  (23 per-API-group models written by
  *         scripts/convert.ts)
  * Output: src/services/<group>.ts  +  src/services/index.ts
+ *         src/unstable-services/<group>.ts + index.ts   (marked smithy.api#unstable)
  *
  * The smithy→SDK compiler and CLI pipeline live in
  * `@distilled.cloud/dev/codegen`; this script is Kubernetes' provider spec.
@@ -17,6 +17,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * `metadata.continue` token predates the v0 pagination heuristics, and v0
  * emitted every list op as a plain operation — v1 mirrors that.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
@@ -75,17 +77,15 @@ const kubernetesSpec: SdkSpec = {
   ],
 
   // Sensitive strings (secret/password-named fields in volume sources etc.):
-  // the schema member carries T.SensitiveValue; the REST protocol delivers
-  // Redacted values and accepts string | Redacted on input.
+  // the schema member carries T.SensitiveValue; the protocol wraps decoded
+  // values in Redacted and unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
   memberTsType: (m, tsRef) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : MERGE_PATCH_TRAIT in m.traits && !m.target.startsWith("smithy.api#")
-        ? `T.MergePatch<${tsRef(m.target)}>`
-        : undefined,
+    MERGE_PATCH_TRAIT in m.traits && !m.target.startsWith("smithy.api#")
+      ? `T.MergePatch<${tsRef(m.target)}>`
+      : undefined,
 
   // Swagger 2.0 has no oneOf/anyOf, so unions should not occur; kept as a
   // safe default (opaque schema + TS type union) should the spec grow any.
@@ -97,7 +97,7 @@ const kubernetesSpec: SdkSpec = {
   operationDecl: {
     contextType: "KubernetesOpContext",
     commonErrorType: "KubernetesOpError",
-    commonErrorClasses: ["UnknownKubernetesError"],
+    serviceErrors: "KubernetesServiceErrors",
     protocol: "KubernetesProtocol",
     retry: "Retry.Retry",
   },
@@ -118,6 +118,7 @@ runGeneratorCli({
   description: "Generate the Kubernetes Effect SDK from the Smithy models",
   convert: () => import("./convert.ts"),
   root: `${import.meta.dirname}/..`,
+  unstableOutDir: "src/unstable-services",
   // patches/ holds Swagger-document patches consumed by scripts/convert.ts;
   // there is no smithy-model patch chain.
   patchesDir: false,

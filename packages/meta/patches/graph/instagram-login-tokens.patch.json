@@ -1,0 +1,56 @@
+{
+  "description": "Instagram Login's token exchange and refresh. The node specs describe them as nodes (`IGAccessTokenForIGOnlyAPI`, `IGRefreshAccessTokenForIGOnlyAPI`), so the operations read `GET /{ig_access_token_for_ig_only_api_id}` and `GET /{ig_refresh_access_token_for_ig_only_api_id}`. Instagram serves them at fixed paths with no id: `GET https://graph.instagram.com/access_token?grant_type=ig_exchange_token&client_secret=…&access_token=…` and `GET https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=…` (https://developers.facebook.com/documentation/instagram-platform/reference/access_token, https://developers.facebook.com/documentation/instagram-platform/reference/refresh_access_token). Both answer `{ access_token, token_type, expires_in }`, the fields the node specs list, but their `return` type (`AccessToken`, `RefreshAccessToken`) names no node, so the response was a free-form map; it now has those fields, and `access_token` is sensitive.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#GetIGAccessTokenForIGOnlyAPI/traits/smithy.api#http/uri",
+      "value": "/access_token"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.meta.business#GetIGAccessTokenForIGOnlyAPIRequest/members/ig_access_token_for_ig_only_api_id"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#GetIGAccessTokenForIGOnlyAPIResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "access_token": {
+            "target": "smithy.api#String",
+            "traits": { "smithy.api#sensitive": {} }
+          },
+          "token_type": { "target": "smithy.api#String" },
+          "expires_in": { "target": "smithy.api#Integer" }
+        },
+        "traits": { "smithy.api#output": {} }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#GetIGRefreshAccessTokenForIGOnlyAPI/traits/smithy.api#http/uri",
+      "value": "/refresh_access_token"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.meta.business#GetIGRefreshAccessTokenForIGOnlyAPIRequest/members/ig_refresh_access_token_for_ig_only_api_id"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#GetIGRefreshAccessTokenForIGOnlyAPIResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "access_token": {
+            "target": "smithy.api#String",
+            "traits": { "smithy.api#sensitive": {} }
+          },
+          "token_type": { "target": "smithy.api#String" },
+          "expires_in": { "target": "smithy.api#Integer" },
+          "permissions": { "target": "smithy.api#String" }
+        },
+        "traits": { "smithy.api#output": {} }
+      }
+    }
+  ]
+}

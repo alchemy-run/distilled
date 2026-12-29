@@ -14,6 +14,7 @@
  *
  * @see {@link file://./graphql.ts} for the algebra, compiler, and transport.
  */
+
 import {
   filterQuery,
   flatMapQuery,
@@ -26,7 +27,13 @@ import {
 } from "./graphql.ts";
 
 export type Query<Value, Error = never> = QueryType<Value, Error>;
-export type { PlanError, QueryError, UnwrapPlan } from "./graphql.ts";
+export type {
+  OpaqueScalar,
+  PlanError,
+  QueryError,
+  UnwrapOpaqueScalar,
+  UnwrapPlan,
+} from "./graphql.ts";
 
 export const Query = {
   fn: queryFn,

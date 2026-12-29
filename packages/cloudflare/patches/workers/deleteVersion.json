@@ -1,0 +1,17 @@
+{
+  "description": "Align workers#BetaWorkersVersionsDelete with distilled cloudflare/workers deleteBetaWorkerVersion",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#DeleteVersion/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#WorkerNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers#WorkerVersionNotFound"
+        }
+      ]
+    }
+  ]
+}

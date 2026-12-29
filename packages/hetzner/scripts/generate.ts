@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the
  * Hetzner Cloud Effect SDK.
@@ -21,6 +20,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * the barrel exports them camelCased
  * (`floatingIpActions.assignFloatingIp`).
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,
@@ -56,16 +57,12 @@ const spec: SdkSpec = {
   ],
 
   // Sensitive strings — the `root_password` a Server creation/reset answers
-  // with, and the WireGuard/Rescue credentials alongside them: Redacted on
-  // the way out, `string | Redacted` accepted on the way in (the REST
+  // with, and the WireGuard/Rescue credentials alongside them: Redacted both
+  // ways: decoded values arrive Redacted, and a caller sends Redacted (the REST
   // protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Hetzner's `oneOf` unions — the Load Balancer service/target variants
   // (discriminated by `protocol`/`type`), the primary/secondary Zone
@@ -95,10 +92,7 @@ const spec: SdkSpec = {
   operationDecl: {
     contextType: "HetznerOpContext",
     commonErrorType: "HetznerOpError",
-    // No per-operation error classes: the spec types failures only as the
-    // `4xx`/`5xx` wildcards, so every status rides HetznerOpError and the
-    // protocol picks the class (see src/errors.ts).
-    commonErrorClasses: ["UnknownHetznerError"],
+    serviceErrors: "HetznerServiceErrors",
     protocol: "HetznerProtocol",
     retry: "Retry.Retry",
   },

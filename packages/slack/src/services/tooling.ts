@@ -3,8 +3,13 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { SlackError, SlackRateLimited } from "../errors.ts";
-import { SlackProtocol, type SlackOpError, type SlackOpContext } from "../protocol.ts";
+import { SlackServiceErrors } from "../errors.ts";
+import {
+  SlackPublicProtocol,
+  type SlackPublicOpContext,
+  type SlackOpError,
+  type SlackOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -27,15 +32,15 @@ const TELEMETRY = {
 
 export interface RotateTokenRequest {
   /** The `xoxe` refresh token that was issued along with the old app configuration token. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
 }
 export interface RotateTokenResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** The app configuration token used to access App Manifest APIs */
-  token: string;
+  token: Redacted.Redacted<string>;
   /** Refresh token for this credential */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** ID of the team associated with the access token. */
   team_id: string;
   /** The ID of the user associated with the token. */
@@ -51,12 +56,13 @@ export const rotateToken: API.OperationMethod<
   RotateTokenRequest,
   RotateTokenResponse,
   RotateTokenError,
-  SlackOpContext
+  SlackPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<RotateTokenRequest>,
   output: __S(1, __c0, 1) as any as S.Schema<RotateTokenResponse>,
-  errors: [SlackError, SlackRateLimited],
-  protocol: SlackProtocol,
+  errors: [],
+  serviceErrors: SlackServiceErrors,
+  protocol: SlackPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RotateToken",
@@ -82,7 +88,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          token: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
           refresh_token: S.String.pipe(T.SensitiveValue({})),
           team_id: S.String,
           user_id: S.String,

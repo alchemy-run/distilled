@@ -1,0 +1,13 @@
+{
+  "description": "Align user#SubscriptionsGet with distilled cloudflare/user getSubscription",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.user#ListSubscriptions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

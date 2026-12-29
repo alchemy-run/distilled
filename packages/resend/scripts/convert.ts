@@ -16,6 +16,7 @@
  * `deleteDomain`, ...), spells every other delete the same way, and renames
  * the ids that read poorly as verbNoun (`broadcasts/recipients`).
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { writeModel } from "@distilled.cloud/dev/codegen/models";
@@ -79,6 +80,7 @@ await runOpenApiConvert({
       "POST /suppressions/batch/add": "batchAddSuppressions",
       "POST /suppressions/batch/remove": "batchDeleteSuppressions",
       "POST /webhooks/{webhook_id}/events/{event_id}/replay": "replayWebhookEvent",
+      "POST /security-checks/recheck": "recheckSecurityChecks",
     },
   },
 });

@@ -1,0 +1,9 @@
+{
+  "description": "Make LineItem.subscription optional. Stripe's SDK spec (openapi.spec3.sdk.json) lists it in line_item.required, but the API stopped sending the key in 2025-03-31.basil, when the value moved to parent.subscription_item_details.subscription (https://docs.stripe.com/changelog/basil/2025-03-31/adds-new-parent-field-to-invoicing-objects). The non-SDK spec3.json does not mark it required. Without this, strict response validation fails every invoice line read (distilled#2656, stripe/openapi#217). The member stays for callers that pin an older API version.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.stripe.api#LineItem/members/subscription/traits/smithy.api#required"
+    }
+  ]
+}

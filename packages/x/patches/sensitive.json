@@ -1,0 +1,15 @@
+{
+  "description": "A broadcast source's `stream_key` is a secret: the spec's own description of it reads \"Stream key. A credential: anyone with it can stream to the source.\" (POST /2/sources and GET /2/sources/{id}/stream_key). The converter marks secrets by member name and missed this one, so it decodes as a plain string; mark it sensitive so it decodes as `Redacted`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.x#CreateSourceResponseData/members/stream_key/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSourceStreamKeyResponseData/members/stream_key/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

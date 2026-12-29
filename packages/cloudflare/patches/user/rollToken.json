@@ -1,0 +1,17 @@
+{
+  "description": "Align user#TokensValueUpdate with distilled cloudflare/user putTokenValue",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.user#RollToken/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.user#InvalidRoute"
+        },
+        {
+          "target": "com.cloudflare.user#TokenNotFound"
+        }
+      ]
+    }
+  ]
+}

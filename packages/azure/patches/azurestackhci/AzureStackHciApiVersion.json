@@ -1,0 +1,1325 @@
+{
+  "description": "ARM has not rolled out api-version 2027-01-01 for Microsoft.AzureStackHCI (400 NoRegisteredProviderFound: \"No registered resource provider found for location 'eastus' and API version '2027-01-01' for type 'clusters'. The supported api-versions are '\u2026, 2026-10-01, 2026-10-15-preview, 2026-11-01-preview'\"). Pin every operation to the latest deployed GA version, 2026-10-01. Remove this patch once ARM serves 2027-01-01.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ArcSettingsConsentAndInstallDefaultExtensions/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ArcSettingsConsentAndInstallDefaultExtensions/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ArcSettingsInitializeDisableProcess/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ArcSettingsInitializeDisableProcess/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ArcSettingsReconcile/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ArcSettingsReconcile/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#CapacitySettingsCreateOrUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#CapacitySettingsCreateOrUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdateSummariesOperationGroupCheckHealth/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdateSummariesOperationGroupCheckHealth/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdateSummariesOperationGroupCheckUpdates/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdateSummariesOperationGroupCheckUpdates/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClusterJobsCreateOrUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClusterJobsCreateOrUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersConfigureRemoteSupport/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersConfigureRemoteSupport/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ArcSettingsCreate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ArcSettingsCreate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ArcSettingsCreateIdentity/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ArcSettingsCreateIdentity/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersCreate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersCreate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersCreateIdentity/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersCreateIdentity/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ExtensionsCreate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ExtensionsCreate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ArcSettingsDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ArcSettingsDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#CapacitySettingsDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#CapacitySettingsDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClusterJobsDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClusterJobsDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#DeploymentSettingsDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#DeploymentSettingsDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeDevicesDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeDevicesDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeDeviceJobsDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeDeviceJobsDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachinesDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachinesDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDeploymentSettingsDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDeploymentSettingsDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDisksDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDisksDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDiskJobsDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDiskJobsDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDiskPrivilegedJobsDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDiskPrivilegedJobsDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineGpuJobsDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineGpuJobsDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineGpusDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineGpusDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineJobsDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineJobsDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineNetworkAdapterJobsDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineNetworkAdapterJobsDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineSecuritySettingsOperationsDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineSecuritySettingsOperationsDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineVolumesDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineVolumesDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ExtensionsDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ExtensionsDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#SecuritySettingsDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#SecuritySettingsDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdatesDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdatesDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdateRunsDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdateRunsDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdateSummariesDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdateSummariesDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#DeploymentSettingsCreateOrUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#DeploymentSettingsCreateOrUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeDeviceJobsCreateOrUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeDeviceJobsCreateOrUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeDevicesCreateOrUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeDevicesCreateOrUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDeploymentSettingsCreateOrUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDeploymentSettingsCreateOrUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDiskJobsCreateOrUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDiskJobsCreateOrUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDiskPrivilegedJobsCreateOrUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDiskPrivilegedJobsCreateOrUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDisksCreateOrUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDisksCreateOrUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineGpuJobsCreateOrUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineGpuJobsCreateOrUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineGpusCreateOrUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineGpusCreateOrUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineJobsCreateOrUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineJobsCreateOrUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineNetworkAdapterJobsCreateOrUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineNetworkAdapterJobsCreateOrUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineSecuritySettingsOperationsCreateOrUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineSecuritySettingsOperationsCreateOrUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineVolumesCreateOrUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineVolumesCreateOrUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachinesCreateOrUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachinesCreateOrUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersExtendSoftwareAssuranceBenefit/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersExtendSoftwareAssuranceBenefit/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ExtensionsUpgrade/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ExtensionsUpgrade/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ArcSettingsGeneratePassword/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ArcSettingsGeneratePassword/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ArcSettingsGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ArcSettingsGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#CapacitySettingsGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#CapacitySettingsGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClusterJobsGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClusterJobsGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#DeploymentSettingsGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#DeploymentSettingsGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeDevicesGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeDevicesGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeDeviceJobsGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeDeviceJobsGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachinesGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachinesGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDeploymentSettingsGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDeploymentSettingsGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDisksGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDisksGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDiskJobsGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDiskJobsGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDiskPrivilegedJobsGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDiskPrivilegedJobsGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineGpuJobsGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineGpuJobsGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineGpusGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineGpusGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineJobsGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineJobsGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineNetworkAdaptersGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineNetworkAdaptersGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineNetworkAdapterJobsGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineNetworkAdapterJobsGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineSecuritySettingsOperationsGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineSecuritySettingsOperationsGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineVolumesGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineVolumesGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ExtensionsGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ExtensionsGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#OffersGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#OffersGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#OsImagesGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#OsImagesGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#SecuritySettingsGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#SecuritySettingsGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#SkusGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#SkusGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdatesGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdatesGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdateRunsGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdateRunsGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdateSummariesGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdateSummariesGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ValidatedSolutionRecipesGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ValidatedSolutionRecipesGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ArcSettingsListByCluster/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ArcSettingsListByCluster/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#CapacitySettingsListByClusters/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#CapacitySettingsListByClusters/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersListByResourceGroup/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersListByResourceGroup/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersListBySubscription/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersListBySubscription/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClusterJobsList/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClusterJobsList/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#DeploymentSettingsListByClusters/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#DeploymentSettingsListByClusters/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeDeviceJobsListByEdgeDevice/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeDeviceJobsListByEdgeDevice/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeDevicesList/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeDevicesList/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachinesListByResourceGroup/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachinesListByResourceGroup/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachinesListBySubscription/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachinesListBySubscription/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDeploymentSettingsListByEdgeMachine/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDeploymentSettingsListByEdgeMachine/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDiskJobsList/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDiskJobsList/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDiskPrivilegedJobsList/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDiskPrivilegedJobsList/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDisksList/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineDisksList/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineGpuJobsList/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineGpuJobsList/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineGpusList/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineGpusList/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineJobsList/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineJobsList/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineNetworkAdapterJobsList/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineNetworkAdapterJobsList/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineNetworkAdaptersList/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineNetworkAdaptersList/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineSecuritySettingsOperationsListByEdgeMachine/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineSecuritySettingsOperationsListByEdgeMachine/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineVolumesList/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachineVolumesList/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ExtensionsListByArcSetting/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ExtensionsListByArcSetting/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#OffersListByCluster/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#OffersListByCluster/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#OffersListByPublisher/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#OffersListByPublisher/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#OperationsList/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#OperationsList/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#OsImagesListBySubscriptionLocationResource/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#OsImagesListBySubscriptionLocationResource/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#SecuritySettingsListByClusters/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#SecuritySettingsListByClusters/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#SkusListByOffer/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#SkusListByOffer/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdateRunsList/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdateRunsList/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdateSummariesList2/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdateSummariesList2/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdatesList/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdatesList/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ValidatedSolutionRecipesListBySubscriptionLocationResource/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ValidatedSolutionRecipesListBySubscriptionLocationResource/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdatesPost/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdatesPost/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdatesPut/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdatesPut/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdateRunsPut/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdateRunsPut/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdateSummariesPut/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdateSummariesPut/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachinesRefreshApplicableUpdates/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachinesRefreshApplicableUpdates/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachinesRefreshSecuritySettings/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachinesRefreshSecuritySettings/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#SecuritySettingsCreateOrUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#SecuritySettingsCreateOrUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersTriggerLogCollection/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersTriggerLogCollection/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ArcSettingsUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ArcSettingsUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#CapacitySettingsUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#CapacitySettingsUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersUpdateSecretsLocations/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersUpdateSecretsLocations/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachinesUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachinesUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ExtensionsUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ExtensionsUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdatesPrepare/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#UpdatesPrepare/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersUploadCertificate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#ClustersUploadCertificate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeDevicesValidate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeDevicesValidate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachinesValidate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#EdgeMachinesValidate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#OwnershipVouchersValidate/traits/smithy.api#http/apiVersion",
+      "value": "2026-10-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurestackhci#OwnershipVouchersValidate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-10-01"
+    }
+  ]
+}

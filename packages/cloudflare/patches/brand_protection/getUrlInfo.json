@@ -1,0 +1,13 @@
+{
+  "description": "Align brand_protection#UrlInfo with distilled cloudflare/brand-protection urlInfoBrandProtection",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.brand_protection#GetUrlInfo/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

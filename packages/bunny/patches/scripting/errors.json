@@ -1,0 +1,385 @@
+{
+  "description": "The spec gives every failure of an Edge Script operation a bare status class, so a caller cannot tell a missing script from a missing variable or secret: all three answer 404 with `ErrorKey` `edgeScript.not_found` and differ only in `Message`. One class per failure, matched on status, `ErrorKey` and, where the key is shared, the message. Observed live 2026-12-18/19 through the generated SDK. EdgeScriptNotFound: 404 `{\"ErrorKey\":\"edgeScript.not_found\",\"Field\":\"EdgeScript\",\"Message\":\"The requested Edge Script was not found\"}` on all 22 operations that take a script `id`, called with a deleted script's id (GET/POST/DELETE /compute/script/{id}, .../code, .../statistics, .../integration, .../deploymentKey/rotate, .../publish, .../publish/{uuid}, .../releases, .../releases/active, and every .../variables and .../secrets route); `listEdgeScriptSecrets` declared no error at all. EdgeScriptVariableNotFound: GET, POST and DELETE /compute/script/{id}/variables/{variableId} on a deleted or unknown variable of a live script -> 404 `edgeScript.not_found`, Message `The requested environment variable was not found`. EdgeScriptSecretNotFound: DELETE /compute/script/{id}/secrets/{secretId} on a deleted or unknown secret -> 404 `edgeScript.not_found`, Message `The requested secret was not found`; POST to the same path -> 400 `{\"ErrorKey\":\"script.secret_not_found\",\"Field\":\"secretId\",...}`. EdgeScriptSecretAlreadyExists: POST /compute/script/{id}/secrets with a name the script already has -> 400 `{\"ErrorKey\":\"script.duplicated_secret\",\"Field\":\"Name\",\"Message\":\"Secret with the same name already exists\"}`. EdgeScriptIntegrationNotConnected: DELETE /compute/script/{id}/integration on a script with no repository -> 400 `{\"ErrorKey\":\"script.integration_not_connected\",\"Field\":\"Integration\",...}`. LinkedPullZoneNameTaken: POST /compute/script with `CreateLinkedPullZone: true` and a `LinkedPullZoneName` in use -> 400 `{\"ErrorKey\":\"script.validation\",\"Field\":\"Name\",\"Message\":\"The pull zone name is already taken. (Parameter 'Name')\"}`. Left on the status classes: `getActiveEdgeScriptRelease` on a script with no release answers 404 with an empty body (NotFound), `publishEdgeScriptReleaseByUuid` with an unknown uuid answers 400 with an empty body (BadRequest), and 400 `model.invalid` (an empty variable name) stays BadRequest.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#EdgeScriptNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "`edgeScript.not_found`: no Edge Script has this id, or it was deleted.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/ErrorKey": "edgeScript.not_found"
+              },
+              "message": "The requested Edge Script was not found"
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#EdgeScriptVariableNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "`edgeScript.not_found`: the Edge Script exists, and has no environment variable with this id.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/ErrorKey": "edgeScript.not_found"
+              },
+              "message": "The requested environment variable was not found"
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#EdgeScriptSecretNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The Edge Script exists, and has no secret with this id. Deleting answers 404 `edgeScript.not_found`, updating answers 400 `script.secret_not_found`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/ErrorKey": "edgeScript.not_found"
+              },
+              "message": "The requested secret was not found"
+            },
+            {
+              "status": 400,
+              "body": {
+                "/ErrorKey": "script.secret_not_found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#EdgeScriptSecretAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "`script.duplicated_secret`: the Edge Script already has a secret with this name.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/ErrorKey": "script.duplicated_secret"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["AlreadyExistsError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#EdgeScriptIntegrationNotConnected",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "`script.integration_not_connected`: the Edge Script is not connected to a GitHub repository.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/ErrorKey": "script.integration_not_connected"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#LinkedPullZoneNameTaken",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "`script.validation`: `CreateLinkedPullZone` was set and another pull zone already has `LinkedPullZoneName`. Pull zone names are global.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/ErrorKey": "script.validation"
+              },
+              "message": {
+                "includes": "pull zone name is already taken"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["AlreadyExistsError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#GetEdgeScriptCodeEndpointGetCode/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#UploadEdgeScriptCodeEndpointSetCode/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#GetEdgeScriptByIdEndpointGetEdgeScriptById/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#UpdateEdgeScriptEndpointUpdate/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#DeleteEdgeScriptEndpointDelete/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#DisconnectEdgeScriptIntegrationEndpointDisconnect/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#EdgeScriptStatisticsEndpointGetEdgeScriptStatisticsEndpoint/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#RotateEdgeScriptDeploymentKeyEndpointRotateEdgeScriptDeploymentKey/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#AddEdgeScriptVariableEndpointAddEdgeScriptVariable/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#GetEdgeScriptVariableEndpointGetVariable/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#UpdateEdgeScriptVariableEndpointUpdateVariable/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#DeleteEdgeScriptVariableEndpointDeleteVariable/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#UpsertEdgeScriptVariableEndpointUpsertEdgeScriptVariable/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#AddEdgeScriptSecretEndpointAddEdgeScriptSecret/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#UpsertEdgeScriptSecretEndpointUpsertEdgeScriptSecret/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#UpdateEdgeScriptSecretEndpointUpdateEdgeScriptSecret/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#DeleteEdgeScriptSecretEndpointDeleteSecret/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#GetEdgeScriptActiveReleaseEndpointGetCurrentlyActiveReleaseEndpoint/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#GetEdgeScriptReleaseEndpointGetReleases/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#PublishEdgeScriptReleaseEndpointPublish/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#PublishEdgeScriptReleaseEndpointPublish2/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#ListEdgeScriptSecretsEndpointListEdgeScriptSecrets/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.scripting#EdgeScriptNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#GetEdgeScriptVariableEndpointGetVariable/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptVariableNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#UpdateEdgeScriptVariableEndpointUpdateVariable/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptVariableNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#DeleteEdgeScriptVariableEndpointDeleteVariable/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptVariableNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#UpdateEdgeScriptSecretEndpointUpdateEdgeScriptSecret/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptSecretNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#DeleteEdgeScriptSecretEndpointDeleteSecret/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptSecretNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#AddEdgeScriptSecretEndpointAddEdgeScriptSecret/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptSecretAlreadyExists"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#DisconnectEdgeScriptIntegrationEndpointDisconnect/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#EdgeScriptIntegrationNotConnected"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#CreateEdgeScriptEndpointAddScript/errors/-",
+      "value": {
+        "target": "net.bunny.scripting#LinkedPullZoneNameTaken"
+      }
+    }
+  ]
+}

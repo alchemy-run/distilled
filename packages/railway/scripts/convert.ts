@@ -1,5 +1,6 @@
 #!/usr/bin/env -S node --conditions=bun
 /** Compile the complete mirrored GraphQL schema, then apply field error contracts. */
+
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import {
@@ -12,13 +13,17 @@ import { resolveSpecPath } from "../../dev/src/codegen/spec-path.ts";
 import { applyGraphQLTelemetry, providerDefaults } from "../../dev/src/codegen/telemetry.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
-const source = resolveSpecPath(root, "specs/spec-mirror-railway/specs/schema.json");
-const model = convertGraphQLClient(JSON.parse(await fs.readFile(source, "utf8")), {
+const readSpec = async (file: string) =>
+  JSON.parse(
+    await fs.readFile(resolveSpecPath(root, `specs/spec-mirror-railway/specs/${file}`), "utf8"),
+  );
+const model = convertGraphQLClient(await readSpec("schema.json"), {
   scalars: {
     DateTime: "string",
     BigInt: "string",
     SpendCommitmentFeatureId: "string",
   },
+  scalarSchemas: { EnvironmentConfig: await readSpec("environment.schema.json") },
 });
 const patches = await applyRfc6902Files(
   model,

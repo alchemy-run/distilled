@@ -1,0 +1,100 @@
+{
+  "description": "Three 2xx bodies the spec declares no schema for, so the operations returned nothing. Observed live (2026-12-19): `POST /dnszone` answers 201 with the created zone, the same object `GET /dnszone/{id}` returns (`Id`, `Domain`, `Records` holding any records sent with the request, `Nameserver1`, ...), and without it a caller has to resolve the domain again to learn the new zone's id; `POST /dnszone/checkavailability` and `POST /storagezone/checkavailability` answer 200 `{\"Available\":true}` for a free name and `{\"Available\":false}` for a taken one (the spec's response description says \"Returns the model determinining if the zone is available or not\" and gives no model). 2xx bodies the spec does not describe (live, 2026-12-19). `POST /pullzone` declares 201 with no content, but answers 201 with the new zone as a full `PullZoneModel` (the same 171 keys `GET /pullzone/{id}` returns), which is the only place a caller learns the new zone's `Id`. `POST /pullzone/{pullZoneId}/edgerules/addOrUpdate` declares 201 with no content, but answers 201 with the saved rule, key for key an `EdgeRuleV2Model` (`Guid`, `ActionType`, `ActionParameter1`-`3`, `Triggers`, `ExtraActions`, `TriggerMatchingType`, `Description`, `Enabled`, `OrderIndex`, `ReadOnly`); the `Guid` is what the delete and enable calls take. `POST /pullzone/checkavailability` declares 200 with no content, but answers `{\"Available\": true}` for a free name and `{\"Available\": false}` for a taken one. `GET /billing` returns four numbers `BillingModel` lacks: `MonthlyChargesLiveEncoding`, `MonthlyLiveEncodingSDSeconds`, `MonthlyLiveEncodingHDSeconds` and `MonthlyLiveEncoding4KSeconds` (all `0` on the probed account, so modeled as doubles like the other charges; a strict response check rejects the body without them). The three availability checks (pull zone, DNS zone, storage zone) answer the same body and share `ZoneAvailabilityModel`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#ZoneAvailabilityModel",
+      "value": {
+        "type": "structure",
+        "members": {
+          "Available": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Whether the name is free to use"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.core#DnsZonePublicAdd/output/target",
+      "value": "net.bunny.core#DnsZoneModel"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.core#DnsZonePublicCheckAvailability/output/target",
+      "value": "net.bunny.core#ZoneAvailabilityModel"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.core#StorageZonePublicCheckAvailability/output/target",
+      "value": "net.bunny.core#ZoneAvailabilityModel"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicAdd/output",
+      "before": "errors",
+      "value": {
+        "target": "net.bunny.core#PullZoneModel"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicAddEdgeRule/output",
+      "before": "errors",
+      "value": {
+        "target": "net.bunny.core#EdgeRuleV2Model"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicCheckAvailability/output",
+      "before": "errors",
+      "value": {
+        "target": "net.bunny.core#ZoneAvailabilityModel"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#BillingModel/members/MonthlyChargesLiveEncoding",
+      "value": {
+        "target": "smithy.api#Double",
+        "traits": {
+          "smithy.api#documentation": "The live encoding charges of the current month"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#BillingModel/members/MonthlyLiveEncodingSDSeconds",
+      "value": {
+        "target": "smithy.api#Double",
+        "traits": {
+          "smithy.api#documentation": "The seconds of SD live encoding in the current month"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#BillingModel/members/MonthlyLiveEncodingHDSeconds",
+      "value": {
+        "target": "smithy.api#Double",
+        "traits": {
+          "smithy.api#documentation": "The seconds of HD live encoding in the current month"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#BillingModel/members/MonthlyLiveEncoding4KSeconds",
+      "value": {
+        "target": "smithy.api#Double",
+        "traits": {
+          "smithy.api#documentation": "The seconds of 4K live encoding in the current month"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "description": "Align load_balancers#PoolsReferencesGet with distilled cloudflare/load-balancers getPoolReference",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.load_balancers#ListPoolReferences/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

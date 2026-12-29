@@ -5,6 +5,8 @@
  * `Credentials` layer. Each provider under `credential-providers/` builds its
  * layer from this module.
  */
+
+import { refreshing } from "@distilled.cloud/core/token-cache";
 import { Credentials, type ResolvedCredentials } from "@distilled.cloud/s3/Credentials";
 import type { SourceError } from "effect/ConfigProvider";
 import * as Context from "effect/Context";
@@ -21,14 +23,14 @@ import type { RegionName } from "./region.ts";
 export * from "@distilled.cloud/s3/Credentials";
 
 /**
- * AWS credentials as a credential source returns them -- the same shape as
- * `AwsCredentialIdentity` in `@smithy/types`, so identities from the AWS SDK
- * are accepted as they are.
+ * AWS credentials as a credential source returns them. The field names match
+ * `AwsCredentialIdentity` in `@smithy/types`; the secret key and the session
+ * token are `Redacted` from where a source reads them to the signing step.
  */
 export interface AwsCredentialIdentity {
   readonly accessKeyId: string;
-  readonly secretAccessKey: string;
-  readonly sessionToken?: string;
+  readonly secretAccessKey: Redacted.Redacted<string>;
+  readonly sessionToken?: Redacted.Redacted<string>;
   readonly credentialScope?: string;
   readonly accountId?: string;
   /** When the credentials stop being accepted. */
@@ -37,8 +39,8 @@ export interface AwsCredentialIdentity {
 
 export interface AwsCredentials {
   readonly accessKeyId: string;
-  readonly secretAccessKey: string;
-  readonly sessionToken?: string;
+  readonly secretAccessKey: Redacted.Redacted<string>;
+  readonly sessionToken?: Redacted.Redacted<string>;
 }
 
 /**
@@ -83,13 +85,20 @@ export const mock = /*@__PURE__*/ Layer.succeed(
  * so the provider that resolved it supplies the region it authenticated
  * against.
  */
+/**
+ * A secret that is absent or empty. A `Redacted` value is always truthy, so
+ * `!secret` can't tell an empty one apart.
+ */
+export const isBlankSecret = (secret: Redacted.Redacted<string> | undefined): boolean =>
+  secret === undefined || Redacted.value(secret) === "";
+
 export const fromAwsCredentialIdentity = (
   identity: AwsCredentialIdentity,
   region: RegionName,
 ): ResolvedCredentials => ({
   accessKeyId: Redacted.make(identity.accessKeyId),
-  secretAccessKey: Redacted.make(identity.secretAccessKey),
-  sessionToken: identity.sessionToken ? Redacted.make(identity.sessionToken) : undefined,
+  secretAccessKey: identity.secretAccessKey,
+  sessionToken: isBlankSecret(identity.sessionToken) ? undefined : identity.sessionToken,
   region,
   expiration: identity.expiration?.getTime(),
 });
@@ -123,25 +132,29 @@ const CREDENTIAL_REFRESH_WINDOW_MS = 5 * 60 * 1000;
 
 /**
  * Create a credentials effect with lazy resolution and expiration-aware caching.
- * Uses Effect.cachedWithTTL where the TTL is computed from the credentials' expiration.
+ * Credentials are reused until five minutes before they expire, and
+ * concurrent calls on a cold or stale cache share one resolution. Credentials
+ * without an expiration are not cached: they are resolved again on every
+ * call. A resolution that runs past `timeoutMs` (default 60 s) is interrupted
+ * and fails with {@link AwsCredentialProviderError}.
  */
 export const createCachedCredentialsEffect = <E, R>(
   resolve: Effect.Effect<ResolvedCredentials, E, R>,
-): Effect.Effect<ResolvedCredentials, E, R> => {
-  let cachedCreds: ResolvedCredentials | undefined;
-  let expiresAt: number | undefined;
-
-  return Effect.suspend(() => {
-    const now = Date.now();
-    if (cachedCreds && expiresAt && now < expiresAt) {
-      return Effect.succeed(cachedCreds);
-    }
-    return Effect.map(resolve, (creds) => {
-      cachedCreds = creds;
-      expiresAt = creds.expiration ? creds.expiration - CREDENTIAL_REFRESH_WINDOW_MS : undefined;
-      return creds;
-    });
-  });
+  options: { readonly provider?: string; readonly timeoutMs?: number } = {},
+): Effect.Effect<ResolvedCredentials, E | AwsCredentialProviderError, R> => {
+  const provider = options.provider ?? "credentials";
+  return refreshing<ResolvedCredentials, E | AwsCredentialProviderError, R>(
+    resolve,
+    (creds) => (creds.expiration ? creds.expiration - CREDENTIAL_REFRESH_WINDOW_MS : undefined),
+    {
+      ...(options.timeoutMs !== undefined ? { timeoutMs: options.timeoutMs } : {}),
+      onTimeout: (timeoutMs) =>
+        new AwsCredentialProviderError({
+          message: `Resolving credentials from ${provider} timed out after ${timeoutMs / 1000} s.`,
+          provider,
+        }),
+    },
+  );
 };
 
 /**
@@ -174,7 +187,10 @@ export const createLazyProvider = (
     return fromAwsCredentialIdentity(identity, yield* region);
   });
 
-  return Layer.succeed(Credentials, createCachedCredentialsEffect(resolve));
+  return Layer.succeed(
+    Credentials,
+    createCachedCredentialsEffect(resolve, { provider: providerName }),
+  );
 };
 
 export const ssoRegion = (region: string) => Layer.succeed(SsoRegion, region);

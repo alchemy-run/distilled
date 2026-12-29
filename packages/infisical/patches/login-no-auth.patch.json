@@ -1,0 +1,75 @@
+{
+  "description": "The machine-identity login operations mint an access token, and token renew/revoke take the token in the body, so none of them takes credentials: their routes in Infisical's official server register no `verifyAuth` hook (https://github.com/Infisical/infisical/tree/e6ae9cc38208568750cc2e07f9abd72eb97bf695/backend/src/domains/platform/machine-identities/ce/router, e.g. universal-auth-router.ts and identity-access-token-router.ts). The spec gives them no `security`, so this marks them with an empty `smithy.api#auth`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.infisical.api#LoginWithUniversalAuth/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.infisical.api#LoginWithKubernetesAuth/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.infisical.api#LoginWithGcpAuth/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.infisical.api#LoginWithAlicloudAuth/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.infisical.api#LoginWithAwsAuth/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.infisical.api#LoginWithTlsCertAuth/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.infisical.api#LoginWithAzureAuth/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.infisical.api#LoginWithOciAuth/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.infisical.api#LoginWithOidcAuth/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.infisical.api#LoginWithJwtAuth/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.infisical.api#LoginWithSpiffeAuth/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.infisical.api#LoginWithLdapAuth/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.infisical.api#RenewIdentityAccessToken/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.infisical.api#RevokeIdentityAccessToken/traits/smithy.api#auth",
+      "value": []
+    }
+  ]
+}

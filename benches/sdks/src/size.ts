@@ -7,6 +7,7 @@
  * `npm pack --dry-run --offline` reads the package's `files` list locally;
  * it needs `lib/` to exist (`tsc -b`).
  */
+
 import { readdirSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { countOperations } from "./targets.ts";

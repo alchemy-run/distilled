@@ -1,0 +1,20 @@
+{
+  "description": "Align MCP server sync operation and its API errors",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.mcp#SyncServer/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.mcp#McpServerNotFound"
+        },
+        {
+          "target": "com.cloudflare.mcp#Forbidden"
+        },
+        {
+          "target": "com.cloudflare.mcp#McpServerSyncFailure"
+        }
+      ]
+    }
+  ]
+}

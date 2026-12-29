@@ -1,0 +1,98 @@
+{
+  "description": "Fix the file transfer routes the converter cannot read. `GET /files/download` (download_file) answers \"Raw file bytes\" as `application/octet-stream` with no schema, which converted as no output: return the bytes. `POST /files/upload` (upload_file) takes \"Multipart form with one file part named `file`\" but declares the form as `{ type: string }`, which converted as a string body: send a `file` part. Remove the three routes REST cannot carry, which `src/toolbox.ts` implements: `POST /files/bulk-download` answers a multipart stream of file and error parts (boundary `DAYTONA-FILE-BOUNDARY`), `POST /files/bulk-upload` takes indexed `files[i].path` / `files[i].file` parts, and `GET /files/watch` is a `text/event-stream` that does not end. Source: daytona/clients contract/toolbox-openapi.json.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.files#DownloadFileResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          },
+          "contentType": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "Content-Type",
+              "smithy.api#documentation": "Media type of the body, from the response's `Content-Type` header."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.daytona.files#DownloadFile/output",
+      "value": {
+        "target": "com.daytona.files#DownloadFileResponse"
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.daytona.files#UploadFileRequest/members/body"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.files#UploadFileRequest/members/file",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#required": {},
+          "smithy.api#documentation": "The file content, sent as the multipart part named `file`."
+        }
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.daytona.files#Files/operations/13",
+      "value": {
+        "target": "com.daytona.files#WatchFiles"
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.daytona.files#Files/operations/13"
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.daytona.files#Files/operations/3",
+      "value": {
+        "target": "com.daytona.files#BulkUpload"
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.daytona.files#Files/operations/3"
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.daytona.files#Files/operations/2",
+      "value": {
+        "target": "com.daytona.files#BulkDownload"
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.daytona.files#Files/operations/2"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.daytona.files#WatchFiles"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.daytona.files#BulkUpload"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.daytona.files#BulkDownload"
+    }
+  ]
+}

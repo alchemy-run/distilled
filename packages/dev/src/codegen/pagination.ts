@@ -6,7 +6,10 @@
  * against the operation's actual members (degrading to a plain op when it
  * can't work). Both behaviors live here.
  */
+
 import type { PaginatedTrait } from "@distilled.cloud/core/pagination";
+import * as Option from "effect/Option";
+import * as Rec from "effect/Record";
 
 /**
  * Merge an operation-level paginated trait over service-level defaults
@@ -75,9 +78,18 @@ const MODE_STRATEGY: Readonly<Record<string, string>> = {
   single: "paginateSingle",
 };
 
+/** The fields a named strategy requires for a concrete pagination trait. */
+export const strategyFields = (
+  strategy: string,
+  trait: Partial<PaginatedTrait>,
+): readonly PaginationField[] | undefined =>
+  strategy === "paginatePageNumber" && !trait.outputToken
+    ? ["inputToken", "items"]
+    : Option.getOrUndefined(Rec.get(CORE_STRATEGY_FIELDS, strategy));
+
 /** The fields core's `paginateWithDefaults` reads for the trait's mode (default `token`). */
 export const defaultStrategyFields = (trait: Partial<PaginatedTrait>): readonly PaginationField[] =>
-  CORE_STRATEGY_FIELDS[MODE_STRATEGY[trait.mode ?? "token"] ?? "paginateToken"]!;
+  strategyFields(MODE_STRATEGY[trait.mode ?? "token"] ?? "paginateToken", trait)!;
 
 /**
  * Throws when a paginated op's trait lacks a field its strategy reads: the

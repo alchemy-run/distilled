@@ -1,0 +1,20 @@
+{
+  "description": "Align d1#DatabaseGet with distilled cloudflare/d1 getDatabase",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.d1#GetD1/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.d1#InvalidObjectIdentifier"
+        },
+        {
+          "target": "com.cloudflare.d1#DatabaseNotFound"
+        },
+        {
+          "target": "com.cloudflare.d1#UnknownError"
+        }
+      ]
+    }
+  ]
+}

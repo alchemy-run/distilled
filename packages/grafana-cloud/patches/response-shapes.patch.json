@@ -1,0 +1,57 @@
+{
+  "description": "Type the response members the spec leaves as untyped documents. The spec gives `GET /v1/accesspolicies` and `GET /v1/tokens` one response, `AccessPolicyListResponse`, whose `items` are documents, and types an instance's `labels` as a document. Live responses on 2026-12-18 (`GET /v1/accesspolicies?region=<region>`, `GET /v1/tokens?region=<region>`, `GET /instances/{slug}`, `GET /instances?orgSlug=…&includeLabels=true`) answered: access policy items with exactly the members of `AuthAccessPolicy` (`id`, `name`, `displayName`, `orgId`, `realms`, `scopes`, `createdAt`, `source`, `status`), the shape `GET /v1/accesspolicies/{id}` answers; token items with exactly the members of `AuthToken` (`id`, `name`, `displayName`, `accessPolicyId`, `orgId`, `expiresAt`, `firstUsedAt`, `lastUsedAt`, `createdAt`), the shape `GET /v1/tokens/{id}` answers; and instance `labels` as an object of strings, as `StackV1.labels` is typed. `AccessPolicyListResponse` items become `AuthAccessPolicy`, `GET /v1/tokens` gets its own response, `TokenListResponse`, with `AuthToken` items, and `labels` becomes a string map.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.cloud#AccessPolicyListResponseItemsList/member/target",
+      "value": "com.grafana.cloud#AuthAccessPolicy"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#TokenListResponseItemsList",
+      "value": {
+        "type": "list",
+        "member": { "target": "com.grafana.cloud#AuthToken" },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#TokenListResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.grafana.cloud#TokenListResponseItemsList",
+            "traits": { "smithy.api#required": {} }
+          },
+          "metadata": {
+            "target": "com.grafana.cloud#AccessPolicyListResponseMetadata",
+            "traits": { "smithy.api#required": {} }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.cloud#GetTokens/output/target",
+      "value": "com.grafana.cloud#TokenListResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#FormattedApiInstanceLabelsMap",
+      "value": {
+        "type": "map",
+        "key": { "target": "smithy.api#String" },
+        "value": { "target": "smithy.api#String" },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.cloud#FormattedApiInstance/members/labels/target",
+      "value": "com.grafana.cloud#FormattedApiInstanceLabelsMap"
+    }
+  ]
+}

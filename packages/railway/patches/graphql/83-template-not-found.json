@@ -1,0 +1,17 @@
+{
+  "description": "Observed live on 2026-11-11: Query.template for a template that does not exist returned HTTP 200, no data, {\"message\":\"Template not found\",\"path\":[\"template\"],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\"}} (trace ID 12219920009840718349), which decoded as the generic RailwayInternalError. Match 'Template not found' under RailwayNotFound without pinning the GraphQL code (messageIncludes scores 2 above global code-only score 1) and attach RailwayNotFound to Query.template.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/errors/RailwayNotFound/matchers/-",
+      "value": {
+        "messageIncludes": "Template not found"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Query/fields/template/errors/-",
+      "value": "RailwayNotFound"
+    }
+  ]
+}

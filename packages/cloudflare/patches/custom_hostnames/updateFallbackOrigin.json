@@ -1,0 +1,14 @@
+{
+  "description": "Align custom_hostnames#FallbackOriginUpdate with distilled cloudflare/custom-hostnames putFallbackOrigin",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.custom_hostnames#UpdateFallbackOrigin/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.custom_hostnames#SaasAccessNotGranted"
+        }
+      ]
+    }
+  ]
+}

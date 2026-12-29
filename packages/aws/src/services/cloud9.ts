@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -145,24 +146,24 @@ export class TooManyRequestsException
     code: /*@__PURE__*/ S.optional(S.Number),
   }).pipe(C.withThrottlingError, C.withRetryableError) {}
 export type EnvironmentName = string;
-export type EnvironmentDescription = string | redacted.Redacted<string>;
+export type EnvironmentDescription = redacted.Redacted<string>;
 export type ClientRequestToken = string;
 export type InstanceType = string;
 export type SubnetId = string;
 export type ImageId = string;
 export type AutomaticStopTimeMinutes = number;
 export type UserArn = string;
-export type TagKey = string | redacted.Redacted<string>;
-export type TagValue = string | redacted.Redacted<string>;
+export type TagKey = redacted.Redacted<string>;
+export type TagValue = redacted.Redacted<string>;
 export interface Tag {
-  Key: string | redacted.Redacted<string>;
-  Value: string | redacted.Redacted<string>;
+  Key: redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
 }
 export type TagList = Tag[];
 export type ConnectionType = "CONNECT_SSH" | "CONNECT_SSM" | (string & {});
 export interface CreateEnvironmentEC2Request {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   clientRequestToken?: string | undefined;
   instanceType: string;
   subnetId?: string | undefined;
@@ -250,7 +251,7 @@ export type ManagedCredentialsStatus =
 export interface Environment {
   id?: string | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   type: EnvironmentType;
   connectionType?: ConnectionType | undefined;
   arn: string;
@@ -299,17 +300,17 @@ export interface TagResourceRequest {
   Tags: Tag[];
 }
 export interface TagResourceResponse {}
-export type TagKeyList = (string | redacted.Redacted<string>)[];
+export type TagKeyList = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
   ResourceARN: string;
-  TagKeys: (string | redacted.Redacted<string>)[];
+  TagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export type ManagedCredentialsAction = "ENABLE" | "DISABLE" | (string & {});
 export interface UpdateEnvironmentRequest {
   environmentId: string;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   managedCredentialsAction?: ManagedCredentialsAction | undefined;
 }
 export interface UpdateEnvironmentResult {}
@@ -355,6 +356,7 @@ export const createEnvironmentEC2: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateEnvironmentEC2",
@@ -395,6 +397,7 @@ export const createEnvironmentMembership: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateEnvironmentMembership",
@@ -436,6 +439,7 @@ export const deleteEnvironment: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteEnvironment",
@@ -476,6 +480,7 @@ export const deleteEnvironmentMembership: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteEnvironmentMembership",
@@ -517,6 +522,7 @@ export const describeEnvironmentMemberships: API.PaginatedOperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeEnvironmentMemberships",
@@ -562,6 +568,7 @@ export const describeEnvironments: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeEnvironments",
@@ -602,6 +609,7 @@ export const describeEnvironmentStatus: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeEnvironmentStatus",
@@ -647,6 +655,7 @@ export const listEnvironments: API.PaginatedOperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListEnvironments",
@@ -680,6 +689,7 @@ export const listTagsForResource: API.OperationMethod<
   input: __S(64, __c8, 0) as any as S.Schema<ListTagsForResourceRequest>,
   output: __S(65, __c8, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [BadRequestException, InternalServerErrorException, NotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -717,6 +727,7 @@ export const tagResource: API.OperationMethod<
     InternalServerErrorException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -751,6 +762,7 @@ export const untagResource: API.OperationMethod<
     InternalServerErrorException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -791,6 +803,7 @@ export const updateEnvironment: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateEnvironment",
@@ -832,6 +845,7 @@ export const updateEnvironmentMembership: API.OperationMethod<
     NotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateEnvironmentMembership",

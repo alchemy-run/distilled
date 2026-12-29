@@ -1,0 +1,17 @@
+{
+  "description": "Align realtime_kit#WebhooksDeleteWebhook with distilled cloudflare/realtime-kit deleteWebhookWebhook",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#DeleteKitWebhook/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.realtime#RealtimeKitWebhookNotFound"
+        },
+        {
+          "target": "com.cloudflare.realtime#Forbidden"
+        }
+      ]
+    }
+  ]
+}

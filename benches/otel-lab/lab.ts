@@ -1,8 +1,3 @@
-import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { relative } from "node:path";
-import * as Bedrock from "@distilled.cloud/aws/bedrock-runtime";
 /**
  * Telemetry lab (brainstorm). Runs a few real distilled operations against a
  * mocked HttpClient under each telemetry level and records, per scenario:
@@ -13,6 +8,12 @@ import * as Bedrock from "@distilled.cloud/aws/bedrock-runtime";
  *
  *   node --experimental-transform-types --conditions=bun lab.ts
  */
+
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { relative } from "node:path";
+import * as Bedrock from "@distilled.cloud/aws/bedrock-runtime";
 import * as AwsCredentials from "@distilled.cloud/aws/Credentials";
 import * as DynamoDB from "@distilled.cloud/aws/dynamodb";
 import * as AwsEndpoint from "@distilled.cloud/aws/Endpoint";
@@ -32,16 +33,16 @@ import * as Telemetry from "@distilled.cloud/core/telemetry";
 import { TelemetryDebug } from "@distilled.cloud/core/telemetry-debug";
 import * as FlyCredentials from "@distilled.cloud/fly-io/Credentials";
 import * as FlyMachines from "@distilled.cloud/fly-io/machines";
-import * as Compute from "@distilled.cloud/gcp/compute_v1";
-import * as GcpCredentials from "@distilled.cloud/gcp/Credentials";
-import * as Storage from "@distilled.cloud/gcp/storage_v1";
 import * as GitHubCredentials from "@distilled.cloud/github/Credentials";
 import * as GitHubRepos from "@distilled.cloud/github/repos";
+import * as Compute from "@distilled.cloud/google/compute_v1";
+import * as GcpCredentials from "@distilled.cloud/google/Credentials";
+import * as Storage from "@distilled.cloud/google/storage_v1";
 import * as NeonCredentials from "@distilled.cloud/neon/Credentials";
 import * as Neon from "@distilled.cloud/neon/neon";
-import { CredentialsFromToken, GraphQLLive, Railway } from "@distilled.cloud/railway";
+import { CredentialsFromApiToken, GraphQLLive, Railway } from "@distilled.cloud/railway";
 import { encodeEvent } from "@distilled.cloud/s3/eventstream/codec";
-import { serializeInputEvent } from "@distilled.cloud/s3/eventstream/serializer";
+import { serializeInputEventOrThrow } from "@distilled.cloud/s3/eventstream/serializer";
 import * as SlackChat from "@distilled.cloud/slack/chat";
 import * as SlackCredentials from "@distilled.cloud/slack/Credentials";
 import * as StripeCredentials from "@distilled.cloud/stripe/Credentials";
@@ -237,7 +238,7 @@ const providers = Layer.mergeAll(
 
 const railway = Layer.mergeAll(
   GraphQLLive,
-  CredentialsFromToken({ token: Redacted.make("railway-token") }),
+  CredentialsFromApiToken({ token: Redacted.make("railway-token") }),
 );
 
 const aws = Layer.mergeAll(AwsCredentials.mock, Region.of("us-east-1"));
@@ -274,7 +275,7 @@ const converseEvents = await Promise.all(
         metrics: { latencyMs: 560 },
       },
     },
-  ].map((event) => Effect.runPromise(encodeEvent(serializeInputEvent(event)))),
+  ].map((event) => Effect.runPromise(encodeEvent(serializeInputEventOrThrow(event)))),
 );
 
 // The caller reads an S3 object body in its own traced function.

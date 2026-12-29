@@ -35,13 +35,18 @@ const program = Effect.gen(function* () {
 const Live = Layer.mergeAll(
   FetchHttpClient.layer,
   RevenueCat.CredentialsFromEnv,
-  RevenueCat.RevenueCatProtocol,
 );
 
 program.pipe(Effect.provide(Live), Effect.runPromise);
 ```
 
 List operations follow `next_page` with `.pages()` and `.items()`.
+
+## Beta operations
+
+Operations the spec marks `x-release-status: beta` go to
+`@distilled.cloud/revenuecat/unstable/revenuecat`, out of the root export. The current spec marks
+none, so every operation is in the root export.
 
 ## Auth
 

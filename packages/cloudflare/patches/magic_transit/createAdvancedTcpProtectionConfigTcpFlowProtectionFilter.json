@@ -1,0 +1,17 @@
+{
+  "description": "Align ddos_protection#AdvancedTcpProtectionTcpFlowProtectionFiltersCreate with distilled cloudflare/ddos-protection createAdvancedTcpProtectionTcpFlowProtectionFilter",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.magic_transit#CreateAdvancedTcpProtectionConfigTcpFlowProtectionFilter/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.magic_transit#AdvancedTcpProtectionNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.magic_transit#Forbidden"
+        }
+      ]
+    }
+  ]
+}

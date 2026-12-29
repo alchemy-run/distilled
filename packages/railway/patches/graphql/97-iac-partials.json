@@ -1,0 +1,24 @@
+{
+  "description": "Type Environment.iacPartials and IacPartialOwnershipResult.iacPartials, declared JSON, as a map from IaC resource address (`type.name`) to partial name. The schema describes them as \"IaC resource address -> partial name for this environment. '*' is the whole-project owner.\" A live read on 2026-10-18 returned `{}`, and the Railway CLI (src/iac/partial.rs) reads both as `BTreeMap<String, String>`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/types/IacPartials",
+      "value": {
+        "kind": "SCALAR",
+        "description": "IaC resource address (`type.name`) to the partial that owns it. `*` is a whole-project config file.",
+        "scalar": "Readonly<Record<string, string>>"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/types/Environment/fields/iacPartials/type",
+      "value": "IacPartials"
+    },
+    {
+      "op": "replace",
+      "path": "/types/IacPartialOwnershipResult/fields/iacPartials/type",
+      "value": "IacPartials!"
+    }
+  ]
+}

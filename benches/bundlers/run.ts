@@ -8,6 +8,7 @@
  * process. `first` is the first build of a case, `median` the median of the
  * rest. Prints a markdown table and writes `.out/results.json`.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";

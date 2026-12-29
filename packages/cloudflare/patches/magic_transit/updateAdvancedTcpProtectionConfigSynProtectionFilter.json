@@ -1,0 +1,20 @@
+{
+  "description": "Align ddos_protection#AdvancedTcpProtectionSynProtectionFiltersItemsEdit with distilled cloudflare/ddos-protection patchAdvancedTcpProtectionSynProtectionFilterItem",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.magic_transit#UpdateAdvancedTcpProtectionConfigSynProtectionFilter/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.magic_transit#SynProtectionFilterNotFound"
+        },
+        {
+          "target": "com.cloudflare.magic_transit#AdvancedTcpProtectionNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.magic_transit#Forbidden"
+        }
+      ]
+    }
+  ]
+}

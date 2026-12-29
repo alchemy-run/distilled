@@ -19,6 +19,7 @@
  * Output:
  *   ../specs/api-structure.json   the structural schema
  */
+
 import { mkdir, writeFile } from "node:fs/promises";
 
 const APIDOC_URL = "https://pve.proxmox.com/pve-docs/api-viewer/apidoc.js";

@@ -1,0 +1,18 @@
+{
+  "description": "GET …/applications/{application_id}/versions on a missing application returns HTTP 404, code 1609, message {\"error\":\"APPLICATION_NOT_FOUND\"} (live, 2026-11-12); 7003 Could not route as for the other containers routes (shapes in _errors.json).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#ListApplicationVersions/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.cloudflare.containers#InvalidRoute"
+        },
+        {
+          "target": "com.cloudflare.containers#ContainerApplicationNotFound"
+        }
+      ]
+    }
+  ]
+}

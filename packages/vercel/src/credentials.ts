@@ -2,7 +2,7 @@
  * Vercel credentials -- hand-written.
  *
  * The `Credentials` service resolves `{ token, apiBaseUrl }` per request; the
- * protocol layer formats the `Authorization: Bearer <token>` header from it.
+ * protocol formats the `Authorization: Bearer <token>` header from it.
  * The token is a Vercel access token -- personal, team, or an OAuth
  * integration's -- the REST API accepts all of them as bearer tokens.
  *
@@ -11,6 +11,7 @@
  * fields rather than credential state, because a single token routinely spans
  * several teams.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
@@ -27,9 +28,22 @@ export interface Config {
 }
 
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, ConfigError>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
     "VercelCredentials",
   ) {}
+
+/**
+ * The API root of the operations that send no credentials. Default
+ * {@link DEFAULT_API_BASE_URL}; `credentials` and `CredentialsFromEnv` set it
+ * to their `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "VercelApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const apiBaseUrlLayer = (apiBaseUrl: string) =>
+  Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl));
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   // `VERCEL_TOKEN` is what the Vercel CLI and the official SDK read.
@@ -39,19 +53,29 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
   ),
 });
 
-export const CredentialsFromEnv = /*@__PURE__*/ Layer.succeed(
-  Credentials,
-  /*@__PURE__*/ envConfig.pipe(
-    /*@__PURE__*/ Effect.mapError(
-      () =>
-        new ConfigError({
-          message: "VERCEL_TOKEN environment variable is required",
-        }),
+/**
+ * Its configuration is read and checked once, when the layer is built: a
+ * problem there fails the layer with `ConfigError`.
+ */
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
+  /*@__PURE__*/ Effect.map(
+    /*@__PURE__*/ envConfig.pipe(
+      /*@__PURE__*/ Effect.mapError(
+        () =>
+          new ConfigError({
+            message: "VERCEL_TOKEN environment variable is required",
+          }),
+      ),
+      /*@__PURE__*/ Effect.map(({ token, apiBaseUrl }) => ({
+        token: Redacted.make(token),
+        apiBaseUrl,
+      })),
     ),
-    /*@__PURE__*/ Effect.map(({ token, apiBaseUrl }) => ({
-      token: Redacted.make(token),
-      apiBaseUrl,
-    })),
+    (config) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed(config)),
+        apiBaseUrlLayer(config.apiBaseUrl),
+      ),
   ),
 );
 
@@ -59,11 +83,10 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.succeed(
 export const credentials = (config: {
   readonly token: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      token: config.token,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
+}): Layer.Layer<Credentials> => {
+  const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
+  return Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed({ token: config.token, apiBaseUrl })),
+    apiBaseUrlLayer(apiBaseUrl),
   );
+};

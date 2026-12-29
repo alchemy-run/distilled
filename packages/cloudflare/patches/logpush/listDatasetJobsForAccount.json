@@ -1,0 +1,13 @@
+{
+  "description": "Align logpush#DatasetsJobsGetForAccount with distilled cloudflare/logpush getDatasetJobForAccount",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.logpush#GetAccountsAccountIdLogpushDatasetsDatasetIdJobs/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

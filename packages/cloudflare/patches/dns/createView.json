@@ -1,0 +1,14 @@
+{
+  "description": "Align dns#SettingsAccountViewsCreate with distilled cloudflare/dns createSettingAccountView",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.dns#CreateView/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.dns#InternalDnsNotAvailable"
+        }
+      ]
+    }
+  ]
+}

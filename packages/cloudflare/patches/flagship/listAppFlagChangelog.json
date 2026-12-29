@@ -1,0 +1,15 @@
+{
+  "description": "Align flagship#AppsFlagsChangelogList with distilled cloudflare/flagship listAppFlagChangelogs",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.flagship#ListAppFlagChangelog/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "resultInfo.cursors.after",
+        "items": "result"
+      }
+    }
+  ]
+}

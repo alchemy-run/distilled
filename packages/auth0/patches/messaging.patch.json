@@ -1,0 +1,306 @@
+{
+  "description": "Type the email provider, email template, phone provider and phone template errors. Observed live on the test tenant, 2026-12-11: GET and PATCH /emails/provider with no provider answer 404 errorCode inexistent_email_provider ('There is not a configured email provider'; DELETE answers 204); POST /emails/provider when one exists answers 409 errorCode email_provider_conflict ('An email provider is already configured: smtp'); GET, PATCH and PUT /email-templates/{templateName} on a template never configured answer 404 errorCode inexistent_email_template; POST /email-templates for a configured template answers 409 'Template welcome_email already exists.' (no errorCode); GET, PATCH and DELETE /branding/phone/providers/{id} and GET, PATCH, DELETE and PATCH .../reset /branding/phone/templates/{id} on a deleted id answer 404 'Notification Resource not found' (no errorCode); POST /branding/phone/providers when one exists (and a `custom` one with no custom-phone-provider Action, even on an empty tenant) answers 409 'Notification Operation Conflicted'.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#EmailProviderNotConfigured",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The tenant has no email provider: 404 `inexistent_email_provider`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/errorCode": "inexistent_email_provider"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#EmailProviderAlreadyConfigured",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The tenant already has an email provider (a tenant holds one): 409 `email_provider_conflict`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "body": {
+                "/errorCode": "email_provider_conflict"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#EmailTemplateNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The email template was never configured on this tenant: 404 `inexistent_email_template`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/errorCode": "inexistent_email_template"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#EmailTemplateAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The email template is already configured (update it instead): 409 \"Template <name> already exists.\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "message": {
+                "includes": "already exists"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PhoneProviderNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "No phone provider with this id: 404 \"Notification Resource not found\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "includes": "Notification Resource not found"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PhoneProviderAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The tenant already has a phone provider (a tenant holds one), or a `custom` provider has no deployed `custom-phone-provider` Action: 409 \"Notification Operation Conflicted\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "message": {
+                "includes": "Notification Operation Conflicted"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PhoneTemplateNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "No phone template with this id: 404 \"Notification Resource not found\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "includes": "Notification Resource not found"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetProvider/errors/-",
+      "value": {
+        "target": "com.auth0.api#EmailProviderNotConfigured"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchProvider/errors/-",
+      "value": {
+        "target": "com.auth0.api#EmailProviderNotConfigured"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostProvider/errors/-",
+      "value": {
+        "target": "com.auth0.api#EmailProviderAlreadyConfigured"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetEmailTemplatesByTemplateName/errors/-",
+      "value": {
+        "target": "com.auth0.api#EmailTemplateNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchEmailTemplatesByTemplateName/errors/-",
+      "value": {
+        "target": "com.auth0.api#EmailTemplateNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PutEmailTemplatesByTemplateName/errors/-",
+      "value": {
+        "target": "com.auth0.api#EmailTemplateNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostEmailTemplates/errors/-",
+      "value": {
+        "target": "com.auth0.api#EmailTemplateAlreadyExists"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetPhoneProvider/errors/-",
+      "value": {
+        "target": "com.auth0.api#PhoneProviderNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#UpdatePhoneProvider/errors/-",
+      "value": {
+        "target": "com.auth0.api#PhoneProviderNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeletePhoneProvider/errors/-",
+      "value": {
+        "target": "com.auth0.api#PhoneProviderNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#CreatePhoneProvider/errors/-",
+      "value": {
+        "target": "com.auth0.api#PhoneProviderAlreadyExists"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetPhoneTemplate/errors/-",
+      "value": {
+        "target": "com.auth0.api#PhoneTemplateNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#UpdatePhoneTemplate/errors/-",
+      "value": {
+        "target": "com.auth0.api#PhoneTemplateNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeletePhoneTemplate/errors/-",
+      "value": {
+        "target": "com.auth0.api#PhoneTemplateNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ResetPhoneTemplate/errors/-",
+      "value": {
+        "target": "com.auth0.api#PhoneTemplateNotFound"
+      }
+    }
+  ]
+}

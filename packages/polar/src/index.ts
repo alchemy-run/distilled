@@ -18,6 +18,7 @@ export * as T from "./traits.ts";
 export { PolarProtocol, type PolarOpError, type PolarOpContext } from "./protocol.ts";
 export { paginatePolar } from "./pagination.ts";
 export * as Retry from "./retry.ts";
+export * as Webhooks from "./webhooks.ts";
 export * as Services from "./services/index.ts";
 // Operations (and their request/response types) are importable straight off
 // the package root. The service-local typed error classes shadow the

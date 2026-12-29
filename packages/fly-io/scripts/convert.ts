@@ -26,6 +26,7 @@
  * finalizeConvert at the end. `scripts/generate.ts` only compiles
  * `.generated-specs`.
  */
+
 import { ERROR_MATCHERS_TRAIT } from "@distilled.cloud/dev/codegen/openapi";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
@@ -100,7 +101,7 @@ await runOpenApiConvert({
         namespace: "com.flyio.sprites",
         serviceName: "FlySprites",
         successStatuses: ["200", "201", "204"],
-        // 401 on mint is SpritesNotEnabled (message-matched), not the
+        // A 401 "sprites not enabled" is SpritesNotEnabled (message-matched), not the
         // catch-all Unauthorized that defaultErrorStatuses would swallow.
         defaultErrorStatuses: DEFAULT_ERROR_STATUSES.filter((s) => s !== "401"),
         statusToErrorClass: {

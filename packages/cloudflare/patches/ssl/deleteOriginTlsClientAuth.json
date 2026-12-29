@@ -1,0 +1,26 @@
+{
+  "description": "Align origin_tls_client_auth#Delete with distilled cloudflare/origin-tls-client-auth deleteOriginTlsClientAuth",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#DeleteOriginTlsClientAuthZoneCertificate/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#CertificateNotFound"
+        },
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        },
+        {
+          "target": "com.cloudflare.ssl#CertificateAlreadyDeleted"
+        },
+        {
+          "target": "com.cloudflare.ssl#CertificatePendingDeployment"
+        },
+        {
+          "target": "com.cloudflare.ssl#ZoneClientCertConflict"
+        }
+      ]
+    }
+  ]
+}

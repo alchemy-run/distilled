@@ -1,0 +1,17 @@
+{
+  "description": "Align content_scanning#Create with distilled cloudflare/content-scanning createContentScanning",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.content_scan#UpdateContentScan/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.content_scan#ContentScanningNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.content_scan#Forbidden"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "description": "The account-level Access application create/update bodies are an `anyOf` of application types in openapi.json (`access_app_request`); the merged request keeps the End User arm's `destinations` (`access_end_user_destinations`: public and Workers only). The Self Hosted, SSH, VNC, RDP, MCP and MCP portal arms take `access_destinations`, which adds `private` and `via_mcp_server_portal` destinations, so the member is retargeted to `AccessDestinations`. The `policies` items lose two forms the frozen docs page (`api/resources/zero_trust/subresources/access/subresources/applications/methods/create/index.md`, `policies: optional array of object { id, account_id, precedence } or string or object { id, approval_groups, approval_required, 7 more }`) lists: a reference to an existing policy with per-application overrides (`id` plus approval, isolation, purpose-justification and session settings, no `decision`/`include`/`name`), added here as `AccessAppPolicyOverride`; and an inline policy without `name`, which distilled modeled before #2797 (`accessApplicationInlinePolicies.json`: `name` optional, Cloudflare names the policy).",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsAddAnApplicationRequest/members/destinations/target",
+      "value": "com.cloudflare.zero_trust#AccessDestinations"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsUpdateAnAccessApplicationRequest/members/destinations/target",
+      "value": "com.cloudflare.zero_trust#AccessDestinations"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessAppPolicyOverride",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The UUID of the policy",
+              "smithy.api#required": {}
+            }
+          },
+          "precedence": {
+            "target": "smithy.api#Integer"
+          },
+          "approval_groups": {
+            "target": "com.cloudflare.zero_trust#AccessApprovalGroups"
+          },
+          "approval_required": {
+            "target": "smithy.api#Boolean"
+          },
+          "connection_rules": {
+            "target": "com.cloudflare.zero_trust#AccessConnectionRules"
+          },
+          "isolation_required": {
+            "target": "smithy.api#Boolean"
+          },
+          "mfa_config": {
+            "target": "com.cloudflare.zero_trust#AccessMfaConfig"
+          },
+          "purpose_justification_prompt": {
+            "target": "smithy.api#String"
+          },
+          "purpose_justification_required": {
+            "target": "smithy.api#Boolean"
+          },
+          "session_duration": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "A reference to an existing policy with application-specific overrides."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsAddAnApplicationRequestPoliciesItem/members/AccessAppPolicyOverride",
+      "value": {
+        "target": "com.cloudflare.zero_trust#AccessAppPolicyOverride"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsUpdateAnAccessApplicationRequestPoliciesItem/members/AccessAppPolicyOverride",
+      "value": {
+        "target": "com.cloudflare.zero_trust#AccessAppPolicyOverride"
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsAddAnApplicationRequestPoliciesItemCase2/members/name/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsUpdateAnAccessApplicationRequestPoliciesItemCase2/members/name/traits/smithy.api#required"
+    }
+  ]
+}

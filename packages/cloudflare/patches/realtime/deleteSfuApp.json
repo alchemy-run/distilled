@@ -1,0 +1,17 @@
+{
+  "description": "Align calls#SfuDelete with distilled cloudflare/calls deleteSfu",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#DeleteSfuApp/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.realtime#CallsAppNotFound"
+        },
+        {
+          "target": "com.cloudflare.realtime#Forbidden"
+        }
+      ]
+    }
+  ]
+}

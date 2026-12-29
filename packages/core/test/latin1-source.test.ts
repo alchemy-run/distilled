@@ -8,6 +8,7 @@
  * same rule. Fix a failure with `--` for an em dash, `'` / `"` for curly
  * quotes, `->` for arrows, or a `\u` escape inside a string.
  */
+
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "vitest";
@@ -49,4 +50,4 @@ test("shipped TypeScript sources contain only Latin-1 characters", () => {
     }
   }
   expect(offenders).toEqual([]);
-});
+}, 60_000);

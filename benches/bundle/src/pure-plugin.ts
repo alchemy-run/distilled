@@ -1,5 +1,3 @@
-import * as fs from "node:fs/promises";
-import * as path from "node:path";
 /**
  * Minimal port of Alchemy's `packages/alchemy/src/Bundle/PurePlugin.ts`
  * (`alchemy:annotate-pure`), kept dependency-free so the bench does not
@@ -22,6 +20,9 @@ import * as path from "node:path";
  * process-wide anchors cache (each bench build is a fresh process anyway;
  * the warm run measures rolldown, not the plugin cache).
  */
+
+import * as fs from "node:fs/promises";
+import * as path from "node:path";
 import type {
   CallExpression,
   ExportDefaultDeclaration,

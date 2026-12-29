@@ -1,0 +1,20 @@
+{
+  "description": "Align vectorize#IndexesCreate with distilled cloudflare/vectorize createIndex",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.vectorize#CreateVectorize/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.vectorize#IndexAlreadyExists"
+        },
+        {
+          "target": "com.cloudflare.vectorize#IndexInvalidName"
+        },
+        {
+          "target": "com.cloudflare.vectorize#IndexInvalidConfig"
+        }
+      ]
+    }
+  ]
+}

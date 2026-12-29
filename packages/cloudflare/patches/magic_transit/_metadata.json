@@ -1,10 +1,19 @@
 {
-  "description": "Key dictionary / op aliases for magic_transit (mined from distilled)",
+  "description": "Key dictionary for magic_transit (mined from distilled).",
   "patches": [
     {
       "op": "add",
       "path": "/metadata/keyDictionary",
       "value": {
+        "burstSensitivity": "burst_sensitivity",
+        "createdOn": "created_on",
+        "documentationUrl": "documentation_url",
+        "mitigationType": "mitigation_type",
+        "modifiedOn": "modified_on",
+        "perPage": "per_page",
+        "rateSensitivity": "rate_sensitivity",
+        "resultInfo": "result_info",
+        "totalCount": "total_count",
         "accountAppId": "account_app_id",
         "allowNullCipher": "allow_null_cipher",
         "automaticReturnRouting": "automatic_return_routing",
@@ -42,7 +51,6 @@
         "cpuTimeStealMs": "cpu_time_steal_ms",
         "cpuTimeSystemMs": "cpu_time_system_ms",
         "cpuTimeUserMs": "cpu_time_user_ms",
-        "createdOn": "created_on",
         "criticalCelcius": "critical_celcius",
         "currentCelcius": "current_celcius",
         "customRemoteIdentities": "custom_remote_identities",
@@ -196,7 +204,6 @@
         "modifiedInterconnects": "modified_interconnects",
         "modifiedIpsecTunnel": "modified_ipsec_tunnel",
         "modifiedIpsecTunnels": "modified_ipsec_tunnels",
-        "modifiedOn": "modified_on",
         "modifiedRoute": "modified_route",
         "modifiedRoutes": "modified_routes",
         "mountPoint": "mount_point",

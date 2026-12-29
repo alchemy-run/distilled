@@ -1,0 +1,58 @@
+{
+  "description": "Mark the credentials named `..._token` sensitive. `scripts/convert.ts` sets `notSecretNouns: [\"token\"]` because a bare `token` in this spec is an async report's handle, and that also clears the converter's mark on these members. A commerce integration's `partner_access_token` and `partner_refresh_token` (spec: \"Partner access token\", \"Partner refresh token\") are the partner's OAuth tokens, and `x-amz-security-token` in a media upload's `upload_parameters` is the temporary AWS session token for the signed S3 upload.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#AdAccountsSubscriptionsPostRequest/members/partner_access_token/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#AdAccountsSubscriptionsPostRequest/members/partner_refresh_token/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#IntegrationRecord/members/partner_access_token/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#IntegrationRecord/members/partner_refresh_token/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#IntegrationsCommercePostRequest/members/partner_access_token/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#IntegrationsCommercePostRequest/members/partner_refresh_token/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#IntegrationsCommercePatchRequest/members/partner_access_token/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#IntegrationsCommercePatchRequest/members/partner_refresh_token/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#MediaUploadParameters/members/x_amz_security_token/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

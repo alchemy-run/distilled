@@ -1,5 +1,5 @@
 {
-  "description": "Narrow response members to what Resend returns. The spec leaves almost every response member optional and few nullable, so callers had to check fields that are always there. A member is required where resend-node, the maintained official SDK, declares it non-optional and every live response (2026-10-29) carried it, and nullable where resend-node allows null or a live response held null: for example `bcc`, `cc` and `reply_to` are null when unset, `message_id` is null while an email is scheduled, and resend-node types `html`, `text` and `topic_id` as nullable. Domain claims and OAuth grants follow resend-node alone, without a live check: a claim needs the domain held by a second team, a paid feature, and a grant needs an authorized OAuth app. A broadcast recipient's `count` and `clicked_links` stay optional: they appear only for the opened and clicked types.\n\nEvery DNS record a domain returns carries `record`, `name`, `type`, `ttl`, `status` and `value`; the spec marks all of them optional. Live createDomain and getDomain responses (2026-10-29: 30 records across fresh, sending, receiving and tracking domains, in DKIM, SPF, Receiving and Tracking records of types TXT, CNAME and MX, both `not_started` and `verified`) always had all six, `ttl` as a string. They are now required on DomainRecord, which createDomain and getDomain share. `priority` stays optional: only MX records carry it.",
+  "description": "Narrow response members to what Resend returns. The spec leaves almost every response member optional and few nullable, so callers had to check fields that are always there. listEmails items (ListEmailsItem) carry the same required members as getEmail. A member is required where resend-node, the maintained official SDK, declares it non-optional and every live response (2026-10-29) carried it, and nullable where resend-node allows null or a live response held null: for example `bcc`, `cc` and `reply_to` are null when unset, `message_id` is null while an email is scheduled, and resend-node types `html`, `text` and `topic_id` as nullable. Domain claims and OAuth grants follow resend-node alone, without a live check: a claim needs the domain held by a second team, a paid feature, and a grant needs an authorized OAuth app. A broadcast recipient's `count` and `clicked_links` stay optional: they appear only for the opened and clicked types.\n\nEvery DNS record a domain returns carries `record`, `name`, `type`, `ttl`, `status` and `value`; the spec marks all of them optional. Live createDomain and getDomain responses (2026-10-29: 30 records across fresh, sending, receiving and tracking domains, in DKIM, SPF, Receiving and Tracking records of types TXT, CNAME and MX, both `not_started` and `verified`) always had all six, `ttl` as a string. They are now required on DomainRecord, which createDomain and getDomain share. `priority` stays optional: only MX records carry it.\n\nMark CancelAutomationRunResponse's `object`, `id`, and `status` required (live, 2026-12-13). POST /automations/{automation_id}/runs/{run_id}/cancel returned `{\"object\":\"automation_run\",\"id\":\"...\",\"status\":\"cancelled\"}` both when cancelling a running run and when re-cancelling an already-cancelled run, with all three fields present.",
   "patches": [
     {
       "op": "add",
@@ -215,11 +215,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.resend.api#AutomationListItem/members/updated_at/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.resend.api#CreateAutomationResponse/members/object/traits/smithy.api#required",
       "value": {}
     },
@@ -256,11 +251,6 @@
     {
       "op": "add",
       "path": "/shapes/com.resend.api#Automation/members/updated_at/traits/smithy.api#required",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#Automation/members/updated_at/traits/com.distilled.openapi#nullable",
       "value": {}
     },
     {
@@ -605,56 +595,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.resend.api#ListBroadcastsResponseSuccessDataItem/members/audience_id/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#ListBroadcastsResponseSuccessDataItem/members/segment_id/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#ListBroadcastsResponseSuccessDataItem/members/scheduled_at/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#ListBroadcastsResponseSuccessDataItem/members/sent_at/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#GetBroadcastResponseSuccess/members/from/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#GetBroadcastResponseSuccess/members/subject/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#GetBroadcastResponseSuccess/members/reply_to/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#GetBroadcastResponseSuccess/members/preview_text/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#GetBroadcastResponseSuccess/members/scheduled_at/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#GetBroadcastResponseSuccess/members/sent_at/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.resend.api#ListContactPropertiesResponseSuccess/members/object/traits/smithy.api#required",
       "value": {}
     },
@@ -701,11 +641,6 @@
     {
       "op": "add",
       "path": "/shapes/com.resend.api#GetContactPropertyResponseSuccess/members/fallback_value/traits/smithy.api#required",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#GetContactPropertyResponseSuccess/members/fallback_value/traits/com.distilled.openapi#nullable",
       "value": {}
     },
     {
@@ -1014,11 +949,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.resend.api#GetContactTopicsResponseSuccessDataItem/members/description/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.resend.api#GetContactTopicsResponseSuccessDataItem/members/subscription/traits/smithy.api#required",
       "value": {}
     },
@@ -1263,36 +1193,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.resend.api#Email/members/bcc/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#Email/members/cc/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#Email/members/reply_to/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#Email/members/message_id/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#Email/members/html/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#Email/members/text/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.resend.api#ListEmailsResponse/members/object/traits/smithy.api#required",
       "value": {}
     },
@@ -1365,17 +1265,74 @@
     },
     {
       "op": "add",
+      "path": "/shapes/com.resend.api#ListEmailsItem/members/id/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.resend.api#ListEmailsItem/members/message_id/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.resend.api#ListEmailsItem/members/to/traits",
+      "value": {
+        "smithy.api#required": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.resend.api#ListEmailsItem/members/from/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.resend.api#ListEmailsItem/members/created_at/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.resend.api#ListEmailsItem/members/subject/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.resend.api#ListEmailsItem/members/bcc/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.resend.api#ListEmailsItem/members/cc/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.resend.api#ListEmailsItem/members/reply_to/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.resend.api#ListEmailsItem/members/last_event/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.resend.api#ListEmailsItem/members/scheduled_at/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
       "path": "/shapes/com.resend.api#SendEmailResponse/members/id/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.resend.api#UpdateEmailResponseSuccess/members/object/traits/smithy.api#required",
+      "path": "/shapes/com.resend.api#UpdateEmailResponse/members/object/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.resend.api#UpdateEmailResponseSuccess/members/id/traits/smithy.api#required",
+      "path": "/shapes/com.resend.api#UpdateEmailResponse/members/id/traits/smithy.api#required",
       "value": {}
     },
     {
@@ -1929,16 +1886,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.resend.api#ListReceivedEmailsResponseDataItemAttachmentsItem/members/content_id/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#GetReceivedEmailResponseAttachmentsItem/members/content_id/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.resend.api#ListSegmentsResponseSuccess/members/object/traits/smithy.api#required",
       "value": {}
     },
@@ -2384,17 +2331,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.resend.api#Template/members/from/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.resend.api#Template/members/subject/traits/smithy.api#required",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#Template/members/subject/traits/com.distilled.openapi#nullable",
       "value": {}
     },
     {
@@ -2414,11 +2351,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.resend.api#Template/members/text/traits/com.distilled.openapi#nullable",
-      "value": {}
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.resend.api#Template/members/variables/traits",
       "value": {
         "smithy.api#required": {},
@@ -2428,11 +2360,6 @@
     {
       "op": "add",
       "path": "/shapes/com.resend.api#TemplateVariable/members/fallback_value/traits/smithy.api#required",
-      "value": {}
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#TemplateVariable/members/fallback_value/traits/com.distilled.openapi#nullable",
       "value": {}
     },
     {
@@ -3063,6 +2990,21 @@
     {
       "op": "add",
       "path": "/shapes/com.resend.api#DomainRecord/members/value/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.resend.api#CancelAutomationRunResponse/members/object/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.resend.api#CancelAutomationRunResponse/members/id/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.resend.api#CancelAutomationRunResponse/members/status/traits/smithy.api#required",
       "value": {}
     }
   ]

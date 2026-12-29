@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -122,7 +123,7 @@ export class ResourceNotFoundException
       resourceType: S.String,
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -156,9 +157,10 @@ export type FileArn = string;
 export interface FileContent {
   fileArn: string;
 }
-export type SlaName = string | redacted.Redacted<string>;
+export type SlaName = redacted.Redacted<string>;
 export type SlaType = string;
 export type FieldId = string;
+export type FieldName = string;
 export interface EmptyFieldValue {}
 export type FieldValueUnion =
   | {
@@ -199,9 +201,10 @@ export type FieldValueUnion =
 export type SlaFieldValueUnionList = FieldValueUnion[];
 export type TargetSlaMinutes = number;
 export interface SlaInputConfiguration {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   type: string;
   fieldId?: string | undefined;
+  fieldName?: string | undefined;
   targetFieldValues?: FieldValueUnion[] | undefined;
   targetSlaMinutes: number;
 }
@@ -211,8 +214,9 @@ export interface ConnectCaseInputContent {
   caseId: string;
 }
 export interface FieldValue {
-  id: string;
+  id?: string | undefined;
   value: FieldValueUnion;
+  name?: string | undefined;
 }
 export type FieldValueList = FieldValue[];
 export interface CustomInputContent {
@@ -276,10 +280,10 @@ export interface BatchCreateRelatedItemIdentifier {
 }
 export type BatchCreateRelatedItemIdentifierList = BatchCreateRelatedItemIdentifier[];
 export type UserArn = string;
-export type CustomEntity = string | redacted.Redacted<string>;
+export type CustomEntity = redacted.Redacted<string>;
 export type UserUnion =
   | { userArn: string; customEntity?: undefined }
-  | { userArn?: undefined; customEntity: string | redacted.Redacted<string> };
+  | { userArn?: undefined; customEntity: redacted.Redacted<string> };
 export interface BatchCreateRelatedItemRequest {
   domainId: string;
   content: RelatedItemInputContent;
@@ -312,15 +316,16 @@ export interface BatchCreateRelatedItemResponse {
   failedItems: BatchCreateRelatedItemErrorEntry[];
 }
 export type CaseRuleId = string;
+export type CaseRuleName = string;
 export interface CaseRuleIdentifier {
-  id: string;
+  id?: string | undefined;
+  name?: string | undefined;
 }
 export type CaseRuleIdentifierList = CaseRuleIdentifier[];
 export interface BatchGetCaseRuleRequest {
   domainId: string;
   caseRules: CaseRuleIdentifier[];
 }
-export type CaseRuleName = string;
 export type CaseRuleArn = string;
 export type OperandOne = { fieldId: string };
 export interface EmptyOperandValue {}
@@ -417,14 +422,14 @@ export interface BatchGetCaseRuleResponse {
   unprocessedCaseRules?: string[] | undefined;
 }
 export interface FieldIdentifier {
-  id: string;
+  id?: string | undefined;
+  name?: string | undefined;
 }
 export type BatchGetFieldIdentifierList = FieldIdentifier[];
 export interface BatchGetFieldRequest {
   domainId: string;
   fields: FieldIdentifier[];
 }
-export type FieldName = string;
 export type FieldArn = string;
 export type FieldDescription = string;
 export type FieldType = string;
@@ -491,7 +496,7 @@ export interface FieldValueInput {
   value: FieldValueUnion;
 }
 export type FieldValueInputList = FieldValueInput[];
-export type CaseTitle = string | redacted.Redacted<string>;
+export type CaseTitle = redacted.Redacted<string>;
 export type CaseStatus = string;
 export type CustomerProfileArn = string;
 export interface BatchUpdateCaseRequest {
@@ -499,7 +504,7 @@ export interface BatchUpdateCaseRequest {
   cases: BatchUpdateCaseIdentifier[];
   fields: FieldValueInput[];
   performedBy?: UserUnion | undefined;
-  title?: string | redacted.Redacted<string> | undefined;
+  title?: redacted.Redacted<string> | undefined;
   status?: string | undefined;
   customerId?: string | undefined;
   clientToken?: string | undefined;
@@ -522,13 +527,18 @@ export type TemplateId = string;
 export type MutableTagKey = string;
 export type TagValueString = string;
 export type MutableTags = { [key: string]: string | undefined };
+export type TemplateName = string;
 export interface CreateCaseRequest {
   domainId: string;
-  templateId: string;
-  fields: FieldValue[];
+  templateId?: string | undefined;
+  fields?: FieldValue[] | undefined;
   clientToken?: string | undefined;
   performedBy?: UserUnion | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
+  customerId?: string | undefined;
+  title?: redacted.Redacted<string> | undefined;
+  status?: string | undefined;
+  templateName?: string | undefined;
 }
 export type CaseArn = string;
 export interface CreateCaseResponse {
@@ -569,7 +579,8 @@ export interface CreateFieldResponse {
 }
 export type LayoutName = string;
 export interface FieldItem {
-  id: string;
+  id?: string | undefined;
+  name?: string | undefined;
 }
 export type FieldList = FieldItem[];
 export interface FieldGroup {
@@ -598,24 +609,27 @@ export interface CreateLayoutResponse {
   layoutArn: string;
 }
 export type RelatedItemType = string;
+export type IdentifierType = string;
 export interface CreateRelatedItemRequest {
   domainId: string;
   caseId: string;
   type: string;
   content: RelatedItemInputContent;
   performedBy?: UserUnion | undefined;
+  identifierType?: string | undefined;
 }
 export interface CreateRelatedItemResponse {
   relatedItemId: string;
   relatedItemArn: string;
 }
-export type TemplateName = string;
 export type TemplateDescription = string;
 export interface LayoutConfiguration {
   defaultLayout?: string | undefined;
+  defaultLayoutName?: string | undefined;
 }
 export interface RequiredField {
-  fieldId: string;
+  fieldId?: string | undefined;
+  name?: string | undefined;
 }
 export type RequiredFieldList = RequiredField[];
 export type TemplateStatus = string;
@@ -648,11 +662,13 @@ export interface CreateTemplateResponse {
 export interface DeleteCaseRequest {
   domainId: string;
   caseId: string;
+  identifierType?: string | undefined;
 }
 export interface DeleteCaseResponse {}
 export interface DeleteCaseRuleRequest {
   domainId: string;
   caseRuleId: string;
+  identifierType?: string | undefined;
 }
 export interface DeleteCaseRuleResponse {}
 export interface DeleteDomainRequest {
@@ -662,22 +678,26 @@ export interface DeleteDomainResponse {}
 export interface DeleteFieldRequest {
   domainId: string;
   fieldId: string;
+  identifierType?: string | undefined;
 }
 export interface DeleteFieldResponse {}
 export interface DeleteLayoutRequest {
   domainId: string;
   layoutId: string;
+  identifierType?: string | undefined;
 }
 export interface DeleteLayoutResponse {}
 export interface DeleteRelatedItemRequest {
   domainId: string;
   caseId: string;
   relatedItemId: string;
+  identifierType?: string | undefined;
 }
 export interface DeleteRelatedItemResponse {}
 export interface DeleteTemplateRequest {
   domainId: string;
   templateId: string;
+  identifierType?: string | undefined;
 }
 export interface DeleteTemplateResponse {}
 export type FieldIdentifierList = FieldIdentifier[];
@@ -685,8 +705,9 @@ export type NextToken = string;
 export interface GetCaseRequest {
   caseId: string;
   domainId: string;
-  fields: FieldIdentifier[];
+  fields?: FieldIdentifier[] | undefined;
   nextToken?: string | undefined;
+  identifierType?: string | undefined;
 }
 export interface GetCaseResponse {
   fields: FieldValue[];
@@ -773,8 +794,10 @@ export interface GetCaseAuditEventsResponse {
 export interface GetCaseEventConfigurationRequest {
   domainId: string;
 }
+export type AutoIncludeFields = string;
 export interface CaseEventIncludedData {
   fields: FieldIdentifier[];
+  autoIncludeFields?: string | undefined;
 }
 export interface RelatedItemEventIncludedData {
   includeContent: boolean;
@@ -804,6 +827,7 @@ export interface GetDomainResponse {
 export interface GetLayoutRequest {
   domainId: string;
   layoutId: string;
+  identifierType?: string | undefined;
 }
 export interface GetLayoutResponse {
   layoutId: string;
@@ -829,6 +853,7 @@ export interface GetMergeCasesStatusResponse {
 export interface GetTemplateRequest {
   domainId: string;
   templateId: string;
+  identifierType?: string | undefined;
 }
 export interface GetTemplateResponse {
   templateId: string;
@@ -982,7 +1007,7 @@ export interface FileFilter {
 }
 export type SlaStatus = string;
 export interface SlaFilter {
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   status?: string | undefined;
 }
 export interface ConnectCaseFilter {
@@ -1120,7 +1145,7 @@ export interface ContactContent {
 export type SlaTargetTime = Date;
 export type SlaCompletionTime = Date;
 export interface SlaConfiguration {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   type: string;
   status: string;
   fieldId?: string | undefined;
@@ -1252,6 +1277,7 @@ export interface SearchRelatedItemsRequest {
   maxResults?: number | undefined;
   nextToken?: string | undefined;
   filters?: RelatedItemTypeFilter[] | undefined;
+  identifierType?: string | undefined;
 }
 export interface SearchRelatedItemsResponseItem {
   relatedItemId: string;
@@ -1301,8 +1327,12 @@ export interface UntagResourceResponse {}
 export interface UpdateCaseRequest {
   domainId: string;
   caseId: string;
-  fields: FieldValue[];
+  fields?: FieldValue[] | undefined;
   performedBy?: UserUnion | undefined;
+  customerId?: string | undefined;
+  title?: redacted.Redacted<string> | undefined;
+  status?: string | undefined;
+  identifierType?: string | undefined;
 }
 export interface UpdateCaseResponse {}
 export interface UpdateCaseRuleRequest {
@@ -1311,6 +1341,7 @@ export interface UpdateCaseRuleRequest {
   name?: string | undefined;
   description?: string | undefined;
   rule?: CaseRuleDetails | undefined;
+  identifierType?: string | undefined;
 }
 export interface UpdateCaseRuleResponse {}
 export interface UpdateFieldRequest {
@@ -1319,6 +1350,7 @@ export interface UpdateFieldRequest {
   name?: string | undefined;
   description?: string | undefined;
   attributes?: FieldAttributes | undefined;
+  identifierType?: string | undefined;
 }
 export interface UpdateFieldResponse {}
 export interface UpdateLayoutRequest {
@@ -1326,6 +1358,7 @@ export interface UpdateLayoutRequest {
   layoutId: string;
   name?: string | undefined;
   content?: LayoutContent | undefined;
+  identifierType?: string | undefined;
 }
 export interface UpdateLayoutResponse {}
 export interface CommentUpdateContent {
@@ -1335,15 +1368,21 @@ export interface CommentUpdateContent {
 export interface CustomUpdateContent {
   fields: FieldValue[];
 }
+export interface SlaUpdateConfiguration {
+  targetSlaMinutes: number;
+}
+export type SlaUpdateContent = { slaUpdateConfiguration: SlaUpdateConfiguration };
 export type RelatedItemUpdateContent =
-  | { comment: CommentUpdateContent; custom?: undefined }
-  | { comment?: undefined; custom: CustomUpdateContent };
+  | { comment: CommentUpdateContent; custom?: undefined; sla?: undefined }
+  | { comment?: undefined; custom: CustomUpdateContent; sla?: undefined }
+  | { comment?: undefined; custom?: undefined; sla: SlaUpdateContent };
 export interface UpdateRelatedItemRequest {
   domainId: string;
   caseId: string;
   relatedItemId: string;
   content: RelatedItemUpdateContent;
   performedBy?: UserUnion | undefined;
+  identifierType?: string | undefined;
 }
 export interface UpdateRelatedItemResponse {
   relatedItemId: string;
@@ -1365,6 +1404,7 @@ export interface UpdateTemplateRequest {
   status?: string | undefined;
   rules?: TemplateRule[] | undefined;
   tagPropagationConfigurations?: TagPropagationConfiguration[] | undefined;
+  identifierType?: string | undefined;
 }
 export interface UpdateTemplateResponse {}
 export type BatchCreateRelatedItemError =
@@ -1414,6 +1454,7 @@ export const batchCreateRelatedItem: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchCreateRelatedItem",
@@ -1446,6 +1487,7 @@ export const batchGetCaseRule: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetCaseRule",
@@ -1478,6 +1520,7 @@ export const batchGetField: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetField",
@@ -1512,6 +1555,7 @@ export const batchPutFieldOptions: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchPutFieldOptions",
@@ -1570,6 +1614,7 @@ export const batchUpdateCase: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchUpdateCase",
@@ -1590,11 +1635,13 @@ export type CreateCaseError =
  *
  * Creates a case in the specified Cases domain. Case system and custom fields are taken as an array id/value pairs with a declared data types.
  *
+ * You can also set the title, status, and customer profile of the case through the top-level `title`, `status`, and `customerId` parameters. Don't set the same value both at the top level and in `fields`.
+ *
  * When creating a case from a template that has tag propagation configurations, the specified tags are automatically applied to the case.
  *
  * The following field is always required when creating a case:
  *
- * - `title`
+ * - `title` - Provide it in `fields` or through the top-level `title` parameter.
  *
  * The following field may be required depending on the template configuration:
  *
@@ -1616,6 +1663,7 @@ export const createCase: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateCase",
@@ -1652,6 +1700,7 @@ export const createCaseRule: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateCaseRule",
@@ -1688,6 +1737,7 @@ export const createDomain: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateDomain",
@@ -1724,6 +1774,7 @@ export const createField: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateField",
@@ -1766,6 +1817,7 @@ export const createLayout: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateLayout",
@@ -1785,7 +1837,7 @@ export type CreateRelatedItemError =
 /**
  * Creates a related item (comments, tasks, and contacts) and associates it with a case.
  *
- * There's a quota for the number of fields allowed in a Custom type related item. See Connect Customer Cases quotas.
+ * There are quotas for the number of fields that you can add to a Custom type related item and for the number of service level agreements (SLAs) that you can attach to a case. See Connect Customer Cases quotas.
  *
  * **Use cases**
  *
@@ -1832,6 +1884,7 @@ export const createRelatedItem: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateRelatedItem",
@@ -1878,6 +1931,7 @@ export const createTemplate: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateTemplate",
@@ -1922,6 +1976,7 @@ export const deleteCase: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteCase",
@@ -1954,6 +2009,7 @@ export const deleteCaseRule: API.OperationMethod<
     ResourceNotFoundException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteCaseRule",
@@ -1990,6 +2046,7 @@ export const deleteDomain: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDomain",
@@ -2052,6 +2109,7 @@ export const deleteField: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteField",
@@ -2094,6 +2152,7 @@ export const deleteLayout: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteLayout",
@@ -2132,6 +2191,7 @@ export const deleteRelatedItem: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteRelatedItem",
@@ -2176,6 +2236,7 @@ export const deleteTemplate: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteTemplate",
@@ -2192,6 +2253,8 @@ export type GetCaseError =
   | CommonErrors;
 /**
  * Returns information about a specific case if it exists.
+ *
+ * To return all fields on the case, omit `fields` or provide an empty list. For a case with many fields, the response can be large. If you need only some fields, list them in `fields`.
  */
 export const getCase: API.PaginatedOperationMethod<
   GetCaseRequest & RegionInput,
@@ -2209,6 +2272,7 @@ export const getCase: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetCase",
@@ -2243,6 +2307,7 @@ export const getCaseAuditEvents: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetCaseAuditEvents",
@@ -2280,6 +2345,7 @@ export const getCaseEventConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetCaseEventConfiguration",
@@ -2312,6 +2378,7 @@ export const getDomain: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDomain",
@@ -2344,6 +2411,7 @@ export const getLayout: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLayout",
@@ -2386,6 +2454,7 @@ export const getMergeCasesStatus: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetMergeCasesStatus",
@@ -2426,6 +2495,7 @@ export const getTemplate: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetTemplate",
@@ -2459,6 +2529,7 @@ export const listCaseRules: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListCaseRules",
@@ -2498,6 +2569,7 @@ export const listCasesForContact: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListCasesForContact",
@@ -2534,6 +2606,7 @@ export const listDomains: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDomains",
@@ -2572,6 +2645,7 @@ export const listFieldOptions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFieldOptions",
@@ -2610,6 +2684,7 @@ export const listFields: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFields",
@@ -2648,6 +2723,7 @@ export const listLayouts: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListLayouts",
@@ -2685,6 +2761,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -2728,6 +2805,7 @@ export const listTemplates: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTemplates",
@@ -2767,6 +2845,7 @@ export const putCaseEventConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutCaseEventConfiguration",
@@ -2818,6 +2897,7 @@ export const searchAllRelatedItems: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SearchAllRelatedItems",
@@ -2859,6 +2939,7 @@ export const searchCases: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SearchCases",
@@ -2900,6 +2981,7 @@ export const searchRelatedItems: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SearchRelatedItems",
@@ -2970,6 +3052,7 @@ export const startMergeCases: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartMergeCases",
@@ -3002,6 +3085,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -3034,6 +3118,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -3053,6 +3138,8 @@ export type UpdateCaseError =
  * If you provide a value for `PerformedBy.UserArn`, you must also have the connect:DescribeUser permission on the user ARN that you provide.
  *
  * Updates the values of fields on a case. Fields to be updated are received as an array of id/value pairs identical to the `CreateCase` input.
+ *
+ * You can also update the title, status, and customer profile of the case through the top-level `title`, `status`, and `customerId` parameters. Don't set the same value both at the top level and in `fields`.
  *
  * If the case is the secondary case of a merge that is running, the request fails with a `ConflictException`. For more information, see StartMergeCases.
  *
@@ -3074,6 +3161,7 @@ export const updateCase: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateCase",
@@ -3110,6 +3198,7 @@ export const updateCaseRule: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateCaseRule",
@@ -3144,6 +3233,7 @@ export const updateField: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateField",
@@ -3186,6 +3276,7 @@ export const updateLayout: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateLayout",
@@ -3209,6 +3300,8 @@ export type UpdateRelatedItemError =
  *
  * - **Custom** - Update the fields of a custom related item. You can add, modify, and remove fields from a custom related item. There's a quota for the number of fields allowed in a Custom type related item. See Connect Customer Cases quotas.
  *
+ * - **Sla** - Update the target duration (`targetSlaMinutes`) of an SLA. The new deadline counts from the SLA's creation time, not from when you make the update. When you update the SLA, Cases recalculates its status against the new deadline: an open SLA becomes Active or Overdue, and a completed SLA becomes Met or NotMet.
+ *
  * **Important things to know**
  *
  * - When updating a Custom related item, all existing and new fields, and their associated values should be included in the request. Fields not included as part of this request will be removed.
@@ -3227,8 +3320,8 @@ export const updateRelatedItem: API.OperationMethod<
   UpdateRelatedItemError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(817, __c51, 1) as any as S.Schema<UpdateRelatedItemRequest>,
-  output: __S(818, __c51, 2) as any as S.Schema<UpdateRelatedItemResponse>,
+  input: __S(819, __c51, 3) as any as S.Schema<UpdateRelatedItemRequest>,
+  output: __S(820, __c51, 4) as any as S.Schema<UpdateRelatedItemResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3238,6 +3331,7 @@ export const updateRelatedItem: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateRelatedItem",
@@ -3284,6 +3378,7 @@ export const updateTemplate: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateTemplate",
@@ -3386,11 +3481,15 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domainId: S.String.pipe(T.HttpLabel("domainId")),
-          templateId: S.String,
-          fields: __S(913, __c57, 1),
+          templateId: S.optional(S.String),
+          fields: S.optional(__S(913, __c57, 1)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           performedBy: S.optional(__S(896, __c56, 0)),
           tags: S.optional(__S(64, __c4, 0)),
+          customerId: S.optional(S.String),
+          title: S.optional(SensitiveString),
+          status: S.optional(S.String),
+          templateName: S.optional(S.String),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/domains/{domainId}/cases" }),
@@ -3541,6 +3640,7 @@ function __c10(j: number): any {
           type: S.String,
           content: __S(931, __c58, 3),
           performedBy: S.optional(__S(896, __c56, 0)),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/domains/{domainId}/cases/{caseId}/related-items/" }),
@@ -3601,13 +3701,13 @@ function __c12(j: number): any {
 function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ defaultLayout: S.optional(S.String) })).annotate({
-        identifier: "LayoutConfiguration",
-      });
+      return S.suspend(() =>
+        S.Struct({ defaultLayout: S.optional(S.String), defaultLayoutName: S.optional(S.String) }),
+      ).annotate({ identifier: "LayoutConfiguration" });
     case 1:
-      return S.suspend(() => S.Struct({ fieldId: S.String })).annotate({
-        identifier: "RequiredField",
-      });
+      return S.suspend(() =>
+        S.Struct({ fieldId: S.optional(S.String), name: S.optional(S.String) }),
+      ).annotate({ identifier: "RequiredField" });
     case 2:
       return S.Array(__S(209, __c13, 1));
     case 3:
@@ -3625,6 +3725,7 @@ function __c14(j: number): any {
         S.Struct({
           domainId: S.String.pipe(T.HttpLabel("domainId")),
           caseId: S.String.pipe(T.HttpLabel("caseId")),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/domains/{domainId}/cases/{caseId}" }),
@@ -3645,6 +3746,7 @@ function __c15(j: number): any {
         S.Struct({
           domainId: S.String.pipe(T.HttpLabel("domainId")),
           caseRuleId: S.String.pipe(T.HttpLabel("caseRuleId")),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/domains/{domainId}/case-rules/{caseRuleId}" }),
@@ -3682,6 +3784,7 @@ function __c17(j: number): any {
         S.Struct({
           domainId: S.String.pipe(T.HttpLabel("domainId")),
           fieldId: S.String.pipe(T.HttpLabel("fieldId")),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/domains/{domainId}/fields/{fieldId}" }),
@@ -3702,6 +3805,7 @@ function __c18(j: number): any {
         S.Struct({
           domainId: S.String.pipe(T.HttpLabel("domainId")),
           layoutId: S.String.pipe(T.HttpLabel("layoutId")),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/domains/{domainId}/layouts/{layoutId}" }),
@@ -3723,6 +3827,7 @@ function __c19(j: number): any {
           domainId: S.String.pipe(T.HttpLabel("domainId")),
           caseId: S.String.pipe(T.HttpLabel("caseId")),
           relatedItemId: S.String.pipe(T.HttpLabel("relatedItemId")),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({
@@ -3746,6 +3851,7 @@ function __c20(j: number): any {
         S.Struct({
           domainId: S.String.pipe(T.HttpLabel("domainId")),
           templateId: S.String.pipe(T.HttpLabel("templateId")),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/domains/{domainId}/templates/{templateId}" }),
@@ -3766,8 +3872,9 @@ function __c21(j: number): any {
         S.Struct({
           caseId: S.String.pipe(T.HttpLabel("caseId")),
           domainId: S.String.pipe(T.HttpLabel("domainId")),
-          fields: __S(1041, __c65, 1),
+          fields: S.optional(__S(1041, __c65, 1)),
           nextToken: S.optional(S.String),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/domains/{domainId}/cases/{caseId}" }),
@@ -3872,9 +3979,9 @@ function __c23(j: number): any {
 function __c24(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ fields: __S(1041, __c65, 1) })).annotate({
-        identifier: "CaseEventIncludedData",
-      });
+      return S.suspend(() =>
+        S.Struct({ fields: __S(1041, __c65, 1), autoIncludeFields: S.optional(S.String) }),
+      ).annotate({ identifier: "CaseEventIncludedData" });
     case 1:
       return S.suspend(() => S.Struct({ includeContent: S.Boolean })).annotate({
         identifier: "RelatedItemEventIncludedData",
@@ -3927,6 +4034,7 @@ function __c26(j: number): any {
         S.Struct({
           domainId: S.String.pipe(T.HttpLabel("domainId")),
           layoutId: S.String.pipe(T.HttpLabel("layoutId")),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/domains/{domainId}/layouts/{layoutId}" }),
@@ -3988,6 +4096,7 @@ function __c28(j: number): any {
         S.Struct({
           domainId: S.String.pipe(T.HttpLabel("domainId")),
           templateId: S.String.pipe(T.HttpLabel("templateId")),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/domains/{domainId}/templates/{templateId}" }),
@@ -4526,6 +4635,7 @@ function __c43(j: number): any {
           maxResults: S.optional(S.Number),
           nextToken: S.optional(S.String),
           filters: S.optional(__S(648, __c40, 8)),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({
@@ -4628,8 +4738,12 @@ function __c47(j: number): any {
         S.Struct({
           domainId: S.String.pipe(T.HttpLabel("domainId")),
           caseId: S.String.pipe(T.HttpLabel("caseId")),
-          fields: __S(913, __c57, 1),
+          fields: S.optional(__S(913, __c57, 1)),
           performedBy: S.optional(__S(896, __c56, 0)),
+          customerId: S.optional(S.String),
+          title: S.optional(SensitiveString),
+          status: S.optional(S.String),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/domains/{domainId}/cases/{caseId}" }),
@@ -4653,6 +4767,7 @@ function __c48(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           rule: S.optional(__S(1018, __c63, 10)),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/domains/{domainId}/case-rules/{caseRuleId}" }),
@@ -4676,6 +4791,7 @@ function __c49(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           attributes: S.optional(__S(1089, __c68, 1)),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/domains/{domainId}/fields/{fieldId}" }),
@@ -4698,6 +4814,7 @@ function __c50(j: number): any {
           layoutId: S.String.pipe(T.HttpLabel("layoutId")),
           name: S.optional(S.String),
           content: S.optional(__S(149, __c9, 5)),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/domains/{domainId}/layouts/{layoutId}" }),
@@ -4714,18 +4831,26 @@ function __c50(j: number): any {
 function __c51(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({ targetSlaMinutes: S.Number })).annotate({
+        identifier: "SlaUpdateConfiguration",
+      });
+    case 1:
+      return S.Union([/*@__PURE__*/ S.Struct({ slaUpdateConfiguration: __S(816, __c51, 0) })]);
+    case 2:
       return S.Union([
         /*@__PURE__*/ S.Struct({ comment: __S(944, __c59, 0) }),
         /*@__PURE__*/ S.Struct({ custom: __S(948, __c59, 4) }),
+        /*@__PURE__*/ S.Struct({ sla: __S(817, __c51, 1) }),
       ]);
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           domainId: S.String.pipe(T.HttpLabel("domainId")),
           caseId: S.String.pipe(T.HttpLabel("caseId")),
           relatedItemId: S.String.pipe(T.HttpLabel("relatedItemId")),
-          content: __S(816, __c51, 0),
+          content: __S(818, __c51, 2),
           performedBy: S.optional(__S(896, __c56, 0)),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({
@@ -4740,7 +4865,7 @@ function __c51(j: number): any {
           ),
         ),
       ).annotate({ identifier: "UpdateRelatedItemRequest" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           relatedItemId: S.String,
@@ -4769,6 +4894,7 @@ function __c52(j: number): any {
           status: S.optional(S.String),
           rules: S.optional(__S(212, __c13, 4)),
           tagPropagationConfigurations: S.optional(__S(193, __c12, 1)),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/domains/{domainId}/templates/{templateId}" }),
@@ -4876,9 +5002,13 @@ function __c56(j: number): any {
 function __c57(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ id: S.String, value: __S(880, __c55, 0) })).annotate({
-        identifier: "FieldValue",
-      });
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          value: __S(880, __c55, 0),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FieldValue" });
     case 1:
       return S.Array(__S(912, __c57, 0));
   }
@@ -4895,6 +5025,7 @@ function __c58(j: number): any {
           name: SensitiveString,
           type: S.String,
           fieldId: S.optional(S.String),
+          fieldName: S.optional(S.String),
           targetFieldValues: S.optional(__S(946, __c59, 2)),
           targetSlaMinutes: S.Number,
         }),
@@ -5077,9 +5208,9 @@ function __c64(j: number): any {
 function __c65(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ id: S.String })).annotate({
-        identifier: "CaseRuleIdentifier",
-      });
+      return S.suspend(() =>
+        S.Struct({ id: S.optional(S.String), name: S.optional(S.String) }),
+      ).annotate({ identifier: "CaseRuleIdentifier" });
     case 1:
       return S.Array(__S(1040, __c65, 0));
   }

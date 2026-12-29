@@ -1,0 +1,23 @@
+{
+  "description": "Align connectivity#DirectoryServicesUpdate with distilled cloudflare/connectivity updateDirectoryService",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_vpc#UpdateService/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers_vpc#VpcServiceNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers_vpc#VpcServiceNameAlreadyExists"
+        },
+        {
+          "target": "com.cloudflare.workers_vpc#VpcTunnelNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers_vpc#Forbidden"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "description": "Type `sound` and `richContent` of a message. (1) `richContent`: the page says \"Provide an object with key `image` and value of type `string`, which is the image URL\"; Expo's Node client types it `richContent?: { image?: string }` (expo/expo-server-sdk-node src/ExpoClient.ts). (2) `sound`: besides a string or null, the Node client accepts the critical-alert object `{ critical?: boolean; name?: string | null; volume?: number }` (`ExpoPushMessage.sound` in the same file), which the page's table leaves out.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/host.exp.push#Message/members/richContent/target",
+      "value": "host.exp.push#MessageRichContent"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/host.exp.push#MessageRichContent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "image": {
+            "target": "smithy.api#String",
+            "traits": { "smithy.api#documentation": "URL of an image to show in the notification." }
+          }
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/host.exp.push#Message/members/sound/target",
+      "value": "host.exp.push#MessageSound"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/host.exp.push#MessageSound",
+      "value": {
+        "type": "union",
+        "members": {
+          "Case0": { "target": "smithy.api#String" },
+          "Case1": { "target": "host.exp.push#CriticalSound" }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/host.exp.push#CriticalSound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "critical": {
+            "target": "smithy.api#Boolean",
+            "traits": { "smithy.api#documentation": "Play the sound as an iOS critical alert." }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "`default`, or a custom sound file name with its extension.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "volume": {
+            "target": "smithy.api#Double",
+            "traits": { "smithy.api#documentation": "Volume of a critical alert, from 0 to 1." }
+          }
+        }
+      }
+    }
+  ]
+}

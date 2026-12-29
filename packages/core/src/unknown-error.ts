@@ -16,6 +16,7 @@
  * Defined on its own, in core's `base` bundle group, so AWS uses it without
  * loading the REST modules.
  */
+
 import * as Schema from "./schema-lite-typed.ts";
 
 export const UnknownErrorFields = {

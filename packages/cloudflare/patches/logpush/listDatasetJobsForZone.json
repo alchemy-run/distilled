@@ -1,0 +1,13 @@
+{
+  "description": "Align logpush#DatasetsJobsGetForZone with distilled cloudflare/logpush getDatasetJobForZone",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.logpush#GetZonesZoneIdLogpushDatasetsDatasetIdJobs/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

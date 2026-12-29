@@ -1,7 +1,7 @@
 # spec-mirror-entire
 
 A git mirror of the [Entire](https://entire.com) OpenAPI specs: the Core control-plane API
-(`https://us.console.entire.io/api/v1/openapi.json`) and the cell data-plane API
+(`https://us.auth.entire.io/api/v1/openapi.json`) and the cell data-plane API
 (`https://aws-us-east-2.api.entire.io/api/v1/openapi.json`). The specs are fetched and committed as
 JSON files so the repo serves as a versioned snapshot.
 

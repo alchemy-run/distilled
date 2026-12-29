@@ -1,8 +1,3 @@
-import {
-  makeAnnotation,
-  httpSymbol,
-  type HttpTrait as CoreHttpTrait,
-} from "@distilled.cloud/core/trait";
 /**
  * Supabase SDK trait surface -- hand-written.
  *
@@ -12,7 +7,12 @@ import {
  * OpenAPI-sourced extras (sensitive values, bare-payload responses) come
  * from `core/protocol-rest`.
  */
-import type * as Redacted from "effect/Redacted";
+
+import {
+  makeAnnotation,
+  httpSymbol,
+  type HttpTrait as CoreHttpTrait,
+} from "@distilled.cloud/core/trait";
 
 export {
   Body,
@@ -48,12 +48,6 @@ export {
   rawResponseSymbol,
   rawResponseRootSymbol,
 } from "@distilled.cloud/core/protocol-rest";
-
-/**
- * TS-facing type of a sensitive string member: decoded values arrive as
- * `Redacted`, inputs accept either form (unwrapped before serialization).
- */
-export type Sensitive = string | Redacted.Redacted<string>;
 
 /**
  * Core's `HttpTrait` widened with `"form-urlencoded"`: core `buildRequest`

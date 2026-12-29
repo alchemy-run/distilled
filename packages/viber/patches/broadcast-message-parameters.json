@@ -1,0 +1,103 @@
+{
+  "description": "broadcast_message \"uses the same parameters as the `send` REST API method\", with `broadcast_list` in place of `receiver` (https://developers.viber.com/docs/api/rest-bot-api/#broadcast-message), but the page shows one sample, a rich media message, so the converter gives it only that sample's members. Give it send_message's members (every message type, the sender, the keyboard, the tracking data), each as optional as it is on send_message, and mark `broadcast_list` required: \"This mandatory parameter defines the recipients for the message. Every user must be subscribed and have a valid user id. The maximum list length is 300 receivers.\" The sample's own shapes for the sender and the rich media give way to send_message's.",
+  "patches": [
+    { "op": "remove", "path": "/shapes/com.viber.chatapi#BroadcastMessageRequestSender" },
+    { "op": "remove", "path": "/shapes/com.viber.chatapi#BroadcastMessageRequestRichMedia" },
+    {
+      "op": "remove",
+      "path": "/shapes/com.viber.chatapi#BroadcastMessageRequestRichMediaButtonsList"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.viber.chatapi#BroadcastMessageRequestRichMediaButtonsItem"
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.viber.chatapi#SendMessageRequest/members/sender",
+      "path": "/shapes/com.viber.chatapi#BroadcastMessageRequest/members/sender"
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.viber.chatapi#SendMessageRequest/members/min_api_version",
+      "path": "/shapes/com.viber.chatapi#BroadcastMessageRequest/members/min_api_version"
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.viber.chatapi#SendMessageRequest/members/tracking_data",
+      "path": "/shapes/com.viber.chatapi#BroadcastMessageRequest/members/tracking_data"
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.viber.chatapi#SendMessageRequest/members/type",
+      "path": "/shapes/com.viber.chatapi#BroadcastMessageRequest/members/type"
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.viber.chatapi#SendMessageRequest/members/text",
+      "path": "/shapes/com.viber.chatapi#BroadcastMessageRequest/members/text"
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.viber.chatapi#SendMessageRequest/members/media",
+      "path": "/shapes/com.viber.chatapi#BroadcastMessageRequest/members/media"
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.viber.chatapi#SendMessageRequest/members/thumbnail",
+      "path": "/shapes/com.viber.chatapi#BroadcastMessageRequest/members/thumbnail"
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.viber.chatapi#SendMessageRequest/members/size",
+      "path": "/shapes/com.viber.chatapi#BroadcastMessageRequest/members/size"
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.viber.chatapi#SendMessageRequest/members/duration",
+      "path": "/shapes/com.viber.chatapi#BroadcastMessageRequest/members/duration"
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.viber.chatapi#SendMessageRequest/members/file_name",
+      "path": "/shapes/com.viber.chatapi#BroadcastMessageRequest/members/file_name"
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.viber.chatapi#SendMessageRequest/members/contact",
+      "path": "/shapes/com.viber.chatapi#BroadcastMessageRequest/members/contact"
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.viber.chatapi#SendMessageRequest/members/location",
+      "path": "/shapes/com.viber.chatapi#BroadcastMessageRequest/members/location"
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.viber.chatapi#SendMessageRequest/members/sticker_id",
+      "path": "/shapes/com.viber.chatapi#BroadcastMessageRequest/members/sticker_id"
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.viber.chatapi#SendMessageRequest/members/rich_media",
+      "path": "/shapes/com.viber.chatapi#BroadcastMessageRequest/members/rich_media"
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.viber.chatapi#SendMessageRequest/members/keyboard",
+      "path": "/shapes/com.viber.chatapi#BroadcastMessageRequest/members/keyboard"
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.viber.chatapi#SendMessageRequest/members/alt_text",
+      "path": "/shapes/com.viber.chatapi#BroadcastMessageRequest/members/alt_text"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.viber.chatapi#BroadcastMessageRequest/members/broadcast_list/traits",
+      "value": {
+        "smithy.api#documentation": "The recipients of the message: every one must be subscribed and have a valid user id. Max 300 receivers.",
+        "smithy.api#required": {}
+      }
+    }
+  ]
+}

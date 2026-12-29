@@ -1,5 +1,5 @@
 {
-  "description": "Errors shared by the kv operations. Declared once here rather than repeated in every operation's patch file (#421); each operation still lists the ones it returns in its own `errors` array.",
+  "description": "Errors shared by the kv operations, declared once here; each operation lists the ones it returns in its own `errors` array (#421).",
   "patches": [
     {
       "op": "add",
@@ -212,6 +212,32 @@
           "com.cloudflare.protocols#errorMatchers": [
             {
               "code": 10019
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.kv#TitleTooLong",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 10010,
+              "message": {
+                "includes": "title is too long"
+              }
             }
           ]
         }

@@ -3,6 +3,7 @@
  * (see `schema-lite-impl.ts`): the same names and types as
  * `@distilled.cloud/core/schema`, without importing Effect Schema at runtime.
  */
+
 import type * as S from "effect/Schema";
 import * as L from "./schema-lite-impl.ts";
 
@@ -20,6 +21,7 @@ export const Union: AnyFn = L.Union;
 export const Literal: AnyFn = L.Literal;
 export const Literals: AnyFn = L.Literals;
 export const NullOr: AnyFn = L.NullOr;
+export const withDecodingDefaultKey: AnyFn = L.withDecodingDefaultKey;
 export const Tuple: AnyFn = L.Tuple;
 export const encodeKeys: AnyFn = L.encodeKeys;
 export const declare: typeof S.declare = L.declare as unknown as typeof S.declare;

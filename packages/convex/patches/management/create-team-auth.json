@@ -1,0 +1,9 @@
+{
+  "description": "The spec gives `POST /teams/create_team` `security: []`, but the endpoint is not public: \"It is reserved for specific integrations that have been granted permission to create teams on behalf of users\", and its 403 says \"This application is not authorized to create teams\" (https://docs.convex.dev/management-api/create-team). Convex can only tell which application calls from the Management API bearer token, so this removes the empty auth mark and the call keeps sending it.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.convex.api#CreateTeam/traits/smithy.api#auth"
+    }
+  ]
+}

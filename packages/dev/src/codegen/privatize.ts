@@ -13,6 +13,7 @@
  * After un-exporting, a schema const that no operation, error class or
  * other remaining code references is deleted, repeated to a fixpoint.
  */
+
 import { parseAst } from "rolldown/parseAst";
 import { applyEdits, type Edit } from "./edits.ts";
 
@@ -71,7 +72,7 @@ export const valueRefs = (
 };
 
 const isOperation = (init: Node, code: string) =>
-  /\bAPI\.make(Paginated|Streaming)?\(/.test(code.slice(init.start, init.end));
+  /\bAPI\.make(Paginated|Streaming|Streamable)?\(/.test(code.slice(init.start, init.end));
 
 export const privatizeSchemas = (
   code: string,

@@ -1,0 +1,20 @@
+{
+  "description": "Align kv#NamespacesValuesUpdate with distilled cloudflare/kv putNamespaceValue",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.kv#PutKey/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.kv#NamespaceNotFound"
+        },
+        {
+          "target": "com.cloudflare.kv#InvalidObjectIdentifier"
+        },
+        {
+          "target": "com.cloudflare.kv#InvalidExpirationTtl"
+        }
+      ]
+    }
+  ]
+}

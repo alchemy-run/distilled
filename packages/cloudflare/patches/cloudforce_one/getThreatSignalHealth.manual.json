@@ -1,0 +1,80 @@
+{
+  "description": "openapi.json leaves out GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/health, which the SDK exported as threatSignalsHealth before the OpenAPI move. Evidence: the official docs page frozen in specs/spec-mirror-cloudflare/specs/api/resources/cloudforce_one/subresources/threat_signals/methods/health/index.md. An unauthenticated call on 2026-12-13 answers 9106 (missing auth headers) on GET …/cloudforce-one/v2/threat-signals/health, while a made-up route under the same prefix (GET …/cloudforce-one/no-such-route-xyz) answers 10404 No route for that URI, so the route exists. Operation and shapes copied from the SDK's model before the move, so the export name and types stay the same. Named getThreatSignalHealth, like the other threat-signals operations.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.cloudforce_one#GetThreatSignalHealth",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.cloudflare.cloudforce_one#GetThreatSignalHealthRequest"
+        },
+        "output": {
+          "target": "com.cloudflare.cloudforce_one#GetThreatSignalHealthResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/accounts/{account_id}/cloudforce-one/v2/threat-signals/health",
+            "code": 200
+          },
+          "smithy.api#documentation": "Checks that the Threat Signals API is reachable.",
+          "smithy.api#readonly": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.cloudforce_one#GetThreatSignalHealthRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "account_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.cloudforce_one#GetThreatSignalHealthResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "status": {
+            "target": "com.cloudflare.cloudforce_one#GetThreatSignalHealthResponseStatus",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {},
+          "smithy.api#documentation": "Raw response payload (operation does not use the standard v4 result envelope)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.cloudforce_one#GetThreatSignalHealthResponseStatus",
+      "value": {
+        "type": "enum",
+        "members": {
+          "OK": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "ok"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

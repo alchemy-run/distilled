@@ -20,6 +20,7 @@
  * `aws4fetch` retries 5xx and 429 responses itself; here, pipe the client
  * through `HttpClient.retryTransient` for the same.
  */
+
 import * as Clock from "effect/Clock";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
@@ -101,16 +102,18 @@ const signableBody = (
  * is given, so it cannot empty them. `setUrl` with a `URL` moves that URL's
  * query into `urlParams`: a query-free URL empties them. `setUrl` with a string
  * then keeps the signed query exactly as signed, with no re-encoding.
+ *
+ * `url` is the request's own parsed URL, which the caller has signed and does
+ * not read again: its query is dropped here.
  */
 const withSignedUrl = (
   request: HttpClientRequest.HttpClientRequest,
   url: URL,
   signedUrl: string,
-): HttpClientRequest.HttpClientRequest =>
-  HttpClientRequest.setUrl(
-    HttpClientRequest.setUrl(request, new URL(url.origin + url.pathname)),
-    signedUrl,
-  );
+): HttpClientRequest.HttpClientRequest => {
+  url.search = "";
+  return HttpClientRequest.setUrl(HttpClientRequest.setUrl(request, url), signedUrl);
+};
 
 /**
  * `request` signed with SigV4: `aws4fetch`'s `AwsClient.sign`. The signature

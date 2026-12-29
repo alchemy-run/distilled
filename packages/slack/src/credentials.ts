@@ -2,7 +2,7 @@
  * Slack credentials -- hand-written.
  *
  * The `Credentials` service resolves `{ token, apiBaseUrl }` per request; the
- * protocol layer formats the `Authorization: Bearer <token>` header from it.
+ * protocol formats the `Authorization: Bearer <token>` header from it.
  *
  * Slack authorizes Web API calls with one bearer token, and the token's
  * PREFIX carries its kind (https://docs.slack.dev/authentication/tokens):
@@ -13,10 +13,10 @@
  * The header is the same for all of them, so there is no token-type knob.
  *
  * The OAuth exchange methods (`oauth.v2.access`, `openid.connect.token`, ...)
- * authenticate with `client_id`/`client_secret` args instead of a token -- for
- * those, an empty-string token is allowed and the protocol simply omits the
- * Authorization header.
+ * authenticate with `client_id`/`client_secret` args instead of a token, so
+ * they need no `Credentials` layer.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
@@ -36,9 +36,7 @@ export interface Config {
 }
 
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, ConfigError>>()(
-    "SlackCredentials",
-  ) {}
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("SlackCredentials") {}
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   // SLACK_BOT_TOKEN is the spelling Bolt and most hosting platforms use;
@@ -51,26 +49,30 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
   ),
 });
 
-export const CredentialsFromEnv = /*@__PURE__*/ Layer.succeed(
+/**
+ * Its configuration is read and checked once, when the layer is built: a
+ * problem there fails the layer with `ConfigError`.
+ */
+export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
   Credentials,
-  /*@__PURE__*/ envConfig.pipe(
-    /*@__PURE__*/ Effect.mapError(
-      () =>
-        new ConfigError({
-          message: "SLACK_BOT_TOKEN (or SLACK_TOKEN) environment variable is required",
-        }),
+  /*@__PURE__*/ Effect.map(
+    /*@__PURE__*/ envConfig.pipe(
+      /*@__PURE__*/ Effect.mapError(
+        () =>
+          new ConfigError({
+            message: "SLACK_BOT_TOKEN (or SLACK_TOKEN) environment variable is required",
+          }),
+      ),
+      /*@__PURE__*/ Effect.map(({ token, apiBaseUrl }) => ({
+        token: Redacted.make(token),
+        apiBaseUrl,
+      })),
     ),
-    /*@__PURE__*/ Effect.map(({ token, apiBaseUrl }) => ({
-      token: Redacted.make(token),
-      apiBaseUrl,
-    })),
+    (config) => Effect.succeed(config),
   ),
 );
 
-/**
- * Convenience layer from a redacted token + optional base URL. Pass an empty
- * token (`""`) for the credential-less OAuth exchange methods.
- */
+/** Convenience layer from a redacted token + optional base URL. */
 export const credentials = (config: {
   readonly token: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;

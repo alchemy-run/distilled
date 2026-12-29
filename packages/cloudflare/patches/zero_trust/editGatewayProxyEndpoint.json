@@ -1,0 +1,14 @@
+{
+  "description": "Align zero_trust#GatewayProxyEndpointsEdit with distilled cloudflare/zero-trust patchGatewayProxyEndpoint",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#EditGatewayProxyEndpoint/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zero_trust#ProxyEndpointNotFound"
+        }
+      ]
+    }
+  ]
+}

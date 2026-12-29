@@ -1,0 +1,12 @@
+{
+  "description": "POST /flows/vault/connections: since the 2026-12-10 spec, CreateFlowsVaultConnectionRequestContent declares `properties` {name, app_id} next to its `oneOf` of per-app arms, and the converter flattens a request body with `properties` into those members only, so `setup` (the credentials of every configured arm, e.g. CreateFlowsVaultConnectionActivecampaignApiKey {name, app_id, setup}) is lost and a create can only make an uninitialized connection. The 16 setup schemas the arms reference are exactly the arms of UpdateFlowsVaultConnectionSetup, so `setup` is added back as an optional member of that union (optional: the *Uninitialized arms have no setup).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostFlowsVaultConnectionsRequest/members/setup",
+      "value": {
+        "target": "com.auth0.api#UpdateFlowsVaultConnectionSetup"
+      }
+    }
+  ]
+}

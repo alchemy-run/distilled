@@ -1,13 +1,13 @@
 {
-  "description": "Live enableServiceCdn probe on 2026-09-12 returned HTTP 200 with data:null and errors:[{message:'Problem processing request',traceId:'5527782523421805956'}], without path, code, or extensions. This generic gateway failure cannot be attributed to a schema field; classify its exact message globally, preserve the trace, and do not infer entitlement, domain readiness, or retryability.",
+  "description": "Live probes (2026-09-12 enableServiceCdn, plus 2026-12-02 live query runs on environment and project) returned HTTP 200 with data:null and errors:[{message:'Problem processing request',traceId:'...'}], without path, code, or extensions. Across 784 live runs (251 occurrences), read-only query hits were transient (5/5 recovered on retry) and 0/50 deterministic bad-input reads returned this message. Classify its exact message globally, preserve the trace, and mark it retryable; the GraphQL client retries queries only and never resends mutations.",
   "patches": [
     {
       "op": "add",
       "path": "/errors/RailwayRequestProcessingError",
       "value": {
-        "description": "Railway could not process the request and supplied no more specific cause. Inspect the preserved trace identifier; do not infer a retryable or entitlement failure.",
+        "description": "Railway could not process the request and supplied no more specific cause. Preserve the trace identifier. Retryable for read-only queries; the GraphQL client never automatically retries mutations, so mutation callers must inspect cloud state before deciding whether to retry.",
         "category": "server",
-        "retryable": false,
+        "retryable": true,
         "matchers": [{ "message": "Problem processing request" }]
       }
     },

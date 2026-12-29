@@ -1,12 +1,13 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
 /**
  * PostHog credentials -- hand-written.
  *
  * API-compatible port of the distilled repo's posthog credentials module:
  * the `Credentials` service holds an *effect* that resolves the current
- * credentials on every request. The protocol layer resolves it per request
+ * credentials on every request. The protocol resolves it per request
  * and formats the `Authorization: Bearer <key>` header.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -30,9 +31,22 @@ export interface Config {
 }
 
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, ConfigError>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
     "PosthogCredentials",
   ) {}
+
+/**
+ * The host of the operations that send no credentials. Default
+ * {@link DEFAULT_API_BASE_URL}; `credentials` and `CredentialsFromEnv` set it
+ * to their `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "PosthogApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const apiBaseUrlLayer = (apiBaseUrl: string) =>
+  Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl));
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   apiKey: /*@__PURE__*/ EffectConfig.Redacted("POSTHOG_API_KEY"),
@@ -41,15 +55,25 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
   ),
 });
 
-export const CredentialsFromEnv = /*@__PURE__*/ Layer.succeed(
-  Credentials,
-  /*@__PURE__*/ envConfig.pipe(
-    /*@__PURE__*/ Effect.mapError(
-      () =>
-        new ConfigError({
-          message: "POSTHOG_API_KEY environment variable is required",
-        }),
+/**
+ * Its configuration is read and checked once, when the layer is built: a
+ * problem there fails the layer with `ConfigError`.
+ */
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
+  /*@__PURE__*/ Effect.map(
+    /*@__PURE__*/ envConfig.pipe(
+      /*@__PURE__*/ Effect.mapError(
+        () =>
+          new ConfigError({
+            message: "POSTHOG_API_KEY environment variable is required",
+          }),
+      ),
     ),
+    (config) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed(config)),
+        apiBaseUrlLayer(config.apiBaseUrl),
+      ),
   ),
 );
 
@@ -57,11 +81,10 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.succeed(
 export const credentials = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
+}): Layer.Layer<Credentials> => {
+  const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
+  return Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed({ apiKey: config.apiKey, apiBaseUrl })),
+    apiBaseUrlLayer(apiBaseUrl),
   );
+};

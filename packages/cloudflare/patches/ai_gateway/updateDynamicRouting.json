@@ -1,0 +1,17 @@
+{
+  "description": "Align ai_gateway#DynamicRoutingUpdate with distilled cloudflare/ai-gateway patchDynamicRouting",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ai_gateway#UpdateDynamicRouting/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ai_gateway#RouteNotFound"
+        },
+        {
+          "target": "com.cloudflare.ai_gateway#RouteAlreadyExists"
+        }
+      ]
+    }
+  ]
+}

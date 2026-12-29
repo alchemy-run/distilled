@@ -1,0 +1,15 @@
+{
+  "description": "Operation names the spec does not give: 2 operation(s) have no `x-fern-sdk-group-name` / `x-fern-sdk-method-name` and no dotted operationId. Convert names each such operation PascalCase(operationId) and fails until a patch names it; these moves name them. Account / zone twins of one route take ForAccount / ForZone. Source: Cloudflare's openapi.json (spec mirror), 2026-12-14.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.waiting_rooms#WaitingRoomListWaitingRoomsAccount",
+      "path": "/shapes/com.cloudflare.waiting_rooms#ListWaitingRoomsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.waiting_rooms#WaitingRoomListWaitingRooms",
+      "path": "/shapes/com.cloudflare.waiting_rooms#ListWaitingRoomsForZone"
+    }
+  ]
+}

@@ -1,0 +1,450 @@
+{
+  "description": "Operation names the spec does not give: 89 operation(s) have no `x-fern-sdk-group-name` / `x-fern-sdk-method-name` and no dotted operationId. Convert names each such operation PascalCase(operationId) and fails until a patch names it; these moves name them. Account / zone twins of one route take ForAccount / ForZone. Source: Cloudflare's openapi.json (spec mirror), 2026-12-14.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessApplicationsListAccessApplications",
+      "path": "/shapes/com.cloudflare.zero_trust#ListAccessApplicationsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessApplicationsAddAnApplication",
+      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessApplicationForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessApplicationsDeleteAnAccessApplication",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessApplicationForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessApplicationsGetAnAccessApplication",
+      "path": "/shapes/com.cloudflare.zero_trust#GetAccessApplicationForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessApplicationsUpdateAnAccessApplication",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessApplicationForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessShortLivedCertificateCAsDeleteAShortLivedCertificateCa",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessApplicationCaForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessShortLivedCertificateCAsGetAShortLivedCertificateCa",
+      "path": "/shapes/com.cloudflare.zero_trust#GetAccessApplicationCaForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessShortLivedCertificateCAsCreateAShortLivedCertificateCa",
+      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessApplicationCaForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessPoliciesListAccessAppPolicies",
+      "path": "/shapes/com.cloudflare.zero_trust#ListAccessApplicationPoliciesForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessPoliciesCreateAnAccessPolicy",
+      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessApplicationPolicyForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessPoliciesDeleteAnAccessPolicy",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessApplicationPolicyForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessPoliciesGetAnAccessPolicy",
+      "path": "/shapes/com.cloudflare.zero_trust#GetAccessApplicationPolicyForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessPoliciesUpdateAnAccessPolicy",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessApplicationPolicyForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessApplicationsRevokeServiceTokens",
+      "path": "/shapes/com.cloudflare.zero_trust#RevokeAccessApplicationTokensForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessApplicationsPatchUpdateAccessApplicationSettings",
+      "path": "/shapes/com.cloudflare.zero_trust#EditAccessApplicationSettingsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessApplicationsPutUpdateAccessApplicationSettings",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessApplicationSettingsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessApplicationsTestAccessPolicies",
+      "path": "/shapes/com.cloudflare.zero_trust#ListAccessApplicationUserPolicyChecksForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessShortLivedCertificateCAsListShortLivedCertificateCAs",
+      "path": "/shapes/com.cloudflare.zero_trust#ListAccessApplicationCasForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessMtlsAuthenticationListMtlsCertificates",
+      "path": "/shapes/com.cloudflare.zero_trust#ListAccessCertificatesForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessMtlsAuthenticationAddAnMtlsCertificate",
+      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessCertificateForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessMtlsAuthenticationDeleteAnMtlsCertificate",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessCertificateForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessMtlsAuthenticationGetAnMtlsCertificate",
+      "path": "/shapes/com.cloudflare.zero_trust#GetAccessCertificateForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessMtlsAuthenticationUpdateAnMtlsCertificate",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessCertificateForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessMtlsAuthenticationListMtlsCertificatesHostnameSettings",
+      "path": "/shapes/com.cloudflare.zero_trust#GetAccessCertificateSettingsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessMtlsAuthenticationUpdateAnMtlsCertificateSettings",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessCertificateSettingsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessGroupsListAccessGroups",
+      "path": "/shapes/com.cloudflare.zero_trust#ListAccessGroupsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessGroupsCreateAnAccessGroup",
+      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessGroupForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessGroupsDeleteAnAccessGroup",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessGroupForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessGroupsGetAnAccessGroup",
+      "path": "/shapes/com.cloudflare.zero_trust#GetAccessGroupForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessGroupsUpdateAnAccessGroup",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessGroupForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessIdentityProvidersListAccessIdentityProviders",
+      "path": "/shapes/com.cloudflare.zero_trust#ListAccessIdentityProvidersForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessIdentityProvidersAddAnAccessIdentityProvider",
+      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessIdentityProviderForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessIdentityProvidersDeleteAnAccessIdentityProvider",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessIdentityProviderForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessIdentityProvidersGetAnAccessIdentityProvider",
+      "path": "/shapes/com.cloudflare.zero_trust#GetAccessIdentityProviderForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessIdentityProvidersUpdateAnAccessIdentityProvider",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessIdentityProviderForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZeroTrustOrganizationGetYourZeroTrustOrganization",
+      "path": "/shapes/com.cloudflare.zero_trust#GetAccessOrganizationForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZeroTrustOrganizationPatchYourZeroTrustOrganization",
+      "path": "/shapes/com.cloudflare.zero_trust#EditAccessOrganizationForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZeroTrustOrganizationCreateYourZeroTrustOrganization",
+      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessOrganizationForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZeroTrustOrganizationUpdateYourZeroTrustOrganization",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessOrganizationForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZeroTrustOrganizationRevokeAllAccessTokensForAUser",
+      "path": "/shapes/com.cloudflare.zero_trust#RevokeAccessOrganizationUserForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessServiceTokensListServiceTokens",
+      "path": "/shapes/com.cloudflare.zero_trust#ListAccessServiceTokensForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessServiceTokensCreateAServiceToken",
+      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessServiceTokenForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessServiceTokensDeleteAServiceToken",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessServiceTokenForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessServiceTokensGetAServiceToken",
+      "path": "/shapes/com.cloudflare.zero_trust#GetAccessServiceTokenForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessServiceTokensUpdateAServiceToken",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessServiceTokenForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessApplicationsListAccessApplications",
+      "path": "/shapes/com.cloudflare.zero_trust#ListAccessApplicationsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessApplicationsAddABookmarkApplication",
+      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessApplicationForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessApplicationsDeleteAnAccessApplication",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessApplicationForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessApplicationsGetAnAccessApplication",
+      "path": "/shapes/com.cloudflare.zero_trust#GetAccessApplicationForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessApplicationsUpdateABookmarkApplication",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessApplicationForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessShortLivedCertificateCAsDeleteAShortLivedCertificateCa",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessApplicationCaForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessShortLivedCertificateCAsGetAShortLivedCertificateCa",
+      "path": "/shapes/com.cloudflare.zero_trust#GetAccessApplicationCaForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessShortLivedCertificateCAsCreateAShortLivedCertificateCa",
+      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessApplicationCaForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessPoliciesListAccessPolicies",
+      "path": "/shapes/com.cloudflare.zero_trust#ListAccessApplicationPoliciesForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessPoliciesCreateAnAccessPolicy",
+      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessApplicationPolicyForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessPoliciesDeleteAnAccessPolicy",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessApplicationPolicyForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessPoliciesGetAnAccessPolicy",
+      "path": "/shapes/com.cloudflare.zero_trust#GetAccessApplicationPolicyForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessPoliciesUpdateAnAccessPolicy",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessApplicationPolicyForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessApplicationsRevokeServiceTokens",
+      "path": "/shapes/com.cloudflare.zero_trust#RevokeAccessApplicationTokensForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessApplicationsPatchUpdateAccessApplicationSettings",
+      "path": "/shapes/com.cloudflare.zero_trust#EditAccessApplicationSettingsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessApplicationsPutUpdateAccessApplicationSettings",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessApplicationSettingsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessApplicationsTestAccessPolicies",
+      "path": "/shapes/com.cloudflare.zero_trust#ListAccessApplicationUserPolicyChecksForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessShortLivedCertificateCAsListShortLivedCertificateCAs",
+      "path": "/shapes/com.cloudflare.zero_trust#ListAccessApplicationCasForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessMtlsAuthenticationListMtlsCertificates",
+      "path": "/shapes/com.cloudflare.zero_trust#ListAccessCertificatesForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessMtlsAuthenticationAddAnMtlsCertificate",
+      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessCertificateForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessMtlsAuthenticationDeleteAnMtlsCertificate",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessCertificateForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessMtlsAuthenticationGetAnMtlsCertificate",
+      "path": "/shapes/com.cloudflare.zero_trust#GetAccessCertificateForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessMtlsAuthenticationUpdateAnMtlsCertificate",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessCertificateForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessMtlsAuthenticationListMtlsCertificatesHostnameSettings",
+      "path": "/shapes/com.cloudflare.zero_trust#GetAccessCertificateSettingsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessMtlsAuthenticationUpdateAnMtlsCertificateSettings",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessCertificateSettingsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessGroupsListAccessGroups",
+      "path": "/shapes/com.cloudflare.zero_trust#ListAccessGroupsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessGroupsCreateAnAccessGroup",
+      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessGroupForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessGroupsDeleteAnAccessGroup",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessGroupForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessGroupsGetAnAccessGroup",
+      "path": "/shapes/com.cloudflare.zero_trust#GetAccessGroupForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessGroupsUpdateAnAccessGroup",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessGroupForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessIdentityProvidersListAccessIdentityProviders",
+      "path": "/shapes/com.cloudflare.zero_trust#ListAccessIdentityProvidersForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessIdentityProvidersAddAnAccessIdentityProvider",
+      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessIdentityProviderForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessIdentityProvidersDeleteAnAccessIdentityProvider",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessIdentityProviderForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessIdentityProvidersGetAnAccessIdentityProvider",
+      "path": "/shapes/com.cloudflare.zero_trust#GetAccessIdentityProviderForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessIdentityProvidersUpdateAnAccessIdentityProvider",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessIdentityProviderForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelZeroTrustOrganizationGetYourZeroTrustOrganization",
+      "path": "/shapes/com.cloudflare.zero_trust#GetAccessOrganizationForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelZeroTrustOrganizationCreateYourZeroTrustOrganization",
+      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessOrganizationForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelZeroTrustOrganizationUpdateYourZeroTrustOrganization",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessOrganizationForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelZeroTrustOrganizationRevokeAllAccessTokensForAUser",
+      "path": "/shapes/com.cloudflare.zero_trust#RevokeAccessOrganizationUserForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessServiceTokensListServiceTokens",
+      "path": "/shapes/com.cloudflare.zero_trust#ListAccessServiceTokensForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessServiceTokensCreateAServiceToken",
+      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessServiceTokenForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessServiceTokensDeleteAServiceToken",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessServiceTokenForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessServiceTokensGetAServiceToken",
+      "path": "/shapes/com.cloudflare.zero_trust#GetAccessServiceTokenForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessServiceTokensUpdateAServiceToken",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessServiceTokenForZone"
+    }
+  ]
+}

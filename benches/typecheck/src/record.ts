@@ -6,6 +6,7 @@
  * is deliberately not recorded. Numbers are not portable across machines —
  * compare rows within a file, or two files from the same box.
  */
+
 import { spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { arch, cpus, platform, release } from "node:os";

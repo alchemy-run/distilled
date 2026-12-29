@@ -1,11 +1,3 @@
-import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
-import { cpus, totalmem } from "node:os";
-import { join, resolve } from "node:path";
-import { BASELINES, bundle, fixtureSource } from "./src/bundle.ts";
-import { discoverMissing } from "./src/discover.ts";
-import { METRICS } from "./src/metrics.ts";
 /**
  * Per-SDK benchmarks across every distilled package. Offline.
  *
@@ -17,6 +9,15 @@ import { METRICS } from "./src/metrics.ts";
  *
  * Writes `.out/latest.json` (and `<history>/<timestamp>-<sha>.json`). See README.md.
  */
+
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { cpus, totalmem } from "node:os";
+import { basename, dirname, join, resolve } from "node:path";
+import { BASELINES, bundle, fixtureSource } from "./src/bundle.ts";
+import { discoverMissing } from "./src/discover.ts";
+import { METRICS } from "./src/metrics.ts";
 import { runOfficial } from "./src/official-run.ts";
 import type { ProbeRequest } from "./src/probe.ts";
 import { effectSize, packSize, sizeOf } from "./src/size.ts";
@@ -454,14 +455,16 @@ if (has("runtime")) {
 
 //#region imports
 
-/** Service modules a provider publishes: lib/services/<name>.js. */
+/** Service modules a provider publishes: lib/services/<name>.js or lib/services/<group>/<name>.js. */
 const servicesOf = (pkg: string): string[] => {
   const dir = join(PACKAGES, pkg, "lib", "services");
   if (!existsSync(dir)) return [];
   return (
-    readdirSync(dir)
-      // services/index.js (where present) re-exports the others.
-      .filter((f) => f.endsWith(".js") && f !== "index.js")
+    readdirSync(dir, { recursive: true, encoding: "utf8" })
+      // An index.js (where present) re-exports the others; <group>.lazy/ holds their stubs.
+      .filter(
+        (f) => f.endsWith(".js") && basename(f) !== "index.js" && !dirname(f).endsWith(".lazy"),
+      )
       .map((f) => f.slice(0, -3))
       .sort()
   );

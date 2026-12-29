@@ -9,7 +9,10 @@
 export {
   Body,
   Header,
+  IdempotencyToken,
   Query,
+  CommaDelimited,
+  DeepObject,
   Label,
   Http,
   ResponseCode,

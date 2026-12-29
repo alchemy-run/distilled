@@ -1,0 +1,270 @@
+{
+  "description": "What a failed instance call means. Captured live on 2026-12-21 on one throwaway `small-dev` instance. `InvalidInstanceState` is a 409, with no body from auth (request 5d12c3f4-c04a-4fea-bc16-93b98703e8e9), pause (b9dfe9c1-24dd-47b5-8d18-ec39984877a1), resume (4829c226-39e1-4ecc-85f7-12ff8f3f94de) and delete (de45af21-5106-44fa-bbbc-6b830cf5eb5e), and with `{ \"code\": \"\", \"message\": \"Instance is not in a valid state to update ...\" }` from capabilities (20b4ec07-5f81-46d9-9a68-bd7d5c2b18be) and version (e8782f0b-9635-439d-842e-0e024080a3e6). Compute units (13c67613-6729-4dab-8116-4b6aa3f98212) and storage size (b1f94059-e2ca-46b8-831a-bc1a7f0a850e) answer it too, though the spec lists no 409 for them. It matches the status alone because half of the answers have no body. The type, access type and distributed storage updates document the same 409; it was not seen there. `InvalidComputeUnits`: the compute units route also answers 409 for a number the type does not take, `\"Invalid instance compute units\"` (ef0c7ac7-1ed2-4764-96bc-45f29837d21c), which waiting does not fix. `StorageCoolingOff`: a second storage change answered 400 `\"Storage size update is not allowed until the 6h cooloff period finishes\"` (d7ca2a6e-7750-402b-85f9-7526ef530153). `PrivateLinkNotEnabled`: 403 `\"organization is not enabled for PrivateLink\"` from a private create (ca71f18d-3c12-47b6-b260-b6e949f4169c) and access type (3f550211-712b-491d-b6a4-f31059973358).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#InvalidInstanceState",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The instance is not in a state that allows this: another change is being applied, or it is paused, pausing, resuming, being deleted or deleted, or it is already in the state asked for. Read its `state` with `getInstance`, wait for it to settle, then try again.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.surrealdb.cloud#CloudDeleteInstance/errors/2",
+      "value": {
+        "target": "com.surrealdb.cloud#Conflict"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.cloud#CloudDeleteInstance/errors/2",
+      "value": {
+        "target": "com.surrealdb.cloud#InvalidInstanceState"
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateInstanceType/errors/2",
+      "value": {
+        "target": "com.surrealdb.cloud#Conflict"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateInstanceType/errors/2",
+      "value": {
+        "target": "com.surrealdb.cloud#InvalidInstanceState"
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateInstanceVersion/errors/2",
+      "value": {
+        "target": "com.surrealdb.cloud#Conflict"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateInstanceVersion/errors/2",
+      "value": {
+        "target": "com.surrealdb.cloud#InvalidInstanceState"
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateInstanceAccessType/errors/2",
+      "value": {
+        "target": "com.surrealdb.cloud#Conflict"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateInstanceAccessType/errors/2",
+      "value": {
+        "target": "com.surrealdb.cloud#InvalidInstanceState"
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateInstanceCapabilities/errors/2",
+      "value": {
+        "target": "com.surrealdb.cloud#Conflict"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateInstanceCapabilities/errors/2",
+      "value": {
+        "target": "com.surrealdb.cloud#InvalidInstanceState"
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateInstanceDistributedStorageSpec/errors/2",
+      "value": {
+        "target": "com.surrealdb.cloud#Conflict"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateInstanceDistributedStorageSpec/errors/2",
+      "value": {
+        "target": "com.surrealdb.cloud#InvalidInstanceState"
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.surrealdb.cloud#CloudGetInstanceAuth/errors/2",
+      "value": {
+        "target": "com.surrealdb.cloud#Conflict"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.cloud#CloudGetInstanceAuth/errors/2",
+      "value": {
+        "target": "com.surrealdb.cloud#InvalidInstanceState"
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.surrealdb.cloud#CloudPauseInstance/errors/2",
+      "value": {
+        "target": "com.surrealdb.cloud#Conflict"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.cloud#CloudPauseInstance/errors/2",
+      "value": {
+        "target": "com.surrealdb.cloud#InvalidInstanceState"
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.surrealdb.cloud#CloudResumeInstance/errors/2",
+      "value": {
+        "target": "com.surrealdb.cloud#Conflict"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.cloud#CloudResumeInstance/errors/2",
+      "value": {
+        "target": "com.surrealdb.cloud#InvalidInstanceState"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#InvalidComputeUnits",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 422,
+          "smithy.api#documentation": "The instance's type does not take this number of compute units. `compute_units` on `listInstanceTypes` has the range.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "message": {
+                "includes": "Invalid instance compute units"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#StorageCoolingOff",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The storage size was changed too recently. `storage_size_updated_at` and `storage_size_update_cooloff_hours` on `getInstance` say when it can change again.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "cooloff period"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#PrivateLinkNotEnabled",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "smithy.api#documentation": "The organization does not have PrivateLink, which the `private` and `dual` access types need. It is not a missing permission. `privatelink_enabled` on `getOrganization` says so.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "message": {
+                "includes": "not enabled for PrivateLink"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateInstanceComputeUnits/errors/-",
+      "value": {
+        "target": "com.surrealdb.cloud#InvalidInstanceState"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateInstanceComputeUnits/errors/-",
+      "value": {
+        "target": "com.surrealdb.cloud#InvalidComputeUnits"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateInstanceStorageSize/errors/-",
+      "value": {
+        "target": "com.surrealdb.cloud#InvalidInstanceState"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateInstanceStorageSize/errors/-",
+      "value": {
+        "target": "com.surrealdb.cloud#StorageCoolingOff"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudCreateInstance/errors/-",
+      "value": {
+        "target": "com.surrealdb.cloud#PrivateLinkNotEnabled"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateInstanceAccessType/errors/-",
+      "value": {
+        "target": "com.surrealdb.cloud#PrivateLinkNotEnabled"
+      }
+    }
+  ]
+}

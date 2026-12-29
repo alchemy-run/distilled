@@ -1,0 +1,14 @@
+{
+  "description": "Align images#V1Create with distilled cloudflare/images createV1",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.images#CreateImage/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.images#ImagesAccessNotEnabled"
+        }
+      ]
+    }
+  ]
+}

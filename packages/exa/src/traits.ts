@@ -9,6 +9,7 @@ export {
   Body,
   Header,
   Query,
+  DeepObject,
   Label,
   Http,
   ResponseCode,

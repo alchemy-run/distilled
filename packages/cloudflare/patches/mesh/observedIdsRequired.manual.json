@@ -1,0 +1,26 @@
+{
+  "description": "These responses always carry the resource id (consumer-proven, per the patch the SDK carried before the OpenAPI move). openapi.json leaves id optional on the Access bookmark, WARP connector and Access service token responses.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.mesh#CreateNodeResponse/members/id/traits",
+      "value": {
+        "smithy.api#required": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.mesh#EditNodeResponse/members/id/traits",
+      "value": {
+        "smithy.api#required": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.mesh#GetNodeResponse/members/id/traits",
+      "value": {
+        "smithy.api#required": {}
+      }
+    }
+  ]
+}

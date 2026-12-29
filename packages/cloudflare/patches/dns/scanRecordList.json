@@ -1,0 +1,13 @@
+{
+  "description": "Align dns#RecordsScanList with distilled cloudflare/dns scanListRecord",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.dns#ScanRecordList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

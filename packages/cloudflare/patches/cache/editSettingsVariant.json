@@ -1,0 +1,14 @@
+{
+  "description": "Align cache#VariantsEdit with distilled cloudflare/cache patchVariant",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.cache#EditSettingsVariant/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.cache#Forbidden"
+        }
+      ]
+    }
+  ]
+}

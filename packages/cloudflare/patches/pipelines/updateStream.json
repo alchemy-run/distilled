@@ -1,0 +1,14 @@
+{
+  "description": "Align pipelines#StreamsUpdate with distilled cloudflare/pipelines patchStream",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.pipelines#UpdateStream/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.pipelines#StreamNotFound"
+        }
+      ]
+    }
+  ]
+}

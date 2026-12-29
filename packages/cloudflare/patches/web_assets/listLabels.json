@@ -1,0 +1,20 @@
+{
+  "description": "Align api_gateway#LabelsList with distilled cloudflare/api-gateway listLabels",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.web_assets#ListLabels/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.web_assets#ZonePurged"
+        },
+        {
+          "target": "com.cloudflare.web_assets#Forbidden"
+        },
+        {
+          "target": "com.cloudflare.web_assets#NotFound"
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,2120 @@
+## v1.0.0-rc.25
+
+### &nbsp;&nbsp;&nbsp;🚨 Breaking Changes
+
+- Read every environment variable through core/config &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3600 [<samp>(3203e)</samp>](https://github.com/alchemy-run/distilled/commit/3203e60d21)
+- **adyen**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3552 [<samp>(0d46a)</samp>](https://github.com/alchemy-run/distilled/commit/0d46a09872)
+- **anthropic**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2957 [<samp>(067f3)</samp>](https://github.com/alchemy-run/distilled/commit/067f358317)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3219 [<samp>(74503)</samp>](https://github.com/alchemy-run/distilled/commit/7450375816)
+  - Fail operations with the federation errors &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3599 [<samp>(fb756)</samp>](https://github.com/alchemy-run/distilled/commit/fb7565f00c)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3788 [<samp>(36abb)</samp>](https://github.com/alchemy-run/distilled/commit/36abb227be)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3917 [<samp>(cb996)</samp>](https://github.com/alchemy-run/distilled/commit/cb996c7a00)
+- **apache-superset**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2907 [<samp>(abd11)</samp>](https://github.com/alchemy-run/distilled/commit/abd1123e5e)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3751 [<samp>(fc1c5)</samp>](https://github.com/alchemy-run/distilled/commit/fc1c56812d)
+- **archil**:
+  - Reach disk objects through @distilled.cloud/s3 &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2793 [<samp>(6d542)</samp>](https://github.com/alchemy-run/distilled/commit/6d542b4073)
+  - Fail with ObjectConflict when a mounted client is writing the file &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3265 [<samp>(98998)</samp>](https://github.com/alchemy-run/distilled/commit/9899896615)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3941 [<samp>(23d3e)</samp>](https://github.com/alchemy-run/distilled/commit/23d3ee0290)
+- **aws**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3259 [<samp>(35303)</samp>](https://github.com/alchemy-run/distilled/commit/35303950d4)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3407 [<samp>(ad794)</samp>](https://github.com/alchemy-run/distilled/commit/ad79484a6f)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3576 [<samp>(815ab)</samp>](https://github.com/alchemy-run/distilled/commit/815ab29f8c)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3811 [<samp>(4aa74)</samp>](https://github.com/alchemy-run/distilled/commit/4aa74c0478)
+  - Split SESv2 sending-quota throttling errors &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3924 [<samp>(9b8ad)</samp>](https://github.com/alchemy-run/distilled/commit/9b8ad041de)
+- **aws,s3**:
+  - Check path labels in an Effect in the AWS serializer &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3261 [<samp>(7e41e)</samp>](https://github.com/alchemy-run/distilled/commit/7e41e5f858)
+- **azure**:
+  - Move the ledger identity call to noAuth &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3590 [<samp>(8f1f4)</samp>](https://github.com/alchemy-run/distilled/commit/8f1f4d8189)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3810 [<samp>(2f6d0)</samp>](https://github.com/alchemy-run/distilled/commit/2f6d0e2e2c)
+- **azure,google**:
+  - Mark Redis connection secrets sensitive &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3595 [<samp>(a1459)</samp>](https://github.com/alchemy-run/distilled/commit/a14595b70d)
+- **boat-dev**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3247 [<samp>(63c65)</samp>](https://github.com/alchemy-run/distilled/commit/63c65dd537)
+  - Read the NDJSON streams with serverStreaming; drop their patches &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3276 [<samp>(34b3f)</samp>](https://github.com/alchemy-run/distilled/commit/34b3f50a83)
+- **browserbase**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3244 [<samp>(48ae1)</samp>](https://github.com/alchemy-run/distilled/commit/48ae168584)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3396 [<samp>(659f4)</samp>](https://github.com/alchemy-run/distilled/commit/659f4ca4c7)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3804 [<samp>(c0e6b)</samp>](https://github.com/alchemy-run/distilled/commit/c0e6bf8dfe)
+- **bunny**:
+  - Shield corrections from the Advanced plan &nbsp;-&nbsp; by **Damjan Znidarsic** in https://github.com/alchemy-run/distilled/issues/3591 [<samp>(46fec)</samp>](https://github.com/alchemy-run/distilled/commit/46fec15b3d)
+  - Require the response members every bunny.net response carries &nbsp;-&nbsp; by **Damjan Znidarsic** in https://github.com/alchemy-run/distilled/issues/3594 [<samp>(d8b74)</samp>](https://github.com/alchemy-run/distilled/commit/d8b7442e16)
+- **clerk**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3560 [<samp>(48d0f)</samp>](https://github.com/alchemy-run/distilled/commit/48d0f726f8)
+- **clickhouse-cloud**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3002 [<samp>(27a2f)</samp>](https://github.com/alchemy-run/distilled/commit/27a2fb93bc)
+- **cloudflare**:
+  - Type startup errors on Worker version uploads &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/3280 [<samp>(540f6)</samp>](https://github.com/alchemy-run/distilled/commit/540f635554)
+  - Type ScriptStartupError on dispatch namespace script uploads &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/3282 [<samp>(9b642)</samp>](https://github.com/alchemy-run/distilled/commit/9b642abb3a)
+  - Realtime SFU SIP dial-in and typed RealtimeKit meeting errors &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/3518 [<samp>(3ce37)</samp>](https://github.com/alchemy-run/distilled/commit/3ce3713d04)
+  - Type NoSuchKey error on R2 bulkDeleteObjects &nbsp;-&nbsp; by **mattespapier** in https://github.com/alchemy-run/distilled/issues/3817 [<samp>(0258a)</samp>](https://github.com/alchemy-run/distilled/commit/0258a464e5)
+  - Type the Artifacts repository, namespace and token errors &nbsp;-&nbsp; by **Isak Wang Gustavsen** and **Claude Opus 5.6** in https://github.com/alchemy-run/distilled/issues/3707 [<samp>(74306)</samp>](https://github.com/alchemy-run/distilled/commit/74306690be)
+  - Redact secrets in Worker upload bindings &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/3846 [<samp>(f4a9b)</samp>](https://github.com/alchemy-run/distilled/commit/f4a9b2293b)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3956 [<samp>(1e209)</samp>](https://github.com/alchemy-run/distilled/commit/1e20962a24)
+  - **logpush**: Type the destination check's 401 as DestinationUnauthorized &nbsp;-&nbsp; by **sam** and **Michael K** in https://github.com/alchemy-run/distilled/issues/3208 [<samp>(1f17a)</samp>](https://github.com/alchemy-run/distilled/commit/1f17ae512c)
+- **codegen**:
+  - Keep the shape of a component first reached past the depth limit &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2962 [<samp>(9890d)</samp>](https://github.com/alchemy-run/distilled/commit/9890d3449b)
+  - Type JSON-encoded header parameters and response headers &nbsp;-&nbsp; by **mw10013** and **Claude Opus 5.6** in https://github.com/alchemy-run/distilled/issues/3488 [<samp>(1c600)</samp>](https://github.com/alchemy-run/distilled/commit/1c600fffb3)
+- **coinbase**:
+  - Send the payer's OAuth token on authorizeCoinbasePaymentSession &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3648 [<samp>(7cf56)</samp>](https://github.com/alchemy-run/distilled/commit/7cf56798be)
+- **coinflow**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3136 [<samp>(fb39a)</samp>](https://github.com/alchemy-run/distilled/commit/fb39ad32a0)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3406 [<samp>(7992b)</samp>](https://github.com/alchemy-run/distilled/commit/7992b01731)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3580 [<samp>(46cf9)</samp>](https://github.com/alchemy-run/distilled/commit/46cf95225e)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3812 [<samp>(8b4d6)</samp>](https://github.com/alchemy-run/distilled/commit/8b4d6030bd)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3951 [<samp>(9a116)</samp>](https://github.com/alchemy-run/distilled/commit/9a116c021d)
+- **convex**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3579 [<samp>(4dc38)</samp>](https://github.com/alchemy-run/distilled/commit/4dc380ee9f)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3807 [<samp>(1b680)</samp>](https://github.com/alchemy-run/distilled/commit/1b680bea3f)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3934 [<samp>(95ff2)</samp>](https://github.com/alchemy-run/distilled/commit/95ff2200ac)
+- **coolify**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3021 [<samp>(008e3)</samp>](https://github.com/alchemy-run/distilled/commit/008e3ab198)
+- **core**:
+  - Label helpers return an Effect &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3260 [<samp>(2466b)</samp>](https://github.com/alchemy-run/distilled/commit/2466b5a489)
+  - A streaming operation's call returns its stream; core SSE framing &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3097 [<samp>(debcd)</samp>](https://github.com/alchemy-run/distilled/commit/debcd764b9)
+  - A streaming call is its stream; only .stream() streams a streamable operation &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3661 [<samp>(568e4)</samp>](https://github.com/alchemy-run/distilled/commit/568e498bfb)
+  - Read config only through the ConfigProvider &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3946 [<samp>(67292)</samp>](https://github.com/alchemy-run/distilled/commit/6729212f96)
+- **core,dev**:
+  - Object GraphQL scalars use OpaqueScalar; Query.map unwraps scalar lists &nbsp;-&nbsp; by **mattespapier** in https://github.com/alchemy-run/distilled/issues/3289 [<samp>(8f52e)</samp>](https://github.com/alchemy-run/distilled/commit/8f52e0ab6f)
+  - GraphQL Query never throws, checks response shape, keeps null lists &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3425 [<samp>(f2bc9)</samp>](https://github.com/alchemy-run/distilled/commit/f2bc963c8c)
+  - Fill proto3 defaults when decoding a JSON response &nbsp;-&nbsp; by **Patt O'Brien** in https://github.com/alchemy-run/distilled/issues/3714 [<samp>(85534)</samp>](https://github.com/alchemy-run/distilled/commit/855341b887)
+- **core,dev,neon**:
+  - Type generated schemas as S.Schema and drop the Codec option &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3274 [<samp>(b1a05)</samp>](https://github.com/alchemy-run/distilled/commit/b1a05bc077)
+- **customerio**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3929 [<samp>(7b15c)</samp>](https://github.com/alchemy-run/distilled/commit/7b15c1b2c2)
+- **datadog**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3018 [<samp>(c6998)</samp>](https://github.com/alchemy-run/distilled/commit/c699815bd9)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3126 [<samp>(0e5ba)</samp>](https://github.com/alchemy-run/distilled/commit/0e5ba054dc)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3377 [<samp>(a3b7c)</samp>](https://github.com/alchemy-run/distilled/commit/a3b7cab516)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3561 [<samp>(d2520)</samp>](https://github.com/alchemy-run/distilled/commit/d25202d94e)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3799 [<samp>(5cc5f)</samp>](https://github.com/alchemy-run/distilled/commit/5cc5f15b72)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3942 [<samp>(ca8a5)</samp>](https://github.com/alchemy-run/distilled/commit/ca8a576793)
+- **daytona**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3027 [<samp>(5d7a8)</samp>](https://github.com/alchemy-run/distilled/commit/5d7a8f4439)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3124 [<samp>(ce96f)</samp>](https://github.com/alchemy-run/distilled/commit/ce96f3164a)
+  - V2 secret-name members are plain strings &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/3277 [<samp>(14a43)</samp>](https://github.com/alchemy-run/distilled/commit/14a4364eba)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3397 [<samp>(0bad0)</samp>](https://github.com/alchemy-run/distilled/commit/0bad0f407d)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3577 [<samp>(c4602)</samp>](https://github.com/alchemy-run/distilled/commit/c4602e7c47)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3816 [<samp>(7e50e)</samp>](https://github.com/alchemy-run/distilled/commit/7e50e4828c)
+- **dev**:
+  - Send a binary request body as a blob whenever binaryTypes is on &nbsp;-&nbsp; by **Andrea Bruno** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2881 [<samp>(ca85e)</samp>](https://github.com/alchemy-run/distilled/commit/ca85ec37cc)
+  - Send query params as the spec's style and explode say &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3262 [<samp>(d017f)</samp>](https://github.com/alchemy-run/distilled/commit/d017f3d68c)
+  - Open an enum where its source says the list is open &nbsp;-&nbsp; by **Patt O'Brien** in https://github.com/alchemy-run/distilled/issues/3270 [<samp>(b590f)</samp>](https://github.com/alchemy-run/distilled/commit/b590f83d42)
+  - Classify 404 and 410 errors as NotFoundError &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3945 [<samp>(6aab7)</samp>](https://github.com/alchemy-run/distilled/commit/6aab7e53f2)
+- **dev,opencode**:
+  - ServerStreaming option reads a stream of messages as a streaming operation; OpenCode streams its events &nbsp;-&nbsp; by **Andrea Bruno** and **Michael K** in https://github.com/alchemy-run/distilled/issues/3005 [<samp>(97549)</samp>](https://github.com/alchemy-run/distilled/commit/975498e295)
+- **dev,sproutboat**:
+  - Read x-retryable on error schemas; update the Sproutboat spec &nbsp;-&nbsp; by **Andrea Bruno** and **Michael K** in https://github.com/alchemy-run/distilled/issues/3667 [<samp>(dacc5)</samp>](https://github.com/alchemy-run/distilled/commit/dacc590a85)
+- **digitalocean**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3110 [<samp>(a0d1c)</samp>](https://github.com/alchemy-run/distilled/commit/a0d1ca5102)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3232 [<samp>(2ce47)</samp>](https://github.com/alchemy-run/distilled/commit/2ce4777fa6)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3538 [<samp>(157a0)</samp>](https://github.com/alchemy-run/distilled/commit/157a0c8a07)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3932 [<samp>(155b5)</samp>](https://github.com/alchemy-run/distilled/commit/155b59e67d)
+- **discord**:
+  - Type JSON error codes observed live &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/3286 [<samp>(2a908)</samp>](https://github.com/alchemy-run/distilled/commit/2a908dbf5f)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3909 [<samp>(9a42b)</samp>](https://github.com/alchemy-run/distilled/commit/9a42b723d4)
+- **dokploy**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3643 [<samp>(2236c)</samp>](https://github.com/alchemy-run/distilled/commit/2236c5a971)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3781 [<samp>(6b6c8)</samp>](https://github.com/alchemy-run/distilled/commit/6b6c85efc1)
+- **elasticsearch**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3235 [<samp>(6d36c)</samp>](https://github.com/alchemy-run/distilled/commit/6d36c98304)
+- **entire**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3026 [<samp>(bba4c)</samp>](https://github.com/alchemy-run/distilled/commit/bba4c3cb67)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3249 [<samp>(eadb2)</samp>](https://github.com/alchemy-run/distilled/commit/eadb28cc62)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3399 [<samp>(93113)</samp>](https://github.com/alchemy-run/distilled/commit/931131ffc4)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3947 [<samp>(2e272)</samp>](https://github.com/alchemy-run/distilled/commit/2e272343ad)
+- **exa**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3539 [<samp>(fc5c9)</samp>](https://github.com/alchemy-run/distilled/commit/fc5c910d69)
+- **executor**:
+  - Regenerate SDK from Executor 2.0.0-beta.94 &nbsp;-&nbsp; by **Patt O'Brien** and **Michael K** in https://github.com/alchemy-run/distilled/issues/3269 [<samp>(5f018)</samp>](https://github.com/alchemy-run/distilled/commit/5f01894e49)
+- **expo**:
+  - Rename expo-eas to expo with an eas service &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2873 [<samp>(c2b80)</samp>](https://github.com/alchemy-run/distilled/commit/c2b80af861)
+- **expo-eas**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3225 [<samp>(f8230)</samp>](https://github.com/alchemy-run/distilled/commit/f8230a7fe4)
+- **fly-io**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2910 [<samp>(3f470)</samp>](https://github.com/alchemy-run/distilled/commit/3f4708a2c9)
+  - Type VolumeBeingForked on HTTP 412 volume delete &nbsp;-&nbsp; by **mattespapier** and **Michael K** in https://github.com/alchemy-run/distilled/issues/3448 [<samp>(84506)</samp>](https://github.com/alchemy-run/distilled/commit/84506e2f72)
+  - Redact unmarked secret fields &nbsp;-&nbsp; by **mattespapier** and **Michael K** in https://github.com/alchemy-run/distilled/issues/3449 [<samp>(d63f3)</samp>](https://github.com/alchemy-run/distilled/commit/d63f3a376d)
+  - Stream readFile bytes; decode exec frames in SpritesExecProtocol &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3598 [<samp>(720fd)</samp>](https://github.com/alchemy-run/distilled/commit/720fd9428f)
+  - ExecCommand streams typed stdout/stderr/exit chunks &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3602 [<samp>(52350)</samp>](https://github.com/alchemy-run/distilled/commit/5235002213)
+  - Match Machines API responses, PG 18, and pagination &nbsp;-&nbsp; by **mattespapier** and **Michael K** in https://github.com/alchemy-run/distilled/issues/3428 [<samp>(e26f5)</samp>](https://github.com/alchemy-run/distilled/commit/e26f59921e)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3755 [<samp>(5f54a)</samp>](https://github.com/alchemy-run/distilled/commit/5f54a5925f)
+  - Type Gone on deleted Managed Postgres sub-resource operations &nbsp;-&nbsp; by **mattespapier** in https://github.com/alchemy-run/distilled/issues/3819 [<samp>(5d3d0)</samp>](https://github.com/alchemy-run/distilled/commit/5d3d066181)
+  - Mark AssignIPResponse and IPAssignment nullable wire fields &nbsp;-&nbsp; by **mattespapier** in https://github.com/alchemy-run/distilled/issues/3823 [<samp>(a5457)</samp>](https://github.com/alchemy-run/distilled/commit/a54573fea5)
+  - Type concrete Fly GraphQL JSON scalars &nbsp;-&nbsp; by **mattespapier** in https://github.com/alchemy-run/distilled/issues/3824 [<samp>(45077)</samp>](https://github.com/alchemy-run/distilled/commit/4507701250)
+  - Type AppNameTaken error on createApp &nbsp;-&nbsp; by **mattespapier** and **Michael K** in https://github.com/alchemy-run/distilled/issues/3827 [<samp>(3e833)</samp>](https://github.com/alchemy-run/distilled/commit/3e833ecd5c)
+- **gcp**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3036 [<samp>(d0b42)</samp>](https://github.com/alchemy-run/distilled/commit/d0b42fbcdf)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3137 [<samp>(87e9c)</samp>](https://github.com/alchemy-run/distilled/commit/87e9c8ae0d)
+  - Type the custom-role errors of projects.roles &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/3139 [<samp>(42466)</samp>](https://github.com/alchemy-run/distilled/commit/4246628af4)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3258 [<samp>(622eb)</samp>](https://github.com/alchemy-run/distilled/commit/622ebdeb58)
+  - Type AlertPolicyMetricNotFound on alert policy create/patch &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/3290 [<samp>(9e6c1)</samp>](https://github.com/alchemy-run/distilled/commit/9e6c11edcb)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3408 [<samp>(e5b68)</samp>](https://github.com/alchemy-run/distilled/commit/e5b6888e46)
+  - Type compute metadata fingerprint and proxy-only subnetwork role errors &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/3441 [<samp>(04d1b)</samp>](https://github.com/alchemy-run/distilled/commit/04d1b10fac)
+- **github**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3794 [<samp>(5269c)</samp>](https://github.com/alchemy-run/distilled/commit/5269ccc611)
+- **google**:
+  - Fail a finished long-running operation that reports an error &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3524 [<samp>(4d52e)</samp>](https://github.com/alchemy-run/distilled/commit/4d52ed33ba)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3578 [<samp>(d1d2e)</samp>](https://github.com/alchemy-run/distilled/commit/d1d2edbfc1)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3657 [<samp>(df23b)</samp>](https://github.com/alchemy-run/distilled/commit/df23bd1937)
+- **grafana**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3567 [<samp>(93a39)</samp>](https://github.com/alchemy-run/distilled/commit/93a39fcb0c)
+- **grafana,grafana-cloud**:
+  - Redact service account tokens and data source secrets &nbsp;-&nbsp; by **Juliaan** in https://github.com/alchemy-run/distilled/issues/3636 [<samp>(5a670)</samp>](https://github.com/alchemy-run/distilled/commit/5a67046065)
+- **grafana-cloud**:
+  - Type list items, token create errors and allowedInviteDomains &nbsp;-&nbsp; by **Juliaan** in https://github.com/alchemy-run/distilled/issues/3637 [<samp>(6d37f)</samp>](https://github.com/alchemy-run/distilled/commit/6d37fdde15)
+- **graphql**:
+  - Type opaque scalars from a JSON Schema &nbsp;-&nbsp; by **Michael K** and **mattespapier** in https://github.com/alchemy-run/distilled/issues/3596 [<samp>(bc0d6)</samp>](https://github.com/alchemy-run/distilled/commit/bc0d638d5b)
+- **growthbook**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3003 [<samp>(e20f5)</samp>](https://github.com/alchemy-run/distilled/commit/e20f5169d1)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3233 [<samp>(2c2f3)</samp>](https://github.com/alchemy-run/distilled/commit/2c2f397ae7)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3550 [<samp>(16a48)</samp>](https://github.com/alchemy-run/distilled/commit/16a48baeaf)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3795 [<samp>(f532f)</samp>](https://github.com/alchemy-run/distilled/commit/f532ffcbc5)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3931 [<samp>(edc9b)</samp>](https://github.com/alchemy-run/distilled/commit/edc9b871a8)
+- **hostinger**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3239 [<samp>(5568c)</samp>](https://github.com/alchemy-run/distilled/commit/5568c7adf6)
+- **huggingface**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3034 [<samp>(2b5b9)</samp>](https://github.com/alchemy-run/distilled/commit/2b5b90d890)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3255 [<samp>(dafc0)</samp>](https://github.com/alchemy-run/distilled/commit/dafc0d90cc)
+- **infisical**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2946 [<samp>(29d55)</samp>](https://github.com/alchemy-run/distilled/commit/29d551fb54)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3211 [<samp>(182fc)</samp>](https://github.com/alchemy-run/distilled/commit/182fc2eafc)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3922 [<samp>(db8b8)</samp>](https://github.com/alchemy-run/distilled/commit/db8b856219)
+- **inngest**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3099 [<samp>(726a6)</samp>](https://github.com/alchemy-run/distilled/commit/726a677b25)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3784 [<samp>(a7705)</samp>](https://github.com/alchemy-run/distilled/commit/a7705afbcb)
+- **jira**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3132 [<samp>(eb8b1)</samp>](https://github.com/alchemy-run/distilled/commit/eb8b1ece86)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3571 [<samp>(48250)</samp>](https://github.com/alchemy-run/distilled/commit/48250d2c2d)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3943 [<samp>(0f85d)</samp>](https://github.com/alchemy-run/distilled/commit/0f85de3bc4)
+- **launchdarkly**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3017 [<samp>(6aea0)</samp>](https://github.com/alchemy-run/distilled/commit/6aea046b50)
+- **mercury**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3234 [<samp>(87657)</samp>](https://github.com/alchemy-run/distilled/commit/876573fa1b)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3654 [<samp>(a3542)</samp>](https://github.com/alchemy-run/distilled/commit/a354262276)
+- **meta**:
+  - Merge meta-business, meta-threads and whatsapp into one package &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3960 [<samp>(ee613)</samp>](https://github.com/alchemy-run/distilled/commit/ee613cdbc9)
+- **modal**:
+  - The browser token flow sends no credentials through ModalPublicProtocol &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3587 [<samp>(b8e56)</samp>](https://github.com/alchemy-run/distilled/commit/b8e563d184)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3797 [<samp>(41cda)</samp>](https://github.com/alchemy-run/distilled/commit/41cdabc233)
+- **mollie**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3319 [<samp>(c52ea)</samp>](https://github.com/alchemy-run/distilled/commit/c52eaba40d)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3747 [<samp>(98669)</samp>](https://github.com/alchemy-run/distilled/commit/986699d21b)
+- **opencode**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3014 [<samp>(5cedc)</samp>](https://github.com/alchemy-run/distilled/commit/5cedc89705)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3800 [<samp>(bf48e)</samp>](https://github.com/alchemy-run/distilled/commit/bf48ed46ba)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3935 [<samp>(a190c)</samp>](https://github.com/alchemy-run/distilled/commit/a190ce92b5)
+- **opensearch**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3254 [<samp>(afa1f)</samp>](https://github.com/alchemy-run/distilled/commit/afa1fff051)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3575 [<samp>(da3f0)</samp>](https://github.com/alchemy-run/distilled/commit/da3f019614)
+- **plaid**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3551 [<samp>(3bacd)</samp>](https://github.com/alchemy-run/distilled/commit/3bacd29b30)
+- **planetscale**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3033 [<samp>(86011)</samp>](https://github.com/alchemy-run/distilled/commit/8601171e0e)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3404 [<samp>(0753e)</samp>](https://github.com/alchemy-run/distilled/commit/0753e92873)
+- **polar**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2945 [<samp>(77dec)</samp>](https://github.com/alchemy-run/distilled/commit/77dec82606)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3782 [<samp>(5ab0a)</samp>](https://github.com/alchemy-run/distilled/commit/5ab0a1fdb6)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3919 [<samp>(4e0be)</samp>](https://github.com/alchemy-run/distilled/commit/4e0be100c3)
+- **posthog**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2908 [<samp>(520fc)</samp>](https://github.com/alchemy-run/distilled/commit/520fcfdb50)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3092 [<samp>(7ee94)</samp>](https://github.com/alchemy-run/distilled/commit/7ee9471051)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3215 [<samp>(3eebf)</samp>](https://github.com/alchemy-run/distilled/commit/3eebf68c3c)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3331 [<samp>(2ef89)</samp>](https://github.com/alchemy-run/distilled/commit/2ef896e74d)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3531 [<samp>(888d2)</samp>](https://github.com/alchemy-run/distilled/commit/888d2b387b)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3644 [<samp>(143fc)</samp>](https://github.com/alchemy-run/distilled/commit/143fc58751)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3754 [<samp>(2cd5a)</samp>](https://github.com/alchemy-run/distilled/commit/2cd5aa6313)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3913 [<samp>(d1313)</samp>](https://github.com/alchemy-run/distilled/commit/d1313d73ab)
+- **prisma**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2944 [<samp>(a9a12)</samp>](https://github.com/alchemy-run/distilled/commit/a9a123f4f8)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3228 [<samp>(0d63f)</samp>](https://github.com/alchemy-run/distilled/commit/0d63fee0e4)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3336 [<samp>(5cb7c)</samp>](https://github.com/alchemy-run/distilled/commit/5cb7c086a5)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3699 [<samp>(3f44c)</samp>](https://github.com/alchemy-run/distilled/commit/3f44c27380)
+- **railway**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3022 [<samp>(6f0f7)</samp>](https://github.com/alchemy-run/distilled/commit/6f0f7dd61a)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3243 [<samp>(e4268)</samp>](https://github.com/alchemy-run/distilled/commit/e426822c47)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3400 [<samp>(58144)</samp>](https://github.com/alchemy-run/distilled/commit/581449e59c)
+  - Redact login codes, password resets, and secret inputs &nbsp;-&nbsp; by **mattespapier** in https://github.com/alchemy-run/distilled/issues/3434 [<samp>(a009f)</samp>](https://github.com/alchemy-run/distilled/commit/a009f8e174)
+  - Type lifecycle, domain, backup, config, and sandbox errors &nbsp;-&nbsp; by **mattespapier** in https://github.com/alchemy-run/distilled/issues/3435 [<samp>(d941e)</samp>](https://github.com/alchemy-run/distilled/commit/d941e8d87b)
+  - Type iacPartials and updatedVariables as string maps &nbsp;-&nbsp; by **mattespapier** in https://github.com/alchemy-run/distilled/issues/3432 [<samp>(10fac)</samp>](https://github.com/alchemy-run/distilled/commit/10face28cc)
+  - Match Railway CLI token precedence and require tokenKind &nbsp;-&nbsp; by **mattespapier** and **Michael K** in https://github.com/alchemy-run/distilled/issues/3433 [<samp>(dd72d)</samp>](https://github.com/alchemy-run/distilled/commit/dd72d80e86)
+- **remote**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2942 [<samp>(bd679)</samp>](https://github.com/alchemy-run/distilled/commit/bd679cc0b4)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3911 [<samp>(77ba2)</samp>](https://github.com/alchemy-run/distilled/commit/77ba27c7ed)
+- **render**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2956 [<samp>(7b3ec)</samp>](https://github.com/alchemy-run/distilled/commit/7b3ec4a542)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3326 [<samp>(8981f)</samp>](https://github.com/alchemy-run/distilled/commit/8981f348ff)
+- **resend**:
+  - Type missing automation, forge, and inbox errors &nbsp;-&nbsp; by **mattespapier** and **Michael K** in https://github.com/alchemy-run/distilled/issues/3011 [<samp>(a044e)</samp>](https://github.com/alchemy-run/distilled/commit/a044ec8e1a)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3537 [<samp>(f8de8)</samp>](https://github.com/alchemy-run/distilled/commit/f8de80e4b3)
+- **revenuecat**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3363 [<samp>(5301d)</samp>](https://github.com/alchemy-run/distilled/commit/5301d4f657)
+- **scaleway**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2990 [<samp>(05b8d)</samp>](https://github.com/alchemy-run/distilled/commit/05b8ddc379)
+- **sproutboat**:
+  - Generate from the published spec with no patches &nbsp;-&nbsp; by **Andrea Bruno** in https://github.com/alchemy-run/distilled/issues/3516 [<samp>(1cafa)</samp>](https://github.com/alchemy-run/distilled/commit/1cafae6ec7)
+- **stackit**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3339 [<samp>(76a71)</samp>](https://github.com/alchemy-run/distilled/commit/76a717883a)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3541 [<samp>(603e2)</samp>](https://github.com/alchemy-run/distilled/commit/603e25593d)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3789 [<samp>(64a20)</samp>](https://github.com/alchemy-run/distilled/commit/64a2072d57)
+- **steel**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3102 [<samp>(545e6)</samp>](https://github.com/alchemy-run/distilled/commit/545e69fada)
+- **stripe**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3213 [<samp>(1fcc1)</samp>](https://github.com/alchemy-run/distilled/commit/1fcc13a31c)
+- **tailscale**:
+  - Correct policy, audit log, settings, device and AWS role shapes &nbsp;-&nbsp; by **mattespapier** in https://github.com/alchemy-run/distilled/issues/3010 [<samp>(b35b2)</samp>](https://github.com/alchemy-run/distilled/commit/b35b2296a3)
+  - Type device, service, invite, plan and user-owned key errors &nbsp;-&nbsp; by **mattespapier** and **Michael K** in https://github.com/alchemy-run/distilled/issues/3009 [<samp>(95890)</samp>](https://github.com/alchemy-run/distilled/commit/95890623d2)
+- **tencentcloud**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2954 [<samp>(a1332)</samp>](https://github.com/alchemy-run/distilled/commit/a13329a80c)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3101 [<samp>(e4197)</samp>](https://github.com/alchemy-run/distilled/commit/e4197f24a5)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3220 [<samp>(ce96b)</samp>](https://github.com/alchemy-run/distilled/commit/ce96bd2dc0)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3332 [<samp>(10128)</samp>](https://github.com/alchemy-run/distilled/commit/10128f7eee)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3785 [<samp>(92959)</samp>](https://github.com/alchemy-run/distilled/commit/92959b3e88)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3921 [<samp>(3a25c)</samp>](https://github.com/alchemy-run/distilled/commit/3a25c69e76)
+- **trigger-dev**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2943 [<samp>(106bc)</samp>](https://github.com/alchemy-run/distilled/commit/106bcb724d)
+- **unifi**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2996 [<samp>(3b083)</samp>](https://github.com/alchemy-run/distilled/commit/3b08390b02)
+- **vercel**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2911 [<samp>(e28c6)</samp>](https://github.com/alchemy-run/distilled/commit/e28c69f600)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3093 [<samp>(eddba)</samp>](https://github.com/alchemy-run/distilled/commit/eddbaebbbd)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3212 [<samp>(3079b)</samp>](https://github.com/alchemy-run/distilled/commit/3079b2653d)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3337 [<samp>(223bb)</samp>](https://github.com/alchemy-run/distilled/commit/223bbf42d8)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3530 [<samp>(ba451)</samp>](https://github.com/alchemy-run/distilled/commit/ba45196a4e)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3703 [<samp>(d450f)</samp>](https://github.com/alchemy-run/distilled/commit/d450f7067f)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3753 [<samp>(690f5)</samp>](https://github.com/alchemy-run/distilled/commit/690f5d4147)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3910 [<samp>(ef699)</samp>](https://github.com/alchemy-run/distilled/commit/ef699b60a2)
+- **whop**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3025 [<samp>(9ac62)</samp>](https://github.com/alchemy-run/distilled/commit/9ac62b6bfb)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3122 [<samp>(b3c06)</samp>](https://github.com/alchemy-run/distilled/commit/b3c0677a9a)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3698 [<samp>(5b269)</samp>](https://github.com/alchemy-run/distilled/commit/5b269fc5a4)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3806 [<samp>(1a90f)</samp>](https://github.com/alchemy-run/distilled/commit/1a90fbb2f1)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3938 [<samp>(e3e73)</samp>](https://github.com/alchemy-run/distilled/commit/e3e73a6ca1)
+- **workos**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3937 [<samp>(3ca3d)</samp>](https://github.com/alchemy-run/distilled/commit/3ca3d243b9)
+- **x**:
+  - Update to the 2026-12-22 X API v2 spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3835 [<samp>(ce3c4)</samp>](https://github.com/alchemy-run/distilled/commit/ce3c4073a3)
+- **zendesk**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3240 [<samp>(ecc27)</samp>](https://github.com/alchemy-run/distilled/commit/ecc27f2c0b)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3371 [<samp>(ec388)</samp>](https://github.com/alchemy-run/distilled/commit/ec38813a38)
+
+### &nbsp;&nbsp;&nbsp;🚀 Features
+
+- **anthropic**:
+  - SSE framing for streaming operations &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3281 [<samp>(af352)</samp>](https://github.com/alchemy-run/distilled/commit/af3520bbf5)
+  - Workload identity federation credentials &nbsp;-&nbsp; by **sam** and **Michael K** in https://github.com/alchemy-run/distilled/issues/3401 [<samp>(44db0)</samp>](https://github.com/alchemy-run/distilled/commit/44db04efdf)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3549 [<samp>(76db1)</samp>](https://github.com/alchemy-run/distilled/commit/76db1df3b0)
+- **apache-superset**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3328 [<samp>(3e9a4)</samp>](https://github.com/alchemy-run/distilled/commit/3e9a4bf3b8)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3529 [<samp>(475ab)</samp>](https://github.com/alchemy-run/distilled/commit/475ab9f116)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3641 [<samp>(6241b)</samp>](https://github.com/alchemy-run/distilled/commit/6241bebc68)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3912 [<samp>(d815a)</samp>](https://github.com/alchemy-run/distilled/commit/d815adb2bd)
+- **archil**:
+  - Add app instance operations for Archil Postgres &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/3143 [<samp>(a6681)</samp>](https://github.com/alchemy-run/distilled/commit/a66815d7c5)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3793 [<samp>(4dd6e)</samp>](https://github.com/alchemy-run/distilled/commit/4dd6e1f4c1)
+- **argocd**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3032 [<samp>(ab457)</samp>](https://github.com/alchemy-run/distilled/commit/ab4572a10f)
+- **auth0**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3024 [<samp>(c28a2)</samp>](https://github.com/alchemy-run/distilled/commit/c28a22c891)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3251 [<samp>(fe674)</samp>](https://github.com/alchemy-run/distilled/commit/fe6746bc3d)
+- **aws**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3028 [<samp>(7361f)</samp>](https://github.com/alchemy-run/distilled/commit/7361f813fe)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3953 [<samp>(5d3ba)</samp>](https://github.com/alchemy-run/distilled/commit/5d3bac0f38)
+- **axiom**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3556 [<samp>(6b0b2)</samp>](https://github.com/alchemy-run/distilled/commit/6b0b296441)
+- **azure**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3257 [<samp>(28140)</samp>](https://github.com/alchemy-run/distilled/commit/281409fa3e)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3405 [<samp>(da14d)</samp>](https://github.com/alchemy-run/distilled/commit/da14d0574e)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3954 [<samp>(f0f6a)</samp>](https://github.com/alchemy-run/distilled/commit/f0f6af2254)
+- **bitbucket**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3656 [<samp>(89efb)</samp>](https://github.com/alchemy-run/distilled/commit/89efb0c598)
+- **boat-dev**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3127 [<samp>(d4a97)</samp>](https://github.com/alchemy-run/distilled/commit/d4a97eab69)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3651 [<samp>(ba223)</samp>](https://github.com/alchemy-run/distilled/commit/ba22385455)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3702 [<samp>(04353)</samp>](https://github.com/alchemy-run/distilled/commit/0435353e30)
+- **boxd**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3373 [<samp>(7fef0)</samp>](https://github.com/alchemy-run/distilled/commit/7fef028365)
+- **braintrust**:
+  - Add exportOtelTraces for the OTLP trace endpoint &nbsp;-&nbsp; by **Minoo7** and **Claude Opus 5.6** in https://github.com/alchemy-run/distilled/issues/3440 [<samp>(62cb5)</samp>](https://github.com/alchemy-run/distilled/commit/62cb521549)
+- **browserbase**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3020 [<samp>(ed67c)</samp>](https://github.com/alchemy-run/distilled/commit/ed67c213b8)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3123 [<samp>(b15db)</samp>](https://github.com/alchemy-run/distilled/commit/b15dbf17e0)
+- **bunny**:
+  - Add the bunny.net SDK &nbsp;-&nbsp; by **Damjan Znidarsic** in https://github.com/alchemy-run/distilled/issues/3447 [<samp>(e7510)</samp>](https://github.com/alchemy-run/distilled/commit/e7510a0e01)
+- **clickhouse-cloud**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3226 [<samp>(6d35c)</samp>](https://github.com/alchemy-run/distilled/commit/6d35c18c23)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3378 [<samp>(4da63)</samp>](https://github.com/alchemy-run/distilled/commit/4da63c3cf1)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3554 [<samp>(989e5)</samp>](https://github.com/alchemy-run/distilled/commit/989e5b6c6e)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3798 [<samp>(6f8dd)</samp>](https://github.com/alchemy-run/distilled/commit/6f8dd5aed8)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3940 [<samp>(db4fb)</samp>](https://github.com/alchemy-run/distilled/commit/db4fb444ff)
+- **cloudflare**:
+  - Add the federated_credential Worker binding to script uploads &nbsp;-&nbsp; by **Matthias Pichler** in https://github.com/alchemy-run/distilled/issues/3140 [<samp>(54252)</samp>](https://github.com/alchemy-run/distilled/commit/542528a8e8)
+  - Add the oidc_token Worker binding &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/3141 [<samp>(3a414)</samp>](https://github.com/alchemy-run/distilled/commit/3a414556d0)
+  - Verify Realtime SFU SIP webhooks &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/3519 [<samp>(9dd84)</samp>](https://github.com/alchemy-run/distilled/commit/9dd848b62e)
+  - Type rate limiting rule rejections &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/3715 [<samp>(02106)</samp>](https://github.com/alchemy-run/distilled/commit/02106ed91d)
+- **codegen**:
+  - Operations that take no credentials use the SDK's noAuth protocol &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3583 [<samp>(a6d33)</samp>](https://github.com/alchemy-run/distilled/commit/a6d33969e9)
+- **coinflow**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3031 [<samp>(1efbf)</samp>](https://github.com/alchemy-run/distilled/commit/1efbf7076c)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3256 [<samp>(1009d)</samp>](https://github.com/alchemy-run/distilled/commit/1009dfd52a)
+- **confluence**:
+  - Add the Confluence Cloud SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3130 [<samp>(3a6f6)</samp>](https://github.com/alchemy-run/distilled/commit/3a6f6c610a)
+- **convex**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3019 [<samp>(0ab71)</samp>](https://github.com/alchemy-run/distilled/commit/0ab71e0c57)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3237 [<samp>(6705e)</samp>](https://github.com/alchemy-run/distilled/commit/6705e574f7)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3382 [<samp>(c002f)</samp>](https://github.com/alchemy-run/distilled/commit/c002f81ba2)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3706 [<samp>(324e2)</samp>](https://github.com/alchemy-run/distilled/commit/324e287f29)
+- **coolify**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3565 [<samp>(cd375)</samp>](https://github.com/alchemy-run/distilled/commit/cd37581f39)
+- **core**:
+  - Send a default Accept header from the response type &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3562 [<samp>(a8bff)</samp>](https://github.com/alchemy-run/distilled/commit/a8bffa45c7)
+  - Typed errors expose their HTTP status &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3597 [<samp>(8ba02)</samp>](https://github.com/alchemy-run/distilled/commit/8ba0202ddb)
+- **customerio**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3004 [<samp>(3b8ee)</samp>](https://github.com/alchemy-run/distilled/commit/3b8ee165e3)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3367 [<samp>(bae78)</samp>](https://github.com/alchemy-run/distilled/commit/bae78d673a)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3542 [<samp>(fcb68)</samp>](https://github.com/alchemy-run/distilled/commit/fcb6894424)
+- **datadog**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3238 [<samp>(68e1e)</samp>](https://github.com/alchemy-run/distilled/commit/68e1e11b99)
+- **daytona**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3704 [<samp>(72c97)</samp>](https://github.com/alchemy-run/distilled/commit/72c97b70d2)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3949 [<samp>(ca678)</samp>](https://github.com/alchemy-run/distilled/commit/ca6789042a)
+- **dev**:
+  - ErrorClassNames option types kebab-case error reasons &nbsp;-&nbsp; by **Andrea Bruno** in https://github.com/alchemy-run/distilled/issues/2880 [<samp>(5f0d7)</samp>](https://github.com/alchemy-run/distilled/commit/5f0d72d27d)
+  - Publish the code generator to npm &nbsp;-&nbsp; by **Patt O'Brien** in https://github.com/alchemy-run/distilled/issues/3822 [<samp>(82564)</samp>](https://github.com/alchemy-run/distilled/commit/8256469610)
+- **digitalocean**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2994 [<samp>(07d04)</samp>](https://github.com/alchemy-run/distilled/commit/07d0491397)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3365 [<samp>(61d5c)</samp>](https://github.com/alchemy-run/distilled/commit/61d5c6633d)
+- **discord**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2905 [<samp>(07926)</samp>](https://github.com/alchemy-run/distilled/commit/079267a52a)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3330 [<samp>(43217)</samp>](https://github.com/alchemy-run/distilled/commit/43217ec442)
+- **dokploy**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3914 [<samp>(64cb5)</samp>](https://github.com/alchemy-run/distilled/commit/64cb5a0425)
+- **doppler**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3558 [<samp>(f4966)</samp>](https://github.com/alchemy-run/distilled/commit/f49665ad70)
+- **dropbox**:
+  - Add the Dropbox SDK &nbsp;-&nbsp; by **mw10013** and **Claude Opus 5.6** in https://github.com/alchemy-run/distilled/issues/3592 [<samp>(1629d)</samp>](https://github.com/alchemy-run/distilled/commit/1629d3d9b4)
+- **elasticsearch**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2999 [<samp>(2caad)</samp>](https://github.com/alchemy-run/distilled/commit/2caad66067)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3116 [<samp>(ba794)</samp>](https://github.com/alchemy-run/distilled/commit/ba79464185)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3555 [<samp>(5ae03)</samp>](https://github.com/alchemy-run/distilled/commit/5ae03cdf15)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3792 [<samp>(3c498)</samp>](https://github.com/alchemy-run/distilled/commit/3c4988ae62)
+- **entire**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3121 [<samp>(b12a4)</samp>](https://github.com/alchemy-run/distilled/commit/b12a428b3b)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3574 [<samp>(b79e8)</samp>](https://github.com/alchemy-run/distilled/commit/b79e8306d1)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3652 [<samp>(eb4a5)</samp>](https://github.com/alchemy-run/distilled/commit/eb4a5be933)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3700 [<samp>(edcae)</samp>](https://github.com/alchemy-run/distilled/commit/edcae8aa2c)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3809 [<samp>(58f88)</samp>](https://github.com/alchemy-run/distilled/commit/58f881613e)
+- **exa**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3694 [<samp>(8adf0)</samp>](https://github.com/alchemy-run/distilled/commit/8adf06973b)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3915 [<samp>(4e2bc)</samp>](https://github.com/alchemy-run/distilled/commit/4e2bce9a2f)
+- **expo**:
+  - Add the push service (Expo Push Service) &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2874 [<samp>(fcb76)</samp>](https://github.com/alchemy-run/distilled/commit/fcb7647709)
+- **fly-io**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3209 [<samp>(66e1d)</samp>](https://github.com/alchemy-run/distilled/commit/66e1d7d925)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3333 [<samp>(5b162)</samp>](https://github.com/alchemy-run/distilled/commit/5b16298bfd)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3520 [<samp>(3a2f7)</samp>](https://github.com/alchemy-run/distilled/commit/3a2f73414e)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3705 [<samp>(09056)</samp>](https://github.com/alchemy-run/distilled/commit/09056380cf)
+- **github**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2997 [<samp>(42b05)</samp>](https://github.com/alchemy-run/distilled/commit/42b057717d)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3128 [<samp>(c55be)</samp>](https://github.com/alchemy-run/distilled/commit/c55be8c189)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3241 [<samp>(b98bc)</samp>](https://github.com/alchemy-run/distilled/commit/b98bce9826)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3375 [<samp>(56f3c)</samp>](https://github.com/alchemy-run/distilled/commit/56f3cb70c9)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3559 [<samp>(7bced)</samp>](https://github.com/alchemy-run/distilled/commit/7bcedcb4a0)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3653 [<samp>(d55bc)</samp>](https://github.com/alchemy-run/distilled/commit/d55bc93de0)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3930 [<samp>(8a2e1)</samp>](https://github.com/alchemy-run/distilled/commit/8a2e1f0312)
+- **gitlab**:
+  - Add the GitLab SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3094 [<samp>(3da0d)</samp>](https://github.com/alchemy-run/distilled/commit/3da0d8f416)
+- **google**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3815 [<samp>(d9122)</samp>](https://github.com/alchemy-run/distilled/commit/d9122350ee)
+- **grafana**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3582 [<samp>(d5c55)</samp>](https://github.com/alchemy-run/distilled/commit/d5c55a22ff)
+  - Add the /apis groups &nbsp;-&nbsp; by **Juliaan** and **Michael K** in https://github.com/alchemy-run/distilled/issues/3638 [<samp>(34de9)</samp>](https://github.com/alchemy-run/distilled/commit/34de9a10ae)
+- **growthbook**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3366 [<samp>(e181f)</samp>](https://github.com/alchemy-run/distilled/commit/e181fdaf22)
+- **hostinger**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3016 [<samp>(8f4e9)</samp>](https://github.com/alchemy-run/distilled/commit/8f4e94e8a2)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3120 [<samp>(d0c13)</samp>](https://github.com/alchemy-run/distilled/commit/d0c139446d)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3376 [<samp>(4f143)</samp>](https://github.com/alchemy-run/distilled/commit/4f1434f29a)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3569 [<samp>(cbf21)</samp>](https://github.com/alchemy-run/distilled/commit/cbf21c315c)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3803 [<samp>(39f1c)</samp>](https://github.com/alchemy-run/distilled/commit/39f1cd46c3)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3939 [<samp>(230a3)</samp>](https://github.com/alchemy-run/distilled/commit/230a3572a3)
+- **huggingface**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3573 [<samp>(cedb1)</samp>](https://github.com/alchemy-run/distilled/commit/cedb18de3c)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3814 [<samp>(320ac)</samp>](https://github.com/alchemy-run/distilled/commit/320acdbcbf)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3948 [<samp>(f036b)</samp>](https://github.com/alchemy-run/distilled/commit/f036b9047e)
+- **hydradb**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3370 [<samp>(30584)</samp>](https://github.com/alchemy-run/distilled/commit/30584608ba)
+- **infisical**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3089 [<samp>(c295d)</samp>](https://github.com/alchemy-run/distilled/commit/c295d71622)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3329 [<samp>(8b5b0)</samp>](https://github.com/alchemy-run/distilled/commit/8b5b0594de)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3528 [<samp>(30fea)</samp>](https://github.com/alchemy-run/distilled/commit/30feaa61bf)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3645 [<samp>(147d6)</samp>](https://github.com/alchemy-run/distilled/commit/147d676bf5)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3779 [<samp>(40a78)</samp>](https://github.com/alchemy-run/distilled/commit/40a7856c17)
+- **inngest**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3548 [<samp>(d79d2)</samp>](https://github.com/alchemy-run/distilled/commit/d79d2fcbdf)
+- **intercom**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3015 [<samp>(026a6)</samp>](https://github.com/alchemy-run/distilled/commit/026a629297)
+- **jira**:
+  - Add the Jira Software Cloud API &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3134 [<samp>(68d50)</samp>](https://github.com/alchemy-run/distilled/commit/68d50aa7ea)
+- **kalshi**:
+  - Add the Kalshi SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2875 [<samp>(2fc31)</samp>](https://github.com/alchemy-run/distilled/commit/2fc31ec503)
+- **kubernetes**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3230 [<samp>(09a16)</samp>](https://github.com/alchemy-run/distilled/commit/09a164deb8)
+- **launchdarkly**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3119 [<samp>(9ac75)</samp>](https://github.com/alchemy-run/distilled/commit/9ac75341bd)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3236 [<samp>(ab219)</samp>](https://github.com/alchemy-run/distilled/commit/ab2197fe68)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3380 [<samp>(11e51)</samp>](https://github.com/alchemy-run/distilled/commit/11e515f00f)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3802 [<samp>(d820c)</samp>](https://github.com/alchemy-run/distilled/commit/d820c8f920)
+- **linear**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3000 [<samp>(303af)</samp>](https://github.com/alchemy-run/distilled/commit/303af31c5d)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3104 [<samp>(0860e)</samp>](https://github.com/alchemy-run/distilled/commit/0860e194bf)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3227 [<samp>(a8dc7)</samp>](https://github.com/alchemy-run/distilled/commit/a8dc7e9a03)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3372 [<samp>(e06b1)</samp>](https://github.com/alchemy-run/distilled/commit/e06b14dd84)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3790 [<samp>(afdf0)</samp>](https://github.com/alchemy-run/distilled/commit/afdf02252b)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3933 [<samp>(2a3ed)</samp>](https://github.com/alchemy-run/distilled/commit/2a3ed3bce1)
+- **mercury**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2993 [<samp>(fb1de)</samp>](https://github.com/alchemy-run/distilled/commit/fb1de2ff36)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3111 [<samp>(fd205)</samp>](https://github.com/alchemy-run/distilled/commit/fd2052ccdc)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3341 [<samp>(b4e88)</samp>](https://github.com/alchemy-run/distilled/commit/b4e885bdd2)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3540 [<samp>(abc43)</samp>](https://github.com/alchemy-run/distilled/commit/abc43c335d)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3786 [<samp>(98529)</samp>](https://github.com/alchemy-run/distilled/commit/98529c1237)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3926 [<samp>(2e644)</samp>](https://github.com/alchemy-run/distilled/commit/2e644b462c)
+- **metabase**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3223 [<samp>(9e1f5)</samp>](https://github.com/alchemy-run/distilled/commit/9e1f57dffb)
+- **microsoft-graph**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3115 [<samp>(0231a)</samp>](https://github.com/alchemy-run/distilled/commit/0231a47fa6)
+- **modal**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2991 [<samp>(21c6b)</samp>](https://github.com/alchemy-run/distilled/commit/21c6b0a359)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3107 [<samp>(d9219)</samp>](https://github.com/alchemy-run/distilled/commit/d921948bae)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3231 [<samp>(cc883)</samp>](https://github.com/alchemy-run/distilled/commit/cc88371c88)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3369 [<samp>(cc135)</samp>](https://github.com/alchemy-run/distilled/commit/cc135f8149)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3547 [<samp>(0c502)</samp>](https://github.com/alchemy-run/distilled/commit/0c50208e6a)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3928 [<samp>(b8da4)</samp>](https://github.com/alchemy-run/distilled/commit/b8da446572)
+- **mollie**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2906 [<samp>(d63be)</samp>](https://github.com/alchemy-run/distilled/commit/d63be9c2ca)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3090 [<samp>(1e4a7)</samp>](https://github.com/alchemy-run/distilled/commit/1e4a797118)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3521 [<samp>(03e4e)</samp>](https://github.com/alchemy-run/distilled/commit/03e4edca42)
+- **mongodb-atlas**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2951 [<samp>(0c8d7)</samp>](https://github.com/alchemy-run/distilled/commit/0c8d7d2a0a)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3100 [<samp>(dc819)</samp>](https://github.com/alchemy-run/distilled/commit/dc819cd956)
+- **mux**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3125 [<samp>(97959)</samp>](https://github.com/alchemy-run/distilled/commit/97959dab5b)
+- **namespacelabs**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3222 [<samp>(21375)</samp>](https://github.com/alchemy-run/distilled/commit/213757db02)
+- **nanocode**:
+  - Add the Nanocode runner SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3532 [<samp>(9da0c)</samp>](https://github.com/alchemy-run/distilled/commit/9da0c9388f)
+- **neon**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3129 [<samp>(d0ff1)</samp>](https://github.com/alchemy-run/distilled/commit/d0ff16b1a3)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3394 [<samp>(e9b5b)</samp>](https://github.com/alchemy-run/distilled/commit/e9b5b2f564)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3801 [<samp>(e8f50)</samp>](https://github.com/alchemy-run/distilled/commit/e8f508e5ce)
+- **notion**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2992 [<samp>(a1ba5)</samp>](https://github.com/alchemy-run/distilled/commit/a1ba50d0be)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3224 [<samp>(d50ba)</samp>](https://github.com/alchemy-run/distilled/commit/d50ba70d1c)
+- **opencode**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3117 [<samp>(6edc7)</samp>](https://github.com/alchemy-run/distilled/commit/6edc7d2dc8)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3242 [<samp>(d9bc6)</samp>](https://github.com/alchemy-run/distilled/commit/d9bc64f4d7)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3398 [<samp>(10a2c)</samp>](https://github.com/alchemy-run/distilled/commit/10a2c4c995)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3566 [<samp>(43441)</samp>](https://github.com/alchemy-run/distilled/commit/43441a7282)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3697 [<samp>(bb6c5)</samp>](https://github.com/alchemy-run/distilled/commit/bb6c515d6c)
+- **opensearch**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3701 [<samp>(dd85f)</samp>](https://github.com/alchemy-run/distilled/commit/dd85f02426)
+- **planetscale**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3135 [<samp>(9808f)</samp>](https://github.com/alchemy-run/distilled/commit/9808fdab6f)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3572 [<samp>(8c7fa)</samp>](https://github.com/alchemy-run/distilled/commit/8c7fa12689)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3813 [<samp>(6e10e)</samp>](https://github.com/alchemy-run/distilled/commit/6e10e80e11)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3952 [<samp>(869e9)</samp>](https://github.com/alchemy-run/distilled/commit/869e97078e)
+- **polar**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3218 [<samp>(4fdd6)</samp>](https://github.com/alchemy-run/distilled/commit/4fdd6ff329)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3338 [<samp>(e2f52)</samp>](https://github.com/alchemy-run/distilled/commit/e2f52ae844)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3545 [<samp>(83d44)</samp>](https://github.com/alchemy-run/distilled/commit/83d4480ef7)
+- **polymarket**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3030 [<samp>(b80d8)</samp>](https://github.com/alchemy-run/distilled/commit/b80d81e837)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3252 [<samp>(3f7fe)</samp>](https://github.com/alchemy-run/distilled/commit/3f7fea8c17)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3403 [<samp>(75494)</samp>](https://github.com/alchemy-run/distilled/commit/7549486bca)
+- **porkbun**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2995 [<samp>(f2375)</samp>](https://github.com/alchemy-run/distilled/commit/f237541fa8)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3108 [<samp>(b7bc3)</samp>](https://github.com/alchemy-run/distilled/commit/b7bc3c4b05)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3221 [<samp>(24060)</samp>](https://github.com/alchemy-run/distilled/commit/2406058e63)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3334 [<samp>(31bfa)</samp>](https://github.com/alchemy-run/distilled/commit/31bfa0b365)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3535 [<samp>(2653b)</samp>](https://github.com/alchemy-run/distilled/commit/2653b1a14a)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3650 [<samp>(f9aaf)</samp>](https://github.com/alchemy-run/distilled/commit/f9aafa2be7)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3791 [<samp>(ba756)</samp>](https://github.com/alchemy-run/distilled/commit/ba7569489a)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3918 [<samp>(4af79)</samp>](https://github.com/alchemy-run/distilled/commit/4af7970aaf)
+- **posthog**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3696 [<samp>(ed275)</samp>](https://github.com/alchemy-run/distilled/commit/ed275a6702)
+- **prisma**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3534 [<samp>(928fb)</samp>](https://github.com/alchemy-run/distilled/commit/928fbb8dda)
+- **radar**:
+  - Add the Radar SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2876 [<samp>(4b817)</samp>](https://github.com/alchemy-run/distilled/commit/4b817d6781)
+- **railway**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3118 [<samp>(f56dc)</samp>](https://github.com/alchemy-run/distilled/commit/f56dc0b27d)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3429 [<samp>(9db36)</samp>](https://github.com/alchemy-run/distilled/commit/9db36c2bdd)
+- **remote**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3091 [<samp>(f4323)</samp>](https://github.com/alchemy-run/distilled/commit/f432354753)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3214 [<samp>(feff2)</samp>](https://github.com/alchemy-run/distilled/commit/feff2c3698)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3327 [<samp>(266db)</samp>](https://github.com/alchemy-run/distilled/commit/266db6ffe6)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3525 [<samp>(8970e)</samp>](https://github.com/alchemy-run/distilled/commit/8970ee7608)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3693 [<samp>(094e7)</samp>](https://github.com/alchemy-run/distilled/commit/094e762fbb)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3750 [<samp>(556b9)</samp>](https://github.com/alchemy-run/distilled/commit/556b9b9abe)
+- **render**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3098 [<samp>(395d5)</samp>](https://github.com/alchemy-run/distilled/commit/395d52b896)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3216 [<samp>(6b6df)</samp>](https://github.com/alchemy-run/distilled/commit/6b6dfa7156)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3526 [<samp>(a2cf0)</samp>](https://github.com/alchemy-run/distilled/commit/a2cf01966e)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3916 [<samp>(14a29)</samp>](https://github.com/alchemy-run/distilled/commit/14a296abd7)
+- **resend**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3229 [<samp>(89124)</samp>](https://github.com/alchemy-run/distilled/commit/891245d5e2)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3383 [<samp>(64052)</samp>](https://github.com/alchemy-run/distilled/commit/640523df41)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3796 [<samp>(995c4)</samp>](https://github.com/alchemy-run/distilled/commit/995c49aee3)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3944 [<samp>(aab88)</samp>](https://github.com/alchemy-run/distilled/commit/aab88d992d)
+- **revenuecat**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3546 [<samp>(b1294)</samp>](https://github.com/alchemy-run/distilled/commit/b129470d2a)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3927 [<samp>(57ad3)</samp>](https://github.com/alchemy-run/distilled/commit/57ad3c7866)
+- **runreveal**:
+  - Add the RunReveal SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3392 [<samp>(c636a)</samp>](https://github.com/alchemy-run/distilled/commit/c636af1601)
+- **s3**:
+  - Presign.presignOperation &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/3517 [<samp>(57f80)</samp>](https://github.com/alchemy-run/distilled/commit/57f80d0605)
+- **scaleway**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3381 [<samp>(39704)</samp>](https://github.com/alchemy-run/distilled/commit/39704a3859)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3557 [<samp>(a0bca)</samp>](https://github.com/alchemy-run/distilled/commit/a0bcabb622)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3936 [<samp>(0176e)</samp>](https://github.com/alchemy-run/distilled/commit/0176ee1f90)
+- **slack**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2955 [<samp>(8cd21)</samp>](https://github.com/alchemy-run/distilled/commit/8cd218bfbc)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3103 [<samp>(4f12e)</samp>](https://github.com/alchemy-run/distilled/commit/4f12ee08c8)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3340 [<samp>(b47df)</samp>](https://github.com/alchemy-run/distilled/commit/b47dff6d03)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3783 [<samp>(e52ce)</samp>](https://github.com/alchemy-run/distilled/commit/e52ce96498)
+- **specs**:
+  - Mirror the X Ads docs in spec-mirror-x &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3832 [<samp>(b9643)</samp>](https://github.com/alchemy-run/distilled/commit/b9643c7f6e)
+  - Mirror the X Money OpenAPI spec in spec-mirror-x &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3905 [<samp>(7bbc8)</samp>](https://github.com/alchemy-run/distilled/commit/7bbc8436d4)
+- **sproutboat**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2948 [<samp>(d749e)</samp>](https://github.com/alchemy-run/distilled/commit/d749e5b7c7)
+  - StreamBuildEvents streams the build's events &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3271 [<samp>(8c0b4)</samp>](https://github.com/alchemy-run/distilled/commit/8c0b4b5a91)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3533 [<samp>(f175f)</samp>](https://github.com/alchemy-run/distilled/commit/f175fb4edb)
+- **stackit**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2953 [<samp>(de268)</samp>](https://github.com/alchemy-run/distilled/commit/de268eca4f)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3109 [<samp>(70f83)</samp>](https://github.com/alchemy-run/distilled/commit/70f835f6a9)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3217 [<samp>(79f24)</samp>](https://github.com/alchemy-run/distilled/commit/79f24db087)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3920 [<samp>(10ce1)</samp>](https://github.com/alchemy-run/distilled/commit/10ce13e02d)
+- **starburst-galaxy**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3106 [<samp>(74d6d)</samp>](https://github.com/alchemy-run/distilled/commit/74d6dd70ab)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3536 [<samp>(54de8)</samp>](https://github.com/alchemy-run/distilled/commit/54de8f46ab)
+- **steel**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2947 [<samp>(177f1)</samp>](https://github.com/alchemy-run/distilled/commit/177f1a9d43)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3544 [<samp>(43876)</samp>](https://github.com/alchemy-run/distilled/commit/438760ff28)
+- **stripe**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2963 [<samp>(aac44)</samp>](https://github.com/alchemy-run/distilled/commit/aac445918a)
+- **supabase**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3035 [<samp>(e756a)</samp>](https://github.com/alchemy-run/distilled/commit/e756a3f1dc)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3253 [<samp>(0aa45)</samp>](https://github.com/alchemy-run/distilled/commit/0aa45a83ab)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3402 [<samp>(39a85)</samp>](https://github.com/alchemy-run/distilled/commit/39a854e66d)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3808 [<samp>(410f1)</samp>](https://github.com/alchemy-run/distilled/commit/410f1c45bb)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3950 [<samp>(02b18)</samp>](https://github.com/alchemy-run/distilled/commit/02b186eda4)
+- **surrealdb-cloud**:
+  - Add the SurrealDB Cloud SDK &nbsp;-&nbsp; by **digicoder** and **Michael K** in https://github.com/alchemy-run/distilled/issues/3712 [<samp>(3057e)</samp>](https://github.com/alchemy-run/distilled/commit/3057e938f0)
+- **tailscale**:
+  - Add workload identity federation credentials &nbsp;-&nbsp; by **mattespapier** in https://github.com/alchemy-run/distilled/issues/3008 [<samp>(1835e)</samp>](https://github.com/alchemy-run/distilled/commit/1835ea8ca0)
+- **tencentcloud**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3695 [<samp>(029d7)</samp>](https://github.com/alchemy-run/distilled/commit/029d70d60b)
+- **ticketco**:
+  - Add the TicketCo SDK &nbsp;-&nbsp; by **Isak Wang Gustavsen**, **Claude Opus 5.6** and **Michael K** in https://github.com/alchemy-run/distilled/issues/3409 [<samp>(498f8)</samp>](https://github.com/alchemy-run/distilled/commit/498f8b14fa)
+- **tiktok**:
+  - Add the TikTok SDK &nbsp;-&nbsp; by **Maxime** and **Michael K** in https://github.com/alchemy-run/distilled/issues/3659 [<samp>(a22a9)</samp>](https://github.com/alchemy-run/distilled/commit/a22a930e12)
+- **tinybird**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3001 [<samp>(f0e1e)</samp>](https://github.com/alchemy-run/distilled/commit/f0e1ef04e6)
+- **turbopuffer**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2998 [<samp>(16409)</samp>](https://github.com/alchemy-run/distilled/commit/16409bf9eb)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3105 [<samp>(31a0c)</samp>](https://github.com/alchemy-run/distilled/commit/31a0ca4bcc)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3543 [<samp>(1bbe4)</samp>](https://github.com/alchemy-run/distilled/commit/1bbe4306e6)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3787 [<samp>(a3001)</samp>](https://github.com/alchemy-run/distilled/commit/a3001a6f38)
+- **twitch**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2950 [<samp>(58c09)</samp>](https://github.com/alchemy-run/distilled/commit/58c09d2783)
+- **typesense**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3749 [<samp>(7501f)</samp>](https://github.com/alchemy-run/distilled/commit/7501f52d6d)
+- **vanta**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2940 [<samp>(ec219)</samp>](https://github.com/alchemy-run/distilled/commit/ec21977bed)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3088 [<samp>(450c9)</samp>](https://github.com/alchemy-run/distilled/commit/450c9356fa)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3210 [<samp>(a7910)</samp>](https://github.com/alchemy-run/distilled/commit/a7910fe569)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3527 [<samp>(13ef5)</samp>](https://github.com/alchemy-run/distilled/commit/13ef502c4c)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3752 [<samp>(0f1eb)</samp>](https://github.com/alchemy-run/distilled/commit/0f1ebc8e31)
+- **vercel**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3646 [<samp>(8d3da)</samp>](https://github.com/alchemy-run/distilled/commit/8d3dacf0b5)
+- **verified-inc**:
+  - Add the Verified Inc SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3431 [<samp>(da354)</samp>](https://github.com/alchemy-run/distilled/commit/da354ddedc)
+- **website**:
+  - List projects other than Alchemy under used by (sproutboat) &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3658 [<samp>(3a482)</samp>](https://github.com/alchemy-run/distilled/commit/3a482cf029)
+  - Christmas theme until January 2nd &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3957 [<samp>(51039)</samp>](https://github.com/alchemy-run/distilled/commit/510391ad8e)
+- **whop**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3248 [<samp>(7c734)</samp>](https://github.com/alchemy-run/distilled/commit/7c734f2fc5)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3395 [<samp>(f976b)</samp>](https://github.com/alchemy-run/distilled/commit/f976b5ab39)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3568 [<samp>(394b8)</samp>](https://github.com/alchemy-run/distilled/commit/394b80e0d4)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3655 [<samp>(f7770)</samp>](https://github.com/alchemy-run/distilled/commit/f777050dcb)
+- **workos**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3023 [<samp>(105b8)</samp>](https://github.com/alchemy-run/distilled/commit/105b849572)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3246 [<samp>(ef625)</samp>](https://github.com/alchemy-run/distilled/commit/ef6258bf5b)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3570 [<samp>(05bc9)</samp>](https://github.com/alchemy-run/distilled/commit/05bc9518de)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3805 [<samp>(1e5cc)</samp>](https://github.com/alchemy-run/distilled/commit/1e5ccf10c5)
+- **x**:
+  - Move the X Ads API into @distilled.cloud/x/ads &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3833 [<samp>(ebc61)</samp>](https://github.com/alchemy-run/distilled/commit/ebc61927b9)
+  - Add the X Money API at @distilled.cloud/x/money &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3907 [<samp>(6785b)</samp>](https://github.com/alchemy-run/distilled/commit/6785b5f13e)
+- **x-ads**:
+  - Add the X Ads SDK &nbsp;-&nbsp; by **Maxime** and **Michael K** in https://github.com/alchemy-run/distilled/issues/3660 [<samp>(c9d65)</samp>](https://github.com/alchemy-run/distilled/commit/c9d6501c56)
+
+### &nbsp;&nbsp;&nbsp;🐞 Bug Fixes
+
+- **acme**:
+  - Keep credentials out of errors of requests sent outside send &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3836 [<samp>(ced04)</samp>](https://github.com/alchemy-run/distilled/commit/ced04c387a)
+- **anthropic**:
+  - Bearer auth, GA skill download, live-found errors &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/3283 [<samp>(9b6d2)</samp>](https://github.com/alchemy-run/distilled/commit/9b6d29edab)
+- **aws**:
+  - Keep credentials out of errors of requests sent outside send &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3838 [<samp>(befc4)</samp>](https://github.com/alchemy-run/distilled/commit/befc41dfea)
+- **azure**:
+  - Unwrap OData odata.error envelopes in parseArmError &nbsp;-&nbsp; by **Themiya** and **Michael K** in https://github.com/alchemy-run/distilled/issues/3709 [<samp>(3f467)</samp>](https://github.com/alchemy-run/distilled/commit/3f4673ebdf)
+  - Keep credentials out of errors of requests sent outside send &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3837 [<samp>(b67bb)</samp>](https://github.com/alchemy-run/distilled/commit/b67bb9e1ad)
+  - Forward resolved workload tenantId to Config &nbsp;-&nbsp; by **Themiya** in https://github.com/alchemy-run/distilled/issues/3710 [<samp>(7eb60)</samp>](https://github.com/alchemy-run/distilled/commit/7eb60e7744)
+  - Keep the server's retry wait on throttled errors &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3959 [<samp>(5a30e)</samp>](https://github.com/alchemy-run/distilled/commit/5a30e624be)
+  - Token requests wait for the server's Retry-After &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3961 [<samp>(f179c)</samp>](https://github.com/alchemy-run/distilled/commit/f179cbaa39)
+- **bunny**:
+  - Corrections from live-testing the Alchemy provider &nbsp;-&nbsp; by **Damjan Znidarsic** in https://github.com/alchemy-run/distilled/issues/3564 [<samp>(f9194)</samp>](https://github.com/alchemy-run/distilled/commit/f919415798)
+- **cloudflare**:
+  - Type the startup CPU limit error on Worker uploads &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/3273 [<samp>(47dc5)</samp>](https://github.com/alchemy-run/distilled/commit/47dc5f03a1)
+  - Take observability.agents on Worker script uploads &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3923 [<samp>(879b1)</samp>](https://github.com/alchemy-run/distilled/commit/879b1f9d08)
+  - **dns**: Type the host conflict on createRecord &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/3445 [<samp>(21581)</samp>](https://github.com/alchemy-run/distilled/commit/21581bb60e)
+  - **turnstile**: Type rotateWidgetSecret's errors &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/3142 [<samp>(62bf5)</samp>](https://github.com/alchemy-run/distilled/commit/62bf5a08a3)
+- **core**:
+  - Keep the cloudflare:sockets import through webpack &nbsp;-&nbsp; by **Michael Ronald** and **Michael K** in https://github.com/alchemy-run/distilled/issues/3138 [<samp>(641be)</samp>](https://github.com/alchemy-run/distilled/commit/641bebeef0)
+  - Decode every listed spelling of a key dictionary entry &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3250 [<samp>(c6281)</samp>](https://github.com/alchemy-run/distilled/commit/c62813a0c7)
+  - EscapeXml escapes carriage returns, newlines, and tabs &nbsp;-&nbsp; by **mattespapier** in https://github.com/alchemy-run/distilled/issues/3287 [<samp>(5ad27)</samp>](https://github.com/alchemy-run/distilled/commit/5ad27bf86a)
+  - Redact request headers and body in HTTP client errors &nbsp;-&nbsp; by **Michael K** and **Patt O'Brien** in https://github.com/alchemy-run/distilled/issues/3829 [<samp>(d8bc6)</samp>](https://github.com/alchemy-run/distilled/commit/d8bc6529ba)
+  - Redact errors of requests sent outside send and of gRPC trailers &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3834 [<samp>(3b5ff)</samp>](https://github.com/alchemy-run/distilled/commit/3b5ff52c88)
+  - Don't check a body the spec does not declare &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3908 [<samp>(a4114)</samp>](https://github.com/alchemy-run/distilled/commit/a4114d95f3)
+  - Stop retrying HTTP 501 and 505 &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3925 [<samp>(9259a)</samp>](https://github.com/alchemy-run/distilled/commit/9259aedafd)
+  - GraphQL queries retry under the SDK's retry policy &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3663 [<samp>(1b424)</samp>](https://github.com/alchemy-run/distilled/commit/1b42423089)
+- **daytona**:
+  - Keep credentials out of errors of requests sent outside send &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3839 [<samp>(b66aa)</samp>](https://github.com/alchemy-run/distilled/commit/b66aa6cf86)
+- **discord**:
+  - Send file uploads as the field's form part &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/3285 [<samp>(b4f9f)</samp>](https://github.com/alchemy-run/distilled/commit/b4f9f9f3ad)
+- **e2b**:
+  - Keep credentials out of errors of requests sent outside send &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3842 [<samp>(c456b)</samp>](https://github.com/alchemy-run/distilled/commit/c456bf05f0)
+- **fly-io**:
+  - Add force to deleteApp &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/3272 [<samp>(d4cbf)</samp>](https://github.com/alchemy-run/distilled/commit/d4cbf70d1b)
+  - Keep Sprites error messages, codes, body and headers &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3604 [<samp>(e819c)</samp>](https://github.com/alchemy-run/distilled/commit/e819cc8de1)
+- **gcp**:
+  - Keep %XX escapes in {+name} path labels &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2789 [<samp>(cf62d)</samp>](https://github.com/alchemy-run/distilled/commit/cf62d98e71)
+- **google**:
+  - Keep credentials out of errors of requests sent outside send &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3843 [<samp>(130ec)</samp>](https://github.com/alchemy-run/distilled/commit/130ec61318)
+- **meta-business**:
+  - Keep credentials out of errors of requests sent outside send &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3841 [<samp>(18c12)</samp>](https://github.com/alchemy-run/distilled/commit/18c1275e70)
+- **opencode**:
+  - Operations keep their credentials; the spec's security: [] is wrong &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3830 [<samp>(a900d)</samp>](https://github.com/alchemy-run/distilled/commit/a900d7050d)
+- **railway**:
+  - Retry RailwayRequestProcessingError on read-only queries &nbsp;-&nbsp; by **mattespapier** in https://github.com/alchemy-run/distilled/issues/3292 [<samp>(c5cad)</samp>](https://github.com/alchemy-run/distilled/commit/c5cadd8b19)
+  - Add optional groupId to EnvironmentConfig buckets &nbsp;-&nbsp; by **mattespapier** in https://github.com/alchemy-run/distilled/issues/3818 [<samp>(c1b2f)</samp>](https://github.com/alchemy-run/distilled/commit/c1b2f5afd3)
+- **resend**:
+  - Make email from/subject optional and require cancelAutomationRun fields &nbsp;-&nbsp; by **mattespapier** and **Michael K** in https://github.com/alchemy-run/distilled/issues/3012 [<samp>(e1ab5)</samp>](https://github.com/alchemy-run/distilled/commit/e1ab5cc2d0)
+  - Add ./Webhooks subpath export to match sibling SDKs &nbsp;-&nbsp; by **mattespapier** in https://github.com/alchemy-run/distilled/issues/3013 [<samp>(2404f)</samp>](https://github.com/alchemy-run/distilled/commit/2404f58508)
+- **specs**:
+  - Track Executor's floating beta tag in its spec mirror &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3275 [<samp>(35b24)</samp>](https://github.com/alchemy-run/distilled/commit/35b24ad806)
+  - Retry the fly-io spec fetch with a timeout &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3639 [<samp>(9995b)</samp>](https://github.com/alchemy-run/distilled/commit/9995b95f48)
+- **surrealdb**:
+  - Send Surreal-NS and Surreal-DB to select the namespace and database &nbsp;-&nbsp; by **digicoder** in https://github.com/alchemy-run/distilled/issues/3713 [<samp>(a61e3)</samp>](https://github.com/alchemy-run/distilled/commit/a61e34bbf2)
+- **telegram**:
+  - Mask the bot token in a transport error's cause &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3284 [<samp>(f5418)</samp>](https://github.com/alchemy-run/distilled/commit/f5418acd96)
+- **tiktok**:
+  - Keep credentials out of errors of requests sent outside send &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3840 [<samp>(ca8dd)</samp>](https://github.com/alchemy-run/distilled/commit/ca8dd22208)
+- **upload**:
+  - Fail the upload when the source stream fails &nbsp;-&nbsp; by **Patt O'Brien** in https://github.com/alchemy-run/distilled/issues/3821 [<samp>(5aa3b)</samp>](https://github.com/alchemy-run/distilled/commit/5aa3bd30b1)
+- **website**:
+  - Count GraphQL operations on the wall of shame &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3955 [<samp>(e11dc)</samp>](https://github.com/alchemy-run/distilled/commit/e11dc53f89)
+- **workos**:
+  - Send SsoControllerToken credentials in the request body &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3647 [<samp>(3a5e2)</samp>](https://github.com/alchemy-run/distilled/commit/3a5e2fa437)
+
+### &nbsp;&nbsp;&nbsp;🏎 Performance
+
+- **cloudflare,prisma**: LayerS3 loads only the operations it calls &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/3279 [<samp>(6e511)</samp>](https://github.com/alchemy-run/distilled/commit/6e511cc310)
+
+##### &nbsp;&nbsp;&nbsp;&nbsp;[View changes on GitHub](https://github.com/alchemy-run/distilled/compare/v1.0.0-rc.24...HEAD)
+
+---
+
+## v1.0.0-rc.24
+
+### &nbsp;&nbsp;&nbsp;🚨 Breaking Changes
+
+- Peer effect on 4.2.x and bump to 4.2.0 &nbsp;-&nbsp; by **Rahul Mishra** in https://github.com/alchemy-run/distilled/issues/2158 [<samp>(390c6)</samp>](https://github.com/alchemy-run/distilled/commit/390c6329e)
+- Retire @distilled.cloud/google-workspace; its APIs ship in @distilled.cloud/gcp &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2284 [<samp>(f9799)</samp>](https://github.com/alchemy-run/distilled/commit/f97993604)
+- Every throw in shipped code is named, caught or explained &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1683 [<samp>(4322f)</samp>](https://github.com/alchemy-run/distilled/commit/4322f4086)
+- **adyen**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2699 [<samp>(609de)</samp>](https://github.com/alchemy-run/distilled/commit/609de0085)
+- **anthropic**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2700 [<samp>(b4b4e)</samp>](https://github.com/alchemy-run/distilled/commit/b4b4e8cca)
+- **apache-superset**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2411 [<samp>(1c16e)</samp>](https://github.com/alchemy-run/distilled/commit/1c16e6230)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2444 [<samp>(f4c34)</samp>](https://github.com/alchemy-run/distilled/commit/f4c34cded)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2515 [<samp>(fc948)</samp>](https://github.com/alchemy-run/distilled/commit/fc948a0d9)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2677 [<samp>(728b4)</samp>](https://github.com/alchemy-run/distilled/commit/728b40a2b)
+- **auth0**:
+  - Client credentials, pagination, typed errors and file uploads &nbsp;-&nbsp; by **Jeremie Dayan** and **Claude** in https://github.com/alchemy-run/distilled/issues/2671 [<samp>(0b008)</samp>](https://github.com/alchemy-run/distilled/commit/0b00836b4)
+  - Read 202 response bodies &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2709 [<samp>(d646f)</samp>](https://github.com/alchemy-run/distilled/commit/d646f02c6)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2746 [<samp>(a1a3f)</samp>](https://github.com/alchemy-run/distilled/commit/a1a3f5f45)
+- **aws**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2410 [<samp>(04d19)</samp>](https://github.com/alchemy-run/distilled/commit/04d1946b5)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2747 [<samp>(b1881)</samp>](https://github.com/alchemy-run/distilled/commit/b1881a817)
+  - Secrets are Redacted in requests too &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2829 [<samp>(c1602)</samp>](https://github.com/alchemy-run/distilled/commit/c1602f0fd)
+  - **ec2**:
+    - Type secondary network and subnet errors &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/2162 [<samp>(ae879)</samp>](https://github.com/alchemy-run/distilled/commit/ae8799f00)
+    - Type InsufficientHostCapacity on AllocateHosts &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/2163 [<samp>(70dd6)</samp>](https://github.com/alchemy-run/distilled/commit/70dd6f7cb)
+  - **rds**:
+    - Type a malformed BranchName on DescribeBranches as InvalidBranchName &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/2297 [<samp>(75c0f)</samp>](https://github.com/alchemy-run/distilled/commit/75c0f040e)
+- **azure**:
+  - Azure api-version pins, typed in-progress and quota errors, raw ListFunctionKeys &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/2160 [<samp>(5a3d0)</samp>](https://github.com/alchemy-run/distilled/commit/5a3d094e5)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2743 [<samp>(1d31f)</samp>](https://github.com/alchemy-run/distilled/commit/1d31fe368)
+- **bitbucket**:
+  - Type a comment's parent as { id } &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2790 [<samp>(bfd35)</samp>](https://github.com/alchemy-run/distilled/commit/bfd35d468)
+- **bluesky**:
+  - Give uploadVideo its did and name, the job status it answers, and AlreadyExists &nbsp;-&nbsp; by **Maxime** in https://github.com/alchemy-run/distilled/issues/2023 [<samp>(a50ea)</samp>](https://github.com/alchemy-run/distilled/commit/a50eabadd)
+  - Drop the always-0 code from typed XRPC errors &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2287 [<samp>(cae65)</samp>](https://github.com/alchemy-run/distilled/commit/cae65d1f9)
+- **boat-dev**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2734 [<samp>(c0977)</samp>](https://github.com/alchemy-run/distilled/commit/c0977317f)
+- **clerk**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2263 [<samp>(025f3)</samp>](https://github.com/alchemy-run/distilled/commit/025f3f15f)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2377 [<samp>(74bfe)</samp>](https://github.com/alchemy-run/distilled/commit/74bfe5cd3)
+- **clickhouse-cloud**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2246 [<samp>(d1070)</samp>](https://github.com/alchemy-run/distilled/commit/d1070cd1b)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2770 [<samp>(0b3be)</samp>](https://github.com/alchemy-run/distilled/commit/0b3be078a)
+- **cloudflare**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2276 [<samp>(5760b)</samp>](https://github.com/alchemy-run/distilled/commit/5760bebc0)
+  - Type createCustomHostname's duplicate and refused-name answers &nbsp;-&nbsp; by **Zach Bimson** in https://github.com/alchemy-run/distilled/issues/2470 [<samp>(19642)</samp>](https://github.com/alchemy-run/distilled/commit/19642c885)
+  - Page R2's listBuckets by its cursor, and type a KV namespace title over the limit &nbsp;-&nbsp; by **Zach Bimson** in https://github.com/alchemy-run/distilled/issues/2469 [<samp>(b1c4a)</samp>](https://github.com/alchemy-run/distilled/commit/b1c4a33c1)
+  - Type the Durable Object exports refusals on Worker uploads and deployments &nbsp;-&nbsp; by **Zach Bimson** in https://github.com/alchemy-run/distilled/issues/2471 [<samp>(bba24)</samp>](https://github.com/alchemy-run/distilled/commit/bba24853a)
+  - Type the workers_for_platforms script operations a platform uses &nbsp;-&nbsp; by **Zach Bimson** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2472 [<samp>(a7a83)</samp>](https://github.com/alchemy-run/distilled/commit/a7a83a426)
+  - Type putDomain's externally managed DNS records conflict &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/2601 [<samp>(c6c4a)</samp>](https://github.com/alchemy-run/distilled/commit/c6c4a37dd)
+  - Type a missing Stream video as StreamVideoNotFound &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/2605 [<samp>(66f1a)</samp>](https://github.com/alchemy-run/distilled/commit/66f1ad06b)
+  - Model listModels' result as the envelope payload &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/2607 [<samp>(c7a4b)</samp>](https://github.com/alchemy-run/distilled/commit/c7a4b2a33)
+  - Model the Email Sending send request body &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/2608 [<samp>(0ef4b)</samp>](https://github.com/alchemy-run/distilled/commit/0ef4ba30b)
+  - Type Email Sending send addresses and attachments &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/2621 [<samp>(05609)</samp>](https://github.com/alchemy-run/distilled/commit/05609cadb)
+  - Generate from cloudflare's openapi.json &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2797 [<samp>(a1396)</samp>](https://github.com/alchemy-run/distilled/commit/a13963647)
+  - Restore shapes the OpenAPI move lost &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2802 [<samp>(c264a)</samp>](https://github.com/alchemy-run/distilled/commit/c264a0d5d)
+  - Generate from cloudflare's openapi.json with cloudflare's names &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2807 [<samp>(c84d6)</samp>](https://github.com/alchemy-run/distilled/commit/c84d67408)
+- **codegen**:
+  - Type secrets in responses as Redacted &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2808 [<samp>(880eb)</samp>](https://github.com/alchemy-run/distilled/commit/880eb6633)
+  - Secrets are Redacted in requests too &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2819 [<samp>(865c8)</samp>](https://github.com/alchemy-run/distilled/commit/865c89b81)
+- **coinflow**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2167 [<samp>(a4849)</samp>](https://github.com/alchemy-run/distilled/commit/a4849fae0)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2251 [<samp>(7dcdb)</samp>](https://github.com/alchemy-run/distilled/commit/7dcdb72e7)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2399 [<samp>(18f71)</samp>](https://github.com/alchemy-run/distilled/commit/18f71737c)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2740 [<samp>(f1a9a)</samp>](https://github.com/alchemy-run/distilled/commit/f1a9a3520)
+- **convex**:
+  - UpdateEnvironmentVariables has a typed RequiredEnvironmentVariable error &nbsp;-&nbsp; by **Daniel Sticker** in https://github.com/alchemy-run/distilled/issues/2278 [<samp>(3cce2)</samp>](https://github.com/alchemy-run/distilled/commit/3cce2f248)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2382 [<samp>(50e7d)</samp>](https://github.com/alchemy-run/distilled/commit/50e7d0f87)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2757 [<samp>(3ce42)</samp>](https://github.com/alchemy-run/distilled/commit/3ce422809)
+- **coolify**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2459 [<samp>(93688)</samp>](https://github.com/alchemy-run/distilled/commit/93688d2aa)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2856 [<samp>(3a4ee)</samp>](https://github.com/alchemy-run/distilled/commit/3a4eeb580)
+- **core**:
+  - One base64 codec for every SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1686 [<samp>(2ede4)</samp>](https://github.com/alchemy-run/distilled/commit/2ede42746)
+  - Webhook verifiers require a TimingSafeEqual layer &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2711 [<samp>(480dd)</samp>](https://github.com/alchemy-run/distilled/commit/480ddd551)
+  - Secrets are Redacted in hand-written credentials and webhooks &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2827 [<samp>(9092d)</samp>](https://github.com/alchemy-run/distilled/commit/9092d6416)
+- **customerio**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2373 [<samp>(3f940)</samp>](https://github.com/alchemy-run/distilled/commit/3f9408d9f)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2750 [<samp>(3a863)</samp>](https://github.com/alchemy-run/distilled/commit/3a863144f)
+- **datadog**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2268 [<samp>(d4e5e)</samp>](https://github.com/alchemy-run/distilled/commit/d4e5ee670)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2375 [<samp>(4d80e)</samp>](https://github.com/alchemy-run/distilled/commit/4d80ed541)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2720 [<samp>(ab3da)</samp>](https://github.com/alchemy-run/distilled/commit/ab3da2fb6)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2851 [<samp>(080ab)</samp>](https://github.com/alchemy-run/distilled/commit/080ab6571)
+- **daytona**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2415 [<samp>(75acf)</samp>](https://github.com/alchemy-run/distilled/commit/75acf6378)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2736 [<samp>(86619)</samp>](https://github.com/alchemy-run/distilled/commit/866196f43)
+- **dev**:
+  - Declare typed members on generated error classes &nbsp;-&nbsp; by **Jason Kuhrt** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2661 [<samp>(4220d)</samp>](https://github.com/alchemy-run/distilled/commit/4220d2f10)
+- **digitalocean**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2517 [<samp>(7b2c4)</samp>](https://github.com/alchemy-run/distilled/commit/7b2c4886d)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2707 [<samp>(e8e71)</samp>](https://github.com/alchemy-run/distilled/commit/e8e71ab06)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2835 [<samp>(03076)</samp>](https://github.com/alchemy-run/distilled/commit/0307651de)
+- **discord**:
+  - Send webhook messages as multipart so they can carry files &nbsp;-&nbsp; by **Michael K** and **maximebrmd** in https://github.com/alchemy-run/distilled/issues/2277 [<samp>(7501e)</samp>](https://github.com/alchemy-run/distilled/commit/7501e5155)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2769 [<samp>(2d176)</samp>](https://github.com/alchemy-run/distilled/commit/2d17644d8)
+- **doppler**:
+  - Align credential setup and authentication errors &nbsp;-&nbsp; by **Yuzu** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1802 [<samp>(c0d02)</samp>](https://github.com/alchemy-run/distilled/commit/c0d02e954)
+- **elasticsearch**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2408 [<samp>(6b623)</samp>](https://github.com/alchemy-run/distilled/commit/6b62375d6)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2710 [<samp>(314de)</samp>](https://github.com/alchemy-run/distilled/commit/314de93f9)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2850 [<samp>(10734)</samp>](https://github.com/alchemy-run/distilled/commit/107347151)
+- **entire**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2274 [<samp>(9672c)</samp>](https://github.com/alchemy-run/distilled/commit/9672c8af4)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2400 [<samp>(d2917)</samp>](https://github.com/alchemy-run/distilled/commit/d2917322c)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2735 [<samp>(0d1c4)</samp>](https://github.com/alchemy-run/distilled/commit/0d1c4cebd)
+- **fly-io**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2270 [<samp>(d9446)</samp>](https://github.com/alchemy-run/distilled/commit/d9446f3b0)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2676 [<samp>(236ad)</samp>](https://github.com/alchemy-run/distilled/commit/236ada59b)
+- **gcp**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2168 [<samp>(4017a)</samp>](https://github.com/alchemy-run/distilled/commit/4017abe97)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2256 [<samp>(475d1)</samp>](https://github.com/alchemy-run/distilled/commit/475d173b2)
+  - Type UserCreationNotComplete on Directory user mutations &nbsp;-&nbsp; by **Patt O'Brien** in https://github.com/alchemy-run/distilled/issues/2224 [<samp>(1bca5)</samp>](https://github.com/alchemy-run/distilled/commit/1bca503fe)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2413 [<samp>(89aea)</samp>](https://github.com/alchemy-run/distilled/commit/89aea678d)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2467 [<samp>(6b395)</samp>](https://github.com/alchemy-run/distilled/commit/6b395242e)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2522 [<samp>(9bb75)</samp>](https://github.com/alchemy-run/distilled/commit/9bb7568df)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2738 [<samp>(3737d)</samp>](https://github.com/alchemy-run/distilled/commit/3737d34a8)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2787 [<samp>(5db07)</samp>](https://github.com/alchemy-run/distilled/commit/5db075f3a)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2868 [<samp>(63768)</samp>](https://github.com/alchemy-run/distilled/commit/6376881f6)
+- **github**:
+  - Type AppKeyNotReady on the App-JWT installation operations &nbsp;-&nbsp; by **Patt O'Brien** in https://github.com/alchemy-run/distilled/issues/2223 [<samp>(73f40)</samp>](https://github.com/alchemy-run/distilled/commit/73f4095af)
+- **growthbook**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2414 [<samp>(b3f6e)</samp>](https://github.com/alchemy-run/distilled/commit/b3f6e8bdc)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2705 [<samp>(ea765)</samp>](https://github.com/alchemy-run/distilled/commit/ea76531e7)
+- **hostinger**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2378 [<samp>(28fb6)</samp>](https://github.com/alchemy-run/distilled/commit/28fb66024)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2518 [<samp>(94f1f)</samp>](https://github.com/alchemy-run/distilled/commit/94f1fe615)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2725 [<samp>(8b5cb)</samp>](https://github.com/alchemy-run/distilled/commit/8b5cb44c0)
+- **huggingface**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2165 [<samp>(08af7)</samp>](https://github.com/alchemy-run/distilled/commit/08af7a4ae)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2865 [<samp>(f0bf8)</samp>](https://github.com/alchemy-run/distilled/commit/f0bf84011)
+- **infisical**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2228 [<samp>(a2cdb)</samp>](https://github.com/alchemy-run/distilled/commit/a2cdb46de)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2406 [<samp>(b7552)</samp>](https://github.com/alchemy-run/distilled/commit/b75521a50)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2691 [<samp>(b5ab6)</samp>](https://github.com/alchemy-run/distilled/commit/b5ab6fb68)
+- **intercom**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2260 [<samp>(df400)</samp>](https://github.com/alchemy-run/distilled/commit/df400fc4c)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2748 [<samp>(adedf)</samp>](https://github.com/alchemy-run/distilled/commit/adedfa30f)
+- **jira**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2271 [<samp>(63fc6)</samp>](https://github.com/alchemy-run/distilled/commit/63fc6fc2e)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2393 [<samp>(6e177)</samp>](https://github.com/alchemy-run/distilled/commit/6e177962a)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2729 [<samp>(3b2c1)</samp>](https://github.com/alchemy-run/distilled/commit/3b2c1aedc)
+- **launchdarkly**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2266 [<samp>(b5a41)</samp>](https://github.com/alchemy-run/distilled/commit/b5a41d108)
+- **meilisearch**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2722 [<samp>(37952)</samp>](https://github.com/alchemy-run/distilled/commit/37952a50c)
+- **mercury**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2708 [<samp>(5cd60)</samp>](https://github.com/alchemy-run/distilled/commit/5cd609e82)
+- **meta-business**:
+  - Send ids as strings, post to media_publish, type insights metric and period &nbsp;-&nbsp; by **Maxime** in https://github.com/alchemy-run/distilled/issues/2014 [<samp>(b991a)</samp>](https://github.com/alchemy-run/distilled/commit/b991a7431)
+  - Type what createPageVideoReels answers &nbsp;-&nbsp; by **Maxime** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2036 [<samp>(6b1dc)</samp>](https://github.com/alchemy-run/distilled/commit/6b1dcd5aa)
+  - Type the Send API's message, tag and response on createPageMessages &nbsp;-&nbsp; by **Maxime** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2032 [<samp>(52504)</samp>](https://github.com/alchemy-run/distilled/commit/5250435f9)
+  - Call Instagram Login's token exchange and refresh at /access_token and /refresh_access_token &nbsp;-&nbsp; by **Maxime** in https://github.com/alchemy-run/distilled/issues/2030 [<samp>(26ef9)</samp>](https://github.com/alchemy-run/distilled/commit/26ef9861c)
+- **metabase**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2330 [<samp>(c4fd2)</samp>](https://github.com/alchemy-run/distilled/commit/c4fd2ec05)
+- **modal**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2253 [<samp>(1e3fe)</samp>](https://github.com/alchemy-run/distilled/commit/1e3fe838d)
+  - Type the SX sandbox errors &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/2340 [<samp>(57ed5)</samp>](https://github.com/alchemy-run/distilled/commit/57ed527b8)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2407 [<samp>(80031)</samp>](https://github.com/alchemy-run/distilled/commit/8003185bb)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2704 [<samp>(e8d01)</samp>](https://github.com/alchemy-run/distilled/commit/e8d01281f)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2837 [<samp>(2efae)</samp>](https://github.com/alchemy-run/distilled/commit/2efae8e1f)
+- **mongodb-atlas**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2766 [<samp>(0b296)</samp>](https://github.com/alchemy-run/distilled/commit/0b2961ecd)
+- **multica**:
+  - Add the routes Multica's client never calls and fix the project subscription response &nbsp;-&nbsp; by **David Rowe** in https://github.com/alchemy-run/distilled/issues/2531 [<samp>(4ecc0)</samp>](https://github.com/alchemy-run/distilled/commit/4ecc0ee1f)
+  - Type webhook trigger providers and signing secrets, redact webhook URLs &nbsp;-&nbsp; by **David Rowe** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2530 [<samp>(148a2)</samp>](https://github.com/alchemy-run/distilled/commit/148a29fdc)
+- **neon**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2272 [<samp>(7c595)</samp>](https://github.com/alchemy-run/distilled/commit/7c59582ad)
+- **notion**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2762 [<samp>(c1558)</samp>](https://github.com/alchemy-run/distilled/commit/c15583564)
+- **opencode**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2374 [<samp>(035fb)</samp>](https://github.com/alchemy-run/distilled/commit/035fb1f35)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2511 [<samp>(1ef61)</samp>](https://github.com/alchemy-run/distilled/commit/1ef61d911)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2721 [<samp>(263fe)</samp>](https://github.com/alchemy-run/distilled/commit/263fede7f)
+- **opensearch**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2164 [<samp>(cb12a)</samp>](https://github.com/alchemy-run/distilled/commit/cb12afe2b)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2464 [<samp>(0a174)</samp>](https://github.com/alchemy-run/distilled/commit/0a1747e44)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2505 [<samp>(f2e97)</samp>](https://github.com/alchemy-run/distilled/commit/f2e973ae6)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2744 [<samp>(ea459)</samp>](https://github.com/alchemy-run/distilled/commit/ea459bfdf)
+- **ovh**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2726 [<samp>(7c6ea)</samp>](https://github.com/alchemy-run/distilled/commit/7c6ea2f2d)
+- **planetscale**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2166 [<samp>(a6700)</samp>](https://github.com/alchemy-run/distilled/commit/a67000d65)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2254 [<samp>(d311b)</samp>](https://github.com/alchemy-run/distilled/commit/d311b0a4b)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2417 [<samp>(363ec)</samp>](https://github.com/alchemy-run/distilled/commit/363ecf322)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2739 [<samp>(1866d)</samp>](https://github.com/alchemy-run/distilled/commit/1866d33b7)
+- **polar**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2231 [<samp>(0ca6c)</samp>](https://github.com/alchemy-run/distilled/commit/0ca6c98c0)
+  - Pin Polar-Version, readable errors, webhook verification, live-found patches &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/2602 [<samp>(ee06b)</samp>](https://github.com/alchemy-run/distilled/commit/ee06bd568)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2689 [<samp>(ec310)</samp>](https://github.com/alchemy-run/distilled/commit/ec3102bac)
+- **polymarket**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2765 [<samp>(b65f4)</samp>](https://github.com/alchemy-run/distilled/commit/b65f4e59e)
+- **porkbun**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2702 [<samp>(fab05)</samp>](https://github.com/alchemy-run/distilled/commit/fab054e16)
+- **posthog**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2230 [<samp>(57f5a)</samp>](https://github.com/alchemy-run/distilled/commit/57f5a5647)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2421 [<samp>(39bd3)</samp>](https://github.com/alchemy-run/distilled/commit/39bd3b24e)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2681 [<samp>(1bc29)</samp>](https://github.com/alchemy-run/distilled/commit/1bc297059)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2816 [<samp>(ad35e)</samp>](https://github.com/alchemy-run/distilled/commit/ad35e8f45)
+- **prisma**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2694 [<samp>(31548)</samp>](https://github.com/alchemy-run/distilled/commit/3154818e0)
+- **railway**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2273 [<samp>(bc687)</samp>](https://github.com/alchemy-run/distilled/commit/bc687587c)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2394 [<samp>(c339e)</samp>](https://github.com/alchemy-run/distilled/commit/c339e58b4)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2514 [<samp>(98e72)</samp>](https://github.com/alchemy-run/distilled/commit/98e724117)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2728 [<samp>(5ddc6)</samp>](https://github.com/alchemy-run/distilled/commit/5ddc663f1)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2855 [<samp>(a0ee5)</samp>](https://github.com/alchemy-run/distilled/commit/a0ee5a699)
+- **remote**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2233 [<samp>(06f8f)</samp>](https://github.com/alchemy-run/distilled/commit/06f8fa89f)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2412 [<samp>(c4926)</samp>](https://github.com/alchemy-run/distilled/commit/c4926155c)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2686 [<samp>(4513a)</samp>](https://github.com/alchemy-run/distilled/commit/4513a6497)
+- **render**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2227 [<samp>(39503)</samp>](https://github.com/alchemy-run/distilled/commit/3950322bc)
+  - Page listEnvGroups by its cursor, and type the plan refusals on environments &nbsp;-&nbsp; by **Juliaan** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2632 [<samp>(9fc6f)</samp>](https://github.com/alchemy-run/distilled/commit/9fc6fee26)
+- **resend**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2712 [<samp>(7b8fb)</samp>](https://github.com/alchemy-run/distilled/commit/7b8fb49f7)
+- **revenuecat**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2749 [<samp>(7c624)</samp>](https://github.com/alchemy-run/distilled/commit/7c624c82b)
+- **scaleway**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2718 [<samp>(c1a21)</samp>](https://github.com/alchemy-run/distilled/commit/c1a21d5f7)
+- **slack**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2238 [<samp>(5b775)</samp>](https://github.com/alchemy-run/distilled/commit/5b775f77c)
+  - Type oauth.v2.access token_type as "bot" &nbsp;-&nbsp; by **Maxime** in https://github.com/alchemy-run/distilled/issues/2019 [<samp>(affc7)</samp>](https://github.com/alchemy-run/distilled/commit/affc7ca63)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2368 [<samp>(cc5d5)</samp>](https://github.com/alchemy-run/distilled/commit/cc5d53c67)
+- **sproutboat**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2688 [<samp>(078fb)</samp>](https://github.com/alchemy-run/distilled/commit/078fb426e)
+- **stackit**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2267 [<samp>(77b29)</samp>](https://github.com/alchemy-run/distilled/commit/77b297328)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2403 [<samp>(e178d)</samp>](https://github.com/alchemy-run/distilled/commit/e178dad55)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2697 [<samp>(0eba2)</samp>](https://github.com/alchemy-run/distilled/commit/0eba247f9)
+- **starburst-galaxy**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2698 [<samp>(e48d0)</samp>](https://github.com/alchemy-run/distilled/commit/e48d0cc35)
+- **steel**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2235 [<samp>(20021)</samp>](https://github.com/alchemy-run/distilled/commit/20021e5bb)
+- **stripe**:
+  - Make LineItem.subscription optional &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2785 [<samp>(16284)</samp>](https://github.com/alchemy-run/distilled/commit/16284f6c5)
+- **supabase**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2867 [<samp>(e51ea)</samp>](https://github.com/alchemy-run/distilled/commit/e51ea005d)
+- **telegram**:
+  - Upload files nested in InputMedia as attach:// parts &nbsp;-&nbsp; by **Maxime** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2020 [<samp>(c6da5)</samp>](https://github.com/alchemy-run/distilled/commit/c6da5626a)
+- **tencentcloud**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2232 [<samp>(2a50b)</samp>](https://github.com/alchemy-run/distilled/commit/2a50bae8d)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2513 [<samp>(89f93)</samp>](https://github.com/alchemy-run/distilled/commit/89f9386cb)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2693 [<samp>(56cce)</samp>](https://github.com/alchemy-run/distilled/commit/56cce7212)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2832 [<samp>(5a704)</samp>](https://github.com/alchemy-run/distilled/commit/5a704db87)
+- **trigger-dev**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2742 [<samp>(28f92)</samp>](https://github.com/alchemy-run/distilled/commit/28f92ff86)
+- **turbopuffer**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2838 [<samp>(18d2b)</samp>](https://github.com/alchemy-run/distilled/commit/18d2b2e92)
+- **unkey**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2678 [<samp>(411be)</samp>](https://github.com/alchemy-run/distilled/commit/411befcec)
+- **vercel**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2240 [<samp>(f3ec5)</samp>](https://github.com/alchemy-run/distilled/commit/f3ec5ff51)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2420 [<samp>(2dddd)</samp>](https://github.com/alchemy-run/distilled/commit/2dddd90a9)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2446 [<samp>(489dd)</samp>](https://github.com/alchemy-run/distilled/commit/489dd29d7)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2680 [<samp>(7f14b)</samp>](https://github.com/alchemy-run/distilled/commit/7f14b612d)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2830 [<samp>(b979d)</samp>](https://github.com/alchemy-run/distilled/commit/b979dc634)
+- **whop**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2269 [<samp>(23516)</samp>](https://github.com/alchemy-run/distilled/commit/235163828)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2396 [<samp>(fbd2d)</samp>](https://github.com/alchemy-run/distilled/commit/fbd2de460)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2727 [<samp>(a7bbe)</samp>](https://github.com/alchemy-run/distilled/commit/a7bbeef55)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2863 [<samp>(b28cb)</samp>](https://github.com/alchemy-run/distilled/commit/b28cb59e9)
+- **workos**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2275 [<samp>(acf88)</samp>](https://github.com/alchemy-run/distilled/commit/acf88a37f)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2461 [<samp>(c344a)</samp>](https://github.com/alchemy-run/distilled/commit/c344a90f0)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2768 [<samp>(c97c6)</samp>](https://github.com/alchemy-run/distilled/commit/c97c62a3e)
+- **x**:
+  - Decode an empty list page, which X answers without data &nbsp;-&nbsp; by **Maxime** in https://github.com/alchemy-run/distilled/issues/2016 [<samp>(aedce)</samp>](https://github.com/alchemy-run/distilled/commit/aedce08d5)
+  - Use the tweet names X answers with on lookups, timelines and search &nbsp;-&nbsp; by **Maxime** in https://github.com/alchemy-run/distilled/issues/2015 [<samp>(90be4)</samp>](https://github.com/alchemy-run/distilled/commit/90be4671c)
+- **zendesk**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2264 [<samp>(ae0af)</samp>](https://github.com/alchemy-run/distilled/commit/ae0aff495)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2724 [<samp>(8e54b)</samp>](https://github.com/alchemy-run/distilled/commit/8e54b87c2)
+
+### &nbsp;&nbsp;&nbsp;🚀 Features
+
+- **agent37**:
+  - Add the Agent37 SDK &nbsp;-&nbsp; by **Patt O'Brien** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2331 [<samp>(bfc86)</samp>](https://github.com/alchemy-run/distilled/commit/bfc868ec1)
+- **anthropic**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2118 [<samp>(3d0cf)</samp>](https://github.com/alchemy-run/distilled/commit/3d0cfc0d3)
+  - Add the wag vault credential type &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/2603 [<samp>(1282a)</samp>](https://github.com/alchemy-run/distilled/commit/1282a8810)
+- **apache-superset**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2226 [<samp>(12795)</samp>](https://github.com/alchemy-run/distilled/commit/12795e817)
+- **archil**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2372 [<samp>(c9f59)</samp>](https://github.com/alchemy-run/distilled/commit/c9f59ebe5)
+- **argocd**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2733 [<samp>(51dd5)</samp>](https://github.com/alchemy-run/distilled/commit/51dd56b7c)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2864 [<samp>(66478)</samp>](https://github.com/alchemy-run/distilled/commit/664787a92)
+- **attio**:
+  - Add the Attio SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2679 [<samp>(28765)</samp>](https://github.com/alchemy-run/distilled/commit/28765d69b)
+- **aws**:
+  - Update to the latest spec (Aurora database branches) &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/2159 [<samp>(0901d)</samp>](https://github.com/alchemy-run/distilled/commit/0901dd34a)
+- **axiom**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2778 [<samp>(325a4)</samp>](https://github.com/alchemy-run/distilled/commit/325a43cd8)
+- **azure**:
+  - Generate action groups, diagnostic settings and App Insights components &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/2429 [<samp>(d435d)</samp>](https://github.com/alchemy-run/distilled/commit/d435d54f3)
+  - FromClientAssertion credentials &nbsp;-&nbsp; by **sam** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2430 [<samp>(346a9)</samp>](https://github.com/alchemy-run/distilled/commit/346a99ffb)
+- **bitbucket**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2466 [<samp>(d0609)</samp>](https://github.com/alchemy-run/distilled/commit/d06098648)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2780 [<samp>(d156e)</samp>](https://github.com/alchemy-run/distilled/commit/d156e84c7)
+- **boat-dev**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2149 [<samp>(3e12c)</samp>](https://github.com/alchemy-run/distilled/commit/3e12cbf4d)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2401 [<samp>(d0583)</samp>](https://github.com/alchemy-run/distilled/commit/d05835064)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2507 [<samp>(f3bb8)</samp>](https://github.com/alchemy-run/distilled/commit/f3bb84f80)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2782 [<samp>(409c5)</samp>](https://github.com/alchemy-run/distilled/commit/409c5fc7b)
+- **boxd**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2237 [<samp>(5a535)</samp>](https://github.com/alchemy-run/distilled/commit/5a53563f2)
+- **braintrust**:
+  - Add the Braintrust SDK &nbsp;-&nbsp; by **Minoo7** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2657 [<samp>(d6816)</samp>](https://github.com/alchemy-run/distilled/commit/d68160945)
+- **browserbase**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2155 [<samp>(e9e67)</samp>](https://github.com/alchemy-run/distilled/commit/e9e6726e9)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2392 [<samp>(b2662)</samp>](https://github.com/alchemy-run/distilled/commit/b26626f60)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2730 [<samp>(bc7b5)</samp>](https://github.com/alchemy-run/distilled/commit/bc7b520e6)
+- **circleci**:
+  - Add the CircleCI SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2682 [<samp>(1ca1b)</samp>](https://github.com/alchemy-run/distilled/commit/1ca1b4eab)
+- **clawhub**:
+  - Add the ClawHub SDK &nbsp;-&nbsp; by **Maxime** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2329 [<samp>(838fd)</samp>](https://github.com/alchemy-run/distilled/commit/838fdaedd)
+- **clickhouse-cloud**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2405 [<samp>(8c07a)</samp>](https://github.com/alchemy-run/distilled/commit/8c07a9dcd)
+- **cloudflare**:
+  - Add hyperdrive createDatabaseSignature &nbsp;-&nbsp; by **jklinehamer**, **Claude** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1872 [<samp>(3a3f1)</samp>](https://github.com/alchemy-run/distilled/commit/3a3f1041c)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2409 [<samp>(17428)</samp>](https://github.com/alchemy-run/distilled/commit/17428b10a)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2745 [<samp>(381d9)</samp>](https://github.com/alchemy-run/distilled/commit/381d96002)
+- **clowder**:
+  - Add the Clowder SDK &nbsp;-&nbsp; by **Razvan M.** in https://github.com/alchemy-run/distilled/issues/2761 [<samp>(77d81)</samp>](https://github.com/alchemy-run/distilled/commit/77d814029)
+- **convex**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2248 [<samp>(986ee)</samp>](https://github.com/alchemy-run/distilled/commit/986eebcaf)
+  - Add the code-push routes of a deployment &nbsp;-&nbsp; by **Nicu Chiciuc** in https://github.com/alchemy-run/distilled/issues/2599 [<samp>(7c410)</samp>](https://github.com/alchemy-run/distilled/commit/7c410a2fa)
+- **coolify**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2247 [<samp>(4975d)</samp>](https://github.com/alchemy-run/distilled/commit/4975d469a)
+- **core**:
+  - Support numbered pagination without continuation tokens &nbsp;-&nbsp; by **Yuzu** in https://github.com/alchemy-run/distilled/issues/1801 [<samp>(5845b)</samp>](https://github.com/alchemy-run/distilled/commit/5845b101d)
+- **customerio**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2521 [<samp>(3c6e1)</samp>](https://github.com/alchemy-run/distilled/commit/3c6e116ce)
+- **daytona**:
+  - Add the Daytona v2 API as @distilled.cloud/daytona/v2 &nbsp;-&nbsp; by **Minoo7**, **Claude**, **t** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2047 [<samp>(ef5cd)</samp>](https://github.com/alchemy-run/distilled/commit/ef5cdf351)
+- **dev-to**:
+  - Add the DEV SDK &nbsp;-&nbsp; by **Maxime** in https://github.com/alchemy-run/distilled/issues/2422 [<samp>(99dff)</samp>](https://github.com/alchemy-run/distilled/commit/99dffc2a1)
+- **digitalocean**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2243 [<samp>(84fbc)</samp>](https://github.com/alchemy-run/distilled/commit/84fbc007d)
+- **docker**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2741 [<samp>(04108)</samp>](https://github.com/alchemy-run/distilled/commit/04108db45)
+- **dokploy**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2234 [<samp>(083c8)</samp>](https://github.com/alchemy-run/distilled/commit/083c8d3be)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2362 [<samp>(d7522)</samp>](https://github.com/alchemy-run/distilled/commit/d7522490c)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2767 [<samp>(788c8)</samp>](https://github.com/alchemy-run/distilled/commit/788c880ce)
+- **doppler**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2756 [<samp>(48e59)</samp>](https://github.com/alchemy-run/distilled/commit/48e593392)
+- **e2b**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2753 [<samp>(dd634)</samp>](https://github.com/alchemy-run/distilled/commit/dd63444e6)
+- **elasticsearch**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2245 [<samp>(bc5dd)</samp>](https://github.com/alchemy-run/distilled/commit/bc5dd9fc7)
+- **entire**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2460 [<samp>(534b6)</samp>](https://github.com/alchemy-run/distilled/commit/534b6311c)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2508 [<samp>(39e88)</samp>](https://github.com/alchemy-run/distilled/commit/39e88c087)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2781 [<samp>(494cb)</samp>](https://github.com/alchemy-run/distilled/commit/494cb61e5)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2866 [<samp>(c47a8)</samp>](https://github.com/alchemy-run/distilled/commit/c47a81afa)
+- **exa**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2443 [<samp>(ee638)</samp>](https://github.com/alchemy-run/distilled/commit/ee638e316)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2692 [<samp>(73726)</samp>](https://github.com/alchemy-run/distilled/commit/73726db8a)
+- **executor**:
+  - Add the Executor SDK &nbsp;-&nbsp; by **Patt O'Brien** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2332 [<samp>(8c1f6)</samp>](https://github.com/alchemy-run/distilled/commit/8c1f650b6)
+- **expo-eas**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2752 [<samp>(1ad9d)</samp>](https://github.com/alchemy-run/distilled/commit/1ad9dd287)
+- **fly-io**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2402 [<samp>(cc72d)</samp>](https://github.com/alchemy-run/distilled/commit/cc72d4bd8)
+- **gcp**:
+  - Upload files to the methods that declare mediaUpload &nbsp;-&nbsp; by **Maxime** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2026 [<samp>(5b1b7)</samp>](https://github.com/alchemy-run/distilled/commit/5b1b7dbc1)
+- **github**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2265 [<samp>(39b10)</samp>](https://github.com/alchemy-run/distilled/commit/39b10b5c9)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2380 [<samp>(69fcf)</samp>](https://github.com/alchemy-run/distilled/commit/69fcf4140)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2751 [<samp>(162ca)</samp>](https://github.com/alchemy-run/distilled/commit/162cac3b2)
+- **google-workspace**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2225 [<samp>(aa2e7)</samp>](https://github.com/alchemy-run/distilled/commit/aa2e76d10)
+- **grafana-cloud**:
+  - Add the Grafana Cloud SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2636 [<samp>(4307b)</samp>](https://github.com/alchemy-run/distilled/commit/4307b4097)
+- **growthbook**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2244 [<samp>(a1d27)</samp>](https://github.com/alchemy-run/distilled/commit/a1d270f2b)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2510 [<samp>(ea79c)</samp>](https://github.com/alchemy-run/distilled/commit/ea79ca1ce)
+- **gusto**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2261 [<samp>(618f0)</samp>](https://github.com/alchemy-run/distilled/commit/618f024d7)
+- **hashnode**:
+  - Add the Hashnode SDK &nbsp;-&nbsp; by **Maxime** in https://github.com/alchemy-run/distilled/issues/2426 [<samp>(f9708)</samp>](https://github.com/alchemy-run/distilled/commit/f9708b37d)
+- **hetzner**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2763 [<samp>(32cd3)</samp>](https://github.com/alchemy-run/distilled/commit/32cd3db64)
+- **hostinger**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2262 [<samp>(9dd6d)</samp>](https://github.com/alchemy-run/distilled/commit/9dd6d6391)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2857 [<samp>(09c78)</samp>](https://github.com/alchemy-run/distilled/commit/09c786510)
+- **huggingface**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2249 [<samp>(b95d7)</samp>](https://github.com/alchemy-run/distilled/commit/b95d75475)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2397 [<samp>(ef29d)</samp>](https://github.com/alchemy-run/distilled/commit/ef29dc079)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2737 [<samp>(dfa85)</samp>](https://github.com/alchemy-run/distilled/commit/dfa859a3b)
+- **hydradb**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2335 [<samp>(758da)</samp>](https://github.com/alchemy-run/distilled/commit/758dacfb8)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2706 [<samp>(26172)</samp>](https://github.com/alchemy-run/distilled/commit/261726b08)
+- **infisical**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2442 [<samp>(e2f50)</samp>](https://github.com/alchemy-run/distilled/commit/e2f507a5e)
+- **launchdarkly**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2754 [<samp>(654a2)</samp>](https://github.com/alchemy-run/distilled/commit/654a285c8)
+- **limrun**:
+  - Add the Limrun SDK &nbsp;-&nbsp; by **Patt O'Brien** in https://github.com/alchemy-run/distilled/issues/2333 [<samp>(453d8)</samp>](https://github.com/alchemy-run/distilled/commit/453d821b1)
+- **linear**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2252 [<samp>(db45a)</samp>](https://github.com/alchemy-run/distilled/commit/db45ae29c)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2419 [<samp>(8e356)</samp>](https://github.com/alchemy-run/distilled/commit/8e356f394)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2703 [<samp>(f619a)</samp>](https://github.com/alchemy-run/distilled/commit/f619aa600)
+- **mastodon**:
+  - Add the Mastodon SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2295 [<samp>(fea60)</samp>](https://github.com/alchemy-run/distilled/commit/fea60f427)
+- **mcp-registry**:
+  - Add the MCP Registry SDK &nbsp;-&nbsp; by **Maxime** in https://github.com/alchemy-run/distilled/issues/2524 [<samp>(547d9)</samp>](https://github.com/alchemy-run/distilled/commit/547d9bb7a)
+- **mercury**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2242 [<samp>(1d570)</samp>](https://github.com/alchemy-run/distilled/commit/1d5709346)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2404 [<samp>(ff69f)</samp>](https://github.com/alchemy-run/distilled/commit/ff69f7c88)
+- **meta-business**:
+  - Add Targeting Search and the Ad Library API &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2281 [<samp>(0d8d5)</samp>](https://github.com/alchemy-run/distilled/commit/0d8d59a43)
+  - Resumable video uploads to rupload.facebook.com &nbsp;-&nbsp; by **Maxime** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2035 [<samp>(b2a24)</samp>](https://github.com/alchemy-run/distilled/commit/b2a24a7f6)
+  - Add Facebook Login token exchange and debug_token &nbsp;-&nbsp; by **Maxime** in https://github.com/alchemy-run/distilled/issues/2525 [<samp>(623d7)</samp>](https://github.com/alchemy-run/distilled/commit/623d7c10f)
+- **meta-threads**:
+  - Exchange the authorization code for a short-lived token &nbsp;-&nbsp; by **Maxime** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2013 [<samp>(f008e)</samp>](https://github.com/alchemy-run/distilled/commit/f008eb7cf)
+- **metabase**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2836 [<samp>(7cb23)</samp>](https://github.com/alchemy-run/distilled/commit/7cb23acbf)
+- **microsoft-graph**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2255 [<samp>(92fd3)</samp>](https://github.com/alchemy-run/distilled/commit/92fd31ad7)
+- **modal**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2516 [<samp>(7f049)</samp>](https://github.com/alchemy-run/distilled/commit/7f049c519)
+- **mollie**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2177 [<samp>(c009f)</samp>](https://github.com/alchemy-run/distilled/commit/c009f7afb)
+- **mongodb-atlas**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2114 [<samp>(9087a)</samp>](https://github.com/alchemy-run/distilled/commit/9087a89ae)
+- **motherduck**:
+  - Add the MotherDuck SDK &nbsp;-&nbsp; by **Damjan Znidarsic** in https://github.com/alchemy-run/distilled/issues/2801 [<samp>(ad81c)</samp>](https://github.com/alchemy-run/distilled/commit/ad81c7fdd)
+- **multica**:
+  - Add the Multica SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2523 [<samp>(ae874)</samp>](https://github.com/alchemy-run/distilled/commit/ae8741b32)
+- **mux**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2723 [<samp>(d733f)</samp>](https://github.com/alchemy-run/distilled/commit/d733f2c17)
+- **namespacelabs**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2701 [<samp>(c9684)</samp>](https://github.com/alchemy-run/distilled/commit/c9684a1e1)
+- **neon**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2376 [<samp>(f5be7)</samp>](https://github.com/alchemy-run/distilled/commit/f5be7c03f)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2755 [<samp>(41c4e)</samp>](https://github.com/alchemy-run/distilled/commit/41c4e0b69)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2854 [<samp>(9676b)</samp>](https://github.com/alchemy-run/distilled/commit/9676b36ce)
+- **opencode**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2259 [<samp>(5d796)</samp>](https://github.com/alchemy-run/distilled/commit/5d796b7d1)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2463 [<samp>(e3217)</samp>](https://github.com/alchemy-run/distilled/commit/e32179dee)
+- **opensearch**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2250 [<samp>(a15c0)</samp>](https://github.com/alchemy-run/distilled/commit/a15c085b8)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2786 [<samp>(4dbe4)</samp>](https://github.com/alchemy-run/distilled/commit/4dbe478d9)
+- **plaid**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2773 [<samp>(0770f)</samp>](https://github.com/alchemy-run/distilled/commit/0770fe360)
+- **planetscale**:
+  - Accept Cloudflare billing on createDatabase &nbsp;-&nbsp; by **jklinehamer**, **Claude** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1873 [<samp>(9c877)</samp>](https://github.com/alchemy-run/distilled/commit/9c8778743)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2465 [<samp>(81a51)</samp>](https://github.com/alchemy-run/distilled/commit/81a5192be)
+- **polar**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2365 [<samp>(6511c)</samp>](https://github.com/alchemy-run/distilled/commit/6511c2a31)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2834 [<samp>(5e37a)</samp>](https://github.com/alchemy-run/distilled/commit/5e37af150)
+- **polymarket**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2241 [<samp>(93e74)</samp>](https://github.com/alchemy-run/distilled/commit/93e74ac9b)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2398 [<samp>(1cddd)</samp>](https://github.com/alchemy-run/distilled/commit/1cddd3fa2)
+- **porkbun**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2418 [<samp>(f9971)</samp>](https://github.com/alchemy-run/distilled/commit/f9971a00f)
+- **posthog**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2445 [<samp>(4d038)</samp>](https://github.com/alchemy-run/distilled/commit/4d03898cb)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2519 [<samp>(8e515)</samp>](https://github.com/alchemy-run/distilled/commit/8e515f29a)
+- **prisma**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2236 [<samp>(70124)</samp>](https://github.com/alchemy-run/distilled/commit/70124182f)
+- **reddit-ads**:
+  - Add the Reddit Ads SDK &nbsp;-&nbsp; by **Maxime** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2423 [<samp>(6ee03)</samp>](https://github.com/alchemy-run/distilled/commit/6ee03ebe9)
+- **remote**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2833 [<samp>(07700)</samp>](https://github.com/alchemy-run/distilled/commit/07700e59e)
+- **render**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2690 [<samp>(7cabb)</samp>](https://github.com/alchemy-run/distilled/commit/7cabb00a2)
+- **s2**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2369 [<samp>(2b2c8)</samp>](https://github.com/alchemy-run/distilled/commit/2b2c82f38)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2512 [<samp>(b9330)</samp>](https://github.com/alchemy-run/distilled/commit/b93301278)
+- **scaleway**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2258 [<samp>(cfae7)</samp>](https://github.com/alchemy-run/distilled/commit/cfae71c83)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2858 [<samp>(be315)</samp>](https://github.com/alchemy-run/distilled/commit/be31504af)
+- **shotstack**:
+  - Add the Shotstack SDK &nbsp;-&nbsp; by **Maxime** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2305 [<samp>(a838d)</samp>](https://github.com/alchemy-run/distilled/commit/a838df81a)
+- **slack**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2696 [<samp>(e63c8)</samp>](https://github.com/alchemy-run/distilled/commit/e63c871a4)
+- **snapchat**:
+  - Add the Snapchat SDK with the Conversions API service &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2288 [<samp>(64cbf)</samp>](https://github.com/alchemy-run/distilled/commit/64cbf20b2)
+  - Add the Ads and Public Profile services &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2300 [<samp>(bafd5)</samp>](https://github.com/alchemy-run/distilled/commit/bafd57ce6)
+- **specs**:
+  - Mirror the Daytona v2 contract in spec-mirror-daytona &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2279 [<samp>(b28b9)</samp>](https://github.com/alchemy-run/distilled/commit/b28b9d73d)
+  - Mirror the Snap Ads and Public Profile API docs pages &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2299 [<samp>(707fe)</samp>](https://github.com/alchemy-run/distilled/commit/707fe17ff)
+- **steel**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2695 [<samp>(24de1)</samp>](https://github.com/alchemy-run/distilled/commit/24de159e9)
+- **tailscale**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2239 [<samp>(605d1)</samp>](https://github.com/alchemy-run/distilled/commit/605d1d5ac)
+- **tiktok-business**:
+  - Add organic Business Account comment operations &nbsp;-&nbsp; by **Maxime** in https://github.com/alchemy-run/distilled/issues/2207 [<samp>(00390)</samp>](https://github.com/alchemy-run/distilled/commit/00390a7a9)
+- **tinybird**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2719 [<samp>(57a05)</samp>](https://github.com/alchemy-run/distilled/commit/57a059878)
+- **twitch**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2776 [<samp>(56bc3)</samp>](https://github.com/alchemy-run/distilled/commit/56bc34082)
+- **upload**:
+  - Add the upload package; s3 upload uses it &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2285 [<samp>(ba0fe)</samp>](https://github.com/alchemy-run/distilled/commit/ba0fea3b8)
+- **vanta**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2229 [<samp>(962d7)</samp>](https://github.com/alchemy-run/distilled/commit/962d74a2a)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2416 [<samp>(a55a9)</samp>](https://github.com/alchemy-run/distilled/commit/a55a9e415)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2687 [<samp>(350e8)</samp>](https://github.com/alchemy-run/distilled/commit/350e8348d)
+- **vercel**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2520 [<samp>(8bda6)</samp>](https://github.com/alchemy-run/distilled/commit/8bda65738)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2775 [<samp>(56664)</samp>](https://github.com/alchemy-run/distilled/commit/56664ecfd)
+- **verified**:
+  - Add the Verified SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2051 [<samp>(0ac40)</samp>](https://github.com/alchemy-run/distilled/commit/0ac40fca6)
+- **viber**:
+  - Add the Viber REST Bot API and Channels Post API SDK &nbsp;-&nbsp; by **Maxime** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2025 [<samp>(f85cb)</samp>](https://github.com/alchemy-run/distilled/commit/f85cb4454)
+- **whop**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2462 [<samp>(ddd84)</samp>](https://github.com/alchemy-run/distilled/commit/ddd84e590)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2509 [<samp>(df1e2)</samp>](https://github.com/alchemy-run/distilled/commit/df1e2bf76)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2783 [<samp>(5a439)</samp>](https://github.com/alchemy-run/distilled/commit/5a439949d)
+- **workos**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2395 [<samp>(43b2f)</samp>](https://github.com/alchemy-run/distilled/commit/43b2fda02)
+- **zendesk**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2852 [<samp>(ed7c7)</samp>](https://github.com/alchemy-run/distilled/commit/ed7c75eda)
+
+### &nbsp;&nbsp;&nbsp;🐞 Bug Fixes
+
+- Share webhook verification, HMAC, hex and base64 through core &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/2631 [<samp>(356ef)</samp>](https://github.com/alchemy-run/distilled/commit/356eff26d)
+- Credentials call their token endpoints through generated operations &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2645 [<samp>(3d4ef)</samp>](https://github.com/alchemy-run/distilled/commit/3d4ef752e)
+- **archil**:
+  - Fail with ProcessError on a socket frame that is no event &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2788 [<samp>(acb5f)</samp>](https://github.com/alchemy-run/distilled/commit/acb5f56db)
+- **aws**:
+  - Name the cause when an `aws login` refresh fails &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2628 [<samp>(c2a3e)</samp>](https://github.com/alchemy-run/distilled/commit/c2a3eccb5)
+  - Fetch SSO role credentials through the generated operation &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2627 [<samp>(e1e3b)</samp>](https://github.com/alchemy-run/distilled/commit/e1e3ba096)
+  - Send the SSO portal call to the profile's SSO region &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2643 [<samp>(a8bc7)</samp>](https://github.com/alchemy-run/distilled/commit/a8bc7e84f)
+  - Share one credentials cache across builds of a lazily loaded provider layer &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2792 [<samp>(51294)</samp>](https://github.com/alchemy-run/distilled/commit/512949021)
+  - **bedrock-agentcore**:
+    - Sign streaming payloads with their hash &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/2391 [<samp>(cf485)</samp>](https://github.com/alchemy-run/distilled/commit/cf4852b06)
+  - **ec2**:
+    - Type virtual edge network availability errors &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/1884 [<samp>(49f90)</samp>](https://github.com/alchemy-run/distilled/commit/49f908c9f)
+    - Type the secondary network ACL entitlement errors &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/2633 [<samp>(67489)</samp>](https://github.com/alchemy-run/distilled/commit/674897576)
+  - **xray**:
+    - Type the PENDING refusal of UpdateTraceSegmentDestination &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/2161 [<samp>(e4423)</samp>](https://github.com/alchemy-run/distilled/commit/e4423d787)
+- **aws,s3**:
+  - Send operations the model marks unsigned without a signature &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2772 [<samp>(e90e1)</samp>](https://github.com/alchemy-run/distilled/commit/e90e1b353)
+- **boat-dev**:
+  - Refuse a negative or NaN webhook tolerance &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2644 [<samp>(2c9a7)</samp>](https://github.com/alchemy-run/distilled/commit/2c9a7a677)
+- **cloudflare**:
+  - Type Hyperdrive's network timeout as HyperdriveOriginUnavailable &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/2604 [<samp>(2bda5)</samp>](https://github.com/alchemy-run/distilled/commit/2bda57aff)
+  - Send Images uploads as multipart/form-data &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/2606 [<samp>(99e8c)</samp>](https://github.com/alchemy-run/distilled/commit/99e8c7b66)
+  - Send observability.redact_query_string on dispatch namespace script uploads &nbsp;-&nbsp; by **Zach Bimson** in https://github.com/alchemy-run/distilled/issues/2658 [<samp>(03189)</samp>](https://github.com/alchemy-run/distilled/commit/03189b472)
+  - Check unions against their case shapes &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2638 [<samp>(609fb)</samp>](https://github.com/alchemy-run/distilled/commit/609fb49d5)
+- **codegen**:
+  - Keep the oneOf members of a request body with base properties &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2791 [<samp>(4e561)</samp>](https://github.com/alchemy-run/distilled/commit/4e561185a)
+- **core**:
+  - Obey Effect's tracing switches for trace headers and operation spans &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2292 [<samp>(6a192)</samp>](https://github.com/alchemy-run/distilled/commit/6a19253dc)
+- **core,s3**:
+  - Say "half of a character" where two errors said "lone UTF-16 surrogate" &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2629 [<samp>(df627)</samp>](https://github.com/alchemy-run/distilled/commit/df627cc88)
+- **gcp**:
+  - Send alt=json on every request &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2637 [<samp>(ead68)</samp>](https://github.com/alchemy-run/distilled/commit/ead683b13)
+  - Add the optional fields query member to every operation &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2771 [<samp>(2cd41)</samp>](https://github.com/alchemy-run/distilled/commit/2cd41ad47)
+- **github**:
+  - Type the deploy key, workflow permission and org ruleset plan errors &nbsp;-&nbsp; by **Rahul Mishra** in https://github.com/alchemy-run/distilled/issues/2640 [<samp>(5213c)</samp>](https://github.com/alchemy-run/distilled/commit/5213c10a3)
+- **linkedin**:
+  - Escape the parentheses of a Rest.li path key &nbsp;-&nbsp; by **Maxime** in https://github.com/alchemy-run/distilled/issues/2042 [<samp>(ae8d6)</samp>](https://github.com/alchemy-run/distilled/commit/ae8d61d10)
+  - Page comment lists, and read a ugcPost's share statistics &nbsp;-&nbsp; by **Maxime** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2044 [<samp>(35a23)</samp>](https://github.com/alchemy-run/distilled/commit/35a2318c1)
+  - Accept actor on deleteSocialActionComment and decode all reactionSummaries keys &nbsp;-&nbsp; by **Maxime** in https://github.com/alchemy-run/distilled/issues/2294 [<samp>(ab58c)</samp>](https://github.com/alchemy-run/distilled/commit/ab58cf0d3)
+- **meta-business**:
+  - Send a Redacted query value as its text &nbsp;-&nbsp; by **Maxime** in https://github.com/alchemy-run/distilled/issues/2031 [<samp>(750a2)</samp>](https://github.com/alchemy-run/distilled/commit/750a279bf)
+- **meta-threads,tiktok-business**:
+  - Send a Redacted query value as its text &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2286 [<samp>(ec36a)</samp>](https://github.com/alchemy-run/distilled/commit/ec36a37f8)
+- **motherduck**:
+  - Type the members the MCP tools return beyond their reference pages &nbsp;-&nbsp; by **Damjan Znidarsic** in https://github.com/alchemy-run/distilled/issues/2869 [<samp>(c1e85)</samp>](https://github.com/alchemy-run/distilled/commit/c1e8522be)
+- **multica**:
+  - Accept the optional and nullable request fields the server reads &nbsp;-&nbsp; by **David Rowe** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2529 [<samp>(59532)</samp>](https://github.com/alchemy-run/distilled/commit/59532311e)
+- **railway**:
+  - Type the BAD_USER_INPUT volume create throttle as RailwayRateLimited &nbsp;-&nbsp; by **Rahul Mishra** in https://github.com/alchemy-run/distilled/issues/2639 [<samp>(12879)</samp>](https://github.com/alchemy-run/distilled/commit/1287940a8)
+- **s3**:
+  - Fail a 2xx rest-xml body that is an <Error> or another document &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2805 [<samp>(6193b)</samp>](https://github.com/alchemy-run/distilled/commit/6193b78cb)
+- **specs**:
+  - Stop fetching the removed unifi carrier-fabric spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2290 [<samp>(a5763)</samp>](https://github.com/alchemy-run/distilled/commit/a57638069)
+  - Fetch the spacetimedb HTTP docs from the official GitHub repo &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2370 [<samp>(a688b)</samp>](https://github.com/alchemy-run/distilled/commit/a688b9ee2)
+  - Retry dropped connections in the launchdarkly spec fetch &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2504 [<samp>(d45f2)</samp>](https://github.com/alchemy-run/distilled/commit/d45f2f579)
+  - Fetch the entire Core spec from us.auth.entire.io &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2674 [<samp>(0fe3b)</samp>](https://github.com/alchemy-run/distilled/commit/0fe3bbe30)
+  - Fetch the cloudflare docs from their llms.txt page index &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2675 [<samp>(68528)</samp>](https://github.com/alchemy-run/distilled/commit/68528b01f)
+  - Mirror cloudflare's openapi.json &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2795 [<samp>(4a071)</samp>](https://github.com/alchemy-run/distilled/commit/4a0719922)
+
+### &nbsp;&nbsp;&nbsp;🏎 Performance
+
+- **core**: Encode base64 about 5x faster, more where the engine has an encoder &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2630 [<samp>(7de17)</samp>](https://github.com/alchemy-run/distilled/commit/7de170d67)
+
+##### &nbsp;&nbsp;&nbsp;&nbsp;[View changes on GitHub](https://github.com/alchemy-run/distilled/compare/v1.0.0-rc.23...HEAD)
+
+---
+
+## v1.0.0-rc.23
+
+### &nbsp;&nbsp;&nbsp;🚨 Breaking Changes
+
+- **apache-superset**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2071 [<samp>(10e12)</samp>](https://github.com/alchemy-run/distilled/commit/10e12154a)
+- **auth0**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2153 [<samp>(b6dff)</samp>](https://github.com/alchemy-run/distilled/commit/b6dffd7f9)
+- **clickhouse-cloud**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2110 [<samp>(12df3)</samp>](https://github.com/alchemy-run/distilled/commit/12df33d23)
+- **coinbase**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2120 [<samp>(5d872)</samp>](https://github.com/alchemy-run/distilled/commit/5d872fd5c)
+- **infisical**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2076 [<samp>(fe293)</samp>](https://github.com/alchemy-run/distilled/commit/fe2932bd5)
+- **mercury**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2116 [<samp>(dee38)</samp>](https://github.com/alchemy-run/distilled/commit/dee380a90)
+- **polar**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2123 [<samp>(5d7bb)</samp>](https://github.com/alchemy-run/distilled/commit/5d7bb37fe)
+- **posthog**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2077 [<samp>(a58f7)</samp>](https://github.com/alchemy-run/distilled/commit/a58f72ab6)
+- **remote**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2081 [<samp>(853d2)</samp>](https://github.com/alchemy-run/distilled/commit/853d24be0)
+- **revenuecat**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2117 [<samp>(2b239)</samp>](https://github.com/alchemy-run/distilled/commit/2b239bc7f)
+- **trigger-dev**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2115 [<samp>(8aa44)</samp>](https://github.com/alchemy-run/distilled/commit/8aa441dc2)
+- **vercel**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2074 [<samp>(e69fc)</samp>](https://github.com/alchemy-run/distilled/commit/e69fcce24)
+- **wechat**: Rename wechat-official-account to wechat &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2050 [<samp>(34622)</samp>](https://github.com/alchemy-run/distilled/commit/3462224a4)
+
+### &nbsp;&nbsp;&nbsp;🚀 Features
+
+- **digitalocean**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2113 [<samp>(13e9d)</samp>](https://github.com/alchemy-run/distilled/commit/13e9db627)
+- **exa**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2119 [<samp>(14695)</samp>](https://github.com/alchemy-run/distilled/commit/14695939d)
+- **fly-io**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2078 [<samp>(95d4f)</samp>](https://github.com/alchemy-run/distilled/commit/95d4fda2f)
+- **google-workspace**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2075 [<samp>(faefb)</samp>](https://github.com/alchemy-run/distilled/commit/faefb2ffd)
+- **growthbook**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2107 [<samp>(2fbe0)</samp>](https://github.com/alchemy-run/distilled/commit/2fbe03dff)
+- **modal**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2109 [<samp>(c513e)</samp>](https://github.com/alchemy-run/distilled/commit/c513e84b2)
+- **mollie**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2072 [<samp>(db2ac)</samp>](https://github.com/alchemy-run/distilled/commit/db2acf4f2)
+- **notion**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2106 [<samp>(2c21f)</samp>](https://github.com/alchemy-run/distilled/commit/2c21f74c5)
+- **prisma**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2121 [<samp>(02880)</samp>](https://github.com/alchemy-run/distilled/commit/02880a84d)
+- **render**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2080 [<samp>(76a8e)</samp>](https://github.com/alchemy-run/distilled/commit/76a8e4278)
+- **tencentcloud**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2083 [<samp>(2f86f)</samp>](https://github.com/alchemy-run/distilled/commit/2f86f202c)
+- **typesense**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2079 [<samp>(6d12a)</samp>](https://github.com/alchemy-run/distilled/commit/6d12a3bc3)
+- **vanta**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2082 [<samp>(e9b57)</samp>](https://github.com/alchemy-run/distilled/commit/e9b57272f)
+
+### &nbsp;&nbsp;&nbsp;🐞 Bug Fixes
+
+- **release**: Resume a release at the current version &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2053 [<samp>(929c4)</samp>](https://github.com/alchemy-run/distilled/commit/929c49442)
+- **specs**: Authenticate the stackit spec fetch to the GitHub API &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2105 [<samp>(bc17b)</samp>](https://github.com/alchemy-run/distilled/commit/bc17bfa92)
+
+##### &nbsp;&nbsp;&nbsp;&nbsp;[View changes on GitHub](https://github.com/alchemy-run/distilled/compare/v1.0.0-rc.22...HEAD)
+
+---
+
+## v1.0.0-rc.22
+
+### &nbsp;&nbsp;&nbsp;🚨 Breaking Changes
+
+- **aws**: Update to spec-mirror-aws 2026-11-30 (S3 Tables PutRows, Glue glossaries) &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/1874 [<samp>(9024f)</samp>](https://github.com/alchemy-run/distilled/commit/9024f86c0)
+- **azure**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2001 [<samp>(37c81)</samp>](https://github.com/alchemy-run/distilled/commit/37c81285f)
+- **dokploy**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1968 [<samp>(952a6)</samp>](https://github.com/alchemy-run/distilled/commit/952a6a1fc)
+- **elasticsearch**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1974 [<samp>(9b7df)</samp>](https://github.com/alchemy-run/distilled/commit/9b7dff502)
+- **entire**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1979 [<samp>(e04fd)</samp>](https://github.com/alchemy-run/distilled/commit/e04fded1d)
+- **gcp**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2006 [<samp>(72d49)</samp>](https://github.com/alchemy-run/distilled/commit/72d494679)
+- **huggingface**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1995 [<samp>(a9ae7)</samp>](https://github.com/alchemy-run/distilled/commit/a9ae71c9d)
+- **intercom**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1971 [<samp>(8cd9e)</samp>](https://github.com/alchemy-run/distilled/commit/8cd9e0fdf)
+- **opencode**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1977 [<samp>(66d4f)</samp>](https://github.com/alchemy-run/distilled/commit/66d4f4dfa)
+- **opensearch**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1997 [<samp>(5a5d7)</samp>](https://github.com/alchemy-run/distilled/commit/5a5d73bc8)
+- **planetscale**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1998 [<samp>(d050a)</samp>](https://github.com/alchemy-run/distilled/commit/d050ae58c)
+- **polar**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1969 [<samp>(dc4f1)</samp>](https://github.com/alchemy-run/distilled/commit/dc4f18d51)
+- **posthog**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1999 [<samp>(4fff4)</samp>](https://github.com/alchemy-run/distilled/commit/4fff42779)
+- **railway**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1991 [<samp>(545a4)</samp>](https://github.com/alchemy-run/distilled/commit/545a410ef)
+- **remote**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1975 [<samp>(80d51)</samp>](https://github.com/alchemy-run/distilled/commit/80d51f9e6)
+- **slack**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1984 [<samp>(4ec66)</samp>](https://github.com/alchemy-run/distilled/commit/4ec66f711)
+- **stackit**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1965 [<samp>(01ba9)</samp>](https://github.com/alchemy-run/distilled/commit/01ba9dbad)
+- **tencentcloud**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1962 [<samp>(d9d5e)</samp>](https://github.com/alchemy-run/distilled/commit/d9d5e9d4a)
+- **unkey**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1957 [<samp>(c52b6)</samp>](https://github.com/alchemy-run/distilled/commit/c52b643d8)
+- **vercel**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1959 [<samp>(6523e)</samp>](https://github.com/alchemy-run/distilled/commit/6523e0c61)
+
+### &nbsp;&nbsp;&nbsp;🚀 Features
+
+- **anthropic**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1981 [<samp>(177df)</samp>](https://github.com/alchemy-run/distilled/commit/177dfb195)
+- **apache-superset**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1963 [<samp>(d9f3d)</samp>](https://github.com/alchemy-run/distilled/commit/d9f3da084)
+- **auth0**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1996 [<samp>(c1154)</samp>](https://github.com/alchemy-run/distilled/commit/c11544646)
+- **aws**:
+  - Signer, a service that signs requests in place of the local key &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/1328 [<samp>(ea846)</samp>](https://github.com/alchemy-run/distilled/commit/ea846953b)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2004 [<samp>(37650)</samp>](https://github.com/alchemy-run/distilled/commit/376507ec9)
+- **boat-dev**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1978 [<samp>(c0125)</samp>](https://github.com/alchemy-run/distilled/commit/c01251af5)
+- **cloudflare**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2005 [<samp>(55582)</samp>](https://github.com/alchemy-run/distilled/commit/55582050d)
+- **coinflow**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2002 [<samp>(b90be)</samp>](https://github.com/alchemy-run/distilled/commit/b90be0da5)
+- **convex**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1976 [<samp>(8a106)</samp>](https://github.com/alchemy-run/distilled/commit/8a106ff08)
+- **digitalocean**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1986 [<samp>(a5ac8)</samp>](https://github.com/alchemy-run/distilled/commit/a5ac8a79f)
+- **expo-eas**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1970 [<samp>(23a56)</samp>](https://github.com/alchemy-run/distilled/commit/23a56b703)
+- **fly-io**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1973 [<samp>(d8e9b)</samp>](https://github.com/alchemy-run/distilled/commit/d8e9b0449)
+- **github**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2003 [<samp>(a3eeb)</samp>](https://github.com/alchemy-run/distilled/commit/a3eebd7fa)
+- **growthbook**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1972 [<samp>(471b2)</samp>](https://github.com/alchemy-run/distilled/commit/471b22571)
+- **hetzner**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1992 [<samp>(ca419)</samp>](https://github.com/alchemy-run/distilled/commit/ca41906bf)
+- **hostinger**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1990 [<samp>(ce2ce)</samp>](https://github.com/alchemy-run/distilled/commit/ce2cef666)
+- **infisical**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1966 [<samp>(8d1af)</samp>](https://github.com/alchemy-run/distilled/commit/8d1af79e0)
+- **launchdarkly**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1993 [<samp>(41695)</samp>](https://github.com/alchemy-run/distilled/commit/41695b0e7)
+- **line**:
+  - Add the LINE Messaging API SDK &nbsp;-&nbsp; by **Maxime** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2024 [<samp>(05bb5)</samp>](https://github.com/alchemy-run/distilled/commit/05bb5a1e6)
+- **linear**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1988 [<samp>(15522)</samp>](https://github.com/alchemy-run/distilled/commit/15522ee6f)
+- **linkedin**:
+  - Add the LinkedIn SDK &nbsp;-&nbsp; by **Maxime** in https://github.com/alchemy-run/distilled/issues/2029 [<samp>(aa334)</samp>](https://github.com/alchemy-run/distilled/commit/aa334178d)
+- **mercury**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1985 [<samp>(f3abe)</samp>](https://github.com/alchemy-run/distilled/commit/f3abed874)
+- **meta-threads**:
+  - Add the Meta Threads SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1869 [<samp>(36c47)</samp>](https://github.com/alchemy-run/distilled/commit/36c4770dd)
+- **modal**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1983 [<samp>(ba3b5)</samp>](https://github.com/alchemy-run/distilled/commit/ba3b51076)
+- **n8n**:
+  - Add the n8n SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2043 [<samp>(12da6)</samp>](https://github.com/alchemy-run/distilled/commit/12da64b09)
+- **notion**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1987 [<samp>(80966)</samp>](https://github.com/alchemy-run/distilled/commit/8096697cf)
+- **pinterest**:
+  - Add the Pinterest SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1879 [<samp>(df5d0)</samp>](https://github.com/alchemy-run/distilled/commit/df5d04f4d)
+- **porkbun**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1964 [<samp>(86a69)</samp>](https://github.com/alchemy-run/distilled/commit/86a690441)
+- **render**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1960 [<samp>(d4996)</samp>](https://github.com/alchemy-run/distilled/commit/d49961773)
+- **scaleway**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1989 [<samp>(1bcfa)</samp>](https://github.com/alchemy-run/distilled/commit/1bcfa31d5)
+- **starburst-galaxy**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1982 [<samp>(f7201)</samp>](https://github.com/alchemy-run/distilled/commit/f72017bdd)
+- **steel**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1961 [<samp>(3315f)</samp>](https://github.com/alchemy-run/distilled/commit/3315f9543)
+- **supabase**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2000 [<samp>(9e2c8)</samp>](https://github.com/alchemy-run/distilled/commit/9e2c8de56)
+- **tiktok-business**:
+  - Add the TikTok API for Business SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1880 [<samp>(c078b)</samp>](https://github.com/alchemy-run/distilled/commit/c078bf5a2)
+- **trigger-dev**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1967 [<samp>(16261)</samp>](https://github.com/alchemy-run/distilled/commit/16261db4e)
+- **vanta**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1958 [<samp>(3942e)</samp>](https://github.com/alchemy-run/distilled/commit/3942e81e5)
+- **wechat-official-account**:
+  - Add the WeChat Official Account SDK &nbsp;-&nbsp; by **Maxime** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2028 [<samp>(ae349)</samp>](https://github.com/alchemy-run/distilled/commit/ae349bd73)
+  - Add the WeChat Official Account SDK &nbsp;-&nbsp; by **Maxime** and **Michael K** in https://github.com/alchemy-run/distilled/issues/2028 [<samp>(7f6fc)</samp>](https://github.com/alchemy-run/distilled/commit/7f6fcd60c)
+- **whop**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1980 [<samp>(89a66)</samp>](https://github.com/alchemy-run/distilled/commit/89a66846f)
+- **workos**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1994 [<samp>(86e20)</samp>](https://github.com/alchemy-run/distilled/commit/86e20bf19)
+
+### &nbsp;&nbsp;&nbsp;🐞 Bug Fixes
+
+- **aws**:
+  - **iotsitewise**: Send history and aggregate query dates as epoch seconds &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/1868 [<samp>(94008)</samp>](https://github.com/alchemy-run/distilled/commit/94008558c)
+- **railway**:
+  - Type customDomainDelete's operation-in-progress refusal &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/1871 [<samp>(c8b70)</samp>](https://github.com/alchemy-run/distilled/commit/c8b700170)
+
+##### &nbsp;&nbsp;&nbsp;&nbsp;[View changes on GitHub](https://github.com/alchemy-run/distilled/compare/v1.0.0-rc.21...HEAD)
+
+---
+
+## v1.0.0-rc.21
+
+### &nbsp;&nbsp;&nbsp;🚨 Breaking Changes
+
+- Package roots stop re-exporting every service &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1250 [<samp>(16a98)</samp>](https://github.com/alchemy-run/distilled/commit/16a983a17)
+- Bump effect to ^4.1.4 &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1248 [<samp>(16fda)</samp>](https://github.com/alchemy-run/distilled/commit/16fdae4f6)
+- Deliver sensitive members as Redacted in 8 more SDKs &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1432 [<samp>(681cf)</samp>](https://github.com/alchemy-run/distilled/commit/681cf2a93)
+- Declare service and protocol errors in the SDKs with their own protocol &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1317 [<samp>(c3e19)</samp>](https://github.com/alchemy-run/distilled/commit/c3e197f81)
+- Declare service and protocol errors in the REST SDKs &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1318 [<samp>(8be6e)</samp>](https://github.com/alchemy-run/distilled/commit/8be6e2d8c)
+- Declare service errors in the seven SDKs added on main &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1420 [<samp>(63e0d)</samp>](https://github.com/alchemy-run/distilled/commit/63e0dfacb)
+- Check configured values when the credentials layer is built &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1464 [<samp>(6a5c8)</samp>](https://github.com/alchemy-run/distilled/commit/6a5c8be0d)
+- Return a download's Content-Type with its bytes &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1471 [<samp>(8bf36)</samp>](https://github.com/alchemy-run/distilled/commit/8bf36fe8f)
+- Read and check every SDK's configuration when its layer is built &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1506 [<samp>(9c930)</samp>](https://github.com/alchemy-run/distilled/commit/9c930d02c)
+- Regenerate every SDK from the latest spec mirrors &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1570 [<samp>(15665)</samp>](https://github.com/alchemy-run/distilled/commit/156659ace)
+- Peer effect on 4.1.x and bump to 4.1.7 &nbsp;-&nbsp; by **Rahul Mishra** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1685 [<samp>(dffd6)</samp>](https://github.com/alchemy-run/distilled/commit/dffd61f14)
+- **adyen**:
+  - Stop redacting the tax calculation token &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1476 [<samp>(44fb4)</samp>](https://github.com/alchemy-run/distilled/commit/44fb474df)
+- **anthropic**:
+  - Move beta modules to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1518 [<samp>(a51b2)</samp>](https://github.com/alchemy-run/distilled/commit/a51b2f42d)
+- **anthropic,polymarket,tailscale**:
+  - Regenerate three responses the spec marks nullable &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1321 [<samp>(27854)</samp>](https://github.com/alchemy-run/distilled/commit/27854abad)
+- **apache-superset**:
+  - Stop redacting the dataset purge impact token &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1477 [<samp>(1cb48)</samp>](https://github.com/alchemy-run/distilled/commit/1cb484119)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1720 [<samp>(841a9)</samp>](https://github.com/alchemy-run/distilled/commit/841a91a4f)
+- **auth0**:
+  - Move Early Access operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1545 [<samp>(02973)</samp>](https://github.com/alchemy-run/distilled/commit/02973ed9f)
+- **aws**:
+  - Type UnsupportedOperation on ec2 StopInstances &nbsp;-&nbsp; by **Rohan Godha** in https://github.com/alchemy-run/distilled/issues/1171 [<samp>(0cdb4)</samp>](https://github.com/alchemy-run/distilled/commit/0cdb4a7a3)
+  - Update to spec-mirror-aws 2026-11-14 &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1214 [<samp>(744c6)</samp>](https://github.com/alchemy-run/distilled/commit/744c620fd)
+  - Remove the dead patch/spec-schema export &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1249 [<samp>(38838)</samp>](https://github.com/alchemy-run/distilled/commit/38838c4d4)
+  - EC2 capacity and vCPU quota errors on RunInstances and StartInstances &nbsp;-&nbsp; by **Rohan Godha** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1239 [<samp>(dc711)</samp>](https://github.com/alchemy-run/distilled/commit/dc711856c)
+  - Regenerate from the pinned spec mirror &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1435 [<samp>(d1f3d)</samp>](https://github.com/alchemy-run/distilled/commit/d1f3dbc8e)
+  - Redact STS session tokens and Signin access keys &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1436 [<samp>(b2f42)</samp>](https://github.com/alchemy-run/distilled/commit/b2f4282b2)
+- **aws,gcp,posthog,whop**:
+  - Delete 33 abandoned service modules; generate prunes them and CI checks &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1451 [<samp>(34472)</samp>](https://github.com/alchemy-run/distilled/commit/34472e97d)
+- **aws,s3**:
+  - Base64-encode @mediaType header strings &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1282 [<samp>(9b0a7)</samp>](https://github.com/alchemy-run/distilled/commit/9b0a754b5)
+  - Keep null elements of @sparse lists and maps &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1285 [<samp>(91624)</samp>](https://github.com/alchemy-run/distilled/commit/91624452f)
+  - Declare service and protocol errors &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1324 [<samp>(6fe17)</samp>](https://github.com/alchemy-run/distilled/commit/6fe178b4d)
+- **axiom**:
+  - Move x-axiom-preview operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1546 [<samp>(624b8)</samp>](https://github.com/alchemy-run/distilled/commit/624b81df4)
+- **azure**:
+  - Type 17 more ARM errors &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1402 [<samp>(2439f)</samp>](https://github.com/alchemy-run/distilled/commit/2439f80ae)
+  - Data planes, Entra ID credential providers, nextLink pagination (code) &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/976 [<samp>(42e9e)</samp>](https://github.com/alchemy-run/distilled/commit/42e9e71a9)
+  - Drop 5 polymorphism patches the union converter replaced; Synapse database properties in PascalCase (patches only) &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1425 [<samp>(3dc8a)</samp>](https://github.com/alchemy-run/distilled/commit/3dc8a6367)
+  - Delete the stale portal and planetarycomputer modules &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1446 [<samp>(a846f)</samp>](https://github.com/alchemy-run/distilled/commit/a846feba9)
+  - Drop 7 more polymorphism patches the union converter replaced (patches only) &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1443 [<samp>(fbac3)</samp>](https://github.com/alchemy-run/distilled/commit/fbac32067)
+- **azure,microsoft-graph**:
+  - Declare service errors; read protocol errors from the type &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1422 [<samp>(be8c4)</samp>](https://github.com/alchemy-run/distilled/commit/be8c4aefc)
+- **boat-dev**:
+  - Type Boat's documented error codes as their own errors &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1192 [<samp>(fbed6)</samp>](https://github.com/alchemy-run/distilled/commit/fbed63d41)
+  - Accept the partial cancelled Sandbox &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1242 [<samp>(1d55e)</samp>](https://github.com/alchemy-run/distilled/commit/1d55ea639)
+  - Type out_of_capacity; retry the hourly start limit after Retry-After &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1263 [<samp>(8f6f5)</samp>](https://github.com/alchemy-run/distilled/commit/8f6f543b8)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1670 [<samp>(98d3a)</samp>](https://github.com/alchemy-run/distilled/commit/98d3a2d90)
+- **clerk**:
+  - Move the platform module to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1521 [<samp>(5cea9)</samp>](https://github.com/alchemy-run/distilled/commit/5cea9f4bb)
+  - Move Beta Features operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1548 [<samp>(a569a)</samp>](https://github.com/alchemy-run/distilled/commit/a569a1960)
+- **clickhouse-cloud**:
+  - Move the all-Beta modules to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1524 [<samp>(1c5a4)</samp>](https://github.com/alchemy-run/distilled/commit/1c5a4dd07)
+- **cloudflare**:
+  - Remove ignored conditional headers from R2 getBucketObject &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1191 [<samp>(d29b5)</samp>](https://github.com/alchemy-run/distilled/commit/d29b5bce8)
+  - Send Worker binding props and json with their keys as written &nbsp;-&nbsp; by **Thijs Koerselman** and **Michael K** in https://github.com/alchemy-run/distilled/issues/992 [<samp>(566d4)</samp>](https://github.com/alchemy-run/distilled/commit/566d49607)
+  - Send a Worker export's cache as cache, not cache_options &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1300 [<samp>(538f0)</samp>](https://github.com/alchemy-run/distilled/commit/538f092bb)
+  - Type user.verifyToken's 401 code 1000 as InvalidApiToken &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1310 [<samp>(54890)</samp>](https://github.com/alchemy-run/distilled/commit/548907733)
+  - Type the workers_builds trigger and build-variable lists &nbsp;-&nbsp; by **Shane Daniel** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1345 [<samp>(9ce02)</samp>](https://github.com/alchemy-run/distilled/commit/9ce02eccf)
+  - Type zone setting values again &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1362 [<samp>(2f019)</samp>](https://github.com/alchemy-run/distilled/commit/2f019377f)
+  - Redact API token values &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1442 [<samp>(36843)</samp>](https://github.com/alchemy-run/distilled/commit/3684394c6)
+  - Redact the rolled API token value &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1447 [<samp>(970da)</samp>](https://github.com/alchemy-run/distilled/commit/970da5165)
+  - Mark identity provider, TSIG and storage secrets sensitive &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1450 [<samp>(7231f)</samp>](https://github.com/alchemy-run/distilled/commit/7231f7773)
+  - Move beta operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1541 [<samp>(45707)</samp>](https://github.com/alchemy-run/distilled/commit/457074bf2)
+  - Mark secrets with the shared name rule &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1645 [<samp>(42c4d)</samp>](https://github.com/alchemy-run/distilled/commit/42c4df4b3)
+- **cloudflare,modal,github,gcp**:
+  - Declare service and protocol errors &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1315 [<samp>(6a59c)</samp>](https://github.com/alchemy-run/distilled/commit/6a59c11de)
+- **codegen**:
+  - Convert OpenAPI discriminated subtypes into unions &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1216 [<samp>(481c4)</samp>](https://github.com/alchemy-run/distilled/commit/481c46718)
+  - Type the errors a Smithy service declares for every operation &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1223 [<samp>(695c2)</samp>](https://github.com/alchemy-run/distilled/commit/695c288a2)
+- **codegen,clickhouse-cloud**:
+  - Place unstable operations under unstable/ one by one &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1527 [<samp>(04c54)</samp>](https://github.com/alchemy-run/distilled/commit/04c54e048)
+- **codegen,gcp,google-workspace**:
+  - Place modules by the smithy.api#unstable trait &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1513 [<samp>(7adff)</samp>](https://github.com/alchemy-run/distilled/commit/7adff3e37)
+- **coinbase**:
+  - Move beta-tier operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1537 [<samp>(dec5f)</samp>](https://github.com/alchemy-run/distilled/commit/dec5f4fef)
+- **coinflow**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1323 [<samp>(a09ac)</samp>](https://github.com/alchemy-run/distilled/commit/a09aca72e)
+  - Stop redacting crypto token symbols &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1475 [<samp>(64ca5)</samp>](https://github.com/alchemy-run/distilled/commit/64ca52adb)
+- **convex**:
+  - Type the integration routes' log-stream errors &nbsp;-&nbsp; by **Christian Stamati** in https://github.com/alchemy-run/distilled/issues/1141 [<samp>(514c8)</samp>](https://github.com/alchemy-run/distilled/commit/514c8650e)
+  - Type the errors of a deploy key used outside its scope &nbsp;-&nbsp; by **Christian Stamati** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1174 [<samp>(cf9e5)</samp>](https://github.com/alchemy-run/distilled/commit/cf9e5fdfe)
+  - Move beta operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1534 [<samp>(7f2db)</samp>](https://github.com/alchemy-run/distilled/commit/7f2dbdef0)
+- **coolify**:
+  - Regenerate from the 2026-11-25 spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1500 [<samp>(e29b8)</samp>](https://github.com/alchemy-run/distilled/commit/e29b81735)
+  - Type database responses, environment uuids and the errors alchemy's provider hits &nbsp;-&nbsp; by **jensdev**, **Claude Opus 5.5** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1497 [<samp>(4459f)</samp>](https://github.com/alchemy-run/distilled/commit/4459f536e)
+- **core**:
+  - Keep a JSON null response body as null &nbsp;-&nbsp; by **mattespapier** and **Michael K** in https://github.com/alchemy-run/distilled/issues/947 [<samp>(446b5)</samp>](https://github.com/alchemy-run/distilled/commit/446b55ead)
+  - Make the gRPC transports Effect-native &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1313 [<samp>(e3974)</samp>](https://github.com/alchemy-run/distilled/commit/e3974df7e)
+  - Cache credentials without one request waiting on another &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1382 [<samp>(aeda2)</samp>](https://github.com/alchemy-run/distilled/commit/aeda2985a)
+  - Refuse an empty path label &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1431 [<samp>(f910a)</samp>](https://github.com/alchemy-run/distilled/commit/f910aaf27)
+  - Send an empty segment for an omitted optional label &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1445 [<samp>(12cb8)</samp>](https://github.com/alchemy-run/distilled/commit/12cb80ebe)
+  - Declare errors on the operation, the service and the protocol &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1278 [<samp>(db459)</samp>](https://github.com/alchemy-run/distilled/commit/db459da58)
+  - Remove the protocol layer form &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1423 [<samp>(3927c)</samp>](https://github.com/alchemy-run/distilled/commit/3927ce895)
+  - SdkError is in the error type of the operations API.make builds &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1479 [<samp>(92700)</samp>](https://github.com/alchemy-run/distilled/commit/92700541e)
+  - Stream binary downloads and uploads in the REST protocol &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1514 [<samp>(7746d)</samp>](https://github.com/alchemy-run/distilled/commit/7746db948)
+- **core,archil,daytona,cloudflare**:
+  - One helper to check and encode path labels &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1404 [<samp>(afc5e)</samp>](https://github.com/alchemy-run/distilled/commit/afc5e5d77)
+- **core,dev,s3,aws**:
+  - Fill idempotency tokens in core for every SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1381 [<samp>(42b93)</samp>](https://github.com/alchemy-run/distilled/commit/42b93438c)
+- **core,expo-eas,fly-io**:
+  - Generate EAS and Fly GraphQL as Query SDKs &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1201 [<samp>(4284c)</samp>](https://github.com/alchemy-run/distilled/commit/4284c23d9)
+- **core,s3**:
+  - Never buffer or retry a caller's stream body &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1390 [<samp>(87a7e)</samp>](https://github.com/alchemy-run/distilled/commit/87a7e9afa)
+- **datadog**:
+  - Move x-unstable operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1533 [<samp>(c29c7)</samp>](https://github.com/alchemy-run/distilled/commit/c29c76989)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1761 [<samp>(05d80)</samp>](https://github.com/alchemy-run/distilled/commit/05d80a78e)
+- **dev**:
+  - Mark secrets by head noun, spec flags, params and maps &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1433 [<samp>(23f21)</samp>](https://github.com/alchemy-run/distilled/commit/23f217b85)
+- **dev,aws,entire,whop,squarespace,mollie**:
+  - Make operation-input idempotency tokens optional &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1386 [<samp>(57593)</samp>](https://github.com/alchemy-run/distilled/commit/575937f64)
+- **dev,core**:
+  - Type an error's body with the schema the spec documents &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1266 [<samp>(6c4f9)</samp>](https://github.com/alchemy-run/distilled/commit/6c4f9dba1)
+- **dev,modal,boxd**:
+  - Mark proto string secrets with the shared name rule &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1481 [<samp>(60751)</samp>](https://github.com/alchemy-run/distilled/commit/607514f31)
+- **digitalocean**:
+  - Typed errors, required fields and Spaces S3 keys for the Alchemy provider &nbsp;-&nbsp; by **sam** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1128 [<samp>(c319a)</samp>](https://github.com/alchemy-run/distilled/commit/c319a76e1)
+  - Move [Public Preview] operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1549 [<samp>(1b923)</samp>](https://github.com/alchemy-run/distilled/commit/1b9234916)
+- **digitalocean,cloudflare**:
+  - One Spaces key and one R2 token lookup for concurrent calls &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1678 [<samp>(0d30b)</samp>](https://github.com/alchemy-run/distilled/commit/0d30b54a4)
+- **discord**:
+  - Typed not-found and application errors, redacted webhook tokens &nbsp;-&nbsp; by **sam** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1359 [<samp>(8de68)</samp>](https://github.com/alchemy-run/distilled/commit/8de6812e3)
+  - Redact group DM access tokens &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1438 [<samp>(d94ce)</samp>](https://github.com/alchemy-run/distilled/commit/d94ce22e6)
+- **e2b**:
+  - Move the unstable module to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1519 [<samp>(171ee)</samp>](https://github.com/alchemy-run/distilled/commit/171ee5a63)
+  - Move /unstable/ operations to unstable/ one by one &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1544 [<samp>(2d5e5)</samp>](https://github.com/alchemy-run/distilled/commit/2d5e56723)
+- **elasticsearch**:
+  - Move Beta and Experimental operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1536 [<samp>(7f14c)</samp>](https://github.com/alchemy-run/distilled/commit/7f14c73b8)
+- **entire**:
+  - Move the experimental module to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1523 [<samp>(f4284)</samp>](https://github.com/alchemy-run/distilled/commit/f4284fbe3)
+  - Move x-entire-experimental operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1539 [<samp>(288b5)</samp>](https://github.com/alchemy-run/distilled/commit/288b57d98)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1754 [<samp>(53e23)</samp>](https://github.com/alchemy-run/distilled/commit/53e23ed5c)
+- **exa**:
+  - Move x-exa-lifecycle beta operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1551 [<samp>(14f21)</samp>](https://github.com/alchemy-run/distilled/commit/14f211626)
+- **fly-io**:
+  - Give Sprites its own credentials and never mint a token &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1641 [<samp>(02f94)</samp>](https://github.com/alchemy-run/distilled/commit/02f945ee7)
+- **gcp**:
+  - Rename parameters that hid a body field with a different value &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1363 [<samp>(f0b37)</samp>](https://github.com/alchemy-run/distilled/commit/f0b37d720)
+  - Mark Chrome connector API keys and Play Integrity tokens sensitive &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1452 [<samp>(38c5d)</samp>](https://github.com/alchemy-run/distilled/commit/38c5daf7f)
+  - Mark secrets with the shared name rule &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1644 [<samp>(ea1bd)</samp>](https://github.com/alchemy-run/distilled/commit/ea1bd1929)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1673 [<samp>(cead7)</samp>](https://github.com/alchemy-run/distilled/commit/cead748e5)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1764 [<samp>(09958)</samp>](https://github.com/alchemy-run/distilled/commit/099584fb9)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1844 [<samp>(5e629)</samp>](https://github.com/alchemy-run/distilled/commit/5e629df99)
+- **gcp,coinbase,polymarket**:
+  - Fail a malformed configured value at setup &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1429 [<samp>(62982)</samp>](https://github.com/alchemy-run/distilled/commit/62982d7b1)
+- **gcp,google-workspace**:
+  - Read error envelope fields with core instead of tacking them on &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1255 [<samp>(eb622)</samp>](https://github.com/alchemy-run/distilled/commit/eb62291aa)
+  - Drop the error fields reason and domain, which nothing filled &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1256 [<samp>(53683)</samp>](https://github.com/alchemy-run/distilled/commit/53683f8df)
+  - Check path labels the way core does &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1408 [<samp>(af01d)</samp>](https://github.com/alchemy-run/distilled/commit/af01dc071)
+- **gcp,google-workspace,kubernetes**:
+  - Flatten request bodies into input fields &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1200 [<samp>(5343a)</samp>](https://github.com/alchemy-run/distilled/commit/5343aa115)
+- **github**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1762 [<samp>(4396a)</samp>](https://github.com/alchemy-run/distilled/commit/4396ab026)
+- **google-workspace**:
+  - Mark secrets with the shared name rule &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1628 [<samp>(613d8)</samp>](https://github.com/alchemy-run/distilled/commit/613d8284d)
+- **hostinger**:
+  - Move x-scalar-stability experimental operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1552 [<samp>(8cf46)</samp>](https://github.com/alchemy-run/distilled/commit/8cf46e03d)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1648 [<samp>(b0a48)</samp>](https://github.com/alchemy-run/distilled/commit/b0a488066)
+- **huggingface**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1669 [<samp>(79418)</samp>](https://github.com/alchemy-run/distilled/commit/79418a66b)
+- **infisical**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1722 [<samp>(70842)</samp>](https://github.com/alchemy-run/distilled/commit/7084264a7)
+- **inngest**:
+  - Accept X-Inngest-Env per call or as a layer, and type live-observed app and env errors &nbsp;-&nbsp; by **Patt O'Brien** and **Michael K** in https://github.com/alchemy-run/distilled/issues/834 [<samp>(d3242)</samp>](https://github.com/alchemy-run/distilled/commit/d32425b85)
+  - Move x-beta operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1538 [<samp>(6a166)</samp>](https://github.com/alchemy-run/distilled/commit/6a166719c)
+- **jira**:
+  - Move x-experimental operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1540 [<samp>(ef9aa)</samp>](https://github.com/alchemy-run/distilled/commit/ef9aaf762)
+- **kubernetes**:
+  - Send patch bodies under a patch media type &nbsp;-&nbsp; by **Ahmed Hesham Abdelkader** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1001 [<samp>(06fb2)</samp>](https://github.com/alchemy-run/distilled/commit/06fb2aace)
+  - Move alpha/beta-only API group modules to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1517 [<samp>(c38e7)</samp>](https://github.com/alchemy-run/distilled/commit/c38e7ae0e)
+  - Move alpha and beta API version operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1532 [<samp>(1d595)</samp>](https://github.com/alchemy-run/distilled/commit/1d595186d)
+- **launchdarkly**:
+  - Move beta operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1554 [<samp>(cbc4f)</samp>](https://github.com/alchemy-run/distilled/commit/cbc4f79a4)
+- **mailchimp,namespacelabs,coinflow**:
+  - Declare service and protocol errors &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1325 [<samp>(94fa4)</samp>](https://github.com/alchemy-run/distilled/commit/94fa4847b)
+- **modal**:
+  - Fail with AuthTokenError when Modal's auth token can't be fetched &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1303 [<samp>(583c9)</samp>](https://github.com/alchemy-run/distilled/commit/583c925d3)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1733 [<samp>(ccc38)</samp>](https://github.com/alchemy-run/distilled/commit/ccc382027)
+- **mongodb-atlas,onepassword**:
+  - Exchange the OAuth token through the caller's HttpClient &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1308 [<samp>(df292)</samp>](https://github.com/alchemy-run/distilled/commit/df2921d0a)
+- **mux**:
+  - Type duplicate webhook addresses, require webhook data, redact the master URL &nbsp;-&nbsp; by **Dave Kiss**, **Claude Opus 5.5** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1501 [<samp>(f4858)</samp>](https://github.com/alchemy-run/distilled/commit/f48580dc1)
+- **namespacelabs**:
+  - Move v1beta and experimental modules to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1520 [<samp>(99909)</samp>](https://github.com/alchemy-run/distilled/commit/99909d5c9)
+- **neon**:
+  - Move x-stability-level beta and alpha operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1531 [<samp>(0abb8)</samp>](https://github.com/alchemy-run/distilled/commit/0abb8d11b)
+  - Read NEON_API_KEY when the layer is built; add a CI check for rule 18 &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1503 [<samp>(849b6)</samp>](https://github.com/alchemy-run/distilled/commit/849b6082d)
+- **netbird**:
+  - Move x-experimental operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1535 [<samp>(467a4)</samp>](https://github.com/alchemy-run/distilled/commit/467a429df)
+- **okta**:
+  - Move Early Access operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1543 [<samp>(a3b50)</samp>](https://github.com/alchemy-run/distilled/commit/a3b506fd1)
+- **onepassword**:
+  - Redact vault item field values &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1637 [<samp>(9a3c5)</samp>](https://github.com/alchemy-run/distilled/commit/9a3c50f58)
+- **opencode**:
+  - Move experimental operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1529 [<samp>(9bbf7)</samp>](https://github.com/alchemy-run/distilled/commit/9bbf753ad)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1795 [<samp>(4277a)</samp>](https://github.com/alchemy-run/distilled/commit/4277aa9f7)
+- **opensearch**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1841 [<samp>(9c51d)</samp>](https://github.com/alchemy-run/distilled/commit/9c51d6801)
+- **plaid**:
+  - Redact access token and report token lists &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1437 [<samp>(3b3c2)</samp>](https://github.com/alchemy-run/distilled/commit/3b3c2e838)
+  - Move /beta/ operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1547 [<samp>(c6188)</samp>](https://github.com/alchemy-run/distilled/commit/c61889033)
+- **polar**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1603 [<samp>(e3986)</samp>](https://github.com/alchemy-run/distilled/commit/e39866d07)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1727 [<samp>(25239)</samp>](https://github.com/alchemy-run/distilled/commit/25239ba77)
+- **posthog**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1607 [<samp>(239c0)</samp>](https://github.com/alchemy-run/distilled/commit/239c0666d)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1739 [<samp>(87644)</samp>](https://github.com/alchemy-run/distilled/commit/8764496d4)
+- **prisma**:
+  - Type the RoutingUrl refusals, on the 2026-11-21 spec &nbsp;-&nbsp; by **Will Madden**, **willbot** and **Claude Opus 5.5** in https://github.com/alchemy-run/distilled/issues/1348 [<samp>(d5b77)</samp>](https://github.com/alchemy-run/distilled/commit/d5b773ff1)
+  - Add the no_domain_ownership state to RoutingUrl responses &nbsp;-&nbsp; by **willbot** in https://github.com/alchemy-run/distilled/issues/1508 [<samp>(41aed)</samp>](https://github.com/alchemy-run/distilled/commit/41aed530d)
+  - Move experimental operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1555 [<samp>(99ca9)</samp>](https://github.com/alchemy-run/distilled/commit/99ca9b3d8)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1825 [<samp>(784b9)</samp>](https://github.com/alchemy-run/distilled/commit/784b9e12b)
+- **proxmox**:
+  - Mark path labels required &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1444 [<samp>(ffab6)</samp>](https://github.com/alchemy-run/distilled/commit/ffab686d9)
+  - Redact login and console tickets &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1480 [<samp>(fc4aa)</samp>](https://github.com/alchemy-run/distilled/commit/fc4aa20bb)
+- **questrade**:
+  - Redeem the refresh token through the caller's HttpClient &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1680 [<samp>(eea0c)</samp>](https://github.com/alchemy-run/distilled/commit/eea0cb869)
+- **railway**:
+  - Redact the variables map that variables and variablesForServiceDeployment return &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1643 [<samp>(df8ee)</samp>](https://github.com/alchemy-run/distilled/commit/df8eeb3f2)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1664 [<samp>(3893b)</samp>](https://github.com/alchemy-run/distilled/commit/3893bb580)
+- **remote**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1602 [<samp>(3e669)</samp>](https://github.com/alchemy-run/distilled/commit/3e66969c4)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1719 [<samp>(ac00c)</samp>](https://github.com/alchemy-run/distilled/commit/ac00cb369)
+- **render**:
+  - Redact env var values and secret file contents &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1635 [<samp>(84b22)</samp>](https://github.com/alchemy-run/distilled/commit/84b2282bb)
+- **resend**:
+  - Regenerate from the resend-openapi spec; add Inboxes and Suppressions, type errors, verify webhooks &nbsp;-&nbsp; by **mattespapier** and **Michael K** in https://github.com/alchemy-run/distilled/issues/998 [<samp>(49556)</samp>](https://github.com/alchemy-run/distilled/commit/495569df2)
+- **revenuecat**:
+  - Move x-release-status beta operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1550 [<samp>(69e06)</samp>](https://github.com/alchemy-run/distilled/commit/69e063771)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1613 [<samp>(f0e5f)</samp>](https://github.com/alchemy-run/distilled/commit/f0e5f8f44)
+- **rivet**:
+  - Type a 404 without x-rivet-ray-id as EngineNotReady &nbsp;-&nbsp; by **sam**, **Michael K** and **voiys** in https://github.com/alchemy-run/distilled/issues/1360 [<samp>(bcbbd)</samp>](https://github.com/alchemy-run/distilled/commit/bcbbde7b9)
+- **s3**:
+  - Remove the unreachable event stream fallback that passed undecoded events through &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1301 [<samp>(46028)</samp>](https://github.com/alchemy-run/distilled/commit/460281c46)
+- **s3,aws**:
+  - Send an Effect stream request body in the caller's fiber &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1258 [<samp>(ff141)</samp>](https://github.com/alchemy-run/distilled/commit/ff141f300)
+  - Read a streaming response body as the HttpClient's Effect stream &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1262 [<samp>(9f5a9)</samp>](https://github.com/alchemy-run/distilled/commit/9f5a90d2c)
+  - Run input event stream uploads in the operation's fiber; ban Effect.run* &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1257 [<samp>(b53e6)</samp>](https://github.com/alchemy-run/distilled/commit/b53e6ea7a)
+  - Keep empty strings, blobs and prefix-header maps in responses &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1272 [<samp>(252b6)</samp>](https://github.com/alchemy-run/distilled/commit/252b695e2)
+  - Read an empty XML list or map element as [] or {} &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1293 [<samp>(33384)</samp>](https://github.com/alchemy-run/distilled/commit/33384294d)
+- **scaleway**:
+  - Move alpha and beta API version modules to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1516 [<samp>(ee252)</samp>](https://github.com/alchemy-run/distilled/commit/ee2524d9c)
+- **sentry**:
+  - Move x-sentry-experimental operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1542 [<samp>(934ce)</samp>](https://github.com/alchemy-run/distilled/commit/934ce34bd)
+- **sproutboat**:
+  - Regenerate from the new spec &nbsp;-&nbsp; by **Andrea Bruno**, **Claude Opus 5.5** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1473 [<samp>(10c80)</samp>](https://github.com/alchemy-run/distilled/commit/10c803ad2)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1829 [<samp>(4c9dc)</samp>](https://github.com/alchemy-run/distilled/commit/4c9dcaa7b)
+- **stackit**:
+  - Move alpha and beta product modules to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1522 [<samp>(98cdf)</samp>](https://github.com/alchemy-run/distilled/commit/98cdfaf05)
+- **starburst-galaxy**:
+  - Type updatePolicy's scopes as the scopes createPolicy takes &nbsp;-&nbsp; by **digicoder** in https://github.com/alchemy-run/distilled/issues/1203 [<samp>(ba3ce)</samp>](https://github.com/alchemy-run/distilled/commit/ba3ceb16a)
+- **steel**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1601 [<samp>(078cc)</samp>](https://github.com/alchemy-run/distilled/commit/078cc089f)
+- **stripe**:
+  - Clear Customer locales, page and type v2 event destinations &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/1169 [<samp>(86dec)</samp>](https://github.com/alchemy-run/distilled/commit/86deccb0d)
+  - Account context in credentials, pinned API version; remove withRequestOptions &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1190 [<samp>(63ab8)</samp>](https://github.com/alchemy-run/distilled/commit/63ab82684)
+- **supabase**:
+  - Move experimental, Beta and Alpha operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1553 [<samp>(f183b)</samp>](https://github.com/alchemy-run/distilled/commit/f183b28ed)
+  - Redact the database password (db_pass) &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1636 [<samp>(39093)</samp>](https://github.com/alchemy-run/distilled/commit/39093b359)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1757 [<samp>(d1cd4)</samp>](https://github.com/alchemy-run/distilled/commit/d1cd40da7)
+- **tailscale**:
+  - Move Alpha operations to unstable/ &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1530 [<samp>(689d3)</samp>](https://github.com/alchemy-run/distilled/commit/689d3bbe3)
+- **tailscale,starburst-galaxy,mongodb-atlas,onepassword,questrade**:
+  - A failed token request is TokenRequestFailed &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1483 [<samp>(c44d9)</samp>](https://github.com/alchemy-run/distilled/commit/c44d9f3af)
+- **tencentcloud**:
+  - Mark database, CKafka and Bastion Host credentials sensitive &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1454 [<samp>(f6dd3)</samp>](https://github.com/alchemy-run/distilled/commit/f6dd37d8d)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1604 [<samp>(766dc)</samp>](https://github.com/alchemy-run/distilled/commit/766dcd0ad)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1828 [<samp>(97f3b)</samp>](https://github.com/alchemy-run/distilled/commit/97f3b704a)
+- **tencentcloud,proxmox**:
+  - Mark secrets with the shared name rule &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1478 [<samp>(6ef9a)</samp>](https://github.com/alchemy-run/distilled/commit/6ef9a424b)
+- **unifi**:
+  - Replace apiKey with fromApiKey({ apiKey, console }) &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1470 [<samp>(80697)</samp>](https://github.com/alchemy-run/distilled/commit/806974038)
+  - Remove consoleLayer, localConsole and remoteConsole &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1484 [<samp>(efbfe)</samp>](https://github.com/alchemy-run/distilled/commit/efbfec27c)
+  - Take the cloud origin from the credentials &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1504 [<samp>(15073)</samp>](https://github.com/alchemy-run/distilled/commit/150739ee6)
+- **vercel**:
+  - Redact environment variable values &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1434 [<samp>(a4f7c)</samp>](https://github.com/alchemy-run/distilled/commit/a4f7cb635)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1599 [<samp>(199de)</samp>](https://github.com/alchemy-run/distilled/commit/199de8189)
+- **whop**:
+  - Generate from the one openapi.json Whop publishes &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1571 [<samp>(0b1e2)</samp>](https://github.com/alchemy-run/distilled/commit/0b1e28219)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1667 [<samp>(08fa2)</samp>](https://github.com/alchemy-run/distilled/commit/08fa2bed4)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1843 [<samp>(3a8b8)</samp>](https://github.com/alchemy-run/distilled/commit/3a8b88360)
+
+### &nbsp;&nbsp;&nbsp;🚀 Features
+
+- **argocd**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1668 [<samp>(eb4a7)</samp>](https://github.com/alchemy-run/distilled/commit/eb4a780e4)
+- **aws**:
+  - Mark AWS's retryable error codes, long-poll back-off &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/932 and https://github.com/alchemy-run/distilled/issues/1154 [<samp>(86ab8)</samp>](https://github.com/alchemy-run/distilled/commit/86ab811bd)
+  - Type SES events (bounce, complaint, delivery, …) from the EventBridge registry &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1175 [<samp>(5e6d3)</samp>](https://github.com/alchemy-run/distilled/commit/5e6d33aeb)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1763 [<samp>(6e0f3)</samp>](https://github.com/alchemy-run/distilled/commit/6e0f35f84)
+  - **lambda**: GPU managed instances, typed capacity provider create errors &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/1357 [<samp>(73376)</samp>](https://github.com/alchemy-run/distilled/commit/73376caeb)
+- **axiom**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1760 [<samp>(95076)</samp>](https://github.com/alchemy-run/distilled/commit/95076a747)
+- **azure**:
+  - Hand-written specs for Service Bus, Event Hubs, Cosmos DB NoSQL, Kudu and Durable Task &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1415 [<samp>(932fb)</samp>](https://github.com/alchemy-run/distilled/commit/932fbf11b)
+- **bitbucket**:
+  - Add the Bitbucket Cloud SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1486 [<samp>(9c685)</samp>](https://github.com/alchemy-run/distilled/commit/9c6850779)
+- **bluesky**:
+  - Add the Bluesky SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1862 [<samp>(63e59)</samp>](https://github.com/alchemy-run/distilled/commit/63e5973e4)
+- **boat-dev**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1758 [<samp>(3a9c1)</samp>](https://github.com/alchemy-run/distilled/commit/3a9c13f4a)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1796 [<samp>(58d9b)</samp>](https://github.com/alchemy-run/distilled/commit/58d9b9dc3)
+- **boxd**:
+  - Add the boxd SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1181 [<samp>(9cc20)</samp>](https://github.com/alchemy-run/distilled/commit/9cc204aa5)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1619 [<samp>(b1507)</samp>](https://github.com/alchemy-run/distilled/commit/b15070809)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1732 [<samp>(f2754)</samp>](https://github.com/alchemy-run/distilled/commit/f2754df03)
+- **browserbase**:
+  - Add the Browserbase SDK &nbsp;-&nbsp; by **Cillian Barron**, **Claude Opus 5.5** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1349 [<samp>(f6d59)</samp>](https://github.com/alchemy-run/distilled/commit/f6d59832e)
+- **clerk**:
+  - Add the Clerk Platform API &nbsp;-&nbsp; by **Wyatt Johnson** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1188 [<samp>(e1913)</samp>](https://github.com/alchemy-run/distilled/commit/e19135abd)
+- **clickhouse-cloud**:
+  - Add the ClickHouse Cloud SDK &nbsp;-&nbsp; by **digicoder** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1166 [<samp>(9ffab)</samp>](https://github.com/alchemy-run/distilled/commit/9ffabe034)
+- **cloudflare**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1672 [<samp>(27b22)</samp>](https://github.com/alchemy-run/distilled/commit/27b22ad21)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1765 [<samp>(1eac4)</samp>](https://github.com/alchemy-run/distilled/commit/1eac41a77)
+- **codegen**:
+  - Distilled.retry#policy trait, DynamoDB 25ms / 4 attempts &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/932 and https://github.com/alchemy-run/distilled/issues/1153 [<samp>(84c13)</samp>](https://github.com/alchemy-run/distilled/commit/84c13c3a5)
+- **convex**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1646 [<samp>(f63c0)</samp>](https://github.com/alchemy-run/distilled/commit/f63c007c7)
+- **core**:
+  - GRPC-Web in the gRPC protocol &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1180 [<samp>(64a3e)</samp>](https://github.com/alchemy-run/distilled/commit/64a3e062f)
+  - Errors keep their response body and headers, and the server's retry hint &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1252 [<samp>(ad006)</samp>](https://github.com/alchemy-run/distilled/commit/ad00603ef)
+  - Cap gRPC message size, settable per call and per scope &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1461 [<samp>(7ab2b)</samp>](https://github.com/alchemy-run/distilled/commit/7ab2b9b37)
+- **core,boat-dev**:
+  - Stream attachCommand's ndjson output &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1113 [<samp>(9b262)</samp>](https://github.com/alchemy-run/distilled/commit/9b262f390)
+  - Stream executeSandboxCommand when its input asks &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1195 [<samp>(d7f2e)</samp>](https://github.com/alchemy-run/distilled/commit/d7f2e4752)
+- **core,dev,iceberg**:
+  - UUIDv7 idempotency keys where the API requires them &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1385 [<samp>(d44bd)</samp>](https://github.com/alchemy-run/distilled/commit/d44bd8fd2)
+- **core,digitalocean**:
+  - Name an operation's host; resolve it from credentials &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1164 [<samp>(494fe)</samp>](https://github.com/alchemy-run/distilled/commit/494fe4a0c)
+- **core,s3**:
+  - ToEffect rebuilds Effect's Date, Duration, Uint8Array and Redacted &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1243 [<samp>(665ea)</samp>](https://github.com/alchemy-run/distilled/commit/665ea3b61)
+- **core,stripe**:
+  - Bracket query style; Stripe builds requests with core &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1187 [<samp>(61a6f)</samp>](https://github.com/alchemy-run/distilled/commit/61a6f9edb)
+- **customerio**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1824 [<samp>(639da)</samp>](https://github.com/alchemy-run/distilled/commit/639dab516)
+- **dev**:
+  - Fill Idempotency-Key headers automatically in every SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1383 [<samp>(aad23)</samp>](https://github.com/alchemy-run/distilled/commit/aad23270d)
+- **dev,cloudflare**:
+  - Mark Idempotency-Key headers in finalizeConvert, for every converter &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1384 [<samp>(60b8d)</samp>](https://github.com/alchemy-run/distilled/commit/60b8d6198)
+- **digitalocean**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1737 [<samp>(c5cf0)</samp>](https://github.com/alchemy-run/distilled/commit/c5cf07dc8)
+- **docker**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1717 [<samp>(c18fb)</samp>](https://github.com/alchemy-run/distilled/commit/c18fbe850)
+- **e2b**:
+  - Run envd calls as a user, per call or with a RunAsUser layer &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1528 [<samp>(c0c59)</samp>](https://github.com/alchemy-run/distilled/commit/c0c59b9d2)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1627 [<samp>(ee86c)</samp>](https://github.com/alchemy-run/distilled/commit/ee86c1336)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1734 [<samp>(4ece1)</samp>](https://github.com/alchemy-run/distilled/commit/4ece122f9)
+- **elasticsearch**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1626 [<samp>(4d070)</samp>](https://github.com/alchemy-run/distilled/commit/4d070abe1)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1731 [<samp>(e80b2)</samp>](https://github.com/alchemy-run/distilled/commit/e80b289fe)
+- **entire**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1666 [<samp>(aa01a)</samp>](https://github.com/alchemy-run/distilled/commit/aa01a930f)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1794 [<samp>(4d08f)</samp>](https://github.com/alchemy-run/distilled/commit/4d08fe7d6)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1840 [<samp>(a4d4e)</samp>](https://github.com/alchemy-run/distilled/commit/a4d4ee5b6)
+- **expo-eas**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1730 [<samp>(7391a)</samp>](https://github.com/alchemy-run/distilled/commit/7391ade77)
+- **fly-io**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1597 [<samp>(e6d09)</samp>](https://github.com/alchemy-run/distilled/commit/e6d0988e4)
+- **gcp**:
+  - Retry numbers from googleapis service configs &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/932 and https://github.com/alchemy-run/distilled/issues/1161 [<samp>(1fee6)</samp>](https://github.com/alchemy-run/distilled/commit/1fee677fd)
+  - No retries where googleapis configs say none &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/932 and https://github.com/alchemy-run/distilled/issues/1211 [<samp>(fea59)</samp>](https://github.com/alchemy-run/distilled/commit/fea59207d)
+  - Act as a Workspace user with fromServiceAccountKey subject &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1511 [<samp>(0cc46)</samp>](https://github.com/alchemy-run/distilled/commit/0cc46c1ee)
+  - FromImpersonatedServiceAccount, to act as a Workspace user without a key file &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1512 [<samp>(b0706)</samp>](https://github.com/alchemy-run/distilled/commit/b0706bec3)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1798 [<samp>(b62da)</samp>](https://github.com/alchemy-run/distilled/commit/b62da6707)
+  - Add Google Business Profile v4 (mybusiness_v4) &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1859 [<samp>(ec14b)</samp>](https://github.com/alchemy-run/distilled/commit/ec14b4f92)
+  - Google Ads request headers, README and secret marks (googleads_v26) &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1860 [<samp>(e73d5)</samp>](https://github.com/alchemy-run/distilled/commit/e73d547f7)
+- **github**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1649 [<samp>(96e74)</samp>](https://github.com/alchemy-run/distilled/commit/96e744fc3)
+- **google-workspace**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1728 [<samp>(43215)</samp>](https://github.com/alchemy-run/distilled/commit/43215c412)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1773 [<samp>(637ac)</samp>](https://github.com/alchemy-run/distilled/commit/637ac7817)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1831 [<samp>(d4ebc)</samp>](https://github.com/alchemy-run/distilled/commit/d4ebc4317)
+- **grafana**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1663 [<samp>(49ead)</samp>](https://github.com/alchemy-run/distilled/commit/49eaddbfd)
+- **hostinger**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1823 [<samp>(2620a)</samp>](https://github.com/alchemy-run/distilled/commit/2620a9a6b)
+- **huggingface**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1756 [<samp>(1d900)</samp>](https://github.com/alchemy-run/distilled/commit/1d900b1f8)
+- **hydradb**:
+  - Add the HydraDB SDK &nbsp;-&nbsp; by **digicoder** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1220 [<samp>(88a34)</samp>](https://github.com/alchemy-run/distilled/commit/88a34682d)
+- **iceberg**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1726 [<samp>(d6a1d)</samp>](https://github.com/alchemy-run/distilled/commit/d6a1d8fa6)
+- **infisical**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1600 [<samp>(6a190)</samp>](https://github.com/alchemy-run/distilled/commit/6a190ecd7)
+- **inngest**:
+  - Generate the v1 REST API with typed webhook errors &nbsp;-&nbsp; by **Patt O'Brien** and **Michael K** in https://github.com/alchemy-run/distilled/issues/835 [<samp>(261b2)</samp>](https://github.com/alchemy-run/distilled/commit/261b24efa)
+- **jira**:
+  - Add the Jira Cloud SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1495 [<samp>(88d53)</samp>](https://github.com/alchemy-run/distilled/commit/88d5361c2)
+- **mercury**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1729 [<samp>(d3bac)</samp>](https://github.com/alchemy-run/distilled/commit/d3bac2cf2)
+- **meta-business**:
+  - Add the Meta Business SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1858 [<samp>(14b53)</samp>](https://github.com/alchemy-run/distilled/commit/14b53c752)
+- **microsoft-graph**:
+  - Add the Microsoft Graph SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1208 [<samp>(a7393)</samp>](https://github.com/alchemy-run/distilled/commit/a7393a153)
+- **modal**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1620 [<samp>(31890)</samp>](https://github.com/alchemy-run/distilled/commit/3189058ce)
+- **mollie**:
+  - Add the Mollie SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1367 [<samp>(efb72)</samp>](https://github.com/alchemy-run/distilled/commit/efb729f6a)
+- **mux**:
+  - OSS-18 add the Mux SDK &nbsp;-&nbsp; by **Kelly Kampen**, **Claude Opus 5.5** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1330 [<samp>(bea20)</samp>](https://github.com/alchemy-run/distilled/commit/bea20637c)
+- **namespacelabs**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1614 [<samp>(860f9)</samp>](https://github.com/alchemy-run/distilled/commit/860f92a67)
+- **opensearch**:
+  - Add the OpenSearch SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1221 [<samp>(d5e50)</samp>](https://github.com/alchemy-run/distilled/commit/d5e500ed6)
+- **planetscale**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1755 [<samp>(523cd)</samp>](https://github.com/alchemy-run/distilled/commit/523cdada7)
+- **polar**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1826 [<samp>(1f9cf)</samp>](https://github.com/alchemy-run/distilled/commit/1f9cffd29)
+- **polymarket**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1671 [<samp>(b845c)</samp>](https://github.com/alchemy-run/distilled/commit/b845c9684)
+- **posthog**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1772 [<samp>(fb698)</samp>](https://github.com/alchemy-run/distilled/commit/fb6988fec)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1830 [<samp>(d0bb1)</samp>](https://github.com/alchemy-run/distilled/commit/d0bb1ec46)
+- **prisma**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1724 [<samp>(3c98c)</samp>](https://github.com/alchemy-run/distilled/commit/3c98ce08b)
+- **railway**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1759 [<samp>(2fbc6)</samp>](https://github.com/alchemy-run/distilled/commit/2fbc64814)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1793 [<samp>(77bee)</samp>](https://github.com/alchemy-run/distilled/commit/77bee5b80)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1842 [<samp>(2c0c9)</samp>](https://github.com/alchemy-run/distilled/commit/2c0c92736)
+- **remote**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1827 [<samp>(91fd3)</samp>](https://github.com/alchemy-run/distilled/commit/91fd3eb6a)
+- **resend**:
+  - Fetch the spec from resend/resend-openapi &nbsp;-&nbsp; by **Michael K** and **mattespapier** in https://github.com/alchemy-run/distilled/issues/1210 [<samp>(3424f)</samp>](https://github.com/alchemy-run/distilled/commit/3424f98af)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1738 [<samp>(3b200)</samp>](https://github.com/alchemy-run/distilled/commit/3b20076c8)
+- **revenuecat**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1725 [<samp>(0e85d)</samp>](https://github.com/alchemy-run/distilled/commit/0e85d6bda)
+- **s2**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1723 [<samp>(dbda7)</samp>](https://github.com/alchemy-run/distilled/commit/dbda758d7)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1779 [<samp>(e9f07)</samp>](https://github.com/alchemy-run/distilled/commit/e9f07f70f)
+- **s3**:
+  - Presign any operation's request from its typed input &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1110 [<samp>(276e7)</samp>](https://github.com/alchemy-run/distilled/commit/276e73a55)
+  - Presign POST policies for browser form uploads &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1111 [<samp>(3e9a5)</samp>](https://github.com/alchemy-run/distilled/commit/3e9a5a4dd)
+  - Add upload, a multipart upload with bounded memory &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1391 [<samp>(0b24c)</samp>](https://github.com/alchemy-run/distilled/commit/0b24c70fb)
+- **s3,aws**:
+  - Gzip request bodies of @requestCompression operations &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1288 [<samp>(ff347)</samp>](https://github.com/alchemy-run/distilled/commit/ff3476ebf)
+- **scaleway**:
+  - Add the Scaleway SDK &nbsp;-&nbsp; by **Minoo7**, **Claude Opus 5.5** and **Michael K** in https://github.com/alchemy-run/distilled/issues/872 [<samp>(4e8ae)</samp>](https://github.com/alchemy-run/distilled/commit/4e8ae1754)
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1647 [<samp>(bc600)</samp>](https://github.com/alchemy-run/distilled/commit/bc600fefc)
+- **specs**:
+  - Spec mirrors file their own issues &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1569 [<samp>(61f10)</samp>](https://github.com/alchemy-run/distilled/commit/61f107391)
+  - Mirror the Google Business Profile v4 discovery document &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1853 [<samp>(fc62e)</samp>](https://github.com/alchemy-run/distilled/commit/fc62e1595)
+- **sproutboat**:
+  - Add the Sproutboat SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1449 [<samp>(d0c3b)</samp>](https://github.com/alchemy-run/distilled/commit/d0c3bb413)
+- **stackit**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1612 [<samp>(07ae9)</samp>](https://github.com/alchemy-run/distilled/commit/07ae92b08)
+- **stacks**:
+  - Mirror the SES event schemas from the EventBridge registry &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1165 [<samp>(e9472)</samp>](https://github.com/alchemy-run/distilled/commit/e94723f08)
+- **starburst-galaxy**:
+  - Add the Starburst Galaxy SDK &nbsp;-&nbsp; by **digicoder** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1167 [<samp>(7f4da)</samp>](https://github.com/alchemy-run/distilled/commit/7f4da5113)
+- **telegram**:
+  - Add the Telegram Bot API SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1803 [<samp>(080cd)</samp>](https://github.com/alchemy-run/distilled/commit/080cd7fd0)
+- **tinybird**:
+  - Add the Tinybird SDK &nbsp;-&nbsp; by **Kelly Kampen** and **Claude Opus 5.5** in https://github.com/alchemy-run/distilled/issues/1339 [<samp>(d2885)</samp>](https://github.com/alchemy-run/distilled/commit/d28858e64)
+- **twitch**:
+  - Add the Twitch SDK &nbsp;-&nbsp; by **Dillon Mulroy** in https://github.com/alchemy-run/distilled/issues/1341 [<samp>(3494e)</samp>](https://github.com/alchemy-run/distilled/commit/3494e26ba)
+- **unifi**:
+  - Add the UniFi SDK &nbsp;-&nbsp; by **Dan Hoban** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1388 [<samp>(5b128)</samp>](https://github.com/alchemy-run/distilled/commit/5b1281ec2)
+  - Take the console per call &nbsp;-&nbsp; by **Dan Hoban** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1466 [<samp>(583a5)</samp>](https://github.com/alchemy-run/distilled/commit/583a57f4c)
+  - Generate the cloud connector passthrough &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1468 [<samp>(64541)</samp>](https://github.com/alchemy-run/distilled/commit/64541e6e1)
+  - Generate the camera snapshot and floor-plan image downloads &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1474 [<samp>(b405f)</samp>](https://github.com/alchemy-run/distilled/commit/b405f76a5)
+- **unkey**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1771 [<samp>(a23de)</samp>](https://github.com/alchemy-run/distilled/commit/a23de076b)
+- **vanta**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1598 [<samp>(113b6)</samp>](https://github.com/alchemy-run/distilled/commit/113b62dd1)
+- **vercel**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1718 [<samp>(ec676)</samp>](https://github.com/alchemy-run/distilled/commit/ec6760a24)
+- **whatsapp**:
+  - Add the WhatsApp Business Platform SDK &nbsp;-&nbsp; by **Julian Archila**, **Claude Opus 5.5** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1343 [<samp>(18e66)</samp>](https://github.com/alchemy-run/distilled/commit/18e661275)
+- **whop**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1797 [<samp>(82f43)</samp>](https://github.com/alchemy-run/distilled/commit/82f43ffc5)
+- **workos**:
+  - Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1665 [<samp>(6ead0)</samp>](https://github.com/alchemy-run/distilled/commit/6ead08c21)
+- **x**:
+  - Add the X API v2 SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1856 [<samp>(5a3bd)</samp>](https://github.com/alchemy-run/distilled/commit/5a3bd33b3)
+- **yandex-cloud**:
+  - Add the Yandex Cloud SDK &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1861 [<samp>(f6a6d)</samp>](https://github.com/alchemy-run/distilled/commit/f6a6d4ca5)
+
+### &nbsp;&nbsp;&nbsp;🐞 Bug Fixes
+
+- Check URL host labels with one core helper &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1427 [<samp>(fedf0)</samp>](https://github.com/alchemy-run/distilled/commit/fedf091a8)
+- Check host names from credentials config &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1460 [<samp>(ca1f9)</samp>](https://github.com/alchemy-run/distilled/commit/ca1f96686)
+- Keep a __proto__ key in a response as an own key &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1419 [<samp>(8b8fa)</samp>](https://github.com/alchemy-run/distilled/commit/8b8fa7e84)
+- Typed errors and schema fixes from release prep &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/1799 [<samp>(113aa)</samp>](https://github.com/alchemy-run/distilled/commit/113aab5a0)
+- **anthropic**:
+  - Send skill and plugin files as `files[]` parts &nbsp;-&nbsp; by **digicoder** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1219 [<samp>(a8291)</samp>](https://github.com/alchemy-run/distilled/commit/a8291d880)
+- **archil**:
+  - Let a process socket's open be interrupted &nbsp;-&nbsp; by **Dallen Pyrah** in https://github.com/alchemy-run/distilled/issues/1207 [<samp>(dedc6)</samp>](https://github.com/alchemy-run/distilled/commit/dedc6ddb0)
+- **aws**:
+  - Send "{}" for an unset structure payload in restJson1 &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1279 [<samp>(678c5)</samp>](https://github.com/alchemy-run/distilled/commit/678c52ed8)
+  - Honour @jsonName only in restJson1, union members included &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1284 [<samp>(b47d9)</samp>](https://github.com/alchemy-run/distilled/commit/b47d96948)
+  - Send x-amzn-query-mode for @awsQueryCompatible services &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1286 [<samp>(dff5d)</samp>](https://github.com/alchemy-run/distilled/commit/dff5d10fd)
+  - Send Content-MD5 for @httpChecksumRequired operations &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1287 [<samp>(4b8c9)</samp>](https://github.com/alchemy-run/distilled/commit/4b8c9ea08)
+  - Keep a cached Cognito identity id unless Cognito rejects it &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1304 [<samp>(a0583)</samp>](https://github.com/alchemy-run/distilled/commit/a0583ee94)
+  - Skip services with no supported protocol in convert &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1387 [<samp>(b05e3)</samp>](https://github.com/alchemy-run/distilled/commit/b05e3dda8)
+  - Validate the region before building the endpoint &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1406 [<samp>(617c4)</samp>](https://github.com/alchemy-run/distilled/commit/617c4c50c)
+  - Write SSO and login cache files with mode 600 &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1409 [<samp>(c5fad)</samp>](https://github.com/alchemy-run/distilled/commit/c5fada963)
+  - Emit model strings in the generator with JSON.stringify &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1417 [<samp>(ec769)</samp>](https://github.com/alchemy-run/distilled/commit/ec7692290)
+  - Keep AWS_CONTAINER_CREDENTIALS_RELATIVE_URI on the ECS host &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1412 [<samp>(421a5)</samp>](https://github.com/alchemy-run/distilled/commit/421a5b0d3)
+  - Encode the account and role in the SSO portal query &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1469 [<samp>(d86aa)</samp>](https://github.com/alchemy-run/distilled/commit/d86aa174f)
+  - Keep B2BI stable; its model marks the GA service smithy.api#unstable &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1515 [<samp>(56733)</samp>](https://github.com/alchemy-run/distilled/commit/567331ad6)
+- **aws,cloudflare,mongodb-atlas,onepassword**:
+  - Share one credential refresh between concurrent calls &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1374 [<samp>(6f16e)</samp>](https://github.com/alchemy-run/distilled/commit/6f16e4546)
+- **aws,s3**:
+  - Send label, query and header timestamps in their Smithy formats &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1275 [<samp>(a9bfe)</samp>](https://github.com/alchemy-run/distilled/commit/a9bfe2580)
+  - Send no Content-Type without a body, and honour a payload's @mediaType &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1276 [<samp>(e311f)</samp>](https://github.com/alchemy-run/distilled/commit/e311f202b)
+  - Send a non-streaming blob payload as raw bytes &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1277 [<samp>(a0b31)</samp>](https://github.com/alchemy-run/distilled/commit/a0b3158c1)
+- **azure**:
+  - ARM spec corrections (patches only) &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1401 [<samp>(48e0c)</samp>](https://github.com/alchemy-run/distilled/commit/48e0c71f1)
+  - Data-plane spec shape corrections (patches only) &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1397 [<samp>(f58e4)</samp>](https://github.com/alchemy-run/distilled/commit/f58e4bc7e)
+  - Data-plane token audiences (patches only) &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1398 [<samp>(1f23e)</samp>](https://github.com/alchemy-run/distilled/commit/1f23eb5b7)
+  - Typed errors (patches only) &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1399 [<samp>(37e3c)</samp>](https://github.com/alchemy-run/distilled/commit/37e3c9e70)
+  - Mark data-plane secrets sensitive (patches only) &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1400 [<samp>(51e33)</samp>](https://github.com/alchemy-run/distilled/commit/51e331ea6)
+- **azure,fly-io,gcp,unifi,iceberg**:
+  - Check path values from credentials &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1428 [<samp>(f93c7)</samp>](https://github.com/alchemy-run/distilled/commit/f93c7674c)
+- **azure,microsoft-graph,whatsapp**:
+  - Check path values from credentials &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1456 [<samp>(b448c)</samp>](https://github.com/alchemy-run/distilled/commit/b448cfe42)
+- **clerk**:
+  - Type form_identifier_exists on enterprise connections, add oauth_config.redirect_uri &nbsp;-&nbsp; by **Makisuo** in https://github.com/alchemy-run/distilled/issues/1346 [<samp>(c0e4e)</samp>](https://github.com/alchemy-run/distilled/commit/c0e4ee6c5)
+- **clickhouse-cloud**:
+  - Creates always return the new object's id &nbsp;-&nbsp; by **digicoder** in https://github.com/alchemy-run/distilled/issues/1204 [<samp>(2e527)</samp>](https://github.com/alchemy-run/distilled/commit/2e527e610)
+  - Redact the MongoDB ClickPipe connection URI &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1638 [<samp>(5131b)</samp>](https://github.com/alchemy-run/distilled/commit/5131b60c4)
+- **cloudflare**:
+  - Verify an R2 API token at the endpoint for its kind &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1311 [<samp>(8e5e8)</samp>](https://github.com/alchemy-run/distilled/commit/8e5e8bd70)
+  - Preserve Worker upload version receipts &nbsp;-&nbsp; by **Sergey Passichenko** in https://github.com/alchemy-run/distilled/issues/1354 [<samp>(af30e)</samp>](https://github.com/alchemy-run/distilled/commit/af30e38ca)
+  - Decode Spectrum origin_worker_* fields &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/1356 [<samp>(294d1)</samp>](https://github.com/alchemy-run/distilled/commit/294d116ba)
+- **coinbase**:
+  - Decide success from the HTTP status &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1405 [<samp>(86846)</samp>](https://github.com/alchemy-run/distilled/commit/868466688)
+- **core**:
+  - Schema-lite Record with an optional value accepts undefined &nbsp;-&nbsp; by **Dallen Pyrah** in https://github.com/alchemy-run/distilled/issues/1206 [<samp>(92c76)</samp>](https://github.com/alchemy-run/distilled/commit/92c76c973)
+  - Fill a matched error's declared fields from the response body &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1241 [<samp>(30124)</samp>](https://github.com/alchemy-run/distilled/commit/30124ccaf)
+  - Send each file of a multipart list under the member's wire name &nbsp;-&nbsp; by **digicoder** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1218 [<samp>(20cfe)</samp>](https://github.com/alchemy-run/distilled/commit/20cfe1d42)
+  - Stop token pagination when the token repeats &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1376 [<samp>(fc633)</samp>](https://github.com/alchemy-run/distilled/commit/fc633d390)
+  - Refuse a path label with a lone UTF-16 surrogate with InvalidInput &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1389 [<samp>(870ca)</samp>](https://github.com/alchemy-run/distilled/commit/870caa678)
+  - Backpressure in the Node HTTP/2 gRPC transport &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1392 [<samp>(0a815)</samp>](https://github.com/alchemy-run/distilled/commit/0a815ed52)
+  - End gRPC calls on an HTTP/2 stream reset with its gRPC status &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1394 [<samp>(2ff5d)</samp>](https://github.com/alchemy-run/distilled/commit/2ff5d01f0)
+  - No parameter properties, so Node can run the AWS generator again &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1463 [<samp>(9254a)</samp>](https://github.com/alchemy-run/distilled/commit/9254a50fc)
+  - Drop credentials when a redirect goes to another origin &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1632 [<samp>(8a0ca)</samp>](https://github.com/alchemy-run/distilled/commit/8a0ca286e)
+  - Fail a call with SdkError when something under it throws &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1642 [<samp>(7d404)</samp>](https://github.com/alchemy-run/distilled/commit/7d4041773)
+  - Put .pages() and .items() under the defect boundary &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1677 [<samp>(952f9)</samp>](https://github.com/alchemy-run/distilled/commit/952f941e1)
+- **core,s3**:
+  - Fail with InvalidInput for an input that cannot be sent &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1674 [<samp>(57535)</samp>](https://github.com/alchemy-run/distilled/commit/57535c72c)
+- **dev**:
+  - Let GraphQL inputs be sensitive and accept Redacted values &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1482 [<samp>(f93e2)</samp>](https://github.com/alchemy-run/distilled/commit/f93e2d0db)
+- **digitalocean,prisma**:
+  - Log a temporary S3 key that could not be deleted &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1302 [<samp>(ab124)</samp>](https://github.com/alchemy-run/distilled/commit/ab124f5c6)
+- **e2b**:
+  - Cap the size of an envd stream envelope &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1414 [<samp>(211c0)</samp>](https://github.com/alchemy-run/distilled/commit/211c03571)
+- **fly-io**:
+  - Type the insufficient-host-resources error on machinesCreate &nbsp;-&nbsp; by **sam** in https://github.com/alchemy-run/distilled/issues/1355 [<samp>(9465b)</samp>](https://github.com/alchemy-run/distilled/commit/9465bdca9)
+  - Cache the Sprites bearer per Credentials layer value &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1424 [<samp>(2126d)</samp>](https://github.com/alchemy-run/distilled/commit/2126d67d4)
+- **gcp**:
+  - Add two Settings flags Cloud SQL Admin returns &nbsp;-&nbsp; by **Dallen Pyrah** in https://github.com/alchemy-run/distilled/issues/1205 [<samp>(e5dcb)</samp>](https://github.com/alchemy-run/distilled/commit/e5dcbee7d)
+- **github**:
+  - Fail with GithubAppAuthError on a private key that is not base64 &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1629 [<samp>(94c72)</samp>](https://github.com/alchemy-run/distilled/commit/94c720d71)
+- **github,azure,customerio**:
+  - Mark documented empty path labels optional &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1441 [<samp>(7f938)</samp>](https://github.com/alchemy-run/distilled/commit/7f938bc5d)
+- **questrade**:
+  - Send the refresh token in a POST body and check api_server &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1682 [<samp>(fabe4)</samp>](https://github.com/alchemy-run/distilled/commit/fabe4e9f1)
+- **railway**:
+  - Type the environment-create throttle as RailwayRateLimited &nbsp;-&nbsp; by **Matej** in https://github.com/alchemy-run/distilled/issues/1173 [<samp>(46615)</samp>](https://github.com/alchemy-run/distilled/commit/466154fe8)
+  - Accept Redacted variable values in variable, service and sandbox inputs &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1639 [<samp>(bad0c)</samp>](https://github.com/alchemy-run/distilled/commit/bad0ce98f)
+- **release**:
+  - Publish under an explicit dist-tag; install the tarballs before publishing &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1246 [<samp>(d21cb)</samp>](https://github.com/alchemy-run/distilled/commit/d21cba559)
+- **s2**:
+  - Validate the basin as a DNS label &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1411 [<samp>(019bb)</samp>](https://github.com/alchemy-run/distilled/commit/019bb6e74)
+- **s3**:
+  - Keep Content-Length on streamed request bodies &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1193 [<samp>(e8c71)</samp>](https://github.com/alchemy-run/distilled/commit/e8c713abf)
+  - Read restXml output members bound to @httpQuery from the body &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1273 [<samp>(6a45e)</samp>](https://github.com/alchemy-run/distilled/commit/6a45eb87a)
+  - Let a named @httpQuery member win over @httpQueryParams &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1280 [<samp>(1ab93)</samp>](https://github.com/alchemy-run/distilled/commit/1ab93a237)
+  - Decode @httpPrefixHeaders with an empty prefix in restXml &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1281 [<samp>(b892c)</samp>](https://github.com/alchemy-run/distilled/commit/b892cb2ff)
+  - Bound the HTML error page parser &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1416 [<samp>(355ee)</samp>](https://github.com/alchemy-run/distilled/commit/355ee6549)
+  - Cap the size of an event stream message &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1418 [<samp>(1690b)</samp>](https://github.com/alchemy-run/distilled/commit/1690ba527)
+- **s3,aws**:
+  - Encode and decode XML maps &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1268 [<samp>(2ebeb)</samp>](https://github.com/alchemy-run/distilled/commit/2ebebfbb8)
+  - Wrap each XML list item in its own element &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1269 [<samp>(22337)</samp>](https://github.com/alchemy-run/distilled/commit/22337b0ac)
+  - Encode and decode XML unions &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1270 [<samp>(21d6d)</samp>](https://github.com/alchemy-run/distilled/commit/21d6d9d38)
+  - Write XML namespaces and the input's @xmlName &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1271 [<samp>(01944)</samp>](https://github.com/alchemy-run/distilled/commit/019444cca)
+  - Join list headers with ", " and split them on decode &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1274 [<samp>(db627)</samp>](https://github.com/alchemy-run/distilled/commit/db6272a3c)
+  - Send NaN and Infinity as strings and decode them as numbers &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1283 [<samp>(22b60)</samp>](https://github.com/alchemy-run/distilled/commit/22b60a3ca)
+- **s3,aws,core**:
+  - Reuse the generated idempotency token on every retry &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1377 [<samp>(49904)</samp>](https://github.com/alchemy-run/distilled/commit/49904937f)
+- **specs**:
+  - Accept Coolify's renamed docs index in the mirror fetch &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1499 [<samp>(530a9)</samp>](https://github.com/alchemy-run/distilled/commit/530a9ae98)
+  - Fetch the turbopuffer spec from the main branch &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1563 [<samp>(9c293)</samp>](https://github.com/alchemy-run/distilled/commit/9c293c97a)
+  - Fetch the ovh docs from their new docs.ovhcloud.com paths &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1564 [<samp>(6d1a1)</samp>](https://github.com/alchemy-run/distilled/commit/6d1a122ac)
+  - Fetch the whatsapp spec with a blobless git clone &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1565 [<samp>(31cf4)</samp>](https://github.com/alchemy-run/distilled/commit/31cf4f634)
+  - Cover the spacetimedb environment routes in the fetch script &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1566 [<samp>(8a86f)</samp>](https://github.com/alchemy-run/distilled/commit/8a86f981e)
+  - Fetch the unkey spec from api.unkey.com &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1567 [<samp>(15b05)</samp>](https://github.com/alchemy-run/distilled/commit/15b058ec8)
+  - Fetch the whop spec from api.whop.com &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1568 [<samp>(32420)</samp>](https://github.com/alchemy-run/distilled/commit/324207d31)
+  - Fetch the zerossl spec with git over HTTPS &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1618 [<samp>(1780a)</samp>](https://github.com/alchemy-run/distilled/commit/1780ad2a7)
+- **stacks**:
+  - Give spec-mirror-aws's event-schema fetch a region &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1212 [<samp>(4c31b)</samp>](https://github.com/alchemy-run/distilled/commit/4c31bb8cb)
+  - Let spec-mirror-aws list aws.events schemas &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1213 [<samp>(5c1ac)</samp>](https://github.com/alchemy-run/distilled/commit/5c1ac5af0)
+  - Retry scaffold sync calls GitHub rate-limits &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1572 [<samp>(e3c5b)</samp>](https://github.com/alchemy-run/distilled/commit/e3c5b9a8e)
+  - Keep a file name with backticks inside its code span in spec-mirror issues &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1573 [<samp>(83412)</samp>](https://github.com/alchemy-run/distilled/commit/8341279b8)
+- **starburst-galaxy**:
+  - Keep hand-written sources Latin-1 &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1179 [<samp>(84940)</samp>](https://github.com/alchemy-run/distilled/commit/84940f699)
+- **stripe**:
+  - Take an idempotencyKey on every POST and v2 DELETE &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1189 [<samp>(d23b4)</samp>](https://github.com/alchemy-run/distilled/commit/d23b4b4d4)
+- **unifi**:
+  - Remove patched operations by shape id and guard whole-traits adds &nbsp;-&nbsp; by **Dan Hoban** and **Michael K** in https://github.com/alchemy-run/distilled/issues/1465 [<samp>(a0d96)</samp>](https://github.com/alchemy-run/distilled/commit/a0d968cd2)
+- **website**:
+  - Time out a stuck Chrome card render and the deploy job &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1491 [<samp>(3875e)</samp>](https://github.com/alchemy-run/distilled/commit/3875ecc2f)
+  - Count unstable-services operations in patch stats &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1525 [<samp>(40c33)</samp>](https://github.com/alchemy-run/distilled/commit/40c33ec2c)
+
+### &nbsp;&nbsp;&nbsp;🏎 Performance
+
+- **core**:
+  - Read each schema node's key mapping once in mapKeys &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1368 [<samp>(d5dee)</samp>](https://github.com/alchemy-run/distilled/commit/d5dee7bd4)
+  - Skip values with no sensitive member when wrapping secrets &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1370 [<samp>(aa3db)</samp>](https://github.com/alchemy-run/distilled/commit/aa3db4f91)
+  - Return a decoded body as is when its schema renames no key &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1369 [<samp>(c19f3)</samp>](https://github.com/alchemy-run/distilled/commit/c19f34141)
+- **s3,aws**:
+  - Pick a Smithy union's member by its one set key &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1364 [<samp>(02279)</samp>](https://github.com/alchemy-run/distilled/commit/022799cb3)
+  - Decode base64 blobs with a plain loop &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1366 [<samp>(79364)</samp>](https://github.com/alchemy-run/distilled/commit/79364834e)
+  - Read each structure's XML members once when serializing restXml &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1371 [<samp>(6a790)</samp>](https://github.com/alchemy-run/distilled/commit/6a790a9c1)
+  - Decode with a decoder built once per schema node &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1440 [<samp>(11b21)</samp>](https://github.com/alchemy-run/distilled/commit/11b21240f)
+  - Encode with an encoder built once per schema node &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/1505 [<samp>(c882f)</samp>](https://github.com/alchemy-run/distilled/commit/c882f741f)
+
+##### &nbsp;&nbsp;&nbsp;&nbsp;[View changes on GitHub](https://github.com/alchemy-run/distilled/compare/v1.0.0-rc.20...HEAD)
+
+---
+
 ## v1.0.0-rc.20
 
 ### &nbsp;&nbsp;&nbsp;🚨 Breaking Changes

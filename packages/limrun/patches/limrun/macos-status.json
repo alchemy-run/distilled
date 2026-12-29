@@ -1,0 +1,11 @@
+{
+  "description": "macOS instances report an MCP endpoint the spec omits. `GET /v1/macos_instances` returned `status.mcpUrl` (`https://<host>.limrun.net/v1/<instance-id>/mcp`, beside `apiUrl`) on 2026-12-03; strict decoding rejected it as an excess property.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#MacOSInstanceStatus/members/mcpUrl",
+      "before": "token",
+      "value": { "target": "smithy.api#String" }
+    }
+  ]
+}

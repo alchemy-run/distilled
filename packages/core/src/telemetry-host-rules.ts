@@ -4,6 +4,7 @@
  * only where a trait has one (S3). See
  * `packages/dev/src/codegen/telemetry-traits.md`.
  */
+
 import type { RequestHook } from "./telemetry.ts";
 
 /** Facts for requests to a host ending in `suffix`. */

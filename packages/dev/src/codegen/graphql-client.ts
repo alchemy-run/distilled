@@ -1,10 +1,19 @@
 /** GraphQL-native introspection compiler. No traversal limits or RPC projection. */
+
 import { readIntrospection, type TypeRef } from "./graphql.ts";
+import { jsonSchemaToTs, type JsonSchema } from "./json-schema-ts.ts";
+import { isSensitiveMemberName } from "./openapi.ts";
 
 export interface GraphQLArgument {
   readonly type: string;
   readonly description?: string;
   readonly defaultValue?: string;
+  /**
+   * The value is a secret: typed `Redacted<T>`, so a caller wraps what it
+   * sends (the client unwraps it before it sends the request).
+   * Set by the name rule for `String` / `ID` inputs, or by patch.
+   */
+  readonly sensitive?: true;
 }
 export interface GraphQLField {
   readonly type: string;
@@ -25,6 +34,8 @@ export interface GraphQLType {
   readonly interfaces?: readonly string[];
   /** TypeScript scalar representation; custom JSON scalars default to unknown. */
   readonly scalar?: string;
+  /** JSON Schema of a scalar's value, emitted as `export type <Name>`. Wins over `scalar`. */
+  readonly schema?: JsonSchema;
 }
 export interface GraphQLErrorDefinition {
   readonly description?: string;
@@ -59,7 +70,11 @@ export const graphqlTypeString = (ref: TypeRef): string => {
 /** Retain every schema coordinate, wrapper, default and abstract-type relationship. */
 export const convertGraphQLClient = (
   introspection: unknown,
-  options: { readonly scalars?: Readonly<Record<string, string>> } = {},
+  options: {
+    readonly scalars?: Readonly<Record<string, string>>;
+    /** Scalar name → JSON Schema of its value, e.g. from a file the spec links to. */
+    readonly scalarSchemas?: Readonly<Record<string, JsonSchema>>;
+  } = {},
 ): GraphQLModel => {
   const schema = readIntrospection(introspection);
   const scalars = {
@@ -70,15 +85,27 @@ export const convertGraphQLClient = (
     Boolean: "boolean",
     ...options.scalars,
   };
-  const argument = (value: {
-    type: TypeRef;
-    description?: string | null;
-    defaultValue?: string | null;
-  }): GraphQLArgument => ({
-    type: graphqlTypeString(value.type),
-    ...(value.description ? { description: value.description } : {}),
-    ...(value.defaultValue != null ? { defaultValue: value.defaultValue } : {}),
-  });
+  const argument = (
+    value: {
+      name: string;
+      type: TypeRef;
+      description?: string | null;
+      defaultValue?: string | null;
+    },
+    parent: string,
+  ): GraphQLArgument => {
+    const type = graphqlTypeString(value.type);
+    // The converters' shared name rule, for string inputs (`password`, `token`, `apiKey`).
+    const named = type.replace(/[[\]!]/g, "");
+    const sensitive =
+      (named === "String" || named === "ID") && isSensitiveMemberName(value.name, { parent });
+    return {
+      type,
+      ...(value.description ? { description: value.description } : {}),
+      ...(value.defaultValue != null ? { defaultValue: value.defaultValue } : {}),
+      ...(sensitive ? { sensitive: true as const } : {}),
+    };
+  };
   const types: Record<string, GraphQLType> = {};
   for (const type of [...schema.types].sort((a, b) => a.name.localeCompare(b.name))) {
     if (type.name.startsWith("__")) continue;
@@ -97,7 +124,9 @@ export const convertGraphQLClient = (
                   field.name,
                   {
                     type: graphqlTypeString(field.type),
-                    args: Object.fromEntries(field.args.map((arg) => [arg.name, argument(arg)])),
+                    args: Object.fromEntries(
+                      field.args.map((arg) => [arg.name, argument(arg, field.name)]),
+                    ),
                     errors: [],
                     ...(field.description ? { description: field.description } : {}),
                     ...(field.isDeprecated
@@ -118,7 +147,7 @@ export const convertGraphQLClient = (
       ...(type.inputFields
         ? {
             inputFields: Object.fromEntries(
-              type.inputFields.map((field) => [field.name, argument(field)]),
+              type.inputFields.map((field) => [field.name, argument(field, type.name)]),
             ),
           }
         : {}),
@@ -130,6 +159,11 @@ export const convertGraphQLClient = (
           }
         : {}),
     };
+  }
+  for (const [name, value] of Object.entries(options.scalarSchemas ?? {})) {
+    const type = types[name];
+    if (type?.kind !== "SCALAR") throw new Error(`scalarSchemas: ${name} is not a GraphQL scalar`);
+    types[name] = { ...type, schema: value };
   }
   return {
     version: 1,
@@ -153,7 +187,8 @@ export const validateGraphQLModel = (model: GraphQLModel): void => {
   };
   const checkInput = (input: GraphQLArgument, coordinate: string) => {
     checkType(input.type, coordinate);
-    if ("sensitive" in input) throw new Error(`${coordinate}: only output fields can be sensitive`);
+    if (input.sensitive && model.types[peelRef(input.type).name]?.kind !== "SCALAR")
+      throw new Error(`${coordinate}: only scalar inputs can be sensitive`);
   };
   for (const name of [model.queryType, model.mutationType, model.subscriptionType]) {
     if (name && !model.types[name]) throw new Error(`Unknown GraphQL root ${name}`);
@@ -173,6 +208,8 @@ export const validateGraphQLModel = (model: GraphQLModel): void => {
       checkInput(field, `${name}.${fieldName}`);
     for (const member of [...(type.possibleTypes ?? []), ...(type.interfaces ?? [])])
       checkType(member, name);
+    if (type.schema !== undefined && type.kind !== "SCALAR")
+      throw new Error(`${name}: only scalars can have a schema`);
   }
 };
 
@@ -180,6 +217,8 @@ const literal = (value: unknown): string => JSON.stringify(value);
 const union = (values: readonly string[]): string => (values.length ? values.join(" | ") : "never");
 const documentation = (description?: string): string =>
   description ? `/** ${description.replaceAll("*/", "* /")} */\n` : "";
+const PRIMITIVE_ATOM = `(?:string|number|boolean|bigint|unknown|any|never|void|null|undefined|"(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*')`;
+const PRIMITIVE_SCALAR = new RegExp(`^${PRIMITIVE_ATOM}(?:\\s*\\|\\s*${PRIMITIVE_ATOM})*$`);
 
 export interface GenerateGraphQLClientOptions {
   readonly transportImport: string;
@@ -191,6 +230,9 @@ export interface GenerateGraphQLClientOptions {
   /** Export name for the root object (`Railway`, `Eas`, …). Default `"Sdk"`. */
   readonly sdkName?: string;
 }
+
+/** `Query` members in `@distilled.cloud/core/graphql` that a GraphQL field can't shadow. */
+const reservedQueryMembers = new Set(["pipe", "expr"]);
 
 const peelRef = (ref: string): { name: string; list: boolean; nonNull: boolean } => {
   let text = ref;
@@ -230,9 +272,17 @@ export const generateGraphQLClient = (
    */
   const selectable = ([, field]: [string, GraphQLField]): boolean =>
     !skipRoots.has(peelRef(field.type).name);
+  const scalarSchemas = new Map(
+    Object.entries(model.types).flatMap(([name, type]) =>
+      type.kind === "SCALAR" && type.schema
+        ? [[name, jsonSchemaToTs(type.schema, name)] as const]
+        : [],
+    ),
+  );
   const tsNamed = (name: string): string => {
     const type = model.types[name];
     if (!type) return "unknown";
+    if (scalarSchemas.has(name)) return name;
     if (type.kind === "SCALAR") return type.scalar ?? "unknown";
     if (type.kind === "ENUM")
       return (type.enumValues ?? []).map((value) => JSON.stringify(value)).join(" | ") || "string";
@@ -257,14 +307,36 @@ export const generateGraphQLClient = (
     return nodeName;
   };
   /** Input type: nullable GraphQL inputs (no `!`) accept `null`. */
-  const tsArg = (ref: string): string => {
+  const tsArg = (ref: string, sensitive = false): string => {
     const nonNull = ref.endsWith("!");
     const inner = nonNull ? ref.slice(0, -1) : ref;
     const ts =
       inner.startsWith("[") && inner.endsWith("]")
-        ? `ReadonlyArray<${tsArg(inner.slice(1, -1))}>`
-        : tsNamed(inner);
+        ? `ReadonlyArray<${tsArg(inner.slice(1, -1), sensitive)}>`
+        : sensitive
+          ? `Redacted.Redacted<${tsNamed(inner)}>`
+          : tsNamed(inner);
     return nonNull ? ts : `${ts} | null`;
+  };
+  const isPrimitiveScalar = (ts: string): boolean => PRIMITIVE_SCALAR.test(ts.trim());
+  const scalarCheck = (ref: string): string | undefined => {
+    const name = ref.replace(/[[\]!]/g, "");
+    if (["String", "ID", "Int", "Float", "Boolean"].includes(name)) return undefined;
+    const type = model.types[name];
+    if (type?.kind === "ENUM") return "string";
+    if (type?.kind !== "SCALAR" || scalarSchemas.has(name)) return undefined;
+    const kinds = new Set<string>();
+    for (const atom of (type.scalar ?? "unknown").split("|").map((part) => part.trim())) {
+      if (atom === "string" || /^(["']).*\1$/.test(atom)) kinds.add("string");
+      else if (atom === "number" || atom === "boolean") kinds.add(atom);
+      else return undefined;
+    }
+    return [...kinds].join("|");
+  };
+  const isOpaqueScalar = (name: string): boolean => {
+    const type = model.types[name];
+    if (type?.kind !== "SCALAR") return false;
+    return !isPrimitiveScalar(scalarSchemas.get(name) ?? type.scalar ?? "unknown");
   };
   /** Response type: nullable GraphQL types (no `!`) include `null`. */
   const tsOutput = (ref: string, sensitive = false): string => {
@@ -277,7 +349,11 @@ export const generateGraphQLClient = (
       ts = `Redacted.Redacted<${tsNamed(inner)}>`;
     } else {
       const node = connectionNode(inner);
-      ts = node ? `ReadonlyArray<${tsNamed(node)}>` : tsNamed(inner);
+      ts = node
+        ? `ReadonlyArray<${tsNamed(node)}>`
+        : isOpaqueScalar(inner)
+          ? `OpaqueScalar<${tsNamed(inner)}>`
+          : tsNamed(inner);
     }
     return nonNull ? ts : `${ts} | null`;
   };
@@ -290,8 +366,12 @@ export const generateGraphQLClient = (
     const optional = entries.filter(([, arg]) => !arg.type.endsWith("!"));
     return {
       ts: [
-        ...required.map(([argName, arg]) => `readonly ${argName}: ${tsArg(arg.type)}`),
-        ...optional.map(([argName, arg]) => `readonly ${argName}?: ${tsArg(arg.type)} | undefined`),
+        ...required.map(
+          ([argName, arg]) => `readonly ${argName}: ${tsArg(arg.type, arg.sensitive)}`,
+        ),
+        ...optional.map(
+          ([argName, arg]) => `readonly ${argName}?: ${tsArg(arg.type, arg.sensitive)} | undefined`,
+        ),
       ].join("; "),
       required: required.length > 0,
     };
@@ -324,29 +404,23 @@ export const generateGraphQLClient = (
           .map(([argName, arg]) => `${argName}: ${JSON.stringify(arg.type)}`)
           .join(", ")} }`
       : undefined;
+    const type = JSON.stringify(field.type);
+    const objectArgs = (target: string) =>
+      `${JSON.stringify(fieldName)}, ${target}, ${argTypes ?? "undefined"}, ${type}`;
     const node = !list ? connectionNode(name) : undefined;
-    if (node) {
-      return argTypes
-        ? `connectionField(${JSON.stringify(fieldName)}, ${node}, ${argTypes})`
-        : `connectionField(${JSON.stringify(fieldName)}, ${node})`;
-    }
-    if (list && isObjectLike(name)) {
-      return argTypes
-        ? `listField(${JSON.stringify(fieldName)}, ${name}, ${argTypes})`
-        : `listField(${JSON.stringify(fieldName)}, ${name})`;
-    }
+    if (node) return `connectionField(${objectArgs(node)})`;
+    if (list && isObjectLike(name)) return `listField(${objectArgs(name)})`;
     if (isObjectLike(name) || model.types[name]?.kind === "UNION") {
-      return argTypes
-        ? `objectField(${JSON.stringify(fieldName)}, ${name}, ${argTypes})`
-        : `objectField(${JSON.stringify(fieldName)}, ${name})`;
+      return `objectField(${objectArgs(name)})`;
     }
+    const check = scalarCheck(field.type);
     const options = [
       ...(argTypes ? [`argTypes: ${argTypes}`] : []),
       ...(field.sensitive ? ["sensitive: true"] : []),
+      `type: ${type}`,
+      ...(check ? [`check: ${JSON.stringify(check)}`] : []),
     ];
-    return options.length
-      ? `scalarField(${JSON.stringify(fieldName)}, { ${options.join(", ")} })`
-      : `scalarField(${JSON.stringify(fieldName)})`;
+    return `scalarField(${JSON.stringify(fieldName)}, { ${options.join(", ")} })`;
   };
   // Errors: one tagged class per declared error, a runtime spec per class,
   // and per-root error unions (field errors ∪ global errors).
@@ -360,6 +434,7 @@ export const generateGraphQLClient = (
     "S",
     "Category",
     "Redacted",
+    "OpaqueScalar",
     "errorFields",
   ]);
   for (const tag of errorTags) {
@@ -398,7 +473,13 @@ export const generateGraphQLClient = (
           : `args?: { ${argFields.ts} }`;
     const argsExpr = argEntries.length === 0 ? ", undefined" : ", args";
     const argTypesExpr = argTypes ? `, ${argTypes}` : ", undefined";
-    const rest = `${argsExpr}${argTypesExpr}, ${errors.specs}${field.sensitive ? ", { sensitive: true }" : ""}`;
+    const check = scalarCheck(field.type);
+    const options = [
+      ...(field.sensitive ? ["sensitive: true"] : []),
+      `type: ${JSON.stringify(field.type)}`,
+      ...(check ? [`check: ${JSON.stringify(check)}`] : []),
+    ];
+    const rest = `${argsExpr}${argTypesExpr}, ${errors.specs}, { ${options.join(", ")} }`;
     const result = `Query<${resultTs}, ${errors.type}>`;
     const call = (helper: string, target: string) =>
       `${helper}(${JSON.stringify(kind)}, ${JSON.stringify(fieldName)}, ${target}${rest})`;
@@ -438,8 +519,11 @@ export const generateGraphQLClient = (
   const lines: string[] = [
     "// AUTO-GENERATED by scripts/generate.ts. Do not edit.",
     `import * as S from "effect/Schema";`,
-    ...(Object.values(model.types).some((type) =>
-      Object.values(type.fields ?? {}).some((field) => field.sensitive),
+    ...(Object.values(model.types).some(
+      (type) =>
+        Object.values(type.fields ?? {}).some(
+          (field) => field.sensitive || Object.values(field.args).some((arg) => arg.sensitive),
+        ) || Object.values(type.inputFields ?? {}).some((field) => field.sensitive),
     )
       ? [`import type * as Redacted from "effect/Redacted";`]
       : []),
@@ -456,13 +540,8 @@ export const generateGraphQLClient = (
     `  rootList,`,
     `  scalarField,`,
     `  type ErrorSpec,`,
-    ...(objects.some((name) =>
-      Object.entries(model.types[name]!.fields ?? {}).some(
-        (entry) => selectable(entry) && takesArgs(entry[1]),
-      ),
-    )
-      ? [`  type FieldWithArgs,`]
-      : []),
+    `  type FieldWithArgs,`,
+    `  type OpaqueScalar,`,
     `  type Query,`,
     `  type TypeMeta,`,
     `} from "@distilled.cloud/core/graphql";`,
@@ -518,11 +597,15 @@ export const generateGraphQLClient = (
     );
   }
 
+  for (const [name, ts] of [...scalarSchemas].sort(([a], [b]) => a.localeCompare(b))) {
+    lines.push(documentation(model.types[name]!.description) + `export type ${name} = ${ts};`, "");
+  }
+
   for (const name of inputs) {
     const type = model.types[name]!;
     const fields = Object.entries(type.inputFields ?? {}).map(
       ([fieldName, field]) =>
-        `  readonly ${fieldName}${field.type.endsWith("!") ? "" : "?"}: ${tsArg(field.type)}${field.type.endsWith("!") ? "" : " | undefined"};`,
+        `  readonly ${fieldName}${field.type.endsWith("!") ? "" : "?"}: ${tsArg(field.type, field.sensitive)}${field.type.endsWith("!") ? "" : " | undefined"};`,
     );
     lines.push(documentation(type.description) + `export interface ${name} {`, ...fields, "}", "");
   }
@@ -538,6 +621,12 @@ export const generateGraphQLClient = (
 
   for (const name of objects) {
     const type = model.types[name]!;
+    for (const [fieldName] of Object.entries(type.fields ?? {}).filter(selectable)) {
+      if (reservedQueryMembers.has(fieldName))
+        throw new Error(
+          `${name}.${fieldName}: a Query member has this name; remove the field with a patch`,
+        );
+    }
     const fields = Object.entries(type.fields ?? {})
       .filter(selectable)
       .map(([fieldName, field]) => `  readonly ${fieldName}: ${tsField(field)};`);
@@ -595,7 +684,7 @@ export const generateGraphQLClient = (
   return (
     code
       .slice(0, importEnd)
-      .replace(/^  (\w+),\n/gm, (line, name: string) =>
+      .replace(/^  (?:type )?(\w+),\n/gm, (line, name: string) =>
         new RegExp(`\\b${name}\\b`).test(rest) ? line : "",
       ) + rest
   );

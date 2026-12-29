@@ -1,0 +1,13 @@
+{
+  "description": "Align zero_trust#DevicesPoliciesDefaultFallbackDomainsUpdate with distilled cloudflare/zero-trust putDevicePolicyDefaultFallbackDomain",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateDeviceProfileDefaultFallbackDomain/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

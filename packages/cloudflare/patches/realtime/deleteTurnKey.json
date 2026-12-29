@@ -1,0 +1,17 @@
+{
+  "description": "Align calls#TurnDelete with distilled cloudflare/calls deleteTurn",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#DeleteTurnKey/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.realtime#TurnKeyNotFound"
+        },
+        {
+          "target": "com.cloudflare.realtime#Forbidden"
+        }
+      ]
+    }
+  ]
+}

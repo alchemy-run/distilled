@@ -1,0 +1,14 @@
+{
+  "description": "Align workers#ScriptsDeploymentsList with distilled cloudflare/workers listScriptDeployments",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#ListDeployments/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#WorkerNotFound"
+        }
+      ]
+    }
+  ]
+}

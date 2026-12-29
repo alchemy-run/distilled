@@ -1,0 +1,13 @@
+{
+  "description": "Align page_shield#ScriptsList with distilled cloudflare/page-shield listScripts",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.client_side_security#ListScripts/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

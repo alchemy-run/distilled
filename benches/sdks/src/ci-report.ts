@@ -1,9 +1,10 @@
-import type { TreeSize } from "../../repo-size/tree.ts";
 /**
  * Markdown for the `Benchmarks` CI job: a PR run against the main run it is
  * compared with. GitHub renders the Mermaid `xychart-beta` blocks as charts in
  * PR comments and job summaries.
  */
+
+import type { TreeSize } from "../../repo-size/tree.ts";
 import { summaryMarkdown } from "./ci-image.ts";
 import { fmtBytes, fmtMs } from "./util.ts";
 
@@ -31,6 +32,10 @@ export interface CiProgram {
     readonly p50Us: number;
     readonly gcPer1k: number;
     readonly maxRss: number;
+    /** git trees of the SDK's inputs, for a whole-SDK (`providers`) one. */
+    readonly inputs?: string;
+    /** Copied from the --reuse run because the inputs matched. */
+    readonly reused?: boolean;
   };
 }
 

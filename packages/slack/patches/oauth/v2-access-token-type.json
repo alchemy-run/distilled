@@ -1,0 +1,15 @@
+{
+  "description": "oauth.v2.access: the method page's output schema gives the top-level token_type the single enum value \"granular_bot\", but Slack answers \"bot\" for the bot token. The same page's example responses (a bot install, and one with token rotation) show \"token_type\": \"bot\" (https://docs.slack.dev/reference/methods/oauth.v2.access), and Slack's official clients read the field as a plain string (node-slack-sdk OauthV2AccessResponse.token_type, python-slack-sdk Installation.token_type). The enum's one value becomes \"bot\".",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.slack.oauth#V2AccessResponseTokenType/members",
+      "value": {
+        "BOT": {
+          "target": "smithy.api#Unit",
+          "traits": { "smithy.api#enumValue": "bot" }
+        }
+      }
+    }
+  ]
+}

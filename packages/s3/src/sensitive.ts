@@ -5,6 +5,7 @@
  * The protocol modules import from traits.ts, and traits.ts imports from protocols.
  * By keeping sensitive schemas here, they can be imported without triggering the cycle.
  */
+
 import * as S from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { blob, sensitive } from "./lite.ts";
@@ -12,25 +13,22 @@ import { blob, sensitive } from "./lite.ts";
 /**
  * smithy.api#sensitive - Marks data as sensitive, wrapping in Effect's Redacted type.
  *
- * - TypeScript type: `A | Redacted.Redacted<A>` (accepts both for inputs)
+ * - TypeScript type: `Redacted.Redacted<A>`, in requests and responses alike
  * - Responses: the wire value is always wrapped in Redacted
- * - Requests: accepts raw values and Redacted ones, and sends the raw value
+ * - Requests: takes a Redacted value and sends the raw value
  *
  * @example
  * // In generated code:
  * const AccessKey = S.Struct({ SecretAccessKey: T.SensitiveString })
  *
- * // Users can pass raw strings (convenient):
- * API.createAccessKey({ SecretAccessKey: "my-secret" })
- *
- * // Or Redacted values (explicit):
+ * // Callers wrap secrets they send:
  * API.createAccessKey({ SecretAccessKey: Redacted.make("my-secret") })
  *
- * // Response values are always Redacted (safe):
- * const key = result.SecretAccessKey; // string | Redacted<string>
+ * // Response values are always Redacted:
+ * const key = result.SecretAccessKey; // Redacted<string>
  * console.log(key); // logs "<redacted>"
  */
-export const Sensitive = <A>(schema: S.Schema<A>): S.Schema<A | Redacted.Redacted<A>> =>
+export const Sensitive = <A>(schema: S.Schema<A>): S.Schema<Redacted.Redacted<A>> =>
   sensitive(
     schema as any,
     `Sensitive<${(schema.ast.annotations?.identifier as string | undefined) ?? "unknown"}>`,
@@ -38,17 +36,16 @@ export const Sensitive = <A>(schema: S.Schema<A>): S.Schema<A | Redacted.Redacte
 
 /**
  * Sensitive string - a string marked with @sensitive trait.
- * Wire format is plain string, TypeScript type is string | Redacted<string>.
- * At runtime, decoded values are always Redacted<string>.
+ * Wire format is plain string, TypeScript type is Redacted<string>.
  */
-export const SensitiveString: S.Schema<string | Redacted.Redacted<string>> =
-  /*@__PURE__*/ sensitive(S.String, "SensitiveString") as any;
+export const SensitiveString: S.Schema<Redacted.Redacted<string>> = /*@__PURE__*/ sensitive(
+  S.String,
+  "SensitiveString",
+) as any;
 
 /**
  * Sensitive blob - binary data marked with @sensitive trait.
- * Wire format is base64 string, TypeScript type is Uint8Array | Redacted<Uint8Array>.
- * At runtime, decoded values are always Redacted<Uint8Array>.
+ * Wire format is base64 string, TypeScript type is Redacted<Uint8Array>.
  */
-export const SensitiveBlob: S.Schema<
-  Uint8Array<ArrayBufferLike> | Redacted.Redacted<Uint8Array<ArrayBufferLike>>
-> = /*@__PURE__*/ sensitive(/*@__PURE__*/ blob(), "SensitiveBlob") as any;
+export const SensitiveBlob: S.Schema<Redacted.Redacted<Uint8Array<ArrayBufferLike>>> =
+  /*@__PURE__*/ sensitive(/*@__PURE__*/ blob(), "SensitiveBlob") as any;

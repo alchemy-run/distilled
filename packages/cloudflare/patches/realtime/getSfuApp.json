@@ -1,0 +1,17 @@
+{
+  "description": "Align calls#SfuGet with distilled cloudflare/calls getSfu",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#GetSfuApp/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.realtime#CallsAppNotFound"
+        },
+        {
+          "target": "com.cloudflare.realtime#Forbidden"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "description": "Align network_interconnects#SettingsUpdate with distilled cloudflare/network-interconnects putSetting",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.network_interconnects#UpdateSettings/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.network_interconnects#Forbidden"
+        }
+      ]
+    }
+  ]
+}

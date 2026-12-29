@@ -1,0 +1,13 @@
+{
+  "description": "`cdnServerToken` on `GET /v3/config/optimal` and `GET /v3/config/optimal_single` is not a secret, but the converter's name pattern (`token`) marks it sensitive, so callers would have to wrap a public value in `Redacted`. The spec describes it as \"The CDN server token, `<header>-<group zone>-<server id>`\" (pattern `(.*)-(.*)-(.*)`): it is the `Server` response header every bunny CDN edge sends to any client. Observed live 2026-12-19: `curl -sI https://bunny.net/` answered `server: BunnyCDN-CH1-889`, and `GET /v3/config/optimal?cdnServerToken=BunnyCDN-CH1-889` answered 200 with the EU storage region and its primary and replica regions (`optimal_single` likewise, 200 with one `Region`); `cdnServerToken=bogus` answered 400 \"Failed to deserialize query string: cdnServerToken: Missing server group zone\". Drop the sensitive mark from both inputs.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/net.bunny.database#GetOptimalConfigV3Request/members/cdnServerToken/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/net.bunny.database#GetOptimalSingleRegionConfigV3Request/members/cdnServerToken/traits/smithy.api#sensitive"
+    }
+  ]
+}

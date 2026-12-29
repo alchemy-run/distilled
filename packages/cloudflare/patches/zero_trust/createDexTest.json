@@ -1,0 +1,14 @@
+{
+  "description": "Align zero_trust#DevicesDexTestsCreate with distilled cloudflare/zero-trust createDeviceDexTest",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#CreateDexTest/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zero_trust#Forbidden"
+        }
+      ]
+    }
+  ]
+}

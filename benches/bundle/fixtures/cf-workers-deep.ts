@@ -12,7 +12,7 @@ const layer = Layer.mergeAll(
   FetchHttpClient.layer,
 );
 
-const program = workers.listScripts
+const program = workers.listLegacyScripts
   .items({ accountId: "bench-account" })
   .pipe(Stream.runCount, Effect.provide(layer));
 

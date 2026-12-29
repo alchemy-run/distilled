@@ -1,0 +1,64 @@
+{
+  "description": "Request members the spec leaves optional that the API refuses a request without (live, api.bunny.net/mc, 2026-12-18/19). `POST /registries` and `PUT /registries/<id>` with only `displayName` answer 400 `{\"title\":\"Validation Error\",\"errors\":[{\"field\":\"type\",\"message\":\"The field Type is invalid.\"},{\"field\":\"passwordCredentials\",\"message\":\"Missing required field 'passwordCredentials'.\"}]}` (each also alone, with the other member present). `POST /apps` without `containerTemplates` answers 400 `{\"field\":\"containerTemplates\",\"message\":\"Application must have at least one container\"}`, and with a container that has no `imagePullPolicy` 400 `{\"field\":\"containerTemplates[0].imagePullPolicy\",\"message\":\"The field ImagePullPolicy is invalid.\"}`; `POST /apps/<id>/containers` without it answers the same for `imagePullPolicy`. `POST /log/forwarding` and `PUT /log/forwarding/<app>` without `token` answer 400 with an empty body (four requests, differing in `endpoint`, `enabled`, `port`), and 201/200 once `token` is added to the same body.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#AddContainerRegistryRequest/members/type/traits",
+      "value": {
+        "smithy.api#required": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#AddContainerRegistryRequest/members/passwordCredentials/traits",
+      "value": {
+        "smithy.api#required": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#UpdateContainerRegistryRequest/members/type/traits",
+      "value": {
+        "smithy.api#required": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#UpdateContainerRegistryRequest/members/passwordCredentials/traits",
+      "value": {
+        "smithy.api#required": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#AddApplicationRequest/members/containerTemplates/traits",
+      "value": {
+        "smithy.api#required": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ContainerRequest/members/imagePullPolicy/traits",
+      "value": {
+        "smithy.api#required": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#AddApplicationContainerTemplateRequest/members/imagePullPolicy/traits",
+      "value": {
+        "smithy.api#required": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#CreateLogForwardingConfigurationRequest/members/token/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#UpdateLogForwardingConfigurationRequest/members/token/traits/smithy.api#required",
+      "value": {}
+    }
+  ]
+}

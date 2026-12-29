@@ -1,0 +1,85 @@
+{
+  "description": "Model the two request headers the sandbox creates read and the spec does not declare as parameters. `Idempotency-Key`: the create bodies' `idempotency_key` says \"the `Idempotency-Key` header wins if both are set\", and Daytona's official SDKs send the key only as that header and drop it from the body (daytona/clients sdk-typescript/src/v2/clientCreate.ts: \"The key travels as the `Idempotency-Key` header only, as the Python and Go SDKs send it (the API reads the header first)\"), generating one when the caller has none; the router refuses a create without one (`IDEMPOTENCY_KEY_REQUIRED`, contract/router-errors.json). So `idempotency_key` becomes that header, filled once per call (the same on every retry) when unset. `x-daytona-region`: the API document says \"Sandbox create requests may select a region with the `x-daytona-region` request header\" (info.description); the official SDK sends it on the three creates and on the sandbox search (clientCreate.ts, clientSandboxes.ts), and the router answers `REGION_REQUIRED` / `UNKNOWN_REGION` / `REGION_MISMATCH` from it. Source: daytona/clients.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.daytona.sandboxes#CreateSandboxRequest/members/idempotency_key",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "Idempotency-Key",
+          "smithy.api#idempotencyToken": {},
+          "smithy.api#documentation": "Key that makes a retried create return the first create's sandbox (`Idempotency-Key`). Generated once per call when unset."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.daytona.sandboxes#CreateSandboxFromSnapshotRequest/members/idempotency_key",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "Idempotency-Key",
+          "smithy.api#idempotencyToken": {},
+          "smithy.api#documentation": "Key that makes a retried create return the first create's sandbox (`Idempotency-Key`). Generated once per call when unset."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.daytona.sandboxes#CreateMacosSandboxRequest/members/idempotency_key",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "Idempotency-Key",
+          "smithy.api#idempotencyToken": {},
+          "smithy.api#documentation": "Key that makes a retried create return the first create's sandbox (`Idempotency-Key`). Generated once per call when unset."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.sandboxes#CreateSandboxRequest/members/region",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "x-daytona-region",
+          "smithy.api#documentation": "The region the router sends the request to (`x-daytona-region`). Defaults to the credentials' `region`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.sandboxes#CreateSandboxFromSnapshotRequest/members/region",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "x-daytona-region",
+          "smithy.api#documentation": "The region the router sends the request to (`x-daytona-region`). Defaults to the credentials' `region`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.sandboxes#CreateMacosSandboxRequest/members/region",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "x-daytona-region",
+          "smithy.api#documentation": "The region the router sends the request to (`x-daytona-region`). Defaults to the credentials' `region`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.sandboxes#SearchSandboxesRequest/members/region",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "x-daytona-region",
+          "smithy.api#documentation": "The region the router sends the request to (`x-daytona-region`). Defaults to the credentials' `region`."
+        }
+      }
+    }
+  ]
+}

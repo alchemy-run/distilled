@@ -1,0 +1,14 @@
+{
+  "description": "Align resource_tagging#AccountTagsDelete with distilled cloudflare/resource-tagging deleteAccountTag",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.tags#TagsDelete/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.tags#Forbidden"
+        }
+      ]
+    }
+  ]
+}

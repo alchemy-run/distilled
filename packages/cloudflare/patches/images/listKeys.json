@@ -1,0 +1,14 @@
+{
+  "description": "Align images#V1KeysList with distilled cloudflare/images listV1Keys",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.images#ListKeys/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.images#ImagesAccessNotEnabled"
+        }
+      ]
+    }
+  ]
+}

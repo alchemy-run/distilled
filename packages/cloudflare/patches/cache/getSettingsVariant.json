@@ -1,0 +1,17 @@
+{
+  "description": "Align cache#VariantsGet with distilled cloudflare/cache getVariant",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.cache#GetSettingsVariant/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.cache#VariantsNotConfigured"
+        },
+        {
+          "target": "com.cloudflare.cache#Forbidden"
+        }
+      ]
+    }
+  ]
+}

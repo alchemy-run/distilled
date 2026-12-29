@@ -1,0 +1,14 @@
+{
+  "description": "Align resource_tagging#ZoneTagsDelete with distilled cloudflare/resource-tagging deleteZoneTag",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.tags#TagsZoneDelete/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.tags#Forbidden"
+        }
+      ]
+    }
+  ]
+}

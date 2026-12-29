@@ -1,0 +1,39 @@
+{
+  "description": "`DELETE /v1/environments/{environment_id}` takes a `force` query parameter the spec does not list. A self-hosted environment whose work queue holds a session's work answers 409 with the message \"The work queue of environment `env_…` is not empty. Let a worker finish it, or delete with `?force=true` to discard all of its work.\" (probed 2026-12-17, with one session queued and no worker). Without the parameter such an environment cannot be deleted until a worker drains it. Add `force` to the request, and give that 409 its own class so a caller can tell it from another conflict.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.beta_environments#BetaDeleteEnvironmentV1EnvironmentsEnvironmentIdDeleteRequest/members/force",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "smithy.api#httpQuery": "force",
+          "smithy.api#documentation": "Delete a self-hosted environment whose work queue is not empty, discarding all of its work."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.beta_environments#WorkQueueNotEmpty",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": { "target": "smithy.api#String" }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "com.distilled.openapi#errorMatchers": [
+            { "status": 409, "message": { "includes": "work queue" } }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.beta_environments#BetaDeleteEnvironmentV1EnvironmentsEnvironmentIdDelete/errors",
+      "before": "traits",
+      "value": [{ "target": "com.anthropic.beta_environments#WorkQueueNotEmpty" }]
+    }
+  ]
+}

@@ -1,12 +1,14 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * DigitalOcean credentials -- hand-written.
  *
  * The `Credentials` service holds an *effect* that resolves the current
- * credentials on every request (the protocol layer resolves it per request
+ * credentials on every request (the protocol resolves it per request
  * on the calling fiber). A Personal Access Token is sent as
  * `Authorization: Bearer <apiKey>`.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -32,9 +34,34 @@ export interface Config {
 }
 
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, ConfigError>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
     "DigitalOceanCredentials",
   ) {}
+
+export type BaseUrls = Pick<Config, "apiBaseUrl" | "inferenceBaseUrl" | "actionsBaseUrl">;
+
+/**
+ * The hosts of the operations that send no credentials. Default
+ * {@link DEFAULT_API_BASE_URL}; `fromApiKey` and `CredentialsFromEnv` set it
+ * to their own base URLs.
+ */
+export const ApiBaseUrls = /*@__PURE__*/ Context.Reference<Effect.Effect<BaseUrls>>(
+  "DigitalOceanApiBaseUrls",
+  { defaultValue: () => Effect.succeed({ apiBaseUrl: DEFAULT_API_BASE_URL }) },
+);
+
+const configLayer = (config: Config): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(config)),
+    Layer.succeed(
+      ApiBaseUrls,
+      Effect.succeed({
+        apiBaseUrl: config.apiBaseUrl,
+        inferenceBaseUrl: config.inferenceBaseUrl,
+        actionsBaseUrl: config.actionsBaseUrl,
+      }),
+    ),
+  );
 
 /** Layer from a redacted API token + optional base URLs. */
 export const fromApiKey = (config: {
@@ -45,17 +72,14 @@ export const fromApiKey = (config: {
   readonly inferenceBaseUrl?: string;
   readonly actionsBaseUrl?: string;
 }): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-      spacesAccessKeyId: config.spacesAccessKeyId,
-      spacesSecretAccessKey: config.spacesSecretAccessKey,
-      inferenceBaseUrl: config.inferenceBaseUrl,
-      actionsBaseUrl: config.actionsBaseUrl,
-    }),
-  );
+  configLayer({
+    apiKey: config.apiKey,
+    apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+    spacesAccessKeyId: config.spacesAccessKeyId,
+    spacesSecretAccessKey: config.spacesSecretAccessKey,
+    inferenceBaseUrl: config.inferenceBaseUrl,
+    actionsBaseUrl: config.actionsBaseUrl,
+  });
 
 /**
  * Reads the API token from DIGITALOCEAN_TOKEN, DIGITALOCEAN_ACCESS_TOKEN or
@@ -63,33 +87,38 @@ export const fromApiKey = (config: {
  * DIGITALOCEAN_API_BASE_URL (optional), and the Spaces keys from
  * SPACES_ACCESS_KEY_ID and SPACES_SECRET_ACCESS_KEY (optional). DIGITALOCEAN_TOKEN is what the
  * Terraform provider reads; `doctl` uses DIGITALOCEAN_ACCESS_TOKEN.
+ *
+ * Its configuration is read and checked once, when the layer is built: a
+ * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials> = /*@__PURE__*/ Layer.succeed(
-  Credentials,
-  /*@__PURE__*/ Effect.gen(function* () {
-    const apiKey =
-      process.env.DIGITALOCEAN_TOKEN ??
-      process.env.DIGITALOCEAN_ACCESS_TOKEN ??
-      process.env.DIGITALOCEAN_API_KEY;
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
+  /*@__PURE__*/ Effect.map(
+    /*@__PURE__*/ Effect.gen(function* () {
+      const apiKey =
+        (yield* EffectConfig.get("DIGITALOCEAN_TOKEN")) ??
+        (yield* EffectConfig.get("DIGITALOCEAN_ACCESS_TOKEN")) ??
+        (yield* EffectConfig.get("DIGITALOCEAN_API_KEY"));
 
-    if (!apiKey) {
-      return yield* new ConfigError({
-        message:
-          "DIGITALOCEAN_TOKEN, DIGITALOCEAN_ACCESS_TOKEN or DIGITALOCEAN_API_KEY environment variable is required",
-      });
-    }
+      if (!apiKey) {
+        return yield* new ConfigError({
+          message:
+            "DIGITALOCEAN_TOKEN, DIGITALOCEAN_ACCESS_TOKEN or DIGITALOCEAN_API_KEY environment variable is required",
+        });
+      }
 
-    const spacesAccessKeyId = process.env.SPACES_ACCESS_KEY_ID;
-    const spacesSecretAccessKey = process.env.SPACES_SECRET_ACCESS_KEY;
-    return {
-      apiKey: Redacted.make(apiKey),
-      apiBaseUrl: process.env.DIGITALOCEAN_API_BASE_URL ?? DEFAULT_API_BASE_URL,
-      spacesAccessKeyId: spacesAccessKeyId ? Redacted.make(spacesAccessKeyId) : undefined,
-      spacesSecretAccessKey: spacesSecretAccessKey
-        ? Redacted.make(spacesSecretAccessKey)
-        : undefined,
-    };
-  }),
+      const spacesAccessKeyId = yield* EffectConfig.get("SPACES_ACCESS_KEY_ID");
+      const spacesSecretAccessKey = yield* EffectConfig.get("SPACES_SECRET_ACCESS_KEY");
+      return {
+        apiKey: Redacted.make(apiKey),
+        apiBaseUrl: (yield* EffectConfig.get("DIGITALOCEAN_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+        spacesAccessKeyId: spacesAccessKeyId ? Redacted.make(spacesAccessKeyId) : undefined,
+        spacesSecretAccessKey: spacesSecretAccessKey
+          ? Redacted.make(spacesSecretAccessKey)
+          : undefined,
+      };
+    }),
+    configLayer,
+  ),
 );
 
 /**
@@ -104,10 +133,9 @@ export interface FunctionsConfig {
 }
 
 export class FunctionsCredentials
-  extends /*@__PURE__*/ Context.Service<
-    FunctionsCredentials,
-    Effect.Effect<FunctionsConfig, ConfigError>
-  >()("DigitalOceanFunctionsCredentials") {}
+  extends /*@__PURE__*/ Context.Service<FunctionsCredentials, Effect.Effect<FunctionsConfig>>()(
+    "DigitalOceanFunctionsCredentials",
+  ) {}
 
 /** Layer for one namespace's OpenWhisk API. */
 export const fromFunctionsKey = (config: FunctionsConfig): Layer.Layer<FunctionsCredentials> =>

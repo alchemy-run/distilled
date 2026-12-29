@@ -1,0 +1,20 @@
+{
+  "description": "Align workers#DomainsUpdate with distilled cloudflare/workers putDomain",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#UpdateDomain/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#WorkerNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers#InvalidRoute"
+        },
+        {
+          "target": "com.cloudflare.workers#HostnameAlreadyInUse"
+        }
+      ]
+    }
+  ]
+}

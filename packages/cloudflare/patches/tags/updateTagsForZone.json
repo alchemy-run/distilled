@@ -1,0 +1,25 @@
+{
+  "description": "Align resource_tagging#ZoneTagsUpdate with distilled cloudflare/resource-tagging putZoneTag",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.tags#TagsZoneSet/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.tags#ZoneTagResourceNotFound"
+        },
+        {
+          "target": "com.cloudflare.tags#Forbidden"
+        },
+        {
+          "target": "com.cloudflare.tags#TagPreconditionFailed"
+        }
+      ]
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.tags#TagsZoneSetRequest/members/ifMatch",
+      "path": "/shapes/com.cloudflare.tags#TagsZoneSetRequest/members/ifMatch"
+    }
+  ]
+}

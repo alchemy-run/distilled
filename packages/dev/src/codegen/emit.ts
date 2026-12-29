@@ -16,6 +16,7 @@
  * so helpers emit canonical token streams rather than matching historical
  * whitespace.
  */
+
 import { q } from "./naming.ts";
 
 /** PURE annotates calls, never property reads. Both @ and # forms are supported. */
@@ -82,6 +83,7 @@ export interface EnumDeclOptions {
   readonly pure?: string;
   /** The schema const expression; both SDKs use `S.String` (open enums). */
   readonly schemaExpr?: string;
+  readonly open?: boolean;
 }
 
 /**
@@ -89,12 +91,17 @@ export interface EnumDeclOptions {
  * union (`type X = "a" | "b"`) — response readers match documented values
  * exhaustively. INPUT references re-open the alias inline
  * (`X | (string & {})`) so consumers can send tomorrow's values without an
- * SDK update. The schema stays `S.String` in both directions (the
- * protocols never validate enum membership, so undocumented wire values
- * always pass through at runtime).
+ * SDK update. An OPEN enum's alias carries the open arm itself
+ * (`type X = "a" | "b" | (string & {})`), so it is open in responses too.
+ * The schema stays `S.String` in both directions (the protocols never
+ * validate enum membership, so undocumented wire values always pass through
+ * at runtime).
  */
 export const enumDecl = (o: EnumDeclOptions): string[] => {
-  const union = o.values.length ? o.values.map(q).join(" | ") : "string";
+  const literals = o.values.map(q);
+  const union = literals.length
+    ? [...literals, ...(o.open ? ["(string & {})"] : [])].join(" | ")
+    : "string";
   return [
     `export type ${o.name} = ${union};`,
     `export const ${o.name} = ${o.schemaExpr ? `${o.pure ?? ""}${o.schemaExpr}` : "S.String"};\n`,
@@ -147,7 +154,7 @@ export interface OperationConstOptions {
   readonly exportName: string;
   /** Full type annotation (e.g. `API.OperationMethod<A, B, E, R>`). */
   readonly typeAnnotation: string;
-  /** `API.make`, `API.makePaginated` or `API.makeStreaming` (with namespace prefix). */
+  /** `API.make`, `API.makePaginated`, `API.makeStreaming` or `API.makeStreamable` (with namespace prefix). */
   readonly factory: string;
   /** The config object source (including braces). */
   readonly config: string;

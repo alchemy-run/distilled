@@ -1,0 +1,17 @@
+{
+  "description": "Align zero_trust#AccessInfrastructureTargetsDelete with distilled cloudflare/zero-trust deleteAccessInfrastructureTarget",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessTarget/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zero_trust#TargetNotFound"
+        },
+        {
+          "target": "com.cloudflare.zero_trust#Forbidden"
+        }
+      ]
+    }
+  ]
+}

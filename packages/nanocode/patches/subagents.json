@@ -1,0 +1,881 @@
+{
+  "description": "Subagent routes (nanocodexyz/nanocode-ts@build-405c3b6 src/cloudflare/internal/AppRunner.ts:5981-6245, nanocodexyz/nanocode-ts@build-405c3b6 src/Contracts.ts:277-326). GET /sessions/{name}/subagents answers { agents }, or with limit or after { agents, next_after_agent_id }; GET .../subagents/{id} answers one entry, 404 \"subagent not found\"; GET .../subagents/{id}/events?after&limit&subtree=1 answers { events, has_more, next_cursor }; POST .../messages { message, priority? } answers a receipt (202), .../side_question { question } a { text, usage }, .../budget { budget_usd } { agent }, .../interrupt and .../close { agents }. Write routes answer 404 for an unknown agent and 409 otherwise.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#AgentSummary",
+      "value": {
+        "type": "structure",
+        "members": {
+          "agent_id": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "role": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "task": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "parent_agent_id": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "status": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "`{ state }`, with `output` when completed and `error` when failed."
+            }
+          },
+          "model": {
+            "target": "smithy.api#Document",
+            "traits": {}
+          },
+          "thinking": {
+            "target": "xyz.nanocode.api#Thinking",
+            "traits": {}
+          },
+          "reasoning_mode": {
+            "target": "smithy.api#String",
+            "traits": {}
+          },
+          "budget_usd": {
+            "target": "smithy.api#Double",
+            "traits": {}
+          },
+          "last_output": {
+            "target": "smithy.api#Document",
+            "traits": {}
+          },
+          "completion_revision": {
+            "target": "smithy.api#Integer",
+            "traits": {}
+          },
+          "usage": {
+            "target": "smithy.api#Document",
+            "traits": {}
+          },
+          "can_manage": {
+            "target": "smithy.api#Boolean",
+            "traits": {}
+          },
+          "can_message": {
+            "target": "smithy.api#Boolean",
+            "traits": {}
+          },
+          "resuming": {
+            "target": "smithy.api#Boolean",
+            "traits": {}
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#AgentSummaryList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "xyz.nanocode.api#AgentSummary"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#MessagePriority",
+      "value": {
+        "type": "enum",
+        "members": {
+          "DEFERRED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "deferred"
+            }
+          },
+          "URGENT": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "urgent"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#ListSubagents"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#ListSubagentsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "limit": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Most subagents to return.",
+              "smithy.api#httpQuery": "limit"
+            }
+          },
+          "after": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Return subagents after this `agent_id`.",
+              "smithy.api#httpQuery": "after"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#ListSubagentsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "agents": {
+            "target": "xyz.nanocode.api#AgentSummaryList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "next_after_agent_id": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "The `after` of the next page; null on the last page.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#ListSubagents",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#ListSubagentsRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#ListSubagentsResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/sessions/{session}/subagents",
+            "code": 200
+          },
+          "smithy.api#documentation": "List the session's subagents. Set `limit` or `after` to read one page."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#GetSubagent"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#GetSubagentRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "agent_id": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The subagent's `agent_id`.",
+              "smithy.api#httpLabel": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#GetSubagentResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "agent_id": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "role": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "task": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "parent_agent_id": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "status": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "model": {
+            "target": "smithy.api#Document",
+            "traits": {}
+          },
+          "thinking": {
+            "target": "xyz.nanocode.api#Thinking",
+            "traits": {}
+          },
+          "reasoning_mode": {
+            "target": "smithy.api#String",
+            "traits": {}
+          },
+          "budget_usd": {
+            "target": "smithy.api#Double",
+            "traits": {}
+          },
+          "last_output": {
+            "target": "smithy.api#Document",
+            "traits": {}
+          },
+          "completion_revision": {
+            "target": "smithy.api#Integer",
+            "traits": {}
+          },
+          "usage": {
+            "target": "smithy.api#Document",
+            "traits": {}
+          },
+          "can_manage": {
+            "target": "smithy.api#Boolean",
+            "traits": {}
+          },
+          "can_message": {
+            "target": "smithy.api#Boolean",
+            "traits": {}
+          },
+          "resuming": {
+            "target": "smithy.api#Boolean",
+            "traits": {}
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#GetSubagent",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#GetSubagentRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#GetSubagentResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/sessions/{session}/subagents/{agent_id}",
+            "code": 200
+          },
+          "smithy.api#documentation": "Read one subagent."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#ListSubagentEvents"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#ListSubagentEventsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "agent_id": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The subagent's `agent_id`.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "after": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "Return events after this `seq`.",
+              "smithy.api#httpQuery": "after"
+            }
+          },
+          "limit": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Most events to return.",
+              "smithy.api#httpQuery": "limit"
+            }
+          },
+          "subtree": {
+            "target": "xyz.nanocode.api#LiveFlag",
+            "traits": {
+              "smithy.api#documentation": "Set to `1` to include the subagent's own subagents.",
+              "smithy.api#httpQuery": "subtree"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#ListSubagentEventsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "events": {
+            "target": "xyz.nanocode.api#LoggedEventList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "has_more": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "next_cursor": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#ListSubagentEvents",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#ListSubagentEventsRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#ListSubagentEventsResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/sessions/{session}/subagents/{agent_id}/events",
+            "code": 200
+          },
+          "smithy.api#documentation": "Read one page of a subagent's events."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#SendSubagentMessage"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#SendSubagentMessageRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "agent_id": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The subagent's `agent_id`.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "priority": {
+            "target": "xyz.nanocode.api#MessagePriority",
+            "traits": {
+              "smithy.api#documentation": "`urgent` interrupts the subagent's current step; `deferred` waits for it."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#SendSubagentMessageResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "disposition": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "`queued`, `started` or `steered`."
+            }
+          },
+          "from": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "message_id": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "thread_id": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "to_agent_id": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#SendSubagentMessage",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#SendSubagentMessageRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#SendSubagentMessageResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/sessions/{session}/subagents/{agent_id}/messages",
+            "code": 202
+          },
+          "smithy.api#documentation": "Send a message to a subagent."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#AskSubagentSideQuestion"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#AskSubagentSideQuestionRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "agent_id": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The subagent's `agent_id`.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "question": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#AskSubagentSideQuestionResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "text": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "usage": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#AskSubagentSideQuestion",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#AskSubagentSideQuestionRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#AskSubagentSideQuestionResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/sessions/{session}/subagents/{agent_id}/side_question",
+            "code": 200
+          },
+          "smithy.api#documentation": "Ask a question about a subagent's conversation without adding to it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#SetSubagentBudget"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#SetSubagentBudgetRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "agent_id": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The subagent's `agent_id`.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "budget_usd": {
+            "target": "smithy.api#Double",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Limit in US dollars, or null to remove it.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#SetSubagentBudgetResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "agent": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#SetSubagentBudget",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#SetSubagentBudgetRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#SetSubagentBudgetResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/sessions/{session}/subagents/{agent_id}/budget",
+            "code": 200
+          },
+          "smithy.api#documentation": "Set or clear a subagent's spending limit."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#InterruptSubagent"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#InterruptSubagentRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "agent_id": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The subagent's `agent_id`.",
+              "smithy.api#httpLabel": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#InterruptSubagentResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "agents": {
+            "target": "xyz.nanocode.api#AgentSummaryList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#InterruptSubagent",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#InterruptSubagentRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#InterruptSubagentResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/sessions/{session}/subagents/{agent_id}/interrupt",
+            "code": 200
+          },
+          "smithy.api#documentation": "Interrupt a subagent's current step."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#CloseSubagent"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#CloseSubagentRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "agent_id": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The subagent's `agent_id`.",
+              "smithy.api#httpLabel": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#CloseSubagentResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "agents": {
+            "target": "xyz.nanocode.api#AgentSummaryList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#CloseSubagent",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#CloseSubagentRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#CloseSubagentResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/sessions/{session}/subagents/{agent_id}/close",
+            "code": 200
+          },
+          "smithy.api#documentation": "Close a subagent."
+        }
+      }
+    }
+  ]
+}

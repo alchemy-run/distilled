@@ -1,0 +1,13 @@
+{
+  "description": "The spec requires `status` on a dashboard, but the server writes it. `POST …/v1/namespaces/default/dashboards` with `{ metadata, spec }` answers 201, and the same body on `PUT …/dashboards/{name}` answers 200 (Grafana 13.4.0, 2026-12-16).",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v1#CreateDashboardRequest/members/status/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v1#ReplaceDashboardRequest/members/status/traits/smithy.api#required"
+    }
+  ]
+}

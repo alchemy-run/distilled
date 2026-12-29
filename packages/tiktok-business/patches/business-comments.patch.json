@@ -1,0 +1,1394 @@
+{
+  "description": "Add the 7 organic TikTok Business Account comment management operations under /open_api/v1.3/business/comment/*, which are absent from tiktok/tiktok-business-api-sdk/yml_files/ (that repository only ships Marketing API ad-comment specs). Endpoints, parameters, enums, and response shapes come from the official TikTok Business API v1.3 Accounts Comment documentation: overview (https://business-api.tiktok.com/portal/docs?id=1776065099288577), GET /business/comment/list/ (id=1760232109619202), GET /business/comment/reply/list/ (id=1762228430145538), POST /business/comment/create/ (id=1762228442072066), POST /business/comment/reply/create/ (id=1762228448779266), POST /business/comment/like/ (id=1762228456608770), POST /business/comment/hide/ (id=1762228474532865), and POST /business/comment/delete/ (id=1762228483080193). /business/comment/pin/ is omitted because TikTok removed comment pinning in 2023 and no longer lists it in the v1.3 API Reference or Permission Scopes. On BusinessCommentReply (items of reply_list), comment_id and video_id are typed as string | number because the v1.3 comment/list table documents them as number inside reply_list while top-level comments and reply/list return string. All 7 endpoints use the same Access-Token header, JSON-encoded query arrays, and { code, message, request_id, data } envelope handled by TiktokBusinessProtocol.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#BusinessCommentStatus",
+      "value": {
+        "type": "enum",
+        "members": {
+          "ALL": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "ALL"
+            }
+          },
+          "PUBLIC": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "PUBLIC"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#BusinessCommentSortField",
+      "value": {
+        "type": "enum",
+        "members": {
+          "LIKES": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "likes"
+            }
+          },
+          "REPLIES": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "replies"
+            }
+          },
+          "CREATE_TIME": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "create_time"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#BusinessCommentSortOrder",
+      "value": {
+        "type": "enum",
+        "members": {
+          "ASC": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "asc"
+            }
+          },
+          "DESC": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "desc"
+            }
+          },
+          "SMART": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "smart"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#BusinessCommentReplySortOrder",
+      "value": {
+        "type": "enum",
+        "members": {
+          "ASC": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "asc"
+            }
+          },
+          "DESC": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "desc"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#BusinessCommentLikeAction",
+      "value": {
+        "type": "enum",
+        "members": {
+          "LIKE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "LIKE"
+            }
+          },
+          "UNLIKE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "UNLIKE"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#BusinessCommentHideAction",
+      "value": {
+        "type": "enum",
+        "members": {
+          "HIDE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "HIDE"
+            }
+          },
+          "UNHIDE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "UNHIDE"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#BusinessCommentIdList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#BusinessCommentReplyId",
+      "value": {
+        "type": "union",
+        "members": {
+          "string": {
+            "target": "smithy.api#String"
+          },
+          "number": {
+            "target": "smithy.api#Long"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#BusinessCommentReply",
+      "value": {
+        "type": "structure",
+        "members": {
+          "comment_id": {
+            "target": "com.tiktok.business#BusinessCommentReplyId",
+            "traits": {
+              "smithy.api#documentation": "Unique identifier for the comment reply."
+            }
+          },
+          "video_id": {
+            "target": "com.tiktok.business#BusinessCommentReplyId",
+            "traits": {
+              "smithy.api#documentation": "Unique identifier for the owned video the comment reply was created on."
+            }
+          },
+          "parent_comment_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The ID of the parent comment to which the comment reply is directed."
+            }
+          },
+          "user_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "App- and account-scoped identifier for the user who made the comment reply (deprecated in favor of `unique_identifier`)."
+            }
+          },
+          "unique_identifier": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Globally unique identifier assigned to the user who made the comment reply."
+            }
+          },
+          "create_time": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix epoch timestamp (as a string) when the comment reply was created."
+            }
+          },
+          "text": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Text content of the comment reply.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "status": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Visibility status of the comment reply (`HIDDEN` or `PUBLIC`)."
+            }
+          },
+          "liked": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Whether the video owner has liked the comment reply."
+            }
+          },
+          "likes": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Number of likes the comment reply has received."
+            }
+          },
+          "owner": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Whether the video owner made the comment reply."
+            }
+          },
+          "username": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Username of the TikTok user who made the comment reply."
+            }
+          },
+          "display_name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Display name of the TikTok user who made the comment reply."
+            }
+          },
+          "profile_image": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Temporary profile image URL for the TikTok user who made the comment reply."
+            }
+          },
+          "image_url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Non-expiring URL to an image attached to the comment reply.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#BusinessCommentReplyList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.tiktok.business#BusinessCommentReply"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#BusinessComment",
+      "value": {
+        "type": "structure",
+        "members": {
+          "comment_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unique identifier for the comment or comment reply."
+            }
+          },
+          "video_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unique identifier for the owned video that the comment or reply was created on."
+            }
+          },
+          "user_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "App- and account-scoped identifier for the user who made the comment (deprecated in favor of `unique_identifier`)."
+            }
+          },
+          "unique_identifier": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Globally unique identifier assigned to the commenting user."
+            }
+          },
+          "create_time": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix epoch timestamp (as a string) when the comment or reply was created."
+            }
+          },
+          "text": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Text content of the comment or reply.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "likes": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Number of likes the comment or reply has received."
+            }
+          },
+          "replies": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Number of replies the comment has received."
+            }
+          },
+          "owner": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Whether the video owner made the comment or reply."
+            }
+          },
+          "liked": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Whether the video owner has liked the comment or reply."
+            }
+          },
+          "pinned": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Whether the video owner has pinned the comment or reply."
+            }
+          },
+          "status": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Visibility status of the comment or reply (`HIDDEN` or `PUBLIC`)."
+            }
+          },
+          "username": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Username of the TikTok user who made the comment or reply."
+            }
+          },
+          "display_name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Display name of the TikTok user who made the comment or reply."
+            }
+          },
+          "profile_image": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Temporary profile image URL for the TikTok user who made the comment or reply."
+            }
+          },
+          "parent_comment_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Returned only for comment replies. The ID of the parent comment to which the reply is directed.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "reply_list": {
+            "target": "com.tiktok.business#BusinessCommentReplyList",
+            "traits": {
+              "smithy.api#documentation": "Returned only for top-level comments when `include_replies` is `true` (up to 3 replies).",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "image_url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Non-expiring URL to an image attached to the comment or reply.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#BusinessCommentList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.tiktok.business#BusinessComment"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#BusinessCommentListData",
+      "value": {
+        "type": "structure",
+        "members": {
+          "comments": {
+            "target": "com.tiktok.business#BusinessCommentList",
+            "traits": {
+              "smithy.api#documentation": "Current page of comments or comment replies.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "cursor": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Cursor for the next page of results."
+            }
+          },
+          "has_more": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Whether an additional page of data is available."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#CreateBusinessCommentData",
+      "value": {
+        "type": "structure",
+        "members": {
+          "comment_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unique identifier for the newly created comment."
+            }
+          },
+          "video_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unique identifier for the owned video the comment was created on."
+            }
+          },
+          "user_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "App- and account-scoped identifier for the user who created the comment (deprecated in favor of `unique_identifier`)."
+            }
+          },
+          "unique_identifier": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Globally unique identifier assigned to the commenting user."
+            }
+          },
+          "create_time": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix epoch timestamp (as a string) when the comment was created."
+            }
+          },
+          "text": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Text content of the created comment.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "image_url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Non-expiring URL to an image in the created comment.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#CreateBusinessCommentReplyData",
+      "value": {
+        "type": "structure",
+        "members": {
+          "comment_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unique identifier for the newly created reply."
+            }
+          },
+          "parent_comment_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unique identifier for the comment to which the reply was created."
+            }
+          },
+          "video_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unique identifier for the owned video the reply was created on."
+            }
+          },
+          "user_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "App- and account-scoped identifier for the user who created the reply (deprecated in favor of `unique_identifier`)."
+            }
+          },
+          "unique_identifier": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Globally unique identifier assigned to the commenting user."
+            }
+          },
+          "create_time": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unix epoch timestamp (as a string, UTC) when the reply was created."
+            }
+          },
+          "text": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Comment reply text (returned when replying with text).",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "image_url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Non-expiring URL to an image in the created reply.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#BusinessCommentActionData",
+      "value": {
+        "type": "structure",
+        "members": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#ListBusinessCommentsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "business_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "business_id",
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Application-specific unique identifier (`open_id`) for the TikTok Business Account."
+            }
+          },
+          "video_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "video_id",
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Unique identifier for the owned TikTok video."
+            }
+          },
+          "comment_ids": {
+            "target": "com.tiktok.business#BusinessCommentIdList",
+            "traits": {
+              "smithy.api#httpQuery": "comment_ids",
+              "smithy.api#documentation": "List of comment or reply IDs to filter by (max size: 30)."
+            }
+          },
+          "include_replies": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#httpQuery": "include_replies",
+              "smithy.api#documentation": "Whether to include up to 3 replies on each top-level comment (default `false`)."
+            }
+          },
+          "status": {
+            "target": "com.tiktok.business#BusinessCommentStatus",
+            "traits": {
+              "smithy.api#httpQuery": "status",
+              "smithy.api#documentation": "Visibility status filter (`PUBLIC` or `ALL`; default `ALL`)."
+            }
+          },
+          "sort_field": {
+            "target": "com.tiktok.business#BusinessCommentSortField",
+            "traits": {
+              "smithy.api#httpQuery": "sort_field",
+              "smithy.api#documentation": "Field to sort comments by (`likes`, `replies`, or `create_time`)."
+            }
+          },
+          "sort_order": {
+            "target": "com.tiktok.business#BusinessCommentSortOrder",
+            "traits": {
+              "smithy.api#httpQuery": "sort_order",
+              "smithy.api#documentation": "Sort order (`asc`, `desc`, or `smart`; default `smart`)."
+            }
+          },
+          "cursor": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#httpQuery": "cursor",
+              "smithy.api#documentation": "Pagination cursor (default `0`)."
+            }
+          },
+          "max_count": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#httpQuery": "max_count",
+              "smithy.api#documentation": "Maximum number of comments per page (1-30; default `20`)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#ListBusinessCommentsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Response code (0 on success).",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "data": {
+            "target": "com.tiktok.business#BusinessCommentListData",
+            "traits": {
+              "smithy.api#documentation": "Returned comment page.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Response message.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "request_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unique identifier for the API request.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#ListBusinessComments",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.tiktok.business#ListBusinessCommentsRequest"
+        },
+        "output": {
+          "target": "com.tiktok.business#ListBusinessCommentsResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/business/comment/list/",
+            "code": 200
+          },
+          "smithy.api#documentation": "List comments (both public and hidden) on an organic TikTok Business Account video."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#ListBusinessCommentRepliesRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "business_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "business_id",
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Application-specific unique identifier (`open_id`) for the TikTok Business Account."
+            }
+          },
+          "video_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "video_id",
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Unique identifier for the owned TikTok video."
+            }
+          },
+          "comment_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "comment_id",
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Unique identifier for the parent comment to list replies for."
+            }
+          },
+          "status": {
+            "target": "com.tiktok.business#BusinessCommentStatus",
+            "traits": {
+              "smithy.api#httpQuery": "status",
+              "smithy.api#documentation": "Visibility status filter (`PUBLIC` or `ALL`; default `ALL`)."
+            }
+          },
+          "sort_field": {
+            "target": "com.tiktok.business#BusinessCommentSortField",
+            "traits": {
+              "smithy.api#httpQuery": "sort_field",
+              "smithy.api#documentation": "Field to sort replies by (`likes`, `replies`, or `create_time`)."
+            }
+          },
+          "sort_order": {
+            "target": "com.tiktok.business#BusinessCommentReplySortOrder",
+            "traits": {
+              "smithy.api#httpQuery": "sort_order",
+              "smithy.api#documentation": "Sort order (`asc` or `desc`)."
+            }
+          },
+          "cursor": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#httpQuery": "cursor",
+              "smithy.api#documentation": "Pagination cursor (default `0`)."
+            }
+          },
+          "max_count": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#httpQuery": "max_count",
+              "smithy.api#documentation": "Maximum number of replies per page (0-30; default `20`)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#ListBusinessCommentRepliesResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Response code (0 on success).",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "data": {
+            "target": "com.tiktok.business#BusinessCommentListData",
+            "traits": {
+              "smithy.api#documentation": "Returned reply page.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Response message.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "request_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unique identifier for the API request.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#ListBusinessCommentReplies",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.tiktok.business#ListBusinessCommentRepliesRequest"
+        },
+        "output": {
+          "target": "com.tiktok.business#ListBusinessCommentRepliesResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/business/comment/reply/list/",
+            "code": 200
+          },
+          "smithy.api#documentation": "List all replies to a comment on an organic TikTok Business Account video."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#CreateBusinessCommentRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "business_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Application-specific unique identifier (`open_id`) for the TikTok Business Account."
+            }
+          },
+          "video_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Unique identifier for the owned TikTok video."
+            }
+          },
+          "text": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Comment text (up to 1,200 UTF-8 characters). Either `text` or `image_uri` must be specified."
+            }
+          },
+          "image_uri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Image URI from `/business/comment/image/upload/`. Either `text` or `image_uri` must be specified."
+            }
+          },
+          "image_width": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Width of the comment image. Required when `image_uri` is specified."
+            }
+          },
+          "image_height": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Height of the comment image. Required when `image_uri` is specified."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#CreateBusinessCommentResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Response code (0 on success).",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "data": {
+            "target": "com.tiktok.business#CreateBusinessCommentData",
+            "traits": {
+              "smithy.api#documentation": "Created comment details.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Response message.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "request_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unique identifier for the API request.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#CreateBusinessComment",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.tiktok.business#CreateBusinessCommentRequest"
+        },
+        "output": {
+          "target": "com.tiktok.business#CreateBusinessCommentResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/business/comment/create/",
+            "code": 200
+          },
+          "smithy.api#documentation": "Create a new top-level comment on an organic TikTok Business Account video."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#CreateBusinessCommentReplyRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "business_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Application-specific unique identifier (`open_id`) for the TikTok Business Account."
+            }
+          },
+          "video_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Unique identifier for the owned TikTok video."
+            }
+          },
+          "comment_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Unique identifier for the comment to reply to."
+            }
+          },
+          "text": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Reply text (up to 1,200 UTF-8 characters). Either `text` or `image_uri` must be specified."
+            }
+          },
+          "reply_image_url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Publicly accessible verified HTTP(S) URL for a custom reply image."
+            }
+          },
+          "image_uri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Image URI from `/business/comment/image/upload/`. Either `text` or `image_uri` must be specified."
+            }
+          },
+          "image_width": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Width of the reply image. Required when `image_uri` is specified."
+            }
+          },
+          "image_height": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Height of the reply image. Required when `image_uri` is specified."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#CreateBusinessCommentReplyResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Response code (0 on success).",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "data": {
+            "target": "com.tiktok.business#CreateBusinessCommentReplyData",
+            "traits": {
+              "smithy.api#documentation": "Created reply details.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Response message.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "request_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unique identifier for the API request.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#CreateBusinessCommentReply",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.tiktok.business#CreateBusinessCommentReplyRequest"
+        },
+        "output": {
+          "target": "com.tiktok.business#CreateBusinessCommentReplyResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/business/comment/reply/create/",
+            "code": 200
+          },
+          "smithy.api#documentation": "Create a reply to an existing comment on an organic TikTok Business Account video."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#LikeBusinessCommentRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "business_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Application-specific unique identifier (`open_id`) for the TikTok Business Account."
+            }
+          },
+          "comment_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Unique identifier for the comment to like or unlike."
+            }
+          },
+          "action": {
+            "target": "com.tiktok.business#BusinessCommentLikeAction",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Operation to perform on the comment (`LIKE` or `UNLIKE`)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#LikeBusinessCommentResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Response code (0 on success).",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "data": {
+            "target": "com.tiktok.business#BusinessCommentActionData",
+            "traits": {
+              "smithy.api#documentation": "Empty object (`{}`) on success.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Response message.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "request_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unique identifier for the API request.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#LikeBusinessComment",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.tiktok.business#LikeBusinessCommentRequest"
+        },
+        "output": {
+          "target": "com.tiktok.business#LikeBusinessCommentResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/business/comment/like/",
+            "code": 200
+          },
+          "smithy.api#documentation": "Like or unlike an existing comment on an organic TikTok Business Account video."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#HideBusinessCommentRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "business_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Application-specific unique identifier (`open_id`) for the TikTok Business Account."
+            }
+          },
+          "video_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Unique identifier for the owned TikTok video."
+            }
+          },
+          "comment_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Unique identifier for the comment to hide or unhide."
+            }
+          },
+          "action": {
+            "target": "com.tiktok.business#BusinessCommentHideAction",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Operation to perform on the comment (`HIDE` or `UNHIDE`)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#HideBusinessCommentResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Response code (0 on success).",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "data": {
+            "target": "com.tiktok.business#BusinessCommentActionData",
+            "traits": {
+              "smithy.api#documentation": "Empty object (`{}`) on success.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Response message.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "request_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unique identifier for the API request.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#HideBusinessComment",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.tiktok.business#HideBusinessCommentRequest"
+        },
+        "output": {
+          "target": "com.tiktok.business#HideBusinessCommentResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/business/comment/hide/",
+            "code": 200
+          },
+          "smithy.api#documentation": "Hide or unhide an existing comment on an organic TikTok Business Account video."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#DeleteBusinessCommentRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "business_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Application-specific unique identifier (`open_id`) for the TikTok Business Account."
+            }
+          },
+          "comment_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Unique identifier for the owned comment to delete."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#DeleteBusinessCommentResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Response code (0 on success).",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "data": {
+            "target": "com.tiktok.business#BusinessCommentActionData",
+            "traits": {
+              "smithy.api#documentation": "Empty object (`{}`) on success.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Response message.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "request_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unique identifier for the API request.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#DeleteBusinessComment",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.tiktok.business#DeleteBusinessCommentRequest"
+        },
+        "output": {
+          "target": "com.tiktok.business#DeleteBusinessCommentResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/business/comment/delete/",
+            "code": 200
+          },
+          "smithy.api#documentation": "Delete an owned comment on an organic TikTok Business Account video."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#TiktokBusiness/operations/-",
+      "value": {
+        "target": "com.tiktok.business#ListBusinessComments"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#TiktokBusiness/operations/-",
+      "value": {
+        "target": "com.tiktok.business#ListBusinessCommentReplies"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#TiktokBusiness/operations/-",
+      "value": {
+        "target": "com.tiktok.business#CreateBusinessComment"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#TiktokBusiness/operations/-",
+      "value": {
+        "target": "com.tiktok.business#CreateBusinessCommentReply"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#TiktokBusiness/operations/-",
+      "value": {
+        "target": "com.tiktok.business#LikeBusinessComment"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#TiktokBusiness/operations/-",
+      "value": {
+        "target": "com.tiktok.business#HideBusinessComment"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok.business#TiktokBusiness/operations/-",
+      "value": {
+        "target": "com.tiktok.business#DeleteBusinessComment"
+      }
+    }
+  ]
+}

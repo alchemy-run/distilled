@@ -1,11 +1,3 @@
-import type * as API from "@distilled.cloud/core/api";
-import type { API_ERRORS, ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
-import {
-  makeRestProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
-import type { SdkError } from "@distilled.cloud/core/sdk-error";
 /**
  * SteelProtocol -- the shared REST protocol instantiated for the Steel API.
  *
@@ -19,28 +11,27 @@ import type { SdkError } from "@distilled.cloud/core/sdk-error";
  *             typed error classes, then the shared HTTP-status classes, then
  *             {@link UnknownSteelError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
-import type * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import { Credentials, type Config } from "./credentials.ts";
-import { SteelParseError, UnknownSteelError } from "./errors.ts";
+import { Credentials } from "./credentials.ts";
+import { SteelParseError, UnknownSteelError, type SteelServiceError } from "./errors.ts";
 
 /**
- * Error channel shared by every generated Steel operation. Generated service
- * files annotate operations with `API.OperationMethod<I, O, SteelOpError,
- * SteelOpContext>` explicitly so the compiler never infers these back out of
- * the schema generics.
+ * What every generated Steel operation fails with besides its own errors: the
+ * service's errors, the protocol's, and what resolving the credentials fails
+ * with. Generated service files annotate operations with
+ * `API.OperationMethod<I, O, SteelOpError, SteelOpContext>` explicitly so the
+ * compiler never infers these back out of the schema generics.
  */
-export type SteelOpError =
-  | InstanceType<(typeof API_ERRORS)[number]>
-  | UnknownSteelError
-  | ConfigError
-  | HttpClientError.HttpClientError
-  | SteelParseError
-  | InvalidInput
-  | SdkError;
+export type SteelOpError = SteelServiceError | ErrorOf<typeof SteelProtocol>;
 
 /** Context (requirements) shared by every generated Steel operation. */
 export type SteelOpContext = Credentials | HttpClient.HttpClient;
@@ -62,10 +53,9 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   return { code, message };
 };
 
-export const SteelProtocol: Layer.Layer<API.Protocol> = /*@__PURE__*/ makeRestProtocol<Config>({
-  // Resolved on the calling fiber per request, so a rotated key is picked up
-  // without rebuilding the layer.
-  credentials: /*@__PURE__*/ Effect.flatMap(Credentials, (resolve) => resolve),
+export const SteelProtocol = /*@__PURE__*/ restProtocol({
+  // Resolved on the calling fiber per request, so a rotated key is picked up.
+  credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   baseUrl: (creds) => creds.baseUrl,
   headers: (creds) => ({
     "steel-api-key": Redacted.value(creds.apiKey),

@@ -1,17 +1,19 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into the
  * Hostinger Effect SDK.
  *
  * Input:  .generated-specs/hostinger.json  (written by scripts/convert.ts)
- * Output: src/services/hostinger.ts  +  src/services/index.ts
+ * Output: src/services/hostinger.ts  +  src/services/index.ts, and
+ *         src/unstable-services/ for the operations convert marks unstable
  *
  * The smithy→SDK compiler and CLI pipeline live in
  * `@distilled.cloud/dev/codegen`; this script is Hostinger's provider spec.
  * Hostinger keeps the wire's snake_case member names on the TS surface, so
  * no member renaming or wire dictionaries appear here.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
@@ -35,16 +37,12 @@ const hostingerSpec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (API keys, passwords, tokens): the schema member
-  // carries T.SensitiveValue; the REST protocol delivers Redacted values
-  // and accepts string | Redacted on input.
+  // Sensitive strings (API keys, passwords, tokens): the schema member carries
+  // T.SensitiveValue; the protocol wraps decoded values in Redacted and unwraps
+  // the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS
@@ -71,7 +69,7 @@ const hostingerSpec: SdkSpec = {
   operationDecl: {
     contextType: "HostingerOpContext",
     commonErrorType: "HostingerOpError",
-    commonErrorClasses: ["UnknownHostingerError"],
+    serviceErrors: "HostingerServiceErrors",
     protocol: "HostingerProtocol",
     retry: "Retry.Retry",
   },
@@ -92,6 +90,7 @@ runGeneratorCli({
   description: "Generate the Hostinger Effect SDK from the Smithy model",
   convert: () => import("./convert.ts"),
   root: `${import.meta.dirname}/..`,
+  unstableOutDir: "src/unstable-services",
   // patches/ holds OpenAPI-document patches consumed by scripts/convert.ts;
   // there is no smithy-model patch chain.
   patchesDir: false,

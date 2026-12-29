@@ -1,0 +1,17 @@
+{
+  "description": "Align page_shield#PoliciesUpdate with distilled cloudflare/page-shield updatePolicy",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.client_side_security#UpdatePolicy/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.client_side_security#PolicyNotFound"
+        },
+        {
+          "target": "com.cloudflare.client_side_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

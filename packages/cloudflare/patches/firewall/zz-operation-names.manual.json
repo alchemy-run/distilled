@@ -1,0 +1,80 @@
+{
+  "description": "Operation names the spec does not give: 15 operation(s) have no `x-fern-sdk-group-name` / `x-fern-sdk-method-name` and no dotted operationId. Convert names each such operation PascalCase(operationId) and fails until a patch names it; these moves name them. Account / zone twins of one route take ForAccount / ForZone. Source: Cloudflare's openapi.json (spec mirror), 2026-12-14.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.firewall#IpAccessRulesForAnAccountListIpAccessRules",
+      "path": "/shapes/com.cloudflare.firewall#ListAccessRulesForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.firewall#IpAccessRulesForAnAccountCreateAnIpAccessRule",
+      "path": "/shapes/com.cloudflare.firewall#CreateAccessRuleForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.firewall#IpAccessRulesForAnAccountDeleteAnIpAccessRule",
+      "path": "/shapes/com.cloudflare.firewall#DeleteAccessRuleForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.firewall#IpAccessRulesForAnAccountGetAnIpAccessRule",
+      "path": "/shapes/com.cloudflare.firewall#GetAccessRuleForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.firewall#IpAccessRulesForAnAccountUpdateAnIpAccessRule",
+      "path": "/shapes/com.cloudflare.firewall#EditAccessRuleForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.firewall#PayloadLoggingKeysForAnAccountDeleteThePayloadLoggingKey",
+      "path": "/shapes/com.cloudflare.firewall#DeletePayloadLoggingKeyForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.firewall#PayloadLoggingKeysForAnAccountGetThePayloadLoggingKey",
+      "path": "/shapes/com.cloudflare.firewall#GetPayloadLoggingKeyForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.firewall#PayloadLoggingKeysForAnAccountSetThePayloadLoggingKey",
+      "path": "/shapes/com.cloudflare.firewall#UpdatePayloadLoggingKeyForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.firewall#IpAccessRulesForAZoneListIpAccessRules",
+      "path": "/shapes/com.cloudflare.firewall#ListAccessRulesForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.firewall#IpAccessRulesForAZoneCreateAnIpAccessRule",
+      "path": "/shapes/com.cloudflare.firewall#CreateAccessRuleForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.firewall#IpAccessRulesForAZoneDeleteAnIpAccessRule",
+      "path": "/shapes/com.cloudflare.firewall#DeleteAccessRuleForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.firewall#IpAccessRulesForAZoneUpdateAnIpAccessRule",
+      "path": "/shapes/com.cloudflare.firewall#EditAccessRuleForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.firewall#PayloadLoggingKeysForAZoneDeleteThePayloadLoggingKey",
+      "path": "/shapes/com.cloudflare.firewall#DeletePayloadLoggingKeyForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.firewall#PayloadLoggingKeysForAZoneGetThePayloadLoggingKey",
+      "path": "/shapes/com.cloudflare.firewall#GetPayloadLoggingKeyForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.firewall#PayloadLoggingKeysForAZoneSetThePayloadLoggingKey",
+      "path": "/shapes/com.cloudflare.firewall#UpdatePayloadLoggingKeyForZone"
+    }
+  ]
+}

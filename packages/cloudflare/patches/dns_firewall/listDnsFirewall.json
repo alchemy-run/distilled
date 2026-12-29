@@ -1,0 +1,14 @@
+{
+  "description": "Align dns_firewall#List with distilled cloudflare/dns-firewall listDnsFirewalls",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.dns_firewall#ListDnsFirewall/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.dns_firewall#Forbidden"
+        }
+      ]
+    }
+  ]
+}

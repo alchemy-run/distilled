@@ -1,0 +1,38 @@
+{
+  "description": "Type Railway's refusal to start a volume backup operation while another of the same kind runs on the volume instance; both decoded as the catch-all RailwayValidationError. Observed live on 2026-10-29: volumeInstanceBackupCreate on an instance with a backup running fails 'Backup already in progress', and deleting two backups of one instance concurrently fails volumeInstanceBackupDelete with 'Backup deletion already in progress'. Observed live again on 2026-12-02 (HTTP 200, path ['volumeInstanceBackupCreate'], code BAD_USER_INPUT): \"This volume is busy (taking a backup). Try again once it's ready.\". Restore was not observed with either message and carries neither. Matchers are message-only so both message forms match regardless of code.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/errors/RailwayVolumeBackupInProgress",
+      "value": {
+        "description": "The volume instance already has a backup running, so another one cannot start yet. Wait for it to finish, observing the backup list, before creating another.",
+        "category": "conflict",
+        "retryable": true,
+        "matchers": [
+          { "messageIncludes": "Backup already in progress" },
+          { "messageIncludes": "This volume is busy (taking a backup)" }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/volumeInstanceBackupCreate/errors/-",
+      "value": "RailwayVolumeBackupInProgress"
+    },
+    {
+      "op": "add",
+      "path": "/errors/RailwayVolumeBackupDeletionInProgress",
+      "value": {
+        "description": "The volume instance already has a backup deletion running, so another one cannot start yet. Wait for it to finish, observing the backup list, before deleting another.",
+        "category": "conflict",
+        "retryable": true,
+        "matchers": [{ "messageIncludes": "Backup deletion already in progress" }]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/volumeInstanceBackupDelete/errors/-",
+      "value": "RailwayVolumeBackupDeletionInProgress"
+    }
+  ]
+}

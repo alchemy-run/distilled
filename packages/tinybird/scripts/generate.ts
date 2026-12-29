@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate -- turn the Smithy JSON models in .generated-specs into the
  * Tinybird Effect SDK.
@@ -17,6 +16,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * named after the page (`copy_pipes.ts`); the barrel exports them camelCased
  * (`copyPipes`).
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import { camel } from "@distilled.cloud/dev/codegen/naming";
 import {
@@ -47,30 +48,12 @@ const spec: SdkSpec = {
     },
   ],
 
-  // The data endpoints answer in the format the caller picks (CSV, NDJSON,
-  // Parquet, JSON, ...): the response is the body's bytes, read as such by
-  // the REST protocol.
-  shapeOverride: ({ name, def }) =>
-    def.type === "structure" &&
-    Object.keys(def.members ?? {}).length === 1 &&
-    def.members.body?.target === "smithy.api#Blob" &&
-    RAW_RESPONSE_TRAIT in (def.members.body.traits ?? {})
-      ? [
-          `export type ${name} = Uint8Array;`,
-          `export const ${name} = /*@__PURE__*/ S.instanceOf(Uint8Array).pipe(T.BinaryResponse()) as S.Schema<${name}>;`,
-        ]
-      : undefined,
-
-  // Sensitive strings (token values, variable values): Redacted on the way
-  // out, `string | Redacted` accepted on the way in (the REST protocol
-  // unwraps).
+  // Sensitive strings (token values, variable values): Redacted both ways:
+  // decoded values arrive Redacted, and a caller sends Redacted (the REST
+  // protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // No reference table describes a union; any a patch introduces decodes
   // passthrough (wire names are the TS names).
@@ -86,7 +69,7 @@ const spec: SdkSpec = {
     commonErrorType: "TinybirdOpError",
     // No per-operation error classes: failures dispatch by status through
     // core's shared map (src/errors.ts).
-    commonErrorClasses: ["UnknownTinybirdError"],
+    serviceErrors: "TinybirdServiceErrors",
     protocol: "TinybirdProtocol",
     retry: "Retry.Retry",
   },

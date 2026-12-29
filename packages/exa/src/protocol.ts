@@ -1,12 +1,3 @@
-import type * as API from "@distilled.cloud/core/api";
-import type { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
-import {
-  makeRestProtocol,
-  type RestErrorEnvelope,
-  type RestProtocolOptions,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
-import type { SdkError } from "@distilled.cloud/core/sdk-error";
 /**
  * Exa protocols -- the shared REST protocol instantiated once per Exa API.
  *
@@ -24,26 +15,31 @@ import type { SdkError } from "@distilled.cloud/core/sdk-error";
  * them to the operation's typed errors by status, then core's shared status
  * classes, then {@link UnknownExaError} with `tag` as its code.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
-import type * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import { Credentials, type Config } from "./credentials.ts";
-import { ExaParseError, UnknownExaError, type DefaultErrors } from "./errors.ts";
+import { Credentials } from "./credentials.ts";
+import { ExaParseError, UnknownExaError, type ExaServiceError } from "./errors.ts";
 
 /**
- * Error channel shared by every generated Exa operation. Generated service
- * files annotate operations with `API.OperationMethod<I, O, ExaOpError,
- * ExaOpContext>` explicitly so the compiler never infers these back out of
- * the schema generics.
+ * What every generated Exa operation fails with besides its own errors: the
+ * service's errors, the protocol's, and what resolving the credentials fails
+ * with. Generated service files annotate operations with
+ * `API.OperationMethod<I, O, ExaOpError, ExaOpContext>` explicitly so the
+ * compiler never infers these back out of the schema generics.
  */
 export type ExaOpError =
-  | DefaultErrors
-  | ConfigError
-  | HttpClientError.HttpClientError
-  | InvalidInput
-  | SdkError;
+  | ExaServiceError
+  | ErrorOf<typeof ExaProtocol | typeof ExaTeamManagementProtocol>;
 
 /** Context (requirements) shared by every generated Exa operation. */
 export type ExaOpContext = Credentials | HttpClient.HttpClient;
@@ -59,27 +55,25 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
 };
 
 const shared = {
-  // Resolved on the calling fiber per request, so a rotated key is picked up
-  // without rebuilding the layer.
-  credentials: /*@__PURE__*/ Effect.flatMap(Credentials, (resolve) => resolve),
+  // Resolved on the calling fiber per request, so a rotated key is picked up.
+  credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   errorEnvelope,
-  unknownError: (info) => new UnknownExaError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new ExaParseError({ body, cause }),
-} satisfies Omit<RestProtocolOptions<Config>, "baseUrl" | "headers">;
+  unknownError: (info: RestErrorInfo) => new UnknownExaError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new ExaParseError({ body, cause }),
+};
 
 /** The public API: search, contents, answer, monitors, agent runs, batches, Websets. */
-export const ExaProtocol: Layer.Layer<API.Protocol> = /*@__PURE__*/ makeRestProtocol<Config>({
+export const ExaProtocol = /*@__PURE__*/ restProtocol({
   ...shared,
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({ "x-api-key": Redacted.value(creds.apiKey) }),
 });
 
 /** The Team Management API: API keys and credits, with the service API key. */
-export const ExaTeamManagementProtocol: Layer.Layer<API.Protocol> =
-  /*@__PURE__*/ makeRestProtocol<Config>({
-    ...shared,
-    baseUrl: (creds) => creds.teamManagementBaseUrl,
-    headers: (creds) => ({
-      "x-api-key": Redacted.value(creds.serviceApiKey ?? creds.apiKey),
-    }),
-  });
+export const ExaTeamManagementProtocol = /*@__PURE__*/ restProtocol({
+  ...shared,
+  baseUrl: (creds) => creds.teamManagementBaseUrl,
+  headers: (creds) => ({
+    "x-api-key": Redacted.value(creds.serviceApiKey ?? creds.apiKey),
+  }),
+});

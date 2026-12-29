@@ -1,11 +1,3 @@
-import type * as API from "@distilled.cloud/core/api";
-import type { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
-import {
-  makeRestProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
-import type { SdkError } from "@distilled.cloud/core/sdk-error";
 /**
  * WorkosProtocol -- the shared bearer-REST protocol instantiated for WorkOS.
  *
@@ -17,29 +9,37 @@ import type { SdkError } from "@distilled.cloud/core/sdk-error";
  * on retryable statuses), then {@link UnknownWorkosError} for anything with
  * no mapped status.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
-import type * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import { Credentials, type Config } from "./credentials.ts";
-import { UnknownWorkosError, type DefaultErrors, WorkosParseError } from "./errors.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
+import { UnknownWorkosError, WorkosParseError, type WorkosServiceError } from "./errors.ts";
 
 /**
- * Error channel shared by every generated WorkOS operation. Generated service
- * files annotate operations with `API.OperationMethod<I, O, WorkosOpError,
- * WorkosOpContext>` explicitly so the compiler never infers these back out of
- * the schema generics.
+ * What every generated WorkOS operation fails with besides its own errors: the
+ * service's errors, the protocol's, and what resolving the credentials fails
+ * with. Generated service files annotate operations with
+ * `API.OperationMethod<I, O, WorkosOpError, WorkosOpContext>` explicitly so
+ * the compiler never infers these back out of the schema generics.
  */
 export type WorkosOpError =
-  | DefaultErrors
-  | ConfigError
-  | HttpClientError.HttpClientError
-  | InvalidInput
-  | SdkError;
+  | WorkosServiceError
+  | ErrorOf<typeof WorkosProtocol | typeof WorkosPublicProtocol>;
 
 /** Context (requirements) shared by every generated WorkOS operation. */
 export type WorkosOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the SSO and AuthKit browser and token endpoints, which send no credentials. */
+export type WorkosPublicOpContext = HttpClient.HttpClient;
 
 /**
  * The WorkOS API returns errors with a human-readable `message` field; some
@@ -61,16 +61,26 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   return { code, message };
 };
 
-export const WorkosProtocol: Layer.Layer<API.Protocol> = /*@__PURE__*/ makeRestProtocol<Config>({
-  // Resolved on the CALLING fiber per request (the layer is memoized per
-  // process); the Credentials service holds an effect so rotating keys
-  // Just Work.
-  credentials: /*@__PURE__*/ Effect.flatMap(Credentials, (resolve) => resolve),
+const failures = {
+  errorEnvelope,
+  unknownError: (info: RestErrorInfo) => new UnknownWorkosError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new WorkosParseError({ body, cause }),
+};
+
+export const WorkosProtocol = /*@__PURE__*/ restProtocol({
+  // Resolved on the CALLING fiber per request; the Credentials service holds
+  // an effect so rotating keys Just Work.
+  credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
   }),
-  errorEnvelope,
-  unknownError: (info) => new UnknownWorkosError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new WorkosParseError({ body, cause }),
+  ...failures,
+});
+
+export const WorkosPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...failures,
 });

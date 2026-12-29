@@ -31,6 +31,7 @@
  * `Mozilla/5.0 (compatible; …)` prefix with a 403, so the script sends one
  * that still names the mirror.
  */
+
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 

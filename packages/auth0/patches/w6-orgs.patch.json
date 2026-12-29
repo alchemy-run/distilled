@@ -1,0 +1,96 @@
+{
+  "description": "Errors seen by the W6 organization, group and tenant binding tests. Observed live on the test tenant, 2026-12-11: GET and DELETE /guardian/enrollments/{id} with an id no enrollment has answer 404 errorCode enrollment_not_found ('Enrollment not found'), which the spec leaves out of both operations; GET /connections/{id}/status on an AD/LDAP connection no connector serves answers 404 with the plain-text body 'not connected to any node'; POST /connections/{id}/synchronizations on a Google Workspace connection whose administrator setup is not done answers 400 'The connection cannot be synchronized because setup is incomplete...' (the DirectorySetupIncomplete shape from custom-domains.patch.json); POST /connections/{id}/keys/rotate draws on the same daily connection-keys quota as POST /connections/{id}/keys (ConnectionKeysLimitReached from w5b-flows.patch.json).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GuardianEnrollmentNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The Guardian (MFA) enrollment does not exist: 404 `enrollment_not_found`, \"Enrollment not found\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/errorCode": "enrollment_not_found"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetEnrollmentsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#GuardianEnrollmentNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteEnrollmentsById/errors/-",
+      "value": {
+        "target": "com.auth0.api#GuardianEnrollmentNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ConnectionConnectorNotConnected",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "No AD/LDAP connector is connected for the connection: 404 with the plain-text body \"not connected to any node\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "includes": "not connected to any node"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetStatus/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionConnectorNotConnected"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostSynchronizations/errors/-",
+      "value": {
+        "target": "com.auth0.api#DirectorySetupIncomplete"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostRotate/errors/-",
+      "value": {
+        "target": "com.auth0.api#ConnectionKeysLimitReached"
+      }
+    }
+  ]
+}

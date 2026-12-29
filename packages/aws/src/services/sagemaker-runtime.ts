@@ -8,6 +8,7 @@ import type * as stream from "effect/Stream";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -156,7 +157,7 @@ export class ValidationError
   ).pipe(C.withBadRequestError) {}
 export type EndpointName = string;
 export type Header = string;
-export type CustomAttributesHeader = string | redacted.Redacted<string>;
+export type CustomAttributesHeader = redacted.Redacted<string>;
 export type TargetModelHeader = string;
 export type TargetVariantHeader = string;
 export type TargetContainerHostnameHeader = string;
@@ -170,7 +171,7 @@ export interface InvokeEndpointInput {
   Body?: T.StreamingInputBody | undefined;
   ContentType?: string | undefined;
   Accept?: string | undefined;
-  CustomAttributes?: string | redacted.Redacted<string> | undefined;
+  CustomAttributes?: redacted.Redacted<string> | undefined;
   TargetModel?: string | undefined;
   TargetVariant?: string | undefined;
   TargetContainerHostname?: string | undefined;
@@ -186,7 +187,7 @@ export interface InvokeEndpointOutput {
   Body: T.StreamingOutputBody;
   ContentType?: string | undefined;
   InvokedProductionVariant?: string | undefined;
-  CustomAttributes?: string | redacted.Redacted<string> | undefined;
+  CustomAttributes?: redacted.Redacted<string> | undefined;
   NewSessionId?: string | undefined;
   ClosedSessionId?: string | undefined;
 }
@@ -199,7 +200,7 @@ export interface InvokeEndpointAsyncInput {
   EndpointName: string;
   ContentType?: string | undefined;
   Accept?: string | undefined;
-  CustomAttributes?: string | redacted.Redacted<string> | undefined;
+  CustomAttributes?: redacted.Redacted<string> | undefined;
   InferenceId?: string | undefined;
   InputLocation?: string | undefined;
   S3OutputPathExtension?: string | undefined;
@@ -218,7 +219,7 @@ export interface InvokeEndpointWithResponseStreamInput {
   Body?: T.StreamingInputBody | undefined;
   ContentType?: string | undefined;
   Accept?: string | undefined;
-  CustomAttributes?: string | redacted.Redacted<string> | undefined;
+  CustomAttributes?: redacted.Redacted<string> | undefined;
   TargetVariant?: string | undefined;
   TargetContainerHostname?: string | undefined;
   InferenceId?: string | undefined;
@@ -226,9 +227,9 @@ export interface InvokeEndpointWithResponseStreamInput {
   SessionId?: string | undefined;
   PrefixAwareId?: string | undefined;
 }
-export type PartBlob = Uint8Array | redacted.Redacted<Uint8Array>;
+export type PartBlob = redacted.Redacted<Uint8Array>;
 export interface PayloadPart {
-  Bytes?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  Bytes?: redacted.Redacted<Uint8Array> | undefined;
 }
 export type Message = string;
 export type ErrorCode = string;
@@ -248,7 +249,7 @@ export interface InvokeEndpointWithResponseStreamOutput {
   Body: stream.Stream<ResponseStream, Error, never>;
   ContentType?: string | undefined;
   InvokedProductionVariant?: string | undefined;
-  CustomAttributes?: string | redacted.Redacted<string> | undefined;
+  CustomAttributes?: redacted.Redacted<string> | undefined;
 }
 export type StatusCode = number;
 export type LogStreamArn = string;
@@ -300,6 +301,7 @@ export const invokeEndpoint: API.OperationMethod<
     ServiceUnavailable,
     ValidationError,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "InvokeEndpoint",
@@ -338,6 +340,7 @@ export const invokeEndpointAsync: API.OperationMethod<
   input: __S(8, __c2, 0) as any as S.Schema<InvokeEndpointAsyncInput>,
   output: __S(9, __c2, 1) as any as S.Schema<InvokeEndpointAsyncOutput>,
   errors: [InternalFailure, ServiceUnavailable, ValidationError],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "InvokeEndpointAsync",
@@ -395,6 +398,7 @@ export const invokeEndpointWithResponseStream: API.OperationMethod<
     ServiceUnavailable,
     ValidationError,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "InvokeEndpointWithResponseStream",

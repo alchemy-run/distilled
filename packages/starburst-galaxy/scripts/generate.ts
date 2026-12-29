@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the
  * Starburst Galaxy Effect SDK.
@@ -12,6 +11,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * Galaxy's wire member names are already camelCase, so no member renaming
  * or wire dictionaries appear here.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,
@@ -46,15 +47,11 @@ const starburstGalaxySpec: SdkSpec = {
   ],
 
   // Sensitive strings (catalog passwords, cloud secret keys, service account
-  // passwords): the schema member carries T.SensitiveValue; the REST
-  // protocol delivers Redacted values and accepts string | Redacted on input.
+  // passwords): the schema member carries T.SensitiveValue; the protocol wraps
+  // decoded values in Redacted and unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions are Galaxy's discriminated hierarchies, which the shared
   // converter rewrites into a `oneOf` of subtypes with the discriminator
@@ -75,7 +72,7 @@ const starburstGalaxySpec: SdkSpec = {
   operationDecl: {
     contextType: "StarburstGalaxyOpContext",
     commonErrorType: "StarburstGalaxyOpError",
-    commonErrorClasses: ["UnknownStarburstGalaxyError"],
+    serviceErrors: "StarburstGalaxyServiceErrors",
     protocol: "StarburstGalaxyProtocol",
     retry: "Retry.Retry",
   },

@@ -1,0 +1,30 @@
+{
+  "description": "Keep the SDK's name prepareContainerImage and its typed image errors (see _errors.json).",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.containers#PrepareImageResponse/members/status/target",
+      "value": "com.cloudflare.containers#ContainerImagePreparationStatus"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.containers#CcContainerImagePreparationStatus",
+      "path": "/shapes/com.cloudflare.containers#ContainerImagePreparationStatus"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#PrepareImage/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.containers#ContainerImagePreparationInvalidImage"
+        },
+        {
+          "target": "com.cloudflare.containers#BadRequest"
+        },
+        {
+          "target": "com.cloudflare.containers#Forbidden"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "description": "Align zones#HoldsEdit with distilled cloudflare/zones patchHold",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zones#EditHold/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zones#ZoneHoldNotFound"
+        },
+        {
+          "target": "com.cloudflare.zones#ZoneHoldsRequireEnterprise"
+        },
+        {
+          "target": "com.cloudflare.zones#InvalidZoneIdentifier"
+        },
+        {
+          "target": "com.cloudflare.zones#Forbidden"
+        }
+      ]
+    }
+  ]
+}

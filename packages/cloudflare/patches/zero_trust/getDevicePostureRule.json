@@ -1,0 +1,17 @@
+{
+  "description": "Align zero_trust#DevicesPostureGet with distilled cloudflare/zero-trust getDevicePosture",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#GetDevicePostureRule/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zero_trust#PostureRuleNotFound"
+        },
+        {
+          "target": "com.cloudflare.zero_trust#Forbidden"
+        }
+      ]
+    }
+  ]
+}

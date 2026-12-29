@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -427,7 +428,7 @@ export class NotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "NotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class TagException
   extends /*@__PURE__*/ S.TaggedError<TagException>()(
     "TagException",
@@ -599,24 +600,24 @@ export interface CreateAliasResponse {}
 export type CustomKeyStoreNameType = string;
 export type CloudHsmClusterIdType = string;
 export type TrustAnchorCertificateType = string;
-export type KeyStorePasswordType = string | redacted.Redacted<string>;
+export type KeyStorePasswordType = redacted.Redacted<string>;
 export type CustomKeyStoreType = "AWS_CLOUDHSM" | "EXTERNAL_KEY_STORE" | (string & {});
 export type XksProxyUriEndpointType = string;
 export type XksProxyUriPathType = string;
 export type XksProxyVpcEndpointServiceNameType = string;
 export type AccountIdType = string;
-export type XksProxyAuthenticationAccessKeyIdType = string | redacted.Redacted<string>;
-export type XksProxyAuthenticationRawSecretAccessKeyType = string | redacted.Redacted<string>;
+export type XksProxyAuthenticationAccessKeyIdType = redacted.Redacted<string>;
+export type XksProxyAuthenticationRawSecretAccessKeyType = redacted.Redacted<string>;
 export interface XksProxyAuthenticationCredentialType {
-  AccessKeyId: string | redacted.Redacted<string>;
-  RawSecretAccessKey: string | redacted.Redacted<string>;
+  AccessKeyId: redacted.Redacted<string>;
+  RawSecretAccessKey: redacted.Redacted<string>;
 }
 export type XksProxyConnectivityType = "PUBLIC_ENDPOINT" | "VPC_ENDPOINT_SERVICE" | (string & {});
 export interface CreateCustomKeyStoreRequest {
   CustomKeyStoreName: string;
   CloudHsmClusterId?: string | undefined;
   TrustAnchorCertificate?: string | undefined;
-  KeyStorePassword?: string | redacted.Redacted<string> | undefined;
+  KeyStorePassword?: redacted.Redacted<string> | undefined;
   CustomKeyStoreType?: CustomKeyStoreType | undefined;
   XksProxyUriEndpoint?: string | undefined;
   XksProxyUriPath?: string | undefined;
@@ -863,10 +864,10 @@ export interface DecapsulateRequest {
   GrantTokens?: string[] | undefined;
   DryRun?: boolean | undefined;
 }
-export type PlaintextType = Uint8Array | redacted.Redacted<Uint8Array>;
+export type PlaintextType = redacted.Redacted<Uint8Array>;
 export interface DecapsulateResponse {
   KeyId?: string | undefined;
-  SharedSecret?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  SharedSecret?: redacted.Redacted<Uint8Array> | undefined;
   EncapsulationAlgorithm?: EncapsulationAlgorithmSpec | undefined;
 }
 export type KeyEncryptionMechanism = "RSAES_OAEP_SHA_256" | (string & {});
@@ -889,7 +890,7 @@ export interface DecryptRequest {
 }
 export interface DecryptResponse {
   KeyId?: string | undefined;
-  Plaintext?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  Plaintext?: redacted.Redacted<Uint8Array> | undefined;
   EncryptionAlgorithm?: EncryptionAlgorithmSpec | undefined;
   CiphertextForRecipient?: Uint8Array | undefined;
   KeyMaterialId?: string | undefined;
@@ -922,7 +923,7 @@ export interface DeriveSharedSecretRequest {
 }
 export interface DeriveSharedSecretResponse {
   KeyId?: string | undefined;
-  SharedSecret?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  SharedSecret?: redacted.Redacted<Uint8Array> | undefined;
   CiphertextForRecipient?: Uint8Array | undefined;
   KeyAgreementAlgorithm?: KeyAgreementAlgorithmSpec | undefined;
   KeyOrigin?: OriginType | undefined;
@@ -964,7 +965,7 @@ export type ConnectionErrorCodeType =
   | (string & {});
 export interface XksProxyConfigurationType {
   Connectivity?: XksProxyConnectivityType | undefined;
-  AccessKeyId?: string | redacted.Redacted<string> | undefined;
+  AccessKeyId?: redacted.Redacted<string> | undefined;
   UriEndpoint?: string | undefined;
   UriPath?: string | undefined;
   VpcEndpointServiceName?: string | undefined;
@@ -1024,13 +1025,13 @@ export interface EncapsulateRequest {
 }
 export interface EncapsulateResponse {
   KeyId?: string | undefined;
-  SharedSecret?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  SharedSecret?: redacted.Redacted<Uint8Array> | undefined;
   SharedSecretCiphertextBlob?: Uint8Array | undefined;
   EncapsulationAlgorithm?: EncapsulationAlgorithmSpec | undefined;
 }
 export interface EncryptRequest {
   KeyId: string;
-  Plaintext: Uint8Array | redacted.Redacted<Uint8Array>;
+  Plaintext: redacted.Redacted<Uint8Array>;
   EncryptionContext?: { [key: string]: string | undefined } | undefined;
   GrantTokens?: string[] | undefined;
   EncryptionAlgorithm?: EncryptionAlgorithmSpec | undefined;
@@ -1054,7 +1055,7 @@ export interface GenerateDataKeyRequest {
 }
 export interface GenerateDataKeyResponse {
   CiphertextBlob?: Uint8Array | undefined;
-  Plaintext?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  Plaintext?: redacted.Redacted<Uint8Array> | undefined;
   KeyId?: string | undefined;
   CiphertextForRecipient?: Uint8Array | undefined;
   KeyMaterialId?: string | undefined;
@@ -1072,6 +1073,9 @@ export type DataKeyPairSpec =
   | "ML_KEM_512"
   | "ML_KEM_768"
   | "ML_KEM_1024"
+  | "ML_DSA_44"
+  | "ML_DSA_65"
+  | "ML_DSA_87"
   | (string & {});
 export interface GenerateDataKeyPairRequest {
   EncryptionContext?: { [key: string]: string | undefined } | undefined;
@@ -1083,7 +1087,7 @@ export interface GenerateDataKeyPairRequest {
 }
 export interface GenerateDataKeyPairResponse {
   PrivateKeyCiphertextBlob?: Uint8Array | undefined;
-  PrivateKeyPlaintext?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  PrivateKeyPlaintext?: redacted.Redacted<Uint8Array> | undefined;
   PublicKey?: Uint8Array | undefined;
   KeyId?: string | undefined;
   KeyPairSpec?: DataKeyPairSpec | undefined;
@@ -1118,7 +1122,7 @@ export interface GenerateDataKeyWithoutPlaintextResponse {
   KeyMaterialId?: string | undefined;
 }
 export interface GenerateMacRequest {
-  Message: Uint8Array | redacted.Redacted<Uint8Array>;
+  Message: redacted.Redacted<Uint8Array>;
   KeyId: string;
   MacAlgorithm: MacAlgorithmSpec;
   GrantTokens?: string[] | undefined;
@@ -1135,7 +1139,7 @@ export interface GenerateRandomRequest {
   Recipient?: RecipientInfo | undefined;
 }
 export interface GenerateRandomResponse {
-  Plaintext?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  Plaintext?: redacted.Redacted<Uint8Array> | undefined;
   CiphertextForRecipient?: Uint8Array | undefined;
 }
 export interface GetKeyLastUsageRequest {
@@ -1207,7 +1211,7 @@ export interface GetParametersForImportRequest {
 export interface GetParametersForImportResponse {
   KeyId?: string | undefined;
   ImportToken?: Uint8Array | undefined;
-  PublicKey?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  PublicKey?: redacted.Redacted<Uint8Array> | undefined;
   ParametersValidTo?: Date | undefined;
 }
 export interface GetPublicKeyRequest {
@@ -1329,9 +1333,12 @@ export interface ListKeyRotationsResponse {
   NextMarker?: string | undefined;
   Truncated?: boolean | undefined;
 }
+export type ResourceOwnerType = "SELF" | "OTHER_ACCOUNTS_VIA_RAM" | (string & {});
+export type ResourceOwnersList = ResourceOwnerType[];
 export interface ListKeysRequest {
   Limit?: number | undefined;
   Marker?: string | undefined;
+  ResourceOwners?: ResourceOwnerType[] | undefined;
 }
 export interface KeyListEntry {
   KeyId?: string | undefined;
@@ -1429,10 +1436,10 @@ export interface ScheduleKeyDeletionResponse {
   KeyState?: KeyState | undefined;
   PendingWindowInDays?: number | undefined;
 }
-export type MessageType = "RAW" | "DIGEST" | "EXTERNAL_MU" | (string & {});
+export type MessageType = "RAW" | "DIGEST" | "EXTERNAL_MU" | "PRE_HASH" | (string & {});
 export interface SignRequest {
   KeyId: string;
-  Message: Uint8Array | redacted.Redacted<Uint8Array>;
+  Message: redacted.Redacted<Uint8Array>;
   MessageType?: MessageType | undefined;
   GrantTokens?: string[] | undefined;
   SigningAlgorithm: SigningAlgorithmSpec;
@@ -1462,7 +1469,7 @@ export interface UpdateAliasResponse {}
 export interface UpdateCustomKeyStoreRequest {
   CustomKeyStoreId: string;
   NewCustomKeyStoreName?: string | undefined;
-  KeyStorePassword?: string | redacted.Redacted<string> | undefined;
+  KeyStorePassword?: redacted.Redacted<string> | undefined;
   CloudHsmClusterId?: string | undefined;
   XksProxyUriEndpoint?: string | undefined;
   XksProxyUriPath?: string | undefined;
@@ -1484,7 +1491,7 @@ export interface UpdatePrimaryRegionRequest {
 export interface UpdatePrimaryRegionResponse {}
 export interface VerifyRequest {
   KeyId: string;
-  Message: Uint8Array | redacted.Redacted<Uint8Array>;
+  Message: redacted.Redacted<Uint8Array>;
   MessageType?: MessageType | undefined;
   Signature: Uint8Array;
   SigningAlgorithm: SigningAlgorithmSpec;
@@ -1497,7 +1504,7 @@ export interface VerifyResponse {
   SigningAlgorithm?: SigningAlgorithmSpec | undefined;
 }
 export interface VerifyMacRequest {
-  Message: Uint8Array | redacted.Redacted<Uint8Array>;
+  Message: redacted.Redacted<Uint8Array>;
   KeyId: string;
   MacAlgorithm: MacAlgorithmSpec;
   Mac: Uint8Array;
@@ -1551,6 +1558,7 @@ export const cancelKeyDeletion: API.OperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelKeyDeletion",
@@ -1664,6 +1672,7 @@ export const connectCustomKeyStore: API.OperationMethod<
     CustomKeyStoreNotFoundException,
     KMSInternalException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ConnectCustomKeyStore",
@@ -1744,6 +1753,7 @@ export const createAlias: API.OperationMethod<
     LimitExceededException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAlias",
@@ -1872,6 +1882,7 @@ export const createCustomKeyStore: API.OperationMethod<
     XksProxyVpcEndpointServiceInvalidConfigurationException,
     XksProxyVpcEndpointServiceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateCustomKeyStore",
@@ -1967,6 +1978,7 @@ export const createGrant: API.OperationMethod<
     LimitExceededException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateGrant",
@@ -2179,6 +2191,7 @@ export const createKey: API.OperationMethod<
     XksKeyInvalidConfigurationException,
     XksKeyNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateKey",
@@ -2263,6 +2276,7 @@ export const decapsulate: API.OperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "Decapsulate",
@@ -2378,6 +2392,7 @@ export const decrypt: API.OperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "Decrypt",
@@ -2441,6 +2456,7 @@ export const deleteAlias: API.OperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAlias",
@@ -2519,6 +2535,7 @@ export const deleteCustomKeyStore: API.OperationMethod<
     CustomKeyStoreNotFoundException,
     KMSInternalException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteCustomKeyStore",
@@ -2587,6 +2604,7 @@ export const deleteImportedKeyMaterial: API.OperationMethod<
     NotFoundException,
     UnsupportedOperationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteImportedKeyMaterial",
@@ -2700,6 +2718,7 @@ export const deriveSharedSecret: API.OperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeriveSharedSecret",
@@ -2773,6 +2792,7 @@ export const describeCustomKeyStores: API.PaginatedOperationMethod<
   input: __S(224, __c28, 0) as any as S.Schema<DescribeCustomKeyStoresRequest>,
   output: __S(228, __c28, 4) as any as S.Schema<DescribeCustomKeyStoresResponse>,
   errors: [CustomKeyStoreNotFoundException, InvalidMarkerException, KMSInternalException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeCustomKeyStores",
@@ -2865,6 +2885,7 @@ export const describeKey: API.OperationMethod<
     KMSInternalException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeKey",
@@ -2913,6 +2934,7 @@ export const disableKey: API.OperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisableKey",
@@ -2981,6 +3003,7 @@ export const disableKeyRotation: API.OperationMethod<
     NotFoundException,
     UnsupportedOperationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisableKeyRotation",
@@ -3048,6 +3071,7 @@ export const disconnectCustomKeyStore: API.OperationMethod<
     CustomKeyStoreNotFoundException,
     KMSInternalException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisconnectCustomKeyStore",
@@ -3095,6 +3119,7 @@ export const enableKey: API.OperationMethod<
     LimitExceededException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "EnableKey",
@@ -3183,6 +3208,7 @@ export const enableKeyRotation: API.OperationMethod<
     NotFoundException,
     UnsupportedOperationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "EnableKeyRotation",
@@ -3254,6 +3280,7 @@ export const encapsulate: API.OperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "Encapsulate",
@@ -3362,6 +3389,7 @@ export const encrypt: API.OperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "Encrypt",
@@ -3488,6 +3516,7 @@ export const generateDataKey: API.OperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GenerateDataKey",
@@ -3523,11 +3552,12 @@ export type GenerateDataKeyPairError =
  * the private key in a data key pair. You cannot use an asymmetric KMS key or a KMS key in a
  * custom key store. To get the type and origin of your KMS key, use the DescribeKey operation.
  *
- * Use the `KeyPairSpec` parameter to choose an RSA or Elliptic Curve (ECC) data
- * key pair. In China Regions, you can also choose an SM2 data key pair. KMS recommends that
- * you use ECC key pairs for signing, and use RSA and SM2 key pairs for either encryption or
- * signing, but not both. However, KMS cannot enforce any restrictions on the use of data key
- * pairs outside of KMS.
+ * Use the `KeyPairSpec` parameter to choose an RSA, ECC, ML-KEM, or ML-DSA data
+ * key pair. In the China Regions, you can also choose an SM2 data key pair. Use ECC key pairs
+ * for either ECDSA signing or ECDH key agreement, but not both.
+ * Use RSA key pairs for either encryption or signing, but not both. Use SM2 key pairs for
+ * encryption, signing, or ECDH key agreement, but only one of these purposes. However, KMS
+ * cannot enforce any restrictions on the use of data key pairs outside of KMS.
  *
  * If you are using the data key pair to encrypt data, or for any operation where you don't
  * immediately need a private key, consider using the GenerateDataKeyPairWithoutPlaintext operation.
@@ -3543,9 +3573,9 @@ export type GenerateDataKeyPairError =
  * specified in RFC 5280. The private
  * key is a DER-encoded PKCS8 PrivateKeyInfo, as specified in RFC 5958.
  *
- * For ML-KEM data key pairs, the DER-encoded PKCS8 PrivateKeyInfo contains the private key
- * in seed format. As a result, the length of the private key is the same for all ML-KEM key pair
- * specs.
+ * For ML-KEM and ML-DSA data key pairs, the DER-encoded PKCS8 PrivateKeyInfo contains the
+ * private key in seed format. The private key length is the same for all key pair specs within
+ * each family.
  *
  * `GenerateDataKeyPair` also supports Amazon Web Services Nitro Enclaves, which provide an
  * isolated compute environment in Amazon EC2. To call `GenerateDataKeyPair` for an Amazon Web Services
@@ -3606,6 +3636,7 @@ export const generateDataKeyPair: API.OperationMethod<
     NotFoundException,
     UnsupportedOperationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GenerateDataKeyPair",
@@ -3640,20 +3671,21 @@ export type GenerateDataKeyPairWithoutPlaintextError =
  * the private key in a data key pair. You cannot use an asymmetric KMS key or a KMS key in a
  * custom key store. To get the type and origin of your KMS key, use the DescribeKey operation.
  *
- * Use the `KeyPairSpec` parameter to choose an RSA or Elliptic Curve (ECC) data
- * key pair. In China Regions, you can also choose an SM2 data key pair. KMS recommends that
- * you use ECC key pairs for signing, and use RSA and SM2 key pairs for either encryption or
- * signing, but not both. However, KMS cannot enforce any restrictions on the use of data key
- * pairs outside of KMS.
+ * Use the `KeyPairSpec` parameter to choose an RSA, ECC, ML-KEM, or ML-DSA data
+ * key pair. In the China Regions, you can also choose an SM2 data key pair. Use ECC key pairs
+ * for either ECDSA signing or ECDH key agreement, but not both.
+ * Use RSA key pairs for either encryption or signing, but not both. Use SM2 key pairs for
+ * encryption, signing, or ECDH key agreement, but only one of these purposes. However, KMS
+ * cannot enforce any restrictions on the use of data key pairs outside of KMS.
  *
  * `GenerateDataKeyPairWithoutPlaintext` returns a unique data key pair for each
  * request. The bytes in the key are not related to the caller or KMS key that is used to encrypt
  * the private key. The public key is a DER-encoded X.509 SubjectPublicKeyInfo, as specified in
  * RFC 5280.
  *
- * For ML-KEM data key pairs, the DER-encoded PKCS8 PrivateKeyInfo contains the private key
- * in seed format. As a result, the length of the private key is the same for all ML-KEM key pair
- * specs.
+ * For ML-KEM and ML-DSA data key pairs, the DER-encoded PKCS8 PrivateKeyInfo contains the
+ * private key in seed format. The private key length is the same for all key pair specs within
+ * each family.
  *
  * You can use an optional encryption context to add additional security to the encryption
  * operation. If you specify an `EncryptionContext`, you must specify the same
@@ -3705,6 +3737,7 @@ export const generateDataKeyPairWithoutPlaintext: API.OperationMethod<
     NotFoundException,
     UnsupportedOperationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GenerateDataKeyPairWithoutPlaintext",
@@ -3811,6 +3844,7 @@ export const generateDataKeyWithoutPlaintext: API.OperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GenerateDataKeyWithoutPlaintext",
@@ -3880,6 +3914,7 @@ export const generateMac: API.OperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GenerateMac",
@@ -3937,6 +3972,7 @@ export const generateRandom: API.OperationMethod<
     KMSInternalException,
     UnsupportedOperationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GenerateRandom",
@@ -4020,6 +4056,7 @@ export const getKeyLastUsage: API.OperationMethod<
     KMSInternalException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetKeyLastUsage",
@@ -4037,9 +4074,24 @@ export type GetKeyPolicyError =
 /**
  * Gets a key policy attached to the specified KMS key.
  *
+ * A KMS key can have two key policies. You manage the `default` key policy.
+ * Resource Access Manager (RAM) manages the `AWS_RAM` key policy for KMS keys that you share
+ * through RAM. You can use `GetKeyPolicy` to view the `AWS_RAM` key
+ * policy, but you can't change it with PutKeyPolicy. To get the
+ * `AWS_RAM` key policy, set the `PolicyName` parameter to
+ * `AWS_RAM`. If the KMS key doesn't have an `AWS_RAM` key policy,
+ * `GetKeyPolicy` returns a `NotFoundException`. For information about sharing KMS keys, see Sharing KMS keys with RAM in the
+ * *Key Management Service Developer Guide*. For information about RAM managed permissions, see Managing
+ * permissions in RAM in the *RAM User Guide*.
+ *
  * **Cross-account use**: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.
  *
  * **Required permissions**: kms:GetKeyPolicy (key policy)
+ *
+ * You can use the kms:PolicyName condition key to control access to this operation based on
+ * the value of the `PolicyName` parameter in the request. If the request doesn't
+ * include `PolicyName`, the value of `kms:PolicyName` is
+ * `default`.
  *
  * **Related operations**: PutKeyPolicy
  *
@@ -4061,6 +4113,7 @@ export const getKeyPolicy: API.OperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetKeyPolicy",
@@ -4147,6 +4200,7 @@ export const getKeyRotationStatus: API.OperationMethod<
     NotFoundException,
     UnsupportedOperationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetKeyRotationStatus",
@@ -4245,6 +4299,7 @@ export const getParametersForImport: API.OperationMethod<
     NotFoundException,
     UnsupportedOperationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetParametersForImport",
@@ -4334,6 +4389,7 @@ export const getPublicKey: API.OperationMethod<
     NotFoundException,
     UnsupportedOperationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPublicKey",
@@ -4489,6 +4545,7 @@ export const importKeyMaterial: API.OperationMethod<
     NotFoundException,
     UnsupportedOperationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ImportKeyMaterial",
@@ -4556,6 +4613,7 @@ export const listAliases: API.PaginatedOperationMethod<
     KMSInternalException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAliases",
@@ -4635,6 +4693,7 @@ export const listGrants: API.PaginatedOperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListGrants",
@@ -4658,7 +4717,10 @@ export type ListKeyPoliciesError =
 /**
  * Gets the names of the key policies that are attached to a KMS key. This operation is
  * designed to get policy names that you can use in a GetKeyPolicy operation.
- * However, the only valid policy name is `default`.
+ * The valid policy names are `default` and `AWS_RAM`.
+ *
+ * For information about the `AWS_RAM` key policy, see Sharing KMS keys with
+ * RAM in the *Key Management Service Developer Guide*.
  *
  * **Cross-account use**: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.
  *
@@ -4689,6 +4751,7 @@ export const listKeyPolicies: API.PaginatedOperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListKeyPolicies",
@@ -4759,6 +4822,7 @@ export const listKeyRotations: API.PaginatedOperationMethod<
     NotFoundException,
     UnsupportedOperationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListKeyRotations",
@@ -4780,9 +4844,29 @@ export type ListKeysError =
 /**
  * Gets a list of all KMS keys in the caller's Amazon Web Services account and Region.
  *
- * **Cross-account use**: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.
+ * You can also use `ListKeys` to list KMS keys in the Region that other
+ * Amazon Web Services accounts shared with the caller's Amazon Web Services account through Resource Access Manager (RAM). To list
+ * them, use the `ResourceOwners` parameter. If you omit `ResourceOwners`,
+ * `ListKeys` lists only the KMS keys in the caller's Amazon Web Services account.
+ *
+ * When `ResourceOwners` includes `OTHER_ACCOUNTS_VIA_RAM`,
+ * `ListKeys` returns the KMS keys that other Amazon Web Services accounts currently share with
+ * the caller's Amazon Web Services account through RAM. For information about how and when a resource
+ * that another account shares becomes available to your Amazon Web Services account, see Access Amazon Web Services
+ * resources shared with you in the *RAM User Guide*.
+ *
+ * **Cross-account use**: No. This operation doesn't take a KMS
+ * key parameter, so you can't use it to list the KMS keys of a specific Amazon Web Services account. The only
+ * KMS keys in other Amazon Web Services accounts that `ListKeys` returns are the ones that other
+ * accounts shared with the caller's Amazon Web Services account through RAM. To list them, set the
+ * `ResourceOwners` parameter to include `OTHER_ACCOUNTS_VIA_RAM`.
  *
  * **Required permissions**: kms:ListKeys (IAM policy)
+ *
+ * The same `kms:ListKeys` permission lets you list the KMS keys that other
+ * accounts shared with you through RAM. KMS doesn't evaluate the key policies of shared KMS
+ * keys when it lists them. To use a shared KMS key, you need permission for each operation on
+ * that KMS key.
  *
  * **Related operations:**
  *
@@ -4796,6 +4880,10 @@ export type ListKeysError =
  *
  * **Eventual consistency**: The KMS API follows an eventual consistency model.
  * For more information, see KMS eventual consistency.
+ *
+ * KMS keys that other Amazon Web Services accounts share with you can take some time to appear in or
+ * disappear from `ListKeys` results after changes to resource shares, such as
+ * accepting an invitation or deleting a resource share.
  */
 export const listKeys: API.PaginatedOperationMethod<
   ListKeysRequest & RegionInput,
@@ -4807,6 +4895,7 @@ export const listKeys: API.PaginatedOperationMethod<
   input: __S(432, __c54, 0) as any as S.Schema<ListKeysRequest>,
   output: __S(435, __c54, 3) as any as S.Schema<ListKeysResponse>,
   errors: [DependencyTimeoutException, InvalidMarkerException, KMSInternalException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListKeys",
@@ -4861,6 +4950,7 @@ export const listResourceTags: API.PaginatedOperationMethod<
   input: __S(440, __c55, 0) as any as S.Schema<ListResourceTagsRequest>,
   output: __S(441, __c55, 1) as any as S.Schema<ListResourceTagsResponse>,
   errors: [InvalidArnException, InvalidMarkerException, KMSInternalException, NotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListResourceTags",
@@ -4944,6 +5034,7 @@ export const listRetirableGrants: API.PaginatedOperationMethod<
     KMSInternalException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListRetirableGrants",
@@ -4968,7 +5059,8 @@ export type PutKeyPolicyError =
   | UnsupportedOperationException
   | CommonErrors;
 /**
- * Attaches a key policy to the specified KMS key.
+ * Attaches a key policy to the specified KMS key. You can use this operation to set only the
+ * `default` key policy.
  *
  * For more information about key policies, see Key Policies in the *Key Management Service Developer Guide*.
  * For help writing and formatting a JSON policy document, see the IAM JSON Policy Reference in the
@@ -4977,9 +5069,22 @@ export type PutKeyPolicyError =
  * see Use
  * PutKeyPolicy with an Amazon Web Services SDK or CLI in the *Key Management Service Developer Guide*.
  *
+ * A KMS key can also have an `AWS_RAM` key policy, which Resource Access Manager (RAM)
+ * manages for KMS keys that you share through RAM. You can't use `PutKeyPolicy` to
+ * create, change, or delete the `AWS_RAM` key policy. If you set
+ * `PolicyName` to `AWS_RAM`, the request fails with a
+ * `ValidationException` and the message The AWS_RAM policy can only be
+ * managed by the RAM service. To view the `AWS_RAM` key policy, use GetKeyPolicy. For information about sharing KMS keys, see Sharing KMS keys with
+ * RAM in the *Key Management Service Developer Guide*.
+ *
  * **Cross-account use**: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.
  *
  * **Required permissions**: kms:PutKeyPolicy (key policy)
+ *
+ * You can use the kms:PolicyName condition key to control access to this operation based on
+ * the value of the `PolicyName` parameter in the request. If the request doesn't
+ * include `PolicyName`, the value of `kms:PolicyName` is
+ * `default`.
  *
  * **Related operations**: GetKeyPolicy
  *
@@ -5004,6 +5109,7 @@ export const putKeyPolicy: API.OperationMethod<
     NotFoundException,
     UnsupportedOperationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutKeyPolicy",
@@ -5127,6 +5233,7 @@ export const reEncrypt: API.OperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ReEncrypt",
@@ -5239,6 +5346,7 @@ export const replicateKey: API.OperationMethod<
     TagException,
     UnsupportedOperationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ReplicateKey",
@@ -5311,6 +5419,7 @@ export const retireGrant: API.OperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RetireGrant",
@@ -5380,6 +5489,7 @@ export const revokeGrant: API.OperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RevokeGrant",
@@ -5474,6 +5584,7 @@ export const rotateKeyOnDemand: API.OperationMethod<
     NotFoundException,
     UnsupportedOperationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RotateKeyOnDemand",
@@ -5559,6 +5670,7 @@ export const scheduleKeyDeletion: API.OperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ScheduleKeyDeletion",
@@ -5599,8 +5711,8 @@ export type SignError =
  * - Use the `Message` parameter to specify the message or message digest to
  * sign. You can submit messages of up to 4096 bytes. To sign a larger message, generate a
  * hash digest of the message, and then provide the hash digest in the `Message`
- * parameter. To indicate whether the message is a full message, a digest, or an ML-DSA
- * EXTERNAL_MU, use the `MessageType` parameter.
+ * parameter. To indicate whether the message is a full message, a digest, an ML-DSA
+ * EXTERNAL_MU, or an Ed25519ph pre-hash, use the `MessageType` parameter.
  *
  * - Choose a signing algorithm that is compatible with the KMS key.
  *
@@ -5649,6 +5761,7 @@ export const sign: API.OperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "Sign",
@@ -5720,6 +5833,7 @@ export const tagResource: API.OperationMethod<
     NotFoundException,
     TagException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -5783,6 +5897,7 @@ export const untagResource: API.OperationMethod<
     NotFoundException,
     TagException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -5863,6 +5978,7 @@ export const updateAlias: API.OperationMethod<
     LimitExceededException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAlias",
@@ -6003,6 +6119,7 @@ export const updateCustomKeyStore: API.OperationMethod<
     XksProxyVpcEndpointServiceInvalidConfigurationException,
     XksProxyVpcEndpointServiceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateCustomKeyStore",
@@ -6051,6 +6168,7 @@ export const updateKeyDescription: API.OperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateKeyDescription",
@@ -6145,6 +6263,7 @@ export const updatePrimaryRegion: API.OperationMethod<
     NotFoundException,
     UnsupportedOperationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdatePrimaryRegion",
@@ -6228,6 +6347,7 @@ export const verify: API.OperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "Verify",
@@ -6293,6 +6413,7 @@ export const verifyMac: API.OperationMethod<
     KMSInvalidStateException,
     NotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "VerifyMac",
@@ -7268,9 +7389,11 @@ function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Limit: S.optional(S.Number), Marker: S.optional(S.String) }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
-        ),
+        S.Struct({
+          Limit: S.optional(S.Number),
+          Marker: S.optional(S.String),
+          ResourceOwners: S.optional(__S(96, __c12, 0)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListKeysRequest" });
     case 1:
       return S.suspend(() =>

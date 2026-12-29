@@ -1,0 +1,14 @@
+{
+  "description": "Align images#V2List with distilled cloudflare/images listV2s",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.images#ListImages/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.images#ImagesAccessNotEnabled"
+        }
+      ]
+    }
+  ]
+}

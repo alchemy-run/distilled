@@ -3,22 +3,7 @@
   "patches": [
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.d1#DatabaseQueryRequestParamsList/member/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.d1#DatabaseQueryRequestBatchItemParamsList/member/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.d1#DatabaseRawRequestParamsList/member/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.d1#DatabaseRawRequestBatchItemParamsList/member/target",
+      "path": "/shapes/com.cloudflare.d1#D1Params/member/target",
       "value": "smithy.api#Document"
     }
   ]

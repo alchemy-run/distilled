@@ -1,0 +1,26 @@
+{
+  "description": "Type the in-use refusal on DELETE /v1/products/{id}. Against sandbox-api.polar.sh (2026-12-09), deleting a product a discount applies to returned 409 `{\"error\":\"ProductNotDeletable\",\"detail\":\"This product has orders, subscriptions, trials or discounts and cannot be deleted. Archive it instead.\"}`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.polar.api#ProductNotDeletable",
+      "value": {
+        "type": "structure",
+        "members": { "message": { "target": "smithy.api#String" } },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The product has orders, subscriptions, trials or discounts, so it can only be archived.",
+          "com.distilled.openapi#errorMatchers": [
+            { "status": 409, "body": { "/error": "ProductNotDeletable" } }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.polar.api#ProductsDelete/errors/-",
+      "value": { "target": "com.polar.api#ProductNotDeletable" }
+    }
+  ]
+}

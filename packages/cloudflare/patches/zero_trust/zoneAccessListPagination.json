@@ -1,0 +1,159 @@
+{
+  "description": "openapi.json gives the zone-level Access list operations (applications, application CAs, application policies, mTLS certificates, groups, service tokens, identity providers) no `page` / `per_page` query parameters, so their `page` pagination trait has no input token and the SDK emits them unpaginated. The frozen docs pages (`api/resources/zero_trust/subresources/access/subresources/{applications,applications/subresources/cas,applications/subresources/policies,certificates,groups,service_tokens}/methods/list/index.md`, `api/resources/zero_trust/subresources/identity_providers/methods/list/index.md`) document one `GET /{accounts_or_zones}/{account_or_zone_id}/...` route with `page` and `per_page` for both scopes, and the account twins carry them; the SDK before #2807 paginated these zone operations.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessShortLivedCertificateCAsListShortLivedCertificateCAsRequest/members/page",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#httpQuery": "page",
+          "smithy.api#documentation": "Page number of results."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessShortLivedCertificateCAsListShortLivedCertificateCAsRequest/members/per_page",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#httpQuery": "per_page",
+          "smithy.api#documentation": "Number of results per page."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessPoliciesListAccessPoliciesRequest/members/page",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#httpQuery": "page",
+          "smithy.api#documentation": "Page number of results."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessPoliciesListAccessPoliciesRequest/members/per_page",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#httpQuery": "per_page",
+          "smithy.api#documentation": "Number of results per page."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessApplicationsListAccessApplicationsRequest/members/page",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#httpQuery": "page",
+          "smithy.api#documentation": "Page number of results."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessApplicationsListAccessApplicationsRequest/members/per_page",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#httpQuery": "per_page",
+          "smithy.api#documentation": "Number of results per page."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessMtlsAuthenticationListMtlsCertificatesRequest/members/page",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#httpQuery": "page",
+          "smithy.api#documentation": "Page number of results."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessMtlsAuthenticationListMtlsCertificatesRequest/members/per_page",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#httpQuery": "per_page",
+          "smithy.api#documentation": "Number of results per page."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessGroupsListAccessGroupsRequest/members/page",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#httpQuery": "page",
+          "smithy.api#documentation": "Page number of results."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessGroupsListAccessGroupsRequest/members/per_page",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#httpQuery": "per_page",
+          "smithy.api#documentation": "Number of results per page."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessServiceTokensListServiceTokensRequest/members/page",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#httpQuery": "page",
+          "smithy.api#documentation": "Page number of results."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessServiceTokensListServiceTokensRequest/members/per_page",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#httpQuery": "per_page",
+          "smithy.api#documentation": "Number of results per page."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessIdentityProvidersListAccessIdentityProvidersRequest/members/page",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#httpQuery": "page",
+          "smithy.api#documentation": "Page number of results."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessIdentityProvidersListAccessIdentityProvidersRequest/members/per_page",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#httpQuery": "per_page",
+          "smithy.api#documentation": "Number of results per page."
+        }
+      }
+    }
+  ]
+}

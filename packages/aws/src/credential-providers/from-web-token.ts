@@ -1,6 +1,7 @@
 /**
  * Credentials for a role assumed with an OIDC or OAuth token.
  */
+
 import * as Effect from "effect/Effect";
 import { createLazyProvider, regionFromEnv } from "../credentials-service.ts";
 import type { RegionName } from "../region.ts";

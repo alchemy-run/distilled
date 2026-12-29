@@ -1,0 +1,20 @@
+{
+  "description": "Align d1#DatabaseCreate with distilled cloudflare/d1 createDatabase",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.d1#CreateD1/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.d1#InvalidObjectIdentifier"
+        },
+        {
+          "target": "com.cloudflare.d1#InvalidProperty"
+        },
+        {
+          "target": "com.cloudflare.d1#DatabaseAlreadyExists"
+        }
+      ]
+    }
+  ]
+}

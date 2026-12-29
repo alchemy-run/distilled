@@ -1,0 +1,17 @@
+{
+  "description": "Align queues#Edit with distilled cloudflare/queues patchQueue",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.queues#EditQueue/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.queues#QueueNotFound"
+        },
+        {
+          "target": "com.cloudflare.queues#InvalidRoute"
+        }
+      ]
+    }
+  ]
+}

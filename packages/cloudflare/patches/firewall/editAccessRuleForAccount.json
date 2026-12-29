@@ -1,0 +1,17 @@
+{
+  "description": "Align firewall#AccessRulesEditForAccount with distilled cloudflare/firewall patchAccessRuleForAccount",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#IpAccessRulesForAnAccountUpdateAnIpAccessRule/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.firewall#AccessRuleNotFound"
+        },
+        {
+          "target": "com.cloudflare.firewall#Forbidden"
+        }
+      ]
+    }
+  ]
+}

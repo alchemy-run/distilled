@@ -1,0 +1,13 @@
+{
+  "description": "createOrbitContext returns one entity per token the caller sent. Here a token is an entity reference, not a credential: the spec describes the request's `tokens` as \"Type[id], a GID, an instance URL, path!iid, path#iid, path&iid (epic), or path@ref (branch or commit)\", `token` as \"Token as sent\" and `resolved_token` as \"Token in `Type[id]` form, or `path@ref` for a branch or commit\". The converter marks every member whose name ends in `token` sensitive; this removes the marks so both stay plain strings.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.gitlab.orbit#APIEntitiesOrbitContextEntity/members/token/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gitlab.orbit#APIEntitiesOrbitContextEntity/members/resolved_token/traits/smithy.api#sensitive"
+    }
+  ]
+}

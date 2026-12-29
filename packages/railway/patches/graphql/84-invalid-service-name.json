@@ -1,0 +1,23 @@
+{
+  "description": "Observed live on 2026-11-11: Mutation.serviceCreate with an over-long name returned HTTP 200, no data, {\"message\":\"Invalid service name: \\\"<name>\\\"\",\"path\":[\"serviceCreate\"],\"extensions\":{\"code\":\"BAD_USER_INPUT\"}} (trace ID 16543240210028536883), which decoded as the catch-all RailwayValidationError. Match the message to RailwayInvalidServiceName; messageIncludes outranks the BAD_USER_INPUT code matcher of RailwayValidationError.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/errors/RailwayInvalidServiceName",
+      "value": {
+        "description": "Railway rejected the service name the caller sent. Sending it again fails the same way: choose a valid name.",
+        "category": "badRequest",
+        "matchers": [
+          {
+            "messageIncludes": "Invalid service name"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/serviceCreate/errors/-",
+      "value": "RailwayInvalidServiceName"
+    }
+  ]
+}

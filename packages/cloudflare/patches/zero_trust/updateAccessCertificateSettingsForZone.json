@@ -1,0 +1,13 @@
+{
+  "description": "Align zero_trust#AccessCertificatesSettingsUpdateForZone with distilled cloudflare/zero-trust putAccessCertificateSettingForZone",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessMtlsAuthenticationUpdateAnMtlsCertificateSettings/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

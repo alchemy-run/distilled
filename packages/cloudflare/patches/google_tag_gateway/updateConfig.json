@@ -1,0 +1,14 @@
+{
+  "description": "Align google_tag_gateway#ConfigUpdate with distilled cloudflare/google-tag-gateway putConfig",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.google_tag_gateway#UpdateConfig/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.google_tag_gateway#Forbidden"
+        }
+      ]
+    }
+  ]
+}

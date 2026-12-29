@@ -3,20 +3,17 @@
   "patches": [
     {
       "op": "move",
-      "from": "/shapes/com.cloudflare.workflows#UpdateRequestJurisdiction",
+      "from": "/shapes/com.cloudflare.workflows#UpdateWorkflowRequestJurisdiction",
       "path": "/shapes/com.cloudflare.workflows#WorkflowJurisdiction"
     },
-    { "op": "remove", "path": "/shapes/com.cloudflare.workflows#UpdateResponseJurisdiction" },
-    { "op": "remove", "path": "/shapes/com.cloudflare.workflows#GetResponseJurisdiction" },
-    { "op": "remove", "path": "/shapes/com.cloudflare.workflows#ListResultItemJurisdiction" },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workflows#PutWorkflowRequest/members/jurisdiction/target",
+      "path": "/shapes/com.cloudflare.workflows#UpdateWorkflowRequest/members/jurisdiction/target",
       "value": "com.cloudflare.workflows#WorkflowJurisdiction"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workflows#PutWorkflowResponse/members/jurisdiction/target",
+      "path": "/shapes/com.cloudflare.workflows#UpdateWorkflowResponse/members/jurisdiction/target",
       "value": "com.cloudflare.workflows#WorkflowJurisdiction"
     },
     {
@@ -26,7 +23,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workflows#ListResultItem/members/jurisdiction/target",
+      "path": "/shapes/com.cloudflare.workflows#ListWorkflowsResponseBodyItem/members/jurisdiction/target",
       "value": "com.cloudflare.workflows#WorkflowJurisdiction"
     }
   ]

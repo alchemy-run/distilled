@@ -1,0 +1,10 @@
+{
+  "description": "The spec says `DELETE …/playlists` answers a `Status`. It answers the deleted items as a `PlaylistList`: deleting two of them answered `kind: \"PlaylistList\"` with both in `items` (Grafana 13.4.0, 2026-12-16).",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.playlist.v1#DeletecollectionPlaylist/output/target",
+      "value": "com.grafana.playlist.v1#PlaylistList"
+    }
+  ]
+}

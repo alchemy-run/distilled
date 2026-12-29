@@ -1,7 +1,3 @@
-import type * as API from "@distilled.cloud/core/api";
-import type { API_ERRORS, ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
-import { makeRestProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
-import type { SdkError } from "@distilled.cloud/core/sdk-error";
 /**
  * BoatProtocol -- hand-written.
  *
@@ -20,41 +16,57 @@ import type { SdkError } from "@distilled.cloud/core/sdk-error";
  *             error classes by status, then the shared HTTP-status
  *             classes, then {@link UnknownBoatError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
-import type * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import { Credentials, type Config } from "./credentials.ts";
-import { UnknownBoatError, BoatParseError } from "./errors.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
+import { UnknownBoatError, BoatParseError, type BoatServiceError } from "./errors.ts";
 
 /**
- * Error channel shared by every generated Boat operation. Generated service
- * files annotate operations with `API.OperationMethod<I, O, BoatOpError,
- * BoatOpContext>` explicitly so the compiler never infers these back out of
- * the schema generics.
+ * What every generated Boat operation fails with besides its own errors: the
+ * service's errors, the protocol's, and what resolving the credentials fails
+ * with. Generated service files annotate operations with
+ * `API.OperationMethod<I, O, BoatOpError, BoatOpContext>` explicitly so the
+ * compiler never infers these back out of the schema generics.
  */
 export type BoatOpError =
-  | InstanceType<(typeof API_ERRORS)[number]>
-  | UnknownBoatError
-  | ConfigError
-  | HttpClientError.HttpClientError
-  | BoatParseError
-  | InvalidInput
-  | SdkError;
+  | BoatServiceError
+  | ErrorOf<typeof BoatProtocol | typeof BoatPublicProtocol>;
 
-/** Context (requirements) shared by every generated Boat operation. */
+/** Context (requirements) of every Boat operation that sends credentials. */
 export type BoatOpContext = Credentials | HttpClient.HttpClient;
 
-export const BoatProtocol: Layer.Layer<API.Protocol> = /*@__PURE__*/ makeRestProtocol<Config>({
+/** Context of the operations the spec marks public, which send no credentials. */
+export type BoatPublicOpContext = HttpClient.HttpClient;
+
+const failures = {
+  unknownError: (info: RestErrorInfo) => new UnknownBoatError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new BoatParseError({ body, cause }),
+};
+
+export const BoatProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
   // request, on the calling fiber) picks up context-provided credentials.
-  credentials: /*@__PURE__*/ Effect.flatMap(Credentials, (resolve) => resolve),
+  credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
     ...(creds.org ? { "X-Boat-Org": creds.org } : {}),
   }),
-  unknownError: (info) => new UnknownBoatError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new BoatParseError({ body, cause }),
+  ...failures,
+});
+
+export const BoatPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...failures,
 });

@@ -1,26 +1,8 @@
-import * as API from "@distilled.cloud/core/api";
-import {
-  type API_ERRORS,
-  type ConfigError,
-  HTTP_STATUS_MAP,
-  InternalServerError,
-  type InvalidInput,
-} from "@distilled.cloud/core/errors";
-import {
-  buildRequest,
-  getAnn,
-  mapKeys,
-  matchTypedError,
-} from "@distilled.cloud/core/protocol-http";
-import { unwrapRedactedDeep, validateSuccess } from "@distilled.cloud/core/protocol-rest";
-import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
-import type { SdkError } from "@distilled.cloud/core/sdk-error";
-import { httpSymbol, type HttpTrait } from "@distilled.cloud/core/trait";
 /**
  * MongodbAtlasProtocol -- hand-written.
  *
  * Atlas speaks bearer-authenticated JSON REST with one wrinkle the shared
- * `makeRestProtocol` factory can't express: every operation must send a
+ * `restProtocol` factory can't express: every operation must send a
  * date-versioned `Accept` header (`application/vnd.atlas.YYYY-MM-DD+json`) --
  * plain `application/json` draws a 406 from the live API. The version is
  * per-operation data, carried as an `accept` extension on the `Http` trait
@@ -35,58 +17,69 @@ import { httpSymbol, type HttpTrait } from "@distilled.cloud/core/trait";
  *   response: 2xx JSON is the payload (sensitive members delivered as
  *             `Redacted`); non-2xx Atlas envelopes
  *             `{ error, errorCode, reason?, detail? }` map to the
- *             operation's typed error classes by status, then the shared
- *             HTTP-status classes (402 -> PaymentRequired, v0 parity), then
+ *             operation's typed error classes by status, then the
+ *             service's (`MongodbAtlasServiceErrors`: core's class for the
+ *             status, and PaymentRequired for 402, v0 parity), then
  *             {@link UnknownMongodbAtlasError} -- with `retryAfter` stamped
  *             from the standard hint headers on retryable statuses.
  */
+
+import { InternalServerError, isRetryableServerStatus } from "@distilled.cloud/core/errors";
+import type {
+  DecodeArgs,
+  EncodeArgs,
+  ErrorOf,
+  Protocol,
+  ProtocolOf,
+} from "@distilled.cloud/core/protocol";
+import {
+  buildRequest,
+  getAnn,
+  mapKeys,
+  matchTypedError,
+} from "@distilled.cloud/core/protocol-http";
+import {
+  declaredStatusClass,
+  unwrapRedactedDeep,
+  validateSuccess,
+} from "@distilled.cloud/core/protocol-rest";
+import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
+import { httpSymbol, type HttpTrait } from "@distilled.cloud/core/trait";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
-import type * as HttpClientRequest from "effect/http/HttpClientRequest";
-import type * as HttpClientResponse from "effect/http/HttpClientResponse";
-import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import type * as AST from "effect/SchemaAST";
-import { Credentials, type Config } from "./credentials.ts";
-import { MongodbAtlasParseError, PaymentRequired, UnknownMongodbAtlasError } from "./errors.ts";
+import { Credentials, DEFAULT_API_BASE_URL, TokenApiBaseUrl } from "./credentials.ts";
+import {
+  MongodbAtlasParseError,
+  type MongodbAtlasServiceError,
+  UnknownMongodbAtlasError,
+} from "./errors.ts";
 
 /**
- * Error channel shared by every generated Atlas operation. Generated service
- * files annotate operations with `API.OperationMethod<I, O,
- * MongodbAtlasOpError, MongodbAtlasOpContext>` explicitly so the compiler
- * never infers these back out of the schema generics.
+ * What every generated Atlas operation fails with besides its own errors:
+ * the service's errors, the protocol's, and what resolving the credentials
+ * fails with. Generated service files annotate operations with
+ * `API.OperationMethod<I, O, MongodbAtlasOpError, MongodbAtlasOpContext>`
+ * explicitly so the compiler never infers these back out of the schema
+ * generics.
  */
 export type MongodbAtlasOpError =
-  | InstanceType<(typeof API_ERRORS)[number]>
-  | PaymentRequired
-  | UnknownMongodbAtlasError
-  | MongodbAtlasParseError
-  | ConfigError
-  | HttpClientError.HttpClientError
-  | InvalidInput
-  | SdkError;
+  | MongodbAtlasServiceError
+  | ErrorOf<typeof MongodbAtlasProtocol | typeof MongodbAtlasPublicProtocol>;
 
 /** Context (requirements) shared by every generated Atlas operation. */
 export type MongodbAtlasOpContext = Credentials | HttpClient.HttpClient;
 
-/** The v0 Atlas status map: core's HTTP classes plus 402 -> PaymentRequired. */
-const STATUS_MAP: Readonly<Record<number, (new (args: any) => any) | undefined>> = {
-  ...HTTP_STATUS_MAP,
-  402: PaymentRequired,
-};
-
-// Bridge: Protocol.decode is typed as Effect<unknown> (no error channel),
-// but Atlas failures are real typed errors that operations re-surface via
-// their `errors: [...]` lists. Fail with the instance and erase the type
-// here; the generated operation annotations reintroduce it for callers.
-const fail = (e: unknown): Effect.Effect<never> => Effect.fail(e) as Effect.Effect<never>;
+/** Context of the service-account token operation, which sends no bearer token. */
+export type MongodbAtlasPublicOpContext = HttpClient.HttpClient;
 
 /** The Atlas ApiError envelope: `{ error, errorCode, reason?, detail? }`. */
 interface AtlasErrorEnvelope {
   readonly errorCode?: string;
   readonly reason?: string;
   readonly detail?: string;
+  readonly errorDescription?: string;
 }
 
 const errorEnvelope = (body: unknown): AtlasErrorEnvelope => {
@@ -96,46 +89,59 @@ const errorEnvelope = (body: unknown): AtlasErrorEnvelope => {
     errorCode: typeof b.errorCode === "string" ? b.errorCode : undefined,
     reason: typeof b.reason === "string" ? b.reason : undefined,
     detail: typeof b.detail === "string" ? b.detail : undefined,
+    errorDescription: typeof b.error_description === "string" ? b.error_description : undefined,
   };
 };
 
-// The protocol layer is memoized per process by `API.make`, so the build
+// The protocol is one module-level value shared by every operation, so it
 // must not capture credentials -- `encode` resolves the Credentials service
-// from the calling fiber's context on every request instead (picking up the
-// cached-token refresh in credentials.ts). The service's ConfigError channel
-// is erased at this boundary (Protocol effects carry none) and reintroduced
-// for callers by the generated `MongodbAtlasOpError` annotations.
-const encode = ({ input, inputAst }: { readonly input: unknown; readonly inputAst: AST.AST }) =>
+// from the calling fiber's context on every request (picking up the
+// cached-token refresh in credentials.ts).
+const encodeWith = (
+  { input, inputAst }: EncodeArgs,
+  apiBaseUrl: string,
+  authorization: Record<string, string>,
+) => {
+  // The versioned Accept media type stamped on the operation's Http trait
+  // by scripts/convert.ts. `application/json` alone is a 406; the API
+  // serves the newest resource version <= the requested date.
+  const http = getAnn(inputAst, httpSymbol) as HttpTrait | undefined;
+  return buildRequest({
+    input: unwrapRedactedDeep(input),
+    inputAst,
+    baseUrl: apiBaseUrl,
+    headers: { ...authorization, Accept: http?.accept ?? "application/json" },
+  });
+};
+
+const encode = (args: EncodeArgs) =>
   Effect.gen(function* () {
     const resolve = yield* Credentials;
-    const creds = yield* resolve as Effect.Effect<Config>;
-    // The versioned Accept media type stamped on the operation's Http trait
-    // by scripts/convert.ts. `application/json` alone is a 406; the API
-    // serves the newest resource version <= the requested date.
-    const http = getAnn(inputAst, httpSymbol) as HttpTrait | undefined;
-    return yield* buildRequest({
-      input: unwrapRedactedDeep(input),
-      inputAst,
-      baseUrl: creds.apiBaseUrl,
-      headers: {
-        Authorization: `Bearer ${Redacted.value(creds.accessToken)}`,
-        Accept: http?.accept ?? "application/json",
-      },
+    const creds = yield* resolve;
+    return yield* encodeWith(args, creds.apiBaseUrl, {
+      Authorization: `Bearer ${Redacted.value(creds.accessToken)}`,
     });
   });
 
-const decode = ({
-  response,
-  outputAst,
-  errors: errorClasses,
-}: {
-  readonly response: HttpClientResponse.HttpClientResponse;
-  readonly outputAst: AST.AST;
-  readonly errors: ReadonlyArray<unknown>;
-}) =>
+const publicBaseUrl = /*@__PURE__*/ Effect.flatMap(TokenApiBaseUrl, (fromLayer) =>
+  fromLayer !== undefined
+    ? Effect.succeed(fromLayer)
+    : Effect.flatMap(Effect.serviceOption(Credentials), (creds) =>
+        Option.isSome(creds)
+          ? Effect.map(creds.value, (config) => config.apiBaseUrl)
+          : Effect.succeed(DEFAULT_API_BASE_URL),
+      ),
+);
+
+const encodePublic = (args: EncodeArgs) =>
+  Effect.flatMap(publicBaseUrl, (apiBaseUrl) => encodeWith(args, apiBaseUrl, {}));
+
+const decode = ({ response, outputAst, errors: errorClasses }: DecodeArgs) =>
   Effect.gen(function* () {
     // Read as text and parse tolerantly -- error pages are often non-JSON.
-    const text = (yield* response.text.pipe(Effect.catch(fail))) ?? "";
+    // A body read that fails (reset or abort mid-body) fails the call with
+    // its `HttpClientError`.
+    const text = (yield* response.text) ?? "";
     let json: unknown;
     let nonJson = false;
     if (text.trim().length > 0) {
@@ -152,20 +158,25 @@ const decode = ({
       const env = nonJson ? {} : errorEnvelope(json);
       // v0 parity: `detail` first, then `reason`.
       const message =
-        env.detail ?? env.reason ?? (nonJson && text.trim() ? text.trim() : `HTTP ${status}`);
+        env.detail ??
+        env.reason ??
+        env.errorDescription ??
+        (nonJson && text.trim() ? text.trim() : `HTTP ${status}`);
 
-      // 1. Per-operation typed error (matcher metadata on the class).
+      // 1. Typed error by matcher metadata on the class: the operation's
+      //    classes, then the service's PaymentRequired for 402.
       const typed = matchTypedError(errorClasses, status, [{ message }], {
         body: nonJson ? text : json,
         headers,
       });
-      if (typed !== undefined) return yield* fail(typed);
+      if (typed !== undefined) return yield* Effect.fail(typed);
 
-      // 2. Status-mapped class (retryAfter only stamps on retryable
-      //    statuses -- parseRetryAfterForStatus gates on that).
-      const StatusErrorClass = STATUS_MAP[status];
+      // 2. Core's class for the status, which the service declares
+      //    (retryAfter only stamps on retryable statuses --
+      //    parseRetryAfterForStatus gates on that).
+      const StatusErrorClass = declaredStatusClass(status, errorClasses);
       if (StatusErrorClass) {
-        return yield* fail(
+        return yield* Effect.fail(
           new StatusErrorClass({
             message,
             retryAfter: parseRetryAfterForStatus(status, headers),
@@ -173,9 +184,9 @@ const decode = ({
         );
       }
 
-      // 3. Unmapped 5xx -> retryable server error.
-      if (status >= 500) {
-        return yield* fail(
+      // 3. Any other retryable 5xx -> retryable server error.
+      if (isRetryableServerStatus(status)) {
+        return yield* Effect.fail(
           new InternalServerError({
             message,
             retryAfter: parseRetryAfterForStatus(status, headers),
@@ -184,7 +195,7 @@ const decode = ({
       }
 
       // 4. Unknown Atlas error (carries the envelope for cataloging).
-      return yield* fail(
+      return yield* Effect.fail(
         new UnknownMongodbAtlasError({
           status,
           code: env.errorCode,
@@ -209,15 +220,21 @@ const decode = ({
       outputAst,
       { value: mapKeys(outputAst, body, "decode"), body: nonJson ? text : json, nonJson },
       (info) => new MongodbAtlasParseError(info),
-    ).pipe(Effect.catch(fail));
+    );
   });
 
-export const MongodbAtlasProtocol: Layer.Layer<API.Protocol> = /*@__PURE__*/ Layer.succeed(
-  API.Protocol,
-  /*@__PURE__*/ API.Protocol.of({
-    // Erase encode's Credentials requirement (resolved on the calling
-    // fiber; see the comment above `encode`).
-    encode: (args) => encode(args) as Effect.Effect<HttpClientRequest.HttpClientRequest>,
-    decode,
-  }),
-);
+const mongodbAtlasProtocolMethods = {
+  encode,
+  decode,
+} satisfies Protocol<unknown, unknown>;
+
+export const MongodbAtlasProtocol: ProtocolOf<typeof mongodbAtlasProtocolMethods> =
+  mongodbAtlasProtocolMethods;
+
+const mongodbAtlasPublicProtocolMethods = {
+  encode: encodePublic,
+  decode,
+} satisfies Protocol<unknown, unknown>;
+
+export const MongodbAtlasPublicProtocol: ProtocolOf<typeof mongodbAtlasPublicProtocolMethods> =
+  mongodbAtlasPublicProtocolMethods;

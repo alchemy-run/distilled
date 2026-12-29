@@ -1,0 +1,59 @@
+{
+  "description": "Add the optional nullable postures list on each match item and the optional top-level postures map on PreviewRuleMatchesResponse (POST /tailnet/{tailnet}/acl/preview, live 2026-12-13), both omitted by the OpenAPI spec and causing strict response validation to fail.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#PreviewRuleMatchesResponseMatchesItemPosturesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#PreviewRuleMatchesResponseMatchesItem/members/postures",
+      "value": {
+        "target": "com.tailscale.api#PreviewRuleMatchesResponseMatchesItemPosturesList",
+        "traits": {
+          "com.distilled.openapi#nullable": {},
+          "smithy.api#documentation": "The rule's device posture conditions, or null when it has none."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#PreviewRuleMatchesResponsePosturesValueList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#PreviewRuleMatchesResponsePosturesMap",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "com.tailscale.api#PreviewRuleMatchesResponsePosturesValueList"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#PreviewRuleMatchesResponse/members/postures",
+      "value": {
+        "target": "com.tailscale.api#PreviewRuleMatchesResponsePosturesMap",
+        "traits": {
+          "smithy.api#documentation": "Map of posture names declared in the policy file to their condition expressions. Omitted when the policy defines no postures."
+        }
+      }
+    }
+  ]
+}

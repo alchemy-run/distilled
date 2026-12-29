@@ -8,6 +8,7 @@
  * next to it records the release and the SHA-256 of the structure, which is
  * checked here so a partial or hand-edited copy fails instead of generating.
  */
+
 import { createHash } from "node:crypto";
 import * as fs from "node:fs/promises";
 import * as path from "node:path";

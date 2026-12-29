@@ -3,6 +3,7 @@
  * repo-size lab (lab.ts) and the `Benchmarks` CI job (benches/sdks/ci.ts)
  * both report. Reads git objects only, so it needs no checkout and no build.
  */
+
 import { execFileSync } from "node:child_process";
 
 /** One name per kind of tracked file. Order matters: first match wins. */

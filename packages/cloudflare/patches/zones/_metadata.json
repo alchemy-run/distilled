@@ -1,10 +1,13 @@
 {
-  "description": "Key dictionary / op aliases for zones (mined from distilled)",
+  "description": "Key dictionary for zones (mined from distilled).",
   "patches": [
     {
       "op": "add",
       "path": "/metadata/keyDictionary",
       "value": {
+        "createdAt": "created_at",
+        "updatedAt": "updated_at",
+        "modifiedOn": "modified_on",
         "activatedOn": "activated_on",
         "cacheByDeviceType": "cache_by_device_type",
         "canSubscribe": "can_subscribe",
@@ -28,7 +31,6 @@
         "legacyId": "legacy_id",
         "lockedOnDeployment": "locked_on_deployment",
         "maxAge": "max_age",
-        "modifiedOn": "modified_on",
         "nameServers": "name_servers",
         "nsSet": "ns_set",
         "originalDnshost": "original_dnshost",

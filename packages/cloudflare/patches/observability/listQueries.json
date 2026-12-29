@@ -1,0 +1,13 @@
+{
+  "description": "Align workers#ObservabilityQueriesList with distilled cloudflare/workers listObservabilityQueries",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.observability#ListQueries/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

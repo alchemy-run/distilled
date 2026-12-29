@@ -1,0 +1,14 @@
+{
+  "description": "Align api_gateway#SchemasList with distilled cloudflare/api-gateway listSchemas",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.web_assets#ListSchemas/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.web_assets#InvalidObjectIdentifier"
+        }
+      ]
+    }
+  ]
+}

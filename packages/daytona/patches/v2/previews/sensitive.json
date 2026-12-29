@@ -1,0 +1,10 @@
+{
+  "description": "Redact the signed preview URL: `SignedPreviewUrl.url` is the \"Host-based preview URL, `<scheme>://<port>-<token>.<domain>/` — the token stands in the host\", so it carries the signed `token` the converter already marks sensitive. Source: daytona/clients contract/api-openapi.json.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.previews#SignedPreviewUrl/members/url/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

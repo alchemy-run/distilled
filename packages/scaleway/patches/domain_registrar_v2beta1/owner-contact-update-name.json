@@ -1,0 +1,45 @@
+{
+  "description": "BuyDomains `owner_contact_update` (spec 2026-12-14) reuses the component `scaleway.domain.v2beta1.UpdateContactRequest`, whose name collides with the UpdateContact operation input. The converter gives the component the plain name and renames the operation input to `UpdateContactRequest2`, a breaking rename of a public type. Keep `UpdateContactRequest` (and its questions list) on the operation input, and name the component `OwnerContactUpdate`.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.scaleway.domain_registrar_v2beta1#UpdateContactRequest",
+      "path": "/shapes/com.scaleway.domain_registrar_v2beta1#OwnerContactUpdate"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.scaleway.domain_registrar_v2beta1#UpdateContactRequestQuestionsList",
+      "path": "/shapes/com.scaleway.domain_registrar_v2beta1#OwnerContactUpdateQuestionsList"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.scaleway.domain_registrar_v2beta1#OwnerContactUpdate/members/questions/target",
+      "value": "com.scaleway.domain_registrar_v2beta1#OwnerContactUpdateQuestionsList"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.scaleway.domain_registrar_v2beta1#BuyDomainsRequest/members/owner_contact_update/target",
+      "value": "com.scaleway.domain_registrar_v2beta1#OwnerContactUpdate"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.scaleway.domain_registrar_v2beta1#UpdateContactRequest2",
+      "path": "/shapes/com.scaleway.domain_registrar_v2beta1#UpdateContactRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.scaleway.domain_registrar_v2beta1#UpdateContactRequestQuestionsList2",
+      "path": "/shapes/com.scaleway.domain_registrar_v2beta1#UpdateContactRequestQuestionsList"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.scaleway.domain_registrar_v2beta1#UpdateContactRequest/members/questions/target",
+      "value": "com.scaleway.domain_registrar_v2beta1#UpdateContactRequestQuestionsList"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.scaleway.domain_registrar_v2beta1#UpdateContact/input/target",
+      "value": "com.scaleway.domain_registrar_v2beta1#UpdateContactRequest"
+    }
+  ]
+}

@@ -164,22 +164,6 @@
     {
       "op": "remove",
       "path": "/shapes/com.posthog.warehouse_tables#WarehouseTablesUpdateSchemaCreateRequest/members/credential/traits"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.posthog.warehouse_tables#WarehouseTablesFileCreateRequest/members/name/traits/smithy.api#required"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.posthog.warehouse_tables#WarehouseTablesFileCreateRequest/members/format/traits/smithy.api#required"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.posthog.warehouse_tables#WarehouseTablesFileCreateRequest/members/url_pattern/traits/smithy.api#required"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.posthog.warehouse_tables#WarehouseTablesFileCreateRequest/members/credential/traits"
     }
   ]
 }

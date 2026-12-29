@@ -1,0 +1,20 @@
+{
+  "description": "Send Graph API object ids as strings. The node specs type `creation_id` (IGUser and IGUserForIGOnlyAPI media publish) and `adset_id` (AdAccount ads) as `unsigned int`, but Graph API ids are numeric strings past 2^53: Instagram media container ids and ad set ids have 17 to 18 digits, and Meta returns them as strings (`{ \"id\": \"17889455560051444\" }`, https://developers.facebook.com/docs/instagram-platform/content-publishing/). As a JS `number`, such an id loses its last digits before the request is sent.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#CreateIGUserMediaPublishRequest/members/creation_id/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#CreateIGUserForIGOnlyAPIMediapublishRequest/members/creation_id/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#CreateAdAccountAdsRequest/members/adset_id/target",
+      "value": "smithy.api#String"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "description": "Align certificate_authorities#HostnameAssociationsGet with distilled cloudflare/certificate-authorities getHostnameAssociation",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#GetCertificateAuthorityHostnameAssociation/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

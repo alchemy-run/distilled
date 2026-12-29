@@ -1,0 +1,75 @@
+{
+  "description": "Type the destination tunnel and disk snapshot refusals. Observed on 2026-12-04 against a running macOS instance: `DELETE /tunnel/tun_nope` answered 404 with the plain-text body `no active tunnel with ID tun_nope`; `POST /snapshot` with neither `key` nor `restoreKeys` (`{\"encryptionKey\":\"short\"}`, `{\"excludePaths\":[\"a\"]}`) answered 400 `{\"error\":true,\"reason\":\"give key, restoreKeys or both\"}`, and with `{\"key\":\"\"}` 400 `{\"error\":true,\"reason\":\"key must not be empty\"}`. After `POST /snapshot` with `{\"key\":\"a\"}`, the same request again answered 200 with the current status, while `{\"key\":\"b\"}` answered 409 `{\"error\":true,\"reason\":\"this instance already saves to another key\"}`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#TunnelNotActive",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": { "target": "smithy.api#String" }
+        },
+        "traits": {
+          "smithy.api#documentation": "No destination tunnel runs under this id.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            { "status": 404, "message": { "matches": "^no active tunnel with ID " } }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#InvalidSnapshotRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": { "target": "smithy.api#String" }
+        },
+        "traits": {
+          "smithy.api#documentation": "The guest refused the snapshot request, such as one with neither `key` nor `restoreKeys`, or an empty `key`.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [{ "status": 400 }]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#SnapshotKeyConflict",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": { "target": "smithy.api#String" }
+        },
+        "traits": {
+          "smithy.api#documentation": "The instance already saves its snapshot under another key, which is set once.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "body": { "/reason": { "includes": "already saves to another key" } }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#StopTunnel/errors",
+      "before": "traits",
+      "value": [{ "target": "com.limrun.macos#TunnelNotActive" }]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.macos#RestoreSnapshot/errors",
+      "before": "traits",
+      "value": [
+        { "target": "com.limrun.macos#InvalidSnapshotRequest" },
+        { "target": "com.limrun.macos#SnapshotKeyConflict" }
+      ]
+    }
+  ]
+}

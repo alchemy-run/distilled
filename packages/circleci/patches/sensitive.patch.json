@@ -1,0 +1,20 @@
+{
+  "description": "Mark the secrets that callers write with no sensitive mark in the spec. The `value` of a project environment variable (`POST /api/v3/projects/{id}/environment-variables`) and of a context environment variable (`POST /api/v3/contexts/{id}/env-vars/set`) is where CircleCI tells users to store API keys, tokens and private keys: https://circleci.com/docs/guides/security/env-vars/ says such values are encrypted and are not readable in the UI after they are set. `cert_blob` on `POST /api/v3/signing/certificates` is the signing certificate file, whose private key the spec already guards with a sensitive `cert_password`. The name-based convert rules do not match `value` or `cert_blob`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#PostProjectsByIdEnvironmentVariablesRequest/members/value/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#PostContextsByIdEnvVarsSetRequest/members/value/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#PostSigningCertificatesRequestDataAttributes/members/cert_blob/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

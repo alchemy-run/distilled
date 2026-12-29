@@ -1,0 +1,37 @@
+{
+  "description": "The account's application quota answers `POST /apps` with a bare 409, the status a rollout in progress also uses on deploy and undeploy, so a caller could not tell a quota from a state to wait out. Observed live (api.bunny.net/mc, 2026-12-19): with `GET /limits` -> `{\"maxNumberOfApplications\":20,\"existingNumberOfApplications\":20,...}`, `POST /apps` `{\"name\":\"alchemy-probe-limit-20\",\"runtimeType\":\"shared\",\"autoScaling\":{\"min\":1,\"max\":1},\"regionSettings\":{\"requiredRegionIds\":[\"DE\"],\"allowedRegionIds\":[\"DE\"]},\"containerTemplates\":[...]}` -> 409 in 19 ms `{\"title\":\"Conflict\",\"status\":409,\"detail\":\"Unable to create new application as max number of allowed applications per account reached.\",\"instance\":\"/v3/apps\"}`, no `Retry-After`. It is a quota, never retried. (The other refusal of a concurrent create, 429 `\"Another application creation request is already in progress. Please retry later.\"` with `Retry-After: 2` after the request waited ~5.4 s for the account's creation lock, stays `TooManyRequests` and is retried.)",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ApplicationLimitReached",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "message": {
+                "includes": "max number of allowed applications"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["QuotaError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#AddApplication/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationLimitReached"
+      }
+    }
+  ]
+}

@@ -8,6 +8,7 @@
  *
  * scripts/generate.ts runs this before the REST services.
  */
+
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import { stampGeneratedAt } from "../../dev/src/codegen/generated-at.ts";

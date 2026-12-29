@@ -1,0 +1,22 @@
+{
+  "description": "Align origin_tls_client_auth#List with distilled cloudflare/origin-tls-client-auth listOriginTlsClientAuths",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#ListOriginTlsClientAuthZoneCertificates/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#ListOriginTlsClientAuthZoneCertificates/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "description": "IoTSiteWise: the startDate/endDate query parameters are Unix epoch seconds (as documented); the default date-time format sends milliseconds, which the service rejects with \"The date can only be in seconds.\"",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.iotsitewise#GetAssetPropertyAggregatesRequest/members/startDate/traits/smithy.api#timestampFormat",
+      "value": "epoch-seconds"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.iotsitewise#GetAssetPropertyAggregatesRequest/members/endDate/traits/smithy.api#timestampFormat",
+      "value": "epoch-seconds"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.iotsitewise#GetAssetPropertyValueHistoryRequest/members/startDate/traits/smithy.api#timestampFormat",
+      "value": "epoch-seconds"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.iotsitewise#GetAssetPropertyValueHistoryRequest/members/endDate/traits/smithy.api#timestampFormat",
+      "value": "epoch-seconds"
+    }
+  ]
+}

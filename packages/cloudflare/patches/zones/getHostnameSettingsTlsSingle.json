@@ -1,0 +1,25 @@
+{
+  "description": "Align hostnames#SettingsTlsGet with distilled cloudflare/hostnames getSettingTls",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zones#GetHostnameSettingsTlsSingle/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zones#GetHostnameSettingsTlsSingle/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zones#AdvancedCertificateManagerRequired"
+        },
+        {
+          "target": "com.cloudflare.zones#Forbidden"
+        }
+      ]
+    }
+  ]
+}

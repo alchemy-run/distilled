@@ -1,0 +1,17 @@
+{
+  "description": "Align email_security#SettingsBlockSendersList with distilled cloudflare/email-security listSettingBlockSenders",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.email_security#ListBlockSenders/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.email_security#EmailSecurityNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.email_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

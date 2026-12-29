@@ -1,9 +1,8 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Gusto credentials -- hand-written.
  *
  * The `Credentials` service holds an *effect* that resolves the current
- * credentials on every request (the protocol layer resolves it per request
+ * credentials on every request (the protocol resolves it per request
  * on the calling fiber). Gusto authenticates REST calls with an access
  * token as `Authorization: Bearer <token>` and versions the API with the
  * `X-Gusto-API-Version` header.
@@ -14,6 +13,9 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * @see https://docs.gusto.com/app-integrations/docs/authentication
  * @see https://docs.gusto.com/app-integrations/docs/api-versioning
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -30,9 +32,24 @@ export interface Config {
 }
 
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, ConfigError>>()(
-    "GustoCredentials",
-  ) {}
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("GustoCredentials") {}
+
+/** Base URL and API version of the operations that send no credentials; `fromApiKey` and `CredentialsFromEnv` set them. */
+export const ApiEndpoint = /*@__PURE__*/ Context.Reference<
+  Effect.Effect<{ readonly apiBaseUrl: string; readonly apiVersion: string }>
+>("GustoApiEndpoint", {
+  defaultValue: () =>
+    Effect.succeed({ apiBaseUrl: DEFAULT_API_BASE_URL, apiVersion: DEFAULT_API_VERSION }),
+});
+
+const layerOf = (config: Config): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(config)),
+    Layer.succeed(
+      ApiEndpoint,
+      Effect.succeed({ apiBaseUrl: config.apiBaseUrl, apiVersion: config.apiVersion }),
+    ),
+  );
 
 /** Layer from a redacted access token + optional base URL and API version. */
 export const fromApiKey = (config: {
@@ -40,36 +57,40 @@ export const fromApiKey = (config: {
   readonly apiBaseUrl?: string;
   readonly apiVersion?: string;
 }): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-      apiVersion: config.apiVersion ?? DEFAULT_API_VERSION,
-    }),
-  );
+  layerOf({
+    apiKey: config.apiKey,
+    apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+    apiVersion: config.apiVersion ?? DEFAULT_API_VERSION,
+  });
 
 /**
  * Reads GUSTO_ACCESS_TOKEN (or GUSTO_API_TOKEN / GUSTO_API_KEY),
  * GUSTO_API_BASE_URL, and GUSTO_API_VERSION.
+ *
+ * Its configuration is read and checked once, when the layer is built: a
+ * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials> = /*@__PURE__*/ Layer.succeed(
-  Credentials,
-  /*@__PURE__*/ Effect.gen(function* () {
-    const apiKey =
-      process.env.GUSTO_ACCESS_TOKEN ?? process.env.GUSTO_API_TOKEN ?? process.env.GUSTO_API_KEY;
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
+  /*@__PURE__*/ Effect.map(
+    /*@__PURE__*/ Effect.gen(function* () {
+      const apiKey =
+        (yield* EffectConfig.get("GUSTO_ACCESS_TOKEN")) ??
+        (yield* EffectConfig.get("GUSTO_API_TOKEN")) ??
+        (yield* EffectConfig.get("GUSTO_API_KEY"));
 
-    if (!apiKey) {
-      return yield* new ConfigError({
-        message:
-          "GUSTO_ACCESS_TOKEN (or GUSTO_API_TOKEN / GUSTO_API_KEY) environment variable is required",
-      });
-    }
+      if (!apiKey) {
+        return yield* new ConfigError({
+          message:
+            "GUSTO_ACCESS_TOKEN (or GUSTO_API_TOKEN / GUSTO_API_KEY) environment variable is required",
+        });
+      }
 
-    return {
-      apiKey: Redacted.make(apiKey),
-      apiBaseUrl: process.env.GUSTO_API_BASE_URL ?? DEFAULT_API_BASE_URL,
-      apiVersion: process.env.GUSTO_API_VERSION ?? DEFAULT_API_VERSION,
-    };
-  }),
+      return {
+        apiKey: Redacted.make(apiKey),
+        apiBaseUrl: (yield* EffectConfig.get("GUSTO_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+        apiVersion: (yield* EffectConfig.get("GUSTO_API_VERSION")) ?? DEFAULT_API_VERSION,
+      };
+    }),
+    layerOf,
+  ),
 );

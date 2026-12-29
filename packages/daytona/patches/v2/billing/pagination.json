@@ -1,0 +1,60 @@
+{
+  "description": "Page the billing lists by cursor. The API document says \"Lists use `limit` and an opaque `cursor`, and return `next_cursor` when another page exists\" (info.description), and each of these GET operations takes the shared `Limit` and `Cursor` parameters and answers `next_cursor` (`null` on the last page) beside the page's items: ListBalances (`balances`), ListCharges (`charges`), ListInvoices (`invoices`), ListPaymentMethods (`payment_methods`), ListUsagePeriods (`usage_periods`). The converter's detection does not read `next_cursor`. Source: daytona/clients contract/api-openapi.json.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.billing#ListBalances/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "next_cursor",
+        "items": "balances",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.billing#ListCharges/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "next_cursor",
+        "items": "charges",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.billing#ListInvoices/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "next_cursor",
+        "items": "invoices",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.billing#ListPaymentMethods/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "next_cursor",
+        "items": "payment_methods",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.billing#ListUsagePeriods/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "next_cursor",
+        "items": "usage_periods",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

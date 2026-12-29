@@ -1,0 +1,14 @@
+{
+  "description": "Align images#V1StatsGet with distilled cloudflare/images getV1Stat",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.images#GetImageStats/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.images#ImagesAccessNotEnabled"
+        }
+      ]
+    }
+  ]
+}
