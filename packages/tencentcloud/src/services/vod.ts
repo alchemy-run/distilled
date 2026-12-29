@@ -496,8 +496,15 @@ export interface CreateAigcAudioCloneResponse {
 }
 export type AigcAudioReferenceVideoInfo = CloneViralInputFileInfo;
 export type AigcAudioReferenceVideoInfoList = Array<CloneViralInputFileInfo>;
-export type AigcAudioReferenceAudioInfo = CloneViralInputFileInfo;
-export type AigcAudioReferenceAudioInfoList = Array<CloneViralInputFileInfo>;
+export type AigcAudioReferenceImageInfo = CloneViralInputFileInfo;
+export type AigcAudioReferenceImageInfoList = Array<CloneViralInputFileInfo>;
+export interface AigcAudioReferenceAudioInfo {
+  Type?: string | undefined;
+  FileId?: string | undefined;
+  Url?: string | undefined;
+  ReferenceType?: string | undefined;
+}
+export type AigcAudioReferenceAudioInfoList = Array<AigcAudioReferenceAudioInfo>;
 export interface AigcAudioOutputConfig {
   StorageMode?: string | undefined;
   MediaName?: string | undefined;
@@ -513,6 +520,7 @@ export interface CreateAigcAudioTaskRequest {
   SceneType?: string | undefined;
   Prompt?: string | undefined;
   VideoInfos?: AigcAudioReferenceVideoInfoList | undefined;
+  ImageInfos?: AigcAudioReferenceImageInfoList | undefined;
   AudioInfos?: AigcAudioReferenceAudioInfoList | undefined;
   OutputConfig?: AigcAudioOutputConfig | undefined;
   AdditionalParameters?: string | undefined;
@@ -5509,6 +5517,7 @@ export interface AigcAudioTaskInput {
   Prompt?: string | undefined;
   NegativePrompt?: string | undefined;
   AudioInfos?: AigcAudioReferenceAudioInfoList | undefined;
+  ImageInfos?: AigcAudioReferenceImageInfoList | undefined;
   VideoInfos?: AigcAudioReferenceVideoInfoList | undefined;
   EnhancePrompt?: boolean | undefined;
   OutputConfig?: AigcAudioOutputConfig | undefined;
@@ -13365,8 +13374,9 @@ function __c46(j: number): any {
           SceneType: S.optional(S.String),
           Prompt: S.optional(S.String),
           VideoInfos: S.optional(__S(5088, __c159, 0)),
-          AudioInfos: S.optional(__S(5088, __c159, 0)),
-          OutputConfig: S.optional(__S(1504, __c47, 0)),
+          ImageInfos: S.optional(__S(5088, __c159, 0)),
+          AudioInfos: S.optional(__S(1505, __c47, 1)),
+          OutputConfig: S.optional(__S(1506, __c47, 2)),
           AdditionalParameters: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "CreateAigcAudioTask" })),
@@ -13376,6 +13386,17 @@ function __c46(j: number): any {
 function __c47(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Type: S.optional(S.String),
+          FileId: S.optional(S.String),
+          Url: S.optional(S.String),
+          ReferenceType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AigcAudioReferenceAudioInfo" });
+    case 1:
+      return S.Array(__S(1504, __c47, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           StorageMode: S.optional(S.String),
@@ -14921,10 +14942,11 @@ function __c80(j: number): any {
           SceneType: S.optional(S.String),
           Prompt: S.optional(S.String),
           NegativePrompt: S.optional(S.String),
-          AudioInfos: S.optional(__S(5088, __c159, 0)),
+          AudioInfos: S.optional(__S(1505, __c47, 1)),
+          ImageInfos: S.optional(__S(5088, __c159, 0)),
           VideoInfos: S.optional(__S(5088, __c159, 0)),
           EnhancePrompt: S.optional(S.Boolean),
-          OutputConfig: S.optional(__S(1504, __c47, 0)),
+          OutputConfig: S.optional(__S(1506, __c47, 2)),
           AdditionalParameters: S.optional(S.String),
         }),
       ).annotate({ identifier: "AigcAudioTaskInput" });

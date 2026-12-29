@@ -100,6 +100,7 @@ export interface ConfigureSubscribeJobRequest {
   ExtraAttr?: KeyValuePairOptionList | undefined;
   ConsumerVpcId?: string | undefined;
   ConsumerSubnetId?: string | undefined;
+  ConsumerSecurityGroupIds?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -772,6 +773,11 @@ export interface ProcessStepTip {
   Message?: string | undefined;
   Solution?: string | undefined;
   HelpDoc?: string | undefined;
+  CheckItemId?: number | undefined;
+  CheckItemName?: string | undefined;
+  CheckItemType?: string | undefined;
+  Status?: string | undefined;
+  Skippable?: boolean | undefined;
 }
 export type ProcessStepTipList = Array<ProcessStepTip>;
 export interface StepDetailInfo {
@@ -942,6 +948,9 @@ export interface DetailCheckItem {
   ErrorLog?: StringList | undefined;
   HelpDoc?: StringList | undefined;
   SkipInfo?: string | undefined;
+  CheckItemId?: number | undefined;
+  CheckItemType?: string | undefined;
+  Skippable?: boolean | undefined;
 }
 export type DetailCheckItemList = Array<DetailCheckItem>;
 export interface CheckStep {
@@ -1322,6 +1331,7 @@ export interface DescribeSubscribeDetailResponse {
   PurchaseMode?: string | null | undefined;
   PendingPaymentExpireTime?: string | null | undefined;
   HasUnpaidOrder?: boolean | null | undefined;
+  ConsumerSecurityGroupIds?: StringList | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeSubscribeJobsRequest {
@@ -1428,6 +1438,9 @@ export interface IncCompareAbstractInfo {
   CheckedRecord?: number | undefined;
   DiffRecord?: number | undefined;
   DiffTable?: number | undefined;
+  StartPositionTime?: number | undefined;
+  CurrentPositionTime?: number | undefined;
+  UnavailableRecord?: number | undefined;
 }
 export interface DescribeSyncCompareReportResponse {
   Abstract?: CompareAbstractInfo | null | undefined;
@@ -3488,6 +3501,7 @@ function __c2(j: number): any {
           ExtraAttr: S.optional(__S(97, __c3, 1)),
           ConsumerVpcId: S.optional(S.String),
           ConsumerSubnetId: S.optional(S.String),
+          ConsumerSecurityGroupIds: S.optional(__S(128, __c4, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "dts", version: "2021-12-06", action: "ConfigureSubscribeJob" }),
@@ -4420,6 +4434,11 @@ function __c31(j: number): any {
           Message: S.optional(S.String),
           Solution: S.optional(S.String),
           HelpDoc: S.optional(S.String),
+          CheckItemId: S.optional(S.Number),
+          CheckItemName: S.optional(S.String),
+          CheckItemType: S.optional(S.String),
+          Status: S.optional(S.String),
+          Skippable: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ProcessStepTip" });
     case 1:
@@ -4692,6 +4711,9 @@ function __c39(j: number): any {
           ErrorLog: S.optional(__S(128, __c4, 0)),
           HelpDoc: S.optional(__S(128, __c4, 0)),
           SkipInfo: S.optional(S.String),
+          CheckItemId: S.optional(S.Number),
+          CheckItemType: S.optional(S.String),
+          Skippable: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DetailCheckItem" });
     case 2:
@@ -5232,6 +5254,7 @@ function __c50(j: number): any {
           PurchaseMode: S.optional(S.NullOr(S.String)),
           PendingPaymentExpireTime: S.optional(S.NullOr(S.String)),
           HasUnpaidOrder: S.optional(S.NullOr(S.Boolean)),
+          ConsumerSecurityGroupIds: S.optional(__S(128, __c4, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSubscribeDetailResponse" });
@@ -5408,6 +5431,9 @@ function __c55(j: number): any {
           CheckedRecord: S.optional(S.Number),
           DiffRecord: S.optional(S.Number),
           DiffTable: S.optional(S.Number),
+          StartPositionTime: S.optional(S.Number),
+          CurrentPositionTime: S.optional(S.Number),
+          UnavailableRecord: S.optional(S.Number),
         }),
       ).annotate({ identifier: "IncCompareAbstractInfo" });
     case 2:
