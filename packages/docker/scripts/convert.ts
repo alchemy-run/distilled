@@ -4,7 +4,7 @@
  * model.
  *
  * Input:  specs/spec-mirror-docker/specs/swagger.json  (spec submodule)
- *         patches/*.patch.json  (RFC-6902 patches to the OpenAPI document)
+ *         patches/*.patch.json  (RFC-6902 patches to the converted Smithy model)
  * Output: .generated-specs/docker.json
  *
  * The OpenAPI→Smithy converter lives in
@@ -23,8 +23,7 @@ await runOpenApiConvert({
       specPath: "specs/spec-mirror-docker/specs/swagger.json",
     },
   ],
-  // OpenAPI-document patches (v0 layout: flat patches/*.patch.json). The
-  // smithy-model patch chain in generate.ts is disabled (`patchesDir: false`).
+  // Patches apply to the converted Smithy model before operation renaming.
   patchesDir: "patches",
   options: {
     namespace: "com.docker.engine",

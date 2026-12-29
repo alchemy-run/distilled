@@ -22,6 +22,7 @@ const SENSITIVE_TRAIT = "smithy.api#sensitive";
 
 /** Docker's provider spec for the shared smithy→SDK compiler. */
 const dockerSpec: SdkSpec = {
+  streams: true,
   nullableTrait: NULLABLE_TRAIT,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
 
@@ -57,6 +58,10 @@ const dockerSpec: SdkSpec = {
     serviceErrors: "DockerServiceErrors",
     protocol: "DockerProtocol",
     retry: "Retry.Retry",
+    extraConfig: ({ op }) =>
+      op.def.traits?.["com.distilled.grpc#serverStreaming"] !== undefined
+        ? ["framing: T.progressFrames"]
+        : [],
   },
 
   sourceNote: ".generated-specs (specs/spec-mirror-docker/specs/swagger.json)",
@@ -75,7 +80,7 @@ runGeneratorCli({
   description: "Generate the Docker Effect SDK from the Smithy model",
   convert: () => import("./convert.ts"),
   root: `${import.meta.dirname}/..`,
-  // patches/ holds OpenAPI-document patches consumed by scripts/convert.ts;
+  // patches/ holds Smithy-model patches consumed by scripts/convert.ts;
   // there is no smithy-model patch chain.
   patchesDir: false,
   spec: () => dockerSpec,

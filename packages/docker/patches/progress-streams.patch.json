@@ -1,0 +1,216 @@
+{
+  "description": "POST /images/create (pull or import), /images/{name}/push, /build and /images/load return newline-delimited JSON progress records in an application/json HTTP response. The Swagger 2.0 success entries have no response schema, so the converted output is Unit: a loopback response of HTTP 200 with a progress record and then an errorDetail/error record returned a successful raw string for all four operations. The pinned Engine Swagger 1.57 includes BuildInfo, CreateImageInfo, PushImageInfo, ProgressDetail and ErrorDetail definitions but omits the success schemas. Docker's JSONMessage/JSONProgress/JSONError wire models document the optional historical members and arbitrary aux (https://github.com/moby/moby/blob/v20.10.27/pkg/jsonmessage/jsonmessage.go); its stream formatter and image/build router handlers report errors after streaming starts (https://github.com/moby/moby/blob/21e3f5ed3f80b7a60086050a725a130227d4bffc/daemon/internal/streamformatter/streamformatter.go; see also https://github.com/moby/moby/pull/54133 and https://github.com/moby/moby/pull/54160). Model each success response as a stream of shared progress events; the SDK's Docker progress framing handles embedded terminal errors, not ordinary HTTP status errors. aux is an open JSON value. Keep all four input contracts and HTTP errors unchanged.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#DockerProgressDetail",
+      "value": {
+        "type": "structure",
+        "members": {
+          "current": {
+            "target": "smithy.api#Long"
+          },
+          "total": {
+            "target": "smithy.api#Long"
+          },
+          "start": {
+            "target": "smithy.api#Long"
+          },
+          "hidecounts": {
+            "target": "smithy.api#Boolean"
+          },
+          "units": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#DockerProgressErrorDetail",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#DockerProgressEvent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String"
+          },
+          "stream": {
+            "target": "smithy.api#String"
+          },
+          "status": {
+            "target": "smithy.api#String"
+          },
+          "progress": {
+            "target": "smithy.api#String"
+          },
+          "error": {
+            "target": "smithy.api#String"
+          },
+          "from": {
+            "target": "smithy.api#String"
+          },
+          "progressDetail": {
+            "target": "com.docker.engine#DockerProgressDetail"
+          },
+          "errorDetail": {
+            "target": "com.docker.engine#DockerProgressErrorDetail"
+          },
+          "aux": {
+            "target": "smithy.api#Document"
+          },
+          "time": {
+            "target": "smithy.api#Long"
+          },
+          "timeNano": {
+            "target": "smithy.api#Long"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#DockerProgressItems",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.docker.engine#DockerProgressEvent"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#CreateImageResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.docker.engine#DockerProgressItems",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.docker.engine#ImageCreate/output/target",
+      "value": "com.docker.engine#CreateImageResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ImageCreate/traits/com.distilled.grpc#serverStreaming",
+      "value": {
+        "mediaType": "application/json"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ImagePushResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.docker.engine#DockerProgressItems",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.docker.engine#ImagePush/output/target",
+      "value": "com.docker.engine#ImagePushResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ImagePush/traits/com.distilled.grpc#serverStreaming",
+      "value": {
+        "mediaType": "application/json"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ImageBuildResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.docker.engine#DockerProgressItems",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.docker.engine#ImageBuild/output/target",
+      "value": "com.docker.engine#ImageBuildResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ImageBuild/traits/com.distilled.grpc#serverStreaming",
+      "value": {
+        "mediaType": "application/json"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ImageLoadResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.docker.engine#DockerProgressItems",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.docker.engine#ImageLoad/output/target",
+      "value": "com.docker.engine#ImageLoadResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ImageLoad/traits/com.distilled.grpc#serverStreaming",
+      "value": {
+        "mediaType": "application/json"
+      }
+    }
+  ]
+}

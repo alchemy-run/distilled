@@ -38,6 +38,15 @@ export class UnknownDockerError
     UnknownErrorFields,
   ) {}
 
+/** A terminal failure reported inside an image progress stream, not an HTTP error. */
+export class DockerProgressError
+  extends /*@__PURE__*/ Schema.TaggedError<DockerProgressError>()("DockerProgressError", {
+    status: Schema.Number,
+    code: Schema.optional(Schema.Int),
+    message: Schema.String,
+    detail: Schema.optional(Schema.Redacted(Schema.String)),
+  }) {}
+
 /** Schema parse error wrapper. */
 export class DockerParseError
   extends /*@__PURE__*/ Schema.TaggedError<DockerParseError>()("DockerParseError", {
