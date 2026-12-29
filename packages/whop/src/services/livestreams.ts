@@ -135,6 +135,8 @@ export interface LivestreamRecapMoment {
   message: LivestreamRecapMessage;
   /** Where the moment starts, shortly before chat reacted, in seconds from `recording_started_at`, or from `started_at` when the livestream was not recorded. */
   offset_seconds: number;
+  /** A temporary link to an image from the livestream, captured near the moment. Retrieve the livestream again for a fresh link. `null` when no image was saved, or when the recording was deleted. */
+  thumbnail_url: string | null;
   /** What happened on stream, in at most 60 characters. */
   title: string;
 }
@@ -142,7 +144,7 @@ export type LivestreamRecapMomentsList = Array<LivestreamRecapMoment>;
 /** `pending` while the recap is being generated and `ready` once it is. `unavailable` when the livestream has not ended, had no chat, or the recap could not be started. Retrieve the livestream again later while it is `pending`, or to retry a recap that could not be started. */
 export type LivestreamRecapStatus = "pending" | "ready" | "unavailable";
 export interface LivestreamRecap {
-  /** Chat activity during the livestream. `null` while `status` is `pending`, before the livestream ends, or when the recap could not be started. */
+  /** Chat activity during the livestream. Only callers with the `livestream:moderate` permission get it. `null` for other callers, while `status` is `pending`, before the livestream ends, or when the recap could not be started. */
   chat: LivestreamRecapChat | null;
   moments: LivestreamRecapMomentsList;
   /** `pending` while the recap is being generated and `ready` once it is. `unavailable` when the livestream has not ended, had no chat, or the recap could not be started. Retrieve the livestream again later while it is `pending`, or to retry a recap that could not be started. */
@@ -159,7 +161,7 @@ export interface Livestream {
   id: string;
   /** When the recording was pinned or last moved, as an ISO 8601 timestamp. Pinned livestreams are ordered by it, newest first. `null` when not pinned. */
   pinned_at: string | null;
-  /** Top moments AI picked from chat, and chat activity. Only `retrieve` returns it, and only to callers with the `livestream:moderate` permission. */
+  /** Top moments AI picked from chat, and chat activity. Only `retrieve` returns it. */
   recap?: LivestreamRecap | undefined;
   /** When the recording's first frame was captured, as an ISO 8601 timestamp. Offsets into the recording count from here, not from `started_at`. `null` until recording starts. */
   recording_started_at: string | null;
@@ -287,7 +289,7 @@ export const addLivestreamCoHost: API.OperationMethod<
 }));
 
 export type GetLivestreamError = Forbidden | NotFound | WhopOpError;
-/** Retrieve Livestream Retrieves a livestream by ID. Callers with the `livestream:moderate` permission also get its `recap`: the top moments AI picked from chat, and chat activity. */
+/** Retrieve Livestream Retrieves a livestream by ID, with a `recap` of the top moments AI picked from chat. Callers with the `livestream:moderate` permission also get the chat activity in its `recap`. */
 export const getLivestream: API.OperationMethod<
   GetLivestreamRequest,
   Livestream,
@@ -484,6 +486,7 @@ function __c3(j: number): any {
           end_offset_seconds: S.Number,
           message: __S(26, __c3, 2),
           offset_seconds: S.Number,
+          thumbnail_url: S.NullOr(S.String),
           title: S.String,
         }),
       ).annotate({ identifier: "LivestreamRecapMoment" });

@@ -39,6 +39,7 @@ export {
 
 // Bearer-REST protocol traits (sensitive strings, bare-payload responses).
 export {
+  BinaryResponse,
   SensitiveValue,
   RawResponse,
   RawResponseRoot,

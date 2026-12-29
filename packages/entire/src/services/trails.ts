@@ -992,6 +992,30 @@ export interface GetTrailBySlugRequest {
   /** readings keeps the legacy reading-only history; runs includes preserved cancellations and a kind discriminator on every entry. */
   agent_history?: GetTrailBySlugRequestAgentHistory | (string & {}) | undefined;
 }
+export interface ListChangeCheckpointsRequest {
+  /** Public repository ID: repo_ followed by the repository group ULID. */
+  repo_id: string;
+  /** Repository-local Change number */
+  number: string;
+  /** Checkpoints per page: default 30; values above 100 are clamped to 100. */
+  per_page?: number | undefined;
+  /** Opaque continuation from a previous page's next_cursor. */
+  cursor?: string | undefined;
+}
+export interface ChangeCheckpoint {
+  /** Checkpoint ID. */
+  checkpoint_id: string;
+}
+/** The page's checkpoints, in ascending checkpoint_id order. */
+export type ChangeCheckpointsResponseItemsList = Array<ChangeCheckpoint>;
+export interface ChangeCheckpointsResponse {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  /** The page's checkpoints, in ascending checkpoint_id order. */
+  items: ChangeCheckpointsResponseItemsList | null;
+  /** Continuation for the next page; present only while more checkpoints remain. */
+  next_cursor?: string | undefined;
+}
 export interface ListChangeLinkedBranchesRequest {
   /** Repo id: placement ULID or public repo_<group ULID> */
   repo_id: string;
@@ -1317,8 +1341,8 @@ export const createChange: API.OperationMethod<
   CreateChangeError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<CreateChangeRequest>,
-  output: __S(481, __c15, 1) as any as S.Schema<TrailCreateResponseBody>,
+  input: __S(480, __c15, 0) as any as S.Schema<CreateChangeRequest>,
+  output: __S(513, __c16, 1) as any as S.Schema<TrailCreateResponseBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1335,8 +1359,8 @@ export const createChangeCIPr: API.OperationMethod<
   CreateChangeCIPrError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<CreateChangeCIPrRequest>,
-  output: __S(576, __c18, 0) as any as S.Schema<TrailCIPrResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<CreateChangeCIPrRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<TrailCIPrResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1353,8 +1377,8 @@ export const createTrailBySlug: API.OperationMethod<
   CreateTrailBySlugError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<CreateTrailBySlugRequest>,
-  output: __S(481, __c15, 1) as any as S.Schema<TrailCreateResponseBody>,
+  input: __S(640, __c20, 0) as any as S.Schema<CreateTrailBySlugRequest>,
+  output: __S(513, __c16, 1) as any as S.Schema<TrailCreateResponseBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1371,8 +1395,8 @@ export const createTrailCIPrBySlug: API.OperationMethod<
   CreateTrailCIPrBySlugError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<CreateTrailCIPrBySlugRequest>,
-  output: __S(576, __c18, 0) as any as S.Schema<TrailCIPrResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<CreateTrailCIPrBySlugRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<TrailCIPrResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1389,8 +1413,8 @@ export const deleteChangeBranch: API.OperationMethod<
   DeleteChangeBranchError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<DeleteChangeBranchRequest>,
-  output: __S(673, __c21, 1) as any as S.Schema<DeleteChangeBranchResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<DeleteChangeBranchRequest>,
+  output: __S(705, __c22, 1) as any as S.Schema<DeleteChangeBranchResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1407,8 +1431,8 @@ export const getChange: API.OperationMethod<
   GetChangeError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<GetChangeRequest>,
-  output: __S(785, __c24, 17) as any as S.Schema<TrailDetailResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetChangeRequest>,
+  output: __S(817, __c25, 17) as any as S.Schema<TrailDetailResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1425,8 +1449,8 @@ export const getChangeStack: API.OperationMethod<
   GetChangeStackError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<GetChangeStackRequest>,
-  output: __S(836, __c26, 4) as any as S.Schema<TrailStackResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetChangeStackRequest>,
+  output: __S(868, __c27, 4) as any as S.Schema<TrailStackResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1443,8 +1467,8 @@ export const getChangeStats: API.OperationMethod<
   GetChangeStatsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<GetChangeStatsRequest>,
-  output: __S(868, __c27, 4) as any as S.Schema<TrailsStatsBody>,
+  input: __S(896, __c28, 0) as any as S.Schema<GetChangeStatsRequest>,
+  output: __S(900, __c28, 4) as any as S.Schema<TrailsStatsBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1462,7 +1486,7 @@ export const getTrailBySlug: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<GetTrailBySlugRequest>,
-  output: __S(785, __c24, 17) as any as S.Schema<TrailDetailResponse>,
+  output: __S(817, __c25, 17) as any as S.Schema<TrailDetailResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1470,6 +1494,34 @@ export const getTrailBySlug: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "GetTrailBySlug",
 }));
+
+export type ListChangeCheckpointsError = EntireOpError;
+/** List a Change's checkpoints **Accepted credentials:** User token, Plugin installation token. Lists the checkpoints of a Change: those with a verified link to a commit in the Change's commit range, as on the Change timeline, in ascending checkpoint_id order; no other sort order and no filter is supported. Unverified link claims are not read. Follow next_cursor until it is absent to get every checkpoint; anything that would leave the list incomplete is an error, never a short page. A 200 omits a checkpoint whose verified link exists but that has no stored checkpoint row yet: ask again later for one you expect. A checkpoint whose row exists is listed whatever its payload state, including pending, partial or failed, so a listed id does not promise a readable payload. The guarantee holds for a Change that does not change while you page: every page reads the Change's range again, so a push, rebase or new link between pages can be missed; start again from the first page. Retry 409 change_commits_incomplete, 502 and 503. Do not retry 400, 403, 404, 422, 409 change_commit_range_unavailable or 409 change_too_large unless the request or the Change has changed. A 500 may be retried but is not expected. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Also requires pull on a separate checkpoint-storage repository when configured; denial on that repository returns 404. Trails must be enabled. Send requests to the repository's primary API region. */
+export const listChangeCheckpoints: API.PaginatedOperationMethod<
+  ListChangeCheckpointsRequest,
+  ChangeCheckpointsResponse,
+  ListChangeCheckpointsError,
+  EntireOpContext,
+  ChangeCheckpoint
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(160, __c5, 0) as any as S.Schema<ListChangeCheckpointsRequest>,
+    output: __S(163, __c5, 3) as any as S.Schema<ChangeCheckpointsResponse>,
+    errors: [],
+    serviceErrors: EntireServiceErrors,
+    protocol: EntireCellProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListChangeCheckpoints",
+    pagination: {
+      inputToken: "cursor",
+      outputToken: "next_cursor",
+      items: "items",
+      pageSize: "per_page",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type ListChangeLinkedBranchesError = EntireOpError;
 /** Branches claimed by changes (repo_id addressing) Every branch claimed by any trail in the repository, regardless of status, addressed by opaque repo id. */
@@ -1479,8 +1531,8 @@ export const listChangeLinkedBranches: API.OperationMethod<
   ListChangeLinkedBranchesError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<ListChangeLinkedBranchesRequest>,
-  output: __S(161, __c5, 1) as any as S.Schema<TrailsLinkedBranchesBody>,
+  input: __S(192, __c6, 0) as any as S.Schema<ListChangeLinkedBranchesRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<TrailsLinkedBranchesBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1499,8 +1551,8 @@ export const listChanges: API.PaginatedOperationMethod<
   TrailListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(192, __c6, 0) as any as S.Schema<ListChangesRequest>,
-    output: __S(226, __c7, 2) as any as S.Schema<TrailsListResponse>,
+    input: __S(224, __c7, 0) as any as S.Schema<ListChangesRequest>,
+    output: __S(258, __c8, 2) as any as S.Schema<TrailsListResponse>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -1527,8 +1579,8 @@ export const listTrailsBySlug: API.PaginatedOperationMethod<
   TrailListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(256, __c8, 0) as any as S.Schema<ListTrailsBySlugRequest>,
-    output: __S(226, __c7, 2) as any as S.Schema<TrailsListResponse>,
+    input: __S(288, __c9, 0) as any as S.Schema<ListTrailsBySlugRequest>,
+    output: __S(258, __c8, 2) as any as S.Schema<TrailsListResponse>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -1553,8 +1605,8 @@ export const restoreChangeBranch: API.OperationMethod<
   RestoreChangeBranchError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<RestoreChangeBranchRequest>,
-  output: __S(289, __c9, 1) as any as S.Schema<TrailRestoreBranchResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<RestoreChangeBranchRequest>,
+  output: __S(321, __c10, 1) as any as S.Schema<TrailRestoreBranchResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1571,8 +1623,8 @@ export const updateChange: API.OperationMethod<
   UpdateChangeError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<UpdateChangeRequest>,
-  output: __S(353, __c11, 1) as any as S.Schema<TrailUpdateResponseBody>,
+  input: __S(352, __c11, 0) as any as S.Schema<UpdateChangeRequest>,
+  output: __S(385, __c12, 1) as any as S.Schema<TrailUpdateResponseBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1589,8 +1641,8 @@ export const updateChangeBranch: API.OperationMethod<
   UpdateChangeBranchError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<UpdateChangeBranchRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<TrailUpdateBranchResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<UpdateChangeBranchRequest>,
+  output: __S(417, __c13, 1) as any as S.Schema<TrailUpdateBranchResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1607,8 +1659,8 @@ export const updateTrailBySlug: API.OperationMethod<
   UpdateTrailBySlugError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<UpdateTrailBySlugRequest>,
-  output: __S(353, __c11, 1) as any as S.Schema<TrailUpdateResponseBody>,
+  input: __S(448, __c14, 0) as any as S.Schema<UpdateTrailBySlugRequest>,
+  output: __S(385, __c12, 1) as any as S.Schema<TrailUpdateResponseBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1736,6 +1788,41 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           repo_id: S.String.pipe(T.Label()),
+          number: S.String.pipe(T.Label()),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v1/repos/{repo_id}/changes/{number}/checkpoints",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListChangeCheckpointsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          checkpoint_id: S.String,
+        }),
+      ).annotate({ identifier: "ChangeCheckpoint" });
+    case 2:
+      return S.Array(__S(161, __c5, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          items: S.NullOr(__S(162, __c5, 2)),
+          next_cursor: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChangeCheckpointsResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          repo_id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1748,34 +1835,9 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(800, __c25, 0)),
+          items: S.NullOr(__S(832, __c26, 0)),
         }),
       ).annotate({ identifier: "TrailsLinkedBranchesBody" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          repo_id: S.String.pipe(T.Label()),
-          per_page: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          id: S.optional(__S(800, __c25, 0).pipe(T.Query())),
-          id_eq_: S.optional(__S(800, __c25, 0).pipe(T.Query("id[eq]"))),
-          id_ne_: S.optional(__S(800, __c25, 0).pipe(T.Query("id[ne]"))),
-          number: S.optional(__S(800, __c25, 0).pipe(T.Query())),
-          number_eq_: S.optional(__S(800, __c25, 0).pipe(T.Query("number[eq]"))),
-          number_ne_: S.optional(__S(800, __c25, 0).pipe(T.Query("number[ne]"))),
-          status: S.optional(__S(800, __c25, 0).pipe(T.Query())),
-          status_eq_: S.optional(__S(800, __c25, 0).pipe(T.Query("status[eq]"))),
-          status_ne_: S.optional(__S(800, __c25, 0).pipe(T.Query("status[ne]"))),
-          author: S.optional(__S(800, __c25, 0).pipe(T.Query())),
-          author_eq_: S.optional(__S(800, __c25, 0).pipe(T.Query("author[eq]"))),
-          author_ne_: S.optional(__S(800, __c25, 0).pipe(T.Query("author[ne]"))),
-          q: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/v1/repos/{repo_id}/changes", code: 200 })),
-      ).annotate({ identifier: "ListChangesRequest" });
   }
 }
 function __c7(j: number): any {
@@ -1783,8 +1845,33 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          author: __S(517, __c16, 5),
-          auto_merge: __S(518, __c16, 6),
+          repo_id: S.String.pipe(T.Label()),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          id: S.optional(__S(832, __c26, 0).pipe(T.Query())),
+          id_eq_: S.optional(__S(832, __c26, 0).pipe(T.Query("id[eq]"))),
+          id_ne_: S.optional(__S(832, __c26, 0).pipe(T.Query("id[ne]"))),
+          number: S.optional(__S(832, __c26, 0).pipe(T.Query())),
+          number_eq_: S.optional(__S(832, __c26, 0).pipe(T.Query("number[eq]"))),
+          number_ne_: S.optional(__S(832, __c26, 0).pipe(T.Query("number[ne]"))),
+          status: S.optional(__S(832, __c26, 0).pipe(T.Query())),
+          status_eq_: S.optional(__S(832, __c26, 0).pipe(T.Query("status[eq]"))),
+          status_ne_: S.optional(__S(832, __c26, 0).pipe(T.Query("status[ne]"))),
+          author: S.optional(__S(832, __c26, 0).pipe(T.Query())),
+          author_eq_: S.optional(__S(832, __c26, 0).pipe(T.Query("author[eq]"))),
+          author_ne_: S.optional(__S(832, __c26, 0).pipe(T.Query("author[ne]"))),
+          q: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v1/repos/{repo_id}/changes", code: 200 })),
+      ).annotate({ identifier: "ListChangesRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          author: __S(549, __c17, 5),
+          auto_merge: __S(550, __c17, 6),
           base: S.String,
           branch: S.NullOr(S.String),
           created_at: S.String,
@@ -1795,9 +1882,9 @@ function __c7(j: number): any {
           merged_base: S.optional(S.String),
           number: S.Number,
           original_branch: S.NullOr(S.String),
-          parent: S.optional(__S(519, __c16, 7)),
+          parent: S.optional(__S(551, __c17, 7)),
           ready_for_review: S.Boolean,
-          reviewers: S.NullOr(__S(521, __c16, 9)),
+          reviewers: S.NullOr(__S(553, __c17, 9)),
           status: S.String,
           title: S.String,
           updated_at: S.String,
@@ -1805,19 +1892,19 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "TrailListItem" });
     case 1:
-      return S.Array(__S(224, __c7, 0));
+      return S.Array(__S(256, __c8, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(225, __c7, 1)),
+          items: S.NullOr(__S(257, __c8, 1)),
           next_cursor: S.optional(S.String),
           total_count: S.Number,
         }),
       ).annotate({ identifier: "TrailsListResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1827,24 +1914,24 @@ function __c8(j: number): any {
           repo: S.String.pipe(T.Label()),
           per_page: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
-          id: S.optional(__S(800, __c25, 0).pipe(T.Query())),
-          id_eq_: S.optional(__S(800, __c25, 0).pipe(T.Query("id[eq]"))),
-          id_ne_: S.optional(__S(800, __c25, 0).pipe(T.Query("id[ne]"))),
-          number: S.optional(__S(800, __c25, 0).pipe(T.Query())),
-          number_eq_: S.optional(__S(800, __c25, 0).pipe(T.Query("number[eq]"))),
-          number_ne_: S.optional(__S(800, __c25, 0).pipe(T.Query("number[ne]"))),
-          status: S.optional(__S(800, __c25, 0).pipe(T.Query())),
-          status_eq_: S.optional(__S(800, __c25, 0).pipe(T.Query("status[eq]"))),
-          status_ne_: S.optional(__S(800, __c25, 0).pipe(T.Query("status[ne]"))),
-          author: S.optional(__S(800, __c25, 0).pipe(T.Query())),
-          author_eq_: S.optional(__S(800, __c25, 0).pipe(T.Query("author[eq]"))),
-          author_ne_: S.optional(__S(800, __c25, 0).pipe(T.Query("author[ne]"))),
+          id: S.optional(__S(832, __c26, 0).pipe(T.Query())),
+          id_eq_: S.optional(__S(832, __c26, 0).pipe(T.Query("id[eq]"))),
+          id_ne_: S.optional(__S(832, __c26, 0).pipe(T.Query("id[ne]"))),
+          number: S.optional(__S(832, __c26, 0).pipe(T.Query())),
+          number_eq_: S.optional(__S(832, __c26, 0).pipe(T.Query("number[eq]"))),
+          number_ne_: S.optional(__S(832, __c26, 0).pipe(T.Query("number[ne]"))),
+          status: S.optional(__S(832, __c26, 0).pipe(T.Query())),
+          status_eq_: S.optional(__S(832, __c26, 0).pipe(T.Query("status[eq]"))),
+          status_ne_: S.optional(__S(832, __c26, 0).pipe(T.Query("status[ne]"))),
+          author: S.optional(__S(832, __c26, 0).pipe(T.Query())),
+          author_eq_: S.optional(__S(832, __c26, 0).pipe(T.Query("author[eq]"))),
+          author_ne_: S.optional(__S(832, __c26, 0).pipe(T.Query("author[ne]"))),
           q: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/trails/{host}/{owner}/{repo}", code: 200 })),
       ).annotate({ identifier: "ListTrailsBySlugRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1869,7 +1956,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "TrailRestoreBranchResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1889,7 +1976,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "UpdateChangeRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1903,12 +1990,12 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          trail: __S(352, __c11, 0),
+          trail: __S(384, __c12, 0),
         }),
       ).annotate({ identifier: "TrailUpdateResponseBody" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1932,7 +2019,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "TrailUpdateBranchResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1958,7 +2045,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "UpdateTrailBySlugRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1975,13 +2062,13 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreateChangeRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          author: __S(517, __c16, 5),
-          auto_merge: __S(518, __c16, 6),
+          author: __S(549, __c17, 5),
+          auto_merge: __S(550, __c17, 6),
           base: S.String,
           body_document: __S(64, __c2, 0),
           branch: S.NullOr(S.String),
@@ -1994,9 +2081,9 @@ function __c15(j: number): any {
           merged_base: S.optional(S.String),
           number: S.Number,
           original_branch: S.NullOr(S.String),
-          parent: S.optional(__S(519, __c16, 7)),
+          parent: S.optional(__S(551, __c17, 7)),
           ready_for_review: S.Boolean,
-          reviewers: S.NullOr(__S(521, __c16, 9)),
+          reviewers: S.NullOr(__S(553, __c17, 9)),
           status: S.String,
           title: S.String,
           updated_at: S.String,
@@ -2008,12 +2095,12 @@ function __c15(j: number): any {
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           has_new_branch: S.Boolean,
-          trail: __S(480, __c15, 0),
+          trail: __S(512, __c16, 0),
         }),
       ).annotate({ identifier: "TrailCreateResponseBody" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2039,16 +2126,16 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "IdentityHandle" });
     case 3:
-      return S.Array(__S(514, __c16, 2));
+      return S.Array(__S(546, __c17, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           account_id: S.NullOr(S.String),
-          agent: S.optional(__S(512, __c16, 0)),
-          automation: S.optional(__S(513, __c16, 1)),
+          agent: S.optional(__S(544, __c17, 0)),
+          automation: S.optional(__S(545, __c17, 1)),
           avatar_url: S.NullOr(S.String),
           display_name: S.NullOr(S.String),
-          handles: S.NullOr(__S(515, __c16, 3)),
+          handles: S.NullOr(__S(547, __c17, 3)),
           kind: S.String,
           run_id: S.optional(S.String),
           username: S.optional(S.String),
@@ -2058,7 +2145,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          identity: __S(516, __c16, 4),
+          identity: __S(548, __c17, 4),
           login: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "TrailAuthor" });
@@ -2068,7 +2155,7 @@ function __c16(j: number): any {
           available: S.Boolean,
           enabled: S.Boolean,
           enabled_at: S.NullOr(S.String),
-          enabled_by: __S(517, __c16, 5),
+          enabled_by: __S(549, __c17, 5),
           source: S.NullOr(S.String),
           unavailable_reason: S.NullOr(S.String),
         }),
@@ -2091,17 +2178,17 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           actor_account_id: S.optional(S.String),
-          identity: __S(516, __c16, 4),
+          identity: __S(548, __c17, 4),
           is_approval_stale: S.optional(S.Boolean),
           login: S.String,
           status: S.String,
         }),
       ).annotate({ identifier: "TrailReviewer" });
     case 9:
-      return S.Array(__S(520, __c16, 8));
+      return S.Array(__S(552, __c17, 8));
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2118,7 +2205,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CreateChangeCIPrRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2129,7 +2216,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "TrailCIPrResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2148,7 +2235,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CreateTrailBySlugRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2167,7 +2254,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "CreateTrailCIPrBySlugRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2186,7 +2273,7 @@ function __c21(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteChangeBranchResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2200,7 +2287,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetChangeRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2212,16 +2299,16 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          approve: __S(736, __c23, 0),
-          create_ci_pr: __S(736, __c23, 0),
-          delete_branch: __S(736, __c23, 0),
-          edit_memories: __S(736, __c23, 0),
-          merge: __S(736, __c23, 0),
-          merge_with_bypass: __S(736, __c23, 0),
-          restore_branch: __S(736, __c23, 0),
-          set_auto_merge: __S(736, __c23, 0),
-          update_branch: __S(736, __c23, 0),
-          withdraw_approval: __S(736, __c23, 0),
+          approve: __S(768, __c24, 0),
+          create_ci_pr: __S(768, __c24, 0),
+          delete_branch: __S(768, __c24, 0),
+          edit_memories: __S(768, __c24, 0),
+          merge: __S(768, __c24, 0),
+          merge_with_bypass: __S(768, __c24, 0),
+          restore_branch: __S(768, __c24, 0),
+          set_auto_merge: __S(768, __c24, 0),
+          update_branch: __S(768, __c24, 0),
+          withdraw_approval: __S(768, __c24, 0),
         }),
       ).annotate({ identifier: "TrailDetailResponseActions" });
     case 2:
@@ -2236,7 +2323,7 @@ function __c23(j: number): any {
         S.Struct({
           id: S.String,
           name: S.String,
-          preset: __S(738, __c23, 2),
+          preset: __S(770, __c24, 2),
         }),
       ).annotate({ identifier: "TrailAgentRefJSON" });
     case 4:
@@ -2262,11 +2349,11 @@ function __c23(j: number): any {
           size_value: S.NullOr(S.String),
           summary: S.NullOr(S.String),
           updated_at: S.String,
-          verdicts: __S(740, __c23, 4),
+          verdicts: __S(772, __c24, 4),
         }),
       ).annotate({ identifier: "TrailAgentHistoryEntryJSON" });
     case 6:
-      return S.Array(__S(741, __c23, 5));
+      return S.Array(__S(773, __c24, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -2278,7 +2365,7 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           created_at: S.String,
-          error: __S(743, __c23, 7),
+          error: __S(775, __c24, 7),
           head_sha: S.NullOr(S.String),
           id: S.String,
           status: S.String,
@@ -2297,13 +2384,13 @@ function __c23(j: number): any {
           size_value: S.NullOr(S.String),
           summary: S.NullOr(S.String),
           updated_at: S.String,
-          verdicts: __S(740, __c23, 4),
+          verdicts: __S(772, __c24, 4),
         }),
       ).annotate({ identifier: "TrailAgentJSONReading" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          levels: S.optional(S.NullOr(__S(800, __c25, 0))),
+          levels: S.optional(S.NullOr(__S(832, __c26, 0))),
           polarity: S.String,
           value_type: S.String,
         }),
@@ -2311,17 +2398,17 @@ function __c23(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          agent: __S(739, __c23, 3),
-          history: S.NullOr(__S(742, __c23, 6)),
-          latest_run: __S(744, __c23, 8),
-          reading: __S(745, __c23, 9),
-          signal: __S(746, __c23, 10),
+          agent: __S(771, __c24, 3),
+          history: S.NullOr(__S(774, __c24, 6)),
+          latest_run: __S(776, __c24, 8),
+          reading: __S(777, __c24, 9),
+          signal: __S(778, __c24, 10),
           trend_delta: S.NullOr(S.Number),
           waiting_for: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "TrailAgentJSON" });
     case 12:
-      return S.Array(__S(747, __c23, 11));
+      return S.Array(__S(779, __c24, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -2338,7 +2425,7 @@ function __c23(j: number): any {
           environment: S.optional(S.String),
           environment_url: S.optional(S.String),
           external_updated_at: S.String,
-          group: S.optional(__S(749, __c23, 13)),
+          group: S.optional(__S(781, __c24, 13)),
           id: S.String,
           key: S.String,
           logs_url: S.optional(S.String),
@@ -2352,12 +2439,12 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "TrailDeployment" });
     case 15:
-      return S.Array(__S(750, __c23, 14));
+      return S.Array(__S(782, __c24, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
           availability: S.String,
-          items: S.NullOr(__S(751, __c23, 15)),
+          items: S.NullOr(__S(783, __c24, 15)),
           ready: S.Number,
           total: S.Number,
         }),
@@ -2373,7 +2460,7 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "CheckRunStep" });
     case 18:
-      return S.Array(__S(753, __c23, 17));
+      return S.Array(__S(785, __c24, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
@@ -2386,16 +2473,16 @@ function __c23(j: number): any {
           source: S.optional(S.String),
           started_at: S.NullOr(S.String),
           status: S.String,
-          steps: S.optional(S.NullOr(__S(754, __c23, 18))),
+          steps: S.optional(S.NullOr(__S(786, __c24, 18))),
         }),
       ).annotate({ identifier: "TrailCheckRunJSON" });
     case 20:
-      return S.Array(__S(755, __c23, 19));
+      return S.Array(__S(787, __c24, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
           availability: S.String,
-          runs: S.NullOr(__S(756, __c23, 20)),
+          runs: S.NullOr(__S(788, __c24, 20)),
         }),
       ).annotate({ identifier: "TrailMergeabilityResponseChecks" });
     case 22:
@@ -2416,7 +2503,7 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "ApprovalReviewer" });
     case 24:
-      return S.Array(__S(759, __c23, 23));
+      return S.Array(__S(791, __c24, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
@@ -2433,8 +2520,8 @@ function __c23(j: number): any {
           not_applicable_reason: S.optional(S.String),
           outcome: S.NullOr(S.String),
           rationale: S.NullOr(S.String),
-          reviewers: __S(760, __c23, 24),
-          runner_ids: __S(800, __c25, 0),
+          reviewers: __S(792, __c24, 24),
+          runner_ids: __S(832, __c26, 0),
           stale_reason: S.NullOr(S.String),
           state: S.optional(S.String),
           status: S.String,
@@ -2442,7 +2529,7 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "GateResult" });
     case 26:
-      return S.Array(__S(761, __c23, 25));
+      return S.Array(__S(793, __c24, 25));
     case 27:
       return S.suspend(() =>
         S.Struct({
@@ -2450,12 +2537,12 @@ function __c23(j: number): any {
           auto_merge_policy: S.String,
           behind_by: S.Number,
           bypass_policy: S.String,
-          checks: __S(757, __c23, 21),
+          checks: __S(789, __c24, 21),
           comparison_status: S.String,
           conflict_status: S.String,
           delete_branch_on_merge: S.NullOr(S.Boolean),
-          forge_merge_block: __S(758, __c23, 22),
-          gates: S.NullOr(__S(762, __c23, 26)),
+          forge_merge_block: __S(790, __c24, 22),
+          gates: S.NullOr(__S(794, __c24, 26)),
           head_sha: S.NullOr(S.String),
           mergeable: S.Boolean,
         }),
@@ -2474,7 +2561,7 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "TrailMonitorHistoryItemJSON" });
     case 29:
-      return S.Array(__S(764, __c23, 28));
+      return S.Array(__S(796, __c24, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
@@ -2490,10 +2577,10 @@ function __c23(j: number): any {
           evaluated_at_sha: S.NullOr(S.String),
           evaluating: S.Boolean,
           head_sha: S.NullOr(S.String),
-          history: S.NullOr(__S(765, __c23, 29)),
+          history: S.NullOr(__S(797, __c24, 29)),
           key: S.String,
           label: S.String,
-          last_failed_attempt: __S(766, __c23, 30),
+          last_failed_attempt: __S(798, __c24, 30),
           outcome: S.NullOr(S.String),
           percent_value: S.NullOr(S.Number),
           polarity: S.NullOr(S.String),
@@ -2509,10 +2596,10 @@ function __c23(j: number): any {
       ).annotate({ identifier: "TrailMonitorItemJSON" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(767, __c23, 31));
+      return S.Array(__S(799, __c24, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2526,7 +2613,7 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "TrailRunnerItemJSON" });
     case 2:
-      return S.Array(__S(769, __c24, 1));
+      return S.Array(__S(801, __c25, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2539,7 +2626,7 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "ChangeWorkflowClassifierJSON" });
     case 4:
-      return S.Array(__S(771, __c24, 3));
+      return S.Array(__S(803, __c25, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2556,75 +2643,75 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowAfterField" });
     case 7:
-      return S.Array(__S(774, __c24, 6));
+      return S.Array(__S(806, __c25, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(S.NullOr(__S(775, __c24, 7))),
+          fields: S.optional(S.NullOr(__S(807, __c25, 7))),
           outcome: S.optional(S.String),
           step: S.String,
         }),
       ).annotate({ identifier: "WorkflowAfterStep" });
     case 9:
-      return S.Array(__S(776, __c24, 8));
+      return S.Array(__S(808, __c25, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           match: S.String,
-          steps: S.NullOr(__S(777, __c24, 9)),
+          steps: S.NullOr(__S(809, __c25, 9)),
         }),
       ).annotate({ identifier: "WorkflowAfter" });
     case 11:
       return S.suspend(() =>
         S.Struct({
           description: S.String,
-          levels: S.optional(S.NullOr(__S(800, __c25, 0))),
+          levels: S.optional(S.NullOr(__S(832, __c26, 0))),
           name: S.String,
           polarity: S.optional(S.String),
           type: S.String,
         }),
       ).annotate({ identifier: "WorkflowOutputField" });
     case 12:
-      return S.Array(__S(779, __c24, 11));
+      return S.Array(__S(811, __c25, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          after: S.NullOr(__S(778, __c24, 10)),
-          history: S.NullOr(__S(742, __c23, 6)),
+          after: S.NullOr(__S(810, __c25, 10)),
+          history: S.NullOr(__S(774, __c24, 6)),
           id: S.String,
-          latest_run: S.NullOr(__S(744, __c23, 8)),
+          latest_run: S.NullOr(__S(776, __c24, 8)),
           name: S.String,
-          output: S.NullOr(__S(780, __c24, 12)),
-          reading: S.NullOr(__S(745, __c23, 9)),
-          skipped: S.NullOr(__S(773, __c24, 5)),
+          output: S.NullOr(__S(812, __c25, 12)),
+          reading: S.NullOr(__S(777, __c24, 9)),
+          skipped: S.NullOr(__S(805, __c25, 5)),
           state: S.String,
           trend_delta: S.NullOr(S.Number),
           waiting_for: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ChangeWorkflowStepJSON" });
     case 14:
-      return S.Array(__S(781, __c24, 13));
+      return S.Array(__S(813, __c25, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
           classifier_error: S.NullOr(S.String),
-          classifiers: S.NullOr(__S(772, __c24, 4)),
+          classifiers: S.NullOr(__S(804, __c25, 4)),
           id: S.String,
           name: S.String,
-          skipped: S.NullOr(__S(773, __c24, 5)),
-          steps: S.NullOr(__S(782, __c24, 14)),
+          skipped: S.NullOr(__S(805, __c25, 5)),
+          steps: S.NullOr(__S(814, __c25, 14)),
         }),
       ).annotate({ identifier: "ChangeWorkflowJSON" });
     case 16:
-      return S.Array(__S(783, __c24, 15));
+      return S.Array(__S(815, __c25, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          actions: __S(737, __c23, 1),
-          agents: S.NullOr(__S(748, __c23, 12)),
-          author: __S(517, __c16, 5),
-          auto_merge: __S(518, __c16, 6),
+          actions: __S(769, __c24, 1),
+          agents: S.NullOr(__S(780, __c24, 12)),
+          author: __S(549, __c17, 5),
+          auto_merge: __S(550, __c17, 6),
           base: S.String,
           base_missing: S.Boolean,
           base_sha: S.NullOr(S.String),
@@ -2634,7 +2721,7 @@ function __c24(j: number): any {
           code_changes: S.String,
           config_source: S.String,
           created_at: S.String,
-          deployments: S.optional(__S(752, __c23, 16)),
+          deployments: S.optional(__S(784, __c24, 16)),
           gh_pr_id: S.optional(S.Number),
           has_code_changes: S.Boolean,
           head_sha: S.NullOr(S.String),
@@ -2642,32 +2729,32 @@ function __c24(j: number): any {
           last_activity_at: S.String,
           lifecycle_sync: S.String,
           merge_base_sha: S.NullOr(S.String),
-          mergeability: __S(763, __c23, 27),
+          mergeability: __S(795, __c24, 27),
           merged_at: S.NullOr(S.String),
           merged_base: S.optional(S.String),
-          monitors: S.NullOr(__S(768, __c24, 0)),
+          monitors: S.NullOr(__S(800, __c25, 0)),
           number: S.Number,
           original_branch: S.NullOr(S.String),
-          parent: S.optional(__S(519, __c16, 7)),
+          parent: S.optional(__S(551, __c17, 7)),
           ready_for_review: S.Boolean,
-          reviewers: S.NullOr(__S(521, __c16, 9)),
-          runners: S.NullOr(__S(770, __c24, 2)),
+          reviewers: S.NullOr(__S(553, __c17, 9)),
+          runners: S.NullOr(__S(802, __c25, 2)),
           status: S.String,
           title: S.String,
           updated_at: S.String,
           url: S.optional(S.String),
-          workflows: S.NullOr(__S(784, __c24, 16)),
+          workflows: S.NullOr(__S(816, __c25, 16)),
         }),
       ).annotate({ identifier: "TrailDetailResponse" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2693,13 +2780,13 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "TrailStackPullRequestJSON" });
     case 2:
-      return S.Array(__S(833, __c26, 1));
+      return S.Array(__S(865, __c27, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           base: S.optional(S.String),
           position: S.Number,
-          pull_requests: S.NullOr(__S(834, __c26, 2)),
+          pull_requests: S.NullOr(__S(866, __c27, 2)),
           size: S.Number,
         }),
       ).annotate({ identifier: "TrailStackResponseStack" });
@@ -2707,13 +2794,13 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          stack: __S(835, __c26, 3),
+          stack: __S(867, __c27, 3),
           unavailable: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TrailStackResponse" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2734,13 +2821,13 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "TrailActivityDay" });
     case 2:
-      return S.Array(__S(865, __c27, 1));
+      return S.Array(__S(897, __c28, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           active: S.Number,
           created: S.Number,
-          daily: S.NullOr(__S(866, __c27, 2)),
+          daily: S.NullOr(__S(898, __c28, 2)),
           merged: S.Number,
         }),
       ).annotate({ identifier: "TrailsStatsBodyWindow" });
@@ -2753,7 +2840,7 @@ function __c27(j: number): any {
           merged: S.Number,
           open: S.Number,
           total: S.Number,
-          window: S.optional(__S(867, __c27, 3)),
+          window: S.optional(__S(899, __c28, 3)),
         }),
       ).annotate({ identifier: "TrailsStatsBody" });
   }

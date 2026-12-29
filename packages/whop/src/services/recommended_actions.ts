@@ -119,6 +119,25 @@ export interface RecommendedActionChangedResource {
 export type RecommendedActionWebsitePreviewChangedResourcesList =
   Array<RecommendedActionChangedResource>;
 export type RecommendedActionWebsitePreviewPagePathsList = Array<string>;
+export interface RecommendedActionSeoPage {
+  /** Description of the page in search results. `null` when the page has none. */
+  description: string | null;
+  /** Main heading of the page. `null` when the page has none. */
+  heading: string | null;
+  /** Number of images on the page with no alt text. */
+  images_missing_alt: number;
+  /** Title of the page in search results. `null` when the page has none. */
+  title: string | null;
+}
+export interface RecommendedActionSeoChange {
+  /** What search engines read on the drafted page. */
+  after: RecommendedActionSeoPage;
+  /** What search engines read on the live page. */
+  before: RecommendedActionSeoPage;
+  /** Path of the page, such as `/pricing`. */
+  path: string;
+}
+export type RecommendedActionWebsitePreviewSeoChangesList = Array<RecommendedActionSeoChange>;
 export interface RecommendedActionWebsitePreview {
   /** App ID of the website, prefixed `app_`. */
   app_id: string;
@@ -132,6 +151,7 @@ export interface RecommendedActionWebsitePreview {
   /** Flag key of the experiment the drafted build gates its change on. `null` when the change shows to every visitor. */
   flag_key: string | null;
   page_paths: RecommendedActionWebsitePreviewPagePathsList;
+  seo_changes: RecommendedActionWebsitePreviewSeoChangesList;
   /** Percentage of visitors who see the drafted build during the test, such as `50`. `null` when running the action publishes the drafted build to every visitor. */
   traffic_percent: number | null;
 }
@@ -347,6 +367,7 @@ export type RecommendedActionType =
   | "send_email_blast"
   | "test_revised_chat_automation"
   | "test_revised_email_automation"
+  | "test_revised_automation"
   | "request_card_update_after_failed_renewal"
   | "send_trial_ending_reminder"
   | "ask_why_subscribers_are_cancelling"
@@ -438,7 +459,7 @@ export interface RecommendedAction {
   type: RecommendedActionType;
   /** When the action was last updated, as an ISO 8601 timestamp. */
   updated_at: string;
-  /** The API calls the action makes when it runs. `null` while the action is `preparing`, or when it has no steps. */
+  /** The API calls the action makes when it runs. `null` while the action is `preparing`, when it was retired before that finished, or when it has no steps. */
   workflow: RecommendedActionWorkflow | null;
 }
 export interface ExecuteRecommendedActionRequest {
@@ -474,7 +495,7 @@ export type ListRecommendedActionsRequestStatusesList = Array<
 export type ListRecommendedActionsRequestOrder = "created_at" | "run_started_at" | "lift";
 export type ListRecommendedActionsRequestDirection = "asc" | "desc";
 export interface ListRecommendedActionsRequest {
-  /** Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read that has Economic Intelligence. An account credential gets its own account. */
+  /** Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read. An account credential gets its own account. */
   account_id?: string | undefined;
   /** Only actions in any of these statuses. Repeat the parameter to pass several. */
   statuses?: ListRecommendedActionsRequestStatusesList | undefined;
@@ -600,7 +621,7 @@ export const generateRecommendedActions: API.OperationMethod<
   span: "GenerateRecommendedActions",
 }));
 
-export type GetRecommendedActionError = Forbidden | NotFound | WhopOpError;
+export type GetRecommendedActionError = NotFound | WhopOpError;
 /** Retrieve Recommended Action Retrieves one recommended action. */
 export const getRecommendedAction: API.OperationMethod<
   GetRecommendedActionRequest,
@@ -610,7 +631,7 @@ export const getRecommendedAction: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<GetRecommendedActionRequest>,
   output: __S(21, __c2, 5) as any as S.Schema<RecommendedAction>,
-  errors: [Forbidden, NotFound],
+  errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
@@ -618,8 +639,8 @@ export const getRecommendedAction: API.OperationMethod<
   span: "GetRecommendedAction",
 }));
 
-export type ListRecommendedActionsError = BadRequest | Forbidden | NotFound | WhopOpError;
-/** List Recommended Actions Lists the actions Whop recommends for accounts with Economic Intelligence, newest first. */
+export type ListRecommendedActionsError = BadRequest | NotFound | WhopOpError;
+/** List Recommended Actions Lists recommended actions, newest first. */
 export const listRecommendedActions: API.PaginatedOperationMethod<
   ListRecommendedActionsRequest,
   ListRecommendedActionsResponse,
@@ -630,7 +651,7 @@ export const listRecommendedActions: API.PaginatedOperationMethod<
   () => ({
     input: __S(49, __c6, 1) as any as S.Schema<ListRecommendedActionsRequest>,
     output: __S(52, __c6, 4) as any as S.Schema<ListRecommendedActionsResponse>,
-    errors: [BadRequest, Forbidden, NotFound],
+    errors: [BadRequest, NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
     retry: Retry.Retry,
