@@ -848,3 +848,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-surrealdb-cloud.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/seqera/specs/spec-mirror-seqera"]
+	path = packages/seqera/specs/spec-mirror-seqera
+	url = https://github.com/distilled-mirror/spec-mirror-seqera.git
+	ignore = dirty
+	shallow = true
