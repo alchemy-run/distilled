@@ -200,6 +200,8 @@ export interface HyperdriveMtls {
   /** PostgreSQL accepts `require`, `verify-ca`, and `verify-full`. MySQL accepts `REQUIRED`, `VERIFY_CA`, and `VERIFY_IDENTITY`. The verify modes require a CA certificate; the require modes cannot be used with a CA certificate. */
   sslmode?: string | null | undefined;
 }
+/** Session variables for connections to the origin database. PostgreSQL interprets values according to the setting's type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, `"time_zone": "'+00:00'"`). Double an embedded single quote in a MySQL string literal; a backslash is treated as literal data. Keys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding. Omit to start with no options on create or to preserve existing options on replace or edit. A supplied object replaces the entire map; use `{}` to clear it. Null is not accepted for the map or its entries. Empty maps are omitted from responses. Do not include credentials or secrets in this field. Successful requests that supply startup options can include advisory messages in the top-level `messages` array. */
+export type HyperdriveOriginStartupOptions = { [key: string]: string | undefined };
 /** Specifies the URL scheme used to connect to your origin database. */
 export type HyperdriveScheme = "postgres" | "postgresql" | "mysql";
 export interface HyperdriveOriginFullPublicDatabase {
@@ -259,6 +261,8 @@ export interface CreateHyperdriveRequest {
   name?: string | undefined;
   /** The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database. Maximum allowed: 20 for free tier accounts, 100 for paid tier accounts. If not specified, defaults to 20 for free tier and 60 for paid tier. Certain Cloudflare-managed origins may be permitted a higher limit. Contact Cloudflare if you need a higher limit. */
   originConnectionLimit?: number | undefined;
+  /** Session variables for connections to the origin database. PostgreSQL interprets values according to the setting's type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, `"time_zone": "'+00:00'"`). Double an embedded single quote in a MySQL string literal; a backslash is treated as literal data. Keys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding. Omit to start with no options on create or to preserve existing options on replace or edit. A supplied object replaces the entire map; use `{}` to clear it. Null is not accepted for the map or its entries. Empty maps are omitted from responses. Do not include credentials or secrets in this field. Successful requests that supply startup options can include advisory messages in the top-level `messages` array. */
+  startupOptions?: HyperdriveOriginStartupOptions | undefined;
   integration?: unknown | null | undefined;
   /** Combines database connection fields with exactly one supported network location. */
   origin?: HyperdriveOriginFull | undefined;
@@ -347,6 +351,8 @@ export interface CreateHyperdriveResponse {
   originConnectionLimit?: number | null | undefined;
   /** Defines the last time the Hyperdrive connection pool was explicitly restarted via the restart endpoint. Omitted if the pool has never been explicitly restarted. */
   restartedOn?: string | null | undefined;
+  /** Session variables for connections to the origin database. PostgreSQL interprets values according to the setting's type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, `"time_zone": "'+00:00'"`). Double an embedded single quote in a MySQL string literal; a backslash is treated as literal data. Keys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding. Omit to start with no options on create or to preserve existing options on replace or edit. A supplied object replaces the entire map; use `{}` to clear it. Null is not accepted for the map or its entries. Empty maps are omitted from responses. Do not include credentials or secrets in this field. Successful requests that supply startup options can include advisory messages in the top-level `messages` array. */
+  startupOptions?: HyperdriveOriginStartupOptions | null | undefined;
 }
 export interface DeleteHyperdriveRequest {
   /** The Cloudflare account ID. */
@@ -417,6 +423,8 @@ export interface EditHyperdriveRequest {
   origin?: EditHyperdriveRequestOrigin | undefined;
   /** The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database. Maximum allowed: 20 for free tier accounts, 100 for paid tier accounts. If not specified, defaults to 20 for free tier and 60 for paid tier. Certain Cloudflare-managed origins may be permitted a higher limit. Contact Cloudflare if you need a higher limit. */
   originConnectionLimit?: number | undefined;
+  /** Session variables for connections to the origin database. PostgreSQL interprets values according to the setting's type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, `"time_zone": "'+00:00'"`). Double an embedded single quote in a MySQL string literal; a backslash is treated as literal data. Keys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding. Omit to start with no options on create or to preserve existing options on replace or edit. A supplied object replaces the entire map; use `{}` to clear it. Null is not accepted for the map or its entries. Empty maps are omitted from responses. Do not include credentials or secrets in this field. Successful requests that supply startup options can include advisory messages in the top-level `messages` array. */
+  startupOptions?: HyperdriveOriginStartupOptions | undefined;
 }
 export interface EditHyperdriveResponse {
   caching: HyperdriveCachingResponse;
@@ -438,6 +446,8 @@ export interface EditHyperdriveResponse {
   originConnectionLimit?: number | null | undefined;
   /** Defines the last time the Hyperdrive connection pool was explicitly restarted via the restart endpoint. Omitted if the pool has never been explicitly restarted. */
   restartedOn?: string | null | undefined;
+  /** Session variables for connections to the origin database. PostgreSQL interprets values according to the setting's type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, `"time_zone": "'+00:00'"`). Double an embedded single quote in a MySQL string literal; a backslash is treated as literal data. Keys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding. Omit to start with no options on create or to preserve existing options on replace or edit. A supplied object replaces the entire map; use `{}` to clear it. Null is not accepted for the map or its entries. Empty maps are omitted from responses. Do not include credentials or secrets in this field. Successful requests that supply startup options can include advisory messages in the top-level `messages` array. */
+  startupOptions?: HyperdriveOriginStartupOptions | null | undefined;
 }
 export interface GetHyperdriveRequest {
   /** The Cloudflare account ID. */
@@ -465,6 +475,8 @@ export interface GetHyperdriveResponse {
   originConnectionLimit?: number | null | undefined;
   /** Defines the last time the Hyperdrive connection pool was explicitly restarted via the restart endpoint. Omitted if the pool has never been explicitly restarted. */
   restartedOn?: string | null | undefined;
+  /** Session variables for connections to the origin database. PostgreSQL interprets values according to the setting's type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, `"time_zone": "'+00:00'"`). Double an embedded single quote in a MySQL string literal; a backslash is treated as literal data. Keys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding. Omit to start with no options on create or to preserve existing options on replace or edit. A supplied object replaces the entire map; use `{}` to clear it. Null is not accepted for the map or its entries. Empty maps are omitted from responses. Do not include credentials or secrets in this field. Successful requests that supply startup options can include advisory messages in the top-level `messages` array. */
+  startupOptions?: HyperdriveOriginStartupOptions | null | undefined;
 }
 export interface ListHyperdriveRequest {
   /** The Cloudflare account ID. */
@@ -494,6 +506,8 @@ export interface HyperdriveConfigResponseOutput {
   originConnectionLimit?: number | null | undefined;
   /** Defines the last time the Hyperdrive connection pool was explicitly restarted via the restart endpoint. Omitted if the pool has never been explicitly restarted. */
   restartedOn?: string | null | undefined;
+  /** Session variables for connections to the origin database. PostgreSQL interprets values according to the setting's type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, `"time_zone": "'+00:00'"`). Double an embedded single quote in a MySQL string literal; a backslash is treated as literal data. Keys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding. Omit to start with no options on create or to preserve existing options on replace or edit. A supplied object replaces the entire map; use `{}` to clear it. Null is not accepted for the map or its entries. Empty maps are omitted from responses. Do not include credentials or secrets in this field. Successful requests that supply startup options can include advisory messages in the top-level `messages` array. */
+  startupOptions?: HyperdriveOriginStartupOptions | null | undefined;
 }
 export type ListHyperdriveResponseResult = Array<HyperdriveConfigResponseOutput>;
 export interface ListHyperdriveResponse {
@@ -515,6 +529,8 @@ export interface ReplaceHyperdriveRequest {
   origin: HyperdriveOriginFull;
   /** The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database. Maximum allowed: 20 for free tier accounts, 100 for paid tier accounts. If not specified, defaults to 20 for free tier and 60 for paid tier. Certain Cloudflare-managed origins may be permitted a higher limit. Contact Cloudflare if you need a higher limit. */
   originConnectionLimit?: number | undefined;
+  /** Session variables for connections to the origin database. PostgreSQL interprets values according to the setting's type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, `"time_zone": "'+00:00'"`). Double an embedded single quote in a MySQL string literal; a backslash is treated as literal data. Keys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding. Omit to start with no options on create or to preserve existing options on replace or edit. A supplied object replaces the entire map; use `{}` to clear it. Null is not accepted for the map or its entries. Empty maps are omitted from responses. Do not include credentials or secrets in this field. Successful requests that supply startup options can include advisory messages in the top-level `messages` array. */
+  startupOptions?: HyperdriveOriginStartupOptions | undefined;
 }
 export interface ReplaceHyperdriveResponse {
   caching: HyperdriveCachingResponse;
@@ -536,6 +552,8 @@ export interface ReplaceHyperdriveResponse {
   originConnectionLimit?: number | null | undefined;
   /** Defines the last time the Hyperdrive connection pool was explicitly restarted via the restart endpoint. Omitted if the pool has never been explicitly restarted. */
   restartedOn?: string | null | undefined;
+  /** Session variables for connections to the origin database. PostgreSQL interprets values according to the setting's type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, `"time_zone": "'+00:00'"`). Double an embedded single quote in a MySQL string literal; a backslash is treated as literal data. Keys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding. Omit to start with no options on create or to preserve existing options on replace or edit. A supplied object replaces the entire map; use `{}` to clear it. Null is not accepted for the map or its entries. Empty maps are omitted from responses. Do not include credentials or secrets in this field. Successful requests that supply startup options can include advisory messages in the top-level `messages` array. */
+  startupOptions?: HyperdriveOriginStartupOptions | null | undefined;
 }
 export interface RestartHyperdriveRequest {
   /** The Cloudflare account ID. */
@@ -563,6 +581,8 @@ export interface RestartHyperdriveResponse {
   originConnectionLimit?: number | null | undefined;
   /** Defines the last time the Hyperdrive connection pool was explicitly restarted via the restart endpoint. Omitted if the pool has never been explicitly restarted. */
   restartedOn?: string | null | undefined;
+  /** Session variables for connections to the origin database. PostgreSQL interprets values according to the setting's type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, `"time_zone": "'+00:00'"`). Double an embedded single quote in a MySQL string literal; a backslash is treated as literal data. Keys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding. Omit to start with no options on create or to preserve existing options on replace or edit. A supplied object replaces the entire map; use `{}` to clear it. Null is not accepted for the map or its entries. Empty maps are omitted from responses. Do not include credentials or secrets in this field. Successful requests that supply startup options can include advisory messages in the top-level `messages` array. */
+  startupOptions?: HyperdriveOriginStartupOptions | null | undefined;
 }
 export type CreateHyperdriveError =
   | PrivateHostNotAllowed
@@ -794,15 +814,16 @@ function __c1(j: number): any {
           caching: __S(48, __c6, 0),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           id: S.String,
-          integration: S.optional(S.NullOr(__S(50, __c6, 2))),
+          integration: S.optional(S.NullOr(__S(51, __c6, 3))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           mtls: S.optional(S.NullOr(__S(49, __c6, 1))),
           name: S.String,
-          origin: __S(54, __c6, 6),
+          origin: __S(55, __c6, 7),
           originConnectionLimit: S.optional(
             S.NullOr(S.Number).pipe(T.Body("origin_connection_limit")),
           ),
           restartedOn: S.optional(S.NullOr(S.String).pipe(T.Body("restarted_on"))),
+          startupOptions: S.optional(S.NullOr(__S(50, __c6, 2)).pipe(T.Body("startup_options"))),
         }),
       ).annotate({ identifier: "HyperdriveConfigResponseOutput" });
     case 2:
@@ -828,6 +849,7 @@ function __c2(j: number): any {
           name: S.String,
           origin: __S(43, __c5, 3),
           originConnectionLimit: S.optional(S.Number.pipe(T.Body("origin_connection_limit"))),
+          startupOptions: S.optional(__S(50, __c6, 2).pipe(T.Body("startup_options"))),
         })
           .pipe(
             T.Http({
@@ -881,6 +903,7 @@ function __c4(j: number): any {
           mtls: S.optional(__S(49, __c6, 1)),
           name: S.optional(S.String),
           originConnectionLimit: S.optional(S.Number.pipe(T.Body("origin_connection_limit"))),
+          startupOptions: S.optional(__S(50, __c6, 2).pipe(T.Body("startup_options"))),
           integration: S.optional(S.NullOr(S.Unknown)),
           origin: S.optional(__S(43, __c5, 3)),
         })
@@ -953,6 +976,8 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "HyperdriveMtls" });
     case 2:
+      return S.Record(S.String, S.String);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           customDatabaseName: S.optional(S.NullOr(S.String).pipe(T.Body("custom_database_name"))),
@@ -963,7 +988,7 @@ function __c6(j: number): any {
           scheme: S.String,
         }),
       ).annotate({ identifier: "HyperdrivePlanetScaleIntegration" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           database: S.String,
@@ -973,7 +998,7 @@ function __c6(j: number): any {
           port: S.Number,
         }),
       ).annotate({ identifier: "HyperdriveOriginFullOutputPublicDatabase" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           database: S.String,
@@ -985,7 +1010,7 @@ function __c6(j: number): any {
       ).annotate({
         identifier: "HyperdriveOriginFullOutputAccessProtectedDatabaseBehindCloudflareTunnel",
       });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           database: S.String,
@@ -994,8 +1019,8 @@ function __c6(j: number): any {
           serviceId: S.String.pipe(T.Body("service_id")),
         }),
       ).annotate({ identifier: "HyperdriveOriginFullDatabaseReachableThroughAWorkersVPC" });
-    case 6:
-      return S.Union([__S(51, __c6, 3), __S(52, __c6, 4), __S(53, __c6, 5)]);
+    case 7:
+      return S.Union([__S(52, __c6, 4), __S(53, __c6, 5), __S(54, __c6, 6)]);
   }
 }
 function __c7(j: number): any {
@@ -1006,15 +1031,16 @@ function __c7(j: number): any {
           caching: __S(48, __c6, 0),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           id: S.String,
-          integration: S.optional(S.NullOr(__S(50, __c6, 2))),
+          integration: S.optional(S.NullOr(__S(51, __c6, 3))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           mtls: S.optional(S.NullOr(__S(49, __c6, 1))),
           name: S.String,
-          origin: __S(54, __c6, 6),
+          origin: __S(55, __c6, 7),
           originConnectionLimit: S.optional(
             S.NullOr(S.Number).pipe(T.Body("origin_connection_limit")),
           ),
           restartedOn: S.optional(S.NullOr(S.String).pipe(T.Body("restarted_on"))),
+          startupOptions: S.optional(S.NullOr(__S(50, __c6, 2)).pipe(T.Body("startup_options"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateHyperdriveResponse" });
   }
@@ -1088,6 +1114,7 @@ function __c9(j: number): any {
           name: S.optional(S.String),
           origin: S.optional(__S(77, __c9, 5)),
           originConnectionLimit: S.optional(S.Number.pipe(T.Body("origin_connection_limit"))),
+          startupOptions: S.optional(__S(50, __c6, 2).pipe(T.Body("startup_options"))),
         })
           .pipe(
             T.Http({
