@@ -10143,7 +10143,7 @@ export interface GetUsageSummaryRequest {
   start_month: string;
   /** Datetime in ISO-8601 format, UTC, precise to month: `[YYYY-MM]` for usage ending this month. */
   end_month?: string | undefined;
-  /** Include usage summaries for each sub-org. */
+  /** Include per-organization usage summaries. Includes the calling organization and its descendants. */
   include_org_details?: boolean | undefined;
   /** Boolean to specify whether to include accounts connected to the current account as partner customers in the Datadog partner network program. Defaults to `false`. */
   include_connected_accounts?: boolean | undefined;
@@ -13657,7 +13657,7 @@ export const getUsageLogsByIndex: API.OperationMethod<
 }));
 
 export type GetUsageSummaryError = BadRequest | Forbidden | DatadogOpError;
-/** Get usage across your account Get all usage across your account. For SDK users only: all fields on `UsageSummaryResponse`, `UsageSummaryDate`, and `UsageSummaryDateOrg` are accessible through each object's `additionalProperties` map. Existing typed-field getters are unchanged. New billing dimensions will not have typed-field getters. Use [Get available fields for usage summary](https://docs.datadoghq.com/api/latest/usage-metering/get-available-fields-for-usage-summary/) to enumerate every available key at each response level. This endpoint is only accessible for [parent-level organizations](https://docs.datadoghq.com/account_management/multi_organization/). */
+/** Get usage across your account Get all usage across your account. For SDK users only: all fields on `UsageSummaryResponse`, `UsageSummaryDate`, and `UsageSummaryDateOrg` are accessible through each object's `additionalProperties` map. Existing typed-field getters are unchanged. New billing dimensions will not have typed-field getters. Use [Get available fields for usage summary](https://docs.datadoghq.com/api/latest/usage-metering/get-available-fields-for-usage-summary/) to enumerate every available key at each response level. Requires the `usage_read` permission. Returns usage for the calling organization and its descendants, including when the calling organization is a child organization. Calling from a child organization does not grant access to its parent or siblings. */
 export const getUsageSummary: API.OperationMethod<
   GetUsageSummaryRequest,
   GetUsageSummaryResponse,
