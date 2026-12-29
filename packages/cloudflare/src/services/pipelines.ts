@@ -1921,7 +1921,7 @@ export const updatePipelineLegacy: API.OperationMethod<
   span: "UpdatePipelineLegacy",
 }));
 
-export type UpdatePipelineTablesError = CloudflareOpError;
+export type UpdatePipelineTablesError = PipelineNotExists | CloudflareOpError;
 /** Update Pipeline Tables Move a Pipeline to the latest version of every stream and sink it uses, such as after updating a Sink. A running Pipeline restarts on the latest versions from a final checkpoint; a paused or stopped Pipeline uses them once it starts. */
 export const updatePipelineTables: API.OperationMethod<
   UpdatePipelineTablesRequest,
@@ -1931,7 +1931,7 @@ export const updatePipelineTables: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(496, __c31, 0) as any as S.Schema<UpdatePipelineTablesRequest>,
   output: __S(306, __c19, 2) as any as S.Schema<UpdatePipelineTablesResponse>,
-  errors: [],
+  errors: [PipelineNotExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -1939,7 +1939,7 @@ export const updatePipelineTables: API.OperationMethod<
   span: "UpdatePipelineTables",
 }));
 
-export type UpdateSinkError = CloudflareOpError;
+export type UpdateSinkError = SinkNotFound | SinkAuthFailed | InvalidSinkConfig | CloudflareOpError;
 /** Update Sink Update a Sink's credentials or rolling policy, creating a new version of the Sink. Only `credentials` and `rolling_policy` (R2) or `token` and `rolling_policy` (Basin Catalog, including Sinks created with the legacy `r2_data_catalog` type) can be changed; omitted fields keep their current values. Secrets are never returned in responses. Pipelines that use the Sink keep their current version until they are moved to the latest one with Update Pipeline Tables. */
 export const updateSink: API.OperationMethod<
   UpdateSinkRequest,
@@ -1949,7 +1949,7 @@ export const updateSink: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(516, __c32, 4) as any as S.Schema<UpdateSinkRequest>,
   output: __S(370, __c23, 2) as any as S.Schema<UpdateSinkResponse>,
-  errors: [],
+  errors: [SinkNotFound, SinkAuthFailed, InvalidSinkConfig],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
