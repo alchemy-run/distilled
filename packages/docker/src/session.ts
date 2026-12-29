@@ -22,6 +22,7 @@ import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Url from "effect/http/Url";
 import * as Layer from "effect/Layer";
+import * as Num from "effect/Number";
 import * as Option from "effect/Option";
 import * as Pull from "effect/Pull";
 import * as Result from "effect/Result";
@@ -150,6 +151,8 @@ const openUpgrade = <I, O, E, R>(operation: API.OperationMethod<I, O, E, R>, inp
     return yield* response.upgrade.pipe(Effect.mapError(withoutCredentials));
   });
 
+const stdcopyChannels = ["stdin", "stdout", "stderr"] as const;
+
 // Read one stdcopy record per pull. Retain at most the current upstream
 // batch, eight header bytes and a single capped payload; do not collect
 // complete frames while the downstream reader is stopped.
@@ -177,8 +180,9 @@ const demultiplex = <E, R>(source: Stream.Stream<Uint8Array, E, R>) =>
             const bytes = payload;
             payload = undefined;
             payloadOffset = 0;
-            if (type === 3) return yield* new SessionError({ reason: "DaemonError" });
-            const channel = type === 0 ? "stdin" : type === 1 ? "stdout" : "stderr";
+            const channel = stdcopyChannels[type];
+            // The header already permits only 0–3; type 3 is a daemon error.
+            if (channel === undefined) return yield* new SessionError({ reason: "DaemonError" });
             return Arr.of<Output>({ channel, bytes });
           }
           if (chunkIndex >= chunks.length) {
@@ -193,7 +197,7 @@ const demultiplex = <E, R>(source: Stream.Stream<Uint8Array, E, R>) =>
             continue;
           }
           if (payload === undefined) {
-            const count = Math.min(header.length - headerOffset, chunk.length - chunkOffset);
+            const count = Num.min(header.length - headerOffset, chunk.length - chunkOffset);
             header.set(chunk.subarray(chunkOffset, chunkOffset + count), headerOffset);
             headerOffset += count;
             chunkOffset += count;
@@ -209,7 +213,7 @@ const demultiplex = <E, R>(source: Stream.Stream<Uint8Array, E, R>) =>
             payload = new Uint8Array(size);
             headerOffset = 0;
           } else {
-            const count = Math.min(payload.length - payloadOffset, chunk.length - chunkOffset);
+            const count = Num.min(payload.length - payloadOffset, chunk.length - chunkOffset);
             payload.set(chunk.subarray(chunkOffset, chunkOffset + count), payloadOffset);
             payloadOffset += count;
             chunkOffset += count;
