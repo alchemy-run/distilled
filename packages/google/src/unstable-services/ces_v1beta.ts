@@ -270,7 +270,7 @@ export interface ClientCertificateSettings {
   /** Optional. The name of the SecretManager secret version resource storing the passphrase to decrypt the private key. Should be left unset if the private key is not encrypted. Format: `projects/{project}/secrets/{secret}/versions/{version}` */
   passphrase?: string | undefined;
   /** Required. The name of the SecretManager secret version resource storing the private key encoded in PEM format. Format: `projects/{project}/secrets/{secret}/versions/{version}` */
-  privateKey?: Redacted.Redacted<string> | undefined;
+  privateKey?: string | undefined;
   /** Required. The TLS certificate encoded in PEM format. This string must include the begin header and end footer lines. */
   tlsCertificate?: string | undefined;
 }
@@ -1478,7 +1478,7 @@ export interface InstagramCredentials {
   /** Optional. The Conversation Profile ID to use for the deployment. */
   conversationProfileId?: string | undefined;
   /** Required. The Meta auth code provided by the embedded signup flow. */
-  authCode?: string | undefined;
+  authCode?: Redacted.Redacted<string> | undefined;
 }
 /** Ephemeral Meta credentials for WhatsApp native integration. */
 export interface WhatsAppCredentials {
@@ -1493,7 +1493,7 @@ export interface WhatsAppCredentials {
   /** Required. The phone number to register with WhatsApp. */
   phoneNumber?: string | undefined;
   /** Required. The Meta auth code provided by the embedded signup flow. */
-  authCode?: string | undefined;
+  authCode?: Redacted.Redacted<string> | undefined;
 }
 export type ExperimentConfigVersionReleaseStateEnum =
   | "STATE_UNSPECIFIED"
@@ -3548,7 +3548,7 @@ export interface EndUserAuthConfigOauth2JwtBearerConfig {
 /** Oauth 2.0 Authorization Code authentication configuration. */
 export interface EndUserAuthConfigOauth2AuthCodeConfig {
   /** Required. Oauth token parameter name to pass through. Must be in the format `$context.variables.`. */
-  oauthToken?: Redacted.Redacted<string> | undefined;
+  oauthToken?: string | undefined;
 }
 /** End-user authentication configuration used for Connection calls. The field values must be the names of context variables in the format `$context.variables.`. */
 export interface EndUserAuthConfig {
@@ -10256,7 +10256,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           passphrase: S.optional(S.String),
-          privateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          privateKey: S.optional(S.String),
           tlsCertificate: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClientCertificateSettings" });
@@ -12374,7 +12374,7 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           conversationProfileId: S.optional(S.String),
-          authCode: S.optional(S.String),
+          authCode: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "InstagramCredentials" });
     case 2:
@@ -12385,7 +12385,7 @@ function __c68(j: number): any {
           businessAccountId: S.optional(S.String),
           pin: S.optional(S.String),
           phoneNumber: S.optional(S.String),
-          authCode: S.optional(S.String),
+          authCode: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "WhatsAppCredentials" });
     case 3:
@@ -13724,7 +13724,7 @@ function __c102(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          oauthToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          oauthToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "EndUserAuthConfigOauth2AuthCodeConfig" });
     case 8:

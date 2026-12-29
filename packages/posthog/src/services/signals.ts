@@ -3699,7 +3699,7 @@ export type SourceFilterPreviewRecordFieldValuesValue =
   | string
   | number
   | SourceFilterPreviewRecordFieldValuesValueCase2List;
-/** Each catalog field's value for this record. A malformed value reads as null, or an empty array. */
+/** Each catalog field's value for this record. A malformed value reads as null, or an empty array. Empty for a scout run. */
 export type SourceFilterPreviewRecordFieldValuesMap = {
   [key: string]: SourceFilterPreviewRecordFieldValuesValue | null | undefined;
 };
@@ -3710,15 +3710,15 @@ export interface SourceFilterPreviewRecord {
   id: string;
   /** Short identifier people use for the record. */
   identifier: string | null;
-  /** The record's title. */
+  /** The record's title. Null for a scout run. */
   title: string | null;
-  /** Link to the record in the source. */
+  /** Link to the record in the source. Null for a scout run. */
   url: string | null;
   /** When the record was created, as emission reads it. */
   created_at: string | null;
   /** True when a field the expression uses holds a value that cannot be read, so the record never passes. */
   malformed: boolean;
-  /** Each catalog field's value for this record. A malformed value reads as null, or an empty array. */
+  /** Each catalog field's value for this record. A malformed value reads as null, or an empty array. Empty for a scout run. */
   field_values: SourceFilterPreviewRecordFieldValuesMap;
   /** For an excluded record, the conditions of the expression that the record does not pass, as written in the expression and in expression order. The conditions are the operands of a top-level AND, or the whole expression when it is one condition. A condition that reads a malformed value fails. Null for records that pass, and for every record when the expression's top level is OR or the expression has more than 8 conditions. */
   failed_conditions: SourceFilterPreviewRecordFailedConditionsList | null;
@@ -3734,7 +3734,7 @@ export interface SourceFilterPreviewResponse {
   error_start: number | null;
   /** 0-based character offset in `expression` just after the invalid part, so the part is `expression[error_start:error_end]`. Equal to `error_start` when the error is at one point, for example an expression that ends too early. Null when `error_start` is null. */
   error_end: number | null;
-  /** `ok` when the counts and records are filled in. `invalid_expression` when the expression cannot be saved. `not_connected` when the project has no syncing import for the source. `not_synced` when the import has not finished a first sync. `access_denied` when you cannot read the source's warehouse table. `incompatible_table` when the table does not have the columns the filter fields read. `query_failed` when the preview query did not run. * `ok` - ok * `invalid_expression` - invalid_expression * `not_connected` - not_connected * `not_synced` - not_synced * `access_denied` - access_denied * `incompatible_table` - incompatible_table * `query_failed` - query_failed */
+  /** `ok` when the counts and records are filled in. `invalid_expression` when the expression cannot be saved. `not_connected` when the project has no syncing import for the source, or every GitHub repository it imports is public, paused, or not checked in the last day. `not_synced` when the import has not finished a first sync. `access_denied` when you cannot read the source's warehouse table. `incompatible_table` when the table does not have the columns the filter fields read. `query_failed` when the preview query did not run. * `ok` - ok * `invalid_expression` - invalid_expression * `not_connected` - not_connected * `not_synced` - not_synced * `access_denied` - access_denied * `incompatible_table` - incompatible_table * `query_failed` - query_failed */
   status: SourceFilterPreviewStatusEnum;
   /** Why the status is not `ok`, when there is a reason. */
   error: string | null;

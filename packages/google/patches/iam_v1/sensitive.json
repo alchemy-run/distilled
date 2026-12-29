@@ -1,0 +1,10 @@
+{
+  "description": "`SignJwtResponse.signedJwt` is the signed service-account JWT, a bearer credential: the Discovery document describes it as \"Deprecated. [Migrate to Service Account Credentials API](https://cloud.google.com/iam/help/credentials/migrate-api). The signed JWT.\" The shared secret-name rule does not match `signedJwt`, so it stays a plain string; mark it sensitive. Docs: https://cloud.google.com/iam/docs/reference/rest/v1/projects.serviceAccounts/signJwt. Reported in #2980.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#SignJwtResponse/members/signedJwt/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

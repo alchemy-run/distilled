@@ -160,7 +160,7 @@ export interface SslConfig {
   /** Required. Input only. The x509 PEM-encoded certificate of the CA that signed the source database server's certificate. The replica will use this certificate to verify it's connecting to the right host. */
   caCertificate?: string | undefined;
   /** Input only. The unencrypted PKCS#1 or PKCS#8 PEM-encoded private key associated with the Client Certificate. If this field is used then the 'client_certificate' field is mandatory. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
 }
 /** Specifies connection parameters required specifically for MySQL databases. */
 export interface MySqlConnectionProfile {
@@ -2087,7 +2087,7 @@ function __c31(j: number): any {
           type: S.optional(S.String),
           clientCertificate: S.optional(S.String),
           caCertificate: S.optional(S.String),
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "SslConfig" });
     case 1:

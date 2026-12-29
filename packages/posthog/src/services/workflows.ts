@@ -360,6 +360,8 @@ export type HogFlowOutputVariablesItemMap = { [key: string]: string | undefined 
 export type HogFlowOutputVariablesList = Array<HogFlowOutputVariablesItemMap>;
 /** * `active` - Active * `paused` - Paused * `completed` - Completed */
 export type HogFlowScheduleStatusEnum = "active" | "paused" | "completed";
+/** * `not_started` - Not started * `unconfirmed` - Unconfirmed * `quota_limited` - Quota limited */
+export type HogFlowRunFailureReasonEnum = "not_started" | "unconfirmed" | "quota_limited";
 export interface HogFlowSchedule {
   id?: string | undefined;
   /** iCalendar RRULE string (e.g. 'FREQ=DAILY;INTERVAL=1'). Must produce occurrences at most once per hour. */
@@ -370,10 +372,14 @@ export interface HogFlowSchedule {
   timezone?: string | undefined;
   /** Variable value overrides merged with the workflow defaults on each run. */
   variables?: unknown | undefined;
-  /** active, paused, or completed (set once the RRULE's COUNT/UNTIL is exhausted). * `active` - Active * `paused` - Paused * `completed` - Completed */
+  /** active, paused, or completed. completed means the schedule has no runs left, not that its last run was sent: read last_run_missed_at for that. * `active` - Active * `paused` - Paused * `completed` - Completed */
   status?: HogFlowScheduleStatusEnum | undefined;
   /** Next scheduled fire time, computed by the scheduler. */
   next_run_at?: string | null | undefined;
+  /** When the latest run was due, if that run did not go out or PostHog can't confirm that it did. A missed run is not sent later. Null when the latest run started. */
+  last_run_missed_at: string | null;
+  /** Why the run at last_run_missed_at did not go out. not_started: a problem in PostHog kept it from starting in time. quota_limited: the project was over its workflows billing limit when the run was due. unconfirmed: PostHog lost contact while starting it, so check the workflow's logs before running it again. Null when the workflow could not take the run, for example because someone turned it off. * `not_started` - Not started * `unconfirmed` - Unconfirmed * `quota_limited` - Quota limited */
+  last_run_missed_reason: HogFlowRunFailureReasonEnum | null;
   created_at?: string | undefined;
   updated_at?: string | undefined;
 }
@@ -482,7 +488,7 @@ export interface CreateHogFlowsBatchJobRequest {
   project_id: string;
   /** A UUID string identifying this hog flow. */
   id: string;
-  /** Status of the batch run. waiting: the audience's cohort is still calculating. queued: the run is enrolling its audience. active: the whole audience was enrolled and some people's runs have not ended yet, for example while a step waits or sends wait behind a rate limit. Once every run has ended, the run becomes completed when no send errored, partially_failed when some sends errored, and failed when every send errored. failed also means the run could not enroll its audience. cancelled: someone stopped the run. A send errors when its step throws, for example on a template that does not render. Provider failures such as bounces are not errored sends; read them from the run's metrics. * `waiting` - Waiting * `queued` - Queued * `active` - Active * `completed` - Completed * `partially_failed` - Partially failed * `cancelled` - Cancelled * `failed` - Failed */
+  /** Status of the batch run. waiting: the audience's cohort is still calculating. queued: the run waits to start, or is enrolling its audience, so it has not finished sending. active: the whole audience was enrolled and some people's runs have not ended yet, for example while a step waits or sends wait behind a rate limit. Once every run has ended, the run becomes completed when no send errored, partially_failed when some sends errored, and failed when every send errored. failed also means the run never started, or stopped while it was enrolling its audience, so part of the audience may have got it. Nobody got it when failure_reason is not_started. cancelled: someone stopped the run. A send errors when its step throws, for example on a template that does not render. Provider failures such as bounces are not errored sends; read them from the run's metrics. * `waiting` - Waiting * `queued` - Queued * `active` - Active * `completed` - Completed * `partially_failed` - Partially failed * `cancelled` - Cancelled * `failed` - Failed */
   status?: HogFlowBatchJobStateEnum | (string & {}) | undefined;
   /** ID of the workflow this batch run belongs to. */
   hog_flow: string;
@@ -492,8 +498,10 @@ export interface CreateHogFlowsBatchJobRequest {
 export interface HogFlowBatchJob {
   /** ID of the batch run. */
   id: string;
-  /** Status of the batch run. waiting: the audience's cohort is still calculating. queued: the run is enrolling its audience. active: the whole audience was enrolled and some people's runs have not ended yet, for example while a step waits or sends wait behind a rate limit. Once every run has ended, the run becomes completed when no send errored, partially_failed when some sends errored, and failed when every send errored. failed also means the run could not enroll its audience. cancelled: someone stopped the run. A send errors when its step throws, for example on a template that does not render. Provider failures such as bounces are not errored sends; read them from the run's metrics. * `waiting` - Waiting * `queued` - Queued * `active` - Active * `completed` - Completed * `partially_failed` - Partially failed * `cancelled` - Cancelled * `failed` - Failed */
+  /** Status of the batch run. waiting: the audience's cohort is still calculating. queued: the run waits to start, or is enrolling its audience, so it has not finished sending. active: the whole audience was enrolled and some people's runs have not ended yet, for example while a step waits or sends wait behind a rate limit. Once every run has ended, the run becomes completed when no send errored, partially_failed when some sends errored, and failed when every send errored. failed also means the run never started, or stopped while it was enrolling its audience, so part of the audience may have got it. Nobody got it when failure_reason is not_started. cancelled: someone stopped the run. A send errors when its step throws, for example on a template that does not render. Provider failures such as bounces are not errored sends; read them from the run's metrics. * `waiting` - Waiting * `queued` - Queued * `active` - Active * `completed` - Completed * `partially_failed` - Partially failed * `cancelled` - Cancelled * `failed` - Failed */
   status?: HogFlowBatchJobStateEnum | undefined;
+  /** not_started: a problem in PostHog kept the run from starting in time, so nobody got it. unconfirmed: PostHog lost contact with the run before it started, so check who it reached before sending again. Null for every other failure, which can have reached part of the audience. * `not_started` - Not started * `unconfirmed` - Unconfirmed * `quota_limited` - Quota limited */
+  failure_reason: HogFlowRunFailureReasonEnum | null;
   /** ID of the workflow this batch run belongs to. */
   hog_flow: string;
   /** Audience snapshot the run fanned out to, taken from the workflow's batch trigger filters. */
@@ -1879,7 +1887,7 @@ export type SendCalendarFlowSchedulesList = Array<HogFlowSchedule>;
 export interface SendCalendarBatchJob {
   /** ID of the batch run. */
   id: string;
-  /** Status of the batch run. waiting: the audience's cohort is still calculating. queued: the run is enrolling its audience. active: the whole audience was enrolled and some people's runs have not ended yet, for example while a step waits or sends wait behind a rate limit. Once every run has ended, the run becomes completed when no send errored, partially_failed when some sends errored, and failed when every send errored. failed also means the run could not enroll its audience. cancelled: someone stopped the run. A send errors when its step throws, for example on a template that does not render. Provider failures such as bounces are not errored sends; read them from the run's metrics. * `waiting` - Waiting * `queued` - Queued * `active` - Active * `completed` - Completed * `partially_failed` - Partially failed * `cancelled` - Cancelled * `failed` - Failed */
+  /** Status of the batch run. waiting: the audience's cohort is still calculating. queued: the run waits to start, or is enrolling its audience, so it has not finished sending. active: the whole audience was enrolled and some people's runs have not ended yet, for example while a step waits or sends wait behind a rate limit. Once every run has ended, the run becomes completed when no send errored, partially_failed when some sends errored, and failed when every send errored. failed also means the run never started, or stopped while it was enrolling its audience, so part of the audience may have got it. Nobody got it when failure_reason is not_started. cancelled: someone stopped the run. A send errors when its step throws, for example on a template that does not render. Provider failures such as bounces are not errored sends; read them from the run's metrics. * `waiting` - Waiting * `queued` - Queued * `active` - Active * `completed` - Completed * `partially_failed` - Partially failed * `cancelled` - Cancelled * `failed` - Failed */
   status: HogFlowBatchJobStateEnum;
   /** When the batch run started. */
   created_at: string;
@@ -4911,6 +4919,8 @@ function __c52(j: number): any {
           variables: S.optional(S.Unknown),
           status: S.optional(S.String),
           next_run_at: S.optional(S.NullOr(S.String)),
+          last_run_missed_at: S.NullOr(S.String),
+          last_run_missed_reason: S.NullOr(S.String),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
         }),
@@ -5416,6 +5426,7 @@ function __c71(j: number): any {
         S.Struct({
           id: S.String,
           status: S.optional(S.String),
+          failure_reason: S.NullOr(S.String),
           hog_flow: S.String,
           filters: S.Unknown,
           variables: S.optional(S.Unknown),

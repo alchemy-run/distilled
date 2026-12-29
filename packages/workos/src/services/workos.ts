@@ -2762,7 +2762,7 @@ export interface CreatePortalSessionsControllerRequest {
   /** The ID of the user in your application the link is generated for. The link and any Admin Portal sessions started from it can later be revoked by this ID, for example when that user is deprovisioned from your application. */
   external_user_id?: string | undefined;
   /** The intent of the Admin Portal. - `sso` - Launch Admin Portal for creating SSO connections - `dsync` - Launch Admin Portal for creating Directory Sync connections - `audit_logs` - Launch Admin Portal for viewing Audit Logs - `log_streams` - Launch Admin Portal for creating Log Streams - `domain_verification` - Launch Admin Portal for Domain Verification - `certificate_renewal` - Launch Admin Portal for renewing SAML Certificates - `bring_your_own_key` - Launch Admin Portal for configuring Bring Your Own Key */
-  intent?: CreatePortalSessionsControllerRequestIntent | (string & {}) | undefined;
+  intent: CreatePortalSessionsControllerRequestIntent | (string & {});
   /** The email addresses of the IT contacts to grant access to the Admin Portal for the given organization. Accepts up to 20 emails. */
   it_contact_emails?: CreatePortalSessionsControllerRequestItContactEmailsList | undefined;
 }
@@ -8088,6 +8088,9 @@ export type RadarDetectionBotDetectionSignalSignal =
   | "anomalous_ip"
   | "excessive_domain_sign_ups"
   | "suspicious_browser_signals"
+  | "signals_missing"
+  | "signals_forged"
+  | "automated_browser"
   | "missing_device_fingerprint"
   | "suspicious_email_pattern"
   | "automated_client"
@@ -8107,6 +8110,9 @@ export type RadarDetectionEvidenceDetailsDecidedBy =
   | "anomalous_ip"
   | "excessive_domain_sign_ups"
   | "suspicious_browser_signals"
+  | "signals_missing"
+  | "signals_forged"
+  | "automated_browser"
   | "missing_device_fingerprint"
   | "suspicious_email_pattern"
   | "automated_client"
@@ -25496,7 +25502,7 @@ function __c349(j: number): any {
           success_url: S.optional(S.String),
           organization: S.optional(S.String),
           external_user_id: S.optional(S.String),
-          intent: S.optional(S.String),
+          intent: S.String,
           it_contact_emails: S.optional(__S(11424, __c357, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/portal/generate_link", code: 200 })),
       ).annotate({ identifier: "CreatePortalSessionsControllerRequest" });

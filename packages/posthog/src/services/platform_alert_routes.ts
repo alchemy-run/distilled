@@ -60,11 +60,24 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** * `equals` - Equals * `not_equals` - Does not equal * `matches` - Matches regex * `not_matches` - Does not match regex * `in` - Is one of */
+export type AlertRouteMatcherOperatorEnum =
+  | "equals"
+  | "not_equals"
+  | "matches"
+  | "not_matches"
+  | "in";
+/** The values the label can have when op is in, such as ["critical", "warning"]. Empty otherwise. */
+export type AlertRouteMatcherValuesList = Array<string>;
 export interface AlertRouteMatcher {
   /** Name of an alert label, such as team. */
   label: string;
-  /** The value the label must equal, such as checkout. */
-  value: string;
+  /** How the label is compared. matches and not_matches take a regular expression (RE2 syntax) that must match the whole value, and in takes a list of values. Defaults to equals. A label the alert does not have counts as empty, so not_equals and not_matches hold for it. * `equals` - Equals * `not_equals` - Does not equal * `matches` - Matches regex * `not_matches` - Does not match regex * `in` - Is one of */
+  op?: AlertRouteMatcherOperatorEnum | (string & {}) | undefined;
+  /** The value or regular expression to compare with, such as checkout. Required unless op is in. */
+  value?: string | undefined;
+  /** The values the label can have when op is in, such as ["critical", "warning"]. Empty otherwise. */
+  values?: AlertRouteMatcherValuesList | undefined;
 }
 /** Label conditions, all of which must hold for an alert to match. An empty list matches every alert in the project. */
 export type CreatePlatformAlertRouteRequestMatchersList = Array<AlertRouteMatcher>;
@@ -203,7 +216,7 @@ export const createPlatformAlertRoute: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreatePlatformAlertRouteRequest>,
-  output: __S(11, __c1, 3) as any as S.Schema<AlertRoute>,
+  output: __S(12, __c1, 4) as any as S.Schema<AlertRoute>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -275,7 +288,7 @@ export const updatePlatformAlertRoutesPartial: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<UpdatePlatformAlertRoutesPartialRequest>,
-  output: __S(11, __c1, 3) as any as S.Schema<AlertRoute>,
+  output: __S(12, __c1, 4) as any as S.Schema<AlertRoute>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -292,8 +305,8 @@ function __c0(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           receiver_id: S.String,
-          matchers: S.optional(__S(9, __c1, 1)),
-          event_kinds: S.optional(__S(10, __c1, 2)),
+          matchers: S.optional(__S(10, __c1, 2)),
+          event_kinds: S.optional(__S(11, __c1, 3)),
           enabled: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -308,23 +321,27 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           label: S.String,
-          value: S.String,
+          op: S.optional(S.String),
+          value: S.optional(S.String),
+          values: S.optional(__S(8, __c1, 0)),
         }),
       ).annotate({ identifier: "AlertRouteMatcher" });
-    case 1:
-      return S.Array(__S(8, __c1, 0));
     case 2:
-      return S.Array(S.String);
+      return S.Array(__S(9, __c1, 1));
     case 3:
+      return S.Array(S.String);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           receiver_id: S.String,
-          matchers: __S(9, __c1, 1),
-          event_kinds: __S(10, __c1, 2),
+          matchers: __S(10, __c1, 2),
+          event_kinds: __S(11, __c1, 3),
           enabled: S.Boolean,
         }),
       ).annotate({ identifier: "AlertRoute" });
@@ -369,7 +386,7 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          route: __S(11, __c1, 3),
+          route: __S(12, __c1, 4),
           receiver: __S(18, __c2, 2),
         }),
       ).annotate({ identifier: "AlertRouteMatch" });
@@ -396,7 +413,7 @@ function __c3(j: number): any {
         ),
       ).annotate({ identifier: "ListPlatformAlertRoutesRequest" });
     case 1:
-      return S.Array(__S(11, __c1, 3));
+      return S.Array(__S(12, __c1, 4));
     case 2:
       return S.suspend(() => __S(25, __c3, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListPlatformAlertRoutesResponse",
@@ -432,8 +449,8 @@ function __c5(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           receiver_id: S.optional(S.String),
-          matchers: S.optional(__S(9, __c1, 1)),
-          event_kinds: S.optional(__S(10, __c1, 2)),
+          matchers: S.optional(__S(10, __c1, 2)),
+          event_kinds: S.optional(__S(11, __c1, 3)),
           enabled: S.optional(S.Boolean),
         }).pipe(
           T.Http({

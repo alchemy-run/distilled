@@ -1501,7 +1501,7 @@ export interface CustomerEncryptionKey {
   /** Optional. The service account being used for the encryption request for the given KMS key. If absent, the Compute Engine default service account is used. */
   kmsKeyServiceAccount?: string | undefined;
   /** Optional. Specifies a 256-bit customer-supplied encryption key. */
-  rawKey?: string | undefined;
+  rawKey?: Redacted.Redacted<string> | undefined;
   /** Optional. RSA-wrapped 2048-bit customer-supplied encryption key to either encrypt or decrypt this resource. */
   rsaEncryptedKey?: string | undefined;
   /** Optional. The name of the encryption key that is stored in Google Cloud KMS. */
@@ -6775,7 +6775,7 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kmsKeyServiceAccount: S.optional(S.String),
-          rawKey: S.optional(S.String),
+          rawKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           rsaEncryptedKey: S.optional(S.String),
           kmsKeyName: S.optional(S.String),
         }),

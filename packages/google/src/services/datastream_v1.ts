@@ -137,7 +137,7 @@ export interface MysqlSslConfig {
   /** Input only. PEM-encoded certificate of the CA that signed the source database server's certificate. */
   caCertificate?: string | undefined;
   /** Optional. Input only. PEM-encoded private key associated with the Client Certificate. If this field is used then the 'client_certificate' and the 'ca_certificate' fields are mandatory. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
   /** Output only. Indicates whether the client_key field is set. */
   clientKeySet?: boolean | undefined;
   /** Output only. Indicates whether the ca_certificate field is set. */
@@ -290,7 +290,7 @@ export interface MongodbSslConfig {
   /** Output only. Indicates whether the client_key field is set. */
   clientKeySet?: boolean | undefined;
   /** Optional. Input only. PEM-encoded private key associated with the Client Certificate. If this field is used then the 'client_certificate' and the 'ca_certificate' fields are mandatory. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
   /** Output only. Indicates whether the ca_certificate field is set. */
   caCertificateSet?: boolean | undefined;
   /** Optional. Input only. PEM-encoded certificate that will be used by the replica to authenticate against the source database server. If this field is used then the 'client_key' and the 'ca_certificate' fields are mandatory. */
@@ -399,7 +399,7 @@ export interface SpannerProfile {
 /** Message represents the option where Datastream will enforce the encryption and authenticate the server identity as well as the client identity. ca_certificate, client_certificate and client_key must be set if user selects this option. */
 export interface ServerAndClientVerification {
   /** Optional. Input only. PEM-encoded private key associated with the client certificate. This value will be used during the SSL/TLS handshake, allowing the PostgreSQL server to authenticate the client's identity, i.e. identity of the Datastream. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
   /** Optional. The hostname mentioned in the Subject or SAN extension of the server certificate. If this field is not provided, the hostname in the server certificate is not validated. */
   serverCertificateHostname?: string | undefined;
   /** Required. Input only. PEM-encoded certificate used by the source database to authenticate the client identity (i.e., the Datastream's identity). This certificate is signed by either a root certificate trusted by the server or one or more intermediate certificates (which is stored with the leaf certificate) to link the this certificate to the trusted root certificate. */
@@ -3461,7 +3461,7 @@ function __c32(j: number): any {
           clientCertificate: S.optional(S.String),
           clientCertificateSet: S.optional(S.Boolean),
           caCertificate: S.optional(S.String),
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           clientKeySet: S.optional(S.Boolean),
           caCertificateSet: S.optional(S.Boolean),
         }),
@@ -3585,7 +3585,7 @@ function __c32(j: number): any {
           secretManagerStoredClientKey: S.optional(S.String),
           serverCertificateHostname: S.optional(S.String),
           clientKeySet: S.optional(S.Boolean),
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           caCertificateSet: S.optional(S.Boolean),
           clientCertificate: S.optional(S.String),
           clientCertificateSet: S.optional(S.Boolean),
@@ -3673,7 +3673,7 @@ function __c32(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           serverCertificateHostname: S.optional(S.String),
           clientCertificate: S.optional(S.String),
           caCertificate: S.optional(S.String),

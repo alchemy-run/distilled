@@ -4657,7 +4657,7 @@ export interface GetTeamsDataFreshnessRequest {
   id: string;
 }
 /** * `never` - never * `live` - live * `stale` - stale */
-export type FreshnessEnum = "never" | "live" | "stale";
+export type DataFreshnessProjectFreshnessEnum = "never" | "live" | "stale";
 export interface DataFreshnessSource {
   /** The product this timestamp is about, as a `ProductKey` (e.g. `session_replay`, `logs`). Not an enum: products declare their own data sources, so the set grows without an API change. */
   data_source: string;
@@ -4670,7 +4670,7 @@ export interface DataFreshnessProject {
   /** ID of the project this freshness verdict is for. */
   team_id: number;
   /** `live` if data of any kind arrived within `quiet_after_days`, `stale` if none did, `never` if the project has never ingested anything at all. * `never` - never * `live` - live * `stale` - stale */
-  freshness: FreshnessEnum;
+  freshness: DataFreshnessProjectFreshnessEnum;
   /** When data of any kind last reached the project, or null if nothing arrived within the lookback window. */
   last_data_at: string | null;
   /** Per-source breakdown, most recently active first. */

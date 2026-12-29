@@ -2588,7 +2588,7 @@ export interface MasterAuth {
   /** Output only. Base64-encoded public certificate that is the root of trust for the cluster. */
   clusterCaCertificate?: string | undefined;
   /** Output only. Base64-encoded private key used by clients to authenticate to the cluster endpoint. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
 }
 /** Configuration for scheduled upgrades on the cluster. */
 export interface ScheduleUpgradeConfig {
@@ -7236,7 +7236,7 @@ function __c20(j: number): any {
           username: S.optional(S.String),
           clientCertificateConfig: S.optional(__S(640, __c20, 0)),
           clusterCaCertificate: S.optional(S.String),
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "MasterAuth" });
   }

@@ -1584,7 +1584,7 @@ export interface CustomerEncryptionKey {
   /** Optional. RSA-wrapped 2048-bit customer-supplied encryption key to either encrypt or decrypt this resource. */
   rsaEncryptedKey?: string | undefined;
   /** Optional. Specifies a 256-bit customer-supplied encryption key. */
-  rawKey?: string | undefined;
+  rawKey?: Redacted.Redacted<string> | undefined;
   /** Optional. The name of the encryption key that is stored in Google Cloud KMS. */
   kmsKeyName?: string | undefined;
 }
@@ -7118,7 +7118,7 @@ function __c40(j: number): any {
         S.Struct({
           kmsKeyServiceAccount: S.optional(S.String),
           rsaEncryptedKey: S.optional(S.String),
-          rawKey: S.optional(S.String),
+          rawKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           kmsKeyName: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomerEncryptionKey" });

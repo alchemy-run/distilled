@@ -2234,7 +2234,7 @@ export interface MasterAuth {
   /** Output only. Base64-encoded public certificate used by clients to authenticate to the cluster endpoint. Issued only if client_certificate_config is set. */
   clientCertificate?: string | undefined;
   /** Output only. Base64-encoded private key used by clients to authenticate to the cluster endpoint. */
-  clientKey?: string | undefined;
+  clientKey?: Redacted.Redacted<string> | undefined;
 }
 export type ControlPlaneEgressModeEnum = "MODE_UNSPECIFIED" | "VIA_CONTROL_PLANE" | "NONE";
 /** ControlPlaneEgress defines the settings needed to enable control plane egress control. */
@@ -7799,7 +7799,7 @@ function __c21(j: number): any {
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           clientCertificateConfig: S.optional(__S(672, __c21, 0)),
           clientCertificate: S.optional(S.String),
-          clientKey: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "MasterAuth" });
   }

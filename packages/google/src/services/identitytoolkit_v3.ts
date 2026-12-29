@@ -718,7 +718,7 @@ export interface IdentitytoolkitRelyingpartyUploadAccountRequest {
   /** Memory cost for hash calculation. Used by scrypt similar algorithms. */
   memoryCost?: number | undefined;
   /** The key for to hash the password. */
-  signerKey?: string | undefined;
+  signerKey?: Redacted.Redacted<string> | undefined;
   /** If true, backend will do sanity check(including duplicate email and federated id) when uploading account. */
   sanityCheck?: boolean | undefined;
   dkLen?: number | undefined;
@@ -1814,7 +1814,7 @@ function __c10(j: number): any {
           cpuMemCost: S.optional(S.Number),
           rounds: S.optional(S.Number),
           memoryCost: S.optional(S.Number),
-          signerKey: S.optional(S.String),
+          signerKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           sanityCheck: S.optional(S.Boolean),
           dkLen: S.optional(S.Number),
           allowOverwrite: S.optional(S.Boolean),
