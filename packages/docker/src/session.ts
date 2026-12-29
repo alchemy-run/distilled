@@ -181,7 +181,7 @@ const demultiplex = <E, R>(source: Stream.Stream<Uint8Array, E, R>) =>
             payload = undefined;
             payloadOffset = 0;
             const channel = stdcopyChannels[type];
-            // The header already permits only 0–3; type 3 is a daemon error.
+            // The header already permits only 0-3; type 3 is a daemon error.
             if (channel === undefined) return yield* new SessionError({ reason: "DaemonError" });
             return Arr.of<Output>({ channel, bytes });
           }
@@ -305,7 +305,7 @@ export const attach = ({
   );
 
 /** Consume output once. EOF is not evidence of an exec's exit status. */
-export const output = () => Stream.unwrap(Session.use((session) => Effect.succeed(session.output)));
+export const output = () => Stream.unwrap(Session.useSync((session) => session.output));
 
 /** Write stdin bytes, or a UTF-8 string. */
 export const write = (input: { readonly data: string | Uint8Array }) =>
