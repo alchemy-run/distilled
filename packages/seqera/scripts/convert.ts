@@ -47,48 +47,6 @@ const toPascal = (slug: string): string =>
 
 const fullSpec: any = parse(fs.readFileSync(specPath, "utf-8"), { maxAliasCount: -1 });
 
-// ---- Discriminated bases -----------------------------------------------------
-/**
- * Leave each discriminated hierarchy to the shared converter's
- * `unionizeDiscriminators`, which reads a base with a `discriminator.mapping`
- * and subtypes that extend it.
- *
- * Seqera's document describes a hierarchy twice: the base (`ComputeConfig`,
- * `SecurityKeys`) also lists the subtypes in a `oneOf`, and each subtype is
- * `allOf: [base, ...]`. Read literally that is a cycle, and every subtype gets
- * the members of all the others. So, for a base whose mapped subtypes extend
- * it:
- *
- *   - its `oneOf` goes; the mapping names the same subtypes;
- *   - a mapped subtype that extends another mapped one (`EksComputeConfig`
- *     extends `K8sComputeConfig`) takes that one's `allOf` entries, so both
- *     stay cases of the union.
- */
-const untangleDiscriminators = (schemas: Record<string, any>) => {
-  const nameOf = (ref: unknown): string | undefined =>
-    typeof ref === "string" ? ref.split("/").pop() : undefined;
-  const parents = (name: string): string[] =>
-    (schemas[name]?.allOf ?? []).flatMap((entry: any) => nameOf(entry.$ref) ?? []);
-  const extendsBase = (name: string, base: string): boolean =>
-    parents(name).some((parent) => parent === base || extendsBase(parent, base));
-
-  for (const [base, schema] of Object.entries(schemas)) {
-    if (!Array.isArray(schema.oneOf) || schema.discriminator?.mapping === undefined) continue;
-    const mapped = new Set(Object.values(schema.discriminator.mapping).map(nameOf));
-    if (![...mapped].every((name) => name !== undefined && extendsBase(name, base))) continue;
-    delete schema.oneOf;
-
-    const ownEntries = (name: string): any[] =>
-      schemas[name].allOf.flatMap((entry: any) => {
-        const parent = nameOf(entry.$ref);
-        return parent !== undefined && mapped.has(parent) ? ownEntries(parent) : [entry];
-      });
-    const flattened = [...mapped].map((name) => [name!, ownEntries(name!)] as const);
-    for (const [name, allOf] of flattened) schemas[name].allOf = allOf;
-  }
-};
-untangleDiscriminators(fullSpec.components.schemas);
-
 // ---- Bucket operations by tag ------------------------------------------------
 const tagBuckets = new Map<string, Record<string, Record<string, unknown>>>();
 for (const [route, pathItem] of Object.entries<Record<string, any>>(fullSpec.paths)) {

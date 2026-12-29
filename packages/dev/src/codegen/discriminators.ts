@@ -23,14 +23,21 @@
  *     `allOf` `$ref` to them, which also breaks the subtype → base → subtype
  *     cycle the union would create. Other `allOf` entries (Azure's
  *     `TrackedResource`) stay `$ref`s;
- *   • the discriminator member of each arm is pinned to the arm's key
- *     (`enum: [key]`), so the arms are distinguishable in TypeScript;
+ *   • the discriminator member of each arm is pinned to the keys its mapping
+ *     gives the arm (`enum: [key]`), so the arms are distinguishable in
+ *     TypeScript;
  *   • an inline copy of a discriminated schema with a mapping (a property
  *     that repeats the base instead of `$ref`ing it), anywhere in the
  *     document, becomes `oneOf` over its mapping targets, including one
  *     inside an arm's own members;
  *   • an inline `enum` member of a base is hoisted to a `<Base><Member>`
  *     component the arms share, so it converts once and not once per arm.
+ *
+ * Some documents describe one hierarchy both ways: the base has a mapping and
+ * a `oneOf` over the same subtypes that extend it (MongoDB Atlas's
+ * `CloudProviderContainer`, Seqera's `ComputeConfig`). Read literally that is a
+ * cycle which gives every subtype the members of all the others, so the `oneOf`
+ * is dropped and the mapping makes the union.
  *
  * A mapping target that is not a subtype of the base (Okta's
  * `CreateOrUpdatePolicy` maps to the `Policy` subtypes, MongoDB Atlas maps to
@@ -47,7 +54,7 @@ export interface DiscriminatorStats {
   readonly unions: number;
   /** Subtypes rewritten with their ancestors' members inline. */
   readonly subtypes: number;
-  /** Arms whose discriminator two mappings give different keys (the first is kept). */
+  /** Arms whose discriminator two mappings give different keys (the first mapping's are kept). */
   readonly conflicts: readonly string[];
 }
 
@@ -67,6 +74,75 @@ const mappingOf = (node: Json): Record<string, unknown> | undefined =>
   isObject(node?.discriminator) && isObject(node.discriminator.mapping)
     ? node.discriminator.mapping
     : undefined;
+
+/** The component a `$ref` or mapping value names, if the document has it. */
+const schemaNameOf = (
+  ref: unknown,
+  prefix: string,
+  schemas: Record<string, Json>,
+): string | undefined => {
+  if (typeof ref !== "string") return undefined;
+  const name = ref.startsWith(prefix)
+    ? ref.slice(prefix.length).replace(/~1/g, "/").replace(/~0/g, "~")
+    : ref.includes("/") || ref.includes("#")
+      ? undefined
+      : ref; // OpenAPI allows a bare schema name as a mapping value
+  return name !== undefined && name in schemas ? name : undefined;
+};
+
+const allOfOf = (node: Json): Json[] => (Array.isArray(node?.allOf) ? node.allOf : []);
+
+/**
+ * The bases whose `oneOf` repeats the subtypes that extend them, each with its
+ * mapping targets.
+ */
+const repeatedUnions = (
+  schemas: Record<string, Json>,
+  nameOf: (ref: unknown) => string | undefined,
+): Map<string, Set<string>> => {
+  const extendsBase = (name: string, base: string, seen = new Set<string>()): boolean => {
+    if (seen.has(name)) return false;
+    seen.add(name);
+    return allOfOf(schemas[name]).some((entry) => {
+      const parent = nameOf(entry?.$ref);
+      return parent !== undefined && (parent === base || extendsBase(parent, base, seen));
+    });
+  };
+  const out = new Map<string, Set<string>>();
+  for (const [base, schema] of Object.entries(schemas)) {
+    const mapping = mappingOf(schema);
+    if (!Array.isArray(schema?.oneOf) || mapping === undefined) continue;
+    const mapped = new Set(Object.values(mapping).map(nameOf));
+    const arms = schema.oneOf.map((arm: Json) => nameOf(arm?.$ref));
+    if (mapped.size === 0 || !arms.every((arm: string | undefined) => mapped.has(arm))) continue;
+    if (![...mapped].every((name) => name !== undefined && extendsBase(name, base))) continue;
+    out.set(base, mapped as Set<string>);
+  }
+  return out;
+};
+
+/**
+ * Drop the `oneOf` of every {@link repeatedUnions} base. A subtype that extends
+ * another subtype of the same mapping (Seqera's `EksComputeConfig` extends
+ * `K8sComputeConfig`) takes that one's `allOf` entries, so both stay arms.
+ */
+const dropRepeatedUnions = (
+  schemas: Record<string, Json>,
+  nameOf: (ref: unknown) => string | undefined,
+  repeated: Map<string, Set<string>>,
+): void => {
+  for (const [base, mapped] of repeated) {
+    delete schemas[base].oneOf;
+    const entriesOf = (name: string, stack: ReadonlySet<string>): Json[] =>
+      allOfOf(schemas[name]).flatMap((entry) => {
+        const parent = nameOf(entry?.$ref);
+        if (parent === undefined || !mapped.has(parent)) return [entry];
+        return stack.has(parent) ? [] : entriesOf(parent, new Set([...stack, parent]));
+      });
+    const flattened = [...mapped].map((name) => [name, entriesOf(name, new Set([name]))] as const);
+    for (const [name, allOf] of flattened) schemas[name].allOf = allOf;
+  }
+};
 
 /** Keys that hold example data, never schemas. */
 const NON_SCHEMA_KEYS = new Set(["example", "examples", "x-ms-examples", "enum"]);
@@ -103,21 +179,17 @@ export const unionizeDiscriminators = (
   const input = spec as Json;
   const swagger = isObject(input) && input.swagger !== undefined;
   const inputSchemas = swagger ? input?.definitions : input?.components?.schemas;
-  if (!isObject(inputSchemas) || !hasDiscriminator(input)) return none;
+  if (!isObject(inputSchemas)) return none;
+
+  const prefix = swagger ? "#/definitions/" : "#/components/schemas/";
+  const refTo = (name: string) => ({ $ref: `${prefix}${name}` });
+  const repeated = repeatedUnions(inputSchemas, (ref) => schemaNameOf(ref, prefix, inputSchemas));
+  if (repeated.size === 0 && !hasDiscriminator(input)) return none;
 
   const doc = structuredClone(input);
   const schemas: Record<string, Json> = swagger ? doc.definitions : doc.components.schemas;
-  const prefix = swagger ? "#/definitions/" : "#/components/schemas/";
-  const refTo = (name: string) => ({ $ref: `${prefix}${name}` });
-  const nameOf = (ref: unknown): string | undefined => {
-    if (typeof ref !== "string") return undefined;
-    const name = ref.startsWith(prefix)
-      ? ref.slice(prefix.length).replace(/~1/g, "/").replace(/~0/g, "~")
-      : ref.includes("/") || ref.includes("#")
-        ? undefined
-        : ref; // OpenAPI allows a bare schema name as a mapping value
-    return name !== undefined && name in schemas ? name : undefined;
-  };
+  const nameOf = (ref: unknown): string | undefined => schemaNameOf(ref, prefix, schemas);
+  dropRepeatedUnions(schemas, nameOf, repeated);
 
   // --- the inheritance graph (component `allOf` $refs) ---------------------
   const children = new Map<string, string[]>();
@@ -176,17 +248,19 @@ export const unionizeDiscriminators = (
   }
 
   // --- discriminator keys ----------------------------------------------------
-  // `pins[arm]`: discriminator property → the value that selects the arm.
+  // `pins[arm]`: discriminator property → the values that select the arm.
   // Explicit mappings first (component bases and inline copies), then
   // `x-ms-discriminator-value`, then Swagger's implicit schema name.
-  const pins = new Map<string, Map<string, string>>();
+  const pins = new Map<string, Map<string, readonly string[]>>();
   const conflicts: string[] = [];
-  const pin = (arm: string, prop: string, key: string) => {
-    const own = pins.get(arm) ?? new Map<string, string>();
+  const pin = (arm: string, prop: string, keys: readonly string[]) => {
+    const own = pins.get(arm) ?? new Map<string, readonly string[]>();
     pins.set(arm, own);
     const seen = own.get(prop);
-    if (seen === undefined) own.set(prop, key);
-    else if (seen !== key) conflicts.push(`${arm}.${prop}: ${seen} / ${key}`);
+    if (seen === undefined) own.set(prop, keys);
+    else if (seen.length !== keys.length || keys.some((key) => !seen.includes(key))) {
+      conflicts.push(`${arm}.${prop}: ${seen.join(", ")} / ${keys.join(", ")}`);
+    }
   };
   const selfArms = new Map<string, { name: string; key: string }>();
   const visitMappings = (node: unknown): void => {
@@ -195,16 +269,18 @@ export const unionizeDiscriminators = (
     const prop = discriminatorOf(node);
     const mapping = mappingOf(node);
     if (prop !== undefined && mapping !== undefined) {
+      const armKeys = new Map<string, string[]>();
       for (const [key, ref] of Object.entries(mapping)) {
         const target = nameOf(ref);
         if (target === undefined || !hierarchy.has(target)) continue;
-        if (!inner.has(target)) pin(target, prop, key);
+        if (!inner.has(target)) armKeys.set(target, [...(armKeys.get(target) ?? []), key]);
         else if (schemas[target] === node && !selfArms.has(target)) {
           let name = `${target}${pascalKey(key) || "Self"}`;
           for (let i = 2; name in schemas; i++) name = `${target}${pascalKey(key)}${i}`;
           selfArms.set(target, { name, key });
         }
       }
+      for (const [arm, keys] of armKeys) pin(arm, prop, keys);
     }
     for (const [k, v] of Object.entries(node)) if (!NON_SCHEMA_KEYS.has(k)) visitMappings(v);
   };
@@ -215,18 +291,22 @@ export const unionizeDiscriminators = (
     for (const n of d) {
       if (inner.has(n)) continue;
       const msValue = schemas[n]?.["x-ms-discriminator-value"];
-      if (typeof msValue === "string") pin(n, prop, msValue);
-      else if (!mapped) pin(n, prop, n);
+      if (typeof msValue === "string") pin(n, prop, [msValue]);
+      else if (!mapped) pin(n, prop, [n]);
     }
   }
 
   // --- members of a hierarchy node, its ancestors inline --------------------
   const original = new Map([...hierarchy].map((n) => [n, structuredClone(schemas[n])]));
-  const pinProperties = (block: Json, own: Map<string, string>, applied: Set<string>): Json => {
+  const pinProperties = (
+    block: Json,
+    own: Map<string, readonly string[]>,
+    applied: Set<string>,
+  ): Json => {
     if (!isObject(block?.properties)) return block;
     let properties = block.properties;
     let required: string[] | undefined;
-    for (const [prop, key] of own) {
+    for (const [prop, keys] of own) {
       const decl = properties[prop];
       if (decl === undefined) continue;
       const resolved = nameOf(decl?.$ref) !== undefined ? schemas[nameOf(decl.$ref)!] : decl;
@@ -236,7 +316,7 @@ export const unionizeDiscriminators = (
         [prop]: {
           ...rest,
           ...(typeof decl.description === "string" ? { description: decl.description } : {}),
-          enum: [key],
+          enum: [...keys],
         },
       };
       required = [...new Set([...(required ?? block.required ?? []), prop])];
@@ -246,7 +326,7 @@ export const unionizeDiscriminators = (
   };
   const membersOf = (
     name: string,
-    own: Map<string, string>,
+    own: Map<string, readonly string[]>,
     applied: Set<string>,
     stack: ReadonlySet<string>,
   ): Json => {
@@ -288,16 +368,16 @@ export const unionizeDiscriminators = (
     }
     return undefined;
   };
-  const armOf = (name: string, own: Map<string, string>): Json => {
+  const armOf = (name: string, own: Map<string, readonly string[]>): Json => {
     const applied = new Set<string>();
     const arm = membersOf(name, own, applied, new Set());
     const description = descriptionOf(name, new Set());
     // A discriminator no ancestor declares (one Azure base) is added.
     let properties = arm.properties;
     let required = arm.required;
-    for (const [prop, key] of own) {
+    for (const [prop, keys] of own) {
       if (applied.has(prop)) continue;
-      properties = { ...properties, [prop]: { type: "string", enum: [key] } };
+      properties = { ...properties, [prop]: { type: "string", enum: [...keys] } };
       required = [...new Set([...(required ?? []), prop])];
     }
     return {
@@ -326,7 +406,7 @@ export const unionizeDiscriminators = (
   let unions = 0;
   for (const name of leaves) schemas[name] = armOf(name, pins.get(name) ?? new Map());
   for (const [name, { name: arm, key }] of selfArms) {
-    schemas[arm] = armOf(name, new Map([[discriminatorOf(original.get(name))!, key]]));
+    schemas[arm] = armOf(name, new Map([[discriminatorOf(original.get(name))!, [key]]]));
   }
   for (const name of inner) {
     const arms = armsOf(name);
