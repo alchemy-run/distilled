@@ -976,7 +976,7 @@ export interface ChartDataResponseResult {
   timing?: ChartDataTiming | undefined;
   /** End timestamp of time range */
   to_dttm?: number | null | undefined;
-  /** Warning message when results were truncated */
+  /** Advisory warning about the query result, including truncation or NULL metrics */
   warning?: string | null | undefined;
 }
 /** A list of results for each corresponding query in the request. */
@@ -5645,6 +5645,7 @@ export interface QueryRestApiGetList {
   changed_on?: string | undefined;
   database?: Database1 | undefined;
   end_time?: number | undefined;
+  error_message?: string | null | undefined;
   executed_sql?: string | undefined;
   id?: number | undefined;
   rows?: number | undefined;
@@ -22912,6 +22913,7 @@ function __c135(j: number): any {
           changed_on: S.optional(S.String),
           database: S.optional(__S(4321, __c135, 1)),
           end_time: S.optional(S.Number),
+          error_message: S.optional(S.NullOr(S.String)),
           executed_sql: S.optional(S.String),
           id: S.optional(S.Number),
           rows: S.optional(S.Number),
