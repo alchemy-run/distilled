@@ -88,10 +88,9 @@ export const fromNegotiatedApiKey = (config: {
         return yield* invalidBase();
       }
       const path = Str.replace(url.pathname, /\/+$/, "");
-      const decodedPath = yield* Effect.try({
-        try: () => decodeURIComponent(path),
-        catch: invalidBase,
-      });
+      const decodedPath = yield* Schema.decodeUnknownEffect(Schema.StringFromUriComponent)(
+        path,
+      ).pipe(Effect.mapError(invalidBase));
       if (/\/v\d+\.\d+\/?$/i.test(decodedPath) || /%2f|%5c|%25/i.test(path)) {
         return yield* invalidBase();
       }
@@ -111,7 +110,7 @@ export const fromNegotiatedApiKey = (config: {
 
       // Use decimal components rather than floats (1.10 is newer than 1.9).
       // Construct the full schemas only when negotiating, not on import.
-      const part = Schema.NumberFromString.check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(0));
+      const part = Schema.NumberFromString.pipe(Schema.decodeTo(Schema.Natural));
       const version = Schema.String.check(
         Schema.isPattern(/^[1-9]\d{0,15}\.(?:0|[1-9]\d{0,15})$/),
       ).pipe(Schema.decodeTo(Schema.TemplateLiteralParser([part, ".", part])));
