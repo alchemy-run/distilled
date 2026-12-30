@@ -272,6 +272,31 @@ export interface HogFlowAction {
 }
 /** Ordered action nodes. Exactly one type='trigger' required. Typically one type='exit' too. */
 export type CreateHogFlowRequestActionsList = Array<HogFlowAction>;
+/** * `at_once` - Everyone at once * `local_time` - In each person's local time */
+export type BroadcastDeliveryModeEnum = "at_once" | "local_time";
+/** * `monday` - Monday * `tuesday` - Tuesday * `wednesday` - Wednesday * `thursday` - Thursday * `friday` - Friday * `saturday` - Saturday * `sunday` - Sunday */
+export type DaysEnum =
+  | "monday"
+  | "tuesday"
+  | "wednesday"
+  | "thursday"
+  | "friday"
+  | "saturday"
+  | "sunday";
+/** Weekdays people can get it on. Defaults to Monday to Friday. */
+export type BroadcastDeliveryDaysList = Array<DaysEnum | (string & {})>;
+export interface BroadcastDelivery {
+  /** at_once: everyone gets the broadcast when it starts. local_time: each person gets it in the hours and on the days below in their own time zone. Someone already inside those hours gets it right away, everyone else at the next start time. The other fields only apply to local_time. * `at_once` - Everyone at once * `local_time` - In each person's local time */
+  mode: BroadcastDeliveryModeEnum | (string & {});
+  /** Weekdays people can get it on. Defaults to Monday to Friday. */
+  days?: BroadcastDeliveryDaysList | undefined;
+  /** Earliest local time, as 24-hour HH:MM. Send it together with end. Defaults to 09:00. Null for both means any time of day. */
+  start?: string | null | undefined;
+  /** Latest local time, as 24-hour HH:MM. Defaults to 17:00. Earlier than start runs past midnight. */
+  end?: string | null | undefined;
+  /** IANA time zone for people whose time zone isn't known, such as 'Europe/Berlin'. Defaults to the project's time zone. */
+  fallback_timezone?: string | undefined;
+}
 /** Variable: {key, type: string|number|boolean, default}. */
 export type CreateHogFlowRequestVariablesItemMap = { [key: string]: string | undefined };
 /** Workflow vars (key, type, default). Total <5KB. */
@@ -305,6 +330,8 @@ export interface CreateHogFlowRequest {
   edges?: CreateHogFlowRequestEdgesList | undefined;
   /** Ordered action nodes. Exactly one type='trigger' required. Typically one type='exit' too. */
   actions?: CreateHogFlowRequestActionsList | undefined;
+  /** When each person gets a broadcast: everyone at once, or in each person's local time. Stored as the wait step before the message, so send this instead of adding that step to actions. When you send both, delivery adds a wait that actions left out. It is refused if actions has a different one, or if actions leaves out the wait the broadcast already has and delivery only repeats it. To remove the wait send mode at_once, to keep it send delivery without actions. On update, fields you leave out keep their value. Only broadcasts have it, and it is null for every other workflow. It describes the live steps, so a change staged as a draft shows here once it is published. Changing it on a workflow that is not a broadcast, or to local_time in a project without that feature, is refused. */
+  delivery?: BroadcastDelivery | null | undefined;
   /** Workflow vars (key, type, default). Total <5KB. */
   variables?: CreateHogFlowRequestVariablesList | undefined;
 }
@@ -443,6 +470,8 @@ export interface HogFlowOutput {
   edges?: HogFlowOutputEdgesList | undefined;
   /** Ordered action nodes. Exactly one type='trigger' required. Typically one type='exit' too. */
   actions?: HogFlowOutputActionsList | undefined;
+  /** When each person gets a broadcast: everyone at once, or in each person's local time. Stored as the wait step before the message, so send this instead of adding that step to actions. When you send both, delivery adds a wait that actions left out. It is refused if actions has a different one, or if actions leaves out the wait the broadcast already has and delivery only repeats it. To remove the wait send mode at_once, to keep it send delivery without actions. On update, fields you leave out keep their value. Only broadcasts have it, and it is null for every other workflow. It describes the live steps, so a change staged as a draft shows here once it is published. Changing it on a workflow that is not a broadcast, or to local_time in a project without that feature, is refused. */
+  delivery?: BroadcastDelivery | null | undefined;
   abort_action?: string | null | undefined;
   /** Workflow vars (key, type, default). Total <5KB. */
   variables?: HogFlowOutputVariablesList | undefined;
@@ -833,6 +862,8 @@ export interface HogFlowTakeTaskOwnershipResponseOutput {
   edges?: HogFlowTakeTaskOwnershipResponseOutputEdgesList | undefined;
   /** Ordered action nodes. Exactly one type='trigger' required. Typically one type='exit' too. */
   actions: HogFlowTakeTaskOwnershipResponseOutputActionsList;
+  /** When each person gets a broadcast: everyone at once, or in each person's local time. Stored as the wait step before the message, so send this instead of adding that step to actions. When you send both, delivery adds a wait that actions left out. It is refused if actions has a different one, or if actions leaves out the wait the broadcast already has and delivery only repeats it. To remove the wait send mode at_once, to keep it send delivery without actions. On update, fields you leave out keep their value. Only broadcasts have it, and it is null for every other workflow. It describes the live steps, so a change staged as a draft shows here once it is published. Changing it on a workflow that is not a broadcast, or to local_time in a project without that feature, is refused. */
+  delivery?: BroadcastDelivery | null | undefined;
   abort_action: string | null;
   /** Workflow vars (key, type, default). Total <5KB. */
   variables?: HogFlowTakeTaskOwnershipResponseOutputVariablesList | undefined;
@@ -1615,6 +1646,20 @@ export interface HogFlowBatchJobCancelResponse {
   /** True when no in-flight runs of this batch remain unflagged. */
   done: boolean;
 }
+/** Variable value overrides for the new run. Leave them out to keep the failed run's. An empty object clears them. */
+export type HogFlowsBatchJobsSendAgainCreateRequestVariablesMap = {
+  [key: string]: unknown | undefined;
+};
+export interface HogFlowsBatchJobsSendAgainCreateRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** A UUID string identifying this hog flow. */
+  id: string;
+  /** ID of the failed batch run to send again. */
+  batch_job_id: string;
+  /** Variable value overrides for the new run. Leave them out to keep the failed run's. An empty object clears them. */
+  variables?: HogFlowsBatchJobsSendAgainCreateRequestVariablesMap | undefined;
+}
 /** Tags for organizing workflows, for example by team or use case. Tags are shared with the rest of the project. Omit to keep the current tags, send an empty list to remove them all. */
 export type HogFlowsBulkDeleteCreateRequestTagsList = Array<string>;
 /** Graph edges: [{from, to, type: 'continue'|'branch', index?}]. 'continue' = fall-through (sequential, or no-match path of conditional_branch). 'branch' requires 'index': matches config.conditions[index] on conditional_branch / wait_until_condition. Every non-exit action needs a reachable next action ('No next action found' otherwise). */
@@ -1655,6 +1700,8 @@ export interface HogFlowsBulkDeleteCreateRequest {
   edges?: HogFlowsBulkDeleteCreateRequestEdgesList | undefined;
   /** Ordered action nodes. Exactly one type='trigger' required. Typically one type='exit' too. */
   actions?: HogFlowsBulkDeleteCreateRequestActionsList | undefined;
+  /** When each person gets a broadcast: everyone at once, or in each person's local time. Stored as the wait step before the message, so send this instead of adding that step to actions. When you send both, delivery adds a wait that actions left out. It is refused if actions has a different one, or if actions leaves out the wait the broadcast already has and delivery only repeats it. To remove the wait send mode at_once, to keep it send delivery without actions. On update, fields you leave out keep their value. Only broadcasts have it, and it is null for every other workflow. It describes the live steps, so a change staged as a draft shows here once it is published. Changing it on a workflow that is not a broadcast, or to local_time in a project without that feature, is refused. */
+  delivery?: BroadcastDelivery | null | undefined;
   /** Workflow vars (key, type, default). Total <5KB. */
   variables?: HogFlowsBulkDeleteCreateRequestVariablesList | undefined;
 }
@@ -2134,6 +2181,8 @@ export interface UpdateHogFlowRequest {
   edges?: UpdateHogFlowRequestEdgesList | undefined;
   /** Ordered action nodes. Exactly one type='trigger' required. Typically one type='exit' too. */
   actions: UpdateHogFlowRequestActionsList;
+  /** When each person gets a broadcast: everyone at once, or in each person's local time. Stored as the wait step before the message, so send this instead of adding that step to actions. When you send both, delivery adds a wait that actions left out. It is refused if actions has a different one, or if actions leaves out the wait the broadcast already has and delivery only repeats it. To remove the wait send mode at_once, to keep it send delivery without actions. On update, fields you leave out keep their value. Only broadcasts have it, and it is null for every other workflow. It describes the live steps, so a change staged as a draft shows here once it is published. Changing it on a workflow that is not a broadcast, or to local_time in a project without that feature, is refused. */
+  delivery?: BroadcastDelivery | null | undefined;
   /** Workflow vars (key, type, default). Total <5KB. */
   variables?: UpdateHogFlowRequestVariablesList | undefined;
   /** The one schedule a draft goes live with, stored together with the activation. Null removes every schedule. Only allowed with status 'active' and without content changes. */
@@ -2195,6 +2244,8 @@ export interface HogFlowUpdateOutput {
   edges?: HogFlowUpdateOutputEdgesList | undefined;
   /** Ordered action nodes. Exactly one type='trigger' required. Typically one type='exit' too. */
   actions: HogFlowUpdateOutputActionsList;
+  /** When each person gets a broadcast: everyone at once, or in each person's local time. Stored as the wait step before the message, so send this instead of adding that step to actions. When you send both, delivery adds a wait that actions left out. It is refused if actions has a different one, or if actions leaves out the wait the broadcast already has and delivery only repeats it. To remove the wait send mode at_once, to keep it send delivery without actions. On update, fields you leave out keep their value. Only broadcasts have it, and it is null for every other workflow. It describes the live steps, so a change staged as a draft shows here once it is published. Changing it on a workflow that is not a broadcast, or to local_time in a project without that feature, is refused. */
+  delivery?: BroadcastDelivery | null | undefined;
   abort_action: string | null;
   /** Workflow vars (key, type, default). Total <5KB. */
   variables?: HogFlowUpdateOutputVariablesList | undefined;
@@ -2347,6 +2398,8 @@ export interface UpdateHogFlowsPartialRequest {
   edges?: UpdateHogFlowsPartialRequestEdgesList | undefined;
   /** Ordered action nodes. Exactly one type='trigger' required. Typically one type='exit' too. */
   actions?: UpdateHogFlowsPartialRequestActionsList | undefined;
+  /** When each person gets a broadcast: everyone at once, or in each person's local time. Stored as the wait step before the message, so send this instead of adding that step to actions. When you send both, delivery adds a wait that actions left out. It is refused if actions has a different one, or if actions leaves out the wait the broadcast already has and delivery only repeats it. To remove the wait send mode at_once, to keep it send delivery without actions. On update, fields you leave out keep their value. Only broadcasts have it, and it is null for every other workflow. It describes the live steps, so a change staged as a draft shows here once it is published. Changing it on a workflow that is not a broadcast, or to local_time in a project without that feature, is refused. */
+  delivery?: BroadcastDelivery | null | undefined;
   /** Workflow vars (key, type, default). Total <5KB. */
   variables?: UpdateHogFlowsPartialRequestVariablesList | undefined;
   /** The one schedule a draft goes live with, stored together with the activation. Null removes every schedule. Only allowed with status 'active' and without content changes. */
@@ -2393,7 +2446,7 @@ export const createHogFlow: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(768, __c48, 0) as any as S.Schema<CreateHogFlowRequest>,
-  output: __S(880, __c55, 0) as any as S.Schema<HogFlowOutput>,
+  output: __S(896, __c56, 0) as any as S.Schema<HogFlowOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2409,8 +2462,8 @@ export const createHogFlowsBatchJob: API.OperationMethod<
   CreateHogFlowsBatchJobError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<CreateHogFlowsBatchJobRequest>,
-  output: __S(1136, __c71, 0) as any as S.Schema<HogFlowBatchJob>,
+  input: __S(1152, __c72, 0) as any as S.Schema<CreateHogFlowsBatchJobRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<HogFlowBatchJob>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2426,8 +2479,8 @@ export const createHogFlowsDiscardDraft: API.OperationMethod<
   CreateHogFlowsDiscardDraftError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<CreateHogFlowsDiscardDraftRequest>,
-  output: __S(880, __c55, 0) as any as S.Schema<HogFlowOutput>,
+  input: __S(1184, __c74, 0) as any as S.Schema<CreateHogFlowsDiscardDraftRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<HogFlowOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2443,8 +2496,8 @@ export const createHogFlowsInvocation: API.OperationMethod<
   CreateHogFlowsInvocationError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1169, __c73, 1) as any as S.Schema<CreateHogFlowsInvocationRequest>,
-  output: __S(1184, __c74, 0) as any as S.Schema<CreateHogFlowsInvocationResponse>,
+  input: __S(1201, __c75, 1) as any as S.Schema<CreateHogFlowsInvocationRequest>,
+  output: __S(1216, __c76, 0) as any as S.Schema<CreateHogFlowsInvocationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2461,8 +2514,8 @@ export const createHogFlowsOptimization: API.OperationMethod<
   CreateHogFlowsOptimizationError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<CreateHogFlowsOptimizationRequest>,
-  output: __S(1218, __c76, 2) as any as S.Schema<HogFlowOptimization>,
+  input: __S(1232, __c77, 0) as any as S.Schema<CreateHogFlowsOptimizationRequest>,
+  output: __S(1250, __c78, 2) as any as S.Schema<HogFlowOptimization>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2585,7 +2638,7 @@ export const getHogFlow: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<GetHogFlowRequest>,
-  output: __S(880, __c55, 0) as any as S.Schema<HogFlowOutput>,
+  output: __S(896, __c56, 0) as any as S.Schema<HogFlowOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2619,7 +2672,7 @@ export const getHogFlowsAssetContent: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<GetHogFlowsAssetContentRequest>,
-  output: __S(1184, __c74, 0) as any as S.Schema<GetHogFlowsAssetContentResponse>,
+  output: __S(1216, __c76, 0) as any as S.Schema<GetHogFlowsAssetContentResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2741,7 +2794,7 @@ export const getHogFlowsLog: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c18, 0) as any as S.Schema<GetHogFlowsLogRequest>,
-  output: __S(1184, __c74, 0) as any as S.Schema<GetHogFlowsLogResponse>,
+  output: __S(1216, __c76, 0) as any as S.Schema<GetHogFlowsLogResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2828,7 +2881,7 @@ export const getHogFlowsOptimization: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(400, __c25, 0) as any as S.Schema<GetHogFlowsOptimizationRequest>,
-  output: __S(1218, __c76, 2) as any as S.Schema<HogFlowOptimization>,
+  output: __S(1250, __c78, 2) as any as S.Schema<HogFlowOptimization>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2942,6 +2995,24 @@ export const hogFlowsBatchJobsCancelCreate: API.OperationMethod<
   span: "HogFlowsBatchJobsCancelCreate",
 }));
 
+export type HogFlowsBatchJobsSendAgainCreateError = PosthogOpError;
+/** Send a failed run again, to everyone who matches the audience now. Opt-outs are checked again. Works once per run, only for the workflow's latest run, and only when its failure_reason is not_started, because then nobody got it. Refused while another run is still sending or the next scheduled one is about to start. This is the only way to send a broadcast again without a copy. */
+export const hogFlowsBatchJobsSendAgainCreate: API.OperationMethod<
+  HogFlowsBatchJobsSendAgainCreateRequest,
+  HogFlowBatchJob,
+  HogFlowsBatchJobsSendAgainCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(512, __c32, 0) as any as S.Schema<HogFlowsBatchJobsSendAgainCreateRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<HogFlowBatchJob>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "HogFlowsBatchJobsSendAgainCreate",
+}));
+
 export type HogFlowsBulkDeleteCreateError = BadRequest | Forbidden | NotFound | PosthogOpError;
 export const hogFlowsBulkDeleteCreate: API.OperationMethod<
   HogFlowsBulkDeleteCreateRequest,
@@ -2949,8 +3020,8 @@ export const hogFlowsBulkDeleteCreate: API.OperationMethod<
   HogFlowsBulkDeleteCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<HogFlowsBulkDeleteCreateRequest>,
-  output: __S(880, __c55, 0) as any as S.Schema<HogFlowOutput>,
+  input: __S(528, __c33, 0) as any as S.Schema<HogFlowsBulkDeleteCreateRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<HogFlowOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2967,8 +3038,8 @@ export const hogFlowsBulkUpdateTagsCreate: API.OperationMethod<
   HogFlowsBulkUpdateTagsCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<HogFlowsBulkUpdateTagsCreateRequest>,
-  output: __S(533, __c33, 5) as any as S.Schema<BulkUpdateTagsUUIDResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<HogFlowsBulkUpdateTagsCreateRequest>,
+  output: __S(549, __c34, 5) as any as S.Schema<BulkUpdateTagsUUIDResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2984,8 +3055,8 @@ export const hogFlowsDestroy: API.OperationMethod<
   HogFlowsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<HogFlowsDestroyRequest>,
-  output: __S(1184, __c74, 0) as any as S.Schema<HogFlowsDestroyResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<HogFlowsDestroyRequest>,
+  output: __S(1216, __c76, 0) as any as S.Schema<HogFlowsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3002,8 +3073,8 @@ export const hogFlowsInvocationsCancelCreate: API.OperationMethod<
   HogFlowsInvocationsCancelCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<HogFlowsInvocationsCancelCreateRequest>,
-  output: __S(577, __c36, 1) as any as S.Schema<HogInvocationCancelResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<HogFlowsInvocationsCancelCreateRequest>,
+  output: __S(593, __c37, 1) as any as S.Schema<HogInvocationCancelResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3019,7 +3090,7 @@ export const hogFlowsProposalsApproveCreate: API.OperationMethod<
   HogFlowsProposalsApproveCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<HogFlowsProposalsApproveCreateRequest>,
+  input: __S(608, __c38, 0) as any as S.Schema<HogFlowsProposalsApproveCreateRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<WorkflowProposal>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -3036,7 +3107,7 @@ export const hogFlowsProposalsRejectCreate: API.OperationMethod<
   HogFlowsProposalsRejectCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<HogFlowsProposalsRejectCreateRequest>,
+  input: __S(624, __c39, 0) as any as S.Schema<HogFlowsProposalsRejectCreateRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<WorkflowProposal>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -3053,8 +3124,8 @@ export const hogFlowsPublishCreate: API.OperationMethod<
   HogFlowsPublishCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<HogFlowsPublishCreateRequest>,
-  output: __S(633, __c39, 9) as any as S.Schema<HogFlowPublishResponseOutput>,
+  input: __S(640, __c40, 0) as any as S.Schema<HogFlowsPublishCreateRequest>,
+  output: __S(649, __c40, 9) as any as S.Schema<HogFlowPublishResponseOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3071,8 +3142,8 @@ export const hogFlowsReplaceSchedulesCreate: API.OperationMethod<
   HogFlowsReplaceSchedulesCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<HogFlowsReplaceSchedulesCreateRequest>,
-  output: __S(656, __c41, 0) as any as S.Schema<HogFlowsReplaceSchedulesCreateResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<HogFlowsReplaceSchedulesCreateRequest>,
+  output: __S(672, __c42, 0) as any as S.Schema<HogFlowsReplaceSchedulesCreateResponse>,
   errors: [Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3088,8 +3159,8 @@ export const hogFlowsRevisionsRestoreCreate: API.OperationMethod<
   HogFlowsRevisionsRestoreCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<HogFlowsRevisionsRestoreCreateRequest>,
-  output: __S(880, __c55, 0) as any as S.Schema<HogFlowOutput>,
+  input: __S(704, __c44, 0) as any as S.Schema<HogFlowsRevisionsRestoreCreateRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<HogFlowOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3105,8 +3176,8 @@ export const hogFlowsSchedulesDestroy: API.OperationMethod<
   HogFlowsSchedulesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<HogFlowsSchedulesDestroyRequest>,
-  output: __S(1184, __c74, 0) as any as S.Schema<HogFlowsSchedulesDestroyResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<HogFlowsSchedulesDestroyRequest>,
+  output: __S(1216, __c76, 0) as any as S.Schema<HogFlowsSchedulesDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3123,8 +3194,8 @@ export const hogFlowsSendCalendarRetrieve: API.OperationMethod<
   HogFlowsSendCalendarRetrieveError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<HogFlowsSendCalendarRetrieveRequest>,
-  output: __S(725, __c45, 5) as any as S.Schema<HogFlowsSendCalendarRetrieveResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<HogFlowsSendCalendarRetrieveRequest>,
+  output: __S(741, __c46, 5) as any as S.Schema<HogFlowsSendCalendarRetrieveResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3140,8 +3211,8 @@ export const listHogFlows: API.OperationMethod<
   ListHogFlowsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<ListHogFlowsRequest>,
-  output: __S(739, __c46, 3) as any as S.Schema<PaginatedHogFlowMinimalList>,
+  input: __S(752, __c47, 0) as any as S.Schema<ListHogFlowsRequest>,
+  output: __S(755, __c47, 3) as any as S.Schema<PaginatedHogFlowMinimalList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3157,8 +3228,8 @@ export const listHogFlowsBatchJobs: API.OperationMethod<
   ListHogFlowsBatchJobsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<ListHogFlowsBatchJobsRequest>,
-  output: __S(754, __c47, 2) as any as S.Schema<ListHogFlowsBatchJobsResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<ListHogFlowsBatchJobsRequest>,
+  output: __S(978, __c61, 2) as any as S.Schema<ListHogFlowsBatchJobsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3175,8 +3246,8 @@ export const listHogFlowsProposals: API.OperationMethod<
   ListHogFlowsProposalsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<ListHogFlowsProposalsRequest>,
-  output: __S(962, __c60, 2) as any as S.Schema<PaginatedWorkflowProposalList>,
+  input: __S(992, __c62, 0) as any as S.Schema<ListHogFlowsProposalsRequest>,
+  output: __S(994, __c62, 2) as any as S.Schema<PaginatedWorkflowProposalList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3192,8 +3263,8 @@ export const listHogFlowsRevisions: API.OperationMethod<
   ListHogFlowsRevisionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<ListHogFlowsRevisionsRequest>,
-  output: __S(979, __c61, 3) as any as S.Schema<PaginatedHogFlowRevisionBasicList>,
+  input: __S(1008, __c63, 0) as any as S.Schema<ListHogFlowsRevisionsRequest>,
+  output: __S(1011, __c63, 3) as any as S.Schema<PaginatedHogFlowRevisionBasicList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3209,8 +3280,8 @@ export const listHogFlowsSchedules: API.OperationMethod<
   ListHogFlowsSchedulesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<ListHogFlowsSchedulesRequest>,
-  output: __S(656, __c41, 0) as any as S.Schema<ListHogFlowsSchedulesResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<ListHogFlowsSchedulesRequest>,
+  output: __S(672, __c42, 0) as any as S.Schema<ListHogFlowsSchedulesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3227,8 +3298,8 @@ export const resumeHogFlowEmailSending: API.OperationMethod<
   ResumeHogFlowEmailSendingError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<ResumeHogFlowEmailSendingRequest>,
-  output: __S(1009, __c63, 1) as any as S.Schema<WorkflowEmailPauseStatus>,
+  input: __S(1040, __c65, 0) as any as S.Schema<ResumeHogFlowEmailSendingRequest>,
+  output: __S(1041, __c65, 1) as any as S.Schema<WorkflowEmailPauseStatus>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3244,8 +3315,8 @@ export const updateHogFlow: API.OperationMethod<
   UpdateHogFlowError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<UpdateHogFlowRequest>,
-  output: __S(1040, __c65, 0) as any as S.Schema<HogFlowUpdateOutput>,
+  input: __S(1056, __c66, 0) as any as S.Schema<UpdateHogFlowRequest>,
+  output: __S(1072, __c67, 0) as any as S.Schema<HogFlowUpdateOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3261,8 +3332,8 @@ export const updateHogFlowsActionsEmailPartial: API.OperationMethod<
   UpdateHogFlowsActionsEmailPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1058, __c66, 2) as any as S.Schema<UpdateHogFlowsActionsEmailPartialRequest>,
-  output: __S(880, __c55, 0) as any as S.Schema<HogFlowOutput>,
+  input: __S(1090, __c68, 2) as any as S.Schema<UpdateHogFlowsActionsEmailPartialRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<HogFlowOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3278,8 +3349,8 @@ export const updateHogFlowsGraphPartial: API.OperationMethod<
   UpdateHogFlowsGraphPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1074, __c67, 2) as any as S.Schema<UpdateHogFlowsGraphPartialRequest>,
-  output: __S(880, __c55, 0) as any as S.Schema<HogFlowOutput>,
+  input: __S(1106, __c69, 2) as any as S.Schema<UpdateHogFlowsGraphPartialRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<HogFlowOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3295,8 +3366,8 @@ export const updateHogFlowsPartial: API.OperationMethod<
   UpdateHogFlowsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<UpdateHogFlowsPartialRequest>,
-  output: __S(1040, __c65, 0) as any as S.Schema<HogFlowUpdateOutput>,
+  input: __S(1120, __c70, 0) as any as S.Schema<UpdateHogFlowsPartialRequest>,
+  output: __S(1072, __c67, 0) as any as S.Schema<HogFlowUpdateOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3316,7 +3387,7 @@ export const updateHogFlowsSchedulesPartial: API.OperationMethod<
   UpdateHogFlowsSchedulesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<UpdateHogFlowsSchedulesPartialRequest>,
+  input: __S(1136, __c71, 0) as any as S.Schema<UpdateHogFlowsSchedulesPartialRequest>,
   output: __S(832, __c52, 0) as any as S.Schema<HogFlowSchedule>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -3395,11 +3466,11 @@ function __c3(j: number): any {
           window_start: S.String,
           window_end: S.String,
           status: S.optional(__S(816, __c51, 0)),
-          error_kind: S.optional(__S(896, __c56, 0)),
+          error_kind: S.optional(__S(912, __c57, 0)),
           error_message_contains: S.optional(S.String),
           max_attempts: S.optional(S.Number),
           max_count: S.optional(S.Number),
-          invocation_ids: S.optional(__S(896, __c56, 0)),
+          invocation_ids: S.optional(__S(912, __c57, 0)),
         }),
       ).annotate({ identifier: "HogInvocationRerunFilter" });
     case 1:
@@ -3487,7 +3558,7 @@ function __c6(j: number): any {
           id: S.String,
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.String),
-          tags: S.optional(__S(896, __c56, 0)),
+          tags: S.optional(__S(912, __c57, 0)),
           version: S.Number,
           status: S.optional(S.String),
           origin_product: S.optional(S.NullOr(S.String)),
@@ -3499,20 +3570,21 @@ function __c6(j: number): any {
           task_run_as_user_id: S.NullOr(S.Number),
           updated_at: S.String,
           trigger: S.Unknown,
-          trigger_masking: S.optional(S.NullOr(__S(944, __c59, 0))),
-          conversion: S.optional(S.NullOr(__S(948, __c59, 4))),
+          trigger_masking: S.optional(S.NullOr(__S(960, __c60, 0))),
+          conversion: S.optional(S.NullOr(__S(964, __c60, 4))),
           exit_condition: S.optional(S.String),
-          email_sending_rate_limit: S.optional(S.NullOr(__S(912, __c57, 0))),
-          edges: S.optional(__S(950, __c59, 6)),
-          actions: __S(952, __c59, 8),
+          email_sending_rate_limit: S.optional(S.NullOr(__S(928, __c58, 0))),
+          edges: S.optional(__S(966, __c60, 6)),
+          actions: __S(968, __c60, 8),
+          delivery: S.optional(S.NullOr(__S(880, __c55, 0))),
           abort_action: S.NullOr(S.String),
-          variables: S.optional(__S(954, __c59, 10)),
+          variables: S.optional(__S(970, __c60, 10)),
           billable_action_types: S.Unknown,
           schedules: __S(848, __c53, 0),
           user_access_level: S.NullOr(S.String),
           draft: S.Unknown,
           draft_updated_at: S.NullOr(S.String),
-          action_redirects: S.NullOr(__S(953, __c59, 9)),
+          action_redirects: S.NullOr(__S(969, __c60, 9)),
           email_sending_paused_at: S.NullOr(S.String),
           email_sending_paused_reason: S.String,
           email_sending_paused_by: S.String,
@@ -3521,7 +3593,7 @@ function __c6(j: number): any {
           task_owner_enforced: S.Boolean,
           last_run: S.NullOr(__S(864, __c54, 0)),
           warnings: __S(866, __c54, 2),
-          paused_schedule_ids: __S(896, __c56, 0),
+          paused_schedule_ids: __S(912, __c57, 0),
         }),
       ).annotate({ identifier: "HogFlowTakeTaskOwnershipResponseOutput" });
   }
@@ -3536,7 +3608,7 @@ function __c7(j: number): any {
           group_type_index: S.optional(S.NullOr(S.Number)),
           dedupe_key: S.optional(S.NullOr(S.String)),
           sends_email: S.optional(S.Boolean),
-          email_sending_rate_limit: S.optional(S.NullOr(__S(912, __c57, 0))),
+          email_sending_rate_limit: S.optional(S.NullOr(__S(928, __c58, 0))),
           refresh: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -3581,7 +3653,7 @@ function __c7(j: number): any {
           realtime_cohort: S.optional(S.NullOr(__S(113, __c7, 1))),
           realtime_cohort_with_other_conditions: S.optional(S.NullOr(__S(114, __c7, 2))),
           rate_limited: S.optional(S.NullOr(__S(115, __c7, 3))),
-          skipped_test_account_filters: S.optional(__S(896, __c56, 0)),
+          skipped_test_account_filters: S.optional(__S(912, __c57, 0)),
         }),
       ).annotate({ identifier: "BlastRadius" });
   }
@@ -3927,7 +3999,7 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(896, __c56, 0)),
+          labels: S.optional(__S(912, __c57, 0)),
           series: S.optional(__S(321, __c20, 1)),
         }),
       ).annotate({ identifier: "AppMetricsResponse" });
@@ -4127,7 +4199,7 @@ function __c27(j: number): any {
           before: S.NullOr(__S(437, __c27, 5)),
           after: S.NullOr(__S(437, __c27, 5)),
           change_ended_at_version: S.NullOr(S.Number),
-          unavailable_guardrails: __S(896, __c56, 0),
+          unavailable_guardrails: __S(912, __c57, 0),
         }),
       ).annotate({ identifier: "WorkflowProposalOutcome" });
   }
@@ -4199,7 +4271,7 @@ function __c28(j: number): any {
           transient_bounce_rate: S.NullOr(S.Number),
           complaint_rate: S.NullOr(S.Number),
           complaint_base: S.Number,
-          unavailable: __S(896, __c56, 0),
+          unavailable: __S(912, __c57, 0),
         }),
       ).annotate({ identifier: "IspSendingHealth" });
     case 8:
@@ -4269,8 +4341,8 @@ function __c28(j: number): any {
           reputation: S.NullOr(__S(452, __c28, 4)),
           workflows: __S(454, __c28, 6),
           isps: __S(456, __c28, 8),
-          isp_shared_domains: __S(896, __c56, 0),
-          isp_withheld_domains: __S(896, __c56, 0),
+          isp_shared_domains: __S(912, __c57, 0),
+          isp_withheld_domains: __S(912, __c57, 0),
           email_sending_suspended: S.Boolean,
           email_sending_suspended_at: S.NullOr(S.String),
           email_sending_suspension_reason: S.String,
@@ -4370,20 +4442,40 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          batch_job_id: S.String.pipe(T.Label()),
+          variables: S.optional(__S(800, __c50, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/hog_flows/{id}/batch_jobs/{batch_job_id}/send_again/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "HogFlowsBatchJobsSendAgainCreateRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.String),
-          tags: S.optional(__S(896, __c56, 0)),
+          tags: S.optional(__S(912, __c57, 0)),
           status: S.optional(S.String),
           origin_product: S.optional(S.NullOr(S.String)),
           source_record: S.optional(S.NullOr(S.String)),
           entry_attempt_id: S.optional(S.NullOr(S.String)),
-          trigger_masking: S.optional(S.NullOr(__S(944, __c59, 0))),
-          conversion: S.optional(S.NullOr(__S(948, __c59, 4))),
+          trigger_masking: S.optional(S.NullOr(__S(960, __c60, 0))),
+          conversion: S.optional(S.NullOr(__S(964, __c60, 4))),
           exit_condition: S.optional(S.String),
-          email_sending_rate_limit: S.optional(S.NullOr(__S(912, __c57, 0))),
-          edges: S.optional(__S(950, __c59, 6)),
-          actions: S.optional(__S(952, __c59, 8)),
-          variables: S.optional(__S(954, __c59, 10)),
+          email_sending_rate_limit: S.optional(S.NullOr(__S(928, __c58, 0))),
+          edges: S.optional(__S(966, __c60, 6)),
+          actions: S.optional(__S(968, __c60, 8)),
+          delivery: S.optional(S.NullOr(__S(880, __c55, 0))),
+          variables: S.optional(__S(970, __c60, 10)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4394,15 +4486,15 @@ function __c32(j: number): any {
       ).annotate({ identifier: "HogFlowsBulkDeleteCreateRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          ids: __S(896, __c56, 0),
+          ids: __S(912, __c57, 0),
           action: S.String,
-          tags: __S(896, __c56, 0),
+          tags: __S(912, __c57, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4415,11 +4507,11 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          tags: __S(896, __c56, 0),
+          tags: __S(912, __c57, 0),
         }),
       ).annotate({ identifier: "BulkUpdateTagsUUIDItem" });
     case 2:
-      return S.Array(__S(529, __c33, 1));
+      return S.Array(__S(545, __c34, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4428,31 +4520,14 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "BulkUpdateTagsUUIDError" });
     case 4:
-      return S.Array(__S(531, __c33, 3));
+      return S.Array(__S(547, __c34, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          updated: __S(530, __c33, 2),
-          skipped: __S(532, __c33, 4),
+          updated: __S(546, __c34, 2),
+          skipped: __S(548, __c34, 4),
         }),
       ).annotate({ identifier: "BulkUpdateTagsUUIDResponse" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/api/projects/{project_id}/hog_flows/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "HogFlowsDestroyRequest" });
   }
 }
 function __c35(j: number): any {
@@ -4486,7 +4561,24 @@ function __c36(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          invocation_ids: S.optional(__S(896, __c56, 0)),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/projects/{project_id}/hog_flows/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "HogFlowsDestroyRequest" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          invocation_ids: S.optional(__S(912, __c57, 0)),
           all: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -4506,7 +4598,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "HogInvocationCancelResponse" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4526,7 +4618,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "HogFlowsProposalsApproveCreateRequest" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4545,7 +4637,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "HogFlowsProposalsRejectCreateRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4576,38 +4668,38 @@ function __c39(j: number): any {
           action_id: S.String,
           name: S.String,
           runs: S.NullOr(S.Number),
-          moves_to: S.NullOr(__S(625, __c39, 1)),
+          moves_to: S.NullOr(__S(641, __c40, 1)),
           exits: S.Boolean,
         }),
       ).annotate({ identifier: "HogFlowPublishImpactDeletedStep" });
     case 3:
-      return S.Array(__S(626, __c39, 2));
+      return S.Array(__S(642, __c40, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           variable: S.String,
           set_by: S.NullOr(S.String),
-          referenced_by: __S(896, __c56, 0),
+          referenced_by: __S(912, __c57, 0),
         }),
       ).annotate({ identifier: "HogFlowPublishImpactEmptyVariable" });
     case 5:
-      return S.Array(__S(628, __c39, 4));
+      return S.Array(__S(644, __c40, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           schedule_id: S.String,
-          variables: __S(896, __c56, 0),
+          variables: __S(912, __c57, 0),
         }),
       ).annotate({ identifier: "HogFlowPublishImpactScheduleConflict" });
     case 7:
-      return S.Array(__S(630, __c39, 6));
+      return S.Array(__S(646, __c40, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          deleted_steps: __S(627, __c39, 3),
+          deleted_steps: __S(643, __c40, 3),
           position_unknown: S.NullOr(S.Number),
-          empty_variables: __S(629, __c39, 5),
-          schedule_conflicts: __S(631, __c39, 7),
+          empty_variables: __S(645, __c40, 5),
+          schedule_conflicts: __S(647, __c40, 7),
         }),
       ).annotate({ identifier: "HogFlowPublishImpact" });
     case 9:
@@ -4617,21 +4709,21 @@ function __c39(j: number): any {
           in_flight_runs: S.NullOr(S.Number),
           draft_updated_at: S.NullOr(S.String),
           confirm_token: S.NullOr(S.String).pipe(T.SensitiveValue({})),
-          impact: S.NullOr(__S(632, __c39, 8)),
+          impact: S.NullOr(__S(648, __c40, 8)),
           moves_to_sandbox_sender: S.NullOr(S.Boolean),
-          workflow: S.optional(S.NullOr(__S(880, __c55, 0))),
+          workflow: S.optional(S.NullOr(__S(896, __c56, 0))),
         }),
       ).annotate({ identifier: "HogFlowPublishResponseOutput" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          schedule: S.NullOr(__S(672, __c42, 0)),
+          schedule: S.NullOr(__S(688, __c43, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4642,7 +4734,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "HogFlowsReplaceSchedulesCreateRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => __S(848, __c53, 0).pipe(T.RawResponseRoot())).annotate({
@@ -4650,7 +4742,7 @@ function __c41(j: number): any {
       });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4663,7 +4755,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "HogFlowScheduleInput" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4683,7 +4775,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "HogFlowsRevisionsRestoreCreateRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4701,7 +4793,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "HogFlowsSchedulesDestroyRequest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4727,7 +4819,7 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "SendCalendarBatchJob" });
     case 2:
-      return S.Array(__S(721, __c45, 1));
+      return S.Array(__S(737, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4737,23 +4829,23 @@ function __c45(j: number): any {
           created_by: S.NullOr(__S(784, __c49, 0)),
           user_access_level: S.NullOr(S.String),
           trigger_type: S.String,
-          audience_properties: __S(928, __c58, 0),
+          audience_properties: __S(944, __c59, 0),
           audience_type: S.NullOr(S.String),
           email_to: S.NullOr(S.String),
           message_category_id: S.NullOr(S.String),
           schedules: __S(848, __c53, 0),
-          batch_jobs: __S(722, __c45, 2),
+          batch_jobs: __S(738, __c46, 2),
         }),
       ).annotate({ identifier: "SendCalendarFlow" });
     case 4:
-      return S.Array(__S(723, __c45, 3));
+      return S.Array(__S(739, __c46, 3));
     case 5:
-      return S.suspend(() => __S(724, __c45, 4).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(740, __c46, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "HogFlowsSendCalendarRetrieveResponse",
       });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4785,7 +4877,7 @@ function __c46(j: number): any {
           id: S.optional(S.String),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.String),
-          tags: __S(896, __c56, 0),
+          tags: __S(912, __c57, 0),
           version: S.optional(S.Number),
           status: S.optional(S.String),
           origin_product: S.optional(S.NullOr(S.String)),
@@ -4815,39 +4907,16 @@ function __c46(j: number): any {
         }),
       ).annotate({ identifier: "HogFlowMinimal" });
     case 2:
-      return S.Array(__S(737, __c46, 1));
+      return S.Array(__S(753, __c47, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(738, __c46, 2)),
+          results: S.optional(__S(754, __c47, 2)),
         }),
       ).annotate({ identifier: "PaginatedHogFlowMinimalList" });
-  }
-}
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/hog_flows/{id}/batch_jobs/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListHogFlowsBatchJobsRequest" });
-    case 1:
-      return S.Array(__S(1136, __c71, 0));
-    case 2:
-      return S.suspend(() => __S(753, __c47, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListHogFlowsBatchJobsResponse",
-      });
   }
 }
 function __c48(j: number): any {
@@ -4858,18 +4927,19 @@ function __c48(j: number): any {
           project_id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.String),
-          tags: S.optional(__S(896, __c56, 0)),
+          tags: S.optional(__S(912, __c57, 0)),
           status: S.optional(S.String),
           origin_product: S.optional(S.NullOr(S.String)),
           source_record: S.optional(S.NullOr(S.String)),
           entry_attempt_id: S.optional(S.NullOr(S.String)),
-          trigger_masking: S.optional(S.NullOr(__S(944, __c59, 0))),
-          conversion: S.optional(S.NullOr(__S(948, __c59, 4))),
+          trigger_masking: S.optional(S.NullOr(__S(960, __c60, 0))),
+          conversion: S.optional(S.NullOr(__S(964, __c60, 4))),
           exit_condition: S.optional(S.String),
-          email_sending_rate_limit: S.optional(S.NullOr(__S(912, __c57, 0))),
-          edges: S.optional(__S(950, __c59, 6)),
-          actions: S.optional(__S(952, __c59, 8)),
-          variables: S.optional(__S(954, __c59, 10)),
+          email_sending_rate_limit: S.optional(S.NullOr(__S(928, __c58, 0))),
+          edges: S.optional(__S(966, __c60, 6)),
+          actions: S.optional(__S(968, __c60, 8)),
+          delivery: S.optional(S.NullOr(__S(880, __c55, 0))),
+          variables: S.optional(__S(970, __c60, 10)),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/projects/{project_id}/hog_flows/", code: 200 }),
         ),
@@ -4959,10 +5029,24 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          mode: S.String,
+          days: S.optional(__S(816, __c51, 0)),
+          start: S.optional(S.NullOr(S.String)),
+          end: S.optional(S.NullOr(S.String)),
+          fallback_timezone: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BroadcastDelivery" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           id: S.optional(S.String),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.String),
-          tags: S.optional(__S(896, __c56, 0)),
+          tags: S.optional(__S(912, __c57, 0)),
           version: S.optional(S.Number),
           status: S.optional(S.String),
           origin_product: S.optional(S.NullOr(S.String)),
@@ -4974,20 +5058,21 @@ function __c55(j: number): any {
           task_run_as_user_id: S.NullOr(S.Number),
           updated_at: S.optional(S.String),
           trigger: S.optional(S.Unknown),
-          trigger_masking: S.optional(S.NullOr(__S(944, __c59, 0))),
-          conversion: S.optional(S.NullOr(__S(948, __c59, 4))),
+          trigger_masking: S.optional(S.NullOr(__S(960, __c60, 0))),
+          conversion: S.optional(S.NullOr(__S(964, __c60, 4))),
           exit_condition: S.optional(S.String),
-          email_sending_rate_limit: S.optional(S.NullOr(__S(912, __c57, 0))),
-          edges: S.optional(__S(950, __c59, 6)),
-          actions: S.optional(__S(952, __c59, 8)),
+          email_sending_rate_limit: S.optional(S.NullOr(__S(928, __c58, 0))),
+          edges: S.optional(__S(966, __c60, 6)),
+          actions: S.optional(__S(968, __c60, 8)),
+          delivery: S.optional(S.NullOr(__S(880, __c55, 0))),
           abort_action: S.optional(S.NullOr(S.String)),
-          variables: S.optional(__S(954, __c59, 10)),
+          variables: S.optional(__S(970, __c60, 10)),
           billable_action_types: S.optional(S.Unknown),
           schedules: S.optional(__S(848, __c53, 0)),
           user_access_level: S.optional(S.NullOr(S.String)),
           draft: S.optional(S.Unknown),
           draft_updated_at: S.optional(S.NullOr(S.String)),
-          action_redirects: S.optional(S.NullOr(__S(953, __c59, 9))),
+          action_redirects: S.optional(S.NullOr(__S(969, __c60, 9))),
           email_sending_paused_at: S.optional(S.NullOr(S.String)),
           email_sending_paused_reason: S.optional(S.String),
           email_sending_paused_by: S.optional(S.String),
@@ -5000,13 +5085,13 @@ function __c55(j: number): any {
       ).annotate({ identifier: "HogFlowOutput" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5017,13 +5102,13 @@ function __c57(j: number): any {
       ).annotate({ identifier: "HogFlowEmailSendingRateLimit" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(800, __c50, 0));
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5038,10 +5123,10 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           source: S.optional(S.String),
-          actions: S.optional(__S(928, __c58, 0)),
-          events: S.optional(__S(928, __c58, 0)),
-          data_warehouse: S.optional(__S(928, __c58, 0)),
-          properties: S.optional(__S(928, __c58, 0)),
+          actions: S.optional(__S(944, __c59, 0)),
+          events: S.optional(__S(944, __c59, 0)),
+          data_warehouse: S.optional(__S(944, __c59, 0)),
+          properties: S.optional(__S(944, __c59, 0)),
           bytecode: S.optional(S.Unknown),
           transpiled: S.optional(S.Unknown),
           filter_test_accounts: S.optional(S.Boolean),
@@ -5052,16 +5137,16 @@ function __c59(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          filters: __S(945, __c59, 1),
+          filters: __S(961, __c60, 1),
         }),
       ).annotate({ identifier: "HogFlowConversionEvent" });
     case 3:
-      return S.Array(__S(946, __c59, 2));
+      return S.Array(__S(962, __c60, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          filters: S.optional(__S(928, __c58, 0)),
-          events: S.optional(__S(947, __c59, 3)),
+          filters: S.optional(__S(944, __c59, 0)),
+          events: S.optional(__S(963, __c60, 3)),
           window: S.optional(S.NullOr(S.String)),
           bytecode: S.optional(S.Unknown),
         }),
@@ -5076,7 +5161,7 @@ function __c59(j: number): any {
         }),
       ).annotate({ identifier: "HogFlowEdge" });
     case 6:
-      return S.Array(__S(949, __c59, 5));
+      return S.Array(__S(965, __c60, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -5086,21 +5171,44 @@ function __c59(j: number): any {
           on_error: S.optional(S.NullOr(S.String)),
           created_at: S.optional(S.Number),
           updated_at: S.optional(S.Number),
-          filters: S.optional(S.NullOr(__S(945, __c59, 1))),
+          filters: S.optional(S.NullOr(__S(961, __c60, 1))),
           type: S.optional(S.String),
           config: S.optional(S.Unknown),
           output_variable: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "HogFlowAction" });
     case 8:
-      return S.Array(__S(951, __c59, 7));
+      return S.Array(__S(967, __c60, 7));
     case 9:
       return S.Record(S.String, S.String);
     case 10:
-      return S.Array(__S(953, __c59, 9));
+      return S.Array(__S(969, __c60, 9));
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/hog_flows/{id}/batch_jobs/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListHogFlowsBatchJobsRequest" });
+    case 1:
+      return S.Array(__S(1168, __c73, 0));
+    case 2:
+      return S.suspend(() => __S(977, __c61, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListHogFlowsBatchJobsResponse",
+      });
+  }
+}
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5126,12 +5234,12 @@ function __c60(j: number): any {
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(961, __c60, 1),
+          results: __S(993, __c62, 1),
         }),
       ).annotate({ identifier: "PaginatedWorkflowProposalList" });
   }
 }
-function __c61(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5157,19 +5265,19 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "HogFlowRevisionBasic" });
     case 2:
-      return S.Array(__S(977, __c61, 1));
+      return S.Array(__S(1009, __c63, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(978, __c61, 2),
+          results: __S(1010, __c63, 2),
         }),
       ).annotate({ identifier: "PaginatedHogFlowRevisionBasicList" });
   }
 }
-function __c62(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5186,7 +5294,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "ListHogFlowsSchedulesRequest" });
   }
 }
-function __c63(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5212,7 +5320,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "WorkflowEmailPauseStatus" });
   }
 }
-function __c64(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5221,23 +5329,24 @@ function __c64(j: number): any {
           id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.String),
-          tags: S.optional(__S(896, __c56, 0)),
+          tags: S.optional(__S(912, __c57, 0)),
           status: S.optional(S.String),
-          trigger_masking: S.optional(S.NullOr(__S(944, __c59, 0))),
-          conversion: S.optional(S.NullOr(__S(948, __c59, 4))),
+          trigger_masking: S.optional(S.NullOr(__S(960, __c60, 0))),
+          conversion: S.optional(S.NullOr(__S(964, __c60, 4))),
           exit_condition: S.optional(S.String),
-          email_sending_rate_limit: S.optional(S.NullOr(__S(912, __c57, 0))),
-          edges: S.optional(__S(950, __c59, 6)),
-          actions: __S(952, __c59, 8),
-          variables: S.optional(__S(954, __c59, 10)),
-          launch_schedule: S.optional(S.NullOr(__S(672, __c42, 0))),
+          email_sending_rate_limit: S.optional(S.NullOr(__S(928, __c58, 0))),
+          edges: S.optional(__S(966, __c60, 6)),
+          actions: __S(968, __c60, 8),
+          delivery: S.optional(S.NullOr(__S(880, __c55, 0))),
+          variables: S.optional(__S(970, __c60, 10)),
+          launch_schedule: S.optional(S.NullOr(__S(688, __c43, 0))),
         }).pipe(
           T.Http({ method: "PUT", uri: "/api/projects/{project_id}/hog_flows/{id}/", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateHogFlowRequest" });
   }
 }
-function __c65(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5245,7 +5354,7 @@ function __c65(j: number): any {
           id: S.String,
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.String),
-          tags: S.optional(__S(896, __c56, 0)),
+          tags: S.optional(__S(912, __c57, 0)),
           version: S.Number,
           status: S.optional(S.String),
           origin_product: S.NullOr(S.String),
@@ -5257,20 +5366,21 @@ function __c65(j: number): any {
           task_run_as_user_id: S.NullOr(S.Number),
           updated_at: S.String,
           trigger: S.Unknown,
-          trigger_masking: S.optional(S.NullOr(__S(944, __c59, 0))),
-          conversion: S.optional(S.NullOr(__S(948, __c59, 4))),
+          trigger_masking: S.optional(S.NullOr(__S(960, __c60, 0))),
+          conversion: S.optional(S.NullOr(__S(964, __c60, 4))),
           exit_condition: S.optional(S.String),
-          email_sending_rate_limit: S.optional(S.NullOr(__S(912, __c57, 0))),
-          edges: S.optional(__S(950, __c59, 6)),
-          actions: __S(952, __c59, 8),
+          email_sending_rate_limit: S.optional(S.NullOr(__S(928, __c58, 0))),
+          edges: S.optional(__S(966, __c60, 6)),
+          actions: __S(968, __c60, 8),
+          delivery: S.optional(S.NullOr(__S(880, __c55, 0))),
           abort_action: S.NullOr(S.String),
-          variables: S.optional(__S(954, __c59, 10)),
+          variables: S.optional(__S(970, __c60, 10)),
           billable_action_types: S.Unknown,
           schedules: __S(848, __c53, 0),
           user_access_level: S.NullOr(S.String),
           draft: S.Unknown,
           draft_updated_at: S.NullOr(S.String),
-          action_redirects: S.NullOr(__S(953, __c59, 9)),
+          action_redirects: S.NullOr(__S(969, __c60, 9)),
           email_sending_paused_at: S.NullOr(S.String),
           email_sending_paused_reason: S.String,
           email_sending_paused_by: S.String,
@@ -5283,7 +5393,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "HogFlowUpdateOutput" });
   }
 }
-function __c66(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5298,7 +5408,7 @@ function __c66(j: number): any {
         }),
       ).annotate({ identifier: "DesignOperation" });
     case 1:
-      return S.Array(__S(1056, __c66, 0));
+      return S.Array(__S(1088, __c68, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5306,7 +5416,7 @@ function __c66(j: number): any {
           id: S.String.pipe(T.Label()),
           action_id: S.String.pipe(T.Label()),
           base_updated_at: S.optional(S.String),
-          operations: S.optional(__S(1057, __c66, 1)),
+          operations: S.optional(__S(1089, __c68, 1)),
           email_patch: S.optional(S.Unknown),
           sender: S.optional(S.String),
           drop_own_sender_settings: S.optional(S.Boolean),
@@ -5320,7 +5430,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "UpdateHogFlowsActionsEmailPartialRequest" });
   }
 }
-function __c67(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5329,19 +5439,19 @@ function __c67(j: number): any {
           id: S.optional(S.String),
           patch: S.optional(S.Unknown),
           action: S.optional(S.Unknown),
-          edge: S.optional(__S(949, __c59, 5)),
-          edges: S.optional(__S(950, __c59, 6)),
+          edge: S.optional(__S(965, __c60, 5)),
+          edges: S.optional(__S(966, __c60, 6)),
         }),
       ).annotate({ identifier: "HogFlowGraphOperation" });
     case 1:
-      return S.Array(__S(1072, __c67, 0));
+      return S.Array(__S(1104, __c69, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           base_updated_at: S.optional(S.String),
-          operations: S.optional(__S(1073, __c67, 1)),
+          operations: S.optional(__S(1105, __c69, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5352,7 +5462,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "UpdateHogFlowsGraphPartialRequest" });
   }
 }
-function __c68(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5361,23 +5471,24 @@ function __c68(j: number): any {
           id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.String),
-          tags: S.optional(__S(896, __c56, 0)),
+          tags: S.optional(__S(912, __c57, 0)),
           status: S.optional(S.String),
-          trigger_masking: S.optional(S.NullOr(__S(944, __c59, 0))),
-          conversion: S.optional(S.NullOr(__S(948, __c59, 4))),
+          trigger_masking: S.optional(S.NullOr(__S(960, __c60, 0))),
+          conversion: S.optional(S.NullOr(__S(964, __c60, 4))),
           exit_condition: S.optional(S.String),
-          email_sending_rate_limit: S.optional(S.NullOr(__S(912, __c57, 0))),
-          edges: S.optional(__S(950, __c59, 6)),
-          actions: S.optional(__S(952, __c59, 8)),
-          variables: S.optional(__S(954, __c59, 10)),
-          launch_schedule: S.optional(S.NullOr(__S(672, __c42, 0))),
+          email_sending_rate_limit: S.optional(S.NullOr(__S(928, __c58, 0))),
+          edges: S.optional(__S(966, __c60, 6)),
+          actions: S.optional(__S(968, __c60, 8)),
+          delivery: S.optional(S.NullOr(__S(880, __c55, 0))),
+          variables: S.optional(__S(970, __c60, 10)),
+          launch_schedule: S.optional(S.NullOr(__S(688, __c43, 0))),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/api/projects/{project_id}/hog_flows/{id}/", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateHogFlowsPartialRequest" });
   }
 }
-function __c69(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5399,7 +5510,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "UpdateHogFlowsSchedulesPartialRequest" });
   }
 }
-function __c70(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5419,7 +5530,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "CreateHogFlowsBatchJobRequest" });
   }
 }
-function __c71(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5437,7 +5548,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "HogFlowBatchJob" });
   }
 }
-function __c72(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5454,24 +5565,24 @@ function __c72(j: number): any {
       ).annotate({ identifier: "CreateHogFlowsDiscardDraftRequest" });
   }
 }
-function __c73(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.String),
-          tags: S.optional(__S(896, __c56, 0)),
+          tags: S.optional(__S(912, __c57, 0)),
           status: S.optional(S.String),
           origin_product: S.optional(S.NullOr(S.String)),
           source_record: S.optional(S.NullOr(S.String)),
-          trigger_masking: S.optional(S.NullOr(__S(944, __c59, 0))),
-          conversion: S.optional(S.NullOr(__S(948, __c59, 4))),
+          trigger_masking: S.optional(S.NullOr(__S(960, __c60, 0))),
+          conversion: S.optional(S.NullOr(__S(964, __c60, 4))),
           exit_condition: S.optional(S.String),
-          email_sending_rate_limit: S.optional(S.NullOr(__S(912, __c57, 0))),
-          edges: S.optional(__S(950, __c59, 6)),
-          actions: __S(952, __c59, 8),
-          variables: S.optional(__S(954, __c59, 10)),
+          email_sending_rate_limit: S.optional(S.NullOr(__S(928, __c58, 0))),
+          edges: S.optional(__S(966, __c60, 6)),
+          actions: __S(968, __c60, 8),
+          variables: S.optional(__S(970, __c60, 10)),
         }),
       ).annotate({ identifier: "HogFlowTestConfigurationInput" });
     case 1:
@@ -5479,7 +5590,7 @@ function __c73(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          configuration: S.optional(__S(1168, __c73, 0)),
+          configuration: S.optional(__S(1200, __c75, 0)),
           globals: __S(800, __c50, 0),
           mock_async_functions: S.optional(S.Boolean),
           current_action_id: S.optional(S.String),
@@ -5495,7 +5606,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "CreateHogFlowsInvocationRequest" });
   }
 }
-function __c74(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -5503,7 +5614,7 @@ function __c74(j: number): any {
       });
   }
 }
-function __c75(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5521,7 +5632,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "CreateHogFlowsOptimizationRequest" });
   }
 }
-function __c76(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5546,8 +5657,8 @@ function __c76(j: number): any {
         S.Struct({
           enabled: S.Boolean,
           scout_status: S.String,
-          sample: S.NullOr(__S(1216, __c76, 0)),
-          schedule: S.NullOr(__S(1217, __c76, 1)),
+          sample: S.NullOr(__S(1248, __c78, 0)),
+          schedule: S.NullOr(__S(1249, __c78, 1)),
         }),
       ).annotate({ identifier: "HogFlowOptimization" });
   }
