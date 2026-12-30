@@ -907,6 +907,67 @@ describe("bidirectional gRPC over node:http2: full duplex", () => {
     expect(first.seq).toBeGreaterThan(hello.seq);
   });
 
+  test("prepares a fresh call from the calling fiber's effect-valued credentials key", async () => {
+    interface Creds {
+      readonly url: string;
+      readonly token: string;
+    }
+    class CredentialEffect extends Context.Service<CredentialEffect, Effect.Effect<Creds>>()(
+      "GrpcDuplexTest/CredentialEffect",
+    ) {}
+    const refusal = new Boom({ n: 1 });
+    let resolved = 0;
+    let routed = 0;
+    let headers = 0;
+    const protocol = grpcProtocol({
+      ...options,
+      credentials: CredentialEffect,
+      baseUrl: (value: Creds) => {
+        routed++;
+        return value.token === "refused" ? Effect.fail(refusal) : value.url;
+      },
+      headers: (value: Creds) => {
+        headers++;
+        return { "x-protocol": value.token };
+      },
+    });
+    const op = API.makeBidiStreaming(() => ({
+      input: TypedMsg.pipe(T.Http({ method: "POST", uri: "/t.Bidi/Echo" })),
+      output: TypedOut,
+      serviceErrors: API_ERRORS,
+      protocol,
+    }));
+    const credential = (token: string) =>
+      Effect.sync(() => {
+        resolved++;
+        return { url: "http://localhost", token };
+      });
+    for (const token of ["first", "second"]) {
+      const before = calls.length;
+      const exit = await run(
+        Stream.runCollect(op(Stream.make({ text: "a" }, { text: "b" }))).pipe(
+          Effect.provideService(CredentialEffect, credential(token)),
+        ),
+      );
+      expect(Exit.isSuccess(exit) && texts(exit.value)).toEqual(["ack:a", "ack:b"]);
+      const call = await nextCall("Echo", before);
+      halfClosed(call, ["a", "b"]);
+      expect(call.headers.filter(([key]) => key === "x-protocol")).toEqual([["x-protocol", token]]);
+    }
+    expect({ resolved, routed, headers }).toEqual({ resolved: 2, routed: 2, headers: 2 });
+    const before = calls.length;
+    const { counts, track } = producers();
+    const rejected = await run(
+      Stream.runDrain(op(track(Stream.make({ text: "no call" })))).pipe(
+        Effect.provideService(CredentialEffect, credential("refused")),
+      ),
+    );
+    expect(failureOf(rejected)).toBe(refusal);
+    expect({ resolved, routed, headers }).toEqual({ resolved: 3, routed: 3, headers: 2 });
+    expect(counts).toEqual({ started: 0, finished: 0, pulled: 0 });
+    expect(calls.length).toBe(before);
+  });
+
   test("a required message can be absent entirely; a whole JSON body uses the same encoder", async () => {
     let resolved = 0;
     const protocol = grpcProtocol({

@@ -82,10 +82,11 @@ import {
 } from "./protobuf.ts";
 import { InvalidInput, matchTypedError, streamBodyBindings } from "./protocol-http.ts";
 import {
+  restPrepareEncoder,
   restProtocolMethods,
   type RestParseErrorInfo,
+  type RestPrepareEncoder,
   type RestProtocolError,
-  type RestProtocolMethods,
   type RestProtocolOptions,
 } from "./protocol-rest.ts";
 import type {
@@ -330,7 +331,8 @@ interface GrpcOptions<ParseError, StatusError> {
  * documentation for the wire behavior.
  */
 const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
-  rest: RestProtocolMethods<RestError, Requirements>,
+  rest: Protocol<RestError, Requirements>,
+  prepareEncoder: RestPrepareEncoder<RestError, Requirements>,
   options: GrpcOptions<ParseError, StatusError>,
 ): Protocol<RestError | ParseError | StatusError | GrpcProtocolError, Requirements> => {
   /** What building the request fails with. */
@@ -706,7 +708,7 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
     const invalid = streamBodyBindings(operation.inputAst);
     if (invalid !== undefined) return Effect.fail(invalid);
     return Effect.flatMap(
-      rest.prepareEncoder({ inputAst: operation.inputAst, config: operation.config }),
+      prepareEncoder({ inputAst: operation.inputAst, config: operation.config }),
       (prepare) =>
         Effect.flatMap(
           prepare({}),
@@ -965,6 +967,7 @@ export const grpcProtocol = <
   CredentialsRequirements
 > =>
   grpcMethods(
-    restProtocolMethods(options, { defaultAccept: false, prepareEncoder: true }),
+    restProtocolMethods(options, { defaultAccept: false }),
+    restPrepareEncoder(options, { defaultAccept: false }),
     options,
   );

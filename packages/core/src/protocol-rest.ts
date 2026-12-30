@@ -571,16 +571,116 @@ export const declaredStatusClass = (
   return core === undefined ? undefined : declared.find((cls) => cls === core);
 };
 
-/** The shared REST methods plus an encoder bound to one call's resolved credentials and route.
- * Used internally by gRPC when many messages share the same HTTP request. */
-export type RestProtocolMethods<Error, Requirements> = Protocol<Error, Requirements> & {
-  readonly prepareEncoder: (
-    args: Omit<EncodeArgs, "input">,
-  ) => Effect.Effect<
-    (input: unknown) => Effect.Effect<HttpClientRequest.HttpClientRequest, InvalidInput | SdkError>,
-    Error,
-    Requirements
-  >;
+/** Resolve credentials from the calling fiber; tell the two forms apart once. */
+const credentialsResolver = <Credentials, CredentialsError, CredentialsRequirements>(
+  credentials:
+    | Effect.Effect<Credentials, CredentialsError, CredentialsRequirements>
+    | Context.Key<CredentialsRequirements, Effect.Effect<Credentials, CredentialsError>>,
+) => {
+  const credentialsKey = Context.isKey(credentials) ? credentials : undefined;
+  const credentialsEffect = Context.isKey(credentials) ? undefined : credentials;
+  return <B, E>(
+    context: Context.Context<any>,
+    f: (creds: Credentials) => Effect.Effect<B, E>,
+  ): Effect.Effect<B, CredentialsError | E, CredentialsRequirements> =>
+    API.withValue(credentialsEffect ?? Context.get(context, credentialsKey!), f);
+};
+
+/** The fixed request options, or a refusing route's error. */
+const requestOptions = <
+  Credentials,
+  CredentialsError,
+  CredentialsRequirements,
+  RouteError,
+  ClassifiedError,
+  UnknownError,
+  ParseError,
+>(
+  options: RestProtocolOptions<
+    Credentials,
+    CredentialsError,
+    CredentialsRequirements,
+    RouteError,
+    ClassifiedError,
+    UnknownError,
+    ParseError
+  >,
+  defaultAccept: boolean,
+  creds: Credentials,
+  input: unknown,
+  inputAst: AST.AST,
+  accept: string,
+): BuildRequestOptions | Effect.Effect<never, RouteError> => {
+  const http = getAnn(inputAst, httpSymbol) as HttpTrait | undefined;
+  const baseUrl = options.baseUrl(creds, {
+    uri: http?.uri ?? "",
+    method: http?.method ?? "",
+    server: http?.server,
+  });
+  // A baseUrl that refuses the route (missing scope in the credentials)
+  // returns the failure.
+  if (typeof baseUrl !== "string") return baseUrl;
+  return {
+    input,
+    // Run by the builder, which refuses an input that contains itself.
+    unwrap: unwrapRedactedDeep,
+    inputAst,
+    baseUrl,
+    headers: options.headers(creds),
+    mapMemberHeader: options.mapMemberHeader,
+    unknownKeyToWire: options.unknownKeyToWire,
+    emptyJsonBody: options.emptyJsonBody,
+    accept: defaultAccept ? accept : undefined,
+  };
+};
+
+/** An encoder bound to one call's resolved credentials and route. */
+export type RestPrepareEncoder<Error, Requirements> = (
+  args: Omit<EncodeArgs, "input">,
+) => Effect.Effect<
+  (input: unknown) => Effect.Effect<HttpClientRequest.HttpClientRequest, InvalidInput | SdkError>,
+  Error,
+  Requirements
+>;
+
+/** Prepare the shared request builder once for a call whose request streams (gRPC). */
+export const restPrepareEncoder = <
+  Credentials,
+  CredentialsError = never,
+  CredentialsRequirements = never,
+  RouteError = never,
+  ClassifiedError = never,
+  UnknownError = never,
+  ParseError = never,
+>(
+  options: RestProtocolOptions<
+    Credentials,
+    CredentialsError,
+    CredentialsRequirements,
+    RouteError,
+    ClassifiedError,
+    UnknownError,
+    ParseError
+  >,
+  { defaultAccept = true }: { readonly defaultAccept?: boolean } = {},
+): RestPrepareEncoder<CredentialsError | RouteError, CredentialsRequirements> => {
+  const withCredentials = credentialsResolver(options.credentials);
+  return ({ inputAst, config }) =>
+    Effect.withFiber((fiber) =>
+      withCredentials(fiber.context as Context.Context<any>, (creds) => {
+        const request = requestOptions(
+          options,
+          defaultAccept,
+          creds,
+          {},
+          inputAst,
+          config.output === undefined ? "application/json" : acceptFor(config.output.ast),
+        );
+        if (Effect.isEffect(request)) return request;
+        const prepared = { ...request, headers: { ...request.headers } };
+        return Effect.succeed((input: unknown) => buildRequest({ ...prepared, input }));
+      }),
+    );
 };
 
 /**
@@ -588,9 +688,8 @@ export type RestProtocolMethods<Error, Requirements> = Protocol<Error, Requireme
  * For the protocols core builds on them (core/protocol-grpc). With
  * `defaultAccept: false`, a request carries only the `Accept` that the
  * operation or `headers` set (gRPC frames are not JSON).
- * Only gRPC opts into the encoder bound to a single call.
  */
-export function restProtocolMethods<
+export const restProtocolMethods = <
   Credentials,
   CredentialsError = never,
   CredentialsRequirements = never,
@@ -608,75 +707,11 @@ export function restProtocolMethods<
     UnknownError,
     ParseError
   >,
-  config: { readonly defaultAccept?: boolean; readonly prepareEncoder: true },
-): RestProtocolMethods<
-  CredentialsError | RouteError | ClassifiedError | UnknownError | ParseError | RestProtocolError,
-  CredentialsRequirements
->;
-export function restProtocolMethods<
-  Credentials,
-  CredentialsError = never,
-  CredentialsRequirements = never,
-  RouteError = never,
-  ClassifiedError = never,
-  UnknownError = never,
-  ParseError = never,
->(
-  options: RestProtocolOptions<
-    Credentials,
-    CredentialsError,
-    CredentialsRequirements,
-    RouteError,
-    ClassifiedError,
-    UnknownError,
-    ParseError
-  >,
-  config?: { readonly defaultAccept?: boolean },
+  { defaultAccept = true }: { readonly defaultAccept?: boolean } = {},
 ): Protocol<
   CredentialsError | RouteError | ClassifiedError | UnknownError | ParseError | RestProtocolError,
   CredentialsRequirements
->;
-export function restProtocolMethods<
-  Credentials,
-  CredentialsError = never,
-  CredentialsRequirements = never,
-  RouteError = never,
-  ClassifiedError = never,
-  UnknownError = never,
-  ParseError = never,
->(
-  options: RestProtocolOptions<
-    Credentials,
-    CredentialsError,
-    CredentialsRequirements,
-    RouteError,
-    ClassifiedError,
-    UnknownError,
-    ParseError
-  >,
-  {
-    defaultAccept = true,
-    prepareEncoder = false,
-  }: { readonly defaultAccept?: boolean; readonly prepareEncoder?: boolean } = {},
-):
-  | Protocol<
-      | CredentialsError
-      | RouteError
-      | ClassifiedError
-      | UnknownError
-      | ParseError
-      | RestProtocolError,
-      CredentialsRequirements
-    >
-  | RestProtocolMethods<
-      | CredentialsError
-      | RouteError
-      | ClassifiedError
-      | UnknownError
-      | ParseError
-      | RestProtocolError,
-      CredentialsRequirements
-    > {
+> => {
   /** What a request that can't be built fails with. */
   type RequestError = RouteError | InvalidInput | SdkError;
   /** Everything a call fails with. */
@@ -691,49 +726,7 @@ export function restProtocolMethods<
     | HttpClientError.HttpClientError;
 
   const errorEnvelope = options.errorEnvelope ?? defaultErrorEnvelope;
-  // Told apart once, not per call.
-  const credentials = options.credentials;
-  const credentialsKey = Context.isKey(credentials) ? credentials : undefined;
-  const credentialsEffect = Context.isKey(credentials) ? undefined : credentials;
-
-  /** The calling fiber's credentials, then `f` on them. */
-  const withCredentials = <B, E>(
-    context: Context.Context<any>,
-    f: (creds: Credentials) => Effect.Effect<B, E>,
-  ): Effect.Effect<B, CredentialsError | E, CredentialsRequirements> =>
-    API.withValue(credentialsEffect ?? Context.get(context, credentialsKey!), f);
-
-  /**
-   * The fixed request options, or a refusing route's error.
-   */
-  const requestOptions = (
-    creds: Credentials,
-    input: unknown,
-    inputAst: AST.AST,
-    accept: string,
-  ): BuildRequestOptions | Effect.Effect<never, RouteError> => {
-    const http = getAnn(inputAst, httpSymbol) as HttpTrait | undefined;
-    const baseUrl = options.baseUrl(creds, {
-      uri: http?.uri ?? "",
-      method: http?.method ?? "",
-      server: http?.server,
-    });
-    // A baseUrl that refuses the route (missing scope in the credentials)
-    // returns the failure.
-    if (typeof baseUrl !== "string") return baseUrl;
-    return {
-      input,
-      // Run by the builder, which refuses an input that contains itself.
-      unwrap: unwrapRedactedDeep,
-      inputAst,
-      baseUrl,
-      headers: options.headers(creds),
-      mapMemberHeader: options.mapMemberHeader,
-      unknownKeyToWire: options.unknownKeyToWire,
-      emptyJsonBody: options.emptyJsonBody,
-      accept: defaultAccept ? accept : undefined,
-    };
-  };
+  const withCredentials = credentialsResolver(options.credentials);
 
   /** Build a normal request; the options are resolved on this call, as before. */
   const requestFor = (
@@ -742,7 +735,7 @@ export function restProtocolMethods<
     inputAst: AST.AST,
     accept: string,
   ): Effect.Effect<HttpClientRequest.HttpClientRequest, RequestError> => {
-    const request = requestOptions(creds, input, inputAst, accept);
+    const request = requestOptions(options, defaultAccept, creds, input, inputAst, accept);
     return Effect.isEffect(request) ? request : buildRequest(request);
   };
 
@@ -1018,10 +1011,7 @@ export function restProtocolMethods<
             },
           });
 
-  const methods: Protocol<
-    CredentialsError | RouteError | ClassifiedError | UnknownError | ParseError | RestProtocolError,
-    CredentialsRequirements
-  > = {
+  return {
     // The credentials are resolved on the calling fiber (see
     // RestProtocolOptions.credentials).
     encode: ({ input, inputAst, config }: EncodeArgs) =>
@@ -1047,25 +1037,7 @@ export function restProtocolMethods<
         : framing.stream(send(op, input, acceptFor(op.outputAst, framing), openFramed(op)));
     },
   };
-  if (!prepareEncoder) return methods;
-  return {
-    ...methods,
-    prepareEncoder: ({ inputAst, config }) =>
-      Effect.withFiber((fiber) =>
-        withCredentials(fiber.context as Context.Context<any>, (creds) => {
-          const request = requestOptions(
-            creds,
-            {},
-            inputAst,
-            config.output === undefined ? "application/json" : acceptFor(config.output.ast),
-          );
-          if (Effect.isEffect(request)) return request;
-          const prepared = { ...request, headers: { ...request.headers } };
-          return Effect.succeed((input: unknown) => buildRequest({ ...prepared, input }));
-        }),
-      ),
-  };
-}
+};
 
 /**
  * {@link restProtocol}'s options for one form of `credentials`. The service

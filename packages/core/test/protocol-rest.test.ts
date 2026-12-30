@@ -27,6 +27,7 @@ import {
   RawResponse,
   RawResponseRoot,
   restProtocol,
+  restProtocolMethods,
   SensitiveValue,
   type RestErrorInfo,
   type RestParseErrorInfo,
@@ -339,6 +340,50 @@ describe("restProtocol request encoding", () => {
       ["https://one.test/things/t1", "Bearer first"],
       ["https://two.test/things/t1", "Bearer second"],
     ]);
+  });
+
+  test("ordinary methods resolve an effect-valued credentials key without preparing an encoder", async () => {
+    class CredentialEffect extends Context.Service<CredentialEffect, Effect.Effect<Creds>>()(
+      "ProtocolRestTest/CredentialEffect",
+    ) {}
+    const refusal = new BadRequest({ message: "scope missing" });
+    let resolved = 0;
+    let headers = 0;
+    const methods = restProtocolMethods(
+      {
+        ...baseOptions,
+        credentials: CredentialEffect,
+        baseUrl: (value: Creds) =>
+          value.token === "refused" ? Effect.fail(refusal) : baseOptions.baseUrl(value),
+        headers: (value: Creds) => {
+          headers++;
+          return baseOptions.headers(value);
+        },
+      },
+      { defaultAccept: false },
+    );
+    expect(Object.keys(methods).sort()).toEqual(["call", "decode", "encode", "stream"]);
+    const layer = (token: string, host: string) =>
+      Layer.succeed(
+        CredentialEffect,
+        Effect.sync(() => {
+          resolved++;
+          return { token, host };
+        }),
+      );
+    const recorded: Recorded = { requests: [] };
+    const client = fakeClient(() => json({}), recorded);
+    const op = thingOp(methods);
+    await succeed(op({ id: "t1" }), client, layer("first", "one.test"));
+    await succeed(op({ id: "t1" }), client, layer("second", "two.test"));
+    expect(await failWith(op({ id: "t1" }), client, layer("refused", "three.test"))).toBe(refusal);
+    expect(
+      recorded.requests.map((r) => [r.url, r.headers.authorization, r.headers.accept]),
+    ).toEqual([
+      ["https://one.test/things/t1", "Bearer first", undefined],
+      ["https://two.test/things/t1", "Bearer second", undefined],
+    ]);
+    expect({ resolved, headers }).toEqual({ resolved: 3, headers: 2 });
   });
 
   test("a credentials failure fails the call before any request is sent", async () => {
