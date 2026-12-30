@@ -1055,7 +1055,7 @@
       "pkg": "grafana",
       "imports": {
         "Credentials": "pkg:credentials",
-        "Op": "pkg:services/grafana"
+        "Op": "pkg:services/legacy"
       },
       "auth": "Credentials.CredentialsFromEnv",
       "call": "Op.listRoles({})",

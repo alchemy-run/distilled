@@ -7,9 +7,9 @@
  *
  * @example
  * ```ts
- * import * as Grafana from "@distilled.cloud/grafana";
+ * import * as Legacy from "@distilled.cloud/grafana/legacy";
  *
- * const datasources = yield* Grafana.Services.grafana.getDataSources({});
+ * const datasources = yield* Legacy.getDataSources({});
  * ```
  */
 export * from "./credentials.ts";
@@ -19,11 +19,3 @@ export { GrafanaProtocol, type GrafanaOpError, type GrafanaOpContext } from "./p
 export { paginateCursor } from "./pagination.ts";
 export * as Retry from "./retry.ts";
 export * as Services from "./services/index.ts";
-export * from "./services/grafana.ts";
-export {
-  BadRequest,
-  Conflict,
-  Forbidden,
-  NotFound,
-  UnprocessableEntity,
-} from "./services/grafana.ts";
