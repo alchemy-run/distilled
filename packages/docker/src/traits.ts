@@ -7,7 +7,6 @@
  * `core/protocol-rest`.
  */
 export {
-  BigInt,
   Body,
   Header,
   Query,

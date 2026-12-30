@@ -67,10 +67,7 @@ from image build/import/load are separate from these binary contracts.
 The Engine's newline-delimited JSON responses are consumed incrementally,
 with a 16 MiB limit per record. They produce an Effect `Stream`, not a
 buffered response. The normal response-validation policy applies to each
-record. The modeled 64-bit event timestamps, statistics counters and progress
-counters (`progressDetail.current`, `total`, and `start`) are decoded
-as exact `bigint` values instead of rounded JavaScript numbers. Other numerical
-members retain their existing types.
+record.
 
 ### Image and plugin progress
 
@@ -120,6 +117,8 @@ requires consuming the whole stream.
 `application/x-ndjson` and also decodes newline-delimited JSON sent as
 `application/json` by older daemons. JSON text sequences (record separators,
 `application/json-seq`) are not supported.
+Numeric fields retain the existing `number` types; values beyond
+`Number.MAX_SAFE_INTEGER`, including nanosecond timestamps, can lose precision.
 
 `containerStats` returns a `Stream<ContainerStatsResponse>`. Omitting
 `stream` or setting it to `true` leaves the daemon's continuous mode intact.

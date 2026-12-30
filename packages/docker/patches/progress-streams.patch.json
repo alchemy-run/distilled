@@ -1,5 +1,5 @@
 {
-  "description": "POST /images/create (pull or import), /images/{name}/push, /build and /images/load return newline-delimited JSON progress records in an application/json HTTP response. The Swagger 2.0 success entries have no response schema, so the converted output is Unit: a loopback response of HTTP 200 with a progress record and then an errorDetail/error record returned a successful raw string for all four operations. The pinned Engine Swagger 1.57 includes BuildInfo, CreateImageInfo, PushImageInfo, ProgressDetail and ErrorDetail definitions but omits the success schemas. Docker's JSONMessage/JSONProgress/JSONError wire models document the optional historical members and arbitrary aux (https://github.com/moby/moby/blob/v20.10.27/pkg/jsonmessage/jsonmessage.go); its stream formatter and image/build router handlers report errors after streaming starts (https://github.com/moby/moby/blob/21e3f5ed3f80b7a60086050a725a130227d4bffc/daemon/internal/streamformatter/streamformatter.go; see also https://github.com/moby/moby/pull/54133 and https://github.com/moby/moby/pull/54160). Model each success response as a stream of shared progress events; the SDK's Docker progress framing handles embedded terminal errors, not ordinary HTTP status errors. aux is an open JSON value. PluginPull, PluginPush and PluginUpgrade likewise stream progress and report late errors through the same formatter (https://github.com/moby/moby/blob/06db1734267bf7770914b417bff6556d835bf8cc/daemon/server/router/plugin/plugin_routes.go#L84-L152 and https://github.com/moby/moby/blob/06db1734267bf7770914b417bff6556d835bf8cc/daemon/server/router/plugin/plugin_routes.go#L237-L254); the pinned Swagger success entries are also schemaless and a synthetic HTTP 200 with an embedded terminal error returned a successful raw string for all three under both strict and lenient validation. Reuse the same progress item shape for these operations. An empty response (including 204) yields no records. Keep all seven input contracts and HTTP errors unchanged. The current Moby Progress wire type defines current, total and start as int64 (https://github.com/moby/moby/blob/d47b4722349508a1cdad9fe684a649feedec33de/api/types/jsonstream/progress.go). Mark these three counters with the existing signed BigInt trait so their exact values survive each streamed record.",
+  "description": "POST /images/create (pull or import), /images/{name}/push, /build and /images/load return newline-delimited JSON progress records in an application/json HTTP response. The Swagger 2.0 success entries have no response schema, so the converted output is Unit: a loopback response of HTTP 200 with a progress record and then an errorDetail/error record returned a successful raw string for all four operations. The pinned Engine Swagger 1.57 includes BuildInfo, CreateImageInfo, PushImageInfo, ProgressDetail and ErrorDetail definitions but omits the success schemas. Docker's JSONMessage/JSONProgress/JSONError wire models document the optional historical members and arbitrary aux (https://github.com/moby/moby/blob/v20.10.27/pkg/jsonmessage/jsonmessage.go); its stream formatter and image/build router handlers report errors after streaming starts (https://github.com/moby/moby/blob/21e3f5ed3f80b7a60086050a725a130227d4bffc/daemon/internal/streamformatter/streamformatter.go; see also https://github.com/moby/moby/pull/54133 and https://github.com/moby/moby/pull/54160). Model each success response as a stream of shared progress events; the SDK's Docker progress framing handles embedded terminal errors, not ordinary HTTP status errors. aux is an open JSON value. PluginPull, PluginPush and PluginUpgrade likewise stream progress and report late errors through the same formatter (https://github.com/moby/moby/blob/06db1734267bf7770914b417bff6556d835bf8cc/daemon/server/router/plugin/plugin_routes.go#L84-L152 and https://github.com/moby/moby/blob/06db1734267bf7770914b417bff6556d835bf8cc/daemon/server/router/plugin/plugin_routes.go#L237-L254); the pinned Swagger success entries are also schemaless and a synthetic HTTP 200 with an embedded terminal error returned a successful raw string for all three under both strict and lenient validation. Reuse the same progress item shape for these operations. An empty response (including 204) yields no records. Keep all seven input contracts and HTTP errors unchanged.",
   "patches": [
     {
       "op": "add",
@@ -8,22 +8,13 @@
         "type": "structure",
         "members": {
           "current": {
-            "target": "smithy.api#Long",
-            "traits": {
-              "com.distilled.openapi#bigInt": "signed"
-            }
+            "target": "smithy.api#Long"
           },
           "total": {
-            "target": "smithy.api#Long",
-            "traits": {
-              "com.distilled.openapi#bigInt": "signed"
-            }
+            "target": "smithy.api#Long"
           },
           "start": {
-            "target": "smithy.api#Long",
-            "traits": {
-              "com.distilled.openapi#bigInt": "signed"
-            }
+            "target": "smithy.api#Long"
           },
           "hidecounts": {
             "target": "smithy.api#Boolean"
