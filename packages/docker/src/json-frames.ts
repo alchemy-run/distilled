@@ -101,8 +101,8 @@ const jsonLines = <E, R>(body: Stream.Stream<Uint8Array, E, R>) =>
             if (state.failed) break;
           }
           if (!state.failed && start < chunk.length) {
-            // The upstream may reuse its buffer after this batch.
-            state.pending.push(chunk.slice(start));
+            // Copy even Node Buffer chunks, whose slice() aliases their storage.
+            state.pending.push(new Uint8Array(chunk.subarray(start)));
             state.size += chunk.length - start;
           }
         }

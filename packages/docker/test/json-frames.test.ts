@@ -1,3 +1,4 @@
+import { Buffer } from "node:buffer";
 import * as API from "@distilled.cloud/core/api";
 import { DEFAULT_MAX_MESSAGE_BYTES } from "@distilled.cloud/core/max-message-bytes";
 import type { StreamFraming } from "@distilled.cloud/core/protocol-rest";
@@ -242,31 +243,34 @@ describe("plain Docker JSON framing", () => {
     },
   );
 
-  test("preserves raw text, initial BOM, CRLF and partial lines across reused buffers", async () => {
-    const encoder = new TextEncoder();
-    const pieces = [
-      ...[0xef, 0xbb, 0xbf].map((byte) => Uint8Array.of(byte)),
-      encoder.encode(' {"id":"ca'),
-      Uint8Array.of(0x66, 0xc3),
-      Uint8Array.of(0xa9, 0x22, 0x7d, 0x0d),
-      encoder.encode('\n \t\r{"id":"second"}\r{"id":"last"}'),
-    ];
-    const buffer = new Uint8Array(64);
-    const source = Stream.unfold(0, (index) =>
-      Effect.sync(() => {
-        const piece = pieces[index];
-        if (piece === undefined) return undefined;
-        buffer.set(piece);
-        return [buffer.subarray(0, piece.length), index + 1] as const;
-      }),
-    );
-    const items = await Effect.runPromise(framed(source).pipe(Stream.runCollect));
-    expect(items).toEqual([
-      { json: { id: "café" }, text: ' {"id":"café"}' },
-      { json: { id: "second" }, text: '{"id":"second"}' },
-      { json: { id: "last" }, text: '{"id":"last"}' },
-    ]);
-  });
+  test.each(["Uint8Array", "Buffer"])(
+    "preserves raw text, initial BOM, CRLF and partial lines across reused %s buffers",
+    async (kind) => {
+      const encoder = new TextEncoder();
+      const pieces = [
+        ...[0xef, 0xbb, 0xbf].map((byte) => Uint8Array.of(byte)),
+        encoder.encode(' {"id":"ca'),
+        Uint8Array.of(0x66, 0xc3),
+        Uint8Array.of(0xa9, 0x22, 0x7d, 0x0d),
+        encoder.encode('\n \t\r{"id":"second"}\r{"id":"last"}'),
+      ];
+      const buffer = kind === "Buffer" ? Buffer.alloc(64) : new Uint8Array(64);
+      const source = Stream.unfold(0, (index) =>
+        Effect.sync(() => {
+          const piece = pieces[index];
+          if (piece === undefined) return undefined;
+          buffer.set(piece);
+          return [buffer.subarray(0, piece.length), index + 1] as const;
+        }),
+      );
+      const items = await Effect.runPromise(framed(source).pipe(Stream.runCollect));
+      expect(items).toEqual([
+        { json: { id: "café" }, text: ' {"id":"café"}' },
+        { json: { id: "second" }, text: '{"id":"second"}' },
+        { json: { id: "last" }, text: '{"id":"last"}' },
+      ]);
+    },
+  );
 
   test("rejects malformed UTF-8 and oversized lines after the valid prefix without pulling again", async () => {
     const prefix = new TextEncoder().encode('{"id":"first"}\n');
