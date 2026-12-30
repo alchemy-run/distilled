@@ -148,9 +148,9 @@ export interface Connection {
   /** Cloud SQL properties. */
   cloudSql?: CloudSqlProperties | undefined;
   /** Output only. The creation timestamp of the connection. */
-  creationTime?: string | undefined;
+  creationTime?: bigint | undefined;
   /** Output only. The last update timestamp of the connection. */
-  lastModifiedTime?: string | undefined;
+  lastModifiedTime?: bigint | undefined;
   /** User provided display name for the connection. */
   friendlyName?: string | undefined;
 }
@@ -637,8 +637,8 @@ function __c4(j: number): any {
           description: S.optional(S.String),
           hasCredential: S.optional(S.Boolean),
           cloudSql: S.optional(__S(32, __c4, 0)),
-          creationTime: S.optional(S.String),
-          lastModifiedTime: S.optional(S.String),
+          creationTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lastModifiedTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           friendlyName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Connection" });

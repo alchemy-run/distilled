@@ -139,7 +139,7 @@ export interface GoogleCloudPolicytroubleshooterIamV3ConditionContextRequest {
 /** This message defines attributes for a node that handles a network request. The node can be either a service or an application that sends, forwards, or receives the request. Service peers should fill in `principal` and `labels` as appropriate. */
 export interface GoogleCloudPolicytroubleshooterIamV3ConditionContextPeer {
   /** The network port of the peer. */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** The IPv4 or IPv6 address of the peer. */
   ip?: string | undefined;
 }
@@ -697,7 +697,7 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          port: S.optional(S.String),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())),
           ip: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudPolicytroubleshooterIamV3ConditionContextPeer" });

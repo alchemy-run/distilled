@@ -842,7 +842,7 @@ export interface CloudFunctionInfo {
   /** URI of the Cloud Function. Format: `projects/{project}/locations/{location}/functions/{function}` */
   uri?: string | undefined;
   /** Latest successfully deployed version id of the Cloud Function. */
-  versionId?: string | undefined;
+  versionId?: bigint | undefined;
   /** Location in which the Cloud Function is deployed. */
   location?: string | undefined;
 }
@@ -1494,7 +1494,7 @@ export type SingleEdgeResponseResultEnum =
 /** Latency percentile rank and value. */
 export interface LatencyPercentile {
   /** percent-th percentile of latency observed, in microseconds. Fraction of percent/100 of samples have latency lower or equal to the value of this field. */
-  latencyMicros?: string | undefined;
+  latencyMicros?: bigint | undefined;
   /** Percentage of samples this data point applies to. */
   percent?: number | undefined;
 }
@@ -2070,7 +2070,7 @@ export interface NetworkInterface {
   /** Output only. The MAC address of the interface. */
   macAddress?: string | undefined;
   /** Output only. The id of the VLAN. */
-  vlanId?: string | undefined;
+  vlanId?: bigint | undefined;
   /** Output only. The name of the network interface. Examples: eth0, eno1 */
   interfaceName?: string | undefined;
   /** Output only. The IP address of the interface and subnet mask in CIDR format. Examples: 192.168.1.0/24, 2001:db8::/32 */
@@ -2080,7 +2080,7 @@ export interface NetworkInterface {
   /** Output only. The IP address of the interface. */
   ipAddress?: string | undefined;
   /** Output only. Speed of the interface in millions of bits per second. */
-  speed?: string | undefined;
+  speed?: bigint | undefined;
 }
 export type NetworkInterfaceList = Array<NetworkInterface>;
 /** Message describing MonitoringPoint resource. */
@@ -4227,12 +4227,12 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           macAddress: S.optional(S.String),
-          vlanId: S.optional(S.String),
+          vlanId: S.optional(S.BigInt.pipe(T.BigIntString())),
           interfaceName: S.optional(S.String),
           cidr: S.optional(S.String),
           adapterDescription: S.optional(S.String),
           ipAddress: S.optional(S.String),
-          speed: S.optional(S.String),
+          speed: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "NetworkInterface" });
     case 2:
@@ -5275,7 +5275,7 @@ function __c66(j: number): any {
         S.Struct({
           displayName: S.optional(S.String),
           uri: S.optional(S.String),
-          versionId: S.optional(S.String),
+          versionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           location: S.optional(S.String),
         }),
       ).annotate({ identifier: "CloudFunctionInfo" });
@@ -5596,7 +5596,7 @@ function __c67(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          latencyMicros: S.optional(S.String),
+          latencyMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           percent: S.optional(S.Number),
         }),
       ).annotate({ identifier: "LatencyPercentile" });

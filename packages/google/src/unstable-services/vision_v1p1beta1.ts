@@ -327,7 +327,7 @@ export type GoogleCloudVisionV1p1beta1LocationInfoList =
 /** A `Property` consists of a user-supplied name/value pair. */
 export interface GoogleCloudVisionV1p1beta1Property {
   /** Value of numeric properties. */
-  uint64Value?: string | undefined;
+  uint64Value?: bigint | undefined;
   /** Value of the property. */
   value?: string | undefined;
   /** Name of the property. */
@@ -1569,7 +1569,7 @@ function __c10(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          uint64Value: S.optional(S.String),
+          uint64Value: S.optional(S.BigInt.pipe(T.BigIntString())),
           value: S.optional(S.String),
           name: S.optional(S.String),
         }),

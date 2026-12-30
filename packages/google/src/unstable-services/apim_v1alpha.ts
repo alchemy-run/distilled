@@ -172,7 +172,7 @@ export interface ApiObservation {
   /** Last event detected time stamp */
   lastEventDetectedTime?: string | undefined;
   /** The number of observed API Operations. */
-  apiOperationCount?: string | undefined;
+  apiOperationCount?: bigint | undefined;
   /** The IP address (IPv4 or IPv6) of the origin server that the request was sent to. This field can include port information. Examples: `"192.168.1.1"`, `"10.0.0.1:80"`, `"FE80::0202:B3FF:FE1E:8329"`. */
   serverIps?: StringList | undefined;
   /** The hostname of requests processed for this Observation. */
@@ -362,7 +362,7 @@ export interface Entitlement {
   /** Output only. The time of the entitlement creation. */
   createTime?: string | undefined;
   /** Project number of associated billing project that has Apigee and Advanced API Security entitled. */
-  billingProjectNumber?: string | undefined;
+  billingProjectNumber?: bigint | undefined;
 }
 export interface GetProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -428,6 +428,7 @@ export type HttpOperationMethodEnum =
   | "TRACE"
   | "OPTIONS"
   | "CONNECT";
+export type LongMap = { [key: string]: bigint | undefined };
 export type HttpOperationHeaderDataTypeEnum =
   | "DATA_TYPE_UNSPECIFIED"
   | "BOOL"
@@ -442,13 +443,13 @@ export interface HttpOperationHeader {
   /** Header name. */
   name?: string | undefined;
   /** The number of occurrences of this Header across transactions. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type HttpOperationHeaderMap = { [key: string]: HttpOperationHeader | undefined };
 /** An aggregation of HTTP responses. */
 export interface HttpOperationHttpResponse {
   /** Map of status code to observed count */
-  responseCodes?: StringMap | undefined;
+  responseCodes?: LongMap | undefined;
   /** Unordered map from header name to header metadata */
   headers?: HttpOperationHeaderMap | undefined;
 }
@@ -466,7 +467,7 @@ export interface HttpOperationQueryParam {
   /** Name of query param */
   name?: string | undefined;
   /** The number of occurrences of this query parameter across transactions. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type HttpOperationQueryParamMap = { [key: string]: HttpOperationQueryParam | undefined };
 /** An aggregation of HTTP requests. */
@@ -496,7 +497,7 @@ export interface ApiOperation {
   /** Last seen time stamp */
   lastSeenTime?: string | undefined;
   /** The number of occurrences of this API Operation. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Identifier. Name of resource */
   name?: string | undefined;
   /** First seen time stamp */
@@ -666,11 +667,11 @@ export const batchEditTagsProjectsLocationsObservationJobsApiObservations: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    173,
-    __c21,
+    325,
+    __c20,
     5,
   ) as any as S.Schema<BatchEditTagsProjectsLocationsObservationJobsApiObservationsRequest>,
-  output: __S(174, __c21, 6) as any as S.Schema<BatchEditTagsApiObservationsResponse>,
+  output: __S(326, __c20, 6) as any as S.Schema<BatchEditTagsApiObservationsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -692,8 +693,8 @@ export const cancelProjectsLocationsOperations: API.OperationMethod<
   CancelProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<Empty>,
+  input: __S(384, __c24, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -716,8 +717,8 @@ export const createProjectsLocationsObservationJobs: API.OperationMethod<
   CreateProjectsLocationsObservationJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<CreateProjectsLocationsObservationJobsRequest>,
-  output: __S(242, __c30, 2) as any as S.Schema<Operation>,
+  input: __S(416, __c26, 0) as any as S.Schema<CreateProjectsLocationsObservationJobsRequest>,
+  output: __S(466, __c29, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -740,8 +741,8 @@ export const createProjectsLocationsObservationSources: API.OperationMethod<
   CreateProjectsLocationsObservationSourcesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<CreateProjectsLocationsObservationSourcesRequest>,
-  output: __S(242, __c30, 2) as any as S.Schema<Operation>,
+  input: __S(480, __c30, 0) as any as S.Schema<CreateProjectsLocationsObservationSourcesRequest>,
+  output: __S(466, __c29, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -764,8 +765,8 @@ export const deleteProjectsLocationsObservationJobs: API.OperationMethod<
   DeleteProjectsLocationsObservationJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<DeleteProjectsLocationsObservationJobsRequest>,
-  output: __S(242, __c30, 2) as any as S.Schema<Operation>,
+  input: __S(512, __c32, 0) as any as S.Schema<DeleteProjectsLocationsObservationJobsRequest>,
+  output: __S(466, __c29, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -789,7 +790,7 @@ export const deleteProjectsLocationsObservationSources: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteProjectsLocationsObservationSourcesRequest>,
-  output: __S(242, __c30, 2) as any as S.Schema<Operation>,
+  output: __S(466, __c29, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -811,8 +812,8 @@ export const deleteProjectsLocationsOperations: API.OperationMethod<
   DeleteProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<Empty>,
+  input: __S(16, __c1, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -835,8 +836,8 @@ export const disableProjectsLocationsObservationJobs: API.OperationMethod<
   DisableProjectsLocationsObservationJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<DisableProjectsLocationsObservationJobsRequest>,
-  output: __S(242, __c30, 2) as any as S.Schema<Operation>,
+  input: __S(32, __c2, 0) as any as S.Schema<DisableProjectsLocationsObservationJobsRequest>,
+  output: __S(466, __c29, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -859,8 +860,8 @@ export const enableProjectsLocationsObservationJobs: API.OperationMethod<
   EnableProjectsLocationsObservationJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<EnableProjectsLocationsObservationJobsRequest>,
-  output: __S(242, __c30, 2) as any as S.Schema<Operation>,
+  input: __S(48, __c3, 0) as any as S.Schema<EnableProjectsLocationsObservationJobsRequest>,
+  output: __S(466, __c29, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -877,8 +878,8 @@ export const getEntitlementProjectsLocations: API.OperationMethod<
   GetEntitlementProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetEntitlementProjectsLocationsRequest>,
-  output: __S(33, __c4, 1) as any as S.Schema<Entitlement>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetEntitlementProjectsLocationsRequest>,
+  output: __S(65, __c4, 1) as any as S.Schema<Entitlement>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -895,8 +896,8 @@ export const getProjectsLocations: API.OperationMethod<
   GetProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetProjectsLocationsRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<Location>,
+  input: __S(80, __c5, 0) as any as S.Schema<GetProjectsLocationsRequest>,
+  output: __S(97, __c6, 1) as any as S.Schema<Location>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -917,8 +918,8 @@ export const getProjectsLocationsObservationJobs: API.OperationMethod<
   GetProjectsLocationsObservationJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetProjectsLocationsObservationJobsRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<ObservationJob>,
+  input: __S(112, __c7, 0) as any as S.Schema<GetProjectsLocationsObservationJobsRequest>,
+  output: __S(432, __c27, 0) as any as S.Schema<ObservationJob>,
   errors: [NotFound, Forbidden, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -939,11 +940,11 @@ export const getProjectsLocationsObservationJobsApiObservations: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    72,
-    __c9,
+    128,
+    __c8,
     0,
   ) as any as S.Schema<GetProjectsLocationsObservationJobsApiObservationsRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<ApiObservation>,
+  output: __S(336, __c21, 0) as any as S.Schema<ApiObservation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -964,11 +965,11 @@ export const getProjectsLocationsObservationJobsApiObservationsApiOperations: AP
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    80,
-    __c10,
+    144,
+    __c9,
     0,
   ) as any as S.Schema<GetProjectsLocationsObservationJobsApiObservationsApiOperationsRequest>,
-  output: __S(95, __c11, 7) as any as S.Schema<ApiOperation>,
+  output: __S(168, __c10, 8) as any as S.Schema<ApiOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -989,8 +990,8 @@ export const getProjectsLocationsObservationSources: API.OperationMethod<
   GetProjectsLocationsObservationSourcesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetProjectsLocationsObservationSourcesRequest>,
-  output: __S(259, __c32, 3) as any as S.Schema<ObservationSource>,
+  input: __S(176, __c11, 0) as any as S.Schema<GetProjectsLocationsObservationSourcesRequest>,
+  output: __S(499, __c31, 3) as any as S.Schema<ObservationSource>,
   errors: [NotFound, Forbidden, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1011,8 +1012,8 @@ export const getProjectsLocationsOperations: API.OperationMethod<
   GetProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
-  output: __S(242, __c30, 2) as any as S.Schema<Operation>,
+  input: __S(192, __c12, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
+  output: __S(466, __c29, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1030,8 +1031,8 @@ export const listApiObservationTagsProjectsLocations: API.PaginatedOperationMeth
   GcpOpContext,
   ListApiObservationTagsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<ListApiObservationTagsProjectsLocationsRequest>,
-  output: __S(113, __c14, 1) as any as S.Schema<ListApiObservationTagsResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<ListApiObservationTagsProjectsLocationsRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<ListApiObservationTagsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1050,8 +1051,8 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListLocationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<ListProjectsLocationsRequest>,
-  output: __S(122, __c15, 2) as any as S.Schema<ListLocationsResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<ListProjectsLocationsRequest>,
+  output: __S(226, __c14, 2) as any as S.Schema<ListLocationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1074,8 +1075,8 @@ export const listProjectsLocationsObservationJobs: API.PaginatedOperationMethod<
   GcpOpContext,
   ListObservationJobsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<ListProjectsLocationsObservationJobsRequest>,
-  output: __S(130, __c16, 2) as any as S.Schema<ListObservationJobsResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<ListProjectsLocationsObservationJobsRequest>,
+  output: __S(242, __c15, 2) as any as S.Schema<ListObservationJobsResponse>,
   errors: [NotFound, Forbidden, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1098,11 +1099,11 @@ export const listProjectsLocationsObservationJobsApiObservations: API.PaginatedO
   ListApiObservationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    136,
-    __c17,
+    256,
+    __c16,
     0,
   ) as any as S.Schema<ListProjectsLocationsObservationJobsApiObservationsRequest>,
-  output: __S(137, __c17, 1) as any as S.Schema<ListApiObservationsResponse>,
+  output: __S(257, __c16, 1) as any as S.Schema<ListApiObservationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1125,11 +1126,11 @@ export const listProjectsLocationsObservationJobsApiObservationsApiOperations: A
   ListApiOperationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    144,
-    __c18,
+    272,
+    __c17,
     0,
   ) as any as S.Schema<ListProjectsLocationsObservationJobsApiObservationsApiOperationsRequest>,
-  output: __S(146, __c18, 2) as any as S.Schema<ListApiOperationsResponse>,
+  output: __S(274, __c17, 2) as any as S.Schema<ListApiOperationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1152,8 +1153,8 @@ export const listProjectsLocationsObservationSources: API.PaginatedOperationMeth
   GcpOpContext,
   ListObservationSourcesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<ListProjectsLocationsObservationSourcesRequest>,
-  output: __S(154, __c19, 2) as any as S.Schema<ListObservationSourcesResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<ListProjectsLocationsObservationSourcesRequest>,
+  output: __S(290, __c18, 2) as any as S.Schema<ListObservationSourcesResponse>,
   errors: [NotFound, Forbidden, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1172,8 +1173,8 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListOperationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
-  output: __S(162, __c20, 2) as any as S.Schema<ListOperationsResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
+  output: __S(306, __c19, 2) as any as S.Schema<ListOperationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1225,7 +1226,7 @@ function __c2(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(208, __c26, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(400, __c25, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1243,7 +1244,7 @@ function __c3(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(208, __c26, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(400, __c25, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1276,7 +1277,7 @@ function __c4(j: number): any {
           apiObservationEntitled: S.optional(S.Boolean),
           updateTime: S.optional(S.String),
           createTime: S.optional(S.String),
-          billingProjectNumber: S.optional(S.String),
+          billingProjectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Entitlement" });
   }
@@ -1302,23 +1303,19 @@ function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
-          labels: S.optional(__S(48, __c6, 0)),
-          metadata: S.optional(__S(232, __c29, 0)),
+          labels: S.optional(__S(96, __c6, 0)),
+          metadata: S.optional(__S(448, __c28, 0)),
           name: S.optional(S.String),
           locationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1335,7 +1332,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsObservationJobsRequest" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1352,7 +1349,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsObservationJobsApiObservationsRequest" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1371,7 +1368,7 @@ function __c10(j: number): any {
       });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1381,54 +1378,56 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "HttpOperationPathParam" });
     case 1:
-      return S.Array(__S(88, __c11, 0));
+      return S.Array(__S(160, __c10, 0));
     case 2:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           dataType: S.optional(S.String),
           name: S.optional(S.String),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "HttpOperationHeader" });
-    case 3:
-      return S.Record(S.String, __S(90, __c11, 2));
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          responseCodes: S.optional(__S(48, __c6, 0)),
-          headers: S.optional(__S(91, __c11, 3)),
-        }),
-      ).annotate({ identifier: "HttpOperationHttpResponse" });
+      return S.Record(S.String, __S(163, __c10, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          headers: S.optional(__S(91, __c11, 3)),
+          responseCodes: S.optional(__S(162, __c10, 2)),
+          headers: S.optional(__S(164, __c10, 4)),
         }),
-      ).annotate({ identifier: "HttpOperationHttpRequest" });
+      ).annotate({ identifier: "HttpOperationHttpResponse" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          pathParams: S.optional(__S(89, __c11, 1)),
-          path: S.optional(S.String),
-          method: S.optional(S.String),
-          response: S.optional(__S(92, __c11, 4)),
-          queryParams: S.optional(__S(91, __c11, 3)),
-          request: S.optional(__S(93, __c11, 5)),
+          headers: S.optional(__S(164, __c10, 4)),
         }),
-      ).annotate({ identifier: "HttpOperation" });
+      ).annotate({ identifier: "HttpOperationHttpRequest" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          httpOperation: S.optional(__S(94, __c11, 6)),
+          pathParams: S.optional(__S(161, __c10, 1)),
+          path: S.optional(S.String),
+          method: S.optional(S.String),
+          response: S.optional(__S(165, __c10, 5)),
+          queryParams: S.optional(__S(164, __c10, 4)),
+          request: S.optional(__S(166, __c10, 6)),
+        }),
+      ).annotate({ identifier: "HttpOperation" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          httpOperation: S.optional(__S(167, __c10, 7)),
           lastSeenTime: S.optional(S.String),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           firstSeenTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApiOperation" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1445,7 +1444,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsObservationSourcesRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1462,7 +1461,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsOperationsRequest" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1483,12 +1482,12 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          apiObservationTags: S.optional(__S(192, __c24, 0)),
+          apiObservationTags: S.optional(__S(368, __c23, 0)),
         }),
       ).annotate({ identifier: "ListApiObservationTagsResponse" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1496,7 +1495,7 @@ function __c15(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(192, __c24, 0).pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(368, __c23, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -1508,17 +1507,17 @@ function __c15(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRequest" });
     case 1:
-      return S.Array(__S(56, __c7, 0));
+      return S.Array(__S(97, __c6, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(121, __c15, 1)),
+          locations: S.optional(__S(225, __c14, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1536,18 +1535,18 @@ function __c16(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsObservationJobsRequest" });
     case 1:
-      return S.Array(__S(224, __c28, 0));
+      return S.Array(__S(432, __c27, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(192, __c24, 0)),
+          unreachable: S.optional(__S(368, __c23, 0)),
           nextPageToken: S.optional(S.String),
-          observationJobs: S.optional(__S(129, __c16, 1)),
+          observationJobs: S.optional(__S(241, __c15, 1)),
         }),
       ).annotate({ identifier: "ListObservationJobsResponse" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1567,13 +1566,13 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          apiObservations: S.optional(__S(184, __c23, 0)),
+          apiObservations: S.optional(__S(352, __c22, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListApiObservationsResponse" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1593,17 +1592,17 @@ function __c18(j: number): any {
         identifier: "ListProjectsLocationsObservationJobsApiObservationsApiOperationsRequest",
       });
     case 1:
-      return S.Array(__S(95, __c11, 7));
+      return S.Array(__S(168, __c10, 8));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          apiOperations: S.optional(__S(145, __c18, 1)),
+          apiOperations: S.optional(__S(273, __c17, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListApiOperationsResponse" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1621,18 +1620,18 @@ function __c19(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsObservationSourcesRequest" });
     case 1:
-      return S.Array(__S(259, __c32, 3));
+      return S.Array(__S(499, __c31, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(192, __c24, 0)),
-          observationSources: S.optional(__S(153, __c19, 1)),
+          unreachable: S.optional(__S(368, __c23, 0)),
+          observationSources: S.optional(__S(289, __c18, 1)),
         }),
       ).annotate({ identifier: "ListObservationSourcesResponse" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1652,18 +1651,18 @@ function __c20(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsOperationsRequest" });
     case 1:
-      return S.Array(__S(242, __c30, 2));
+      return S.Array(__S(466, __c29, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(161, __c20, 1)),
-          unreachable: S.optional(__S(192, __c24, 0)),
+          operations: S.optional(__S(305, __c19, 1)),
+          unreachable: S.optional(__S(368, __c23, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1673,26 +1672,26 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "TagAction" });
     case 1:
-      return S.Array(__S(168, __c21, 0));
+      return S.Array(__S(320, __c20, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tagActions: S.optional(__S(169, __c21, 1)),
+          tagActions: S.optional(__S(321, __c20, 1)),
           apiObservationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EditTagsApiObservationsRequest" });
     case 3:
-      return S.Array(__S(170, __c21, 2));
+      return S.Array(__S(322, __c20, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(171, __c21, 3)),
+          requests: S.optional(__S(323, __c20, 3)),
         }),
       ).annotate({ identifier: "BatchEditTagsApiObservationsRequest" });
     case 5:
       return S.suspend(() =>
         S.Extend(
-          __S(172, __c21, 4),
+          __S(324, __c20, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -1710,50 +1709,50 @@ function __c21(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          apiObservations: S.optional(__S(184, __c23, 0)),
+          apiObservations: S.optional(__S(352, __c22, 0)),
         }),
       ).annotate({ identifier: "BatchEditTagsApiObservationsResponse" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           lastEventDetectedTime: S.optional(S.String),
-          apiOperationCount: S.optional(S.String),
-          serverIps: S.optional(__S(192, __c24, 0)),
+          apiOperationCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          serverIps: S.optional(__S(368, __c23, 0)),
           hostname: S.optional(S.String),
           updateTime: S.optional(S.String),
           style: S.optional(S.String),
-          tags: S.optional(__S(192, __c24, 0)),
-          sourceLocations: S.optional(__S(192, __c24, 0)),
+          tags: S.optional(__S(368, __c23, 0)),
+          sourceLocations: S.optional(__S(368, __c23, 0)),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApiObservation" });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(176, __c22, 0));
+      return S.Array(__S(336, __c21, 0));
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(208, __c26, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(400, __c25, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1764,18 +1763,18 @@ function __c25(j: number): any {
       ).annotate({ identifier: "CancelProjectsLocationsOperationsRequest" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "CancelOperationRequest" });
   }
 }
-function __c27(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(224, __c28, 0),
+          __S(432, __c27, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -1792,56 +1791,56 @@ function __c27(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsObservationJobsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           state: S.optional(S.String),
           updateTime: S.optional(S.String),
-          sources: S.optional(__S(192, __c24, 0)),
+          sources: S.optional(__S(368, __c23, 0)),
           name: S.optional(S.String),
           createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ObservationJob" });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c30(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(232, __c29, 0));
+      return S.Array(__S(448, __c28, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.Number),
           message: S.optional(S.String),
-          details: S.optional(__S(240, __c30, 0)),
+          details: S.optional(__S(464, __c29, 0)),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(232, __c29, 0)),
-          error: S.optional(__S(241, __c30, 1)),
-          metadata: S.optional(__S(232, __c29, 0)),
+          response: S.optional(__S(448, __c28, 0)),
+          error: S.optional(__S(465, __c29, 1)),
+          metadata: S.optional(__S(448, __c28, 0)),
           done: S.optional(S.Boolean),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Operation" });
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(259, __c32, 3),
+          __S(499, __c31, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             observationSourceId: S.optional(S.String.pipe(T.Query())),
@@ -1858,7 +1857,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsObservationSourcesRequest" });
   }
 }
-function __c32(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1868,11 +1867,11 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "GclbObservationSourcePscNetworkConfig" });
     case 1:
-      return S.Array(__S(256, __c32, 0));
+      return S.Array(__S(496, __c31, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pscNetworkConfigs: S.optional(__S(257, __c32, 1)),
+          pscNetworkConfigs: S.optional(__S(497, __c31, 1)),
         }),
       ).annotate({ identifier: "GclbObservationSource" });
     case 3:
@@ -1881,13 +1880,13 @@ function __c32(j: number): any {
           updateTime: S.optional(S.String),
           state: S.optional(S.String),
           createTime: S.optional(S.String),
-          gclbObservationSource: S.optional(__S(258, __c32, 2)),
+          gclbObservationSource: S.optional(__S(498, __c31, 2)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ObservationSource" });
   }
 }
-function __c33(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

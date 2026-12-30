@@ -35,19 +35,19 @@ export interface GetResourcePresetRequest {
 }
 export interface GetResourcePresetResponse {
   id: string;
-  cores: string;
-  memory: string;
+  cores: bigint;
+  memory: bigint;
 }
 export interface ListResourcePresetsRequest {
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `page_size`, the service returns a `next_page_token` that can be used to get the next page of results in subsequent ListResourcePresets requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set `page_token` to the `next_page_token` returned by a previous ListResourcePresets request to get the next page of results. */
   pageToken?: string | undefined;
 }
 export interface ResourcePreset {
   id: string;
-  cores: string;
-  memory: string;
+  cores: bigint;
+  memory: bigint;
 }
 export type ResourcePresetList = Array<ResourcePreset>;
 export interface ListResourcePresetsResponse {
@@ -126,8 +126,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(S.withDecodingDefaultKey("")),
-          cores: S.String.pipe(S.withDecodingDefaultKey("0")),
-          memory: S.String.pipe(S.withDecodingDefaultKey("0")),
+          cores: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          memory: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetResourcePresetResponse" });
   }
@@ -137,7 +137,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

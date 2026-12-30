@@ -690,6 +690,8 @@ export interface AccountsTableSort {
   direction: AccountsTableSortDirection | (string & {});
 }
 export interface QueryLogTags {
+  /** `<canvas id>:<source version id>` of the canvas that runs this query, if any. */
+  canvasRef?: string | null | undefined;
   /** Name of the query, preferably unique. For example web_analytics_vitals */
   name?: string | null | undefined;
   /** Short id of the saved Web analytics filter preset this query was run under, if any. */
@@ -1673,6 +1675,7 @@ function __c1(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
+          canvasRef: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           presetId: S.optional(S.NullOr(S.String)),
           productKey: S.optional(S.NullOr(S.String)),

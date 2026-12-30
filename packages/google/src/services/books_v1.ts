@@ -541,6 +541,7 @@ export interface GetNotificationRequest {
   /** String to identify the originator of this request. */
   source?: string | undefined;
 }
+export type LongList = Array<bigint>;
 export interface Notification {
   doc_id?: string | undefined;
   reason?: string | undefined;
@@ -556,10 +557,10 @@ export interface Notification {
   kind?: string | undefined;
   dont_show_notification?: boolean | undefined;
   /** The list of crm experiment ids. */
-  crmExperimentIds?: StringList | undefined;
+  crmExperimentIds?: LongList | undefined;
   show_notification_settings_action?: boolean | undefined;
   notification_type?: string | undefined;
-  timeToExpireMs?: string | undefined;
+  timeToExpireMs?: bigint | undefined;
 }
 export type GetPersonalizedstreamMaxAllowedMaturityRatingEnum =
   | "MAX_ALLOWED_MATURITY_RATING_UNDEFINED"
@@ -776,8 +777,8 @@ export interface VolumeUserInfoCopy {
   remainingCharacterCount?: number | undefined;
 }
 export interface VolumeUserInfoRentalPeriod {
-  startUtcSec?: string | undefined;
-  endUtcSec?: string | undefined;
+  startUtcSec?: bigint | undefined;
+  endUtcSec?: bigint | undefined;
 }
 export interface VolumeUserInfoUserUploadedVolumeInfo {
   processingState?: string | undefined;
@@ -1545,9 +1546,9 @@ export interface ListOfflineMetadataDictionaryRequest {
 }
 export interface MetadataItemsItem {
   download_url?: string | undefined;
-  size?: string | undefined;
+  size?: bigint | undefined;
   encrypted_key?: string | undefined;
-  version?: string | undefined;
+  version?: bigint | undefined;
   language?: string | undefined;
 }
 export type MetadataItemsItemList = Array<MetadataItemsItem>;
@@ -2211,7 +2212,7 @@ export const getNotification: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<GetNotificationRequest>,
-  output: __S(449, __c14, 1) as any as S.Schema<Notification>,
+  output: __S(450, __c14, 2) as any as S.Schema<Notification>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3350,6 +3351,8 @@ function __c14(j: number): any {
         ),
       ).annotate({ identifier: "GetNotificationRequest" });
     case 1:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           doc_id: S.optional(S.String),
@@ -3364,10 +3367,10 @@ function __c14(j: number): any {
           targetUrl: S.optional(S.String),
           kind: S.optional(S.String),
           dont_show_notification: S.optional(S.Boolean),
-          crmExperimentIds: S.optional(__S(160, __c5, 0)),
+          crmExperimentIds: S.optional(__S(449, __c14, 1)),
           show_notification_settings_action: S.optional(S.Boolean),
           notification_type: S.optional(S.String),
-          timeToExpireMs: S.optional(S.String),
+          timeToExpireMs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Notification" });
   }
@@ -3610,8 +3613,8 @@ function __c17(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          startUtcSec: S.optional(S.String),
-          endUtcSec: S.optional(S.String),
+          startUtcSec: S.optional(S.BigInt.pipe(T.BigIntString())),
+          endUtcSec: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "VolumeUserInfoRentalPeriod" });
     case 21:
@@ -4483,9 +4486,9 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           download_url: S.optional(S.String),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           encrypted_key: S.optional(S.String),
-          version: S.optional(S.String),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
           language: S.optional(S.String),
         }),
       ).annotate({ identifier: "MetadataItemsItem" });

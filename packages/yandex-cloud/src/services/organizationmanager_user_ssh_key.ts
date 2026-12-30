@@ -107,7 +107,7 @@ export interface ListUserSshKeysRequest {
   organizationId?: string | undefined;
   /** if empty, list all organization keys */
   subjectId?: string | undefined;
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   pageToken?: string | undefined;
 }
 export interface UserSshKey {
@@ -355,7 +355,7 @@ function __c5(j: number): any {
         S.Struct({
           organizationId: S.optional(S.String.pipe(T.Query())),
           subjectId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

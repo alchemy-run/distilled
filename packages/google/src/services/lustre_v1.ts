@@ -245,7 +245,7 @@ export interface Instance {
   /** Optional. The access rules options for the instance. */
   accessRulesOptions?: AccessRulesOptions | undefined;
   /** Required. The storage capacity of the instance in gibibytes (GiB). Allowed values depend on the `per_unit_storage_throughput`. See [Performance tiers](https://docs.cloud.google.com/managed-lustre/docs/performance-tiers) for specific minimums, maximums, and step sizes for each performance tier. */
-  capacityGib?: string | undefined;
+  capacityGib?: bigint | undefined;
   /** Optional. The target version for the instance. To trigger an upgrade, specify a version listed in `available_version`, or `latest` for the newest version. */
   targetVersion?: string | undefined;
   /** Identifier. The name of the instance. */
@@ -263,7 +263,7 @@ export interface Instance {
   /** Optional. Labels as key value pairs. */
   labels?: StringMap | undefined;
   /** Optional. The throughput of the instance in MBps per TiB. Valid values are 0, 125, 250, 500, 1000. See [Performance tiers](https://docs.cloud.google.com/managed-lustre/docs/performance-tiers) for more information. If the instance is using the Dynamic tier, this field must not be set or must be set to zero. */
-  perUnitStorageThroughput?: string | undefined;
+  perUnitStorageThroughput?: bigint | undefined;
   /** Output only. The state of the instance. */
   state?: InstanceStateEnum | (string & {}) | undefined;
   /** Output only. The software release version currently running on the instance. */
@@ -319,7 +319,7 @@ export interface DirectoryPolicy {
   /** Output only. The current state of the directory policy. */
   state?: DirectoryPolicyStateEnum | (string & {}) | undefined;
   /** Output only. The lustre project ID assigned for the directory by the service. This read-only ID can be used to manage quotas. See more details in https://docs.cloud.google.com/managed-lustre/docs/file-system-quotas#set_quotas */
-  lustreProjectId?: string | undefined;
+  lustreProjectId?: bigint | undefined;
   /** Required. Immutable. The lustre instance filesystem full path of the directory. It must start with a slash. e.g. /lustre/testFolder */
   directoryPath?: string | undefined;
   /** Output only. Unique ID of the resource. */
@@ -2136,7 +2136,7 @@ function __c31(j: number): any {
           description: S.optional(S.String),
           upcomingMaintenanceSchedule: S.optional(__S(496, __c31, 0)),
           accessRulesOptions: S.optional(__S(499, __c31, 3)),
-          capacityGib: S.optional(S.String),
+          capacityGib: S.optional(S.BigInt.pipe(T.BigIntString())),
           targetVersion: S.optional(S.String),
           name: S.optional(S.String),
           updateTime: S.optional(S.String),
@@ -2145,7 +2145,7 @@ function __c31(j: number): any {
           gkeSupportEnabled: S.optional(S.Boolean),
           placementPolicy: S.optional(S.String),
           labels: S.optional(__S(544, __c34, 0)),
-          perUnitStorageThroughput: S.optional(S.String),
+          perUnitStorageThroughput: S.optional(S.BigInt.pipe(T.BigIntString())),
           state: S.optional(S.String),
           effectiveVersion: S.optional(S.String),
           kmsKey: S.optional(S.String),
@@ -2220,7 +2220,7 @@ function __c36(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           state: S.optional(S.String),
-          lustreProjectId: S.optional(S.String),
+          lustreProjectId: S.optional(S.BigInt.pipe(T.BigIntString())),
           directoryPath: S.optional(S.String),
           uid: S.optional(S.String),
         }),

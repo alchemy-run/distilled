@@ -38,7 +38,7 @@ export interface HostSpec {
   /** ID of the Valkey shard the host belongs to. To get the shard ID use a [ClusterService.ListShards] request. */
   shardName?: string | undefined;
   /** Priority of the host as a candidate for promotion to master: the higher the value, the more preferred the host is. A host with priority 0 is promoted only if there are no other suitable candidates. The priority is ignored if the host requires a full resynchronization: in that case the host with the smallest replication lag is promoted. Works only for non-sharded clusters. Default value is 100. */
-  replicaPriority?: string | undefined;
+  replicaPriority?: bigint | undefined;
   /** Whether the host should get a public IP address on creation. Possible values: * false - don't assign a public IP to the host. * true - the host should have a public IP address. */
   assignPublicIp?: boolean | undefined;
 }
@@ -151,26 +151,26 @@ export type RedisConfig5_0MaxmemoryPolicy =
   | (string & {});
 export interface RedisConfig5_0ClientOutputBufferLimit {
   /** Total limit in bytes. */
-  hardLimit?: string | undefined;
+  hardLimit?: bigint | undefined;
   /** Limit in bytes during certain time period. */
-  softLimit?: string | undefined;
+  softLimit?: bigint | undefined;
   /** Seconds for soft limit. */
-  softSeconds?: string | undefined;
+  softSeconds?: bigint | undefined;
 }
 /** Fields and structure of `RedisConfig` reflect Valkey configuration file parameters. */
 export interface RedisConfig5_0 {
   /** Valkey key eviction policy for a dataset that reaches maximum memory, available to the host. Valkey maxmemory setting depends on Managed Service for Valkey [host class](/docs/managed-redis/concepts/instance-types). All policies are described in detail in [Redis documentation](https://redis.io/topics/lru-cache). */
   maxmemoryPolicy?: RedisConfig5_0MaxmemoryPolicy | undefined;
   /** Time that Valkey keeps the connection open while the client is idle. If no new command is sent during that time, the connection is closed. */
-  timeout?: string | undefined;
+  timeout?: bigint | undefined;
   /** Authentication password. */
   password?: Redacted.Redacted<string> | undefined;
   /** Number of database buckets on a single redis-server process. */
-  databases?: string | undefined;
+  databases?: bigint | undefined;
   /** Threshold for logging slow requests to server in microseconds (log only slower than it). */
-  slowlogLogSlowerThan?: string | undefined;
+  slowlogLogSlowerThan?: bigint | undefined;
   /** Max slow requests number to log. */
-  slowlogMaxLen?: string | undefined;
+  slowlogMaxLen?: bigint | undefined;
   /** String setting for pub\sub functionality. */
   notifyKeyspaceEvents?: string | undefined;
   /** Valkey connection output buffers limits for pubsub operations. */
@@ -195,15 +195,15 @@ export interface RedisConfig6_0 {
   /** Valkey key eviction policy for a dataset that reaches maximum memory, available to the host. Valkey maxmemory setting depends on Managed Service for Valkey [host class](/docs/managed-redis/concepts/instance-types). All policies are described in detail in [Redis documentation](https://redis.io/topics/lru-cache). */
   maxmemoryPolicy?: RedisConfig6_0MaxmemoryPolicy | undefined;
   /** Time that Valkey keeps the connection open while the client is idle. If no new command is sent during that time, the connection is closed. */
-  timeout?: string | undefined;
+  timeout?: bigint | undefined;
   /** Authentication password. */
   password?: Redacted.Redacted<string> | undefined;
   /** Number of database buckets on a single redis-server process. */
-  databases?: string | undefined;
+  databases?: bigint | undefined;
   /** Threshold for logging slow requests to server in microseconds (log only slower than it). */
-  slowlogLogSlowerThan?: string | undefined;
+  slowlogLogSlowerThan?: bigint | undefined;
   /** Max slow requests number to log. */
-  slowlogMaxLen?: string | undefined;
+  slowlogMaxLen?: bigint | undefined;
   /** String setting for pub\sub functionality. */
   notifyKeyspaceEvents?: string | undefined;
   /** Valkey connection output buffers limits for pubsub operations. */
@@ -228,15 +228,15 @@ export interface RedisConfig6_2 {
   /** Valkey key eviction policy for a dataset that reaches maximum memory, available to the host. Valkey maxmemory setting depends on Managed Service for Valkey [host class](/docs/managed-redis/concepts/instance-types). All policies are described in detail in [Redis documentation](https://redis.io/topics/lru-cache). */
   maxmemoryPolicy?: RedisConfig6_2MaxmemoryPolicy | undefined;
   /** Time that Valkey keeps the connection open while the client is idle. If no new command is sent during that time, the connection is closed. */
-  timeout?: string | undefined;
+  timeout?: bigint | undefined;
   /** Authentication password. */
   password?: Redacted.Redacted<string> | undefined;
   /** Number of database buckets on a single redis-server process. */
-  databases?: string | undefined;
+  databases?: bigint | undefined;
   /** Threshold for logging slow requests to server in microseconds (log only slower than it). */
-  slowlogLogSlowerThan?: string | undefined;
+  slowlogLogSlowerThan?: bigint | undefined;
   /** Max slow requests number to log. */
-  slowlogMaxLen?: string | undefined;
+  slowlogMaxLen?: bigint | undefined;
   /** String setting for pub\sub functionality. */
   notifyKeyspaceEvents?: string | undefined;
   /** Valkey connection output buffers limits for pubsub operations. */
@@ -244,7 +244,7 @@ export interface RedisConfig6_2 {
   /** Valkey connection output buffers limits for clients. */
   clientOutputBufferLimitNormal?: RedisConfig5_0ClientOutputBufferLimit | undefined;
   /** Valkey maxmemory percent */
-  maxmemoryPercent?: string | undefined;
+  maxmemoryPercent?: bigint | undefined;
 }
 export type RedisConfig7_0MaxmemoryPolicy =
   | "MAXMEMORY_POLICY_UNSPECIFIED"
@@ -263,15 +263,15 @@ export interface RedisConfig7_0 {
   /** Valkey key eviction policy for a dataset that reaches maximum memory, available to the host. Valkey maxmemory setting depends on Managed Service for Valkey [host class](/docs/managed-redis/concepts/instance-types). All policies are described in detail in [Redis documentation](https://redis.io/topics/lru-cache). */
   maxmemoryPolicy?: RedisConfig7_0MaxmemoryPolicy | undefined;
   /** Time that Valkey keeps the connection open while the client is idle. If no new command is sent during that time, the connection is closed. */
-  timeout?: string | undefined;
+  timeout?: bigint | undefined;
   /** Authentication password. */
   password?: Redacted.Redacted<string> | undefined;
   /** Number of database buckets on a single redis-server process. */
-  databases?: string | undefined;
+  databases?: bigint | undefined;
   /** Threshold for logging slow requests to server in microseconds (log only slower than it). */
-  slowlogLogSlowerThan?: string | undefined;
+  slowlogLogSlowerThan?: bigint | undefined;
   /** Max slow requests number to log. */
-  slowlogMaxLen?: string | undefined;
+  slowlogMaxLen?: bigint | undefined;
   /** String setting for pub\sub functionality. */
   notifyKeyspaceEvents?: string | undefined;
   /** Valkey connection output buffers limits for pubsub operations. */
@@ -279,13 +279,13 @@ export interface RedisConfig7_0 {
   /** Valkey connection output buffers limits for clients. */
   clientOutputBufferLimitNormal?: RedisConfig5_0ClientOutputBufferLimit | undefined;
   /** Valkey maxmemory percent */
-  maxmemoryPercent?: string | undefined;
+  maxmemoryPercent?: bigint | undefined;
 }
 export interface Resources {
   /** ID of the preset for computational resources available to a host (CPU, memory etc.). To get the list of available presets, use a [ResourcePresetService.List] request; presets are also listed in the [documentation](/docs/managed-redis/concepts/instance-types). */
   resourcePresetId?: string | undefined;
   /** Volume of the storage available to a host, in bytes. */
-  diskSize?: string | undefined;
+  diskSize?: bigint | undefined;
   /** Type of the storage environment for the host. Possible values: * network-ssd - network SSD drive, * local-ssd - local SSD storage. */
   diskTypeId?: string | undefined;
 }
@@ -323,15 +323,15 @@ export interface RedisConfig {
   /** Valkey key eviction policy for a dataset that reaches maximum memory, available to the host. Valkey maxmemory setting depends on Managed Service for Valkey [host class](/docs/managed-redis/concepts/instance-types). All policies are described in detail in [Redis documentation](https://redis.io/topics/lru-cache). */
   maxmemoryPolicy?: RedisConfigMaxmemoryPolicy | undefined;
   /** Time that Valkey keeps the connection open while the client is idle. If no new command is sent during that time, the connection is closed. */
-  timeout?: string | undefined;
+  timeout?: bigint | undefined;
   /** Authentication password. */
   password?: Redacted.Redacted<string> | undefined;
   /** Number of database buckets on a single redis-server process. */
-  databases?: string | undefined;
+  databases?: bigint | undefined;
   /** Threshold for logging slow requests to server in microseconds (log only slower than it). */
-  slowlogLogSlowerThan?: string | undefined;
+  slowlogLogSlowerThan?: bigint | undefined;
   /** Max slow requests number to log. */
-  slowlogMaxLen?: string | undefined;
+  slowlogMaxLen?: bigint | undefined;
   /** String setting for pub\sub functionality. */
   notifyKeyspaceEvents?: string | undefined;
   /** Valkey connection output buffers limits for pubsub operations. */
@@ -339,11 +339,11 @@ export interface RedisConfig {
   /** Valkey connection output buffers limits for clients. */
   clientOutputBufferLimitNormal?: RedisConfig5_0ClientOutputBufferLimit | undefined;
   /** Share of the host RAM used as the Valkey maxmemory limit, in percent. */
-  maxmemoryPercent?: string | undefined;
+  maxmemoryPercent?: bigint | undefined;
   /** Maximum time in milliseconds for Lua scripts, 0 - disabled mechanism */
-  luaTimeLimit?: string | undefined;
+  luaTimeLimit?: bigint | undefined;
   /** Replication backlog size as a percentage of the host RAM. */
-  replBacklogSizePercent?: string | undefined;
+  replBacklogSizePercent?: bigint | undefined;
   /** Controls whether all hash slots must be covered by nodes. */
   clusterRequireFullCoverage?: boolean | undefined;
   /** Allows read operations when cluster is down. */
@@ -351,9 +351,9 @@ export interface RedisConfig {
   /** Permits Pub/Sub shard operations when cluster is down. */
   clusterAllowPubsubshardWhenDown?: boolean | undefined;
   /** The time, in minutes, that must elapse in order for the key counter to be divided by two (or decremented if it has a value less <= 10). */
-  lfuDecayTime?: string | undefined;
+  lfuDecayTime?: bigint | undefined;
   /** Determines how the frequency counter represents key hits. */
-  lfuLogFactor?: string | undefined;
+  lfuLogFactor?: bigint | undefined;
   /** Allows to turn before switchover in RDSync */
   turnBeforeSwitchover?: boolean | undefined;
   /** Allows some data to be lost in favor of faster switchover/restart */
@@ -363,9 +363,9 @@ export interface RedisConfig {
   /** Allow valkey to use io-threads. When enabled, the number of threads is derived from the host class; when disabled, a single thread is used. */
   ioThreadsAllowed?: boolean | undefined;
   /** Controls max number of entries in zset before conversion from memory-efficient listpack to CPU-efficient hash table and skiplist. */
-  zsetMaxListpackEntries?: string | undefined;
+  zsetMaxListpackEntries?: bigint | undefined;
   /** AOF maximum size as a percentage of the host disk size. */
-  aofMaxSizePercent?: string | undefined;
+  aofMaxSizePercent?: bigint | undefined;
   /** Enable active (online) memory defragmentation */
   activedefrag?: boolean | undefined;
   /** Enable/disable audit logs for Valkey */
@@ -373,33 +373,35 @@ export interface RedisConfig {
   /** Enables automatic slot rebalancing when shards are added or deleted. */
   rebalanceEnabled?: boolean | undefined;
   /** Controls max number of entries in hash before conversion from memory-efficient listpack to CPU-efficient hash table. */
-  hashMaxListpackEntries?: string | undefined;
+  hashMaxListpackEntries?: bigint | undefined;
   /** Controls max value size in hash before conversion from memory-efficient listpack to CPU-efficient hash table. */
-  hashMaxListpackValue?: string | undefined;
+  hashMaxListpackValue?: bigint | undefined;
   /** Controls max size of a listpack in list before creating a new listpack node. */
-  listMaxListpackSize?: string | undefined;
+  listMaxListpackSize?: bigint | undefined;
   /** Controls max number of entries in set before conversion from memory-efficient listpack to CPU-efficient hash table. */
-  setMaxListpackEntries?: string | undefined;
+  setMaxListpackEntries?: bigint | undefined;
   /** Controls max value size in set before conversion from memory-efficient listpack to CPU-efficient hash table. */
-  setMaxListpackValue?: string | undefined;
+  setMaxListpackValue?: bigint | undefined;
   /** Controls max value size in zset before conversion from memory-efficient listpack to CPU-efficient hash table and skiplist. */
-  zsetMaxListpackValue?: string | undefined;
+  zsetMaxListpackValue?: bigint | undefined;
+  /** Prefer forkless RDB saves and full replication syncs when eligible (Valkey 9.2+). Disabled by default. Enabling reserves four additional bytes per key. Changing this setting requires a restart. */
+  preferForkless?: boolean | undefined;
 }
 export interface DiskSizeAutoscaling {
   /** Amount of used storage for automatic disk scaling in the maintenance window, 0 means disabled, in percent. */
-  plannedUsageThreshold?: string | undefined;
+  plannedUsageThreshold?: bigint | undefined;
   /** Amount of used storage for immediately automatic disk scaling, 0 means disabled, in percent. */
-  emergencyUsageThreshold?: string | undefined;
+  emergencyUsageThreshold?: bigint | undefined;
   /** Limit on how large the storage for database instances can automatically grow, in bytes. */
-  diskSizeLimit?: string | undefined;
+  diskSizeLimit?: bigint | undefined;
 }
 export interface ValkeySearch {
   /** Enable valkey-search module */
   enabled?: boolean | undefined;
   /** Controls the amount of threads executing queries. */
-  readerThreads?: string | undefined;
+  readerThreads?: bigint | undefined;
   /** Controls the amount of threads processing index mutations. */
-  writerThreads?: string | undefined;
+  writerThreads?: bigint | undefined;
   /** Module version */
   version?: string | undefined;
 }
@@ -427,17 +429,17 @@ export interface ValkeyModules {
 /** Utilization thresholds of a single metric used by shard autoscaling. */
 export interface ShardAutoscalingThreshold {
   /** Threshold for downscaling, in percent. Must be lower than [up_threshold]. */
-  downThreshold?: string | undefined;
+  downThreshold?: bigint | undefined;
   /** Threshold for upscaling */
-  upThreshold?: string | undefined;
+  upThreshold?: bigint | undefined;
 }
 export interface ShardAutoscalingSettings {
   /** Whether shard autoscaling is enabled for the cluster. When enabled, at least one of the thresholds must have a non-zero [ShardAutoscalingThreshold.up_threshold]. */
   enabled?: boolean | undefined;
-  /** Minimum number of shards the cluster can scale down to. */
-  minShards?: string | undefined;
-  /** Maximum number of shards the cluster can scale up to. Must be greater than or equal to [min_shards] and must not exceed the maximum number of shards allowed for the cluster. */
-  maxShards?: string | undefined;
+  /** Minimum number of shards the cluster can scale down to. Zero means unspecified; the API requires a positive value when autoscaling is enabled. */
+  minShards?: bigint | undefined;
+  /** Maximum number of shards the cluster can scale up to. Must be greater than or equal to [min_shards] and must not exceed the maximum number of shards allowed for the cluster. Zero means unspecified; the API requires a positive value when autoscaling is enabled. */
+  maxShards?: bigint | undefined;
   /** CPU utilization threshold. */
   cpuThreshold?: ShardAutoscalingThreshold | undefined;
   /** Memory utilization threshold. */
@@ -473,7 +475,7 @@ export interface ConfigSpec {
   /** Disk size autoscaling settings */
   diskSizeAutoscaling?: DiskSizeAutoscaling | undefined;
   /** Retain period of automatically created backup in days */
-  backupRetainPeriodDays?: string | undefined;
+  backupRetainPeriodDays?: bigint | undefined;
   /** Valkey modules settings */
   modules?: ValkeyModules | undefined;
   /** Enables tiered storage (disk + NVMe hot tier). Requires the tiered storage edition: when the flag is set on creation, the cluster version is switched to that edition. */
@@ -501,7 +503,7 @@ export interface WeeklyMaintenanceWindow {
   /** Day of the week (in `DDD` format). */
   day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC (in `HH` format). */
-  hour?: string | undefined;
+  hour?: bigint | undefined;
 }
 /** A maintenance window settings. */
 export interface MaintenanceWindow {
@@ -814,7 +816,7 @@ export interface ClusterConfig {
   /** Disk size autoscaling settings */
   diskSizeAutoscaling?: DiskSizeAutoscaling | undefined;
   /** Retain period of automatically created backup in days */
-  backupRetainPeriodDays?: string | undefined;
+  backupRetainPeriodDays?: bigint | undefined;
   /** Valkey modules settings */
   modules?: ValkeyModules | undefined;
   /** Full version of the server software, including the minor version. */
@@ -871,7 +873,7 @@ export interface GetClusterResponse {
   status: ClusterStatus;
   /** Valkey cluster mode on/off. */
   sharded: boolean;
-  /** Maintenance window for the cluster. */
+  /** Deprecated. Use maintenance_windows instead. Maintenance window for the cluster. */
   maintenanceWindow?: MaintenanceWindow | undefined;
   /** Planned maintenance operation to be started for the cluster within the nearest [maintenance_window]. */
   plannedOperation?: MaintenanceOperation | undefined;
@@ -912,7 +914,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -942,7 +944,7 @@ export interface ListBackupsRequest {
   /** ID of the Valkey cluster. To get the Valkey cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterBackupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterBackupsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -975,7 +977,7 @@ export interface ListClustersRequest {
   /** ID of the folder to list Valkey clusters in. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClustersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClustersResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters clusters listed in the response. The expression must specify: 1. The field name. Currently you can only use filtering with the [Cluster.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z]([-a-z0-9]{,61}[a-z0-9])?`. */
@@ -1009,7 +1011,7 @@ export interface Cluster {
   status: ClusterStatus;
   /** Valkey cluster mode on/off. */
   sharded: boolean;
-  /** Maintenance window for the cluster. */
+  /** Deprecated. Use maintenance_windows instead. Maintenance window for the cluster. */
   maintenanceWindow?: MaintenanceWindow | undefined;
   /** Planned maintenance operation to be started for the cluster within the nearest [maintenance_window]. */
   plannedOperation?: MaintenanceOperation | undefined;
@@ -1043,7 +1045,7 @@ export interface ListHostsRequest {
   /** ID of the Valkey cluster. To get the Valkey cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterHostsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -1083,7 +1085,7 @@ export interface Host {
   /** Name of the shard that the host belongs to. */
   shardName: string;
   /** Priority of the host as a candidate for promotion to master: the higher the value, the more preferred the host is. A host with priority 0 is promoted only if there are no other suitable candidates. The priority is ignored if the host requires a full resynchronization: in that case the host with the smallest replication lag is promoted. Works only for non-sharded clusters. Default value is 100. */
-  replicaPriority?: string | undefined;
+  replicaPriority?: bigint | undefined;
   /** Flag showing public IP assignment status to this host. */
   assignPublicIp: boolean;
 }
@@ -1111,7 +1113,7 @@ export interface ListLogsRequest {
   /** End timestamp for the logs request, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
   toTime?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterLogsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterLogsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** Always return `next_page_token`, even if current page is empty. */
@@ -1138,7 +1140,7 @@ export interface ListOperationsRequest {
   /** ID of the Valkey cluster to list operations for. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterOperationsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -1174,7 +1176,7 @@ export interface ListShardsRequest {
   /** ID of the Valkey cluster to list shards in. To get the cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterShardsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterShardsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -1567,7 +1569,7 @@ export interface UpdateHostSpec {
   /** Name of the host to update. To get the Valkey host name, use a [ClusterService.ListHosts] request. */
   hostName?: string | undefined;
   /** Priority of the host as a candidate for promotion to master: the higher the value, the more preferred the host is. A host with priority 0 is promoted only if there are no other suitable candidates. The priority is ignored if the host requires a full resynchronization: in that case the host with the smallest replication lag is promoted. Works only for non-sharded clusters. Default value is 100. */
-  replicaPriority?: string | undefined;
+  replicaPriority?: bigint | undefined;
   /** Whether the host should get a public IP address on update. */
   assignPublicIp?: boolean | undefined;
   /** Field mask that specifies which fields of the Valkey host should be updated. */
@@ -2247,7 +2249,7 @@ function __c2(j: number): any {
           zoneId: S.optional(S.String),
           subnetId: S.optional(S.String),
           shardName: S.optional(S.String),
-          replicaPriority: S.optional(S.String),
+          replicaPriority: S.optional(S.BigInt.pipe(T.BigIntString())),
           assignPublicIp: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "HostSpec" });
@@ -2280,7 +2282,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2331,7 +2333,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2371,7 +2373,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2400,7 +2402,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2432,7 +2434,7 @@ function __c9(j: number): any {
           health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
           services: __S(290, __c9, 2).pipe(S.withDecodingDefaultKey([])),
           shardName: S.String.pipe(S.withDecodingDefaultKey("")),
-          replicaPriority: S.optional(S.String),
+          replicaPriority: S.optional(S.BigInt.pipe(T.BigIntString())),
           assignPublicIp: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Host" });
@@ -2457,7 +2459,7 @@ function __c10(j: number): any {
           serviceType: S.optional(S.String.pipe(T.Query())),
           fromTime: S.optional(S.String.pipe(T.Query())),
           toTime: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           alwaysNextPageToken: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -2495,7 +2497,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2523,7 +2525,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2805,7 +2807,7 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           hostName: S.optional(S.String),
-          replicaPriority: S.optional(S.String),
+          replicaPriority: S.optional(S.BigInt.pipe(T.BigIntString())),
           assignPublicIp: S.optional(S.Boolean),
           updateMask: S.optional(S.String),
         }),
@@ -2906,7 +2908,7 @@ function __c28(j: number): any {
           access: S.optional(__S(1028, __c32, 4)),
           redis: S.optional(__S(1029, __c32, 5)),
           diskSizeAutoscaling: S.optional(__S(1030, __c32, 6)),
-          backupRetainPeriodDays: S.optional(S.String),
+          backupRetainPeriodDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           modules: S.optional(__S(1033, __c32, 9)),
           tieredStorageEnabled: S.optional(S.Boolean),
           shardAutoscalingSettings: S.optional(__S(1035, __c32, 11)),
@@ -2927,7 +2929,7 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourcePresetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          diskSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          diskSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           diskTypeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resources" });
@@ -2944,9 +2946,9 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          hardLimit: S.optional(S.String),
-          softLimit: S.optional(S.String),
-          softSeconds: S.optional(S.String),
+          hardLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          softLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          softSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RedisConfig5_0ClientOutputBufferLimit" });
     case 1:
@@ -2955,13 +2957,13 @@ function __c32(j: number): any {
           maxmemoryPolicy: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("MAXMEMORY_POLICY_UNSPECIFIED"),
           ),
-          timeout: S.optional(S.String),
+          timeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
             S.withDecodingDefaultKey(""),
           ),
-          databases: S.optional(S.String),
-          slowlogLogSlowerThan: S.optional(S.String),
-          slowlogMaxLen: S.optional(S.String),
+          databases: S.optional(S.BigInt.pipe(T.BigIntString())),
+          slowlogLogSlowerThan: S.optional(S.BigInt.pipe(T.BigIntString())),
+          slowlogMaxLen: S.optional(S.BigInt.pipe(T.BigIntString())),
           notifyKeyspaceEvents: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           clientOutputBufferLimitPubsub: S.optional(__S(1024, __c32, 0)),
           clientOutputBufferLimitNormal: S.optional(__S(1024, __c32, 0)),
@@ -2973,17 +2975,17 @@ function __c32(j: number): any {
           maxmemoryPolicy: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("MAXMEMORY_POLICY_UNSPECIFIED"),
           ),
-          timeout: S.optional(S.String),
+          timeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
             S.withDecodingDefaultKey(""),
           ),
-          databases: S.optional(S.String),
-          slowlogLogSlowerThan: S.optional(S.String),
-          slowlogMaxLen: S.optional(S.String),
+          databases: S.optional(S.BigInt.pipe(T.BigIntString())),
+          slowlogLogSlowerThan: S.optional(S.BigInt.pipe(T.BigIntString())),
+          slowlogMaxLen: S.optional(S.BigInt.pipe(T.BigIntString())),
           notifyKeyspaceEvents: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           clientOutputBufferLimitPubsub: S.optional(__S(1024, __c32, 0)),
           clientOutputBufferLimitNormal: S.optional(__S(1024, __c32, 0)),
-          maxmemoryPercent: S.optional(S.String),
+          maxmemoryPercent: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RedisConfig6_2" });
     case 3:
@@ -3008,55 +3010,56 @@ function __c32(j: number): any {
           maxmemoryPolicy: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("MAXMEMORY_POLICY_UNSPECIFIED"),
           ),
-          timeout: S.optional(S.String),
+          timeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
             S.withDecodingDefaultKey(""),
           ),
-          databases: S.optional(S.String),
-          slowlogLogSlowerThan: S.optional(S.String),
-          slowlogMaxLen: S.optional(S.String),
+          databases: S.optional(S.BigInt.pipe(T.BigIntString())),
+          slowlogLogSlowerThan: S.optional(S.BigInt.pipe(T.BigIntString())),
+          slowlogMaxLen: S.optional(S.BigInt.pipe(T.BigIntString())),
           notifyKeyspaceEvents: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           clientOutputBufferLimitPubsub: S.optional(__S(1024, __c32, 0)),
           clientOutputBufferLimitNormal: S.optional(__S(1024, __c32, 0)),
-          maxmemoryPercent: S.optional(S.String),
-          luaTimeLimit: S.optional(S.String),
-          replBacklogSizePercent: S.optional(S.String),
+          maxmemoryPercent: S.optional(S.BigInt.pipe(T.BigIntString())),
+          luaTimeLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          replBacklogSizePercent: S.optional(S.BigInt.pipe(T.BigIntString())),
           clusterRequireFullCoverage: S.optional(S.Boolean),
           clusterAllowReadsWhenDown: S.optional(S.Boolean),
           clusterAllowPubsubshardWhenDown: S.optional(S.Boolean),
-          lfuDecayTime: S.optional(S.String),
-          lfuLogFactor: S.optional(S.String),
+          lfuDecayTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lfuLogFactor: S.optional(S.BigInt.pipe(T.BigIntString())),
           turnBeforeSwitchover: S.optional(S.Boolean),
           allowDataLoss: S.optional(S.Boolean),
           useLuajit: S.optional(S.Boolean),
           ioThreadsAllowed: S.optional(S.Boolean),
-          zsetMaxListpackEntries: S.optional(S.String),
-          aofMaxSizePercent: S.optional(S.String),
+          zsetMaxListpackEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          aofMaxSizePercent: S.optional(S.BigInt.pipe(T.BigIntString())),
           activedefrag: S.optional(S.Boolean),
           auditLog: S.optional(S.Boolean),
           rebalanceEnabled: S.optional(S.Boolean),
-          hashMaxListpackEntries: S.optional(S.String),
-          hashMaxListpackValue: S.optional(S.String),
-          listMaxListpackSize: S.optional(S.String),
-          setMaxListpackEntries: S.optional(S.String),
-          setMaxListpackValue: S.optional(S.String),
-          zsetMaxListpackValue: S.optional(S.String),
+          hashMaxListpackEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          hashMaxListpackValue: S.optional(S.BigInt.pipe(T.BigIntString())),
+          listMaxListpackSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          setMaxListpackEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          setMaxListpackValue: S.optional(S.BigInt.pipe(T.BigIntString())),
+          zsetMaxListpackValue: S.optional(S.BigInt.pipe(T.BigIntString())),
+          preferForkless: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RedisConfig" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          plannedUsageThreshold: S.optional(S.String),
-          emergencyUsageThreshold: S.optional(S.String),
-          diskSizeLimit: S.optional(S.String),
+          plannedUsageThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
+          emergencyUsageThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
+          diskSizeLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DiskSizeAutoscaling" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
-          readerThreads: S.optional(S.String),
-          writerThreads: S.optional(S.String),
+          readerThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          writerThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
           version: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ValkeySearch" });
@@ -3078,16 +3081,20 @@ function __c32(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          downThreshold: S.optional(S.String),
-          upThreshold: S.optional(S.String),
+          downThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
+          upThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ShardAutoscalingThreshold" });
     case 11:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
-          minShards: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          maxShards: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          minShards: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          maxShards: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           cpuThreshold: S.optional(__S(1034, __c32, 10)),
           memoryThreshold: S.optional(__S(1034, __c32, 10)),
           networkThreshold: S.optional(__S(1034, __c32, 10)),
@@ -3106,7 +3113,7 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
-          hour: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          hour: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 15:
@@ -3278,7 +3285,7 @@ function __c38(j: number): any {
           access: S.optional(__S(1028, __c32, 4)),
           redis: S.optional(__S(1220, __c38, 4)),
           diskSizeAutoscaling: S.optional(__S(1030, __c32, 6)),
-          backupRetainPeriodDays: S.optional(S.String),
+          backupRetainPeriodDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           modules: S.optional(__S(1033, __c32, 9)),
           fullVersion: S.String.pipe(S.withDecodingDefaultKey("")),
           tieredStorageEnabled: S.optional(S.Boolean),

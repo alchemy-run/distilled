@@ -2162,7 +2162,7 @@ export interface GatewayRouteView {
   /** Output only. Location where the route exists. */
   routeLocation?: string | undefined;
   /** Output only. Project number where the route exists. */
-  routeProjectNumber?: string | undefined;
+  routeProjectNumber?: bigint | undefined;
   /** Output only. Identifier. Full path name of the GatewayRouteView resource. Format: projects/{project_number}/locations/{location}/gateways/{gateway}/routeViews/{route_view} */
   name?: string | undefined;
 }
@@ -2217,7 +2217,7 @@ export interface GetProjectsLocationsMeshesRouteViewsRequest {
 /** MeshRouteView defines view-only resource for Routes to a Mesh */
 export interface MeshRouteView {
   /** Output only. Project number where the route exists. */
-  routeProjectNumber?: string | undefined;
+  routeProjectNumber?: bigint | undefined;
   /** Output only. The resource id for the route. */
   routeId?: string | undefined;
   /** Output only. Location where the route exists. */
@@ -8505,7 +8505,7 @@ function __c111(j: number): any {
           routeId: S.optional(S.String),
           routeType: S.optional(S.String),
           routeLocation: S.optional(S.String),
-          routeProjectNumber: S.optional(S.String),
+          routeProjectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GatewayRouteView" });
@@ -8652,7 +8652,7 @@ function __c120(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          routeProjectNumber: S.optional(S.String),
+          routeProjectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           routeId: S.optional(S.String),
           routeLocation: S.optional(S.String),
           name: S.optional(S.String),

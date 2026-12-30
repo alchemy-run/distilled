@@ -697,7 +697,7 @@ export type LocationInfoList = Array<LocationInfo>;
 /** A `Property` consists of a user-supplied name/value pair. */
 export interface Property {
   /** Value of numeric properties. */
-  uint64Value?: string | undefined;
+  uint64Value?: bigint | undefined;
   /** Name of the property. */
   name?: string | undefined;
   /** Value of the property. */
@@ -3193,7 +3193,7 @@ function __c45(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          uint64Value: S.optional(S.String),
+          uint64Value: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           value: S.optional(S.String),
         }),

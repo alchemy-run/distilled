@@ -1065,7 +1065,7 @@ export interface GoogleCloudDialogflowCxV3beta1Playbook {
   goal?: string | undefined;
   updateTime?: string | undefined;
   name?: string | undefined;
-  tokenCount?: string | undefined;
+  tokenCount?: bigint | undefined;
   inlineActions?: StringList | undefined;
   instruction?: GoogleCloudDialogflowCxV3beta1PlaybookInstruction | undefined;
   referencedFlows?: StringList | undefined;
@@ -1305,10 +1305,10 @@ export interface GoogleCloudDialogflowCxV3beta1ActionIntentMatch {
   matchedIntents?: GoogleCloudDialogflowCxV3beta1ActionIntentMatchMatchedIntentList | undefined;
 }
 export interface GoogleCloudDialogflowCxV3beta1LlmCallTokenCount {
-  totalInputTokenCount?: string | undefined;
-  conversationContextTokenCount?: string | undefined;
-  totalOutputTokenCount?: string | undefined;
-  exampleTokenCount?: string | undefined;
+  totalInputTokenCount?: bigint | undefined;
+  conversationContextTokenCount?: bigint | undefined;
+  totalOutputTokenCount?: bigint | undefined;
+  exampleTokenCount?: bigint | undefined;
 }
 export type GoogleCloudDialogflowCxV3beta1LlmCallRetrievedExampleRetrievalStrategyEnum =
   | "RETRIEVAL_STRATEGY_UNSPECIFIED"
@@ -1369,7 +1369,7 @@ export interface GoogleCloudDialogflowCxV3beta1Example {
   description?: string | undefined;
   languageCode?: string | undefined;
   updateTime?: string | undefined;
-  tokenCount?: string | undefined;
+  tokenCount?: bigint | undefined;
   actions?: GoogleCloudDialogflowCxV3beta1ActionList | undefined;
   conversationState?:
     | GoogleCloudDialogflowCxV3beta1ExampleConversationStateEnum
@@ -2474,6 +2474,7 @@ export interface GoogleCloudDialogflowCxV3beta1ConversationMetrics {
 }
 export type GoogleCloudDialogflowCxV3beta1PageList = Array<GoogleCloudDialogflowCxV3beta1Page>;
 export type GoogleCloudDialogflowCxV3beta1IntentList = Array<GoogleCloudDialogflowCxV3beta1Intent>;
+export type LongMap = { [key: string]: bigint | undefined };
 export type GoogleCloudDialogflowCxV3beta1FlowList = Array<GoogleCloudDialogflowCxV3beta1Flow>;
 export type GoogleCloudDialogflowCxV3beta1ConversationTypeEnum =
   | "TYPE_UNSPECIFIED"
@@ -2486,7 +2487,7 @@ export interface GoogleCloudDialogflowCxV3beta1Conversation {
   pages?: GoogleCloudDialogflowCxV3beta1PageList | undefined;
   languageCode?: string | undefined;
   intents?: GoogleCloudDialogflowCxV3beta1IntentList | undefined;
-  flowVersions?: StringMap | undefined;
+  flowVersions?: LongMap | undefined;
   name?: string | undefined;
   environment?: GoogleCloudDialogflowCxV3beta1Environment | undefined;
   flows?: GoogleCloudDialogflowCxV3beta1FlowList | undefined;
@@ -5085,7 +5086,7 @@ export const getProjectsLocationsAgentsConversations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5920, __c185, 0) as any as S.Schema<GetProjectsLocationsAgentsConversationsRequest>,
-  output: __S(5961, __c186, 9) as any as S.Schema<GoogleCloudDialogflowCxV3beta1Conversation>,
+  output: __S(5962, __c186, 10) as any as S.Schema<GoogleCloudDialogflowCxV3beta1Conversation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7570,7 +7571,7 @@ function __c6(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAgentsConversationsRequest" });
     case 1:
-      return S.Array(__S(5961, __c186, 9));
+      return S.Array(__S(5962, __c186, 10));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9831,7 +9832,7 @@ function __c99(j: number): any {
           goal: S.optional(S.String),
           updateTime: S.optional(S.String),
           name: S.optional(S.String),
-          tokenCount: S.optional(S.String),
+          tokenCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           inlineActions: S.optional(__S(4160, __c130, 0)),
           instruction: S.optional(__S(3175, __c99, 7)),
           referencedFlows: S.optional(__S(4160, __c130, 0)),
@@ -10134,10 +10135,10 @@ function __c103(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          totalInputTokenCount: S.optional(S.String),
-          conversationContextTokenCount: S.optional(S.String),
-          totalOutputTokenCount: S.optional(S.String),
-          exampleTokenCount: S.optional(S.String),
+          totalInputTokenCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          conversationContextTokenCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalOutputTokenCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          exampleTokenCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3beta1LlmCallTokenCount" });
     case 3:
@@ -10199,7 +10200,7 @@ function __c103(j: number): any {
           description: S.optional(S.String),
           languageCode: S.optional(S.String),
           updateTime: S.optional(S.String),
-          tokenCount: S.optional(S.String),
+          tokenCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           actions: S.optional(__S(3304, __c103, 8)),
           conversationState: S.optional(S.String),
           playbookOutput: S.optional(__S(3265, __c102, 1)),
@@ -12603,6 +12604,8 @@ function __c186(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3beta1ConversationMetrics" });
     case 9:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           interactions: S.optional(__S(5957, __c186, 5)),
@@ -12610,7 +12613,7 @@ function __c186(j: number): any {
           pages: S.optional(__S(6016, __c188, 0)),
           languageCode: S.optional(S.String),
           intents: S.optional(__S(6048, __c189, 0)),
-          flowVersions: S.optional(__S(5152, __c161, 0)),
+          flowVersions: S.optional(__S(5961, __c186, 9)),
           name: S.optional(S.String),
           environment: S.optional(__S(1060, __c33, 4)),
           flows: S.optional(__S(5984, __c187, 0)),

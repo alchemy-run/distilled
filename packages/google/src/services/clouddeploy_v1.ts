@@ -677,7 +677,7 @@ export interface Clouddeploy_Retry {
   /** Optional. The pattern of how wait time will be increased. Default is linear. Backoff mode will be ignored if `wait` is 0. */
   backoffMode?: Clouddeploy_RetryBackoffModeEnum | (string & {}) | undefined;
   /** Required. Total number of retries. Retry is skipped if set to 0; The minimum value is 1, and the maximum value is 10. */
-  attempts?: string | undefined;
+  attempts?: bigint | undefined;
   /** Optional. How long to wait for the first retry. Default is 0, and the maximum value is 14d. */
   wait?: string | undefined;
 }
@@ -1796,7 +1796,7 @@ export type RetryAttemptStateEnum =
 /** RetryAttempt represents an action of retrying the failed Cloud Deploy job. */
 export interface RetryAttempt {
   /** Output only. The index of this retry attempt. */
-  attempt?: string | undefined;
+  attempt?: bigint | undefined;
   /** Output only. Valid state of this retry action. */
   state?: RetryAttemptStateEnum | undefined;
   /** Output only. Description of the state of the Retry. */
@@ -1812,7 +1812,7 @@ export type RetryPhaseBackoffModeEnum =
 /** RetryPhase contains the retry attempts and the metadata for initiating a new attempt. */
 export interface RetryPhase {
   /** Output only. The number of attempts that have been made. */
-  totalAttempts?: string | undefined;
+  totalAttempts?: bigint | undefined;
   /** Output only. Detail of a retry action. */
   attempts?: RetryAttemptList | undefined;
   /** Output only. The pattern of how the wait time of the retry attempt is calculated. */
@@ -1858,7 +1858,7 @@ export interface RepairRolloutOperation {
   /** Output only. Records of the repair attempts. Each repair phase may have multiple retry attempts or single rollback attempt. */
   repairPhases?: RepairPhaseList | undefined;
   /** Output only. The index of the current repair action in the repair sequence. */
-  currentRepairPhaseIndex?: string | undefined;
+  currentRepairPhaseIndex?: bigint | undefined;
 }
 /** Contains the information of an automated advance-rollout operation. */
 export interface AdvanceRolloutOperation {
@@ -4639,7 +4639,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           backoffMode: S.optional(S.String),
-          attempts: S.optional(S.String),
+          attempts: S.optional(S.BigInt.pipe(T.BigIntString())),
           wait: S.optional(S.String),
         }),
       ).annotate({ identifier: "Clouddeploy_Retry" });
@@ -5690,7 +5690,7 @@ function __c45(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          attempt: S.optional(S.String),
+          attempt: S.optional(S.BigInt.pipe(T.BigIntString())),
           state: S.optional(S.String),
           stateDesc: S.optional(S.String),
           wait: S.optional(S.String),
@@ -5701,7 +5701,7 @@ function __c45(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          totalAttempts: S.optional(S.String),
+          totalAttempts: S.optional(S.BigInt.pipe(T.BigIntString())),
           attempts: S.optional(__S(1444, __c45, 4)),
           backoffMode: S.optional(S.String),
         }),
@@ -5732,7 +5732,7 @@ function __c45(j: number): any {
           rollout: S.optional(S.String),
           phaseId: S.optional(S.String),
           repairPhases: S.optional(__S(1448, __c45, 8)),
-          currentRepairPhaseIndex: S.optional(S.String),
+          currentRepairPhaseIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RepairRolloutOperation" });
     case 10:

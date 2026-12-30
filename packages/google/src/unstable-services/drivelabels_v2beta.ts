@@ -222,7 +222,7 @@ export interface GoogleAppsDriveLabelsV2betaUserInfo {
 /** The UI display hints for rendering the label. */
 export interface GoogleAppsDriveLabelsV2betaLabelDisplayHints {
   /** The order to display labels in a list. */
-  priority?: string | undefined;
+  priority?: bigint | undefined;
   /** Whether the label should be shown in the UI as disabled. */
   disabled?: boolean | undefined;
   /** This label should be shown in the apply menu when applying values to a Drive item. */
@@ -284,7 +284,7 @@ export interface GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceDisplayHi
   /** This option should be hidden in the search menu when searching for Drive items. */
   hiddenInSearch?: boolean | undefined;
   /** The priority of this badge. Used to compare and sort between multiple badges. A lower number means the badge should be shown first. When a badging configuration is not present, this will be 0. Otherwise, this will be set to `BadgeConfig.priority_override` or the default heuristic which prefers creation date of the label, and field and option priority. */
-  badgePriority?: string | undefined;
+  badgePriority?: bigint | undefined;
 }
 /** The capabilities related to this choice when editing the choice. */
 export interface GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceSchemaCapabilities {
@@ -322,7 +322,7 @@ export interface GoogleAppsDriveLabelsV2betaLifecycle {
 /** Badge status of the label. */
 export interface GoogleAppsDriveLabelsV2betaBadgeConfig {
   /** Override the default global priority of this badge. When set to 0, the default priority heuristic is used. */
-  priorityOverride?: string | undefined;
+  priorityOverride?: bigint | undefined;
   /** The color of the badge. When not specified, no badge is rendered. The background, foreground, and solo (light and dark mode) colors set here are changed in the Drive UI into the closest recommended supported color. */
   color?: GoogleTypeColor | undefined;
 }
@@ -400,9 +400,9 @@ export interface GoogleAppsDriveLabelsV2betaFieldSelectionOptions {
 /** Options for the Integer field type. */
 export interface GoogleAppsDriveLabelsV2betaFieldIntegerOptions {
   /** Output only. The minimum valid value for the integer field. */
-  minValue?: string | undefined;
+  minValue?: bigint | undefined;
   /** Output only. The maximum valid value for the integer field. */
-  maxValue?: string | undefined;
+  maxValue?: bigint | undefined;
 }
 /** Options for the Text field type. */
 export interface GoogleAppsDriveLabelsV2betaFieldTextOptions {
@@ -1012,9 +1012,9 @@ export interface GoogleAppsDriveLabelsV2betaUserLimits {
 /** Limits for integer field type. */
 export interface GoogleAppsDriveLabelsV2betaIntegerLimits {
   /** Maximum value for an integer field type. */
-  maxValue?: string | undefined;
+  maxValue?: bigint | undefined;
   /** Minimum value for an integer field type. */
-  minValue?: string | undefined;
+  minValue?: bigint | undefined;
 }
 /** Limits for long text field type. */
 export interface GoogleAppsDriveLabelsV2betaLongTextLimits {
@@ -2266,8 +2266,8 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          maxValue: S.optional(S.String),
-          minValue: S.optional(S.String),
+          maxValue: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minValue: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaIntegerLimits" });
     case 3:
@@ -2839,7 +2839,7 @@ function __c36(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          priority: S.optional(S.String),
+          priority: S.optional(S.BigInt.pipe(T.BigIntString())),
           disabled: S.optional(S.Boolean),
           shownInApply: S.optional(S.Boolean),
           hiddenInSearch: S.optional(S.Boolean),
@@ -2885,7 +2885,7 @@ function __c36(j: number): any {
           darkBadgeColors: S.optional(__S(1157, __c36, 5)),
           shownInApply: S.optional(S.Boolean),
           hiddenInSearch: S.optional(S.Boolean),
-          badgePriority: S.optional(S.String),
+          badgePriority: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceDisplayHints",
@@ -2908,7 +2908,7 @@ function __c36(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          priorityOverride: S.optional(S.String),
+          priorityOverride: S.optional(S.BigInt.pipe(T.BigIntString())),
           color: S.optional(__S(1156, __c36, 4)),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaBadgeConfig" });
@@ -2971,8 +2971,8 @@ function __c36(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          minValue: S.optional(S.String),
-          maxValue: S.optional(S.String),
+          minValue: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxValue: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaFieldIntegerOptions" });
     case 17:

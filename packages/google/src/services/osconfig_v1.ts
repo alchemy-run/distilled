@@ -140,37 +140,37 @@ export interface CancelProjectsPatchJobsRequest {
 /** A summary of the current patch state across all instances that this patch job affects. Contains counts of instances in different states. These states map to `InstancePatchState`. List patch job instance details to see the specific states of each instance. */
 export interface PatchJobInstanceDetailsSummary {
   /** Number of instances that have acked and will start shortly. */
-  ackedInstanceCount?: string | undefined;
+  ackedInstanceCount?: bigint | undefined;
   /** Number of instances rebooting. */
-  rebootingInstanceCount?: string | undefined;
+  rebootingInstanceCount?: bigint | undefined;
   /** Number of instances that failed. */
-  failedInstanceCount?: string | undefined;
+  failedInstanceCount?: bigint | undefined;
   /** Number of instances that are running the pre-patch step. */
-  prePatchStepInstanceCount?: string | undefined;
+  prePatchStepInstanceCount?: bigint | undefined;
   /** Number of instances that do not appear to be running the agent. Check to ensure that the agent is installed, running, and able to communicate with the service. */
-  noAgentDetectedInstanceCount?: string | undefined;
+  noAgentDetectedInstanceCount?: bigint | undefined;
   /** Number of instances that require reboot. */
-  succeededRebootRequiredInstanceCount?: string | undefined;
+  succeededRebootRequiredInstanceCount?: bigint | undefined;
   /** Number of instances that are applying patches. */
-  applyingPatchesInstanceCount?: string | undefined;
+  applyingPatchesInstanceCount?: bigint | undefined;
   /** Number of instances notified about patch job. */
-  notifiedInstanceCount?: string | undefined;
+  notifiedInstanceCount?: bigint | undefined;
   /** Number of instances that have started. */
-  startedInstanceCount?: string | undefined;
+  startedInstanceCount?: bigint | undefined;
   /** Number of instances that exceeded the time out while applying the patch. */
-  timedOutInstanceCount?: string | undefined;
+  timedOutInstanceCount?: bigint | undefined;
   /** Number of instances that have completed successfully. */
-  succeededInstanceCount?: string | undefined;
+  succeededInstanceCount?: bigint | undefined;
   /** Number of instances pending patch job. */
-  pendingInstanceCount?: string | undefined;
+  pendingInstanceCount?: bigint | undefined;
   /** Number of instances that were skipped during patching. */
-  skippedInstanceCount?: string | undefined;
+  skippedInstanceCount?: bigint | undefined;
   /** Number of instances that are inactive. */
-  inactiveInstanceCount?: string | undefined;
+  inactiveInstanceCount?: bigint | undefined;
   /** Number of instances that are running the post-patch step. */
-  postPatchStepInstanceCount?: string | undefined;
+  postPatchStepInstanceCount?: bigint | undefined;
   /** Number of instances that are downloading patches. */
-  downloadingPatchesInstanceCount?: string | undefined;
+  downloadingPatchesInstanceCount?: bigint | undefined;
 }
 export type PatchConfigRebootConfigEnum =
   | "REBOOT_CONFIG_UNSPECIFIED"
@@ -204,7 +204,7 @@ export interface GcsObject {
   /** Required. Bucket of the Cloud Storage object. */
   bucket?: string | undefined;
   /** Required. Generation number of the Cloud Storage object. This is used to ensure that the ExecStep specified by this PatchJob does not change. */
-  generationNumber?: string | undefined;
+  generationNumber?: bigint | undefined;
   /** Required. Name of the Cloud Storage object. */
   object?: string | undefined;
 }
@@ -484,7 +484,7 @@ export interface OSPolicyResourceFileGcs {
   /** Required. Bucket of the Cloud Storage object. */
   bucket?: string | undefined;
   /** Generation number of the Cloud Storage object. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
 }
 /** Specifies a file available via some URI. */
 export interface OSPolicyResourceFileRemote {
@@ -1454,7 +1454,7 @@ export interface PatchJobInstanceDetails {
   /** The unique identifier for the instance. This identifier is defined by the server. */
   instanceSystemId?: string | undefined;
   /** The number of times the agent that the agent attempts to apply the patch. */
-  attemptCount?: string | undefined;
+  attemptCount?: bigint | undefined;
   /** If the patch fails, this field provides the reason. */
   failureReason?: string | undefined;
   /** Current state of instance patch. */
@@ -2780,7 +2780,7 @@ function __c20(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           instanceSystemId: S.optional(S.String),
-          attemptCount: S.optional(S.String),
+          attemptCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           failureReason: S.optional(S.String),
           state: S.optional(S.String),
         }),
@@ -2970,22 +2970,22 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ackedInstanceCount: S.optional(S.String),
-          rebootingInstanceCount: S.optional(S.String),
-          failedInstanceCount: S.optional(S.String),
-          prePatchStepInstanceCount: S.optional(S.String),
-          noAgentDetectedInstanceCount: S.optional(S.String),
-          succeededRebootRequiredInstanceCount: S.optional(S.String),
-          applyingPatchesInstanceCount: S.optional(S.String),
-          notifiedInstanceCount: S.optional(S.String),
-          startedInstanceCount: S.optional(S.String),
-          timedOutInstanceCount: S.optional(S.String),
-          succeededInstanceCount: S.optional(S.String),
-          pendingInstanceCount: S.optional(S.String),
-          skippedInstanceCount: S.optional(S.String),
-          inactiveInstanceCount: S.optional(S.String),
-          postPatchStepInstanceCount: S.optional(S.String),
-          downloadingPatchesInstanceCount: S.optional(S.String),
+          ackedInstanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          rebootingInstanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          failedInstanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          prePatchStepInstanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          noAgentDetectedInstanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          succeededRebootRequiredInstanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          applyingPatchesInstanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          notifiedInstanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          startedInstanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          timedOutInstanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          succeededInstanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          pendingInstanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          skippedInstanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          inactiveInstanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          postPatchStepInstanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          downloadingPatchesInstanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PatchJobInstanceDetailsSummary" });
     case 1:
@@ -3060,7 +3060,7 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bucket: S.optional(S.String),
-          generationNumber: S.optional(S.String),
+          generationNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           object: S.optional(S.String),
         }),
       ).annotate({ identifier: "GcsObject" });
@@ -3235,7 +3235,7 @@ function __c35(j: number): any {
         S.Struct({
           object: S.optional(S.String),
           bucket: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "OSPolicyResourceFileGcs" });
     case 10:

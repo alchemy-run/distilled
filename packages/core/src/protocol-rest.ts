@@ -42,6 +42,7 @@ import type * as AST from "effect/SchemaAST";
 import type * as Stream from "effect/Stream";
 import { rawResponseRootSymbol, resolveNode } from "./annotations.ts";
 import * as API from "./api.ts";
+import type { BigIntCodec } from "./bigint.ts";
 import { HTTP_STATUS_MAP, InternalServerError, isRetryableServerStatus } from "./errors.ts";
 import { recordPageHeaders } from "./pagination.ts";
 import { isEffectStream, unwrapRedactedDeep } from "./plain-values.ts";
@@ -51,6 +52,7 @@ import {
   getAnn,
   getProps,
   hasPropAnn,
+  bigIntsBelow,
   mapKeys,
   mapsVerbatim,
   matchTypedError,
@@ -476,6 +478,8 @@ interface DecodePlan {
   /** The structure member that gets the body's bytes, next to its header members. */
   readonly binaryMember: string | undefined;
   readonly verbatim: boolean;
+  /** Set when the output can hold a marked 64-bit integer. */
+  readonly bigInts: BigIntCodec | undefined;
   /**
    * A member of a structure output that receives the whole body
    * (`T.RawResponse()` next to header members), e.g. a bare JSON array with
@@ -493,13 +497,15 @@ const decodePlanFor = (outputAst: AST.AST): DecodePlan => {
   let plan = decodePlans.get(outputAst);
   if (plan === undefined) {
     const bodyMember = getProps(outputAst).find((prop) => hasPropAnn(prop, rawResponseSymbol));
+    const verbatim = mapsVerbatim(outputAst, "decode");
     plan = {
       binary: getAnn(outputAst, binaryResponseSymbol) !== undefined,
       binaryMember:
         bodyMember !== undefined && hasPropAnn(bodyMember, binaryResponseSymbol)
           ? String(bodyMember.name)
           : undefined,
-      verbatim: mapsVerbatim(outputAst, "decode"),
+      verbatim,
+      bigInts: verbatim ? undefined : bigIntsBelow(outputAst),
       text: resolveNode(outputAst)._tag === "String",
       headers: responseHeaderMembers(outputAst),
       bodyMember,
@@ -664,7 +670,12 @@ export const restProtocolMethods = <
     // Read as text and parse tolerantly -- error pages are often non-JSON.
     let json: unknown;
     let nonJson = false;
-    if (text.trim().length > 0) {
+    const parse = status < 400 ? decodePlanFor(outputAst).bigInts?.parse : undefined;
+    if (parse !== undefined && text.trim().length > 0) {
+      json = parse(text);
+      if (json instanceof SdkError) return { ok: false, error: json };
+      nonJson = json === undefined;
+    } else if (text.trim().length > 0) {
       try {
         json = JSON.parse(text);
       } catch {
@@ -772,12 +783,23 @@ export const restProtocolMethods = <
     const plan = decodePlanFor(outputAst);
     let body: unknown = nonJson ? text : json === undefined ? (plan.text ? "" : {}) : json;
     if (options.transformResponse) body = options.transformResponse(body);
+    const bigInts = plan.bigInts !== undefined;
     const mapped =
       plan.bodyMember !== undefined
-        ? { [plan.bodyMember.name]: mapKeys(plan.bodyMember.type, body, "decode") }
+        ? {
+            [plan.bodyMember.name]: mapKeys(
+              plan.bodyMember.type,
+              body,
+              "decode",
+              undefined,
+              bigInts,
+            ),
+          }
         : plan.verbatim
           ? body
-          : mapKeys(outputAst, body, "decode");
+          : mapKeys(outputAst, body, "decode", undefined, bigInts);
+    plan.bigInts?.restore?.(mapped);
+    plan.bigInts?.restore?.(json);
     const checked = checkSuccess(context, outputAst, {
       value: withResponseHeaders(plan.headers, mapped, headers),
       body: nonJson ? text : json,
@@ -867,6 +889,9 @@ export const restProtocolMethods = <
             body: response.stream,
             item: (json, text) => {
               const headers = response.headers as Record<string, string | undefined>;
+              const parse = decodePlanFor(op.config.items?.ast ?? op.outputAst).bigInts?.parse;
+              if (parse !== undefined) json = parse(text);
+              if (json instanceof SdkError) return Effect.fail(json);
               // A frame schema of its own (an operation that streams only when
               // its input asks), else one element of the output's `items`.
               const itemAst = op.config.items?.ast;

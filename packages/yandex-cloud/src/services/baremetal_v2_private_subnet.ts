@@ -201,6 +201,36 @@ export interface GetPrivateSubnetResponse {
   /** ID of the availability zone where the server resides. */
   zoneId: string;
 }
+export interface ListAccessBindingsRequest {
+  /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
+  resourceId: string;
+  /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
+  pageSize?: bigint | undefined;
+  /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
+  pageToken?: string | undefined;
+}
+/** (-- api-linter: yc::1704::version-format=disabled --) */
+export interface Subject {
+  /** ID of the subject. It can contain one of the following values: * `allAuthenticatedUsers`: A special public group that represents anyone who is authenticated. It can be used only if the [type] is `system`. * `allUsers`: A special public group that represents anyone. No authentication is required. For example, you don't need to specify the IAM token in an API query. It can be used only if the [type] is `system`. * `group:organization:<id>:users`: A special system group that represents all members of organization with given <id>. It can be used only if the [type] is `system`. * `group:federation:<id>:users`: A special system group that represents all users of federation with given <id>. It can be used only if the [type] is `system`. * `group:userpool:<id>:users`: A special system group that represents all users of userpool with given <id>. It can be used only if the [type] is `system`. * `<cloud generated id>`: An identifier that represents a subject. It can be used only if the [type] is `group`, `invitee`, `serviceAccount` or `userAccount`. */
+  id?: string | undefined;
+  /** Type of the subject. It can contain one of the following values: * `invitee`: An existing or new user who has been invited to the organization but has not yet accepted the invitation. * `group`: A group of users. This type represents the [yandex.cloud.organizationmanager.v1.Group] resource. * `userAccount`: An account on Yandex ID. This type represents the [yandex.cloud.iam.v1.UserAccount] resource. * `serviceAccount`: A service account. This type represents the [yandex.cloud.iam.v1.ServiceAccount] resource. * `system`: System group. This type represents several accounts with a common system identifier. For more information, see [Subject to which the role is assigned](/docs/iam/concepts/access-control/#subject). */
+  type?: string | undefined;
+}
+export interface AccessBinding {
+  /** ID of the [yandex.cloud.iam.v1.Role] that is assigned to the [subject]. */
+  roleId?: string | undefined;
+  /** Identity for which access binding is being created. It can represent an account with a unique ID or several accounts with a system identifier. */
+  subject?: Subject | undefined;
+  /** CEL expression that must evaluate to true for the binding to apply. An empty expression does not restrict the binding. Only supported for services: * [yandex.cloud.resourcemanager.v1.CloudService] * [yandex.cloud.resourcemanager.v1.FolderService] * [yandex.cloud.organizationmanager.v1.OrganizationService] */
+  celExpression?: string | undefined;
+}
+export type AccessBindingList = Array<AccessBinding>;
+export interface ListAccessBindingsResponse {
+  /** List of access bindings for the specified resource. */
+  accessBindings: AccessBindingList;
+  /** This token allows you to get the next page of results for list requests. If the number of results is larger than [ListAccessBindingsRequest.page_size], use the [next_page_token] as the value for the [ListAccessBindingsRequest.page_token] query parameter in the next list request. Each subsequent list request will have its own [next_page_token] to continue paging through the results. */
+  nextPageToken: string;
+}
 export interface ListPrivateSubnetOperationsRequest {
   /** ID of the parent cloud. To get the cloud ID, use a [yandex.cloud.resourcemanager.v1.CloudService.List] request. */
   cloudId: string;
@@ -209,7 +239,7 @@ export interface ListPrivateSubnetOperationsRequest {
   /** ID of the private subnet to list operations for. To get the private subnet ID, use a [PrivateSubnetService.List] request. */
   privateSubnetId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListPrivateSubnetOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListPrivateSubnetOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -247,7 +277,7 @@ export interface ListPrivateSubnetsRequest {
   /** ID of the parent folder. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListPrivateSubnetsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListPrivateSubnetsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** Sorting order for the listing. Follows the [AIP-132](https://google.aip.dev/132) `order_by` format: `"field [asc|desc]"`, e.g. `"createTime desc"`. Supported fields: `privateSubnetId`, `createTime`, `updateTime`. Default order: `privateSubnetId asc`. */
@@ -261,6 +291,70 @@ export interface ListPrivateSubnetsResponse {
   privateSubnets: PrivateSubnetList;
   /** Token for getting the next page of the list. If the number of results is greater than [ListPrivateSubnetsRequest.page_size], use `next_page_token` as the value for the [ListPrivateSubnetsRequest.page_token] parameter in the next list request. Each subsequent page will have its own `next_page_token` to continue paging through the results. */
   nextPageToken: string;
+}
+export interface SetAccessBindingsRequest {
+  /** ID of the resource for which access bindings are being set. To get the resource ID, use a corresponding List request. */
+  resourceId: string;
+  /** Access bindings to be set. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
+  accessBindings?: AccessBindingList | undefined;
+}
+export interface SetAccessBindingsResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
+export interface AccessBindingDelta {
+  /** The action that is being performed on an access binding. */
+  action?: AccessBindingAction | undefined;
+  /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
+  accessBinding?: AccessBinding | undefined;
+}
+export type AccessBindingDeltaList = Array<AccessBindingDelta>;
+export interface UpdateAccessBindingsRequest {
+  /** ID of the resource for which access bindings are being updated. */
+  resourceId: string;
+  /** Updates to access bindings. */
+  accessBindingDeltas?: AccessBindingDeltaList | undefined;
+}
+export interface UpdateAccessBindingsResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
 }
 export type CreatePrivateSubnetError = YandexCloudOpError;
 /** Creates a private subnet in the specified folder. (-- api-linter: yc::1702::method-no-resource=disabled --) */
@@ -316,6 +410,34 @@ export const getPrivateSubnet: API.OperationMethod<
   span: "GetPrivateSubnet",
 }));
 
+export type ListAccessBindingsError = YandexCloudOpError;
+/** Lists access bindings for the specified private subnet. */
+export const listAccessBindings: API.PaginatedOperationMethod<
+  ListAccessBindingsRequest,
+  ListAccessBindingsResponse,
+  ListAccessBindingsError,
+  YandexCloudOpContext,
+  AccessBinding
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(48, __c6, 0) as any as S.Schema<ListAccessBindingsRequest>,
+    output: __S(49, __c6, 1) as any as S.Schema<ListAccessBindingsResponse>,
+    errors: [],
+    serviceErrors: YandexCloudServiceErrors,
+    protocol: YandexCloudProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAccessBindings",
+    pagination: {
+      mode: "cursor",
+      inputToken: "pageToken",
+      outputToken: "nextPageToken",
+      items: "accessBindings",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
 export type ListPrivateSubnetOperationsError = YandexCloudOpError;
 /** Lists operations for the specified private subnet. (-- api-linter: yc::1702::method-no-resource=disabled --) */
 export const listPrivateSubnetOperations: API.PaginatedOperationMethod<
@@ -326,8 +448,8 @@ export const listPrivateSubnetOperations: API.PaginatedOperationMethod<
   Operation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(48, __c6, 0) as any as S.Schema<ListPrivateSubnetOperationsRequest>,
-    output: __S(50, __c6, 2) as any as S.Schema<ListPrivateSubnetOperationsResponse>,
+    input: __S(72, __c9, 0) as any as S.Schema<ListPrivateSubnetOperationsRequest>,
+    output: __S(74, __c9, 2) as any as S.Schema<ListPrivateSubnetOperationsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -354,8 +476,8 @@ export const listPrivateSubnets: API.PaginatedOperationMethod<
   PrivateSubnet
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(56, __c7, 0) as any as S.Schema<ListPrivateSubnetsRequest>,
-    output: __S(58, __c7, 2) as any as S.Schema<ListPrivateSubnetsResponse>,
+    input: __S(80, __c10, 0) as any as S.Schema<ListPrivateSubnetsRequest>,
+    output: __S(82, __c10, 2) as any as S.Schema<ListPrivateSubnetsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -371,6 +493,42 @@ export const listPrivateSubnets: API.PaginatedOperationMethod<
   }),
   paginateCursor,
 ) as any;
+
+export type SetAccessBindingsError = YandexCloudOpError;
+/** Sets access bindings for the specified private subnet. */
+export const setAccessBindings: API.OperationMethod<
+  SetAccessBindingsRequest,
+  SetAccessBindingsResponse,
+  SetAccessBindingsError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(88, __c11, 0) as any as S.Schema<SetAccessBindingsRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<SetAccessBindingsResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetAccessBindings",
+}));
+
+export type UpdateAccessBindingsError = YandexCloudOpError;
+/** Updates access bindings for the specified private subnet. (-- api-linter: yc::1705::http-method-mapping=disabled --) */
+export const updateAccessBindings: API.OperationMethod<
+  UpdateAccessBindingsRequest,
+  UpdateAccessBindingsResponse,
+  UpdateAccessBindingsError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(98, __c12, 2) as any as S.Schema<UpdateAccessBindingsRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<UpdateAccessBindingsResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateAccessBindings",
+}));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
@@ -540,10 +698,61 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          resourceId: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/baremetal/v2/privateSubnets/{resourceId}:listAccessBindings",
+            code: 200,
+            server: "baremetal.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ListAccessBindingsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accessBindings: __S(56, __c7, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
+        }),
+      ).annotate({ identifier: "ListAccessBindingsResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(65, __c8, 1));
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+        }),
+      ).annotate({ identifier: "Subject" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          subject: S.optional(__S(64, __c8, 0)),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+        }),
+      ).annotate({ identifier: "AccessBinding" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           cloudId: S.String.pipe(T.Label()),
           folderId: S.String.pipe(T.Label()),
           privateSubnetId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -559,20 +768,20 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(49, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          operations: __S(73, __c9, 1).pipe(S.withDecodingDefaultKey([])),
           nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListPrivateSubnetOperationsResponse" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           cloudId: S.String.pipe(T.Label()),
           folderId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -590,10 +799,55 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          privateSubnets: __S(57, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          privateSubnets: __S(81, __c10, 1).pipe(S.withDecodingDefaultKey([])),
           nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListPrivateSubnetsResponse" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resourceId: S.String.pipe(T.Label()),
+          accessBindings: S.optional(__S(56, __c7, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/baremetal/v2/privateSubnets/{resourceId}:setAccessBindings",
+            code: 200,
+            server: "baremetal.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "SetAccessBindingsRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+          accessBinding: S.optional(__S(65, __c8, 1)),
+        }),
+      ).annotate({ identifier: "AccessBindingDelta" });
+    case 1:
+      return S.Array(__S(96, __c12, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          resourceId: S.String.pipe(T.Label()),
+          accessBindingDeltas: S.optional(__S(97, __c12, 1)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/baremetal/v2/privateSubnets/{resourceId}:updateAccessBindings",
+            code: 200,
+            server: "baremetal.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateAccessBindingsRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

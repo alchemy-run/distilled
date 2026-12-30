@@ -6,6 +6,7 @@ import * as T from "@distilled.cloud/core/trait";
 import * as Effect from "effect/Effect";
 import { describe, expect, test } from "vitest";
 import { generateService, type SdkSpec } from "../../src/codegen/generator.ts";
+import { PROTO_PRELUDE, TS_PROTO_PRELUDE } from "../../src/codegen/prelude.ts";
 import {
   convertProtoToSmithy,
   parseProto,
@@ -78,6 +79,8 @@ enum State {
 `);
 
 const spec: SdkSpec = {
+  prelude: PROTO_PRELUDE,
+  tsPrelude: TS_PROTO_PRELUDE,
   unionStyle: "untagged",
   operationDecl: {
     contextType: "ExampleContext",
@@ -130,7 +133,7 @@ const defaults = {
   name: "",
   ready: false,
   cpus: 0,
-  diskBytes: "0",
+  diskBytes: 0n,
   load: 0,
   digest: "",
   state: "STATE_UNSPECIFIED",
@@ -152,10 +155,10 @@ describe("proto3 defaults in a JSON response", () => {
     const { strict } = await getMachine({ boot: {}, disks: [{}, { id: "d2" }], site: {} });
     expect(strict).toHaveProperty("success", {
       ...defaults,
-      boot: { id: "", size: "0" },
+      boot: { id: "", size: 0n },
       disks: [
-        { id: "", size: "0" },
-        { id: "d2", size: "0" },
+        { id: "", size: 0n },
+        { id: "d2", size: 0n },
       ],
       site: { name: "" },
     });

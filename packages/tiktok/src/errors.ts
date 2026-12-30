@@ -208,6 +208,26 @@ export class PhotoPullFailed
     TiktokErrorFields,
   ).pipe(Category.withBadRequestError) {}
 
+/** The authorized user may not act on this post (`permission_denied`). */
+export class PermissionDenied
+  extends /*@__PURE__*/ Schema.TaggedError<PermissionDenied>()(
+    "PermissionDenied",
+    TiktokErrorFields,
+  ).pipe(Category.withAuthError) {}
+
+/** The post is missing, deleted, or unavailable (`post_not_found`). */
+export class PostNotFound
+  extends /*@__PURE__*/ Schema.TaggedError<PostNotFound>()("PostNotFound", TiktokErrorFields).pipe(
+    Category.withNotFoundError,
+  ) {}
+
+/** The collab invitation's current state does not allow the action (`state_conflict`). */
+export class StateConflict
+  extends /*@__PURE__*/ Schema.TaggedError<StateConflict>()(
+    "StateConflict",
+    TiktokErrorFields,
+  ).pipe(Category.withConflictError) {}
+
 /**
  * Any other non-"ok" `error.code` returned in a TikTok Open API v2 error
  * envelope (`{ error: { code, message, log_id } }`).

@@ -631,9 +631,9 @@ export type PolicyDeviceReportPolicyEnum =
 /** Maintenance window for managed Google Play Accounts. This allows Play store to update the apps on the foreground in the designated window. */
 export interface MaintenanceWindow {
   /** Start time of the maintenance window, in milliseconds after midnight on the device. Windows can span midnight. */
-  startTimeAfterMidnightMs?: string | undefined;
+  startTimeAfterMidnightMs?: bigint | undefined;
   /** Duration of the maintenance window, in milliseconds. The duration must be between 30 minutes and 24 hours (inclusive). */
-  durationMs?: string | undefined;
+  durationMs?: bigint | undefined;
 }
 export type AutoInstallPolicyAutoInstallModeEnum =
   | "autoInstallModeUnspecified"
@@ -788,7 +788,7 @@ export interface KeyedAppState {
   /** Severity of the app state. This field will always be present. */
   severity?: KeyedAppStateSeverityEnum | (string & {}) | undefined;
   /** Timestamp of when the app set the state in milliseconds since epoch. This field will always be present. */
-  stateTimestampMillis?: string | undefined;
+  stateTimestampMillis?: bigint | undefined;
   /** Free-form, human-readable message describing the app state. For example, an error message. To prevent XSS, we recommend removing any HTML from the message before displaying it. */
   message?: string | undefined;
 }
@@ -804,7 +804,7 @@ export type AppStateList = Array<AppState>;
 /** Device report updated with the latest app states for managed apps on the device. */
 export interface DeviceReport {
   /** The timestamp of the last report update in milliseconds since epoch. This field will always be present. */
-  lastUpdatedTimestampMillis?: string | undefined;
+  lastUpdatedTimestampMillis?: bigint | undefined;
   /** List of app states set by managed apps on the device. App states are defined by the app's developers. This field will always be present. */
   appState?: AppStateList | undefined;
 }
@@ -1055,7 +1055,7 @@ export interface Product {
   /** How and to whom the package is made available. The value publicGoogleHosted means that the package is available through the Play store and not restricted to a specific enterprise. The value privateGoogleHosted means that the package is a private app (restricted to an enterprise) but hosted by Google. The value privateSelfHosted means that the package is a private app (restricted to an enterprise) and is privately hosted. */
   distributionChannel?: ProductDistributionChannelEnum | undefined;
   /** The approximate time (within 7 days) the app was last published, expressed in milliseconds since epoch. */
-  lastUpdatedTimestampMillis?: string | undefined;
+  lastUpdatedTimestampMillis?: bigint | undefined;
   /** The certificate used to sign this product. */
   signingCertificate?: ProductSigningCertificate | undefined;
   /** The localized full app store description, if available. */
@@ -1242,7 +1242,7 @@ export interface WebApp {
   /** A flag whether the app has been published to the Play store yet. */
   isPublished?: boolean | undefined;
   /** The current version of the app. Note that the version can automatically increase during the lifetime of the web app, while Google does internal housekeeping to keep the web app up-to-date. */
-  versionCode?: string | undefined;
+  versionCode?: bigint | undefined;
   /** The ID of the application. A string of the form "app:<package name>" where the package name always starts with the prefix "com.google.enterprise.webapp." followed by a random id. */
   webAppId?: string | undefined;
 }
@@ -1396,7 +1396,7 @@ export interface ManagedConfigurationsSettings {
   /** The name of the managed configurations settings. */
   name?: string | undefined;
   /** The last updated time of the managed configuration settings in milliseconds since 1970-01-01T00:00:00Z. */
-  lastUpdatedTimestampMillis?: string | undefined;
+  lastUpdatedTimestampMillis?: bigint | undefined;
 }
 export type ManagedConfigurationsSettingsList = Array<ManagedConfigurationsSettings>;
 export interface ManagedConfigurationsSettingsListResponse {
@@ -1615,7 +1615,7 @@ export interface Notification {
   /** The ID of the enterprise for which the notification is sent. This will always be present. */
   enterpriseId?: string | undefined;
   /** The time when the notification was published in milliseconds since 1970-01-01T00:00:00Z. This will always be present. */
-  timestampMillis?: string | undefined;
+  timestampMillis?: bigint | undefined;
   /** Notifications about new devices. */
   newDeviceEvent?: NewDeviceEvent | undefined;
   /** Notifications about new app permissions. */
@@ -3839,7 +3839,7 @@ function __c23(j: number): any {
           key: S.optional(S.String),
           data: S.optional(S.String),
           severity: S.optional(S.String),
-          stateTimestampMillis: S.optional(S.String),
+          stateTimestampMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "KeyedAppState" });
@@ -3857,7 +3857,7 @@ function __c23(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          lastUpdatedTimestampMillis: S.optional(S.String),
+          lastUpdatedTimestampMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           appState: S.optional(__S(371, __c23, 3)),
         }),
       ).annotate({ identifier: "DeviceReport" });
@@ -3868,8 +3868,8 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startTimeAfterMidnightMs: S.optional(S.String),
-          durationMs: S.optional(S.String),
+          startTimeAfterMidnightMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          durationMs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MaintenanceWindow" });
     case 1:
@@ -4223,7 +4223,7 @@ function __c38(j: number): any {
           appVersion: S.optional(__S(609, __c38, 1)),
           permissions: S.optional(__S(577, __c36, 1)),
           distributionChannel: S.optional(S.String),
-          lastUpdatedTimestampMillis: S.optional(S.String),
+          lastUpdatedTimestampMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           signingCertificate: S.optional(__S(610, __c38, 2)),
           fullDescription: S.optional(S.String),
           productPricing: S.optional(S.String),
@@ -4479,7 +4479,7 @@ function __c53(j: number): any {
           displayMode: S.optional(S.String),
           title: S.optional(S.String),
           isPublished: S.optional(S.Boolean),
-          versionCode: S.optional(S.String),
+          versionCode: S.optional(S.BigInt.pipe(T.BigIntString())),
           webAppId: S.optional(S.String),
         }),
       ).annotate({ identifier: "WebApp" });
@@ -4846,7 +4846,7 @@ function __c71(j: number): any {
         S.Struct({
           mcmId: S.optional(S.String),
           name: S.optional(S.String),
-          lastUpdatedTimestampMillis: S.optional(S.String),
+          lastUpdatedTimestampMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ManagedConfigurationsSettings" });
     case 2:
@@ -5142,7 +5142,7 @@ function __c79(j: number): any {
           appRestrictionsSchemaChangeEvent: S.optional(__S(1266, __c79, 2)),
           productAvailabilityChangeEvent: S.optional(__S(1267, __c79, 3)),
           enterpriseId: S.optional(S.String),
-          timestampMillis: S.optional(S.String),
+          timestampMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           newDeviceEvent: S.optional(__S(1268, __c79, 4)),
           newPermissionsEvent: S.optional(__S(1269, __c79, 5)),
           installFailureEvent: S.optional(__S(1270, __c79, 6)),

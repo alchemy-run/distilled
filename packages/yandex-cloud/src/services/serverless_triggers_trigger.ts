@@ -42,7 +42,7 @@ export interface InvokeFunctionOnce {
 /** Settings for retrying to invoke a function. */
 export interface RetrySettings {
   /** Maximum number of retries (extra invokes) before the action is considered failed. */
-  retryAttempts?: string | undefined;
+  retryAttempts?: bigint | undefined;
   /** Time in seconds to wait between individual retries. */
   interval?: string | undefined;
 }
@@ -117,7 +117,7 @@ export interface TriggerTimer {
 /** Settings for batch processing of messages in a queue. */
 export interface BatchSettings {
   /** Batch size. Trigger will send the batch of messages to the function when the number of messages in the queue reaches [size], or the [cutoff] time has passed. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Maximum wait time. Trigger will send the batch of messages to the function when the number of messages in the queue reaches [size], or the [cutoff] time has passed. */
   cutoff?: string | undefined;
 }
@@ -155,38 +155,6 @@ export interface TriggerMessageQueue {
   gatewayWebsocketBroadcast?: GatewayWebsocketBroadcast | undefined;
   /** Instructions for starting a workflow once. */
   startWorkflow?: StartWorkflowOnce | undefined;
-}
-/** Rule for activating a IoT Core trigger. */
-export interface TriggerIoTMessage {
-  /** ID of the IoT Core registry. */
-  registryId?: string | undefined;
-  /** ID of the IoT Core device in the registry. */
-  deviceId?: string | undefined;
-  /** MQTT topic whose messages activate the trigger. */
-  mqttTopic?: string | undefined;
-  /** Batch settings for processing events. */
-  batchSettings?: BatchSettings | undefined;
-  /** Instructions for invoking a function with retries as needed. */
-  invokeFunction?: InvokeFunctionWithRetry | undefined;
-  /** Instructions for invoking a container with retries as needed. */
-  invokeContainer?: InvokeContainerWithRetry | undefined;
-  /** Instructions for broadcasting to API gateway websocket once. */
-  gatewayWebsocketBroadcast?: GatewayWebsocketBroadcast | undefined;
-}
-/** Rule for activating a IoT Core Broker trigger. */
-export interface TriggerIoTBrokerMessage {
-  /** ID of the IoT Core broker. */
-  brokerId?: string | undefined;
-  /** MQTT topic whose messages activate the trigger. */
-  mqttTopic?: string | undefined;
-  /** Batch settings for processing events. */
-  batchSettings?: BatchSettings | undefined;
-  /** Instructions for invoking a function with retries as needed. */
-  invokeFunction?: InvokeFunctionWithRetry | undefined;
-  /** Instructions for invoking a container with retries as needed. */
-  invokeContainer?: InvokeContainerWithRetry | undefined;
-  /** Instructions for broadcasting to API gateway websocket once. */
-  gatewayWebsocketBroadcast?: GatewayWebsocketBroadcast | undefined;
 }
 export type TriggerObjectStorageEventType =
   | "OBJECT_STORAGE_EVENT_TYPE_UNSPECIFIED"
@@ -246,7 +214,7 @@ export interface TriggerContainerRegistry {
 export type StringList = Array<string>;
 export interface CloudLogsBatchSettings {
   /** Batch size. Trigger will send the batch of messages to the function when the number of messages in the log group reaches [size], or the [cutoff] time has passed. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Maximum wait time. Trigger will send the batch of messages to the function when the number of messages in the log group reaches [size], or the [cutoff] time has passed. */
   cutoff?: string | undefined;
 }
@@ -274,7 +242,7 @@ export type LogLevelLevel =
 export type LogLevelLevelList = Array<LogLevelLevel>;
 export interface LoggingBatchSettings {
   /** Batch size. Trigger will send the batch of messages to the associated function when the number of log events reaches this value, or the [cutoff] time has passed. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Maximum wait time. Trigger will send the batch of messages the time since the last batch exceeds the `cutoff` value, regardless of the amount of log events. */
   cutoff?: string | undefined;
 }
@@ -316,7 +284,7 @@ export interface BillingBudget {
 }
 export interface DataStreamBatchSettings {
   /** Batch size in bytes. Trigger will send the batch of messages to the associated function when size of log events reaches this value, or the [cutoff] time has passed. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Maximum wait time. Trigger will send the batch of messages the time since the last batch exceeds the `cutoff` value, regardless of the amount of log events. */
   cutoff?: string | undefined;
 }
@@ -368,10 +336,6 @@ export interface TriggerRule {
   timer?: TriggerTimer | undefined;
   /** Rule for a message queue trigger. */
   messageQueue?: TriggerMessageQueue | undefined;
-  /** Rule for a IoT Core trigger. */
-  iotMessage?: TriggerIoTMessage | undefined;
-  /** Rule for a IoT Core Broker trigger. */
-  iotBrokerMessage?: TriggerIoTBrokerMessage | undefined;
   /** Rule for an Object Storage trigger. */
   objectStorage?: TriggerObjectStorage | undefined;
   /** Rule for a Container Registry trigger. */
@@ -480,7 +444,7 @@ export interface ListOperationsRequest {
   /** ID of the trigger to list operations for. */
   triggerId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `pageSize`, the service returns a [ListTriggerOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `pageToken` to the [ListTriggerOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently filtering can only be applied to the [Trigger.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `name=my-function`. */
@@ -518,7 +482,7 @@ export interface ListTriggersRequest {
   /** ID of the folder to list triggers in. To get a folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `pageSize`, the service returns a [ListTriggersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `pageToken` to the [ListTriggersResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters triggers listed in the response. The expression must specify: 1. The field name. Currently filtering can only be applied to the [Trigger.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `name=my-trigger`. */
@@ -806,7 +770,7 @@ function __c0(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           labels: S.optional(__S(64, __c2, 0)),
-          rule: S.optional(__S(89, __c2, 25)),
+          rule: S.optional(__S(87, __c2, 23)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -861,7 +825,9 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          retryAttempts: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          retryAttempts: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           interval: S.optional(S.String),
         }),
       ).annotate({ identifier: "RetrySettings" });
@@ -924,7 +890,7 @@ function __c2(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          size: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           cutoff: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchSettings" });
@@ -957,34 +923,11 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "TriggerMessageQueue" });
     case 13:
-      return S.suspend(() =>
-        S.Struct({
-          registryId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          deviceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          mqttTopic: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          batchSettings: S.optional(__S(73, __c2, 9)),
-          invokeFunction: S.optional(__S(68, __c2, 4)),
-          invokeContainer: S.optional(__S(69, __c2, 5)),
-          gatewayWebsocketBroadcast: S.optional(__S(70, __c2, 6)),
-        }),
-      ).annotate({ identifier: "TriggerIoTMessage" });
+      return S.Array(S.String);
     case 14:
       return S.suspend(() =>
         S.Struct({
-          brokerId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          mqttTopic: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          batchSettings: S.optional(__S(73, __c2, 9)),
-          invokeFunction: S.optional(__S(68, __c2, 4)),
-          invokeContainer: S.optional(__S(69, __c2, 5)),
-          gatewayWebsocketBroadcast: S.optional(__S(70, __c2, 6)),
-        }),
-      ).annotate({ identifier: "TriggerIoTBrokerMessage" });
-    case 15:
-      return S.Array(S.String);
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          eventType: S.optional(__S(79, __c2, 15)).pipe(S.withDecodingDefaultKey([])),
+          eventType: S.optional(__S(77, __c2, 13)).pipe(S.withDecodingDefaultKey([])),
           bucketId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           prefix: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           suffix: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
@@ -995,10 +938,10 @@ function __c2(j: number): any {
           startWorkflow: S.optional(__S(71, __c2, 7)),
         }),
       ).annotate({ identifier: "TriggerObjectStorage" });
-    case 17:
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          eventType: S.optional(__S(79, __c2, 15)).pipe(S.withDecodingDefaultKey([])),
+          eventType: S.optional(__S(77, __c2, 13)).pipe(S.withDecodingDefaultKey([])),
           registryId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           imageName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           tag: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
@@ -1009,25 +952,25 @@ function __c2(j: number): any {
           startWorkflow: S.optional(__S(71, __c2, 7)),
         }),
       ).annotate({ identifier: "TriggerContainerRegistry" });
-    case 18:
+    case 16:
       return S.Array(S.String);
-    case 19:
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          logGroupId: S.optional(__S(82, __c2, 18)).pipe(S.withDecodingDefaultKey([])),
+          logGroupId: S.optional(__S(80, __c2, 16)).pipe(S.withDecodingDefaultKey([])),
           batchSettings: S.optional(__S(73, __c2, 9)),
           invokeFunction: S.optional(__S(68, __c2, 4)),
           invokeContainer: S.optional(__S(69, __c2, 5)),
         }),
       ).annotate({ identifier: "TriggerCloudLogs" });
-    case 20:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           logGroupId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          resourceType: S.optional(__S(82, __c2, 18)).pipe(S.withDecodingDefaultKey([])),
-          resourceId: S.optional(__S(82, __c2, 18)).pipe(S.withDecodingDefaultKey([])),
-          streamName: S.optional(__S(82, __c2, 18)).pipe(S.withDecodingDefaultKey([])),
-          levels: S.optional(__S(79, __c2, 15)).pipe(S.withDecodingDefaultKey([])),
+          resourceType: S.optional(__S(80, __c2, 16)).pipe(S.withDecodingDefaultKey([])),
+          resourceId: S.optional(__S(80, __c2, 16)).pipe(S.withDecodingDefaultKey([])),
+          streamName: S.optional(__S(80, __c2, 16)).pipe(S.withDecodingDefaultKey([])),
+          levels: S.optional(__S(77, __c2, 13)).pipe(S.withDecodingDefaultKey([])),
           batchSettings: S.optional(__S(73, __c2, 9)),
           invokeFunction: S.optional(__S(68, __c2, 4)),
           invokeContainer: S.optional(__S(69, __c2, 5)),
@@ -1035,7 +978,7 @@ function __c2(j: number): any {
           startWorkflow: S.optional(__S(71, __c2, 7)),
         }),
       ).annotate({ identifier: "TriggerLogging" });
-    case 21:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           billingAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
@@ -1046,7 +989,7 @@ function __c2(j: number): any {
           startWorkflow: S.optional(__S(71, __c2, 7)),
         }),
       ).annotate({ identifier: "BillingBudget" });
-    case 22:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           endpoint: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
@@ -1060,39 +1003,37 @@ function __c2(j: number): any {
           startWorkflow: S.optional(__S(71, __c2, 7)),
         }),
       ).annotate({ identifier: "DataStream" });
-    case 23:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           bucketId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ObjectStorageBucketSettings" });
-    case 24:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           email: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           batchSettings: S.optional(__S(73, __c2, 9)),
-          attachmentsBucket: S.optional(__S(87, __c2, 23)),
+          attachmentsBucket: S.optional(__S(85, __c2, 21)),
           invokeFunction: S.optional(__S(68, __c2, 4)),
           invokeContainer: S.optional(__S(69, __c2, 5)),
           gatewayWebsocketBroadcast: S.optional(__S(70, __c2, 6)),
           startWorkflow: S.optional(__S(71, __c2, 7)),
         }),
       ).annotate({ identifier: "Mail" });
-    case 25:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           timer: S.optional(__S(72, __c2, 8)),
           messageQueue: S.optional(__S(76, __c2, 12)),
-          iotMessage: S.optional(__S(77, __c2, 13)),
-          iotBrokerMessage: S.optional(__S(78, __c2, 14)),
-          objectStorage: S.optional(__S(80, __c2, 16)),
-          containerRegistry: S.optional(__S(81, __c2, 17)),
-          cloudLogs: S.optional(__S(83, __c2, 19)),
-          logging: S.optional(__S(84, __c2, 20)),
-          billingBudget: S.optional(__S(85, __c2, 21)),
-          dataStream: S.optional(__S(86, __c2, 22)),
-          mail: S.optional(__S(88, __c2, 24)),
+          objectStorage: S.optional(__S(78, __c2, 14)),
+          containerRegistry: S.optional(__S(79, __c2, 15)),
+          cloudLogs: S.optional(__S(81, __c2, 17)),
+          logging: S.optional(__S(82, __c2, 18)),
+          billingBudget: S.optional(__S(83, __c2, 19)),
+          dataStream: S.optional(__S(84, __c2, 20)),
+          mail: S.optional(__S(86, __c2, 22)),
         }),
       ).annotate({ identifier: "TriggerRule" });
   }
@@ -1142,7 +1083,7 @@ function __c5(j: number): any {
           name: S.String.pipe(S.withDecodingDefaultKey("")),
           description: S.String.pipe(S.withDecodingDefaultKey("")),
           labels: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey({})),
-          rule: S.optional(__S(89, __c2, 25)),
+          rule: S.optional(__S(87, __c2, 23)),
           status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "GetTriggerResponse" });
@@ -1154,7 +1095,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           triggerId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1183,7 +1124,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1250,7 +1191,7 @@ function __c10(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           labels: S.optional(__S(64, __c2, 0)),
-          rule: S.optional(__S(89, __c2, 25)),
+          rule: S.optional(__S(87, __c2, 23)),
         }).pipe(
           T.Http({
             method: "PATCH",

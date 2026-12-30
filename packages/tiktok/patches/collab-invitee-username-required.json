@@ -1,0 +1,10 @@
+{
+  "description": "The Direct Post page marks CollabInfo.invitee_username as required with \"Yes, when collab is present.\", which the converter reads as optional (https://developers.tiktok.com/docs/en/content-posting-api-reference-direct-post).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.tiktok#InitVideoPublishRequestPostInfoCollab/members/invitee_username/traits/smithy.api#required",
+      "value": {}
+    }
+  ]
+}

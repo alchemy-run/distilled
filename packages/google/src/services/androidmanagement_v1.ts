@@ -417,7 +417,7 @@ export interface WebApp {
   /** The display mode of the web app. */
   displayMode?: WebAppDisplayModeEnum | (string & {}) | undefined;
   /** The current version of the app.Note that the version can automatically increase during the lifetime of the web app, while Google does internal housekeeping to keep the web app up-to-date. */
-  versionCode?: string | undefined;
+  versionCode?: bigint | undefined;
   /** The title of the web app as displayed to the user (e.g., amongst a list of other applications, or as a label for an icon). */
   title?: string | undefined;
   /** The start URL, i.e. the URL that should load when the user opens the application. */
@@ -733,7 +733,7 @@ export interface MemoryEvent {
   /** The creation time of the event. */
   createTime?: string | undefined;
   /** The number of free bytes in the medium, or for EXTERNAL_STORAGE_DETECTED, the total capacity in bytes of the storage medium. */
-  byteCount?: string | undefined;
+  byteCount?: bigint | undefined;
   /** Event type. */
   eventType?: MemoryEventEventTypeEnum | (string & {}) | undefined;
 }
@@ -865,9 +865,9 @@ export interface HardwareInfo {
 /** Information about device memory and storage. */
 export interface MemoryInfo {
   /** Total internal storage on device in bytes. */
-  totalInternalStorage?: string | undefined;
+  totalInternalStorage?: bigint | undefined;
   /** Total RAM on device in bytes. */
-  totalRam?: string | undefined;
+  totalRam?: bigint | undefined;
 }
 export type DeviceManagementModeEnum =
   | "MANAGEMENT_MODE_UNSPECIFIED"
@@ -1335,7 +1335,7 @@ export interface Device {
   /** Ownership of the managed device. */
   ownership?: DeviceOwnershipEnum | (string & {}) | undefined;
   /** The version of the policy currently applied to the device. */
-  appliedPolicyVersion?: string | undefined;
+  appliedPolicyVersion?: bigint | undefined;
   /** Device settings information. This information is only available if deviceSettingsEnabled is true in the device's policy. */
   deviceSettings?: DeviceSettings | undefined;
   /** The name of the device in the form enterprises/{enterpriseId}/devices/{deviceId}. */
@@ -2705,7 +2705,7 @@ export interface Policy {
   /** Action to take during the setup process. At most one action may be specified. */
   setupActions?: SetupActionList | undefined;
   /** The version of the policy. This is a read-only field. The version is incremented each time the policy is updated. */
-  version?: string | undefined;
+  version?: bigint | undefined;
   /** Optional. Cross-profile policies applied on the device. */
   crossProfilePolicies?: CrossProfilePolicies | undefined;
   /** Specifies permitted accessibility services. If the field is not set, any accessibility service can be used. If the field is set, only the accessibility services in this list and the system's built-in accessibility service can be used. In particular, if the field is set to empty, only the system's built-in accessibility servicess can be used. This can be set on fully managed devices and on work profiles. When applied to a work profile, this affects both the personal profile and the work profile. */
@@ -2813,7 +2813,7 @@ export interface Policy {
   /** Policy applied to apps. This can have at most 3,000 elements. */
   applications?: ApplicationPolicyList | undefined;
   /** Maximum time in milliseconds for user activity until the device locks. A value of 0 means there is no restriction. */
-  maximumTimeToLock?: string | undefined;
+  maximumTimeToLock?: bigint | undefined;
   /** Whether configuring mobile networks is disabled. */
   mobileNetworksConfigDisabled?: boolean | undefined;
   /** Whether configuring VPN is disabled. */
@@ -3069,11 +3069,11 @@ export interface InternalErrorDetails {
   /** Output only. The error code detail corresponding to the error_code. */
   errorCodeDetail?: InternalErrorDetailsErrorCodeDetailEnum | (string & {}) | undefined;
   /** Output only. Integer representation of the operation code as specified here (https://developer.android.com/reference/android/telephony/euicc/EuiccManager#EXTRA_EMBEDDED_SUBSCRIPTION_DETAILED_CODE). See operation_code_detail for more details. */
-  operationCode?: string | undefined;
+  operationCode?: bigint | undefined;
   /** Output only. The operation code detail corresponding to the operation_code. */
   operationCodeDetail?: InternalErrorDetailsOperationCodeDetailEnum | (string & {}) | undefined;
   /** Output only. Integer representation of the error code as specified here (https://developer.android.com/reference/android/telephony/euicc/EuiccManager#EXTRA_EMBEDDED_SUBSCRIPTION_DETAILED_CODE). See also, OPERATION_SMDX_SUBJECT_REASON_CODE. See error_code_detail for more details. */
-  errorCode?: string | undefined;
+  errorCode?: bigint | undefined;
 }
 /** Status and error details (if present) of an ADD_ESIM or REMOVE_ESIM command. */
 export interface EsimCommandStatus {
@@ -4587,7 +4587,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createTime: S.optional(S.String),
-          byteCount: S.optional(S.String),
+          byteCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           eventType: S.optional(S.String),
         }),
       ).annotate({ identifier: "MemoryEvent" });
@@ -4668,8 +4668,8 @@ function __c14(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          totalInternalStorage: S.optional(S.String),
-          totalRam: S.optional(S.String),
+          totalInternalStorage: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalRam: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MemoryInfo" });
     case 15:
@@ -4871,7 +4871,7 @@ function __c15(j: number): any {
           applicationReports: S.optional(__S(482, __c15, 2)),
           policyCompliant: S.optional(S.Boolean),
           ownership: S.optional(S.String),
-          appliedPolicyVersion: S.optional(S.String),
+          appliedPolicyVersion: S.optional(S.BigInt.pipe(T.BigIntString())),
           deviceSettings: S.optional(__S(483, __c15, 3)),
           name: S.optional(S.String),
           disabledReason: S.optional(__S(1505, __c47, 1)),
@@ -5571,7 +5571,7 @@ function __c25(j: number): any {
           stayOnPluggedModes: S.optional(__S(1472, __c46, 0)),
           microphoneAccess: S.optional(S.String),
           setupActions: S.optional(__S(760, __c23, 24)),
-          version: S.optional(S.String),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
           crossProfilePolicies: S.optional(__S(761, __c23, 25)),
           permittedAccessibilityServices: S.optional(__S(704, __c22, 0)),
           passwordPolicies: S.optional(__S(385, __c12, 1)),
@@ -5625,7 +5625,7 @@ function __c25(j: number): any {
           screenCaptureDisabled: S.optional(S.Boolean),
           privateKeySelectionEnabled: S.optional(S.Boolean),
           applications: S.optional(__S(804, __c25, 4)),
-          maximumTimeToLock: S.optional(S.String),
+          maximumTimeToLock: S.optional(S.BigInt.pipe(T.BigIntString())),
           mobileNetworksConfigDisabled: S.optional(S.Boolean),
           vpnConfigDisabled: S.optional(S.Boolean),
           funDisabled: S.optional(S.Boolean),
@@ -5758,9 +5758,9 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           errorCodeDetail: S.optional(S.String),
-          operationCode: S.optional(S.String),
+          operationCode: S.optional(S.BigInt.pipe(T.BigIntString())),
           operationCodeDetail: S.optional(S.String),
-          errorCode: S.optional(S.String),
+          errorCode: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "InternalErrorDetails" });
     case 7:
@@ -6467,7 +6467,7 @@ function __c55(j: number): any {
           name: S.optional(S.String),
           icons: S.optional(__S(1761, __c55, 1)),
           displayMode: S.optional(S.String),
-          versionCode: S.optional(S.String),
+          versionCode: S.optional(S.BigInt.pipe(T.BigIntString())),
           title: S.optional(S.String),
           startUrl: S.optional(S.String),
         }),

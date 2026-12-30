@@ -429,7 +429,7 @@ export interface Money {
   /** The three-letter currency code defined in ISO 4217. */
   currencyCode?: string | undefined;
   /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
+  units?: bigint | undefined;
   /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
   nanos?: number | undefined;
 }
@@ -443,7 +443,7 @@ export interface DurationRange {
 /** Response message for estimating what a review would cost and how long it will take on the caller's Gemini API key. Structural guidance fields (`document_token_count`, `estimated_model_calls`, `paid_tier1_estimated_duration`, `paid_tier2_plus_estimated_duration`, and `explicit_caching_supported`) are populated whenever the document can be measured and PAT is configured, even when too few past reviews exist (or the model has no listed price) to compute USD cost percentiles. When USD cost can't be estimated, `low_cost`, `median_cost`, and `high_cost` are unset and `past_review_count` is 0. */
 export interface EstimateReviewCostResponse {
   /** Output only. Estimated size of the document in tokens (matching the stored `Document.estimated_tokens` used by submission gates when available). */
-  documentTokenCount?: string | undefined;
+  documentTokenCount?: bigint | undefined;
   /** The median of what comparable past reviews would cost for this document. */
   medianCost?: Money | undefined;
   /** Output only. Estimated wall-clock turnaround range on a Paid Tier 1 Gemini API key (bounded by Paid Tier 1's 1M-2M tokens/min ceilings and retry/spend throttle backoff; single-attempt worker runs cap at 55 minutes until multi-slice continuations are enabled). */
@@ -1224,7 +1224,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           currencyCode: S.optional(S.String),
-          units: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
           nanos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Money" });
@@ -1238,7 +1238,7 @@ function __c12(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          documentTokenCount: S.optional(S.String),
+          documentTokenCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           medianCost: S.optional(__S(386, __c12, 2)),
           paidTier1EstimatedDuration: S.optional(__S(387, __c12, 3)),
           explicitCachingSupported: S.optional(S.Boolean),

@@ -146,7 +146,7 @@ export type ExpirationEnforcement =
   | (string & {});
 export interface GetDefaultPolicyResponse {
   /** The current revision. */
-  revision: string;
+  revision: bigint;
   /** The default expiration duration that is applied to newly created images. After this duration the image becomes inaccessible and the underlying blobs are deleted. Not set means no default policy is configured. Note: In JSON format, the Duration type is encoded as a string rather than an object, where the string ends in the suffix "s" (indicating seconds) and is preceded by the number of seconds, with nanoseconds expressed as fractional seconds. */
   defaultExpiration?: string | undefined;
   /** Controls whether expiration is enforced. */
@@ -158,12 +158,12 @@ export interface GetImageRequest {
   /** The reference to the image. Can be either a tag or a digest. Digests have the form sha256:<hash>. */
   reference?: string | undefined;
 }
-export type StringMap = { [key: string]: string | undefined };
+export type LongMap = { [key: string]: bigint | undefined };
 export interface ImageSizes {
   /** Total size of the image in bytes. */
-  total: string;
+  total: bigint;
   /** Size per platform in bytes. Keys are platform identifiers (e.g., "linux/amd64"). */
-  perPlatform: StringMap;
+  perPlatform: LongMap;
 }
 /** Labels are key/value pairs attached to entities such as tenants. */
 export interface Label {
@@ -201,7 +201,7 @@ export interface GetRepositoryPolicyRequest {
 }
 export interface GetRepositoryPolicyResponse {
   /** The current revision. */
-  revision: string;
+  revision: bigint;
   /** The expiration duration that is applied to newly created images in this repository. Not set means the default policy is used. Note: In JSON format, the Duration type is encoded as a string rather than an object, where the string ends in the suffix "s" (indicating seconds) and is preceded by the number of seconds, with nanoseconds expressed as fractional seconds. */
   expiration?: string | undefined;
   /** Controls whether expiration is enforced for this repository. */
@@ -225,7 +225,7 @@ export interface ListImagesRequest {
   /** If a previous response returned a `pagination_cursor`, it can be specified to continue reading results with the same arguments as the original call. */
   paginationCursor?: string | undefined;
   /** The maximum number of entries to return as part of this ListImages request. A maximum number of entries may also be specified when `pagination_cursor` is set. We won't return more than `max_entries`, but may return fewer. */
-  maxEntries?: string | undefined;
+  maxEntries?: bigint | undefined;
   /** Filter images by repository name. If not specified, images from all repositories are returned. */
   matchRepository?: StringMatcher | undefined;
   /** Filter images by creation timestamp range. */
@@ -245,7 +245,7 @@ export interface ListRepositoriesRequest {
   /** If a previous response returned a `pagination_cursor`, it can be specified to continue reading results with the same arguments as the original call. */
   paginationCursor?: string | undefined;
   /** The maximum number of entries to return as part of this ListRepositories request. A maximum number of entries may also be specified when `pagination_cursor` is set. We won't return more than `max_entries`, but may return fewer. */
-  maxEntries?: string | undefined;
+  maxEntries?: bigint | undefined;
 }
 export interface Repository {
   /** The name of the repository. */
@@ -288,7 +288,7 @@ export interface ListTagsRequest {
   /** If a previous response returned a `pagination_cursor`, it can be specified to continue reading results with the same arguments as the original call. */
   paginationCursor?: string | undefined;
   /** The maximum number of entries to return as part of this ListTags request. A maximum number of entries may also be specified when `pagination_cursor` is set. We won't return more than `max_entries`, but may return fewer. */
-  maxEntries?: string | undefined;
+  maxEntries?: bigint | undefined;
   /** The repository to list tags from. */
   repository?: string | undefined;
 }
@@ -310,7 +310,7 @@ export interface ListTagVersionsRequest {
   /** If a previous response returned a `pagination_cursor`, it can be specified to continue reading results with the same arguments as the original call. */
   paginationCursor?: string | undefined;
   /** The maximum number of entries to return as part of this ListTagVersions request. A maximum number of entries may also be specified when `pagination_cursor` is set. We won't return more than `max_entries`, but may return fewer. */
-  maxEntries?: string | undefined;
+  maxEntries?: bigint | undefined;
   /** The repository containing the tag. */
   repository?: string | undefined;
   /** The tag to list versions for. */
@@ -356,7 +356,7 @@ export interface UnshareImageRequest {
 export interface UnshareImageResponse {}
 export interface UpdateDefaultPolicyRequest {
   /** Only update if revision matches. */
-  revision?: string | undefined;
+  revision?: bigint | undefined;
   /** The new default expiration duration for newly created images. A duration of at least 4h (=14400s) is required. In order to apply the expiration retroactively to existing images reach out to `support@namespace.so`. Note: In JSON format, the Duration type is encoded as a string rather than an object, where the string ends in the suffix "s" (indicating seconds) and is preceded by the number of seconds, with nanoseconds expressed as fractional seconds. */
   defaultExpiration?: string | undefined;
   /** Controls whether expiration is enforced. */
@@ -383,7 +383,7 @@ export interface UpdateRepositoryPolicyRequest {
   /** The repository to configure. */
   repository?: string | undefined;
   /** Only update if revision matches. */
-  revision?: string | undefined;
+  revision?: bigint | undefined;
   /** The expiration duration for newly created images in this repository. A duration of at least 4h (=14400s) is required. If set, this overrides the default policy for images pushed to this repository. If not set, the default policy is used. Note: In JSON format, the Duration type is encoded as a string rather than an object, where the string ends in the suffix "s" (indicating seconds) and is preceded by the number of seconds, with nanoseconds expressed as fractional seconds. */
   expiration?: string | undefined;
   /** Controls whether expiration is enforced for this repository. */
@@ -886,7 +886,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paginationCursor: S.optional(S.String),
-          maxEntries: S.optional(S.String),
+          maxEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
           matchRepository: S.optional(__S(8, __c1, 0)),
           createdAt: S.optional(__S(0, __c0, 0)),
           expiresAt: S.optional(__S(0, __c0, 0)),
@@ -927,7 +927,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paginationCursor: S.optional(S.String),
-          maxEntries: S.optional(S.String),
+          maxEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1001,7 +1001,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paginationCursor: S.optional(S.String),
-          maxEntries: S.optional(S.String),
+          maxEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
           repository: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -1040,7 +1040,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paginationCursor: S.optional(S.String),
-          maxEntries: S.optional(S.String),
+          maxEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
           repository: S.optional(S.String),
           tag: S.optional(S.String),
         }).pipe(
@@ -1107,7 +1107,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          revision: S.optional(S.String),
+          revision: S.optional(S.BigInt.pipe(T.BigIntString())),
           defaultExpiration: S.optional(S.String),
           expirationEnforcement: S.optional(S.String),
         }).pipe(
@@ -1152,7 +1152,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           repository: S.optional(S.String),
-          revision: S.optional(S.String),
+          revision: S.optional(S.BigInt.pipe(T.BigIntString())),
           expiration: S.optional(S.String),
           expirationEnforcement: S.optional(S.String),
         }).pipe(
@@ -1180,7 +1180,7 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          revision: S.String.pipe(S.withDecodingDefaultKey("0")),
+          revision: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           defaultExpiration: S.optional(S.String),
           expirationEnforcement: S.String.pipe(
             S.withDecodingDefaultKey("EXPIRATION_ENFORCEMENT_UNKNOWN"),
@@ -1221,11 +1221,11 @@ function __c16(j: number): any {
 function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          total: S.String.pipe(S.withDecodingDefaultKey("0")),
+          total: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           perPlatform: __S(136, __c17, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "ImageSizes" });
@@ -1270,7 +1270,7 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          revision: S.String.pipe(S.withDecodingDefaultKey("0")),
+          revision: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           expiration: S.optional(S.String),
           expirationEnforcement: S.String.pipe(
             S.withDecodingDefaultKey("EXPIRATION_ENFORCEMENT_UNKNOWN"),

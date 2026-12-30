@@ -32,19 +32,19 @@ const TELEMETRY = {
 export type StringMap = { [key: string]: string | undefined };
 export interface ResourcesSpec {
   /** Amount of memory available to the node, specified in bytes. */
-  memory?: string | undefined;
+  memory?: bigint | undefined;
   /** Number of cores available to the node. */
-  cores?: string | undefined;
+  cores?: bigint | undefined;
   /** Baseline level of CPU performance with the possibility to burst performance above that baseline level. This field sets baseline performance for each core. */
-  coreFraction?: string | undefined;
+  coreFraction?: bigint | undefined;
   /** Number of GPUs available to the node. */
-  gpus?: string | undefined;
+  gpus?: bigint | undefined;
 }
 export interface DiskSpec {
   /** ID of the disk type. */
   diskTypeId?: string | undefined;
   /** Size of the disk, specified in bytes. */
-  diskSize?: string | undefined;
+  diskSize?: bigint | undefined;
 }
 export type IpVersion = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6" | (string & {});
 export interface OneToOneNatSpec {
@@ -57,7 +57,7 @@ export interface DnsRecordSpec {
   /** DNS zone id (optional, if not set, private zone is used). */
   dnsZoneId?: string | undefined;
   /** DNS record ttl, values in 0-86400 (optional). */
-  ttl?: string | undefined;
+  ttl?: bigint | undefined;
   /** When set to true, also create PTR DNS record (optional). */
   ptr?: boolean | undefined;
 }
@@ -108,7 +108,7 @@ export interface NodeTemplateContainerRuntimeSettings {
 }
 export interface NodeTemplateContainerNetworkSettings {
   /** MTU (Maximum Transmission Unit) size for pod network interfaces. */
-  podMtu?: string | undefined;
+  podMtu?: bigint | undefined;
 }
 export type GpuSettingsGpuEnvironment =
   | "GPU_ENVIRONMENT_UNSPECIFIED"
@@ -155,15 +155,15 @@ export interface NodeTemplate {
 }
 export interface ScalePolicyFixedScale {
   /** Number of nodes in the node group. */
-  size?: string | undefined;
+  size?: bigint | undefined;
 }
 export interface ScalePolicyAutoScale {
   /** Minimum number of nodes in the node group. */
-  minSize?: string | undefined;
+  minSize?: bigint | undefined;
   /** Maximum number of nodes in the node group. */
-  maxSize?: string | undefined;
+  maxSize?: bigint | undefined;
   /** Initial number of nodes in the node group. */
-  initialSize?: string | undefined;
+  initialSize?: bigint | undefined;
 }
 export interface ScalePolicy {
   /** Fixed scale policy of the node group. */
@@ -184,9 +184,9 @@ export interface NodeGroupAllocationPolicy {
 }
 export interface DeployPolicy {
   /** The maximum number of running instances that can be taken offline (i.e., stopped or deleted) at the same time during the update process. If [max_expansion] is not specified or set to zero, [max_unavailable] must be set to a non-zero value. */
-  maxUnavailable?: string | undefined;
+  maxUnavailable?: bigint | undefined;
   /** The maximum number of instances that can be temporarily allocated above the group's target size during the update process. If [max_unavailable] is not specified or set to zero, [max_expansion] must be set to a non-zero value. */
-  maxExpansion?: string | undefined;
+  maxExpansion?: bigint | undefined;
 }
 export interface AnytimeMaintenanceWindow {}
 /** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are [google.type.Date](https://github.com/googleapis/googleapis/blob/master/google/type/date.proto) and [google.protobuf.Timestamp](https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/timestamp.proto). */
@@ -431,7 +431,7 @@ export interface ListNodeGroupsRequest {
   /** ID of the folder to list node groups in. To get the folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListNodeGroupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListNodeGroupsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on [NodeGroup.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. */
@@ -490,7 +490,7 @@ export interface ListNodesRequest {
   /** ID of the node group to list. To get the node group ID use a [NodeGroupService.List] request. */
   nodeGroupId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListNodeGroupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListNodeGroupNodesResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -574,7 +574,7 @@ export interface ListOperationsRequest {
   /** ID of the node group to list operations for. */
   nodeGroupId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListNodeGroupOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListNodeGroupOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. Currently you can use filtering only on [NodeGroup.name] field. */
@@ -889,17 +889,19 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          memory: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          cores: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          coreFraction: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          gpus: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          memory: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          cores: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          coreFraction: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          gpus: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ResourcesSpec" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           diskTypeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          diskSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          diskSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "DiskSpec" });
     case 2:
@@ -929,7 +931,7 @@ function __c3(j: number): any {
         S.Struct({
           fqdn: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           dnsZoneId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          ttl: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          ttl: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           ptr: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "DnsRecordSpec" });
@@ -976,7 +978,7 @@ function __c3(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          podMtu: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          podMtu: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "NodeTemplateContainerNetworkSettings" });
     case 12:
@@ -1011,15 +1013,17 @@ function __c3(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          size: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ScalePolicyFixedScale" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          minSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          maxSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          initialSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          minSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          maxSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          initialSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "ScalePolicyAutoScale" });
     case 16:
@@ -1047,8 +1051,12 @@ function __c3(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          maxUnavailable: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          maxExpansion: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          maxUnavailable: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          maxExpansion: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "DeployPolicy" });
     case 21:
@@ -1202,7 +1210,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1231,7 +1239,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nodeGroupId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1313,7 +1321,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nodeGroupId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(

@@ -342,7 +342,7 @@ export interface GetAnalyticsDetailsProjectsRequest {
 /** A mapping of a Firebase App to a Google Analytics data stream */
 export interface StreamMapping {
   /** The unique Google-assigned identifier of the Google Analytics data stream associated with the Firebase App. Learn more about Google Analytics data streams in the [Analytics documentation](https://support.google.com/analytics/answer/9303323). */
-  streamId?: string | undefined;
+  streamId?: bigint | undefined;
   /** Applicable for Firebase Web Apps only. The unique Google-assigned identifier of the Google Analytics web stream associated with the Firebase Web App. Firebase SDKs use this ID to interact with Google Analytics APIs. Learn more about this ID and Google Analytics web streams in the [Analytics documentation](https://support.google.com/analytics/answer/9304153). */
   measurementId?: string | undefined;
   /** The resource name of the Firebase App associated with the Google Analytics data stream, in the format: projects/PROJECT_IDENTIFIER/androidApps/APP_ID or projects/PROJECT_IDENTIFIER/iosApps/APP_ID or projects/PROJECT_IDENTIFIER /webApps/APP_ID Refer to the `FirebaseProject` [`name`](../projects#FirebaseProject.FIELDS.name) field for details about PROJECT_IDENTIFIER values. */
@@ -462,7 +462,7 @@ export interface FirebaseProject {
   /** Output only. The lifecycle state of the Project. */
   state?: FirebaseProjectStateEnum | (string & {}) | undefined;
   /** Output only. Immutable. The globally unique, Google-assigned canonical identifier for the Project. Use this identifier when configuring integrations and/or making API calls to Firebase or third-party services. */
-  projectNumber?: string | undefined;
+  projectNumber?: bigint | undefined;
   /** A set of user-defined annotations for the FirebaseProject. Learn more about annotations in Google's [AIP-128 standard](https://google.aip.dev/128#annotations). These annotations are intended solely for developers and client-side tools. Firebase services will not mutate this annotations set. */
   annotations?: StringMap | undefined;
   /** The user-assigned display name of the Project. */
@@ -1667,7 +1667,7 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          streamId: S.optional(S.String),
+          streamId: S.optional(S.BigInt.pipe(T.BigIntString())),
           measurementId: S.optional(S.String),
           app: S.optional(S.String),
         }),
@@ -1824,7 +1824,7 @@ function __c14(j: number): any {
           resources: S.optional(__S(112, __c14, 0)),
           projectId: S.optional(S.String),
           state: S.optional(S.String),
-          projectNumber: S.optional(S.String),
+          projectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           annotations: S.optional(__S(8, __c1, 0)),
           displayName: S.optional(S.String),
         }),

@@ -831,7 +831,7 @@ export interface GoogleCloudDocumentaiV1beta3DocumentPageAnchorPageRef {
     | (string & {})
     | undefined;
   /** Required. Index into the Document.pages element, for example using `Document.pages` to locate the related page element. This field is skipped when its value is the default `0`. See https://developers.google.com/protocol-buffers/docs/proto3#json. */
-  page?: string | undefined;
+  page?: bigint | undefined;
   /** Optional. Deprecated. Use PageRef.bounding_poly instead. */
   layoutId?: string | undefined;
   /** Optional. Identifies the bounding polygon of a layout element on the page. If `layout_type` is set, the bounding polygon must be exactly the same to the layout element it's referring to. */
@@ -847,9 +847,9 @@ export interface GoogleCloudDocumentaiV1beta3DocumentPageAnchor {
 /** A text segment in the Document.text. The indices may be out of bounds which indicate that the text extends into another document shard for large sharded documents. See ShardInfo.text_offset */
 export interface GoogleCloudDocumentaiV1beta3DocumentTextAnchorTextSegment {
   /** TextSegment half open end UTF-8 char index in the Document.text. */
-  endIndex?: string | undefined;
+  endIndex?: bigint | undefined;
   /** TextSegment start UTF-8 char index in the Document.text. */
-  startIndex?: string | undefined;
+  startIndex?: bigint | undefined;
 }
 export type GoogleCloudDocumentaiV1beta3DocumentTextAnchorTextSegmentList =
   Array<GoogleCloudDocumentaiV1beta3DocumentTextAnchorTextSegment>;
@@ -869,7 +869,7 @@ export interface GoogleTypeMoney {
   /** The three-letter currency code defined in ISO 4217. */
   currencyCode?: string | undefined;
   /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
+  units?: bigint | undefined;
   /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
   nanos?: number | undefined;
 }
@@ -1456,11 +1456,11 @@ export type GoogleCloudDocumentaiV1beta3DocumentBlobAssetList =
 /** For a large document, sharding may be performed to produce several document shards. Each document shard contains this field to detail which shard it is. */
 export interface GoogleCloudDocumentaiV1beta3DocumentShardInfo {
   /** Total number of shards. */
-  shardCount?: string | undefined;
+  shardCount?: bigint | undefined;
   /** The index of the first character in Document.text in the overall document global text. */
-  textOffset?: string | undefined;
+  textOffset?: bigint | undefined;
   /** The 0-based index of this shard. */
-  shardIndex?: string | undefined;
+  shardIndex?: bigint | undefined;
   /** The index of the first page in Document.pages in the overall document global pages. Available for document shards created by the document splitter. */
   pageOffset?: number | undefined;
 }
@@ -4102,7 +4102,7 @@ function __c14(j: number): any {
         S.Struct({
           confidence: S.optional(S.Number),
           layoutType: S.optional(S.String),
-          page: S.optional(S.String),
+          page: S.optional(S.BigInt.pipe(T.BigIntString())),
           layoutId: S.optional(S.String),
           boundingPoly: S.optional(__S(456, __c14, 8)),
         }),
@@ -4118,8 +4118,8 @@ function __c14(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          endIndex: S.optional(S.String),
-          startIndex: S.optional(S.String),
+          endIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
+          startIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudDocumentaiV1beta3DocumentTextAnchorTextSegment" });
     case 13:
@@ -4135,7 +4135,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           currencyCode: S.optional(S.String),
-          units: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
           nanos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleTypeMoney" });
@@ -4604,9 +4604,9 @@ function __c16(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          shardCount: S.optional(S.String),
-          textOffset: S.optional(S.String),
-          shardIndex: S.optional(S.String),
+          shardCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          textOffset: S.optional(S.BigInt.pipe(T.BigIntString())),
+          shardIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageOffset: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDocumentaiV1beta3DocumentShardInfo" });

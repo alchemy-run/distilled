@@ -340,7 +340,7 @@ export interface PublicExploit {
   /** Optional. The URI of the exploit. */
   uri?: string | undefined;
   /** Optional. The size of the exploit. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** Optional. The reliability of the exploit. Ex: "Unreviewed". */
   exploitReliability?: PublicExploitExploitReliabilityEnum | undefined;
   /** Required. The name of the exploit. Ex: "Magentounauth.php.txt". */
@@ -615,7 +615,7 @@ export interface Alert {
   /** Output only. High-Precision Priority Analysis for the alert. */
   priorityAnalysis?: PriorityAnalysis | undefined;
   /** Output only. The number of findings associated with this alert. */
-  findingCount?: string | undefined;
+  findingCount?: bigint | undefined;
   /** Output only. The resource names of the Configurations bound to this alert. Format: projects/{project}/configurations/{configuration} */
   configurations?: StringList | undefined;
   /** Identifier. Server generated name for the alert. format is projects/{project}/alerts/{alert} */
@@ -683,7 +683,7 @@ export interface Facet {
   /** List of counts for the facet (if categorical). */
   facetCounts?: FacetCountList | undefined;
   /** Total number of records that contain this facet with ANY value. */
-  totalCount?: string | undefined;
+  totalCount?: bigint | undefined;
   /** Name of the facet. This is also the string that needs to be used in the filtering expression. */
   facet?: string | undefined;
   /** Max value of the facet stringified based on type. Will be populated and formatted the same as min_value. */
@@ -2787,7 +2787,7 @@ function __c23(j: number): any {
         S.Struct({
           releaseTime: S.optional(S.String),
           uri: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           exploitReliability: S.optional(S.String),
           exploitName: S.optional(S.String),
           exploitGrade: S.optional(S.String),
@@ -2993,7 +2993,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           priorityAnalysis: S.optional(__S(768, __c24, 0)),
-          findingCount: S.optional(S.String),
+          findingCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           configurations: S.optional(__S(704, __c22, 0)),
           name: S.optional(S.String),
           duplicatedBy: S.optional(__S(704, __c22, 0)),
@@ -3076,7 +3076,7 @@ function __c27(j: number): any {
           facetType: S.optional(S.String),
           minValue: S.optional(S.String),
           facetCounts: S.optional(__S(866, __c27, 2)),
-          totalCount: S.optional(S.String),
+          totalCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           facet: S.optional(S.String),
           maxValue: S.optional(S.String),
         }),

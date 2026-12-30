@@ -62,7 +62,7 @@ export interface GetDynamicsResponseDynamicsInfo {
   /** The date */
   date?: string | undefined;
   /** Number of queries containing the given keyword */
-  count: string;
+  count: bigint;
   /** The share of the number of such queries from the total number of queries to Yandex. */
   share: number;
 }
@@ -91,7 +91,7 @@ export interface GetRegionsDistributionResponseRegionInfo {
   /** Region ID */
   region: string;
   /** Number of queries containing the given keyword. */
-  count: string;
+  count: bigint;
   /** The share of the number of such queries from the total number of queries to Yandex in the region. */
   share: number;
   /** The ratio between the share of the selected queries in the region and their share across the country. */
@@ -124,7 +124,7 @@ export interface GetTopRequest {
   /** Keyword */
   phrase?: string | undefined;
   /** Number of the phrases in the response. */
-  numPhrases?: string | undefined;
+  numPhrases?: bigint | undefined;
   /** A list of IDs of the regions a query was made from. */
   regions?: StringList | undefined;
   /** A list of device types a query was made from. */
@@ -136,12 +136,12 @@ export interface GetTopResponsePhraseInfo {
   /** Keyword. */
   phrase: string;
   /** Number of queries made. */
-  count: string;
+  count: bigint;
 }
 export type GetTopResponsePhraseInfoList = Array<GetTopResponsePhraseInfo>;
 export interface GetTopResponse {
   /** Total number of the queries that contain all the keywords, regardless of their order. */
-  totalCount: string;
+  totalCount: bigint;
   /** Results. */
   results: GetTopResponsePhraseInfoList;
   /** Queries that are similar to the specified one. */
@@ -245,7 +245,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           date: S.optional(S.String),
-          count: S.String.pipe(S.withDecodingDefaultKey("0")),
+          count: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           share: S.Number.pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "GetDynamicsResponseDynamicsInfo" });
@@ -293,7 +293,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           region: S.String.pipe(S.withDecodingDefaultKey("")),
-          count: S.String.pipe(S.withDecodingDefaultKey("0")),
+          count: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           share: S.Number.pipe(S.withDecodingDefaultKey(0)),
           affinityIndex: S.Number.pipe(S.withDecodingDefaultKey(0)),
         }),
@@ -347,7 +347,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           phrase: S.optional(S.String),
-          numPhrases: S.optional(S.String),
+          numPhrases: S.optional(S.BigInt.pipe(T.BigIntString())),
           regions: S.optional(__S(8, __c2, 0)),
           devices: S.optional(__S(4, __c1, 0)),
           folderId: S.optional(S.String),
@@ -364,7 +364,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           phrase: S.String.pipe(S.withDecodingDefaultKey("")),
-          count: S.String.pipe(S.withDecodingDefaultKey("0")),
+          count: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetTopResponsePhraseInfo" });
     case 2:
@@ -372,7 +372,7 @@ function __c5(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          totalCount: S.String.pipe(S.withDecodingDefaultKey("0")),
+          totalCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           results: __S(22, __c5, 2).pipe(S.withDecodingDefaultKey([])),
           associations: __S(22, __c5, 2).pipe(S.withDecodingDefaultKey([])),
         }),

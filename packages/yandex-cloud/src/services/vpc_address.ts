@@ -56,7 +56,7 @@ export interface DnsRecordSpec {
   /** Required. ID of the public DNS zone. The maximum string length in characters is 20. The length must be exactly 20. This field is required. */
   dnsZoneId?: string | undefined;
   /** TTL of record. Acceptable values are 0 to 86400, inclusive. The value must be between 0 and 86400. */
-  ttl?: string | undefined;
+  ttl?: bigint | undefined;
   /** Optional. If the PTR record is required, this parameter must be set to "true". */
   ptr?: boolean | undefined;
 }
@@ -159,7 +159,7 @@ export interface DnsRecord {
   /** ID of the public DNS zone. */
   dnsZoneId: string;
   /** TTL of record. */
-  ttl: string;
+  ttl: bigint;
   /** If the PTR record is required, this parameter must be set to "true". */
   ptr: boolean;
 }
@@ -236,7 +236,7 @@ export interface ListAddressesRequest {
   /** ID of the folder to list addresses in. To get the folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. The length must be less than or equal to 50. This field is required. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListAddressesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListAddressesResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
   /** A filter expression that filters Address listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on [Address.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `name=my-address`. */
@@ -284,7 +284,7 @@ export interface ListBySubnetRequest {
   /** ID of the subnet to list addresses in. The length must be less than or equal to 50. This field is required. */
   subnetId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListAddressesBySubnetResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListAddressesBySubnetResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
@@ -298,7 +298,7 @@ export interface ListOperationsRequest {
   /** ID of the address to list operations for. To get a address ID make a [AddressService.List] request. The length must be less than or equal to 50. This field is required. */
   addressId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListAddressOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListAddressOperationsResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
@@ -678,7 +678,7 @@ function __c4(j: number): any {
         S.Struct({
           fqdn: S.optional(S.String),
           dnsZoneId: S.optional(S.String),
-          ttl: S.optional(S.String),
+          ttl: S.optional(S.BigInt.pipe(T.BigIntString())),
           ptr: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DnsRecordSpec" });
@@ -742,7 +742,7 @@ function __c7(j: number): any {
         S.Struct({
           fqdn: S.String.pipe(S.withDecodingDefaultKey("")),
           dnsZoneId: S.String.pipe(S.withDecodingDefaultKey("")),
-          ttl: S.String.pipe(S.withDecodingDefaultKey("0")),
+          ttl: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           ptr: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "DnsRecord" });
@@ -794,7 +794,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -827,7 +827,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           subnetId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -846,7 +846,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           addressId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

@@ -146,13 +146,13 @@ export type LfpStoreStateList = Array<LfpStoreState>;
 /** The inventory statistics for a merchant. */
 export interface InventoryStats {
   /** Number of submitted in stock entries. */
-  submittedInStockEntries?: string | undefined;
+  submittedInStockEntries?: bigint | undefined;
   /** Number of entries that were built based on provided inventories/sales and couldn't be submitted to Google due to errors like missing product. */
-  unsubmittedEntries?: string | undefined;
+  unsubmittedEntries?: bigint | undefined;
   /** Number of entries (understanding entry as a pair of product and store) that were built based on provided inventories/sales and submitted to Google. */
-  submittedEntries?: string | undefined;
+  submittedEntries?: bigint | undefined;
   /** Number of products from provided inventories/sales that were created from matches to existing online products provided by the merchant or to the Google catalog. */
-  submittedProducts?: string | undefined;
+  submittedProducts?: bigint | undefined;
 }
 export type CountrySettingsPickupServingVerificationStateEnum =
   | "VERIFICATION_STATE_UNSPECIFIED"
@@ -203,7 +203,7 @@ export interface LfpMerchantState {
   /** Identifier. The name of the `LfpMerchantState` resource. Format: `accounts/{account}/lfpMerchantStates/{target_merchant}`. For example, `accounts/123456/lfpMerchantStates/567890`. */
   name?: string | undefined;
   /** Number of [GBPs](https://www.google.com/business/) this merchant has access to. */
-  linkedGbps?: string | undefined;
+  linkedGbps?: bigint | undefined;
 }
 export interface GetAccountsLfpStoresRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -221,7 +221,7 @@ export interface LfpStore {
   /** Optional. [Google My Business category id](https://support.google.com/business/answer/7249669). */
   gcidCategory?: StringList | undefined;
   /** Required. The Merchant Center id of the merchant to submit the store for. */
-  targetAccount?: string | undefined;
+  targetAccount?: bigint | undefined;
   /** Optional. The [Google Place Id](https://developers.google.com/maps/documentation/places/web-service/place-id#id-overview) of the store location. */
   placeId?: string | undefined;
   /** Optional. Output only. The state of matching to a Google Business Profile. See matchingStateHint for further details if no match is found. */
@@ -246,7 +246,7 @@ export interface Price {
   /** The currency of the price using three-letter acronyms according to [ISO 4217](http://en.wikipedia.org/wiki/ISO_4217). */
   currencyCode?: string | undefined;
   /** The price represented as a number in micros (1 million micros is an equivalent to one's currency standard unit, for example, 1 USD = 1000000 micros). */
-  amountMicros?: string | undefined;
+  amountMicros?: bigint | undefined;
 }
 /** Local Inventory for the merchant. For more information, see [Manage local feeds partnership](https://developers.google.com/merchant/api/guides/local-feeds-partnership/overview). */
 export interface LfpInventory {
@@ -259,13 +259,13 @@ export interface LfpInventory {
   /** Required. Availability of the product at this store. For accepted attribute values, see the [local product inventory data specification](https://support.google.com/merchants/answer/3061342) */
   availability?: string | undefined;
   /** Required. The Merchant Center ID of the merchant to submit the inventory for. */
-  targetAccount?: string | undefined;
+  targetAccount?: bigint | undefined;
   /** Optional. The Global Trade Item Number of the product. */
   gtin?: string | undefined;
   /** Output only. Identifier. The name for the `LfpInventory` resource. Format: `accounts/{account}/lfpInventories/{target_merchant}~{store_code}~{offer}` */
   name?: string | undefined;
   /** Optional. Quantity of the product available at this store. Must be greater than or equal to zero. */
-  quantity?: string | undefined;
+  quantity?: bigint | undefined;
   /** Required. The two-letter ISO 639-1 language code for the item. */
   contentLanguage?: string | undefined;
   /** Required. The [CLDR territory code](https://github.com/unicode-org/cldr/blob/latest/common/main/en.xml) for the country where the product is sold. */
@@ -298,7 +298,7 @@ export interface LfpSale {
   /** Required. The Global Trade Item Number of the sold product. */
   gtin?: string | undefined;
   /** Required. The relative change of the available quantity. Negative for items returned. */
-  quantity?: string | undefined;
+  quantity?: bigint | undefined;
   /** Required. The identifier of the merchant's store. Either a `storeCode` inserted through the API or the code of the store in the Business Profile. */
   storeCode?: string | undefined;
   /** Output only. Identifier. The name of the `LfpSale` resource. Format: `accounts/{account}/lfpSales/{sale}` */
@@ -308,7 +308,7 @@ export interface LfpSale {
   /** Required. A unique identifier for the product. If both inventories and sales are submitted for a merchant, this id should match for the same product. **Note**: if the merchant sells the same product new and used, they should have different IDs. */
   offerId?: string | undefined;
   /** Required. The Merchant Center ID of the merchant to submit the sale for. */
-  targetAccount?: string | undefined;
+  targetAccount?: bigint | undefined;
   /** Required. The two-letter ISO 639-1 language code for the item. */
   contentLanguage?: string | undefined;
 }
@@ -332,7 +332,7 @@ export interface ListAccountsLfpStoresRequest {
   /** Optional. The maximum number of `LfpStore` resources for the given account to return. The service returns fewer than this value if the number of stores for the given account is less than the `pageSize`. The default value is 250. The maximum value is 1000; If a value higher than the maximum is specified, then the `pageSize` will default to the maximum. */
   pageSize?: number | undefined;
   /** Required. The Merchant Center id of the merchant to list stores for. */
-  targetAccount?: string | undefined;
+  targetAccount?: bigint | undefined;
   /** Optional. A page token, received from a previous `ListLfpStoresRequest` call. Provide the page token to retrieve the subsequent page. When paginating, all other parameters provided to `ListLfpStoresRequest` must match the call that provided the page token. The token returned as nextPageToken in the response to the previous request. */
   pageToken?: string | undefined;
 }
@@ -496,7 +496,7 @@ function __c0(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          targetAccount: S.optional(S.String.pipe(T.Query())),
+          targetAccount: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -564,10 +564,10 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          submittedInStockEntries: S.optional(S.String),
-          unsubmittedEntries: S.optional(S.String),
-          submittedEntries: S.optional(S.String),
-          submittedProducts: S.optional(S.String),
+          submittedInStockEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          unsubmittedEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          submittedEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          submittedProducts: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "InventoryStats" });
     case 4:
@@ -591,7 +591,7 @@ function __c2(j: number): any {
           inventoryStats: S.optional(__S(19, __c2, 3)),
           countrySettings: S.optional(__S(21, __c2, 5)),
           name: S.optional(S.String),
-          linkedGbps: S.optional(S.String),
+          linkedGbps: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "LfpMerchantState" });
   }
@@ -621,7 +621,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           gcidCategory: S.optional(__S(32, __c4, 0)),
-          targetAccount: S.optional(S.String),
+          targetAccount: S.optional(S.BigInt.pipe(T.BigIntString())),
           placeId: S.optional(S.String),
           matchingState: S.optional(S.String),
           storeName: S.optional(S.String),
@@ -644,10 +644,10 @@ function __c5(j: number): any {
           pickupMethod: S.optional(S.String),
           offerId: S.optional(S.String),
           availability: S.optional(S.String),
-          targetAccount: S.optional(S.String),
+          targetAccount: S.optional(S.BigInt.pipe(T.BigIntString())),
           gtin: S.optional(S.String),
           name: S.optional(S.String),
-          quantity: S.optional(S.String),
+          quantity: S.optional(S.BigInt.pipe(T.BigIntString())),
           contentLanguage: S.optional(S.String),
           regionCode: S.optional(S.String),
           collectionTime: S.optional(S.String),
@@ -680,7 +680,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           currencyCode: S.optional(S.String),
-          amountMicros: S.optional(S.String),
+          amountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Price" });
   }
@@ -695,12 +695,12 @@ function __c7(j: number): any {
           price: S.optional(__S(48, __c6, 0)),
           feedLabel: S.optional(S.String),
           gtin: S.optional(S.String),
-          quantity: S.optional(S.String),
+          quantity: S.optional(S.BigInt.pipe(T.BigIntString())),
           storeCode: S.optional(S.String),
           name: S.optional(S.String),
           regionCode: S.optional(S.String),
           offerId: S.optional(S.String),
-          targetAccount: S.optional(S.String),
+          targetAccount: S.optional(S.BigInt.pipe(T.BigIntString())),
           contentLanguage: S.optional(S.String),
         }),
       ).annotate({ identifier: "LfpSale" });

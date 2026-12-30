@@ -119,7 +119,7 @@ export interface Resource {
   /** If status value is one of `OTHER` or `FAILED`, detailed info might be stored here. */
   statusDetails: string;
   /** In case status is one of `BACKUPING` or `RECOVERING`, progress value might be found here. */
-  statusProgress: string;
+  statusProgress: bigint;
   lastBackupTime?: string | undefined;
   nextBackupTime?: string | undefined;
   /** Resource ID is used to identify Compute Cloud instance in backup service. */
@@ -145,7 +145,7 @@ export interface ListResourcesRequest {
   /** Folder ID. */
   folderId?: string | undefined;
   /** Number of results per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token for the results page. */
   pageToken?: string | undefined;
   /** Type of resource. Could be compute VM or baremetal server. */
@@ -162,7 +162,7 @@ export interface ListTasksRequest {
   /** Compute Cloud instance ID. */
   computeInstanceId: string;
   /** Number of results per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token for the results page. */
   pageToken?: string | undefined;
 }
@@ -175,8 +175,8 @@ export type TaskType =
   | "REVOKE_POLICY"
   | (string & {});
 export interface Progress {
-  current: string;
-  total: string;
+  current: bigint;
+  total: bigint;
 }
 /** Status of task. */
 export type TaskStatus =
@@ -199,7 +199,7 @@ export type TaskCode =
   | (string & {});
 export interface Task {
   /** Task ID. */
-  id: string;
+  id: bigint;
   /** Shows whether the task is cancellable. Note: task cancellation is not supported yet. */
   cancellable: boolean;
   /** Policy ID. */
@@ -415,7 +415,7 @@ function __c2(j: number): any {
           enabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           statusDetails: S.String.pipe(S.withDecodingDefaultKey("")),
-          statusProgress: S.String.pipe(S.withDecodingDefaultKey("0")),
+          statusProgress: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           lastBackupTime: S.optional(S.String),
           nextBackupTime: S.optional(S.String),
           resourceId: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -435,7 +435,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -464,7 +464,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           computeInstanceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -478,14 +478,14 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          current: S.String.pipe(S.withDecodingDefaultKey("0")),
-          total: S.String.pipe(S.withDecodingDefaultKey("0")),
+          current: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          total: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Progress" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(S.withDecodingDefaultKey("0")),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           cancellable: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           policyId: S.String.pipe(S.withDecodingDefaultKey("")),
           type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),

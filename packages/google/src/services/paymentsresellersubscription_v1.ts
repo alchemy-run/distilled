@@ -176,12 +176,12 @@ export interface Amount {
   /** Required. Currency codes in accordance with [ISO-4217 Currency Codes] (https://en.wikipedia.org/wiki/ISO_4217). For example, USD. */
   currencyCode?: string | undefined;
   /** Required. Amount in micros (1_000_000 micros = 1 currency unit) */
-  amountMicros?: string | undefined;
+  amountMicros?: bigint | undefined;
 }
 /** The duration of an introductory pricing promotion. */
 export interface PromotionIntroductoryPricingDetailsIntroductoryPricingSpec {
   /** Output only. The discount percentage in micros. For example, 50,000 represents 5%. */
-  discountRatioMicros?: string | undefined;
+  discountRatioMicros?: bigint | undefined;
   /** Output only. The duration of an introductory offer in billing cycles. */
   recurrenceCount?: number | undefined;
   /** Output only. The discount amount. The value is positive. */
@@ -281,7 +281,7 @@ export interface ProductPayload {
 /** Details for a subscription line item with finite billing cycles. */
 export interface FiniteBillingCycleDetails {
   /** The number of a subscription line item billing cycles after which billing will stop automatically. */
-  billingCycleCountLimit?: string | undefined;
+  billingCycleCountLimit?: bigint | undefined;
 }
 /** The details for an element in the hard bundle. */
 export interface SubscriptionLineItemBundleDetailsBundleElementDetails {
@@ -1377,7 +1377,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           currencyCode: S.optional(S.String),
-          amountMicros: S.optional(S.String),
+          amountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Amount" });
     case 1:
@@ -1389,7 +1389,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          discountRatioMicros: S.optional(S.String),
+          discountRatioMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           recurrenceCount: S.optional(S.Number),
           discountAmount: S.optional(__S(160, __c10, 0)),
           regionCode: S.optional(S.String),
@@ -1410,7 +1410,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          billingCycleCountLimit: S.optional(S.String),
+          billingCycleCountLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "FiniteBillingCycleDetails" });
   }

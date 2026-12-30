@@ -49,7 +49,7 @@ export interface CreateEpisodeRequest {
   /** Episode finish time. */
   finishTime?: string | undefined;
   /** Enables episode DVR mode. Determines how many last seconds of the stream are available. Possible values: * `0`: infinite dvr size, the full length of the stream allowed to display * `>0`: size of dvr window in seconds, the minimum value is 30s */
-  dvrSeconds?: string | undefined;
+  dvrSeconds?: bigint | undefined;
   /** ID of the style preset. */
   stylePresetId?: string | undefined;
   /** Episode is publicly available. */
@@ -171,7 +171,7 @@ export interface Episode {
   /** Timestamp marking the end of the episode content. */
   finishTime?: string | undefined;
   /** Controls the Digital Video Recording (DVR) functionality for the episode. Determines how many seconds of the stream are available for time-shifted viewing. Possible values: * `0`: Infinite DVR size, the full length of the stream is available for viewing. * `>0`: Size of DVR window in seconds, the minimum value is 30s. */
-  dvrSeconds: string;
+  dvrSeconds: bigint;
   /** Current visibility status controlling whether the episode is publicly available. */
   visibilityStatus: EpisodeVisibilityStatus;
   /** Identifier of the style preset used in the player during episode playback. */
@@ -212,7 +212,7 @@ export interface GetEpisodeResponse {
   /** Timestamp marking the end of the episode content. */
   finishTime?: string | undefined;
   /** Controls the Digital Video Recording (DVR) functionality for the episode. Determines how many seconds of the stream are available for time-shifted viewing. Possible values: * `0`: Infinite DVR size, the full length of the stream is available for viewing. * `>0`: Size of DVR window in seconds, the minimum value is 30s. */
-  dvrSeconds: string;
+  dvrSeconds: bigint;
   /** Current visibility status controlling whether the episode is publicly available. */
   visibilityStatus: EpisodeVisibilityStatus;
   /** Identifier of the style preset used in the player during episode playback. */
@@ -272,7 +272,7 @@ export interface ListEpisodesRequest {
   /** ID of the stream line containing the episodes to list. */
   lineId?: string | undefined;
   /** The maximum number of episodes to return per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for retrieving the next page of results. This token is obtained from the next_page_token field in the previous ListEpisodesResponse. */
   pageToken?: string | undefined;
   /** Specifies the ordering of results. Format is "<field> <order>" (e.g., "createdAt desc"). Default: "id asc". Supported fields: ["id", "createdAt", "updatedAt"]. Both snake_case and camelCase field names are supported. */
@@ -334,7 +334,7 @@ export interface UpdateEpisodeRequest {
   /** Episode finish time. */
   finishTime?: string | undefined;
   /** Enables episode DVR mode. Determines how many last seconds of the stream are available. Possible values: * `0`: infinite dvr size, the full length of the stream allowed to display * `>0`: size of dvr window in seconds, the minimum value is 30s */
-  dvrSeconds?: string | undefined;
+  dvrSeconds?: bigint | undefined;
   /** New ID of the style preset to be applied to the episode player. */
   stylePresetId?: string | undefined;
   /** Episode is publicly available. */
@@ -565,7 +565,7 @@ function __c0(j: number): any {
           thumbnailId: S.optional(S.String),
           startTime: S.optional(S.String),
           finishTime: S.optional(S.String),
-          dvrSeconds: S.optional(S.String),
+          dvrSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           stylePresetId: S.optional(S.String),
           publicAccess: S.optional(__S(8, __c2, 0)),
           signUrlAccess: S.optional(__S(8, __c2, 0)),
@@ -687,7 +687,7 @@ function __c6(j: number): any {
           thumbnailId: S.String.pipe(S.withDecodingDefaultKey("")),
           startTime: S.optional(S.String),
           finishTime: S.optional(S.String),
-          dvrSeconds: S.String.pipe(S.withDecodingDefaultKey("0")),
+          dvrSeconds: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           visibilityStatus: S.String.pipe(
             S.withDecodingDefaultKey("VISIBILITY_STATUS_UNSPECIFIED"),
           ),
@@ -796,7 +796,7 @@ function __c11(j: number): any {
         S.Struct({
           streamId: S.optional(S.String.pipe(T.Query())),
           lineId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -849,7 +849,7 @@ function __c13(j: number): any {
           thumbnailId: S.optional(S.String),
           startTime: S.optional(S.String),
           finishTime: S.optional(S.String),
-          dvrSeconds: S.optional(S.String),
+          dvrSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           stylePresetId: S.optional(S.String),
           publicAccess: S.optional(__S(8, __c2, 0)),
           signUrlAccess: S.optional(__S(8, __c2, 0)),

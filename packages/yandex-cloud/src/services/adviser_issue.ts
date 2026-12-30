@@ -50,12 +50,12 @@ export interface DismissIssueRequest {
 export interface DismissIssueResponse {}
 export interface GetDismissalInfoRequest {
   /** ID of the dismissal to return. To get the dismissal ID, use a [IssueService.List] request and take the value of [ResourceIssue.dismissal_id]. */
-  dismissalId: string;
+  dismissalId: bigint;
 }
 /** Information about a dismissal of an issue. */
 export interface DismissalInfo {
   /** ID of the dismissal. */
-  id: string;
+  id: bigint;
   /** ID of the user or the service account that created the dismissal. */
   subjectId: string;
   /** Reason of the dismissal. */
@@ -104,7 +104,7 @@ export type IssueVisibility =
 export type IssueVisibilityList = Array<IssueVisibility>;
 export interface ListResourceIssuesRequest {
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListResourceIssuesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListResourceIssuesResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** ID of the resource to list issues for. If not specified, issues are listed for all the resources of the specified folder or cloud. */
@@ -179,7 +179,7 @@ export interface ResourceIssue {
   /** Link to the documentation about the issue. */
   docUrl: string;
   /** ID of the active dismissal for this issue, if any. Present only for time-based dismissals. To get the details of the dismissal, use a [IssueService.GetDismissalInfo] request. */
-  dismissalId: string;
+  dismissalId: bigint;
   /** Title of the issue. */
   title: string;
 }
@@ -282,7 +282,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dismissalId: S.String.pipe(T.Label()),
+          dismissalId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -295,7 +295,7 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(S.withDecodingDefaultKey("0")),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           subjectId: S.String.pipe(S.withDecodingDefaultKey("")),
           reason: S.String.pipe(S.withDecodingDefaultKey("DISMISS_ISSUE_REASON_UNSPECIFIED")),
           comment: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -318,7 +318,7 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           resourceId: S.optional(S.String.pipe(T.Query())),
           folderId: S.optional(S.String.pipe(T.Query())),
@@ -363,7 +363,7 @@ function __c2(j: number): any {
           shortDescr: S.String.pipe(S.withDecodingDefaultKey("")),
           fullDescr: S.String.pipe(S.withDecodingDefaultKey("")),
           docUrl: S.String.pipe(S.withDecodingDefaultKey("")),
-          dismissalId: S.String.pipe(S.withDecodingDefaultKey("0")),
+          dismissalId: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           title: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ResourceIssue" });

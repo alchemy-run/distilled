@@ -345,7 +345,7 @@ export type AggregateList = Array<Aggregate>;
 /** RolloutStats contains information about the progress of a rollout. */
 export interface RolloutStats {
   /** Optional. Output only. Estimated number of units based. The estimation is computed upon creation of the rollout. */
-  estimatedTotalUnitCount?: string | undefined;
+  estimatedTotalUnitCount?: bigint | undefined;
   /** Optional. Output only. Unordered list. A breakdown of the progress of operations triggered by the rollout. Provides a count of Operations by their state. This can be used to determine the number of units which have been updated, or are scheduled to be updated. There will be at most one entry per group. Possible values for operation groups are: - "SCHEDULED" - "PENDING" - "RUNNING" - "SUCCEEDED" - "FAILED" - "CANCELLED" */
   operationsByState?: AggregateList | undefined;
 }
@@ -3616,7 +3616,7 @@ function __c55(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          estimatedTotalUnitCount: S.optional(S.String),
+          estimatedTotalUnitCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           operationsByState: S.optional(__S(883, __c55, 3)),
         }),
       ).annotate({ identifier: "RolloutStats" });

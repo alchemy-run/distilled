@@ -157,6 +157,41 @@ export interface BidEstimateByTargetingSpecResponse {
   request_id?: string | undefined;
   bid_estimate?: BidEstimateByTargetingSpecResponseBidEstimate | undefined;
 }
+export interface CancelDeleteJobRequest {
+  /** ID of the Ad Account where the job was submitted */
+  ad_account_id: string;
+  /** ID of the job to be cancelled */
+  job_id: string;
+}
+export interface CancelDeleteJobResponseProgress {
+  total?: number | undefined;
+  completed?: number | undefined;
+  failed?: number | undefined;
+}
+export type DeleteJobResultDeletedIdsList = Array<string>;
+export interface DeleteJobResultError {
+  code?: string | undefined;
+  message?: string | undefined;
+}
+export interface DeleteJobResult {
+  input_id?: string | undefined;
+  /** SUCCEEDED, SKIPPED (not deleted) or FAILED (an error stopped the deletion). */
+  status?: string | undefined;
+  deleted_ids?: DeleteJobResultDeletedIdsList | undefined;
+  /** Why the item was skipped or failed. */
+  error?: DeleteJobResultError | undefined;
+  entity_type?: string | undefined;
+}
+export type CancelDeleteJobResponseResultsList = Array<DeleteJobResult>;
+export interface CancelDeleteJobResponse {
+  job_id?: string | undefined;
+  operation_type?: string | undefined;
+  status?: string | undefined;
+  progress?: CancelDeleteJobResponseProgress | undefined;
+  results?: CancelDeleteJobResponseResultsList | undefined;
+  created_at?: string | undefined;
+  updated_at?: string | undefined;
+}
 export interface CheckTargetCostRequest {
   ad_account_id: string;
   optimization_goal?: string | undefined;
@@ -1343,6 +1378,27 @@ export interface CreateCatalogRoleResponse {
 export interface CreateCreativeRequestCreativesItemProfileProperties {
   profile_id?: string | undefined;
 }
+/** Required for Creative type APP_INSTALL */
+export interface CreateCreativeRequestCreativesItemAppInstallProperties {
+  /** App name */
+  app_name?: string | undefined;
+  /** iOS App ID */
+  ios_app_id?: string | undefined;
+  /** Google Play Store ID */
+  android_app_url?: string | undefined;
+  /** Icon Media ID */
+  icon_media_id?: string | undefined;
+  /** The SKOverlay is iOS specific and should be added to creatives meant for use with SKAdnetwork enabled Ad Squads, when using this attribute a prerequisite is that favorite_display_mode is set to SHOW */
+  enable_skoverlay?: unknown | undefined;
+  /** Comma separated array of 2 - 10 Media IDs specific to iOS users */
+  ios_app_end_card_media_ids?: unknown | undefined;
+  /** Comma separated array of 2 - 10 Media IDs specific to Android users */
+  android_app_end_card_media_ids?: unknown | undefined;
+  /** Custom product page ID from iOS App Store. Only set when using a Custom Product Page */
+  product_page_id?: unknown | undefined;
+  /** The playable_media_properties holds the Media ID of the PLAYABLE Media and the call-to-action of the sticker */
+  playable_media_properties?: unknown | undefined;
+}
 /** Required for Creative type WEB_VIEW */
 export interface CreateCreativeRequestCreativesItemWebViewProperties {
   /** SSL enabled Web view URL */
@@ -1393,13 +1449,27 @@ export interface CreateCreativeRequestCreativesItemDynamicRenderProperties {
   dynamic_template_id?: string | undefined;
   product_set_id?: string | undefined;
 }
+export type CreateCreativeRequestCreativesItemCollectionPropertiesWebViewPropertiesDeepLinkUrlsList =
+  Array<unknown>;
+/** Web View properties */
+export interface CreateCreativeRequestCreativesItemCollectionPropertiesWebViewProperties {
+  url?: string | undefined;
+  allow_snap_javascript_sdk?: boolean | undefined;
+  use_immersive_mode?: boolean | undefined;
+  deep_link_urls?:
+    | CreateCreativeRequestCreativesItemCollectionPropertiesWebViewPropertiesDeepLinkUrlsList
+    | undefined;
+  block_preload?: boolean | undefined;
+}
 export interface CreateCreativeRequestCreativesItemCollectionProperties {
   /** ID of the interaction zone to be used */
   interaction_zone_id?: string | undefined;
   /** The interation type when user swipes up on the full unit */
   default_fallback_interaction_type?: string | undefined;
   /** Web View properties */
-  web_view_properties?: unknown | undefined;
+  web_view_properties?:
+    | CreateCreativeRequestCreativesItemCollectionPropertiesWebViewProperties
+    | undefined;
   /** App Install properties */
   app_install_properties?: unknown | undefined;
   /** Deep Link properties */
@@ -1416,27 +1486,6 @@ export interface CreateCreativeRequestCreativesItemPreviewProperties {
 export type CreateCreativeRequestCreativesItemCompositePropertiesCreativeIdsList = Array<string>;
 export interface CreateCreativeRequestCreativesItemCompositeProperties {
   creative_ids?: CreateCreativeRequestCreativesItemCompositePropertiesCreativeIdsList | undefined;
-}
-/** Required for Creative type APP_INSTALL */
-export interface CreateCreativeRequestCreativesItemAppInstallProperties {
-  /** App name */
-  app_name?: string | undefined;
-  /** iOS App ID */
-  ios_app_id?: string | undefined;
-  /** Google Play Store ID */
-  android_app_url?: string | undefined;
-  /** Icon Media ID */
-  icon_media_id?: string | undefined;
-  /** The SKOverlay is iOS specific and should be added to creatives meant for use with SKAdnetwork enabled Ad Squads, when using this attribute a prerequisite is that favorite_display_mode is set to SHOW */
-  enable_skoverlay?: unknown | undefined;
-  /** Comma separated array of 2 - 10 Media IDs specific to iOS users */
-  ios_app_end_card_media_ids?: unknown | undefined;
-  /** Comma separated array of 2 - 10 Media IDs specific to Android users */
-  android_app_end_card_media_ids?: unknown | undefined;
-  /** Custom product page ID from iOS App Store. Only set when using a Custom Product Page */
-  product_page_id?: unknown | undefined;
-  /** The playable_media_properties holds the Media ID of the PLAYABLE Media and the call-to-action of the sticker */
-  playable_media_properties?: unknown | undefined;
 }
 export interface CreateCreativeRequestCreativesItem {
   /** Ad Account ID */
@@ -1455,14 +1504,16 @@ export interface CreateCreativeRequestCreativesItem {
   shareable?: boolean | undefined;
   /** Call to Action */
   call_to_action?: string | undefined;
+  /** Required for Creative type APP_INSTALL */
+  app_install_properties?: CreateCreativeRequestCreativesItemAppInstallProperties | undefined;
   /** Required for Creative type WEB_VIEW */
   web_view_properties?: CreateCreativeRequestCreativesItemWebViewProperties | undefined;
-  /** Brand Name, when a profile_properties are attached the brand_name becomes optional as the Public Profile name is used instead, if brand_name used it will overwrite the Public Profile name */
-  brand_name?: string | undefined;
   /** Top Snap Crop Position */
   top_snap_crop_position?: string | undefined;
   /** Required for Creative type DEEP_LINK */
   deep_link_properties?: CreateCreativeRequestCreativesItemDeepLinkProperties | undefined;
+  /** Brand Name, when a profile_properties are attached the brand_name becomes optional as the Public Profile name is used instead, if brand_name used it will overwrite the Public Profile name */
+  brand_name?: string | undefined;
   /** Type of Ad Product */
   ad_product?: string | undefined;
   /** Required for Creative type AD_TO_LENS */
@@ -1482,8 +1533,6 @@ export interface CreateCreativeRequestCreativesItem {
   composite_properties?: CreateCreativeRequestCreativesItemCompositeProperties | undefined;
   /** ID of the preview creative */
   preview_creative_id?: string | undefined;
-  /** Required for Creative type APP_INSTALL */
-  app_install_properties?: CreateCreativeRequestCreativesItemAppInstallProperties | undefined;
   /** Allows users to favorite the Creative within the Snapchat App */
   favorite_display_mode?: unknown | undefined;
   /** The Offer Disclaimer ID to be associated with the creative */
@@ -1508,6 +1557,9 @@ export interface CreateCreativeRequest {
 /** Contains the profile ID to be associated with the creative */
 export type CreateCreativeResponseCreativesItemCreativeProfileProperties =
   CreateCreativeRequestCreativesItemProfileProperties;
+/** Required for Creative type APP_INSTALL */
+export type CreateCreativeResponseCreativesItemCreativeAppInstallProperties =
+  CreateCreativeRequestCreativesItemAppInstallProperties;
 export type CreateCreativeResponseCreativesItemCreativeWebViewPropertiesDeepLinkUrlsList =
   Array<unknown>;
 /** Required for Creative type WEB_VIEW */
@@ -1541,8 +1593,32 @@ export type CreateCreativeResponseCreativesItemCreativeReminderProperties =
   CreateCreativeRequestCreativesItemReminderProperties;
 export type CreateCreativeResponseCreativesItemCreativeDynamicRenderProperties =
   CreateCreativeRequestCreativesItemDynamicRenderProperties;
-export type CreateCreativeResponseCreativesItemCreativeCollectionProperties =
-  CreateCreativeRequestCreativesItemCollectionProperties;
+export type CreateCreativeResponseCreativesItemCreativeCollectionPropertiesWebViewPropertiesDeepLinkUrlsList =
+  Array<unknown>;
+/** Web View properties */
+export interface CreateCreativeResponseCreativesItemCreativeCollectionPropertiesWebViewProperties {
+  url?: string | undefined;
+  allow_snap_javascript_sdk?: boolean | undefined;
+  use_immersive_mode?: boolean | undefined;
+  deep_link_urls?:
+    | CreateCreativeResponseCreativesItemCreativeCollectionPropertiesWebViewPropertiesDeepLinkUrlsList
+    | undefined;
+  block_preload?: boolean | undefined;
+}
+export interface CreateCreativeResponseCreativesItemCreativeCollectionProperties {
+  /** ID of the interaction zone to be used */
+  interaction_zone_id?: string | undefined;
+  /** The interation type when user swipes up on the full unit */
+  default_fallback_interaction_type?: string | undefined;
+  /** Web View properties */
+  web_view_properties?:
+    | CreateCreativeResponseCreativesItemCreativeCollectionPropertiesWebViewProperties
+    | undefined;
+  /** App Install properties */
+  app_install_properties?: unknown | undefined;
+  /** Deep Link properties */
+  deep_link_properties?: unknown | undefined;
+}
 export type CreateCreativeResponseCreativesItemCreativePreviewProperties =
   CreateCreativeRequestCreativesItemPreviewProperties;
 export type CreateCreativeResponseCreativesItemCreativeCompositePropertiesCreativeIdsList =
@@ -1552,9 +1628,6 @@ export interface CreateCreativeResponseCreativesItemCreativeCompositeProperties 
     | CreateCreativeResponseCreativesItemCreativeCompositePropertiesCreativeIdsList
     | undefined;
 }
-/** Required for Creative type APP_INSTALL */
-export type CreateCreativeResponseCreativesItemCreativeAppInstallProperties =
-  CreateCreativeRequestCreativesItemAppInstallProperties;
 export interface CreateCreativeResponseCreativesItemCreative {
   id?: string | undefined;
   updated_at?: string | undefined;
@@ -1579,6 +1652,8 @@ export interface CreateCreativeResponseCreativesItemCreative {
   top_snap_crop_position?: string | undefined;
   /** Call to Action */
   call_to_action?: string | undefined;
+  /** Required for Creative type APP_INSTALL */
+  app_install_properties?: CreateCreativeRequestCreativesItemAppInstallProperties | undefined;
   /** Required for Creative type WEB_VIEW */
   web_view_properties?: CreateCreativeResponseCreativesItemCreativeWebViewProperties | undefined;
   /** Required for Creative type DEEP_LINK */
@@ -1601,13 +1676,13 @@ export interface CreateCreativeResponseCreativesItemCreative {
   /** Required for Creative type REMINDER */
   reminder_properties?: CreateCreativeRequestCreativesItemReminderProperties | undefined;
   dynamic_render_properties?: CreateCreativeRequestCreativesItemDynamicRenderProperties | undefined;
-  collection_properties?: CreateCreativeRequestCreativesItemCollectionProperties | undefined;
+  collection_properties?:
+    | CreateCreativeResponseCreativesItemCreativeCollectionProperties
+    | undefined;
   preview_properties?: CreateCreativeRequestCreativesItemPreviewProperties | undefined;
   composite_properties?: CreateCreativeResponseCreativesItemCreativeCompositeProperties | undefined;
   /** ID of the preview creative */
   preview_creative_id?: string | undefined;
-  /** Required for Creative type APP_INSTALL */
-  app_install_properties?: CreateCreativeRequestCreativesItemAppInstallProperties | undefined;
   /** Allows users to favorite the Creative within the Snapchat App */
   favorite_display_mode?: unknown | undefined;
   /** The Offer Disclaimer ID to be associated with the creative */
@@ -1675,6 +1750,18 @@ export interface CreateCreativeElementsResponse {
   request_status?: string | undefined;
   request_id?: string | undefined;
   creative_elements?: CreateCreativeElementsResponseCreativeElementsList | undefined;
+}
+export type CreateDeleteJobRequestIdsList = Array<string>;
+export interface CreateDeleteJobRequest {
+  ad_account_id: string;
+  target_type?: string | undefined;
+  mode?: string | undefined;
+  ids?: CreateDeleteJobRequestIdsList | undefined;
+  /** UUID that makes a retry return the first request's job. Generated once per call when unset. */
+  idempotency_key?: string | undefined;
+}
+export interface CreateDeleteJobResponse {
+  job_id?: string | undefined;
 }
 export type CreateDynamicTemplateRequestDynamicTemplatesItemTextFieldsList = Array<string>;
 export interface CreateDynamicTemplateRequestDynamicTemplatesItemOverlaySpecsItemTextOverlayProperties {
@@ -2138,11 +2225,72 @@ export interface CreatePixelCustomConversionResponse {
   request_id?: string | undefined;
   custom_conversions?: CreatePixelCustomConversionResponseCustomConversionsList | undefined;
 }
+/** Json configuration which defines the schedule for fetching the product feed */
+export interface CreateProductFeedRequestProductFeedsItemSchedule {
+  url?: string | undefined;
+  username?: string | undefined;
+  password?: Redacted.Redacted<string> | undefined;
+  interval_type?: string | undefined;
+  interval_count?: string | undefined;
+  timezone?: string | undefined;
+  minute?: string | undefined;
+}
+export interface CreateProductFeedRequestProductFeedsItem {
+  /** The Catalog ID */
+  catalog_id?: string | undefined;
+  name?: string | undefined;
+  /** The Currency used by the feed using the three letter ISO 4217 code */
+  default_currency?: string | undefined;
+  status?: string | undefined;
+  /** Json configuration which defines the schedule for fetching the product feed */
+  schedule?: CreateProductFeedRequestProductFeedsItemSchedule | undefined;
+  /** The type of Product Feed, a Primary feed can only ever have one Supplemental feed */
+  feed_type?: unknown | undefined;
+  /** Only required when feed_type is SUPPLEMENTAL, this attribute is the ID of the Product Feed designated as feed_type PRIMARY */
+  parent_feed_id?: unknown | undefined;
+}
+export type CreateProductFeedRequestProductFeedsList =
+  Array<CreateProductFeedRequestProductFeedsItem>;
 export interface CreateProductFeedRequest {
   catalog_id: string;
+  product_feeds?: CreateProductFeedRequestProductFeedsList | undefined;
 }
-export type CreateProductFeedResponseBodyMap = { [key: string]: unknown | undefined };
-export type CreateProductFeedResponse = CreateProductFeedResponseBodyMap;
+/** Json configuration which defines the schedule for fetching the product feed */
+export interface CreateProductFeedResponseProductFeedsItemProductFeedSchedule {
+  interval_type?: string | undefined;
+  timezone?: string | undefined;
+  minute?: number | undefined;
+  interval_count?: number | undefined;
+  url?: string | undefined;
+}
+export interface CreateProductFeedResponseProductFeedsItemProductFeed {
+  created_at?: string | undefined;
+  updated_at?: string | undefined;
+  id?: string | undefined;
+  /** The Catalog ID */
+  catalog_id?: string | undefined;
+  name?: string | undefined;
+  /** The Currency used by the feed using the three letter ISO 4217 code */
+  default_currency?: string | undefined;
+  /** Json configuration which defines the schedule for fetching the product feed */
+  schedule?: CreateProductFeedResponseProductFeedsItemProductFeedSchedule | undefined;
+  status?: unknown | undefined;
+  /** The type of Product Feed, a Primary feed can only ever have one Supplemental feed */
+  feed_type?: unknown | undefined;
+  /** Only required when feed_type is SUPPLEMENTAL, this attribute is the ID of the Product Feed designated as feed_type PRIMARY */
+  parent_feed_id?: unknown | undefined;
+}
+export interface CreateProductFeedResponseProductFeedsItem {
+  sub_request_status?: string | undefined;
+  product_feed?: CreateProductFeedResponseProductFeedsItemProductFeed | undefined;
+}
+export type CreateProductFeedResponseProductFeedsList =
+  Array<CreateProductFeedResponseProductFeedsItem>;
+export interface CreateProductFeedResponse {
+  request_status?: string | undefined;
+  request_id?: string | undefined;
+  product_feeds?: CreateProductFeedResponseProductFeedsList | undefined;
+}
 export interface CreateProductSetRequestProductSetsItemFilterAVAILABILITY {
   EQ?: string | undefined;
 }
@@ -2186,6 +2334,7 @@ export interface CreateProductSetResponse {
   product_sets?: CreateProductSetResponseProductSetsList | undefined;
 }
 export interface CreateReservedForecastRequest {
+  /** Ad Account ID */
   ad_account_id: string;
 }
 export type CreateReservedForecastResponseBodyMap = { [key: string]: unknown | undefined };
@@ -2253,6 +2402,43 @@ export interface DeleteCatalogResponse {
   request_status?: string | undefined;
   request_id?: string | undefined;
   catalogs?: DeleteCatalogResponseCatalogsList | undefined;
+}
+export interface DeleteCreativeRequest {
+  /** ID of the Creative to be deleted */
+  creative_id: string;
+}
+export interface DeleteCreativeResponseCreativesItemCreative {
+  id?: string | undefined;
+}
+export interface DeleteCreativeResponseCreativesItem {
+  sub_request_status?: string | undefined;
+  creative?: DeleteCreativeResponseCreativesItemCreative | undefined;
+}
+export type DeleteCreativeResponseCreativesList = Array<DeleteCreativeResponseCreativesItem>;
+export interface DeleteCreativeResponse {
+  request_status?: string | undefined;
+  request_id?: string | undefined;
+  creatives?: DeleteCreativeResponseCreativesList | undefined;
+}
+export interface DeleteCreativesRequest {
+  /** ID of the Ad Account that owns the Creatives */
+  ad_account_id: string;
+  /** Comma-separated Creative IDs; up to 50 IDs per request */
+  ids?: string | undefined;
+}
+export type DeleteCreativesResponseCreativesItemCreative =
+  DeleteCreativeResponseCreativesItemCreative;
+export interface DeleteCreativesResponseCreativesItem {
+  sub_request_status?: string | undefined;
+  creative?: DeleteCreativeResponseCreativesItemCreative | undefined;
+  /** Why this Creative could not be deleted. */
+  sub_request_error_reason?: string | undefined;
+}
+export type DeleteCreativesResponseCreativesList = Array<DeleteCreativesResponseCreativesItem>;
+export interface DeleteCreativesResponse {
+  request_status?: string | undefined;
+  request_id?: string | undefined;
+  creatives?: DeleteCreativesResponseCreativesList | undefined;
 }
 export interface DeleteCustomConversionRequest {
   custom_conversion_id: string;
@@ -2323,10 +2509,8 @@ export interface ExtractSnapIdResponse {
   request_id?: string | undefined;
   snap_id?: string | undefined;
 }
-export interface FetchAdsRequestEntityIdsItem {
-  id?: string | undefined;
-}
-export type FetchAdsRequestEntityIdsList = Array<FetchAdsRequestEntityIdsItem>;
+export type FetchAdsRequestEntityIdsItem = DeleteCreativeResponseCreativesItemCreative;
+export type FetchAdsRequestEntityIdsList = Array<DeleteCreativeResponseCreativesItemCreative>;
 export interface FetchAdsRequest {
   ad_account_id: string;
   entity_ids?: FetchAdsRequestEntityIdsList | undefined;
@@ -2373,8 +2557,8 @@ export interface FetchAdsResponse {
   request_id?: string | undefined;
   ads?: FetchAdsResponseAdsList | undefined;
 }
-export type FetchAdSquadsRequestEntityIdsItem = FetchAdsRequestEntityIdsItem;
-export type FetchAdSquadsRequestEntityIdsList = Array<FetchAdsRequestEntityIdsItem>;
+export type FetchAdSquadsRequestEntityIdsItem = DeleteCreativeResponseCreativesItemCreative;
+export type FetchAdSquadsRequestEntityIdsList = Array<DeleteCreativeResponseCreativesItemCreative>;
 export interface FetchAdSquadsRequest {
   ad_account_id: string;
   entity_ids?: FetchAdSquadsRequestEntityIdsList | undefined;
@@ -2709,8 +2893,8 @@ export interface FetchAdSquadsUnderCampaignResponse {
   request_id?: string | undefined;
   adsquads?: FetchAdSquadsUnderCampaignResponseAdsquadsList | undefined;
 }
-export type FetchCampaignsRequestEntityIdsItem = FetchAdsRequestEntityIdsItem;
-export type FetchCampaignsRequestEntityIdsList = Array<FetchAdsRequestEntityIdsItem>;
+export type FetchCampaignsRequestEntityIdsItem = DeleteCreativeResponseCreativesItemCreative;
+export type FetchCampaignsRequestEntityIdsList = Array<DeleteCreativeResponseCreativesItemCreative>;
 export interface FetchCampaignsRequest {
   ad_account_id: string;
   entity_ids?: FetchCampaignsRequestEntityIdsList | undefined;
@@ -3074,8 +3258,8 @@ export interface FetchChangeLogsForDynamicTemplateResponse {
   paging?: unknown | undefined;
   changelogs?: FetchChangeLogsForDynamicTemplateResponseChangelogsList | undefined;
 }
-export type FetchCreativesRequestEntityIdsItem = FetchAdsRequestEntityIdsItem;
-export type FetchCreativesRequestEntityIdsList = Array<FetchAdsRequestEntityIdsItem>;
+export type FetchCreativesRequestEntityIdsItem = DeleteCreativeResponseCreativesItemCreative;
+export type FetchCreativesRequestEntityIdsList = Array<DeleteCreativeResponseCreativesItemCreative>;
 export interface FetchCreativesRequest {
   ad_account_id: string;
   entity_ids?: FetchCreativesRequestEntityIdsList | undefined;
@@ -3218,8 +3402,8 @@ export interface FetchLeadGenReportResponse {
   request_id?: string | undefined;
   async_stats_reports?: FetchLeadGenReportResponseAsyncStatsReportsList | undefined;
 }
-export type FetchMediaRequestEntityIdsItem = FetchAdsRequestEntityIdsItem;
-export type FetchMediaRequestEntityIdsList = Array<FetchAdsRequestEntityIdsItem>;
+export type FetchMediaRequestEntityIdsItem = DeleteCreativeResponseCreativesItemCreative;
+export type FetchMediaRequestEntityIdsList = Array<DeleteCreativeResponseCreativesItemCreative>;
 export interface FetchMediaRequest {
   ad_account_id: string;
   entity_ids?: FetchMediaRequestEntityIdsList | undefined;
@@ -3568,17 +3752,34 @@ export interface GetAdAccountStatsResponseTotalStatsItem {
 }
 export type GetAdAccountStatsResponseTotalStatsList =
   Array<GetAdAccountStatsResponseTotalStatsItem>;
+export type GetAdAccountStatsResponseAsyncStatsReportsItemAsyncStatsReport =
+  CreateLeadGenReportResponseAsyncStatsReportsItemAsyncStatsReport;
+export type GetAdAccountStatsResponseAsyncStatsReportsItem =
+  CreateLeadGenReportResponseAsyncStatsReportsItem;
+export type GetAdAccountStatsResponseAsyncStatsReportsList =
+  Array<CreateLeadGenReportResponseAsyncStatsReportsItem>;
 export interface GetAdAccountStatsResponse {
   request_status?: string | undefined;
   request_id?: string | undefined;
   total_stats?: GetAdAccountStatsResponseTotalStatsList | undefined;
+  async_stats_reports?: GetAdAccountStatsResponseAsyncStatsReportsList | undefined;
 }
 export interface GetAdAccountStatsReportRequest {
   ad_account_id: string;
-  report_run_id?: string | undefined;
+  /** The id of the report to be fetched */
+  report_run_id: string;
 }
-export type GetAdAccountStatsReportResponseBodyMap = { [key: string]: unknown | undefined };
-export type GetAdAccountStatsReportResponse = GetAdAccountStatsReportResponseBodyMap;
+export type GetAdAccountStatsReportResponseAsyncStatsReportsItemAsyncStatsReport =
+  CreateLeadGenReportResponseAsyncStatsReportsItemAsyncStatsReport;
+export type GetAdAccountStatsReportResponseAsyncStatsReportsItem =
+  CreateLeadGenReportResponseAsyncStatsReportsItem;
+export type GetAdAccountStatsReportResponseAsyncStatsReportsList =
+  Array<CreateLeadGenReportResponseAsyncStatsReportsItem>;
+export interface GetAdAccountStatsReportResponse {
+  request_status?: string | undefined;
+  request_id?: string | undefined;
+  async_stats_reports?: GetAdAccountStatsReportResponseAsyncStatsReportsList | undefined;
+}
 export interface GetAdSquadRequest {
   ad_squad_id: string;
   /** The ID of the adsquad to retrieve */
@@ -3934,19 +4135,33 @@ export interface GetAdsUnderCampaignResponse {
   ads?: GetAdsUnderCampaignResponseAdsList | undefined;
 }
 export interface GetAdvancedDemographicsTargetingOptionsRequest {}
-export type GetAdvancedDemographicsTargetingOptionsResponseBodyMap = {
-  [key: string]: unknown | undefined;
-};
-export type GetAdvancedDemographicsTargetingOptionsResponse =
-  GetAdvancedDemographicsTargetingOptionsResponseBodyMap;
-export interface GetAgeGroupTargetingOptionsRequest {}
-export interface GetAgeGroupTargetingOptionsResponseTargetingDimensionsItemAgeGroup {
+export interface GetAdvancedDemographicsTargetingOptionsResponseTargetingDimensionsItemAdvancedDemographics {
   name?: string | undefined;
   id?: string | undefined;
 }
+export interface GetAdvancedDemographicsTargetingOptionsResponseTargetingDimensionsItem {
+  sub_request_status?: string | undefined;
+  advanced_demographics?:
+    | GetAdvancedDemographicsTargetingOptionsResponseTargetingDimensionsItemAdvancedDemographics
+    | undefined;
+}
+export type GetAdvancedDemographicsTargetingOptionsResponseTargetingDimensionsList =
+  Array<GetAdvancedDemographicsTargetingOptionsResponseTargetingDimensionsItem>;
+export interface GetAdvancedDemographicsTargetingOptionsResponse {
+  request_status?: string | undefined;
+  request_id?: string | undefined;
+  targeting_dimensions?:
+    | GetAdvancedDemographicsTargetingOptionsResponseTargetingDimensionsList
+    | undefined;
+}
+export interface GetAgeGroupTargetingOptionsRequest {}
+export type GetAgeGroupTargetingOptionsResponseTargetingDimensionsItemAgeGroup =
+  GetAdvancedDemographicsTargetingOptionsResponseTargetingDimensionsItemAdvancedDemographics;
 export interface GetAgeGroupTargetingOptionsResponseTargetingDimensionsItem {
   sub_request_status?: string | undefined;
-  age_group?: GetAgeGroupTargetingOptionsResponseTargetingDimensionsItemAgeGroup | undefined;
+  age_group?:
+    | GetAdvancedDemographicsTargetingOptionsResponseTargetingDimensionsItemAdvancedDemographics
+    | undefined;
 }
 export type GetAgeGroupTargetingOptionsResponseTargetingDimensionsList =
   Array<GetAgeGroupTargetingOptionsResponseTargetingDimensionsItem>;
@@ -3995,12 +4210,144 @@ export interface GetAppCustomConversionsResponse {
   paging?: unknown | undefined;
   custom_conversions?: GetAppCustomConversionsResponseCustomConversionsList | undefined;
 }
+export type GetAudienceInsightsRequestBaseSpecInterestsItemCategoryIdList = Array<string>;
+export interface GetAudienceInsightsRequestBaseSpecInterestsItem {
+  category_id?: GetAudienceInsightsRequestBaseSpecInterestsItemCategoryIdList | undefined;
+}
+export type GetAudienceInsightsRequestBaseSpecInterestsList =
+  Array<GetAudienceInsightsRequestBaseSpecInterestsItem>;
+export type GetAudienceInsightsRequestBaseSpecGeosItem =
+  AudienceSizeByAdSquadSpecRequestTargetingGeosItem;
+export type GetAudienceInsightsRequestBaseSpecGeosList =
+  Array<AudienceSizeByAdSquadSpecRequestTargetingGeosItem>;
+/** Valid targeting spec */
+export interface GetAudienceInsightsRequestBaseSpec {
+  interests?: GetAudienceInsightsRequestBaseSpecInterestsList | undefined;
+  geos?: GetAudienceInsightsRequestBaseSpecGeosList | undefined;
+}
+export type GetAudienceInsightsRequestTargetingSpecInterestsItemCategoryIdList = Array<string>;
+export interface GetAudienceInsightsRequestTargetingSpecInterestsItem {
+  category_id?: GetAudienceInsightsRequestTargetingSpecInterestsItemCategoryIdList | undefined;
+}
+export type GetAudienceInsightsRequestTargetingSpecInterestsList =
+  Array<GetAudienceInsightsRequestTargetingSpecInterestsItem>;
+export type GetAudienceInsightsRequestTargetingSpecGeosItem =
+  AudienceSizeByAdSquadSpecRequestTargetingGeosItem;
+export type GetAudienceInsightsRequestTargetingSpecGeosList =
+  Array<AudienceSizeByAdSquadSpecRequestTargetingGeosItem>;
+/** Valid targeting spec */
+export interface GetAudienceInsightsRequestTargetingSpec {
+  interests?: GetAudienceInsightsRequestTargetingSpecInterestsList | undefined;
+  geos?: GetAudienceInsightsRequestTargetingSpecGeosList | undefined;
+}
 export interface GetAudienceInsightsRequest {
   /** The Ad Account ID to be used */
   ad_account_id: string;
+  /** Valid targeting spec */
+  base_spec?: GetAudienceInsightsRequestBaseSpec | undefined;
+  /** Valid targeting spec */
+  targeting_spec?: GetAudienceInsightsRequestTargetingSpec | undefined;
 }
-export type GetAudienceInsightsResponseBodyMap = { [key: string]: unknown | undefined };
-export type GetAudienceInsightsResponse = GetAudienceInsightsResponseBodyMap;
+export interface GetAudienceInsightsResponseTargetingInsightsTargetAudience {
+  audience_size_minimum?: string | undefined;
+  audience_size_maximum?: string | undefined;
+}
+export type GetAudienceInsightsResponseTargetingInsightsReferenceAudience =
+  GetAudienceInsightsResponseTargetingInsightsTargetAudience;
+export interface GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAgeGroupsInsightItem {
+  value?: string | undefined;
+  count?: number | undefined;
+  id?: string | undefined;
+  name?: string | undefined;
+  target_audience_percent?: number | undefined;
+  reference_audience_percent?: number | undefined;
+  target_index_to_reference?: number | undefined;
+  metadata?: unknown | undefined;
+}
+export type GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAgeGroupsInsightList =
+  Array<GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAgeGroupsInsightItem>;
+export interface GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAgeGroups {
+  key?: string | undefined;
+  insight?:
+    | GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAgeGroupsInsightList
+    | undefined;
+}
+export type GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionGenderInsightItem =
+  GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAgeGroupsInsightItem;
+export type GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionGenderInsightList =
+  Array<GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAgeGroupsInsightItem>;
+export interface GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionGender {
+  key?: string | undefined;
+  insight?:
+    | GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionGenderInsightList
+    | undefined;
+}
+export type GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionLanguagesInsightItem =
+  GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAgeGroupsInsightItem;
+export type GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionLanguagesInsightList =
+  Array<GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAgeGroupsInsightItem>;
+export interface GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionLanguages {
+  key?: string | undefined;
+  insight?:
+    | GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionLanguagesInsightList
+    | undefined;
+}
+export interface GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAdvancedDemographicsInsightItemMetadata {
+  gender?: string | undefined;
+  age_groups?: string | undefined;
+}
+export interface GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAdvancedDemographicsInsightItem {
+  value?: string | undefined;
+  count?: number | undefined;
+  id?: string | undefined;
+  name?: string | undefined;
+  target_audience_percent?: number | undefined;
+  reference_audience_percent?: number | undefined;
+  target_index_to_reference?: number | undefined;
+  metadata?:
+    | GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAdvancedDemographicsInsightItemMetadata
+    | undefined;
+}
+export type GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAdvancedDemographicsInsightList =
+  Array<GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAdvancedDemographicsInsightItem>;
+export interface GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAdvancedDemographics {
+  key?: string | undefined;
+  insight?:
+    | GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAdvancedDemographicsInsightList
+    | undefined;
+}
+export interface GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistribution {
+  age_groups?:
+    | GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAgeGroups
+    | undefined;
+  gender?:
+    | GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionGender
+    | undefined;
+  languages?:
+    | GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionLanguages
+    | undefined;
+  advanced_demographics?:
+    | GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAdvancedDemographics
+    | undefined;
+}
+export interface GetAudienceInsightsResponseTargetingInsightsCategoriesDemographics {
+  distribution?:
+    | GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistribution
+    | undefined;
+}
+export interface GetAudienceInsightsResponseTargetingInsightsCategories {
+  demographics?: GetAudienceInsightsResponseTargetingInsightsCategoriesDemographics | undefined;
+}
+export interface GetAudienceInsightsResponseTargetingInsights {
+  target_audience?: GetAudienceInsightsResponseTargetingInsightsTargetAudience | undefined;
+  reference_audience?: GetAudienceInsightsResponseTargetingInsightsTargetAudience | undefined;
+  categories?: GetAudienceInsightsResponseTargetingInsightsCategories | undefined;
+}
+export interface GetAudienceInsightsResponse {
+  request_status?: string | undefined;
+  request_id?: string | undefined;
+  targeting_insights?: GetAudienceInsightsResponseTargetingInsights | undefined;
+}
 export interface GetAudienceSegmentRequest {
   /** Segment ID */
   segment_id: string;
@@ -4629,10 +4976,12 @@ export interface GetCatalogsResponse {
 }
 export interface GetConnectionTypeTargetingOptionsRequest {}
 export type GetConnectionTypeTargetingOptionsResponseTargetingDimensionsItemConnectionType =
-  GetAgeGroupTargetingOptionsResponseTargetingDimensionsItemAgeGroup;
+  GetAdvancedDemographicsTargetingOptionsResponseTargetingDimensionsItemAdvancedDemographics;
 export interface GetConnectionTypeTargetingOptionsResponseTargetingDimensionsItem {
   sub_request_status?: string | undefined;
-  connection_type?: GetAgeGroupTargetingOptionsResponseTargetingDimensionsItemAgeGroup | undefined;
+  connection_type?:
+    | GetAdvancedDemographicsTargetingOptionsResponseTargetingDimensionsItemAdvancedDemographics
+    | undefined;
 }
 export type GetConnectionTypeTargetingOptionsResponseTargetingDimensionsList =
   Array<GetConnectionTypeTargetingOptionsResponseTargetingDimensionsItem>;
@@ -4762,6 +5111,7 @@ export interface GetCreativesRequest {
   review_status?: string | undefined;
   /** URL Parameter to select Creatives based on their type */
   type?: string | undefined;
+  ids?: string | undefined;
 }
 export interface GetCreativesResponseCreativesItemCreativeLongformVideoProperties {
   video_media_id?: string | undefined;
@@ -4919,6 +5269,23 @@ export interface GetCustomConversionResponse {
   request_status?: string | undefined;
   request_id?: string | undefined;
   custom_conversions?: GetCustomConversionResponseCustomConversionsList | undefined;
+}
+export interface GetDeleteJobRequest {
+  /** ID of the Ad Account where the job was submitted */
+  ad_account_id: string;
+  /** ID returned when the job was created */
+  job_id: string;
+}
+export interface GetDeleteJobResponse {
+  job_id?: string | undefined;
+  operation_type?: string | undefined;
+  status?: string | undefined;
+  created_at?: string | undefined;
+  updated_at?: string | undefined;
+  /** Counts of an ORPHANS job: Creatives checked, deleted, and failed. */
+  progress?: CancelDeleteJobResponseProgress | undefined;
+  /** One result per input ID of a finished EXPLICIT job. */
+  results?: CancelDeleteJobResponseResultsList | undefined;
 }
 export interface GetDeviceCarrierTargetingOptionsRequest {}
 export interface GetDeviceCarrierTargetingOptionsResponseTargetingDimensionsItemCarrier {
@@ -5158,14 +5525,20 @@ export interface GetFeedUploadsResponse {
   feed_uploads?: GetFeedUploadsResponseFeedUploadsList | undefined;
 }
 export interface GetFirstPartyShopperSegmentsRequest {
+  /** ISO ALPHA-2 Country Code (lowercase) */
   country_code?: string | undefined;
+  /** integer, min 50, max 1000 */
   limit?: string | undefined;
 }
 export type GetFirstPartyShopperSegmentsResponseBodyMap = { [key: string]: unknown | undefined };
 export type GetFirstPartyShopperSegmentsResponse = GetFirstPartyShopperSegmentsResponseBodyMap;
 export interface GetFirstPartyVisitationSegmentsRequest {
+  /** ISO ALPHA-2 Country Code (lowercase) */
   country_code?: string | undefined;
+  /** optional parameter, returns interest targeting that is safe to use when advertising Housing, Credit and Employment (only available for US) */
   is_hec?: string | undefined;
+  /** integer, min 50, max 1000 */
+  limit?: string | undefined;
 }
 export type GetFirstPartyVisitationSegmentsResponseBodyMap = { [key: string]: unknown | undefined };
 export type GetFirstPartyVisitationSegmentsResponse =
@@ -5289,10 +5662,12 @@ export interface GetFundingSourcesResponse {
 }
 export interface GetGenderTargetingOptionsRequest {}
 export type GetGenderTargetingOptionsResponseTargetingDimensionsItemGender =
-  GetAgeGroupTargetingOptionsResponseTargetingDimensionsItemAgeGroup;
+  GetAdvancedDemographicsTargetingOptionsResponseTargetingDimensionsItemAdvancedDemographics;
 export interface GetGenderTargetingOptionsResponseTargetingDimensionsItem {
   sub_request_status?: string | undefined;
-  gender?: GetAgeGroupTargetingOptionsResponseTargetingDimensionsItemAgeGroup | undefined;
+  gender?:
+    | GetAdvancedDemographicsTargetingOptionsResponseTargetingDimensionsItemAdvancedDemographics
+    | undefined;
 }
 export type GetGenderTargetingOptionsResponseTargetingDimensionsList =
   Array<GetGenderTargetingOptionsResponseTargetingDimensionsItem>;
@@ -5433,30 +5808,55 @@ export interface GetLeadGenerationFormRequest {
   /** The ID of the Lead generation Form */
   lead_generation_form_id: string;
 }
-export interface GetLeadGenerationFormResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsItem {
+export type LeadGenerationFormChoiceDescriptionList = Array<string>;
+export interface LeadGenerationFormChoiceOption {
+  choice_description?: string | undefined;
+  /** PREFERRED, NOT_PREFERRED or DISQUALIFIED. */
+  option_preferred_status?: string | undefined;
+  /** What shows after the user selects this option. */
+  next_node_type?: string | undefined;
+  /** The field_id of the question that shows next. */
+  next_field_id?: string | undefined;
+}
+export type LeadGenerationFormChoiceOptionList = Array<LeadGenerationFormChoiceOption>;
+export interface LeadGenerationFormCustomFieldProperties {
+  /** Type of the form field. */
   type?: string | undefined;
+  /** Description of the question being asked */
+  description?: string | undefined;
+  multiple_choice_descriptions?: LeadGenerationFormChoiceDescriptionList | undefined;
+  /** List of multiple choice options available for users to answer. */
+  multiple_choice_options?: LeadGenerationFormChoiceOptionList | undefined;
+}
+export interface LeadGenerationFormField {
+  /** Type of the form field. */
+  type?: string | undefined;
+  /** Whether the user must answer this question before they can submit the form. */
+  is_required?: boolean | undefined;
+  /** Properties of a custom question. */
+  custom_form_field_properties?: LeadGenerationFormCustomFieldProperties | undefined;
+  /** An ID that you choose for the form field. Other questions use it to route to this question. */
+  field_id?: string | undefined;
+  /** What shows after the user answers this question. */
+  default_next_node_type?: string | undefined;
+  /** The field_id of the question that shows next. */
+  default_next_field_id?: string | undefined;
 }
 /** A list of the questions in the form. */
 export type GetLeadGenerationFormResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsList =
-  Array<GetLeadGenerationFormResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsItem>;
-/** An object that describes that legal disclosures in the form. */
-export interface GetLeadGenerationFormResponseLeadGenerationFormsItemLeadGenerationFormLegalDisclosures {
-  /** The title of the lead generation form. This appears on the form before its question fields. */
+  Array<LeadGenerationFormField>;
+export interface LeadGenerationFormConsentField {
+  consent_description?: string | undefined;
+  required?: boolean | undefined;
+}
+export type LeadGenerationFormConsentFieldList = Array<LeadGenerationFormConsentField>;
+export interface LeadGenerationFormLegalDisclosures {
+  /** Title of the legal disclosure. */
   title?: string | undefined;
-  /** A description of the lead generation form. This appears on the form before its question fields. */
+  /** A description of the terms that the user must agree to. */
   description?: string | undefined;
-  /** Lead generation form name. */
-  name?: unknown | undefined;
-  /** A list of the questions in the form. */
-  form_fields?: unknown | undefined;
-  /** URL that points to your brand's Privacy Policy. A link to this page will appear on the confirmation screen before the user submits their entries. */
-  privacy_policy_url?: unknown | undefined;
-  /** An object that describes that legal disclosures in the form. */
-  legal_disclosures?: unknown | undefined;
-  /** Media ID of the form's banner image. */
-  banner_media_id?: unknown | undefined;
-  /** End page properties which show after form submission. */
-  end_page_properties?: unknown | undefined;
+  /** Description of the consent needed and if it is required. */
+  consent_form_fields?: LeadGenerationFormConsentFieldList | undefined;
 }
 export interface GetLeadGenerationFormResponseLeadGenerationFormsItemLeadGenerationForm {
   id?: string | undefined;
@@ -5476,14 +5876,25 @@ export interface GetLeadGenerationFormResponseLeadGenerationFormsItemLeadGenerat
     | GetLeadGenerationFormResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsList
     | undefined;
   /** An object that describes that legal disclosures in the form. */
-  legal_disclosures?:
-    | GetLeadGenerationFormResponseLeadGenerationFormsItemLeadGenerationFormLegalDisclosures
-    | undefined;
+  legal_disclosures?: LeadGenerationFormLegalDisclosures | undefined;
+  /** The type of form to show to the user. */
   strategy_type?: string | undefined;
+  /** The status of the form. Archived forms are hidden in Ads Manager, but they are not deleted. */
+  status?: string | undefined;
   /** Media ID of the form's banner image. */
   banner_media_id?: unknown | undefined;
   /** End page properties which show after form submission. */
   end_page_properties?: unknown | undefined;
+  /** The end page that shows after form submission when the form does not use Preferred Choice Options. */
+  default_end_page?: unknown | undefined;
+  /** The end page that shows after the user selects a PREFERRED option. */
+  preferred_lead_end_page?: unknown | undefined;
+  /** The end page that shows after the user selects a NOT_PREFERRED option. */
+  non_preferred_lead_end_page?: unknown | undefined;
+  /** The end page that shows after the user selects a DISQUALIFIED option. No lead is created for these users. */
+  disqualified_lead_end_page?: unknown | undefined;
+  /** How the form decides which question to show next. */
+  logic_type?: unknown | undefined;
 }
 export interface GetLeadGenerationFormResponseLeadGenerationFormsItem {
   sub_request_status?: string | undefined;
@@ -5502,39 +5913,9 @@ export interface GetLeadGenerationFormsUnderAdAccountRequest {
   /** The ID of the Ad Account */
   ad_account_id: string;
 }
-export type GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsItemCustomFormFieldPropertiesMultipleChoiceDescriptionsList =
-  Array<string>;
-export interface GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsItemCustomFormFieldPropertiesMultipleChoiceOptionsItem {
-  choice_description?: string | undefined;
-}
-/** List of multiple choice options available for users to answer. */
-export type GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsItemCustomFormFieldPropertiesMultipleChoiceOptionsList =
-  Array<GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsItemCustomFormFieldPropertiesMultipleChoiceOptionsItem>;
-export interface GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsItemCustomFormFieldProperties {
-  /** Type of the form field. */
-  type?: string | undefined;
-  /** Description of the question being asked */
-  description?: string | undefined;
-  multiple_choice_descriptions?:
-    | GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsItemCustomFormFieldPropertiesMultipleChoiceDescriptionsList
-    | undefined;
-  /** List of multiple choice options available for users to answer. */
-  multiple_choice_options?:
-    | GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsItemCustomFormFieldPropertiesMultipleChoiceOptionsList
-    | undefined;
-}
-export interface GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsItem {
-  type?: string | undefined;
-  custom_form_field_properties?:
-    | GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsItemCustomFormFieldProperties
-    | undefined;
-}
 /** A list of the questions in the form. */
 export type GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsList =
-  Array<GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsItem>;
-/** An object that describes that legal disclosures in the form. */
-export type GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItemLeadGenerationFormLegalDisclosures =
-  GetLeadGenerationFormResponseLeadGenerationFormsItemLeadGenerationFormLegalDisclosures;
+  Array<LeadGenerationFormField>;
 export interface GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItemLeadGenerationForm {
   id?: string | undefined;
   updated_at?: string | undefined;
@@ -5553,14 +5934,25 @@ export interface GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationForms
     | GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsList
     | undefined;
   /** An object that describes that legal disclosures in the form. */
-  legal_disclosures?:
-    | GetLeadGenerationFormResponseLeadGenerationFormsItemLeadGenerationFormLegalDisclosures
-    | undefined;
+  legal_disclosures?: LeadGenerationFormLegalDisclosures | undefined;
+  /** The type of form to show to the user. */
   strategy_type?: string | undefined;
+  /** The status of the form. Archived forms are hidden in Ads Manager, but they are not deleted. */
+  status?: string | undefined;
   /** Media ID of the form's banner image. */
   banner_media_id?: string | undefined;
   /** End page properties which show after form submission. */
   end_page_properties?: unknown | undefined;
+  /** The end page that shows after form submission when the form does not use Preferred Choice Options. */
+  default_end_page?: unknown | undefined;
+  /** The end page that shows after the user selects a PREFERRED option. */
+  preferred_lead_end_page?: unknown | undefined;
+  /** The end page that shows after the user selects a NOT_PREFERRED option. */
+  non_preferred_lead_end_page?: unknown | undefined;
+  /** The end page that shows after the user selects a DISQUALIFIED option. No lead is created for these users. */
+  disqualified_lead_end_page?: unknown | undefined;
+  /** How the form decides which question to show next. */
+  logic_type?: unknown | undefined;
 }
 export interface GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItem {
   sub_request_status?: string | undefined;
@@ -5579,6 +5971,7 @@ export interface GetLeadGenerationFormsUnderAdAccountResponse {
     | undefined;
 }
 export interface GetLensPreviewRequest {
+  /** Media ID */
   media_id: string;
 }
 export interface GetLensPreviewResponse {
@@ -5706,6 +6099,7 @@ export interface GetMembersOfOrganizationResponse {
   members?: GetMembersOfOrganizationResponseMembersList | undefined;
 }
 export interface GetMetroTargetingOptionsRequest {
+  /** ISO ALPHA-2 Country Code (lowercase) */
   country_code: string;
 }
 export type GetMetroTargetingOptionsResponseTargetingDimensionsItemMetroContinent =
@@ -5764,10 +6158,12 @@ export interface GetNielsenInterestTargetingOptionsResponse {
 }
 export interface GetOracleDatalogixDlxcInterestTargetingOptionsRequest {}
 export type GetOracleDatalogixDlxcInterestTargetingOptionsResponseTargetingDimensionsItemDlxc =
-  GetAgeGroupTargetingOptionsResponseTargetingDimensionsItemAgeGroup;
+  GetAdvancedDemographicsTargetingOptionsResponseTargetingDimensionsItemAdvancedDemographics;
 export interface GetOracleDatalogixDlxcInterestTargetingOptionsResponseTargetingDimensionsItem {
   sub_request_status?: string | undefined;
-  dlxc?: GetAgeGroupTargetingOptionsResponseTargetingDimensionsItemAgeGroup | undefined;
+  dlxc?:
+    | GetAdvancedDemographicsTargetingOptionsResponseTargetingDimensionsItemAdvancedDemographics
+    | undefined;
 }
 export type GetOracleDatalogixDlxcInterestTargetingOptionsResponseTargetingDimensionsList =
   Array<GetOracleDatalogixDlxcInterestTargetingOptionsResponseTargetingDimensionsItem>;
@@ -5796,10 +6192,12 @@ export interface GetOracleDatalogixDlxpInterestTargetingOptionsResponse {
 }
 export interface GetOracleDatalogixDlxsInterestTargetingOptionsRequest {}
 export type GetOracleDatalogixDlxsInterestTargetingOptionsResponseTargetingDimensionsItemDlxs =
-  GetAgeGroupTargetingOptionsResponseTargetingDimensionsItemAgeGroup;
+  GetAdvancedDemographicsTargetingOptionsResponseTargetingDimensionsItemAdvancedDemographics;
 export interface GetOracleDatalogixDlxsInterestTargetingOptionsResponseTargetingDimensionsItem {
   sub_request_status?: string | undefined;
-  dlxs?: GetAgeGroupTargetingOptionsResponseTargetingDimensionsItemAgeGroup | undefined;
+  dlxs?:
+    | GetAdvancedDemographicsTargetingOptionsResponseTargetingDimensionsItemAdvancedDemographics
+    | undefined;
 }
 export type GetOracleDatalogixDlxsInterestTargetingOptionsResponseTargetingDimensionsList =
   Array<GetOracleDatalogixDlxsInterestTargetingOptionsResponseTargetingDimensionsItem>;
@@ -6152,35 +6550,13 @@ export interface GetProductFeedRequest {
   feed_id?: string | undefined;
 }
 /** Json configuration which defines the schedule for fetching the product feed */
-export interface GetProductFeedResponseProductFeedsItemProductFeedSchedule {
-  interval_type?: string | undefined;
-  timezone?: string | undefined;
-  minute?: number | undefined;
-  interval_count?: number | undefined;
-  url?: string | undefined;
-}
-export interface GetProductFeedResponseProductFeedsItemProductFeed {
-  created_at?: string | undefined;
-  updated_at?: string | undefined;
-  id?: string | undefined;
-  /** The Catalog ID */
-  catalog_id?: string | undefined;
-  name?: string | undefined;
-  /** The Currency used by the feed using the three letter ISO 4217 code */
-  default_currency?: string | undefined;
-  /** Json configuration which defines the schedule for fetching the product feed */
-  schedule?: GetProductFeedResponseProductFeedsItemProductFeedSchedule | undefined;
-  status?: unknown | undefined;
-  /** The type of Product Feed, a Primary feed can only ever have one Supplemental feed */
-  feed_type?: unknown | undefined;
-  /** Only required when feed_type is SUPPLEMENTAL, this attribute is the ID of the Product Feed designated as feed_type PRIMARY */
-  parent_feed_id?: unknown | undefined;
-}
-export interface GetProductFeedResponseProductFeedsItem {
-  sub_request_status?: string | undefined;
-  product_feed?: GetProductFeedResponseProductFeedsItemProductFeed | undefined;
-}
-export type GetProductFeedResponseProductFeedsList = Array<GetProductFeedResponseProductFeedsItem>;
+export type GetProductFeedResponseProductFeedsItemProductFeedSchedule =
+  CreateProductFeedResponseProductFeedsItemProductFeedSchedule;
+export type GetProductFeedResponseProductFeedsItemProductFeed =
+  CreateProductFeedResponseProductFeedsItemProductFeed;
+export type GetProductFeedResponseProductFeedsItem = CreateProductFeedResponseProductFeedsItem;
+export type GetProductFeedResponseProductFeedsList =
+  Array<CreateProductFeedResponseProductFeedsItem>;
 export interface GetProductFeedResponse {
   request_status?: string | undefined;
   request_id?: string | undefined;
@@ -6267,6 +6643,7 @@ export interface GetProductSetsResponse {
   paging?: FetchCampaignsUnderAdAccountResponsePaging | undefined;
 }
 export interface GetRegionStateTargetingOptionsRequest {
+  /** ISO ALPHA-2 Country Code (lowercase) */
   country_code: string;
 }
 export type GetRegionStateTargetingOptionsResponseTargetingDimensionsItemRegionContinent =
@@ -6386,6 +6763,7 @@ export interface GetRolesInOrganizationResponse {
   roles?: GetRolesInOrganizationResponseRolesList | undefined;
 }
 export interface GetSkadnetworkCampaignIdStatusRequest {
+  /** Snap App ID */
   snap_app_id: string;
 }
 export type GetSkadnetworkCampaignIdStatusResponseBodyMap = { [key: string]: unknown | undefined };
@@ -6729,8 +7107,11 @@ export interface GetTransactionsResponse {
   transactions?: GetTransactionsResponseTransactionsList | undefined;
 }
 export interface GetZipcodeTargetingOptionsRequest {
+  /** ISO ALPHA-2 Country Code (lowercase) */
   country_code: string;
+  /** cursor/page number */
   cursor?: string | undefined;
+  /** Page size. the number of entries to be retrieved in one page. Can be between 10-10000 */
   limit?: string | undefined;
 }
 export type GetZipcodeTargetingOptionsResponsePaging = FetchCampaignsUnderAdAccountResponsePaging;
@@ -6864,6 +7245,8 @@ export interface ListPhoneNumbersResponse {
 }
 export interface ListSkadnetworkAdSquadsRequest {
   mobile_app_id: string;
+  /** Snap App ID */
+  snap_app_id?: string | undefined;
 }
 export type ListSkadnetworkAdSquadsResponseBodyMap = { [key: string]: unknown | undefined };
 export type ListSkadnetworkAdSquadsResponse = ListSkadnetworkAdSquadsResponseBodyMap;
@@ -7164,21 +7547,218 @@ export type RemoveUsersFromSegmentResponse = RemoveUsersFromSegmentResponseBodyM
 export interface SearchFlightRequest {
   /** Catalog ID */
   catalog_id: string;
+  limit?: number | undefined;
 }
-export type SearchFlightResponseBodyMap = { [key: string]: unknown | undefined };
-export type SearchFlightResponse = SearchFlightResponseBodyMap;
+export type SearchFlightResponseSummaryTotalFlights =
+  GetCatalogDiagnosticsResponseSummaryTotalProducts;
+export interface SearchFlightResponseSummary {
+  total_flights?: GetCatalogDiagnosticsResponseSummaryTotalProducts | undefined;
+}
+export interface SearchFlightResponsePaging {
+  next_link?: string | undefined;
+  next_link_body?: string | undefined;
+}
+export interface SearchFlightResponseFlightsItemFlightPrice {
+  value?: string | undefined;
+  currency?: string | undefined;
+}
+export type SearchFlightResponseFlightsItemFlightMainMediaTagsList = Array<string>;
+export interface SearchFlightResponseFlightsItemFlightMainMedia {
+  url?: string | undefined;
+  tags?: SearchFlightResponseFlightsItemFlightMainMediaTagsList | undefined;
+}
+export type SearchFlightResponseFlightsItemFlightIconMedia =
+  GetCreativesResponseCreativesItemCreativeWebViewProperties;
+export type SearchFlightResponseFlightsItemFlightAdditionalMediaItem =
+  GetCreativesResponseCreativesItemCreativeWebViewProperties;
+export type SearchFlightResponseFlightsItemFlightAdditionalMediaList =
+  Array<GetCreativesResponseCreativesItemCreativeWebViewProperties>;
+export interface SearchFlightResponseFlightsItemFlightIosAppLink {
+  url?: string | undefined;
+  app_store_id?: string | undefined;
+  app_name?: string | undefined;
+}
+export interface SearchFlightResponseFlightsItemFlightAndroidAppLink {
+  url?: string | undefined;
+  package?: string | undefined;
+  app_name?: string | undefined;
+}
+export interface SearchFlightResponseFlightsItemFlight {
+  id?: string | undefined;
+  external_id?: string | undefined;
+  catalog_id?: string | undefined;
+  created_at?: string | undefined;
+  updated_at?: string | undefined;
+  origin_airport_code?: string | undefined;
+  destination_airport_code?: string | undefined;
+  link?: string | undefined;
+  description?: string | undefined;
+  price?: SearchFlightResponseFlightsItemFlightPrice | undefined;
+  main_media?: SearchFlightResponseFlightsItemFlightMainMedia | undefined;
+  icon_media?: GetCreativesResponseCreativesItemCreativeWebViewProperties | undefined;
+  additional_media?: SearchFlightResponseFlightsItemFlightAdditionalMediaList | undefined;
+  origin_city?: string | undefined;
+  destination_city?: string | undefined;
+  ios_app_link?: SearchFlightResponseFlightsItemFlightIosAppLink | undefined;
+  android_app_link?: SearchFlightResponseFlightsItemFlightAndroidAppLink | undefined;
+  custom_labels?: unknown | undefined;
+}
+export interface SearchFlightResponseFlightsItem {
+  sub_request_status?: string | undefined;
+  flight?: SearchFlightResponseFlightsItemFlight | undefined;
+}
+export type SearchFlightResponseFlightsList = Array<SearchFlightResponseFlightsItem>;
+export interface SearchFlightResponse {
+  request_status?: string | undefined;
+  request_id?: string | undefined;
+  summary?: SearchFlightResponseSummary | undefined;
+  paging?: SearchFlightResponsePaging | undefined;
+  flights?: SearchFlightResponseFlightsList | undefined;
+}
 export interface SearchHotelRequest {
   /** Catalog ID */
   catalog_id: string;
+  limit?: number | undefined;
 }
-export type SearchHotelResponseBodyMap = { [key: string]: unknown | undefined };
-export type SearchHotelResponse = SearchHotelResponseBodyMap;
+export type SearchHotelResponseSummaryTotalProducts =
+  GetCatalogDiagnosticsResponseSummaryTotalProducts;
+export type SearchHotelResponseSummary = GetCatalogDiagnosticsResponseSummary;
+export type SearchHotelResponsePaging = SearchFlightResponsePaging;
+export type SearchHotelResponseProductsItemProductMainMediaTagsList = Array<string>;
+export interface SearchHotelResponseProductsItemProductMainMedia {
+  url?: string | undefined;
+  tags?: SearchHotelResponseProductsItemProductMainMediaTagsList | undefined;
+}
+export type SearchHotelResponseProductsItemProductAdditionalMediaItemTagsList = Array<string>;
+export interface SearchHotelResponseProductsItemProductAdditionalMediaItem {
+  url?: string | undefined;
+  tags?: SearchHotelResponseProductsItemProductAdditionalMediaItemTagsList | undefined;
+}
+export type SearchHotelResponseProductsItemProductAdditionalMediaList =
+  Array<SearchHotelResponseProductsItemProductAdditionalMediaItem>;
+export interface SearchHotelResponseProductsItemProductAddress {
+  line?: string | undefined;
+  line2?: string | undefined;
+  locality?: string | undefined;
+  postal_code?: string | undefined;
+  region?: string | undefined;
+  country_code?: string | undefined;
+  line1?: string | undefined;
+  country?: string | undefined;
+}
+export type SearchHotelResponseProductsItemProductPrice =
+  SearchFlightResponseFlightsItemFlightPrice;
+export type SearchHotelResponseProductsItemProductSalePrice =
+  SearchFlightResponseFlightsItemFlightPrice;
+export type SearchHotelResponseProductsItemProductNeighborhoodsList = Array<string>;
+export interface SearchHotelResponseProductsItemProductGeographicCoordinates {
+  longitude?: number | undefined;
+  latitude?: number | undefined;
+}
+export interface SearchHotelResponseProductsItemProductGuestRatings {
+  rating_system?: string | undefined;
+  score?: string | undefined;
+  max_score?: string | undefined;
+  number_of_reviewers?: string | undefined;
+}
+export type SearchHotelResponseProductsItemProductIosAppLink =
+  SearchFlightResponseFlightsItemFlightIosAppLink;
+export type SearchHotelResponseProductsItemProductAndroidAppLink =
+  SearchFlightResponseFlightsItemFlightAndroidAppLink;
+export interface SearchHotelResponseProductsItemProduct {
+  id?: string | undefined;
+  external_id?: string | undefined;
+  created_at?: string | undefined;
+  updated_at?: string | undefined;
+  catalog_id?: string | undefined;
+  name?: string | undefined;
+  description?: string | undefined;
+  link?: string | undefined;
+  mobile_link?: string | undefined;
+  main_media?: SearchHotelResponseProductsItemProductMainMedia | undefined;
+  additional_media?: SearchHotelResponseProductsItemProductAdditionalMediaList | undefined;
+  address?: SearchHotelResponseProductsItemProductAddress | undefined;
+  price?: SearchFlightResponseFlightsItemFlightPrice | undefined;
+  sale_price?: SearchFlightResponseFlightsItemFlightPrice | undefined;
+  neighborhoods?: SearchHotelResponseProductsItemProductNeighborhoodsList | undefined;
+  geographic_coordinates?: SearchHotelResponseProductsItemProductGeographicCoordinates | undefined;
+  guest_ratings?: SearchHotelResponseProductsItemProductGuestRatings | undefined;
+  star_rating?: string | undefined;
+  ios_app_link?: SearchFlightResponseFlightsItemFlightIosAppLink | undefined;
+  android_app_link?: SearchFlightResponseFlightsItemFlightAndroidAppLink | undefined;
+  loyalty_program?: string | undefined;
+  custom_labels?: unknown | undefined;
+  activity?: string | undefined;
+  brand?: string | undefined;
+}
+export interface SearchHotelResponseProductsItem {
+  sub_request_status?: string | undefined;
+  product?: SearchHotelResponseProductsItemProduct | undefined;
+}
+export type SearchHotelResponseProductsList = Array<SearchHotelResponseProductsItem>;
+export interface SearchHotelResponse {
+  request_status?: string | undefined;
+  request_id?: string | undefined;
+  summary?: GetCatalogDiagnosticsResponseSummary | undefined;
+  paging?: SearchFlightResponsePaging | undefined;
+  products?: SearchHotelResponseProductsList | undefined;
+}
 export interface SearchProductRequest {
   /** Catalog ID */
   catalog_id: string;
+  limit?: number | undefined;
 }
-export type SearchProductResponseBodyMap = { [key: string]: unknown | undefined };
-export type SearchProductResponse = SearchProductResponseBodyMap;
+export type SearchProductResponseSummaryTotalProducts =
+  GetCatalogDiagnosticsResponseSummaryTotalProducts;
+export type SearchProductResponseSummary = GetCatalogDiagnosticsResponseSummary;
+export type SearchProductResponsePaging = SearchFlightResponsePaging;
+export type SearchProductResponseProductsItemProductPrice =
+  SearchFlightResponseFlightsItemFlightPrice;
+export type SearchProductResponseProductsItemProductSalePrice =
+  SearchFlightResponseFlightsItemFlightPrice;
+export type SearchProductResponseProductsItemProductAdditionalMediaItem =
+  GetCreativesResponseCreativesItemCreativeWebViewProperties;
+export type SearchProductResponseProductsItemProductAdditionalMediaList =
+  Array<GetCreativesResponseCreativesItemCreativeWebViewProperties>;
+export interface SearchProductResponseProductsItemProduct {
+  id?: string | undefined;
+  external_id?: string | undefined;
+  catalog_id?: string | undefined;
+  title?: string | undefined;
+  description?: string | undefined;
+  link?: string | undefined;
+  image_link?: string | undefined;
+  availability?: string | undefined;
+  google_product_category?: string | undefined;
+  product_type?: string | undefined;
+  brand?: string | undefined;
+  gtin?: string | undefined;
+  mpn?: string | undefined;
+  condition?: string | undefined;
+  age_group?: string | undefined;
+  color?: string | undefined;
+  gender?: string | undefined;
+  size?: string | undefined;
+  item_group_id?: string | undefined;
+  custom_label_0?: string | undefined;
+  price?: SearchFlightResponseFlightsItemFlightPrice | undefined;
+  sale_price?: SearchFlightResponseFlightsItemFlightPrice | undefined;
+  created_at?: string | undefined;
+  updated_at?: string | undefined;
+  additional_media?: SearchProductResponseProductsItemProductAdditionalMediaList | undefined;
+}
+export interface SearchProductResponseProductsItem {
+  sub_request_status?: string | undefined;
+  product?: SearchProductResponseProductsItemProduct | undefined;
+}
+export type SearchProductResponseProductsList = Array<SearchProductResponseProductsItem>;
+export interface SearchProductResponse {
+  request_status?: string | undefined;
+  request_id?: string | undefined;
+  summary?: GetCatalogDiagnosticsResponseSummary | undefined;
+  paging?: SearchFlightResponsePaging | undefined;
+  products?: SearchProductResponseProductsList | undefined;
+}
 export type SearchProductFeedRequestFilterANDItemELIGIBLEADTYPE =
   CreateProductSetRequestProductSetsItemFilterAVAILABILITY;
 export type SearchProductFeedRequestFilterANDItemPRODUCTSETID =
@@ -8044,6 +8624,104 @@ export interface UpdateDynamicTemplateResponse {
   request_id?: string | undefined;
   dynamic_templates?: UpdateDynamicTemplateResponseDynamicTemplatesList | undefined;
 }
+/** A list of the questions in the form. */
+export type UpdateLeadGenerationFormRequestLeadGenerationFormsItemFormFieldsList =
+  Array<LeadGenerationFormField>;
+export interface UpdateLeadGenerationFormRequestLeadGenerationFormsItem {
+  id?: string | undefined;
+  ad_account_id?: string | undefined;
+  /** Lead generation form name. */
+  name?: string | undefined;
+  /** URL that points to your brand's Privacy Policy. A link to this page will appear on the confirmation screen before the user submits their entries. */
+  privacy_policy_url?: string | undefined;
+  /** A description of the lead generation form. This appears on the form before its question fields. */
+  description?: string | undefined;
+  /** The title of the lead generation form. This appears on the form before its question fields. */
+  title?: string | undefined;
+  /** A list of the questions in the form. */
+  form_fields?: UpdateLeadGenerationFormRequestLeadGenerationFormsItemFormFieldsList | undefined;
+  /** The type of form to show to the user. */
+  strategy_type?: string | undefined;
+  /** The status of the form. Archived forms are hidden in Ads Manager, but they are not deleted. */
+  status?: string | undefined;
+  /** An object that describes that legal disclosures in the form. */
+  legal_disclosures?: LeadGenerationFormLegalDisclosures | undefined;
+  /** Media ID of the form's banner image. */
+  banner_media_id?: unknown | undefined;
+  /** End page properties which show after form submission. */
+  end_page_properties?: unknown | undefined;
+  /** The end page that shows after form submission when the form does not use Preferred Choice Options. */
+  default_end_page?: unknown | undefined;
+  /** The end page that shows after the user selects a PREFERRED option. */
+  preferred_lead_end_page?: unknown | undefined;
+  /** The end page that shows after the user selects a NOT_PREFERRED option. */
+  non_preferred_lead_end_page?: unknown | undefined;
+  /** The end page that shows after the user selects a DISQUALIFIED option. No lead is created for these users. */
+  disqualified_lead_end_page?: unknown | undefined;
+  /** How the form decides which question to show next. */
+  logic_type?: unknown | undefined;
+}
+export type UpdateLeadGenerationFormRequestLeadGenerationFormsList =
+  Array<UpdateLeadGenerationFormRequestLeadGenerationFormsItem>;
+export interface UpdateLeadGenerationFormRequest {
+  /** The ID of the Ad Account */
+  ad_account_id: string;
+  lead_generation_forms?: UpdateLeadGenerationFormRequestLeadGenerationFormsList | undefined;
+}
+/** A list of the questions in the form. */
+export type UpdateLeadGenerationFormResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsList =
+  Array<LeadGenerationFormField>;
+export interface UpdateLeadGenerationFormResponseLeadGenerationFormsItemLeadGenerationForm {
+  id?: string | undefined;
+  updated_at?: string | undefined;
+  created_at?: string | undefined;
+  /** Lead generation form name. */
+  name?: string | undefined;
+  ad_account_id?: string | undefined;
+  /** URL that points to your brand's Privacy Policy. A link to this page will appear on the confirmation screen before the user submits their entries. */
+  privacy_policy_url?: string | undefined;
+  /** A description of the lead generation form. This appears on the form before its question fields. */
+  description?: string | undefined;
+  /** The title of the lead generation form. This appears on the form before its question fields. */
+  title?: string | undefined;
+  /** A list of the questions in the form. */
+  form_fields?:
+    | UpdateLeadGenerationFormResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsList
+    | undefined;
+  /** The type of form to show to the user. */
+  strategy_type?: string | undefined;
+  /** The status of the form. Archived forms are hidden in Ads Manager, but they are not deleted. */
+  status?: string | undefined;
+  /** An object that describes that legal disclosures in the form. */
+  legal_disclosures?: LeadGenerationFormLegalDisclosures | undefined;
+  /** Media ID of the form's banner image. */
+  banner_media_id?: unknown | undefined;
+  /** End page properties which show after form submission. */
+  end_page_properties?: unknown | undefined;
+  /** The end page that shows after form submission when the form does not use Preferred Choice Options. */
+  default_end_page?: unknown | undefined;
+  /** The end page that shows after the user selects a PREFERRED option. */
+  preferred_lead_end_page?: unknown | undefined;
+  /** The end page that shows after the user selects a NOT_PREFERRED option. */
+  non_preferred_lead_end_page?: unknown | undefined;
+  /** The end page that shows after the user selects a DISQUALIFIED option. No lead is created for these users. */
+  disqualified_lead_end_page?: unknown | undefined;
+  /** How the form decides which question to show next. */
+  logic_type?: unknown | undefined;
+}
+export interface UpdateLeadGenerationFormResponseLeadGenerationFormsItem {
+  sub_request_status?: string | undefined;
+  lead_generation_form?:
+    | UpdateLeadGenerationFormResponseLeadGenerationFormsItemLeadGenerationForm
+    | undefined;
+}
+export type UpdateLeadGenerationFormResponseLeadGenerationFormsList =
+  Array<UpdateLeadGenerationFormResponseLeadGenerationFormsItem>;
+export interface UpdateLeadGenerationFormResponse {
+  request_status?: string | undefined;
+  request_id?: string | undefined;
+  lead_generation_forms?: UpdateLeadGenerationFormResponseLeadGenerationFormsList | undefined;
+}
 export interface UpdatePixelAdAccountLevelRequestPixelsItem {
   /** ID of the Pixel */
   id?: string | undefined;
@@ -8154,12 +8832,12 @@ export interface UpdateProductFeedRequest {
 }
 /** Json configuration which defines the schedule for fetching the product feed */
 export type UpdateProductFeedResponseProductFeedsItemProductFeedSchedule =
-  GetProductFeedResponseProductFeedsItemProductFeedSchedule;
+  CreateProductFeedResponseProductFeedsItemProductFeedSchedule;
 export type UpdateProductFeedResponseProductFeedsItemProductFeed =
-  GetProductFeedResponseProductFeedsItemProductFeed;
-export type UpdateProductFeedResponseProductFeedsItem = GetProductFeedResponseProductFeedsItem;
+  CreateProductFeedResponseProductFeedsItemProductFeed;
+export type UpdateProductFeedResponseProductFeedsItem = CreateProductFeedResponseProductFeedsItem;
 export type UpdateProductFeedResponseProductFeedsList =
-  Array<GetProductFeedResponseProductFeedsItem>;
+  Array<CreateProductFeedResponseProductFeedsItem>;
 export interface UpdateProductFeedResponse {
   request_status?: string | undefined;
   request_id?: string | undefined;
@@ -8324,8 +9002,8 @@ export const audienceSizeByAdSquadSpec: API.OperationMethod<
   AudienceSizeByAdSquadSpecError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4353, __c136, 1) as any as S.Schema<AudienceSizeByAdSquadSpecRequest>,
-  output: __S(4387, __c137, 3) as any as S.Schema<AudienceSizeByAdSquadSpecResponse>,
+  input: __S(4449, __c139, 1) as any as S.Schema<AudienceSizeByAdSquadSpecRequest>,
+  output: __S(4483, __c140, 3) as any as S.Schema<AudienceSizeByAdSquadSpecResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8342,8 +9020,8 @@ export const audienceSizeByTargetingSpec: API.OperationMethod<
   AudienceSizeByTargetingSpecError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<AudienceSizeByTargetingSpecRequest>,
-  output: __S(4387, __c137, 3) as any as S.Schema<AudienceSizeByTargetingSpecResponse>,
+  input: __S(5312, __c166, 0) as any as S.Schema<AudienceSizeByTargetingSpecRequest>,
+  output: __S(4483, __c140, 3) as any as S.Schema<AudienceSizeByTargetingSpecResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8360,8 +9038,8 @@ export const bidEstimateByAdSquad: API.OperationMethod<
   BidEstimateByAdSquadError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<BidEstimateByAdSquadRequest>,
-  output: __S(5634, __c176, 2) as any as S.Schema<BidEstimateByAdSquadResponse>,
+  input: __S(5984, __c187, 0) as any as S.Schema<BidEstimateByAdSquadRequest>,
+  output: __S(5986, __c187, 2) as any as S.Schema<BidEstimateByAdSquadResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8378,14 +9056,32 @@ export const bidEstimateByTargetingSpec: API.OperationMethod<
   BidEstimateByTargetingSpecError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5987, __c187, 3) as any as S.Schema<BidEstimateByTargetingSpecRequest>,
-  output: __S(5989, __c187, 5) as any as S.Schema<BidEstimateByTargetingSpecResponse>,
+  input: __S(6371, __c199, 3) as any as S.Schema<BidEstimateByTargetingSpecRequest>,
+  output: __S(6373, __c199, 5) as any as S.Schema<BidEstimateByTargetingSpecResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "BidEstimateByTargetingSpec",
+}));
+
+export type CancelDeleteJobError = SnapchatOpError;
+/** Cancel an Orphans Delete Job Only a job using "mode":"ORPHANS" can be cancelled, a job using "mode":"EXPLICIT" cannot be cancelled. */
+export const cancelDeleteJob: API.OperationMethod<
+  CancelDeleteJobRequest,
+  CancelDeleteJobResponse,
+  CancelDeleteJobError,
+  SnapchatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6976, __c218, 0) as any as S.Schema<CancelDeleteJobRequest>,
+  output: __S(6977, __c218, 1) as any as S.Schema<CancelDeleteJobResponse>,
+  errors: [],
+  serviceErrors: SnapchatServiceErrors,
+  protocol: SnapchatAdsProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CancelDeleteJob",
 }));
 
 export type CheckTargetCostError = SnapchatOpError;
@@ -8396,8 +9092,8 @@ export const checkTargetCost: API.OperationMethod<
   CheckTargetCostError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6624, __c207, 0) as any as S.Schema<CheckTargetCostRequest>,
-  output: __S(6626, __c207, 2) as any as S.Schema<CheckTargetCostResponse>,
+  input: __S(7424, __c232, 0) as any as S.Schema<CheckTargetCostRequest>,
+  output: __S(7426, __c232, 2) as any as S.Schema<CheckTargetCostResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8414,8 +9110,8 @@ export const claimMediaByAdCode: API.OperationMethod<
   ClaimMediaByAdCodeError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<ClaimMediaByAdCodeRequest>,
-  output: __S(7041, __c220, 1) as any as S.Schema<ClaimMediaByAdCodeResponse>,
+  input: __S(7904, __c247, 0) as any as S.Schema<ClaimMediaByAdCodeRequest>,
+  output: __S(7905, __c247, 1) as any as S.Schema<ClaimMediaByAdCodeResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8432,8 +9128,8 @@ export const claimMediaBySnapReference: API.OperationMethod<
   ClaimMediaBySnapReferenceError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7552, __c236, 0) as any as S.Schema<ClaimMediaBySnapReferenceRequest>,
-  output: __S(7584, __c237, 0) as any as S.Schema<ClaimMediaBySnapReferenceResponse>,
+  input: __S(8384, __c262, 0) as any as S.Schema<ClaimMediaBySnapReferenceRequest>,
+  output: __S(8416, __c263, 0) as any as S.Schema<ClaimMediaBySnapReferenceResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8450,8 +9146,8 @@ export const combineSnaps: API.OperationMethod<
   CombineSnapsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8000, __c250, 0) as any as S.Schema<CombineSnapsRequest>,
-  output: __S(7584, __c237, 0) as any as S.Schema<CombineSnapsResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<CombineSnapsRequest>,
+  output: __S(8416, __c263, 0) as any as S.Schema<CombineSnapsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8468,8 +9164,8 @@ export const copyMedia: API.OperationMethod<
   CopyMediaError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(98, __c3, 2) as any as S.Schema<CopyMediaRequest>,
-  output: __S(103, __c3, 7) as any as S.Schema<CopyMediaResponse>,
+  input: __S(514, __c16, 2) as any as S.Schema<CopyMediaRequest>,
+  output: __S(519, __c16, 7) as any as S.Schema<CopyMediaResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8486,8 +9182,8 @@ export const createAd: API.OperationMethod<
   CreateAdError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(484, __c15, 4) as any as S.Schema<CreateAdRequest>,
-  output: __S(488, __c15, 8) as any as S.Schema<CreateAdResponse>,
+  input: __S(900, __c28, 4) as any as S.Schema<CreateAdRequest>,
+  output: __S(904, __c28, 8) as any as S.Schema<CreateAdResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8504,8 +9200,8 @@ export const createAdAccount: API.OperationMethod<
   CreateAdAccountError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(994, __c31, 2) as any as S.Schema<CreateAdAccountRequest>,
-  output: __S(1027, __c32, 3) as any as S.Schema<CreateAdAccountResponse>,
+  input: __S(1378, __c43, 2) as any as S.Schema<CreateAdAccountRequest>,
+  output: __S(1411, __c44, 3) as any as S.Schema<CreateAdAccountResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8522,8 +9218,8 @@ export const createAdAccountRole: API.OperationMethod<
   CreateAdAccountRoleError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1378, __c43, 2) as any as S.Schema<CreateAdAccountRoleRequest>,
-  output: __S(1440, __c45, 0) as any as S.Schema<CreateAdAccountRoleResponse>,
+  input: __S(1794, __c56, 2) as any as S.Schema<CreateAdAccountRoleRequest>,
+  output: __S(1856, __c58, 0) as any as S.Schema<CreateAdAccountRoleResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8540,8 +9236,8 @@ export const createAdSquad: API.OperationMethod<
   CreateAdSquadError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1829, __c57, 5) as any as S.Schema<CreateAdSquadRequest>,
-  output: __S(1834, __c57, 10) as any as S.Schema<CreateAdSquadResponse>,
+  input: __S(2245, __c70, 5) as any as S.Schema<CreateAdSquadRequest>,
+  output: __S(2250, __c70, 10) as any as S.Schema<CreateAdSquadResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8551,15 +9247,15 @@ export const createAdSquad: API.OperationMethod<
 }));
 
 export type CreateAdSquadOutcomeEstimateError = SnapchatOpError;
-/** Create an Ad Squad Outcome Request > The above command returns JSON structured like this: Show moreU+25BC */
+/** Create an Ad Squad Outcome Request > The above command returns JSON structured like this: */
 export const createAdSquadOutcomeEstimate: API.OperationMethod<
   CreateAdSquadOutcomeEstimateRequest,
   CreateAdSquadOutcomeEstimateResponse,
   CreateAdSquadOutcomeEstimateError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2343, __c73, 7) as any as S.Schema<CreateAdSquadOutcomeEstimateRequest>,
-  output: __S(2348, __c73, 12) as any as S.Schema<CreateAdSquadOutcomeEstimateResponse>,
+  input: __S(2695, __c84, 7) as any as S.Schema<CreateAdSquadOutcomeEstimateRequest>,
+  output: __S(2700, __c84, 12) as any as S.Schema<CreateAdSquadOutcomeEstimateResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8576,8 +9272,8 @@ export const createAppCustomConversion: API.OperationMethod<
   CreateAppCustomConversionError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<CreateAppCustomConversionRequest>,
-  output: __S(2848, __c89, 0) as any as S.Schema<CreateAppCustomConversionResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<CreateAppCustomConversionRequest>,
+  output: __S(3168, __c99, 0) as any as S.Schema<CreateAppCustomConversionResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8594,8 +9290,8 @@ export const createAudienceSegment: API.OperationMethod<
   CreateAudienceSegmentError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3203, __c100, 3) as any as S.Schema<CreateAudienceSegmentRequest>,
-  output: __S(3236, __c101, 4) as any as S.Schema<CreateAudienceSegmentResponse>,
+  input: __S(3587, __c112, 3) as any as S.Schema<CreateAudienceSegmentRequest>,
+  output: __S(3620, __c113, 4) as any as S.Schema<CreateAudienceSegmentResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8612,8 +9308,8 @@ export const createAutomatedRule: API.OperationMethod<
   CreateAutomatedRuleError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3621, __c113, 5) as any as S.Schema<CreateAutomatedRuleRequest>,
-  output: __S(3623, __c113, 7) as any as S.Schema<CreateAutomatedRuleResponse>,
+  input: __S(4069, __c127, 5) as any as S.Schema<CreateAutomatedRuleRequest>,
+  output: __S(4071, __c127, 7) as any as S.Schema<CreateAutomatedRuleResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8630,8 +9326,8 @@ export const createBillingCenter: API.OperationMethod<
   CreateBillingCenterError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4002, __c125, 2) as any as S.Schema<CreateBillingCenterRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<CreateBillingCenterResponse>,
+  input: __S(4578, __c143, 2) as any as S.Schema<CreateBillingCenterRequest>,
+  output: __S(4608, __c144, 0) as any as S.Schema<CreateBillingCenterResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8648,8 +9344,8 @@ export const createCampaign: API.OperationMethod<
   CreateCampaignError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4482, __c140, 2) as any as S.Schema<CreateCampaignRequest>,
-  output: __S(4486, __c140, 6) as any as S.Schema<CreateCampaignResponse>,
+  input: __S(4802, __c150, 2) as any as S.Schema<CreateCampaignRequest>,
+  output: __S(4806, __c150, 6) as any as S.Schema<CreateCampaignResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8666,8 +9362,8 @@ export const createCatalog: API.OperationMethod<
   CreateCatalogError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4546, __c142, 2) as any as S.Schema<CreateCatalogRequest>,
-  output: __S(4576, __c143, 0) as any as S.Schema<CreateCatalogResponse>,
+  input: __S(4866, __c152, 2) as any as S.Schema<CreateCatalogRequest>,
+  output: __S(4896, __c153, 0) as any as S.Schema<CreateCatalogResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8684,8 +9380,8 @@ export const createCatalogRole: API.OperationMethod<
   CreateCatalogRoleError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4642, __c145, 2) as any as S.Schema<CreateCatalogRoleRequest>,
-  output: __S(4646, __c145, 6) as any as S.Schema<CreateCatalogRoleResponse>,
+  input: __S(4962, __c155, 2) as any as S.Schema<CreateCatalogRoleRequest>,
+  output: __S(4966, __c155, 6) as any as S.Schema<CreateCatalogRoleResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8702,8 +9398,8 @@ export const createCreative: API.OperationMethod<
   CreateCreativeError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4683, __c146, 11) as any as S.Schema<CreateCreativeRequest>,
-  output: __S(4689, __c146, 17) as any as S.Schema<CreateCreativeResponse>,
+  input: __S(5004, __c156, 12) as any as S.Schema<CreateCreativeRequest>,
+  output: __S(5010, __c156, 18) as any as S.Schema<CreateCreativeResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8720,8 +9416,8 @@ export const createCreativeElements: API.OperationMethod<
   CreateCreativeElementsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4770, __c149, 2) as any as S.Schema<CreateCreativeElementsRequest>,
-  output: __S(4774, __c149, 6) as any as S.Schema<CreateCreativeElementsResponse>,
+  input: __S(5090, __c159, 2) as any as S.Schema<CreateCreativeElementsRequest>,
+  output: __S(5094, __c159, 6) as any as S.Schema<CreateCreativeElementsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8730,16 +9426,34 @@ export const createCreativeElements: API.OperationMethod<
   span: "CreateCreativeElements",
 }));
 
+export type CreateDeleteJobError = SnapchatOpError;
+/** Deleting multiple Creatives - Asynchronous The asynchronous delete request can be used to delete batches of up to 1,000 creatives in the same Ad Account, or all creatives that aren't part of of an ad. This request requires an Idempotency-Key in the header, the idempotency key is a random UUID. The key lets the API recognize retries of the same logical submission: if a client times out and resends the request with the same key, the API returns the existing job instead of starting another one. This helps prevent duplicate or unintended deletion work. The key is scoped to the Ad Account and operation, so using the same key for a different account or operation does not collide. Use a new key for each new job, do not reuse a key with a different request body; the API rejects that request because the key already identifies the original submission. */
+export const createDeleteJob: API.OperationMethod<
+  CreateDeleteJobRequest,
+  CreateDeleteJobResponse,
+  CreateDeleteJobError,
+  SnapchatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5120, __c160, 0) as any as S.Schema<CreateDeleteJobRequest>,
+  output: __S(5121, __c160, 1) as any as S.Schema<CreateDeleteJobResponse>,
+  errors: [],
+  serviceErrors: SnapchatServiceErrors,
+  protocol: SnapchatAdsProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDeleteJob",
+}));
+
 export type CreateDynamicTemplateError = SnapchatOpError;
-/** Create Dynamic Template > The above command returns JSON structured like this: Show moreU+25BC This request creates a Dynamic Template. */
+/** Create Dynamic Template > The above command returns JSON structured like this: This request creates a Dynamic Template. */
 export const createDynamicTemplate: API.OperationMethod<
   CreateDynamicTemplateRequest,
   CreateDynamicTemplateResponse,
   CreateDynamicTemplateError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4804, __c150, 4) as any as S.Schema<CreateDynamicTemplateRequest>,
-  output: __S(4808, __c150, 8) as any as S.Schema<CreateDynamicTemplateResponse>,
+  input: __S(5156, __c161, 4) as any as S.Schema<CreateDynamicTemplateRequest>,
+  output: __S(5160, __c161, 8) as any as S.Schema<CreateDynamicTemplateResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8756,8 +9470,8 @@ export const createEventDetailsEntity: API.OperationMethod<
   CreateEventDetailsEntityError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<CreateEventDetailsEntityRequest>,
-  output: __S(4899, __c153, 3) as any as S.Schema<CreateEventDetailsEntityResponse>,
+  input: __S(5216, __c163, 0) as any as S.Schema<CreateEventDetailsEntityRequest>,
+  output: __S(5251, __c164, 3) as any as S.Schema<CreateEventDetailsEntityResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8774,8 +9488,8 @@ export const createFeedUpload: API.OperationMethod<
   CreateFeedUploadError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4930, __c154, 2) as any as S.Schema<CreateFeedUploadRequest>,
-  output: __S(4934, __c154, 6) as any as S.Schema<CreateFeedUploadResponse>,
+  input: __S(5282, __c165, 2) as any as S.Schema<CreateFeedUploadRequest>,
+  output: __S(5286, __c165, 6) as any as S.Schema<CreateFeedUploadResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8792,8 +9506,8 @@ export const createInteractionZone: API.OperationMethod<
   CreateInteractionZoneError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4964, __c155, 4) as any as S.Schema<CreateInteractionZoneRequest>,
-  output: __S(4971, __c155, 11) as any as S.Schema<CreateInteractionZoneResponse>,
+  input: __S(5348, __c167, 4) as any as S.Schema<CreateInteractionZoneRequest>,
+  output: __S(5355, __c167, 11) as any as S.Schema<CreateInteractionZoneResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8810,8 +9524,8 @@ export const createLeadGenReport: API.OperationMethod<
   CreateLeadGenReportError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<CreateLeadGenReportRequest>,
-  output: __S(5027, __c157, 3) as any as S.Schema<CreateLeadGenReportResponse>,
+  input: __S(5376, __c168, 0) as any as S.Schema<CreateLeadGenReportRequest>,
+  output: __S(5440, __c170, 0) as any as S.Schema<CreateLeadGenReportResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8828,8 +9542,8 @@ export const createMedia: API.OperationMethod<
   CreateMediaError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5090, __c159, 2) as any as S.Schema<CreateMediaRequest>,
-  output: __S(5094, __c159, 6) as any as S.Schema<CreateMediaResponse>,
+  input: __S(5474, __c171, 2) as any as S.Schema<CreateMediaRequest>,
+  output: __S(5478, __c171, 6) as any as S.Schema<CreateMediaResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8846,8 +9560,8 @@ export const createMember: API.OperationMethod<
   CreateMemberError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5122, __c160, 2) as any as S.Schema<CreateMemberRequest>,
-  output: __S(5155, __c161, 3) as any as S.Schema<CreateMemberResponse>,
+  input: __S(5506, __c172, 2) as any as S.Schema<CreateMemberRequest>,
+  output: __S(5539, __c173, 3) as any as S.Schema<CreateMemberResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8864,8 +9578,8 @@ export const createOrganizationRole: API.OperationMethod<
   CreateOrganizationRoleError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5186, __c162, 2) as any as S.Schema<CreateOrganizationRoleRequest>,
-  output: __S(5187, __c162, 3) as any as S.Schema<CreateOrganizationRoleResponse>,
+  input: __S(5570, __c174, 2) as any as S.Schema<CreateOrganizationRoleRequest>,
+  output: __S(5571, __c174, 3) as any as S.Schema<CreateOrganizationRoleResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8882,8 +9596,8 @@ export const createPixelCustomConversion: API.OperationMethod<
   CreatePixelCustomConversionError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<CreatePixelCustomConversionRequest>,
-  output: __S(2848, __c89, 0) as any as S.Schema<CreatePixelCustomConversionResponse>,
+  input: __S(5632, __c176, 0) as any as S.Schema<CreatePixelCustomConversionRequest>,
+  output: __S(3168, __c99, 0) as any as S.Schema<CreatePixelCustomConversionResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8900,8 +9614,8 @@ export const createProductFeed: API.OperationMethod<
   CreateProductFeedError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<CreateProductFeedRequest>,
-  output: __S(33, __c1, 1) as any as S.Schema<CreateProductFeedResponse>,
+  input: __S(5667, __c177, 3) as any as S.Schema<CreateProductFeedRequest>,
+  output: __S(5700, __c178, 4) as any as S.Schema<CreateProductFeedResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8918,8 +9632,8 @@ export const createProductSet: API.OperationMethod<
   CreateProductSetError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5314, __c166, 2) as any as S.Schema<CreateProductSetRequest>,
-  output: __S(5344, __c167, 0) as any as S.Schema<CreateProductSetResponse>,
+  input: __S(5730, __c179, 2) as any as S.Schema<CreateProductSetRequest>,
+  output: __S(5760, __c180, 0) as any as S.Schema<CreateProductSetResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8936,7 +9650,7 @@ export const createReservedForecast: API.OperationMethod<
   CreateReservedForecastError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<CreateReservedForecastRequest>,
+  input: __S(5888, __c184, 0) as any as S.Schema<CreateReservedForecastRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<CreateReservedForecastResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
@@ -8954,8 +9668,8 @@ export const deleteAd: API.OperationMethod<
   DeleteAdError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<DeleteAdRequest>,
-  output: __S(5536, __c173, 0) as any as S.Schema<DeleteAdResponse>,
+  input: __S(5920, __c185, 0) as any as S.Schema<DeleteAdRequest>,
+  output: __S(5952, __c186, 0) as any as S.Schema<DeleteAdResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8972,8 +9686,8 @@ export const deleteAdSquad: API.OperationMethod<
   DeleteAdSquadError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5568, __c174, 0) as any as S.Schema<DeleteAdSquadRequest>,
-  output: __S(5569, __c174, 1) as any as S.Schema<DeleteAdSquadResponse>,
+  input: __S(6016, __c188, 0) as any as S.Schema<DeleteAdSquadRequest>,
+  output: __S(6017, __c188, 1) as any as S.Schema<DeleteAdSquadResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -8990,8 +9704,8 @@ export const deleteAudienceSegment: API.OperationMethod<
   DeleteAudienceSegmentError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<DeleteAudienceSegmentRequest>,
-  output: __S(5601, __c175, 1) as any as S.Schema<DeleteAudienceSegmentResponse>,
+  input: __S(6048, __c189, 0) as any as S.Schema<DeleteAudienceSegmentRequest>,
+  output: __S(6049, __c189, 1) as any as S.Schema<DeleteAudienceSegmentResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9008,8 +9722,8 @@ export const deleteAutomatedRule: API.OperationMethod<
   DeleteAutomatedRuleError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<DeleteAutomatedRuleRequest>,
-  output: __S(5665, __c177, 1) as any as S.Schema<DeleteAutomatedRuleResponse>,
+  input: __S(6080, __c190, 0) as any as S.Schema<DeleteAutomatedRuleRequest>,
+  output: __S(6081, __c190, 1) as any as S.Schema<DeleteAutomatedRuleResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9026,8 +9740,8 @@ export const deleteCampaign: API.OperationMethod<
   DeleteCampaignError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<DeleteCampaignRequest>,
-  output: __S(5697, __c178, 1) as any as S.Schema<DeleteCampaignResponse>,
+  input: __S(6112, __c191, 0) as any as S.Schema<DeleteCampaignRequest>,
+  output: __S(6113, __c191, 1) as any as S.Schema<DeleteCampaignResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9044,14 +9758,50 @@ export const deleteCatalog: API.OperationMethod<
   DeleteCatalogError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<DeleteCatalogRequest>,
-  output: __S(5729, __c179, 1) as any as S.Schema<DeleteCatalogResponse>,
+  input: __S(6144, __c192, 0) as any as S.Schema<DeleteCatalogRequest>,
+  output: __S(6145, __c192, 1) as any as S.Schema<DeleteCatalogResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteCatalog",
+}));
+
+export type DeleteCreativeError = SnapchatOpError;
+/** Deleting a single Creative This request deletes a single Creative, if the Creative cannot be deleted because its in use, the request fails with the error code E36149. */
+export const deleteCreative: API.OperationMethod<
+  DeleteCreativeRequest,
+  DeleteCreativeResponse,
+  DeleteCreativeError,
+  SnapchatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6176, __c193, 0) as any as S.Schema<DeleteCreativeRequest>,
+  output: __S(6179, __c193, 3) as any as S.Schema<DeleteCreativeResponse>,
+  errors: [],
+  serviceErrors: SnapchatServiceErrors,
+  protocol: SnapchatAdsProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteCreative",
+}));
+
+export type DeleteCreativesError = SnapchatOpError;
+/** Deleting multiple Creatives This request deletes up to 50 specified creatives in one Ad Account, the creatives to be deleted are passed in a comma separated array. The response includes a result for each individual creative, if a creative couldn't be deleted the request_status returned will be PARTIAL, and each non-deleted creative will have its own error. If more than 50 Creative IDs are submitted via this request they will result in an error with the code E36151. */
+export const deleteCreatives: API.OperationMethod<
+  DeleteCreativesRequest,
+  DeleteCreativesResponse,
+  DeleteCreativesError,
+  SnapchatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6240, __c195, 0) as any as S.Schema<DeleteCreativesRequest>,
+  output: __S(6243, __c195, 3) as any as S.Schema<DeleteCreativesResponse>,
+  errors: [],
+  serviceErrors: SnapchatServiceErrors,
+  protocol: SnapchatAdsProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteCreatives",
 }));
 
 export type DeleteCustomConversionError = SnapchatOpError;
@@ -9062,8 +9812,8 @@ export const deleteCustomConversion: API.OperationMethod<
   DeleteCustomConversionError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<DeleteCustomConversionRequest>,
-  output: __S(5761, __c180, 1) as any as S.Schema<DeleteCustomConversionResponse>,
+  input: __S(6272, __c196, 0) as any as S.Schema<DeleteCustomConversionRequest>,
+  output: __S(6273, __c196, 1) as any as S.Schema<DeleteCustomConversionResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9080,8 +9830,8 @@ export const deleteEventDetailsEntity: API.OperationMethod<
   DeleteEventDetailsEntityError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<DeleteEventDetailsEntityRequest>,
-  output: __S(5536, __c173, 0) as any as S.Schema<DeleteEventDetailsEntityResponse>,
+  input: __S(6304, __c197, 0) as any as S.Schema<DeleteEventDetailsEntityRequest>,
+  output: __S(5952, __c186, 0) as any as S.Schema<DeleteEventDetailsEntityResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9098,8 +9848,8 @@ export const deleteMember: API.OperationMethod<
   DeleteMemberError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<DeleteMemberRequest>,
-  output: __S(5825, __c182, 1) as any as S.Schema<DeleteMemberResponse>,
+  input: __S(6336, __c198, 0) as any as S.Schema<DeleteMemberRequest>,
+  output: __S(6337, __c198, 1) as any as S.Schema<DeleteMemberResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9116,8 +9866,8 @@ export const deleteProductFeed: API.OperationMethod<
   DeleteProductFeedError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<DeleteProductFeedRequest>,
-  output: __S(5857, __c183, 1) as any as S.Schema<DeleteProductFeedResponse>,
+  input: __S(6400, __c200, 0) as any as S.Schema<DeleteProductFeedRequest>,
+  output: __S(6401, __c200, 1) as any as S.Schema<DeleteProductFeedResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9134,8 +9884,8 @@ export const deleteProductSet: API.OperationMethod<
   DeleteProductSetError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<DeleteProductSetRequest>,
-  output: __S(5889, __c184, 1) as any as S.Schema<DeleteProductSetResponse>,
+  input: __S(6432, __c201, 0) as any as S.Schema<DeleteProductSetRequest>,
+  output: __S(6433, __c201, 1) as any as S.Schema<DeleteProductSetResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9152,8 +9902,8 @@ export const deleteRole: API.OperationMethod<
   DeleteRoleError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<DeleteRoleRequest>,
-  output: __S(5921, __c185, 1) as any as S.Schema<DeleteRoleResponse>,
+  input: __S(6464, __c202, 0) as any as S.Schema<DeleteRoleRequest>,
+  output: __S(6465, __c202, 1) as any as S.Schema<DeleteRoleResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9170,8 +9920,8 @@ export const extractSnapId: API.OperationMethod<
   ExtractSnapIdError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<ExtractSnapIdRequest>,
-  output: __S(5953, __c186, 1) as any as S.Schema<ExtractSnapIdResponse>,
+  input: __S(6496, __c203, 0) as any as S.Schema<ExtractSnapIdRequest>,
+  output: __S(6497, __c203, 1) as any as S.Schema<ExtractSnapIdResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9188,8 +9938,8 @@ export const fetchAds: API.OperationMethod<
   FetchAdsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<FetchAdsRequest>,
-  output: __S(6017, __c188, 1) as any as S.Schema<FetchAdsResponse>,
+  input: __S(6528, __c204, 0) as any as S.Schema<FetchAdsRequest>,
+  output: __S(6529, __c204, 1) as any as S.Schema<FetchAdsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9206,8 +9956,8 @@ export const fetchAdSquads: API.OperationMethod<
   FetchAdSquadsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<FetchAdSquadsRequest>,
-  output: __S(6116, __c191, 4) as any as S.Schema<FetchAdSquadsResponse>,
+  input: __S(6624, __c207, 0) as any as S.Schema<FetchAdSquadsRequest>,
+  output: __S(6628, __c207, 4) as any as S.Schema<FetchAdSquadsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9224,8 +9974,8 @@ export const fetchAdSquadsUnderAdAccount: API.OperationMethod<
   FetchAdSquadsUnderAdAccountError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<FetchAdSquadsUnderAdAccountRequest>,
-  output: __S(6211, __c194, 3) as any as S.Schema<FetchAdSquadsUnderAdAccountResponse>,
+  input: __S(6688, __c209, 0) as any as S.Schema<FetchAdSquadsUnderAdAccountRequest>,
+  output: __S(6723, __c210, 3) as any as S.Schema<FetchAdSquadsUnderAdAccountResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9242,8 +9992,8 @@ export const fetchAdSquadsUnderCampaign: API.OperationMethod<
   FetchAdSquadsUnderCampaignError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<FetchAdSquadsUnderCampaignRequest>,
-  output: __S(6211, __c194, 3) as any as S.Schema<FetchAdSquadsUnderCampaignResponse>,
+  input: __S(6784, __c212, 0) as any as S.Schema<FetchAdSquadsUnderCampaignRequest>,
+  output: __S(6723, __c210, 3) as any as S.Schema<FetchAdSquadsUnderCampaignResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9260,8 +10010,8 @@ export const fetchCampaigns: API.OperationMethod<
   FetchCampaignsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6304, __c197, 0) as any as S.Schema<FetchCampaignsRequest>,
-  output: __S(6371, __c199, 3) as any as S.Schema<FetchCampaignsResponse>,
+  input: __S(6816, __c213, 0) as any as S.Schema<FetchCampaignsRequest>,
+  output: __S(6883, __c215, 3) as any as S.Schema<FetchCampaignsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9278,8 +10028,8 @@ export const fetchCampaignsUnderAdAccount: API.OperationMethod<
   FetchCampaignsUnderAdAccountError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6400, __c200, 0) as any as S.Schema<FetchCampaignsUnderAdAccountRequest>,
-  output: __S(6406, __c200, 6) as any as S.Schema<FetchCampaignsUnderAdAccountResponse>,
+  input: __S(6912, __c216, 0) as any as S.Schema<FetchCampaignsUnderAdAccountRequest>,
+  output: __S(6918, __c216, 6) as any as S.Schema<FetchCampaignsUnderAdAccountResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9296,8 +10046,8 @@ export const fetchChangeLogsForAd: API.OperationMethod<
   FetchChangeLogsForAdError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6464, __c202, 0) as any as S.Schema<FetchChangeLogsForAdRequest>,
-  output: __S(6469, __c202, 5) as any as S.Schema<FetchChangeLogsForAdResponse>,
+  input: __S(7040, __c220, 0) as any as S.Schema<FetchChangeLogsForAdRequest>,
+  output: __S(7045, __c220, 5) as any as S.Schema<FetchChangeLogsForAdResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9314,8 +10064,8 @@ export const fetchChangeLogsForAdsquad: API.OperationMethod<
   FetchChangeLogsForAdsquadError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6528, __c204, 0) as any as S.Schema<FetchChangeLogsForAdsquadRequest>,
-  output: __S(6533, __c204, 5) as any as S.Schema<FetchChangeLogsForAdsquadResponse>,
+  input: __S(7104, __c222, 0) as any as S.Schema<FetchChangeLogsForAdsquadRequest>,
+  output: __S(7109, __c222, 5) as any as S.Schema<FetchChangeLogsForAdsquadResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9325,15 +10075,15 @@ export const fetchChangeLogsForAdsquad: API.OperationMethod<
 }));
 
 export type FetchChangeLogsForCampaignError = SnapchatOpError;
-/** Fetch the change logs for a Campaign > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves the latest 50 changes to the Campaign entity. */
+/** Fetch the change logs for a Campaign > The above command returns JSON structured like this: This endpoint retrieves the latest 50 changes to the Campaign entity. */
 export const fetchChangeLogsForCampaign: API.OperationMethod<
   FetchChangeLogsForCampaignRequest,
   FetchChangeLogsForCampaignResponse,
   FetchChangeLogsForCampaignError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6560, __c205, 0) as any as S.Schema<FetchChangeLogsForCampaignRequest>,
-  output: __S(6566, __c205, 6) as any as S.Schema<FetchChangeLogsForCampaignResponse>,
+  input: __S(7136, __c223, 0) as any as S.Schema<FetchChangeLogsForCampaignRequest>,
+  output: __S(7142, __c223, 6) as any as S.Schema<FetchChangeLogsForCampaignResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9343,15 +10093,15 @@ export const fetchChangeLogsForCampaign: API.OperationMethod<
 }));
 
 export type FetchChangeLogsForCreativeError = SnapchatOpError;
-/** Fetch the change logs for a Creative > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves the latest 50 changes to the Creative entity. */
+/** Fetch the change logs for a Creative > The above command returns JSON structured like this: This endpoint retrieves the latest 50 changes to the Creative entity. */
 export const fetchChangeLogsForCreative: API.OperationMethod<
   FetchChangeLogsForCreativeRequest,
   FetchChangeLogsForCreativeResponse,
   FetchChangeLogsForCreativeError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c206, 0) as any as S.Schema<FetchChangeLogsForCreativeRequest>,
-  output: __S(6597, __c206, 5) as any as S.Schema<FetchChangeLogsForCreativeResponse>,
+  input: __S(7168, __c224, 0) as any as S.Schema<FetchChangeLogsForCreativeRequest>,
+  output: __S(7173, __c224, 5) as any as S.Schema<FetchChangeLogsForCreativeResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9368,8 +10118,8 @@ export const fetchChangeLogsForDynamicTemplate: API.OperationMethod<
   FetchChangeLogsForDynamicTemplateError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6656, __c208, 0) as any as S.Schema<FetchChangeLogsForDynamicTemplateRequest>,
-  output: __S(6660, __c208, 4) as any as S.Schema<FetchChangeLogsForDynamicTemplateResponse>,
+  input: __S(7200, __c225, 0) as any as S.Schema<FetchChangeLogsForDynamicTemplateRequest>,
+  output: __S(7204, __c225, 4) as any as S.Schema<FetchChangeLogsForDynamicTemplateResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9386,8 +10136,8 @@ export const fetchCreatives: API.OperationMethod<
   FetchCreativesError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6688, __c209, 0) as any as S.Schema<FetchCreativesRequest>,
-  output: __S(6694, __c209, 6) as any as S.Schema<FetchCreativesResponse>,
+  input: __S(7232, __c226, 0) as any as S.Schema<FetchCreativesRequest>,
+  output: __S(7238, __c226, 6) as any as S.Schema<FetchCreativesResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9404,8 +10154,8 @@ export const fetchLeadGenReport: API.OperationMethod<
   FetchLeadGenReportError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6720, __c210, 0) as any as S.Schema<FetchLeadGenReportRequest>,
-  output: __S(5027, __c157, 3) as any as S.Schema<FetchLeadGenReportResponse>,
+  input: __S(7264, __c227, 0) as any as S.Schema<FetchLeadGenReportRequest>,
+  output: __S(5440, __c170, 0) as any as S.Schema<FetchLeadGenReportResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9422,8 +10172,8 @@ export const fetchMedia: API.OperationMethod<
   FetchMediaError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6752, __c211, 0) as any as S.Schema<FetchMediaRequest>,
-  output: __S(6756, __c211, 4) as any as S.Schema<FetchMediaResponse>,
+  input: __S(7296, __c228, 0) as any as S.Schema<FetchMediaRequest>,
+  output: __S(7300, __c228, 4) as any as S.Schema<FetchMediaResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9440,8 +10190,8 @@ export const fetchMediaInAdAccount: API.OperationMethod<
   FetchMediaInAdAccountError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6784, __c212, 0) as any as S.Schema<FetchMediaInAdAccountRequest>,
-  output: __S(6788, __c212, 4) as any as S.Schema<FetchMediaInAdAccountResponse>,
+  input: __S(7328, __c229, 0) as any as S.Schema<FetchMediaInAdAccountRequest>,
+  output: __S(7332, __c229, 4) as any as S.Schema<FetchMediaInAdAccountResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9458,8 +10208,8 @@ export const getAd: API.OperationMethod<
   GetAdError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6816, __c213, 0) as any as S.Schema<GetAdRequest>,
-  output: __S(6851, __c214, 3) as any as S.Schema<GetAdResponse>,
+  input: __S(7360, __c230, 0) as any as S.Schema<GetAdRequest>,
+  output: __S(7395, __c231, 3) as any as S.Schema<GetAdResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9476,8 +10226,8 @@ export const getAdAccount: API.OperationMethod<
   GetAdAccountError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6880, __c215, 0) as any as S.Schema<GetAdAccountRequest>,
-  output: __S(6915, __c216, 3) as any as S.Schema<GetAdAccountResponse>,
+  input: __S(7456, __c233, 0) as any as S.Schema<GetAdAccountRequest>,
+  output: __S(7491, __c234, 3) as any as S.Schema<GetAdAccountResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9487,15 +10237,15 @@ export const getAdAccount: API.OperationMethod<
 }));
 
 export type GetAdAccountsError = SnapchatOpError;
-/** Get All Ad Accounts > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves all ad accounts for the specified Organization. */
+/** Get All Ad Accounts > The above command returns JSON structured like this: This endpoint retrieves all ad accounts for the specified Organization. */
 export const getAdAccounts: API.OperationMethod<
   GetAdAccountsRequest,
   GetAdAccountsResponse,
   GetAdAccountsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6944, __c217, 0) as any as S.Schema<GetAdAccountsRequest>,
-  output: __S(6915, __c216, 3) as any as S.Schema<GetAdAccountsResponse>,
+  input: __S(7520, __c235, 0) as any as S.Schema<GetAdAccountsRequest>,
+  output: __S(7491, __c234, 3) as any as S.Schema<GetAdAccountsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9512,8 +10262,8 @@ export const getAdAccountStats: API.OperationMethod<
   GetAdAccountStatsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6976, __c218, 0) as any as S.Schema<GetAdAccountStatsRequest>,
-  output: __S(6988, __c218, 12) as any as S.Schema<GetAdAccountStatsResponse>,
+  input: __S(7552, __c236, 0) as any as S.Schema<GetAdAccountStatsRequest>,
+  output: __S(7564, __c236, 12) as any as S.Schema<GetAdAccountStatsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9530,8 +10280,8 @@ export const getAdAccountStatsReport: API.OperationMethod<
   GetAdAccountStatsReportError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7008, __c219, 0) as any as S.Schema<GetAdAccountStatsReportRequest>,
-  output: __S(33, __c1, 1) as any as S.Schema<GetAdAccountStatsReportResponse>,
+  input: __S(7584, __c237, 0) as any as S.Schema<GetAdAccountStatsReportRequest>,
+  output: __S(5440, __c170, 0) as any as S.Schema<GetAdAccountStatsReportResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9541,15 +10291,15 @@ export const getAdAccountStatsReport: API.OperationMethod<
 }));
 
 export type GetAdSquadError = SnapchatOpError;
-/** Get a Specific Ad Squad > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves a specific ad squad. */
+/** Get a Specific Ad Squad > The above command returns JSON structured like this: This endpoint retrieves a specific ad squad. */
 export const getAdSquad: API.OperationMethod<
   GetAdSquadRequest,
   GetAdSquadResponse,
   GetAdSquadError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7072, __c221, 0) as any as S.Schema<GetAdSquadRequest>,
-  output: __S(7076, __c221, 4) as any as S.Schema<GetAdSquadResponse>,
+  input: __S(7616, __c238, 0) as any as S.Schema<GetAdSquadRequest>,
+  output: __S(7620, __c238, 4) as any as S.Schema<GetAdSquadResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9566,8 +10316,8 @@ export const getAdSquadStats: API.OperationMethod<
   GetAdSquadStatsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c222, 0) as any as S.Schema<GetAdSquadStatsRequest>,
-  output: __S(7109, __c222, 5) as any as S.Schema<GetAdSquadStatsResponse>,
+  input: __S(7648, __c239, 0) as any as S.Schema<GetAdSquadStatsRequest>,
+  output: __S(7653, __c239, 5) as any as S.Schema<GetAdSquadStatsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9584,8 +10334,8 @@ export const getAdStats: API.OperationMethod<
   GetAdStatsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7168, __c224, 0) as any as S.Schema<GetAdStatsRequest>,
-  output: __S(7200, __c225, 0) as any as S.Schema<GetAdStatsResponse>,
+  input: __S(7712, __c241, 0) as any as S.Schema<GetAdStatsRequest>,
+  output: __S(7744, __c242, 0) as any as S.Schema<GetAdStatsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9602,8 +10352,8 @@ export const getAdsUnderAdAccount: API.OperationMethod<
   GetAdsUnderAdAccountError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7232, __c226, 0) as any as S.Schema<GetAdsUnderAdAccountRequest>,
-  output: __S(7233, __c226, 1) as any as S.Schema<GetAdsUnderAdAccountResponse>,
+  input: __S(7776, __c243, 0) as any as S.Schema<GetAdsUnderAdAccountRequest>,
+  output: __S(7777, __c243, 1) as any as S.Schema<GetAdsUnderAdAccountResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9620,8 +10370,8 @@ export const getAdsUnderAdSquad: API.OperationMethod<
   GetAdsUnderAdSquadError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7264, __c227, 0) as any as S.Schema<GetAdsUnderAdSquadRequest>,
-  output: __S(7299, __c228, 3) as any as S.Schema<GetAdsUnderAdSquadResponse>,
+  input: __S(7808, __c244, 0) as any as S.Schema<GetAdsUnderAdSquadRequest>,
+  output: __S(7843, __c245, 3) as any as S.Schema<GetAdsUnderAdSquadResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9638,8 +10388,8 @@ export const getAdsUnderCampaign: API.OperationMethod<
   GetAdsUnderCampaignError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7328, __c229, 0) as any as S.Schema<GetAdsUnderCampaignRequest>,
-  output: __S(7299, __c228, 3) as any as S.Schema<GetAdsUnderCampaignResponse>,
+  input: __S(7872, __c246, 0) as any as S.Schema<GetAdsUnderCampaignRequest>,
+  output: __S(7843, __c245, 3) as any as S.Schema<GetAdsUnderCampaignResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9656,8 +10406,8 @@ export const getAdvancedDemographicsTargetingOptions: API.OperationMethod<
   GetAdvancedDemographicsTargetingOptionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7360, __c230, 0) as any as S.Schema<GetAdvancedDemographicsTargetingOptionsRequest>,
-  output: __S(33, __c1, 1) as any as S.Schema<GetAdvancedDemographicsTargetingOptionsResponse>,
+  input: __S(7936, __c248, 0) as any as S.Schema<GetAdvancedDemographicsTargetingOptionsRequest>,
+  output: __S(7939, __c248, 3) as any as S.Schema<GetAdvancedDemographicsTargetingOptionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9667,15 +10417,15 @@ export const getAdvancedDemographicsTargetingOptions: API.OperationMethod<
 }));
 
 export type GetAgeGroupTargetingOptionsError = SnapchatOpError;
-/** Get Age Group Targeting Options > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves the list of age group targeting options. */
+/** Get Age Group Targeting Options > The above command returns JSON structured like this: This endpoint retrieves the list of age group targeting options. */
 export const getAgeGroupTargetingOptions: API.OperationMethod<
   GetAgeGroupTargetingOptionsRequest,
   GetAgeGroupTargetingOptionsResponse,
   GetAgeGroupTargetingOptionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7392, __c231, 0) as any as S.Schema<GetAgeGroupTargetingOptionsRequest>,
-  output: __S(7395, __c231, 3) as any as S.Schema<GetAgeGroupTargetingOptionsResponse>,
+  input: __S(8000, __c250, 0) as any as S.Schema<GetAgeGroupTargetingOptionsRequest>,
+  output: __S(8003, __c250, 3) as any as S.Schema<GetAgeGroupTargetingOptionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9692,8 +10442,8 @@ export const getAppCustomConversions: API.OperationMethod<
   GetAppCustomConversionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7456, __c233, 0) as any as S.Schema<GetAppCustomConversionsRequest>,
-  output: __S(7488, __c234, 0) as any as S.Schema<GetAppCustomConversionsResponse>,
+  input: __S(8032, __c251, 0) as any as S.Schema<GetAppCustomConversionsRequest>,
+  output: __S(8064, __c252, 0) as any as S.Schema<GetAppCustomConversionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9710,8 +10460,8 @@ export const getAudienceInsights: API.OperationMethod<
   GetAudienceInsightsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7520, __c235, 0) as any as S.Schema<GetAudienceInsightsRequest>,
-  output: __S(33, __c1, 1) as any as S.Schema<GetAudienceInsightsResponse>,
+  input: __S(8099, __c253, 3) as any as S.Schema<GetAudienceInsightsRequest>,
+  output: __S(8112, __c253, 16) as any as S.Schema<GetAudienceInsightsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9728,8 +10478,8 @@ export const getAudienceSegment: API.OperationMethod<
   GetAudienceSegmentError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7616, __c238, 0) as any as S.Schema<GetAudienceSegmentRequest>,
-  output: __S(7621, __c238, 5) as any as S.Schema<GetAudienceSegmentResponse>,
+  input: __S(8128, __c254, 0) as any as S.Schema<GetAudienceSegmentRequest>,
+  output: __S(8133, __c254, 5) as any as S.Schema<GetAudienceSegmentResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9739,15 +10489,15 @@ export const getAudienceSegment: API.OperationMethod<
 }));
 
 export type GetAudienceSegmentsError = SnapchatOpError;
-/** Get All Audience Segments > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves all Customer List segments within a specified ad account. */
+/** Get All Audience Segments > The above command returns JSON structured like this: This endpoint retrieves all Customer List segments within a specified ad account. */
 export const getAudienceSegments: API.OperationMethod<
   GetAudienceSegmentsRequest,
   GetAudienceSegmentsResponse,
   GetAudienceSegmentsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7648, __c239, 0) as any as S.Schema<GetAudienceSegmentsRequest>,
-  output: __S(3236, __c101, 4) as any as S.Schema<GetAudienceSegmentsResponse>,
+  input: __S(8160, __c255, 0) as any as S.Schema<GetAudienceSegmentsRequest>,
+  output: __S(3620, __c113, 4) as any as S.Schema<GetAudienceSegmentsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9764,7 +10514,7 @@ export const getAuthenticatedUser: API.OperationMethod<
   GetAuthenticatedUserError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7680, __c240, 0) as any as S.Schema<GetAuthenticatedUserRequest>,
+  input: __S(8192, __c256, 0) as any as S.Schema<GetAuthenticatedUserRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<GetAuthenticatedUserResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
@@ -9782,8 +10532,8 @@ export const getAutomatedRule: API.OperationMethod<
   GetAutomatedRuleError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7712, __c241, 0) as any as S.Schema<GetAutomatedRuleRequest>,
-  output: __S(7714, __c241, 2) as any as S.Schema<GetAutomatedRuleResponse>,
+  input: __S(8224, __c257, 0) as any as S.Schema<GetAutomatedRuleRequest>,
+  output: __S(8226, __c257, 2) as any as S.Schema<GetAutomatedRuleResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9800,8 +10550,8 @@ export const getAutomatedRuleExecutionHistory: API.OperationMethod<
   GetAutomatedRuleExecutionHistoryError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7808, __c244, 0) as any as S.Schema<GetAutomatedRuleExecutionHistoryRequest>,
-  output: __S(7813, __c244, 5) as any as S.Schema<GetAutomatedRuleExecutionHistoryResponse>,
+  input: __S(8320, __c260, 0) as any as S.Schema<GetAutomatedRuleExecutionHistoryRequest>,
+  output: __S(8325, __c260, 5) as any as S.Schema<GetAutomatedRuleExecutionHistoryResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9818,8 +10568,8 @@ export const getAutomatedRulesUnderAdAccount: API.OperationMethod<
   GetAutomatedRulesUnderAdAccountError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7840, __c245, 0) as any as S.Schema<GetAutomatedRulesUnderAdAccountRequest>,
-  output: __S(7845, __c245, 5) as any as S.Schema<GetAutomatedRulesUnderAdAccountResponse>,
+  input: __S(8352, __c261, 0) as any as S.Schema<GetAutomatedRulesUnderAdAccountRequest>,
+  output: __S(8357, __c261, 5) as any as S.Schema<GetAutomatedRulesUnderAdAccountResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9836,8 +10586,8 @@ export const getBillingCenter: API.OperationMethod<
   GetBillingCenterError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7872, __c246, 0) as any as S.Schema<GetBillingCenterRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GetBillingCenterResponse>,
+  input: __S(8448, __c264, 0) as any as S.Schema<GetBillingCenterRequest>,
+  output: __S(4608, __c144, 0) as any as S.Schema<GetBillingCenterResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9854,8 +10604,8 @@ export const getBillingCenters: API.OperationMethod<
   GetBillingCentersError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7904, __c247, 0) as any as S.Schema<GetBillingCentersRequest>,
-  output: __S(7905, __c247, 1) as any as S.Schema<GetBillingCentersResponse>,
+  input: __S(8480, __c265, 0) as any as S.Schema<GetBillingCentersRequest>,
+  output: __S(8481, __c265, 1) as any as S.Schema<GetBillingCentersResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9872,8 +10622,8 @@ export const getCampaign: API.OperationMethod<
   GetCampaignError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7936, __c248, 0) as any as S.Schema<GetCampaignRequest>,
-  output: __S(6371, __c199, 3) as any as S.Schema<GetCampaignResponse>,
+  input: __S(8512, __c266, 0) as any as S.Schema<GetCampaignRequest>,
+  output: __S(6883, __c215, 3) as any as S.Schema<GetCampaignResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9890,8 +10640,8 @@ export const getCampaignStats: API.OperationMethod<
   GetCampaignStatsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7968, __c249, 0) as any as S.Schema<GetCampaignStatsRequest>,
-  output: __S(7200, __c225, 0) as any as S.Schema<GetCampaignStatsResponse>,
+  input: __S(8544, __c267, 0) as any as S.Schema<GetCampaignStatsRequest>,
+  output: __S(7744, __c242, 0) as any as S.Schema<GetCampaignStatsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9908,8 +10658,8 @@ export const getCatalog: API.OperationMethod<
   GetCatalogError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8032, __c251, 0) as any as S.Schema<GetCatalogRequest>,
-  output: __S(4576, __c143, 0) as any as S.Schema<GetCatalogResponse>,
+  input: __S(8576, __c268, 0) as any as S.Schema<GetCatalogRequest>,
+  output: __S(4896, __c153, 0) as any as S.Schema<GetCatalogResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9919,15 +10669,15 @@ export const getCatalog: API.OperationMethod<
 }));
 
 export type GetCatalogDiagnosticsError = SnapchatOpError;
-/** Catalog Diagnostics > The above command returns JSON structured like this: Show moreU+25BC Catalog diagnostics allows you to group existing items given the properties you define, either for an entire Catalog, or for a single Product Set. */
+/** Catalog Diagnostics > The above command returns JSON structured like this: Catalog diagnostics allows you to group existing items given the properties you define, either for an entire Catalog, or for a single Product Set. The facets body allows you to specify a property to group items by. You can also use a single AND/OR operator to select up to ten additional item properties, this is defined within the filter part the request, you can filter by up to ten item properties using AND/OR. */
 export const getCatalogDiagnostics: API.OperationMethod<
   GetCatalogDiagnosticsRequest,
   GetCatalogDiagnosticsResponse,
   GetCatalogDiagnosticsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8066, __c252, 2) as any as S.Schema<GetCatalogDiagnosticsRequest>,
-  output: __S(8073, __c252, 9) as any as S.Schema<GetCatalogDiagnosticsResponse>,
+  input: __S(8610, __c269, 2) as any as S.Schema<GetCatalogDiagnosticsRequest>,
+  output: __S(8615, __c269, 7) as any as S.Schema<GetCatalogDiagnosticsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9937,15 +10687,15 @@ export const getCatalogDiagnostics: API.OperationMethod<
 }));
 
 export type GetCatalogsError = SnapchatOpError;
-/** Get All Catalogs > The above command returns JSON structured like this: Show moreU+25BC This request will retrieve a list of all the catalogs within an organization */
+/** Get All Catalogs > The above command returns JSON structured like this: This request will retrieve a list of all the catalogs within an organization */
 export const getCatalogs: API.OperationMethod<
   GetCatalogsRequest,
   GetCatalogsResponse,
   GetCatalogsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8096, __c253, 0) as any as S.Schema<GetCatalogsRequest>,
-  output: __S(8097, __c253, 1) as any as S.Schema<GetCatalogsResponse>,
+  input: __S(8704, __c272, 0) as any as S.Schema<GetCatalogsRequest>,
+  output: __S(8705, __c272, 1) as any as S.Schema<GetCatalogsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9962,8 +10712,8 @@ export const getConnectionTypeTargetingOptions: API.OperationMethod<
   GetConnectionTypeTargetingOptionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8128, __c254, 0) as any as S.Schema<GetConnectionTypeTargetingOptionsRequest>,
-  output: __S(8131, __c254, 3) as any as S.Schema<GetConnectionTypeTargetingOptionsResponse>,
+  input: __S(8736, __c273, 0) as any as S.Schema<GetConnectionTypeTargetingOptionsRequest>,
+  output: __S(8739, __c273, 3) as any as S.Schema<GetConnectionTypeTargetingOptionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9973,15 +10723,15 @@ export const getConnectionTypeTargetingOptions: API.OperationMethod<
 }));
 
 export type GetCountryTargetingOptionsError = SnapchatOpError;
-/** Get Country Targeting Options > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves the list of country targeting options. */
+/** Get Country Targeting Options > The above command returns JSON structured like this: This endpoint retrieves the list of country targeting options. */
 export const getCountryTargetingOptions: API.OperationMethod<
   GetCountryTargetingOptionsRequest,
   GetCountryTargetingOptionsResponse,
   GetCountryTargetingOptionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8160, __c255, 0) as any as S.Schema<GetCountryTargetingOptionsRequest>,
-  output: __S(8164, __c255, 4) as any as S.Schema<GetCountryTargetingOptionsResponse>,
+  input: __S(8768, __c274, 0) as any as S.Schema<GetCountryTargetingOptionsRequest>,
+  output: __S(8772, __c274, 4) as any as S.Schema<GetCountryTargetingOptionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -9998,8 +10748,8 @@ export const getCreative: API.OperationMethod<
   GetCreativeError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8256, __c258, 0) as any as S.Schema<GetCreativeRequest>,
-  output: __S(8260, __c258, 4) as any as S.Schema<GetCreativeResponse>,
+  input: __S(8864, __c277, 0) as any as S.Schema<GetCreativeRequest>,
+  output: __S(8868, __c277, 4) as any as S.Schema<GetCreativeResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10009,14 +10759,14 @@ export const getCreative: API.OperationMethod<
 }));
 
 export type GetCreativePreviewError = SnapchatOpError;
-/** Further uses The creative_preview_link in the response returns a JSON representation of the Creative, this can be used with the Snapchat Creative Preview API to generate a JSON preview of the Creative. > The above command returns JSON structured like this: Show moreU+25BC */
+/** Further uses The creative_preview_link in the response returns a JSON representation of the Creative, this can be used with the Snapchat Creative Preview API to generate a JSON preview of the Creative. > The above command returns JSON structured like this: */
 export const getCreativePreview: API.OperationMethod<
   GetCreativePreviewRequest,
   GetCreativePreviewResponse,
   GetCreativePreviewError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8288, __c259, 0) as any as S.Schema<GetCreativePreviewRequest>,
+  input: __S(128, __c4, 0) as any as S.Schema<GetCreativePreviewRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<GetCreativePreviewResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
@@ -10034,8 +10784,8 @@ export const getCreatives: API.OperationMethod<
   GetCreativesError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8320, __c260, 0) as any as S.Schema<GetCreativesRequest>,
-  output: __S(8326, __c260, 6) as any as S.Schema<GetCreativesResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetCreativesRequest>,
+  output: __S(165, __c5, 5) as any as S.Schema<GetCreativesResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10052,8 +10802,8 @@ export const getCreativeStats: API.OperationMethod<
   GetCreativeStatsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8352, __c261, 0) as any as S.Schema<GetCreativeStatsRequest>,
-  output: __S(8357, __c261, 5) as any as S.Schema<GetCreativeStatsResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<GetCreativeStatsRequest>,
+  output: __S(229, __c7, 5) as any as S.Schema<GetCreativeStatsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10070,14 +10820,32 @@ export const getCustomConversion: API.OperationMethod<
   GetCustomConversionError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8384, __c262, 0) as any as S.Schema<GetCustomConversionRequest>,
-  output: __S(2848, __c89, 0) as any as S.Schema<GetCustomConversionResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<GetCustomConversionRequest>,
+  output: __S(3168, __c99, 0) as any as S.Schema<GetCustomConversionResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCustomConversion",
+}));
+
+export type GetDeleteJobError = SnapchatOpError;
+/** Get the status of an asynchronous Delete job This request retrieves the status of an asynchronous job, if the job has finished running the result will be returned. */
+export const getDeleteJob: API.OperationMethod<
+  GetDeleteJobRequest,
+  GetDeleteJobResponse,
+  GetDeleteJobError,
+  SnapchatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(288, __c9, 0) as any as S.Schema<GetDeleteJobRequest>,
+  output: __S(289, __c9, 1) as any as S.Schema<GetDeleteJobResponse>,
+  errors: [],
+  serviceErrors: SnapchatServiceErrors,
+  protocol: SnapchatAdsProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDeleteJob",
 }));
 
 export type GetDeviceCarrierTargetingOptionsError = SnapchatOpError;
@@ -10088,8 +10856,8 @@ export const getDeviceCarrierTargetingOptions: API.OperationMethod<
   GetDeviceCarrierTargetingOptionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<GetDeviceCarrierTargetingOptionsRequest>,
-  output: __S(132, __c4, 4) as any as S.Schema<GetDeviceCarrierTargetingOptionsResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<GetDeviceCarrierTargetingOptionsRequest>,
+  output: __S(324, __c10, 4) as any as S.Schema<GetDeviceCarrierTargetingOptionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10099,15 +10867,15 @@ export const getDeviceCarrierTargetingOptions: API.OperationMethod<
 }));
 
 export type GetDeviceMakeTargetingOptionsError = SnapchatOpError;
-/** Get Device Make Targeting Options > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves the list of device make targeting options. Please note that specifying a parent level make option like "Apple/" in the targeting spec will include all devices of the kind "Apple/*" like "Apple/iPad (3rd Gen)/", "Apple/iPhone 4/", "Apple/iPhone 7 Plus/" etc. */
+/** Get Device Make Targeting Options > The above command returns JSON structured like this: This endpoint retrieves the list of device make targeting options. Please note that specifying a parent level make option like "Apple/" in the targeting spec will include all devices of the kind "Apple/*" like "Apple/iPad (3rd Gen)/", "Apple/iPhone 4/", "Apple/iPhone 7 Plus/" etc. */
 export const getDeviceMakeTargetingOptions: API.OperationMethod<
   GetDeviceMakeTargetingOptionsRequest,
   GetDeviceMakeTargetingOptionsResponse,
   GetDeviceMakeTargetingOptionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<GetDeviceMakeTargetingOptionsRequest>,
-  output: __S(163, __c5, 3) as any as S.Schema<GetDeviceMakeTargetingOptionsResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<GetDeviceMakeTargetingOptionsRequest>,
+  output: __S(355, __c11, 3) as any as S.Schema<GetDeviceMakeTargetingOptionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10124,8 +10892,8 @@ export const getDeviceOsTypeTargetingOptions: API.OperationMethod<
   GetDeviceOsTypeTargetingOptionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<GetDeviceOsTypeTargetingOptionsRequest>,
-  output: __S(195, __c6, 3) as any as S.Schema<GetDeviceOsTypeTargetingOptionsResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetDeviceOsTypeTargetingOptionsRequest>,
+  output: __S(387, __c12, 3) as any as S.Schema<GetDeviceOsTypeTargetingOptionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10142,8 +10910,8 @@ export const getDeviceOsVersionTargetingOptions: API.OperationMethod<
   GetDeviceOsVersionTargetingOptionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<GetDeviceOsVersionTargetingOptionsRequest>,
-  output: __S(227, __c7, 3) as any as S.Schema<GetDeviceOsVersionTargetingOptionsResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<GetDeviceOsVersionTargetingOptionsRequest>,
+  output: __S(419, __c13, 3) as any as S.Schema<GetDeviceOsVersionTargetingOptionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10153,15 +10921,15 @@ export const getDeviceOsVersionTargetingOptions: API.OperationMethod<
 }));
 
 export type GetDynamicTemplateError = SnapchatOpError;
-/** Get Dynamic Template by ID > The above command returns JSON structured like this: Show moreU+25BC This request gets a Template by it's template id. */
+/** Get Dynamic Template by ID > The above command returns JSON structured like this: This request gets a Template by it's template id. */
 export const getDynamicTemplate: API.OperationMethod<
   GetDynamicTemplateRequest,
   GetDynamicTemplateResponse,
   GetDynamicTemplateError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<GetDynamicTemplateRequest>,
-  output: __S(291, __c9, 3) as any as S.Schema<GetDynamicTemplateResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<GetDynamicTemplateRequest>,
+  output: __S(483, __c15, 3) as any as S.Schema<GetDynamicTemplateResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10171,15 +10939,15 @@ export const getDynamicTemplate: API.OperationMethod<
 }));
 
 export type GetDynamicTemplatesByAdAccountIdError = SnapchatOpError;
-/** Get Dynamic Templates by Ad Account ID > The above command returns JSON structured like this: Show moreU+25BC This request gets all Dynamic Templates under an Ad Account. */
+/** Get Dynamic Templates by Ad Account ID > The above command returns JSON structured like this: This request gets all Dynamic Templates under an Ad Account. */
 export const getDynamicTemplatesByAdAccountId: API.OperationMethod<
   GetDynamicTemplatesByAdAccountIdRequest,
   GetDynamicTemplatesByAdAccountIdResponse,
   GetDynamicTemplatesByAdAccountIdError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<GetDynamicTemplatesByAdAccountIdRequest>,
-  output: __S(324, __c10, 4) as any as S.Schema<GetDynamicTemplatesByAdAccountIdResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<GetDynamicTemplatesByAdAccountIdRequest>,
+  output: __S(548, __c17, 4) as any as S.Schema<GetDynamicTemplatesByAdAccountIdResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10196,7 +10964,7 @@ export const getEventDetailsEntitiesUnderAdAccount: API.OperationMethod<
   GetEventDetailsEntitiesUnderAdAccountError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<GetEventDetailsEntitiesUnderAdAccountRequest>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetEventDetailsEntitiesUnderAdAccountRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<GetEventDetailsEntitiesUnderAdAccountResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
@@ -10214,8 +10982,8 @@ export const getEventDetailsEntity: API.OperationMethod<
   GetEventDetailsEntityError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<GetEventDetailsEntityRequest>,
-  output: __S(4899, __c153, 3) as any as S.Schema<GetEventDetailsEntityResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<GetEventDetailsEntityRequest>,
+  output: __S(5251, __c164, 3) as any as S.Schema<GetEventDetailsEntityResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10232,8 +11000,8 @@ export const getFeedUploads: API.OperationMethod<
   GetFeedUploadsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<GetFeedUploadsRequest>,
-  output: __S(423, __c13, 7) as any as S.Schema<GetFeedUploadsResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<GetFeedUploadsRequest>,
+  output: __S(647, __c20, 7) as any as S.Schema<GetFeedUploadsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10243,14 +11011,14 @@ export const getFeedUploads: API.OperationMethod<
 }));
 
 export type GetFirstPartyShopperSegmentsError = SnapchatOpError;
-/** Get First Party Shopper Segments > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves a list of targeting options for First Party Shopper Segments. */
+/** Get First Party Shopper Segments > The above command returns JSON structured like this: This endpoint retrieves a list of targeting options for First Party Shopper Segments. */
 export const getFirstPartyShopperSegments: API.OperationMethod<
   GetFirstPartyShopperSegmentsRequest,
   GetFirstPartyShopperSegmentsResponse,
   GetFirstPartyShopperSegmentsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<GetFirstPartyShopperSegmentsRequest>,
+  input: __S(672, __c21, 0) as any as S.Schema<GetFirstPartyShopperSegmentsRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<GetFirstPartyShopperSegmentsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
@@ -10261,14 +11029,14 @@ export const getFirstPartyShopperSegments: API.OperationMethod<
 }));
 
 export type GetFirstPartyVisitationSegmentsError = SnapchatOpError;
-/** Get First Party Visitation Segments > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves a list of targeting options for First Party Visitation Segments. */
+/** Get First Party Visitation Segments > The above command returns JSON structured like this: This endpoint retrieves a list of targeting options for First Party Visitation Segments. */
 export const getFirstPartyVisitationSegments: API.OperationMethod<
   GetFirstPartyVisitationSegmentsRequest,
   GetFirstPartyVisitationSegmentsResponse,
   GetFirstPartyVisitationSegmentsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<GetFirstPartyVisitationSegmentsRequest>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetFirstPartyVisitationSegmentsRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<GetFirstPartyVisitationSegmentsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
@@ -10286,8 +11054,8 @@ export const getFundingSource: API.OperationMethod<
   GetFundingSourceError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetFundingSourceRequest>,
-  output: __S(612, __c19, 4) as any as S.Schema<GetFundingSourceResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetFundingSourceRequest>,
+  output: __S(740, __c23, 4) as any as S.Schema<GetFundingSourceResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10297,15 +11065,15 @@ export const getFundingSource: API.OperationMethod<
 }));
 
 export type GetFundingSourcesError = SnapchatOpError;
-/** Get All Funding Sources > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves all funding sources for the specified Organization. */
+/** Get All Funding Sources > The above command returns JSON structured like this: This endpoint retrieves all funding sources for the specified Organization. */
 export const getFundingSources: API.OperationMethod<
   GetFundingSourcesRequest,
   GetFundingSourcesResponse,
   GetFundingSourcesError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetFundingSourcesRequest>,
-  output: __S(644, __c20, 4) as any as S.Schema<GetFundingSourcesResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<GetFundingSourcesRequest>,
+  output: __S(772, __c24, 4) as any as S.Schema<GetFundingSourcesResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10322,8 +11090,8 @@ export const getGenderTargetingOptions: API.OperationMethod<
   GetGenderTargetingOptionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<GetGenderTargetingOptionsRequest>,
-  output: __S(675, __c21, 3) as any as S.Schema<GetGenderTargetingOptionsResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<GetGenderTargetingOptionsRequest>,
+  output: __S(803, __c25, 3) as any as S.Schema<GetGenderTargetingOptionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10340,8 +11108,8 @@ export const getInteractionZone: API.OperationMethod<
   GetInteractionZoneError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<GetInteractionZoneRequest>,
-  output: __S(705, __c22, 1) as any as S.Schema<GetInteractionZoneResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<GetInteractionZoneRequest>,
+  output: __S(833, __c26, 1) as any as S.Schema<GetInteractionZoneResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10351,15 +11119,15 @@ export const getInteractionZone: API.OperationMethod<
 }));
 
 export type GetInteractionZonesForAdAccountError = SnapchatOpError;
-/** Get all Interaction Zones for an Ad Account > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves all Interaction Zones for an Ad Account. */
+/** Get all Interaction Zones for an Ad Account > The above command returns JSON structured like this: This endpoint retrieves all Interaction Zones for an Ad Account. */
 export const getInteractionZonesForAdAccount: API.OperationMethod<
   GetInteractionZonesForAdAccountRequest,
   GetInteractionZonesForAdAccountResponse,
   GetInteractionZonesForAdAccountError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<GetInteractionZonesForAdAccountRequest>,
-  output: __S(769, __c24, 1) as any as S.Schema<GetInteractionZonesForAdAccountResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<GetInteractionZonesForAdAccountRequest>,
+  output: __S(993, __c31, 1) as any as S.Schema<GetInteractionZonesForAdAccountResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10376,8 +11144,8 @@ export const getInvoice: API.OperationMethod<
   GetInvoiceError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<GetInvoiceRequest>,
-  output: __S(836, __c26, 4) as any as S.Schema<GetInvoiceResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<GetInvoiceRequest>,
+  output: __S(1060, __c33, 4) as any as S.Schema<GetInvoiceResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10387,15 +11155,15 @@ export const getInvoice: API.OperationMethod<
 }));
 
 export type GetLanguageTargetingOptionsError = SnapchatOpError;
-/** Get Language Targeting Options > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves the list of language targeting options. */
+/** Get Language Targeting Options > The above command returns JSON structured like this: This endpoint retrieves the list of language targeting options. */
 export const getLanguageTargetingOptions: API.OperationMethod<
   GetLanguageTargetingOptionsRequest,
   GetLanguageTargetingOptionsResponse,
   GetLanguageTargetingOptionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<GetLanguageTargetingOptionsRequest>,
-  output: __S(867, __c27, 3) as any as S.Schema<GetLanguageTargetingOptionsResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<GetLanguageTargetingOptionsRequest>,
+  output: __S(1091, __c34, 3) as any as S.Schema<GetLanguageTargetingOptionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10412,8 +11180,8 @@ export const getLeadGenerationForm: API.OperationMethod<
   GetLeadGenerationFormError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetLeadGenerationFormRequest>,
-  output: __S(902, __c28, 6) as any as S.Schema<GetLeadGenerationFormResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<GetLeadGenerationFormRequest>,
+  output: __S(1124, __c35, 4) as any as S.Schema<GetLeadGenerationFormResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10430,8 +11198,8 @@ export const getLeadGenerationFormsUnderAdAccount: API.OperationMethod<
   GetLeadGenerationFormsUnderAdAccountError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<GetLeadGenerationFormsUnderAdAccountRequest>,
-  output: __S(969, __c30, 9) as any as S.Schema<GetLeadGenerationFormsUnderAdAccountResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<GetLeadGenerationFormsUnderAdAccountRequest>,
+  output: __S(1188, __c37, 4) as any as S.Schema<GetLeadGenerationFormsUnderAdAccountResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10448,8 +11216,8 @@ export const getLensPreview: API.OperationMethod<
   GetLensPreviewError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<GetLensPreviewRequest>,
-  output: __S(1057, __c33, 1) as any as S.Schema<GetLensPreviewResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GetLensPreviewRequest>,
+  output: __S(1217, __c38, 1) as any as S.Schema<GetLensPreviewResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10459,14 +11227,14 @@ export const getLensPreview: API.OperationMethod<
 }));
 
 export type GetLocationCategoriesTargetingOptionsError = SnapchatOpError;
-/** Get Location Categories Targeting Options > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves the list of location categories. */
+/** Get Location Categories Targeting Options > The above command returns JSON structured like this: This endpoint retrieves the list of location categories. */
 export const getLocationCategoriesTargetingOptions: API.OperationMethod<
   GetLocationCategoriesTargetingOptionsRequest,
   GetLocationCategoriesTargetingOptionsResponse,
   GetLocationCategoriesTargetingOptionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<GetLocationCategoriesTargetingOptionsRequest>,
+  input: __S(1248, __c39, 0) as any as S.Schema<GetLocationCategoriesTargetingOptionsRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<GetLocationCategoriesTargetingOptionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
@@ -10484,8 +11252,8 @@ export const getMedia: API.OperationMethod<
   GetMediaError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<GetMediaRequest>,
-  output: __S(1124, __c35, 4) as any as S.Schema<GetMediaResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<GetMediaRequest>,
+  output: __S(1284, __c40, 4) as any as S.Schema<GetMediaResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10502,8 +11270,8 @@ export const getMediaStats: API.OperationMethod<
   GetMediaStatsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<GetMediaStatsRequest>,
-  output: __S(1157, __c36, 5) as any as S.Schema<GetMediaStatsResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<GetMediaStatsRequest>,
+  output: __S(1317, __c41, 5) as any as S.Schema<GetMediaStatsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10520,8 +11288,8 @@ export const getMember: API.OperationMethod<
   GetMemberError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<GetMemberRequest>,
-  output: __S(5155, __c161, 3) as any as S.Schema<GetMemberResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<GetMemberRequest>,
+  output: __S(5539, __c173, 3) as any as S.Schema<GetMemberResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10531,15 +11299,15 @@ export const getMember: API.OperationMethod<
 }));
 
 export type GetMembersOfOrganizationError = SnapchatOpError;
-/** Get all Members of an Organization > The above command returns JSON structured like this: Show moreU+25BC The following API request returns the information of all Members of an Organization, this includes their display name, email address and member status. Members who have not yet accepted their invite will have the status INVITED, members that have accepted the invite will have the status MEMBER. */
+/** Get all Members of an Organization > The above command returns JSON structured like this: The following API request returns the information of all Members of an Organization, this includes their display name, email address and member status. Members who have not yet accepted their invite will have the status INVITED, members that have accepted the invite will have the status MEMBER. */
 export const getMembersOfOrganization: API.OperationMethod<
   GetMembersOfOrganizationRequest,
   GetMembersOfOrganizationResponse,
   GetMembersOfOrganizationError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<GetMembersOfOrganizationRequest>,
-  output: __S(5155, __c161, 3) as any as S.Schema<GetMembersOfOrganizationResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<GetMembersOfOrganizationRequest>,
+  output: __S(5539, __c173, 3) as any as S.Schema<GetMembersOfOrganizationResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10549,15 +11317,15 @@ export const getMembersOfOrganization: API.OperationMethod<
 }));
 
 export type GetMetroTargetingOptionsError = SnapchatOpError;
-/** Get Metro / DMA Options > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves the list of metro/dma targeting options. */
+/** Get Metro / DMA® Options This endpoint retrieves the list of metro/dma targeting options for the country in question. The DMA information is used pursuant to a license from The Nielsen Company. Any use and/or reproduction of these materials without the express written consent of The Nielsen Company, is strictly prohibited. The DMA information is valid for the period 2026 - 2027. > The above command returns JSON structured like this: */
 export const getMetroTargetingOptions: API.OperationMethod<
   GetMetroTargetingOptionsRequest,
   GetMetroTargetingOptionsResponse,
   GetMetroTargetingOptionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<GetMetroTargetingOptionsRequest>,
-  output: __S(1253, __c39, 5) as any as S.Schema<GetMetroTargetingOptionsResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<GetMetroTargetingOptionsRequest>,
+  output: __S(1477, __c46, 5) as any as S.Schema<GetMetroTargetingOptionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10567,15 +11335,15 @@ export const getMetroTargetingOptions: API.OperationMethod<
 }));
 
 export type GetNielsenInterestTargetingOptionsError = SnapchatOpError;
-/** Get Nielsen Interest Targeting Options > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves the list of Nielsen interest targeting options. The response is paginated and contains a link to the next page of the response. To fetch all categories please keep issuing a GET request to *next_link* contained in the *paging* parameter in the response, until *paging* returns nothing. */
+/** Get Nielsen Interest Targeting Options > The above command returns JSON structured like this: This endpoint retrieves the list of Nielsen interest targeting options. The response is paginated and contains a link to the next page of the response. To fetch all categories please keep issuing a GET request to *next_link* contained in the *paging* parameter in the response, until *paging* returns nothing. */
 export const getNielsenInterestTargetingOptions: API.OperationMethod<
   GetNielsenInterestTargetingOptionsRequest,
   GetNielsenInterestTargetingOptionsResponse,
   GetNielsenInterestTargetingOptionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<GetNielsenInterestTargetingOptionsRequest>,
-  output: __S(1284, __c40, 4) as any as S.Schema<GetNielsenInterestTargetingOptionsResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<GetNielsenInterestTargetingOptionsRequest>,
+  output: __S(1508, __c47, 4) as any as S.Schema<GetNielsenInterestTargetingOptionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10593,13 +11361,13 @@ export const getOracleDatalogixDlxcInterestTargetingOptions: API.OperationMethod
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1312,
-    __c41,
+    1536,
+    __c48,
     0,
   ) as any as S.Schema<GetOracleDatalogixDlxcInterestTargetingOptionsRequest>,
   output: __S(
-    1315,
-    __c41,
+    1539,
+    __c48,
     3,
   ) as any as S.Schema<GetOracleDatalogixDlxcInterestTargetingOptionsResponse>,
   errors: [],
@@ -10619,13 +11387,13 @@ export const getOracleDatalogixDlxpInterestTargetingOptions: API.OperationMethod
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1344,
-    __c42,
+    1568,
+    __c49,
     0,
   ) as any as S.Schema<GetOracleDatalogixDlxpInterestTargetingOptionsRequest>,
   output: __S(
-    1347,
-    __c42,
+    1571,
+    __c49,
     3,
   ) as any as S.Schema<GetOracleDatalogixDlxpInterestTargetingOptionsResponse>,
   errors: [],
@@ -10645,13 +11413,13 @@ export const getOracleDatalogixDlxsInterestTargetingOptions: API.OperationMethod
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1472,
-    __c46,
+    1600,
+    __c50,
     0,
   ) as any as S.Schema<GetOracleDatalogixDlxsInterestTargetingOptionsRequest>,
   output: __S(
-    1475,
-    __c46,
+    1603,
+    __c50,
     3,
   ) as any as S.Schema<GetOracleDatalogixDlxsInterestTargetingOptionsResponse>,
   errors: [],
@@ -10670,8 +11438,8 @@ export const getOrganization: API.OperationMethod<
   GetOrganizationError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<GetOrganizationRequest>,
-  output: __S(1508, __c47, 4) as any as S.Schema<GetOrganizationResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<GetOrganizationRequest>,
+  output: __S(1636, __c51, 4) as any as S.Schema<GetOrganizationResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10681,15 +11449,15 @@ export const getOrganization: API.OperationMethod<
 }));
 
 export type GetOrganizationsError = SnapchatOpError;
-/** Get All Organizations > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves all organizations. */
+/** Get All Organizations > The above command returns JSON structured like this: This endpoint retrieves all organizations. */
 export const getOrganizations: API.OperationMethod<
   GetOrganizationsRequest,
   GetOrganizationsResponse,
   GetOrganizationsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<GetOrganizationsRequest>,
-  output: __S(1543, __c48, 7) as any as S.Schema<GetOrganizationsResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<GetOrganizationsRequest>,
+  output: __S(1671, __c52, 7) as any as S.Schema<GetOrganizationsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10706,8 +11474,8 @@ export const getPixel: API.OperationMethod<
   GetPixelError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<GetPixelRequest>,
-  output: __S(1603, __c50, 3) as any as S.Schema<GetPixelResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<GetPixelRequest>,
+  output: __S(1731, __c54, 3) as any as S.Schema<GetPixelResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10724,8 +11492,8 @@ export const getPixelAssociatedWithAdAccount: API.OperationMethod<
   GetPixelAssociatedWithAdAccountError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<GetPixelAssociatedWithAdAccountRequest>,
-  output: __S(1603, __c50, 3) as any as S.Schema<GetPixelAssociatedWithAdAccountResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<GetPixelAssociatedWithAdAccountRequest>,
+  output: __S(1731, __c54, 3) as any as S.Schema<GetPixelAssociatedWithAdAccountResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10742,8 +11510,8 @@ export const getPixelCampaignEligibilities: API.OperationMethod<
   GetPixelCampaignEligibilitiesError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<GetPixelCampaignEligibilitiesRequest>,
-  output: __S(1668, __c52, 4) as any as S.Schema<GetPixelCampaignEligibilitiesResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<GetPixelCampaignEligibilitiesRequest>,
+  output: __S(1892, __c59, 4) as any as S.Schema<GetPixelCampaignEligibilitiesResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10760,8 +11528,8 @@ export const getPixelCustomConversions: API.OperationMethod<
   GetPixelCustomConversionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<GetPixelCustomConversionsRequest>,
-  output: __S(7488, __c234, 0) as any as S.Schema<GetPixelCustomConversionsResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<GetPixelCustomConversionsRequest>,
+  output: __S(8064, __c252, 0) as any as S.Schema<GetPixelCustomConversionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10778,8 +11546,8 @@ export const getPixelDomains: API.OperationMethod<
   GetPixelDomainsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<GetPixelDomainsRequest>,
-  output: __S(1734, __c54, 6) as any as S.Schema<GetPixelDomainsResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<GetPixelDomainsRequest>,
+  output: __S(1958, __c61, 6) as any as S.Schema<GetPixelDomainsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10796,8 +11564,8 @@ export const getPixelStatsForDomain: API.OperationMethod<
   GetPixelStatsForDomainError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<GetPixelStatsForDomainRequest>,
-  output: __S(1769, __c55, 9) as any as S.Schema<GetPixelStatsForDomainResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<GetPixelStatsForDomainRequest>,
+  output: __S(1993, __c62, 9) as any as S.Schema<GetPixelStatsForDomainResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10814,8 +11582,8 @@ export const getPixelsUnderOrganization: API.OperationMethod<
   GetPixelsUnderOrganizationError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<GetPixelsUnderOrganizationRequest>,
-  output: __S(1796, __c56, 4) as any as S.Schema<GetPixelsUnderOrganizationResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<GetPixelsUnderOrganizationRequest>,
+  output: __S(2020, __c63, 4) as any as S.Schema<GetPixelsUnderOrganizationResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10832,8 +11600,8 @@ export const getPreviewForMedia: API.OperationMethod<
   GetPreviewForMediaError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<GetPreviewForMediaRequest>,
-  output: __S(1952, __c61, 0) as any as S.Schema<GetPreviewForMediaResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<GetPreviewForMediaRequest>,
+  output: __S(2080, __c65, 0) as any as S.Schema<GetPreviewForMediaResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10850,8 +11618,8 @@ export const getProductFeed: API.OperationMethod<
   GetProductFeedError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<GetProductFeedRequest>,
-  output: __S(2020, __c63, 4) as any as S.Schema<GetProductFeedResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<GetProductFeedRequest>,
+  output: __S(5700, __c178, 4) as any as S.Schema<GetProductFeedResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10868,8 +11636,8 @@ export const getProductFeeds: API.OperationMethod<
   GetProductFeedsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<GetProductFeedsRequest>,
-  output: __S(2053, __c64, 5) as any as S.Schema<GetProductFeedsResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<GetProductFeedsRequest>,
+  output: __S(2149, __c67, 5) as any as S.Schema<GetProductFeedsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10886,8 +11654,8 @@ export const getProductSet: API.OperationMethod<
   GetProductSetError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<GetProductSetRequest>,
-  output: __S(5344, __c167, 0) as any as S.Schema<GetProductSetResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<GetProductSetRequest>,
+  output: __S(5760, __c180, 0) as any as S.Schema<GetProductSetResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10904,8 +11672,8 @@ export const getProductSets: API.OperationMethod<
   GetProductSetsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<GetProductSetsRequest>,
-  output: __S(2113, __c66, 1) as any as S.Schema<GetProductSetsResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<GetProductSetsRequest>,
+  output: __S(2209, __c69, 1) as any as S.Schema<GetProductSetsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10915,15 +11683,15 @@ export const getProductSets: API.OperationMethod<
 }));
 
 export type GetRegionStateTargetingOptionsError = SnapchatOpError;
-/** Get Region / State Targeting Options > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves the list of region/state targeting options. */
+/** Get Region / State Targeting Options > The above command returns JSON structured like this: This endpoint retrieves the list of region/state targeting options. */
 export const getRegionStateTargetingOptions: API.OperationMethod<
   GetRegionStateTargetingOptionsRequest,
   GetRegionStateTargetingOptionsResponse,
   GetRegionStateTargetingOptionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<GetRegionStateTargetingOptionsRequest>,
-  output: __S(2148, __c67, 4) as any as S.Schema<GetRegionStateTargetingOptionsResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<GetRegionStateTargetingOptionsRequest>,
+  output: __S(2340, __c73, 4) as any as S.Schema<GetRegionStateTargetingOptionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10940,8 +11708,8 @@ export const getRolesForCatalog: API.OperationMethod<
   GetRolesForCatalogError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<GetRolesForCatalogRequest>,
-  output: __S(2212, __c69, 4) as any as S.Schema<GetRolesForCatalogResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<GetRolesForCatalogRequest>,
+  output: __S(2404, __c75, 4) as any as S.Schema<GetRolesForCatalogResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10951,15 +11719,15 @@ export const getRolesForCatalog: API.OperationMethod<
 }));
 
 export type GetRolesForMemberError = SnapchatOpError;
-/** Get Roles for Member > The above command returns JSON structured like this: Show moreU+25BC The following API request returns all Roles assigned to a Member, this includes Roles within both Organizations and Ad Accounts. */
+/** Get Roles for Member > The above command returns JSON structured like this: The following API request returns all Roles assigned to a Member, this includes Roles within both Organizations and Ad Accounts. */
 export const getRolesForMember: API.OperationMethod<
   GetRolesForMemberRequest,
   GetRolesForMemberResponse,
   GetRolesForMemberError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<GetRolesForMemberRequest>,
-  output: __S(2244, __c70, 4) as any as S.Schema<GetRolesForMemberResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<GetRolesForMemberRequest>,
+  output: __S(2436, __c76, 4) as any as S.Schema<GetRolesForMemberResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10969,15 +11737,15 @@ export const getRolesForMember: API.OperationMethod<
 }));
 
 export type GetRolesInAdAccountError = SnapchatOpError;
-/** Get all Roles in Ad Account > The above command returns JSON structured like this: Show moreU+25BC The following API gets a list of all Roles that have been created under an Ad Account. */
+/** Get all Roles in Ad Account > The above command returns JSON structured like this: The following API gets a list of all Roles that have been created under an Ad Account. */
 export const getRolesInAdAccount: API.OperationMethod<
   GetRolesInAdAccountRequest,
   GetRolesInAdAccountResponse,
   GetRolesInAdAccountError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<GetRolesInAdAccountRequest>,
-  output: __S(2273, __c71, 1) as any as S.Schema<GetRolesInAdAccountResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<GetRolesInAdAccountRequest>,
+  output: __S(2465, __c77, 1) as any as S.Schema<GetRolesInAdAccountResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -10987,15 +11755,15 @@ export const getRolesInAdAccount: API.OperationMethod<
 }));
 
 export type GetRolesInOrganizationError = SnapchatOpError;
-/** Get all Roles in Organization > The above command returns JSON structured like this: Show moreU+25BC The following API request returns all Roles assigned within an Organization. */
+/** Get all Roles in Organization > The above command returns JSON structured like this: The following API request returns all Roles assigned within an Organization. */
 export const getRolesInOrganization: API.OperationMethod<
   GetRolesInOrganizationRequest,
   GetRolesInOrganizationResponse,
   GetRolesInOrganizationError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<GetRolesInOrganizationRequest>,
-  output: __S(2305, __c72, 1) as any as S.Schema<GetRolesInOrganizationResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<GetRolesInOrganizationRequest>,
+  output: __S(2497, __c78, 1) as any as S.Schema<GetRolesInOrganizationResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11012,7 +11780,7 @@ export const getSkadnetworkCampaignIdStatus: API.OperationMethod<
   GetSkadnetworkCampaignIdStatusError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<GetSkadnetworkCampaignIdStatusRequest>,
+  input: __S(2528, __c79, 0) as any as S.Schema<GetSkadnetworkCampaignIdStatusRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<GetSkadnetworkCampaignIdStatusResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
@@ -11030,8 +11798,8 @@ export const getSnapApp: API.OperationMethod<
   GetSnapAppError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<GetSnapAppRequest>,
-  output: __S(2436, __c76, 4) as any as S.Schema<GetSnapAppResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<GetSnapAppRequest>,
+  output: __S(2564, __c80, 4) as any as S.Schema<GetSnapAppResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11048,8 +11816,8 @@ export const getSnapAppCampaignEligibilities: API.OperationMethod<
   GetSnapAppCampaignEligibilitiesError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<GetSnapAppCampaignEligibilitiesRequest>,
-  output: __S(2471, __c77, 7) as any as S.Schema<GetSnapAppCampaignEligibilitiesResponse>,
+  input: __S(2592, __c81, 0) as any as S.Schema<GetSnapAppCampaignEligibilitiesRequest>,
+  output: __S(2599, __c81, 7) as any as S.Schema<GetSnapAppCampaignEligibilitiesResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11059,15 +11827,15 @@ export const getSnapAppCampaignEligibilities: API.OperationMethod<
 }));
 
 export type GetSnapAppsUnderAdAccountError = SnapchatOpError;
-/** Get all Snap Apps under an Ad Account > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves all Mobile Apps associated with an Ad Account. */
+/** Get all Snap Apps under an Ad Account > The above command returns JSON structured like this: This endpoint retrieves all Mobile Apps associated with an Ad Account. */
 export const getSnapAppsUnderAdAccount: API.OperationMethod<
   GetSnapAppsUnderAdAccountRequest,
   GetSnapAppsUnderAdAccountResponse,
   GetSnapAppsUnderAdAccountError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<GetSnapAppsUnderAdAccountRequest>,
-  output: __S(2500, __c78, 4) as any as S.Schema<GetSnapAppsUnderAdAccountResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<GetSnapAppsUnderAdAccountRequest>,
+  output: __S(2628, __c82, 4) as any as S.Schema<GetSnapAppsUnderAdAccountResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11077,15 +11845,15 @@ export const getSnapAppsUnderAdAccount: API.OperationMethod<
 }));
 
 export type GetSnapAppsUnderOrganizationError = SnapchatOpError;
-/** Get all Snap Apps under an Organization > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves all Mobile Apps under an Organization. */
+/** Get all Snap Apps under an Organization > The above command returns JSON structured like this: This endpoint retrieves all Mobile Apps under an Organization. */
 export const getSnapAppsUnderOrganization: API.OperationMethod<
   GetSnapAppsUnderOrganizationRequest,
   GetSnapAppsUnderOrganizationResponse,
   GetSnapAppsUnderOrganizationError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<GetSnapAppsUnderOrganizationRequest>,
-  output: __S(2532, __c79, 4) as any as S.Schema<GetSnapAppsUnderOrganizationResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<GetSnapAppsUnderOrganizationRequest>,
+  output: __S(2660, __c83, 4) as any as S.Schema<GetSnapAppsUnderOrganizationResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11102,8 +11870,8 @@ export const getSnapcodePreviewForCreative: API.OperationMethod<
   GetSnapcodePreviewForCreativeError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<GetSnapcodePreviewForCreativeRequest>,
-  output: __S(2561, __c80, 1) as any as S.Schema<GetSnapcodePreviewForCreativeResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<GetSnapcodePreviewForCreativeRequest>,
+  output: __S(2753, __c86, 1) as any as S.Schema<GetSnapcodePreviewForCreativeResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11113,14 +11881,14 @@ export const getSnapcodePreviewForCreative: API.OperationMethod<
 }));
 
 export type GetSnapLifestyleCategoryTargetingOptionsError = SnapchatOpError;
-/** Interests - Snap Lifestyle Categories > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves the list of Snap Lifestyle Categories targeting options by the specified country code. */
+/** Interests - Snap Lifestyle Categories > The above command returns JSON structured like this: This endpoint retrieves the list of Snap Lifestyle Categories targeting options by the specified country code. */
 export const getSnapLifestyleCategoryTargetingOptions: API.OperationMethod<
   GetSnapLifestyleCategoryTargetingOptionsRequest,
   GetSnapLifestyleCategoryTargetingOptionsResponse,
   GetSnapLifestyleCategoryTargetingOptionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<GetSnapLifestyleCategoryTargetingOptionsRequest>,
+  input: __S(2784, __c87, 0) as any as S.Schema<GetSnapLifestyleCategoryTargetingOptionsRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<GetSnapLifestyleCategoryTargetingOptionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
@@ -11138,8 +11906,8 @@ export const getSpendGuidance: API.OperationMethod<
   GetSpendGuidanceError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<GetSpendGuidanceRequest>,
-  output: __S(2630, __c82, 6) as any as S.Schema<GetSpendGuidanceResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<GetSpendGuidanceRequest>,
+  output: __S(2822, __c88, 6) as any as S.Schema<GetSpendGuidanceResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11149,15 +11917,15 @@ export const getSpendGuidance: API.OperationMethod<
 }));
 
 export type GetTargetingOptionsError = SnapchatOpError;
-/** Targeting Type Support by Country > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves all targeting options available for the specified country code. */
+/** Targeting Type Support by Country > The above command returns JSON structured like this: This endpoint retrieves all targeting options available for the specified country code. */
 export const getTargetingOptions: API.OperationMethod<
   GetTargetingOptionsRequest,
   GetTargetingOptionsResponse,
   GetTargetingOptionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<GetTargetingOptionsRequest>,
-  output: __S(2658, __c83, 2) as any as S.Schema<GetTargetingOptionsResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<GetTargetingOptionsRequest>,
+  output: __S(2850, __c89, 2) as any as S.Schema<GetTargetingOptionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11174,7 +11942,7 @@ export const getTargetingSpec: API.OperationMethod<
   GetTargetingSpecError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<GetTargetingSpecRequest>,
+  input: __S(2880, __c90, 0) as any as S.Schema<GetTargetingSpecRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<GetTargetingSpecResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
@@ -11192,7 +11960,7 @@ export const getTargetingSpecsUnderAdSquad: API.OperationMethod<
   GetTargetingSpecsUnderAdSquadError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<GetTargetingSpecsUnderAdSquadRequest>,
+  input: __S(2912, __c91, 0) as any as S.Schema<GetTargetingSpecsUnderAdSquadRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<GetTargetingSpecsUnderAdSquadResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
@@ -11210,8 +11978,8 @@ export const getThumbnailForMedia: API.OperationMethod<
   GetThumbnailForMediaError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<GetThumbnailForMediaRequest>,
-  output: __S(1952, __c61, 0) as any as S.Schema<GetThumbnailForMediaResponse>,
+  input: __S(2944, __c92, 0) as any as S.Schema<GetThumbnailForMediaRequest>,
+  output: __S(2080, __c65, 0) as any as S.Schema<GetThumbnailForMediaResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11221,15 +11989,15 @@ export const getThumbnailForMedia: API.OperationMethod<
 }));
 
 export type GetTransactionsError = SnapchatOpError;
-/** Get all Transactions > The above command returns JSON structured like this: Show moreU+25BC The following API request retrieves all Transactions for an Organization. */
+/** Get all Transactions > The above command returns JSON structured like this: The following API request retrieves all Transactions for an Organization. */
 export const getTransactions: API.OperationMethod<
   GetTransactionsRequest,
   GetTransactionsResponse,
   GetTransactionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<GetTransactionsRequest>,
-  output: __S(2951, __c92, 7) as any as S.Schema<GetTransactionsResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<GetTransactionsRequest>,
+  output: __S(2983, __c93, 7) as any as S.Schema<GetTransactionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11239,15 +12007,15 @@ export const getTransactions: API.OperationMethod<
 }));
 
 export type GetZipcodeTargetingOptionsError = SnapchatOpError;
-/** Get Zipcode Targeting Options > The above command returns JSON structured like this: Show moreU+25BC This endpoint retrieves the list of zipcode targeting options. */
+/** Get Zipcode Targeting Options > The above command returns JSON structured like this: This endpoint retrieves the list of zipcode targeting options. This endpoint supports pagination. Specify the number of entries to be returned using the limit paramter. The paging object in the response will include next_link which indicates the next url to be fetched. */
 export const getZipcodeTargetingOptions: API.OperationMethod<
   GetZipcodeTargetingOptionsRequest,
   GetZipcodeTargetingOptionsResponse,
   GetZipcodeTargetingOptionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<GetZipcodeTargetingOptionsRequest>,
-  output: __S(2980, __c93, 4) as any as S.Schema<GetZipcodeTargetingOptionsResponse>,
+  input: __S(3008, __c94, 0) as any as S.Schema<GetZipcodeTargetingOptionsRequest>,
+  output: __S(3012, __c94, 4) as any as S.Schema<GetZipcodeTargetingOptionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11264,8 +12032,8 @@ export const listAdSquadAdRestrictions: API.OperationMethod<
   ListAdSquadAdRestrictionsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<ListAdSquadAdRestrictionsRequest>,
-  output: __S(3013, __c94, 5) as any as S.Schema<ListAdSquadAdRestrictionsResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<ListAdSquadAdRestrictionsRequest>,
+  output: __S(3045, __c95, 5) as any as S.Schema<ListAdSquadAdRestrictionsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11282,8 +12050,8 @@ export const listAdSquadUiRenderData: API.OperationMethod<
   ListAdSquadUiRenderDataError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<ListAdSquadUiRenderDataRequest>,
-  output: __S(3041, __c95, 1) as any as S.Schema<ListAdSquadUiRenderDataResponse>,
+  input: __S(3232, __c101, 0) as any as S.Schema<ListAdSquadUiRenderDataRequest>,
+  output: __S(3233, __c101, 1) as any as S.Schema<ListAdSquadUiRenderDataResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11293,15 +12061,15 @@ export const listAdSquadUiRenderData: API.OperationMethod<
 }));
 
 export type ListInvoicesByAdAccountError = SnapchatOpError;
-/** List invoices by Ad Account > The above command returns JSON structured like this: Show moreU+25BC This endpoint will list all invoices for a given Ad Account. */
+/** List invoices by Ad Account > The above command returns JSON structured like this: This endpoint will list all invoices for a given Ad Account. */
 export const listInvoicesByAdAccount: API.OperationMethod<
   ListInvoicesByAdAccountRequest,
   ListInvoicesByAdAccountResponse,
   ListInvoicesByAdAccountError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<ListInvoicesByAdAccountRequest>,
-  output: __S(836, __c26, 4) as any as S.Schema<ListInvoicesByAdAccountResponse>,
+  input: __S(3264, __c102, 0) as any as S.Schema<ListInvoicesByAdAccountRequest>,
+  output: __S(1060, __c33, 4) as any as S.Schema<ListInvoicesByAdAccountResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11318,8 +12086,8 @@ export const listPhoneNumbers: API.OperationMethod<
   ListPhoneNumbersError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<ListPhoneNumbersRequest>,
-  output: __S(3108, __c97, 4) as any as S.Schema<ListPhoneNumbersResponse>,
+  input: __S(3296, __c103, 0) as any as S.Schema<ListPhoneNumbersRequest>,
+  output: __S(3300, __c103, 4) as any as S.Schema<ListPhoneNumbersResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11336,7 +12104,7 @@ export const listSkadnetworkAdSquads: API.OperationMethod<
   ListSkadnetworkAdSquadsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<ListSkadnetworkAdSquadsRequest>,
+  input: __S(3328, __c104, 0) as any as S.Schema<ListSkadnetworkAdSquadsRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<ListSkadnetworkAdSquadsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
@@ -11354,7 +12122,7 @@ export const multipartUploadMedia: API.OperationMethod<
   MultipartUploadMediaError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<MultipartUploadMediaRequest>,
+  input: __S(3360, __c105, 0) as any as S.Schema<MultipartUploadMediaRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<MultipartUploadMediaResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
@@ -11372,8 +12140,8 @@ export const patchAd: API.OperationMethod<
   PatchAdError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<PatchAdRequest>,
-  output: __S(6851, __c214, 3) as any as S.Schema<PatchAdResponse>,
+  input: __S(3392, __c106, 0) as any as S.Schema<PatchAdRequest>,
+  output: __S(7395, __c231, 3) as any as S.Schema<PatchAdResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11390,8 +12158,8 @@ export const patchAdSquad: API.OperationMethod<
   PatchAdSquadError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3330, __c104, 2) as any as S.Schema<PatchAdSquadRequest>,
-  output: __S(3334, __c104, 6) as any as S.Schema<PatchAdSquadResponse>,
+  input: __S(3458, __c108, 2) as any as S.Schema<PatchAdSquadRequest>,
+  output: __S(3462, __c108, 6) as any as S.Schema<PatchAdSquadResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11408,8 +12176,8 @@ export const patchCampaign: API.OperationMethod<
   PatchCampaignError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<PatchCampaignRequest>,
-  output: __S(3364, __c105, 4) as any as S.Schema<PatchCampaignResponse>,
+  input: __S(3488, __c109, 0) as any as S.Schema<PatchCampaignRequest>,
+  output: __S(3492, __c109, 4) as any as S.Schema<PatchCampaignResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11426,8 +12194,8 @@ export const patchCreative: API.OperationMethod<
   PatchCreativeError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<PatchCreativeRequest>,
-  output: __S(3396, __c106, 4) as any as S.Schema<PatchCreativeResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<PatchCreativeRequest>,
+  output: __S(3524, __c110, 4) as any as S.Schema<PatchCreativeResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11444,7 +12212,7 @@ export const removeAllUsersFromSegment: API.OperationMethod<
   RemoveAllUsersFromSegmentError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<RemoveAllUsersFromSegmentRequest>,
+  input: __S(3552, __c111, 0) as any as S.Schema<RemoveAllUsersFromSegmentRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<RemoveAllUsersFromSegmentResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
@@ -11462,7 +12230,7 @@ export const removeUsersFromSegment: API.OperationMethod<
   RemoveUsersFromSegmentError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<RemoveUsersFromSegmentRequest>,
+  input: __S(3648, __c114, 0) as any as S.Schema<RemoveUsersFromSegmentRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<RemoveUsersFromSegmentResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
@@ -11480,8 +12248,8 @@ export const searchFlight: API.OperationMethod<
   SearchFlightError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<SearchFlightRequest>,
-  output: __S(33, __c1, 1) as any as S.Schema<SearchFlightResponse>,
+  input: __S(3680, __c115, 0) as any as S.Schema<SearchFlightRequest>,
+  output: __S(3685, __c115, 5) as any as S.Schema<SearchFlightResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11498,8 +12266,8 @@ export const searchHotel: API.OperationMethod<
   SearchHotelError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<SearchHotelRequest>,
-  output: __S(33, __c1, 1) as any as S.Schema<SearchHotelResponse>,
+  input: __S(3808, __c119, 0) as any as S.Schema<SearchHotelRequest>,
+  output: __S(3816, __c119, 8) as any as S.Schema<SearchHotelResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11516,8 +12284,8 @@ export const searchProduct: API.OperationMethod<
   SearchProductError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<SearchProductRequest>,
-  output: __S(33, __c1, 1) as any as S.Schema<SearchProductResponse>,
+  input: __S(3840, __c120, 0) as any as S.Schema<SearchProductRequest>,
+  output: __S(3844, __c120, 4) as any as S.Schema<SearchProductResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11534,7 +12302,7 @@ export const searchProductFeed: API.OperationMethod<
   SearchProductFeedError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3588, __c112, 4) as any as S.Schema<SearchProductFeedRequest>,
+  input: __S(3876, __c121, 4) as any as S.Schema<SearchProductFeedRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<SearchProductFeedResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
@@ -11552,8 +12320,8 @@ export const updateAd: API.OperationMethod<
   UpdateAdError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3682, __c115, 2) as any as S.Schema<UpdateAdRequest>,
-  output: __S(6851, __c214, 3) as any as S.Schema<UpdateAdResponse>,
+  input: __S(3906, __c122, 2) as any as S.Schema<UpdateAdRequest>,
+  output: __S(7395, __c231, 3) as any as S.Schema<UpdateAdResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11563,15 +12331,15 @@ export const updateAd: API.OperationMethod<
 }));
 
 export type UpdateAdAccountError = SnapchatOpError;
-/** Update Ad Account > The above command returns JSON structured like this: This endpoint updates a specific Ad Account. IMPORTANT! The API expects the entire object when updating any fields. Omitting attributes that have default values will reset those attributes to the default. */
+/** Update Ad Account > The above command returns JSON structured like this: This endpoint updates a specific Ad Account. An increase to lifetime_spend_cap_micro can fail with E38301. See Update an Ad Account's Lifetime Spend Cap. */
 export const updateAdAccount: API.OperationMethod<
   UpdateAdAccountRequest,
   UpdateAdAccountResponse,
   UpdateAdAccountError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3714, __c116, 2) as any as S.Schema<UpdateAdAccountRequest>,
-  output: __S(1027, __c32, 3) as any as S.Schema<UpdateAdAccountResponse>,
+  input: __S(3938, __c123, 2) as any as S.Schema<UpdateAdAccountRequest>,
+  output: __S(1411, __c44, 3) as any as S.Schema<UpdateAdAccountResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11588,8 +12356,8 @@ export const updateAdAccountRole: API.OperationMethod<
   UpdateAdAccountRoleError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3746, __c117, 2) as any as S.Schema<UpdateAdAccountRoleRequest>,
-  output: __S(1440, __c45, 0) as any as S.Schema<UpdateAdAccountRoleResponse>,
+  input: __S(3970, __c124, 2) as any as S.Schema<UpdateAdAccountRoleRequest>,
+  output: __S(1856, __c58, 0) as any as S.Schema<UpdateAdAccountRoleResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11606,8 +12374,8 @@ export const updateAdSquad: API.OperationMethod<
   UpdateAdSquadError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3781, __c118, 5) as any as S.Schema<UpdateAdSquadRequest>,
-  output: __S(3785, __c118, 9) as any as S.Schema<UpdateAdSquadResponse>,
+  input: __S(4005, __c125, 5) as any as S.Schema<UpdateAdSquadRequest>,
+  output: __S(4009, __c125, 9) as any as S.Schema<UpdateAdSquadResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11624,8 +12392,8 @@ export const updateAiSelfDeclaration: API.OperationMethod<
   UpdateAiSelfDeclarationError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3810, __c119, 2) as any as S.Schema<UpdateAiSelfDeclarationRequest>,
-  output: __S(3814, __c119, 6) as any as S.Schema<UpdateAiSelfDeclarationResponse>,
+  input: __S(4034, __c126, 2) as any as S.Schema<UpdateAiSelfDeclarationRequest>,
+  output: __S(4038, __c126, 6) as any as S.Schema<UpdateAiSelfDeclarationResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11642,8 +12410,8 @@ export const updateAudienceSegment: API.OperationMethod<
   UpdateAudienceSegmentError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3842, __c120, 2) as any as S.Schema<UpdateAudienceSegmentRequest>,
-  output: __S(3846, __c120, 6) as any as S.Schema<UpdateAudienceSegmentResponse>,
+  input: __S(4130, __c129, 2) as any as S.Schema<UpdateAudienceSegmentRequest>,
+  output: __S(4134, __c129, 6) as any as S.Schema<UpdateAudienceSegmentResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11660,8 +12428,8 @@ export const updateAutomatedRule: API.OperationMethod<
   UpdateAutomatedRuleError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<UpdateAutomatedRuleRequest>,
-  output: __S(3873, __c121, 1) as any as S.Schema<UpdateAutomatedRuleResponse>,
+  input: __S(4160, __c130, 0) as any as S.Schema<UpdateAutomatedRuleRequest>,
+  output: __S(4161, __c130, 1) as any as S.Schema<UpdateAutomatedRuleResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11678,8 +12446,8 @@ export const updateBillingCenter: API.OperationMethod<
   UpdateBillingCenterError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3906, __c122, 2) as any as S.Schema<UpdateBillingCenterRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<UpdateBillingCenterResponse>,
+  input: __S(4194, __c131, 2) as any as S.Schema<UpdateBillingCenterRequest>,
+  output: __S(4608, __c144, 0) as any as S.Schema<UpdateBillingCenterResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11696,8 +12464,8 @@ export const updateCampaign: API.OperationMethod<
   UpdateCampaignError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3938, __c123, 2) as any as S.Schema<UpdateCampaignRequest>,
-  output: __S(3942, __c123, 6) as any as S.Schema<UpdateCampaignResponse>,
+  input: __S(4226, __c132, 2) as any as S.Schema<UpdateCampaignRequest>,
+  output: __S(4230, __c132, 6) as any as S.Schema<UpdateCampaignResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11707,15 +12475,15 @@ export const updateCampaign: API.OperationMethod<
 }));
 
 export type UpdateCatalogError = SnapchatOpError;
-/** Update a Catalog > The above request updates the name of the Catalog and adds an additional PIXEL to the event_sources, it returns JSON structured like this: Show moreU+25BC This request updates the specified Catalog. */
+/** Update a Catalog > The above request updates the name of the Catalog and adds an additional PIXEL to the event_sources, it returns JSON structured like this: This request updates the specified Catalog. IMPORTANT! The API expects the entire object when updating any fields. Omitting attributes that have default values will reset those attributes to the default. */
 export const updateCatalog: API.OperationMethod<
   UpdateCatalogRequest,
   UpdateCatalogResponse,
   UpdateCatalogError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3970, __c124, 2) as any as S.Schema<UpdateCatalogRequest>,
-  output: __S(4576, __c143, 0) as any as S.Schema<UpdateCatalogResponse>,
+  input: __S(4258, __c133, 2) as any as S.Schema<UpdateCatalogRequest>,
+  output: __S(4896, __c153, 0) as any as S.Schema<UpdateCatalogResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11732,7 +12500,7 @@ export const updateCreative: API.OperationMethod<
   UpdateCreativeError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<UpdateCreativeRequest>,
+  input: __S(4288, __c134, 0) as any as S.Schema<UpdateCreativeRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<UpdateCreativeResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
@@ -11743,21 +12511,39 @@ export const updateCreative: API.OperationMethod<
 }));
 
 export type UpdateDynamicTemplateError = SnapchatOpError;
-/** Update Dynamic Template > The above command returns JSON structured like this: Show moreU+25BC This request updates a Dynamic Template. */
+/** Update Dynamic Template > The above command returns JSON structured like this: This request updates a Dynamic Template. */
 export const updateDynamicTemplate: API.OperationMethod<
   UpdateDynamicTemplateRequest,
   UpdateDynamicTemplateResponse,
   UpdateDynamicTemplateError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4130, __c129, 2) as any as S.Schema<UpdateDynamicTemplateRequest>,
-  output: __S(291, __c9, 3) as any as S.Schema<UpdateDynamicTemplateResponse>,
+  input: __S(4322, __c135, 2) as any as S.Schema<UpdateDynamicTemplateRequest>,
+  output: __S(483, __c15, 3) as any as S.Schema<UpdateDynamicTemplateResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateDynamicTemplate",
+}));
+
+export type UpdateLeadGenerationFormError = SnapchatOpError;
+/** Archive a Lead Generation Form Archive a form that you no longer use by setting its status to ARCHIVED. Archived forms are hidden in Ads Manager, but they are not deleted, and you can still retrieve them with the endpoints above. To restore a form, set its status back to ACTIVE. */
+export const updateLeadGenerationForm: API.OperationMethod<
+  UpdateLeadGenerationFormRequest,
+  UpdateLeadGenerationFormResponse,
+  UpdateLeadGenerationFormError,
+  SnapchatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4354, __c136, 2) as any as S.Schema<UpdateLeadGenerationFormRequest>,
+  output: __S(4358, __c136, 6) as any as S.Schema<UpdateLeadGenerationFormResponse>,
+  errors: [],
+  serviceErrors: SnapchatServiceErrors,
+  protocol: SnapchatAdsProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateLeadGenerationForm",
 }));
 
 export type UpdatePixelAdAccountLevelError = SnapchatOpError;
@@ -11768,8 +12554,8 @@ export const updatePixelAdAccountLevel: API.OperationMethod<
   UpdatePixelAdAccountLevelError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4162, __c130, 2) as any as S.Schema<UpdatePixelAdAccountLevelRequest>,
-  output: __S(4166, __c130, 6) as any as S.Schema<UpdatePixelAdAccountLevelResponse>,
+  input: __S(4386, __c137, 2) as any as S.Schema<UpdatePixelAdAccountLevelRequest>,
+  output: __S(4390, __c137, 6) as any as S.Schema<UpdatePixelAdAccountLevelResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11786,8 +12572,8 @@ export const updatePixelOrganizationLevel: API.OperationMethod<
   UpdatePixelOrganizationLevelError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4194, __c131, 2) as any as S.Schema<UpdatePixelOrganizationLevelRequest>,
-  output: __S(4198, __c131, 6) as any as S.Schema<UpdatePixelOrganizationLevelResponse>,
+  input: __S(4418, __c138, 2) as any as S.Schema<UpdatePixelOrganizationLevelRequest>,
+  output: __S(4422, __c138, 6) as any as S.Schema<UpdatePixelOrganizationLevelResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11804,8 +12590,8 @@ export const updateProductFeed: API.OperationMethod<
   UpdateProductFeedError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4227, __c132, 3) as any as S.Schema<UpdateProductFeedRequest>,
-  output: __S(2020, __c63, 4) as any as S.Schema<UpdateProductFeedResponse>,
+  input: __S(4675, __c146, 3) as any as S.Schema<UpdateProductFeedRequest>,
+  output: __S(5700, __c178, 4) as any as S.Schema<UpdateProductFeedResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11822,8 +12608,8 @@ export const updateProductSet: API.OperationMethod<
   UpdateProductSetError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4262, __c133, 6) as any as S.Schema<UpdateProductSetRequest>,
-  output: __S(4266, __c133, 10) as any as S.Schema<UpdateProductSetResponse>,
+  input: __S(4710, __c147, 6) as any as S.Schema<UpdateProductSetRequest>,
+  output: __S(4714, __c147, 10) as any as S.Schema<UpdateProductSetResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11840,7 +12626,7 @@ export const updateTargetingSpecs: API.OperationMethod<
   UpdateTargetingSpecsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4292, __c134, 4) as any as S.Schema<UpdateTargetingSpecsRequest>,
+  input: __S(4740, __c148, 4) as any as S.Schema<UpdateTargetingSpecsRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<UpdateTargetingSpecsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
@@ -11858,8 +12644,8 @@ export const uploadMedia: API.OperationMethod<
   UploadMediaError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<UploadMediaRequest>,
-  output: __S(4322, __c135, 2) as any as S.Schema<UploadMediaResponse>,
+  input: __S(4768, __c149, 0) as any as S.Schema<UploadMediaRequest>,
+  output: __S(4770, __c149, 2) as any as S.Schema<UploadMediaResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatAdsProtocol,
@@ -11922,17 +12708,410 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          ad_account_id: S.String.pipe(T.Label()),
+          tagged_profile_id: S.optional(S.String.pipe(T.Query())),
+          snap_ids: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/adaccounts/{ad_account_id}/combine_snaps",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CombineSnapsRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          creative_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/creatives/{creative_id}/creative_preview", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetCreativePreviewRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ad_account_id: S.String.pipe(T.Label()),
+          sort: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.String.pipe(T.Query())),
+          review_status: S.optional(S.String.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/adaccounts/{ad_account_id}/creatives", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetCreativesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          video_media_id: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "GetCreativesResponseCreativesItemCreativeLongformVideoProperties",
+      });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          updated_at: S.optional(S.String),
+          created_at: S.optional(S.String),
+          name: S.optional(S.String),
+          ad_account_id: S.optional(S.String),
+          type: S.optional(S.String),
+          packaging_status: S.optional(S.String),
+          review_status: S.optional(S.String),
+          shareable: S.optional(S.Boolean),
+          call_to_action: S.optional(S.String),
+          top_snap_media_id: S.optional(S.String),
+          top_snap_crop_position: S.optional(S.String),
+          longform_video_properties: S.optional(__S(161, __c5, 1)),
+          app_install_properties: S.optional(__S(5024, __c157, 0)),
+          web_view_properties: S.optional(__S(192, __c6, 0)),
+          brand_name: S.optional(S.Unknown),
+          favorite_display_mode: S.optional(S.Unknown),
+          offer_disclaimer_id: S.optional(S.Unknown),
+          cta_color_display_mode: S.optional(S.Unknown),
+          headline: S.optional(S.Unknown),
+          stickers: S.optional(S.Unknown),
+          forced_view_eligibility: S.optional(S.Unknown),
+          preview_creative_id: S.optional(S.Unknown),
+          ad_product: S.optional(S.Unknown),
+          profile_properties: S.optional(S.Unknown),
+          chat_properties: S.optional(S.Unknown),
+          deep_link_properties: S.optional(S.Unknown),
+          ad_to_lens_properties: S.optional(S.Unknown),
+          ad_to_call_properties: S.optional(S.Unknown),
+          ad_to_message_properties: S.optional(S.Unknown),
+          lead_generation_form_id: S.optional(S.Unknown),
+          reminder_properties: S.optional(S.Unknown),
+          creator_partnership_type: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "GetCreativesResponseCreativesItemCreative" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          creative: S.optional(__S(162, __c5, 2)),
+        }),
+      ).annotate({ identifier: "GetCreativesResponseCreativesItem" });
+    case 4:
+      return S.Array(__S(163, __c5, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          creatives: S.optional(__S(164, __c5, 4)),
+        }),
+      ).annotate({ identifier: "GetCreativesResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetCreativesResponseCreativesItemCreativeWebViewProperties" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          creative_id: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
+          granularity: S.optional(S.String.pipe(T.Query())),
+          start_time: S.optional(S.String.pipe(T.Query())),
+          end_time: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/creatives/{creative_id}/stats", code: 200 })),
+      ).annotate({ identifier: "GetCreativeStatsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          impressions: S.optional(S.Number),
+          swipes: S.optional(S.Number),
+          engaged_views: S.optional(S.Number),
+          video_views_5s: S.optional(S.Number),
+          conversion_sign_ups: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GetCreativeStatsResponseLifetimeStatsItemLifetimeStatStats" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          type: S.optional(S.String),
+          granularity: S.optional(S.String),
+          stats: S.optional(__S(225, __c7, 1)),
+          start_time: S.optional(S.String),
+          end_time: S.optional(S.String),
+          finalized_data_end_time: S.optional(S.String),
+          conversion_data_processed_end_time: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetCreativeStatsResponseLifetimeStatsItemLifetimeStat" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          lifetime_stat: S.optional(__S(226, __c7, 2)),
+        }),
+      ).annotate({ identifier: "GetCreativeStatsResponseLifetimeStatsItem" });
+    case 4:
+      return S.Array(__S(227, __c7, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          lifetime_stats: S.optional(__S(228, __c7, 4)),
+        }),
+      ).annotate({ identifier: "GetCreativeStatsResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          custom_conversion_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/custom_conversions/{custom_conversion_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetCustomConversionRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ad_account_id: S.String.pipe(T.Label()),
+          job_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/adaccounts/{ad_account_id}/bulk-operations/{job_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDeleteJobRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          job_id: S.optional(S.String),
+          operation_type: S.optional(S.String),
+          status: S.optional(S.String),
+          created_at: S.optional(S.String),
+          updated_at: S.optional(S.String),
+          progress: S.optional(__S(7008, __c219, 0)),
+          results: S.optional(__S(7011, __c219, 3)),
+        }),
+      ).annotate({ identifier: "GetDeleteJobResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/v1/targeting/device/carrier", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetDeviceCarrierTargetingOptionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          valid_country: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "GetDeviceCarrierTargetingOptionsResponseTargetingDimensionsItemCarrier",
+      });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          carrier: S.optional(__S(321, __c10, 1)),
+        }),
+      ).annotate({ identifier: "GetDeviceCarrierTargetingOptionsResponseTargetingDimensionsItem" });
+    case 3:
+      return S.Array(__S(322, __c10, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          targeting_dimensions: S.optional(__S(323, __c10, 3)),
+        }),
+      ).annotate({ identifier: "GetDeviceCarrierTargetingOptionsResponse" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/v1/targeting/device/marketing_name", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetDeviceMakeTargetingOptionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          marketing_name: S.optional(__S(8800, __c275, 0)),
+        }),
+      ).annotate({ identifier: "GetDeviceMakeTargetingOptionsResponseTargetingDimensionsItem" });
+    case 2:
+      return S.Array(__S(353, __c11, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          paging: S.optional(S.Unknown),
+          targeting_dimensions: S.optional(__S(354, __c11, 2)),
+        }),
+      ).annotate({ identifier: "GetDeviceMakeTargetingOptionsResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/v1/targeting/device/os_type", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetDeviceOsTypeTargetingOptionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          os_type: S.optional(__S(8800, __c275, 0)),
+        }),
+      ).annotate({ identifier: "GetDeviceOsTypeTargetingOptionsResponseTargetingDimensionsItem" });
+    case 2:
+      return S.Array(__S(385, __c12, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          paging: S.optional(S.Unknown),
+          targeting_dimensions: S.optional(__S(386, __c12, 2)),
+        }),
+      ).annotate({ identifier: "GetDeviceOsTypeTargetingOptionsResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          os_type: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/targeting/device/{os_type}/os_version", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetDeviceOsVersionTargetingOptionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          os_version: S.optional(__S(8800, __c275, 0)),
+        }),
+      ).annotate({
+        identifier: "GetDeviceOsVersionTargetingOptionsResponseTargetingDimensionsItem",
+      });
+    case 2:
+      return S.Array(__S(417, __c13, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          targeting_dimensions: S.optional(__S(418, __c13, 2)),
+        }),
+      ).annotate({ identifier: "GetDeviceOsVersionTargetingOptionsResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dynamic_template_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/dynamic_templates/{dynamic_template_id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetDynamicTemplateRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          updated_at: S.optional(S.String),
+          created_at: S.optional(S.String),
+          name: S.optional(S.String),
+          ad_account_id: S.optional(S.String),
+          ios_url: S.optional(S.String),
+          android_url: S.optional(S.String),
+          layout: S.optional(S.String),
+          text_fields: S.optional(__S(4544, __c142, 0)),
+          background_color: S.optional(S.String),
+          preferred_image_tags: S.optional(__S(4544, __c142, 0)),
+          overlay_specs: S.optional(__S(5186, __c162, 2)),
+        }),
+      ).annotate({ identifier: "GetDynamicTemplateResponseDynamicTemplatesItemDynamicTemplate" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          dynamic_template: S.optional(__S(480, __c15, 0)),
+        }),
+      ).annotate({ identifier: "GetDynamicTemplateResponseDynamicTemplatesItem" });
+    case 2:
+      return S.Array(__S(481, __c15, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          dynamic_templates: S.optional(__S(482, __c15, 2)),
+        }),
+      ).annotate({ identifier: "GetDynamicTemplateResponse" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           source_media_id: S.optional(S.String),
           source_ad_account_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "CopyMediaRequestMediaCopyItem" });
     case 1:
-      return S.Array(__S(96, __c3, 0));
+      return S.Array(__S(512, __c16, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           destination_ad_account_id: S.String.pipe(T.Label()),
-          media_copy: S.optional(__S(97, __c3, 1)),
+          media_copy: S.optional(__S(513, __c16, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11964,208 +13143,34 @@ function __c3(j: number): any {
           file_name: S.optional(S.String),
           download_link: S.optional(S.String),
           duration_in_seconds: S.optional(S.Number),
-          video_metadata: S.optional(__S(99, __c3, 3)),
+          video_metadata: S.optional(__S(515, __c16, 3)),
           file_size_in_bytes: S.optional(S.Number),
           is_demo_media: S.optional(S.Boolean),
           hash: S.optional(S.String),
           visibility: S.optional(S.String),
-          media_usages: S.optional(__S(4416, __c138, 0)),
+          media_usages: S.optional(__S(4544, __c142, 0)),
         }),
       ).annotate({ identifier: "CopyMediaResponseMediaItemMedia" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          media: S.optional(__S(100, __c3, 4)),
+          media: S.optional(__S(516, __c16, 4)),
         }),
       ).annotate({ identifier: "CopyMediaResponseMediaItem" });
     case 6:
-      return S.Array(__S(101, __c3, 5));
+      return S.Array(__S(517, __c16, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          media: S.optional(__S(102, __c3, 6)),
+          media: S.optional(__S(518, __c16, 6)),
         }),
       ).annotate({ identifier: "CopyMediaResponse" });
   }
 }
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "GET", uri: "/v1/targeting/device/carrier", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetDeviceCarrierTargetingOptionsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          valid_country: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "GetDeviceCarrierTargetingOptionsResponseTargetingDimensionsItemCarrier",
-      });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          sub_request_status: S.optional(S.String),
-          carrier: S.optional(__S(129, __c4, 1)),
-        }),
-      ).annotate({ identifier: "GetDeviceCarrierTargetingOptionsResponseTargetingDimensionsItem" });
-    case 3:
-      return S.Array(__S(130, __c4, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          targeting_dimensions: S.optional(__S(131, __c4, 3)),
-        }),
-      ).annotate({ identifier: "GetDeviceCarrierTargetingOptionsResponse" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "GET", uri: "/v1/targeting/device/marketing_name", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetDeviceMakeTargetingOptionsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          sub_request_status: S.optional(S.String),
-          marketing_name: S.optional(__S(8192, __c256, 0)),
-        }),
-      ).annotate({ identifier: "GetDeviceMakeTargetingOptionsResponseTargetingDimensionsItem" });
-    case 2:
-      return S.Array(__S(161, __c5, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          paging: S.optional(S.Unknown),
-          targeting_dimensions: S.optional(__S(162, __c5, 2)),
-        }),
-      ).annotate({ identifier: "GetDeviceMakeTargetingOptionsResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "GET", uri: "/v1/targeting/device/os_type", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetDeviceOsTypeTargetingOptionsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          sub_request_status: S.optional(S.String),
-          os_type: S.optional(__S(8192, __c256, 0)),
-        }),
-      ).annotate({ identifier: "GetDeviceOsTypeTargetingOptionsResponseTargetingDimensionsItem" });
-    case 2:
-      return S.Array(__S(193, __c6, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          paging: S.optional(S.Unknown),
-          targeting_dimensions: S.optional(__S(194, __c6, 2)),
-        }),
-      ).annotate({ identifier: "GetDeviceOsTypeTargetingOptionsResponse" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          os_type: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/targeting/device/{os_type}/os_version", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetDeviceOsVersionTargetingOptionsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          sub_request_status: S.optional(S.String),
-          os_version: S.optional(__S(8192, __c256, 0)),
-        }),
-      ).annotate({
-        identifier: "GetDeviceOsVersionTargetingOptionsResponseTargetingDimensionsItem",
-      });
-    case 2:
-      return S.Array(__S(225, __c7, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          targeting_dimensions: S.optional(__S(226, __c7, 2)),
-        }),
-      ).annotate({ identifier: "GetDeviceOsVersionTargetingOptionsResponse" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dynamic_template_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/dynamic_templates/{dynamic_template_id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetDynamicTemplateRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          updated_at: S.optional(S.String),
-          created_at: S.optional(S.String),
-          name: S.optional(S.String),
-          ad_account_id: S.optional(S.String),
-          ios_url: S.optional(S.String),
-          android_url: S.optional(S.String),
-          layout: S.optional(S.String),
-          text_fields: S.optional(__S(4416, __c138, 0)),
-          background_color: S.optional(S.String),
-          preferred_image_tags: S.optional(__S(4416, __c138, 0)),
-          overlay_specs: S.optional(__S(4834, __c151, 2)),
-        }),
-      ).annotate({ identifier: "GetDynamicTemplateResponseDynamicTemplatesItemDynamicTemplate" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          sub_request_status: S.optional(S.String),
-          dynamic_template: S.optional(__S(288, __c9, 0)),
-        }),
-      ).annotate({ identifier: "GetDynamicTemplateResponseDynamicTemplatesItem" });
-    case 2:
-      return S.Array(__S(289, __c9, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          dynamic_templates: S.optional(__S(290, __c9, 2)),
-        }),
-      ).annotate({ identifier: "GetDynamicTemplateResponse" });
-  }
-}
-function __c10(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12190,10 +13195,10 @@ function __c10(j: number): any {
           ios_url: S.optional(S.String),
           android_url: S.optional(S.String),
           layout: S.optional(S.String),
-          text_fields: S.optional(__S(4416, __c138, 0)),
+          text_fields: S.optional(__S(4544, __c142, 0)),
           background_color: S.optional(S.String),
-          overlay_specs: S.optional(__S(4834, __c151, 2)),
-          preferred_image_tags: S.optional(__S(4416, __c138, 0)),
+          overlay_specs: S.optional(__S(5186, __c162, 2)),
+          preferred_image_tags: S.optional(__S(4544, __c142, 0)),
         }),
       ).annotate({
         identifier: "GetDynamicTemplatesByAdAccountIdResponseDynamicTemplatesItemDynamicTemplate",
@@ -12202,23 +13207,23 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          dynamic_template: S.optional(__S(321, __c10, 1)),
+          dynamic_template: S.optional(__S(545, __c17, 1)),
         }),
       ).annotate({ identifier: "GetDynamicTemplatesByAdAccountIdResponseDynamicTemplatesItem" });
     case 3:
-      return S.Array(__S(322, __c10, 2));
+      return S.Array(__S(546, __c17, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          dynamic_templates: S.optional(__S(323, __c10, 3)),
+          dynamic_templates: S.optional(__S(547, __c17, 3)),
         }),
       ).annotate({ identifier: "GetDynamicTemplatesByAdAccountIdResponse" });
   }
 }
-function __c11(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12230,7 +13235,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetEventDetailsEntitiesUnderAdAccountRequest" });
   }
 }
-function __c12(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12240,7 +13245,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetEventDetailsEntityRequest" });
   }
 }
-function __c13(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12267,7 +13272,7 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          recommendations: S.optional(__S(417, __c13, 1)),
+          recommendations: S.optional(__S(641, __c20, 1)),
         }),
       ).annotate({
         identifier: "GetFeedUploadsResponseFeedUploadsItemFeedUploadSummaryIssuesSummary",
@@ -12275,7 +13280,7 @@ function __c13(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          issues_summary: S.optional(__S(418, __c13, 2)),
+          issues_summary: S.optional(__S(642, __c20, 2)),
           total_items: S.optional(S.Number),
           items_modified: S.optional(S.Number),
         }),
@@ -12287,7 +13292,7 @@ function __c13(j: number): any {
           updated_at: S.optional(S.String),
           id: S.optional(S.String),
           feed_id: S.optional(S.String),
-          summary: S.optional(__S(419, __c13, 3)),
+          summary: S.optional(__S(643, __c20, 3)),
           url: S.optional(S.String),
           update_type: S.optional(S.String),
           status: S.optional(S.String),
@@ -12299,22 +13304,22 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          feed_upload: S.optional(__S(420, __c13, 4)),
+          feed_upload: S.optional(__S(644, __c20, 4)),
         }),
       ).annotate({ identifier: "GetFeedUploadsResponseFeedUploadsItem" });
     case 6:
-      return S.Array(__S(421, __c13, 5));
+      return S.Array(__S(645, __c20, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          feed_uploads: S.optional(__S(422, __c13, 6)),
+          feed_uploads: S.optional(__S(646, __c20, 6)),
         }),
       ).annotate({ identifier: "GetFeedUploadsResponse" });
   }
 }
-function __c14(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12325,124 +13330,19 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetFirstPartyShopperSegmentsRequest" });
   }
 }
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ad_squad_id: S.optional(S.String),
-          creative_id: S.optional(S.String),
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          status: S.optional(S.String),
-          render_type: S.optional(S.String),
-          paying_advertiser_name: S.optional(S.Unknown),
-          review_status: S.optional(S.Unknown),
-          review_status_reasons: S.optional(S.Unknown),
-          third_party_on_swipe_tracking_urls: S.optional(S.Unknown),
-          third_party_paid_impression_tracking_urls: S.optional(S.Unknown),
-          delivery_status: S.optional(S.Unknown),
-          deleted: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "CreateAdRequestAdsItem" });
-    case 1:
-      return S.Array(__S(480, __c15, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          conversion_location: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAdRequestAdSquadUiRenderDataItem" });
-    case 3:
-      return S.Array(__S(482, __c15, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          ad_squad_id: S.String.pipe(T.Label()),
-          ads: S.optional(__S(481, __c15, 1)),
-          ad_squad_ui_render_data: S.optional(__S(483, __c15, 3)),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/adsquads/{ad_squad_id}/ads", code: 200 })),
-      ).annotate({ identifier: "CreateAdRequest" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          updated_at: S.optional(S.String),
-          created_at: S.optional(S.String),
-          name: S.optional(S.String),
-          ad_squad_id: S.optional(S.String),
-          creative_id: S.optional(S.String),
-          status: S.optional(S.String),
-          type: S.optional(S.String),
-          render_type: S.optional(S.String),
-          review_status: S.optional(S.String),
-          review_status_reasons: S.optional(__S(544, __c17, 0)),
-          delivery_status: S.optional(__S(4416, __c138, 0)),
-          paying_advertiser_name: S.optional(S.Unknown),
-          third_party_on_swipe_tracking_urls: S.optional(S.Unknown),
-          third_party_paid_impression_tracking_urls: S.optional(S.Unknown),
-          deleted: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "CreateAdResponseAdsItemAd" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          sub_request_status: S.optional(S.String),
-          ad: S.optional(__S(485, __c15, 5)),
-        }),
-      ).annotate({ identifier: "CreateAdResponseAdsItem" });
-    case 7:
-      return S.Array(__S(486, __c15, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          ads: S.optional(__S(487, __c15, 7)),
-          ad_squad_ui_render_data: S.optional(__S(514, __c16, 2)),
-        }),
-      ).annotate({ identifier: "CreateAdResponse" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          ad_squad_id: S.optional(S.String),
-          conversion_location: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAdResponseAdSquadUiRenderDataItemAdSquadUiRenderData" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          sub_request_status: S.optional(S.String),
-          ad_squad_ui_render_data: S.optional(__S(512, __c16, 0)),
-        }),
-      ).annotate({ identifier: "CreateAdResponseAdSquadUiRenderDataItem" });
-    case 2:
-      return S.Array(__S(513, __c16, 1));
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-  }
-}
-function __c18(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           country_code: S.optional(S.String.pipe(T.Query())),
           is_hec: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/targeting/v1/interests/vac", code: 200 })),
       ).annotate({ identifier: "GetFirstPartyVisitationSegmentsRequest" });
   }
 }
-function __c19(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12482,22 +13382,22 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          fundingsource: S.optional(__S(609, __c19, 1)),
+          fundingsource: S.optional(__S(737, __c23, 1)),
         }),
       ).annotate({ identifier: "GetFundingSourceResponseFundingsourcesItem" });
     case 3:
-      return S.Array(__S(610, __c19, 2));
+      return S.Array(__S(738, __c23, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          fundingsources: S.optional(__S(611, __c19, 3)),
+          fundingsources: S.optional(__S(739, __c23, 3)),
         }),
       ).annotate({ identifier: "GetFundingSourceResponse" });
   }
 }
-function __c20(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12542,22 +13442,22 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          fundingsource: S.optional(__S(641, __c20, 1)),
+          fundingsource: S.optional(__S(769, __c24, 1)),
         }),
       ).annotate({ identifier: "GetFundingSourcesResponseFundingsourcesItem" });
     case 3:
-      return S.Array(__S(642, __c20, 2));
+      return S.Array(__S(770, __c24, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          fundingsources: S.optional(__S(643, __c20, 3)),
+          fundingsources: S.optional(__S(771, __c24, 3)),
         }),
       ).annotate({ identifier: "GetFundingSourcesResponse" });
   }
 }
-function __c21(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12569,22 +13469,22 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          gender: S.optional(__S(7424, __c232, 0)),
+          gender: S.optional(__S(7968, __c249, 0)),
         }),
       ).annotate({ identifier: "GetGenderTargetingOptionsResponseTargetingDimensionsItem" });
     case 2:
-      return S.Array(__S(673, __c21, 1));
+      return S.Array(__S(801, __c25, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          targeting_dimensions: S.optional(__S(674, __c21, 2)),
+          targeting_dimensions: S.optional(__S(802, __c25, 2)),
         }),
       ).annotate({ identifier: "GetGenderTargetingOptionsResponse" });
   }
 }
-function __c22(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12599,12 +13499,12 @@ function __c22(j: number): any {
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          interaction_zones: S.optional(__S(738, __c23, 2)),
+          interaction_zones: S.optional(__S(866, __c27, 2)),
         }),
       ).annotate({ identifier: "GetInteractionZoneResponse" });
   }
 }
-function __c23(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12615,7 +13515,7 @@ function __c23(j: number): any {
           name: S.optional(S.String),
           ad_account_id: S.optional(S.String),
           headline: S.optional(S.String),
-          creative_element_ids: S.optional(__S(4416, __c138, 0)),
+          creative_element_ids: S.optional(__S(4544, __c142, 0)),
           render_type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetInteractionZoneResponseInteractionZonesItemInteractionZone" });
@@ -12623,14 +13523,120 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          interaction_zone: S.optional(__S(736, __c23, 0)),
+          interaction_zone: S.optional(__S(864, __c27, 0)),
         }),
       ).annotate({ identifier: "GetInteractionZoneResponseInteractionZonesItem" });
     case 2:
-      return S.Array(__S(737, __c23, 1));
+      return S.Array(__S(865, __c27, 1));
   }
 }
-function __c24(j: number): any {
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ad_squad_id: S.optional(S.String),
+          creative_id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          status: S.optional(S.String),
+          render_type: S.optional(S.String),
+          paying_advertiser_name: S.optional(S.Unknown),
+          review_status: S.optional(S.Unknown),
+          review_status_reasons: S.optional(S.Unknown),
+          third_party_on_swipe_tracking_urls: S.optional(S.Unknown),
+          third_party_paid_impression_tracking_urls: S.optional(S.Unknown),
+          delivery_status: S.optional(S.Unknown),
+          deleted: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "CreateAdRequestAdsItem" });
+    case 1:
+      return S.Array(__S(896, __c28, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          conversion_location: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAdRequestAdSquadUiRenderDataItem" });
+    case 3:
+      return S.Array(__S(898, __c28, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          ad_squad_id: S.String.pipe(T.Label()),
+          ads: S.optional(__S(897, __c28, 1)),
+          ad_squad_ui_render_data: S.optional(__S(899, __c28, 3)),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/adsquads/{ad_squad_id}/ads", code: 200 })),
+      ).annotate({ identifier: "CreateAdRequest" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          updated_at: S.optional(S.String),
+          created_at: S.optional(S.String),
+          name: S.optional(S.String),
+          ad_squad_id: S.optional(S.String),
+          creative_id: S.optional(S.String),
+          status: S.optional(S.String),
+          type: S.optional(S.String),
+          render_type: S.optional(S.String),
+          review_status: S.optional(S.String),
+          review_status_reasons: S.optional(__S(960, __c30, 0)),
+          delivery_status: S.optional(__S(4544, __c142, 0)),
+          paying_advertiser_name: S.optional(S.Unknown),
+          third_party_on_swipe_tracking_urls: S.optional(S.Unknown),
+          third_party_paid_impression_tracking_urls: S.optional(S.Unknown),
+          deleted: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "CreateAdResponseAdsItemAd" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          ad: S.optional(__S(901, __c28, 5)),
+        }),
+      ).annotate({ identifier: "CreateAdResponseAdsItem" });
+    case 7:
+      return S.Array(__S(902, __c28, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          ads: S.optional(__S(903, __c28, 7)),
+          ad_squad_ui_render_data: S.optional(__S(930, __c29, 2)),
+        }),
+      ).annotate({ identifier: "CreateAdResponse" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          ad_squad_id: S.optional(S.String),
+          conversion_location: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAdResponseAdSquadUiRenderDataItemAdSquadUiRenderData" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          ad_squad_ui_render_data: S.optional(__S(928, __c29, 0)),
+        }),
+      ).annotate({ identifier: "CreateAdResponseAdSquadUiRenderDataItem" });
+    case 2:
+      return S.Array(__S(929, __c29, 1));
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+  }
+}
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12650,12 +13656,12 @@ function __c24(j: number): any {
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          interaction_zones: S.optional(__S(738, __c23, 2)),
+          interaction_zones: S.optional(__S(866, __c27, 2)),
         }),
       ).annotate({ identifier: "GetInteractionZonesForAdAccountResponse" });
   }
 }
-function __c25(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12673,7 +13679,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetInvoiceRequest" });
   }
 }
-function __c26(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12689,7 +13695,7 @@ function __c26(j: number): any {
           invoice_id: S.optional(S.String),
           netsuite_file_id: S.optional(S.String),
           ad_account_id: S.optional(S.String),
-          customer: S.optional(__S(832, __c26, 0)),
+          customer: S.optional(__S(1056, __c33, 0)),
           document_number: S.optional(S.String),
           line_last_modified: S.optional(S.String),
           last_modified: S.optional(S.String),
@@ -12706,22 +13712,22 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          invoice: S.optional(__S(833, __c26, 1)),
+          invoice: S.optional(__S(1057, __c33, 1)),
         }),
       ).annotate({ identifier: "GetInvoiceResponseInvoicesItem" });
     case 3:
-      return S.Array(__S(834, __c26, 2));
+      return S.Array(__S(1058, __c33, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          invoices: S.optional(__S(835, __c26, 3)),
+          invoices: S.optional(__S(1059, __c33, 3)),
         }),
       ).annotate({ identifier: "GetInvoiceResponse" });
   }
 }
-function __c27(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12733,22 +13739,22 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          languages: S.optional(__S(8192, __c256, 0)),
+          languages: S.optional(__S(8800, __c275, 0)),
         }),
       ).annotate({ identifier: "GetLanguageTargetingOptionsResponseTargetingDimensionsItem" });
     case 2:
-      return S.Array(__S(865, __c27, 1));
+      return S.Array(__S(1089, __c34, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          targeting_dimensions: S.optional(__S(866, __c27, 2)),
+          targeting_dimensions: S.optional(__S(1090, __c34, 2)),
         }),
       ).annotate({ identifier: "GetLanguageTargetingOptionsResponse" });
   }
 }
-function __c28(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12765,17 +13771,6 @@ function __c28(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier:
-          "GetLeadGenerationFormResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsItem",
-      });
-    case 2:
-      return S.Array(__S(897, __c28, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           id: S.optional(S.String),
           updated_at: S.optional(S.String),
           created_at: S.optional(S.String),
@@ -12784,55 +13779,95 @@ function __c28(j: number): any {
           privacy_policy_url: S.optional(S.String),
           description: S.optional(S.String),
           title: S.optional(S.String),
-          form_fields: S.optional(__S(898, __c28, 2)),
-          legal_disclosures: S.optional(__S(928, __c29, 0)),
+          form_fields: S.optional(__S(1156, __c36, 4)),
+          legal_disclosures: S.optional(__S(1159, __c36, 7)),
           strategy_type: S.optional(S.String),
+          status: S.optional(S.String),
           banner_media_id: S.optional(S.Unknown),
           end_page_properties: S.optional(S.Unknown),
+          default_end_page: S.optional(S.Unknown),
+          preferred_lead_end_page: S.optional(S.Unknown),
+          non_preferred_lead_end_page: S.optional(S.Unknown),
+          disqualified_lead_end_page: S.optional(S.Unknown),
+          logic_type: S.optional(S.Unknown),
         }),
       ).annotate({
         identifier: "GetLeadGenerationFormResponseLeadGenerationFormsItemLeadGenerationForm",
       });
-    case 4:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          lead_generation_form: S.optional(__S(899, __c28, 3)),
+          lead_generation_form: S.optional(__S(1121, __c35, 1)),
         }),
       ).annotate({ identifier: "GetLeadGenerationFormResponseLeadGenerationFormsItem" });
-    case 5:
-      return S.Array(__S(900, __c28, 4));
-    case 6:
+    case 3:
+      return S.Array(__S(1122, __c35, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          lead_generation_forms: S.optional(__S(901, __c28, 5)),
+          lead_generation_forms: S.optional(__S(1123, __c35, 3)),
         }),
       ).annotate({ identifier: "GetLeadGenerationFormResponse" });
   }
 }
-function __c29(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          choice_description: S.optional(S.String),
+          option_preferred_status: S.optional(S.String),
+          next_node_type: S.optional(S.String),
+          next_field_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LeadGenerationFormChoiceOption" });
+    case 1:
+      return S.Array(__S(1152, __c36, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          description: S.optional(S.String),
+          multiple_choice_descriptions: S.optional(__S(4544, __c142, 0)),
+          multiple_choice_options: S.optional(__S(1153, __c36, 1)),
+        }),
+      ).annotate({ identifier: "LeadGenerationFormCustomFieldProperties" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          is_required: S.optional(S.Boolean),
+          custom_form_field_properties: S.optional(__S(1154, __c36, 2)),
+          field_id: S.optional(S.String),
+          default_next_node_type: S.optional(S.String),
+          default_next_field_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LeadGenerationFormField" });
+    case 4:
+      return S.Array(__S(1155, __c36, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          consent_description: S.optional(S.String),
+          required: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "LeadGenerationFormConsentField" });
+    case 6:
+      return S.Array(__S(1157, __c36, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           title: S.optional(S.String),
           description: S.optional(S.String),
-          name: S.optional(S.Unknown),
-          form_fields: S.optional(S.Unknown),
-          privacy_policy_url: S.optional(S.Unknown),
-          legal_disclosures: S.optional(S.Unknown),
-          banner_media_id: S.optional(S.Unknown),
-          end_page_properties: S.optional(S.Unknown),
+          consent_form_fields: S.optional(__S(1158, __c36, 6)),
         }),
-      ).annotate({
-        identifier:
-          "GetLeadGenerationFormResponseLeadGenerationFormsItemLeadGenerationFormLegalDisclosures",
-      });
+      ).annotate({ identifier: "LeadGenerationFormLegalDisclosures" });
   }
 }
-function __c30(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12849,41 +13884,6 @@ function __c30(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          choice_description: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier:
-          "GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsItemCustomFormFieldPropertiesMultipleChoiceOptionsItem",
-      });
-    case 2:
-      return S.Array(__S(961, __c30, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          description: S.optional(S.String),
-          multiple_choice_descriptions: S.optional(__S(4416, __c138, 0)),
-          multiple_choice_options: S.optional(__S(962, __c30, 2)),
-        }),
-      ).annotate({
-        identifier:
-          "GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsItemCustomFormFieldProperties",
-      });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          custom_form_field_properties: S.optional(__S(963, __c30, 3)),
-        }),
-      ).annotate({
-        identifier:
-          "GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsItem",
-      });
-    case 5:
-      return S.Array(__S(964, __c30, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
           id: S.optional(S.String),
           updated_at: S.optional(S.String),
           created_at: S.optional(S.String),
@@ -12892,132 +13892,45 @@ function __c30(j: number): any {
           privacy_policy_url: S.optional(S.String),
           description: S.optional(S.String),
           title: S.optional(S.String),
-          form_fields: S.optional(__S(965, __c30, 5)),
-          legal_disclosures: S.optional(__S(928, __c29, 0)),
+          form_fields: S.optional(__S(1156, __c36, 4)),
+          legal_disclosures: S.optional(__S(1159, __c36, 7)),
           strategy_type: S.optional(S.String),
+          status: S.optional(S.String),
           banner_media_id: S.optional(S.String),
           end_page_properties: S.optional(S.Unknown),
+          default_end_page: S.optional(S.Unknown),
+          preferred_lead_end_page: S.optional(S.Unknown),
+          non_preferred_lead_end_page: S.optional(S.Unknown),
+          disqualified_lead_end_page: S.optional(S.Unknown),
+          logic_type: S.optional(S.Unknown),
         }),
       ).annotate({
         identifier:
           "GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItemLeadGenerationForm",
       });
-    case 7:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          lead_generation_form: S.optional(__S(966, __c30, 6)),
+          lead_generation_form: S.optional(__S(1185, __c37, 1)),
         }),
       ).annotate({
         identifier: "GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItem",
       });
-    case 8:
-      return S.Array(__S(967, __c30, 7));
-    case 9:
+    case 3:
+      return S.Array(__S(1186, __c37, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          lead_generation_forms: S.optional(__S(968, __c30, 8)),
+          lead_generation_forms: S.optional(__S(1187, __c37, 3)),
         }),
       ).annotate({ identifier: "GetLeadGenerationFormsUnderAdAccountResponse" });
   }
 }
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          status: S.optional(S.String),
-          organization_id: S.optional(S.String),
-          funding_source_ids: S.optional(__S(4416, __c138, 0)),
-          currency: S.optional(S.String),
-          billing_type: S.optional(S.String),
-          billing_center_id: S.optional(S.String),
-          lifetime_spend_cap_micro: S.optional(S.String),
-          timezone: S.optional(S.String),
-          advertiser: S.optional(S.String),
-          test: S.optional(S.Unknown),
-          advertiser_organization_id: S.optional(S.Unknown),
-          paying_advertiser_name: S.optional(S.Unknown),
-          regulations: S.optional(S.Unknown),
-          agency_representing_client: S.optional(S.Unknown),
-          client_based_in_country: S.optional(S.Unknown),
-          client_paying_invoices: S.optional(S.Unknown),
-          agency_client_metadata: S.optional(S.Unknown),
-          delivery_status: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "CreateAdAccountRequestAdaccountsItem" });
-    case 1:
-      return S.Array(__S(992, __c31, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          adaccounts: S.optional(__S(993, __c31, 1)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/organizations/{organization_id}/adaccounts",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateAdAccountRequest" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          updated_at: S.optional(S.String),
-          created_at: S.optional(S.String),
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          status: S.optional(S.String),
-          organization_id: S.optional(S.String),
-          funding_source_ids: S.optional(__S(4416, __c138, 0)),
-          currency: S.optional(S.String),
-          timezone: S.optional(S.String),
-          advertiser: S.optional(S.String),
-          advertiser_organization_id: S.optional(S.String),
-          billing_center_id: S.optional(S.String),
-          billing_type: S.optional(S.String),
-          lifetime_spend_cap_micro: S.optional(S.Number),
-          agency_representing_client: S.optional(S.Boolean),
-          client_paying_invoices: S.optional(S.Boolean),
-          test: S.optional(S.Unknown),
-          paying_advertiser_name: S.optional(S.Unknown),
-          regulations: S.optional(S.Unknown),
-          client_based_in_country: S.optional(S.Unknown),
-          agency_client_metadata: S.optional(S.Unknown),
-          delivery_status: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "CreateAdAccountResponseAdaccountsItemAdaccount" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          sub_request_status: S.optional(S.String),
-          adaccount: S.optional(__S(1024, __c32, 0)),
-        }),
-      ).annotate({ identifier: "CreateAdAccountResponseAdaccountsItem" });
-    case 2:
-      return S.Array(__S(1025, __c32, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          adaccounts: S.optional(__S(1026, __c32, 2)),
-        }),
-      ).annotate({ identifier: "CreateAdAccountResponse" });
-  }
-}
-function __c33(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13038,7 +13951,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetLensPreviewResponse" });
   }
 }
-function __c34(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13048,7 +13961,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GetLocationCategoriesTargetingOptionsRequest" });
   }
 }
-function __c35(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13079,22 +13992,22 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          media: S.optional(__S(1121, __c35, 1)),
+          media: S.optional(__S(1281, __c40, 1)),
         }),
       ).annotate({ identifier: "GetMediaResponseMediaItem" });
     case 3:
-      return S.Array(__S(1122, __c35, 2));
+      return S.Array(__S(1282, __c40, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          media: S.optional(__S(1123, __c35, 3)),
+          media: S.optional(__S(1283, __c40, 3)),
         }),
       ).annotate({ identifier: "GetMediaResponse" });
   }
 }
-function __c36(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13125,7 +14038,7 @@ function __c36(j: number): any {
           id: S.optional(S.String),
           type: S.optional(S.String),
           granularity: S.optional(S.String),
-          stats: S.optional(__S(1153, __c36, 1)),
+          stats: S.optional(__S(1313, __c41, 1)),
           start_time: S.optional(S.String),
           end_time: S.optional(S.String),
           finalized_data_end_time: S.optional(S.String),
@@ -13135,22 +14048,22 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          lifetime_stat: S.optional(__S(1154, __c36, 2)),
+          lifetime_stat: S.optional(__S(1314, __c41, 2)),
         }),
       ).annotate({ identifier: "GetMediaStatsResponseLifetimeStatsItem" });
     case 4:
-      return S.Array(__S(1155, __c36, 3));
+      return S.Array(__S(1315, __c41, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          lifetime_stats: S.optional(__S(1156, __c36, 4)),
+          lifetime_stats: S.optional(__S(1316, __c41, 4)),
         }),
       ).annotate({ identifier: "GetMediaStatsResponse" });
   }
 }
-function __c37(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13160,7 +14073,100 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetMemberRequest" });
   }
 }
-function __c38(j: number): any {
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          status: S.optional(S.String),
+          organization_id: S.optional(S.String),
+          funding_source_ids: S.optional(__S(4544, __c142, 0)),
+          currency: S.optional(S.String),
+          billing_type: S.optional(S.String),
+          billing_center_id: S.optional(S.String),
+          lifetime_spend_cap_micro: S.optional(S.String),
+          timezone: S.optional(S.String),
+          advertiser: S.optional(S.String),
+          test: S.optional(S.Unknown),
+          advertiser_organization_id: S.optional(S.Unknown),
+          paying_advertiser_name: S.optional(S.Unknown),
+          regulations: S.optional(S.Unknown),
+          agency_representing_client: S.optional(S.Unknown),
+          client_based_in_country: S.optional(S.Unknown),
+          client_paying_invoices: S.optional(S.Unknown),
+          agency_client_metadata: S.optional(S.Unknown),
+          delivery_status: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "CreateAdAccountRequestAdaccountsItem" });
+    case 1:
+      return S.Array(__S(1376, __c43, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          adaccounts: S.optional(__S(1377, __c43, 1)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/{organization_id}/adaccounts",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateAdAccountRequest" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          updated_at: S.optional(S.String),
+          created_at: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          status: S.optional(S.String),
+          organization_id: S.optional(S.String),
+          funding_source_ids: S.optional(__S(4544, __c142, 0)),
+          currency: S.optional(S.String),
+          timezone: S.optional(S.String),
+          advertiser: S.optional(S.String),
+          advertiser_organization_id: S.optional(S.String),
+          billing_center_id: S.optional(S.String),
+          billing_type: S.optional(S.String),
+          lifetime_spend_cap_micro: S.optional(S.Number),
+          agency_representing_client: S.optional(S.Boolean),
+          client_paying_invoices: S.optional(S.Boolean),
+          test: S.optional(S.Unknown),
+          paying_advertiser_name: S.optional(S.Unknown),
+          regulations: S.optional(S.Unknown),
+          client_based_in_country: S.optional(S.Unknown),
+          agency_client_metadata: S.optional(S.Unknown),
+          delivery_status: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "CreateAdAccountResponseAdaccountsItemAdaccount" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          adaccount: S.optional(__S(1408, __c44, 0)),
+        }),
+      ).annotate({ identifier: "CreateAdAccountResponseAdaccountsItem" });
+    case 2:
+      return S.Array(__S(1409, __c44, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          adaccounts: S.optional(__S(1410, __c44, 2)),
+        }),
+      ).annotate({ identifier: "CreateAdAccountResponse" });
+  }
+}
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13172,7 +14178,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetMembersOfOrganizationRequest" });
   }
 }
-function __c39(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13197,31 +14203,31 @@ function __c39(j: number): any {
         S.Struct({
           lat: S.optional(S.Number),
           lon: S.optional(S.Number),
-          continent: S.optional(__S(8192, __c256, 0)),
-          country: S.optional(__S(8224, __c257, 0)),
-          metro: S.optional(__S(1249, __c39, 1)),
+          continent: S.optional(__S(8800, __c275, 0)),
+          country: S.optional(__S(8832, __c276, 0)),
+          metro: S.optional(__S(1473, __c46, 1)),
         }),
       ).annotate({ identifier: "GetMetroTargetingOptionsResponseTargetingDimensionsItemMetro" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          metro: S.optional(__S(1250, __c39, 2)),
+          metro: S.optional(__S(1474, __c46, 2)),
         }),
       ).annotate({ identifier: "GetMetroTargetingOptionsResponseTargetingDimensionsItem" });
     case 4:
-      return S.Array(__S(1251, __c39, 3));
+      return S.Array(__S(1475, __c46, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          targeting_dimensions: S.optional(__S(1252, __c39, 4)),
+          targeting_dimensions: S.optional(__S(1476, __c46, 4)),
         }),
       ).annotate({ identifier: "GetMetroTargetingOptionsResponse" });
   }
 }
-function __c40(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13246,25 +14252,25 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          nln: S.optional(__S(1281, __c40, 1)),
+          nln: S.optional(__S(1505, __c47, 1)),
         }),
       ).annotate({
         identifier: "GetNielsenInterestTargetingOptionsResponseTargetingDimensionsItem",
       });
     case 3:
-      return S.Array(__S(1282, __c40, 2));
+      return S.Array(__S(1506, __c47, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          paging: S.optional(__S(6432, __c201, 0)),
-          targeting_dimensions: S.optional(__S(1283, __c40, 3)),
+          paging: S.optional(__S(6944, __c217, 0)),
+          targeting_dimensions: S.optional(__S(1507, __c47, 3)),
         }),
       ).annotate({ identifier: "GetNielsenInterestTargetingOptionsResponse" });
   }
 }
-function __c41(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13276,24 +14282,24 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          dlxc: S.optional(__S(7424, __c232, 0)),
+          dlxc: S.optional(__S(7968, __c249, 0)),
         }),
       ).annotate({
         identifier: "GetOracleDatalogixDlxcInterestTargetingOptionsResponseTargetingDimensionsItem",
       });
     case 2:
-      return S.Array(__S(1313, __c41, 1));
+      return S.Array(__S(1537, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          targeting_dimensions: S.optional(__S(1314, __c41, 2)),
+          targeting_dimensions: S.optional(__S(1538, __c48, 2)),
         }),
       ).annotate({ identifier: "GetOracleDatalogixDlxcInterestTargetingOptionsResponse" });
   }
 }
-function __c42(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13305,84 +14311,24 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          dlxp: S.optional(__S(8192, __c256, 0)),
+          dlxp: S.optional(__S(8800, __c275, 0)),
         }),
       ).annotate({
         identifier: "GetOracleDatalogixDlxpInterestTargetingOptionsResponseTargetingDimensionsItem",
       });
     case 2:
-      return S.Array(__S(1345, __c42, 1));
+      return S.Array(__S(1569, __c49, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          targeting_dimensions: S.optional(__S(1346, __c42, 2)),
+          targeting_dimensions: S.optional(__S(1570, __c49, 2)),
         }),
       ).annotate({ identifier: "GetOracleDatalogixDlxpInterestTargetingOptionsResponse" });
   }
 }
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          member_id: S.optional(S.String),
-          ad_account_id: S.optional(S.String),
-          type: S.optional(S.String),
-          catalog_id: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "CreateAdAccountRoleRequestRolesItem" });
-    case 1:
-      return S.Array(__S(1376, __c43, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          ad_account_id: S.String.pipe(T.Label()),
-          roles: S.optional(__S(1377, __c43, 1)),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/adaccounts/{ad_account_id}/roles", code: 200 })),
-      ).annotate({ identifier: "CreateAdAccountRoleRequest" });
-  }
-}
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          updated_at: S.optional(S.String),
-          created_at: S.optional(S.String),
-          container_kind: S.optional(S.String),
-          container_id: S.optional(S.String),
-          member_id: S.optional(S.String),
-          ad_account_id: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAdAccountRoleResponseRolesItemRole" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          sub_request_status: S.optional(S.String),
-          role: S.optional(__S(1408, __c44, 0)),
-        }),
-      ).annotate({ identifier: "CreateAdAccountRoleResponseRolesItem" });
-    case 2:
-      return S.Array(__S(1409, __c44, 1));
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          roles: S.optional(__S(1410, __c44, 2)),
-        }),
-      ).annotate({ identifier: "CreateAdAccountRoleResponse" });
-  }
-}
-function __c46(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13394,24 +14340,24 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          dlxs: S.optional(__S(7424, __c232, 0)),
+          dlxs: S.optional(__S(7968, __c249, 0)),
         }),
       ).annotate({
         identifier: "GetOracleDatalogixDlxsInterestTargetingOptionsResponseTargetingDimensionsItem",
       });
     case 2:
-      return S.Array(__S(1473, __c46, 1));
+      return S.Array(__S(1601, __c50, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          targeting_dimensions: S.optional(__S(1474, __c46, 2)),
+          targeting_dimensions: S.optional(__S(1602, __c50, 2)),
         }),
       ).annotate({ identifier: "GetOracleDatalogixDlxsInterestTargetingOptionsResponse" });
   }
 }
-function __c47(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13438,22 +14384,22 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          organization: S.optional(__S(1505, __c47, 1)),
+          organization: S.optional(__S(1633, __c51, 1)),
         }),
       ).annotate({ identifier: "GetOrganizationResponseOrganizationsItem" });
     case 3:
-      return S.Array(__S(1506, __c47, 2));
+      return S.Array(__S(1634, __c51, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          organizations: S.optional(__S(1507, __c47, 3)),
+          organizations: S.optional(__S(1635, __c51, 3)),
         }),
       ).annotate({ identifier: "GetOrganizationResponse" });
   }
 }
-function __c48(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13480,13 +14426,13 @@ function __c48(j: number): any {
           status: S.optional(S.String),
           currency: S.optional(S.String),
           timezone: S.optional(S.String),
-          roles: S.optional(__S(4416, __c138, 0)),
+          roles: S.optional(__S(4544, __c142, 0)),
         }),
       ).annotate({
         identifier: "GetOrganizationsResponseOrganizationsItemOrganizationAdAccountsItem",
       });
     case 3:
-      return S.Array(__S(1538, __c48, 2));
+      return S.Array(__S(1666, __c52, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -13506,10 +14452,10 @@ function __c48(j: number): any {
           tax_type: S.optional(S.String),
           accepted_term_version: S.optional(S.String),
           is_agency: S.optional(S.Boolean),
-          configuration_settings: S.optional(__S(1537, __c48, 1)),
+          configuration_settings: S.optional(__S(1665, __c52, 1)),
           state: S.optional(S.String),
-          roles: S.optional(__S(4416, __c138, 0)),
-          ad_accounts: S.optional(__S(1539, __c48, 3)),
+          roles: S.optional(__S(4544, __c142, 0)),
+          ad_accounts: S.optional(__S(1667, __c52, 3)),
           my_display_name: S.optional(S.String),
           my_invited_email: S.optional(S.String),
           my_member_id: S.optional(S.String),
@@ -13519,22 +14465,22 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          organization: S.optional(__S(1540, __c48, 4)),
+          organization: S.optional(__S(1668, __c52, 4)),
         }),
       ).annotate({ identifier: "GetOrganizationsResponseOrganizationsItem" });
     case 6:
-      return S.Array(__S(1541, __c48, 5));
+      return S.Array(__S(1669, __c52, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          organizations: S.optional(__S(1542, __c48, 6)),
+          organizations: S.optional(__S(1670, __c52, 6)),
         }),
       ).annotate({ identifier: "GetOrganizationsResponse" });
   }
 }
-function __c49(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13545,7 +14491,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetPixelRequest" });
   }
 }
-function __c50(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13564,22 +14510,22 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          pixel: S.optional(__S(1600, __c50, 0)),
+          pixel: S.optional(__S(1728, __c54, 0)),
         }),
       ).annotate({ identifier: "GetPixelResponsePixelsItem" });
     case 2:
-      return S.Array(__S(1601, __c50, 1));
+      return S.Array(__S(1729, __c54, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          pixels: S.optional(__S(1602, __c50, 2)),
+          pixels: S.optional(__S(1730, __c54, 2)),
         }),
       ).annotate({ identifier: "GetPixelResponse" });
   }
 }
-function __c51(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13589,7 +14535,67 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GetPixelAssociatedWithAdAccountRequest" });
   }
 }
-function __c52(j: number): any {
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          member_id: S.optional(S.String),
+          ad_account_id: S.optional(S.String),
+          type: S.optional(S.String),
+          catalog_id: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "CreateAdAccountRoleRequestRolesItem" });
+    case 1:
+      return S.Array(__S(1792, __c56, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ad_account_id: S.String.pipe(T.Label()),
+          roles: S.optional(__S(1793, __c56, 1)),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/adaccounts/{ad_account_id}/roles", code: 200 })),
+      ).annotate({ identifier: "CreateAdAccountRoleRequest" });
+  }
+}
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          updated_at: S.optional(S.String),
+          created_at: S.optional(S.String),
+          container_kind: S.optional(S.String),
+          container_id: S.optional(S.String),
+          member_id: S.optional(S.String),
+          ad_account_id: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAdAccountRoleResponseRolesItemRole" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          role: S.optional(__S(1824, __c57, 0)),
+        }),
+      ).annotate({ identifier: "CreateAdAccountRoleResponseRolesItem" });
+    case 2:
+      return S.Array(__S(1825, __c57, 1));
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          roles: S.optional(__S(1826, __c57, 2)),
+        }),
+      ).annotate({ identifier: "CreateAdAccountRoleResponse" });
+  }
+}
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13614,7 +14620,7 @@ function __c52(j: number): any {
           purchase_volume_l7_snapshot: S.optional(S.Number),
           attributed_click_through_conversion_l7_snapshot: S.optional(S.Number),
           is_shopify_snapshot: S.optional(S.Boolean),
-          ineligible_properties: S.optional(__S(4416, __c138, 0)),
+          ineligible_properties: S.optional(__S(4544, __c142, 0)),
         }),
       ).annotate({
         identifier:
@@ -13624,23 +14630,23 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          campaign_eligibility: S.optional(__S(1665, __c52, 1)),
+          campaign_eligibility: S.optional(__S(1889, __c59, 1)),
         }),
       ).annotate({ identifier: "GetPixelCampaignEligibilitiesResponseCampaignEligibilitiesItem" });
     case 3:
-      return S.Array(__S(1666, __c52, 2));
+      return S.Array(__S(1890, __c59, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          campaign_eligibilities: S.optional(__S(1667, __c52, 3)),
+          campaign_eligibilities: S.optional(__S(1891, __c59, 3)),
         }),
       ).annotate({ identifier: "GetPixelCampaignEligibilitiesResponse" });
   }
 }
-function __c53(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13652,7 +14658,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "GetPixelCustomConversionsRequest" });
   }
 }
-function __c54(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13670,7 +14676,7 @@ function __c54(j: number): any {
         identifier: "GetPixelDomainsResponseTimeseriesStatsItemTimeseriesStatDomainsItem",
       });
     case 2:
-      return S.Array(__S(1729, __c54, 1));
+      return S.Array(__S(1953, __c61, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -13678,29 +14684,29 @@ function __c54(j: number): any {
           type: S.optional(S.String),
           start_time: S.optional(S.String),
           end_time: S.optional(S.String),
-          domains: S.optional(__S(1730, __c54, 2)),
+          domains: S.optional(__S(1954, __c61, 2)),
         }),
       ).annotate({ identifier: "GetPixelDomainsResponseTimeseriesStatsItemTimeseriesStat" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          timeseries_stat: S.optional(__S(1731, __c54, 3)),
+          timeseries_stat: S.optional(__S(1955, __c61, 3)),
         }),
       ).annotate({ identifier: "GetPixelDomainsResponseTimeseriesStatsItem" });
     case 5:
-      return S.Array(__S(1732, __c54, 4));
+      return S.Array(__S(1956, __c61, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          timeseries_stats: S.optional(__S(1733, __c54, 5)),
+          timeseries_stats: S.optional(__S(1957, __c61, 5)),
         }),
       ).annotate({ identifier: "GetPixelDomainsResponse" });
   }
 }
-function __c55(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13757,15 +14763,15 @@ function __c55(j: number): any {
           start_time: S.optional(S.String),
           end_time: S.optional(S.String),
           total_events: S.optional(S.Number),
-          event_type_breakdown: S.optional(__S(1761, __c55, 1)),
-          os_type_breakdown: S.optional(__S(1762, __c55, 2)),
-          browser_type_breakdown: S.optional(__S(1763, __c55, 3)),
+          event_type_breakdown: S.optional(__S(1985, __c62, 1)),
+          os_type_breakdown: S.optional(__S(1986, __c62, 2)),
+          browser_type_breakdown: S.optional(__S(1987, __c62, 3)),
         }),
       ).annotate({
         identifier: "GetPixelStatsForDomainResponseTimeseriesStatsItemTimeseriesStatTimeseriesItem",
       });
     case 5:
-      return S.Array(__S(1764, __c55, 4));
+      return S.Array(__S(1988, __c62, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -13774,7 +14780,7 @@ function __c55(j: number): any {
           granularity: S.optional(S.String),
           start_time: S.optional(S.String),
           end_time: S.optional(S.String),
-          timeseries: S.optional(__S(1765, __c55, 5)),
+          timeseries: S.optional(__S(1989, __c62, 5)),
           domain: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetPixelStatsForDomainResponseTimeseriesStatsItemTimeseriesStat" });
@@ -13782,22 +14788,22 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          timeseries_stat: S.optional(__S(1766, __c55, 6)),
+          timeseries_stat: S.optional(__S(1990, __c62, 6)),
         }),
       ).annotate({ identifier: "GetPixelStatsForDomainResponseTimeseriesStatsItem" });
     case 8:
-      return S.Array(__S(1767, __c55, 7));
+      return S.Array(__S(1991, __c62, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          timeseries_stats: S.optional(__S(1768, __c55, 8)),
+          timeseries_stats: S.optional(__S(1992, __c62, 8)),
         }),
       ).annotate({ identifier: "GetPixelStatsForDomainResponse" });
   }
 }
-function __c56(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13824,218 +14830,22 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          pixel: S.optional(__S(1793, __c56, 1)),
+          pixel: S.optional(__S(2017, __c63, 1)),
         }),
       ).annotate({ identifier: "GetPixelsUnderOrganizationResponsePixelsItem" });
     case 3:
-      return S.Array(__S(1794, __c56, 2));
+      return S.Array(__S(2018, __c63, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          pixels: S.optional(__S(1795, __c56, 3)),
+          pixels: S.optional(__S(2019, __c63, 3)),
         }),
       ).annotate({ identifier: "GetPixelsUnderOrganizationResponse" });
   }
 }
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          min_age: S.optional(S.String),
-          max_age: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAdSquadRequestAdsquadsItemTargetingDemographicsItem" });
-    case 1:
-      return S.Array(__S(1824, __c57, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          geos: S.optional(__S(4449, __c139, 1)),
-          regulated_content: S.optional(S.String),
-          demographics: S.optional(__S(1825, __c57, 1)),
-        }),
-      ).annotate({ identifier: "CreateAdSquadRequestAdsquadsItemTargeting" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          campaign_id: S.optional(S.String),
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          placement_v2: S.optional(__S(1888, __c59, 0)),
-          optimization_goal: S.optional(S.String),
-          bid_micro: S.optional(S.Unknown),
-          daily_budget_micro: S.optional(S.Unknown),
-          bid_strategy: S.optional(S.String),
-          billing_event: S.optional(S.String),
-          targeting: S.optional(__S(1826, __c57, 2)),
-          start_time: S.optional(S.String),
-          status: S.optional(S.String),
-          end_time: S.optional(S.String),
-          delivery_constraint: S.optional(S.String),
-          pixel_id: S.optional(S.Unknown),
-          cap_and_exclusion_config: S.optional(__S(1858, __c58, 2)),
-          conversion_window: S.optional(S.Unknown),
-          auto_bid: S.optional(S.Boolean),
-          reach_goal: S.optional(S.Number),
-          impression_goal: S.optional(S.Number),
-          lifetime_budget_micro: S.optional(S.Number),
-          reach_and_frequency_status: S.optional(S.String),
-          brand_safety_config: S.optional(S.Unknown),
-          child_ad_type: S.optional(S.Unknown),
-          forced_view_setting: S.optional(S.Unknown),
-          story_ad_creative_type: S.optional(S.Unknown),
-          ad_scheduling_config: S.optional(S.Unknown),
-          roas_value_micro: S.optional(S.Number),
-          measurement_provider_names: S.optional(S.Unknown),
-          pacing_type: S.optional(S.Unknown),
-          delivery_status: S.optional(S.Unknown),
-          event_sources: S.optional(S.Unknown),
-          deleted: S.optional(S.Unknown),
-          separated_types: S.optional(S.Unknown),
-          campaign_budget_optimization_properties: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "CreateAdSquadRequestAdsquadsItem" });
-    case 4:
-      return S.Array(__S(1827, __c57, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          campaign_id: S.String.pipe(T.Label()),
-          adsquads: S.optional(__S(1828, __c57, 4)),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/campaigns/{campaign_id}/adsquads", code: 200 })),
-      ).annotate({ identifier: "CreateAdSquadRequest" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          geos: S.optional(__S(4449, __c139, 1)),
-          regulated_content: S.optional(S.Boolean),
-          demographics: S.optional(__S(1825, __c57, 1)),
-        }),
-      ).annotate({ identifier: "CreateAdSquadResponseAdsquadsItemAdsquadTargeting" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          updated_at: S.optional(S.String),
-          created_at: S.optional(S.String),
-          name: S.optional(S.String),
-          status: S.optional(S.String),
-          campaign_id: S.optional(S.String),
-          type: S.optional(S.String),
-          targeting: S.optional(__S(1830, __c57, 6)),
-          placement_v2: S.optional(__S(1888, __c59, 0)),
-          billing_event: S.optional(S.String),
-          bid_micro: S.optional(S.Number),
-          auto_bid: S.optional(S.Boolean),
-          target_bid: S.optional(S.Boolean),
-          bid_strategy: S.optional(S.String),
-          daily_budget_micro: S.optional(S.Number),
-          start_time: S.optional(S.String),
-          optimization_goal: S.optional(S.String),
-          targeting_reach_status: S.optional(S.String),
-          end_time: S.optional(S.String),
-          delivery_constraint: S.optional(S.String),
-          pacing_type: S.optional(S.String),
-          lifetime_budget_micro: S.optional(S.Number),
-          impression_goal: S.optional(S.Number),
-          reach_goal: S.optional(S.Number),
-          cap_and_exclusion_config: S.optional(__S(1861, __c58, 5)),
-          reach_and_frequency_status: S.optional(S.String),
-          reach_and_frequency_rate_micro: S.optional(S.Number),
-          brand_safety_config: S.optional(S.Unknown),
-          child_ad_type: S.optional(S.Unknown),
-          forced_view_setting: S.optional(S.Unknown),
-          conversion_window: S.optional(S.Unknown),
-          story_ad_creative_type: S.optional(S.Unknown),
-          ad_scheduling_config: S.optional(S.Unknown),
-          roas_value_micro: S.optional(S.Number),
-          pixel_id: S.optional(S.Unknown),
-          measurement_provider_names: S.optional(S.Unknown),
-          delivery_status: S.optional(S.Unknown),
-          event_sources: S.optional(S.Unknown),
-          deleted: S.optional(S.Unknown),
-          separated_types: S.optional(S.Unknown),
-          campaign_budget_optimization_properties: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "CreateAdSquadResponseAdsquadsItemAdsquad" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          sub_request_status: S.optional(S.String),
-          adsquad: S.optional(__S(1831, __c57, 7)),
-        }),
-      ).annotate({ identifier: "CreateAdSquadResponseAdsquadsItem" });
-    case 9:
-      return S.Array(__S(1832, __c57, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          adsquads: S.optional(__S(1833, __c57, 9)),
-        }),
-      ).annotate({ identifier: "CreateAdSquadResponse" });
-  }
-}
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          frequency_cap_count: S.optional(S.Number),
-          time_interval: S.optional(S.Number),
-          frequency_cap_interval: S.optional(S.String),
-          frequency_cap_type: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "CreateAdSquadRequestAdsquadsItemCapAndExclusionConfigFrequencyCapConfigItem",
-      });
-    case 1:
-      return S.Array(__S(1856, __c58, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          frequency_cap_config: S.optional(__S(1857, __c58, 1)),
-        }),
-      ).annotate({ identifier: "CreateAdSquadRequestAdsquadsItemCapAndExclusionConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          frequency_cap_count: S.optional(S.Number),
-          frequency_cap_type: S.optional(S.String),
-          time_interval: S.optional(S.Number),
-          frequency_cap_interval: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier:
-          "CreateAdSquadResponseAdsquadsItemAdsquadCapAndExclusionConfigFrequencyCapConfigItem",
-      });
-    case 4:
-      return S.Array(__S(1859, __c58, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          frequency_cap_config: S.optional(__S(1860, __c58, 4)),
-          is_industry_exclusive: S.optional(S.Boolean),
-          is_industry_competitively_separated: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CreateAdSquadResponseAdsquadsItemAdsquadCapAndExclusionConfig" });
-  }
-}
-function __c59(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          config: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAdSquadRequestAdsquadsItemPlacementV2" });
-  }
-}
-function __c60(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14046,7 +14856,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "GetPreviewForMediaRequest" });
   }
 }
-function __c61(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14059,7 +14869,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "GetPreviewForMediaResponse" });
   }
 }
-function __c62(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14070,53 +14880,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "GetProductFeedRequest" });
   }
 }
-function __c63(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          interval_type: S.optional(S.String),
-          timezone: S.optional(S.String),
-          minute: S.optional(S.Number),
-          interval_count: S.optional(S.Number),
-          url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetProductFeedResponseProductFeedsItemProductFeedSchedule" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          created_at: S.optional(S.String),
-          updated_at: S.optional(S.String),
-          id: S.optional(S.String),
-          catalog_id: S.optional(S.String),
-          name: S.optional(S.String),
-          default_currency: S.optional(S.String),
-          schedule: S.optional(__S(2016, __c63, 0)),
-          status: S.optional(S.Unknown),
-          feed_type: S.optional(S.Unknown),
-          parent_feed_id: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "GetProductFeedResponseProductFeedsItemProductFeed" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          sub_request_status: S.optional(S.String),
-          product_feed: S.optional(__S(2017, __c63, 1)),
-        }),
-      ).annotate({ identifier: "GetProductFeedResponseProductFeedsItem" });
-    case 3:
-      return S.Array(__S(2018, __c63, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          product_feeds: S.optional(__S(2019, __c63, 3)),
-        }),
-      ).annotate({ identifier: "GetProductFeedResponse" });
-  }
-}
-function __c64(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14147,7 +14911,7 @@ function __c64(j: number): any {
           catalog_id: S.optional(S.String),
           name: S.optional(S.String),
           default_currency: S.optional(S.String),
-          schedule: S.optional(__S(2049, __c64, 1)),
+          schedule: S.optional(__S(2145, __c67, 1)),
           status: S.optional(S.Unknown),
           feed_type: S.optional(S.Unknown),
           parent_feed_id: S.optional(S.Unknown),
@@ -14157,22 +14921,22 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          product_feed: S.optional(__S(2050, __c64, 2)),
+          product_feed: S.optional(__S(2146, __c67, 2)),
         }),
       ).annotate({ identifier: "GetProductFeedsResponseProductFeedsItem" });
     case 4:
-      return S.Array(__S(2051, __c64, 3));
+      return S.Array(__S(2147, __c67, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          product_feeds: S.optional(__S(2052, __c64, 4)),
+          product_feeds: S.optional(__S(2148, __c67, 4)),
         }),
       ).annotate({ identifier: "GetProductFeedsResponse" });
   }
 }
-function __c65(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14182,7 +14946,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetProductSetRequest" });
   }
 }
-function __c66(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14199,13 +14963,209 @@ function __c66(j: number): any {
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          product_sets: S.optional(__S(5378, __c168, 2)),
-          paging: S.optional(__S(6432, __c201, 0)),
+          product_sets: S.optional(__S(5794, __c181, 2)),
+          paging: S.optional(__S(6944, __c217, 0)),
         }),
       ).annotate({ identifier: "GetProductSetsResponse" });
   }
 }
-function __c67(j: number): any {
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          min_age: S.optional(S.String),
+          max_age: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAdSquadRequestAdsquadsItemTargetingDemographicsItem" });
+    case 1:
+      return S.Array(__S(2240, __c70, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          geos: S.optional(__S(4513, __c141, 1)),
+          regulated_content: S.optional(S.String),
+          demographics: S.optional(__S(2241, __c70, 1)),
+        }),
+      ).annotate({ identifier: "CreateAdSquadRequestAdsquadsItemTargeting" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          campaign_id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          placement_v2: S.optional(__S(2304, __c72, 0)),
+          optimization_goal: S.optional(S.String),
+          bid_micro: S.optional(S.Unknown),
+          daily_budget_micro: S.optional(S.Unknown),
+          bid_strategy: S.optional(S.String),
+          billing_event: S.optional(S.String),
+          targeting: S.optional(__S(2242, __c70, 2)),
+          start_time: S.optional(S.String),
+          status: S.optional(S.String),
+          end_time: S.optional(S.String),
+          delivery_constraint: S.optional(S.String),
+          pixel_id: S.optional(S.Unknown),
+          cap_and_exclusion_config: S.optional(__S(2274, __c71, 2)),
+          conversion_window: S.optional(S.Unknown),
+          auto_bid: S.optional(S.Boolean),
+          reach_goal: S.optional(S.Number),
+          impression_goal: S.optional(S.Number),
+          lifetime_budget_micro: S.optional(S.Number),
+          reach_and_frequency_status: S.optional(S.String),
+          brand_safety_config: S.optional(S.Unknown),
+          child_ad_type: S.optional(S.Unknown),
+          forced_view_setting: S.optional(S.Unknown),
+          story_ad_creative_type: S.optional(S.Unknown),
+          ad_scheduling_config: S.optional(S.Unknown),
+          roas_value_micro: S.optional(S.Number),
+          measurement_provider_names: S.optional(S.Unknown),
+          pacing_type: S.optional(S.Unknown),
+          delivery_status: S.optional(S.Unknown),
+          event_sources: S.optional(S.Unknown),
+          deleted: S.optional(S.Unknown),
+          separated_types: S.optional(S.Unknown),
+          campaign_budget_optimization_properties: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "CreateAdSquadRequestAdsquadsItem" });
+    case 4:
+      return S.Array(__S(2243, __c70, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          campaign_id: S.String.pipe(T.Label()),
+          adsquads: S.optional(__S(2244, __c70, 4)),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/campaigns/{campaign_id}/adsquads", code: 200 })),
+      ).annotate({ identifier: "CreateAdSquadRequest" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          geos: S.optional(__S(4513, __c141, 1)),
+          regulated_content: S.optional(S.Boolean),
+          demographics: S.optional(__S(2241, __c70, 1)),
+        }),
+      ).annotate({ identifier: "CreateAdSquadResponseAdsquadsItemAdsquadTargeting" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          updated_at: S.optional(S.String),
+          created_at: S.optional(S.String),
+          name: S.optional(S.String),
+          status: S.optional(S.String),
+          campaign_id: S.optional(S.String),
+          type: S.optional(S.String),
+          targeting: S.optional(__S(2246, __c70, 6)),
+          placement_v2: S.optional(__S(2304, __c72, 0)),
+          billing_event: S.optional(S.String),
+          bid_micro: S.optional(S.Number),
+          auto_bid: S.optional(S.Boolean),
+          target_bid: S.optional(S.Boolean),
+          bid_strategy: S.optional(S.String),
+          daily_budget_micro: S.optional(S.Number),
+          start_time: S.optional(S.String),
+          optimization_goal: S.optional(S.String),
+          targeting_reach_status: S.optional(S.String),
+          end_time: S.optional(S.String),
+          delivery_constraint: S.optional(S.String),
+          pacing_type: S.optional(S.String),
+          lifetime_budget_micro: S.optional(S.Number),
+          impression_goal: S.optional(S.Number),
+          reach_goal: S.optional(S.Number),
+          cap_and_exclusion_config: S.optional(__S(2277, __c71, 5)),
+          reach_and_frequency_status: S.optional(S.String),
+          reach_and_frequency_rate_micro: S.optional(S.Number),
+          brand_safety_config: S.optional(S.Unknown),
+          child_ad_type: S.optional(S.Unknown),
+          forced_view_setting: S.optional(S.Unknown),
+          conversion_window: S.optional(S.Unknown),
+          story_ad_creative_type: S.optional(S.Unknown),
+          ad_scheduling_config: S.optional(S.Unknown),
+          roas_value_micro: S.optional(S.Number),
+          pixel_id: S.optional(S.Unknown),
+          measurement_provider_names: S.optional(S.Unknown),
+          delivery_status: S.optional(S.Unknown),
+          event_sources: S.optional(S.Unknown),
+          deleted: S.optional(S.Unknown),
+          separated_types: S.optional(S.Unknown),
+          campaign_budget_optimization_properties: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "CreateAdSquadResponseAdsquadsItemAdsquad" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          adsquad: S.optional(__S(2247, __c70, 7)),
+        }),
+      ).annotate({ identifier: "CreateAdSquadResponseAdsquadsItem" });
+    case 9:
+      return S.Array(__S(2248, __c70, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          adsquads: S.optional(__S(2249, __c70, 9)),
+        }),
+      ).annotate({ identifier: "CreateAdSquadResponse" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          frequency_cap_count: S.optional(S.Number),
+          time_interval: S.optional(S.Number),
+          frequency_cap_interval: S.optional(S.String),
+          frequency_cap_type: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "CreateAdSquadRequestAdsquadsItemCapAndExclusionConfigFrequencyCapConfigItem",
+      });
+    case 1:
+      return S.Array(__S(2272, __c71, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          frequency_cap_config: S.optional(__S(2273, __c71, 1)),
+        }),
+      ).annotate({ identifier: "CreateAdSquadRequestAdsquadsItemCapAndExclusionConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          frequency_cap_count: S.optional(S.Number),
+          frequency_cap_type: S.optional(S.String),
+          time_interval: S.optional(S.Number),
+          frequency_cap_interval: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "CreateAdSquadResponseAdsquadsItemAdsquadCapAndExclusionConfigFrequencyCapConfigItem",
+      });
+    case 4:
+      return S.Array(__S(2275, __c71, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          frequency_cap_config: S.optional(__S(2276, __c71, 4)),
+          is_industry_exclusive: S.optional(S.Boolean),
+          is_industry_competitively_separated: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateAdSquadResponseAdsquadsItemAdsquadCapAndExclusionConfig" });
+  }
+}
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          config: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAdSquadRequestAdsquadsItemPlacementV2" });
+  }
+}
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14220,9 +15180,9 @@ function __c67(j: number): any {
         S.Struct({
           lat: S.optional(S.Number),
           lon: S.optional(S.Number),
-          continent: S.optional(__S(8192, __c256, 0)),
-          country: S.optional(__S(8224, __c257, 0)),
-          region: S.optional(__S(2176, __c68, 0)),
+          continent: S.optional(__S(8800, __c275, 0)),
+          country: S.optional(__S(8832, __c276, 0)),
+          region: S.optional(__S(2368, __c74, 0)),
         }),
       ).annotate({
         identifier: "GetRegionStateTargetingOptionsResponseTargetingDimensionsItemRegion",
@@ -14231,22 +15191,22 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          region: S.optional(__S(2145, __c67, 1)),
+          region: S.optional(__S(2337, __c73, 1)),
         }),
       ).annotate({ identifier: "GetRegionStateTargetingOptionsResponseTargetingDimensionsItem" });
     case 3:
-      return S.Array(__S(2146, __c67, 2));
+      return S.Array(__S(2338, __c73, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
           request_id: S.optional(S.String),
-          targeting_dimensions: S.optional(__S(2147, __c67, 3)),
+          targeting_dimensions: S.optional(__S(2339, __c73, 3)),
         }),
       ).annotate({ identifier: "GetRegionStateTargetingOptionsResponse" });
   }
 }
-function __c68(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14260,7 +15220,7 @@ function __c68(j: number): any {
       });
   }
 }
-function __c69(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14284,23 +15244,23 @@ function __c69(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          role: S.optional(__S(2209, __c69, 1)),
+          role: S.optional(__S(2401, __c75, 1)),
         }),
       ).annotate({ identifier: "GetRolesForCatalogResponseRolesItem" });
     case 3:
-      return S.Array(__S(2210, __c69, 2));
+      return S.Array(__S(2402, __c75, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          roles: S.optional(__S(2211, __c69, 3)),
+          roles: S.optional(__S(2403, __c75, 3)),
         }),
       ).annotate({ identifier: "GetRolesForCatalogResponse" });
   }
 }
-function __c70(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14328,23 +15288,23 @@ function __c70(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          role: S.optional(__S(2241, __c70, 1)),
+          role: S.optional(__S(2433, __c76, 1)),
         }),
       ).annotate({ identifier: "GetRolesForMemberResponseRolesItem" });
     case 3:
-      return S.Array(__S(2242, __c70, 2));
+      return S.Array(__S(2434, __c76, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          roles: S.optional(__S(2243, __c70, 3)),
+          roles: S.optional(__S(2435, __c76, 3)),
         }),
       ).annotate({ identifier: "GetRolesForMemberResponse" });
   }
 }
-function __c71(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14359,12 +15319,12 @@ function __c71(j: number): any {
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          roles: S.optional(__S(1410, __c44, 2)),
+          roles: S.optional(__S(1826, __c57, 2)),
         }),
       ).annotate({ identifier: "GetRolesInAdAccountResponse" });
   }
 }
-function __c72(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14381,167 +15341,12 @@ function __c72(j: number): any {
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          roles: S.optional(__S(5218, __c163, 2)),
+          roles: S.optional(__S(5602, __c175, 2)),
         }),
       ).annotate({ identifier: "GetRolesInOrganizationResponse" });
   }
 }
-function __c73(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          premium_content_bundle_ids: S.optional(__S(4416, __c138, 0)),
-        }),
-      ).annotate({
-        identifier:
-          "CreateAdSquadOutcomeEstimateRequestAdSquadOutcomeEstimatesV2ItemPlacementV2Inclusion",
-      });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          config: S.optional(S.String),
-          inclusion: S.optional(__S(2336, __c73, 0)),
-          platforms: S.optional(__S(4416, __c138, 0)),
-          snapchat_positions: S.optional(__S(4416, __c138, 0)),
-        }),
-      ).annotate({
-        identifier: "CreateAdSquadOutcomeEstimateRequestAdSquadOutcomeEstimatesV2ItemPlacementV2",
-      });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          min_age: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier:
-          "CreateAdSquadOutcomeEstimateRequestAdSquadOutcomeEstimatesV2ItemTargetingDemographicsItem",
-      });
-    case 3:
-      return S.Array(__S(2338, __c73, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          geos: S.optional(__S(4449, __c139, 1)),
-          demographics: S.optional(__S(2339, __c73, 3)),
-          enable_targeting_expansion: S.optional(S.Boolean),
-          auto_expansion_options: S.optional(__S(2369, __c74, 1)),
-        }),
-      ).annotate({
-        identifier: "CreateAdSquadOutcomeEstimateRequestAdSquadOutcomeEstimatesV2ItemTargeting",
-      });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          placement_v2: S.optional(__S(2337, __c73, 1)),
-          status: S.optional(S.String),
-          type: S.optional(S.String),
-          targeting: S.optional(__S(2340, __c73, 4)),
-          bid_strategy: S.optional(S.String),
-          daily_budget_micro: S.optional(S.Number),
-          delivery_constraint: S.optional(S.String),
-          start_time: S.optional(S.String),
-          optimization_goal: S.optional(S.String),
-          forced_view_setting: S.optional(S.String),
-          estimate_ad_types: S.optional(__S(4416, __c138, 0)),
-          pixel_id: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "CreateAdSquadOutcomeEstimateRequestAdSquadOutcomeEstimatesV2Item",
-      });
-    case 6:
-      return S.Array(__S(2341, __c73, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          ad_account_id: S.String.pipe(T.Label()),
-          has_no_ads: S.optional(S.String.pipe(T.Query())),
-          source_currency: S.optional(S.String.pipe(T.Query())),
-          ad_squad_outcome_estimates_v2: S.optional(__S(2342, __c73, 6)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/adaccounts/{ad_account_id}/ad_squad_outcome_estimates_v2",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateAdSquadOutcomeEstimateRequest" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          conversions_lower: S.optional(S.Number),
-          conversions_upper: S.optional(S.Number),
-          reaches_lower: S.optional(S.Number),
-          reaches_upper: S.optional(S.Number),
-          impressions_lower: S.optional(S.Number),
-          impressions_upper: S.optional(S.Number),
-          is_budget_hit: S.optional(S.Boolean),
-          budget_left: S.optional(S.Number),
-          budget_spent_ratio: S.optional(S.Number),
-        }),
-      ).annotate({
-        identifier:
-          "CreateAdSquadOutcomeEstimateResponseAdSquadOutcomeEstimatesV2ItemAdSquadOutcomeEstimateV2Daily",
-      });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          request_id: S.optional(S.String),
-          message: S.optional(S.String),
-          error_code: S.optional(S.String),
-          daily: S.optional(__S(2344, __c73, 8)),
-          weekly: S.optional(__S(2344, __c73, 8)),
-          use_case: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier:
-          "CreateAdSquadOutcomeEstimateResponseAdSquadOutcomeEstimatesV2ItemAdSquadOutcomeEstimateV2",
-      });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          sub_request_status: S.optional(S.String),
-          ad_squad_outcome_estimate_v2: S.optional(__S(2345, __c73, 9)),
-        }),
-      ).annotate({
-        identifier: "CreateAdSquadOutcomeEstimateResponseAdSquadOutcomeEstimatesV2Item",
-      });
-    case 11:
-      return S.Array(__S(2346, __c73, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          ad_squad_outcome_estimates_v2: S.optional(__S(2347, __c73, 11)),
-        }),
-      ).annotate({ identifier: "CreateAdSquadOutcomeEstimateResponse" });
-  }
-}
-function __c74(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({
-        identifier:
-          "CreateAdSquadOutcomeEstimateRequestAdSquadOutcomeEstimatesV2ItemTargetingAutoExpansionOptionsInterestExpansionOption",
-      });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          interest_expansion_option: S.optional(__S(2368, __c74, 0)),
-          custom_audience_expansion_option: S.optional(__S(2368, __c74, 0)),
-        }),
-      ).annotate({
-        identifier:
-          "CreateAdSquadOutcomeEstimateRequestAdSquadOutcomeEstimatesV2ItemTargetingAutoExpansionOptions",
-      });
-  }
-}
-function __c75(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14553,7 +15358,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "GetSkadnetworkCampaignIdStatusRequest" });
   }
 }
-function __c76(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14571,7 +15376,7 @@ function __c76(j: number): any {
           container_kind: S.optional(S.String),
           container_id: S.optional(S.String),
           name: S.optional(S.String),
-          visible_to: S.optional(__S(4416, __c138, 0)),
+          visible_to: S.optional(__S(4544, __c142, 0)),
           ios_app_id: S.optional(S.String),
           ios_app_id_verified: S.optional(S.Boolean),
           android_app_url: S.optional(S.String),
@@ -14582,22 +15387,22 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          mobile_app: S.optional(__S(2433, __c76, 1)),
+          mobile_app: S.optional(__S(2561, __c80, 1)),
         }),
       ).annotate({ identifier: "GetSnapAppResponseMobileAppsItem" });
     case 3:
-      return S.Array(__S(2434, __c76, 2));
+      return S.Array(__S(2562, __c80, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          mobile_apps: S.optional(__S(2435, __c76, 3)),
+          mobile_apps: S.optional(__S(2563, __c80, 3)),
         }),
       ).annotate({ identifier: "GetSnapAppResponse" });
   }
 }
-function __c77(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14629,13 +15434,13 @@ function __c77(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          unified_campaign_eligibility: S.optional(__S(2465, __c77, 1)),
+          unified_campaign_eligibility: S.optional(__S(2593, __c81, 1)),
         }),
       ).annotate({
         identifier: "GetSnapAppCampaignEligibilitiesResponseUnifiedCampaignEligibilitiesItem",
       });
     case 3:
-      return S.Array(__S(2466, __c77, 2));
+      return S.Array(__S(2594, __c81, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -14647,7 +15452,7 @@ function __c77(j: number): any {
           eligibility_status: S.optional(S.String),
           attributed_click_through_conversion_l7_snapshot: S.optional(S.Number),
           signal_readiness_status_snapshot: S.optional(S.String),
-          ineligible_properties: S.optional(__S(4416, __c138, 0)),
+          ineligible_properties: S.optional(__S(4544, __c142, 0)),
           unattributed_conversions_l28: S.optional(S.Number),
         }),
       ).annotate({
@@ -14658,26 +15463,26 @@ function __c77(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          campaign_eligibility: S.optional(__S(2468, __c77, 4)),
+          campaign_eligibility: S.optional(__S(2596, __c81, 4)),
         }),
       ).annotate({
         identifier: "GetSnapAppCampaignEligibilitiesResponseCampaignEligibilitiesItem",
       });
     case 6:
-      return S.Array(__S(2469, __c77, 5));
+      return S.Array(__S(2597, __c81, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          unified_campaign_eligibilities: S.optional(__S(2467, __c77, 3)),
-          campaign_eligibilities: S.optional(__S(2470, __c77, 6)),
+          unified_campaign_eligibilities: S.optional(__S(2595, __c81, 3)),
+          campaign_eligibilities: S.optional(__S(2598, __c81, 6)),
         }),
       ).annotate({ identifier: "GetSnapAppCampaignEligibilitiesResponse" });
   }
 }
-function __c78(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14698,7 +15503,7 @@ function __c78(j: number): any {
           name: S.optional(S.String),
           ios_app_id: S.optional(S.String),
           android_app_url: S.optional(S.String),
-          mobile_measurement_partners: S.optional(__S(4416, __c138, 0)),
+          mobile_measurement_partners: S.optional(__S(4544, __c142, 0)),
           ios_app_id_verified: S.optional(S.Boolean),
           android_app_url_verified: S.optional(S.Unknown),
         }),
@@ -14707,23 +15512,23 @@ function __c78(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          mobile_app: S.optional(__S(2497, __c78, 1)),
+          mobile_app: S.optional(__S(2625, __c82, 1)),
         }),
       ).annotate({ identifier: "GetSnapAppsUnderAdAccountResponseMobileAppsItem" });
     case 3:
-      return S.Array(__S(2498, __c78, 2));
+      return S.Array(__S(2626, __c82, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          mobile_apps: S.optional(__S(2499, __c78, 3)),
+          mobile_apps: S.optional(__S(2627, __c82, 3)),
         }),
       ).annotate({ identifier: "GetSnapAppsUnderAdAccountResponse" });
   }
 }
-function __c79(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14748,7 +15553,7 @@ function __c79(j: number): any {
           container_kind: S.optional(S.String),
           container_id: S.optional(S.String),
           name: S.optional(S.String),
-          visible_to: S.optional(__S(4416, __c138, 0)),
+          visible_to: S.optional(__S(4544, __c142, 0)),
           ios_app_id: S.optional(S.String),
           ios_app_id_verified: S.optional(S.Boolean),
           android_app_url: S.optional(S.String),
@@ -14759,23 +15564,178 @@ function __c79(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          mobile_app: S.optional(__S(2529, __c79, 1)),
+          mobile_app: S.optional(__S(2657, __c83, 1)),
         }),
       ).annotate({ identifier: "GetSnapAppsUnderOrganizationResponseMobileAppsItem" });
     case 3:
-      return S.Array(__S(2530, __c79, 2));
+      return S.Array(__S(2658, __c83, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          mobile_apps: S.optional(__S(2531, __c79, 3)),
+          mobile_apps: S.optional(__S(2659, __c83, 3)),
         }),
       ).annotate({ identifier: "GetSnapAppsUnderOrganizationResponse" });
   }
 }
-function __c80(j: number): any {
+function __c84(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          premium_content_bundle_ids: S.optional(__S(4544, __c142, 0)),
+        }),
+      ).annotate({
+        identifier:
+          "CreateAdSquadOutcomeEstimateRequestAdSquadOutcomeEstimatesV2ItemPlacementV2Inclusion",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          config: S.optional(S.String),
+          inclusion: S.optional(__S(2688, __c84, 0)),
+          platforms: S.optional(__S(4544, __c142, 0)),
+          snapchat_positions: S.optional(__S(4544, __c142, 0)),
+        }),
+      ).annotate({
+        identifier: "CreateAdSquadOutcomeEstimateRequestAdSquadOutcomeEstimatesV2ItemPlacementV2",
+      });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          min_age: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "CreateAdSquadOutcomeEstimateRequestAdSquadOutcomeEstimatesV2ItemTargetingDemographicsItem",
+      });
+    case 3:
+      return S.Array(__S(2690, __c84, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          geos: S.optional(__S(4513, __c141, 1)),
+          demographics: S.optional(__S(2691, __c84, 3)),
+          enable_targeting_expansion: S.optional(S.Boolean),
+          auto_expansion_options: S.optional(__S(2721, __c85, 1)),
+        }),
+      ).annotate({
+        identifier: "CreateAdSquadOutcomeEstimateRequestAdSquadOutcomeEstimatesV2ItemTargeting",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          placement_v2: S.optional(__S(2689, __c84, 1)),
+          status: S.optional(S.String),
+          type: S.optional(S.String),
+          targeting: S.optional(__S(2692, __c84, 4)),
+          bid_strategy: S.optional(S.String),
+          daily_budget_micro: S.optional(S.Number),
+          delivery_constraint: S.optional(S.String),
+          start_time: S.optional(S.String),
+          optimization_goal: S.optional(S.String),
+          forced_view_setting: S.optional(S.String),
+          estimate_ad_types: S.optional(__S(4544, __c142, 0)),
+          pixel_id: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "CreateAdSquadOutcomeEstimateRequestAdSquadOutcomeEstimatesV2Item",
+      });
+    case 6:
+      return S.Array(__S(2693, __c84, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          ad_account_id: S.String.pipe(T.Label()),
+          has_no_ads: S.optional(S.String.pipe(T.Query())),
+          source_currency: S.optional(S.String.pipe(T.Query())),
+          ad_squad_outcome_estimates_v2: S.optional(__S(2694, __c84, 6)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/adaccounts/{ad_account_id}/ad_squad_outcome_estimates_v2",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateAdSquadOutcomeEstimateRequest" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          conversions_lower: S.optional(S.Number),
+          conversions_upper: S.optional(S.Number),
+          reaches_lower: S.optional(S.Number),
+          reaches_upper: S.optional(S.Number),
+          impressions_lower: S.optional(S.Number),
+          impressions_upper: S.optional(S.Number),
+          is_budget_hit: S.optional(S.Boolean),
+          budget_left: S.optional(S.Number),
+          budget_spent_ratio: S.optional(S.Number),
+        }),
+      ).annotate({
+        identifier:
+          "CreateAdSquadOutcomeEstimateResponseAdSquadOutcomeEstimatesV2ItemAdSquadOutcomeEstimateV2Daily",
+      });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          request_id: S.optional(S.String),
+          message: S.optional(S.String),
+          error_code: S.optional(S.String),
+          daily: S.optional(__S(2696, __c84, 8)),
+          weekly: S.optional(__S(2696, __c84, 8)),
+          use_case: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "CreateAdSquadOutcomeEstimateResponseAdSquadOutcomeEstimatesV2ItemAdSquadOutcomeEstimateV2",
+      });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          ad_squad_outcome_estimate_v2: S.optional(__S(2697, __c84, 9)),
+        }),
+      ).annotate({
+        identifier: "CreateAdSquadOutcomeEstimateResponseAdSquadOutcomeEstimatesV2Item",
+      });
+    case 11:
+      return S.Array(__S(2698, __c84, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          ad_squad_outcome_estimates_v2: S.optional(__S(2699, __c84, 11)),
+        }),
+      ).annotate({ identifier: "CreateAdSquadOutcomeEstimateResponse" });
+  }
+}
+function __c85(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({
+        identifier:
+          "CreateAdSquadOutcomeEstimateRequestAdSquadOutcomeEstimatesV2ItemTargetingAutoExpansionOptionsInterestExpansionOption",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          interest_expansion_option: S.optional(__S(2720, __c85, 0)),
+          custom_audience_expansion_option: S.optional(__S(2720, __c85, 0)),
+        }),
+      ).annotate({
+        identifier:
+          "CreateAdSquadOutcomeEstimateRequestAdSquadOutcomeEstimatesV2ItemTargetingAutoExpansionOptions",
+      });
+  }
+}
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14795,7 +15755,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "GetSnapcodePreviewForCreativeResponse" });
   }
 }
-function __c81(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14807,7 +15767,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "GetSnapLifestyleCategoryTargetingOptionsRequest" });
   }
 }
-function __c82(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14850,30 +15810,30 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           guidance_id: S.optional(S.String),
-          guidance: S.optional(__S(2625, __c82, 1)),
-          dimensions: S.optional(__S(2626, __c82, 2)),
+          guidance: S.optional(__S(2817, __c88, 1)),
+          dimensions: S.optional(__S(2818, __c88, 2)),
         }),
       ).annotate({ identifier: "GetSpendGuidanceResponseSpendGuidanceItemSpendGuidance" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          spend_guidance: S.optional(__S(2627, __c82, 3)),
+          spend_guidance: S.optional(__S(2819, __c88, 3)),
         }),
       ).annotate({ identifier: "GetSpendGuidanceResponseSpendGuidanceItem" });
     case 5:
-      return S.Array(__S(2628, __c82, 4));
+      return S.Array(__S(2820, __c88, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          spend_guidance: S.optional(__S(2629, __c82, 5)),
+          spend_guidance: S.optional(__S(2821, __c88, 5)),
         }),
       ).annotate({ identifier: "GetSpendGuidanceResponse" });
   }
 }
-function __c83(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14885,7 +15845,7 @@ function __c83(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          snap_ads: S.optional(__S(4416, __c138, 0)),
+          snap_ads: S.optional(__S(4544, __c142, 0)),
         }),
       ).annotate({ identifier: "GetTargetingOptionsResponseTargetingOption" });
     case 2:
@@ -14893,12 +15853,12 @@ function __c83(j: number): any {
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          targeting_option: S.optional(__S(2657, __c83, 1)),
+          targeting_option: S.optional(__S(2849, __c89, 1)),
         }),
       ).annotate({ identifier: "GetTargetingOptionsResponse" });
   }
 }
-function __c84(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14910,97 +15870,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "GetTargetingSpecRequest" });
   }
 }
-function __c85(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          app_id: S.String.pipe(T.Label()),
-          custom_conversions: S.optional(__S(2785, __c87, 1)),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v1/mobile_apps/{app_id}/custom_conversions", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateAppCustomConversionRequest" });
-  }
-}
-function __c86(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier:
-          "CreateAppCustomConversionResponseCustomConversionsItemCustomConversionEventSource",
-      });
-  }
-}
-function __c87(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          event_type: S.optional(S.String),
-          rules: S.optional(__S(2817, __c88, 1)),
-        }),
-      ).annotate({ identifier: "CreateAppCustomConversionRequestCustomConversionsItem" });
-    case 1:
-      return S.Array(__S(2784, __c87, 0));
-  }
-}
-function __c88(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          values: S.optional(__S(4416, __c138, 0)),
-          operator: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAppCustomConversionRequestCustomConversionsItemRulesItem" });
-    case 1:
-      return S.Array(__S(2816, __c88, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          event_source: S.optional(__S(2752, __c86, 0)),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          event_type: S.optional(S.String),
-          rules: S.optional(__S(2817, __c88, 1)),
-        }),
-      ).annotate({
-        identifier: "CreateAppCustomConversionResponseCustomConversionsItemCustomConversion",
-      });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          sub_request_status: S.optional(S.String),
-          custom_conversion: S.optional(__S(2818, __c88, 2)),
-        }),
-      ).annotate({ identifier: "CreateAppCustomConversionResponseCustomConversionsItem" });
-    case 4:
-      return S.Array(__S(2819, __c88, 3));
-  }
-}
-function __c89(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          custom_conversions: S.optional(__S(2820, __c88, 4)),
-        }),
-      ).annotate({ identifier: "CreateAppCustomConversionResponse" });
-  }
-}
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15012,7 +15882,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "GetTargetingSpecsUnderAdSquadRequest" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15023,7 +15893,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "GetThumbnailForMediaRequest" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15057,26 +15927,26 @@ function __c92(j: number): any {
           name: S.optional(S.String),
           start_date: S.optional(S.String),
           end_date: S.optional(S.String),
-          subtotal_amount: S.optional(__S(2945, __c92, 1)),
+          subtotal_amount: S.optional(__S(2977, __c93, 1)),
           quantity: S.optional(S.Number),
         }),
       ).annotate({
         identifier: "GetTransactionsResponseTransactionsItemTransactionPaymentItemsItem",
       });
     case 3:
-      return S.Array(__S(2946, __c92, 2));
+      return S.Array(__S(2978, __c93, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           account_id: S.optional(S.String),
-          payment_items: S.optional(__S(2947, __c92, 3)),
+          payment_items: S.optional(__S(2979, __c93, 3)),
           payment_action_id: S.optional(S.String),
           payment_action_type: S.optional(S.String),
           credential_type: S.optional(S.String),
           credential_id: S.optional(S.String),
           payment_method_id: S.optional(S.String),
-          total_amount: S.optional(__S(2945, __c92, 1)),
+          total_amount: S.optional(__S(2977, __c93, 1)),
           status: S.optional(S.String),
           created_time: S.optional(S.String),
           last_update_time: S.optional(S.String),
@@ -15087,23 +15957,23 @@ function __c92(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          transaction: S.optional(__S(2948, __c92, 4)),
+          transaction: S.optional(__S(2980, __c93, 4)),
         }),
       ).annotate({ identifier: "GetTransactionsResponseTransactionsItem" });
     case 6:
-      return S.Array(__S(2949, __c92, 5));
+      return S.Array(__S(2981, __c93, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           organization_id: S.optional(S.String),
-          transactions: S.optional(__S(2950, __c92, 6)),
+          transactions: S.optional(__S(2982, __c93, 6)),
         }),
       ).annotate({ identifier: "GetTransactionsResponse" });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15121,10 +15991,10 @@ function __c93(j: number): any {
           postalCode: S.optional(S.String),
           lat: S.optional(S.Number),
           lon: S.optional(S.Number),
-          continent: S.optional(__S(8192, __c256, 0)),
-          country: S.optional(__S(8224, __c257, 0)),
-          region: S.optional(__S(2176, __c68, 0)),
-          city: S.optional(__S(8192, __c256, 0)),
+          continent: S.optional(__S(8800, __c275, 0)),
+          country: S.optional(__S(8832, __c276, 0)),
+          region: S.optional(__S(2368, __c74, 0)),
+          city: S.optional(__S(8800, __c275, 0)),
         }),
       ).annotate({
         identifier: "GetZipcodeTargetingOptionsResponseTargetingDimensionsItemPostalCode",
@@ -15133,23 +16003,23 @@ function __c93(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          postal_code: S.optional(__S(2977, __c93, 1)),
+          postal_code: S.optional(__S(3009, __c94, 1)),
         }),
       ).annotate({ identifier: "GetZipcodeTargetingOptionsResponseTargetingDimensionsItem" });
     case 3:
-      return S.Array(__S(2978, __c93, 2));
+      return S.Array(__S(3010, __c94, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          paging: S.optional(__S(6432, __c201, 0)),
-          targeting_dimensions: S.optional(__S(2979, __c93, 3)),
+          paging: S.optional(__S(6944, __c217, 0)),
+          targeting_dimensions: S.optional(__S(3011, __c94, 3)),
         }),
       ).annotate({ identifier: "GetZipcodeTargetingOptionsResponse" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15180,7 +16050,7 @@ function __c94(j: number): any {
           id: S.optional(S.String),
           updated_at: S.optional(S.String),
           created_at: S.optional(S.String),
-          ad_types: S.optional(__S(3009, __c94, 1)),
+          ad_types: S.optional(__S(3041, __c95, 1)),
         }),
       ).annotate({
         identifier:
@@ -15190,22 +16060,112 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          ad_squad_ad_restrictions: S.optional(__S(3010, __c94, 2)),
+          ad_squad_ad_restrictions: S.optional(__S(3042, __c95, 2)),
         }),
       ).annotate({ identifier: "ListAdSquadAdRestrictionsResponseAdSquadAdRestrictionsItem" });
     case 4:
-      return S.Array(__S(3011, __c94, 3));
+      return S.Array(__S(3043, __c95, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          ad_squad_ad_restrictions: S.optional(__S(3012, __c94, 4)),
+          ad_squad_ad_restrictions: S.optional(__S(3044, __c95, 4)),
         }),
       ).annotate({ identifier: "ListAdSquadAdRestrictionsResponse" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.String.pipe(T.Label()),
+          custom_conversions: S.optional(__S(3137, __c98, 1)),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v1/mobile_apps/{app_id}/custom_conversions", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateAppCustomConversionRequest" });
+  }
+}
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "CreateAppCustomConversionResponseCustomConversionsItemCustomConversionEventSource",
+      });
+  }
+}
+function __c98(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          event_type: S.optional(S.String),
+          rules: S.optional(__S(3201, __c100, 1)),
+        }),
+      ).annotate({ identifier: "CreateAppCustomConversionRequestCustomConversionsItem" });
+    case 1:
+      return S.Array(__S(3136, __c98, 0));
+  }
+}
+function __c99(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          custom_conversions: S.optional(__S(3204, __c100, 4)),
+        }),
+      ).annotate({ identifier: "CreateAppCustomConversionResponse" });
+  }
+}
+function __c100(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          values: S.optional(__S(4544, __c142, 0)),
+          operator: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAppCustomConversionRequestCustomConversionsItemRulesItem" });
+    case 1:
+      return S.Array(__S(3200, __c100, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          event_source: S.optional(__S(3104, __c97, 0)),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          event_type: S.optional(S.String),
+          rules: S.optional(__S(3201, __c100, 1)),
+        }),
+      ).annotate({
+        identifier: "CreateAppCustomConversionResponseCustomConversionsItemCustomConversion",
+      });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          custom_conversion: S.optional(__S(3202, __c100, 2)),
+        }),
+      ).annotate({ identifier: "CreateAppCustomConversionResponseCustomConversionsItem" });
+    case 4:
+      return S.Array(__S(3203, __c100, 3));
+  }
+}
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15227,12 +16187,12 @@ function __c95(j: number): any {
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          ad_squad_ui_render_data: S.optional(__S(514, __c16, 2)),
+          ad_squad_ui_render_data: S.optional(__S(930, __c29, 2)),
         }),
       ).annotate({ identifier: "ListAdSquadUiRenderDataResponse" });
   }
 }
-function __c96(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15244,7 +16204,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "ListInvoicesByAdAccountRequest" });
   }
 }
-function __c97(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15271,28 +16231,29 @@ function __c97(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          phone_number: S.optional(__S(3105, __c97, 1)),
+          phone_number: S.optional(__S(3297, __c103, 1)),
         }),
       ).annotate({ identifier: "ListPhoneNumbersResponsePhoneNumbersItem" });
     case 3:
-      return S.Array(__S(3106, __c97, 2));
+      return S.Array(__S(3298, __c103, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          phone_numbers: S.optional(__S(3107, __c97, 3)),
+          phone_numbers: S.optional(__S(3299, __c103, 3)),
         }),
       ).annotate({ identifier: "ListPhoneNumbersResponse" });
   }
 }
-function __c98(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           mobile_app_id: S.String.pipe(T.Label()),
+          snap_app_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -15303,7 +16264,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "ListSkadnetworkAdSquadsRequest" });
   }
 }
-function __c99(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15316,107 +16277,21 @@ function __c99(j: number): any {
       ).annotate({ identifier: "MultipartUploadMediaRequest" });
   }
 }
-function __c100(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          seed_segment_id: S.optional(S.String),
-          country: S.optional(S.String),
-          type: S.optional(S.String),
-          engagement_type: S.optional(S.String),
-          source_profile_id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAudienceSegmentRequestSegmentsItemCreationSpec" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          source_type: S.optional(S.String),
-          retention_in_days: S.optional(S.Number),
-          ad_account_id: S.optional(S.String),
-          creation_spec: S.optional(__S(3200, __c100, 0)),
-          approximate_number_users: S.optional(S.Unknown),
-          status: S.optional(S.Unknown),
-          upload_status: S.optional(S.Unknown),
-          targetable_status: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "CreateAudienceSegmentRequestSegmentsItem" });
-    case 2:
-      return S.Array(__S(3201, __c100, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          ad_account_id: S.String.pipe(T.Label()),
-          segments: S.optional(__S(3202, __c100, 2)),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v1/adaccounts/{ad_account_id}/segments", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateAudienceSegmentRequest" });
-  }
-}
-function __c101(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          engagement_type: S.optional(S.String),
-          source_profile_id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAudienceSegmentResponseSegmentsItemSegmentCreationSpec" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          updated_at: S.optional(S.String),
-          created_at: S.optional(S.String),
-          name: S.optional(S.String),
-          id: S.optional(S.String),
-          ad_account_id: S.optional(S.String),
-          description: S.optional(S.String),
-          status: S.optional(S.String),
-          source_type: S.optional(S.String),
-          retention_in_days: S.optional(S.Number),
-          approximate_number_users: S.optional(S.Number),
-          targetable_status: S.optional(S.String),
-          creation_spec: S.optional(__S(3232, __c101, 0)),
-          upload_status: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "CreateAudienceSegmentResponseSegmentsItemSegment" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          sub_request_status: S.optional(S.String),
-          segment: S.optional(__S(3233, __c101, 1)),
-        }),
-      ).annotate({ identifier: "CreateAudienceSegmentResponseSegmentsItem" });
-    case 3:
-      return S.Array(__S(3234, __c101, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          segments: S.optional(__S(3235, __c101, 3)),
-        }),
-      ).annotate({ identifier: "CreateAudienceSegmentResponse" });
-  }
-}
-function __c102(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ad_squad_id: S.String.pipe(T.Label()),
           ad_id: S.String.pipe(T.Label()),
-          body: S.optional(__S(3297, __c103, 1).pipe(T.HttpBody())),
+          body: S.optional(__S(3425, __c107, 1).pipe(T.HttpBody())),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/v1/adsquads/{ad_squad_id}/ads/{ad_id}", code: 200 }),
         ),
       ).annotate({ identifier: "PatchAdRequest" });
   }
 }
-function __c103(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15427,27 +16302,27 @@ function __c103(j: number): any {
         }),
       ).annotate({ identifier: "PatchAdRequestBodyItem" });
     case 1:
-      return S.Array(__S(3296, __c103, 0));
+      return S.Array(__S(3424, __c107, 0));
   }
 }
-function __c104(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           op: S.optional(S.String),
           path: S.optional(S.String),
-          value: S.optional(__S(4449, __c139, 1)),
+          value: S.optional(__S(4513, __c141, 1)),
         }),
       ).annotate({ identifier: "PatchAdSquadRequestBodyItem" });
     case 1:
-      return S.Array(__S(3328, __c104, 0));
+      return S.Array(__S(3456, __c108, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
           ad_squad_id: S.String.pipe(T.Label()),
-          body: S.optional(__S(3329, __c104, 1).pipe(T.HttpBody())),
+          body: S.optional(__S(3457, __c108, 1).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -15465,12 +16340,12 @@ function __c104(j: number): any {
           name: S.optional(S.String),
           campaign_id: S.optional(S.String),
           type: S.optional(S.String),
-          placement_v2: S.optional(__S(1888, __c59, 0)),
+          placement_v2: S.optional(__S(2304, __c72, 0)),
           optimization_goal: S.optional(S.String),
           bid_micro: S.optional(S.Number),
           bid_strategy: S.optional(S.String),
           daily_budget_micro: S.optional(S.Number),
-          targeting: S.optional(__S(6240, __c195, 0)),
+          targeting: S.optional(__S(6752, __c211, 0)),
           billing_event: S.optional(S.Unknown),
           brand_safety_config: S.optional(S.Unknown),
           child_ad_type: S.optional(S.Unknown),
@@ -15502,29 +16377,29 @@ function __c104(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          adsquad: S.optional(__S(3331, __c104, 3)),
+          adsquad: S.optional(__S(3459, __c108, 3)),
         }),
       ).annotate({ identifier: "PatchAdSquadResponseAdsquadsItem" });
     case 5:
-      return S.Array(__S(3332, __c104, 4));
+      return S.Array(__S(3460, __c108, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          adsquads: S.optional(__S(3333, __c104, 5)),
+          adsquads: S.optional(__S(3461, __c108, 5)),
         }),
       ).annotate({ identifier: "PatchAdSquadResponse" });
   }
 }
-function __c105(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
           campaign_id: S.String.pipe(T.Label()),
-          body: S.optional(__S(3297, __c103, 1).pipe(T.HttpBody())),
+          body: S.optional(__S(3425, __c107, 1).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -15565,29 +16440,29 @@ function __c105(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          campaign: S.optional(__S(3361, __c105, 1)),
+          campaign: S.optional(__S(3489, __c109, 1)),
         }),
       ).annotate({ identifier: "PatchCampaignResponseCampaignsItem" });
     case 3:
-      return S.Array(__S(3362, __c105, 2));
+      return S.Array(__S(3490, __c109, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          campaigns: S.optional(__S(3363, __c105, 3)),
+          campaigns: S.optional(__S(3491, __c109, 3)),
         }),
       ).annotate({ identifier: "PatchCampaignResponse" });
   }
 }
-function __c106(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
           creative_id: S.String.pipe(T.Label()),
-          body: S.optional(__S(3297, __c103, 1).pipe(T.HttpBody())),
+          body: S.optional(__S(3425, __c107, 1).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -15637,22 +16512,22 @@ function __c106(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          creative: S.optional(__S(3393, __c106, 1)),
+          creative: S.optional(__S(3521, __c110, 1)),
         }),
       ).annotate({ identifier: "PatchCreativeResponseCreativesItem" });
     case 3:
-      return S.Array(__S(3394, __c106, 2));
+      return S.Array(__S(3522, __c110, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          creatives: S.optional(__S(3395, __c106, 3)),
+          creatives: S.optional(__S(3523, __c110, 3)),
         }),
       ).annotate({ identifier: "PatchCreativeResponse" });
   }
 }
-function __c107(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15664,7 +16539,93 @@ function __c107(j: number): any {
       ).annotate({ identifier: "RemoveAllUsersFromSegmentRequest" });
   }
 }
-function __c108(j: number): any {
+function __c112(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          seed_segment_id: S.optional(S.String),
+          country: S.optional(S.String),
+          type: S.optional(S.String),
+          engagement_type: S.optional(S.String),
+          source_profile_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAudienceSegmentRequestSegmentsItemCreationSpec" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          source_type: S.optional(S.String),
+          retention_in_days: S.optional(S.Number),
+          ad_account_id: S.optional(S.String),
+          creation_spec: S.optional(__S(3584, __c112, 0)),
+          approximate_number_users: S.optional(S.Unknown),
+          status: S.optional(S.Unknown),
+          upload_status: S.optional(S.Unknown),
+          targetable_status: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "CreateAudienceSegmentRequestSegmentsItem" });
+    case 2:
+      return S.Array(__S(3585, __c112, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ad_account_id: S.String.pipe(T.Label()),
+          segments: S.optional(__S(3586, __c112, 2)),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v1/adaccounts/{ad_account_id}/segments", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateAudienceSegmentRequest" });
+  }
+}
+function __c113(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          engagement_type: S.optional(S.String),
+          source_profile_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAudienceSegmentResponseSegmentsItemSegmentCreationSpec" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          updated_at: S.optional(S.String),
+          created_at: S.optional(S.String),
+          name: S.optional(S.String),
+          id: S.optional(S.String),
+          ad_account_id: S.optional(S.String),
+          description: S.optional(S.String),
+          status: S.optional(S.String),
+          source_type: S.optional(S.String),
+          retention_in_days: S.optional(S.Number),
+          approximate_number_users: S.optional(S.Number),
+          targetable_status: S.optional(S.String),
+          creation_spec: S.optional(__S(3616, __c113, 0)),
+          upload_status: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "CreateAudienceSegmentResponseSegmentsItemSegment" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          segment: S.optional(__S(3617, __c113, 1)),
+        }),
+      ).annotate({ identifier: "CreateAudienceSegmentResponseSegmentsItem" });
+    case 3:
+      return S.Array(__S(3618, __c113, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          segments: S.optional(__S(3619, __c113, 3)),
+        }),
+      ).annotate({ identifier: "CreateAudienceSegmentResponse" });
+  }
+}
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15674,60 +16635,290 @@ function __c108(j: number): any {
       ).annotate({ identifier: "RemoveUsersFromSegmentRequest" });
   }
 }
-function __c109(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           catalog_id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/catalogs/{catalog_id}/flights/search", code: 200 }),
         ),
       ).annotate({ identifier: "SearchFlightRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          total_flights: S.optional(__S(8640, __c270, 0)),
+        }),
+      ).annotate({ identifier: "SearchFlightResponseSummary" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          external_id: S.optional(S.String),
+          catalog_id: S.optional(S.String),
+          created_at: S.optional(S.String),
+          updated_at: S.optional(S.String),
+          origin_airport_code: S.optional(S.String),
+          destination_airport_code: S.optional(S.String),
+          link: S.optional(S.String),
+          description: S.optional(S.String),
+          price: S.optional(__S(3745, __c117, 1)),
+          main_media: S.optional(__S(3712, __c116, 0)),
+          icon_media: S.optional(__S(192, __c6, 0)),
+          additional_media: S.optional(__S(3776, __c118, 0)),
+          origin_city: S.optional(S.String),
+          destination_city: S.optional(S.String),
+          ios_app_link: S.optional(__S(3713, __c116, 1)),
+          android_app_link: S.optional(__S(3714, __c116, 2)),
+          custom_labels: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "SearchFlightResponseFlightsItemFlight" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          flight: S.optional(__S(3682, __c115, 2)),
+        }),
+      ).annotate({ identifier: "SearchFlightResponseFlightsItem" });
+    case 4:
+      return S.Array(__S(3683, __c115, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          summary: S.optional(__S(3681, __c115, 1)),
+          paging: S.optional(__S(3744, __c117, 0)),
+          flights: S.optional(__S(3684, __c115, 4)),
+        }),
+      ).annotate({ identifier: "SearchFlightResponse" });
   }
 }
-function __c110(j: number): any {
+function __c116(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.optional(S.String),
+          tags: S.optional(__S(4544, __c142, 0)),
+        }),
+      ).annotate({ identifier: "SearchFlightResponseFlightsItemFlightMainMedia" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.optional(S.String),
+          app_store_id: S.optional(S.String),
+          app_name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SearchFlightResponseFlightsItemFlightIosAppLink" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.optional(S.String),
+          package: S.optional(S.String),
+          app_name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SearchFlightResponseFlightsItemFlightAndroidAppLink" });
+  }
+}
+function __c117(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          next_link: S.optional(S.String),
+          next_link_body: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SearchFlightResponsePaging" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.String),
+          currency: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SearchFlightResponseFlightsItemFlightPrice" });
+  }
+}
+function __c118(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(192, __c6, 0));
+  }
+}
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           catalog_id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/catalogs/{catalog_id}/hotels/search", code: 200 }),
         ),
       ).annotate({ identifier: "SearchHotelRequest" });
+    case 1:
+      return S.Array(__S(3712, __c116, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          line: S.optional(S.String),
+          line2: S.optional(S.String),
+          locality: S.optional(S.String),
+          postal_code: S.optional(S.String),
+          region: S.optional(S.String),
+          country_code: S.optional(S.String),
+          line1: S.optional(S.String),
+          country: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SearchHotelResponseProductsItemProductAddress" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          longitude: S.optional(S.Number),
+          latitude: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "SearchHotelResponseProductsItemProductGeographicCoordinates" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          rating_system: S.optional(S.String),
+          score: S.optional(S.String),
+          max_score: S.optional(S.String),
+          number_of_reviewers: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SearchHotelResponseProductsItemProductGuestRatings" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          external_id: S.optional(S.String),
+          created_at: S.optional(S.String),
+          updated_at: S.optional(S.String),
+          catalog_id: S.optional(S.String),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          link: S.optional(S.String),
+          mobile_link: S.optional(S.String),
+          main_media: S.optional(__S(3712, __c116, 0)),
+          additional_media: S.optional(__S(3809, __c119, 1)),
+          address: S.optional(__S(3810, __c119, 2)),
+          price: S.optional(__S(3745, __c117, 1)),
+          sale_price: S.optional(__S(3745, __c117, 1)),
+          neighborhoods: S.optional(__S(4544, __c142, 0)),
+          geographic_coordinates: S.optional(__S(3811, __c119, 3)),
+          guest_ratings: S.optional(__S(3812, __c119, 4)),
+          star_rating: S.optional(S.String),
+          ios_app_link: S.optional(__S(3713, __c116, 1)),
+          android_app_link: S.optional(__S(3714, __c116, 2)),
+          loyalty_program: S.optional(S.String),
+          custom_labels: S.optional(S.Unknown),
+          activity: S.optional(S.String),
+          brand: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SearchHotelResponseProductsItemProduct" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          product: S.optional(__S(3813, __c119, 5)),
+        }),
+      ).annotate({ identifier: "SearchHotelResponseProductsItem" });
+    case 7:
+      return S.Array(__S(3814, __c119, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          summary: S.optional(__S(8672, __c271, 0)),
+          paging: S.optional(__S(3744, __c117, 0)),
+          products: S.optional(__S(3815, __c119, 7)),
+        }),
+      ).annotate({ identifier: "SearchHotelResponse" });
   }
 }
-function __c111(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           catalog_id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/catalogs/{catalog_id}/products/search", code: 200 }),
         ),
       ).annotate({ identifier: "SearchProductRequest" });
-  }
-}
-function __c112(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(5408, __c169, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ELIGIBLE_AD_TYPE: S.optional(__S(5440, __c170, 0)),
-          PRODUCT_SET_ID: S.optional(__S(5440, __c170, 0)),
-          OR: S.optional(__S(3584, __c112, 0)),
+          id: S.optional(S.String),
+          external_id: S.optional(S.String),
+          catalog_id: S.optional(S.String),
+          title: S.optional(S.String),
+          description: S.optional(S.String),
+          link: S.optional(S.String),
+          image_link: S.optional(S.String),
+          availability: S.optional(S.String),
+          google_product_category: S.optional(S.String),
+          product_type: S.optional(S.String),
+          brand: S.optional(S.String),
+          gtin: S.optional(S.String),
+          mpn: S.optional(S.String),
+          condition: S.optional(S.String),
+          age_group: S.optional(S.String),
+          color: S.optional(S.String),
+          gender: S.optional(S.String),
+          size: S.optional(S.String),
+          item_group_id: S.optional(S.String),
+          custom_label_0: S.optional(S.String),
+          price: S.optional(__S(3745, __c117, 1)),
+          sale_price: S.optional(__S(3745, __c117, 1)),
+          created_at: S.optional(S.String),
+          updated_at: S.optional(S.String),
+          additional_media: S.optional(__S(3776, __c118, 0)),
+        }),
+      ).annotate({ identifier: "SearchProductResponseProductsItemProduct" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          product: S.optional(__S(3841, __c120, 1)),
+        }),
+      ).annotate({ identifier: "SearchProductResponseProductsItem" });
+    case 3:
+      return S.Array(__S(3842, __c120, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          summary: S.optional(__S(8672, __c271, 0)),
+          paging: S.optional(__S(3744, __c117, 0)),
+          products: S.optional(__S(3843, __c120, 3)),
+        }),
+      ).annotate({ identifier: "SearchProductResponse" });
+  }
+}
+function __c121(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(5824, __c182, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ELIGIBLE_AD_TYPE: S.optional(__S(5856, __c183, 0)),
+          PRODUCT_SET_ID: S.optional(__S(5856, __c183, 0)),
+          OR: S.optional(__S(3872, __c121, 0)),
         }),
       ).annotate({ identifier: "SearchProductFeedRequestFilterANDItem" });
     case 2:
-      return S.Array(__S(3585, __c112, 1));
+      return S.Array(__S(3873, __c121, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          AND: S.optional(__S(3586, __c112, 2)),
+          AND: S.optional(__S(3874, __c121, 2)),
         }),
       ).annotate({ identifier: "SearchProductFeedRequestFilter" });
     case 4:
@@ -15735,117 +16926,14 @@ function __c112(j: number): any {
         S.Struct({
           catalog_id: S.String.pipe(T.Label()),
           limit: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(__S(3587, __c112, 3)),
+          filter: S.optional(__S(3875, __c121, 3)),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/catalogs/{catalog_id}/product_search", code: 200 }),
         ),
       ).annotate({ identifier: "SearchProductFeedRequest" });
   }
 }
-function __c113(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.Number),
-          condition_time_horizon: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAutomatedRuleRequestConditionItemValueNumber" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          condition_type: S.optional(S.String),
-          operator: S.optional(S.String),
-          value_number: S.optional(__S(3616, __c113, 0)),
-        }),
-      ).annotate({ identifier: "CreateAutomatedRuleRequestConditionItem" });
-    case 2:
-      return S.Array(__S(3617, __c113, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          hour: S.optional(S.Number),
-          time_zone: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAutomatedRuleRequestRuleFrequencyDailyFixed" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          daily_fixed: S.optional(__S(3619, __c113, 3)),
-        }),
-      ).annotate({ identifier: "CreateAutomatedRuleRequestRuleFrequency" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          ad_account_id: S.String.pipe(T.Label()),
-          rule_name: S.optional(S.String),
-          rule_type: S.optional(S.String),
-          ad_entities: S.optional(__S(3649, __c114, 1)),
-          condition: S.optional(__S(3618, __c113, 2)),
-          action: S.optional(__S(3651, __c114, 3)),
-          action_frequency: S.optional(S.String),
-          rule_frequency: S.optional(__S(3620, __c113, 4)),
-          rule_id: S.optional(S.Unknown),
-          excluded_entity_values: S.optional(S.Unknown),
-          rule_limits: S.optional(S.Unknown),
-          notification: S.optional(S.Unknown),
-          created_by: S.optional(S.Unknown),
-          rule_status: S.optional(S.Unknown),
-          associated_ad_entity: S.optional(S.Unknown),
-          created_time_stamp: S.optional(S.Unknown),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v1/adaccounts/{ad_account_id}/smart-rules", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateAutomatedRuleRequest" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          rule_id: S.optional(S.String),
-          conflict_warnings: S.optional(__S(4416, __c138, 0)),
-        }),
-      ).annotate({ identifier: "CreateAutomatedRuleResponseSuccess" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          status_code: S.optional(S.String),
-          success: S.optional(__S(3622, __c113, 6)),
-        }),
-      ).annotate({ identifier: "CreateAutomatedRuleResponse" });
-  }
-}
-function __c114(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(__S(4416, __c138, 0)),
-        }),
-      ).annotate({ identifier: "CreateAutomatedRuleRequestAdEntitiesEntityValues" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          entity_type: S.optional(S.String),
-          entity_values: S.optional(__S(3648, __c114, 0)),
-        }),
-      ).annotate({ identifier: "CreateAutomatedRuleRequestAdEntities" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAutomatedRuleRequestActionValueString" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          action_type: S.optional(S.String),
-          value_string: S.optional(__S(3650, __c114, 2)),
-        }),
-      ).annotate({ identifier: "CreateAutomatedRuleRequestAction" });
-  }
-}
-function __c115(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15866,17 +16954,17 @@ function __c115(j: number): any {
         }),
       ).annotate({ identifier: "UpdateAdRequestAdsItem" });
     case 1:
-      return S.Array(__S(3680, __c115, 0));
+      return S.Array(__S(3904, __c122, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ad_squad_id: S.String.pipe(T.Label()),
-          ads: S.optional(__S(3681, __c115, 1)),
+          ads: S.optional(__S(3905, __c122, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/adsquads/{ad_squad_id}/ads", code: 200 })),
       ).annotate({ identifier: "UpdateAdRequest" });
   }
 }
-function __c116(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15891,7 +16979,7 @@ function __c116(j: number): any {
           lifetime_spend_cap_micro: S.optional(S.Number),
           name: S.optional(S.String),
           organization_id: S.optional(S.String),
-          funding_source_ids: S.optional(__S(4416, __c138, 0)),
+          funding_source_ids: S.optional(__S(4544, __c142, 0)),
           status: S.optional(S.String),
           timezone: S.optional(S.String),
           agency_representing_client: S.optional(S.Boolean),
@@ -15905,12 +16993,12 @@ function __c116(j: number): any {
         }),
       ).annotate({ identifier: "UpdateAdAccountRequestAdaccountsItem" });
     case 1:
-      return S.Array(__S(3712, __c116, 0));
+      return S.Array(__S(3936, __c123, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
-          adaccounts: S.optional(__S(3713, __c116, 1)),
+          adaccounts: S.optional(__S(3937, __c123, 1)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -15921,7 +17009,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "UpdateAdAccountRequest" });
   }
 }
-function __c117(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15935,36 +17023,36 @@ function __c117(j: number): any {
         }),
       ).annotate({ identifier: "UpdateAdAccountRoleRequestRolesItem" });
     case 1:
-      return S.Array(__S(3744, __c117, 0));
+      return S.Array(__S(3968, __c124, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          roles: S.optional(__S(3745, __c117, 1)),
+          roles: S.optional(__S(3969, __c124, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/adaccounts/{ad_account_id}/roles", code: 200 })),
       ).annotate({ identifier: "UpdateAdAccountRoleRequest" });
   }
 }
-function __c118(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           operation: S.optional(S.String),
           country_code: S.optional(S.String),
-          postal_code: S.optional(__S(4416, __c138, 0)),
+          postal_code: S.optional(__S(4544, __c142, 0)),
         }),
       ).annotate({ identifier: "UpdateAdSquadRequestAdsquadsItemTargetingGeosItem" });
     case 1:
-      return S.Array(__S(3776, __c118, 0));
+      return S.Array(__S(4000, __c125, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           gender: S.optional(S.Number),
-          geos: S.optional(__S(3777, __c118, 1)),
+          geos: S.optional(__S(4001, __c125, 1)),
           regulated_content: S.optional(S.Boolean),
-          devices: S.optional(__S(544, __c17, 0)),
-          auto_expansion_options: S.optional(__S(2369, __c74, 1)),
+          devices: S.optional(__S(960, __c30, 0)),
+          auto_expansion_options: S.optional(__S(2721, __c85, 1)),
         }),
       ).annotate({ identifier: "UpdateAdSquadRequestAdsquadsItemTargeting" });
     case 3:
@@ -15974,19 +17062,19 @@ function __c118(j: number): any {
           campaign_id: S.optional(S.String),
           name: S.optional(S.String),
           type: S.optional(S.String),
-          placement_v2: S.optional(__S(6145, __c192, 1)),
+          placement_v2: S.optional(__S(6657, __c208, 1)),
           placement: S.optional(S.String),
           optimization_goal: S.optional(S.String),
           bid_micro: S.optional(S.Number),
           bid_strategy: S.optional(S.String),
           daily_budget_micro: S.optional(S.Number),
-          targeting: S.optional(__S(3778, __c118, 2)),
+          targeting: S.optional(__S(4002, __c125, 2)),
           status: S.optional(S.String),
           auto_bid: S.optional(S.Boolean),
           lifetime_budget_micro: S.optional(S.Number),
           start_time: S.optional(S.String),
           end_time: S.optional(S.String),
-          cap_and_exclusion_config: S.optional(__S(1858, __c58, 2)),
+          cap_and_exclusion_config: S.optional(__S(2274, __c71, 2)),
           delivery_constraint: S.optional(S.String),
           reach_goal: S.optional(S.Number),
           impression_goal: S.optional(S.Number),
@@ -16015,12 +17103,12 @@ function __c118(j: number): any {
         }),
       ).annotate({ identifier: "UpdateAdSquadRequestAdsquadsItem" });
     case 4:
-      return S.Array(__S(3779, __c118, 3));
+      return S.Array(__S(4003, __c125, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
-          adsquads: S.optional(__S(3780, __c118, 4)),
+          adsquads: S.optional(__S(4004, __c125, 4)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/campaigns/{campaign_id}/adsquads", code: 200 })),
       ).annotate({ identifier: "UpdateAdSquadRequest" });
     case 6:
@@ -16032,13 +17120,13 @@ function __c118(j: number): any {
           name: S.optional(S.String),
           campaign_id: S.optional(S.String),
           type: S.optional(S.String),
-          placement_v2: S.optional(__S(1888, __c59, 0)),
+          placement_v2: S.optional(__S(2304, __c72, 0)),
           optimization_goal: S.optional(S.String),
           bid_micro: S.optional(S.Number),
           bid_strategy: S.optional(S.String),
           daily_budget_micro: S.optional(S.Number),
           status: S.optional(S.String),
-          targeting: S.optional(__S(6144, __c192, 0)),
+          targeting: S.optional(__S(6656, __c208, 0)),
           billing_event: S.optional(S.String),
           auto_bid: S.optional(S.Boolean),
           lifetime_budget_micro: S.optional(S.Number),
@@ -16046,7 +17134,7 @@ function __c118(j: number): any {
           end_time: S.optional(S.String),
           impression_goal: S.optional(S.Number),
           reach_goal: S.optional(S.Number),
-          cap_and_exclusion_config: S.optional(__S(1861, __c58, 5)),
+          cap_and_exclusion_config: S.optional(__S(2277, __c71, 5)),
           delivery_constraint: S.optional(S.String),
           reach_and_frequency_status: S.optional(S.String),
           reach_and_frequency_rate_micro: S.optional(S.Number),
@@ -16071,24 +17159,24 @@ function __c118(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          adsquad: S.optional(__S(3782, __c118, 6)),
+          adsquad: S.optional(__S(4006, __c125, 6)),
           sub_request_status: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateAdSquadResponseAdsquadsItem" });
     case 8:
-      return S.Array(__S(3783, __c118, 7));
+      return S.Array(__S(4007, __c125, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
           request_id: S.optional(S.String),
-          adsquads: S.optional(__S(3784, __c118, 8)),
+          adsquads: S.optional(__S(4008, __c125, 8)),
           request_status: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateAdSquadResponse" });
   }
 }
-function __c119(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16098,11 +17186,11 @@ function __c119(j: number): any {
         }),
       ).annotate({ identifier: "UpdateAiSelfDeclarationRequestAiContentSourceItem" });
     case 1:
-      return S.Array(__S(3808, __c119, 0));
+      return S.Array(__S(4032, __c126, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ai_content_source: S.optional(__S(3809, __c119, 1)),
+          ai_content_source: S.optional(__S(4033, __c126, 1)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/media/ai_content_source", code: 200 })),
       ).annotate({ identifier: "UpdateAiSelfDeclarationRequest" });
     case 3:
@@ -16119,22 +17207,125 @@ function __c119(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          ai_content_source: S.optional(__S(3811, __c119, 3)),
+          ai_content_source: S.optional(__S(4035, __c126, 3)),
         }),
       ).annotate({ identifier: "UpdateAiSelfDeclarationResponseAiContentSourceItem" });
     case 5:
-      return S.Array(__S(3812, __c119, 4));
+      return S.Array(__S(4036, __c126, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          ai_content_source: S.optional(__S(3813, __c119, 5)),
+          ai_content_source: S.optional(__S(4037, __c126, 5)),
         }),
       ).annotate({ identifier: "UpdateAiSelfDeclarationResponse" });
   }
 }
-function __c120(j: number): any {
+function __c127(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.Number),
+          condition_time_horizon: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAutomatedRuleRequestConditionItemValueNumber" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          condition_type: S.optional(S.String),
+          operator: S.optional(S.String),
+          value_number: S.optional(__S(4064, __c127, 0)),
+        }),
+      ).annotate({ identifier: "CreateAutomatedRuleRequestConditionItem" });
+    case 2:
+      return S.Array(__S(4065, __c127, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          hour: S.optional(S.Number),
+          time_zone: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAutomatedRuleRequestRuleFrequencyDailyFixed" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          daily_fixed: S.optional(__S(4067, __c127, 3)),
+        }),
+      ).annotate({ identifier: "CreateAutomatedRuleRequestRuleFrequency" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          ad_account_id: S.String.pipe(T.Label()),
+          rule_name: S.optional(S.String),
+          rule_type: S.optional(S.String),
+          ad_entities: S.optional(__S(4097, __c128, 1)),
+          condition: S.optional(__S(4066, __c127, 2)),
+          action: S.optional(__S(4099, __c128, 3)),
+          action_frequency: S.optional(S.String),
+          rule_frequency: S.optional(__S(4068, __c127, 4)),
+          rule_id: S.optional(S.Unknown),
+          excluded_entity_values: S.optional(S.Unknown),
+          rule_limits: S.optional(S.Unknown),
+          notification: S.optional(S.Unknown),
+          created_by: S.optional(S.Unknown),
+          rule_status: S.optional(S.Unknown),
+          associated_ad_entity: S.optional(S.Unknown),
+          created_time_stamp: S.optional(S.Unknown),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v1/adaccounts/{ad_account_id}/smart-rules", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateAutomatedRuleRequest" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          rule_id: S.optional(S.String),
+          conflict_warnings: S.optional(__S(4544, __c142, 0)),
+        }),
+      ).annotate({ identifier: "CreateAutomatedRuleResponseSuccess" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          status_code: S.optional(S.String),
+          success: S.optional(__S(4070, __c127, 6)),
+        }),
+      ).annotate({ identifier: "CreateAutomatedRuleResponse" });
+  }
+}
+function __c128(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(4544, __c142, 0)),
+        }),
+      ).annotate({ identifier: "CreateAutomatedRuleRequestAdEntitiesEntityValues" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          entity_type: S.optional(S.String),
+          entity_values: S.optional(__S(4096, __c128, 0)),
+        }),
+      ).annotate({ identifier: "CreateAutomatedRuleRequestAdEntities" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAutomatedRuleRequestActionValueString" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          action_type: S.optional(S.String),
+          value_string: S.optional(__S(4098, __c128, 2)),
+        }),
+      ).annotate({ identifier: "CreateAutomatedRuleRequestAction" });
+  }
+}
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16153,12 +17344,12 @@ function __c120(j: number): any {
         }),
       ).annotate({ identifier: "UpdateAudienceSegmentRequestSegmentsItem" });
     case 1:
-      return S.Array(__S(3840, __c120, 0));
+      return S.Array(__S(4128, __c129, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          segments: S.optional(__S(3841, __c120, 1)),
+          segments: S.optional(__S(4129, __c129, 1)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/v1/adaccounts/{ad_account_id}/segments", code: 200 }),
         ),
@@ -16179,29 +17370,29 @@ function __c120(j: number): any {
           source_type: S.optional(S.String),
           retention_in_days: S.optional(S.Number),
           approximate_number_users: S.optional(S.Number),
-          visible_to: S.optional(__S(4416, __c138, 0)),
+          visible_to: S.optional(__S(4544, __c142, 0)),
         }),
       ).annotate({ identifier: "UpdateAudienceSegmentResponseSegmentsItemSegment" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          segment: S.optional(__S(3843, __c120, 3)),
+          segment: S.optional(__S(4131, __c129, 3)),
         }),
       ).annotate({ identifier: "UpdateAudienceSegmentResponseSegmentsItem" });
     case 5:
-      return S.Array(__S(3844, __c120, 4));
+      return S.Array(__S(4132, __c129, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          segments: S.optional(__S(3845, __c120, 5)),
+          segments: S.optional(__S(4133, __c129, 5)),
         }),
       ).annotate({ identifier: "UpdateAudienceSegmentResponse" });
   }
 }
-function __c121(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16225,12 +17416,12 @@ function __c121(j: number): any {
           request_id: S.optional(S.String),
           status_code: S.optional(S.String),
           rule_id: S.optional(S.String),
-          conflict_warnings: S.optional(__S(544, __c17, 0)),
+          conflict_warnings: S.optional(__S(960, __c30, 0)),
         }),
       ).annotate({ identifier: "UpdateAutomatedRuleResponse" });
   }
 }
-function __c122(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16244,16 +17435,16 @@ function __c122(j: number): any {
           administrative_district_level_1: S.optional(S.String),
           country: S.optional(S.String),
           postal_code: S.optional(S.String),
-          alternative_email_addresses: S.optional(__S(4416, __c138, 0)),
+          alternative_email_addresses: S.optional(__S(4544, __c142, 0)),
         }),
       ).annotate({ identifier: "UpdateBillingCenterRequestBillingcentersItem" });
     case 1:
-      return S.Array(__S(3904, __c122, 0));
+      return S.Array(__S(4192, __c131, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
-          billingcenters: S.optional(__S(3905, __c122, 1)),
+          billingcenters: S.optional(__S(4193, __c131, 1)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -16264,7 +17455,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "UpdateBillingCenterRequest" });
   }
 }
-function __c123(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16277,7 +17468,7 @@ function __c123(j: number): any {
           start_time: S.optional(S.String),
           end_time: S.optional(S.String),
           buy_model: S.optional(S.String),
-          objective_v2_properties: S.optional(__S(4512, __c141, 0)),
+          objective_v2_properties: S.optional(__S(4832, __c151, 0)),
           daily_budget_micro: S.optional(S.Number),
           lifetime_spend_cap_micro: S.optional(S.Number),
           measurement_spec: S.optional(S.Unknown),
@@ -16293,12 +17484,12 @@ function __c123(j: number): any {
         }),
       ).annotate({ identifier: "UpdateCampaignRequestCampaignsItem" });
     case 1:
-      return S.Array(__S(3936, __c123, 0));
+      return S.Array(__S(4224, __c132, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          campaigns: S.optional(__S(3937, __c123, 1)),
+          campaigns: S.optional(__S(4225, __c132, 1)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/v1/adaccounts/{ad_account_id}/campaigns", code: 200 }),
         ),
@@ -16316,9 +17507,9 @@ function __c123(j: number): any {
           start_time: S.optional(S.String),
           end_time: S.optional(S.String),
           buy_model: S.optional(S.String),
-          delivery_status: S.optional(__S(4416, __c138, 0)),
+          delivery_status: S.optional(__S(4544, __c142, 0)),
           creation_state: S.optional(S.String),
-          objective_v2_properties: S.optional(__S(4512, __c141, 0)),
+          objective_v2_properties: S.optional(__S(4832, __c151, 0)),
           pacing_properties_version: S.optional(S.Number),
           daily_budget_micro: S.optional(S.Number),
           lifetime_spend_cap_micro: S.optional(S.Number),
@@ -16337,22 +17528,22 @@ function __c123(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          campaign: S.optional(__S(3939, __c123, 3)),
+          campaign: S.optional(__S(4227, __c132, 3)),
         }),
       ).annotate({ identifier: "UpdateCampaignResponseCampaignsItem" });
     case 5:
-      return S.Array(__S(3940, __c123, 4));
+      return S.Array(__S(4228, __c132, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          campaigns: S.optional(__S(3941, __c123, 5)),
+          campaigns: S.optional(__S(4229, __c132, 5)),
         }),
       ).annotate({ identifier: "UpdateCampaignResponse" });
   }
 }
-function __c124(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16361,100 +17552,25 @@ function __c124(j: number): any {
           organization_id: S.optional(S.String),
           name: S.optional(S.String),
           vertical: S.optional(S.String),
-          event_sources: S.optional(__S(4608, __c144, 0)),
+          event_sources: S.optional(__S(4928, __c154, 0)),
           source: S.optional(S.Unknown),
           default_product_set_id: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "UpdateCatalogRequestCatalogsItem" });
     case 1:
-      return S.Array(__S(3968, __c124, 0));
+      return S.Array(__S(4256, __c133, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
-          catalogs: S.optional(__S(3969, __c124, 1)),
+          catalogs: S.optional(__S(4257, __c133, 1)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/v1/organizations/{organization_id}/catalogs", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateCatalogRequest" });
   }
 }
-function __c125(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.optional(S.String),
-          name: S.optional(S.String),
-          email_address: S.optional(S.String),
-          address_line_1: S.optional(S.String),
-          locality: S.optional(S.String),
-          administrative_district_level_1: S.optional(S.String),
-          country: S.optional(S.String),
-          postal_code: S.optional(S.String),
-          alternative_email_addresses: S.optional(__S(4416, __c138, 0)),
-        }),
-      ).annotate({ identifier: "CreateBillingCenterRequestBillingcentersItem" });
-    case 1:
-      return S.Array(__S(4000, __c125, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          billingcenters: S.optional(__S(4001, __c125, 1)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/organizations/{organization_id}/billingcenters",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateBillingCenterRequest" });
-  }
-}
-function __c126(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          billingcenters: S.optional(__S(4066, __c127, 2)),
-        }),
-      ).annotate({ identifier: "CreateBillingCenterResponse" });
-  }
-}
-function __c127(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          updated_at: S.optional(S.String),
-          created_at: S.optional(S.String),
-          organization_id: S.optional(S.String),
-          name: S.optional(S.String),
-          email_address: S.optional(S.String),
-          address_line_1: S.optional(S.String),
-          locality: S.optional(S.String),
-          administrative_district_level_1: S.optional(S.String),
-          country: S.optional(S.String),
-          postal_code: S.optional(S.String),
-          alternative_email_addresses: S.optional(__S(4416, __c138, 0)),
-        }),
-      ).annotate({ identifier: "CreateBillingCenterResponseBillingcentersItemBillingcenter" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          sub_request_status: S.optional(S.String),
-          billingcenter: S.optional(__S(4064, __c127, 0)),
-        }),
-      ).annotate({ identifier: "CreateBillingCenterResponseBillingcentersItem" });
-    case 2:
-      return S.Array(__S(4065, __c127, 1));
-  }
-}
-function __c128(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16466,7 +17582,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "UpdateCreativeRequest" });
   }
 }
-function __c129(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16477,19 +17593,19 @@ function __c129(j: number): any {
           ios_url: S.optional(S.String),
           android_url: S.optional(S.String),
           layout: S.optional(S.String),
-          text_fields: S.optional(__S(4416, __c138, 0)),
+          text_fields: S.optional(__S(4544, __c142, 0)),
           background_color: S.optional(S.String),
-          preferred_image_tags: S.optional(__S(4416, __c138, 0)),
-          overlay_specs: S.optional(__S(4834, __c151, 2)),
+          preferred_image_tags: S.optional(__S(4544, __c142, 0)),
+          overlay_specs: S.optional(__S(5186, __c162, 2)),
         }),
       ).annotate({ identifier: "UpdateDynamicTemplateRequestDynamicTemplatesItem" });
     case 1:
-      return S.Array(__S(4128, __c129, 0));
+      return S.Array(__S(4320, __c135, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          dynamic_templates: S.optional(__S(4129, __c129, 1)),
+          dynamic_templates: S.optional(__S(4321, __c135, 1)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -16500,7 +17616,91 @@ function __c129(j: number): any {
       ).annotate({ identifier: "UpdateDynamicTemplateRequest" });
   }
 }
-function __c130(j: number): any {
+function __c136(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          ad_account_id: S.optional(S.String),
+          name: S.optional(S.String),
+          privacy_policy_url: S.optional(S.String),
+          description: S.optional(S.String),
+          title: S.optional(S.String),
+          form_fields: S.optional(__S(1156, __c36, 4)),
+          strategy_type: S.optional(S.String),
+          status: S.optional(S.String),
+          legal_disclosures: S.optional(__S(1159, __c36, 7)),
+          banner_media_id: S.optional(S.Unknown),
+          end_page_properties: S.optional(S.Unknown),
+          default_end_page: S.optional(S.Unknown),
+          preferred_lead_end_page: S.optional(S.Unknown),
+          non_preferred_lead_end_page: S.optional(S.Unknown),
+          disqualified_lead_end_page: S.optional(S.Unknown),
+          logic_type: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "UpdateLeadGenerationFormRequestLeadGenerationFormsItem" });
+    case 1:
+      return S.Array(__S(4352, __c136, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ad_account_id: S.String.pipe(T.Label()),
+          lead_generation_forms: S.optional(__S(4353, __c136, 1)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v1/adaccounts/{ad_account_id}/lead_generation_forms",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateLeadGenerationFormRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          updated_at: S.optional(S.String),
+          created_at: S.optional(S.String),
+          name: S.optional(S.String),
+          ad_account_id: S.optional(S.String),
+          privacy_policy_url: S.optional(S.String),
+          description: S.optional(S.String),
+          title: S.optional(S.String),
+          form_fields: S.optional(__S(1156, __c36, 4)),
+          strategy_type: S.optional(S.String),
+          status: S.optional(S.String),
+          legal_disclosures: S.optional(__S(1159, __c36, 7)),
+          banner_media_id: S.optional(S.Unknown),
+          end_page_properties: S.optional(S.Unknown),
+          default_end_page: S.optional(S.Unknown),
+          preferred_lead_end_page: S.optional(S.Unknown),
+          non_preferred_lead_end_page: S.optional(S.Unknown),
+          disqualified_lead_end_page: S.optional(S.Unknown),
+          logic_type: S.optional(S.Unknown),
+        }),
+      ).annotate({
+        identifier: "UpdateLeadGenerationFormResponseLeadGenerationFormsItemLeadGenerationForm",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          lead_generation_form: S.optional(__S(4355, __c136, 3)),
+        }),
+      ).annotate({ identifier: "UpdateLeadGenerationFormResponseLeadGenerationFormsItem" });
+    case 5:
+      return S.Array(__S(4356, __c136, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          lead_generation_forms: S.optional(__S(4357, __c136, 5)),
+        }),
+      ).annotate({ identifier: "UpdateLeadGenerationFormResponse" });
+  }
+}
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16511,12 +17711,12 @@ function __c130(j: number): any {
         }),
       ).annotate({ identifier: "UpdatePixelAdAccountLevelRequestPixelsItem" });
     case 1:
-      return S.Array(__S(4160, __c130, 0));
+      return S.Array(__S(4384, __c137, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          pixels: S.optional(__S(4161, __c130, 1)),
+          pixels: S.optional(__S(4385, __c137, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/adaccounts/{ad_account_id}/pixels", code: 200 })),
       ).annotate({ identifier: "UpdatePixelAdAccountLevelRequest" });
     case 3:
@@ -16538,22 +17738,22 @@ function __c130(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          pixel: S.optional(__S(4163, __c130, 3)),
+          pixel: S.optional(__S(4387, __c137, 3)),
         }),
       ).annotate({ identifier: "UpdatePixelAdAccountLevelResponsePixelsItem" });
     case 5:
-      return S.Array(__S(4164, __c130, 4));
+      return S.Array(__S(4388, __c137, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          pixels: S.optional(__S(4165, __c130, 5)),
+          pixels: S.optional(__S(4389, __c137, 5)),
         }),
       ).annotate({ identifier: "UpdatePixelAdAccountLevelResponse" });
   }
 }
-function __c131(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16564,12 +17764,12 @@ function __c131(j: number): any {
         }),
       ).annotate({ identifier: "UpdatePixelOrganizationLevelRequestPixelsItem" });
     case 1:
-      return S.Array(__S(4192, __c131, 0));
+      return S.Array(__S(4416, __c138, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
-          pixels: S.optional(__S(4193, __c131, 1)),
+          pixels: S.optional(__S(4417, __c138, 1)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/v1/organizations/{organization_id}/pixels", code: 200 }),
         ),
@@ -16586,29 +17786,183 @@ function __c131(j: number): any {
           organization_id: S.optional(S.String),
           status: S.optional(S.String),
           pixel_javascript: S.optional(S.String),
-          visible_to: S.optional(__S(4416, __c138, 0)),
+          visible_to: S.optional(__S(4544, __c142, 0)),
         }),
       ).annotate({ identifier: "UpdatePixelOrganizationLevelResponsePixelsItemPixel" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          pixel: S.optional(__S(4195, __c131, 3)),
+          pixel: S.optional(__S(4419, __c138, 3)),
         }),
       ).annotate({ identifier: "UpdatePixelOrganizationLevelResponsePixelsItem" });
     case 5:
-      return S.Array(__S(4196, __c131, 4));
+      return S.Array(__S(4420, __c138, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          pixels: S.optional(__S(4197, __c131, 5)),
+          pixels: S.optional(__S(4421, __c138, 5)),
         }),
       ).annotate({ identifier: "UpdatePixelOrganizationLevelResponse" });
   }
 }
-function __c132(j: number): any {
+function __c139(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          geos: S.optional(__S(4513, __c141, 1)),
+          demographics: S.optional(__S(4481, __c140, 1)),
+        }),
+      ).annotate({ identifier: "AudienceSizeByAdSquadSpecRequestTargeting" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ad_account_id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          status: S.optional(S.String),
+          type: S.optional(S.String),
+          targeting: S.optional(__S(4448, __c139, 0)),
+          placement: S.optional(S.String),
+          bid_micro: S.optional(S.Number),
+          auto_bid: S.optional(S.Boolean),
+          daily_budget_micro: S.optional(S.Number),
+          delivery_constraint: S.optional(S.String),
+          optimization_goal: S.optional(S.String),
+          included_content_types: S.optional(__S(4544, __c142, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/adaccounts/{ad_account_id}/audience_size_v2",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AudienceSizeByAdSquadSpecRequest" });
+  }
+}
+function __c140(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          age_groups: S.optional(__S(4544, __c142, 0)),
+        }),
+      ).annotate({ identifier: "AudienceSizeByAdSquadSpecRequestTargetingDemographicsItem" });
+    case 1:
+      return S.Array(__S(4480, __c140, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          audience_size_minimum: S.optional(S.Number),
+          audience_size_maximum: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AudienceSizeByAdSquadSpecResponseAudienceSize" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          audience_size: S.optional(__S(4482, __c140, 2)),
+        }),
+      ).annotate({ identifier: "AudienceSizeByAdSquadSpecResponse" });
+  }
+}
+function __c141(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          country_code: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AudienceSizeByAdSquadSpecRequestTargetingGeosItem" });
+    case 1:
+      return S.Array(__S(4512, __c141, 0));
+  }
+}
+function __c142(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c143(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.optional(S.String),
+          name: S.optional(S.String),
+          email_address: S.optional(S.String),
+          address_line_1: S.optional(S.String),
+          locality: S.optional(S.String),
+          administrative_district_level_1: S.optional(S.String),
+          country: S.optional(S.String),
+          postal_code: S.optional(S.String),
+          alternative_email_addresses: S.optional(__S(4544, __c142, 0)),
+        }),
+      ).annotate({ identifier: "CreateBillingCenterRequestBillingcentersItem" });
+    case 1:
+      return S.Array(__S(4576, __c143, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          billingcenters: S.optional(__S(4577, __c143, 1)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/{organization_id}/billingcenters",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateBillingCenterRequest" });
+  }
+}
+function __c144(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          billingcenters: S.optional(__S(4642, __c145, 2)),
+        }),
+      ).annotate({ identifier: "CreateBillingCenterResponse" });
+  }
+}
+function __c145(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          updated_at: S.optional(S.String),
+          created_at: S.optional(S.String),
+          organization_id: S.optional(S.String),
+          name: S.optional(S.String),
+          email_address: S.optional(S.String),
+          address_line_1: S.optional(S.String),
+          locality: S.optional(S.String),
+          administrative_district_level_1: S.optional(S.String),
+          country: S.optional(S.String),
+          postal_code: S.optional(S.String),
+          alternative_email_addresses: S.optional(__S(4544, __c142, 0)),
+        }),
+      ).annotate({ identifier: "CreateBillingCenterResponseBillingcentersItemBillingcenter" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          billingcenter: S.optional(__S(4640, __c145, 0)),
+        }),
+      ).annotate({ identifier: "CreateBillingCenterResponseBillingcentersItem" });
+    case 2:
+      return S.Array(__S(4641, __c145, 1));
+  }
+}
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16631,45 +17985,45 @@ function __c132(j: number): any {
           name: S.optional(S.String),
           default_currency: S.optional(S.String),
           status: S.optional(S.String),
-          schedule: S.optional(__S(4224, __c132, 0)),
+          schedule: S.optional(__S(4672, __c146, 0)),
           feed_type: S.optional(S.Unknown),
           parent_feed_id: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "UpdateProductFeedRequestProductFeedsItem" });
     case 2:
-      return S.Array(__S(4225, __c132, 1));
+      return S.Array(__S(4673, __c146, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           catalog_id: S.String.pipe(T.Label()),
-          product_feeds: S.optional(__S(4226, __c132, 2)),
+          product_feeds: S.optional(__S(4674, __c146, 2)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/v1/catalogs/{catalog_id}/product_feeds", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateProductFeedRequest" });
   }
 }
-function __c133(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          IS_ANY: S.optional(__S(4416, __c138, 0)),
+          IS_ANY: S.optional(__S(4544, __c142, 0)),
         }),
       ).annotate({ identifier: "UpdateProductSetRequestProductSetsItemFilterANDItemCOLOR" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          AVAILABILITY: S.optional(__S(5440, __c170, 0)),
-          COLOR: S.optional(__S(4256, __c133, 0)),
+          AVAILABILITY: S.optional(__S(5856, __c183, 0)),
+          COLOR: S.optional(__S(4704, __c147, 0)),
         }),
       ).annotate({ identifier: "UpdateProductSetRequestProductSetsItemFilterANDItem" });
     case 2:
-      return S.Array(__S(4257, __c133, 1));
+      return S.Array(__S(4705, __c147, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          AND: S.optional(__S(4258, __c133, 2)),
+          AND: S.optional(__S(4706, __c147, 2)),
         }),
       ).annotate({ identifier: "UpdateProductSetRequestProductSetsItemFilter" });
     case 4:
@@ -16677,16 +18031,16 @@ function __c133(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           name: S.optional(S.String),
-          filter: S.optional(__S(4259, __c133, 3)),
+          filter: S.optional(__S(4707, __c147, 3)),
         }),
       ).annotate({ identifier: "UpdateProductSetRequestProductSetsItem" });
     case 5:
-      return S.Array(__S(4260, __c133, 4));
+      return S.Array(__S(4708, __c147, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           catalog_id: S.String.pipe(T.Label()),
-          product_sets: S.optional(__S(4261, __c133, 5)),
+          product_sets: S.optional(__S(4709, __c147, 5)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/v1/catalogs/{catalog_id}/product_sets", code: 200 }),
         ),
@@ -16697,7 +18051,7 @@ function __c133(j: number): any {
           id: S.optional(S.String),
           catalog_id: S.optional(S.String),
           name: S.optional(S.String),
-          filter: S.optional(__S(4259, __c133, 3)),
+          filter: S.optional(__S(4707, __c147, 3)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
         }),
@@ -16706,55 +18060,55 @@ function __c133(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          product_set: S.optional(__S(4263, __c133, 7)),
+          product_set: S.optional(__S(4711, __c147, 7)),
         }),
       ).annotate({ identifier: "UpdateProductSetResponseProductSetsItem" });
     case 9:
-      return S.Array(__S(4264, __c133, 8));
+      return S.Array(__S(4712, __c147, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          product_sets: S.optional(__S(4265, __c133, 9)),
+          product_sets: S.optional(__S(4713, __c147, 9)),
         }),
       ).annotate({ identifier: "UpdateProductSetResponse" });
   }
 }
-function __c134(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           country_code: S.optional(S.String),
-          postal_code: S.optional(__S(4416, __c138, 0)),
+          postal_code: S.optional(__S(4544, __c142, 0)),
           operation: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateTargetingSpecsRequestTargetingSpecsItemGeosItem" });
     case 1:
-      return S.Array(__S(4288, __c134, 0));
+      return S.Array(__S(4736, __c148, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           type: S.optional(S.String),
-          geos: S.optional(__S(4289, __c134, 1)),
+          geos: S.optional(__S(4737, __c148, 1)),
         }),
       ).annotate({ identifier: "UpdateTargetingSpecsRequestTargetingSpecsItem" });
     case 3:
-      return S.Array(__S(4290, __c134, 2));
+      return S.Array(__S(4738, __c148, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           adsquad_id: S.String.pipe(T.Label()),
-          targeting_specs: S.optional(__S(4291, __c134, 3)),
+          targeting_specs: S.optional(__S(4739, __c148, 3)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/v1/adsquads/{adsquad_id}/targeting_specs", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateTargetingSpecsRequest" });
   }
 }
-function __c135(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16788,99 +18142,20 @@ function __c135(j: number): any {
           is_demo_media: S.optional(S.Boolean),
           hash: S.optional(S.String),
           visibility: S.optional(S.String),
-          media_usages: S.optional(__S(4416, __c138, 0)),
+          media_usages: S.optional(__S(4544, __c142, 0)),
         }),
       ).annotate({ identifier: "UploadMediaResponseResult" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(4321, __c135, 1)),
+          result: S.optional(__S(4769, __c149, 1)),
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "UploadMediaResponse" });
   }
 }
-function __c136(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          geos: S.optional(__S(4449, __c139, 1)),
-          demographics: S.optional(__S(4385, __c137, 1)),
-        }),
-      ).annotate({ identifier: "AudienceSizeByAdSquadSpecRequestTargeting" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ad_account_id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          status: S.optional(S.String),
-          type: S.optional(S.String),
-          targeting: S.optional(__S(4352, __c136, 0)),
-          placement: S.optional(S.String),
-          bid_micro: S.optional(S.Number),
-          auto_bid: S.optional(S.Boolean),
-          daily_budget_micro: S.optional(S.Number),
-          delivery_constraint: S.optional(S.String),
-          optimization_goal: S.optional(S.String),
-          included_content_types: S.optional(__S(4416, __c138, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/adaccounts/{ad_account_id}/audience_size_v2",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AudienceSizeByAdSquadSpecRequest" });
-  }
-}
-function __c137(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          age_groups: S.optional(__S(4416, __c138, 0)),
-        }),
-      ).annotate({ identifier: "AudienceSizeByAdSquadSpecRequestTargetingDemographicsItem" });
-    case 1:
-      return S.Array(__S(4384, __c137, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          audience_size_minimum: S.optional(S.Number),
-          audience_size_maximum: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "AudienceSizeByAdSquadSpecResponseAudienceSize" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          audience_size: S.optional(__S(4386, __c137, 2)),
-        }),
-      ).annotate({ identifier: "AudienceSizeByAdSquadSpecResponse" });
-  }
-}
-function __c138(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c139(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          country_code: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AudienceSizeByAdSquadSpecRequestTargetingGeosItem" });
-    case 1:
-      return S.Array(__S(4448, __c139, 0));
-  }
-}
-function __c140(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16891,7 +18166,7 @@ function __c140(j: number): any {
           start_time: S.optional(S.String),
           buy_model: S.optional(S.String),
           creation_state: S.optional(S.String),
-          objective_v2_properties: S.optional(__S(4512, __c141, 0)),
+          objective_v2_properties: S.optional(__S(4832, __c151, 0)),
           reserved_type: S.optional(S.String),
           objective: S.optional(S.String),
           daily_budget_micro: S.optional(S.Number),
@@ -16909,12 +18184,12 @@ function __c140(j: number): any {
         }),
       ).annotate({ identifier: "CreateCampaignRequestCampaignsItem" });
     case 1:
-      return S.Array(__S(4480, __c140, 0));
+      return S.Array(__S(4800, __c150, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          campaigns: S.optional(__S(4481, __c140, 1)),
+          campaigns: S.optional(__S(4801, __c150, 1)),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/adaccounts/{ad_account_id}/campaigns", code: 200 }),
         ),
@@ -16931,9 +18206,9 @@ function __c140(j: number): any {
           objective: S.optional(S.String),
           start_time: S.optional(S.String),
           buy_model: S.optional(S.String),
-          delivery_status: S.optional(__S(4416, __c138, 0)),
+          delivery_status: S.optional(__S(4544, __c142, 0)),
           creation_state: S.optional(S.String),
-          objective_v2_properties: S.optional(__S(4512, __c141, 0)),
+          objective_v2_properties: S.optional(__S(4832, __c151, 0)),
           pacing_properties_version: S.optional(S.Number),
           reserved_type: S.optional(S.String),
           daily_budget_micro: S.optional(S.Number),
@@ -16953,22 +18228,22 @@ function __c140(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          campaign: S.optional(__S(4483, __c140, 3)),
+          campaign: S.optional(__S(4803, __c150, 3)),
         }),
       ).annotate({ identifier: "CreateCampaignResponseCampaignsItem" });
     case 5:
-      return S.Array(__S(4484, __c140, 4));
+      return S.Array(__S(4804, __c150, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          campaigns: S.optional(__S(4485, __c140, 5)),
+          campaigns: S.optional(__S(4805, __c150, 5)),
         }),
       ).annotate({ identifier: "CreateCampaignResponse" });
   }
 }
-function __c141(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16978,7 +18253,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "CreateCampaignRequestCampaignsItemObjectiveV2Properties" });
   }
 }
-function __c142(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16986,18 +18261,18 @@ function __c142(j: number): any {
           organization_id: S.optional(S.String),
           name: S.optional(S.String),
           vertical: S.optional(S.String),
-          event_sources: S.optional(__S(4608, __c144, 0)),
+          event_sources: S.optional(__S(4928, __c154, 0)),
           source: S.optional(S.Unknown),
           default_product_set_id: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "CreateCatalogRequestCatalogsItem" });
     case 1:
-      return S.Array(__S(4544, __c142, 0));
+      return S.Array(__S(4864, __c152, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
-          catalogs: S.optional(__S(4545, __c142, 1)),
+          catalogs: S.optional(__S(4865, __c152, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -17008,22 +18283,22 @@ function __c142(j: number): any {
       ).annotate({ identifier: "CreateCatalogRequest" });
   }
 }
-function __c143(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          catalogs: S.optional(__S(4611, __c144, 3)),
+          catalogs: S.optional(__S(4931, __c154, 3)),
         }),
       ).annotate({ identifier: "CreateCatalogResponse" });
   }
 }
-function __c144(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2752, __c86, 0));
+      return S.Array(__S(3104, __c97, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -17032,7 +18307,7 @@ function __c144(j: number): any {
           id: S.optional(S.String),
           name: S.optional(S.String),
           organization_id: S.optional(S.String),
-          event_sources: S.optional(__S(4608, __c144, 0)),
+          event_sources: S.optional(__S(4928, __c154, 0)),
           default_product_set_id: S.optional(S.String),
           vertical: S.optional(S.String),
           source: S.optional(S.Unknown),
@@ -17042,14 +18317,14 @@ function __c144(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          catalog: S.optional(__S(4609, __c144, 1)),
+          catalog: S.optional(__S(4929, __c154, 1)),
         }),
       ).annotate({ identifier: "CreateCatalogResponseCatalogsItem" });
     case 3:
-      return S.Array(__S(4610, __c144, 2));
+      return S.Array(__S(4930, __c154, 2));
   }
 }
-function __c145(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17060,12 +18335,12 @@ function __c145(j: number): any {
         }),
       ).annotate({ identifier: "CreateCatalogRoleRequestRolesItem" });
     case 1:
-      return S.Array(__S(4640, __c145, 0));
+      return S.Array(__S(4960, __c155, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           catalog_id: S.String.pipe(T.Label()),
-          roles: S.optional(__S(4641, __c145, 1)),
+          roles: S.optional(__S(4961, __c155, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/catalogs/{catalog_id}/roles", code: 200 })),
       ).annotate({ identifier: "CreateCatalogRoleRequest" });
     case 3:
@@ -17085,22 +18360,22 @@ function __c145(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          role: S.optional(__S(4643, __c145, 3)),
+          role: S.optional(__S(4963, __c155, 3)),
         }),
       ).annotate({ identifier: "CreateCatalogRoleResponseRolesItem" });
     case 5:
-      return S.Array(__S(4644, __c145, 4));
+      return S.Array(__S(4964, __c155, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          roles: S.optional(__S(4645, __c145, 5)),
+          roles: S.optional(__S(4965, __c155, 5)),
         }),
       ).annotate({ identifier: "CreateCatalogRoleResponse" });
   }
 }
-function __c146(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17158,14 +18433,26 @@ function __c146(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
+          url: S.optional(S.String),
+          allow_snap_javascript_sdk: S.optional(S.Boolean),
+          use_immersive_mode: S.optional(S.Boolean),
+          deep_link_urls: S.optional(__S(960, __c30, 0)),
+          block_preload: S.optional(S.Boolean),
+        }),
+      ).annotate({
+        identifier: "CreateCreativeRequestCreativesItemCollectionPropertiesWebViewProperties",
+      });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
           interaction_zone_id: S.optional(S.String),
           default_fallback_interaction_type: S.optional(S.String),
-          web_view_properties: S.optional(S.Unknown),
+          web_view_properties: S.optional(__S(4999, __c156, 7)),
           app_install_properties: S.optional(S.Unknown),
           deep_link_properties: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "CreateCreativeRequestCreativesItemCollectionProperties" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           preview_media_id: S.optional(S.String),
@@ -17173,34 +18460,34 @@ function __c146(j: number): any {
           preview_headline: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateCreativeRequestCreativesItemPreviewProperties" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.optional(S.String),
           top_snap_media_id: S.optional(S.String),
           name: S.optional(S.String),
-          profile_properties: S.optional(__S(4704, __c147, 0)),
+          profile_properties: S.optional(__S(5056, __c158, 0)),
           type: S.optional(S.String),
           headline: S.optional(S.String),
           shareable: S.optional(S.Boolean),
           call_to_action: S.optional(S.String),
-          web_view_properties: S.optional(__S(4672, __c146, 0)),
-          brand_name: S.optional(S.String),
+          app_install_properties: S.optional(__S(5024, __c157, 0)),
+          web_view_properties: S.optional(__S(4992, __c156, 0)),
           top_snap_crop_position: S.optional(S.String),
-          deep_link_properties: S.optional(__S(4673, __c146, 1)),
+          deep_link_properties: S.optional(__S(4993, __c156, 1)),
+          brand_name: S.optional(S.String),
           ad_product: S.optional(S.String),
-          ad_to_lens_properties: S.optional(__S(4674, __c146, 2)),
-          ad_to_call_properties: S.optional(__S(4675, __c146, 3)),
-          ad_to_message_properties: S.optional(__S(4676, __c146, 4)),
+          ad_to_lens_properties: S.optional(__S(4994, __c156, 2)),
+          ad_to_call_properties: S.optional(__S(4995, __c156, 3)),
+          ad_to_message_properties: S.optional(__S(4996, __c156, 4)),
           cta_color_display_mode: S.optional(S.String),
           render_type: S.optional(S.String),
-          reminder_properties: S.optional(__S(4677, __c146, 5)),
-          dynamic_render_properties: S.optional(__S(4678, __c146, 6)),
-          collection_properties: S.optional(__S(4679, __c146, 7)),
-          preview_properties: S.optional(__S(4680, __c146, 8)),
-          composite_properties: S.optional(__S(4705, __c147, 1)),
+          reminder_properties: S.optional(__S(4997, __c156, 5)),
+          dynamic_render_properties: S.optional(__S(4998, __c156, 6)),
+          collection_properties: S.optional(__S(5000, __c156, 8)),
+          preview_properties: S.optional(__S(5001, __c156, 9)),
+          composite_properties: S.optional(__S(5057, __c158, 1)),
           preview_creative_id: S.optional(S.String),
-          app_install_properties: S.optional(__S(4736, __c148, 0)),
           favorite_display_mode: S.optional(S.Unknown),
           offer_disclaimer_id: S.optional(S.Unknown),
           stickers: S.optional(S.Unknown),
@@ -17210,42 +18497,42 @@ function __c146(j: number): any {
           creator_partnership_type: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "CreateCreativeRequestCreativesItem" });
-    case 10:
-      return S.Array(__S(4681, __c146, 9));
     case 11:
+      return S.Array(__S(5002, __c156, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          creatives: S.optional(__S(4682, __c146, 10)),
+          creatives: S.optional(__S(5003, __c156, 11)),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/adaccounts/{ad_account_id}/creatives", code: 200 }),
         ),
       ).annotate({ identifier: "CreateCreativeRequest" });
-    case 12:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.String),
           block_preload: S.optional(S.Boolean),
           allow_snap_javascript_sdk: S.optional(S.Boolean),
           use_immersive_mode: S.optional(S.Boolean),
-          deep_link_urls: S.optional(__S(544, __c17, 0)),
+          deep_link_urls: S.optional(__S(960, __c30, 0)),
         }),
       ).annotate({ identifier: "CreateCreativeResponseCreativesItemCreativeWebViewProperties" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           phone_number_id: S.optional(S.String),
           message: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "CreateCreativeResponseCreativesItemCreativeAdToCallProperties" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           updated_at: S.optional(S.String),
           created_at: S.optional(S.String),
           name: S.optional(S.String),
-          profile_properties: S.optional(__S(4704, __c147, 0)),
+          profile_properties: S.optional(__S(5056, __c158, 0)),
           ad_account_id: S.optional(S.String),
           type: S.optional(S.String),
           packaging_status: S.optional(S.String),
@@ -17255,23 +18542,23 @@ function __c146(j: number): any {
           top_snap_media_id: S.optional(S.String),
           top_snap_crop_position: S.optional(S.String),
           call_to_action: S.optional(S.String),
-          web_view_properties: S.optional(__S(4684, __c146, 12)),
-          deep_link_properties: S.optional(__S(4673, __c146, 1)),
+          app_install_properties: S.optional(__S(5024, __c157, 0)),
+          web_view_properties: S.optional(__S(5005, __c156, 13)),
+          deep_link_properties: S.optional(__S(4993, __c156, 1)),
           brand_name: S.optional(S.String),
           ad_product: S.optional(S.String),
-          ad_to_lens_properties: S.optional(__S(4674, __c146, 2)),
+          ad_to_lens_properties: S.optional(__S(4994, __c156, 2)),
           render_type: S.optional(S.String),
-          ad_to_call_properties: S.optional(__S(4685, __c146, 13)),
-          ad_to_message_properties: S.optional(__S(4676, __c146, 4)),
+          ad_to_call_properties: S.optional(__S(5006, __c156, 14)),
+          ad_to_message_properties: S.optional(__S(4996, __c156, 4)),
           forced_view_eligibility: S.optional(S.String),
           cta_color_display_mode: S.optional(S.String),
-          reminder_properties: S.optional(__S(4677, __c146, 5)),
-          dynamic_render_properties: S.optional(__S(4678, __c146, 6)),
-          collection_properties: S.optional(__S(4679, __c146, 7)),
-          preview_properties: S.optional(__S(4680, __c146, 8)),
-          composite_properties: S.optional(__S(4705, __c147, 1)),
+          reminder_properties: S.optional(__S(4997, __c156, 5)),
+          dynamic_render_properties: S.optional(__S(4998, __c156, 6)),
+          collection_properties: S.optional(__S(5000, __c156, 8)),
+          preview_properties: S.optional(__S(5001, __c156, 9)),
+          composite_properties: S.optional(__S(5057, __c158, 1)),
           preview_creative_id: S.optional(S.String),
-          app_install_properties: S.optional(__S(4736, __c148, 0)),
           favorite_display_mode: S.optional(S.Unknown),
           offer_disclaimer_id: S.optional(S.Unknown),
           stickers: S.optional(S.Unknown),
@@ -17280,42 +18567,26 @@ function __c146(j: number): any {
           creator_partnership_type: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "CreateCreativeResponseCreativesItemCreative" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          creative: S.optional(__S(4686, __c146, 14)),
+          creative: S.optional(__S(5007, __c156, 15)),
         }),
       ).annotate({ identifier: "CreateCreativeResponseCreativesItem" });
-    case 16:
-      return S.Array(__S(4687, __c146, 15));
     case 17:
+      return S.Array(__S(5008, __c156, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          creatives: S.optional(__S(4688, __c146, 16)),
+          creatives: S.optional(__S(5009, __c156, 17)),
         }),
       ).annotate({ identifier: "CreateCreativeResponse" });
   }
 }
-function __c147(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          profile_id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateCreativeRequestCreativesItemProfileProperties" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          creative_ids: S.optional(__S(4416, __c138, 0)),
-        }),
-      ).annotate({ identifier: "CreateCreativeRequestCreativesItemCompositeProperties" });
-  }
-}
-function __c148(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17333,7 +18604,23 @@ function __c148(j: number): any {
       ).annotate({ identifier: "CreateCreativeRequestCreativesItemAppInstallProperties" });
   }
 }
-function __c149(j: number): any {
+function __c158(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          profile_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateCreativeRequestCreativesItemProfileProperties" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          creative_ids: S.optional(__S(4544, __c142, 0)),
+        }),
+      ).annotate({ identifier: "CreateCreativeRequestCreativesItemCompositeProperties" });
+  }
+}
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17347,12 +18634,12 @@ function __c149(j: number): any {
         }),
       ).annotate({ identifier: "CreateCreativeElementsRequestCreativeElementsItem" });
     case 1:
-      return S.Array(__S(4768, __c149, 0));
+      return S.Array(__S(5088, __c159, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          creative_elements: S.optional(__S(4769, __c149, 1)),
+          creative_elements: S.optional(__S(5089, __c159, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -17382,22 +18669,50 @@ function __c149(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          creative_element: S.optional(__S(4771, __c149, 3)),
+          creative_element: S.optional(__S(5091, __c159, 3)),
         }),
       ).annotate({ identifier: "CreateCreativeElementsResponseCreativeElementsItem" });
     case 5:
-      return S.Array(__S(4772, __c149, 4));
+      return S.Array(__S(5092, __c159, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          creative_elements: S.optional(__S(4773, __c149, 5)),
+          creative_elements: S.optional(__S(5093, __c159, 5)),
         }),
       ).annotate({ identifier: "CreateCreativeElementsResponse" });
   }
 }
-function __c150(j: number): any {
+function __c160(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ad_account_id: S.String.pipe(T.Label()),
+          target_type: S.optional(S.String),
+          mode: S.optional(S.String),
+          ids: S.optional(__S(4544, __c142, 0)),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/adaccounts/{ad_account_id}/bulk-operations:delete",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateDeleteJobRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          job_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDeleteJobResponse" });
+  }
+}
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17407,13 +18722,13 @@ function __c150(j: number): any {
           position: S.optional(S.String),
           opacity: S.optional(S.String),
           text: S.optional(S.String),
-          text_overlay_properties: S.optional(__S(4832, __c151, 0)),
+          text_overlay_properties: S.optional(__S(5184, __c162, 0)),
         }),
       ).annotate({
         identifier: "CreateDynamicTemplateRequestDynamicTemplatesItemOverlaySpecsItem",
       });
     case 1:
-      return S.Array(__S(4800, __c150, 0));
+      return S.Array(__S(5152, __c161, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17422,18 +18737,18 @@ function __c150(j: number): any {
           ios_url: S.optional(S.String),
           android_url: S.optional(S.String),
           layout: S.optional(S.String),
-          text_fields: S.optional(__S(4416, __c138, 0)),
+          text_fields: S.optional(__S(4544, __c142, 0)),
           background_color: S.optional(S.String),
-          overlay_specs: S.optional(__S(4801, __c150, 1)),
+          overlay_specs: S.optional(__S(5153, __c161, 1)),
         }),
       ).annotate({ identifier: "CreateDynamicTemplateRequestDynamicTemplatesItem" });
     case 3:
-      return S.Array(__S(4802, __c150, 2));
+      return S.Array(__S(5154, __c161, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          dynamic_templates: S.optional(__S(4803, __c150, 3)),
+          dynamic_templates: S.optional(__S(5155, __c161, 3)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -17453,9 +18768,9 @@ function __c150(j: number): any {
           ios_url: S.optional(S.String),
           android_url: S.optional(S.String),
           layout: S.optional(S.String),
-          text_fields: S.optional(__S(4416, __c138, 0)),
+          text_fields: S.optional(__S(4544, __c142, 0)),
           background_color: S.optional(S.String),
-          overlay_specs: S.optional(__S(4834, __c151, 2)),
+          overlay_specs: S.optional(__S(5186, __c162, 2)),
         }),
       ).annotate({
         identifier: "CreateDynamicTemplateResponseDynamicTemplatesItemDynamicTemplate",
@@ -17464,22 +18779,22 @@ function __c150(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          dynamic_template: S.optional(__S(4805, __c150, 5)),
+          dynamic_template: S.optional(__S(5157, __c161, 5)),
         }),
       ).annotate({ identifier: "CreateDynamicTemplateResponseDynamicTemplatesItem" });
     case 7:
-      return S.Array(__S(4806, __c150, 6));
+      return S.Array(__S(5158, __c161, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          dynamic_templates: S.optional(__S(4807, __c150, 7)),
+          dynamic_templates: S.optional(__S(5159, __c161, 7)),
         }),
       ).annotate({ identifier: "CreateDynamicTemplateResponse" });
   }
 }
-function __c151(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17500,17 +18815,17 @@ function __c151(j: number): any {
           position: S.optional(S.String),
           opacity: S.optional(S.Number),
           text: S.optional(S.String),
-          text_overlay_properties: S.optional(__S(4832, __c151, 0)),
+          text_overlay_properties: S.optional(__S(5184, __c162, 0)),
         }),
       ).annotate({
         identifier:
           "CreateDynamicTemplateResponseDynamicTemplatesItemDynamicTemplateOverlaySpecsItem",
       });
     case 2:
-      return S.Array(__S(4833, __c151, 1));
+      return S.Array(__S(5185, __c162, 1));
   }
 }
-function __c152(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17526,7 +18841,7 @@ function __c152(j: number): any {
       ).annotate({ identifier: "CreateEventDetailsEntityRequest" });
   }
 }
-function __c153(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17544,22 +18859,22 @@ function __c153(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          event_detail: S.optional(__S(4896, __c153, 0)),
+          event_detail: S.optional(__S(5248, __c164, 0)),
         }),
       ).annotate({ identifier: "CreateEventDetailsEntityResponseEventDetailsItem" });
     case 2:
-      return S.Array(__S(4897, __c153, 1));
+      return S.Array(__S(5249, __c164, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          event_details: S.optional(__S(4898, __c153, 2)),
+          event_details: S.optional(__S(5250, __c164, 2)),
         }),
       ).annotate({ identifier: "CreateEventDetailsEntityResponse" });
   }
 }
-function __c154(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17574,12 +18889,12 @@ function __c154(j: number): any {
         }),
       ).annotate({ identifier: "CreateFeedUploadRequestProductFeedsItem" });
     case 1:
-      return S.Array(__S(4928, __c154, 0));
+      return S.Array(__S(5280, __c165, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           product_feed_id: S.String.pipe(T.Label()),
-          product_feeds: S.optional(__S(4929, __c154, 1)),
+          product_feeds: S.optional(__S(5281, __c165, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -17607,35 +18922,47 @@ function __c154(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          product_feed: S.optional(__S(4931, __c154, 3)),
+          product_feed: S.optional(__S(5283, __c165, 3)),
         }),
       ).annotate({ identifier: "CreateFeedUploadResponseProductFeedsItem" });
     case 5:
-      return S.Array(__S(4932, __c154, 4));
+      return S.Array(__S(5284, __c165, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          product_feeds: S.optional(__S(4933, __c154, 5)),
+          product_feeds: S.optional(__S(5285, __c165, 5)),
         }),
       ).annotate({ identifier: "CreateFeedUploadResponse" });
   }
 }
-function __c155(j: number): any {
+function __c166(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          geos: S.optional(__S(4513, __c141, 1)),
+          demographics: S.optional(__S(4481, __c140, 1)),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/adaccounts/{id}/audience_size", code: 200 })),
+      ).annotate({ identifier: "AudienceSizeByTargetingSpecRequest" });
+  }
+}
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           render_type: S.optional(S.String),
-          creative_element_ids: S.optional(__S(4416, __c138, 0)),
+          creative_element_ids: S.optional(__S(4544, __c142, 0)),
           headline: S.optional(S.String),
           creative_elements: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "CreateInteractionZoneRequestInteractionZonesItem" });
     case 1:
-      return S.Array(__S(4960, __c155, 0));
+      return S.Array(__S(5344, __c167, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17644,18 +18971,18 @@ function __c155(j: number): any {
           ios_url: S.optional(S.String),
           android_url: S.optional(S.String),
           layout: S.optional(S.String),
-          text_fields: S.optional(__S(4416, __c138, 0)),
+          text_fields: S.optional(__S(4544, __c142, 0)),
           background_media_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateInteractionZoneRequestDynamicTemplatesItem" });
     case 3:
-      return S.Array(__S(4962, __c155, 2));
+      return S.Array(__S(5346, __c167, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          interaction_zones: S.optional(__S(4961, __c155, 1)),
-          dynamic_templates: S.optional(__S(4963, __c155, 3)),
+          interaction_zones: S.optional(__S(5345, __c167, 1)),
+          dynamic_templates: S.optional(__S(5347, __c167, 3)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -17673,7 +19000,7 @@ function __c155(j: number): any {
           name: S.optional(S.String),
           ad_account_id: S.optional(S.String),
           headline: S.optional(S.String),
-          creative_element_ids: S.optional(__S(4416, __c138, 0)),
+          creative_element_ids: S.optional(__S(4544, __c142, 0)),
           render_type: S.optional(S.String),
           type: S.optional(S.Unknown),
           brand_name: S.optional(S.Unknown),
@@ -17686,11 +19013,11 @@ function __c155(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          interaction_zone: S.optional(__S(4965, __c155, 5)),
+          interaction_zone: S.optional(__S(5349, __c167, 5)),
         }),
       ).annotate({ identifier: "CreateInteractionZoneResponseInteractionZonesItem" });
     case 7:
-      return S.Array(__S(4966, __c155, 6));
+      return S.Array(__S(5350, __c167, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -17702,7 +19029,7 @@ function __c155(j: number): any {
           ios_url: S.optional(S.String),
           android_url: S.optional(S.String),
           layout: S.optional(S.String),
-          text_fields: S.optional(__S(4416, __c138, 0)),
+          text_fields: S.optional(__S(4544, __c142, 0)),
           background_media_id: S.optional(S.String),
         }),
       ).annotate({
@@ -17712,23 +19039,23 @@ function __c155(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          dynamic_template: S.optional(__S(4968, __c155, 8)),
+          dynamic_template: S.optional(__S(5352, __c167, 8)),
         }),
       ).annotate({ identifier: "CreateInteractionZoneResponseDynamicTemplatesItem" });
     case 10:
-      return S.Array(__S(4969, __c155, 9));
+      return S.Array(__S(5353, __c167, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          interaction_zones: S.optional(__S(4967, __c155, 7)),
-          dynamic_templates: S.optional(__S(4970, __c155, 10)),
+          interaction_zones: S.optional(__S(5351, __c167, 7)),
+          dynamic_templates: S.optional(__S(5354, __c167, 10)),
         }),
       ).annotate({ identifier: "CreateInteractionZoneResponse" });
   }
 }
-function __c156(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17740,7 +19067,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "CreateLeadGenReportRequest" });
   }
 }
-function __c157(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17756,34 +19083,26 @@ function __c157(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          async_stats_report: S.optional(__S(5024, __c157, 0)),
+          async_stats_report: S.optional(__S(5408, __c169, 0)),
         }),
       ).annotate({ identifier: "CreateLeadGenReportResponseAsyncStatsReportsItem" });
     case 2:
-      return S.Array(__S(5025, __c157, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          async_stats_reports: S.optional(__S(5026, __c157, 2)),
-        }),
-      ).annotate({ identifier: "CreateLeadGenReportResponse" });
+      return S.Array(__S(5409, __c169, 1));
   }
 }
-function __c158(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
-          geos: S.optional(__S(4449, __c139, 1)),
-          demographics: S.optional(__S(4385, __c137, 1)),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/adaccounts/{id}/audience_size", code: 200 })),
-      ).annotate({ identifier: "AudienceSizeByTargetingSpecRequest" });
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          async_stats_reports: S.optional(__S(5410, __c169, 2)),
+        }),
+      ).annotate({ identifier: "CreateLeadGenReportResponse" });
   }
 }
-function __c159(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17791,7 +19110,7 @@ function __c159(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           ad_account_id: S.optional(S.String),
-          media_usages: S.optional(__S(4416, __c138, 0)),
+          media_usages: S.optional(__S(4544, __c142, 0)),
           download_link: S.optional(S.Unknown),
           media_status: S.optional(S.Unknown),
           ai_content_source: S.optional(S.Unknown),
@@ -17799,12 +19118,12 @@ function __c159(j: number): any {
         }),
       ).annotate({ identifier: "CreateMediaRequestMediaItem" });
     case 1:
-      return S.Array(__S(5088, __c159, 0));
+      return S.Array(__S(5472, __c171, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          media: S.optional(__S(5089, __c159, 1)),
+          media: S.optional(__S(5473, __c171, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/adaccounts/{ad_account_id}/media", code: 200 })),
       ).annotate({ identifier: "CreateMediaRequest" });
     case 3:
@@ -17819,7 +19138,7 @@ function __c159(j: number): any {
           media_status: S.optional(S.String),
           is_demo_media: S.optional(S.Boolean),
           visibility: S.optional(S.String),
-          media_usages: S.optional(__S(4416, __c138, 0)),
+          media_usages: S.optional(__S(4544, __c142, 0)),
           download_link: S.optional(S.Unknown),
           ai_content_source: S.optional(S.Unknown),
           lens_package_metadata: S.optional(S.Unknown),
@@ -17829,22 +19148,22 @@ function __c159(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          media: S.optional(__S(5091, __c159, 3)),
+          media: S.optional(__S(5475, __c171, 3)),
         }),
       ).annotate({ identifier: "CreateMediaResponseMediaItem" });
     case 5:
-      return S.Array(__S(5092, __c159, 4));
+      return S.Array(__S(5476, __c171, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          media: S.optional(__S(5093, __c159, 5)),
+          media: S.optional(__S(5477, __c171, 5)),
         }),
       ).annotate({ identifier: "CreateMediaResponse" });
   }
 }
-function __c160(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17856,19 +19175,19 @@ function __c160(j: number): any {
         }),
       ).annotate({ identifier: "CreateMemberRequestMembersItem" });
     case 1:
-      return S.Array(__S(5120, __c160, 0));
+      return S.Array(__S(5504, __c172, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
-          members: S.optional(__S(5121, __c160, 1)),
+          members: S.optional(__S(5505, __c172, 1)),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/organizations/{organization_id}/members", code: 200 }),
         ),
       ).annotate({ identifier: "CreateMemberRequest" });
   }
 }
-function __c161(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17886,22 +19205,22 @@ function __c161(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          member: S.optional(__S(5152, __c161, 0)),
+          member: S.optional(__S(5536, __c173, 0)),
         }),
       ).annotate({ identifier: "CreateMemberResponseMembersItem" });
     case 2:
-      return S.Array(__S(5153, __c161, 1));
+      return S.Array(__S(5537, __c173, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          members: S.optional(__S(5154, __c161, 2)),
+          members: S.optional(__S(5538, __c173, 2)),
         }),
       ).annotate({ identifier: "CreateMemberResponse" });
   }
 }
-function __c162(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17913,12 +19232,12 @@ function __c162(j: number): any {
         }),
       ).annotate({ identifier: "CreateOrganizationRoleRequestRolesItem" });
     case 1:
-      return S.Array(__S(5184, __c162, 0));
+      return S.Array(__S(5568, __c174, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
-          roles: S.optional(__S(5185, __c162, 1)),
+          roles: S.optional(__S(5569, __c174, 1)),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/organizations/{organization_id}/roles", code: 200 }),
         ),
@@ -17928,12 +19247,12 @@ function __c162(j: number): any {
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          roles: S.optional(__S(5218, __c163, 2)),
+          roles: S.optional(__S(5602, __c175, 2)),
         }),
       ).annotate({ identifier: "CreateOrganizationRoleResponse" });
   }
 }
-function __c163(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17952,73 +19271,146 @@ function __c163(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          role: S.optional(__S(5216, __c163, 0)),
+          role: S.optional(__S(5600, __c175, 0)),
         }),
       ).annotate({ identifier: "CreateOrganizationRoleResponseRolesItem" });
     case 2:
-      return S.Array(__S(5217, __c163, 1));
+      return S.Array(__S(5601, __c175, 1));
   }
 }
-function __c164(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pixel_id: S.String.pipe(T.Label()),
-          custom_conversions: S.optional(__S(2785, __c87, 1)),
+          custom_conversions: S.optional(__S(3137, __c98, 1)),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/pixels/{pixel_id}/custom_conversions", code: 200 }),
         ),
       ).annotate({ identifier: "CreatePixelCustomConversionRequest" });
   }
 }
-function __c165(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          url: S.optional(S.String),
+          username: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          interval_type: S.optional(S.String),
+          interval_count: S.optional(S.String),
+          timezone: S.optional(S.String),
+          minute: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateProductFeedRequestProductFeedsItemSchedule" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          catalog_id: S.optional(S.String),
+          name: S.optional(S.String),
+          default_currency: S.optional(S.String),
+          status: S.optional(S.String),
+          schedule: S.optional(__S(5664, __c177, 0)),
+          feed_type: S.optional(S.Unknown),
+          parent_feed_id: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "CreateProductFeedRequestProductFeedsItem" });
+    case 2:
+      return S.Array(__S(5665, __c177, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           catalog_id: S.String.pipe(T.Label()),
+          product_feeds: S.optional(__S(5666, __c177, 2)),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/catalogs/{catalog_id}/product_feeds", code: 200 }),
         ),
       ).annotate({ identifier: "CreateProductFeedRequest" });
   }
 }
-function __c166(j: number): any {
+function __c178(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          interval_type: S.optional(S.String),
+          timezone: S.optional(S.String),
+          minute: S.optional(S.Number),
+          interval_count: S.optional(S.Number),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateProductFeedResponseProductFeedsItemProductFeedSchedule" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          created_at: S.optional(S.String),
+          updated_at: S.optional(S.String),
+          id: S.optional(S.String),
+          catalog_id: S.optional(S.String),
+          name: S.optional(S.String),
+          default_currency: S.optional(S.String),
+          schedule: S.optional(__S(5696, __c178, 0)),
+          status: S.optional(S.Unknown),
+          feed_type: S.optional(S.Unknown),
+          parent_feed_id: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "CreateProductFeedResponseProductFeedsItemProductFeed" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          product_feed: S.optional(__S(5697, __c178, 1)),
+        }),
+      ).annotate({ identifier: "CreateProductFeedResponseProductFeedsItem" });
+    case 3:
+      return S.Array(__S(5698, __c178, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          product_feeds: S.optional(__S(5699, __c178, 3)),
+        }),
+      ).annotate({ identifier: "CreateProductFeedResponse" });
+  }
+}
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          filter: S.optional(__S(5408, __c169, 0)),
+          filter: S.optional(__S(5824, __c182, 0)),
         }),
       ).annotate({ identifier: "CreateProductSetRequestProductSetsItem" });
     case 1:
-      return S.Array(__S(5312, __c166, 0));
+      return S.Array(__S(5728, __c179, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           catalog_id: S.String.pipe(T.Label()),
-          product_sets: S.optional(__S(5313, __c166, 1)),
+          product_sets: S.optional(__S(5729, __c179, 1)),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/catalogs/{catalog_id}/product_sets", code: 200 }),
         ),
       ).annotate({ identifier: "CreateProductSetRequest" });
   }
 }
-function __c167(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          product_sets: S.optional(__S(5378, __c168, 2)),
+          product_sets: S.optional(__S(5794, __c181, 2)),
         }),
       ).annotate({ identifier: "CreateProductSetResponse" });
   }
 }
-function __c168(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18026,7 +19418,7 @@ function __c168(j: number): any {
           id: S.optional(S.String),
           catalog_id: S.optional(S.String),
           name: S.optional(S.String),
-          filter: S.optional(__S(5408, __c169, 0)),
+          filter: S.optional(__S(5824, __c182, 0)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
         }),
@@ -18035,24 +19427,24 @@ function __c168(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          product_set: S.optional(__S(5376, __c168, 0)),
+          product_set: S.optional(__S(5792, __c181, 0)),
         }),
       ).annotate({ identifier: "CreateProductSetResponseProductSetsItem" });
     case 2:
-      return S.Array(__S(5377, __c168, 1));
+      return S.Array(__S(5793, __c181, 1));
   }
 }
-function __c169(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          AVAILABILITY: S.optional(__S(5440, __c170, 0)),
+          AVAILABILITY: S.optional(__S(5856, __c183, 0)),
         }),
       ).annotate({ identifier: "CreateProductSetRequestProductSetsItemFilter" });
   }
 }
-function __c170(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18062,7 +19454,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "CreateProductSetRequestProductSetsItemFilterAVAILABILITY" });
   }
 }
-function __c171(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18078,7 +19470,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "CreateReservedForecastRequest" });
   }
 }
-function __c172(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18089,56 +19481,19 @@ function __c172(j: number): any {
       ).annotate({ identifier: "DeleteAdRequest" });
   }
 }
-function __c173(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          ads: S.optional(__S(544, __c17, 0)),
+          ads: S.optional(__S(960, __c30, 0)),
         }),
       ).annotate({ identifier: "DeleteAdResponse" });
   }
 }
-function __c174(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          return_placement_v2: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/adsquads/{id}", code: 200 })),
-      ).annotate({ identifier: "DeleteAdSquadRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          adsquads: S.optional(__S(544, __c17, 0)),
-        }),
-      ).annotate({ identifier: "DeleteAdSquadResponse" });
-  }
-}
-function __c175(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          segment_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/segments/{segment_id}", code: 200 })),
-      ).annotate({ identifier: "DeleteAudienceSegmentRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          segments: S.optional(__S(544, __c17, 0)),
-        }),
-      ).annotate({ identifier: "DeleteAudienceSegmentResponse" });
-  }
-}
-function __c176(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18160,12 +19515,49 @@ function __c176(j: number): any {
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          bid_estimate: S.optional(__S(5633, __c176, 1)),
+          bid_estimate: S.optional(__S(5985, __c187, 1)),
         }),
       ).annotate({ identifier: "BidEstimateByAdSquadResponse" });
   }
 }
-function __c177(j: number): any {
+function __c188(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          return_placement_v2: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/adsquads/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteAdSquadRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          adsquads: S.optional(__S(960, __c30, 0)),
+        }),
+      ).annotate({ identifier: "DeleteAdSquadResponse" });
+  }
+}
+function __c189(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          segment_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/segments/{segment_id}", code: 200 })),
+      ).annotate({ identifier: "DeleteAudienceSegmentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          segments: S.optional(__S(960, __c30, 0)),
+        }),
+      ).annotate({ identifier: "DeleteAudienceSegmentResponse" });
+  }
+}
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18191,7 +19583,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "DeleteAutomatedRuleResponse" });
   }
 }
-function __c178(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18204,12 +19596,12 @@ function __c178(j: number): any {
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          campaigns: S.optional(__S(544, __c17, 0)),
+          campaigns: S.optional(__S(960, __c30, 0)),
         }),
       ).annotate({ identifier: "DeleteCampaignResponse" });
   }
 }
-function __c179(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18222,12 +19614,80 @@ function __c179(j: number): any {
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          catalogs: S.optional(__S(544, __c17, 0)),
+          catalogs: S.optional(__S(960, __c30, 0)),
         }),
       ).annotate({ identifier: "DeleteCatalogResponse" });
   }
 }
-function __c180(j: number): any {
+function __c193(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          creative_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/creatives/{creative_id}", code: 200 })),
+      ).annotate({ identifier: "DeleteCreativeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          creative: S.optional(__S(6208, __c194, 0)),
+        }),
+      ).annotate({ identifier: "DeleteCreativeResponseCreativesItem" });
+    case 2:
+      return S.Array(__S(6177, __c193, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          creatives: S.optional(__S(6178, __c193, 2)),
+        }),
+      ).annotate({ identifier: "DeleteCreativeResponse" });
+  }
+}
+function __c194(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeleteCreativeResponseCreativesItemCreative" });
+  }
+}
+function __c195(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ad_account_id: S.String.pipe(T.Label()),
+          ids: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/v1/adaccounts/{ad_account_id}/creatives", code: 200 }),
+        ),
+      ).annotate({ identifier: "DeleteCreativesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          creative: S.optional(__S(6208, __c194, 0)),
+          sub_request_error_reason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeleteCreativesResponseCreativesItem" });
+    case 2:
+      return S.Array(__S(6241, __c195, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          creatives: S.optional(__S(6242, __c195, 2)),
+        }),
+      ).annotate({ identifier: "DeleteCreativesResponse" });
+  }
+}
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18246,12 +19706,12 @@ function __c180(j: number): any {
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          custom_conversions: S.optional(__S(544, __c17, 0)),
+          custom_conversions: S.optional(__S(960, __c30, 0)),
         }),
       ).annotate({ identifier: "DeleteCustomConversionResponse" });
   }
 }
-function __c181(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18263,7 +19723,7 @@ function __c181(j: number): any {
       ).annotate({ identifier: "DeleteEventDetailsEntityRequest" });
   }
 }
-function __c182(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18276,12 +19736,56 @@ function __c182(j: number): any {
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          members: S.optional(__S(544, __c17, 0)),
+          members: S.optional(__S(960, __c30, 0)),
         }),
       ).annotate({ identifier: "DeleteMemberResponse" });
   }
 }
-function __c183(j: number): any {
+function __c199(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          age_groups: S.optional(__S(4544, __c142, 0)),
+          gender: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BidEstimateByTargetingSpecRequestTargetingDemographicsItem" });
+    case 1:
+      return S.Array(__S(6368, __c199, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          geos: S.optional(__S(4513, __c141, 1)),
+          demographics: S.optional(__S(6369, __c199, 1)),
+        }),
+      ).annotate({ identifier: "BidEstimateByTargetingSpecRequestTargeting" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          optimization_goal: S.optional(S.String),
+          targeting: S.optional(__S(6370, __c199, 2)),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/adaccounts/{id}/bid_estimate", code: 200 })),
+      ).annotate({ identifier: "BidEstimateByTargetingSpecRequest" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          optimization_goal: S.optional(S.String),
+          bid_estimate_minimum: S.optional(S.Number),
+          bid_estimate_maximum: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BidEstimateByTargetingSpecResponseBidEstimate" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          bid_estimate: S.optional(__S(6372, __c199, 4)),
+        }),
+      ).annotate({ identifier: "BidEstimateByTargetingSpecResponse" });
+  }
+}
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18296,12 +19800,12 @@ function __c183(j: number): any {
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          product_feeds: S.optional(__S(544, __c17, 0)),
+          product_feeds: S.optional(__S(960, __c30, 0)),
         }),
       ).annotate({ identifier: "DeleteProductFeedResponse" });
   }
 }
-function __c184(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18314,12 +19818,12 @@ function __c184(j: number): any {
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          product_sets: S.optional(__S(544, __c17, 0)),
+          product_sets: S.optional(__S(960, __c30, 0)),
         }),
       ).annotate({ identifier: "DeleteProductSetResponse" });
   }
 }
-function __c185(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18332,12 +19836,12 @@ function __c185(j: number): any {
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          roles: S.optional(__S(544, __c17, 0)),
+          roles: S.optional(__S(960, __c30, 0)),
         }),
       ).annotate({ identifier: "DeleteRoleResponse" });
   }
 }
-function __c186(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18356,57 +19860,13 @@ function __c186(j: number): any {
       ).annotate({ identifier: "ExtractSnapIdResponse" });
   }
 }
-function __c187(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          age_groups: S.optional(__S(4416, __c138, 0)),
-          gender: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BidEstimateByTargetingSpecRequestTargetingDemographicsItem" });
-    case 1:
-      return S.Array(__S(5984, __c187, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          geos: S.optional(__S(4449, __c139, 1)),
-          demographics: S.optional(__S(5985, __c187, 1)),
-        }),
-      ).annotate({ identifier: "BidEstimateByTargetingSpecRequestTargeting" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          optimization_goal: S.optional(S.String),
-          targeting: S.optional(__S(5986, __c187, 2)),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/adaccounts/{id}/bid_estimate", code: 200 })),
-      ).annotate({ identifier: "BidEstimateByTargetingSpecRequest" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          optimization_goal: S.optional(S.String),
-          bid_estimate_minimum: S.optional(S.Number),
-          bid_estimate_maximum: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "BidEstimateByTargetingSpecResponseBidEstimate" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          bid_estimate: S.optional(__S(5988, __c187, 4)),
-        }),
-      ).annotate({ identifier: "BidEstimateByTargetingSpecResponse" });
-  }
-}
-function __c188(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          entity_ids: S.optional(__S(6049, __c189, 1)),
+          entity_ids: S.optional(__S(6560, __c205, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -18420,24 +19880,18 @@ function __c188(j: number): any {
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          ads: S.optional(__S(6082, __c190, 2)),
+          ads: S.optional(__S(6594, __c206, 2)),
         }),
       ).annotate({ identifier: "FetchAdsResponse" });
   }
 }
-function __c189(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FetchAdsRequestEntityIdsItem" });
-    case 1:
-      return S.Array(__S(6048, __c189, 0));
+      return S.Array(__S(6208, __c194, 0));
   }
 }
-function __c190(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18452,7 +19906,7 @@ function __c190(j: number): any {
           type: S.optional(S.String),
           render_type: S.optional(S.String),
           review_status: S.optional(S.String),
-          delivery_status: S.optional(__S(4416, __c138, 0)),
+          delivery_status: S.optional(__S(4544, __c142, 0)),
           paying_advertiser_name: S.optional(S.Unknown),
           review_status_reasons: S.optional(S.Unknown),
           third_party_on_swipe_tracking_urls: S.optional(S.Unknown),
@@ -18464,20 +19918,20 @@ function __c190(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          ad: S.optional(__S(6080, __c190, 0)),
+          ad: S.optional(__S(6592, __c206, 0)),
         }),
       ).annotate({ identifier: "FetchAdsResponseAdsItem" });
     case 2:
-      return S.Array(__S(6081, __c190, 1));
+      return S.Array(__S(6593, __c206, 1));
   }
 }
-function __c191(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          entity_ids: S.optional(__S(6049, __c189, 1)),
+          entity_ids: S.optional(__S(6560, __c205, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -18496,8 +19950,8 @@ function __c191(j: number): any {
           status: S.optional(S.String),
           campaign_id: S.optional(S.String),
           type: S.optional(S.String),
-          targeting: S.optional(__S(6144, __c192, 0)),
-          placement_v2: S.optional(__S(6145, __c192, 1)),
+          targeting: S.optional(__S(6656, __c208, 0)),
+          placement_v2: S.optional(__S(6657, __c208, 1)),
           billing_event: S.optional(S.String),
           auto_bid: S.optional(S.Boolean),
           target_bid: S.optional(S.Boolean),
@@ -18534,43 +19988,43 @@ function __c191(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          adsquad: S.optional(__S(6113, __c191, 1)),
+          adsquad: S.optional(__S(6625, __c207, 1)),
         }),
       ).annotate({ identifier: "FetchAdSquadsResponseAdsquadsItem" });
     case 3:
-      return S.Array(__S(6114, __c191, 2));
+      return S.Array(__S(6626, __c207, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          adsquads: S.optional(__S(6115, __c191, 3)),
+          adsquads: S.optional(__S(6627, __c207, 3)),
         }),
       ).annotate({ identifier: "FetchAdSquadsResponse" });
   }
 }
-function __c192(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           regulated_content: S.optional(S.Boolean),
-          geos: S.optional(__S(4449, __c139, 1)),
+          geos: S.optional(__S(4513, __c141, 1)),
         }),
       ).annotate({ identifier: "FetchAdSquadsResponseAdsquadsItemAdsquadTargeting" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           config: S.optional(S.String),
-          platforms: S.optional(__S(4416, __c138, 0)),
-          snapchat_positions: S.optional(__S(4416, __c138, 0)),
+          platforms: S.optional(__S(4544, __c142, 0)),
+          snapchat_positions: S.optional(__S(4544, __c142, 0)),
           inclusion: S.optional(S.Unknown),
           exclusion: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "FetchAdSquadsResponseAdsquadsItemAdsquadPlacementV2" });
   }
 }
-function __c193(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18586,7 +20040,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "FetchAdSquadsUnderAdAccountRequest" });
   }
 }
-function __c194(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18598,8 +20052,8 @@ function __c194(j: number): any {
           status: S.optional(S.String),
           campaign_id: S.optional(S.String),
           type: S.optional(S.String),
-          targeting: S.optional(__S(6240, __c195, 0)),
-          placement_v2: S.optional(__S(1888, __c59, 0)),
+          targeting: S.optional(__S(6752, __c211, 0)),
+          placement_v2: S.optional(__S(2304, __c72, 0)),
           billing_event: S.optional(S.String),
           auto_bid: S.optional(S.Boolean),
           target_bid: S.optional(S.Boolean),
@@ -18636,32 +20090,32 @@ function __c194(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          adsquad: S.optional(__S(6208, __c194, 0)),
+          adsquad: S.optional(__S(6720, __c210, 0)),
         }),
       ).annotate({ identifier: "FetchAdSquadsUnderAdAccountResponseAdsquadsItem" });
     case 2:
-      return S.Array(__S(6209, __c194, 1));
+      return S.Array(__S(6721, __c210, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          adsquads: S.optional(__S(6210, __c194, 2)),
+          adsquads: S.optional(__S(6722, __c210, 2)),
         }),
       ).annotate({ identifier: "FetchAdSquadsUnderAdAccountResponse" });
   }
 }
-function __c195(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          geos: S.optional(__S(4449, __c139, 1)),
+          geos: S.optional(__S(4513, __c141, 1)),
         }),
       ).annotate({ identifier: "FetchAdSquadsUnderAdAccountResponseAdsquadsItemAdsquadTargeting" });
   }
 }
-function __c196(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18674,13 +20128,13 @@ function __c196(j: number): any {
       ).annotate({ identifier: "FetchAdSquadsUnderCampaignRequest" });
   }
 }
-function __c197(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          entity_ids: S.optional(__S(6049, __c189, 1)),
+          entity_ids: S.optional(__S(6560, __c205, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -18691,7 +20145,7 @@ function __c197(j: number): any {
       ).annotate({ identifier: "FetchCampaignsRequest" });
   }
 }
-function __c198(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18704,7 +20158,7 @@ function __c198(j: number): any {
       });
   }
 }
-function __c199(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18718,9 +20172,9 @@ function __c199(j: number): any {
           objective: S.optional(S.String),
           start_time: S.optional(S.String),
           buy_model: S.optional(S.String),
-          delivery_status: S.optional(__S(4416, __c138, 0)),
+          delivery_status: S.optional(__S(4544, __c142, 0)),
           creation_state: S.optional(S.String),
-          objective_v2_properties: S.optional(__S(6336, __c198, 0)),
+          objective_v2_properties: S.optional(__S(6848, __c214, 0)),
           pacing_properties_version: S.optional(S.Number),
           daily_budget_micro: S.optional(S.Number),
           end_time: S.optional(S.String),
@@ -18740,22 +20194,22 @@ function __c199(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          campaign: S.optional(__S(6368, __c199, 0)),
+          campaign: S.optional(__S(6880, __c215, 0)),
         }),
       ).annotate({ identifier: "FetchCampaignsResponseCampaignsItem" });
     case 2:
-      return S.Array(__S(6369, __c199, 1));
+      return S.Array(__S(6881, __c215, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          campaigns: S.optional(__S(6370, __c199, 2)),
+          campaigns: S.optional(__S(6882, __c215, 2)),
         }),
       ).annotate({ identifier: "FetchCampaignsResponse" });
   }
 }
-function __c200(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18798,12 +20252,12 @@ function __c200(j: number): any {
           objective: S.optional(S.String),
           start_time: S.optional(S.String),
           buy_model: S.optional(S.String),
-          delivery_status: S.optional(__S(4416, __c138, 0)),
+          delivery_status: S.optional(__S(4544, __c142, 0)),
           creation_state: S.optional(S.String),
-          objective_v2_properties: S.optional(__S(6336, __c198, 0)),
+          objective_v2_properties: S.optional(__S(6848, __c214, 0)),
           pacing_properties_version: S.optional(S.Number),
-          product_properties: S.optional(__S(6401, __c200, 1)),
-          measurement_spec: S.optional(__S(6402, __c200, 2)),
+          product_properties: S.optional(__S(6913, __c216, 1)),
+          measurement_spec: S.optional(__S(6914, __c216, 2)),
           daily_budget_micro: S.optional(S.Number),
           end_time: S.optional(S.String),
           lifetime_spend_cap_micro: S.optional(S.Number),
@@ -18820,23 +20274,23 @@ function __c200(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          campaign: S.optional(__S(6403, __c200, 3)),
+          campaign: S.optional(__S(6915, __c216, 3)),
         }),
       ).annotate({ identifier: "FetchCampaignsUnderAdAccountResponseCampaignsItem" });
     case 5:
-      return S.Array(__S(6404, __c200, 4));
+      return S.Array(__S(6916, __c216, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          paging: S.optional(__S(6432, __c201, 0)),
-          campaigns: S.optional(__S(6405, __c200, 5)),
+          paging: S.optional(__S(6944, __c217, 0)),
+          campaigns: S.optional(__S(6917, __c216, 5)),
         }),
       ).annotate({ identifier: "FetchCampaignsUnderAdAccountResponse" });
   }
 }
-function __c201(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18846,7 +20300,67 @@ function __c201(j: number): any {
       ).annotate({ identifier: "FetchCampaignsUnderAdAccountResponsePaging" });
   }
 }
-function __c202(j: number): any {
+function __c218(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ad_account_id: S.String.pipe(T.Label()),
+          job_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/adaccounts/{ad_account_id}/bulk-operations/{job_id}:cancel",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelDeleteJobRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          job_id: S.optional(S.String),
+          operation_type: S.optional(S.String),
+          status: S.optional(S.String),
+          progress: S.optional(__S(7008, __c219, 0)),
+          results: S.optional(__S(7011, __c219, 3)),
+          created_at: S.optional(S.String),
+          updated_at: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CancelDeleteJobResponse" });
+  }
+}
+function __c219(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          total: S.optional(S.Number),
+          completed: S.optional(S.Number),
+          failed: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CancelDeleteJobResponseProgress" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.String),
+          message: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeleteJobResultError" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          input_id: S.optional(S.String),
+          status: S.optional(S.String),
+          deleted_ids: S.optional(__S(4544, __c142, 0)),
+          error: S.optional(__S(7009, __c219, 1)),
+          entity_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeleteJobResult" });
+    case 3:
+      return S.Array(__S(7010, __c219, 2));
+  }
+}
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18858,7 +20372,7 @@ function __c202(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(6496, __c203, 0)),
+          status: S.optional(__S(7072, __c221, 0)),
         }),
       ).annotate({
         identifier: "FetchChangeLogsForAdResponseChangelogsItemChangelogUpdateValueRecords",
@@ -18878,30 +20392,30 @@ function __c202(j: number): any {
           app_name: S.optional(S.String),
           entity_id: S.optional(S.String),
           entity_type: S.optional(S.String),
-          update_value_records: S.optional(__S(6465, __c202, 1)),
+          update_value_records: S.optional(__S(7041, __c220, 1)),
         }),
       ).annotate({ identifier: "FetchChangeLogsForAdResponseChangelogsItemChangelog" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          changelog: S.optional(__S(6466, __c202, 2)),
+          changelog: S.optional(__S(7042, __c220, 2)),
         }),
       ).annotate({ identifier: "FetchChangeLogsForAdResponseChangelogsItem" });
     case 4:
-      return S.Array(__S(6467, __c202, 3));
+      return S.Array(__S(7043, __c220, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          changelogs: S.optional(__S(6468, __c202, 4)),
+          changelogs: S.optional(__S(7044, __c220, 4)),
         }),
       ).annotate({ identifier: "FetchChangeLogsForAdResponse" });
   }
 }
-function __c203(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18914,7 +20428,7 @@ function __c203(j: number): any {
       });
   }
 }
-function __c204(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18932,7 +20446,7 @@ function __c204(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bid_micro: S.optional(__S(6496, __c203, 0)),
+          bid_micro: S.optional(__S(7072, __c221, 0)),
         }),
       ).annotate({
         identifier: "FetchChangeLogsForAdsquadResponseChangelogsItemChangelogUpdateValueRecords",
@@ -18952,30 +20466,30 @@ function __c204(j: number): any {
           app_name: S.optional(S.String),
           entity_id: S.optional(S.String),
           entity_type: S.optional(S.String),
-          update_value_records: S.optional(__S(6529, __c204, 1)),
+          update_value_records: S.optional(__S(7105, __c222, 1)),
         }),
       ).annotate({ identifier: "FetchChangeLogsForAdsquadResponseChangelogsItemChangelog" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          changelog: S.optional(__S(6530, __c204, 2)),
+          changelog: S.optional(__S(7106, __c222, 2)),
         }),
       ).annotate({ identifier: "FetchChangeLogsForAdsquadResponseChangelogsItem" });
     case 4:
-      return S.Array(__S(6531, __c204, 3));
+      return S.Array(__S(7107, __c222, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          changelogs: S.optional(__S(6532, __c204, 4)),
+          changelogs: S.optional(__S(7108, __c222, 4)),
         }),
       ).annotate({ identifier: "FetchChangeLogsForAdsquadResponse" });
   }
 }
-function __c205(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19002,8 +20516,8 @@ function __c205(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(6496, __c203, 0)),
-          end_time: S.optional(__S(6561, __c205, 1)),
+          status: S.optional(__S(7072, __c221, 0)),
+          end_time: S.optional(__S(7137, __c223, 1)),
         }),
       ).annotate({
         identifier: "FetchChangeLogsForCampaignResponseChangelogsItemChangelogUpdateValueRecords",
@@ -19023,30 +20537,30 @@ function __c205(j: number): any {
           app_name: S.optional(S.String),
           entity_id: S.optional(S.String),
           entity_type: S.optional(S.String),
-          update_value_records: S.optional(__S(6562, __c205, 2)),
+          update_value_records: S.optional(__S(7138, __c223, 2)),
         }),
       ).annotate({ identifier: "FetchChangeLogsForCampaignResponseChangelogsItemChangelog" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          changelog: S.optional(__S(6563, __c205, 3)),
+          changelog: S.optional(__S(7139, __c223, 3)),
         }),
       ).annotate({ identifier: "FetchChangeLogsForCampaignResponseChangelogsItem" });
     case 5:
-      return S.Array(__S(6564, __c205, 4));
+      return S.Array(__S(7140, __c223, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          changelogs: S.optional(__S(6565, __c205, 5)),
+          changelogs: S.optional(__S(7141, __c223, 5)),
         }),
       ).annotate({ identifier: "FetchChangeLogsForCampaignResponse" });
   }
 }
-function __c206(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19064,7 +20578,7 @@ function __c206(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          call_to_action: S.optional(__S(6496, __c203, 0)),
+          call_to_action: S.optional(__S(7072, __c221, 0)),
         }),
       ).annotate({
         identifier: "FetchChangeLogsForCreativeResponseChangelogsItemChangelogUpdateValueRecords",
@@ -19084,63 +20598,30 @@ function __c206(j: number): any {
           app_name: S.optional(S.String),
           entity_id: S.optional(S.String),
           entity_type: S.optional(S.String),
-          update_value_records: S.optional(__S(6593, __c206, 1)),
+          update_value_records: S.optional(__S(7169, __c224, 1)),
         }),
       ).annotate({ identifier: "FetchChangeLogsForCreativeResponseChangelogsItemChangelog" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          changelog: S.optional(__S(6594, __c206, 2)),
+          changelog: S.optional(__S(7170, __c224, 2)),
         }),
       ).annotate({ identifier: "FetchChangeLogsForCreativeResponseChangelogsItem" });
     case 4:
-      return S.Array(__S(6595, __c206, 3));
+      return S.Array(__S(7171, __c224, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          changelogs: S.optional(__S(6596, __c206, 4)),
+          changelogs: S.optional(__S(7172, __c224, 4)),
         }),
       ).annotate({ identifier: "FetchChangeLogsForCreativeResponse" });
   }
 }
-function __c207(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ad_account_id: S.String.pipe(T.Label()),
-          optimization_goal: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/adaccounts/{ad_account_id}/sbo_tcpa_eligibility",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CheckTargetCostRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          optimization_goal: S.optional(S.String),
-          eligibility_status: S.optional(S.String),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CheckTargetCostResponseSboTcpaEligibility" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          sbo_tcpa_eligibility: S.optional(__S(6625, __c207, 1)),
-        }),
-      ).annotate({ identifier: "CheckTargetCostResponse" });
-  }
-}
-function __c208(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19177,29 +20658,29 @@ function __c208(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          changelog: S.optional(__S(6657, __c208, 1)),
+          changelog: S.optional(__S(7201, __c225, 1)),
         }),
       ).annotate({ identifier: "FetchChangeLogsForDynamicTemplateResponseChangelogsItem" });
     case 3:
-      return S.Array(__S(6658, __c208, 2));
+      return S.Array(__S(7202, __c225, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          changelogs: S.optional(__S(6659, __c208, 3)),
+          changelogs: S.optional(__S(7203, __c225, 3)),
         }),
       ).annotate({ identifier: "FetchChangeLogsForDynamicTemplateResponse" });
   }
 }
-function __c209(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          entity_ids: S.optional(__S(6049, __c189, 1)),
+          entity_ids: S.optional(__S(6560, __c205, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -19214,7 +20695,7 @@ function __c209(j: number): any {
           url: S.optional(S.String),
           allow_snap_javascript_sdk: S.optional(S.Boolean),
           use_immersive_mode: S.optional(S.Boolean),
-          deep_link_urls: S.optional(__S(544, __c17, 0)),
+          deep_link_urls: S.optional(__S(960, __c30, 0)),
           block_preload: S.optional(S.Boolean),
           web_browser_type: S.optional(S.String),
         }),
@@ -19246,21 +20727,21 @@ function __c209(j: number): any {
           headline: S.optional(S.String),
           render_type: S.optional(S.String),
           top_snap_crop_position: S.optional(S.String),
-          composite_properties: S.optional(__S(4705, __c147, 1)),
+          composite_properties: S.optional(__S(5057, __c158, 1)),
           ad_product: S.optional(S.String),
           preview_creative_id: S.optional(S.String),
-          profile_properties: S.optional(__S(4704, __c147, 0)),
+          profile_properties: S.optional(__S(5056, __c158, 0)),
           semantic_id: S.optional(S.String),
           creator_partnership_type: S.optional(S.String),
-          creator_profile_properties: S.optional(__S(4704, __c147, 0)),
-          profile_tagged_in_headline: S.optional(__S(4704, __c147, 0)),
+          creator_profile_properties: S.optional(__S(5056, __c158, 0)),
+          profile_tagged_in_headline: S.optional(__S(5056, __c158, 0)),
           review_status_details: S.optional(S.String),
           forced_view_eligibility: S.optional(S.String),
           call_to_action: S.optional(S.String),
           cta_color_display_mode: S.optional(S.String),
           top_snap_media_id: S.optional(S.String),
-          web_view_properties: S.optional(__S(6689, __c209, 1)),
-          ar_extension_properties: S.optional(__S(6690, __c209, 2)),
+          web_view_properties: S.optional(__S(7233, __c226, 1)),
+          ar_extension_properties: S.optional(__S(7234, __c226, 2)),
           primary_profile: S.optional(S.String),
           brand_name: S.optional(S.Unknown),
           favorite_display_mode: S.optional(S.Unknown),
@@ -19280,22 +20761,22 @@ function __c209(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          creative: S.optional(__S(6691, __c209, 3)),
+          creative: S.optional(__S(7235, __c226, 3)),
         }),
       ).annotate({ identifier: "FetchCreativesResponseCreativesItem" });
     case 5:
-      return S.Array(__S(6692, __c209, 4));
+      return S.Array(__S(7236, __c226, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          creatives: S.optional(__S(6693, __c209, 5)),
+          creatives: S.optional(__S(7237, __c226, 5)),
         }),
       ).annotate({ identifier: "FetchCreativesResponse" });
   }
 }
-function __c210(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19311,13 +20792,13 @@ function __c210(j: number): any {
       ).annotate({ identifier: "FetchLeadGenReportRequest" });
   }
 }
-function __c211(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          entity_ids: S.optional(__S(6049, __c189, 1)),
+          entity_ids: S.optional(__S(6560, __c205, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -19344,22 +20825,22 @@ function __c211(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          media: S.optional(__S(6753, __c211, 1)),
+          media: S.optional(__S(7297, __c228, 1)),
         }),
       ).annotate({ identifier: "FetchMediaResponseMediaItem" });
     case 3:
-      return S.Array(__S(6754, __c211, 2));
+      return S.Array(__S(7298, __c228, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          media: S.optional(__S(6755, __c211, 3)),
+          media: S.optional(__S(7299, __c228, 3)),
         }),
       ).annotate({ identifier: "FetchMediaResponse" });
   }
 }
-function __c212(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19390,22 +20871,22 @@ function __c212(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          media: S.optional(__S(6785, __c212, 1)),
+          media: S.optional(__S(7329, __c229, 1)),
         }),
       ).annotate({ identifier: "FetchMediaInAdAccountResponseMediaItem" });
     case 3:
-      return S.Array(__S(6786, __c212, 2));
+      return S.Array(__S(7330, __c229, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          media: S.optional(__S(6787, __c212, 3)),
+          media: S.optional(__S(7331, __c229, 3)),
         }),
       ).annotate({ identifier: "FetchMediaInAdAccountResponse" });
   }
 }
-function __c213(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19416,7 +20897,7 @@ function __c213(j: number): any {
       ).annotate({ identifier: "GetAdRequest" });
   }
 }
-function __c214(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19442,22 +20923,55 @@ function __c214(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          ad: S.optional(__S(6848, __c214, 0)),
+          ad: S.optional(__S(7392, __c231, 0)),
         }),
       ).annotate({ identifier: "GetAdResponseAdsItem" });
     case 2:
-      return S.Array(__S(6849, __c214, 1));
+      return S.Array(__S(7393, __c231, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          ads: S.optional(__S(6850, __c214, 2)),
+          ads: S.optional(__S(7394, __c231, 2)),
         }),
       ).annotate({ identifier: "GetAdResponse" });
   }
 }
-function __c215(j: number): any {
+function __c232(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ad_account_id: S.String.pipe(T.Label()),
+          optimization_goal: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/adaccounts/{ad_account_id}/sbo_tcpa_eligibility",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CheckTargetCostRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          optimization_goal: S.optional(S.String),
+          eligibility_status: S.optional(S.String),
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CheckTargetCostResponseSboTcpaEligibility" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          sbo_tcpa_eligibility: S.optional(__S(7425, __c232, 1)),
+        }),
+      ).annotate({ identifier: "CheckTargetCostResponse" });
+  }
+}
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19467,7 +20981,7 @@ function __c215(j: number): any {
       ).annotate({ identifier: "GetAdAccountRequest" });
   }
 }
-function __c216(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19479,7 +20993,7 @@ function __c216(j: number): any {
           type: S.optional(S.String),
           status: S.optional(S.String),
           organization_id: S.optional(S.String),
-          funding_source_ids: S.optional(__S(4416, __c138, 0)),
+          funding_source_ids: S.optional(__S(4544, __c142, 0)),
           currency: S.optional(S.String),
           timezone: S.optional(S.String),
           advertiser: S.optional(S.String),
@@ -19500,22 +21014,22 @@ function __c216(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          adaccount: S.optional(__S(6912, __c216, 0)),
+          adaccount: S.optional(__S(7488, __c234, 0)),
         }),
       ).annotate({ identifier: "GetAdAccountResponseAdaccountsItem" });
     case 2:
-      return S.Array(__S(6913, __c216, 1));
+      return S.Array(__S(7489, __c234, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          adaccounts: S.optional(__S(6914, __c216, 2)),
+          adaccounts: S.optional(__S(7490, __c234, 2)),
         }),
       ).annotate({ identifier: "GetAdAccountResponse" });
   }
 }
-function __c217(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19531,7 +21045,7 @@ function __c217(j: number): any {
       ).annotate({ identifier: "GetAdAccountsRequest" });
   }
 }
-function __c218(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19578,7 +21092,7 @@ function __c218(j: number): any {
           "GetAdAccountStatsResponseTotalStatsItemTotalStatBreakdownStatsCampaignItemDimensionStatsItem",
       });
     case 3:
-      return S.Array(__S(6978, __c218, 2));
+      return S.Array(__S(7554, __c236, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -19587,7 +21101,7 @@ function __c218(j: number): any {
           granularity: S.optional(S.String),
           start_time: S.optional(S.String),
           end_time: S.optional(S.String),
-          dimension_stats: S.optional(__S(6979, __c218, 3)),
+          dimension_stats: S.optional(__S(7555, __c236, 3)),
           breakdown: S.optional(S.Unknown),
           async: S.optional(S.Unknown),
           async_format: S.optional(S.Unknown),
@@ -19607,11 +21121,11 @@ function __c218(j: number): any {
         identifier: "GetAdAccountStatsResponseTotalStatsItemTotalStatBreakdownStatsCampaignItem",
       });
     case 5:
-      return S.Array(__S(6980, __c218, 4));
+      return S.Array(__S(7556, __c236, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          campaign: S.optional(__S(6981, __c218, 5)),
+          campaign: S.optional(__S(7557, __c236, 5)),
         }),
       ).annotate({ identifier: "GetAdAccountStatsResponseTotalStatsItemTotalStatBreakdownStats" });
     case 7:
@@ -19630,84 +21144,60 @@ function __c218(j: number): any {
         identifier: "GetAdAccountStatsResponseTotalStatsItemTotalStatDimensionStatsItem",
       });
     case 8:
-      return S.Array(__S(6983, __c218, 7));
+      return S.Array(__S(7559, __c236, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           type: S.optional(S.String),
           granularity: S.optional(S.String),
-          stats: S.optional(__S(6977, __c218, 1)),
+          stats: S.optional(__S(7553, __c236, 1)),
           finalized_data_end_time: S.optional(S.String),
           swipe_up_attribution_window: S.optional(S.String),
           view_attribution_window: S.optional(S.String),
           start_time: S.optional(S.String),
           end_time: S.optional(S.String),
-          breakdown_stats: S.optional(__S(6982, __c218, 6)),
-          split_results: S.optional(__S(544, __c17, 0)),
+          breakdown_stats: S.optional(__S(7558, __c236, 6)),
+          split_results: S.optional(__S(960, __c30, 0)),
           engaged_view_attribution_window: S.optional(S.String),
           conversion_data_processed_end_time: S.optional(S.String),
-          dimension_stats: S.optional(__S(6984, __c218, 8)),
+          dimension_stats: S.optional(__S(7560, __c236, 8)),
         }),
       ).annotate({ identifier: "GetAdAccountStatsResponseTotalStatsItemTotalStat" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          total_stat: S.optional(__S(6985, __c218, 9)),
+          total_stat: S.optional(__S(7561, __c236, 9)),
         }),
       ).annotate({ identifier: "GetAdAccountStatsResponseTotalStatsItem" });
     case 11:
-      return S.Array(__S(6986, __c218, 10));
+      return S.Array(__S(7562, __c236, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          total_stats: S.optional(__S(6987, __c218, 11)),
+          total_stats: S.optional(__S(7563, __c236, 11)),
+          async_stats_reports: S.optional(__S(5410, __c169, 2)),
         }),
       ).annotate({ identifier: "GetAdAccountStatsResponse" });
   }
 }
-function __c219(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          report_run_id: S.optional(S.String.pipe(T.Query())),
+          report_run_id: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/adaccounts/{ad_account_id}/stats_report", code: 200 }),
         ),
       ).annotate({ identifier: "GetAdAccountStatsReportRequest" });
   }
 }
-function __c220(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ad_account_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/adaccounts/{ad_account_id}/claim_media_by_ad_code",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ClaimMediaByAdCodeRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          media_entity_id: S.optional(S.String),
-          error_messages: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "ClaimMediaByAdCodeResponse" });
-  }
-}
-function __c221(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19729,8 +21219,8 @@ function __c221(j: number): any {
           status: S.optional(S.String),
           campaign_id: S.optional(S.String),
           type: S.optional(S.String),
-          targeting: S.optional(__S(6240, __c195, 0)),
-          placement_v2: S.optional(__S(1888, __c59, 0)),
+          targeting: S.optional(__S(6752, __c211, 0)),
+          placement_v2: S.optional(__S(2304, __c72, 0)),
           billing_event: S.optional(S.String),
           bid_micro: S.optional(S.Number),
           auto_bid: S.optional(S.Boolean),
@@ -19767,22 +21257,22 @@ function __c221(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          adsquad: S.optional(__S(7073, __c221, 1)),
+          adsquad: S.optional(__S(7617, __c238, 1)),
         }),
       ).annotate({ identifier: "GetAdSquadResponseAdsquadsItem" });
     case 3:
-      return S.Array(__S(7074, __c221, 2));
+      return S.Array(__S(7618, __c238, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          adsquads: S.optional(__S(7075, __c221, 3)),
+          adsquads: S.optional(__S(7619, __c238, 3)),
         }),
       ).annotate({ identifier: "GetAdSquadResponse" });
   }
 }
-function __c222(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19813,7 +21303,7 @@ function __c222(j: number): any {
           id: S.optional(S.String),
           type: S.optional(S.String),
           granularity: S.optional(S.String),
-          stats: S.optional(__S(7105, __c222, 1)),
+          stats: S.optional(__S(7649, __c239, 1)),
           start_time: S.optional(S.String),
           end_time: S.optional(S.String),
           finalized_data_end_time: S.optional(S.String),
@@ -19823,23 +21313,23 @@ function __c222(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          lifetime_stat: S.optional(__S(7106, __c222, 2)),
+          lifetime_stat: S.optional(__S(7650, __c239, 2)),
         }),
       ).annotate({ identifier: "GetAdSquadStatsResponseLifetimeStatsItem" });
     case 4:
-      return S.Array(__S(7107, __c222, 3));
+      return S.Array(__S(7651, __c239, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          total_stats: S.optional(__S(7139, __c223, 3)),
-          lifetime_stats: S.optional(__S(7108, __c222, 4)),
+          total_stats: S.optional(__S(7683, __c240, 3)),
+          lifetime_stats: S.optional(__S(7652, __c239, 4)),
         }),
       ).annotate({ identifier: "GetAdSquadStatsResponse" });
   }
 }
-function __c223(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19860,21 +21350,21 @@ function __c223(j: number): any {
           id: S.optional(S.String),
           type: S.optional(S.String),
           granularity: S.optional(S.String),
-          stats: S.optional(__S(7136, __c223, 0)),
+          stats: S.optional(__S(7680, __c240, 0)),
         }),
       ).annotate({ identifier: "GetAdSquadStatsResponseTotalStatsItemTotalStat" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          total_stat: S.optional(__S(7137, __c223, 1)),
+          total_stat: S.optional(__S(7681, __c240, 1)),
         }),
       ).annotate({ identifier: "GetAdSquadStatsResponseTotalStatsItem" });
     case 3:
-      return S.Array(__S(7138, __c223, 2));
+      return S.Array(__S(7682, __c240, 2));
   }
 }
-function __c224(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19889,19 +21379,19 @@ function __c224(j: number): any {
       ).annotate({ identifier: "GetAdStatsRequest" });
   }
 }
-function __c225(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          total_stats: S.optional(__S(7139, __c223, 3)),
+          total_stats: S.optional(__S(7683, __c240, 3)),
         }),
       ).annotate({ identifier: "GetAdStatsResponse" });
   }
 }
-function __c226(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19918,13 +21408,13 @@ function __c226(j: number): any {
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          paging: S.optional(__S(6432, __c201, 0)),
-          ads: S.optional(__S(6082, __c190, 2)),
+          paging: S.optional(__S(6944, __c217, 0)),
+          ads: S.optional(__S(6594, __c206, 2)),
         }),
       ).annotate({ identifier: "GetAdsUnderAdAccountResponse" });
   }
 }
-function __c227(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19936,7 +21426,7 @@ function __c227(j: number): any {
       ).annotate({ identifier: "GetAdsUnderAdSquadRequest" });
   }
 }
-function __c228(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19951,8 +21441,8 @@ function __c228(j: number): any {
           type: S.optional(S.String),
           render_type: S.optional(S.String),
           review_status: S.optional(S.String),
-          delivery_status: S.optional(__S(4416, __c138, 0)),
-          review_status_reasons: S.optional(__S(4416, __c138, 0)),
+          delivery_status: S.optional(__S(4544, __c142, 0)),
+          review_status_reasons: S.optional(__S(4544, __c142, 0)),
           paying_advertiser_name: S.optional(S.Unknown),
           third_party_on_swipe_tracking_urls: S.optional(S.Unknown),
           third_party_paid_impression_tracking_urls: S.optional(S.Unknown),
@@ -19963,23 +21453,23 @@ function __c228(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          ad: S.optional(__S(7296, __c228, 0)),
+          ad: S.optional(__S(7840, __c245, 0)),
         }),
       ).annotate({ identifier: "GetAdsUnderAdSquadResponseAdsItem" });
     case 2:
-      return S.Array(__S(7297, __c228, 1));
+      return S.Array(__S(7841, __c245, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          ads: S.optional(__S(7298, __c228, 2)),
+          ads: S.optional(__S(7842, __c245, 2)),
         }),
       ).annotate({ identifier: "GetAdsUnderAdSquadResponse" });
   }
 }
-function __c229(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19991,7 +21481,32 @@ function __c229(j: number): any {
       ).annotate({ identifier: "GetAdsUnderCampaignRequest" });
   }
 }
-function __c230(j: number): any {
+function __c247(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ad_account_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/adaccounts/{ad_account_id}/claim_media_by_ad_code",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ClaimMediaByAdCodeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          media_entity_id: S.optional(S.String),
+          error_messages: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "ClaimMediaByAdCodeResponse" });
+  }
+}
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20003,9 +21518,42 @@ function __c230(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetAdvancedDemographicsTargetingOptionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          advanced_demographics: S.optional(__S(7968, __c249, 0)),
+        }),
+      ).annotate({
+        identifier: "GetAdvancedDemographicsTargetingOptionsResponseTargetingDimensionsItem",
+      });
+    case 2:
+      return S.Array(__S(7937, __c248, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          targeting_dimensions: S.optional(__S(7938, __c248, 2)),
+        }),
+      ).annotate({ identifier: "GetAdvancedDemographicsTargetingOptionsResponse" });
   }
 }
-function __c231(j: number): any {
+function __c249(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          id: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "GetAdvancedDemographicsTargetingOptionsResponseTargetingDimensionsItemAdvancedDemographics",
+      });
+  }
+}
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20017,35 +21565,22 @@ function __c231(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          age_group: S.optional(__S(7424, __c232, 0)),
+          age_group: S.optional(__S(7968, __c249, 0)),
         }),
       ).annotate({ identifier: "GetAgeGroupTargetingOptionsResponseTargetingDimensionsItem" });
     case 2:
-      return S.Array(__S(7393, __c231, 1));
+      return S.Array(__S(8001, __c250, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          targeting_dimensions: S.optional(__S(7394, __c231, 2)),
+          targeting_dimensions: S.optional(__S(8002, __c250, 2)),
         }),
       ).annotate({ identifier: "GetAgeGroupTargetingOptionsResponse" });
   }
 }
-function __c232(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          id: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "GetAgeGroupTargetingOptionsResponseTargetingDimensionsItemAgeGroup",
-      });
-  }
-}
-function __c233(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20057,7 +21592,7 @@ function __c233(j: number): any {
       ).annotate({ identifier: "GetAppCustomConversionsRequest" });
   }
 }
-function __c234(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20065,17 +21600,34 @@ function __c234(j: number): any {
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          custom_conversions: S.optional(__S(2820, __c88, 4)),
+          custom_conversions: S.optional(__S(3204, __c100, 4)),
         }),
       ).annotate({ identifier: "GetAppCustomConversionsResponse" });
   }
 }
-function __c235(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          category_id: S.optional(__S(4544, __c142, 0)),
+        }),
+      ).annotate({ identifier: "GetAudienceInsightsRequestBaseSpecInterestsItem" });
+    case 1:
+      return S.Array(__S(8096, __c253, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          interests: S.optional(__S(8097, __c253, 1)),
+          geos: S.optional(__S(4513, __c141, 1)),
+        }),
+      ).annotate({ identifier: "GetAudienceInsightsRequestBaseSpec" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
+          base_spec: S.optional(__S(8098, __c253, 2)),
+          targeting_spec: S.optional(__S(8098, __c253, 2)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -20084,38 +21636,124 @@ function __c235(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetAudienceInsightsRequest" });
-  }
-}
-function __c236(j: number): any {
-  switch (j) {
-    case 0:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          ad_account_id: S.String.pipe(T.Label()),
-          snap_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/adaccounts/{ad_account_id}/claim_media_by_snap_reference",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ClaimMediaBySnapReferenceRequest" });
-  }
-}
-function __c237(j: number): any {
-  switch (j) {
-    case 0:
+          audience_size_minimum: S.optional(S.String),
+          audience_size_maximum: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetAudienceInsightsResponseTargetingInsightsTargetAudience" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.String),
+          count: S.optional(S.Number),
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          target_audience_percent: S.optional(S.Number),
+          reference_audience_percent: S.optional(S.Number),
+          target_index_to_reference: S.optional(S.Number),
+          metadata: S.optional(S.Unknown),
+        }),
+      ).annotate({
+        identifier:
+          "GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAgeGroupsInsightItem",
+      });
+    case 6:
+      return S.Array(__S(8101, __c253, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          insight: S.optional(__S(8102, __c253, 6)),
+        }),
+      ).annotate({
+        identifier:
+          "GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAgeGroups",
+      });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          gender: S.optional(S.String),
+          age_groups: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAdvancedDemographicsInsightItemMetadata",
+      });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.String),
+          count: S.optional(S.Number),
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          target_audience_percent: S.optional(S.Number),
+          reference_audience_percent: S.optional(S.Number),
+          target_index_to_reference: S.optional(S.Number),
+          metadata: S.optional(__S(8104, __c253, 8)),
+        }),
+      ).annotate({
+        identifier:
+          "GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAdvancedDemographicsInsightItem",
+      });
+    case 10:
+      return S.Array(__S(8105, __c253, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          insight: S.optional(__S(8106, __c253, 10)),
+        }),
+      ).annotate({
+        identifier:
+          "GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistributionAdvancedDemographics",
+      });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          age_groups: S.optional(__S(8103, __c253, 7)),
+          gender: S.optional(__S(8103, __c253, 7)),
+          languages: S.optional(__S(8103, __c253, 7)),
+          advanced_demographics: S.optional(__S(8107, __c253, 11)),
+        }),
+      ).annotate({
+        identifier:
+          "GetAudienceInsightsResponseTargetingInsightsCategoriesDemographicsDistribution",
+      });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          distribution: S.optional(__S(8108, __c253, 12)),
+        }),
+      ).annotate({
+        identifier: "GetAudienceInsightsResponseTargetingInsightsCategoriesDemographics",
+      });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          demographics: S.optional(__S(8109, __c253, 13)),
+        }),
+      ).annotate({ identifier: "GetAudienceInsightsResponseTargetingInsightsCategories" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          target_audience: S.optional(__S(8100, __c253, 4)),
+          reference_audience: S.optional(__S(8100, __c253, 4)),
+          categories: S.optional(__S(8110, __c253, 14)),
+        }),
+      ).annotate({ identifier: "GetAudienceInsightsResponseTargetingInsights" });
+    case 16:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          media_entity_id: S.optional(S.String),
+          targeting_insights: S.optional(__S(8111, __c253, 15)),
         }),
-      ).annotate({ identifier: "ClaimMediaBySnapReferenceResponse" });
+      ).annotate({ identifier: "GetAudienceInsightsResponse" });
   }
 }
-function __c238(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20145,7 +21783,7 @@ function __c238(j: number): any {
           source_type: S.optional(S.String),
           retention_in_days: S.optional(S.Number),
           approximate_number_users: S.optional(S.Number),
-          creation_spec: S.optional(__S(7617, __c238, 1)),
+          creation_spec: S.optional(__S(8129, __c254, 1)),
           description: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "GetAudienceSegmentResponseSegmentsItemSegment" });
@@ -20153,22 +21791,22 @@ function __c238(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          segment: S.optional(__S(7618, __c238, 2)),
+          segment: S.optional(__S(8130, __c254, 2)),
         }),
       ).annotate({ identifier: "GetAudienceSegmentResponseSegmentsItem" });
     case 4:
-      return S.Array(__S(7619, __c238, 3));
+      return S.Array(__S(8131, __c254, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          segments: S.optional(__S(7620, __c238, 4)),
+          segments: S.optional(__S(8132, __c254, 4)),
         }),
       ).annotate({ identifier: "GetAudienceSegmentResponse" });
   }
 }
-function __c239(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20180,7 +21818,7 @@ function __c239(j: number): any {
       ).annotate({ identifier: "GetAudienceSegmentsRequest" });
   }
 }
-function __c240(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20188,7 +21826,7 @@ function __c240(j: number): any {
       ).annotate({ identifier: "GetAuthenticatedUserRequest" });
   }
 }
-function __c241(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20209,17 +21847,17 @@ function __c241(j: number): any {
           rule_id: S.optional(S.String),
           rule_name: S.optional(S.String),
           ad_account_id: S.optional(S.String),
-          associated_ad_entity: S.optional(__S(7744, __c242, 0)),
+          associated_ad_entity: S.optional(__S(8256, __c258, 0)),
           rule_type: S.optional(S.String),
-          condition: S.optional(__S(7778, __c243, 2)),
-          action: S.optional(__S(3651, __c114, 3)),
+          condition: S.optional(__S(8290, __c259, 2)),
+          action: S.optional(__S(4099, __c128, 3)),
           action_frequency: S.optional(S.String),
-          rule_frequency: S.optional(__S(7780, __c243, 4)),
+          rule_frequency: S.optional(__S(8292, __c259, 4)),
           created_by: S.optional(S.String),
           rule_status: S.optional(S.String),
           created_time_stamp: S.optional(S.String),
-          ad_entities: S.optional(__S(3649, __c114, 1)),
-          excluded_entity_values: S.optional(__S(544, __c17, 0)),
+          ad_entities: S.optional(__S(4097, __c128, 1)),
+          excluded_entity_values: S.optional(__S(960, __c30, 0)),
           rule_limits: S.optional(S.Unknown),
           notification: S.optional(S.Unknown),
         }),
@@ -20230,12 +21868,12 @@ function __c241(j: number): any {
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           status_code: S.optional(S.String),
-          rule: S.optional(__S(7713, __c241, 1)),
+          rule: S.optional(__S(8225, __c257, 1)),
         }),
       ).annotate({ identifier: "GetAutomatedRuleResponse" });
   }
 }
-function __c242(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20246,7 +21884,7 @@ function __c242(j: number): any {
       ).annotate({ identifier: "GetAutomatedRuleResponseRuleAssociatedAdEntity" });
   }
 }
-function __c243(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20260,11 +21898,11 @@ function __c243(j: number): any {
         S.Struct({
           condition_type: S.optional(S.String),
           operator: S.optional(S.String),
-          value_number: S.optional(__S(7776, __c243, 0)),
+          value_number: S.optional(__S(8288, __c259, 0)),
         }),
       ).annotate({ identifier: "GetAutomatedRuleResponseRuleConditionItem" });
     case 2:
-      return S.Array(__S(7777, __c243, 1));
+      return S.Array(__S(8289, __c259, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -20276,12 +21914,12 @@ function __c243(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          daily_fixed: S.optional(__S(7779, __c243, 3)),
+          daily_fixed: S.optional(__S(8291, __c259, 3)),
         }),
       ).annotate({ identifier: "GetAutomatedRuleResponseRuleRuleFrequency" });
   }
 }
-function __c244(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20316,8 +21954,8 @@ function __c244(j: number): any {
           rule_execution_id: S.optional(S.String),
           rule_id: S.optional(S.String),
           rule_execution_timestamp: S.optional(S.String),
-          entity_enabled_status: S.optional(__S(7809, __c244, 1)),
-          associated_ad_entity: S.optional(__S(7744, __c242, 0)),
+          entity_enabled_status: S.optional(__S(8321, __c260, 1)),
+          associated_ad_entity: S.optional(__S(8256, __c258, 0)),
           ad_account_id: S.optional(S.String),
           rule_name: S.optional(S.Unknown),
           rule_type: S.optional(S.Unknown),
@@ -20337,11 +21975,11 @@ function __c244(j: number): any {
         identifier: "GetAutomatedRuleExecutionHistoryResponseSuccessExecutionHistoryItem",
       });
     case 3:
-      return S.Array(__S(7810, __c244, 2));
+      return S.Array(__S(8322, __c260, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          execution_history: S.optional(__S(7811, __c244, 3)),
+          execution_history: S.optional(__S(8323, __c260, 3)),
           next_page_token: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetAutomatedRuleExecutionHistoryResponseSuccess" });
@@ -20351,12 +21989,12 @@ function __c244(j: number): any {
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           status_code: S.optional(S.String),
-          success: S.optional(__S(7812, __c244, 4)),
+          success: S.optional(__S(8324, __c260, 4)),
         }),
       ).annotate({ identifier: "GetAutomatedRuleExecutionHistoryResponse" });
   }
 }
-function __c245(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20372,7 +22010,7 @@ function __c245(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          email_ids: S.optional(__S(544, __c17, 0)),
+          email_ids: S.optional(__S(960, __c30, 0)),
           enabled: S.optional(S.Boolean),
         }),
       ).annotate({
@@ -20384,27 +22022,27 @@ function __c245(j: number): any {
           rule_id: S.optional(S.String),
           rule_name: S.optional(S.String),
           ad_account_id: S.optional(S.String),
-          associated_ad_entity: S.optional(__S(7744, __c242, 0)),
+          associated_ad_entity: S.optional(__S(8256, __c258, 0)),
           rule_type: S.optional(S.String),
-          condition: S.optional(__S(7778, __c243, 2)),
-          action: S.optional(__S(3651, __c114, 3)),
+          condition: S.optional(__S(8290, __c259, 2)),
+          action: S.optional(__S(4099, __c128, 3)),
           action_frequency: S.optional(S.String),
-          rule_frequency: S.optional(__S(7780, __c243, 4)),
-          notification: S.optional(__S(7841, __c245, 1)),
+          rule_frequency: S.optional(__S(8292, __c259, 4)),
+          notification: S.optional(__S(8353, __c261, 1)),
           created_by: S.optional(S.String),
           rule_status: S.optional(S.String),
           created_time_stamp: S.optional(S.String),
-          ad_entities: S.optional(__S(3649, __c114, 1)),
-          excluded_entity_values: S.optional(__S(544, __c17, 0)),
+          ad_entities: S.optional(__S(4097, __c128, 1)),
+          excluded_entity_values: S.optional(__S(960, __c30, 0)),
           rule_limits: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "GetAutomatedRulesUnderAdAccountResponseSuccessRulesItem" });
     case 3:
-      return S.Array(__S(7842, __c245, 2));
+      return S.Array(__S(8354, __c261, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          rules: S.optional(__S(7843, __c245, 3)),
+          rules: S.optional(__S(8355, __c261, 3)),
           next_page_token: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetAutomatedRulesUnderAdAccountResponseSuccess" });
@@ -20414,12 +22052,41 @@ function __c245(j: number): any {
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           status_code: S.optional(S.String),
-          success: S.optional(__S(7844, __c245, 4)),
+          success: S.optional(__S(8356, __c261, 4)),
         }),
       ).annotate({ identifier: "GetAutomatedRulesUnderAdAccountResponse" });
   }
 }
-function __c246(j: number): any {
+function __c262(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ad_account_id: S.String.pipe(T.Label()),
+          snap_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/adaccounts/{ad_account_id}/claim_media_by_snap_reference",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ClaimMediaBySnapReferenceRequest" });
+  }
+}
+function __c263(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          request_status: S.optional(S.String),
+          request_id: S.optional(S.String),
+          media_entity_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClaimMediaBySnapReferenceResponse" });
+  }
+}
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20431,7 +22098,7 @@ function __c246(j: number): any {
       ).annotate({ identifier: "GetBillingCenterRequest" });
   }
 }
-function __c247(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20451,12 +22118,12 @@ function __c247(j: number): any {
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
           paging: S.optional(S.Unknown),
-          billingcenters: S.optional(__S(4066, __c127, 2)),
+          billingcenters: S.optional(__S(4642, __c145, 2)),
         }),
       ).annotate({ identifier: "GetBillingCentersResponse" });
   }
 }
-function __c248(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20467,7 +22134,7 @@ function __c248(j: number): any {
       ).annotate({ identifier: "GetCampaignRequest" });
   }
 }
-function __c249(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20487,25 +22154,7 @@ function __c249(j: number): any {
       ).annotate({ identifier: "GetCampaignStatsRequest" });
   }
 }
-function __c250(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ad_account_id: S.String.pipe(T.Label()),
-          tagged_profile_id: S.optional(S.String.pipe(T.Query())),
-          snap_ids: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/adaccounts/{ad_account_id}/combine_snaps",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CombineSnapsRequest" });
-  }
-}
-function __c251(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20515,7 +22164,7 @@ function __c251(j: number): any {
       ).annotate({ identifier: "GetCatalogRequest" });
   }
 }
-function __c252(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20524,59 +22173,67 @@ function __c252(j: number): any {
         }),
       ).annotate({ identifier: "GetCatalogDiagnosticsRequestFacetsItem" });
     case 1:
-      return S.Array(__S(8064, __c252, 0));
+      return S.Array(__S(8608, __c269, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           catalog_id: S.String.pipe(T.Label()),
           limit: S.optional(S.String.pipe(T.Query())),
-          facets: S.optional(__S(8065, __c252, 1)),
-          filter: S.optional(__S(5408, __c169, 0)),
+          facets: S.optional(__S(8609, __c269, 1)),
+          filter: S.optional(__S(5824, __c182, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/catalogs/{catalog_id}/facets", code: 200 })),
       ).annotate({ identifier: "GetCatalogDiagnosticsRequest" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.optional(S.String),
-          relation: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetCatalogDiagnosticsResponseSummaryTotalProducts" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          total_products: S.optional(__S(8067, __c252, 3)),
-        }),
-      ).annotate({ identifier: "GetCatalogDiagnosticsResponseSummary" });
-    case 5:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           count: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetCatalogDiagnosticsResponseFacetsItemValuesItem" });
-    case 6:
-      return S.Array(__S(8069, __c252, 5));
-    case 7:
+    case 4:
+      return S.Array(__S(8611, __c269, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          facet: S.optional(__S(8064, __c252, 0)),
-          values: S.optional(__S(8070, __c252, 6)),
+          facet: S.optional(__S(8608, __c269, 0)),
+          values: S.optional(__S(8612, __c269, 4)),
         }),
       ).annotate({ identifier: "GetCatalogDiagnosticsResponseFacetsItem" });
-    case 8:
-      return S.Array(__S(8071, __c252, 7));
-    case 9:
+    case 6:
+      return S.Array(__S(8613, __c269, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          summary: S.optional(__S(8068, __c252, 4)),
-          facets: S.optional(__S(8072, __c252, 8)),
+          summary: S.optional(__S(8672, __c271, 0)),
+          facets: S.optional(__S(8614, __c269, 6)),
         }),
       ).annotate({ identifier: "GetCatalogDiagnosticsResponse" });
   }
 }
-function __c253(j: number): any {
+function __c270(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.String),
+          relation: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetCatalogDiagnosticsResponseSummaryTotalProducts" });
+  }
+}
+function __c271(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          total_products: S.optional(__S(8640, __c270, 0)),
+        }),
+      ).annotate({ identifier: "GetCatalogDiagnosticsResponseSummary" });
+  }
+}
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20593,13 +22250,13 @@ function __c253(j: number): any {
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          catalogs: S.optional(__S(4611, __c144, 3)),
-          paging: S.optional(__S(6432, __c201, 0)),
+          catalogs: S.optional(__S(4931, __c154, 3)),
+          paging: S.optional(__S(6944, __c217, 0)),
         }),
       ).annotate({ identifier: "GetCatalogsResponse" });
   }
 }
-function __c254(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20611,24 +22268,24 @@ function __c254(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          connection_type: S.optional(__S(7424, __c232, 0)),
+          connection_type: S.optional(__S(7968, __c249, 0)),
         }),
       ).annotate({
         identifier: "GetConnectionTypeTargetingOptionsResponseTargetingDimensionsItem",
       });
     case 2:
-      return S.Array(__S(8129, __c254, 1));
+      return S.Array(__S(8737, __c273, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
           request_id: S.optional(S.String),
-          targeting_dimensions: S.optional(__S(8130, __c254, 2)),
+          targeting_dimensions: S.optional(__S(8738, __c273, 2)),
         }),
       ).annotate({ identifier: "GetConnectionTypeTargetingOptionsResponse" });
   }
 }
-function __c255(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20639,8 +22296,8 @@ function __c255(j: number): any {
         S.Struct({
           lat: S.optional(S.Number),
           lon: S.optional(S.Number),
-          continent: S.optional(__S(8192, __c256, 0)),
-          country: S.optional(__S(8224, __c257, 0)),
+          continent: S.optional(__S(8800, __c275, 0)),
+          country: S.optional(__S(8832, __c276, 0)),
         }),
       ).annotate({
         identifier: "GetCountryTargetingOptionsResponseTargetingDimensionsItemCountry",
@@ -20649,22 +22306,22 @@ function __c255(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          country: S.optional(__S(8161, __c255, 1)),
+          country: S.optional(__S(8769, __c274, 1)),
         }),
       ).annotate({ identifier: "GetCountryTargetingOptionsResponseTargetingDimensionsItem" });
     case 3:
-      return S.Array(__S(8162, __c255, 2));
+      return S.Array(__S(8770, __c274, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
           request_id: S.optional(S.String),
-          targeting_dimensions: S.optional(__S(8163, __c255, 3)),
+          targeting_dimensions: S.optional(__S(8771, __c274, 3)),
         }),
       ).annotate({ identifier: "GetCountryTargetingOptionsResponse" });
   }
 }
-function __c256(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20677,7 +22334,7 @@ function __c256(j: number): any {
       });
   }
 }
-function __c257(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20692,7 +22349,7 @@ function __c257(j: number): any {
       });
   }
 }
-function __c258(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20741,186 +22398,19 @@ function __c258(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          creative: S.optional(__S(8257, __c258, 1)),
+          creative: S.optional(__S(8865, __c277, 1)),
         }),
       ).annotate({ identifier: "GetCreativeResponseCreativesItem" });
     case 3:
-      return S.Array(__S(8258, __c258, 2));
+      return S.Array(__S(8866, __c277, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_status: S.optional(S.String),
           request_id: S.optional(S.String),
-          creatives: S.optional(__S(8259, __c258, 3)),
+          creatives: S.optional(__S(8867, __c277, 3)),
         }),
       ).annotate({ identifier: "GetCreativeResponse" });
-  }
-}
-function __c259(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          creative_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/creatives/{creative_id}/creative_preview", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetCreativePreviewRequest" });
-  }
-}
-function __c260(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ad_account_id: S.String.pipe(T.Label()),
-          sort: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.String.pipe(T.Query())),
-          review_status: S.optional(S.String.pipe(T.Query())),
-          type: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/adaccounts/{ad_account_id}/creatives", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetCreativesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          video_media_id: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "GetCreativesResponseCreativesItemCreativeLongformVideoProperties",
-      });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetCreativesResponseCreativesItemCreativeWebViewProperties" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          updated_at: S.optional(S.String),
-          created_at: S.optional(S.String),
-          name: S.optional(S.String),
-          ad_account_id: S.optional(S.String),
-          type: S.optional(S.String),
-          packaging_status: S.optional(S.String),
-          review_status: S.optional(S.String),
-          shareable: S.optional(S.Boolean),
-          call_to_action: S.optional(S.String),
-          top_snap_media_id: S.optional(S.String),
-          top_snap_crop_position: S.optional(S.String),
-          longform_video_properties: S.optional(__S(8321, __c260, 1)),
-          app_install_properties: S.optional(__S(4736, __c148, 0)),
-          web_view_properties: S.optional(__S(8322, __c260, 2)),
-          brand_name: S.optional(S.Unknown),
-          favorite_display_mode: S.optional(S.Unknown),
-          offer_disclaimer_id: S.optional(S.Unknown),
-          cta_color_display_mode: S.optional(S.Unknown),
-          headline: S.optional(S.Unknown),
-          stickers: S.optional(S.Unknown),
-          forced_view_eligibility: S.optional(S.Unknown),
-          preview_creative_id: S.optional(S.Unknown),
-          ad_product: S.optional(S.Unknown),
-          profile_properties: S.optional(S.Unknown),
-          chat_properties: S.optional(S.Unknown),
-          deep_link_properties: S.optional(S.Unknown),
-          ad_to_lens_properties: S.optional(S.Unknown),
-          ad_to_call_properties: S.optional(S.Unknown),
-          ad_to_message_properties: S.optional(S.Unknown),
-          lead_generation_form_id: S.optional(S.Unknown),
-          reminder_properties: S.optional(S.Unknown),
-          creator_partnership_type: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "GetCreativesResponseCreativesItemCreative" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          sub_request_status: S.optional(S.String),
-          creative: S.optional(__S(8323, __c260, 3)),
-        }),
-      ).annotate({ identifier: "GetCreativesResponseCreativesItem" });
-    case 5:
-      return S.Array(__S(8324, __c260, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          creatives: S.optional(__S(8325, __c260, 5)),
-        }),
-      ).annotate({ identifier: "GetCreativesResponse" });
-  }
-}
-function __c261(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          creative_id: S.String.pipe(T.Label()),
-          fields: S.optional(S.String.pipe(T.Query())),
-          granularity: S.optional(S.String.pipe(T.Query())),
-          start_time: S.optional(S.String.pipe(T.Query())),
-          end_time: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/creatives/{creative_id}/stats", code: 200 })),
-      ).annotate({ identifier: "GetCreativeStatsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          impressions: S.optional(S.Number),
-          swipes: S.optional(S.Number),
-          engaged_views: S.optional(S.Number),
-          video_views_5s: S.optional(S.Number),
-          conversion_sign_ups: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GetCreativeStatsResponseLifetimeStatsItemLifetimeStatStats" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
-          granularity: S.optional(S.String),
-          stats: S.optional(__S(8353, __c261, 1)),
-          start_time: S.optional(S.String),
-          end_time: S.optional(S.String),
-          finalized_data_end_time: S.optional(S.String),
-          conversion_data_processed_end_time: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetCreativeStatsResponseLifetimeStatsItemLifetimeStat" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          sub_request_status: S.optional(S.String),
-          lifetime_stat: S.optional(__S(8354, __c261, 2)),
-        }),
-      ).annotate({ identifier: "GetCreativeStatsResponseLifetimeStatsItem" });
-    case 4:
-      return S.Array(__S(8355, __c261, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          request_status: S.optional(S.String),
-          request_id: S.optional(S.String),
-          lifetime_stats: S.optional(__S(8356, __c261, 4)),
-        }),
-      ).annotate({ identifier: "GetCreativeStatsResponse" });
-  }
-}
-function __c262(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          custom_conversion_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/custom_conversions/{custom_conversion_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetCustomConversionRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

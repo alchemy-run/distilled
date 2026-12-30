@@ -85,7 +85,7 @@ export interface ProductLimit {
   /** Required. The scope of the product limit. */
   scope?: ProductLimitScopeEnum | undefined;
   /** Required. The maximum number of products that are allowed in the account in the given scope. */
-  limit?: string | undefined;
+  limit?: bigint | undefined;
 }
 /** A limit of a certain type that is applied to an account. For more information, see [Quotas and limits overview](https://developers.google.com/merchant/api/guides/quotas-limits/overview) and [Merchant Center limits](https://developers.google.com/merchant/api/guides/quotas-limits/limits). */
 export interface AccountLimit {
@@ -139,13 +139,13 @@ export type MethodDetailsList = Array<MethodDetails>;
 /** The group information for methods in the Merchant API. The quota is shared between all methods in the group. Even if none of the methods within the group have usage the information for the group is returned. For more information, see [Quotas and limits overview](https://developers.google.com/merchant/api/guides/quotas-limits/overview) and [Quotas](https://developers.google.com/merchant/api/guides/quotas-limits/quotas). */
 export interface QuotaGroup {
   /** Output only. The current quota usage, meaning the number of calls already made on a given day to the methods in the group. The daily quota limits reset at 12:00 PM midday UTC. */
-  quotaUsage?: string | undefined;
+  quotaUsage?: bigint | undefined;
   /** Identifier. The resource name of the quota group. Format: accounts/{account}/quotas/{group} Note: There is no guarantee on the format of {group} */
   name?: string | undefined;
   /** Output only. The maximum number of calls allowed per day for the group. */
-  quotaLimit?: string | undefined;
+  quotaLimit?: bigint | undefined;
   /** Output only. The maximum number of calls allowed per minute for the group. */
-  quotaMinuteLimit?: string | undefined;
+  quotaMinuteLimit?: bigint | undefined;
   /** Output only. List of all methods group quota applies to. */
   methodDetails?: MethodDetailsList | undefined;
 }
@@ -239,7 +239,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           scope: S.optional(S.String),
-          limit: S.optional(S.String),
+          limit: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ProductLimit" });
     case 1:
@@ -311,10 +311,10 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          quotaUsage: S.optional(S.String),
+          quotaUsage: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
-          quotaLimit: S.optional(S.String),
-          quotaMinuteLimit: S.optional(S.String),
+          quotaLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          quotaMinuteLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           methodDetails: S.optional(__S(26, __c3, 2)),
         }),
       ).annotate({ identifier: "QuotaGroup" });

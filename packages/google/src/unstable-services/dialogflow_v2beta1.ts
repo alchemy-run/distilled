@@ -2665,7 +2665,7 @@ export interface GoogleCloudDialogflowV2beta1SummarizationEvaluationMetricsConve
 export type GoogleCloudDialogflowV2beta1SummarizationEvaluationMetricsConversationDetailMetricDetailList =
   Array<GoogleCloudDialogflowV2beta1SummarizationEvaluationMetricsConversationDetailMetricDetail>;
 export interface GoogleCloudDialogflowV2beta1SummarizationEvaluationMetricsSectionToken {
-  tokenCount?: string | undefined;
+  tokenCount?: bigint | undefined;
   section?: string | undefined;
 }
 export type GoogleCloudDialogflowV2beta1SummarizationEvaluationMetricsSectionTokenList =
@@ -19161,7 +19161,7 @@ function __c325(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          tokenCount: S.optional(S.String),
+          tokenCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           section: S.optional(S.String),
         }),
       ).annotate({

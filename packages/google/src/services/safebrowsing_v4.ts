@@ -358,7 +358,7 @@ export interface GoogleSecuritySafebrowsingV4RiceDeltaEncoding {
   /** The number of entries that are delta encoded in the encoded data. If only a single integer was encoded, this will be zero and the single value will be stored in `first_value`. */
   numEntries?: number | undefined;
   /** The offset of the first entry in the encoded data, or, if only a single integer was encoded, that single integer's value. If the field is empty or missing, assume zero. */
-  firstValue?: string | undefined;
+  firstValue?: bigint | undefined;
   /** The encoded deltas that are encoded using the Golomb-Rice coder. */
   encodedData?: string | undefined;
   /** The Golomb-Rice parameter, which is a number between 2 and 28. This field is missing (that is, zero) if `num_entries` is zero. */
@@ -1005,7 +1005,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           numEntries: S.optional(S.Number),
-          firstValue: S.optional(S.String),
+          firstValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           encodedData: S.optional(S.String),
           riceParameter: S.optional(S.Number),
         }),

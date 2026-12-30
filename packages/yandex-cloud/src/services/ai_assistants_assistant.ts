@@ -36,7 +36,7 @@ export type ExpirationConfigExpirationPolicy =
   | (string & {});
 export interface ExpirationConfig {
   expirationPolicy?: ExpirationConfigExpirationPolicy | undefined;
-  ttlDays?: string | undefined;
+  ttlDays?: bigint | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
 /** Auto truncation strategy. */
@@ -44,12 +44,12 @@ export interface PromptTruncationOptionsAutoStrategy {}
 /** Truncates the prompt by retaining only the last `num_messages` messages in the thread. */
 export interface PromptTruncationOptionsLastMessagesStrategy {
   /** The number of most recent messages to retain in the prompt. If these messages exceed `max_prompt_tokens`, older messages will be further truncated to fit the limit. */
-  numMessages?: string | undefined;
+  numMessages?: bigint | undefined;
 }
 /** Defines the options for truncating thread messages within a prompt. */
 export interface PromptTruncationOptions {
   /** The maximum number of tokens allowed in the prompt. If the prompt exceeds this limit, the thread messages will be truncated. Default max_prompt_tokens: 7000 */
-  maxPromptTokens?: string | undefined;
+  maxPromptTokens?: bigint | undefined;
   /** Specifies the truncation strategy to use when the prompt exceeds the token limit. */
   autoStrategy?: PromptTruncationOptionsAutoStrategy | undefined;
   /** Retains only the last `num_messages` messages in the thread. If these messages exceed `max_prompt_tokens`, older messages will be further truncated to fit the limit. */
@@ -58,7 +58,7 @@ export interface PromptTruncationOptions {
 /** Defines the options for completion generation. */
 export interface CompletionOptions {
   /** The limit on the number of tokens used for single completion generation. Must be greater than zero. This maximum allowed parameter value may depend on the model being used. */
-  maxTokens?: string | undefined;
+  maxTokens?: bigint | undefined;
   /** Affects creativity and randomness of responses. Should be a double number between 0 (inclusive) and 1 (inclusive). Lower values produce more straightforward responses while higher values lead to increased creativity and randomness. Default temperature: 0.3 */
   temperature?: number | undefined;
 }
@@ -88,7 +88,7 @@ export interface SearchIndexTool {
   /** A list of search index IDs that this tool will query. Currently, only a single index ID is supported. */
   searchIndexIds?: StringList | undefined;
   /** The maximum number of results to return from the search. Fewer results may be returned if necessary to fit within the prompt's token limit. This ensures that the combined prompt and search results do not exceed the token constraints. */
-  maxNumResults?: string | undefined;
+  maxNumResults?: bigint | undefined;
   /** Options for rephrasing user queries. Used to rewrite the last user message for search, incorporating context from the previous conversation. */
   rephraserOptions?: RephraserOptions | undefined;
   /** Defines the strategy for triggering search. Controls whether search results are always included or returned only when the model explicitly calls the tool. */
@@ -283,7 +283,7 @@ export interface ListAssistantsRequest {
   /** Folder ID from which to list assistants. */
   folderId?: string | undefined;
   /** Maximum number of assistants to return per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token to retrieve the next page of results. */
   pageToken?: string | undefined;
 }
@@ -335,7 +335,7 @@ export interface ListVersionsRequest {
   /** ID of the assistant whose versions are to be listed. */
   assistantId?: string | undefined;
   /** Maximum number of versions to return per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token to retrieve the next page of results. */
   pageToken?: string | undefined;
 }
@@ -588,7 +588,7 @@ function __c2(j: number): any {
           expirationPolicy: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("EXPIRATION_POLICY_UNSPECIFIED"),
           ),
-          ttlDays: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          ttlDays: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ExpirationConfig" });
     case 1:
@@ -596,13 +596,15 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          numMessages: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          numMessages: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "PromptTruncationOptionsLastMessagesStrategy" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          maxPromptTokens: S.optional(S.String),
+          maxPromptTokens: S.optional(S.BigInt.pipe(T.BigIntString())),
           autoStrategy: S.optional(__S(32, __c1, 0)),
           lastMessagesStrategy: S.optional(__S(66, __c2, 2)),
         }),
@@ -610,7 +612,7 @@ function __c2(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          maxTokens: S.optional(S.String),
+          maxTokens: S.optional(S.BigInt.pipe(T.BigIntString())),
           temperature: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CompletionOptions" });
@@ -640,7 +642,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           searchIndexIds: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
-          maxNumResults: S.optional(S.String),
+          maxNumResults: S.optional(S.BigInt.pipe(T.BigIntString())),
           rephraserOptions: S.optional(__S(70, __c2, 6)),
           callStrategy: S.optional(__S(72, __c2, 8)),
         }),
@@ -785,7 +787,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -813,7 +815,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           assistantId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

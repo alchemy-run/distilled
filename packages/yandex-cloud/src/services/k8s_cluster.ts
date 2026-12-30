@@ -160,7 +160,7 @@ export interface MasterSpec {
   /** Locations specification for Kubernetes control-plane (master) instances. Works in conjunction with [etcd_cluster_size]. See it's documentation for details. Possible combinations: - 1 location and etcd_cluster_size = 1 - a single node cluster whose availability is limited by the availability of a single Compute Instance; downtime is expected during cluster updates. - 1 location and etcd_cluster_size = 3 - a highly available cluster within a single availability zone; can survive the failure of a Compute Instance, a server, or an individual server rack. - 3 location and etcd_cluster_size = 3 - a highly available cluster with each etcd instance located within separate availability zone; can survive the failure of a single availability zone. */
   locations?: LocationSpecList | undefined;
   /** Number of etcd nodes in cluster. Works in conjunction with [locations]. See it's documentation for details. Optional. If not set, will be assumed equal to the number of locations. */
-  etcdClusterSize?: string | undefined;
+  etcdClusterSize?: bigint | undefined;
   /** Specification of parameters for external IPv4 networking. */
   externalV4AddressSpec?: ExternalAddressSpec | undefined;
   /** Specification of parameters for external IPv6 networking. */
@@ -180,7 +180,7 @@ export interface IPAllocationPolicy {
   /** CIDR block. IP range for allocating pod addresses. It should not overlap with any subnet in the network the Kubernetes cluster located in. Static routes will be set up for this CIDR blocks in node subnets. Deprecated: use cluster_ipv4_cidr_blocks instead. */
   clusterIpv4CidrBlock?: string | undefined;
   /** Size of the masks that are assigned for each node in the cluster. If not specified, 24 is used. */
-  nodeIpv4CidrMaskSize?: string | undefined;
+  nodeIpv4CidrMaskSize?: bigint | undefined;
   /** CIDR block. IP range Kubernetes service Kubernetes cluster IP addresses will be allocated from. It should not overlap with any subnet in the network the Kubernetes cluster located in. */
   serviceIpv4CidrBlock?: string | undefined;
   /** IPv6 range for allocating pod IP addresses. Deprecated: use cluster_ipv6_cidr_blocks instead. */
@@ -210,6 +210,14 @@ export type CiliumRoutingMode = "ROUTING_MODE_UNSPECIFIED" | "TUNNEL" | (string 
 export interface Cilium {
   routingMode?: CiliumRoutingMode | undefined;
 }
+/** Managed networking in the cluster including VPC native routing (default on create when network_implementation is unset and network_policy.provider is not CALICO). */
+export type NativeNetworking = AnytimeMaintenanceWindow;
+/** Managed Calico CNI. */
+export type Calico = AnytimeMaintenanceWindow;
+/** Bring-your-own CNI - service manages VPC routes to direct traffic to pod IPs to the nodes the pods are deployed on. */
+export type ManageNetworkRoutes = AnytimeMaintenanceWindow;
+/** Bring-your-own CNI - service does not manage VPC routes. */
+export type UnmanagedNetworking = AnytimeMaintenanceWindow;
 export interface WorkloadIdentityFederationSpec {
   /** Identifies whether Workload Identity Federation is enabled. */
   enabled?: boolean | undefined;
@@ -241,6 +249,14 @@ export interface CreateClusterRequest {
   /** KMS provider configuration. */
   kmsProvider?: KMSProvider | undefined;
   cilium?: Cilium | undefined;
+  /** Managed networking in the cluster including VPC native routing (default on create when network_implementation is unset and network_policy.provider is not CALICO). */
+  nativeNetworking?: AnytimeMaintenanceWindow | undefined;
+  /** Managed Calico CNI. */
+  calico?: AnytimeMaintenanceWindow | undefined;
+  /** Bring-your-own CNI - service manages VPC routes to direct traffic to pod IPs to the nodes the pods are deployed on. */
+  manageNetworkRoutes?: AnytimeMaintenanceWindow | undefined;
+  /** Bring-your-own CNI - service does not manage VPC routes. */
+  unmanagedNetworking?: AnytimeMaintenanceWindow | undefined;
   workloadIdentityFederation?: WorkloadIdentityFederationSpec | undefined;
 }
 export type DocumentList = Array<unknown>;
@@ -361,11 +377,11 @@ export interface VersionInfo {
 }
 export interface MasterResources {
   /** The number of cores available to each master instance. */
-  cores: string;
+  cores: bigint;
   /** Baseline level of CPU performance with the ability to burst performance above that baseline level. This field sets baseline performance for each core. */
-  coreFraction: string;
+  coreFraction: bigint;
   /** The amount of memory available to each master instance, specified in bytes. */
-  memory: string;
+  memory: bigint;
 }
 /** Fixed master instance resources. */
 export interface MasterScalePolicyFixedScale {
@@ -389,7 +405,7 @@ export interface Master {
   /** Locations specification for Kubernetes control-plane (master) instances. */
   locations: LocationList;
   /** Number of etcd nodes in cluster. */
-  etcdClusterSize: string;
+  etcdClusterSize: bigint;
   /** Version of Kubernetes components that runs on the master. */
   version: string;
   /** Endpoints of the master. Endpoints constitute of scheme and port (i.e. `https://ip-address:port`) and can be used by the clients to communicate with the Kubernetes API of the Kubernetes cluster. */
@@ -465,6 +481,14 @@ export interface GetClusterResponse {
   /** Log group where cluster stores cluster system logs, like audit, events, or controlplane logs. */
   logGroupId: string;
   cilium?: Cilium | undefined;
+  /** Managed networking in the cluster including VPC native routing (default on create when network_implementation is unset and network_policy.provider is not CALICO). */
+  nativeNetworking?: AnytimeMaintenanceWindow | undefined;
+  /** Managed Calico CNI. */
+  calico?: AnytimeMaintenanceWindow | undefined;
+  /** Bring-your-own CNI - service manages VPC routes to direct traffic to pod IPs to the nodes the pods are deployed on. */
+  manageNetworkRoutes?: AnytimeMaintenanceWindow | undefined;
+  /** Bring-your-own CNI - service does not manage VPC routes. */
+  unmanagedNetworking?: AnytimeMaintenanceWindow | undefined;
   scheduledMaintenance?: ScheduledMaintenance | undefined;
   workloadIdentityFederation?: WorkloadIdentityFederation | undefined;
 }
@@ -472,7 +496,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -502,7 +526,7 @@ export interface ListClustersRequest {
   /** ID of the folder to list Kubernetes cluster in. To get the folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClustersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListClustersResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on [Cluster.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. */
@@ -546,6 +570,14 @@ export interface Cluster {
   /** Log group where cluster stores cluster system logs, like audit, events, or controlplane logs. */
   logGroupId: string;
   cilium?: Cilium | undefined;
+  /** Managed networking in the cluster including VPC native routing (default on create when network_implementation is unset and network_policy.provider is not CALICO). */
+  nativeNetworking?: AnytimeMaintenanceWindow | undefined;
+  /** Managed Calico CNI. */
+  calico?: AnytimeMaintenanceWindow | undefined;
+  /** Bring-your-own CNI - service manages VPC routes to direct traffic to pod IPs to the nodes the pods are deployed on. */
+  manageNetworkRoutes?: AnytimeMaintenanceWindow | undefined;
+  /** Bring-your-own CNI - service does not manage VPC routes. */
+  unmanagedNetworking?: AnytimeMaintenanceWindow | undefined;
   scheduledMaintenance?: ScheduledMaintenance | undefined;
   workloadIdentityFederation?: WorkloadIdentityFederation | undefined;
 }
@@ -560,7 +592,7 @@ export interface ListNodeGroupsRequest {
   /** ID of the Kubernetes cluster to list node groups in. To get the Kubernetes cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterNodeGroupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListClusterNodeGroupsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. Currently you can use filtering only on [Cluster.name] field. */
@@ -578,19 +610,19 @@ export type NodeGroupStatus =
   | (string & {});
 export interface ResourcesSpec {
   /** Amount of memory available to the node, specified in bytes. */
-  memory: string;
+  memory: bigint;
   /** Number of cores available to the node. */
-  cores: string;
+  cores: bigint;
   /** Baseline level of CPU performance with the possibility to burst performance above that baseline level. This field sets baseline performance for each core. */
-  coreFraction: string;
+  coreFraction: bigint;
   /** Number of GPUs available to the node. */
-  gpus: string;
+  gpus: bigint;
 }
 export interface DiskSpec {
   /** ID of the disk type. */
   diskTypeId: string;
   /** Size of the disk, specified in bytes. */
-  diskSize: string;
+  diskSize: bigint;
 }
 export type IpVersion = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6" | (string & {});
 export interface OneToOneNatSpec {
@@ -603,7 +635,7 @@ export interface DnsRecordSpec {
   /** DNS zone id (optional, if not set, private zone is used). */
   dnsZoneId: string;
   /** DNS record ttl, values in 0-86400 (optional). */
-  ttl: string;
+  ttl: bigint;
   /** When set to true, also create PTR DNS record (optional). */
   ptr: boolean;
 }
@@ -653,7 +685,7 @@ export interface NodeTemplateContainerRuntimeSettings {
 }
 export interface NodeTemplateContainerNetworkSettings {
   /** MTU (Maximum Transmission Unit) size for pod network interfaces. */
-  podMtu: string;
+  podMtu: bigint;
 }
 export type GpuSettingsGpuEnvironment =
   | "GPU_ENVIRONMENT_UNSPECIFIED"
@@ -700,15 +732,15 @@ export interface NodeTemplate {
 }
 export interface ScalePolicyFixedScale {
   /** Number of nodes in the node group. */
-  size: string;
+  size: bigint;
 }
 export interface ScalePolicyAutoScale {
   /** Minimum number of nodes in the node group. */
-  minSize: string;
+  minSize: bigint;
   /** Maximum number of nodes in the node group. */
-  maxSize: string;
+  maxSize: bigint;
   /** Initial number of nodes in the node group. */
-  initialSize: string;
+  initialSize: bigint;
 }
 export interface ScalePolicy {
   /** Fixed scale policy of the node group. */
@@ -729,9 +761,9 @@ export interface NodeGroupAllocationPolicy {
 }
 export interface DeployPolicy {
   /** The maximum number of running instances that can be taken offline (i.e., stopped or deleted) at the same time during the update process. If [max_expansion] is not specified or set to zero, [max_unavailable] must be set to a non-zero value. */
-  maxUnavailable: string;
+  maxUnavailable: bigint;
   /** The maximum number of instances that can be temporarily allocated above the group's target size during the update process. If [max_unavailable] is not specified or set to zero, [max_expansion] must be set to a non-zero value. */
-  maxExpansion: string;
+  maxExpansion: bigint;
 }
 export interface NodeGroupMaintenancePolicy {
   /** If set to true, automatic updates are installed in the specified period of time with no interaction from the user. If set to false, automatic upgrades are disabled. */
@@ -822,7 +854,7 @@ export interface ListNodesRequest {
   /** ID of the Kubernetes cluster to list nodes in. To get the Kubernetes cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterNodesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListClusterNodeGroupsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -906,7 +938,7 @@ export interface ListOperationsRequest {
   /** ID of the Kubernetes cluster to list operations for. */
   clusterId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListClusterOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListClusterOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. Currently you can use filtering only on [Cluster.name] field. */
@@ -1485,7 +1517,7 @@ function __c0(j: number): any {
           zonalMasterSpec: S.optional(__S(1, __c0, 1)),
           regionalMasterSpec: S.optional(__S(4, __c0, 4)),
           locations: S.optional(__S(66, __c2, 2)),
-          etcdClusterSize: S.optional(S.String),
+          etcdClusterSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           externalV4AddressSpec: S.optional(__S(64, __c2, 0)),
           externalV6AddressSpec: S.optional(__S(64, __c2, 0)),
           version: S.optional(S.String),
@@ -1512,6 +1544,10 @@ function __c0(j: number): any {
           networkPolicy: S.optional(__S(131, __c4, 3)),
           kmsProvider: S.optional(__S(96, __c3, 0)),
           cilium: S.optional(__S(97, __c3, 1)),
+          nativeNetworking: S.optional(__S(161, __c5, 1)),
+          calico: S.optional(__S(161, __c5, 1)),
+          manageNetworkRoutes: S.optional(__S(161, __c5, 1)),
+          unmanagedNetworking: S.optional(__S(161, __c5, 1)),
           workloadIdentityFederation: S.optional(__S(69, __c2, 5)),
         }).pipe(
           T.Http({
@@ -1632,7 +1668,9 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterIpv4CidrBlock: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          nodeIpv4CidrMaskSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          nodeIpv4CidrMaskSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           serviceIpv4CidrBlock: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           clusterIpv6CidrBlock: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           serviceIpv6CidrBlock: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
@@ -1878,9 +1916,9 @@ function __c12(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          cores: S.String.pipe(S.withDecodingDefaultKey("0")),
-          coreFraction: S.String.pipe(S.withDecodingDefaultKey("0")),
-          memory: S.String.pipe(S.withDecodingDefaultKey("0")),
+          cores: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          coreFraction: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          memory: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "MasterResources" });
     case 5:
@@ -1908,7 +1946,7 @@ function __c12(j: number): any {
           zonalMaster: S.optional(__S(384, __c12, 0)),
           regionalMaster: S.optional(__S(385, __c12, 1)),
           locations: __S(417, __c13, 1).pipe(S.withDecodingDefaultKey([])),
-          etcdClusterSize: S.String.pipe(S.withDecodingDefaultKey("0")),
+          etcdClusterSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           version: S.String.pipe(S.withDecodingDefaultKey("")),
           endpoints: S.optional(__S(386, __c12, 2)),
           masterAuth: S.optional(__S(387, __c12, 3)),
@@ -1959,6 +1997,10 @@ function __c12(j: number): any {
           kmsProvider: S.optional(__S(96, __c3, 0)),
           logGroupId: S.String.pipe(S.withDecodingDefaultKey("")),
           cilium: S.optional(__S(97, __c3, 1)),
+          nativeNetworking: S.optional(__S(161, __c5, 1)),
+          calico: S.optional(__S(161, __c5, 1)),
+          manageNetworkRoutes: S.optional(__S(161, __c5, 1)),
+          unmanagedNetworking: S.optional(__S(161, __c5, 1)),
           scheduledMaintenance: S.optional(__S(393, __c12, 9)),
           workloadIdentityFederation: S.optional(__S(394, __c12, 10)),
         }),
@@ -1993,7 +2035,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2044,7 +2086,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2073,7 +2115,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2096,7 +2138,7 @@ function __c18(j: number): any {
         S.Struct({
           fqdn: S.String.pipe(S.withDecodingDefaultKey("")),
           dnsZoneId: S.String.pipe(S.withDecodingDefaultKey("")),
-          ttl: S.String.pipe(S.withDecodingDefaultKey("0")),
+          ttl: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           ptr: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "DnsRecordSpec" });
@@ -2141,7 +2183,7 @@ function __c18(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          podMtu: S.String.pipe(S.withDecodingDefaultKey("0")),
+          podMtu: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "NodeTemplateContainerNetworkSettings" });
     case 11:
@@ -2174,15 +2216,15 @@ function __c18(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ScalePolicyFixedScale" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          minSize: S.String.pipe(S.withDecodingDefaultKey("0")),
-          maxSize: S.String.pipe(S.withDecodingDefaultKey("0")),
-          initialSize: S.String.pipe(S.withDecodingDefaultKey("0")),
+          minSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          maxSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          initialSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ScalePolicyAutoScale" });
     case 15:
@@ -2201,8 +2243,8 @@ function __c18(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          maxUnavailable: S.String.pipe(S.withDecodingDefaultKey("0")),
-          maxExpansion: S.String.pipe(S.withDecodingDefaultKey("0")),
+          maxUnavailable: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          maxExpansion: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "DeployPolicy" });
     case 18:
@@ -2269,17 +2311,17 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          memory: S.String.pipe(S.withDecodingDefaultKey("0")),
-          cores: S.String.pipe(S.withDecodingDefaultKey("0")),
-          coreFraction: S.String.pipe(S.withDecodingDefaultKey("0")),
-          gpus: S.String.pipe(S.withDecodingDefaultKey("0")),
+          memory: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          cores: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          coreFraction: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          gpus: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ResourcesSpec" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           diskTypeId: S.String.pipe(S.withDecodingDefaultKey("")),
-          diskSize: S.String.pipe(S.withDecodingDefaultKey("0")),
+          diskSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "DiskSpec" });
     case 2:
@@ -2300,7 +2342,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2382,7 +2424,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(

@@ -142,30 +142,30 @@ export interface BackupDatabaseResponse {
 }
 export interface StorageOption {
   storageTypeId?: string | undefined;
-  groupCount?: string | undefined;
+  groupCount?: bigint | undefined;
 }
 export type StorageOptionList = Array<StorageOption>;
 export interface StorageConfig {
   storageOptions?: StorageOptionList | undefined;
   /** output only field: storage size limit of dedicated database. */
-  storageSizeLimit?: string | undefined;
+  storageSizeLimit?: bigint | undefined;
 }
 export interface ScalePolicyFixedScale {
-  size?: string | undefined;
+  size?: bigint | undefined;
 }
 /** Autoscaling algorithm that tracks metric and reactively scale database nodes to keep metric close to the specified target value. */
 export interface ScalePolicyAutoScaleTargetTracking {
   /** A percentage of database nodes average CPU utilization. */
-  cpuUtilizationPercent?: string | undefined;
+  cpuUtilizationPercent?: bigint | undefined;
 }
 /** Scale policy that dynamically changes the number of database nodes within a user-defined range. */
 export interface ScalePolicyAutoScale {
   /** Type of autoscaling algorithm. */
   targetTracking?: ScalePolicyAutoScaleTargetTracking | undefined;
   /** Minimum number of nodes to which autoscaling can scale the database. */
-  minSize?: string | undefined;
+  minSize?: bigint | undefined;
   /** Maximum number of nodes to which autoscaling can scale the database. */
-  maxSize?: string | undefined;
+  maxSize?: bigint | undefined;
 }
 export interface ScalePolicy {
   fixedScale?: ScalePolicyFixedScale | undefined;
@@ -188,15 +188,15 @@ export interface DedicatedDatabase {
 }
 export interface ServerlessDatabase {
   /** Let's define 1 RU - 1 request unit Let's define 1 RCU - 1 request capacity unit, which is 1 RU per second. If `enable_throttling_rcu_limit` flag is true, the database will be throttled using `throttling_rcu_limit` value. Otherwise, the database is throttled using the cloud quotas. If zero, all requests will be blocked until non zero value is set. */
-  throttlingRcuLimit?: string | undefined;
+  throttlingRcuLimit?: bigint | undefined;
   /** Specify serverless database storage size limit. If zero, default value is applied. */
-  storageSizeLimit?: string | undefined;
+  storageSizeLimit?: bigint | undefined;
   /** If false, the database is throttled by cloud value. */
   enableThrottlingRcuLimit?: boolean | undefined;
   /** Specify the number of provisioned RCUs to pay less if the database has predictable load. You will be charged for the provisioned capacity regularly even if this capacity is not fully consumed. You will be charged for the on-demand consumption only if provisioned capacity is consumed. */
-  provisionedRcuLimit?: string | undefined;
+  provisionedRcuLimit?: bigint | undefined;
   /** write quota for topic service, defined in bytes per second. */
-  topicWriteQuota?: string | undefined;
+  topicWriteQuota?: bigint | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
 export type BackupSettingsList = Array<BackupSettings>;
@@ -215,7 +215,7 @@ export type AlertEvaluationStatusList = Array<AlertEvaluationStatus>;
 export interface NotificationChannel {
   notificationChannelId?: string | undefined;
   notifyAboutStatuses?: AlertEvaluationStatusList | undefined;
-  repeateNotifyDelayMs?: string | undefined;
+  repeateNotifyDelayMs?: bigint | undefined;
 }
 export type NotificationChannelList = Array<NotificationChannel>;
 export interface AlertParameterDoubleParameterValue {
@@ -228,7 +228,7 @@ export interface AlertParameterIntegerParameterValue {
   /** Required. Parameter name */
   name?: string | undefined;
   /** Required. Parameter value */
-  value?: string | undefined;
+  value?: bigint | undefined;
 }
 export interface AlertParameterTextParameterValue {
   /** Required. Parameter name */
@@ -384,7 +384,7 @@ export interface GetDatabaseResponse {
 export interface ListDatabasesRequest {
   folderId?: string | undefined;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `page_size`, the service returns a `next_page_token` that can be used to get the next page of results in subsequent ListDatabases requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set `page_token` to the `next_page_token` returned by a previous ListDatabases request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -919,7 +919,9 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           storageTypeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          groupCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          groupCount: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "StorageOption" });
     case 1:
@@ -928,27 +930,29 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           storageOptions: S.optional(__S(161, __c5, 1)).pipe(S.withDecodingDefaultKey([])),
-          storageSizeLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          storageSizeLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "StorageConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          size: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ScalePolicyFixedScale" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          cpuUtilizationPercent: S.optional(S.String),
+          cpuUtilizationPercent: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ScalePolicyAutoScaleTargetTracking" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           targetTracking: S.optional(__S(164, __c5, 4)),
-          minSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          maxSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          minSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          maxSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ScalePolicyAutoScale" });
     case 6:
@@ -985,11 +989,19 @@ function __c5(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          throttlingRcuLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          storageSizeLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          throttlingRcuLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          storageSizeLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           enableThrottlingRcuLimit: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
-          provisionedRcuLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          topicWriteQuota: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          provisionedRcuLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          topicWriteQuota: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "ServerlessDatabase" });
     case 11:
@@ -1007,7 +1019,9 @@ function __c5(j: number): any {
         S.Struct({
           notificationChannelId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           notifyAboutStatuses: S.optional(__S(98, __c3, 2)).pipe(S.withDecodingDefaultKey([])),
-          repeateNotifyDelayMs: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          repeateNotifyDelayMs: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "NotificationChannel" });
     case 15:
@@ -1023,7 +1037,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          value: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "AlertParameterIntegerParameterValue" });
     case 18:
@@ -1149,7 +1163,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

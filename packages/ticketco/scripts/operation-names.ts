@@ -21,6 +21,10 @@ export const operationNames: Record<string, string> = {
   // Bookings v1
   "GET /bookings/v1/{account_id}/{reservation_uuid}": "getBooking",
   "PUT /bookings/v1/{account_id}/{reservation_uuid}/refund": "refundBooking",
+  "GET /bookings/v1/{account_id}/{reservation_uuid}/profile-invitation/eligibility":
+    "getProfileInvitationEligibility",
+  "POST /bookings/v1/{account_id}/{reservation_uuid}/profile-invitation/prepare":
+    "prepareProfileInvitation",
 
   // Brandings v1
   "GET /brandings/v1/{account_id}/current": "getCurrentBranding",
@@ -188,6 +192,10 @@ export const operationNames: Record<string, string> = {
   "PATCH /reservations/v1/{account_id}/{reservation_id}/amounts": "setReservationAmounts",
   "PATCH /reservations/v1/{account_id}/{reservation_id}/personalisation":
     "setReservationPersonalisation",
+  "PUT /reservations/v1/{account_id}/{reservation_id}/marketing_consent":
+    "replaceReservationMarketingConsent",
+  "PATCH /reservations/v1/{account_id}/{reservation_id}/marketing_consent":
+    "setReservationMarketingConsent",
   "POST /reservations/v1/{account_id}/{inventory_id}": "createSmartReservation",
 
   // Search v1

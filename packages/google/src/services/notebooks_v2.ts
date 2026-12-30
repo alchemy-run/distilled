@@ -231,7 +231,7 @@ export interface DataDisk {
   /** Optional. Disk encryption method used on the boot and data disks, defaults to GMEK. */
   diskEncryption?: DataDiskDiskEncryptionEnum | (string & {}) | undefined;
   /** Optional. The size of the disk in GB attached to this VM instance, up to a maximum of 64000 GB (64 TB). If not specified, this defaults to 100. */
-  diskSizeGb?: string | undefined;
+  diskSizeGb?: bigint | undefined;
 }
 export type DataDiskList = Array<DataDisk>;
 /** An access configuration attached to an instance's network interface. */
@@ -282,7 +282,7 @@ export type AcceleratorConfigTypeEnum =
 /** An accelerator configuration for a VM instance Definition of a hardware accelerator. Note that there is no check on `type` and `core_count` combinations. TPUs are not supported. See [GPUs on Compute Engine](https://cloud.google.com/compute/docs/gpus/#gpus-list) to find a valid combination. */
 export interface AcceleratorConfig {
   /** Optional. Count of cores of this accelerator. */
-  coreCount?: string | undefined;
+  coreCount?: bigint | undefined;
   /** Optional. Type of this accelerator. */
   type?: AcceleratorConfigTypeEnum | (string & {}) | undefined;
 }
@@ -330,7 +330,7 @@ export interface BootDisk {
   /** Optional. Disk encryption method used on the boot and data disks, defaults to GMEK. */
   diskEncryption?: BootDiskDiskEncryptionEnum | (string & {}) | undefined;
   /** Optional. The size of the boot disk in GB attached to this instance, up to a maximum of 64000 GB (64 TB). If not specified, this defaults to the recommended value of 150GB. */
-  diskSizeGb?: string | undefined;
+  diskSizeGb?: bigint | undefined;
 }
 /** A service account that acts as an identity. */
 export interface ServiceAccount {
@@ -802,7 +802,7 @@ export type RuntimeSessionEndReasonEnum = "END_REASON_UNSPECIFIED" | "SHUT_DOWN"
 /** A Jupyter Server session ended. */
 export interface RuntimeSession {
   /** Optional. How long the session lasted, in milliseconds. */
-  durationMs?: string | undefined;
+  durationMs?: bigint | undefined;
   /** Optional. What the session connects to the kernel. */
   type?: RuntimeSessionTypeEnum | (string & {}) | undefined;
   /** Optional. The kernel when the session ended. */
@@ -841,11 +841,11 @@ export interface BigQueryJob {
   /** Whether BigQuery answered from its cache of query results. */
   cacheHit?: boolean | undefined;
   /** Optional. Time from submitting the query until it ended, in milliseconds. */
-  durationMs?: string | undefined;
+  durationMs?: bigint | undefined;
   /** Optional. The kind of statement. Set whatever the outcome when the kind is known. */
   statementKind?: BigQueryJobStatementKindEnum | (string & {}) | undefined;
   /** Bytes that BigQuery reported as processed. */
-  processedBytes?: string | undefined;
+  processedBytes?: bigint | undefined;
   /** Required. Where in the plugin the query ran. */
   surface?: BigQueryJobSurfaceEnum | (string & {}) | undefined;
   /** Whether the query editor ran only the selected text. */
@@ -891,17 +891,17 @@ export interface SaveAttempt {
   /** Optional. Where the notebook is stored. */
   storageType?: SaveAttemptStorageTypeEnum | (string & {}) | undefined;
   /** Optional. Time from the save request until Jupyter Server responded or the request failed, in milliseconds. */
-  durationMs?: string | undefined;
+  durationMs?: bigint | undefined;
 }
 /** A notebook was open in JupyterLab until the user closed it or left it idle. */
 export interface EditingSession {
   /** Optional. How long the notebook was open, in milliseconds. */
-  durationMs?: string | undefined;
+  durationMs?: bigint | undefined;
 }
 /** CPU, GPU and disk use on the instance over a window of time. Percentages are rounded to whole numbers. */
 export interface ResourceUsage {
   /** Size of the data disk's filesystem, in bytes. */
-  dataDiskTotalBytes?: string | undefined;
+  dataDiskTotalBytes?: bigint | undefined;
   /** GPU utilization, from 0 to 100, averaged over the GPUs. */
   gpuUtilizationPercent?: number | undefined;
   /** The highest CPU utilization over a single sample, from 0 to 100. */
@@ -913,11 +913,11 @@ export interface ResourceUsage {
   /** Highest share of the data disk's space in use, from 0 to 100. */
   dataDiskUsedPercent?: number | undefined;
   /** Optional. Length of the window, in milliseconds. */
-  windowMs?: string | undefined;
+  windowMs?: bigint | undefined;
   /** Share of GPU memory in use, from 0 to 100, averaged over the GPUs. */
   gpuMemoryUsedPercent?: number | undefined;
   /** Size of the boot disk's filesystem, in bytes. */
-  bootDiskTotalBytes?: string | undefined;
+  bootDiskTotalBytes?: bigint | undefined;
   /** Share of the time that the vCPUs were busy, from 0 to 100. */
   cpuUtilizationPercent?: number | undefined;
 }
@@ -981,7 +981,7 @@ export interface BigQueryFeatureUse {
 /** The user used a JupyterLab extension. */
 export interface ExtensionUsage {
   /** Optional. How long the user worked in a panel that the extension adds, in milliseconds. Unset when the use was a command. */
-  durationMs?: string | undefined;
+  durationMs?: bigint | undefined;
   /** Optional. Package name of the extension, when it is on a Google-maintained allowlist. */
   extensionName?: string | undefined;
 }
@@ -2196,7 +2196,7 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          durationMs: S.optional(S.String),
+          durationMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
           kernel: S.optional(__S(448, __c14, 0)),
           endReason: S.optional(S.String),
@@ -2206,9 +2206,9 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cacheHit: S.optional(S.Boolean),
-          durationMs: S.optional(S.String),
+          durationMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           statementKind: S.optional(S.String),
-          processedBytes: S.optional(S.String),
+          processedBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           surface: S.optional(S.String),
           ranSelection: S.optional(S.Boolean),
           failureReason: S.optional(S.String),
@@ -2228,27 +2228,27 @@ function __c14(j: number): any {
           failureReason: S.optional(S.String),
           succeeded: S.optional(S.Boolean),
           storageType: S.optional(S.String),
-          durationMs: S.optional(S.String),
+          durationMs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SaveAttempt" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          durationMs: S.optional(S.String),
+          durationMs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "EditingSession" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          dataDiskTotalBytes: S.optional(S.String),
+          dataDiskTotalBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           gpuUtilizationPercent: S.optional(S.Number),
           cpuUtilizationMaxPercent: S.optional(S.Number),
           bootDiskUsedPercent: S.optional(S.Number),
           gpuCount: S.optional(S.Number),
           dataDiskUsedPercent: S.optional(S.Number),
-          windowMs: S.optional(S.String),
+          windowMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           gpuMemoryUsedPercent: S.optional(S.Number),
-          bootDiskTotalBytes: S.optional(S.String),
+          bootDiskTotalBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           cpuUtilizationPercent: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ResourceUsage" });
@@ -2289,7 +2289,7 @@ function __c14(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          durationMs: S.optional(S.String),
+          durationMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           extensionName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExtensionUsage" });
@@ -2769,7 +2769,7 @@ function __c32(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          coreCount: S.optional(S.String),
+          coreCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "AcceleratorConfig" });
@@ -2878,7 +2878,7 @@ function __c33(j: number): any {
           diskType: S.optional(S.String),
           kmsKey: S.optional(S.String),
           diskEncryption: S.optional(S.String),
-          diskSizeGb: S.optional(S.String),
+          diskSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DataDisk" });
     case 1:
@@ -2887,7 +2887,7 @@ function __c33(j: number): any {
           diskType: S.optional(S.String),
           kmsKey: S.optional(S.String),
           diskEncryption: S.optional(S.String),
-          diskSizeGb: S.optional(S.String),
+          diskSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BootDisk" });
   }

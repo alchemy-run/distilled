@@ -1194,7 +1194,7 @@ export interface GoogleCloudDataplexV1DataProfileResultPostScanActionsResult {
 /** Top N non-null values in the scanned data. */
 export interface GoogleCloudDataplexV1DataProfileResultProfileFieldProfileInfoTopNValue {
   /** Output only. Count of the corresponding value in the scanned data. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Output only. Ratio of the corresponding value in the field against the total number of rows in the scanned data. */
   ratio?: number | undefined;
   /** Output only. String value of a top N non-null value. */
@@ -1202,27 +1202,28 @@ export interface GoogleCloudDataplexV1DataProfileResultProfileFieldProfileInfoTo
 }
 export type GoogleCloudDataplexV1DataProfileResultProfileFieldProfileInfoTopNValueList =
   Array<GoogleCloudDataplexV1DataProfileResultProfileFieldProfileInfoTopNValue>;
+export type LongList = Array<bigint>;
 /** The profile information for an integer type field. */
 export interface GoogleCloudDataplexV1DataProfileResultProfileFieldProfileInfoIntegerFieldInfo {
   /** Output only. Standard deviation of non-null values in the scanned data. NaN, if the field has a NaN. */
   standardDeviation?: number | undefined;
   /** Output only. Maximum of non-null values in the scanned data. NaN, if the field has a NaN. */
-  max?: string | undefined;
+  max?: bigint | undefined;
   /** Output only. Minimum of non-null values in the scanned data. NaN, if the field has a NaN. */
-  min?: string | undefined;
+  min?: bigint | undefined;
   /** Output only. Average of non-null values in the scanned data. NaN, if the field has a NaN. */
   average?: number | undefined;
   /** Output only. A quartile divides the number of data points into four parts, or quarters, of more-or-less equal size. Three main quartiles used are: The first quartile (Q1) splits off the lowest 25% of data from the highest 75%. It is also known as the lower or 25th empirical quartile, as 25% of the data is below this point. The second quartile (Q2) is the median of a data set. So, 50% of the data lies below this point. The third quartile (Q3) splits off the highest 25% of data from the lowest 75%. It is known as the upper or 75th empirical quartile, as 75% of the data lies below this point. Here, the quartiles is provided as an ordered list of approximate quartile values for the scanned data, occurring in order Q1, median, Q3. */
-  quartiles?: StringList | undefined;
+  quartiles?: LongList | undefined;
 }
 /** The profile information for a string type field. */
 export interface GoogleCloudDataplexV1DataProfileResultProfileFieldProfileInfoStringFieldInfo {
   /** Output only. Minimum length of non-null values in the scanned data. */
-  minLength?: string | undefined;
+  minLength?: bigint | undefined;
   /** Output only. Average length of non-null values in the scanned data. */
   averageLength?: number | undefined;
   /** Output only. Maximum length of non-null values in the scanned data. */
-  maxLength?: string | undefined;
+  maxLength?: bigint | undefined;
 }
 export type DoubleList = Array<number>;
 /** The profile information for a double type field. */
@@ -1306,7 +1307,7 @@ export interface GoogleCloudDataplexV1ScannedData {
 /** DataProfileResult defines the output of DataProfileScan. Each field of the table will have field type specific profile result. */
 export interface GoogleCloudDataplexV1DataProfileResult {
   /** Output only. The count of rows scanned. */
-  rowCount?: string | undefined;
+  rowCount?: bigint | undefined;
   /** Output only. The result of post scan actions. */
   postScanActionsResult?: GoogleCloudDataplexV1DataProfileResultPostScanActionsResult | undefined;
   /** Output only. The profile information per field. */
@@ -1537,7 +1538,7 @@ export interface GoogleCloudDataplexV1DataDiscoveryResultScanStatistics {
   /** The number of tables created. */
   tablesCreated?: number | undefined;
   /** The data processed in bytes. */
-  dataProcessedBytes?: string | undefined;
+  dataProcessedBytes?: bigint | undefined;
   /** The number of filesets created. */
   filesetsCreated?: number | undefined;
   /** The number of files scanned. */
@@ -1835,19 +1836,19 @@ export interface GoogleCloudDataplexV1DataQualityRuleResult {
   /** Output only. The query to find rows that did not pass this rule.This field is only valid for row-level type rules. */
   failingRowsQuery?: string | undefined;
   /** Output only. The number of rows a rule was evaluated against.This field is only valid for row-level type rules.Evaluated count can be configured to either include all rows (default) - with null rows automatically failing rule evaluation, or exclude null rows from the evaluated_count, by setting ignore_nulls = true.This field is not set for rule SqlAssertion. */
-  evaluatedCount?: string | undefined;
+  evaluatedCount?: bigint | undefined;
   /** Output only. Whether the rule passed or failed. */
   passed?: boolean | undefined;
   /** Output only. The number of rows with null values in the specified column. */
-  nullCount?: string | undefined;
+  nullCount?: bigint | undefined;
   /** Output only. The number of rows returned by the SQL statement in a SQL assertion rule.This field is only valid for SQL assertion rules. */
-  assertionRowCount?: string | undefined;
+  assertionRowCount?: bigint | undefined;
   /** Output only. Contains the results of all debug queries for this rule. The number of result sets will correspond to the number of debug_queries. */
   debugQueriesResultSets?:
     | GoogleCloudDataplexV1DataQualityRuleResultDebugQueryResultSetList
     | undefined;
   /** Output only. The number of rows which passed a rule evaluation.This field is only valid for row-level type rules.This field is not set for rule SqlAssertion. */
-  passedCount?: string | undefined;
+  passedCount?: bigint | undefined;
   /** Output only. The ratio of passed_count / evaluated_count.This field is only valid for row-level type rules. */
   passRatio?: number | undefined;
   /** Output only. The rule specified in the DataQualitySpec, as is. */
@@ -1896,7 +1897,7 @@ export interface GoogleCloudDataplexV1DataQualityResult {
   /** Output only. Overall data quality result -- true if all rules passed. */
   passed?: boolean | undefined;
   /** Output only. The count of rows processed. */
-  rowCount?: string | undefined;
+  rowCount?: bigint | undefined;
   /** Output only. The overall data quality score.The score ranges between 0, 100 (up to two decimal points). */
   score?: number | undefined;
   /** Output only. The result of post scan actions. */
@@ -2737,13 +2738,13 @@ export type GoogleCloudDataplexV1AssetDiscoveryStatusStateEnum =
 /** The aggregated data statistics for the asset reported by discovery. */
 export interface GoogleCloudDataplexV1AssetDiscoveryStatusStats {
   /** The count of table entities within the referenced resource. */
-  tables?: string | undefined;
+  tables?: bigint | undefined;
   /** The number of stored data bytes within the referenced resource. */
-  dataSize?: string | undefined;
+  dataSize?: bigint | undefined;
   /** The count of fileset entities within the referenced resource. */
-  filesets?: string | undefined;
+  filesets?: bigint | undefined;
   /** The count of data items within the referenced resource. */
-  dataItems?: string | undefined;
+  dataItems?: bigint | undefined;
 }
 /** Status of discovery for an asset. */
 export interface GoogleCloudDataplexV1AssetDiscoveryStatus {
@@ -3193,21 +3194,21 @@ export interface GoogleCloudDataplexV1MetadataJobStatus {
 /** Results from a metadata import job. */
 export interface GoogleCloudDataplexV1MetadataJobImportJobResult {
   /** Output only. The total number of entries that were recreated. */
-  recreatedEntries?: string | undefined;
+  recreatedEntries?: bigint | undefined;
   /** Output only. The total number of entries that were unchanged. */
-  unchangedEntries?: string | undefined;
+  unchangedEntries?: bigint | undefined;
   /** Output only. The total number of entries that were deleted. */
-  deletedEntries?: string | undefined;
+  deletedEntries?: bigint | undefined;
   /** Output only. The total number of entry links that were successfully created. */
-  createdEntryLinks?: string | undefined;
+  createdEntryLinks?: bigint | undefined;
   /** Output only. The total number of entries that were updated. */
-  updatedEntries?: string | undefined;
+  updatedEntries?: bigint | undefined;
   /** Output only. The total number of entry links that were successfully deleted. */
-  deletedEntryLinks?: string | undefined;
+  deletedEntryLinks?: bigint | undefined;
   /** Output only. The total number of entries that were created. */
-  createdEntries?: string | undefined;
+  createdEntries?: bigint | undefined;
   /** Output only. The total number of entry links that were left unchanged. */
-  unchangedEntryLinks?: string | undefined;
+  unchangedEntryLinks?: bigint | undefined;
   /** Output only. The time when the status was updated. */
   updateTime?: string | undefined;
 }
@@ -3236,7 +3237,7 @@ export interface GoogleCloudDataplexV1MetadataJobExportJobResult {
   /** Output only. The error message if the metadata export job failed. */
   errorMessage?: string | undefined;
   /** Output only. The number of entries that were exported. */
-  exportedEntries?: string | undefined;
+  exportedEntries?: bigint | undefined;
 }
 export type GoogleCloudDataplexV1MetadataJobImportJobSpecAspectSyncModeEnum =
   | "SYNC_MODE_UNSPECIFIED"
@@ -12922,22 +12923,22 @@ function __c91(j: number): any {
           uid: S.optional(S.String),
           createTime: S.optional(S.String),
           description: S.optional(S.String),
-          dataProfileResult: S.optional(__S(2969, __c92, 25)),
-          dataDocumentationSpec: S.optional(__S(2970, __c92, 26)),
+          dataProfileResult: S.optional(__S(2970, __c92, 26)),
+          dataDocumentationSpec: S.optional(__S(2971, __c92, 27)),
           executionIdentity: S.optional(__S(2918, __c91, 6)),
           data: S.optional(__S(2919, __c91, 7)),
           updateTime: S.optional(S.String),
           name: S.optional(S.String),
-          dataDocumentationResult: S.optional(__S(2984, __c93, 8)),
-          dataQualityRollupResult: S.optional(__S(2988, __c93, 12)),
-          dataDiscoveryResult: S.optional(__S(2991, __c93, 15)),
-          dataQualityRollupSpec: S.optional(__S(2993, __c93, 17)),
-          dataQualityResult: S.optional(__S(3007, __c93, 31)),
+          dataDocumentationResult: S.optional(__S(2985, __c93, 9)),
+          dataQualityRollupResult: S.optional(__S(2989, __c93, 13)),
+          dataDiscoveryResult: S.optional(__S(2992, __c93, 16)),
+          dataQualityRollupSpec: S.optional(__S(2994, __c93, 18)),
+          dataQualityResult: S.optional(__S(3008, __c94, 0)),
           type: S.optional(S.String),
-          dataQualitySpec: S.optional(__S(3012, __c94, 4)),
+          dataQualitySpec: S.optional(__S(3013, __c94, 5)),
           labels: S.optional(__S(6016, __c188, 0)),
-          unstructuredDataProfileSpec: S.optional(__S(3013, __c94, 5)),
-          unstructuredDataProfileResult: S.optional(__S(3027, __c94, 19)),
+          unstructuredDataProfileSpec: S.optional(__S(3014, __c94, 6)),
+          unstructuredDataProfileResult: S.optional(__S(3028, __c94, 20)),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataScan" });
   }
@@ -13047,7 +13048,7 @@ function __c92(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           ratio: S.optional(S.Number),
           value: S.optional(S.String),
         }),
@@ -13057,34 +13058,36 @@ function __c92(j: number): any {
     case 13:
       return S.Array(__S(2956, __c92, 12));
     case 14:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           standardDeviation: S.optional(S.Number),
-          max: S.optional(S.String),
-          min: S.optional(S.String),
+          max: S.optional(S.BigInt.pipe(T.BigIntString())),
+          min: S.optional(S.BigInt.pipe(T.BigIntString())),
           average: S.optional(S.Number),
-          quartiles: S.optional(__S(6048, __c189, 0)),
+          quartiles: S.optional(__S(2958, __c92, 14)),
         }),
       ).annotate({
         identifier: "GoogleCloudDataplexV1DataProfileResultProfileFieldProfileInfoIntegerFieldInfo",
       });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          minLength: S.optional(S.String),
+          minLength: S.optional(S.BigInt.pipe(T.BigIntString())),
           averageLength: S.optional(S.Number),
-          maxLength: S.optional(S.String),
+          maxLength: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleCloudDataplexV1DataProfileResultProfileFieldProfileInfoStringFieldInfo",
       });
-    case 16:
-      return S.Array(S.Number);
     case 17:
+      return S.Array(S.Number);
+    case 18:
       return S.suspend(() =>
         S.Struct({
           average: S.optional(S.Number),
-          quartiles: S.optional(__S(2960, __c92, 16)),
+          quartiles: S.optional(__S(2961, __c92, 17)),
           max: S.optional(S.Number),
           min: S.optional(S.Number),
           standardDeviation: S.optional(S.Number),
@@ -13092,41 +13095,41 @@ function __c92(j: number): any {
       ).annotate({
         identifier: "GoogleCloudDataplexV1DataProfileResultProfileFieldProfileInfoDoubleFieldInfo",
       });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           distinctRatio: S.optional(S.Number),
           topNValues: S.optional(__S(2957, __c92, 13)),
           nullRatio: S.optional(S.Number),
-          integerProfile: S.optional(__S(2958, __c92, 14)),
-          stringProfile: S.optional(__S(2959, __c92, 15)),
-          doubleProfile: S.optional(__S(2961, __c92, 17)),
+          integerProfile: S.optional(__S(2959, __c92, 15)),
+          stringProfile: S.optional(__S(2960, __c92, 16)),
+          doubleProfile: S.optional(__S(2962, __c92, 18)),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataProfileResultProfileFieldProfileInfo" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          profile: S.optional(__S(2962, __c92, 18)),
+          profile: S.optional(__S(2963, __c92, 19)),
           type: S.optional(S.String),
           mode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataProfileResultProfileField" });
-    case 20:
-      return S.Array(__S(2963, __c92, 19));
     case 21:
+      return S.Array(__S(2964, __c92, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2964, __c92, 20)),
+          fields: S.optional(__S(2965, __c92, 21)),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataProfileResultProfile" });
-    case 22:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           state: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataScanCatalogPublishingStatus" });
-    case 23:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           field: S.optional(S.String),
@@ -13134,23 +13137,23 @@ function __c92(j: number): any {
           start: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1ScannedDataIncrementalField" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          incrementalField: S.optional(__S(2967, __c92, 23)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDataplexV1ScannedData" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          rowCount: S.optional(S.String),
+          incrementalField: S.optional(__S(2968, __c92, 24)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDataplexV1ScannedData" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          rowCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           postScanActionsResult: S.optional(__S(2955, __c92, 11)),
-          profile: S.optional(__S(2965, __c92, 21)),
-          catalogPublishingStatus: S.optional(__S(2966, __c92, 22)),
-          scannedData: S.optional(__S(2968, __c92, 24)),
+          profile: S.optional(__S(2966, __c92, 22)),
+          catalogPublishingStatus: S.optional(__S(2967, __c92, 23)),
+          scannedData: S.optional(__S(2969, __c92, 25)),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataProfileResult" });
-    case 26:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           customInstructions: S.optional(S.String),
@@ -13159,7 +13162,7 @@ function __c92(j: number): any {
           generationScopes: S.optional(__S(2848, __c89, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataDocumentationSpec" });
-    case 27:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           sqlDialect: S.optional(S.String),
@@ -13167,9 +13170,9 @@ function __c92(j: number): any {
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataDocumentationResultQuery" });
-    case 28:
-      return S.Array(__S(2971, __c92, 27));
     case 29:
+      return S.Array(__S(2972, __c92, 28));
+    case 30:
       return S.suspend(() =>
         S.Struct({
           overview: S.optional(S.String),
@@ -13178,21 +13181,21 @@ function __c92(j: number): any {
       ).annotate({
         identifier: "GoogleCloudDataplexV1DataDocumentationResultDataProductResultAssetDescription",
       });
-    case 30:
-      return S.Array(__S(2973, __c92, 29));
     case 31:
-      return S.suspend(() =>
-        S.Struct({
-          queries: S.optional(__S(2972, __c92, 28)),
-          overview: S.optional(S.String),
-          assetDescriptions: S.optional(__S(2974, __c92, 30)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDataplexV1DataDocumentationResultDataProductResult" });
+      return S.Array(__S(2974, __c92, 30));
   }
 }
 function __c93(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          queries: S.optional(__S(2973, __c92, 29)),
+          overview: S.optional(S.String),
+          assetDescriptions: S.optional(__S(2975, __c92, 31)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDataplexV1DataDocumentationResultDataProductResult" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           tableFqn: S.optional(S.String),
@@ -13201,124 +13204,124 @@ function __c93(j: number): any {
       ).annotate({
         identifier: "GoogleCloudDataplexV1DataDocumentationResultSchemaRelationshipSchemaPaths",
       });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          rightSchemaPaths: S.optional(__S(2976, __c93, 0)),
+          rightSchemaPaths: S.optional(__S(2977, __c93, 1)),
           sources: S.optional(__S(2848, __c89, 0)),
-          leftSchemaPaths: S.optional(__S(2976, __c93, 0)),
+          leftSchemaPaths: S.optional(__S(2977, __c93, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataDocumentationResultSchemaRelationship" });
-    case 2:
-      return S.Array(__S(2977, __c93, 1));
     case 3:
+      return S.Array(__S(2978, __c93, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          schemaRelationships: S.optional(__S(2978, __c93, 2)),
-          queries: S.optional(__S(2972, __c92, 28)),
+          schemaRelationships: S.optional(__S(2979, __c93, 3)),
+          queries: S.optional(__S(2973, __c92, 29)),
           overview: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataDocumentationResultDatasetResult" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           description: S.optional(S.String),
-          fields: S.optional(S.suspend(() => __S(2981, __c93, 5))),
+          fields: S.optional(S.suspend(() => __S(2982, __c93, 6))),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataDocumentationResultField" });
-    case 5:
-      return S.Array(__S(2980, __c93, 4));
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(__S(2981, __c93, 5)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDataplexV1DataDocumentationResultSchema" });
+      return S.Array(__S(2981, __c93, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          queries: S.optional(__S(2972, __c92, 28)),
-          overview: S.optional(S.String),
-          schema: S.optional(__S(2982, __c93, 6)),
+          fields: S.optional(__S(2982, __c93, 6)),
         }),
-      ).annotate({ identifier: "GoogleCloudDataplexV1DataDocumentationResultTableResult" });
+      ).annotate({ identifier: "GoogleCloudDataplexV1DataDocumentationResultSchema" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          dataProductResult: S.optional(__S(2975, __c92, 31)),
-          datasetResult: S.optional(__S(2979, __c93, 3)),
-          tableResult: S.optional(__S(2983, __c93, 7)),
+          name: S.optional(S.String),
+          queries: S.optional(__S(2973, __c92, 29)),
+          overview: S.optional(S.String),
+          schema: S.optional(__S(2983, __c93, 7)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDataplexV1DataDocumentationResultTableResult" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          dataProductResult: S.optional(__S(2976, __c93, 0)),
+          datasetResult: S.optional(__S(2980, __c93, 4)),
+          tableResult: S.optional(__S(2984, __c93, 8)),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataDocumentationResult" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           threshold: S.optional(S.Number),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataQualityRollupDimensionThreshold" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           passed: S.optional(S.Boolean),
-          dimension: S.optional(__S(2985, __c93, 9)),
+          dimension: S.optional(__S(2986, __c93, 10)),
           score: S.optional(S.Number),
           evaluatedAssetCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataQualityRollupDimensionResult" });
-    case 11:
-      return S.Array(__S(2986, __c93, 10));
     case 12:
+      return S.Array(__S(2987, __c93, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          catalogPublishingStatus: S.optional(__S(2966, __c92, 22)),
+          catalogPublishingStatus: S.optional(__S(2967, __c92, 23)),
           score: S.optional(S.Number),
-          dimensionResults: S.optional(__S(2987, __c93, 11)),
+          dimensionResults: S.optional(__S(2988, __c93, 12)),
           passed: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataQualityRollupResult" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           filesExcluded: S.optional(S.Number),
           filesetsUpdated: S.optional(S.Number),
           tablesUpdated: S.optional(S.Number),
           tablesCreated: S.optional(S.Number),
-          dataProcessedBytes: S.optional(S.String),
+          dataProcessedBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           filesetsCreated: S.optional(S.Number),
           scannedFileCount: S.optional(S.Number),
           tablesDeleted: S.optional(S.Number),
           filesetsDeleted: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataDiscoveryResultScanStatistics" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           location: S.optional(S.String),
           dataset: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataDiscoveryResultBigQueryPublishing" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          scanStatistics: S.optional(__S(2989, __c93, 13)),
-          bigqueryPublishing: S.optional(__S(2990, __c93, 14)),
+          scanStatistics: S.optional(__S(2990, __c93, 14)),
+          bigqueryPublishing: S.optional(__S(2991, __c93, 15)),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataDiscoveryResult" });
-    case 16:
-      return S.Array(__S(2985, __c93, 9));
     case 17:
+      return S.Array(__S(2986, __c93, 10));
+    case 18:
       return S.suspend(() =>
         S.Struct({
           overallScoreThreshold: S.optional(S.Number),
           catalogPublishingEnabled: S.optional(S.Boolean),
-          dimensionThresholds: S.optional(__S(2992, __c93, 16)),
+          dimensionThresholds: S.optional(__S(2993, __c93, 17)),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataQualityRollupSpec" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           dimension: S.optional(__S(6080, __c190, 0)),
@@ -13326,20 +13329,20 @@ function __c93(j: number): any {
           score: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataQualityDimensionResult" });
-    case 19:
-      return S.Array(__S(2994, __c93, 18));
     case 20:
+      return S.Array(__S(2995, __c93, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           score: S.optional(S.Number),
-          dimensions: S.optional(__S(2995, __c93, 19)),
+          dimensions: S.optional(__S(2996, __c93, 20)),
           column: S.optional(S.String),
           passed: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataQualityColumnResult" });
-    case 21:
-      return S.Array(__S(2996, __c93, 20));
     case 22:
+      return S.Array(__S(2997, __c93, 21));
+    case 23:
       return S.suspend(() =>
         S.Struct({
           dataIntermediateTable: S.optional(S.String),
@@ -13350,7 +13353,7 @@ function __c93(j: number): any {
       ).annotate({
         identifier: "GoogleCloudDataplexV1DataQualityResultAnomalyDetectionGeneratedAssets",
       });
-    case 23:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(S.String),
@@ -13358,33 +13361,33 @@ function __c93(j: number): any {
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataQualityRuleResultDebugQueryResult" });
-    case 24:
-      return S.Array(__S(2999, __c93, 23));
     case 25:
+      return S.Array(__S(3000, __c93, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(3000, __c93, 24)),
+          results: S.optional(__S(3001, __c93, 25)),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataQualityRuleResultDebugQueryResultSet" });
-    case 26:
-      return S.Array(__S(3001, __c93, 25));
     case 27:
+      return S.Array(__S(3002, __c93, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
           failingRowsQuery: S.optional(S.String),
-          evaluatedCount: S.optional(S.String),
+          evaluatedCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           passed: S.optional(S.Boolean),
-          nullCount: S.optional(S.String),
-          assertionRowCount: S.optional(S.String),
-          debugQueriesResultSets: S.optional(__S(3002, __c93, 26)),
-          passedCount: S.optional(S.String),
+          nullCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          assertionRowCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          debugQueriesResultSets: S.optional(__S(3003, __c93, 27)),
+          passedCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           passRatio: S.optional(S.Number),
           rule: S.optional(__S(2901, __c90, 21)),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataQualityRuleResult" });
-    case 28:
-      return S.Array(__S(3003, __c93, 27));
     case 29:
+      return S.Array(__S(3004, __c93, 28));
+    case 30:
       return S.suspend(() =>
         S.Struct({
           state: S.optional(S.String),
@@ -13394,27 +13397,12 @@ function __c93(j: number): any {
         identifier:
           "GoogleCloudDataplexV1DataQualityResultPostScanActionsResultBigQueryExportResult",
       });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          bigqueryExportResult: S.optional(__S(3005, __c93, 29)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDataplexV1DataQualityResultPostScanActionsResult" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          scannedData: S.optional(__S(2968, __c92, 24)),
-          columns: S.optional(__S(2997, __c93, 21)),
-          catalogPublishingStatus: S.optional(__S(2966, __c92, 22)),
-          anomalyDetectionGeneratedAssets: S.optional(__S(2998, __c93, 22)),
-          rules: S.optional(__S(3004, __c93, 28)),
-          dimensions: S.optional(__S(2995, __c93, 19)),
-          passed: S.optional(S.Boolean),
-          rowCount: S.optional(S.String),
-          score: S.optional(S.Number),
-          postScanActionsResult: S.optional(__S(3006, __c93, 30)),
+          bigqueryExportResult: S.optional(__S(3006, __c93, 30)),
         }),
-      ).annotate({ identifier: "GoogleCloudDataplexV1DataQualityResult" });
+      ).annotate({ identifier: "GoogleCloudDataplexV1DataQualityResultPostScanActionsResult" });
   }
 }
 function __c94(j: number): any {
@@ -13422,10 +13410,25 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          scannedData: S.optional(__S(2969, __c92, 25)),
+          columns: S.optional(__S(2998, __c93, 22)),
+          catalogPublishingStatus: S.optional(__S(2967, __c92, 23)),
+          anomalyDetectionGeneratedAssets: S.optional(__S(2999, __c93, 23)),
+          rules: S.optional(__S(3005, __c93, 29)),
+          dimensions: S.optional(__S(2996, __c93, 20)),
+          passed: S.optional(S.Boolean),
+          rowCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          score: S.optional(S.Number),
+          postScanActionsResult: S.optional(__S(3007, __c93, 31)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDataplexV1DataQualityResult" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           emails: S.optional(__S(6048, __c189, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataQualitySpecPostScanActionsRecipients" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           scoreThreshold: S.optional(S.Number),
@@ -13433,28 +13436,28 @@ function __c94(j: number): any {
       ).annotate({
         identifier: "GoogleCloudDataplexV1DataQualitySpecPostScanActionsScoreThresholdTrigger",
       });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          recipients: S.optional(__S(3008, __c94, 0)),
+          recipients: S.optional(__S(3009, __c94, 1)),
           jobFailureTrigger: S.optional(__S(7040, __c220, 0)),
           jobEndTrigger: S.optional(__S(7040, __c220, 0)),
-          scoreThresholdTrigger: S.optional(__S(3009, __c94, 1)),
+          scoreThresholdTrigger: S.optional(__S(3010, __c94, 2)),
         }),
       ).annotate({
         identifier: "GoogleCloudDataplexV1DataQualitySpecPostScanActionsNotificationReport",
       });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          notificationReport: S.optional(__S(3010, __c94, 2)),
-          bigqueryExport: S.optional(__S(2945, __c92, 1)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDataplexV1DataQualitySpecPostScanActions" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          postScanActions: S.optional(__S(3011, __c94, 3)),
+          notificationReport: S.optional(__S(3011, __c94, 3)),
+          bigqueryExport: S.optional(__S(2945, __c92, 1)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDataplexV1DataQualitySpecPostScanActions" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          postScanActions: S.optional(__S(3012, __c94, 4)),
           rowFilter: S.optional(S.String),
           samplingPercent: S.optional(S.Number),
           rules: S.optional(__S(2902, __c90, 22)),
@@ -13463,7 +13466,7 @@ function __c94(j: number): any {
           enableCatalogBasedRules: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataQualitySpec" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           globalEndpointEnabled: S.optional(S.Boolean),
@@ -13471,91 +13474,91 @@ function __c94(j: number): any {
           graphProfilePublishingEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1UnstructuredDataProfileSpec" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           normalization: S.optional(S.String),
           synthesis: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1GraphProfileFieldExtractionHints" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           mode: S.optional(S.String),
           dataType: S.optional(S.String),
           metadataType: S.optional(S.String),
           name: S.optional(S.String),
-          fields: S.optional(S.suspend(() => __S(3016, __c94, 8))),
-          extractionHints: S.optional(__S(3014, __c94, 6)),
+          fields: S.optional(S.suspend(() => __S(3017, __c94, 9))),
+          extractionHints: S.optional(__S(3015, __c94, 7)),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1GraphProfileField" });
-    case 8:
-      return S.Array(__S(3015, __c94, 7));
     case 9:
+      return S.Array(__S(3016, __c94, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           cardinality: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1GraphProfileNodeTypeExtractionHints" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           primaryKeys: S.optional(__S(6048, __c189, 0)),
-          fields: S.optional(__S(3016, __c94, 8)),
+          fields: S.optional(__S(3017, __c94, 9)),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          extractionHints: S.optional(__S(3017, __c94, 9)),
+          extractionHints: S.optional(__S(3018, __c94, 10)),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1GraphProfileNodeType" });
-    case 11:
-      return S.Array(__S(3018, __c94, 10));
     case 12:
+      return S.Array(__S(3019, __c94, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           field: S.optional(S.String),
           referencedField: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1GraphProfileEdgeTypeForeignKeyFieldMapping" });
-    case 13:
-      return S.Array(__S(3020, __c94, 12));
     case 14:
+      return S.Array(__S(3021, __c94, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
           referencedNodeType: S.optional(S.String),
-          fieldMappings: S.optional(__S(3021, __c94, 13)),
+          fieldMappings: S.optional(__S(3022, __c94, 14)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1GraphProfileEdgeTypeForeignKey" });
-    case 15:
-      return S.Array(__S(3022, __c94, 14));
     case 16:
+      return S.Array(__S(3023, __c94, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          extractionHints: S.optional(__S(3017, __c94, 9)),
+          extractionHints: S.optional(__S(3018, __c94, 10)),
           description: S.optional(S.String),
           name: S.optional(S.String),
           sourceNodeType: S.optional(S.String),
-          foreignKeys: S.optional(__S(3023, __c94, 15)),
-          fields: S.optional(__S(3016, __c94, 8)),
+          foreignKeys: S.optional(__S(3024, __c94, 16)),
+          fields: S.optional(__S(3017, __c94, 9)),
           targetNodeType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1GraphProfileEdgeType" });
-    case 17:
-      return S.Array(__S(3024, __c94, 16));
     case 18:
-      return S.suspend(() =>
-        S.Struct({
-          nodeTypes: S.optional(__S(3019, __c94, 11)),
-          edgeTypes: S.optional(__S(3025, __c94, 17)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDataplexV1GraphProfile" });
+      return S.Array(__S(3025, __c94, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
+          nodeTypes: S.optional(__S(3020, __c94, 12)),
+          edgeTypes: S.optional(__S(3026, __c94, 18)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDataplexV1GraphProfile" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
           description: S.optional(S.String),
-          graphProfile: S.optional(__S(3026, __c94, 18)),
+          graphProfile: S.optional(__S(3027, __c94, 19)),
           partialFailureMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1UnstructuredDataProfileResult" });
@@ -15225,10 +15228,10 @@ function __c166(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tables: S.optional(S.String),
-          dataSize: S.optional(S.String),
-          filesets: S.optional(S.String),
-          dataItems: S.optional(S.String),
+          tables: S.optional(S.BigInt.pipe(T.BigIntString())),
+          dataSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          filesets: S.optional(S.BigInt.pipe(T.BigIntString())),
+          dataItems: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1AssetDiscoveryStatusStats" });
     case 1:
@@ -15569,14 +15572,14 @@ function __c174(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          recreatedEntries: S.optional(S.String),
-          unchangedEntries: S.optional(S.String),
-          deletedEntries: S.optional(S.String),
-          createdEntryLinks: S.optional(S.String),
-          updatedEntries: S.optional(S.String),
-          deletedEntryLinks: S.optional(S.String),
-          createdEntries: S.optional(S.String),
-          unchangedEntryLinks: S.optional(S.String),
+          recreatedEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          unchangedEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          deletedEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          createdEntryLinks: S.optional(S.BigInt.pipe(T.BigIntString())),
+          updatedEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          deletedEntryLinks: S.optional(S.BigInt.pipe(T.BigIntString())),
+          createdEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          unchangedEntryLinks: S.optional(S.BigInt.pipe(T.BigIntString())),
           updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1MetadataJobImportJobResult" });
@@ -15601,7 +15604,7 @@ function __c174(j: number): any {
       return S.suspend(() =>
         S.Struct({
           errorMessage: S.optional(S.String),
-          exportedEntries: S.optional(S.String),
+          exportedEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1MetadataJobExportJobResult" });
     case 5:
@@ -17241,23 +17244,23 @@ function __c259(j: number): any {
           startTime: S.optional(S.String),
           uid: S.optional(S.String),
           endTime: S.optional(S.String),
-          dataDiscoveryResult: S.optional(__S(2991, __c93, 15)),
-          dataQualitySpec: S.optional(__S(3012, __c94, 4)),
-          dataDocumentationResult: S.optional(__S(2984, __c93, 8)),
-          dataQualityRollupResult: S.optional(__S(2988, __c93, 12)),
+          dataDiscoveryResult: S.optional(__S(2992, __c93, 16)),
+          dataQualitySpec: S.optional(__S(3013, __c94, 5)),
+          dataDocumentationResult: S.optional(__S(2985, __c93, 9)),
+          dataQualityRollupResult: S.optional(__S(2989, __c93, 13)),
           partialFailureMessage: S.optional(S.String),
-          dataQualityRollupSpec: S.optional(__S(2993, __c93, 17)),
-          dataProfileResult: S.optional(__S(2969, __c92, 25)),
+          dataQualityRollupSpec: S.optional(__S(2994, __c93, 18)),
+          dataProfileResult: S.optional(__S(2970, __c92, 26)),
           type: S.optional(S.String),
           message: S.optional(S.String),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
-          dataDocumentationSpec: S.optional(__S(2970, __c92, 26)),
+          dataDocumentationSpec: S.optional(__S(2971, __c92, 27)),
           dataProfileSpec: S.optional(__S(2947, __c92, 3)),
-          dataQualityResult: S.optional(__S(3007, __c93, 31)),
+          dataQualityResult: S.optional(__S(3008, __c94, 0)),
           state: S.optional(S.String),
-          unstructuredDataProfileResult: S.optional(__S(3027, __c94, 19)),
-          unstructuredDataProfileSpec: S.optional(__S(3013, __c94, 5)),
+          unstructuredDataProfileResult: S.optional(__S(3028, __c94, 20)),
+          unstructuredDataProfileSpec: S.optional(__S(3014, __c94, 6)),
         }),
       ).annotate({ identifier: "GoogleCloudDataplexV1DataScanJob" });
   }

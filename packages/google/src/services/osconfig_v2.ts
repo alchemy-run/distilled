@@ -191,14 +191,14 @@ export interface GoogleCloudOsconfigV2_PolicyOrchestrator_IterationState {
   /** Output only. Unique identifier of the iteration. */
   iterationId?: string | undefined;
   /** Output only. Number of orchestration actions which failed so far. For more details, query the Cloud Logs. */
-  failedActions?: string | undefined;
+  failedActions?: bigint | undefined;
   /** Output only. State of the iteration. */
   state?:
     | GoogleCloudOsconfigV2_PolicyOrchestrator_IterationStateStateEnum
     | (string & {})
     | undefined;
   /** Output only. Overall number of actions done by the orchestrator so far. */
-  performedActions?: string | undefined;
+  performedActions?: bigint | undefined;
   /** Output only. Finish time of the wave iteration. */
   finishTime?: string | undefined;
   /** Output only. An estimated percentage of the progress. Number between 0 and 100. */
@@ -310,7 +310,7 @@ export interface OSPolicyResourceFileGcs {
   /** Required. Name of the Cloud Storage object. */
   object?: string | undefined;
   /** Generation number of the Cloud Storage object. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
 }
 /** A remote or local file. */
 export interface OSPolicyResourceFile {
@@ -2103,9 +2103,9 @@ function __c32(j: number): any {
         S.Struct({
           startTime: S.optional(S.String),
           iterationId: S.optional(S.String),
-          failedActions: S.optional(S.String),
+          failedActions: S.optional(S.BigInt.pipe(T.BigIntString())),
           state: S.optional(S.String),
-          performedActions: S.optional(S.String),
+          performedActions: S.optional(S.BigInt.pipe(T.BigIntString())),
           finishTime: S.optional(S.String),
           progress: S.optional(S.Number),
           error: S.optional(__S(930, __c29, 2)),
@@ -2209,7 +2209,7 @@ function __c32(j: number): any {
         S.Struct({
           bucket: S.optional(S.String),
           object: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "OSPolicyResourceFileGcs" });
     case 19:

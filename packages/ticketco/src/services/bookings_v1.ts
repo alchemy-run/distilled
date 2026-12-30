@@ -44,6 +44,25 @@ export class BadRequest
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export class Forbidden
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<Forbidden>()("Forbidden", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(3, __c0, 3)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withAuthError),
+    [{ status: 403 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: JsonApiErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<NotFound>()("NotFound", {
@@ -132,6 +151,44 @@ export interface BookingData {
 export interface Booking {
   data?: BookingData | undefined;
 }
+export interface GetProfileInvitationEligibilityRequest {
+  account_id: string;
+  reservation_uuid: string;
+}
+export type GetProfileInvitationEligibilityResponseDataType = "profile_invitation";
+export interface GetProfileInvitationEligibilityResponseDataAttributes {
+  eligible: boolean;
+}
+export interface GetProfileInvitationEligibilityResponseData {
+  id: string;
+  type: GetProfileInvitationEligibilityResponseDataType;
+  attributes: GetProfileInvitationEligibilityResponseDataAttributes;
+}
+export interface GetProfileInvitationEligibilityResponse {
+  data: GetProfileInvitationEligibilityResponseData;
+}
+export interface PrepareProfileInvitationRequest {
+  account_id: string;
+  reservation_uuid: string;
+}
+export type PrepareProfileInvitationResponseDataType = "profile_invitation";
+export interface PrepareProfileInvitationResponseDataAttributesCase0 {
+  eligible: boolean;
+  registration_url: string;
+}
+export type PrepareProfileInvitationResponseDataAttributesCase1 =
+  GetProfileInvitationEligibilityResponseDataAttributes;
+export type PrepareProfileInvitationResponseDataAttributes =
+  | PrepareProfileInvitationResponseDataAttributesCase0
+  | GetProfileInvitationEligibilityResponseDataAttributes;
+export interface PrepareProfileInvitationResponseData {
+  id: string;
+  type: PrepareProfileInvitationResponseDataType;
+  attributes: PrepareProfileInvitationResponseDataAttributes;
+}
+export interface PrepareProfileInvitationResponse {
+  data: PrepareProfileInvitationResponseData;
+}
 export type RefundBookingRequestDataType = "refund";
 export type RefundBookingRequestDataAttributesItemsIdsList = Array<string>;
 export interface RefundBookingRequestDataAttributes {
@@ -194,6 +251,43 @@ export const getBooking: API.OperationMethod<
   span: "GetBooking",
 }));
 
+export type GetProfileInvitationEligibilityError = Forbidden | NotFound | TicketCoOpError;
+/** Check whether to offer profile registration for a paid guest booking Web Shop must verify checkout ownership before calling. Check eligibility before asking the buyer. This read-only call returns the booking UUID and data.attributes.eligible. It never creates a profile or link. If eligible, ask the buyer. Stop on dismissal and call POST prepare only after acceptance. */
+export const getProfileInvitationEligibility: API.OperationMethod<
+  GetProfileInvitationEligibilityRequest,
+  GetProfileInvitationEligibilityResponse,
+  GetProfileInvitationEligibilityError,
+  TicketCoOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<GetProfileInvitationEligibilityRequest>,
+  output: __S(27, __c3, 3) as any as S.Schema<GetProfileInvitationEligibilityResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: TicketCoServiceErrors,
+  protocol: TicketCoProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetProfileInvitationEligibility",
+}));
+
+export type PrepareProfileInvitationError = Forbidden | NotFound | TicketCoOpError;
+/** Prepare a profile registration link for a paid guest order Web Shop must verify checkout ownership before calling with the account and booking UUID. Call only after the buyer accepts. No request body is required. Preparation rechecks eligibility. If data.attributes.eligible is false, stop. Otherwise use data.attributes.registration_url. Preparation does not send an invitation email. This endpoint does not recover an existing pending invitation: a repeated call or a lost response can leave the buyer without a link. Do not retry an uncertain create. */
+export const prepareProfileInvitation: API.OperationMethod<
+  PrepareProfileInvitationRequest,
+  PrepareProfileInvitationResponse,
+  PrepareProfileInvitationError,
+  TicketCoOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c4, 0) as any as S.Schema<PrepareProfileInvitationRequest>,
+  output: __S(34, __c4, 2) as any as S.Schema<PrepareProfileInvitationResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: TicketCoServiceErrors,
+  protocol: TicketCoProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PrepareProfileInvitation",
+  retryPolicy: { maxAttempts: 1 },
+}));
+
 export type RefundBookingError = BadRequest | NotFound | UnprocessableEntity | TicketCoOpError;
 /** Refund booking Refunds the named tickets of a paid booking. This is the one call for a ticket refund. When the Payment Service holds the booking's payment, CORE cancels the tickets and sends their card amount back itself; do not call the Payment Service refund for them. The outcome of the money comes as `payment.refunded` or `payment.refund_failed` with CORE's refund id in `core_refund_uuid`; the answer carries the same id as `refund_id` on every refunded ticket. When the booking was paid at the caller's own payment provider, the caller refunds the money first and this call only cancels the tickets. A repeated call for tickets already refunded, or under refund, answers the booking again and moves no money. A 422 `BOOKING_1005` means the payment provider refused the refund after the tickets were cancelled: the tickets stay cancelled and the same call sends the money again. A 503 `BOOKING_1004` means nothing was changed; send the call again. */
 export const refundBooking: API.OperationMethod<
@@ -202,7 +296,7 @@ export const refundBooking: API.OperationMethod<
   RefundBookingError,
   TicketCoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27, __c3, 3) as any as S.Schema<RefundBookingRequest>,
+  input: __S(43, __c5, 3) as any as S.Schema<RefundBookingRequest>,
   output: __S(23, __c2, 7) as any as S.Schema<Booking>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: TicketCoServiceErrors,
@@ -320,19 +414,87 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          account_id: S.String.pipe(T.Label()),
+          reservation_uuid: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/bookings/v1/{account_id}/{reservation_uuid}/profile-invitation/eligibility",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetProfileInvitationEligibilityRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          eligible: S.Boolean,
+        }),
+      ).annotate({ identifier: "GetProfileInvitationEligibilityResponseDataAttributes" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          type: S.String,
+          attributes: __S(25, __c3, 1),
+        }),
+      ).annotate({ identifier: "GetProfileInvitationEligibilityResponseData" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(26, __c3, 2),
+        }),
+      ).annotate({ identifier: "GetProfileInvitationEligibilityResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          account_id: S.String.pipe(T.Label()),
+          reservation_uuid: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/bookings/v1/{account_id}/{reservation_uuid}/profile-invitation/prepare",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PrepareProfileInvitationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          type: S.String,
+          attributes: S.Unknown,
+        }),
+      ).annotate({ identifier: "PrepareProfileInvitationResponseData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(33, __c4, 1),
+        }),
+      ).annotate({ identifier: "PrepareProfileInvitationResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
           reason: S.String,
-          items_ids: __S(24, __c3, 0),
+          items_ids: __S(40, __c5, 0),
         }),
       ).annotate({ identifier: "RefundBookingRequestDataAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          attributes: __S(25, __c3, 1),
+          attributes: __S(41, __c5, 1),
         }),
       ).annotate({ identifier: "RefundBookingRequestData" });
     case 3:
@@ -340,7 +502,7 @@ function __c3(j: number): any {
         S.Struct({
           account_id: S.String.pipe(T.Label()),
           reservation_uuid: S.String.pipe(T.Label()),
-          data: __S(26, __c3, 2),
+          data: __S(42, __c5, 2),
         }).pipe(
           T.Http({
             method: "PUT",

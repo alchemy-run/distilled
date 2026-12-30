@@ -259,7 +259,7 @@ export type AutomaticUpdatePolicy = AbortFunctionUpgradeRequest;
 /** Location of the source in an archive file in Google Cloud Storage. */
 export interface StorageSource {
   /** Google Cloud Storage generation for the object. If the generation is omitted, the latest generation will be used. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Google Cloud Storage bucket containing the source (see [Bucket Name Requirements](https://cloud.google.com/storage/docs/bucket-naming#requirements)). */
   bucket?: string | undefined;
   /** Google Cloud Storage object containing the source. This object must be a gzipped archive file (`.tar.gz`) containing source to build. */
@@ -1887,7 +1887,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           bucket: S.optional(S.String),
           object: S.optional(S.String),
           sourceUploadUrl: S.optional(S.String),
