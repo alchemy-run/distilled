@@ -1002,6 +1002,8 @@ export interface OutboundProxySettings {
   credentials_secret?: string | null | undefined;
   /** Sends the sandbox's identity token to the proxy on every `CONNECT`, in the `Daytona-Identity-Token` header, with the proxy URL's origin as the token's audience. Requires an `https` proxy and permission to read the project's secrets, except when a policy update keeps `identity` and the `url` the current policy already has. Defaults to `false`. */
   identity?: boolean | undefined;
+  /** Sends every outbound TCP connection of the sandbox through the proxy, not only HTTP and HTTPS, so SSH, Git over SSH and database clients work without a proxy setting. macOS sandboxes only. Defaults to `false`. The proxy receives `CONNECT` with the hostname and port the client asked for. Everything the proxy can't carry is blocked, including UDP. DNS lookups in the sandbox return stand-in addresses, and the proxy resolves the real ones. `block_all` may be omitted; `false`, `allow_domains` and a non-empty `allow_cidrs` or `passthrough_domains` are rejected. Turning it on in a running sandbox ends its open connections. Ports 80 and 443 carry only HTTP and TLS with a server name, respectively. SSH on port 443 closes. The sandbox needs a reserved Mac that supports transparent TCP and cannot have volumes. These limits also apply to copies of disks that have received stand-in addresses, even after opting out. To turn the option off and still block direct connections, keep `block_all: true` in the replacement policy. Omitting both opens direct access. With `identity`, every connection closes if only the sandbox's `ca_certificates` verify the proxy's certificate, because such a proxy never gets the identity token. */
+  transparent_tcp?: boolean | undefined;
   /** The proxy URL: `http://` or `https://`, a host, and an optional port (default 80 for `http`, 443 for `https`). It must not contain credentials, a path other than `/`, a query, or a fragment. A host that is an IP address in a private or reserved range is rejected. `https` is required when `credentials_secret` is set. */
   url: string;
 }
@@ -1012,9 +1014,9 @@ export interface SetSandboxNetworkPolicyRequest {
   allow_cidrs?: SetSandboxNetworkPolicyRequestAllowCidrsList | undefined;
   /** ASCII hostnames (at least two LDH labels) or leading `*.` wildcards, lowercased, with one trailing dot removed and duplicates removed in input order. Null means domain filtering is not configured; a non-null list implies `block_all: true` when that field is omitted or null. */
   allow_domains?: SetSandboxNetworkPolicyRequestAllowDomainsList | null | undefined;
-  /** Default-deny toggle. With a non-null `allow_domains`, omitted or null normalizes to `true`, and an explicit `false` is rejected with `400 NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL`. With `allow_domains` null, omitted or null normalizes to `false`. */
+  /** Default-deny toggle. With a non-null `allow_domains`, omitted or null normalizes to `true`, and an explicit `false` is rejected with `400 NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL`. With `outbound_proxy.transparent_tcp`, omitted or null normalizes to `true` too, and an explicit `false` is rejected with `400 BAD_REQUEST`. Otherwise, omitted or null normalizes to `false`. */
   block_all?: boolean | null | undefined;
-  /** Sends the sandbox's web egress through this HTTP or HTTPS forward proxy. Omitted or null means egress is not proxied. Combines with every other rule in the policy; destinations inside `allow_cidrs` are still reached directly. */
+  /** Sends the sandbox's web egress through this HTTP or HTTPS forward proxy. Omitted or null means egress is not proxied. Combines with every other rule in the policy; destinations inside `allow_cidrs` are still reached directly. With `transparent_tcp` it can't be combined with `allow_domains`, `allow_cidrs` or `passthrough_domains`. */
   outbound_proxy?: OutboundProxySettings | null | undefined;
   /** Domain entries from `allow_domains` whose TCP 443 connections are relayed by SNI without TLS termination. Each entry must also appear in `allow_domains`; a `*.` entry matches subdomains only, as it does there. Omitted or empty means every allowed domain is terminated. Passthrough does not inspect HTTP, so a destination that shares a TLS endpoint with other tenants can be used for domain fronting, and secrets are never substituted on these connections. An entry that overlaps the `allowed_domains` of a secret attached to the sandbox (`["*"]` overlaps every entry) is rejected. When no capacity in the region supports passthrough yet, the request is refused with `503`. */
   passthrough_domains?: SetSandboxNetworkPolicyRequestPassthroughDomainsList | undefined;
@@ -1067,7 +1069,7 @@ export interface CreateGpuSandboxRequest {
   env?: CreateGpuSandboxRequestEnvMap | undefined;
   /** Number of GPUs passed through to the sandbox's virtual machine. Each one is a whole card that no other sandbox uses. Must be 1 with `gpu_type` `gb10`, which takes a whole DGX Spark. */
   gpu: number;
-  /** The GPU type to run on, or several in order of preference. Absent means any type the platform offers by default. An unknown type is a 400 that lists the valid ones. `gb10` takes a whole DGX Spark (one container with its one GPU) and cannot be listed with other types. */
+  /** The GPU type to run on, or several in order of preference. Absent means any type the platform offers by default. An unknown type is a 400 that lists the valid ones. `gb10` takes a whole DGX Spark (one container with its one GPU) and cannot be listed with other types. Once it runs, the sandbox reports the machine's measured cores, memory and disk as its size; a value not measured stays the size it was created with. */
   gpu_type?: GpuTypeSelector | null | undefined;
   /** Key used to replay the same create operation safely. */
   idempotency_key?: string | null | undefined;
@@ -1208,7 +1210,7 @@ export interface CreateMacosSandboxRequest {
   ports?: CreateMacosSandboxRequestPortsList | undefined;
   /** The region to create the sandbox in. When omitted: the named reservation's region. Otherwise, when Macs are offered in exactly one region, that region; when they are offered in several, the project's or organization's default region if it is one of them, else `region_id` is required (`400 BAD_REQUEST`). With no Mac region offered, the project's default region, then the organization's, then `earth`. */
   region_id?: string | null | undefined;
-  /** Pass a reservation ID to use only that Mac. Pass `"new"` to buy a new reservation. If omitted, the API uses a reservation that fits or follows the organization's auto-reserve setting. An accepted create can wait for space until `create_timeout_seconds`. */
+  /** Pass a reservation ID to use only that Mac. Pass `"new"` to buy a new reservation. If omitted, the API uses a reservation that fits or follows the organization's auto-reserve setting. A sandbox with `outbound_proxy.transparent_tcp` or an image that used it requires an existing reservation. It cannot use `"new"` or auto-reserve. An accepted create can wait for space until `create_timeout_seconds`. */
   reservation?: string | null | undefined;
   /** Project secrets to attach. Each is a secret name, injected under an environment variable of the same name, or an object that names the variable: `{"name": "tenant-a-openai", "env": "OPENAI_API_KEY"}`. Secret values are used only for requests to their allowed hosts. */
   secrets?: CreateMacosSandboxRequestSecretsList | undefined;
@@ -1642,6 +1644,8 @@ export interface OutboundProxy {
   credentials_secret?: string | undefined;
   /** Whether the sandbox sends its identity token to the proxy; omitted when it does not. */
   identity?: boolean | undefined;
+  /** Whether every outbound TCP connection goes through the proxy; omitted when only web traffic does. */
+  transparent_tcp?: boolean | undefined;
   /** The proxy URL in normalized form: `<scheme>://<host>:<port>`, with the host lowercased, an IPv6 address in brackets, and the scheme's default port filled in. */
   url: string;
 }
@@ -1658,7 +1662,7 @@ export interface NetworkPolicyRules {
   outbound_proxy?: OutboundProxy | undefined;
   /** Allowed domains whose TCP 443 connections are relayed by SNI without TLS termination. Empty when every allowed domain is terminated. Passthrough does not inspect HTTP, so domain fronting on a shared TLS endpoint is possible, and secrets are never substituted on these connections. */
   passthrough_domains?: NetworkPolicyRulesPassthroughDomainsList | undefined;
-  /** Policy format version: `4` when `outbound_proxy.identity` is true, `3` when `outbound_proxy` is set otherwise, else `2`; `3` more (`7`, `6` or `5`) when `passthrough_domains` is not empty. */
+  /** Policy format version: `4` when `outbound_proxy.identity` is true, `3` when `outbound_proxy` is set otherwise, else `2`; `3` more (`7`, `6` or `5`) when `passthrough_domains` is not empty. `8` with `outbound_proxy.transparent_tcp`, `9` with it and `outbound_proxy.identity`. */
   version: number;
 }
 export interface NetworkPolicy {
@@ -2214,6 +2218,7 @@ export type ApiErrorCode =
   | "PLAN_CHANGE_PENDING"
   | "PLAN_MANAGED_BY_OPERATOR"
   | "PAYMENT_METHOD_REQUIRED"
+  | "UNPAID_INVOICES"
   | "BILLING_ACCOUNT_CONFLICT"
   | "UNKNOWN_PLAN"
   | "PLAN_REQUIRES_SALES"
@@ -3166,6 +3171,7 @@ export const setSandboxLabels: API.OperationMethod<
 
 export type SetSandboxNetworkPolicyError =
   | NetworkPolicyDomainsRequireBlockAll
+  | FeatureNotEnabled
   | NetworkPolicyTransitionInProgress
   | MacosOutboundProxyRemovalRequiresStop
   | StaleNetworkPolicyRevision
@@ -3186,6 +3192,7 @@ export const setSandboxNetworkPolicy: API.OperationMethod<
   output: __S(266, __c33, 2) as any as S.Schema<NetworkPolicy>,
   errors: [
     NetworkPolicyDomainsRequireBlockAll,
+    FeatureNotEnabled,
     NetworkPolicyTransitionInProgress,
     MacosOutboundProxyRemovalRequiresStop,
     StaleNetworkPolicyRevision,
@@ -3627,6 +3634,7 @@ function __c10(j: number): any {
         S.Struct({
           credentials_secret: S.optional(S.NullOr(S.String)),
           identity: S.optional(S.Boolean),
+          transparent_tcp: S.optional(S.Boolean),
           url: S.String,
         }),
       ).annotate({ identifier: "OutboundProxySettings" });
@@ -4075,6 +4083,7 @@ function __c33(j: number): any {
         S.Struct({
           credentials_secret: S.optional(S.String),
           identity: S.optional(S.Boolean),
+          transparent_tcp: S.optional(S.Boolean),
           url: S.String,
         }),
       ).annotate({ identifier: "OutboundProxy" });
