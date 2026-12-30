@@ -923,7 +923,7 @@ export interface CreateAttachmentUploadUrlRequest {
   /** The file's name, including its extension. */
   fileName: string;
 }
-/** The new attachment and the presigned URL to upload its file to. Upload the file with an HTTP @PUT@ request to @uploadUrl@, then attach it to a transaction. Mercury does not try to match the file to a transaction. */
+/** The new attachment and the presigned URL to upload its file to. Upload the file with an HTTP @PUT@ request to @uploadUrl@, then attach it to a transaction or pass @attachmentId@ when creating a reimbursement. Mercury does not try to match the file to a transaction. */
 export interface ApiV1AttachmentUploadUrlResponse {
   attachmentId: string;
   /** The presigned URL to upload the file to. */
@@ -2122,10 +2122,14 @@ export interface RecipientInviteApiResponse {
   requireTaxDocument: boolean;
   status: unknown;
 }
+/** Receipt files, in the order to show them: up to 10 `attachmentId` values from createAttachmentUploadUrl. Upload each file first. Omit for no attachments. */
+export type CreateReimbursementRequestAttachmentIdsList = Array<string>;
 export interface CreateReimbursementRequest {
   idempotencyKey?: string | undefined;
   /** The positive amount spent. */
   amount: number;
+  /** Receipt files, in the order to show them: up to 10 `attachmentId` values from createAttachmentUploadUrl. Upload each file first. Omit for no attachments. */
+  attachmentIds?: CreateReimbursementRequestAttachmentIdsList | null | undefined;
   categoryId?: string | null | undefined;
   currency: unknown;
   datePaidFor: unknown;
@@ -5950,7 +5954,7 @@ export type CreateAttachmentUploadUrlError =
   | Conflict
   | UnprocessableEntity
   | MercuryOpError;
-/** Request an attachment upload URL Request a presigned URL to upload a file, such as a receipt, to attach to a transaction. Upload the file with an HTTP PUT request to uploadUrl within five minutes, then attach it with attachUploadToTransaction. Mercury does not match the file to a transaction on its own. For 24 hours, a replay by the same member with the same Idempotency-Key and file name, ignoring any directories, returns the same attachment with a fresh upload URL, until the attachment is attached or deleted. The token needs the `transactions:update` scope or Read and Write access. */
+/** Request an attachment upload URL Request a presigned URL to upload a file, such as a receipt, to attach to a transaction or a reimbursement. Upload the file with an HTTP PUT request to uploadUrl within five minutes, then attach it to a transaction with attachUploadToTransaction or pass attachmentId in attachmentIds when calling createReimbursement. Mercury does not match the file to a transaction on its own. For 24 hours, a replay by the same member with the same Idempotency-Key and file name, ignoring any directories, returns the same attachment with a fresh upload URL, until the attachment is attached to a transaction or deleted. The token needs the `transactions:update` scope or Read and Write access. */
 export const createAttachmentUploadUrl: API.OperationMethod<
   CreateAttachmentUploadUrlRequest,
   ApiV1AttachmentUploadUrlResponse,
@@ -6309,8 +6313,14 @@ export const createRecipientInvite: API.OperationMethod<
   span: "CreateRecipientInvite",
 }));
 
-export type CreateReimbursementError = BadRequest | MercuryOpError;
-/** Create a reimbursement Submit a new reimbursement as the token's user. Only that user can edit or cancel it. Returns the new reimbursement id. */
+export type CreateReimbursementError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | MercuryOpError;
+/** Create a reimbursement Submit a new reimbursement as the token's user. Only that user can edit or cancel it. Returns the new reimbursement id. To attach receipts, request an upload URL for each file with createAttachmentUploadUrl (which requires the `transactions:update` scope or Read and Write access), upload the file, then pass each `attachmentId` in `attachmentIds`. An organization's policy can require a receipt and block a reimbursement without one with a 422. */
 export const createReimbursement: API.OperationMethod<
   CreateReimbursementRequest,
   ApiV1CreateReimbursementResponse,
@@ -6319,7 +6329,7 @@ export const createReimbursement: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4736, __c148, 0) as any as S.Schema<CreateReimbursementRequest>,
   output: __S(4000, __c125, 0) as any as S.Schema<ApiV1CreateReimbursementResponse>,
-  errors: [BadRequest],
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
   retry: Retry.Retry,
@@ -8639,7 +8649,7 @@ export const updateRecipient: API.OperationMethod<
 }));
 
 export type UpdateReimbursementError = BadRequest | NotFound | MercuryOpError;
-/** Update a reimbursement Replace the fields of an existing reimbursement. Only reimbursements still in review can be edited. */
+/** Update a reimbursement Replace the fields of an existing reimbursement. Only reimbursements still in review can be edited. Existing attachments are kept. */
 export const updateReimbursement: API.OperationMethod<
   UpdateReimbursementRequest,
   ApiV1CreateReimbursementResponse,
@@ -12169,6 +12179,7 @@ function __c148(j: number): any {
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
           amount: S.Number,
+          attachmentIds: S.optional(S.NullOr(__S(6816, __c213, 0))),
           categoryId: S.optional(S.NullOr(S.String)),
           currency: S.Unknown,
           datePaidFor: S.Unknown,
