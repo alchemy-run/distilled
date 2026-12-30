@@ -190,7 +190,13 @@ export interface AttributionSpec {
 }
 export type AdAccountAttributionSpecList = Array<AttributionSpec>;
 export type AdAccountBrandSafetyContentFilterLevelsList = Array<string>;
+export type CollaborativeAdsShareSettingsAdditionalUtmParamsItemMap = {
+  [key: string]: string | undefined;
+};
+export type CollaborativeAdsShareSettingsAdditionalUtmParamsList =
+  Array<CollaborativeAdsShareSettingsAdditionalUtmParamsItemMap>;
 export interface CollaborativeAdsShareSettings {
+  additional_utm_params?: CollaborativeAdsShareSettingsAdditionalUtmParamsList | undefined;
   agency_business?: Business | undefined;
   id?: string | undefined;
   product_catalog_proxy_id?: string | undefined;
@@ -745,6 +751,8 @@ export type AdPromotedObjectCustomEventType =
   | "SUBSCRIBE"
   | "TUTORIAL_COMPLETION";
 export type AdPromotedObjectDatasetSplitIdsList = Array<string>;
+export type AdPromotedObjectDatasetSplitSpecsItemMap = { [key: string]: string | undefined };
+export type AdPromotedObjectDatasetSplitSpecsList = Array<AdPromotedObjectDatasetSplitSpecsItemMap>;
 export type AdPromotedObjectFullFunnelObjective =
   | "APP_INSTALLS"
   | "BRAND_AWARENESS"
@@ -838,6 +846,7 @@ export interface AdPromotedObject {
   custom_event_type?: AdPromotedObjectCustomEventType | undefined;
   dataset_split_id?: string | undefined;
   dataset_split_ids?: AdPromotedObjectDatasetSplitIdsList | undefined;
+  dataset_split_specs?: AdPromotedObjectDatasetSplitSpecsList | undefined;
   event_id?: string | undefined;
   full_funnel_objective?: AdPromotedObjectFullFunnelObjective | undefined;
   fundraiser_campaign_id?: string | undefined;
@@ -2801,6 +2810,7 @@ export interface CreateApplicationActivitiesRequest {
   advertiser_id?: string | undefined;
   advertiser_tracking_enabled?: boolean | undefined;
   anon_id?: string | undefined;
+  anon_id_early_read?: boolean | undefined;
   app_user_id?: string | undefined;
   application_tracking_enabled?: boolean | undefined;
   attribution?: string | undefined;
@@ -3700,6 +3710,7 @@ export type GroupvideosContainerTypeEnumParam =
   | "ATLAS_VIDEO"
   | "AUDIO_BROADCAST"
   | "AUDIO_COMMENT"
+  | "BRAND_PITCH_SUBMISSION"
   | "BROADCAST"
   | "CANVAS"
   | "CMS_MEDIA_MANAGER"
@@ -4462,6 +4473,8 @@ export interface CreatePageExtendThreadControlRequest {
   duration?: number | undefined;
   recipient: CreatePageExtendThreadControlRequestRecipientMap;
 }
+export type CreatePageExtendThreadControlResponseBodyMap = { [key: string]: unknown | undefined };
+export type CreatePageExtendThreadControlResponse = CreatePageExtendThreadControlResponseBodyMap;
 export type CreatePageFeedRequestActionsMap = { [key: string]: unknown | undefined };
 export type CreatePageFeedRequestAttachedMediaItemMap = { [key: string]: unknown | undefined };
 export type CreatePageFeedRequestAttachedMediaList =
@@ -5834,8 +5847,6 @@ export interface CreatePageSpaceParticipantsRequest {
 }
 export type PagesubscribedAppsSubscribedFieldsEnumParam =
   | "affiliation"
-  | "agent_messages"
-  | "agent_questions"
   | "attire"
   | "awards"
   | "bio"
@@ -6045,6 +6056,7 @@ export type PagevideosContainerTypeEnumParam =
   | "ATLAS_VIDEO"
   | "AUDIO_BROADCAST"
   | "AUDIO_COMMENT"
+  | "BRAND_PITCH_SUBMISSION"
   | "BROADCAST"
   | "CANVAS"
   | "CMS_MEDIA_MANAGER"
@@ -6494,15 +6506,8 @@ export interface CreateStatusLikesRequest {
   notify?: boolean | undefined;
   tracking?: string | undefined;
 }
-export type StatusFromMap = { [key: string]: unknown | undefined };
-export interface Status {
-  event?: Event | undefined;
-  from?: StatusFromMap | undefined;
-  id?: string | undefined;
-  message?: string | undefined;
-  place?: Place | undefined;
-  updated_time?: string | undefined;
-}
+export type CreateStatusLikesResponseBodyMap = { [key: string]: unknown | undefined };
+export type CreateStatusLikesResponse = CreateStatusLikesResponseBodyMap;
 export type CreateUserAccessTokensRequestScopeList = Array<string>;
 export interface CreateUserAccessTokensRequest {
   user_id: string;
@@ -6511,6 +6516,8 @@ export interface CreateUserAccessTokensRequest {
   scope?: CreateUserAccessTokensRequestScopeList | undefined;
   set_token_expires_in_60_days?: boolean | undefined;
 }
+export type CreateUserAccessTokensResponseBodyMap = { [key: string]: unknown | undefined };
+export type CreateUserAccessTokensResponse = CreateUserAccessTokensResponseBodyMap;
 export type CreateUserAccountsRequestCategoryListList = Array<string>;
 export type CreateUserAccountsRequestCoordinatesMap = { [key: string]: unknown | undefined };
 export type CreateUserAccountsRequestCoverPhotoMap = { [key: string]: unknown | undefined };
@@ -6541,6 +6548,10 @@ export type CreateUserAdStudiesRequestCellsList = Array<CreateUserAdStudiesReque
 export type CreateUserAdStudiesRequestCreativeTestConfigMap = {
   [key: string]: unknown | undefined;
 };
+export type UseradStudiesExecutionOptionsEnumParam = "validate_only";
+export type CreateUserAdStudiesRequestExecutionOptionsList = Array<
+  UseradStudiesExecutionOptionsEnumParam | (string & {})
+>;
 export type CreateUserAdStudiesRequestObjectivesItemMap = { [key: string]: unknown | undefined };
 export type CreateUserAdStudiesRequestObjectivesList =
   Array<CreateUserAdStudiesRequestObjectivesItemMap>;
@@ -6563,6 +6574,7 @@ export interface CreateUserAdStudiesRequest {
   creative_test_config?: CreateUserAdStudiesRequestCreativeTestConfigMap | undefined;
   description?: string | undefined;
   end_time?: number | undefined;
+  execution_options?: CreateUserAdStudiesRequestExecutionOptionsList | undefined;
   name?: string | undefined;
   objectives?: CreateUserAdStudiesRequestObjectivesList | undefined;
   observation_end_time?: number | undefined;
@@ -7593,6 +7605,7 @@ export type UservideosContainerTypeEnumParam =
   | "ATLAS_VIDEO"
   | "AUDIO_BROADCAST"
   | "AUDIO_COMMENT"
+  | "BRAND_PITCH_SUBMISSION"
   | "BROADCAST"
   | "CANVAS"
   | "CMS_MEDIA_MANAGER"
@@ -9198,6 +9211,15 @@ export interface GetStatusRequest {
   status_id: string;
   fields?: GetStatusRequestFieldsList | undefined;
 }
+export type StatusFromMap = { [key: string]: unknown | undefined };
+export interface Status {
+  event?: Event | undefined;
+  from?: StatusFromMap | undefined;
+  id?: string | undefined;
+  message?: string | undefined;
+  place?: Place | undefined;
+  updated_time?: string | undefined;
+}
 export type GetStoriesRequestFieldsList = Array<string>;
 export interface GetStoriesRequest {
   stories_id: string;
@@ -9276,6 +9298,7 @@ export type UserPageOneTimeOptInTokenSettingsCustomAudienceIdsList = Array<strin
 export interface UserPageOneTimeOptInTokenSettings {
   creation_timestamp?: number | undefined;
   custom_audience_ids?: UserPageOneTimeOptInTokenSettingsCustomAudienceIdsList | undefined;
+  is_previously_messaged?: boolean | undefined;
   next_eligible_time?: number | undefined;
   next_eligible_time_for_paid_messaging?: number | undefined;
   notification_messages_frequency?: string | undefined;
@@ -11400,126 +11423,6 @@ export interface ListPageCommerceMerchantSettingsResponse {
   paging?: GraphPaging | undefined;
   summary?: ListPageCommerceMerchantSettingsResponseSummaryMap | undefined;
 }
-export type PagecommerceOrdersFiltersEnumParam =
-  | "HAS_CANCELLATIONS"
-  | "HAS_FULFILLMENTS"
-  | "HAS_REFUNDS"
-  | "NO_CANCELLATIONS"
-  | "NO_REFUNDS"
-  | "NO_SHIPMENTS";
-export type ListPageCommerceOrdersRequestFiltersList = Array<
-  PagecommerceOrdersFiltersEnumParam | (string & {})
->;
-export type PagecommerceOrdersStateEnumParam =
-  | "COMPLETED"
-  | "CREATED"
-  | "FB_PROCESSING"
-  | "IN_PROGRESS";
-export type ListPageCommerceOrdersRequestStateList = Array<
-  PagecommerceOrdersStateEnumParam | (string & {})
->;
-export type ListPageCommerceOrdersRequestFieldsList = Array<string>;
-export interface ListPageCommerceOrdersRequest {
-  page_id: string;
-  filters?: ListPageCommerceOrdersRequestFiltersList | undefined;
-  state?: ListPageCommerceOrdersRequestStateList | undefined;
-  updated_after?: string | undefined;
-  updated_before?: string | undefined;
-  fields?: ListPageCommerceOrdersRequestFieldsList | undefined;
-  limit?: number | undefined;
-  after?: string | undefined;
-  before?: string | undefined;
-}
-export type CommerceOrderBuyerDetailsMap = { [key: string]: unknown | undefined };
-export type CommerceOrderEstimatedPaymentDetailsMap = { [key: string]: unknown | undefined };
-export type CommerceOrderOrderStatusMap = { [key: string]: unknown | undefined };
-export type CommerceOrderSelectedShippingOptionMap = { [key: string]: unknown | undefined };
-export type CommerceOrderShippingAddressMap = { [key: string]: unknown | undefined };
-export interface CommerceOrder {
-  buyer_details?: CommerceOrderBuyerDetailsMap | undefined;
-  channel?: string | undefined;
-  contains_bopis_items?: boolean | undefined;
-  created?: string | undefined;
-  estimated_payment_details?: CommerceOrderEstimatedPaymentDetailsMap | undefined;
-  id?: string | undefined;
-  is_group_buy?: boolean | undefined;
-  is_test_order?: boolean | undefined;
-  last_updated?: string | undefined;
-  merchant_order_id?: string | undefined;
-  order_status?: CommerceOrderOrderStatusMap | undefined;
-  selected_shipping_option?: CommerceOrderSelectedShippingOptionMap | undefined;
-  ship_by_date?: string | undefined;
-  shipping_address?: CommerceOrderShippingAddressMap | undefined;
-}
-export type ListPageCommerceOrdersResponseDataList = Array<CommerceOrder>;
-export type ListPageCommerceOrdersResponseSummaryMap = { [key: string]: unknown | undefined };
-export interface ListPageCommerceOrdersResponse {
-  data: ListPageCommerceOrdersResponseDataList;
-  paging?: GraphPaging | undefined;
-  summary?: ListPageCommerceOrdersResponseSummaryMap | undefined;
-}
-export type ListPageCommercePayoutsRequestFieldsList = Array<string>;
-export interface ListPageCommercePayoutsRequest {
-  page_id: string;
-  end_time?: string | undefined;
-  start_time?: string | undefined;
-  fields?: ListPageCommercePayoutsRequestFieldsList | undefined;
-  limit?: number | undefined;
-  after?: string | undefined;
-  before?: string | undefined;
-}
-export type CommercePayoutAmountMap = { [key: string]: unknown | undefined };
-export interface CommercePayout {
-  amount?: CommercePayoutAmountMap | undefined;
-  payout_date?: string | undefined;
-  payout_reference_id?: string | undefined;
-  status?: string | undefined;
-  transfer_id?: string | undefined;
-}
-export type ListPageCommercePayoutsResponseDataList = Array<CommercePayout>;
-export type ListPageCommercePayoutsResponseSummaryMap = { [key: string]: unknown | undefined };
-export interface ListPageCommercePayoutsResponse {
-  data: ListPageCommercePayoutsResponseDataList;
-  paging?: GraphPaging | undefined;
-  summary?: ListPageCommercePayoutsResponseSummaryMap | undefined;
-}
-export type ListPageCommerceTransactionsRequestFieldsList = Array<string>;
-export interface ListPageCommerceTransactionsRequest {
-  page_id: string;
-  end_time?: string | undefined;
-  payout_reference_id?: string | undefined;
-  start_time?: string | undefined;
-  fields?: ListPageCommerceTransactionsRequestFieldsList | undefined;
-  limit?: number | undefined;
-  after?: string | undefined;
-  before?: string | undefined;
-}
-export type CommerceOrderTransactionDetailNetPaymentAmountMap = {
-  [key: string]: unknown | undefined;
-};
-export type CommerceOrderTransactionDetailProcessingFeeMap = { [key: string]: unknown | undefined };
-export interface CommerceOrderTransactionDetail {
-  merchant_order_id?: string | undefined;
-  net_payment_amount?: CommerceOrderTransactionDetailNetPaymentAmountMap | undefined;
-  order_created?: string | undefined;
-  order_details?: CommerceOrder | undefined;
-  order_id?: string | undefined;
-  payout_reference_id?: string | undefined;
-  postal_code?: string | undefined;
-  processing_fee?: CommerceOrderTransactionDetailProcessingFeeMap | undefined;
-  state?: string | undefined;
-  tax_rate?: string | undefined;
-  transaction_date?: string | undefined;
-  transaction_type?: string | undefined;
-  transfer_id?: string | undefined;
-}
-export type ListPageCommerceTransactionsResponseDataList = Array<CommerceOrderTransactionDetail>;
-export type ListPageCommerceTransactionsResponseSummaryMap = { [key: string]: unknown | undefined };
-export interface ListPageCommerceTransactionsResponse {
-  data: ListPageCommerceTransactionsResponseDataList;
-  paging?: GraphPaging | undefined;
-  summary?: ListPageCommerceTransactionsResponseSummaryMap | undefined;
-}
 export type PageconversationsPlatformEnumParam = "INSTAGRAM" | "MESSENGER";
 export type ListPageConversationsRequestTagsList = Array<string>;
 export type ListPageConversationsRequestFieldsList = Array<string>;
@@ -13556,6 +13459,9 @@ export type WhatsAppBusinessAccountOnBehalfOfBusinessInfoMap = {
   [key: string]: unknown | undefined;
 };
 export type WhatsAppBusinessAccountOwnerBusinessInfoMap = { [key: string]: unknown | undefined };
+export type WhatsAppBusinessAccountServicePricingPolicyInfoMap = {
+  [key: string]: unknown | undefined;
+};
 export type WhatsAppBusinessAccountWhatsappBusinessManagerMessagingLimit =
   | "TIER_100K"
   | "TIER_10K"
@@ -13593,6 +13499,7 @@ export interface WhatsAppBusinessAccount {
   primary_funding_id?: string | undefined;
   purchase_order_number?: string | undefined;
   service_pricing_policy?: string | undefined;
+  service_pricing_policy_info?: WhatsAppBusinessAccountServicePricingPolicyInfoMap | undefined;
   status?: string | undefined;
   template_auto_archival_enabled?: boolean | undefined;
   timezone_id?: string | undefined;
@@ -14120,6 +14027,32 @@ export interface ListUserPersonalAdAccountsResponse {
   data: ListUserPersonalAdAccountsResponseDataList;
   paging?: GraphPaging | undefined;
   summary?: ListUserPersonalAdAccountsResponseSummaryMap | undefined;
+}
+export type ListUserPersonalAdAccountsPersonalAdAccountsRequestFieldsList = Array<string>;
+export interface ListUserPersonalAdAccountsPersonalAdAccountsRequest {
+  user_personal_ad_accounts_id: string;
+  after?: string | undefined;
+  before?: string | undefined;
+  limit?: number | undefined;
+  summary?: string | undefined;
+  fields?: ListUserPersonalAdAccountsPersonalAdAccountsRequestFieldsList | undefined;
+}
+export type UserPersonalAdAccountsGetDataItemMap = { [key: string]: unknown | undefined };
+export type UserPersonalAdAccountsGetDataList = Array<UserPersonalAdAccountsGetDataItemMap>;
+export type UserPersonalAdAccountsGetPagingMap = { [key: string]: unknown | undefined };
+export interface UserPersonalAdAccountsGet {
+  data?: UserPersonalAdAccountsGetDataList | undefined;
+  paging?: UserPersonalAdAccountsGetPagingMap | undefined;
+}
+export type ListUserPersonalAdAccountsPersonalAdAccountsResponseDataList =
+  Array<UserPersonalAdAccountsGet>;
+export type ListUserPersonalAdAccountsPersonalAdAccountsResponseSummaryMap = {
+  [key: string]: unknown | undefined;
+};
+export interface ListUserPersonalAdAccountsPersonalAdAccountsResponse {
+  data: ListUserPersonalAdAccountsPersonalAdAccountsResponseDataList;
+  paging?: GraphPaging | undefined;
+  summary?: ListUserPersonalAdAccountsPersonalAdAccountsResponseSummaryMap | undefined;
 }
 export type UserphotosTypeEnumParam = "tagged" | "uploaded";
 export type ListUserPhotosRequestFieldsList = Array<string>;
@@ -15295,7 +15228,7 @@ export const createApplicationAdnetworkanalytics: API.OperationMethod<
   CreateApplicationAdnetworkanalyticsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15904, __c497, 0) as any as S.Schema<CreateApplicationAdnetworkanalyticsRequest>,
+  input: __S(15840, __c495, 0) as any as S.Schema<CreateApplicationAdnetworkanalyticsRequest>,
   output: __S(928, __c29, 0) as any as S.Schema<Application>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -15312,7 +15245,7 @@ export const createApplicationAemConversions: API.OperationMethod<
   CreateApplicationAemConversionsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16384, __c512, 0) as any as S.Schema<CreateApplicationAemConversionsRequest>,
+  input: __S(16320, __c510, 0) as any as S.Schema<CreateApplicationAemConversionsRequest>,
   output: __S(9376, __c293, 0) as any as S.Schema<CreateApplicationAemConversionsResponse>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -15329,7 +15262,7 @@ export const createApplicationAemSkanReadiness: API.OperationMethod<
   CreateApplicationAemSkanReadinessError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16768, __c524, 0) as any as S.Schema<CreateApplicationAemSkanReadinessRequest>,
+  input: __S(16704, __c522, 0) as any as S.Schema<CreateApplicationAemSkanReadinessRequest>,
   output: __S(9376, __c293, 0) as any as S.Schema<CreateApplicationAemSkanReadinessResponse>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -15346,7 +15279,7 @@ export const createApplicationAggregateRevenue: API.OperationMethod<
   CreateApplicationAggregateRevenueError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17152, __c536, 0) as any as S.Schema<CreateApplicationAggregateRevenueRequest>,
+  input: __S(17088, __c534, 0) as any as S.Schema<CreateApplicationAggregateRevenueRequest>,
   output: __S(9376, __c293, 0) as any as S.Schema<CreateApplicationAggregateRevenueResponse>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -15363,7 +15296,7 @@ export const createApplicationAppIndexing: API.OperationMethod<
   CreateApplicationAppIndexingError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17504, __c547, 0) as any as S.Schema<CreateApplicationAppIndexingRequest>,
+  input: __S(17440, __c545, 0) as any as S.Schema<CreateApplicationAppIndexingRequest>,
   output: __S(928, __c29, 0) as any as S.Schema<Application>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -15795,7 +15728,7 @@ export const createLiveVideoInputStreams: API.OperationMethod<
   CreateLiveVideoInputStreamsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10656, __c333, 0) as any as S.Schema<CreateLiveVideoInputStreamsRequest>,
+  input: __S(10624, __c332, 0) as any as S.Schema<CreateLiveVideoInputStreamsRequest>,
   output: __S(8352, __c261, 0) as any as S.Schema<LiveVideoInputStream>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -15812,8 +15745,8 @@ export const createLiveVideoPolls: API.OperationMethod<
   CreateLiveVideoPollsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11072, __c346, 0) as any as S.Schema<CreateLiveVideoPollsRequest>,
-  output: __S(11104, __c347, 0) as any as S.Schema<VideoPoll>,
+  input: __S(11040, __c345, 0) as any as S.Schema<CreateLiveVideoPollsRequest>,
+  output: __S(11072, __c346, 0) as any as S.Schema<VideoPoll>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -15829,8 +15762,8 @@ export const createPageAbTests: API.OperationMethod<
   CreatePageAbTestsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11456, __c358, 0) as any as S.Schema<CreatePageAbTestsRequest>,
-  output: __S(11490, __c359, 2) as any as S.Schema<PagePostExperiment>,
+  input: __S(11424, __c357, 0) as any as S.Schema<CreatePageAbTestsRequest>,
+  output: __S(11458, __c358, 2) as any as S.Schema<PagePostExperiment>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -15846,7 +15779,7 @@ export const createPageAgencies: API.OperationMethod<
   CreatePageAgenciesError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11904, __c372, 0) as any as S.Schema<CreatePageAgenciesRequest>,
+  input: __S(11872, __c371, 0) as any as S.Schema<CreatePageAgenciesRequest>,
   output: __S(919, __c28, 23) as any as S.Schema<Page>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16033,7 +15966,7 @@ export const createPageDataset: API.OperationMethod<
   CreatePageDatasetError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15808, __c494, 0) as any as S.Schema<CreatePageDatasetRequest>,
+  input: __S(15744, __c492, 0) as any as S.Schema<CreatePageDatasetRequest>,
   output: __S(480, __c15, 0) as any as S.Schema<Dataset>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16046,12 +15979,12 @@ export const createPageDataset: API.OperationMethod<
 export type CreatePageExtendThreadControlError = MetaOpError;
 export const createPageExtendThreadControl: API.OperationMethod<
   CreatePageExtendThreadControlRequest,
-  Page,
+  CreatePageExtendThreadControlResponse,
   CreatePageExtendThreadControlError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15840, __c495, 0) as any as S.Schema<CreatePageExtendThreadControlRequest>,
-  output: __S(919, __c28, 23) as any as S.Schema<Page>,
+  input: __S(15776, __c493, 0) as any as S.Schema<CreatePageExtendThreadControlRequest>,
+  output: __S(9376, __c293, 0) as any as S.Schema<CreatePageExtendThreadControlResponse>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -16067,7 +16000,7 @@ export const createPageFeed: API.OperationMethod<
   CreatePageFeedError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15872, __c496, 0) as any as S.Schema<CreatePageFeedRequest>,
+  input: __S(15808, __c494, 0) as any as S.Schema<CreatePageFeedRequest>,
   output: __S(9376, __c293, 0) as any as S.Schema<CreatePageFeedResponse>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16084,8 +16017,8 @@ export const createPageImageCopyrights: API.OperationMethod<
   CreatePageImageCopyrightsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15936, __c498, 0) as any as S.Schema<CreatePageImageCopyrightsRequest>,
-  output: __S(15968, __c499, 0) as any as S.Schema<ImageCopyright>,
+  input: __S(15872, __c496, 0) as any as S.Schema<CreatePageImageCopyrightsRequest>,
+  output: __S(15904, __c497, 0) as any as S.Schema<ImageCopyright>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -16101,8 +16034,8 @@ export const createPageLeadgenForms: API.OperationMethod<
   CreatePageLeadgenFormsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16000, __c500, 0) as any as S.Schema<CreatePageLeadgenFormsRequest>,
-  output: __S(16052, __c501, 20) as any as S.Schema<LeadgenForm>,
+  input: __S(15936, __c498, 0) as any as S.Schema<CreatePageLeadgenFormsRequest>,
+  output: __S(15988, __c499, 20) as any as S.Schema<LeadgenForm>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -16118,7 +16051,7 @@ export const createPageLiveVideos: API.OperationMethod<
   CreatePageLiveVideosError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16064, __c502, 0) as any as S.Schema<CreatePageLiveVideosRequest>,
+  input: __S(16000, __c500, 0) as any as S.Schema<CreatePageLiveVideosRequest>,
   output: __S(8388, __c262, 4) as any as S.Schema<LiveVideo>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16135,7 +16068,7 @@ export const createPageLocations: API.OperationMethod<
   CreatePageLocationsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16096, __c503, 0) as any as S.Schema<CreatePageLocationsRequest>,
+  input: __S(16032, __c501, 0) as any as S.Schema<CreatePageLocationsRequest>,
   output: __S(919, __c28, 23) as any as S.Schema<Page>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16152,8 +16085,8 @@ export const createPageMediaFingerprints: API.OperationMethod<
   CreatePageMediaFingerprintsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16128, __c504, 0) as any as S.Schema<CreatePageMediaFingerprintsRequest>,
-  output: __S(16160, __c505, 0) as any as S.Schema<MediaFingerprint>,
+  input: __S(16064, __c502, 0) as any as S.Schema<CreatePageMediaFingerprintsRequest>,
+  output: __S(16096, __c503, 0) as any as S.Schema<MediaFingerprint>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -16169,7 +16102,7 @@ export const createPageMessageAttachments: API.OperationMethod<
   CreatePageMessageAttachmentsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16192, __c506, 0) as any as S.Schema<CreatePageMessageAttachmentsRequest>,
+  input: __S(16128, __c504, 0) as any as S.Schema<CreatePageMessageAttachmentsRequest>,
   output: __S(9376, __c293, 0) as any as S.Schema<CreatePageMessageAttachmentsResponse>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16186,8 +16119,8 @@ export const createPageMessages: API.OperationMethod<
   CreatePageMessagesError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16234, __c507, 10) as any as S.Schema<CreatePageMessagesRequest>,
-  output: __S(16235, __c507, 11) as any as S.Schema<PageMessagesSent>,
+  input: __S(16170, __c505, 10) as any as S.Schema<CreatePageMessagesRequest>,
+  output: __S(16171, __c505, 11) as any as S.Schema<PageMessagesSent>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -16203,7 +16136,7 @@ export const createPageMessageTemplates: API.OperationMethod<
   CreatePageMessageTemplatesError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16256, __c508, 0) as any as S.Schema<CreatePageMessageTemplatesRequest>,
+  input: __S(16192, __c506, 0) as any as S.Schema<CreatePageMessageTemplatesRequest>,
   output: __S(919, __c28, 23) as any as S.Schema<Page>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16220,8 +16153,8 @@ export const createPageMessengerCallSettings: API.OperationMethod<
   CreatePageMessengerCallSettingsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16288, __c509, 0) as any as S.Schema<CreatePageMessengerCallSettingsRequest>,
-  output: __S(16320, __c510, 0) as any as S.Schema<MessengerCallSettings>,
+  input: __S(16224, __c507, 0) as any as S.Schema<CreatePageMessengerCallSettingsRequest>,
+  output: __S(16256, __c508, 0) as any as S.Schema<MessengerCallSettings>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -16237,7 +16170,7 @@ export const createPageMessengerLeadForms: API.OperationMethod<
   CreatePageMessengerLeadFormsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16352, __c511, 0) as any as S.Schema<CreatePageMessengerLeadFormsRequest>,
+  input: __S(16288, __c509, 0) as any as S.Schema<CreatePageMessengerLeadFormsRequest>,
   output: __S(919, __c28, 23) as any as S.Schema<Page>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16254,7 +16187,7 @@ export const createPageMessengerProfile: API.OperationMethod<
   CreatePageMessengerProfileError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16416, __c513, 0) as any as S.Schema<CreatePageMessengerProfileRequest>,
+  input: __S(16352, __c511, 0) as any as S.Schema<CreatePageMessengerProfileRequest>,
   output: __S(919, __c28, 23) as any as S.Schema<Page>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16271,7 +16204,7 @@ export const createPageModerateConversations: API.OperationMethod<
   CreatePageModerateConversationsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16448, __c514, 0) as any as S.Schema<CreatePageModerateConversationsRequest>,
+  input: __S(16384, __c512, 0) as any as S.Schema<CreatePageModerateConversationsRequest>,
   output: __S(9376, __c293, 0) as any as S.Schema<CreatePageModerateConversationsResponse>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16288,7 +16221,7 @@ export const createPageNlpConfigs: API.OperationMethod<
   CreatePageNlpConfigsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16480, __c515, 0) as any as S.Schema<CreatePageNlpConfigsRequest>,
+  input: __S(16416, __c513, 0) as any as S.Schema<CreatePageNlpConfigsRequest>,
   output: __S(919, __c28, 23) as any as S.Schema<Page>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16305,7 +16238,7 @@ export const createPageNotificationMessagesDevSupport: API.OperationMethod<
   CreatePageNotificationMessagesDevSupportError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16512, __c516, 0) as any as S.Schema<CreatePageNotificationMessagesDevSupportRequest>,
+  input: __S(16448, __c514, 0) as any as S.Schema<CreatePageNotificationMessagesDevSupportRequest>,
   output: __S(919, __c28, 23) as any as S.Schema<Page>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16323,11 +16256,11 @@ export const createPageOwnedProductCatalogOwnedProductCatalogs: API.OperationMet
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    16544,
-    __c517,
+    16480,
+    __c515,
     0,
   ) as any as S.Schema<CreatePageOwnedProductCatalogOwnedProductCatalogsRequest>,
-  output: __S(16545, __c517, 1) as any as S.Schema<PageOwnedProductCatalogPost>,
+  output: __S(16481, __c515, 1) as any as S.Schema<PageOwnedProductCatalogPost>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -16343,7 +16276,7 @@ export const createPagePageBackedInstagramAccounts: API.OperationMethod<
   CreatePagePageBackedInstagramAccountsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16576, __c518, 0) as any as S.Schema<CreatePagePageBackedInstagramAccountsRequest>,
+  input: __S(16512, __c516, 0) as any as S.Schema<CreatePagePageBackedInstagramAccountsRequest>,
   output: __S(887, __c27, 23) as any as S.Schema<IGUser>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16360,7 +16293,7 @@ export const createPagePageBackedThreadsAccounts: API.OperationMethod<
   CreatePagePageBackedThreadsAccountsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16608, __c519, 0) as any as S.Schema<CreatePagePageBackedThreadsAccountsRequest>,
+  input: __S(16544, __c517, 0) as any as S.Schema<CreatePagePageBackedThreadsAccountsRequest>,
   output: __S(9376, __c293, 0) as any as S.Schema<CreatePagePageBackedThreadsAccountsResponse>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16377,7 +16310,7 @@ export const createPagePageWhatsappNumberVerification: API.OperationMethod<
   CreatePagePageWhatsappNumberVerificationError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16640, __c520, 0) as any as S.Schema<CreatePagePageWhatsappNumberVerificationRequest>,
+  input: __S(16576, __c518, 0) as any as S.Schema<CreatePagePageWhatsappNumberVerificationRequest>,
   output: __S(919, __c28, 23) as any as S.Schema<Page>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16394,7 +16327,7 @@ export const createPagePassThreadControl: API.OperationMethod<
   CreatePagePassThreadControlError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16672, __c521, 0) as any as S.Schema<CreatePagePassThreadControlRequest>,
+  input: __S(16608, __c519, 0) as any as S.Schema<CreatePagePassThreadControlRequest>,
   output: __S(9376, __c293, 0) as any as S.Schema<CreatePagePassThreadControlResponse>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16411,8 +16344,8 @@ export const createPagePersonas: API.OperationMethod<
   CreatePagePersonasError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16704, __c522, 0) as any as S.Schema<CreatePagePersonasRequest>,
-  output: __S(16736, __c523, 0) as any as S.Schema<Persona>,
+  input: __S(16640, __c520, 0) as any as S.Schema<CreatePagePersonasRequest>,
+  output: __S(16672, __c521, 0) as any as S.Schema<Persona>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -16428,7 +16361,7 @@ export const createPagePhotos: API.OperationMethod<
   CreatePagePhotosError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16800, __c525, 0) as any as S.Schema<CreatePagePhotosRequest>,
+  input: __S(16736, __c523, 0) as any as S.Schema<CreatePagePhotosRequest>,
   output: __S(994, __c31, 2) as any as S.Schema<Photo>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16445,7 +16378,7 @@ export const createPagePhotoStories: API.OperationMethod<
   CreatePagePhotoStoriesError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16832, __c526, 0) as any as S.Schema<CreatePagePhotoStoriesRequest>,
+  input: __S(16768, __c524, 0) as any as S.Schema<CreatePagePhotoStoriesRequest>,
   output: __S(919, __c28, 23) as any as S.Schema<Page>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16462,7 +16395,7 @@ export const createPagePicture: API.OperationMethod<
   CreatePagePictureError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16864, __c527, 0) as any as S.Schema<CreatePagePictureRequest>,
+  input: __S(16800, __c525, 0) as any as S.Schema<CreatePagePictureRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<ProfilePictureSource>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16479,7 +16412,7 @@ export const createPagePostComments: API.OperationMethod<
   CreatePagePostCommentsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16896, __c528, 0) as any as S.Schema<CreatePagePostCommentsRequest>,
+  input: __S(16832, __c526, 0) as any as S.Schema<CreatePagePostCommentsRequest>,
   output: __S(416, __c13, 0) as any as S.Schema<Comment>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16496,8 +16429,8 @@ export const createPagePostLikes: API.OperationMethod<
   CreatePagePostLikesError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16928, __c529, 0) as any as S.Schema<CreatePagePostLikesRequest>,
-  output: __S(16960, __c530, 0) as any as S.Schema<PagePost>,
+  input: __S(16864, __c527, 0) as any as S.Schema<CreatePagePostLikesRequest>,
+  output: __S(16896, __c528, 0) as any as S.Schema<PagePost>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -16513,7 +16446,7 @@ export const createPageReleaseThreadControl: API.OperationMethod<
   CreatePageReleaseThreadControlError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16992, __c531, 0) as any as S.Schema<CreatePageReleaseThreadControlRequest>,
+  input: __S(16928, __c529, 0) as any as S.Schema<CreatePageReleaseThreadControlRequest>,
   output: __S(9376, __c293, 0) as any as S.Schema<CreatePageReleaseThreadControlResponse>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16530,7 +16463,7 @@ export const createPageRequestThreadControl: API.OperationMethod<
   CreatePageRequestThreadControlError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17024, __c532, 0) as any as S.Schema<CreatePageRequestThreadControlRequest>,
+  input: __S(16960, __c530, 0) as any as S.Schema<CreatePageRequestThreadControlRequest>,
   output: __S(919, __c28, 23) as any as S.Schema<Page>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16547,7 +16480,7 @@ export const createPageScheduledLiveVideo: API.OperationMethod<
   CreatePageScheduledLiveVideoError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17056, __c533, 0) as any as S.Schema<CreatePageScheduledLiveVideoRequest>,
+  input: __S(16992, __c531, 0) as any as S.Schema<CreatePageScheduledLiveVideoRequest>,
   output: __S(9376, __c293, 0) as any as S.Schema<CreatePageScheduledLiveVideoResponse>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16564,7 +16497,7 @@ export const createPageSettings: API.OperationMethod<
   CreatePageSettingsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17088, __c534, 0) as any as S.Schema<CreatePageSettingsRequest>,
+  input: __S(17024, __c532, 0) as any as S.Schema<CreatePageSettingsRequest>,
   output: __S(919, __c28, 23) as any as S.Schema<Page>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16581,7 +16514,7 @@ export const createPageSpaceParticipants: API.OperationMethod<
   CreatePageSpaceParticipantsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17120, __c535, 0) as any as S.Schema<CreatePageSpaceParticipantsRequest>,
+  input: __S(17056, __c533, 0) as any as S.Schema<CreatePageSpaceParticipantsRequest>,
   output: __S(919, __c28, 23) as any as S.Schema<Page>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16598,7 +16531,7 @@ export const createPageSubscribedApps: API.OperationMethod<
   CreatePageSubscribedAppsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17184, __c537, 0) as any as S.Schema<CreatePageSubscribedAppsRequest>,
+  input: __S(17120, __c535, 0) as any as S.Schema<CreatePageSubscribedAppsRequest>,
   output: __S(919, __c28, 23) as any as S.Schema<Page>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16615,7 +16548,7 @@ export const createPageTakeThreadControl: API.OperationMethod<
   CreatePageTakeThreadControlError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17216, __c538, 0) as any as S.Schema<CreatePageTakeThreadControlRequest>,
+  input: __S(17152, __c536, 0) as any as S.Schema<CreatePageTakeThreadControlRequest>,
   output: __S(919, __c28, 23) as any as S.Schema<Page>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16632,7 +16565,7 @@ export const createPageUnlinkAccounts: API.OperationMethod<
   CreatePageUnlinkAccountsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17248, __c539, 0) as any as S.Schema<CreatePageUnlinkAccountsRequest>,
+  input: __S(17184, __c537, 0) as any as S.Schema<CreatePageUnlinkAccountsRequest>,
   output: __S(919, __c28, 23) as any as S.Schema<Page>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16649,7 +16582,7 @@ export const createPageUserMessageThreadLabelLabel: API.OperationMethod<
   CreatePageUserMessageThreadLabelLabelError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17280, __c540, 0) as any as S.Schema<CreatePageUserMessageThreadLabelLabelRequest>,
+  input: __S(17216, __c538, 0) as any as S.Schema<CreatePageUserMessageThreadLabelLabelRequest>,
   output: __S(15360, __c480, 0) as any as S.Schema<PageUserMessageThreadLabel>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16666,7 +16599,7 @@ export const createPageVideoCopyrightRules: API.OperationMethod<
   CreatePageVideoCopyrightRulesError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17312, __c541, 0) as any as S.Schema<CreatePageVideoCopyrightRulesRequest>,
+  input: __S(17248, __c539, 0) as any as S.Schema<CreatePageVideoCopyrightRulesRequest>,
   output: __S(900, __c28, 4) as any as S.Schema<VideoCopyrightRule>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16683,7 +16616,7 @@ export const createPageVideoCopyrights: API.OperationMethod<
   CreatePageVideoCopyrightsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17344, __c542, 0) as any as S.Schema<CreatePageVideoCopyrightsRequest>,
+  input: __S(17280, __c540, 0) as any as S.Schema<CreatePageVideoCopyrightsRequest>,
   output: __S(902, __c28, 6) as any as S.Schema<VideoCopyright>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16700,8 +16633,8 @@ export const createPageVideoReels: API.OperationMethod<
   CreatePageVideoReelsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17376, __c543, 0) as any as S.Schema<CreatePageVideoReelsRequest>,
-  output: __S(17377, __c543, 1) as any as S.Schema<PageVideoReelsResult>,
+  input: __S(17312, __c541, 0) as any as S.Schema<CreatePageVideoReelsRequest>,
+  output: __S(17313, __c541, 1) as any as S.Schema<PageVideoReelsResult>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -16717,7 +16650,7 @@ export const createPageVideos: API.OperationMethod<
   CreatePageVideosError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17408, __c544, 0) as any as S.Schema<CreatePageVideosRequest>,
+  input: __S(17344, __c542, 0) as any as S.Schema<CreatePageVideosRequest>,
   output: __S(910, __c28, 14) as any as S.Schema<AdVideo>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16734,7 +16667,7 @@ export const createPageVideoStories: API.OperationMethod<
   CreatePageVideoStoriesError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17440, __c545, 0) as any as S.Schema<CreatePageVideoStoriesRequest>,
+  input: __S(17376, __c543, 0) as any as S.Schema<CreatePageVideoStoriesRequest>,
   output: __S(9376, __c293, 0) as any as S.Schema<CreatePageVideoStoriesResponse>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16751,7 +16684,7 @@ export const createPageWelcomeMessageFlows: API.OperationMethod<
   CreatePageWelcomeMessageFlowsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17472, __c546, 0) as any as S.Schema<CreatePageWelcomeMessageFlowsRequest>,
+  input: __S(17408, __c544, 0) as any as S.Schema<CreatePageWelcomeMessageFlowsRequest>,
   output: __S(9376, __c293, 0) as any as S.Schema<CreatePageWelcomeMessageFlowsResponse>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16768,8 +16701,8 @@ export const createPaymentEnginePaymentDispute: API.OperationMethod<
   CreatePaymentEnginePaymentDisputeError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17536, __c548, 0) as any as S.Schema<CreatePaymentEnginePaymentDisputeRequest>,
-  output: __S(17568, __c549, 0) as any as S.Schema<PaymentEnginePayment>,
+  input: __S(17472, __c546, 0) as any as S.Schema<CreatePaymentEnginePaymentDisputeRequest>,
+  output: __S(17504, __c547, 0) as any as S.Schema<PaymentEnginePayment>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -16785,8 +16718,8 @@ export const createPaymentEnginePaymentRefunds: API.OperationMethod<
   CreatePaymentEnginePaymentRefundsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17600, __c550, 0) as any as S.Schema<CreatePaymentEnginePaymentRefundsRequest>,
-  output: __S(17568, __c549, 0) as any as S.Schema<PaymentEnginePayment>,
+  input: __S(17536, __c548, 0) as any as S.Schema<CreatePaymentEnginePaymentRefundsRequest>,
+  output: __S(17504, __c547, 0) as any as S.Schema<PaymentEnginePayment>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -16802,7 +16735,7 @@ export const createPhotoComments: API.OperationMethod<
   CreatePhotoCommentsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17632, __c551, 0) as any as S.Schema<CreatePhotoCommentsRequest>,
+  input: __S(17568, __c549, 0) as any as S.Schema<CreatePhotoCommentsRequest>,
   output: __S(416, __c13, 0) as any as S.Schema<Comment>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16819,7 +16752,7 @@ export const createPhotoLikes: API.OperationMethod<
   CreatePhotoLikesError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17664, __c552, 0) as any as S.Schema<CreatePhotoLikesRequest>,
+  input: __S(17600, __c550, 0) as any as S.Schema<CreatePhotoLikesRequest>,
   output: __S(994, __c31, 2) as any as S.Schema<Photo>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16836,7 +16769,7 @@ export const createPostComments: API.OperationMethod<
   CreatePostCommentsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17696, __c553, 0) as any as S.Schema<CreatePostCommentsRequest>,
+  input: __S(17632, __c551, 0) as any as S.Schema<CreatePostCommentsRequest>,
   output: __S(416, __c13, 0) as any as S.Schema<Comment>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16853,7 +16786,7 @@ export const createPostLikes: API.OperationMethod<
   CreatePostLikesError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17728, __c554, 0) as any as S.Schema<CreatePostLikesRequest>,
+  input: __S(17664, __c552, 0) as any as S.Schema<CreatePostLikesRequest>,
   output: __S(7968, __c249, 0) as any as S.Schema<Post>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16866,12 +16799,12 @@ export const createPostLikes: API.OperationMethod<
 export type CreateStatusLikesError = MetaOpError;
 export const createStatusLikes: API.OperationMethod<
   CreateStatusLikesRequest,
-  Status,
+  CreateStatusLikesResponse,
   CreateStatusLikesError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17760, __c555, 0) as any as S.Schema<CreateStatusLikesRequest>,
-  output: __S(17792, __c556, 0) as any as S.Schema<Status>,
+  input: __S(17696, __c553, 0) as any as S.Schema<CreateStatusLikesRequest>,
+  output: __S(9376, __c293, 0) as any as S.Schema<CreateStatusLikesResponse>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -16883,12 +16816,12 @@ export const createStatusLikes: API.OperationMethod<
 export type CreateUserAccessTokensError = MetaOpError;
 export const createUserAccessTokens: API.OperationMethod<
   CreateUserAccessTokensRequest,
-  User,
+  CreateUserAccessTokensResponse,
   CreateUserAccessTokensError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17824, __c557, 0) as any as S.Schema<CreateUserAccessTokensRequest>,
-  output: __S(925, __c28, 29) as any as S.Schema<User>,
+  input: __S(17728, __c554, 0) as any as S.Schema<CreateUserAccessTokensRequest>,
+  output: __S(9376, __c293, 0) as any as S.Schema<CreateUserAccessTokensResponse>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -16904,7 +16837,7 @@ export const createUserAccounts: API.OperationMethod<
   CreateUserAccountsError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17856, __c558, 0) as any as S.Schema<CreateUserAccountsRequest>,
+  input: __S(17760, __c555, 0) as any as S.Schema<CreateUserAccountsRequest>,
   output: __S(9376, __c293, 0) as any as S.Schema<CreateUserAccountsResponse>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -16921,7 +16854,7 @@ export const createUserAdStudies: API.OperationMethod<
   CreateUserAdStudiesError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17888, __c559, 0) as any as S.Schema<CreateUserAdStudiesRequest>,
+  input: __S(17792, __c556, 0) as any as S.Schema<CreateUserAdStudiesRequest>,
   output: __S(816, __c25, 16) as any as S.Schema<AdStudy>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -17969,7 +17902,7 @@ export type GetEventError = MetaOpError;
 export const getEvent: API.OperationMethod<GetEventRequest, Event, GetEventError, MetaOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(3360, __c105, 0) as any as S.Schema<GetEventRequest>,
-    output: __S(322, __c10, 2) as any as S.Schema<Event>,
+    output: __S(354, __c11, 2) as any as S.Schema<Event>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -18003,7 +17936,7 @@ export const getEventRegistrationSetting: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3424, __c107, 0) as any as S.Schema<GetEventRegistrationSettingRequest>,
-  output: __S(160, __c5, 0) as any as S.Schema<EventRegistrationSetting>,
+  output: __S(192, __c6, 0) as any as S.Schema<EventRegistrationSetting>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -18020,7 +17953,7 @@ export const getEventTicketSetting: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3456, __c108, 0) as any as S.Schema<GetEventTicketSettingRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<EventTicketSetting>,
+  output: __S(224, __c7, 0) as any as S.Schema<EventTicketSetting>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -18118,7 +18051,7 @@ export type GetGroupError = MetaOpError;
 export const getGroup: API.OperationMethod<GetGroupRequest, Group, GetGroupError, MetaOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(3712, __c116, 0) as any as S.Schema<GetGroupRequest>,
-    output: __S(257, __c8, 1) as any as S.Schema<Group>,
+    output: __S(289, __c9, 1) as any as S.Schema<Group>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -18148,7 +18081,7 @@ export const getImageCopyright: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3776, __c118, 0) as any as S.Schema<GetImageCopyrightRequest>,
-  output: __S(15968, __c499, 0) as any as S.Schema<ImageCopyright>,
+  output: __S(15904, __c497, 0) as any as S.Schema<ImageCopyright>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -18365,7 +18298,7 @@ export const getMediaFingerprint: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4288, __c134, 0) as any as S.Schema<GetMediaFingerprintRequest>,
-  output: __S(16160, __c505, 0) as any as S.Schema<MediaFingerprint>,
+  output: __S(16096, __c503, 0) as any as S.Schema<MediaFingerprint>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -18532,7 +18465,7 @@ export const getPagePost: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4736, __c148, 0) as any as S.Schema<GetPagePostRequest>,
-  output: __S(16960, __c530, 0) as any as S.Schema<PagePost>,
+  output: __S(16896, __c528, 0) as any as S.Schema<PagePost>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -18549,7 +18482,7 @@ export const getPagePostExperiment: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4768, __c149, 0) as any as S.Schema<GetPagePostExperimentRequest>,
-  output: __S(11490, __c359, 2) as any as S.Schema<PagePostExperiment>,
+  output: __S(11458, __c358, 2) as any as S.Schema<PagePostExperiment>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -18600,7 +18533,7 @@ export const getPaymentEnginePayment: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4864, __c152, 0) as any as S.Schema<GetPaymentEnginePaymentRequest>,
-  output: __S(17568, __c549, 0) as any as S.Schema<PaymentEnginePayment>,
+  output: __S(17504, __c547, 0) as any as S.Schema<PaymentEnginePayment>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -18634,7 +18567,7 @@ export const getPersona: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4992, __c156, 0) as any as S.Schema<GetPersonaRequest>,
-  output: __S(16736, __c523, 0) as any as S.Schema<Persona>,
+  output: __S(16672, __c521, 0) as any as S.Schema<Persona>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -18660,7 +18593,7 @@ export type GetPlaceError = MetaOpError;
 export const getPlace: API.OperationMethod<GetPlaceRequest, Place, GetPlaceError, MetaOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(5056, __c158, 0) as any as S.Schema<GetPlaceRequest>,
-    output: __S(288, __c9, 0) as any as S.Schema<Place>,
+    output: __S(320, __c10, 0) as any as S.Schema<Place>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -18724,7 +18657,7 @@ export const getProfile: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5184, __c162, 0) as any as S.Schema<GetProfileRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<Profile>,
+  output: __S(160, __c5, 0) as any as S.Schema<Profile>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -18775,7 +18708,7 @@ export const getStatus: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5312, __c166, 0) as any as S.Schema<GetStatusRequest>,
-  output: __S(17792, __c556, 0) as any as S.Schema<Status>,
+  output: __S(5313, __c166, 1) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -18954,7 +18887,7 @@ export const getVideoPoll: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5824, __c182, 0) as any as S.Schema<GetVideoPollRequest>,
-  output: __S(11104, __c347, 0) as any as S.Schema<VideoPoll>,
+  output: __S(11072, __c346, 0) as any as S.Schema<VideoPoll>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -21680,90 +21613,6 @@ export const listPageCommerceMerchantSettings: API.PaginatedOperationMethod<
   paginateGraph,
 ) as any;
 
-export type ListPageCommerceOrdersError = MetaOpError;
-export const listPageCommerceOrders: API.PaginatedOperationMethod<
-  ListPageCommerceOrdersRequest,
-  ListPageCommerceOrdersResponse,
-  ListPageCommerceOrdersError,
-  MetaOpContext,
-  CommerceOrder
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(10144, __c317, 0) as any as S.Schema<ListPageCommerceOrdersRequest>,
-    output: __S(10146, __c317, 2) as any as S.Schema<ListPageCommerceOrdersResponse>,
-    errors: [],
-    serviceErrors: MetaServiceErrors,
-    protocol: MetaProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListPageCommerceOrders",
-    pagination: {
-      mode: "cursor",
-      inputToken: "after",
-      outputToken: "paging.cursors.after",
-      items: "data",
-      pageSize: "limit",
-    } as const,
-  }),
-  paginateGraph,
-) as any;
-
-export type ListPageCommercePayoutsError = MetaOpError;
-export const listPageCommercePayouts: API.PaginatedOperationMethod<
-  ListPageCommercePayoutsRequest,
-  ListPageCommercePayoutsResponse,
-  ListPageCommercePayoutsError,
-  MetaOpContext,
-  CommercePayout
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(10240, __c320, 0) as any as S.Schema<ListPageCommercePayoutsRequest>,
-    output: __S(10243, __c320, 3) as any as S.Schema<ListPageCommercePayoutsResponse>,
-    errors: [],
-    serviceErrors: MetaServiceErrors,
-    protocol: MetaProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListPageCommercePayouts",
-    pagination: {
-      mode: "cursor",
-      inputToken: "after",
-      outputToken: "paging.cursors.after",
-      items: "data",
-      pageSize: "limit",
-    } as const,
-  }),
-  paginateGraph,
-) as any;
-
-export type ListPageCommerceTransactionsError = MetaOpError;
-export const listPageCommerceTransactions: API.PaginatedOperationMethod<
-  ListPageCommerceTransactionsRequest,
-  ListPageCommerceTransactionsResponse,
-  ListPageCommerceTransactionsError,
-  MetaOpContext,
-  CommerceOrderTransactionDetail
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(10272, __c321, 0) as any as S.Schema<ListPageCommerceTransactionsRequest>,
-    output: __S(10275, __c321, 3) as any as S.Schema<ListPageCommerceTransactionsResponse>,
-    errors: [],
-    serviceErrors: MetaServiceErrors,
-    protocol: MetaProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListPageCommerceTransactions",
-    pagination: {
-      mode: "cursor",
-      inputToken: "after",
-      outputToken: "paging.cursors.after",
-      items: "data",
-      pageSize: "limit",
-    } as const,
-  }),
-  paginateGraph,
-) as any;
-
 export type ListPageConversationsError = MetaOpError;
 export const listPageConversations: API.PaginatedOperationMethod<
   ListPageConversationsRequest,
@@ -21773,8 +21622,8 @@ export const listPageConversations: API.PaginatedOperationMethod<
   UnifiedThread
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(10304, __c322, 0) as any as S.Schema<ListPageConversationsRequest>,
-    output: __S(10337, __c323, 1) as any as S.Schema<ListPageConversationsResponse>,
+    input: __S(10144, __c317, 0) as any as S.Schema<ListPageConversationsRequest>,
+    output: __S(10177, __c318, 1) as any as S.Schema<ListPageConversationsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -21801,7 +21650,7 @@ export const listPageCrosspostWhitelistedPages: API.PaginatedOperationMethod<
   Page
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(10368, __c324, 0) as any as S.Schema<ListPageCrosspostWhitelistedPagesRequest>,
+    input: __S(10240, __c320, 0) as any as S.Schema<ListPageCrosspostWhitelistedPagesRequest>,
     output: __S(9280, __c290, 0) as any as S.Schema<ListPageCrosspostWhitelistedPagesResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -21829,8 +21678,8 @@ export const listPageCtxOptimizationEligibility: API.PaginatedOperationMethod<
   CTXOptimizationEligibility
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(10400, __c325, 0) as any as S.Schema<ListPageCtxOptimizationEligibilityRequest>,
-    output: __S(10403, __c325, 3) as any as S.Schema<ListPageCtxOptimizationEligibilityResponse>,
+    input: __S(10272, __c321, 0) as any as S.Schema<ListPageCtxOptimizationEligibilityRequest>,
+    output: __S(10275, __c321, 3) as any as S.Schema<ListPageCtxOptimizationEligibilityResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -21857,8 +21706,8 @@ export const listPageCustomLabels: API.PaginatedOperationMethod<
   PageUserMessageThreadLabel
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(10432, __c326, 0) as any as S.Schema<ListPageCustomLabelsRequest>,
-    output: __S(10465, __c327, 1) as any as S.Schema<ListPageCustomLabelsResponse>,
+    input: __S(10304, __c322, 0) as any as S.Schema<ListPageCustomLabelsRequest>,
+    output: __S(10337, __c323, 1) as any as S.Schema<ListPageCustomLabelsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -21885,8 +21734,8 @@ export const listPageCustomUserSettings: API.PaginatedOperationMethod<
   CustomUserSettings
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(10496, __c328, 0) as any as S.Schema<ListPageCustomUserSettingsRequest>,
-    output: __S(10499, __c328, 3) as any as S.Schema<ListPageCustomUserSettingsResponse>,
+    input: __S(10368, __c324, 0) as any as S.Schema<ListPageCustomUserSettingsRequest>,
+    output: __S(10371, __c324, 3) as any as S.Schema<ListPageCustomUserSettingsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -21913,8 +21762,8 @@ export const listPageDataset: API.PaginatedOperationMethod<
   Dataset
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(10528, __c329, 0) as any as S.Schema<ListPageDatasetRequest>,
-    output: __S(10560, __c330, 0) as any as S.Schema<ListPageDatasetResponse>,
+    input: __S(10400, __c325, 0) as any as S.Schema<ListPageDatasetRequest>,
+    output: __S(10432, __c326, 0) as any as S.Schema<ListPageDatasetResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -21941,7 +21790,7 @@ export const listPageEvents: API.PaginatedOperationMethod<
   Event
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(10592, __c331, 0) as any as S.Schema<ListPageEventsRequest>,
+    input: __S(10464, __c327, 0) as any as S.Schema<ListPageEventsRequest>,
     output: __S(8673, __c271, 1) as any as S.Schema<ListPageEventsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -21969,8 +21818,8 @@ export const listPageFantasyGames: API.PaginatedOperationMethod<
   FantasyGame
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(10624, __c332, 0) as any as S.Schema<ListPageFantasyGamesRequest>,
-    output: __S(10560, __c330, 0) as any as S.Schema<ListPageFantasyGamesResponse>,
+    input: __S(10496, __c328, 0) as any as S.Schema<ListPageFantasyGamesRequest>,
+    output: __S(10432, __c326, 0) as any as S.Schema<ListPageFantasyGamesResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -21997,7 +21846,7 @@ export const listPageFeed: API.PaginatedOperationMethod<
   PagePost
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(10688, __c334, 0) as any as S.Schema<ListPageFeedRequest>,
+    input: __S(10528, __c329, 0) as any as S.Schema<ListPageFeedRequest>,
     output: __S(9697, __c303, 1) as any as S.Schema<ListPageFeedResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -22025,7 +21874,7 @@ export const listPageGlobalBrandChildren: API.PaginatedOperationMethod<
   Page
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(10720, __c335, 0) as any as S.Schema<ListPageGlobalBrandChildrenRequest>,
+    input: __S(10560, __c330, 0) as any as S.Schema<ListPageGlobalBrandChildrenRequest>,
     output: __S(9280, __c290, 0) as any as S.Schema<ListPageGlobalBrandChildrenResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -22053,8 +21902,8 @@ export const listPageImageCopyrights: API.PaginatedOperationMethod<
   ImageCopyright
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(10752, __c336, 0) as any as S.Schema<ListPageImageCopyrightsRequest>,
-    output: __S(10754, __c336, 2) as any as S.Schema<ListPageImageCopyrightsResponse>,
+    input: __S(10592, __c331, 0) as any as S.Schema<ListPageImageCopyrightsRequest>,
+    output: __S(10594, __c331, 2) as any as S.Schema<ListPageImageCopyrightsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -22081,7 +21930,7 @@ export const listPageIndexedVideos: API.PaginatedOperationMethod<
   AdVideo
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(10784, __c337, 0) as any as S.Schema<ListPageIndexedVideosRequest>,
+    input: __S(10656, __c333, 0) as any as S.Schema<ListPageIndexedVideosRequest>,
     output: __S(9057, __c283, 1) as any as S.Schema<ListPageIndexedVideosResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -22109,8 +21958,8 @@ export const listPageInsights: API.PaginatedOperationMethod<
   InsightsResult
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(10816, __c338, 0) as any as S.Schema<ListPageInsightsRequest>,
-    output: __S(10852, __c339, 4) as any as S.Schema<ListPageInsightsResponse>,
+    input: __S(10688, __c334, 0) as any as S.Schema<ListPageInsightsRequest>,
+    output: __S(10724, __c335, 4) as any as S.Schema<ListPageInsightsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -22137,8 +21986,8 @@ export const listPageInstagramAccounts: API.PaginatedOperationMethod<
   IGUser
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(10880, __c340, 0) as any as S.Schema<ListPageInstagramAccountsRequest>,
-    output: __S(10913, __c341, 1) as any as S.Schema<ListPageInstagramAccountsResponse>,
+    input: __S(10752, __c336, 0) as any as S.Schema<ListPageInstagramAccountsRequest>,
+    output: __S(10785, __c337, 1) as any as S.Schema<ListPageInstagramAccountsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -22165,8 +22014,8 @@ export const listPageLeadgenForms: API.PaginatedOperationMethod<
   LeadgenForm
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(10944, __c342, 0) as any as S.Schema<ListPageLeadgenFormsRequest>,
-    output: __S(10946, __c342, 2) as any as S.Schema<ListPageLeadgenFormsResponse>,
+    input: __S(10816, __c338, 0) as any as S.Schema<ListPageLeadgenFormsRequest>,
+    output: __S(10818, __c338, 2) as any as S.Schema<ListPageLeadgenFormsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -22193,7 +22042,7 @@ export const listPageLikes: API.PaginatedOperationMethod<
   Page
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(10976, __c343, 0) as any as S.Schema<ListPageLikesRequest>,
+    input: __S(10848, __c339, 0) as any as S.Schema<ListPageLikesRequest>,
     output: __S(9280, __c290, 0) as any as S.Schema<ListPageLikesResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -22221,7 +22070,7 @@ export const listPageLiveVideos: API.PaginatedOperationMethod<
   LiveVideo
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11008, __c344, 0) as any as S.Schema<ListPageLiveVideosRequest>,
+    input: __S(10880, __c340, 0) as any as S.Schema<ListPageLiveVideosRequest>,
     output: __S(8897, __c278, 1) as any as S.Schema<ListPageLiveVideosResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -22249,7 +22098,7 @@ export const listPageLocations: API.PaginatedOperationMethod<
   Page
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11040, __c345, 0) as any as S.Schema<ListPageLocationsRequest>,
+    input: __S(10912, __c341, 0) as any as S.Schema<ListPageLocationsRequest>,
     output: __S(9280, __c290, 0) as any as S.Schema<ListPageLocationsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -22277,8 +22126,8 @@ export const listPageMediaFingerprints: API.PaginatedOperationMethod<
   MediaFingerprint
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11136, __c348, 0) as any as S.Schema<ListPageMediaFingerprintsRequest>,
-    output: __S(11138, __c348, 2) as any as S.Schema<ListPageMediaFingerprintsResponse>,
+    input: __S(10944, __c342, 0) as any as S.Schema<ListPageMediaFingerprintsRequest>,
+    output: __S(10946, __c342, 2) as any as S.Schema<ListPageMediaFingerprintsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -22305,8 +22154,8 @@ export const listPageMessageTemplates: API.PaginatedOperationMethod<
   MessengerBusinessTemplate
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11168, __c349, 0) as any as S.Schema<ListPageMessageTemplatesRequest>,
-    output: __S(11170, __c349, 2) as any as S.Schema<ListPageMessageTemplatesResponse>,
+    input: __S(10976, __c343, 0) as any as S.Schema<ListPageMessageTemplatesRequest>,
+    output: __S(10978, __c343, 2) as any as S.Schema<ListPageMessageTemplatesResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -22333,8 +22182,8 @@ export const listPageMessagingFeatureReview: API.PaginatedOperationMethod<
   MessagingFeatureReview
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11200, __c350, 0) as any as S.Schema<ListPageMessagingFeatureReviewRequest>,
-    output: __S(11203, __c350, 3) as any as S.Schema<ListPageMessagingFeatureReviewResponse>,
+    input: __S(11008, __c344, 0) as any as S.Schema<ListPageMessagingFeatureReviewRequest>,
+    output: __S(11011, __c344, 3) as any as S.Schema<ListPageMessagingFeatureReviewResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -22361,8 +22210,8 @@ export const listPageMessengerCallPermissions: API.PaginatedOperationMethod<
   MessengerCallPermissions
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11232, __c351, 0) as any as S.Schema<ListPageMessengerCallPermissionsRequest>,
-    output: __S(11235, __c351, 3) as any as S.Schema<ListPageMessengerCallPermissionsResponse>,
+    input: __S(11104, __c347, 0) as any as S.Schema<ListPageMessengerCallPermissionsRequest>,
+    output: __S(11107, __c347, 3) as any as S.Schema<ListPageMessengerCallPermissionsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -22389,8 +22238,8 @@ export const listPageMessengerCallSettings: API.PaginatedOperationMethod<
   MessengerCallSettings
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11264, __c352, 0) as any as S.Schema<ListPageMessengerCallSettingsRequest>,
-    output: __S(11266, __c352, 2) as any as S.Schema<ListPageMessengerCallSettingsResponse>,
+    input: __S(11136, __c348, 0) as any as S.Schema<ListPageMessengerCallSettingsRequest>,
+    output: __S(11138, __c348, 2) as any as S.Schema<ListPageMessengerCallSettingsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -22417,8 +22266,8 @@ export const listPageMessengerLeadForms: API.PaginatedOperationMethod<
   MessengerAdsPartialAutomatedStepList
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11296, __c353, 0) as any as S.Schema<ListPageMessengerLeadFormsRequest>,
-    output: __S(11299, __c353, 3) as any as S.Schema<ListPageMessengerLeadFormsResponse>,
+    input: __S(11168, __c349, 0) as any as S.Schema<ListPageMessengerLeadFormsRequest>,
+    output: __S(11171, __c349, 3) as any as S.Schema<ListPageMessengerLeadFormsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -22445,8 +22294,8 @@ export const listPageMessengerProfile: API.PaginatedOperationMethod<
   MessengerProfile
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11328, __c354, 0) as any as S.Schema<ListPageMessengerProfileRequest>,
-    output: __S(11331, __c354, 3) as any as S.Schema<ListPageMessengerProfileResponse>,
+    input: __S(11200, __c350, 0) as any as S.Schema<ListPageMessengerProfileRequest>,
+    output: __S(11203, __c350, 3) as any as S.Schema<ListPageMessengerProfileResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -22473,8 +22322,8 @@ export const listPageNotificationMessageTokens: API.PaginatedOperationMethod<
   UserPageOneTimeOptInTokenSettings
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11360, __c355, 0) as any as S.Schema<ListPageNotificationMessageTokensRequest>,
-    output: __S(11362, __c355, 2) as any as S.Schema<ListPageNotificationMessageTokensResponse>,
+    input: __S(11232, __c351, 0) as any as S.Schema<ListPageNotificationMessageTokensRequest>,
+    output: __S(11234, __c351, 2) as any as S.Schema<ListPageNotificationMessageTokensResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -22501,8 +22350,8 @@ export const listPagePageBackedInstagramAccounts: API.PaginatedOperationMethod<
   IGUser
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11392, __c356, 0) as any as S.Schema<ListPagePageBackedInstagramAccountsRequest>,
-    output: __S(10913, __c341, 1) as any as S.Schema<ListPagePageBackedInstagramAccountsResponse>,
+    input: __S(11264, __c352, 0) as any as S.Schema<ListPagePageBackedInstagramAccountsRequest>,
+    output: __S(10785, __c337, 1) as any as S.Schema<ListPagePageBackedInstagramAccountsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -22529,8 +22378,8 @@ export const listPagePersonas: API.PaginatedOperationMethod<
   Persona
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11424, __c357, 0) as any as S.Schema<ListPagePersonasRequest>,
-    output: __S(11426, __c357, 2) as any as S.Schema<ListPagePersonasResponse>,
+    input: __S(11296, __c353, 0) as any as S.Schema<ListPagePersonasRequest>,
+    output: __S(11298, __c353, 2) as any as S.Schema<ListPagePersonasResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -22557,7 +22406,7 @@ export const listPagePhotos: API.PaginatedOperationMethod<
   Photo
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11552, __c361, 0) as any as S.Schema<ListPagePhotosRequest>,
+    input: __S(11328, __c354, 0) as any as S.Schema<ListPagePhotosRequest>,
     output: __S(6241, __c195, 1) as any as S.Schema<ListPagePhotosResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -22585,7 +22434,7 @@ export const listPagePicture: API.PaginatedOperationMethod<
   ProfilePictureSource
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11584, __c362, 0) as any as S.Schema<ListPagePictureRequest>,
+    input: __S(11360, __c355, 0) as any as S.Schema<ListPagePictureRequest>,
     output: __S(6337, __c198, 1) as any as S.Schema<ListPagePictureResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -22613,7 +22462,7 @@ export const listPagePostAttachments: API.PaginatedOperationMethod<
   ListPagePostAttachmentsResponseDataItemMap
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11616, __c363, 0) as any as S.Schema<ListPagePostAttachmentsRequest>,
+    input: __S(11392, __c356, 0) as any as S.Schema<ListPagePostAttachmentsRequest>,
     output: __S(6400, __c200, 0) as any as S.Schema<ListPagePostAttachmentsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -22641,7 +22490,7 @@ export const listPagePostComments: API.PaginatedOperationMethod<
   Comment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11648, __c364, 0) as any as S.Schema<ListPagePostCommentsRequest>,
+    input: __S(11520, __c360, 0) as any as S.Schema<ListPagePostCommentsRequest>,
     output: __S(6113, __c191, 1) as any as S.Schema<ListPagePostCommentsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -22669,8 +22518,8 @@ export const listPagePostDynamicPosts: API.PaginatedOperationMethod<
   RTBDynamicPost
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11680, __c365, 0) as any as S.Schema<ListPagePostDynamicPostsRequest>,
-    output: __S(11716, __c366, 4) as any as S.Schema<ListPagePostDynamicPostsResponse>,
+    input: __S(11552, __c361, 0) as any as S.Schema<ListPagePostDynamicPostsRequest>,
+    output: __S(11588, __c362, 4) as any as S.Schema<ListPagePostDynamicPostsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -22697,7 +22546,7 @@ export const listPagePostExperimentVideoInsights: API.PaginatedOperationMethod<
   ListPagePostExperimentVideoInsightsResponseDataItemMap
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11744, __c367, 0) as any as S.Schema<ListPagePostExperimentVideoInsightsRequest>,
+    input: __S(11616, __c363, 0) as any as S.Schema<ListPagePostExperimentVideoInsightsRequest>,
     output: __S(6400, __c200, 0) as any as S.Schema<ListPagePostExperimentVideoInsightsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -22725,8 +22574,8 @@ export const listPagePostInsights: API.PaginatedOperationMethod<
   InsightsResult
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11776, __c368, 0) as any as S.Schema<ListPagePostInsightsRequest>,
-    output: __S(10852, __c339, 4) as any as S.Schema<ListPagePostInsightsResponse>,
+    input: __S(11648, __c364, 0) as any as S.Schema<ListPagePostInsightsRequest>,
+    output: __S(10724, __c335, 4) as any as S.Schema<ListPagePostInsightsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -22753,7 +22602,7 @@ export const listPagePostLikes: API.PaginatedOperationMethod<
   Profile
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11808, __c369, 0) as any as S.Schema<ListPagePostLikesRequest>,
+    input: __S(11680, __c365, 0) as any as S.Schema<ListPagePostLikesRequest>,
     output: __S(6177, __c193, 1) as any as S.Schema<ListPagePostLikesResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -22781,7 +22630,7 @@ export const listPagePostReactions: API.PaginatedOperationMethod<
   Profile
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11840, __c370, 0) as any as S.Schema<ListPagePostReactionsRequest>,
+    input: __S(11712, __c366, 0) as any as S.Schema<ListPagePostReactionsRequest>,
     output: __S(6177, __c193, 1) as any as S.Schema<ListPagePostReactionsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -22809,7 +22658,7 @@ export const listPagePosts: API.PaginatedOperationMethod<
   PagePost
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11872, __c371, 0) as any as S.Schema<ListPagePostsRequest>,
+    input: __S(11744, __c367, 0) as any as S.Schema<ListPagePostsRequest>,
     output: __S(9697, __c303, 1) as any as S.Schema<ListPagePostsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -22837,7 +22686,7 @@ export const listPagePostSharedposts: API.PaginatedOperationMethod<
   Post
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11936, __c373, 0) as any as S.Schema<ListPagePostSharedpostsRequest>,
+    input: __S(11776, __c368, 0) as any as S.Schema<ListPagePostSharedpostsRequest>,
     output: __S(8737, __c273, 1) as any as S.Schema<ListPagePostSharedpostsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -22865,7 +22714,7 @@ export const listPagePostSponsorTags: API.PaginatedOperationMethod<
   Page
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11968, __c374, 0) as any as S.Schema<ListPagePostSponsorTagsRequest>,
+    input: __S(11808, __c369, 0) as any as S.Schema<ListPagePostSponsorTagsRequest>,
     output: __S(9280, __c290, 0) as any as S.Schema<ListPagePostSponsorTagsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -22893,7 +22742,7 @@ export const listPagePostTo: API.PaginatedOperationMethod<
   Profile
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12000, __c375, 0) as any as S.Schema<ListPagePostToRequest>,
+    input: __S(11840, __c370, 0) as any as S.Schema<ListPagePostToRequest>,
     output: __S(6177, __c193, 1) as any as S.Schema<ListPagePostToResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -22921,8 +22770,8 @@ export const listPageProductCatalogs: API.PaginatedOperationMethod<
   ProductCatalog
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12032, __c376, 0) as any as S.Schema<ListPageProductCatalogsRequest>,
-    output: __S(12065, __c377, 1) as any as S.Schema<ListPageProductCatalogsResponse>,
+    input: __S(11904, __c372, 0) as any as S.Schema<ListPageProductCatalogsRequest>,
+    output: __S(11937, __c373, 1) as any as S.Schema<ListPageProductCatalogsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -22949,11 +22798,11 @@ export const listPageProductCatalogsProductCatalogs: API.PaginatedOperationMetho
   PageProductCatalogsGet
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12096, __c378, 0) as any as S.Schema<ListPageProductCatalogsProductCatalogsRequest>,
+    input: __S(11968, __c374, 0) as any as S.Schema<ListPageProductCatalogsProductCatalogsRequest>,
     output: __S(
-      12099,
-      __c378,
-      3,
+      12002,
+      __c375,
+      2,
     ) as any as S.Schema<ListPageProductCatalogsProductCatalogsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -22981,7 +22830,7 @@ export const listPagePublishedPosts: API.PaginatedOperationMethod<
   PagePost
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12128, __c379, 0) as any as S.Schema<ListPagePublishedPostsRequest>,
+    input: __S(12032, __c376, 0) as any as S.Schema<ListPagePublishedPostsRequest>,
     output: __S(9697, __c303, 1) as any as S.Schema<ListPagePublishedPostsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -23009,8 +22858,8 @@ export const listPageRatings: API.PaginatedOperationMethod<
   Recommendation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12160, __c380, 0) as any as S.Schema<ListPageRatingsRequest>,
-    output: __S(12163, __c380, 3) as any as S.Schema<ListPageRatingsResponse>,
+    input: __S(12064, __c377, 0) as any as S.Schema<ListPageRatingsRequest>,
+    output: __S(12067, __c377, 3) as any as S.Schema<ListPageRatingsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -23037,7 +22886,7 @@ export const listPageRoles: API.PaginatedOperationMethod<
   User
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12192, __c381, 0) as any as S.Schema<ListPageRolesRequest>,
+    input: __S(12096, __c378, 0) as any as S.Schema<ListPageRolesRequest>,
     output: __S(8960, __c280, 0) as any as S.Schema<ListPageRolesResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -23065,8 +22914,8 @@ export const listPageRtbDynamicPosts: API.PaginatedOperationMethod<
   RTBDynamicPost
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12224, __c382, 0) as any as S.Schema<ListPageRtbDynamicPostsRequest>,
-    output: __S(11716, __c366, 4) as any as S.Schema<ListPageRtbDynamicPostsResponse>,
+    input: __S(12128, __c379, 0) as any as S.Schema<ListPageRtbDynamicPostsRequest>,
+    output: __S(11588, __c362, 4) as any as S.Schema<ListPageRtbDynamicPostsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -23093,7 +22942,7 @@ export const listPageScheduledPosts: API.PaginatedOperationMethod<
   PagePost
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12256, __c383, 0) as any as S.Schema<ListPageScheduledPostsRequest>,
+    input: __S(12160, __c380, 0) as any as S.Schema<ListPageScheduledPostsRequest>,
     output: __S(9697, __c303, 1) as any as S.Schema<ListPageScheduledPostsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -23121,8 +22970,8 @@ export const listPageSettings: API.PaginatedOperationMethod<
   PageSettings
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12320, __c385, 0) as any as S.Schema<ListPageSettingsRequest>,
-    output: __S(12323, __c385, 3) as any as S.Schema<ListPageSettingsResponse>,
+    input: __S(12192, __c381, 0) as any as S.Schema<ListPageSettingsRequest>,
+    output: __S(12195, __c381, 3) as any as S.Schema<ListPageSettingsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -23149,8 +22998,8 @@ export const listPageShopSetupStatus: API.PaginatedOperationMethod<
   CommerceMerchantSettingsSetupStatus
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12352, __c386, 0) as any as S.Schema<ListPageShopSetupStatusRequest>,
-    output: __S(12355, __c386, 3) as any as S.Schema<ListPageShopSetupStatusResponse>,
+    input: __S(12224, __c382, 0) as any as S.Schema<ListPageShopSetupStatusRequest>,
+    output: __S(12227, __c382, 3) as any as S.Schema<ListPageShopSetupStatusResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -23177,7 +23026,7 @@ export const listPageSpaceParticipants: API.PaginatedOperationMethod<
   Page
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12384, __c387, 0) as any as S.Schema<ListPageSpaceParticipantsRequest>,
+    input: __S(12256, __c383, 0) as any as S.Schema<ListPageSpaceParticipantsRequest>,
     output: __S(9280, __c290, 0) as any as S.Schema<ListPageSpaceParticipantsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -23205,8 +23054,8 @@ export const listPageStoreLocations: API.PaginatedOperationMethod<
   StoreLocation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12416, __c388, 0) as any as S.Schema<ListPageStoreLocationsRequest>,
-    output: __S(12419, __c388, 3) as any as S.Schema<ListPageStoreLocationsResponse>,
+    input: __S(12320, __c385, 0) as any as S.Schema<ListPageStoreLocationsRequest>,
+    output: __S(12323, __c385, 3) as any as S.Schema<ListPageStoreLocationsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -23233,8 +23082,8 @@ export const listPageStories: API.PaginatedOperationMethod<
   Stories
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12448, __c389, 0) as any as S.Schema<ListPageStoriesRequest>,
-    output: __S(12450, __c389, 2) as any as S.Schema<ListPageStoriesResponse>,
+    input: __S(12352, __c386, 0) as any as S.Schema<ListPageStoriesRequest>,
+    output: __S(12354, __c386, 2) as any as S.Schema<ListPageStoriesResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -23261,8 +23110,8 @@ export const listPageSubscribedApps: API.PaginatedOperationMethod<
   Application
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12480, __c390, 0) as any as S.Schema<ListPageSubscribedAppsRequest>,
-    output: __S(12513, __c391, 1) as any as S.Schema<ListPageSubscribedAppsResponse>,
+    input: __S(12384, __c387, 0) as any as S.Schema<ListPageSubscribedAppsRequest>,
+    output: __S(12417, __c388, 1) as any as S.Schema<ListPageSubscribedAppsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -23289,8 +23138,8 @@ export const listPageTabs: API.PaginatedOperationMethod<
   Tab
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12544, __c392, 0) as any as S.Schema<ListPageTabsRequest>,
-    output: __S(12547, __c392, 3) as any as S.Schema<ListPageTabsResponse>,
+    input: __S(12448, __c389, 0) as any as S.Schema<ListPageTabsRequest>,
+    output: __S(12451, __c389, 3) as any as S.Schema<ListPageTabsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -23317,7 +23166,7 @@ export const listPageTagged: API.PaginatedOperationMethod<
   PagePost
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12576, __c393, 0) as any as S.Schema<ListPageTaggedRequest>,
+    input: __S(12480, __c390, 0) as any as S.Schema<ListPageTaggedRequest>,
     output: __S(9697, __c303, 1) as any as S.Schema<ListPageTaggedResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -23345,8 +23194,8 @@ export const listPageThreadOwner: API.PaginatedOperationMethod<
   PageThreadOwner
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12608, __c394, 0) as any as S.Schema<ListPageThreadOwnerRequest>,
-    output: __S(12611, __c394, 3) as any as S.Schema<ListPageThreadOwnerResponse>,
+    input: __S(12512, __c391, 0) as any as S.Schema<ListPageThreadOwnerRequest>,
+    output: __S(12515, __c391, 3) as any as S.Schema<ListPageThreadOwnerResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -23373,8 +23222,8 @@ export const listPageThreads: API.PaginatedOperationMethod<
   UnifiedThread
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12640, __c395, 0) as any as S.Schema<ListPageThreadsRequest>,
-    output: __S(10337, __c323, 1) as any as S.Schema<ListPageThreadsResponse>,
+    input: __S(12544, __c392, 0) as any as S.Schema<ListPageThreadsRequest>,
+    output: __S(10177, __c318, 1) as any as S.Schema<ListPageThreadsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -23401,8 +23250,8 @@ export const listPageVideoCopyrightRules: API.PaginatedOperationMethod<
   VideoCopyrightRule
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12704, __c397, 0) as any as S.Schema<ListPageVideoCopyrightRulesRequest>,
-    output: __S(12705, __c397, 1) as any as S.Schema<ListPageVideoCopyrightRulesResponse>,
+    input: __S(12576, __c393, 0) as any as S.Schema<ListPageVideoCopyrightRulesRequest>,
+    output: __S(12577, __c393, 1) as any as S.Schema<ListPageVideoCopyrightRulesResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -23429,8 +23278,8 @@ export const listPageVideoLists: API.PaginatedOperationMethod<
   VideoList
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12736, __c398, 0) as any as S.Schema<ListPageVideoListsRequest>,
-    output: __S(12738, __c398, 2) as any as S.Schema<ListPageVideoListsResponse>,
+    input: __S(12608, __c394, 0) as any as S.Schema<ListPageVideoListsRequest>,
+    output: __S(12610, __c394, 2) as any as S.Schema<ListPageVideoListsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -23457,7 +23306,7 @@ export const listPageVideoReels: API.PaginatedOperationMethod<
   AdVideo
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12768, __c399, 0) as any as S.Schema<ListPageVideoReelsRequest>,
+    input: __S(12640, __c395, 0) as any as S.Schema<ListPageVideoReelsRequest>,
     output: __S(9057, __c283, 1) as any as S.Schema<ListPageVideoReelsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -23485,7 +23334,7 @@ export const listPageVideos: API.PaginatedOperationMethod<
   AdVideo
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12800, __c400, 0) as any as S.Schema<ListPageVideosRequest>,
+    input: __S(12704, __c397, 0) as any as S.Schema<ListPageVideosRequest>,
     output: __S(9057, __c283, 1) as any as S.Schema<ListPageVideosResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -23513,7 +23362,7 @@ export const listPageVisitorPosts: API.PaginatedOperationMethod<
   PagePost
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12832, __c401, 0) as any as S.Schema<ListPageVisitorPostsRequest>,
+    input: __S(12736, __c398, 0) as any as S.Schema<ListPageVisitorPostsRequest>,
     output: __S(9697, __c303, 1) as any as S.Schema<ListPageVisitorPostsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -23541,8 +23390,8 @@ export const listPageWelcomeMessageFlows: API.PaginatedOperationMethod<
   CTXPartnerAppWelcomeMessageFlow
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12864, __c402, 0) as any as S.Schema<ListPageWelcomeMessageFlowsRequest>,
-    output: __S(12867, __c402, 3) as any as S.Schema<ListPageWelcomeMessageFlowsResponse>,
+    input: __S(12768, __c399, 0) as any as S.Schema<ListPageWelcomeMessageFlowsRequest>,
+    output: __S(12771, __c399, 3) as any as S.Schema<ListPageWelcomeMessageFlowsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -23569,7 +23418,7 @@ export const listPhotoComments: API.PaginatedOperationMethod<
   Comment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12896, __c403, 0) as any as S.Schema<ListPhotoCommentsRequest>,
+    input: __S(12800, __c400, 0) as any as S.Schema<ListPhotoCommentsRequest>,
     output: __S(6113, __c191, 1) as any as S.Schema<ListPhotoCommentsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -23597,8 +23446,8 @@ export const listPhotoInsights: API.PaginatedOperationMethod<
   InsightsResult
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12928, __c404, 0) as any as S.Schema<ListPhotoInsightsRequest>,
-    output: __S(10852, __c339, 4) as any as S.Schema<ListPhotoInsightsResponse>,
+    input: __S(12832, __c401, 0) as any as S.Schema<ListPhotoInsightsRequest>,
+    output: __S(10724, __c335, 4) as any as S.Schema<ListPhotoInsightsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -23625,7 +23474,7 @@ export const listPhotoLikes: API.PaginatedOperationMethod<
   Profile
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12960, __c405, 0) as any as S.Schema<ListPhotoLikesRequest>,
+    input: __S(12864, __c402, 0) as any as S.Schema<ListPhotoLikesRequest>,
     output: __S(6177, __c193, 1) as any as S.Schema<ListPhotoLikesResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -23653,7 +23502,7 @@ export const listPhotoSponsorTags: API.PaginatedOperationMethod<
   Page
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12992, __c406, 0) as any as S.Schema<ListPhotoSponsorTagsRequest>,
+    input: __S(12896, __c403, 0) as any as S.Schema<ListPhotoSponsorTagsRequest>,
     output: __S(9280, __c290, 0) as any as S.Schema<ListPhotoSponsorTagsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -23681,7 +23530,7 @@ export const listPostAttachments: API.PaginatedOperationMethod<
   ListPostAttachmentsResponseDataItemMap
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13056, __c408, 0) as any as S.Schema<ListPostAttachmentsRequest>,
+    input: __S(12928, __c404, 0) as any as S.Schema<ListPostAttachmentsRequest>,
     output: __S(6400, __c200, 0) as any as S.Schema<ListPostAttachmentsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -23709,7 +23558,7 @@ export const listPostComments: API.PaginatedOperationMethod<
   Comment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13088, __c409, 0) as any as S.Schema<ListPostCommentsRequest>,
+    input: __S(12960, __c405, 0) as any as S.Schema<ListPostCommentsRequest>,
     output: __S(6113, __c191, 1) as any as S.Schema<ListPostCommentsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -23737,8 +23586,8 @@ export const listPostDynamicPosts: API.PaginatedOperationMethod<
   RTBDynamicPost
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13120, __c410, 0) as any as S.Schema<ListPostDynamicPostsRequest>,
-    output: __S(11716, __c366, 4) as any as S.Schema<ListPostDynamicPostsResponse>,
+    input: __S(12992, __c406, 0) as any as S.Schema<ListPostDynamicPostsRequest>,
+    output: __S(11588, __c362, 4) as any as S.Schema<ListPostDynamicPostsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -23765,8 +23614,8 @@ export const listPostInsights: API.PaginatedOperationMethod<
   InsightsResult
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13152, __c411, 0) as any as S.Schema<ListPostInsightsRequest>,
-    output: __S(10852, __c339, 4) as any as S.Schema<ListPostInsightsResponse>,
+    input: __S(13056, __c408, 0) as any as S.Schema<ListPostInsightsRequest>,
+    output: __S(10724, __c335, 4) as any as S.Schema<ListPostInsightsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -23793,7 +23642,7 @@ export const listPostReactions: API.PaginatedOperationMethod<
   Profile
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13184, __c412, 0) as any as S.Schema<ListPostReactionsRequest>,
+    input: __S(13088, __c409, 0) as any as S.Schema<ListPostReactionsRequest>,
     output: __S(6177, __c193, 1) as any as S.Schema<ListPostReactionsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -23821,7 +23670,7 @@ export const listPostSharedposts: API.PaginatedOperationMethod<
   Post
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13216, __c413, 0) as any as S.Schema<ListPostSharedpostsRequest>,
+    input: __S(13120, __c410, 0) as any as S.Schema<ListPostSharedpostsRequest>,
     output: __S(8737, __c273, 1) as any as S.Schema<ListPostSharedpostsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -23849,7 +23698,7 @@ export const listPostSponsorTags: API.PaginatedOperationMethod<
   Page
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13248, __c414, 0) as any as S.Schema<ListPostSponsorTagsRequest>,
+    input: __S(13152, __c411, 0) as any as S.Schema<ListPostSponsorTagsRequest>,
     output: __S(9280, __c290, 0) as any as S.Schema<ListPostSponsorTagsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -23877,7 +23726,7 @@ export const listPostTo: API.PaginatedOperationMethod<
   Profile
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13280, __c415, 0) as any as S.Schema<ListPostToRequest>,
+    input: __S(13184, __c412, 0) as any as S.Schema<ListPostToRequest>,
     output: __S(6177, __c193, 1) as any as S.Schema<ListPostToResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -23905,7 +23754,7 @@ export const listProfilePicture: API.PaginatedOperationMethod<
   ProfilePictureSource
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13312, __c416, 0) as any as S.Schema<ListProfilePictureRequest>,
+    input: __S(13216, __c413, 0) as any as S.Schema<ListProfilePictureRequest>,
     output: __S(6337, __c198, 1) as any as S.Schema<ListProfilePictureResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -23933,8 +23782,8 @@ export const listStoriesInsights: API.PaginatedOperationMethod<
   InsightsResult
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13344, __c417, 0) as any as S.Schema<ListStoriesInsightsRequest>,
-    output: __S(10852, __c339, 4) as any as S.Schema<ListStoriesInsightsResponse>,
+    input: __S(13248, __c414, 0) as any as S.Schema<ListStoriesInsightsRequest>,
+    output: __S(10724, __c335, 4) as any as S.Schema<ListStoriesInsightsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -23961,7 +23810,7 @@ export const listUnifiedThreadMessages: API.PaginatedOperationMethod<
   ListUnifiedThreadMessagesResponseDataItemMap
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13440, __c420, 0) as any as S.Schema<ListUnifiedThreadMessagesRequest>,
+    input: __S(13280, __c415, 0) as any as S.Schema<ListUnifiedThreadMessagesRequest>,
     output: __S(6400, __c200, 0) as any as S.Schema<ListUnifiedThreadMessagesResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -23989,7 +23838,7 @@ export const listUserAccounts: API.PaginatedOperationMethod<
   Page
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13472, __c421, 0) as any as S.Schema<ListUserAccountsRequest>,
+    input: __S(13312, __c416, 0) as any as S.Schema<ListUserAccountsRequest>,
     output: __S(9280, __c290, 0) as any as S.Schema<ListUserAccountsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -24017,7 +23866,7 @@ export const listUserAdaccounts: API.PaginatedOperationMethod<
   AdAccount
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13504, __c422, 0) as any as S.Schema<ListUserAdaccountsRequest>,
+    input: __S(13344, __c417, 0) as any as S.Schema<ListUserAdaccountsRequest>,
     output: __S(6977, __c218, 1) as any as S.Schema<ListUserAdaccountsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -24045,8 +23894,8 @@ export const listUserAdAccountsAdaccounts: API.PaginatedOperationMethod<
   UserAdAccountsGet
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13536, __c423, 0) as any as S.Schema<ListUserAdAccountsAdaccountsRequest>,
-    output: __S(13570, __c424, 2) as any as S.Schema<ListUserAdAccountsAdaccountsResponse>,
+    input: __S(13440, __c420, 0) as any as S.Schema<ListUserAdAccountsAdaccountsRequest>,
+    output: __S(13474, __c421, 2) as any as S.Schema<ListUserAdAccountsAdaccountsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -24073,8 +23922,8 @@ export const listUserAdStudies: API.PaginatedOperationMethod<
   AdStudy
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13600, __c425, 0) as any as S.Schema<ListUserAdStudiesRequest>,
-    output: __S(13601, __c425, 1) as any as S.Schema<ListUserAdStudiesResponse>,
+    input: __S(13504, __c422, 0) as any as S.Schema<ListUserAdStudiesRequest>,
+    output: __S(13505, __c422, 1) as any as S.Schema<ListUserAdStudiesResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -24101,7 +23950,7 @@ export const listUserAlbums: API.PaginatedOperationMethod<
   Album
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13632, __c426, 0) as any as S.Schema<ListUserAlbumsRequest>,
+    input: __S(13536, __c423, 0) as any as S.Schema<ListUserAlbumsRequest>,
     output: __S(8577, __c268, 1) as any as S.Schema<ListUserAlbumsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -24129,8 +23978,8 @@ export const listUserApprequestformerrecipients: API.PaginatedOperationMethod<
   AppRequestFormerRecipient
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13664, __c427, 0) as any as S.Schema<ListUserApprequestformerrecipientsRequest>,
-    output: __S(13667, __c427, 3) as any as S.Schema<ListUserApprequestformerrecipientsResponse>,
+    input: __S(13568, __c424, 0) as any as S.Schema<ListUserApprequestformerrecipientsRequest>,
+    output: __S(13571, __c424, 3) as any as S.Schema<ListUserApprequestformerrecipientsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -24157,8 +24006,8 @@ export const listUserApprequests: API.PaginatedOperationMethod<
   AppRequest
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13696, __c428, 0) as any as S.Schema<ListUserApprequestsRequest>,
-    output: __S(13698, __c428, 2) as any as S.Schema<ListUserApprequestsResponse>,
+    input: __S(13600, __c425, 0) as any as S.Schema<ListUserApprequestsRequest>,
+    output: __S(13602, __c425, 2) as any as S.Schema<ListUserApprequestsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -24185,7 +24034,7 @@ export const listUserAssignedAdAccounts: API.PaginatedOperationMethod<
   AdAccount
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13728, __c429, 0) as any as S.Schema<ListUserAssignedAdAccountsRequest>,
+    input: __S(13632, __c426, 0) as any as S.Schema<ListUserAssignedAdAccountsRequest>,
     output: __S(6977, __c218, 1) as any as S.Schema<ListUserAssignedAdAccountsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -24213,8 +24062,8 @@ export const listUserAssignedApplications: API.PaginatedOperationMethod<
   Application
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13760, __c430, 0) as any as S.Schema<ListUserAssignedApplicationsRequest>,
-    output: __S(12513, __c391, 1) as any as S.Schema<ListUserAssignedApplicationsResponse>,
+    input: __S(13664, __c427, 0) as any as S.Schema<ListUserAssignedApplicationsRequest>,
+    output: __S(12417, __c388, 1) as any as S.Schema<ListUserAssignedApplicationsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -24241,8 +24090,8 @@ export const listUserAssignedBusinessAssetGroups: API.PaginatedOperationMethod<
   BusinessAssetGroup
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13824, __c432, 0) as any as S.Schema<ListUserAssignedBusinessAssetGroupsRequest>,
-    output: __S(13827, __c432, 3) as any as S.Schema<ListUserAssignedBusinessAssetGroupsResponse>,
+    input: __S(13696, __c428, 0) as any as S.Schema<ListUserAssignedBusinessAssetGroupsRequest>,
+    output: __S(13699, __c428, 3) as any as S.Schema<ListUserAssignedBusinessAssetGroupsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -24269,8 +24118,8 @@ export const listUserAssignedInstagramAccounts: API.PaginatedOperationMethod<
   IGUser
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13856, __c433, 0) as any as S.Schema<ListUserAssignedInstagramAccountsRequest>,
-    output: __S(10913, __c341, 1) as any as S.Schema<ListUserAssignedInstagramAccountsResponse>,
+    input: __S(13728, __c429, 0) as any as S.Schema<ListUserAssignedInstagramAccountsRequest>,
+    output: __S(10785, __c337, 1) as any as S.Schema<ListUserAssignedInstagramAccountsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -24297,7 +24146,7 @@ export const listUserAssignedPages: API.PaginatedOperationMethod<
   Page
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13888, __c434, 0) as any as S.Schema<ListUserAssignedPagesRequest>,
+    input: __S(13760, __c430, 0) as any as S.Schema<ListUserAssignedPagesRequest>,
     output: __S(9280, __c290, 0) as any as S.Schema<ListUserAssignedPagesResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -24325,8 +24174,8 @@ export const listUserAssignedProductCatalogs: API.PaginatedOperationMethod<
   ProductCatalog
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13920, __c435, 0) as any as S.Schema<ListUserAssignedProductCatalogsRequest>,
-    output: __S(12065, __c377, 1) as any as S.Schema<ListUserAssignedProductCatalogsResponse>,
+    input: __S(13824, __c432, 0) as any as S.Schema<ListUserAssignedProductCatalogsRequest>,
+    output: __S(11937, __c373, 1) as any as S.Schema<ListUserAssignedProductCatalogsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -24354,13 +24203,13 @@ export const listUserAssignedWhatsappBusinessAccounts: API.PaginatedOperationMet
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      13952,
-      __c436,
+      13856,
+      __c433,
       0,
     ) as any as S.Schema<ListUserAssignedWhatsappBusinessAccountsRequest>,
     output: __S(
-      13958,
-      __c436,
+      13862,
+      __c433,
       6,
     ) as any as S.Schema<ListUserAssignedWhatsappBusinessAccountsResponse>,
     errors: [],
@@ -24389,7 +24238,7 @@ export const listUserBusinesses: API.PaginatedOperationMethod<
   Business
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13984, __c437, 0) as any as S.Schema<ListUserBusinessesRequest>,
+    input: __S(13888, __c434, 0) as any as S.Schema<ListUserBusinessesRequest>,
     output: __S(6689, __c209, 1) as any as S.Schema<ListUserBusinessesResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -24417,8 +24266,8 @@ export const listUserBusinessUsers: API.PaginatedOperationMethod<
   BusinessUser
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14016, __c438, 0) as any as S.Schema<ListUserBusinessUsersRequest>,
-    output: __S(14020, __c438, 4) as any as S.Schema<ListUserBusinessUsersResponse>,
+    input: __S(13920, __c435, 0) as any as S.Schema<ListUserBusinessUsersRequest>,
+    output: __S(13924, __c435, 4) as any as S.Schema<ListUserBusinessUsersResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -24445,8 +24294,8 @@ export const listUserConversations: API.PaginatedOperationMethod<
   UnifiedThread
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14048, __c439, 0) as any as S.Schema<ListUserConversationsRequest>,
-    output: __S(10337, __c323, 1) as any as S.Schema<ListUserConversationsResponse>,
+    input: __S(13952, __c436, 0) as any as S.Schema<ListUserConversationsRequest>,
+    output: __S(10177, __c318, 1) as any as S.Schema<ListUserConversationsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -24473,8 +24322,8 @@ export const listUserCustomLabels: API.PaginatedOperationMethod<
   PageUserMessageThreadLabel
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14080, __c440, 0) as any as S.Schema<ListUserCustomLabelsRequest>,
-    output: __S(10465, __c327, 1) as any as S.Schema<ListUserCustomLabelsResponse>,
+    input: __S(13984, __c437, 0) as any as S.Schema<ListUserCustomLabelsRequest>,
+    output: __S(10337, __c323, 1) as any as S.Schema<ListUserCustomLabelsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -24501,7 +24350,7 @@ export const listUserEvents: API.PaginatedOperationMethod<
   Event
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14112, __c441, 0) as any as S.Schema<ListUserEventsRequest>,
+    input: __S(14016, __c438, 0) as any as S.Schema<ListUserEventsRequest>,
     output: __S(8673, __c271, 1) as any as S.Schema<ListUserEventsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -24529,7 +24378,7 @@ export const listUserExportForCAMBrandedContentMedia: API.PaginatedOperationMeth
   ListUserExportForCAMBrandedContentMediaResponseDataItemMap
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14208, __c444, 0) as any as S.Schema<ListUserExportForCAMBrandedContentMediaRequest>,
+    input: __S(14048, __c439, 0) as any as S.Schema<ListUserExportForCAMBrandedContentMediaRequest>,
     output: __S(
       6400,
       __c200,
@@ -24561,7 +24410,7 @@ export const listUserExportForCAMInsights: API.PaginatedOperationMethod<
   ListUserExportForCAMInsightsResponseDataItemMap
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14240, __c445, 0) as any as S.Schema<ListUserExportForCAMInsightsRequest>,
+    input: __S(14080, __c440, 0) as any as S.Schema<ListUserExportForCAMInsightsRequest>,
     output: __S(6400, __c200, 0) as any as S.Schema<ListUserExportForCAMInsightsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -24590,8 +24439,8 @@ export const listUserExportForCAMPastPartnershipAdsMedia: API.PaginatedOperation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      14272,
-      __c446,
+      14112,
+      __c441,
       0,
     ) as any as S.Schema<ListUserExportForCAMPastPartnershipAdsMediaRequest>,
     output: __S(
@@ -24625,7 +24474,7 @@ export const listUserExportForCAMRecentMedia: API.PaginatedOperationMethod<
   ListUserExportForCAMRecentMediaResponseDataItemMap
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14304, __c447, 0) as any as S.Schema<ListUserExportForCAMRecentMediaRequest>,
+    input: __S(14208, __c444, 0) as any as S.Schema<ListUserExportForCAMRecentMediaRequest>,
     output: __S(6400, __c200, 0) as any as S.Schema<ListUserExportForCAMRecentMediaResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -24653,7 +24502,7 @@ export const listUserFeed: API.PaginatedOperationMethod<
   Post
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14336, __c448, 0) as any as S.Schema<ListUserFeedRequest>,
+    input: __S(14240, __c445, 0) as any as S.Schema<ListUserFeedRequest>,
     output: __S(8737, __c273, 1) as any as S.Schema<ListUserFeedResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -24681,7 +24530,7 @@ export const listUserFriends: API.PaginatedOperationMethod<
   User
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14368, __c449, 0) as any as S.Schema<ListUserFriendsRequest>,
+    input: __S(14272, __c446, 0) as any as S.Schema<ListUserFriendsRequest>,
     output: __S(8960, __c280, 0) as any as S.Schema<ListUserFriendsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -24709,8 +24558,8 @@ export const listUserFundraisers: API.PaginatedOperationMethod<
   FundraiserPersonToCharity
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14400, __c450, 0) as any as S.Schema<ListUserFundraisersRequest>,
-    output: __S(14402, __c450, 2) as any as S.Schema<ListUserFundraisersResponse>,
+    input: __S(14304, __c447, 0) as any as S.Schema<ListUserFundraisersRequest>,
+    output: __S(14306, __c447, 2) as any as S.Schema<ListUserFundraisersResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -24737,7 +24586,7 @@ export const listUserGroups: API.PaginatedOperationMethod<
   Group
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14432, __c451, 0) as any as S.Schema<ListUserGroupsRequest>,
+    input: __S(14336, __c448, 0) as any as S.Schema<ListUserGroupsRequest>,
     output: __S(6913, __c216, 1) as any as S.Schema<ListUserGroupsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -24765,8 +24614,8 @@ export const listUserIdsForApps: API.PaginatedOperationMethod<
   UserIDForApp
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14464, __c452, 0) as any as S.Schema<ListUserIdsForAppsRequest>,
-    output: __S(14498, __c453, 2) as any as S.Schema<ListUserIdsForAppsResponse>,
+    input: __S(14368, __c449, 0) as any as S.Schema<ListUserIdsForAppsRequest>,
+    output: __S(14402, __c450, 2) as any as S.Schema<ListUserIdsForAppsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -24793,8 +24642,8 @@ export const listUserIdsForBusiness: API.PaginatedOperationMethod<
   UserIDForApp
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14528, __c454, 0) as any as S.Schema<ListUserIdsForBusinessRequest>,
-    output: __S(14498, __c453, 2) as any as S.Schema<ListUserIdsForBusinessResponse>,
+    input: __S(14432, __c451, 0) as any as S.Schema<ListUserIdsForBusinessRequest>,
+    output: __S(14402, __c450, 2) as any as S.Schema<ListUserIdsForBusinessResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -24821,8 +24670,8 @@ export const listUserIdsForPages: API.PaginatedOperationMethod<
   UserIDForPage
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14624, __c457, 0) as any as S.Schema<ListUserIdsForPagesRequest>,
-    output: __S(14626, __c457, 2) as any as S.Schema<ListUserIdsForPagesResponse>,
+    input: __S(14464, __c452, 0) as any as S.Schema<ListUserIdsForPagesRequest>,
+    output: __S(14466, __c452, 2) as any as S.Schema<ListUserIdsForPagesResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -24849,7 +24698,7 @@ export const listUserLikes: API.PaginatedOperationMethod<
   Page
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14656, __c458, 0) as any as S.Schema<ListUserLikesRequest>,
+    input: __S(14496, __c453, 0) as any as S.Schema<ListUserLikesRequest>,
     output: __S(9280, __c290, 0) as any as S.Schema<ListUserLikesResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -24877,7 +24726,7 @@ export const listUserLiveVideos: API.PaginatedOperationMethod<
   LiveVideo
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14688, __c459, 0) as any as S.Schema<ListUserLiveVideosRequest>,
+    input: __S(14528, __c454, 0) as any as S.Schema<ListUserLiveVideosRequest>,
     output: __S(8897, __c278, 1) as any as S.Schema<ListUserLiveVideosResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -24905,7 +24754,7 @@ export const listUserMusic: API.PaginatedOperationMethod<
   Page
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14720, __c460, 0) as any as S.Schema<ListUserMusicRequest>,
+    input: __S(14624, __c457, 0) as any as S.Schema<ListUserMusicRequest>,
     output: __S(9280, __c290, 0) as any as S.Schema<ListUserMusicResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -24933,8 +24782,8 @@ export const listUserPaymentTransactions: API.PaginatedOperationMethod<
   PaymentEnginePayment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14752, __c461, 0) as any as S.Schema<ListUserPaymentTransactionsRequest>,
-    output: __S(14754, __c461, 2) as any as S.Schema<ListUserPaymentTransactionsResponse>,
+    input: __S(14656, __c458, 0) as any as S.Schema<ListUserPaymentTransactionsRequest>,
+    output: __S(14658, __c458, 2) as any as S.Schema<ListUserPaymentTransactionsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -24961,8 +24810,8 @@ export const listUserPermissions: API.PaginatedOperationMethod<
   Permission
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14784, __c462, 0) as any as S.Schema<ListUserPermissionsRequest>,
-    output: __S(14785, __c462, 1) as any as S.Schema<ListUserPermissionsResponse>,
+    input: __S(14688, __c459, 0) as any as S.Schema<ListUserPermissionsRequest>,
+    output: __S(14689, __c459, 1) as any as S.Schema<ListUserPermissionsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
     protocol: MetaProtocol,
@@ -24989,7 +24838,7 @@ export const listUserPersonalAdAccounts: API.PaginatedOperationMethod<
   AdAccount
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14816, __c463, 0) as any as S.Schema<ListUserPersonalAdAccountsRequest>,
+    input: __S(14720, __c460, 0) as any as S.Schema<ListUserPersonalAdAccountsRequest>,
     output: __S(6977, __c218, 1) as any as S.Schema<ListUserPersonalAdAccountsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -24997,6 +24846,42 @@ export const listUserPersonalAdAccounts: API.PaginatedOperationMethod<
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListUserPersonalAdAccounts",
+    pagination: {
+      mode: "cursor",
+      inputToken: "after",
+      outputToken: "paging.cursors.after",
+      items: "data",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateGraph,
+) as any;
+
+export type ListUserPersonalAdAccountsPersonalAdAccountsError = MetaOpError;
+export const listUserPersonalAdAccountsPersonalAdAccounts: API.PaginatedOperationMethod<
+  ListUserPersonalAdAccountsPersonalAdAccountsRequest,
+  ListUserPersonalAdAccountsPersonalAdAccountsResponse,
+  ListUserPersonalAdAccountsPersonalAdAccountsError,
+  MetaOpContext,
+  UserPersonalAdAccountsGet
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(
+      14752,
+      __c461,
+      0,
+    ) as any as S.Schema<ListUserPersonalAdAccountsPersonalAdAccountsRequest>,
+    output: __S(
+      12002,
+      __c375,
+      2,
+    ) as any as S.Schema<ListUserPersonalAdAccountsPersonalAdAccountsResponse>,
+    errors: [],
+    serviceErrors: MetaServiceErrors,
+    protocol: MetaProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListUserPersonalAdAccountsPersonalAdAccounts",
     pagination: {
       mode: "cursor",
       inputToken: "after",
@@ -25017,7 +24902,7 @@ export const listUserPhotos: API.PaginatedOperationMethod<
   Photo
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14848, __c464, 0) as any as S.Schema<ListUserPhotosRequest>,
+    input: __S(14784, __c462, 0) as any as S.Schema<ListUserPhotosRequest>,
     output: __S(6241, __c195, 1) as any as S.Schema<ListUserPhotosResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -25045,7 +24930,7 @@ export const listUserPicture: API.PaginatedOperationMethod<
   ProfilePictureSource
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14880, __c465, 0) as any as S.Schema<ListUserPictureRequest>,
+    input: __S(14816, __c463, 0) as any as S.Schema<ListUserPictureRequest>,
     output: __S(6337, __c198, 1) as any as S.Schema<ListUserPictureResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -25073,7 +24958,7 @@ export const listUserPosts: API.PaginatedOperationMethod<
   Post
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14912, __c466, 0) as any as S.Schema<ListUserPostsRequest>,
+    input: __S(14848, __c464, 0) as any as S.Schema<ListUserPostsRequest>,
     output: __S(8737, __c273, 1) as any as S.Schema<ListUserPostsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -25101,10 +24986,10 @@ export const listUserProductCatalogsProductCatalogs: API.PaginatedOperationMetho
   UserProductCatalogsGet
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(15008, __c469, 0) as any as S.Schema<ListUserProductCatalogsProductCatalogsRequest>,
+    input: __S(14880, __c465, 0) as any as S.Schema<ListUserProductCatalogsProductCatalogsRequest>,
     output: __S(
-      13570,
-      __c424,
+      13474,
+      __c421,
       2,
     ) as any as S.Schema<ListUserProductCatalogsProductCatalogsResponse>,
     errors: [],
@@ -25133,7 +25018,7 @@ export const listUserRichMediaDocuments: API.PaginatedOperationMethod<
   Canvas
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(15040, __c470, 0) as any as S.Schema<ListUserRichMediaDocumentsRequest>,
+    input: __S(14912, __c466, 0) as any as S.Schema<ListUserRichMediaDocumentsRequest>,
     output: __S(10049, __c314, 1) as any as S.Schema<ListUserRichMediaDocumentsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -25161,7 +25046,7 @@ export const listUserVideos: API.PaginatedOperationMethod<
   AdVideo
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(15072, __c471, 0) as any as S.Schema<ListUserVideosRequest>,
+    input: __S(15008, __c469, 0) as any as S.Schema<ListUserVideosRequest>,
     output: __S(9057, __c283, 1) as any as S.Schema<ListUserVideosResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -25189,7 +25074,7 @@ export const listVideoCopyrightUpdateRecords: API.PaginatedOperationMethod<
   MediaCopyrightUpdateRecord
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(15104, __c472, 0) as any as S.Schema<ListVideoCopyrightUpdateRecordsRequest>,
+    input: __S(15040, __c470, 0) as any as S.Schema<ListVideoCopyrightUpdateRecordsRequest>,
     output: __S(7873, __c246, 1) as any as S.Schema<ListVideoCopyrightUpdateRecordsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -25217,7 +25102,7 @@ export const listVideoListVideos: API.PaginatedOperationMethod<
   AdVideo
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(15136, __c473, 0) as any as S.Schema<ListVideoListVideosRequest>,
+    input: __S(15072, __c471, 0) as any as S.Schema<ListVideoListVideosRequest>,
     output: __S(9057, __c283, 1) as any as S.Schema<ListVideoListVideosResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -25245,7 +25130,7 @@ export const listVideoPollPollOptions: API.PaginatedOperationMethod<
   ListVideoPollPollOptionsResponseDataItemMap
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(15168, __c474, 0) as any as S.Schema<ListVideoPollPollOptionsRequest>,
+    input: __S(15104, __c472, 0) as any as S.Schema<ListVideoPollPollOptionsRequest>,
     output: __S(6400, __c200, 0) as any as S.Schema<ListVideoPollPollOptionsResponse>,
     errors: [],
     serviceErrors: MetaServiceErrors,
@@ -25271,7 +25156,7 @@ export const updateApplication: API.OperationMethod<
   UpdateApplicationError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15200, __c475, 0) as any as S.Schema<UpdateApplicationRequest>,
+  input: __S(15136, __c473, 0) as any as S.Schema<UpdateApplicationRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<GraphSuccess>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -25288,7 +25173,7 @@ export const updateComment: API.OperationMethod<
   UpdateCommentError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15232, __c476, 0) as any as S.Schema<UpdateCommentRequest>,
+  input: __S(15168, __c474, 0) as any as S.Schema<UpdateCommentRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<GraphSuccess>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -25305,7 +25190,7 @@ export const updateFundraiserPersonToCharity: API.OperationMethod<
   UpdateFundraiserPersonToCharityError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15264, __c477, 0) as any as S.Schema<UpdateFundraiserPersonToCharityRequest>,
+  input: __S(15200, __c475, 0) as any as S.Schema<UpdateFundraiserPersonToCharityRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<GraphSuccess>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -25322,7 +25207,7 @@ export const updateGroup: API.OperationMethod<
   UpdateGroupError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15296, __c478, 0) as any as S.Schema<UpdateGroupRequest>,
+  input: __S(15232, __c476, 0) as any as S.Schema<UpdateGroupRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<GraphSuccess>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -25339,7 +25224,7 @@ export const updateImageCopyright: API.OperationMethod<
   UpdateImageCopyrightError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15392, __c481, 0) as any as S.Schema<UpdateImageCopyrightRequest>,
+  input: __S(15264, __c477, 0) as any as S.Schema<UpdateImageCopyrightRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<GraphSuccess>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -25356,7 +25241,7 @@ export const updateLiveVideo: API.OperationMethod<
   UpdateLiveVideoError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15424, __c482, 0) as any as S.Schema<UpdateLiveVideoRequest>,
+  input: __S(15296, __c478, 0) as any as S.Schema<UpdateLiveVideoRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<GraphSuccess>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -25373,7 +25258,7 @@ export const updateMediaFingerprint: API.OperationMethod<
   UpdateMediaFingerprintError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15456, __c483, 0) as any as S.Schema<UpdateMediaFingerprintRequest>,
+  input: __S(15392, __c481, 0) as any as S.Schema<UpdateMediaFingerprintRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<GraphSuccess>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -25390,7 +25275,7 @@ export const updateMessengerBusinessTemplate: API.OperationMethod<
   UpdateMessengerBusinessTemplateError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15488, __c484, 0) as any as S.Schema<UpdateMessengerBusinessTemplateRequest>,
+  input: __S(15424, __c482, 0) as any as S.Schema<UpdateMessengerBusinessTemplateRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<GraphSuccess>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -25407,7 +25292,7 @@ export const updatePage: API.OperationMethod<
   UpdatePageError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15520, __c485, 0) as any as S.Schema<UpdatePageRequest>,
+  input: __S(15456, __c483, 0) as any as S.Schema<UpdatePageRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<GraphSuccess>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -25424,7 +25309,7 @@ export const updatePageCallToAction: API.OperationMethod<
   UpdatePageCallToActionError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15552, __c486, 0) as any as S.Schema<UpdatePageCallToActionRequest>,
+  input: __S(15488, __c484, 0) as any as S.Schema<UpdatePageCallToActionRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<GraphSuccess>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -25441,7 +25326,7 @@ export const updatePagePost: API.OperationMethod<
   UpdatePagePostError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15584, __c487, 0) as any as S.Schema<UpdatePagePostRequest>,
+  input: __S(15520, __c485, 0) as any as S.Schema<UpdatePagePostRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<GraphSuccess>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -25458,7 +25343,7 @@ export const updatePost: API.OperationMethod<
   UpdatePostError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15616, __c488, 0) as any as S.Schema<UpdatePostRequest>,
+  input: __S(15552, __c486, 0) as any as S.Schema<UpdatePostRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<GraphSuccess>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -25475,7 +25360,7 @@ export const updateURL: API.OperationMethod<
   UpdateURLError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15648, __c489, 0) as any as S.Schema<UpdateURLRequest>,
+  input: __S(15584, __c487, 0) as any as S.Schema<UpdateURLRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<GraphSuccess>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -25492,7 +25377,7 @@ export const updateUser: API.OperationMethod<
   UpdateUserError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15680, __c490, 0) as any as S.Schema<UpdateUserRequest>,
+  input: __S(15616, __c488, 0) as any as S.Schema<UpdateUserRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<GraphSuccess>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -25509,7 +25394,7 @@ export const updateVideoCopyright: API.OperationMethod<
   UpdateVideoCopyrightError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15744, __c492, 0) as any as S.Schema<UpdateVideoCopyrightRequest>,
+  input: __S(15648, __c489, 0) as any as S.Schema<UpdateVideoCopyrightRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<GraphSuccess>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -25526,7 +25411,7 @@ export const updateVideoPoll: API.OperationMethod<
   UpdateVideoPollError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15776, __c493, 0) as any as S.Schema<UpdateVideoPollRequest>,
+  input: __S(15680, __c490, 0) as any as S.Schema<UpdateVideoPollRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<GraphSuccess>,
   errors: [],
   serviceErrors: MetaServiceErrors,
@@ -25568,7 +25453,7 @@ function __c1(j: number): any {
           id: S.optional(S.String),
           length: S.optional(S.Number),
           name: S.optional(S.String),
-          object: S.optional(__S(352, __c11, 0)),
+          object: S.optional(__S(160, __c5, 0)),
           offset: S.optional(S.Number),
           type: S.optional(S.String),
         }),
@@ -25612,6 +25497,26 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          can_post: S.optional(S.Boolean),
+          id: S.optional(S.String),
+          link: S.optional(S.String),
+          name: S.optional(S.String),
+          pic: S.optional(S.String),
+          pic_crop: S.optional(__S(128, __c4, 0)),
+          pic_large: S.optional(S.String),
+          pic_small: S.optional(S.String),
+          pic_square: S.optional(S.String),
+          profile_type: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Profile" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           id: S.optional(S.String),
           questions: S.optional(S.String),
           target_type: S.optional(S.String),
@@ -25620,7 +25525,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "EventRegistrationSetting" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25631,7 +25536,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "EventTicketSetting" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25653,7 +25558,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "Location" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25669,7 +25574,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           archived: S.optional(S.Boolean),
-          cover: S.optional(__S(256, __c8, 0)),
+          cover: S.optional(__S(288, __c9, 0)),
           created_time: S.optional(S.String),
           description: S.optional(S.String),
           email: S.optional(S.String),
@@ -25686,25 +25591,25 @@ function __c8(j: number): any {
           purpose: S.optional(S.String),
           subdomain: S.optional(S.String),
           updated_time: S.optional(S.String),
-          venue: S.optional(__S(224, __c7, 0)),
+          venue: S.optional(__S(256, __c8, 0)),
         }),
       ).annotate({ identifier: "Group" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          location: S.optional(__S(224, __c7, 0)),
+          location: S.optional(__S(256, __c8, 0)),
           name: S.optional(S.String),
           overall_rating: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Place" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25716,20 +25621,20 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "ChildEvent" });
     case 1:
-      return S.Array(__S(320, __c10, 0));
+      return S.Array(__S(352, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           attending_count: S.optional(S.Number),
           can_guests_invite: S.optional(S.Boolean),
           category: S.optional(S.String),
-          cover: S.optional(__S(256, __c8, 0)),
+          cover: S.optional(__S(288, __c9, 0)),
           created_time: S.optional(S.String),
           declined_count: S.optional(S.Number),
           description: S.optional(S.String),
           discount_code_enabled: S.optional(S.Boolean),
           end_time: S.optional(S.String),
-          event_times: S.optional(__S(321, __c10, 1)),
+          event_times: S.optional(__S(353, __c11, 1)),
           guest_list_enabled: S.optional(S.Boolean),
           id: S.optional(S.String),
           interested_count: S.optional(S.Number),
@@ -25743,12 +25648,12 @@ function __c10(j: number): any {
           online_event_format: S.optional(S.String),
           online_event_third_party_url: S.optional(S.String),
           owner: S.optional(__S(64, __c2, 0)),
-          parent_group: S.optional(__S(257, __c8, 1)),
-          place: S.optional(__S(288, __c9, 0)),
-          registration_setting: S.optional(__S(160, __c5, 0)),
+          parent_group: S.optional(__S(289, __c9, 1)),
+          place: S.optional(__S(320, __c10, 0)),
+          registration_setting: S.optional(__S(192, __c6, 0)),
           scheduled_publish_time: S.optional(S.String),
           start_time: S.optional(S.String),
-          ticket_setting: S.optional(__S(192, __c6, 0)),
+          ticket_setting: S.optional(__S(224, __c7, 0)),
           ticket_uri: S.optional(S.String),
           ticket_uri_start_sales_time: S.optional(S.String),
           ticketing_privacy_uri: S.optional(S.String),
@@ -25758,26 +25663,6 @@ function __c10(j: number): any {
           updated_time: S.optional(S.String),
         }),
       ).annotate({ identifier: "Event" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          can_post: S.optional(S.Boolean),
-          id: S.optional(S.String),
-          link: S.optional(S.String),
-          name: S.optional(S.String),
-          pic: S.optional(S.String),
-          pic_crop: S.optional(__S(128, __c4, 0)),
-          pic_large: S.optional(S.String),
-          pic_small: S.optional(S.String),
-          pic_square: S.optional(S.String),
-          profile_type: S.optional(S.String),
-          username: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Profile" });
   }
 }
 function __c12(j: number): any {
@@ -25904,7 +25789,7 @@ function __c22(j: number): any {
           id: S.optional(S.String),
           instagram_channel: S.optional(__S(64, __c2, 0)),
           korea_ftc_listing: S.optional(S.String),
-          merchant_page: S.optional(__S(352, __c11, 0)),
+          merchant_page: S.optional(__S(160, __c5, 0)),
           merchant_status: S.optional(S.String),
           offsite_iab_checkout_enabled_countries: S.optional(__S(96, __c3, 0)),
           payment_provider: S.optional(S.String),
@@ -26017,6 +25902,7 @@ function __c24(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
+          additional_utm_params: S.optional(__S(608, __c19, 0)),
           agency_business: S.optional(S.suspend(() => __S(792, __c24, 24))),
           id: S.optional(S.String),
           product_catalog_proxy_id: S.optional(S.String),
@@ -26551,6 +26437,7 @@ function __c25(j: number): any {
           custom_event_type: S.optional(S.String),
           dataset_split_id: S.optional(S.String),
           dataset_split_ids: S.optional(__S(96, __c3, 0)),
+          dataset_split_specs: S.optional(__S(608, __c19, 0)),
           event_id: S.optional(S.String),
           full_funnel_objective: S.optional(S.String),
           fundraiser_campaign_id: S.optional(S.String),
@@ -27621,7 +27508,7 @@ function __c28(j: number): any {
           description: S.optional(S.String),
           embed_html: S.optional(__S(64, __c2, 0)),
           embeddable: S.optional(S.Boolean),
-          event: S.optional(__S(322, __c10, 2)),
+          event: S.optional(__S(354, __c11, 2)),
           expiration: S.optional(__S(64, __c2, 0)),
           format: S.optional(__S(384, __c12, 0)),
           from: S.optional(__S(64, __c2, 0)),
@@ -27638,7 +27525,7 @@ function __c28(j: number): any {
           music_video_copyright: S.optional(__S(903, __c28, 7)),
           permalink_url: S.optional(S.String),
           picture: S.optional(S.String),
-          place: S.optional(__S(288, __c9, 0)),
+          place: S.optional(__S(320, __c10, 0)),
           post_id: S.optional(S.String),
           post_views: S.optional(S.Number),
           premiere_living_room_status: S.optional(S.String),
@@ -27773,7 +27660,7 @@ function __c28(j: number): any {
           copyright_attribution_insights: S.optional(__S(889, __c27, 25)),
           copyright_whitelisted_ig_partners: S.optional(__S(96, __c3, 0)),
           country_page_likes: S.optional(S.Number),
-          cover: S.optional(__S(256, __c8, 0)),
+          cover: S.optional(__S(288, __c9, 0)),
           culinary_team: S.optional(S.String),
           current_location: S.optional(S.String),
           delivery_and_pickup_option_info: S.optional(__S(96, __c3, 0)),
@@ -27827,7 +27714,7 @@ function __c28(j: number): any {
           leadgen_tos_accepted: S.optional(S.Boolean),
           leadgen_tos_accepting_user: S.optional(S.suspend(() => __S(925, __c28, 29))),
           link: S.optional(S.String),
-          location: S.optional(__S(224, __c7, 0)),
+          location: S.optional(__S(256, __c8, 0)),
           members: S.optional(S.String),
           merchant_id: S.optional(S.String),
           merchant_review_status: S.optional(S.String),
@@ -27936,7 +27823,7 @@ function __c28(j: number): any {
           age_range: S.optional(__S(768, __c24, 0)),
           birthday: S.optional(S.String),
           client_business_id: S.optional(S.String),
-          community: S.optional(__S(257, __c8, 1)),
+          community: S.optional(__S(289, __c9, 1)),
           cover: S.optional(__S(769, __c24, 1)),
           currency: S.optional(__S(770, __c24, 2)),
           education: S.optional(__S(922, __c28, 26)),
@@ -28140,7 +28027,7 @@ function __c31(j: number): any {
           can_delete: S.optional(S.Boolean),
           can_tag: S.optional(S.Boolean),
           created_time: S.optional(S.String),
-          event: S.optional(__S(322, __c10, 2)),
+          event: S.optional(__S(354, __c11, 2)),
           from: S.optional(__S(64, __c2, 0)),
           height: S.optional(S.Number),
           icon: S.optional(S.String),
@@ -28151,10 +28038,10 @@ function __c31(j: number): any {
           name_tags: S.optional(__S(33, __c1, 1)),
           page_story_id: S.optional(S.String),
           picture: S.optional(S.String),
-          place: S.optional(__S(288, __c9, 0)),
+          place: S.optional(__S(320, __c10, 0)),
           position: S.optional(S.Number),
           source: S.optional(S.String),
-          target: S.optional(__S(352, __c11, 0)),
+          target: S.optional(__S(160, __c5, 0)),
           updated_time: S.optional(S.String),
           webp_images: S.optional(__S(993, __c31, 1)),
           width: S.optional(S.Number),
@@ -28172,7 +28059,7 @@ function __c31(j: number): any {
           created_time: S.optional(S.String),
           description: S.optional(S.String),
           edit_link: S.optional(S.String),
-          event: S.optional(__S(322, __c10, 2)),
+          event: S.optional(__S(354, __c11, 2)),
           from: S.optional(__S(64, __c2, 0)),
           id: S.optional(S.String),
           is_user_facing: S.optional(S.Boolean),
@@ -28181,7 +28068,7 @@ function __c31(j: number): any {
           modified_major: S.optional(S.String),
           name: S.optional(S.String),
           photo_count: S.optional(S.Number),
-          place: S.optional(__S(288, __c9, 0)),
+          place: S.optional(__S(320, __c10, 0)),
           privacy: S.optional(S.String),
           type: S.optional(S.String),
           updated_time: S.optional(S.String),
@@ -29432,7 +29319,7 @@ function __c93(j: number): any {
           isrc: S.optional(S.String),
           match_rule: S.optional(__S(900, __c28, 4)),
           ownership_countries: S.optional(__S(96, __c3, 0)),
-          ownership_details: S.optional(__S(11521, __c360, 1)),
+          ownership_details: S.optional(__S(11489, __c359, 1)),
           reference_file_status: S.optional(S.String),
           ridge_monitoring_status: S.optional(S.String),
           tags: S.optional(__S(96, __c3, 0)),
@@ -29512,7 +29399,7 @@ function __c98(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           name: S.optional(S.String),
-          owner: S.optional(__S(352, __c11, 0)),
+          owner: S.optional(__S(160, __c5, 0)),
           playable_ad_file_size: S.optional(S.Number),
           playable_ad_orientation: S.optional(S.String),
           playable_ad_package_name: S.optional(S.String),
@@ -29788,7 +29675,7 @@ function __c112(j: number): any {
       return S.suspend(() =>
         S.Struct({
           added_to_dashboard_time: S.optional(S.String),
-          applied_actions: S.optional(__S(11521, __c360, 1)),
+          applied_actions: S.optional(__S(11489, __c359, 1)),
           audit_log: S.optional(__S(384, __c12, 0)),
           available_ui_actions: S.optional(__S(96, __c3, 0)),
           expiration_days: S.optional(S.Number),
@@ -29799,7 +29686,7 @@ function __c112(j: number): any {
           match_data: S.optional(__S(384, __c12, 0)),
           match_status: S.optional(S.String),
           ownership_countries: S.optional(__S(544, __c17, 0)),
-          reference_owner: S.optional(__S(352, __c11, 0)),
+          reference_owner: S.optional(__S(160, __c5, 0)),
           time_to_appeal: S.optional(S.Number),
         }),
       ).annotate({ identifier: "FBImageCopyrightMatch" });
@@ -29937,16 +29824,16 @@ function __c120(j: number): any {
           conflicting_countries: S.optional(__S(96, __c3, 0)),
           country_resolution_history: S.optional(__S(3842, __c120, 2)),
           creation_time: S.optional(S.String),
-          current_conflict_resolved_countries: S.optional(__S(11521, __c360, 1)),
+          current_conflict_resolved_countries: S.optional(__S(11489, __c359, 1)),
           displayed_match_state: S.optional(S.String),
           dispute_form_data_entries_with_translations: S.optional(__S(384, __c12, 0)),
           expiration_time: S.optional(S.String),
           id: S.optional(S.String),
           match_state: S.optional(S.String),
-          matched_reference_copyright: S.optional(__S(15968, __c499, 0)),
+          matched_reference_copyright: S.optional(__S(15904, __c497, 0)),
           matched_reference_owner_rh_owner: S.optional(__S(64, __c2, 0)),
           modification_history: S.optional(__S(384, __c12, 0)),
-          reference_copyright: S.optional(__S(15968, __c499, 0)),
+          reference_copyright: S.optional(__S(15904, __c497, 0)),
           reference_owner_rh_owner: S.optional(__S(64, __c2, 0)),
           rejection_form_data_entries_with_translations: S.optional(__S(384, __c12, 0)),
           resolution_reason: S.optional(S.String),
@@ -30232,7 +30119,7 @@ function __c131(j: number): any {
           attribution_uri: S.optional(S.String),
           copyright_count: S.optional(S.Number),
           creation_time: S.optional(S.String),
-          creator: S.optional(__S(352, __c11, 0)),
+          creator: S.optional(__S(160, __c5, 0)),
           id: S.optional(S.String),
           is_enabled: S.optional(S.Boolean),
           link_title: S.optional(S.String),
@@ -30679,7 +30566,7 @@ function __c155(j: number): any {
           created_time: S.optional(S.String),
           currency: S.optional(S.String),
           id: S.optional(S.String),
-          last_payment: S.optional(__S(17568, __c549, 0)),
+          last_payment: S.optional(__S(17504, __c547, 0)),
           next_bill_time: S.optional(S.String),
           next_period_amount: S.optional(S.String),
           next_period_currency: S.optional(S.String),
@@ -30875,6 +30762,17 @@ function __c166(j: number): any {
           fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{status_id}", code: 200 })),
       ).annotate({ identifier: "GetStatusRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          event: S.optional(__S(354, __c11, 2)),
+          from: S.optional(__S(64, __c2, 0)),
+          id: S.optional(S.String),
+          message: S.optional(S.String),
+          place: S.optional(__S(320, __c10, 0)),
+          updated_time: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Status" });
   }
 }
 function __c167(j: number): any {
@@ -30926,7 +30824,7 @@ function __c170(j: number): any {
           is_owner: S.optional(S.Boolean),
           is_subscribed: S.optional(S.Boolean),
           link: S.optional(S.String),
-          linked_group: S.optional(__S(257, __c8, 1)),
+          linked_group: S.optional(__S(289, __c9, 1)),
           message_count: S.optional(S.Number),
           name: S.optional(S.String),
           participants: S.optional(__S(64, __c2, 0)),
@@ -31007,6 +30905,7 @@ function __c175(j: number): any {
         S.Struct({
           creation_timestamp: S.optional(S.Number),
           custom_audience_ids: S.optional(__S(96, __c3, 0)),
+          is_previously_messaged: S.optional(S.Boolean),
           next_eligible_time: S.optional(S.Number),
           next_eligible_time_for_paid_messaging: S.optional(S.Number),
           notification_messages_frequency: S.optional(S.String),
@@ -31296,7 +31195,7 @@ function __c192(j: number): any {
 function __c193(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(352, __c11, 0));
+      return S.Array(__S(160, __c5, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -31737,7 +31636,7 @@ function __c215(j: number): any {
 function __c216(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(257, __c8, 1));
+      return S.Array(__S(289, __c9, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -32507,7 +32406,7 @@ function __c249(j: number): any {
           coordinates: S.optional(__S(64, __c2, 0)),
           created_time: S.optional(S.String),
           description: S.optional(S.String),
-          event: S.optional(__S(322, __c10, 2)),
+          event: S.optional(__S(354, __c11, 2)),
           expanded_height: S.optional(S.Number),
           expanded_width: S.optional(S.Number),
           feed_targeting: S.optional(__S(64, __c2, 0)),
@@ -32539,7 +32438,7 @@ function __c249(j: number): any {
           parent_id: S.optional(S.String),
           permalink_url: S.optional(S.String),
           picture: S.optional(S.String),
-          place: S.optional(__S(288, __c9, 0)),
+          place: S.optional(__S(320, __c10, 0)),
           privacy: S.optional(__S(672, __c21, 0)),
           promotable_id: S.optional(S.String),
           promotion_status: S.optional(S.String),
@@ -32551,7 +32450,7 @@ function __c249(j: number): any {
           story: S.optional(S.String),
           story_tags: S.optional(__S(7936, __c248, 0)),
           subscribed: S.optional(S.Boolean),
-          target: S.optional(__S(352, __c11, 0)),
+          target: S.optional(__S(160, __c5, 0)),
           targeting: S.optional(__S(64, __c2, 0)),
           timeline_visibility: S.optional(S.String),
           type: S.optional(S.String),
@@ -32967,7 +32866,7 @@ function __c270(j: number): any {
 function __c271(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(322, __c10, 2));
+      return S.Array(__S(354, __c11, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -33399,7 +33298,7 @@ function __c296(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/{live_video_id}/polls", code: 200 })),
       ).annotate({ identifier: "ListLiveVideoPollsRequest" });
     case 1:
-      return S.Array(__S(11104, __c347, 0));
+      return S.Array(__S(11072, __c346, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -33515,7 +33414,7 @@ function __c300(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/{page_id}/ab_tests", code: 200 })),
       ).annotate({ identifier: "ListPageAbTestsRequest" });
     case 1:
-      return S.Array(__S(11490, __c359, 2));
+      return S.Array(__S(11458, __c358, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -33578,7 +33477,7 @@ function __c302(j: number): any {
 function __c303(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(16960, __c530, 0));
+      return S.Array(__S(16896, __c528, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -33978,49 +33877,32 @@ function __c317(j: number): any {
       return S.suspend(() =>
         S.Struct({
           page_id: S.String.pipe(T.Label()),
-          filters: S.optional(__S(512, __c16, 0).pipe(T.Query())),
-          state: S.optional(__S(512, __c16, 0).pipe(T.Query())),
-          updated_after: S.optional(S.String.pipe(T.Query())),
-          updated_before: S.optional(S.String.pipe(T.Query())),
+          folder: S.optional(S.String.pipe(T.Query())),
+          platform: S.optional(S.String.pipe(T.Query())),
+          tags: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          updated_after_ms: S.optional(S.Number.pipe(T.Query())),
+          updated_before_ms: S.optional(S.Number.pipe(T.Query())),
+          user_id: S.optional(S.String.pipe(T.Query())),
           fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/{page_id}/commerce_orders", code: 200 })),
-      ).annotate({ identifier: "ListPageCommerceOrdersRequest" });
-    case 1:
-      return S.Array(__S(10176, __c318, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(10145, __c317, 1),
-          paging: S.optional(__S(6081, __c190, 1)),
-          summary: S.optional(__S(64, __c2, 0)),
-        }),
-      ).annotate({ identifier: "ListPageCommerceOrdersResponse" });
+        }).pipe(T.Http({ method: "GET", uri: "/{page_id}/conversations", code: 200 })),
+      ).annotate({ identifier: "ListPageConversationsRequest" });
   }
 }
 function __c318(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(5440, __c170, 0));
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          buyer_details: S.optional(__S(64, __c2, 0)),
-          channel: S.optional(S.String),
-          contains_bopis_items: S.optional(S.Boolean),
-          created: S.optional(S.String),
-          estimated_payment_details: S.optional(__S(64, __c2, 0)),
-          id: S.optional(S.String),
-          is_group_buy: S.optional(S.Boolean),
-          is_test_order: S.optional(S.Boolean),
-          last_updated: S.optional(S.String),
-          merchant_order_id: S.optional(S.String),
-          order_status: S.optional(__S(64, __c2, 0)),
-          selected_shipping_option: S.optional(__S(64, __c2, 0)),
-          ship_by_date: S.optional(S.String),
-          shipping_address: S.optional(__S(64, __c2, 0)),
+          data: __S(10176, __c318, 0),
+          paging: S.optional(__S(6081, __c190, 1)),
+          summary: S.optional(__S(64, __c2, 0)),
         }),
-      ).annotate({ identifier: "CommerceOrder" });
+      ).annotate({ identifier: "ListPageConversationsResponse" });
   }
 }
 function __c319(j: number): any {
@@ -34052,121 +33934,6 @@ function __c320(j: number): any {
       return S.suspend(() =>
         S.Struct({
           page_id: S.String.pipe(T.Label()),
-          end_time: S.optional(S.String.pipe(T.Query())),
-          start_time: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/{page_id}/commerce_payouts", code: 200 })),
-      ).annotate({ identifier: "ListPageCommercePayoutsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          amount: S.optional(__S(64, __c2, 0)),
-          payout_date: S.optional(S.String),
-          payout_reference_id: S.optional(S.String),
-          status: S.optional(S.String),
-          transfer_id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CommercePayout" });
-    case 2:
-      return S.Array(__S(10241, __c320, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(10242, __c320, 2),
-          paging: S.optional(__S(6081, __c190, 1)),
-          summary: S.optional(__S(64, __c2, 0)),
-        }),
-      ).annotate({ identifier: "ListPageCommercePayoutsResponse" });
-  }
-}
-function __c321(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          page_id: S.String.pipe(T.Label()),
-          end_time: S.optional(S.String.pipe(T.Query())),
-          payout_reference_id: S.optional(S.String.pipe(T.Query())),
-          start_time: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/{page_id}/commerce_transactions", code: 200 })),
-      ).annotate({ identifier: "ListPageCommerceTransactionsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          merchant_order_id: S.optional(S.String),
-          net_payment_amount: S.optional(__S(64, __c2, 0)),
-          order_created: S.optional(S.String),
-          order_details: S.optional(__S(10176, __c318, 0)),
-          order_id: S.optional(S.String),
-          payout_reference_id: S.optional(S.String),
-          postal_code: S.optional(S.String),
-          processing_fee: S.optional(__S(64, __c2, 0)),
-          state: S.optional(S.String),
-          tax_rate: S.optional(S.String),
-          transaction_date: S.optional(S.String),
-          transaction_type: S.optional(S.String),
-          transfer_id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CommerceOrderTransactionDetail" });
-    case 2:
-      return S.Array(__S(10273, __c321, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(10274, __c321, 2),
-          paging: S.optional(__S(6081, __c190, 1)),
-          summary: S.optional(__S(64, __c2, 0)),
-        }),
-      ).annotate({ identifier: "ListPageCommerceTransactionsResponse" });
-  }
-}
-function __c322(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          page_id: S.String.pipe(T.Label()),
-          folder: S.optional(S.String.pipe(T.Query())),
-          platform: S.optional(S.String.pipe(T.Query())),
-          tags: S.optional(__S(96, __c3, 0).pipe(T.Query())),
-          updated_after_ms: S.optional(S.Number.pipe(T.Query())),
-          updated_before_ms: S.optional(S.Number.pipe(T.Query())),
-          user_id: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/{page_id}/conversations", code: 200 })),
-      ).annotate({ identifier: "ListPageConversationsRequest" });
-  }
-}
-function __c323(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(5440, __c170, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(10336, __c323, 0),
-          paging: S.optional(__S(6081, __c190, 1)),
-          summary: S.optional(__S(64, __c2, 0)),
-        }),
-      ).annotate({ identifier: "ListPageConversationsResponse" });
-  }
-}
-function __c324(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          page_id: S.String.pipe(T.Label()),
           fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -34177,7 +33944,7 @@ function __c324(j: number): any {
       ).annotate({ identifier: "ListPageCrosspostWhitelistedPagesRequest" });
   }
 }
-function __c325(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34198,18 +33965,18 @@ function __c325(j: number): any {
         }),
       ).annotate({ identifier: "CTXOptimizationEligibility" });
     case 2:
-      return S.Array(__S(10401, __c325, 1));
+      return S.Array(__S(10273, __c321, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10402, __c325, 2),
+          data: __S(10274, __c321, 2),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageCtxOptimizationEligibilityResponse" });
   }
 }
-function __c326(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34223,21 +33990,21 @@ function __c326(j: number): any {
       ).annotate({ identifier: "ListPageCustomLabelsRequest" });
   }
 }
-function __c327(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(15360, __c480, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10464, __c327, 0),
+          data: __S(10336, __c323, 0),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageCustomLabelsResponse" });
   }
 }
-function __c328(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34258,18 +34025,18 @@ function __c328(j: number): any {
         }),
       ).annotate({ identifier: "CustomUserSettings" });
     case 2:
-      return S.Array(__S(10497, __c328, 1));
+      return S.Array(__S(10369, __c324, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10498, __c328, 2),
+          data: __S(10370, __c324, 2),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageCustomUserSettingsResponse" });
   }
 }
-function __c329(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34283,7 +34050,7 @@ function __c329(j: number): any {
       ).annotate({ identifier: "ListPageDatasetRequest" });
   }
 }
-function __c330(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34295,7 +34062,7 @@ function __c330(j: number): any {
       ).annotate({ identifier: "ListPageDatasetResponse" });
   }
 }
-function __c331(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34313,7 +34080,7 @@ function __c331(j: number): any {
       ).annotate({ identifier: "ListPageEventsRequest" });
   }
 }
-function __c332(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34327,17 +34094,7 @@ function __c332(j: number): any {
       ).annotate({ identifier: "ListPageFantasyGamesRequest" });
   }
 }
-function __c333(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          live_video_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/{live_video_id}/input_streams", code: 200 })),
-      ).annotate({ identifier: "CreateLiveVideoInputStreamsRequest" });
-  }
-}
-function __c334(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34354,7 +34111,7 @@ function __c334(j: number): any {
       ).annotate({ identifier: "ListPageFeedRequest" });
   }
 }
-function __c335(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34368,7 +34125,7 @@ function __c335(j: number): any {
       ).annotate({ identifier: "ListPageGlobalBrandChildrenRequest" });
   }
 }
-function __c336(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34381,18 +34138,28 @@ function __c336(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/{page_id}/image_copyrights", code: 200 })),
       ).annotate({ identifier: "ListPageImageCopyrightsRequest" });
     case 1:
-      return S.Array(__S(15968, __c499, 0));
+      return S.Array(__S(15904, __c497, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10753, __c336, 1),
+          data: __S(10593, __c331, 1),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageImageCopyrightsResponse" });
   }
 }
-function __c337(j: number): any {
+function __c332(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          live_video_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/{live_video_id}/input_streams", code: 200 })),
+      ).annotate({ identifier: "CreateLiveVideoInputStreamsRequest" });
+  }
+}
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34406,7 +34173,7 @@ function __c337(j: number): any {
       ).annotate({ identifier: "ListPageIndexedVideosRequest" });
   }
 }
-function __c338(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34427,7 +34194,7 @@ function __c338(j: number): any {
       ).annotate({ identifier: "ListPageInsightsRequest" });
   }
 }
-function __c339(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34449,7 +34216,7 @@ function __c339(j: number): any {
         }),
       ).annotate({ identifier: "InsightsValue" });
     case 1:
-      return S.Array(__S(10848, __c339, 0));
+      return S.Array(__S(10720, __c335, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -34459,22 +34226,22 @@ function __c339(j: number): any {
           name: S.optional(S.String),
           period: S.optional(S.String),
           title: S.optional(S.String),
-          values: S.optional(__S(10849, __c339, 1)),
+          values: S.optional(__S(10721, __c335, 1)),
         }),
       ).annotate({ identifier: "InsightsResult" });
     case 3:
-      return S.Array(__S(10850, __c339, 2));
+      return S.Array(__S(10722, __c335, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10851, __c339, 3),
+          data: __S(10723, __c335, 3),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageInsightsResponse" });
   }
 }
-function __c340(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34488,21 +34255,21 @@ function __c340(j: number): any {
       ).annotate({ identifier: "ListPageInstagramAccountsRequest" });
   }
 }
-function __c341(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(887, __c27, 23));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10912, __c341, 0),
+          data: __S(10784, __c337, 0),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageInstagramAccountsResponse" });
   }
 }
-function __c342(j: number): any {
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34515,18 +34282,18 @@ function __c342(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/{page_id}/leadgen_forms", code: 200 })),
       ).annotate({ identifier: "ListPageLeadgenFormsRequest" });
     case 1:
-      return S.Array(__S(16052, __c501, 20));
+      return S.Array(__S(15988, __c499, 20));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10945, __c342, 1),
+          data: __S(10817, __c338, 1),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageLeadgenFormsResponse" });
   }
 }
-function __c343(j: number): any {
+function __c339(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34541,7 +34308,7 @@ function __c343(j: number): any {
       ).annotate({ identifier: "ListPageLikesRequest" });
   }
 }
-function __c344(j: number): any {
+function __c340(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34557,7 +34324,7 @@ function __c344(j: number): any {
       ).annotate({ identifier: "ListPageLiveVideosRequest" });
   }
 }
-function __c345(j: number): any {
+function __c341(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34571,40 +34338,7 @@ function __c345(j: number): any {
       ).annotate({ identifier: "ListPageLocationsRequest" });
   }
 }
-function __c346(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          live_video_id: S.String.pipe(T.Label()),
-          close_after_voting: S.optional(S.Boolean),
-          correct_option: S.optional(S.Number),
-          default_open: S.optional(S.Boolean),
-          options: __S(96, __c3, 0),
-          question: S.String,
-          show_gradient: S.optional(S.Boolean),
-          show_results: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "POST", uri: "/{live_video_id}/polls", code: 200 })),
-      ).annotate({ identifier: "CreateLiveVideoPollsRequest" });
-  }
-}
-function __c347(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          close_after_voting: S.optional(S.Boolean),
-          default_open: S.optional(S.Boolean),
-          id: S.optional(S.String),
-          question: S.optional(S.String),
-          show_gradient: S.optional(S.Boolean),
-          show_results: S.optional(S.Boolean),
-          status: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VideoPoll" });
-  }
-}
-function __c348(j: number): any {
+function __c342(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34618,18 +34352,18 @@ function __c348(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/{page_id}/media_fingerprints", code: 200 })),
       ).annotate({ identifier: "ListPageMediaFingerprintsRequest" });
     case 1:
-      return S.Array(__S(16160, __c505, 0));
+      return S.Array(__S(16096, __c503, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11137, __c348, 1),
+          data: __S(10945, __c342, 1),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageMediaFingerprintsResponse" });
   }
 }
-function __c349(j: number): any {
+function __c343(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34652,14 +34386,14 @@ function __c349(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11169, __c349, 1),
+          data: __S(10977, __c343, 1),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageMessageTemplatesResponse" });
   }
 }
-function __c350(j: number): any {
+function __c344(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34679,18 +34413,51 @@ function __c350(j: number): any {
         }),
       ).annotate({ identifier: "MessagingFeatureReview" });
     case 2:
-      return S.Array(__S(11201, __c350, 1));
+      return S.Array(__S(11009, __c344, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11202, __c350, 2),
+          data: __S(11010, __c344, 2),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageMessagingFeatureReviewResponse" });
   }
 }
-function __c351(j: number): any {
+function __c345(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          live_video_id: S.String.pipe(T.Label()),
+          close_after_voting: S.optional(S.Boolean),
+          correct_option: S.optional(S.Number),
+          default_open: S.optional(S.Boolean),
+          options: __S(96, __c3, 0),
+          question: S.String,
+          show_gradient: S.optional(S.Boolean),
+          show_results: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/{live_video_id}/polls", code: 200 })),
+      ).annotate({ identifier: "CreateLiveVideoPollsRequest" });
+  }
+}
+function __c346(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          close_after_voting: S.optional(S.Boolean),
+          default_open: S.optional(S.Boolean),
+          id: S.optional(S.String),
+          question: S.optional(S.String),
+          show_gradient: S.optional(S.Boolean),
+          show_results: S.optional(S.Boolean),
+          status: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VideoPoll" });
+  }
+}
+function __c347(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34711,18 +34478,18 @@ function __c351(j: number): any {
         }),
       ).annotate({ identifier: "MessengerCallPermissions" });
     case 2:
-      return S.Array(__S(11233, __c351, 1));
+      return S.Array(__S(11105, __c347, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11234, __c351, 2),
+          data: __S(11106, __c347, 2),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageMessengerCallPermissionsResponse" });
   }
 }
-function __c352(j: number): any {
+function __c348(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34735,18 +34502,18 @@ function __c352(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/{page_id}/messenger_call_settings", code: 200 })),
       ).annotate({ identifier: "ListPageMessengerCallSettingsRequest" });
     case 1:
-      return S.Array(__S(16320, __c510, 0));
+      return S.Array(__S(16256, __c508, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11265, __c352, 1),
+          data: __S(11137, __c348, 1),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageMessengerCallSettingsResponse" });
   }
 }
-function __c353(j: number): any {
+function __c349(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34761,7 +34528,7 @@ function __c353(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          fblead_form: S.optional(__S(16052, __c501, 20)),
+          fblead_form: S.optional(__S(15988, __c499, 20)),
           first_step_id: S.optional(S.String),
           id: S.optional(S.String),
           page: S.optional(__S(919, __c28, 23)),
@@ -34771,18 +34538,18 @@ function __c353(j: number): any {
         }),
       ).annotate({ identifier: "MessengerAdsPartialAutomatedStepList" });
     case 2:
-      return S.Array(__S(11297, __c353, 1));
+      return S.Array(__S(11169, __c349, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11298, __c353, 2),
+          data: __S(11170, __c349, 2),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageMessengerLeadFormsResponse" });
   }
 }
-function __c354(j: number): any {
+function __c350(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34808,18 +34575,18 @@ function __c354(j: number): any {
         }),
       ).annotate({ identifier: "MessengerProfile" });
     case 2:
-      return S.Array(__S(11329, __c354, 1));
+      return S.Array(__S(11201, __c350, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11330, __c354, 2),
+          data: __S(11202, __c350, 2),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageMessengerProfileResponse" });
   }
 }
-function __c355(j: number): any {
+function __c351(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34845,14 +34612,14 @@ function __c355(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11361, __c355, 1),
+          data: __S(11233, __c351, 1),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageNotificationMessageTokensResponse" });
   }
 }
-function __c356(j: number): any {
+function __c352(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34868,7 +34635,7 @@ function __c356(j: number): any {
       ).annotate({ identifier: "ListPagePageBackedInstagramAccountsRequest" });
   }
 }
-function __c357(j: number): any {
+function __c353(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34881,72 +34648,18 @@ function __c357(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/{page_id}/personas", code: 200 })),
       ).annotate({ identifier: "ListPagePersonasRequest" });
     case 1:
-      return S.Array(__S(16736, __c523, 0));
+      return S.Array(__S(16672, __c521, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11425, __c357, 1),
+          data: __S(11297, __c353, 1),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPagePersonasResponse" });
   }
 }
-function __c358(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          page_id: S.String.pipe(T.Label()),
-          control_video_id: S.String,
-          description: S.String,
-          duration: S.Number,
-          experiment_video_ids: __S(96, __c3, 0),
-          name: S.String,
-          optimization_goal: S.String,
-          scheduled_experiment_timestamp: S.optional(S.Number),
-        }).pipe(T.Http({ method: "POST", uri: "/{page_id}/ab_tests", code: 200 })),
-      ).annotate({ identifier: "CreatePageAbTestsRequest" });
-  }
-}
-function __c359(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, __S(11521, __c360, 1));
-    case 1:
-      return S.Array(__S(11488, __c359, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          auto_resolve_settings: S.optional(__S(64, __c2, 0)),
-          control_video_id: S.optional(S.String),
-          creation_time: S.optional(S.String),
-          creator: S.optional(__S(925, __c28, 29)),
-          declared_winning_time: S.optional(S.String),
-          declared_winning_video_id: S.optional(S.String),
-          description: S.optional(S.String),
-          experiment_video_ids: S.optional(__S(96, __c3, 0)),
-          id: S.optional(S.String),
-          insight_snapshots: S.optional(__S(11489, __c359, 1)),
-          name: S.optional(S.String),
-          optimization_goal: S.optional(S.String),
-          publish_status: S.optional(S.String),
-          publish_time: S.optional(S.String),
-          scheduled_experiment_timestamp: S.optional(S.String),
-          updated_time: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PagePostExperiment" });
-  }
-}
-function __c360(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, __S(64, __c2, 0));
-    case 1:
-      return S.Array(__S(11520, __c360, 0));
-  }
-}
-function __c361(j: number): any {
+function __c354(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34963,7 +34676,7 @@ function __c361(j: number): any {
       ).annotate({ identifier: "ListPagePhotosRequest" });
   }
 }
-function __c362(j: number): any {
+function __c355(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34981,7 +34694,7 @@ function __c362(j: number): any {
       ).annotate({ identifier: "ListPagePictureRequest" });
   }
 }
-function __c363(j: number): any {
+function __c356(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34995,7 +34708,61 @@ function __c363(j: number): any {
       ).annotate({ identifier: "ListPagePostAttachmentsRequest" });
   }
 }
-function __c364(j: number): any {
+function __c357(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          page_id: S.String.pipe(T.Label()),
+          control_video_id: S.String,
+          description: S.String,
+          duration: S.Number,
+          experiment_video_ids: __S(96, __c3, 0),
+          name: S.String,
+          optimization_goal: S.String,
+          scheduled_experiment_timestamp: S.optional(S.Number),
+        }).pipe(T.Http({ method: "POST", uri: "/{page_id}/ab_tests", code: 200 })),
+      ).annotate({ identifier: "CreatePageAbTestsRequest" });
+  }
+}
+function __c358(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, __S(11489, __c359, 1));
+    case 1:
+      return S.Array(__S(11456, __c358, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          auto_resolve_settings: S.optional(__S(64, __c2, 0)),
+          control_video_id: S.optional(S.String),
+          creation_time: S.optional(S.String),
+          creator: S.optional(__S(925, __c28, 29)),
+          declared_winning_time: S.optional(S.String),
+          declared_winning_video_id: S.optional(S.String),
+          description: S.optional(S.String),
+          experiment_video_ids: S.optional(__S(96, __c3, 0)),
+          id: S.optional(S.String),
+          insight_snapshots: S.optional(__S(11457, __c358, 1)),
+          name: S.optional(S.String),
+          optimization_goal: S.optional(S.String),
+          publish_status: S.optional(S.String),
+          publish_time: S.optional(S.String),
+          scheduled_experiment_timestamp: S.optional(S.String),
+          updated_time: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PagePostExperiment" });
+  }
+}
+function __c359(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, __S(64, __c2, 0));
+    case 1:
+      return S.Array(__S(11488, __c359, 0));
+  }
+}
+function __c360(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35013,7 +34780,7 @@ function __c364(j: number): any {
       ).annotate({ identifier: "ListPagePostCommentsRequest" });
   }
 }
-function __c365(j: number): any {
+function __c361(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35027,7 +34794,7 @@ function __c365(j: number): any {
       ).annotate({ identifier: "ListPagePostDynamicPostsRequest" });
   }
 }
-function __c366(j: number): any {
+function __c362(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35041,11 +34808,11 @@ function __c366(j: number): any {
         }),
       ).annotate({ identifier: "DynamicPostChildAttachment" });
     case 1:
-      return S.Array(__S(11712, __c366, 0));
+      return S.Array(__S(11584, __c362, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          child_attachments: S.optional(__S(11713, __c366, 1)),
+          child_attachments: S.optional(__S(11585, __c362, 1)),
           created: S.optional(S.String),
           description: S.optional(S.String),
           id: S.optional(S.String),
@@ -35059,18 +34826,18 @@ function __c366(j: number): any {
         }),
       ).annotate({ identifier: "RTBDynamicPost" });
     case 3:
-      return S.Array(__S(11714, __c366, 2));
+      return S.Array(__S(11586, __c362, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11715, __c366, 3),
+          data: __S(11587, __c362, 3),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPagePostDynamicPostsResponse" });
   }
 }
-function __c367(j: number): any {
+function __c363(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35086,7 +34853,7 @@ function __c367(j: number): any {
       ).annotate({ identifier: "ListPagePostExperimentVideoInsightsRequest" });
   }
 }
-function __c368(j: number): any {
+function __c364(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35105,7 +34872,7 @@ function __c368(j: number): any {
       ).annotate({ identifier: "ListPagePostInsightsRequest" });
   }
 }
-function __c369(j: number): any {
+function __c365(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35119,7 +34886,7 @@ function __c369(j: number): any {
       ).annotate({ identifier: "ListPagePostLikesRequest" });
   }
 }
-function __c370(j: number): any {
+function __c366(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35134,7 +34901,7 @@ function __c370(j: number): any {
       ).annotate({ identifier: "ListPagePostReactionsRequest" });
   }
 }
-function __c371(j: number): any {
+function __c367(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35152,19 +34919,7 @@ function __c371(j: number): any {
       ).annotate({ identifier: "ListPagePostsRequest" });
   }
 }
-function __c372(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          page_id: S.String.pipe(T.Label()),
-          business: S.String,
-          permitted_tasks: S.optional(__S(512, __c16, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/{page_id}/agencies", code: 200 })),
-      ).annotate({ identifier: "CreatePageAgenciesRequest" });
-  }
-}
-function __c373(j: number): any {
+function __c368(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35178,7 +34933,7 @@ function __c373(j: number): any {
       ).annotate({ identifier: "ListPagePostSharedpostsRequest" });
   }
 }
-function __c374(j: number): any {
+function __c369(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35192,7 +34947,7 @@ function __c374(j: number): any {
       ).annotate({ identifier: "ListPagePostSponsorTagsRequest" });
   }
 }
-function __c375(j: number): any {
+function __c370(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35206,7 +34961,19 @@ function __c375(j: number): any {
       ).annotate({ identifier: "ListPagePostToRequest" });
   }
 }
-function __c376(j: number): any {
+function __c371(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          page_id: S.String.pipe(T.Label()),
+          business: S.String,
+          permitted_tasks: S.optional(__S(512, __c16, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/{page_id}/agencies", code: 200 })),
+      ).annotate({ identifier: "CreatePageAgenciesRequest" });
+  }
+}
+function __c372(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35220,21 +34987,21 @@ function __c376(j: number): any {
       ).annotate({ identifier: "ListPageProductCatalogsRequest" });
   }
 }
-function __c377(j: number): any {
+function __c373(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(783, __c24, 15));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12064, __c377, 0),
+          data: __S(11936, __c373, 0),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageProductCatalogsResponse" });
   }
 }
-function __c378(j: number): any {
+function __c374(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35250,26 +35017,30 @@ function __c378(j: number): any {
           T.Http({ method: "GET", uri: "/{page_product_catalogs_id}/product_catalogs", code: 200 }),
         ),
       ).annotate({ identifier: "ListPageProductCatalogsProductCatalogsRequest" });
-    case 1:
+  }
+}
+function __c375(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           data: S.optional(__S(384, __c12, 0)),
           paging: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "PageProductCatalogsGet" });
+    case 1:
+      return S.Array(__S(12000, __c375, 0));
     case 2:
-      return S.Array(__S(12097, __c378, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12098, __c378, 2),
+          data: __S(12001, __c375, 1),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageProductCatalogsProductCatalogsResponse" });
   }
 }
-function __c379(j: number): any {
+function __c376(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35286,7 +35057,7 @@ function __c379(j: number): any {
       ).annotate({ identifier: "ListPagePublishedPostsRequest" });
   }
 }
-function __c380(j: number): any {
+function __c377(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35312,18 +35083,18 @@ function __c380(j: number): any {
         }),
       ).annotate({ identifier: "Recommendation" });
     case 2:
-      return S.Array(__S(12161, __c380, 1));
+      return S.Array(__S(12065, __c377, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12162, __c380, 2),
+          data: __S(12066, __c377, 2),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageRatingsResponse" });
   }
 }
-function __c381(j: number): any {
+function __c378(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35339,7 +35110,7 @@ function __c381(j: number): any {
       ).annotate({ identifier: "ListPageRolesRequest" });
   }
 }
-function __c382(j: number): any {
+function __c379(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35353,7 +35124,7 @@ function __c382(j: number): any {
       ).annotate({ identifier: "ListPageRtbDynamicPostsRequest" });
   }
 }
-function __c383(j: number): any {
+function __c380(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35367,19 +35138,7 @@ function __c383(j: number): any {
       ).annotate({ identifier: "ListPageScheduledPostsRequest" });
   }
 }
-function __c384(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          page_id: S.String.pipe(T.Label()),
-          tasks: S.optional(__S(512, __c16, 0)),
-          user: S.Number,
-        }).pipe(T.Http({ method: "POST", uri: "/{page_id}/assigned_users", code: 200 })),
-      ).annotate({ identifier: "CreatePageAssignedUsersRequest" });
-  }
-}
-function __c385(j: number): any {
+function __c381(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35399,18 +35158,18 @@ function __c385(j: number): any {
         }),
       ).annotate({ identifier: "PageSettings" });
     case 2:
-      return S.Array(__S(12321, __c385, 1));
+      return S.Array(__S(12193, __c381, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12322, __c385, 2),
+          data: __S(12194, __c381, 2),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageSettingsResponse" });
   }
 }
-function __c386(j: number): any {
+function __c382(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35434,18 +35193,18 @@ function __c386(j: number): any {
         }),
       ).annotate({ identifier: "CommerceMerchantSettingsSetupStatus" });
     case 2:
-      return S.Array(__S(12353, __c386, 1));
+      return S.Array(__S(12225, __c382, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12354, __c386, 2),
+          data: __S(12226, __c382, 2),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageShopSetupStatusResponse" });
   }
 }
-function __c387(j: number): any {
+function __c383(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35459,7 +35218,19 @@ function __c387(j: number): any {
       ).annotate({ identifier: "ListPageSpaceParticipantsRequest" });
   }
 }
-function __c388(j: number): any {
+function __c384(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          page_id: S.String.pipe(T.Label()),
+          tasks: S.optional(__S(512, __c16, 0)),
+          user: S.Number,
+        }).pipe(T.Http({ method: "POST", uri: "/{page_id}/assigned_users", code: 200 })),
+      ).annotate({ identifier: "CreatePageAssignedUsersRequest" });
+  }
+}
+function __c385(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35485,18 +35256,18 @@ function __c388(j: number): any {
         }),
       ).annotate({ identifier: "StoreLocation" });
     case 2:
-      return S.Array(__S(12417, __c388, 1));
+      return S.Array(__S(12321, __c385, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12418, __c388, 2),
+          data: __S(12322, __c385, 2),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageStoreLocationsResponse" });
   }
 }
-function __c389(j: number): any {
+function __c386(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35516,14 +35287,14 @@ function __c389(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12449, __c389, 1),
+          data: __S(12353, __c386, 1),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageStoriesResponse" });
   }
 }
-function __c390(j: number): any {
+function __c387(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35537,21 +35308,21 @@ function __c390(j: number): any {
       ).annotate({ identifier: "ListPageSubscribedAppsRequest" });
   }
 }
-function __c391(j: number): any {
+function __c388(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(928, __c29, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12512, __c391, 0),
+          data: __S(12416, __c388, 0),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageSubscribedAppsResponse" });
   }
 }
-function __c392(j: number): any {
+function __c389(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35580,18 +35351,18 @@ function __c392(j: number): any {
         }),
       ).annotate({ identifier: "Tab" });
     case 2:
-      return S.Array(__S(12545, __c392, 1));
+      return S.Array(__S(12449, __c389, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12546, __c392, 2),
+          data: __S(12450, __c389, 2),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageTabsResponse" });
   }
 }
-function __c393(j: number): any {
+function __c390(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35605,7 +35376,7 @@ function __c393(j: number): any {
       ).annotate({ identifier: "ListPageTaggedRequest" });
   }
 }
-function __c394(j: number): any {
+function __c391(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35625,18 +35396,18 @@ function __c394(j: number): any {
         }),
       ).annotate({ identifier: "PageThreadOwner" });
     case 2:
-      return S.Array(__S(12609, __c394, 1));
+      return S.Array(__S(12513, __c391, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12610, __c394, 2),
+          data: __S(12514, __c391, 2),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageThreadOwnerResponse" });
   }
 }
-function __c395(j: number): any {
+function __c392(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35656,21 +35427,7 @@ function __c395(j: number): any {
       ).annotate({ identifier: "ListPageThreadsRequest" });
   }
 }
-function __c396(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          page_id: S.String.pipe(T.Label()),
-          asid: S.optional(__S(96, __c3, 0)),
-          psid: S.optional(__S(448, __c14, 0)),
-          uid: S.optional(__S(96, __c3, 0)),
-          user: S.optional(__S(96, __c3, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/{page_id}/blocked", code: 200 })),
-      ).annotate({ identifier: "CreatePageBlockedRequest" });
-  }
-}
-function __c397(j: number): any {
+function __c393(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35694,7 +35451,7 @@ function __c397(j: number): any {
       ).annotate({ identifier: "ListPageVideoCopyrightRulesResponse" });
   }
 }
-function __c398(j: number): any {
+function __c394(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35711,14 +35468,14 @@ function __c398(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12737, __c398, 1),
+          data: __S(12609, __c394, 1),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageVideoListsResponse" });
   }
 }
-function __c399(j: number): any {
+function __c395(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35734,7 +35491,21 @@ function __c399(j: number): any {
       ).annotate({ identifier: "ListPageVideoReelsRequest" });
   }
 }
-function __c400(j: number): any {
+function __c396(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          page_id: S.String.pipe(T.Label()),
+          asid: S.optional(__S(96, __c3, 0)),
+          psid: S.optional(__S(448, __c14, 0)),
+          uid: S.optional(__S(96, __c3, 0)),
+          user: S.optional(__S(96, __c3, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/{page_id}/blocked", code: 200 })),
+      ).annotate({ identifier: "CreatePageBlockedRequest" });
+  }
+}
+function __c397(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35749,7 +35520,7 @@ function __c400(j: number): any {
       ).annotate({ identifier: "ListPageVideosRequest" });
   }
 }
-function __c401(j: number): any {
+function __c398(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35766,7 +35537,7 @@ function __c401(j: number): any {
       ).annotate({ identifier: "ListPageVisitorPostsRequest" });
   }
 }
-function __c402(j: number): any {
+function __c399(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35795,18 +35566,18 @@ function __c402(j: number): any {
         }),
       ).annotate({ identifier: "CTXPartnerAppWelcomeMessageFlow" });
     case 2:
-      return S.Array(__S(12865, __c402, 1));
+      return S.Array(__S(12769, __c399, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12866, __c402, 2),
+          data: __S(12770, __c399, 2),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListPageWelcomeMessageFlowsResponse" });
   }
 }
-function __c403(j: number): any {
+function __c400(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35824,7 +35595,7 @@ function __c403(j: number): any {
       ).annotate({ identifier: "ListPhotoCommentsRequest" });
   }
 }
-function __c404(j: number): any {
+function __c401(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35843,7 +35614,7 @@ function __c404(j: number): any {
       ).annotate({ identifier: "ListPhotoInsightsRequest" });
   }
 }
-function __c405(j: number): any {
+function __c402(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35857,7 +35628,7 @@ function __c405(j: number): any {
       ).annotate({ identifier: "ListPhotoLikesRequest" });
   }
 }
-function __c406(j: number): any {
+function __c403(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35869,6 +35640,52 @@ function __c406(j: number): any {
           before: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/{photo_id}/sponsor_tags", code: 200 })),
       ).annotate({ identifier: "ListPhotoSponsorTagsRequest" });
+  }
+}
+function __c404(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          post_id: S.String.pipe(T.Label()),
+          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/{post_id}/attachments", code: 200 })),
+      ).annotate({ identifier: "ListPostAttachmentsRequest" });
+  }
+}
+function __c405(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          post_id: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          live_filter: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          since: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/{post_id}/comments", code: 200 })),
+      ).annotate({ identifier: "ListPostCommentsRequest" });
+  }
+}
+function __c406(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          post_id: S.String.pipe(T.Label()),
+          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/{post_id}/dynamic_posts", code: 200 })),
+      ).annotate({ identifier: "ListPostDynamicPostsRequest" });
   }
 }
 function __c407(j: number): any {
@@ -35894,52 +35711,6 @@ function __c408(j: number): any {
       return S.suspend(() =>
         S.Struct({
           post_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/{post_id}/attachments", code: 200 })),
-      ).annotate({ identifier: "ListPostAttachmentsRequest" });
-  }
-}
-function __c409(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          post_id: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          live_filter: S.optional(S.String.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
-          since: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/{post_id}/comments", code: 200 })),
-      ).annotate({ identifier: "ListPostCommentsRequest" });
-  }
-}
-function __c410(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          post_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/{post_id}/dynamic_posts", code: 200 })),
-      ).annotate({ identifier: "ListPostDynamicPostsRequest" });
-  }
-}
-function __c411(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          post_id: S.String.pipe(T.Label()),
           date_preset: S.optional(S.String.pipe(T.Query())),
           metric: S.optional(__S(384, __c12, 0).pipe(T.Query())),
           period: S.optional(S.String.pipe(T.Query())),
@@ -35953,7 +35724,7 @@ function __c411(j: number): any {
       ).annotate({ identifier: "ListPostInsightsRequest" });
   }
 }
-function __c412(j: number): any {
+function __c409(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35968,7 +35739,7 @@ function __c412(j: number): any {
       ).annotate({ identifier: "ListPostReactionsRequest" });
   }
 }
-function __c413(j: number): any {
+function __c410(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35982,7 +35753,7 @@ function __c413(j: number): any {
       ).annotate({ identifier: "ListPostSharedpostsRequest" });
   }
 }
-function __c414(j: number): any {
+function __c411(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35996,7 +35767,7 @@ function __c414(j: number): any {
       ).annotate({ identifier: "ListPostSponsorTagsRequest" });
   }
 }
-function __c415(j: number): any {
+function __c412(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36010,7 +35781,7 @@ function __c415(j: number): any {
       ).annotate({ identifier: "ListPostToRequest" });
   }
 }
-function __c416(j: number): any {
+function __c413(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36028,7 +35799,7 @@ function __c416(j: number): any {
       ).annotate({ identifier: "ListProfilePictureRequest" });
   }
 }
-function __c417(j: number): any {
+function __c414(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36043,6 +35814,52 @@ function __c417(j: number): any {
       ).annotate({ identifier: "ListStoriesInsightsRequest" });
   }
 }
+function __c415(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          unified_thread_id: S.String.pipe(T.Label()),
+          source: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/{unified_thread_id}/messages", code: 200 })),
+      ).annotate({ identifier: "ListUnifiedThreadMessagesRequest" });
+  }
+}
+function __c416(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_id: S.String.pipe(T.Label()),
+          ad_id: S.optional(S.String.pipe(T.Query())),
+          is_place: S.optional(S.Boolean.pipe(T.Query())),
+          is_promotable: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/{user_id}/accounts", code: 200 })),
+      ).annotate({ identifier: "ListUserAccountsRequest" });
+  }
+}
+function __c417(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_id: S.String.pipe(T.Label()),
+          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/{user_id}/adaccounts", code: 200 })),
+      ).annotate({ identifier: "ListUserAdaccountsRequest" });
+  }
+}
 function __c418(j: number): any {
   switch (j) {
     case 0:
@@ -36053,6 +35870,7 @@ function __c418(j: number): any {
           advertiser_id: S.optional(S.String),
           advertiser_tracking_enabled: S.optional(S.Boolean),
           anon_id: S.optional(S.String),
+          anon_id_early_read: S.optional(S.Boolean),
           app_user_id: S.optional(S.String),
           application_tracking_enabled: S.optional(S.Boolean),
           attribution: S.optional(S.String),
@@ -36139,52 +35957,6 @@ function __c420(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          unified_thread_id: S.String.pipe(T.Label()),
-          source: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/{unified_thread_id}/messages", code: 200 })),
-      ).annotate({ identifier: "ListUnifiedThreadMessagesRequest" });
-  }
-}
-function __c421(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          user_id: S.String.pipe(T.Label()),
-          ad_id: S.optional(S.String.pipe(T.Query())),
-          is_place: S.optional(S.Boolean.pipe(T.Query())),
-          is_promotable: S.optional(S.Boolean.pipe(T.Query())),
-          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/{user_id}/accounts", code: 200 })),
-      ).annotate({ identifier: "ListUserAccountsRequest" });
-  }
-}
-function __c422(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/{user_id}/adaccounts", code: 200 })),
-      ).annotate({ identifier: "ListUserAdaccountsRequest" });
-  }
-}
-function __c423(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           user_ad_accounts_id: S.String.pipe(T.Label()),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -36199,7 +35971,7 @@ function __c423(j: number): any {
       ).annotate({ identifier: "ListUserAdAccountsAdaccountsRequest" });
   }
 }
-function __c424(j: number): any {
+function __c421(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36210,18 +35982,18 @@ function __c424(j: number): any {
         }),
       ).annotate({ identifier: "UserAdAccountsGet" });
     case 1:
-      return S.Array(__S(13568, __c424, 0));
+      return S.Array(__S(13472, __c421, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(13569, __c424, 1),
+          data: __S(13473, __c421, 1),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListUserAdAccountsAdaccountsResponse" });
   }
 }
-function __c425(j: number): any {
+function __c422(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36243,7 +36015,7 @@ function __c425(j: number): any {
       ).annotate({ identifier: "ListUserAdStudiesResponse" });
   }
 }
-function __c426(j: number): any {
+function __c423(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36257,7 +36029,7 @@ function __c426(j: number): any {
       ).annotate({ identifier: "ListUserAlbumsRequest" });
   }
 }
-function __c427(j: number): any {
+function __c424(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36277,18 +36049,18 @@ function __c427(j: number): any {
         }),
       ).annotate({ identifier: "AppRequestFormerRecipient" });
     case 2:
-      return S.Array(__S(13665, __c427, 1));
+      return S.Array(__S(13569, __c424, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(13666, __c427, 2),
+          data: __S(13570, __c424, 2),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListUserApprequestformerrecipientsResponse" });
   }
 }
-function __c428(j: number): any {
+function __c425(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36305,14 +36077,14 @@ function __c428(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(13697, __c428, 1),
+          data: __S(13601, __c425, 1),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListUserApprequestsResponse" });
   }
 }
-function __c429(j: number): any {
+function __c426(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36326,7 +36098,7 @@ function __c429(j: number): any {
       ).annotate({ identifier: "ListUserAssignedAdAccountsRequest" });
   }
 }
-function __c430(j: number): any {
+function __c427(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36338,6 +36110,72 @@ function __c430(j: number): any {
           before: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/{user_id}/assigned_applications", code: 200 })),
       ).annotate({ identifier: "ListUserAssignedApplicationsRequest" });
+  }
+}
+function __c428(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_id: S.String.pipe(T.Label()),
+          contained_asset_id: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/{user_id}/assigned_business_asset_groups", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListUserAssignedBusinessAssetGroupsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          owner_business: S.optional(__S(792, __c24, 24)),
+        }),
+      ).annotate({ identifier: "BusinessAssetGroup" });
+    case 2:
+      return S.Array(__S(13697, __c428, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(13698, __c428, 2),
+          paging: S.optional(__S(6081, __c190, 1)),
+          summary: S.optional(__S(64, __c2, 0)),
+        }),
+      ).annotate({ identifier: "ListUserAssignedBusinessAssetGroupsResponse" });
+  }
+}
+function __c429(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_id: S.String.pipe(T.Label()),
+          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/{user_id}/assigned_instagram_accounts", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListUserAssignedInstagramAccountsRequest" });
+  }
+}
+function __c430(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_id: S.String.pipe(T.Label()),
+          pages: S.optional(__S(448, __c14, 0).pipe(T.Query())),
+          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/{user_id}/assigned_pages", code: 200 })),
+      ).annotate({ identifier: "ListUserAssignedPagesRequest" });
   }
 }
 function __c431(j: number): any {
@@ -36364,72 +36202,6 @@ function __c432(j: number): any {
       return S.suspend(() =>
         S.Struct({
           user_id: S.String.pipe(T.Label()),
-          contained_asset_id: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/{user_id}/assigned_business_asset_groups", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListUserAssignedBusinessAssetGroupsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          owner_business: S.optional(__S(792, __c24, 24)),
-        }),
-      ).annotate({ identifier: "BusinessAssetGroup" });
-    case 2:
-      return S.Array(__S(13825, __c432, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(13826, __c432, 2),
-          paging: S.optional(__S(6081, __c190, 1)),
-          summary: S.optional(__S(64, __c2, 0)),
-        }),
-      ).annotate({ identifier: "ListUserAssignedBusinessAssetGroupsResponse" });
-  }
-}
-function __c433(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/{user_id}/assigned_instagram_accounts", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListUserAssignedInstagramAccountsRequest" });
-  }
-}
-function __c434(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          user_id: S.String.pipe(T.Label()),
-          pages: S.optional(__S(448, __c14, 0).pipe(T.Query())),
-          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/{user_id}/assigned_pages", code: 200 })),
-      ).annotate({ identifier: "ListUserAssignedPagesRequest" });
-  }
-}
-function __c435(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          user_id: S.String.pipe(T.Label()),
           fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -36438,7 +36210,7 @@ function __c435(j: number): any {
       ).annotate({ identifier: "ListUserAssignedProductCatalogsRequest" });
   }
 }
-function __c436(j: number): any {
+function __c433(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36468,12 +36240,12 @@ function __c436(j: number): any {
         }),
       ).annotate({ identifier: "WhatsAppBusinessHealthStatus" });
     case 2:
-      return S.Array(__S(13953, __c436, 1));
+      return S.Array(__S(13857, __c433, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           can_send_message: S.optional(S.String),
-          entities: S.optional(__S(13954, __c436, 2)),
+          entities: S.optional(__S(13858, __c433, 2)),
         }),
       ).annotate({ identifier: "WhatsAppBusinessHealthStatusForMessageSend" });
     case 4:
@@ -36487,7 +36259,7 @@ function __c436(j: number): any {
           creation_time: S.optional(S.Number),
           currency: S.optional(S.String),
           disable_marketing_messages_on_cloud_api: S.optional(S.Boolean),
-          health_status: S.optional(__S(13955, __c436, 3)),
+          health_status: S.optional(__S(13859, __c433, 3)),
           id: S.optional(S.String),
           is_enabled_for_insights: S.optional(S.Boolean),
           is_shared_with_partners: S.optional(S.Boolean),
@@ -36505,6 +36277,7 @@ function __c436(j: number): any {
           primary_funding_id: S.optional(S.String),
           purchase_order_number: S.optional(S.String),
           service_pricing_policy: S.optional(S.String),
+          service_pricing_policy_info: S.optional(__S(64, __c2, 0)),
           status: S.optional(S.String),
           template_auto_archival_enabled: S.optional(S.Boolean),
           timezone_id: S.optional(S.String),
@@ -36513,18 +36286,18 @@ function __c436(j: number): any {
         }),
       ).annotate({ identifier: "WhatsAppBusinessAccount" });
     case 5:
-      return S.Array(__S(13956, __c436, 4));
+      return S.Array(__S(13860, __c433, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(13957, __c436, 5),
+          data: __S(13861, __c433, 5),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListUserAssignedWhatsappBusinessAccountsResponse" });
   }
 }
-function __c437(j: number): any {
+function __c434(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36538,7 +36311,7 @@ function __c437(j: number): any {
       ).annotate({ identifier: "ListUserBusinessesRequest" });
   }
 }
-function __c438(j: number): any {
+function __c435(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36575,7 +36348,7 @@ function __c438(j: number): any {
       return S.suspend(() =>
         S.Struct({
           business: S.optional(__S(792, __c24, 24)),
-          business_role_request: S.optional(__S(14017, __c438, 1)),
+          business_role_request: S.optional(__S(13921, __c435, 1)),
           email: S.optional(S.String),
           finance_permission: S.optional(S.String),
           first_name: S.optional(S.String),
@@ -36592,18 +36365,18 @@ function __c438(j: number): any {
         }),
       ).annotate({ identifier: "BusinessUser" });
     case 3:
-      return S.Array(__S(14018, __c438, 2));
+      return S.Array(__S(13922, __c435, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(14019, __c438, 3),
+          data: __S(13923, __c435, 3),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListUserBusinessUsersResponse" });
   }
 }
-function __c439(j: number): any {
+function __c436(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36622,7 +36395,7 @@ function __c439(j: number): any {
       ).annotate({ identifier: "ListUserConversationsRequest" });
   }
 }
-function __c440(j: number): any {
+function __c437(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36636,7 +36409,7 @@ function __c440(j: number): any {
       ).annotate({ identifier: "ListUserCustomLabelsRequest" });
   }
 }
-function __c441(j: number): any {
+function __c438(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36650,6 +36423,67 @@ function __c441(j: number): any {
           before: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/{user_id}/events", code: 200 })),
       ).annotate({ identifier: "ListUserEventsRequest" });
+  }
+}
+function __c439(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_export_for_cam_id: S.String.pipe(T.Label()),
+          platform: S.optional(__S(512, __c16, 0).pipe(T.Query())),
+          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/{user_export_for_cam_id}/branded_content_media",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListUserExportForCAMBrandedContentMediaRequest" });
+  }
+}
+function __c440(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_export_for_cam_id: S.String.pipe(T.Label()),
+          breakdown: S.optional(S.String.pipe(T.Query())),
+          metrics: S.optional(__S(512, __c16, 0).pipe(T.Query())),
+          period: S.optional(S.String.pipe(T.Query())),
+          platform: S.optional(__S(512, __c16, 0).pipe(T.Query())),
+          time_range: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/{user_export_for_cam_id}/insights", code: 200 })),
+      ).annotate({ identifier: "ListUserExportForCAMInsightsRequest" });
+  }
+}
+function __c441(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_export_for_cam_id: S.String.pipe(T.Label()),
+          platform: S.optional(__S(512, __c16, 0).pipe(T.Query())),
+          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/{user_export_for_cam_id}/past_partnership_ads_media",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListUserExportForCAMPastPartnershipAdsMediaRequest" });
   }
 }
 function __c442(j: number): any {
@@ -36697,73 +36531,12 @@ function __c444(j: number): any {
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
         }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/{user_export_for_cam_id}/branded_content_media",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListUserExportForCAMBrandedContentMediaRequest" });
-  }
-}
-function __c445(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          user_export_for_cam_id: S.String.pipe(T.Label()),
-          breakdown: S.optional(S.String.pipe(T.Query())),
-          metrics: S.optional(__S(512, __c16, 0).pipe(T.Query())),
-          period: S.optional(S.String.pipe(T.Query())),
-          platform: S.optional(__S(512, __c16, 0).pipe(T.Query())),
-          time_range: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/{user_export_for_cam_id}/insights", code: 200 })),
-      ).annotate({ identifier: "ListUserExportForCAMInsightsRequest" });
-  }
-}
-function __c446(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          user_export_for_cam_id: S.String.pipe(T.Label()),
-          platform: S.optional(__S(512, __c16, 0).pipe(T.Query())),
-          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/{user_export_for_cam_id}/past_partnership_ads_media",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListUserExportForCAMPastPartnershipAdsMediaRequest" });
-  }
-}
-function __c447(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          user_export_for_cam_id: S.String.pipe(T.Label()),
-          platform: S.optional(__S(512, __c16, 0).pipe(T.Query())),
-          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
           T.Http({ method: "GET", uri: "/{user_export_for_cam_id}/recent_media", code: 200 }),
         ),
       ).annotate({ identifier: "ListUserExportForCAMRecentMediaRequest" });
   }
 }
-function __c448(j: number): any {
+function __c445(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36783,7 +36556,7 @@ function __c448(j: number): any {
       ).annotate({ identifier: "ListUserFeedRequest" });
   }
 }
-function __c449(j: number): any {
+function __c446(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36798,7 +36571,7 @@ function __c449(j: number): any {
       ).annotate({ identifier: "ListUserFriendsRequest" });
   }
 }
-function __c450(j: number): any {
+function __c447(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36815,14 +36588,14 @@ function __c450(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(14401, __c450, 1),
+          data: __S(14305, __c447, 1),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListUserFundraisersResponse" });
   }
 }
-function __c451(j: number): any {
+function __c448(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36838,7 +36611,7 @@ function __c451(j: number): any {
       ).annotate({ identifier: "ListUserGroupsRequest" });
   }
 }
-function __c452(j: number): any {
+function __c449(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36853,7 +36626,7 @@ function __c452(j: number): any {
       ).annotate({ identifier: "ListUserIdsForAppsRequest" });
   }
 }
-function __c453(j: number): any {
+function __c450(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36864,18 +36637,18 @@ function __c453(j: number): any {
         }),
       ).annotate({ identifier: "UserIDForApp" });
     case 1:
-      return S.Array(__S(14496, __c453, 0));
+      return S.Array(__S(14400, __c450, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(14497, __c453, 1),
+          data: __S(14401, __c450, 1),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListUserIdsForAppsResponse" });
   }
 }
-function __c454(j: number): any {
+function __c451(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36888,6 +36661,62 @@ function __c454(j: number): any {
           before: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/{user_id}/ids_for_business", code: 200 })),
       ).annotate({ identifier: "ListUserIdsForBusinessRequest" });
+  }
+}
+function __c452(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_id: S.String.pipe(T.Label()),
+          page: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/{user_id}/ids_for_pages", code: 200 })),
+      ).annotate({ identifier: "ListUserIdsForPagesRequest" });
+    case 1:
+      return S.Array(__S(4704, __c147, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(14465, __c452, 1),
+          paging: S.optional(__S(6081, __c190, 1)),
+          summary: S.optional(__S(64, __c2, 0)),
+        }),
+      ).annotate({ identifier: "ListUserIdsForPagesResponse" });
+  }
+}
+function __c453(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_id: S.String.pipe(T.Label()),
+          target_id: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/{user_id}/likes", code: 200 })),
+      ).annotate({ identifier: "ListUserLikesRequest" });
+  }
+}
+function __c454(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_id: S.String.pipe(T.Label()),
+          broadcast_status: S.optional(__S(512, __c16, 0).pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/{user_id}/live_videos", code: 200 })),
+      ).annotate({ identifier: "ListUserLiveVideosRequest" });
   }
 }
 function __c455(j: number): any {
@@ -36940,7 +36769,7 @@ function __c456(j: number): any {
           is_multi_tab_supportable: S.optional(S.Boolean),
           is_new: S.optional(S.Boolean),
           name: S.optional(S.String),
-          objectives: S.optional(__S(11521, __c360, 1)),
+          objectives: S.optional(__S(11489, __c359, 1)),
           owner_id: S.optional(__S(925, __c28, 29)),
           required_capabilities: S.optional(__S(96, __c3, 0)),
           snapshot_photo: S.optional(__S(994, __c31, 2)),
@@ -36990,62 +36819,6 @@ function __c457(j: number): any {
       return S.suspend(() =>
         S.Struct({
           user_id: S.String.pipe(T.Label()),
-          page: S.optional(S.Number.pipe(T.Query())),
-          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/{user_id}/ids_for_pages", code: 200 })),
-      ).annotate({ identifier: "ListUserIdsForPagesRequest" });
-    case 1:
-      return S.Array(__S(4704, __c147, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(14625, __c457, 1),
-          paging: S.optional(__S(6081, __c190, 1)),
-          summary: S.optional(__S(64, __c2, 0)),
-        }),
-      ).annotate({ identifier: "ListUserIdsForPagesResponse" });
-  }
-}
-function __c458(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          user_id: S.String.pipe(T.Label()),
-          target_id: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/{user_id}/likes", code: 200 })),
-      ).annotate({ identifier: "ListUserLikesRequest" });
-  }
-}
-function __c459(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          user_id: S.String.pipe(T.Label()),
-          broadcast_status: S.optional(__S(512, __c16, 0).pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/{user_id}/live_videos", code: 200 })),
-      ).annotate({ identifier: "ListUserLiveVideosRequest" });
-  }
-}
-function __c460(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          user_id: S.String.pipe(T.Label()),
           target_id: S.optional(S.String.pipe(T.Query())),
           fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -37055,7 +36828,7 @@ function __c460(j: number): any {
       ).annotate({ identifier: "ListUserMusicRequest" });
   }
 }
-function __c461(j: number): any {
+function __c458(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37068,18 +36841,18 @@ function __c461(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/{user_id}/payment_transactions", code: 200 })),
       ).annotate({ identifier: "ListUserPaymentTransactionsRequest" });
     case 1:
-      return S.Array(__S(17568, __c549, 0));
+      return S.Array(__S(17504, __c547, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(14753, __c461, 1),
+          data: __S(14657, __c458, 1),
           paging: S.optional(__S(6081, __c190, 1)),
           summary: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ListUserPaymentTransactionsResponse" });
   }
 }
-function __c462(j: number): any {
+function __c459(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37103,7 +36876,7 @@ function __c462(j: number): any {
       ).annotate({ identifier: "ListUserPermissionsResponse" });
   }
 }
-function __c463(j: number): any {
+function __c460(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37117,7 +36890,28 @@ function __c463(j: number): any {
       ).annotate({ identifier: "ListUserPersonalAdAccountsRequest" });
   }
 }
-function __c464(j: number): any {
+function __c461(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_personal_ad_accounts_id: S.String.pipe(T.Label()),
+          after: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          summary: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/{user_personal_ad_accounts_id}/personal_ad_accounts",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListUserPersonalAdAccountsPersonalAdAccountsRequest" });
+  }
+}
+function __c462(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37132,7 +36926,7 @@ function __c464(j: number): any {
       ).annotate({ identifier: "ListUserPhotosRequest" });
   }
 }
-function __c465(j: number): any {
+function __c463(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37150,7 +36944,7 @@ function __c465(j: number): any {
       ).annotate({ identifier: "ListUserPictureRequest" });
   }
 }
-function __c466(j: number): any {
+function __c464(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37168,6 +36962,45 @@ function __c466(j: number): any {
           before: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/{user_id}/posts", code: 200 })),
       ).annotate({ identifier: "ListUserPostsRequest" });
+  }
+}
+function __c465(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_product_catalogs_id: S.String.pipe(T.Label()),
+          after: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+          business_catalogs_with_role_filter: S.optional(S.String.pipe(T.Query())),
+          date_format: S.optional(S.String.pipe(T.Query())),
+          exclude_user_owned_catalog_segments_filter: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          name_filter: S.optional(S.String.pipe(T.Query())),
+          owner_types: S.optional(S.String.pipe(T.Query())),
+          parent_catalogs_only: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          summary: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/{user_product_catalogs_id}/product_catalogs", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListUserProductCatalogsProductCatalogsRequest" });
+  }
+}
+function __c466(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_id: S.String.pipe(T.Label()),
+          query: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/{user_id}/rich_media_documents", code: 200 })),
+      ).annotate({ identifier: "ListUserRichMediaDocumentsRequest" });
   }
 }
 function __c467(j: number): any {
@@ -37210,45 +37043,6 @@ function __c469(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          user_product_catalogs_id: S.String.pipe(T.Label()),
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-          business_catalogs_with_role_filter: S.optional(S.String.pipe(T.Query())),
-          date_format: S.optional(S.String.pipe(T.Query())),
-          exclude_user_owned_catalog_segments_filter: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          name_filter: S.optional(S.String.pipe(T.Query())),
-          owner_types: S.optional(S.String.pipe(T.Query())),
-          parent_catalogs_only: S.optional(S.String.pipe(T.Query())),
-          sort: S.optional(S.String.pipe(T.Query())),
-          summary: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/{user_product_catalogs_id}/product_catalogs", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListUserProductCatalogsProductCatalogsRequest" });
-  }
-}
-function __c470(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          user_id: S.String.pipe(T.Label()),
-          query: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/{user_id}/rich_media_documents", code: 200 })),
-      ).annotate({ identifier: "ListUserRichMediaDocumentsRequest" });
-  }
-}
-function __c471(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           user_id: S.String.pipe(T.Label()),
           type: S.optional(S.String.pipe(T.Query())),
           fields: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited({}))),
@@ -37259,7 +37053,7 @@ function __c471(j: number): any {
       ).annotate({ identifier: "ListUserVideosRequest" });
   }
 }
-function __c472(j: number): any {
+function __c470(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37273,7 +37067,7 @@ function __c472(j: number): any {
       ).annotate({ identifier: "ListVideoCopyrightUpdateRecordsRequest" });
   }
 }
-function __c473(j: number): any {
+function __c471(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37287,7 +37081,7 @@ function __c473(j: number): any {
       ).annotate({ identifier: "ListVideoListVideosRequest" });
   }
 }
-function __c474(j: number): any {
+function __c472(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37301,7 +37095,7 @@ function __c474(j: number): any {
       ).annotate({ identifier: "ListVideoPollPollOptionsRequest" });
   }
 }
-function __c475(j: number): any {
+function __c473(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37341,7 +37135,7 @@ function __c475(j: number): any {
       ).annotate({ identifier: "UpdateApplicationRequest" });
   }
 }
-function __c476(j: number): any {
+function __c474(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37356,7 +37150,7 @@ function __c476(j: number): any {
       ).annotate({ identifier: "UpdateCommentRequest" });
   }
 }
-function __c477(j: number): any {
+function __c475(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37375,7 +37169,7 @@ function __c477(j: number): any {
       ).annotate({ identifier: "UpdateFundraiserPersonToCharityRequest" });
   }
 }
-function __c478(j: number): any {
+function __c476(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37401,30 +37195,7 @@ function __c478(j: number): any {
       ).annotate({ identifier: "UpdateGroupRequest" });
   }
 }
-function __c479(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          page_id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          page_label_name: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/{page_id}/custom_labels", code: 200 })),
-      ).annotate({ identifier: "CreatePageCustomLabelsRequest" });
-  }
-}
-function __c480(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          page_label_name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PageUserMessageThreadLabel" });
-  }
-}
-function __c481(j: number): any {
+function __c477(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37441,7 +37212,7 @@ function __c481(j: number): any {
       ).annotate({ identifier: "UpdateImageCopyrightRequest" });
   }
 }
-function __c482(j: number): any {
+function __c478(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37487,7 +37258,30 @@ function __c482(j: number): any {
       ).annotate({ identifier: "UpdateLiveVideoRequest" });
   }
 }
-function __c483(j: number): any {
+function __c479(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          page_id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          page_label_name: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/{page_id}/custom_labels", code: 200 })),
+      ).annotate({ identifier: "CreatePageCustomLabelsRequest" });
+  }
+}
+function __c480(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          page_label_name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PageUserMessageThreadLabel" });
+  }
+}
+function __c481(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37510,7 +37304,7 @@ function __c483(j: number): any {
       ).annotate({ identifier: "UpdateMediaFingerprintRequest" });
   }
 }
-function __c484(j: number): any {
+function __c482(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37522,7 +37316,7 @@ function __c484(j: number): any {
       ).annotate({ identifier: "UpdateMessengerBusinessTemplateRequest" });
   }
 }
-function __c485(j: number): any {
+function __c483(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37591,7 +37385,7 @@ function __c485(j: number): any {
       ).annotate({ identifier: "UpdatePageRequest" });
   }
 }
-function __c486(j: number): any {
+function __c484(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37613,7 +37407,7 @@ function __c486(j: number): any {
       ).annotate({ identifier: "UpdatePageCallToActionRequest" });
   }
 }
-function __c487(j: number): any {
+function __c485(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37655,7 +37449,7 @@ function __c487(j: number): any {
       ).annotate({ identifier: "UpdatePagePostRequest" });
   }
 }
-function __c488(j: number): any {
+function __c486(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37697,7 +37491,7 @@ function __c488(j: number): any {
       ).annotate({ identifier: "UpdatePostRequest" });
   }
 }
-function __c489(j: number): any {
+function __c487(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37713,7 +37507,7 @@ function __c489(j: number): any {
       ).annotate({ identifier: "UpdateURLRequest" });
   }
 }
-function __c490(j: number): any {
+function __c488(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37730,19 +37524,7 @@ function __c490(j: number): any {
       ).annotate({ identifier: "UpdateUserRequest" });
   }
 }
-function __c491(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          page_id: S.String.pipe(T.Label()),
-          persistent_menu: S.optional(__S(384, __c12, 0)),
-          psid: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/{page_id}/custom_user_settings", code: 200 })),
-      ).annotate({ identifier: "CreatePageCustomUserSettingsRequest" });
-  }
-}
-function __c492(j: number): any {
+function __c489(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37763,7 +37545,7 @@ function __c492(j: number): any {
       ).annotate({ identifier: "UpdateVideoCopyrightRequest" });
   }
 }
-function __c493(j: number): any {
+function __c490(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37778,7 +37560,19 @@ function __c493(j: number): any {
       ).annotate({ identifier: "UpdateVideoPollRequest" });
   }
 }
-function __c494(j: number): any {
+function __c491(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          page_id: S.String.pipe(T.Label()),
+          persistent_menu: S.optional(__S(384, __c12, 0)),
+          psid: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/{page_id}/custom_user_settings", code: 200 })),
+      ).annotate({ identifier: "CreatePageCustomUserSettingsRequest" });
+  }
+}
+function __c492(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37789,7 +37583,7 @@ function __c494(j: number): any {
       ).annotate({ identifier: "CreatePageDatasetRequest" });
   }
 }
-function __c495(j: number): any {
+function __c493(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37801,7 +37595,7 @@ function __c495(j: number): any {
       ).annotate({ identifier: "CreatePageExtendThreadControlRequest" });
   }
 }
-function __c496(j: number): any {
+function __c494(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37921,7 +37715,7 @@ function __c496(j: number): any {
       ).annotate({ identifier: "CreatePageFeedRequest" });
   }
 }
-function __c497(j: number): any {
+function __c495(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37940,7 +37734,7 @@ function __c497(j: number): any {
       ).annotate({ identifier: "CreateApplicationAdnetworkanalyticsRequest" });
   }
 }
-function __c498(j: number): any {
+function __c496(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37960,7 +37754,7 @@ function __c498(j: number): any {
       ).annotate({ identifier: "CreatePageImageCopyrightsRequest" });
   }
 }
-function __c499(j: number): any {
+function __c497(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37984,7 +37778,7 @@ function __c499(j: number): any {
       ).annotate({ identifier: "ImageCopyright" });
   }
 }
-function __c500(j: number): any {
+function __c498(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38026,7 +37820,7 @@ function __c500(j: number): any {
       ).annotate({ identifier: "CreatePageLeadgenFormsRequest" });
   }
 }
-function __c501(j: number): any {
+function __c499(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38048,12 +37842,12 @@ function __c501(j: number): any {
         }),
       ).annotate({ identifier: "LeadGenURLEntityAtRanges" });
     case 2:
-      return S.Array(__S(16033, __c501, 1));
+      return S.Array(__S(15969, __c499, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           text: S.optional(S.String),
-          url_entities: S.optional(__S(16034, __c501, 2)),
+          url_entities: S.optional(__S(15970, __c499, 2)),
         }),
       ).annotate({ identifier: "LeadGenCustomDisclaimerBody" });
     case 4:
@@ -38067,12 +37861,12 @@ function __c501(j: number): any {
         }),
       ).annotate({ identifier: "LeadGenLegalContentCheckbox" });
     case 5:
-      return S.Array(__S(16036, __c501, 4));
+      return S.Array(__S(15972, __c499, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          body: S.optional(__S(16035, __c501, 3)),
-          checkboxes: S.optional(__S(16037, __c501, 5)),
+          body: S.optional(__S(15971, __c499, 3)),
+          checkboxes: S.optional(__S(15973, __c499, 5)),
           title: S.optional(S.String),
         }),
       ).annotate({ identifier: "LeadGenCustomDisclaimer" });
@@ -38086,23 +37880,23 @@ function __c501(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          custom_disclaimer: S.optional(__S(16038, __c501, 6)),
+          custom_disclaimer: S.optional(__S(15974, __c499, 6)),
           id: S.optional(S.String),
-          privacy_policy: S.optional(__S(16039, __c501, 7)),
+          privacy_policy: S.optional(__S(15975, __c499, 7)),
         }),
       ).annotate({ identifier: "LeadGenLegalContent" });
     case 9:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(16042, __c501, 10)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(15978, __c499, 10)));
     case 10:
       return S.suspend(() =>
         S.Struct({
           customized_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          next_question_choices: S.optional(__S(16041, __c501, 9)),
+          next_question_choices: S.optional(__S(15977, __c499, 9)),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "LeadGenConditionalQuestionsGroupChoices" });
     case 11:
-      return S.Array(__S(16042, __c501, 10));
+      return S.Array(__S(15978, __c499, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -38112,7 +37906,7 @@ function __c501(j: number): any {
         }),
       ).annotate({ identifier: "LeadGenConditionalQuestionsGroupQuestions" });
     case 13:
-      return S.Array(__S(16044, __c501, 12));
+      return S.Array(__S(15980, __c499, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -38122,23 +37916,23 @@ function __c501(j: number): any {
         }),
       ).annotate({ identifier: "LeadGenQuestionOption" });
     case 15:
-      return S.Array(__S(16046, __c501, 14));
+      return S.Array(__S(15982, __c499, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          conditional_questions_choices: S.optional(__S(16043, __c501, 11)),
+          conditional_questions_choices: S.optional(__S(15979, __c499, 11)),
           conditional_questions_group_id: S.optional(S.String),
-          dependent_conditional_questions: S.optional(__S(16045, __c501, 13)),
+          dependent_conditional_questions: S.optional(__S(15981, __c499, 13)),
           id: S.optional(S.String),
           inline_context: S.optional(S.String),
           key: S.optional(S.String),
           label: S.optional(S.String),
-          options: S.optional(__S(16047, __c501, 15)),
+          options: S.optional(__S(15983, __c499, 15)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "LeadGenQuestion" });
     case 17:
-      return S.Array(__S(16048, __c501, 16));
+      return S.Array(__S(15984, __c499, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
@@ -38157,7 +37951,7 @@ function __c501(j: number): any {
           button_type: S.optional(S.String),
           country_code: S.optional(S.String),
           enable_messenger: S.optional(S.Boolean),
-          gated_file: S.optional(__S(16050, __c501, 18)),
+          gated_file: S.optional(__S(15986, __c499, 18)),
           id: S.optional(S.String),
           lead_gen_use_case: S.optional(S.String),
           status: S.optional(S.String),
@@ -38170,7 +37964,7 @@ function __c501(j: number): any {
         S.Struct({
           allow_organic_lead: S.optional(S.Boolean),
           block_display_for_non_targeted_viewer: S.optional(S.Boolean),
-          context_card: S.optional(__S(16032, __c501, 0)),
+          context_card: S.optional(__S(15968, __c499, 0)),
           created_time: S.optional(S.String),
           creator: S.optional(__S(925, __c28, 29)),
           expired_leads_count: S.optional(S.Number),
@@ -38179,7 +37973,7 @@ function __c501(j: number): any {
           id: S.optional(S.String),
           is_optimized_for_quality: S.optional(S.Boolean),
           leads_count: S.optional(S.Number),
-          legal_content: S.optional(__S(16040, __c501, 8)),
+          legal_content: S.optional(__S(15976, __c499, 8)),
           locale: S.optional(S.String),
           name: S.optional(S.String),
           organic_leads_count: S.optional(S.Number),
@@ -38188,15 +37982,15 @@ function __c501(j: number): any {
           phone_otp_verification_type: S.optional(S.String),
           privacy_policy_url: S.optional(S.String),
           question_page_custom_headline: S.optional(S.String),
-          questions: S.optional(__S(16049, __c501, 17)),
+          questions: S.optional(__S(15985, __c499, 17)),
           status: S.optional(S.String),
-          thank_you_page: S.optional(__S(16051, __c501, 19)),
+          thank_you_page: S.optional(__S(15987, __c499, 19)),
           tracking_parameters: S.optional(__S(608, __c19, 0)),
         }),
       ).annotate({ identifier: "LeadgenForm" });
   }
 }
-function __c502(j: number): any {
+function __c500(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38239,7 +38033,7 @@ function __c502(j: number): any {
       ).annotate({ identifier: "CreatePageLiveVideosRequest" });
   }
 }
-function __c503(j: number): any {
+function __c501(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38273,7 +38067,7 @@ function __c503(j: number): any {
       ).annotate({ identifier: "CreatePageLocationsRequest" });
   }
 }
-function __c504(j: number): any {
+function __c502(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38288,7 +38082,7 @@ function __c504(j: number): any {
       ).annotate({ identifier: "CreatePageMediaFingerprintsRequest" });
   }
 }
-function __c505(j: number): any {
+function __c503(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38304,7 +38098,7 @@ function __c505(j: number): any {
       ).annotate({ identifier: "MediaFingerprint" });
   }
 }
-function __c506(j: number): any {
+function __c504(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38316,7 +38110,7 @@ function __c506(j: number): any {
       ).annotate({ identifier: "CreatePageMessageAttachmentsRequest" });
   }
 }
-function __c507(j: number): any {
+function __c505(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38332,22 +38126,22 @@ function __c507(j: number): any {
         }),
       ).annotate({ identifier: "PageMessagesButton" });
     case 1:
-      return S.Array(__S(16224, __c507, 0));
+      return S.Array(__S(16160, __c505, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           title: S.optional(S.String),
           subtitle: S.optional(S.String),
           image_url: S.optional(S.String),
-          default_action: S.optional(__S(16224, __c507, 0)),
+          default_action: S.optional(__S(16160, __c505, 0)),
           media_type: S.optional(S.String),
           url: S.optional(S.String),
           attachment_id: S.optional(S.String),
-          buttons: S.optional(__S(16225, __c507, 1)),
+          buttons: S.optional(__S(16161, __c505, 1)),
         }),
       ).annotate({ identifier: "PageMessagesTemplateElement" });
     case 3:
-      return S.Array(__S(16226, __c507, 2));
+      return S.Array(__S(16162, __c505, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -38356,8 +38150,8 @@ function __c507(j: number): any {
           attachment_id: S.optional(S.String),
           template_type: S.optional(S.String),
           text: S.optional(S.String),
-          elements: S.optional(__S(16227, __c507, 3)),
-          buttons: S.optional(__S(16225, __c507, 1)),
+          elements: S.optional(__S(16163, __c505, 3)),
+          buttons: S.optional(__S(16161, __c505, 1)),
           sharable: S.optional(S.Boolean),
           image_aspect_ratio: S.optional(S.String),
         }),
@@ -38366,11 +38160,11 @@ function __c507(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          payload: __S(16228, __c507, 4),
+          payload: __S(16164, __c505, 4),
         }),
       ).annotate({ identifier: "PageMessagesAttachment" });
     case 6:
-      return S.Array(__S(16229, __c507, 5));
+      return S.Array(__S(16165, __c505, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -38381,14 +38175,14 @@ function __c507(j: number): any {
         }),
       ).annotate({ identifier: "PageMessagesQuickReply" });
     case 8:
-      return S.Array(__S(16231, __c507, 7));
+      return S.Array(__S(16167, __c505, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           text: S.optional(S.String),
-          attachment: S.optional(__S(16229, __c507, 5)),
-          attachments: S.optional(__S(16230, __c507, 6)),
-          quick_replies: S.optional(__S(16232, __c507, 8)),
+          attachment: S.optional(__S(16165, __c505, 5)),
+          attachments: S.optional(__S(16166, __c505, 6)),
+          quick_replies: S.optional(__S(16168, __c505, 8)),
           metadata: S.optional(S.String),
         }),
       ).annotate({ identifier: "PageMessagesMessage" });
@@ -38397,7 +38191,7 @@ function __c507(j: number): any {
         S.Struct({
           page_id: S.String.pipe(T.Label()),
           folder: S.optional(S.String),
-          message: S.optional(__S(16233, __c507, 9)),
+          message: S.optional(__S(16169, __c505, 9)),
           messaging_type: S.optional(S.String),
           notification_type: S.optional(S.String),
           payload: S.optional(S.String),
@@ -38419,7 +38213,7 @@ function __c507(j: number): any {
       ).annotate({ identifier: "PageMessagesSent" });
   }
 }
-function __c508(j: number): any {
+function __c506(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38436,7 +38230,7 @@ function __c508(j: number): any {
       ).annotate({ identifier: "CreatePageMessageTemplatesRequest" });
   }
 }
-function __c509(j: number): any {
+function __c507(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38451,7 +38245,7 @@ function __c509(j: number): any {
       ).annotate({ identifier: "CreatePageMessengerCallSettingsRequest" });
   }
 }
-function __c510(j: number): any {
+function __c508(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38465,7 +38259,7 @@ function __c510(j: number): any {
       ).annotate({ identifier: "MessengerCallSettings" });
   }
 }
-function __c511(j: number): any {
+function __c509(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38486,7 +38280,7 @@ function __c511(j: number): any {
       ).annotate({ identifier: "CreatePageMessengerLeadFormsRequest" });
   }
 }
-function __c512(j: number): any {
+function __c510(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38497,7 +38291,7 @@ function __c512(j: number): any {
       ).annotate({ identifier: "CreateApplicationAemConversionsRequest" });
   }
 }
-function __c513(j: number): any {
+function __c511(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38515,7 +38309,7 @@ function __c513(j: number): any {
       ).annotate({ identifier: "CreatePageMessengerProfileRequest" });
   }
 }
-function __c514(j: number): any {
+function __c512(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38527,7 +38321,7 @@ function __c514(j: number): any {
       ).annotate({ identifier: "CreatePageModerateConversationsRequest" });
   }
 }
-function __c515(j: number): any {
+function __c513(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38544,7 +38338,7 @@ function __c515(j: number): any {
       ).annotate({ identifier: "CreatePageNlpConfigsRequest" });
   }
 }
-function __c516(j: number): any {
+function __c514(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38562,7 +38356,7 @@ function __c516(j: number): any {
       ).annotate({ identifier: "CreatePageNotificationMessagesDevSupportRequest" });
   }
 }
-function __c517(j: number): any {
+function __c515(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38584,7 +38378,7 @@ function __c517(j: number): any {
       ).annotate({ identifier: "PageOwnedProductCatalogPost" });
   }
 }
-function __c518(j: number): any {
+function __c516(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38596,7 +38390,7 @@ function __c518(j: number): any {
       ).annotate({ identifier: "CreatePagePageBackedInstagramAccountsRequest" });
   }
 }
-function __c519(j: number): any {
+function __c517(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38608,7 +38402,7 @@ function __c519(j: number): any {
       ).annotate({ identifier: "CreatePagePageBackedThreadsAccountsRequest" });
   }
 }
-function __c520(j: number): any {
+function __c518(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38626,7 +38420,7 @@ function __c520(j: number): any {
       ).annotate({ identifier: "CreatePagePageWhatsappNumberVerificationRequest" });
   }
 }
-function __c521(j: number): any {
+function __c519(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38639,7 +38433,7 @@ function __c521(j: number): any {
       ).annotate({ identifier: "CreatePagePassThreadControlRequest" });
   }
 }
-function __c522(j: number): any {
+function __c520(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38651,7 +38445,7 @@ function __c522(j: number): any {
       ).annotate({ identifier: "CreatePagePersonasRequest" });
   }
 }
-function __c523(j: number): any {
+function __c521(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38663,7 +38457,7 @@ function __c523(j: number): any {
       ).annotate({ identifier: "Persona" });
   }
 }
-function __c524(j: number): any {
+function __c522(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38679,7 +38473,7 @@ function __c524(j: number): any {
       ).annotate({ identifier: "CreateApplicationAemSkanReadinessRequest" });
   }
 }
-function __c525(j: number): any {
+function __c523(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38745,7 +38539,7 @@ function __c525(j: number): any {
       ).annotate({ identifier: "CreatePagePhotosRequest" });
   }
 }
-function __c526(j: number): any {
+function __c524(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38756,7 +38550,7 @@ function __c526(j: number): any {
       ).annotate({ identifier: "CreatePagePhotoStoriesRequest" });
   }
 }
-function __c527(j: number): any {
+function __c525(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38792,7 +38586,7 @@ function __c527(j: number): any {
       ).annotate({ identifier: "CreatePagePictureRequest" });
   }
 }
-function __c528(j: number): any {
+function __c526(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38813,7 +38607,7 @@ function __c528(j: number): any {
       ).annotate({ identifier: "CreatePagePostCommentsRequest" });
   }
 }
-function __c529(j: number): any {
+function __c527(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38827,7 +38621,7 @@ function __c529(j: number): any {
       ).annotate({ identifier: "CreatePagePostLikesRequest" });
   }
 }
-function __c530(j: number): any {
+function __c528(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38843,7 +38637,7 @@ function __c530(j: number): any {
           comments_mirroring_domain: S.optional(S.String),
           coordinates: S.optional(__S(64, __c2, 0)),
           created_time: S.optional(S.String),
-          event: S.optional(__S(322, __c10, 2)),
+          event: S.optional(__S(354, __c11, 2)),
           expanded_height: S.optional(S.Number),
           expanded_width: S.optional(S.Number),
           feed_targeting: S.optional(__S(64, __c2, 0)),
@@ -38872,7 +38666,7 @@ function __c530(j: number): any {
           parent_id: S.optional(S.String),
           permalink_url: S.optional(S.String),
           picture: S.optional(S.String),
-          place: S.optional(__S(288, __c9, 0)),
+          place: S.optional(__S(320, __c10, 0)),
           privacy: S.optional(__S(672, __c21, 0)),
           promotable_id: S.optional(S.String),
           promotion_status: S.optional(S.String),
@@ -38883,7 +38677,7 @@ function __c530(j: number): any {
           story: S.optional(S.String),
           story_tags: S.optional(__S(7936, __c248, 0)),
           subscribed: S.optional(S.Boolean),
-          target: S.optional(__S(352, __c11, 0)),
+          target: S.optional(__S(160, __c5, 0)),
           targeting: S.optional(__S(64, __c2, 0)),
           timeline_visibility: S.optional(S.String),
           updated_time: S.optional(S.String),
@@ -38895,7 +38689,7 @@ function __c530(j: number): any {
       ).annotate({ identifier: "PagePost" });
   }
 }
-function __c531(j: number): any {
+function __c529(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38906,7 +38700,7 @@ function __c531(j: number): any {
       ).annotate({ identifier: "CreatePageReleaseThreadControlRequest" });
   }
 }
-function __c532(j: number): any {
+function __c530(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38918,7 +38712,7 @@ function __c532(j: number): any {
       ).annotate({ identifier: "CreatePageRequestThreadControlRequest" });
   }
 }
-function __c533(j: number): any {
+function __c531(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38932,7 +38726,7 @@ function __c533(j: number): any {
       ).annotate({ identifier: "CreatePageScheduledLiveVideoRequest" });
   }
 }
-function __c534(j: number): any {
+function __c532(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38943,7 +38737,7 @@ function __c534(j: number): any {
       ).annotate({ identifier: "CreatePageSettingsRequest" });
   }
 }
-function __c535(j: number): any {
+function __c533(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38955,7 +38749,7 @@ function __c535(j: number): any {
       ).annotate({ identifier: "CreatePageSpaceParticipantsRequest" });
   }
 }
-function __c536(j: number): any {
+function __c534(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38969,7 +38763,7 @@ function __c536(j: number): any {
       ).annotate({ identifier: "CreateApplicationAggregateRevenueRequest" });
   }
 }
-function __c537(j: number): any {
+function __c535(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38980,7 +38774,7 @@ function __c537(j: number): any {
       ).annotate({ identifier: "CreatePageSubscribedAppsRequest" });
   }
 }
-function __c538(j: number): any {
+function __c536(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38992,7 +38786,7 @@ function __c538(j: number): any {
       ).annotate({ identifier: "CreatePageTakeThreadControlRequest" });
   }
 }
-function __c539(j: number): any {
+function __c537(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39003,7 +38797,7 @@ function __c539(j: number): any {
       ).annotate({ identifier: "CreatePageUnlinkAccountsRequest" });
   }
 }
-function __c540(j: number): any {
+function __c538(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39016,7 +38810,7 @@ function __c540(j: number): any {
       ).annotate({ identifier: "CreatePageUserMessageThreadLabelLabelRequest" });
   }
 }
-function __c541(j: number): any {
+function __c539(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39028,7 +38822,7 @@ function __c541(j: number): any {
       ).annotate({ identifier: "CreatePageVideoCopyrightRulesRequest" });
   }
 }
-function __c542(j: number): any {
+function __c540(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39051,7 +38845,7 @@ function __c542(j: number): any {
       ).annotate({ identifier: "CreatePageVideoCopyrightsRequest" });
   }
 }
-function __c543(j: number): any {
+function __c541(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39079,7 +38873,7 @@ function __c543(j: number): any {
       ).annotate({ identifier: "PageVideoReelsResult" });
   }
 }
-function __c544(j: number): any {
+function __c542(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39185,7 +38979,7 @@ function __c544(j: number): any {
       ).annotate({ identifier: "CreatePageVideosRequest" });
   }
 }
-function __c545(j: number): any {
+function __c543(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39205,7 +38999,7 @@ function __c545(j: number): any {
       ).annotate({ identifier: "CreatePageVideoStoriesRequest" });
   }
 }
-function __c546(j: number): any {
+function __c544(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39219,7 +39013,7 @@ function __c546(j: number): any {
       ).annotate({ identifier: "CreatePageWelcomeMessageFlowsRequest" });
   }
 }
-function __c547(j: number): any {
+function __c545(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39235,7 +39029,7 @@ function __c547(j: number): any {
       ).annotate({ identifier: "CreateApplicationAppIndexingRequest" });
   }
 }
-function __c548(j: number): any {
+function __c546(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39246,7 +39040,7 @@ function __c548(j: number): any {
       ).annotate({ identifier: "CreatePaymentEnginePaymentDisputeRequest" });
   }
 }
-function __c549(j: number): any {
+function __c547(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39275,7 +39069,7 @@ function __c549(j: number): any {
       ).annotate({ identifier: "PaymentEnginePayment" });
   }
 }
-function __c550(j: number): any {
+function __c548(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39288,7 +39082,7 @@ function __c550(j: number): any {
       ).annotate({ identifier: "CreatePaymentEnginePaymentRefundsRequest" });
   }
 }
-function __c551(j: number): any {
+function __c549(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39311,7 +39105,7 @@ function __c551(j: number): any {
       ).annotate({ identifier: "CreatePhotoCommentsRequest" });
   }
 }
-function __c552(j: number): any {
+function __c550(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39326,7 +39120,7 @@ function __c552(j: number): any {
       ).annotate({ identifier: "CreatePhotoLikesRequest" });
   }
 }
-function __c553(j: number): any {
+function __c551(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39346,7 +39140,7 @@ function __c553(j: number): any {
       ).annotate({ identifier: "CreatePostCommentsRequest" });
   }
 }
-function __c554(j: number): any {
+function __c552(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39360,7 +39154,7 @@ function __c554(j: number): any {
       ).annotate({ identifier: "CreatePostLikesRequest" });
   }
 }
-function __c555(j: number): any {
+function __c553(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39375,22 +39169,7 @@ function __c555(j: number): any {
       ).annotate({ identifier: "CreateStatusLikesRequest" });
   }
 }
-function __c556(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          event: S.optional(__S(322, __c10, 2)),
-          from: S.optional(__S(64, __c2, 0)),
-          id: S.optional(S.String),
-          message: S.optional(S.String),
-          place: S.optional(__S(288, __c9, 0)),
-          updated_time: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Status" });
-  }
-}
-function __c557(j: number): any {
+function __c554(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39404,7 +39183,7 @@ function __c557(j: number): any {
       ).annotate({ identifier: "CreateUserAccessTokensRequest" });
   }
 }
-function __c558(j: number): any {
+function __c555(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39430,7 +39209,7 @@ function __c558(j: number): any {
       ).annotate({ identifier: "CreateUserAccountsRequest" });
   }
 }
-function __c559(j: number): any {
+function __c556(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39443,6 +39222,7 @@ function __c559(j: number): any {
           creative_test_config: S.optional(__S(64, __c2, 0)),
           description: S.optional(S.String),
           end_time: S.optional(S.Number),
+          execution_options: S.optional(__S(512, __c16, 0)),
           name: S.optional(S.String),
           objectives: S.optional(__S(384, __c12, 0)),
           observation_end_time: S.optional(S.Number),

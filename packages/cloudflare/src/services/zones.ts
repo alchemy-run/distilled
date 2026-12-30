@@ -2402,6 +2402,8 @@ export interface DeleteAegisResponse {
   modifiedOn?: string | null | undefined;
   /** Value of the zone setting. */
   value?: CacheRulesAegisValue | null | undefined;
+  /** Whether the setting is editable. */
+  editable: boolean;
 }
 export interface DeleteEnvironmentRequest {
   /** Identifier of the zone. */
@@ -2464,12 +2466,16 @@ export interface DeleteOriginTlsComplianceModeRequest {
   zoneId: string;
 }
 /** ID of the zone setting. */
-export type DeleteOriginTlsComplianceModeResponseId = "origin_tls_compliance_modes";
+export type DeleteOriginTlsComplianceModeResponseId =
+  | "origin_tls_compliance_modes"
+  | "origin_tls_cmpl";
 export interface DeleteOriginTlsComplianceModeResponse {
   /** ID of the zone setting. */
   id: DeleteOriginTlsComplianceModeResponseId;
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
+  /** Whether the setting is editable. */
+  editable: boolean;
 }
 export interface DeleteSubscriptionRequest {
   /** Identifier */
@@ -2509,7 +2515,9 @@ export interface EditAegisResponse {
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
   /** Value of the zone setting. */
-  value?: CacheRulesAegisValue | null | undefined;
+  value: CacheRulesAegisValue;
+  /** Whether the setting is editable. */
+  editable: boolean;
 }
 /** Disable Automatic Platform Optimization. On a zone with no APO configuration this is a no-op. */
 export type AutomaticPlatformOptimizationPatchValueOff = "off";
@@ -2705,6 +2713,8 @@ export interface EditOriginH2MaxStreamResponse {
   modifiedOn?: string | null | undefined;
   /** Value of the Origin H2 Max Streams Setting. */
   value?: number | null | undefined;
+  /** Whether the setting is editable. */
+  editable?: boolean | null | undefined;
 }
 /** Value of the Origin Max HTTP Version Setting. */
 export type OriginMaxHttpVersionValue = "2" | "1";
@@ -2722,7 +2732,9 @@ export interface EditOriginMaxHttpVersionResponse {
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
   /** Value of the Origin Max HTTP Version Setting. */
-  value?: OriginMaxHttpVersionValue | null | undefined;
+  value: OriginMaxHttpVersionValue;
+  /** Whether the setting is editable. */
+  editable: boolean;
 }
 /** List of TLS compliance modes that constrain the key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. Currently supported values are `fips` (FIPS-approved curves) and `pqh` (post-quantum hybrid). Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Multiple modes are combined as the intersection of their permitted algorithm lists; selections whose intersection is empty are rejected. An empty list clears the constraint. */
 export type OriginTlsComplianceModesValue = Array<string>;
@@ -2733,7 +2745,9 @@ export interface EditOriginTlsComplianceModeRequest {
   value: OriginTlsComplianceModesValue;
 }
 /** ID of the zone setting. */
-export type EditOriginTlsComplianceModeResponseId = "origin_tls_compliance_modes";
+export type EditOriginTlsComplianceModeResponseId =
+  | "origin_tls_compliance_modes"
+  | "origin_tls_cmpl";
 export interface EditOriginTlsComplianceModeResponse {
   /** ID of the zone setting. */
   id: EditOriginTlsComplianceModeResponseId;
@@ -2741,6 +2755,8 @@ export interface EditOriginTlsComplianceModeResponse {
   modifiedOn?: string | null | undefined;
   /** List of TLS compliance modes that constrain the key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. Currently supported values are `fips` (FIPS-approved curves) and `pqh` (post-quantum hybrid). Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Multiple modes are combined as the intersection of their permitted algorithm lists; selections whose intersection is empty are rejected. An empty list clears the constraint. */
   value: OriginTlsComplianceModesValue;
+  /** Whether the setting is editable. */
+  editable: boolean;
 }
 export interface EditRumRequest {
   /** Identifier. */
@@ -3162,7 +3178,9 @@ export interface GetAegisResponse {
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
   /** Value of the zone setting. */
-  value?: CacheRulesAegisValue | null | undefined;
+  value: CacheRulesAegisValue;
+  /** Whether the setting is editable. */
+  editable: boolean;
 }
 export interface GetAutomaticPlatformOptimizationRequest {
   /** Identifier. */
@@ -3348,6 +3366,8 @@ export interface GetOriginH2MaxStreamResponse {
   modifiedOn?: string | null | undefined;
   /** Value of the Origin H2 Max Streams Setting. */
   value?: number | null | undefined;
+  /** Whether the setting is editable. */
+  editable?: boolean | null | undefined;
 }
 export interface GetOriginMaxHttpVersionRequest {
   /** Identifier. */
@@ -3361,14 +3381,18 @@ export interface GetOriginMaxHttpVersionResponse {
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
   /** Value of the Origin Max HTTP Version Setting. */
-  value?: OriginMaxHttpVersionValue | null | undefined;
+  value: OriginMaxHttpVersionValue;
+  /** Whether the setting is editable. */
+  editable: boolean;
 }
 export interface GetOriginTlsComplianceModeRequest {
   /** Identifier. */
   zoneId: string;
 }
 /** ID of the zone setting. */
-export type GetOriginTlsComplianceModeResponseId = "origin_tls_compliance_modes";
+export type GetOriginTlsComplianceModeResponseId =
+  | "origin_tls_compliance_modes"
+  | "origin_tls_cmpl";
 export interface GetOriginTlsComplianceModeResponse {
   /** ID of the zone setting. */
   id: GetOriginTlsComplianceModeResponseId;
@@ -3376,6 +3400,8 @@ export interface GetOriginTlsComplianceModeResponse {
   modifiedOn?: string | null | undefined;
   /** List of TLS compliance modes that constrain the key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. Currently supported values are `fips` (FIPS-approved curves) and `pqh` (post-quantum hybrid). Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Multiple modes are combined as the intersection of their permitted algorithm lists; selections whose intersection is empty are rejected. An empty list clears the constraint. */
   value: OriginTlsComplianceModesValue;
+  /** Whether the setting is editable. */
+  editable: boolean;
 }
 export interface GetPlanRequest {
   /** Identifier */
@@ -3923,7 +3949,9 @@ export interface UpdateOriginTlsComplianceModeRequest {
   value: OriginTlsComplianceModesValue;
 }
 /** ID of the zone setting. */
-export type UpdateOriginTlsComplianceModeResponseId = "origin_tls_compliance_modes";
+export type UpdateOriginTlsComplianceModeResponseId =
+  | "origin_tls_compliance_modes"
+  | "origin_tls_cmpl";
 export interface UpdateOriginTlsComplianceModeResponse {
   /** ID of the zone setting. */
   id: UpdateOriginTlsComplianceModeResponseId;
@@ -3931,6 +3959,8 @@ export interface UpdateOriginTlsComplianceModeResponse {
   modifiedOn?: string | null | undefined;
   /** List of TLS compliance modes that constrain the key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. Currently supported values are `fips` (FIPS-approved curves) and `pqh` (post-quantum hybrid). Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Multiple modes are combined as the intersection of their permitted algorithm lists; selections whose intersection is empty are rejected. An empty list clears the constraint. */
   value: OriginTlsComplianceModesValue;
+  /** Whether the setting is editable. */
+  editable: boolean;
 }
 /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
 export type UpdateSubscriptionRequestApp = CreateSubscriptionRequestApp;
@@ -4151,7 +4181,7 @@ export const deleteAegis: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<DeleteAegisRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<DeleteAegisResponse>,
+  output: __S(577, __c18, 1) as any as S.Schema<DeleteAegisResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4168,7 +4198,7 @@ export const deleteEnvironment: API.OperationMethod<
   DeleteEnvironmentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<DeleteEnvironmentRequest>,
+  input: __S(608, __c19, 0) as any as S.Schema<DeleteEnvironmentRequest>,
   output: __S(227, __c7, 3) as any as S.Schema<DeleteEnvironmentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4186,7 +4216,7 @@ export const deleteHold: API.OperationMethod<
   DeleteHoldError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<DeleteHoldRequest>,
+  input: __S(640, __c20, 0) as any as S.Schema<DeleteHoldRequest>,
   output: __S(288, __c9, 0) as any as S.Schema<DeleteHoldResponse>,
   errors: [InvalidZoneIdentifier, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -4208,8 +4238,8 @@ export const deleteHostnameSettingsTls: API.OperationMethod<
   DeleteHostnameSettingsTlsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<DeleteHostnameSettingsTlsRequest>,
-  output: __S(768, __c24, 0) as any as S.Schema<DeleteHostnameSettingsTlsResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<DeleteHostnameSettingsTlsRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<DeleteHostnameSettingsTlsResponse>,
   errors: [AdvancedCertificateManagerRequired, HostnameTlsSettingNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4226,8 +4256,8 @@ export const deleteOriginTlsComplianceMode: API.OperationMethod<
   DeleteOriginTlsComplianceModeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<DeleteOriginTlsComplianceModeRequest>,
-  output: __S(801, __c25, 1) as any as S.Schema<DeleteOriginTlsComplianceModeResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<DeleteOriginTlsComplianceModeRequest>,
+  output: __S(769, __c24, 1) as any as S.Schema<DeleteOriginTlsComplianceModeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4244,8 +4274,8 @@ export const deleteSubscription: API.OperationMethod<
   DeleteSubscriptionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<DeleteSubscriptionRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<DeleteSubscriptionResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<DeleteSubscriptionRequest>,
+  output: __S(832, __c26, 0) as any as S.Schema<DeleteSubscriptionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4262,8 +4292,8 @@ export const deleteSubscriptionBulk: API.OperationMethod<
   DeleteSubscriptionBulkError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<DeleteSubscriptionBulkRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<DeleteSubscriptionBulkResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<DeleteSubscriptionBulkRequest>,
+  output: __S(832, __c26, 0) as any as S.Schema<DeleteSubscriptionBulkResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4280,8 +4310,8 @@ export const deleteZone: API.OperationMethod<
   DeleteZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<DeleteZoneRequest>,
-  output: __S(929, __c29, 1) as any as S.Schema<DeleteZoneResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<DeleteZoneRequest>,
+  output: __S(897, __c28, 1) as any as S.Schema<DeleteZoneResponse>,
   errors: [InvalidZoneIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4298,8 +4328,8 @@ export const editAegis: API.OperationMethod<
   EditAegisError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<EditAegisRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<EditAegisResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<EditAegisRequest>,
+  output: __S(960, __c30, 0) as any as S.Schema<EditAegisResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4646,7 +4676,7 @@ export const getAegis: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1856, __c58, 0) as any as S.Schema<GetAegisRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<GetAegisResponse>,
+  output: __S(960, __c30, 0) as any as S.Schema<GetAegisResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4786,7 +4816,7 @@ export const getHostnameSettingsTlsSingle: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2080, __c65, 0) as any as S.Schema<GetHostnameSettingsTlsSingleRequest>,
-  output: __S(768, __c24, 0) as any as S.Schema<GetHostnameSettingsTlsSingleResponse>,
+  output: __S(736, __c23, 0) as any as S.Schema<GetHostnameSettingsTlsSingleResponse>,
   errors: [AdvancedCertificateManagerRequired, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5233,7 +5263,7 @@ export const updateHostnameSettingsTls: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2816, __c88, 0) as any as S.Schema<UpdateHostnameSettingsTlsRequest>,
-  output: __S(768, __c24, 0) as any as S.Schema<UpdateHostnameSettingsTlsResponse>,
+  output: __S(736, __c23, 0) as any as S.Schema<UpdateHostnameSettingsTlsResponse>,
   errors: [AdvancedCertificateManagerRequired, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6007,21 +6037,18 @@ function __c18(j: number): any {
           .pipe(T.Http({ method: "DELETE", uri: "/zones/{zone_id}/settings/aegis", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteAegisRequest" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           value: S.optional(S.NullOr(__S(96, __c3, 0))),
+          editable: S.Boolean,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteAegisResponse" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6040,7 +6067,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentRequest" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6053,7 +6080,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteHoldRequest" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6073,13 +6100,13 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteHostnameSettingsTlsRequest" });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.Union([__S(64, __c2, 0), S.String, S.String]);
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6088,12 +6115,12 @@ function __c24(j: number): any {
           hostname: S.optional(S.NullOr(S.String)),
           status: S.optional(S.NullOr(S.String)),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          value: S.optional(S.NullOr(__S(736, __c23, 0))),
+          value: S.optional(S.NullOr(__S(704, __c22, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteHostnameSettingsTlsResponse" });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6114,11 +6141,12 @@ function __c25(j: number): any {
         S.Struct({
           id: S.String,
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          editable: S.Boolean,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteOriginTlsComplianceModeResponse" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6130,7 +6158,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteSubscriptionRequest" });
   }
 }
-function __c27(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6140,7 +6168,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeleteSubscriptionResponse" });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6152,7 +6180,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteSubscriptionBulkRequest" });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6170,7 +6198,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DeleteZoneResponse" });
   }
 }
-function __c30(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6181,6 +6209,19 @@ function __c30(j: number): any {
           .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/settings/aegis", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditAegisRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          value: __S(96, __c3, 0),
+          editable: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditAegisResponse" });
   }
 }
 function __c31(j: number): any {
@@ -6375,6 +6416,7 @@ function __c42(j: number): any {
           id: S.String,
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           value: S.optional(S.NullOr(S.Number)),
+          editable: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditOriginH2MaxStreamResponse" });
   }
@@ -6405,7 +6447,8 @@ function __c44(j: number): any {
         S.Struct({
           id: S.String,
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          value: S.optional(S.NullOr(S.String)),
+          value: S.String,
+          editable: S.Boolean,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditOriginMaxHttpVersionResponse" });
   }
@@ -6437,6 +6480,7 @@ function __c46(j: number): any {
           id: S.String,
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           value: __S(64, __c2, 0),
+          editable: S.Boolean,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditOriginTlsComplianceModeResponse" });
   }
@@ -6862,7 +6906,7 @@ function __c64(j: number): any {
           hostname: S.optional(S.NullOr(S.String)),
           status: S.optional(S.NullOr(S.String)),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          value: S.optional(S.NullOr(__S(736, __c23, 0))),
+          value: S.optional(S.NullOr(__S(704, __c22, 0))),
         }),
       ).annotate({ identifier: "HostnameTlsSetting" });
     case 2:
@@ -7354,7 +7398,7 @@ function __c88(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           settingId: S.String.pipe(T.Label("setting_id")),
           hostname: S.String.pipe(T.Label()),
-          value: __S(736, __c23, 0),
+          value: __S(704, __c22, 0),
         })
           .pipe(
             T.Http({
