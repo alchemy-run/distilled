@@ -259,7 +259,7 @@ export interface ConfigInspectRequest {
 }
 /** The version number of the object such as node, service, etc. This is needed to avoid conflicting writes. The client must send the version number along with the modified specification when updating these objects. This approach ensures safe concurrency and determinism in that the change on the object may not be applied if the version number has changed from the last read. In other words, if two update requests specify the same base version, only one of the requests can succeed. As a result, two separate update requests that happen at the same time will not unintentionally overwrite each other. */
 export interface ObjectVersion {
-  Index?: number | undefined;
+  Index?: bigint | undefined;
 }
 /** User-defined key/value metadata. */
 export type ConfigSpecLabelsMap = { [key: string]: string | undefined };
@@ -4245,7 +4245,7 @@ export interface UpdateConfigRequest {
   /** The ID or name of the config */
   id: string;
   /** The version number of the config object being updated. This is required to avoid conflicting writes. */
-  version: number;
+  version: bigint;
   /** User-defined name of the config. */
   Name?: string | undefined;
   /** User-defined key/value metadata. */
@@ -4358,7 +4358,7 @@ export interface UpdateNodeRequest {
   /** The ID of the node */
   id: string;
   /** The version number of the node object being updated. This is required to avoid conflicting writes. */
-  version: number;
+  version: bigint;
   /** Name for the node. */
   Name?: string | undefined;
   /** User-defined key/value metadata. */
@@ -4375,7 +4375,7 @@ export interface UpdateSecretRequest {
   /** The ID or name of the secret */
   id: string;
   /** The version number of the secret object being updated. This is required to avoid conflicting writes. */
-  version: number;
+  version: bigint;
   /** User-defined name of the secret. */
   Name?: string | undefined;
   /** User-defined key/value metadata. */
@@ -4440,7 +4440,7 @@ export interface UpdateServiceRequest {
   /** ID or name of service. */
   id: string;
   /** The version number of the service object being updated. This is required to avoid conflicting writes. This version number should be the value as currently set on the service *before* the update. You can find the current version by calling `GET /services/{id}` */
-  version: number;
+  version: bigint;
   /** If the `X-Registry-Auth` header is not specified, this parameter indicates where to find registry authorization credentials. */
   registryAuthFrom?: UpdateServiceRequestRegistryAuthFrom | (string & {}) | undefined;
   /** Set to this parameter to `previous` to cause a server-side rollback to the previous service spec. The supplied spec will be ignored in this case. */
@@ -4528,7 +4528,7 @@ export interface UpdateSwarmRequestTaskDefaults {
 }
 export interface UpdateSwarmRequest {
   /** The version number of the swarm object being updated. This is required to avoid conflicting writes. */
-  version: number;
+  version: bigint;
   /** Rotate the worker join token. */
   rotateWorkerToken?: boolean | undefined;
   /** Rotate the manager join token. */
@@ -4557,7 +4557,7 @@ export interface UpdateVolumeRequest {
   /** The name or ID of the volume */
   name: string;
   /** The version number of the volume being updated. This is required to avoid conflicting writes. Found in the volume's `ClusterVolume` field. */
-  version: number;
+  version: bigint;
   Spec?: ClusterVolumeSpec | undefined;
 }
 export interface UpdateVolumeResponse {}
@@ -6600,7 +6600,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          version: S.Number.pipe(T.Query()),
+          version: S.BigInt.pipe(T.BigInt("unsigned")).pipe(T.Query()),
           Name: S.optional(S.String),
           Labels: S.optional(__S(3616, __c113, 0)),
           Data: S.optional(S.String),
@@ -6666,7 +6666,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          version: S.Number.pipe(T.Query()),
+          version: S.BigInt.pipe(T.BigInt("unsigned")).pipe(T.Query()),
           Name: S.optional(S.String),
           Labels: S.optional(__S(3616, __c113, 0)),
           Role: S.optional(S.String),
@@ -6681,7 +6681,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          version: S.Number.pipe(T.Query()),
+          version: S.BigInt.pipe(T.BigInt("unsigned")).pipe(T.Query()),
           Name: S.optional(S.String),
           Labels: S.optional(__S(3616, __c113, 0)),
           Data: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -6697,7 +6697,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          version: S.Number.pipe(T.Query()),
+          version: S.BigInt.pipe(T.BigInt("unsigned")).pipe(T.Query()),
           registryAuthFrom: S.optional(S.String.pipe(T.Query())),
           rollback: S.optional(S.String.pipe(T.Query())),
           xRegistryAuth: S.optional(
@@ -6720,7 +6720,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          version: S.Number.pipe(T.Query()),
+          version: S.BigInt.pipe(T.BigInt("unsigned")).pipe(T.Query()),
           rotateWorkerToken: S.optional(S.Boolean.pipe(T.Query())),
           rotateManagerToken: S.optional(S.Boolean.pipe(T.Query())),
           rotateManagerUnlockKey: S.optional(S.Boolean.pipe(T.Query())),
@@ -6742,7 +6742,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          version: S.Number.pipe(T.Query()),
+          version: S.BigInt.pipe(T.BigInt("unsigned")).pipe(T.Query()),
           Spec: S.optional(__S(1543, __c48, 7)),
         }).pipe(T.Http({ method: "PUT", uri: "/volumes/{name}", code: 200 })),
       ).annotate({ identifier: "UpdateVolumeRequest" });
@@ -9829,7 +9829,7 @@ function __c127(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Index: S.optional(S.Number),
+          Index: S.optional(S.BigInt.pipe(T.BigInt("unsigned"))),
         }),
       ).annotate({ identifier: "ObjectVersion" });
   }

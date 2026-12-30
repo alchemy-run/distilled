@@ -1,0 +1,40 @@
+{
+  "description": "Docker's ObjectVersion.Index is an unsigned 64-bit concurrency token, and the six resource update operations send that value back in their version query parameter to prevent conflicting writes. A generated nodeInspect response containing Index 18446744073709551615 was rounded to 18446744073709552000 as a JavaScript number, and updateNode then sent that rounded value in the query (synthetic SDK wire probe, 2026-12-30). Preserve those seven members as bigint using the existing unsigned integer trait. Evidence: Docker Engine API v1.57 (https://docs.docker.com/reference/api/engine/version/v1.57/), Moby's Version.Index uint64 declaration (https://github.com/moby/moby/blob/d47b4722349508a1cdad9fe684a649feedec33de/api/types/swarm/common.go#L9-L10) and its update client version serialization, including ClusterVolume (https://github.com/moby/moby/blob/d47b4722349508a1cdad9fe684a649feedec33de/client/volume_update.go#L13-L32).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ObjectVersion/members/Index/traits",
+      "value": { "com.distilled.openapi#bigInt": "unsigned" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ServiceUpdateRequest/members/version/traits/com.distilled.openapi#bigInt",
+      "value": "unsigned"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#NodeUpdateRequest/members/version/traits/com.distilled.openapi#bigInt",
+      "value": "unsigned"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#SwarmUpdateRequest/members/version/traits/com.distilled.openapi#bigInt",
+      "value": "unsigned"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#SecretUpdateRequest/members/version/traits/com.distilled.openapi#bigInt",
+      "value": "unsigned"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ConfigUpdateRequest/members/version/traits/com.distilled.openapi#bigInt",
+      "value": "unsigned"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#VolumeUpdateRequest/members/version/traits/com.distilled.openapi#bigInt",
+      "value": "unsigned"
+    }
+  ]
+}
