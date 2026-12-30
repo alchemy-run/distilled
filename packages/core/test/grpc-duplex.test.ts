@@ -25,9 +25,10 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Layer from "effect/Layer";
+import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { afterAll, beforeAll, describe, expect, expectTypeOf, test } from "vitest";
+import { afterAll, assert, beforeAll, describe, expect, expectTypeOf, test } from "vitest";
 import * as API from "../src/api.ts";
 import { API_ERRORS } from "../src/errors.ts";
 import * as NodeHttp2 from "../src/grpc-transport-node-http2.ts";
@@ -35,6 +36,7 @@ import * as GrpcTransport from "../src/grpc-transport.ts";
 import { encode as hpackEncode, makeDecoder } from "../src/hpack.ts";
 import { CallMetadata, Deadline, grpcProtocol } from "../src/protocol-grpc.ts";
 import * as S from "../src/schema.ts";
+import { SdkError } from "../src/sdk-error.ts";
 import * as T from "../src/trait.ts";
 
 // Short: a Unix socket path is at most 107 bytes.
@@ -701,10 +703,12 @@ const run = <A, E>(effect: Effect.Effect<A, E, any>, layer: Layer.Layer<any> = t
 const fork = <A, E>(effect: Effect.Effect<A, E, any>) =>
   Effect.runFork(Effect.provide(effect, transport()) as Effect.Effect<A, E>);
 const texts = (items: Iterable<M>) => Array.from(items, (m) => m.text);
-const failureOf = (exit: Exit.Exit<unknown, unknown>): any => {
-  if (!Exit.isFailure(exit)) throw new Error("the call succeeded");
+const failureOf = <E>(exit: Exit.Exit<unknown, E>): E => {
+  assert(Exit.isFailure(exit), "expected a failed call");
   expect(Cause.hasDies(exit.cause)).toBe(false);
-  return Cause.squash(exit.cause);
+  const error = Cause.findError(exit.cause);
+  assert(Result.isSuccess(error), "expected a typed failure, got an interruption");
+  return error.success;
 };
 
 /** Counts how often the producer of a request stream starts, ends and is pulled. */
@@ -1035,8 +1039,10 @@ describe("bidirectional gRPC over node:http2: full duplex", () => {
       const error = failureOf(
         await run(Stream.runDrain(op(track(Stream.make({ text: "fixture" }))))),
       );
-      expect(error._tag).toBe("SdkError");
-      expect(error.message).toContain("streaming input member text");
+      expect(error).toMatchObject({
+        _tag: "SdkError",
+        message: expect.stringContaining("streaming input member text"),
+      });
       expect(counts).toEqual({ started: 0, finished: 0, pulled: 0 });
     }
     expect(calls.length).toBe(before);
@@ -1373,7 +1379,7 @@ describe("bidirectional gRPC over node:http2: failure and cancellation", () => {
         Effect.provideService(Deadline, "200 millis"),
       ),
     );
-    expect(failureOf(exit)._tag).toBe("GatewayTimeout");
+    expect(failureOf(exit)).toMatchObject({ _tag: "GatewayTimeout" });
     const call = await nextCall("Hang", before);
     expect(call.headers.find(([k]) => k === "grpc-timeout")?.[1]).toBe("200m");
     await until(() => call.reset !== undefined, "the reset");
@@ -1389,7 +1395,7 @@ describe("bidirectional gRPC over node:http2: failure and cancellation", () => {
         bidi("Kill")(track(Stream.concat(Stream.make({ text: "k" }), Stream.never))),
       ),
     );
-    expect(failureOf(exit)._tag).toBe("InternalServerError");
+    expect(failureOf(exit)).toMatchObject({ _tag: "InternalServerError" });
     await until(() => counts.finished === 1, "the producer to finish");
     const again = await run(Stream.runCollect(bidi("AfterEnd")(Stream.make({ text: "x" }))));
     expect(Exit.isSuccess(again) && texts(again.value)).toEqual(["r1", "r2", "r3"]);
@@ -1416,11 +1422,15 @@ describe("bidirectional gRPC over node:http2: the call's status", () => {
 
   test("a reply with no grpc-status, or a server reset, is a typed error", async () => {
     const none = await run(Stream.runCollect(bidi("NoStatus")(Stream.make({ text: "n" }))));
-    expect(failureOf(none)._tag).toBe("InternalServerError");
-    expect(failureOf(none).message).toContain("without a grpc-status");
+    expect(failureOf(none)).toMatchObject({
+      _tag: "InternalServerError",
+      message: expect.stringContaining("without a grpc-status"),
+    });
     const reset = await run(Stream.runCollect(bidi("ResetMid")(Stream.make({ text: "r" }))));
-    expect(failureOf(reset)._tag).toBe("InternalServerError");
-    expect(failureOf(reset).message).toContain("HTTP/2 error 2");
+    expect(failureOf(reset)).toMatchObject({
+      _tag: "InternalServerError",
+      message: expect.stringContaining("HTTP/2 error 2"),
+    });
   });
 });
 
@@ -1479,7 +1489,7 @@ describe("bidirectional gRPC over node:http2: opening metadata", () => {
         Effect.provideService(CallMetadata, metadata),
       ),
     );
-    expect(failureOf(exit)._tag).toBe("SdkError");
+    expect(failureOf(exit)).toMatchObject({ _tag: "SdkError" });
     expect(calls.length).toBe(before);
   });
 });
@@ -1495,10 +1505,10 @@ describe("bidirectional gRPC: HTTP opening responses and native header refusal",
           bidi("Redirect")(track(Stream.concat(Stream.make({ text: "first" }), Stream.never))),
         ).pipe(Effect.provideService(CallMetadata, [["x-redirect-code", String(code)]])),
       );
-      const error = failureOf(exit);
-      expect(error._tag).toBe("HttpClientError");
-      expect(error.reason._tag).toBe("StatusCodeError");
-      expect(error.reason.response.status).toBe(code);
+      expect(failureOf(exit)).toMatchObject({
+        _tag: "HttpClientError",
+        reason: { _tag: "StatusCodeError", response: { status: code } },
+      });
       expect(counts).toEqual({ started: 1, pulled: 1, finished: 1 });
       const call = await nextCall("Redirect", before);
       await until(() => call.reset === 8, "rejected response reset");
@@ -1518,7 +1528,7 @@ describe("bidirectional gRPC: HTTP opening responses and native header refusal",
         ]),
       ),
     );
-    expect(failureOf(exit)._tag).toBe("HttpClientError");
+    expect(failureOf(exit)).toMatchObject({ _tag: "HttpClientError" });
     expect(counts.pulled).toBe(0);
     expect(calls.length).toBe(before);
     const retained = await run(say({ text: "ordinary" }));
@@ -1533,9 +1543,9 @@ describe("bidirectional gRPC: calls that can't be made fail before sending", () 
   ) => {
     const before = calls.length;
     const error = failureOf(await run(effect, layer));
-    expect(error._tag).toBe("SdkError");
+    assert(error instanceof SdkError);
     expect(calls.length).toBe(before);
-    return error.message as string;
+    return error.message;
   };
   const echo = () => Stream.runCollect(bidi("Echo")(Stream.make({ text: "x" })));
 
