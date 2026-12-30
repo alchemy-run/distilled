@@ -1,0 +1,61 @@
+{
+  "description": "POST /api/embed_pages: the request schema requires title and body_html plus one of slug_suffix or slug (a nested anyOf of required lists), which converts to an untyped Document in all three body forms. Give the bare, embed_page and page forms the object the spec declares: title and body_html required; slug_suffix, slug and description optional.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#CreateUserEmbedPageRequestBodyCase0",
+      "value": {
+        "type": "structure",
+        "members": {
+          "title": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Display title of the embedded page"
+            }
+          },
+          "slug_suffix": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "URL suffix under '{username}/embed/{slug_suffix}' (lowercase letters, numbers, hyphens). Either slug_suffix or slug is required."
+            }
+          },
+          "slug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Full slug '{username}/embed/{suffix}' or bare suffix if slug_suffix is omitted"
+            }
+          },
+          "description": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Optional short description (defaults to user profile summary or name)"
+            }
+          },
+          "body_html": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Raw HTML document for the sandboxed embed (max 256 KB)"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/to.dev.api#CreateUserEmbedPageRequestBody/members/Case0/target",
+      "value": "to.dev.api#CreateUserEmbedPageRequestBodyCase0"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/to.dev.api#CreateUserEmbedPageRequestBodyCase1/members/embed_page/target",
+      "value": "to.dev.api#CreateUserEmbedPageRequestBodyCase0"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/to.dev.api#CreateUserEmbedPageRequestBodyCase2/members/page/target",
+      "value": "to.dev.api#CreateUserEmbedPageRequestBodyCase0"
+    }
+  ]
+}

@@ -110,6 +110,7 @@ export interface APIEntitiesNote {
   noteable_type?: string | undefined;
   /** ID of the project the note belongs to. */
   project_id?: number | undefined;
+  /** SHA of the single commit the diff thread was started on, or the commit SHA the thread was imported with. A reply has the same value as the first note in its thread. Null if the thread was started on the full merge request diff. Returned only for diff notes on merge requests. */
   commit_id?: string | undefined;
   /** Position of the note in the diff. Returned only for diff notes. */
   position?: unknown | undefined;
@@ -123,11 +124,17 @@ export interface APIEntitiesNote {
   resolved_at?: string | undefined;
   /** Suggestions in the note. Returned only for diff notes on merge requests. */
   suggestions?: APIEntitiesNoteSuggestionsList | undefined;
+  /** Earlier name of `internal`, with the same value. Use `internal` instead. */
   confidential?: boolean | undefined;
+  /** Internal notes are returned only to users who can view internal notes, which needs the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role, or administrator access. When Admin Mode is enabled, an administrator token also needs the `admin_mode` scope. Set when the note is created, and cannot be changed. A reply has the same value as the first note in its thread. Can be `true` only for notes on issues, work items, merge requests, epics (Premium and Ultimate only), and wiki pages, and never for diff notes. */
   internal?: boolean | undefined;
+  /** Whether the note has a recorded import source, such as GitHub or a project export. For the source, see `imported_from`. False for some imported notes with no recorded source, such as FogBugz notes, Bitbucket Server inline comments, and imported approval system notes. */
   imported?: boolean | undefined;
+  /** Import source recorded for the note: `gitlab_migration` (direct transfer), `gitlab_project` (project export or custom project template), `gitlab_group`, `github`, `bitbucket`, `bitbucket_server`, `gitea`, or `offline_transfer`. Set to `none` if the note was not imported, or if no source was recorded for it, such as for FogBugz notes, Bitbucket Server inline comments, and imported approval system notes. */
   imported_from?: string | undefined;
+  /** Internal ID of the issue, work item, or merge request the note belongs to. Null for notes on other objects, such as snippets, commits, designs, and wiki pages. */
   noteable_iid?: number | undefined;
+  /** Changes made by quick actions in the note, keyed by the attribute they change, such as `label_ids` or `spend_time`. Empty except in the response to creating or editing the note. */
   commands_changes?: unknown | undefined;
 }
 export interface CreateGroupWikiPageNoteRequest {
@@ -187,6 +194,7 @@ export interface APIEntitiesIssueNoteWithCommandSummary {
   noteable_type?: string | undefined;
   /** ID of the project the note belongs to. */
   project_id?: number | undefined;
+  /** SHA of the single commit the diff thread was started on, or the commit SHA the thread was imported with. A reply has the same value as the first note in its thread. Null if the thread was started on the full merge request diff. Returned only for diff notes on merge requests. */
   commit_id?: string | undefined;
   /** Position of the note in the diff. Returned only for diff notes. */
   position?: unknown | undefined;
@@ -200,11 +208,17 @@ export interface APIEntitiesIssueNoteWithCommandSummary {
   resolved_at?: string | undefined;
   /** Suggestions in the note. Returned only for diff notes on merge requests. */
   suggestions?: APIEntitiesIssueNoteWithCommandSummarySuggestionsList | undefined;
+  /** Earlier name of `internal`, with the same value. Use `internal` instead. */
   confidential?: boolean | undefined;
+  /** Internal notes are returned only to users who can view internal notes, which needs the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role, or administrator access. When Admin Mode is enabled, an administrator token also needs the `admin_mode` scope. Set when the note is created, and cannot be changed. A reply has the same value as the first note in its thread. Can be `true` only for notes on issues, work items, merge requests, epics (Premium and Ultimate only), and wiki pages, and never for diff notes. */
   internal?: boolean | undefined;
+  /** Whether the note has a recorded import source, such as GitHub or a project export. For the source, see `imported_from`. False for some imported notes with no recorded source, such as FogBugz notes, Bitbucket Server inline comments, and imported approval system notes. */
   imported?: boolean | undefined;
+  /** Import source recorded for the note: `gitlab_migration` (direct transfer), `gitlab_project` (project export or custom project template), `gitlab_group`, `github`, `bitbucket`, `bitbucket_server`, `gitea`, or `offline_transfer`. Set to `none` if the note was not imported, or if no source was recorded for it, such as for FogBugz notes, Bitbucket Server inline comments, and imported approval system notes. */
   imported_from?: string | undefined;
+  /** Internal ID of the issue, work item, or merge request the note belongs to. Null for notes on other objects, such as snippets, commits, designs, and wiki pages. */
   noteable_iid?: number | undefined;
+  /** Changes made by quick actions in the note, keyed by the attribute they change, such as `label_ids` or `spend_time`. Empty except in the response to creating or editing the note. */
   commands_changes?: unknown | undefined;
   /** Response messages from quick actions in the note. */
   summary?: APIEntitiesIssueNoteWithCommandSummarySummaryList | undefined;
@@ -281,6 +295,7 @@ export interface DeleteGroupEpicNoteRequest {
   /** ID of the note. */
   note_id: number;
 }
+export interface DeleteGroupEpicNoteResponse {}
 export interface DeleteGroupWikiPageNoteRequest {
   /** ID or URL-encoded path of the group. */
   id: string;
@@ -289,6 +304,7 @@ export interface DeleteGroupWikiPageNoteRequest {
   /** ID of the note. */
   note_id: number;
 }
+export interface DeleteGroupWikiPageNoteResponse {}
 export interface DeleteProjectIssueNoteRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
@@ -297,6 +313,7 @@ export interface DeleteProjectIssueNoteRequest {
   /** ID of the note. */
   note_id: number;
 }
+export interface DeleteProjectIssueNoteResponse {}
 export interface DeleteProjectMergeRequestNoteRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
@@ -305,6 +322,7 @@ export interface DeleteProjectMergeRequestNoteRequest {
   /** ID of the note. */
   note_id: number;
 }
+export interface DeleteProjectMergeRequestNoteResponse {}
 export interface DeleteProjectSnippetNoteRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
@@ -313,6 +331,7 @@ export interface DeleteProjectSnippetNoteRequest {
   /** ID of the note. */
   note_id: number;
 }
+export interface DeleteProjectSnippetNoteResponse {}
 export interface DeleteProjectVulnerabilityNoteRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
@@ -321,6 +340,7 @@ export interface DeleteProjectVulnerabilityNoteRequest {
   /** ID of the note. */
   note_id: number;
 }
+export interface DeleteProjectVulnerabilityNoteResponse {}
 export interface DeleteProjectWikiPageNoteRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
@@ -329,6 +349,7 @@ export interface DeleteProjectWikiPageNoteRequest {
   /** ID of the note. */
   note_id: number;
 }
+export interface DeleteProjectWikiPageNoteResponse {}
 export interface GetGroupEpicNoteRequest {
   /** ID or URL-encoded path of the group. */
   id: string;
@@ -767,12 +788,12 @@ export type DeleteGroupEpicNoteError = GitLabOpError;
 /** Delete an epic note Deletes a specified note from an epic. */
 export const deleteGroupEpicNote: API.OperationMethod<
   DeleteGroupEpicNoteRequest,
-  APIEntitiesNote,
+  DeleteGroupEpicNoteResponse,
   DeleteGroupEpicNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(280, __c35, 0) as any as S.Schema<DeleteGroupEpicNoteRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<APIEntitiesNote>,
+  output: __S(288, __c36, 0) as any as S.Schema<DeleteGroupEpicNoteResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -785,12 +806,12 @@ export type DeleteGroupWikiPageNoteError = GitLabOpError;
 /** Delete a wiki page meta note Deletes a specified note from a wiki page meta. */
 export const deleteGroupWikiPageNote: API.OperationMethod<
   DeleteGroupWikiPageNoteRequest,
-  APIEntitiesNote,
+  DeleteGroupWikiPageNoteResponse,
   DeleteGroupWikiPageNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<DeleteGroupWikiPageNoteRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<APIEntitiesNote>,
+  input: __S(296, __c37, 0) as any as S.Schema<DeleteGroupWikiPageNoteRequest>,
+  output: __S(288, __c36, 0) as any as S.Schema<DeleteGroupWikiPageNoteResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -803,12 +824,12 @@ export type DeleteProjectIssueNoteError = GitLabOpError;
 /** Delete an issue note Deletes a specified note from an issue. */
 export const deleteProjectIssueNote: API.OperationMethod<
   DeleteProjectIssueNoteRequest,
-  APIEntitiesNote,
+  DeleteProjectIssueNoteResponse,
   DeleteProjectIssueNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<DeleteProjectIssueNoteRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<APIEntitiesNote>,
+  input: __S(304, __c38, 0) as any as S.Schema<DeleteProjectIssueNoteRequest>,
+  output: __S(288, __c36, 0) as any as S.Schema<DeleteProjectIssueNoteResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -821,12 +842,12 @@ export type DeleteProjectMergeRequestNoteError = GitLabOpError;
 /** Delete a merge request note Deletes a specified note from a merge request. */
 export const deleteProjectMergeRequestNote: API.OperationMethod<
   DeleteProjectMergeRequestNoteRequest,
-  APIEntitiesNote,
+  DeleteProjectMergeRequestNoteResponse,
   DeleteProjectMergeRequestNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<DeleteProjectMergeRequestNoteRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<APIEntitiesNote>,
+  output: __S(288, __c36, 0) as any as S.Schema<DeleteProjectMergeRequestNoteResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -839,12 +860,12 @@ export type DeleteProjectSnippetNoteError = GitLabOpError;
 /** Delete a snippet note Deletes a specified note from a snippet. */
 export const deleteProjectSnippetNote: API.OperationMethod<
   DeleteProjectSnippetNoteRequest,
-  APIEntitiesNote,
+  DeleteProjectSnippetNoteResponse,
   DeleteProjectSnippetNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<DeleteProjectSnippetNoteRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<APIEntitiesNote>,
+  output: __S(288, __c36, 0) as any as S.Schema<DeleteProjectSnippetNoteResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -857,12 +878,12 @@ export type DeleteProjectVulnerabilityNoteError = GitLabOpError;
 /** Delete a vulnerability note Deletes a specified note from a vulnerability. */
 export const deleteProjectVulnerabilityNote: API.OperationMethod<
   DeleteProjectVulnerabilityNoteRequest,
-  APIEntitiesNote,
+  DeleteProjectVulnerabilityNoteResponse,
   DeleteProjectVulnerabilityNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<DeleteProjectVulnerabilityNoteRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<APIEntitiesNote>,
+  output: __S(288, __c36, 0) as any as S.Schema<DeleteProjectVulnerabilityNoteResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -875,12 +896,12 @@ export type DeleteProjectWikiPageNoteError = GitLabOpError;
 /** Delete a wiki page meta note Deletes a specified note from a wiki page meta. */
 export const deleteProjectWikiPageNote: API.OperationMethod<
   DeleteProjectWikiPageNoteRequest,
-  APIEntitiesNote,
+  DeleteProjectWikiPageNoteResponse,
   DeleteProjectWikiPageNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<DeleteProjectWikiPageNoteRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<APIEntitiesNote>,
+  output: __S(288, __c36, 0) as any as S.Schema<DeleteProjectWikiPageNoteResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -2085,6 +2106,12 @@ function __c35(j: number): any {
 function __c36(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteGroupEpicNoteResponse" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -2100,7 +2127,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DeleteGroupWikiPageNoteRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

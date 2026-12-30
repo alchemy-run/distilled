@@ -791,6 +791,8 @@ export type BskyActorBskyAppStatePrefNuxsList = Array<BskyActorNux>;
 export interface BskyActorBskyAppStatePref {
   $type?: BskyActorBskyAppStatePrefType | undefined;
   activeProgressGuide?: BskyActorBskyAppProgressGuide | undefined;
+  /** Hide post view counts in the app. Defaults to false. */
+  hidePostViewCounts?: boolean | undefined;
   /** Indicates if the user is participating in the beta features program. */
   isBetaUser?: boolean | undefined;
   /** An array of tokens which identify nudges (modals, popups, tours, highlight dots) that should be shown to the user. */

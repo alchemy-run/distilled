@@ -496,6 +496,8 @@ export interface WindowedAutomationConfigPatternsClassification {
 /** Settings of the Patterns automation */
 export interface WindowedAutomationConfigPatterns {
   preprocessor?: SavedPreprocessorId | undefined;
+  /** Log a child span for each background classifier run. Off by default. Answers are always saved on the automation span. */
+  log_classifier_spans?: boolean | undefined;
   /** Answer pattern questions on new traces as they are logged. Off when unset. */
   classification?: WindowedAutomationConfigPatternsClassification | undefined;
 }
@@ -581,7 +583,11 @@ export interface WindowedAutomationConfig {
 /** The type of automation. */
 export type TopicAutomationConfigEventType = "topic";
 /** Optional facet model override for topic automation */
-export type TopicAutomationFacetModel = "brain-facet-latest" | "brain-facet-1" | "brain-facet-2";
+export type TopicAutomationFacetModel =
+  | "brain-facet-latest"
+  | "brain-facet-1"
+  | "brain-facet-2"
+  | "brain-facet-3";
 export type TopicAutomationConfigFacetFunctionsItemType = "function";
 /** The type of global function. Defaults to 'scorer'. */
 export type FunctionTypeEnum =
@@ -1013,6 +1019,10 @@ export interface GetProjectAutomationRequest {
   ids?: Ids | undefined;
   /** Name of the project_automation to search for */
   project_automation_name?: string | undefined;
+  /** Name of the project to search for */
+  project_name?: string | undefined;
+  /** Project id */
+  project_id?: string | undefined;
   /** Filter search results to within a particular organization */
   org_name?: string | undefined;
 }
@@ -1543,7 +1553,7 @@ export interface UpdateProjectAutomationRequest {
   config?: UpdateProjectAutomationRequestConfig | null | undefined;
 }
 export type CreateProjectAutomationError = BadRequest | Forbidden | BraintrustOpError;
-/** Create project automation Create a new project automation. If there is an existing project automation with the same name as the one specified in the request, will return the existing project automation unmodified */
+/** Create project automation Create a new project automation. If there is an existing project automation in the project with the same name as the one specified in the request, will return the existing project automation unmodified */
 export const createProjectAutomation: API.OperationMethod<
   CreateProjectAutomationRequest,
   ProjectAutomation,
@@ -1629,7 +1639,7 @@ export const getProjectAutomationByProjectAutomationId: API.OperationMethod<
 }));
 
 export type PutProjectAutomationError = BadRequest | Forbidden | BraintrustOpError;
-/** Create or replace project automation Create or replace project automation. If there is an existing project automation with the same name as the one specified in the request, will replace the existing project automation with the provided fields */
+/** Create or replace project automation Create or replace project automation. If there is an existing project automation in the project with the same name as the one specified in the request, will replace the existing project automation with the provided fields */
 export const putProjectAutomation: API.OperationMethod<
   PutProjectAutomationRequest,
   ProjectAutomation,
@@ -1728,6 +1738,8 @@ function __c3(j: number): any {
           ending_before: S.optional(S.String.pipe(T.Query())),
           ids: S.optional(S.Unknown.pipe(T.Query())),
           project_automation_name: S.optional(S.String.pipe(T.Query())),
+          project_name: S.optional(S.String.pipe(T.Query())),
+          project_id: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/project_automation", code: 200 })),
       ).annotate({ identifier: "GetProjectAutomationRequest" });

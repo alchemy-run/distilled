@@ -103,9 +103,9 @@ export interface APIEntitiesResourceAccessTokenWithToken {
   active?: boolean | undefined;
   granular?: boolean | undefined;
   expires_at?: string | undefined;
-  access_level?: APIEntitiesResourceAccessTokenWithTokenAccessLevel | undefined;
-  /** Name of the default or custom role for the token. */
-  role?: string | undefined;
+  access_level?: APIEntitiesResourceAccessTokenWithTokenAccessLevel | null | undefined;
+  /** Name of the default or custom role for the token. Null when the bot user has no membership. */
+  role?: string | null | undefined;
   resource_type?: APIEntitiesResourceAccessTokenWithTokenResourceType | undefined;
   resource_id?: number | undefined;
   token?: Redacted.Redacted<string> | undefined;
@@ -582,9 +582,9 @@ export interface APIEntitiesResourceAccessToken {
   active?: boolean | undefined;
   granular?: boolean | undefined;
   expires_at?: string | undefined;
-  access_level?: APIEntitiesResourceAccessTokenAccessLevel | undefined;
-  /** Name of the default or custom role for the token. */
-  role?: string | undefined;
+  access_level?: APIEntitiesResourceAccessTokenAccessLevel | null | undefined;
+  /** Name of the default or custom role for the token. Null when the bot user has no membership. */
+  role?: string | null | undefined;
   resource_type?: APIEntitiesResourceAccessTokenResourceType | undefined;
   resource_id?: number | undefined;
 }
@@ -1685,8 +1685,8 @@ function __c4(j: number): any {
           active: S.optional(S.Boolean),
           granular: S.optional(S.Boolean),
           expires_at: S.optional(S.String),
-          access_level: S.optional(S.Number),
-          role: S.optional(S.String),
+          access_level: S.optional(S.NullOr(S.Number)),
+          role: S.optional(S.NullOr(S.String)),
           resource_type: S.optional(S.String),
           resource_id: S.optional(S.Number),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -2018,8 +2018,8 @@ function __c23(j: number): any {
           active: S.optional(S.Boolean),
           granular: S.optional(S.Boolean),
           expires_at: S.optional(S.String),
-          access_level: S.optional(S.Number),
-          role: S.optional(S.String),
+          access_level: S.optional(S.NullOr(S.Number)),
+          role: S.optional(S.NullOr(S.String)),
           resource_type: S.optional(S.String),
           resource_id: S.optional(S.Number),
         }),

@@ -64,7 +64,7 @@ export interface CreateProjectRepositoryChangelogRequest {
   version: string;
   /** First commit in the range of commits, as a SHA, to use for the changelog. This commit is not included in the changelog. If omitted, the most recent stable version tag before `version` is used. Tags in `X.Y.Z` or `vX.Y.Z` format are recognized, and pre-release tags such as `v1.0.0-pre1` are ignored. If no such tag exists, an error is returned and you must set `from`. */
   from?: string | null | undefined;
-  /** Last commit in the range of commits, as a SHA or a branch or tag name, to use for the changelog. This commit is included in the changelog. If omitted, uses the latest commit on the default branch. For the Add changelog data to file operation, uses the latest commit on `branch` instead. The range can contain at most 15,000 commits. */
+  /** Last commit in the range of commits, as a SHA or a branch or tag name, to use for the changelog. This commit is included in the changelog. If omitted, uses the latest commit on the default branch. For the Add changelog data to file operation, uses the latest commit on `branch` instead. The range can contain at most 20,000 commits. */
   to?: string | null | undefined;
   /** Date and time of the release. Defaults to the current time. */
   date?: string | null | undefined;
@@ -151,7 +151,7 @@ export interface GetProjectRepositoryChangelogRequest {
   version: string;
   /** First commit in the range of commits, as a SHA, to use for the changelog. This commit is not included in the changelog. If omitted, the most recent stable version tag before `version` is used. Tags in `X.Y.Z` or `vX.Y.Z` format are recognized, and pre-release tags such as `v1.0.0-pre1` are ignored. If no such tag exists, an error is returned and you must set `from`. */
   from?: string | undefined;
-  /** Last commit in the range of commits, as a SHA or a branch or tag name, to use for the changelog. This commit is included in the changelog. If omitted, uses the latest commit on the default branch. For the Add changelog data to file operation, uses the latest commit on `branch` instead. The range can contain at most 15,000 commits. */
+  /** Last commit in the range of commits, as a SHA or a branch or tag name, to use for the changelog. This commit is included in the changelog. If omitted, uses the latest commit on the default branch. For the Add changelog data to file operation, uses the latest commit on `branch` instead. The range can contain at most 20,000 commits. */
   to?: string | undefined;
   /** Date and time of the release. Defaults to the current time. */
   date?: string | undefined;
@@ -458,7 +458,7 @@ export const createProjectRepositoryChangelog: API.OperationMethod<
 }));
 
 export type GetProjectRepositoryArchiveError = GitLabOpError;
-/** Retrieve file archive from a repository Retrieves the file archive of a specified repository. This endpoint can be accessed without authentication if the repository is publicly accessible. For GitLab.com users, this endpoint has a rate limit threshold of 5 requests per minute. */
+/** Retrieve file archive from a repository Retrieves the file archive of a specified repository. This endpoint can be accessed without authentication if the repository is publicly accessible. For GitLab.com users, this endpoint has a rate limit threshold of 5 requests per minute. The top-level directory in the archive and the archive filename (without the file extension) use the same name. The name joins these parts with hyphens (`-`): - The project path, without the group or namespace - The value of `sha`, without a `refs/heads/` or `refs/tags/` prefix - The full SHA of the commit - The value of `path`, if you specify it If you omit `sha`, GitLab uses the name of the default branch. GitLab replaces each slash (`/`) in the branch, tag, or commit name and in `path` with a hyphen. If you pass an empty string (`path=`), GitLab archives the whole repository and the name ends with a hyphen. */
 export const getProjectRepositoryArchive: API.OperationMethod<
   GetProjectRepositoryArchiveRequest,
   GetProjectRepositoryArchiveResponse,
