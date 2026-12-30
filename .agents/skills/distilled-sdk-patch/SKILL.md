@@ -175,6 +175,13 @@ one that is present but sometimes `null` gets the package's nullable trait
 `add …/members/<name>/traits/com.distilled.openapi#nullable` with `{}`).
 Say which fields changed in the description.
 
+**Integer past 2^53.** A JSON number that large is rounded when it is read
+as a `number`. `add …/members/<name>/traits/com.distilled.openapi#bigInt`
+with `"signed"` or `"unsigned"`, on the response member and on every request
+member that sends the value back. The type becomes `bigint`, and the SDK's
+`src/traits.ts` must re-export `BigInt` from core's `trait`. Example:
+`packages/axiom/patches/v2/002-dashboard-version-bigint.patch.json`.
+
 **Secret without a sensitive mark.** `add
 …/members/<name>/traits/smithy.api#sensitive` with `{}`. Convert already
 marks names matching its default patterns (`password`, `api_token`,

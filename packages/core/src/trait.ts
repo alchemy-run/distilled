@@ -144,6 +144,8 @@ export const Header = (name?: string, options?: { readonly json?: boolean }) =>
 export const bodySymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/body");
 export const Body = (name?: string) => makeAnnotation(bodySymbol, name ?? true);
 
+export { BigInt, BigIntString, bigIntSymbol } from "./bigint.ts";
+
 export const querySymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/query");
 export const Query = (name?: string) => makeAnnotation(querySymbol, name ?? true);
 

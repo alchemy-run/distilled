@@ -538,7 +538,7 @@ export interface GoogleCloudRetailV2betaCollectUserEventRequest {
   /** The prebuilt rule name that can convert a specific type of raw_json. For example: "ga4_bq" rule for the GA4 user event schema. */
   prebuiltRule?: string | undefined;
   /** The event timestamp in milliseconds. This prevents browser caching of otherwise identical get requests. The name is abbreviated to reduce the payload bytes. */
-  ets?: string | undefined;
+  ets?: bigint | undefined;
   /** The URL including cgi-parameters but excluding the hash fragment with a length limit of 5,000 characters. This is often more useful than the referer URL, because many browsers only send the domain for 3rd party requests. */
   uri?: string | undefined;
   /** An arbitrary serialized JSON string that contains necessary information that can comprise a user event. When this field is specified, the user_event field will be ignored. Note: line-delimited JSON is not supported, a single JSON only. */
@@ -1775,11 +1775,11 @@ export interface GoogleCloudRetailV2betaProductLevelConfig {
 /** Merchant Center Feed filter criterion. */
 export interface GoogleCloudRetailV2betaMerchantCenterFeedFilter {
   /** AFM data source ID. */
-  dataSourceId?: string | undefined;
+  dataSourceId?: bigint | undefined;
   /** Merchant Center primary feed name. The name is used for the display purposes only. */
   primaryFeedName?: string | undefined;
   /** Merchant Center primary feed ID. Deprecated: use data_source_id instead. */
-  primaryFeedId?: string | undefined;
+  primaryFeedId?: bigint | undefined;
 }
 export type GoogleCloudRetailV2betaMerchantCenterFeedFilterList =
   Array<GoogleCloudRetailV2betaMerchantCenterFeedFilter>;
@@ -1794,7 +1794,7 @@ export interface GoogleCloudRetailV2betaMerchantCenterLink {
   /** Language of the title/description and other string attributes. Use language tags defined by [BCP 47](https://www.rfc-editor.org/rfc/bcp/bcp47.txt). ISO 639-1. This specifies the language of offers in Merchant Center that will be accepted. If empty no language filtering will be performed. Example value: `en`. */
   languageCode?: string | undefined;
   /** Required. The linked [Merchant Center account ID](https://developers.google.com/shopping-content/guides/accountstatuses). The account must be a standalone account or a sub-account of a MCA. */
-  merchantCenterAccountId?: string | undefined;
+  merchantCenterAccountId?: bigint | undefined;
   /** Criteria for the Merchant Center feeds to be ingested via the link. All offers will be ingested if the list is empty. Otherwise the offers will be ingested from selected feeds. */
   feeds?: GoogleCloudRetailV2betaMerchantCenterFeedFilterList | undefined;
 }
@@ -2446,7 +2446,7 @@ export type GoogleCloudRetailV2betaExperimentInfoList =
 /** A facet value which contains value names and their count. */
 export interface GoogleCloudRetailV2betaSearchResponseFacetFacetValue {
   /** Number of items that have this facet value. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** The maximum value in the FacetValue.interval. Only supported on numerical facets and returned if SearchRequest.FacetSpec.FacetKey.return_min_max is true. */
   maxValue?: number | undefined;
   /** Text value of a facet, such as "Black" for facet "colorFamilies". */
@@ -2472,7 +2472,7 @@ export type GoogleCloudRetailV2betaSearchResponseFacetList =
 /** Information describing query expansion including whether expansion has occurred. */
 export interface GoogleCloudRetailV2betaSearchResponseQueryExpansionInfo {
   /** Number of pinned results. This field will only be set when expansion happens and SearchRequest.QueryExpansionSpec.pin_unexpanded_results is set to true. */
-  pinnedResultCount?: string | undefined;
+  pinnedResultCount?: bigint | undefined;
   /** Bool describing whether query expansion has occurred. */
   expandedQuery?: boolean | undefined;
 }
@@ -4561,7 +4561,7 @@ function __c0(j: number): any {
         S.Struct({
           userEvent: S.optional(S.String),
           prebuiltRule: S.optional(S.String),
-          ets: S.optional(S.String),
+          ets: S.optional(S.BigInt.pipe(T.BigIntString())),
           uri: S.optional(S.String),
           rawJson: S.optional(S.String),
         }),
@@ -6152,9 +6152,9 @@ function __c56(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dataSourceId: S.optional(S.String),
+          dataSourceId: S.optional(S.BigInt.pipe(T.BigIntString())),
           primaryFeedName: S.optional(S.String),
-          primaryFeedId: S.optional(S.String),
+          primaryFeedId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2betaMerchantCenterFeedFilter" });
     case 2:
@@ -6166,7 +6166,7 @@ function __c56(j: number): any {
           regionCode: S.optional(S.String),
           branchId: S.optional(S.String),
           languageCode: S.optional(S.String),
-          merchantCenterAccountId: S.optional(S.String),
+          merchantCenterAccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           feeds: S.optional(__S(1794, __c56, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2betaMerchantCenterLink" });
@@ -7153,7 +7153,7 @@ function __c94(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           maxValue: S.optional(S.Number),
           value: S.optional(S.String),
           interval: S.optional(__S(1632, __c51, 0)),
@@ -7175,7 +7175,7 @@ function __c94(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          pinnedResultCount: S.optional(S.String),
+          pinnedResultCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           expandedQuery: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2betaSearchResponseQueryExpansionInfo" });

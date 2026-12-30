@@ -339,7 +339,7 @@ export interface GoogleCloudAssuredworkloadsV1beta1WorkloadResourceInfo {
     | (string & {})
     | undefined;
   /** Output only. Resource identifier. For a project this represents project_number. */
-  resourceId?: string | undefined;
+  resourceId?: bigint | undefined;
 }
 export type GoogleCloudAssuredworkloadsV1beta1WorkloadResourceInfoList =
   Array<GoogleCloudAssuredworkloadsV1beta1WorkloadResourceInfo>;
@@ -1887,7 +1887,7 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceType: S.optional(S.String),
-          resourceId: S.optional(S.String),
+          resourceId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1beta1WorkloadResourceInfo" });
     case 6:

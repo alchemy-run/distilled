@@ -161,10 +161,11 @@ export interface GoogleCloudIntegrationsV2DuetStringParameterArray {
   /** String array. */
   stringValues?: StringList | undefined;
 }
+export type LongList = Array<bigint>;
 /** This message only contains a field of integer array. */
 export interface GoogleCloudIntegrationsV2DuetIntParameterArray {
   /** Integer array. */
-  intValues?: StringList | undefined;
+  intValues?: LongList | undefined;
 }
 export type BooleanList = Array<boolean>;
 /** This message only contains a field of boolean array. */
@@ -175,7 +176,7 @@ export interface GoogleCloudIntegrationsV2DuetBooleanParameterArray {
 /** The type of the parameter. */
 export interface GoogleCloudIntegrationsV2DuetValueType {
   /** Integer. */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** Boolean. */
   booleanValue?: boolean | undefined;
   /** Double Number Array. */
@@ -412,7 +413,7 @@ export interface GoogleCloudIntegrationsV2DuetIntegrationVersion {
   /** Optional. Trigger configurations. */
   triggerConfigs?: GoogleCloudIntegrationsV2DuetTriggerConfigList | undefined;
   /** Optional. An increasing sequence that is set when a new snapshot is created. The last created snapshot can be identified by [workflow_name, org_id latest(snapshot_number)]. However, last created snapshot need not be same as the HEAD. So users should always use "HEAD" tag to identify the head. */
-  snapshotNumber?: string | undefined;
+  snapshotNumber?: bigint | undefined;
   /** Optional. The integration description. */
   description?: string | undefined;
   /** Optional. Error Catch Task configuration for the integration. It's optional. */
@@ -670,7 +671,7 @@ export interface GoogleCloudIntegrationsV2Execution {
   /** Optional. List of task executions. */
   taskExecutions?: GoogleCloudIntegrationsV2TaskExecutionList | undefined;
   /** Indicates which snapshot of integration is used for this execution. */
-  integrationVersionNumber?: string | undefined;
+  integrationVersionNumber?: bigint | undefined;
   /** Optional. User-defined label that annotates the executed integration version. */
   integrationVersionUserLabel?: string | undefined;
 }
@@ -1080,7 +1081,7 @@ function __c0(j: number): any {
           responseVariables: S.optional(__S(96, __c6, 0)),
           executionAttemptStats: S.optional(__S(258, __c16, 2)),
           taskExecutions: S.optional(__S(3, __c0, 3)),
-          integrationVersionNumber: S.optional(S.String),
+          integrationVersionNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           integrationVersionUserLabel: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV2Execution" });
@@ -1103,7 +1104,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           taskTypes: S.optional(__S(16, __c1, 0)),
-          taskConfig: S.optional(__S(155, __c9, 11)),
+          taskConfig: S.optional(__S(156, __c9, 12)),
           copilotEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV2DuetReplaceTaskRequest" });
@@ -1143,7 +1144,7 @@ function __c1(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          taskConfigs: S.optional(__S(156, __c9, 12)),
+          taskConfigs: S.optional(__S(157, __c9, 13)),
           taskResponseStatuses: S.optional(__S(21, __c1, 5)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV2DuetRecommendTasksResponse" });
@@ -1242,7 +1243,7 @@ function __c7(j: number): any {
         S.Struct({
           branchCondition: S.optional(S.String),
           integrationParameters: S.optional(__S(129, __c8, 1)),
-          taskConfigs: S.optional(__S(156, __c9, 12)),
+          taskConfigs: S.optional(__S(157, __c9, 13)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV2DuetIntegrationBranchRequest" });
     case 1:
@@ -1272,7 +1273,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           integrationParameters: S.optional(__S(129, __c8, 1)),
-          taskConfigs: S.optional(__S(156, __c9, 12)),
+          taskConfigs: S.optional(__S(157, __c9, 13)),
           explanation: S.optional(S.String),
           branchCondition: S.optional(S.String),
         }),
@@ -1296,7 +1297,7 @@ function __c8(j: number): any {
           description: S.optional(S.String),
           key: S.optional(S.String),
           dataType: S.optional(S.String),
-          defaultValue: S.optional(__S(150, __c9, 6)),
+          defaultValue: S.optional(__S(151, __c9, 7)),
           inputOutputType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV2DuetIntegrationParameter" });
@@ -1321,34 +1322,36 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV2DuetStringParameterArray" });
     case 3:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          intValues: S.optional(__S(160, __c10, 0)),
+          intValues: S.optional(__S(147, __c9, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV2DuetIntParameterArray" });
-    case 4:
-      return S.Array(S.Boolean);
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          booleanValues: S.optional(__S(148, __c9, 4)),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV2DuetBooleanParameterArray" });
+      return S.Array(S.Boolean);
     case 6:
       return S.suspend(() =>
         S.Struct({
-          intValue: S.optional(S.String),
+          booleanValues: S.optional(__S(149, __c9, 5)),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV2DuetBooleanParameterArray" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           booleanValue: S.optional(S.Boolean),
           doubleArray: S.optional(__S(145, __c9, 1)),
           stringArray: S.optional(__S(146, __c9, 2)),
           stringValue: S.optional(S.String),
           doubleValue: S.optional(S.Number),
-          intArray: S.optional(__S(147, __c9, 3)),
+          intArray: S.optional(__S(148, __c9, 4)),
           jsonValue: S.optional(S.String),
-          booleanArray: S.optional(__S(149, __c9, 5)),
+          booleanArray: S.optional(__S(150, __c9, 6)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV2DuetValueType" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
@@ -1358,32 +1361,32 @@ function __c9(j: number): any {
           taskId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV2DuetNextTask" });
-    case 8:
-      return S.Array(__S(151, __c9, 7));
     case 9:
+      return S.Array(__S(152, __c9, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(150, __c9, 6)),
+          value: S.optional(__S(151, __c9, 7)),
           key: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV2DuetEventParameter" });
-    case 10:
-      return S.Record(S.String, __S(153, __c9, 9));
     case 11:
+      return S.Record(S.String, __S(154, __c9, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
           description: S.optional(S.String),
-          nextTasks: S.optional(__S(152, __c9, 8)),
+          nextTasks: S.optional(__S(153, __c9, 9)),
           taskId: S.optional(S.String),
           externalTaskType: S.optional(S.String),
-          parameters: S.optional(__S(154, __c9, 10)),
+          parameters: S.optional(__S(155, __c9, 11)),
           task: S.optional(S.String),
           errorCatcherId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV2DuetTaskConfig" });
-    case 12:
-      return S.Array(__S(155, __c9, 11));
+    case 13:
+      return S.Array(__S(156, __c9, 12));
   }
 }
 function __c10(j: number): any {
@@ -1460,7 +1463,7 @@ function __c12(j: number): any {
           inputVariables: S.optional(__S(194, __c12, 2)),
           triggerId: S.optional(S.String),
           triggerNumber: S.optional(S.String),
-          startTasks: S.optional(__S(152, __c9, 8)),
+          startTasks: S.optional(__S(153, __c9, 9)),
           label: S.optional(S.String),
           triggerType: S.optional(S.String),
           outputVariables: S.optional(__S(194, __c12, 2)),
@@ -1477,7 +1480,7 @@ function __c12(j: number): any {
           description: S.optional(S.String),
           errorCatcherId: S.optional(S.String),
           errorCatcherNumber: S.optional(S.String),
-          startErrorTasks: S.optional(__S(152, __c9, 8)),
+          startErrorTasks: S.optional(__S(153, __c9, 9)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV2DuetErrorCatcherConfig" });
     case 6:
@@ -1486,7 +1489,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parameter: S.optional(__S(128, __c8, 0)),
-          value: S.optional(__S(150, __c9, 6)),
+          value: S.optional(__S(151, __c9, 7)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV2DuetIntegrationConfigParameter" });
     case 8:
@@ -1496,10 +1499,10 @@ function __c12(j: number): any {
         S.Struct({
           state: S.optional(S.String),
           triggerConfigs: S.optional(__S(196, __c12, 4)),
-          snapshotNumber: S.optional(S.String),
+          snapshotNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
           errorCatcherConfigs: S.optional(__S(198, __c12, 6)),
-          taskConfigs: S.optional(__S(156, __c9, 12)),
+          taskConfigs: S.optional(__S(157, __c9, 13)),
           name: S.optional(S.String),
           userLabel: S.optional(S.String),
           integrationParameters: S.optional(__S(129, __c8, 1)),
@@ -1590,7 +1593,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           integrationParameters: S.optional(__S(129, __c8, 1)),
-          taskConfig: S.optional(__S(155, __c9, 11)),
+          taskConfig: S.optional(__S(156, __c9, 12)),
           explanation: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV2DuetJavascriptRecommendation" });

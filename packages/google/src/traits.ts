@@ -11,6 +11,7 @@
 import { httpSymbol, makeAnnotation, type HttpTrait } from "@distilled.cloud/core/trait";
 
 export {
+  BigIntString,
   Body,
   Header,
   Query,

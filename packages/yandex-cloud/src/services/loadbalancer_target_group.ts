@@ -158,7 +158,7 @@ export interface ListOperationsRequest {
   /** ID of the TargetGroup resource to update. To get the target group ID, use a [TargetGroupService.List] request. The length must be less than or equal to 50. This field is required. */
   targetGroupId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListTargetGroupOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListTargetGroupOperationsResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
@@ -194,7 +194,7 @@ export interface ListTargetGroupsRequest {
   /** ID of the folder to list target groups in. To get the folder ID, use a [TargetGroupService.List] request. The length must be less than or equal to 50. This field is required. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListTargetGroupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListTargetGroupsResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can only filter by the [TargetGroup.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. The length must be less than or equal to 1000. */
@@ -595,7 +595,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           targetGroupId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -623,7 +623,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(

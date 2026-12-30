@@ -143,9 +143,9 @@ export interface ProfileSettings {
 /** 1P/3P metadata about a user's level. */
 export interface GamesPlayerLevelResource {
   /** The maximum experience points for this level. */
-  maxExperiencePoints?: string | undefined;
+  maxExperiencePoints?: bigint | undefined;
   /** The minimum experience points for this level. */
-  minExperiencePoints?: string | undefined;
+  minExperiencePoints?: bigint | undefined;
   /** The level for the user. */
   level?: number | undefined;
 }
@@ -154,9 +154,9 @@ export interface GamesPlayerExperienceInfoResource {
   /** The current level of the player. */
   currentLevel?: GamesPlayerLevelResource | undefined;
   /** The timestamp when the player was leveled up, in millis since Unix epoch UTC. */
-  lastLevelUpTimestampMillis?: string | undefined;
+  lastLevelUpTimestampMillis?: bigint | undefined;
   /** The current number of experience points for the player. */
-  currentExperiencePoints?: string | undefined;
+  currentExperiencePoints?: bigint | undefined;
   /** The next level of the player. If the current level is the maximum level, this should be same as the current level. */
   nextLevel?: GamesPlayerLevelResource | undefined;
 }
@@ -196,7 +196,7 @@ export interface HiddenPlayer {
   /** Output only. The player information. */
   player?: Player | undefined;
   /** Output only. The time this player was hidden. */
-  hiddenTimeMillis?: string | undefined;
+  hiddenTimeMillis?: bigint | undefined;
   /** Output only. Uniquely identifies the type of this resource. Value is always the fixed string `gamesManagement#hiddenPlayer`. */
   kind?: string | undefined;
 }
@@ -1037,8 +1037,8 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          maxExperiencePoints: S.optional(S.String),
-          minExperiencePoints: S.optional(S.String),
+          maxExperiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minExperiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
           level: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GamesPlayerLevelResource" });
@@ -1046,8 +1046,8 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           currentLevel: S.optional(__S(258, __c16, 2)),
-          lastLevelUpTimestampMillis: S.optional(S.String),
-          currentExperiencePoints: S.optional(S.String),
+          lastLevelUpTimestampMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          currentExperiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
           nextLevel: S.optional(__S(258, __c16, 2)),
         }),
       ).annotate({ identifier: "GamesPlayerExperienceInfoResource" });
@@ -1078,7 +1078,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           player: S.optional(__S(261, __c16, 5)),
-          hiddenTimeMillis: S.optional(S.String),
+          hiddenTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "HiddenPlayer" });

@@ -2385,12 +2385,14 @@ export interface AttestationStatement {
 }
 export type ImageAttestationsResponseBodyList = Array<AttestationStatement>;
 export type ImageAttestationsResponse = ImageAttestationsResponseBodyList;
+export type ImageBuildTagsList = Array<string>;
+export type ImageBuildTags = string | ImageBuildTagsList;
 export type ImageBuildRequestVersion = "1" | "2";
 export interface ImageBuildRequest {
   /** Path within the build context to the `Dockerfile`. This is ignored if `remote` is specified and points to an external `Dockerfile`. */
   dockerfile?: string | undefined;
   /** A name and optional tag to apply to the image in the `name:tag` format. If you omit the tag the default `latest` value is assumed. You can provide several `t` parameters. */
-  t?: string | undefined;
+  t?: ImageBuildTags | undefined;
   /** Extra hosts to add to /etc/hosts */
   extrahosts?: string | undefined;
   /** A Git repository URI or HTTP/HTTPS context URI. If the URI points to a single text file, the file's contents are placed into a file called `Dockerfile` and the image is built from that file. If the URI points to a tarball, the file is downloaded by the daemon and the contents therein used as the context for the build. If the URI points to a tarball and the `dockerfile` parameter is also specified, there must be a file with the corresponding path inside the tarball. */
@@ -8588,7 +8590,7 @@ function __c74(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dockerfile: S.optional(S.String.pipe(T.Query())),
-          t: S.optional(S.String.pipe(T.Query())),
+          t: S.optional(S.Unknown.pipe(T.Query())),
           extrahosts: S.optional(S.String.pipe(T.Query())),
           remote: S.optional(S.String.pipe(T.Query())),
           q: S.optional(S.Boolean.pipe(T.Query())),

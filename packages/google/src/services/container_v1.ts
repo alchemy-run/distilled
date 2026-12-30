@@ -435,7 +435,7 @@ export type StatusConditionList = Array<StatusCondition>;
 /** Progress metric is (string, int|float|string) pair. */
 export interface Metric {
   /** For metrics with integer value. */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** For metrics with custom values (ratios, visual progress, etc.). */
   stringValue?: string | undefined;
   /** Required. Metric name, e.g., "nodes total", "percent done". */
@@ -798,11 +798,11 @@ export interface AutoprovisioningNodePoolDefaults {
 /** Contains information about amount of some resource in the cluster. For memory, value should be in GB. */
 export interface ResourceLimit {
   /** Maximum amount of the resource in the cluster. */
-  maximum?: string | undefined;
+  maximum?: bigint | undefined;
   /** Resource name "cpu", "memory" or gpu-specific string. */
   resourceType?: string | undefined;
   /** Minimum amount of the resource in the cluster. */
-  minimum?: string | undefined;
+  minimum?: bigint | undefined;
 }
 export type ResourceLimitList = Array<ResourceLimit>;
 export type ClusterAutoscalingAutopilotGeneralProfileEnum =
@@ -1079,7 +1079,7 @@ export type AdvancedMachineFeaturesPerformanceMonitoringUnitEnum =
 /** Specifies options for controlling advanced machine features. */
 export interface AdvancedMachineFeatures {
   /** The number of threads per physical core. To disable simultaneous multithreading (SMT) set this to 1. If unset, the maximum number of threads supported per core by the underlying processor is assumed. */
-  threadsPerCore?: string | undefined;
+  threadsPerCore?: bigint | undefined;
   /** Whether or not to enable nested virtualization (defaults to false). */
   enableNestedVirtualization?: boolean | undefined;
   /** Type of Performance Monitoring Unit (PMU) requested on node pool instances. If unset, PMU will not be available to the node. */
@@ -1275,17 +1275,17 @@ export interface BootDiskProfile {
   /** Specifies the size of the swap space as a percentage of the boot disk size. */
   swapSizePercent?: number | undefined;
   /** Specifies the size of the swap space in gibibytes (GiB). */
-  swapSizeGib?: string | undefined;
+  swapSizeGib?: bigint | undefined;
 }
 /** Provisions a new, separate local NVMe SSD exclusively for swap. */
 export interface DedicatedLocalSsdProfile {
   /** The number of physical local NVMe SSD disks to attach. */
-  diskCount?: string | undefined;
+  diskCount?: bigint | undefined;
 }
 /** Swap on the local SSD shared with pod ephemeral storage. */
 export interface EphemeralLocalSsdProfile {
   /** Specifies the size of the swap space in gibibytes (GiB). */
-  swapSizeGib?: string | undefined;
+  swapSizeGib?: bigint | undefined;
   /** Specifies the size of the swap space as a percentage of the ephemeral local SSD capacity. */
   swapSizePercent?: number | undefined;
 }
@@ -1345,7 +1345,7 @@ export type LinuxNodeConfigTransparentHugepageDefragEnum =
 /** InitScript provide a simply bash script to be executed on the node. */
 export interface InitScript {
   /** The generation of the init script stored in Gloud Storage. This is the required field to identify the version of the init script. User can get the genetaion from `gcloud storage objects describe gs://BUCKET_NAME/OBJECT_NAME --format="value(generation)"` or from the "Version history" tab of the object in the Cloud Console UI. */
-  gcsGeneration?: string | undefined;
+  gcsGeneration?: bigint | undefined;
   /** Optional. The optional arguments line to be passed to the init script. */
   args?: StringList | undefined;
   /** The resource name of the secret manager secret hosting the init script. Both global and regional secrets are supported with format below: Global secret: projects/{project}/secrets/{secret}/versions/{version} Regional secret: projects/{project}/locations/{location}/secrets/{secret}/versions/{version} Example: projects/1234567890/secrets/script_1/versions/1. Accept version number only, not support version alias. User can't configure both gcp_secret_manager_secret_uri and gcs_uri. */
@@ -1447,7 +1447,7 @@ export interface GPUSharingConfig {
   /** The type of GPU sharing strategy to enable on the GPU node. */
   gpuSharingStrategy?: GPUSharingConfigGpuSharingStrategyEnum | (string & {}) | undefined;
   /** The max number of containers that can share a physical GPU. */
-  maxSharedClientsPerGpu?: string | undefined;
+  maxSharedClientsPerGpu?: bigint | undefined;
 }
 /** AcceleratorConfig represents a Hardware Accelerator request. */
 export interface AcceleratorConfig {
@@ -1456,7 +1456,7 @@ export interface AcceleratorConfig {
   /** Size of partitions to create on the GPU. Valid values are described in the NVIDIA [mig user guide](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/#partitioning). */
   gpuPartitionSize?: string | undefined;
   /** The number of the accelerator cards exposed to an instance. */
-  acceleratorCount?: string | undefined;
+  acceleratorCount?: bigint | undefined;
   /** The configuration for GPU sharing options. */
   gpuSharingConfig?: GPUSharingConfig | undefined;
   /** The accelerator type resource name. List of supported accelerators [here](https://cloud.google.com/compute/docs/gpus) */
@@ -1492,13 +1492,13 @@ export type NodeTaintList = Array<NodeTaint>;
 /** ReservedResourcesConfig contains the configuration for the reserved resources on the node. */
 export interface ReservedResourcesConfig {
   /** Optional. The amount of CPU to reserve for system daemons. This is a user-specified value. If unspecified, GKE decides the default based on node version using different formula. */
-  cpuReservedMillicore?: string | undefined;
+  cpuReservedMillicore?: bigint | undefined;
   /** Optional. The amount of memory to reserve for system daemons (in MiB). This is a user-specified value. If unspecified, GKE decides the default based on node version using different formula. */
-  memoryReservedMib?: string | undefined;
+  memoryReservedMib?: bigint | undefined;
   /** Output only. The effective amount of memory reserved for system daemons. If `memory_reserved_mib` is specified, the user-specified value is used. Otherwise the GKE default is applied. */
-  effectiveMemoryReservedMib?: string | undefined;
+  effectiveMemoryReservedMib?: bigint | undefined;
   /** Output only. The effective amount of CPU reserved for system daemons. If `cpu_reserved_millicore` is specified, user-specified value is used. Otherwise the GKE default is applied. */
-  effectiveCpuReservedMillicore?: string | undefined;
+  effectiveCpuReservedMillicore?: bigint | undefined;
 }
 /** Contains config to modify node-level parameters for container restart behavior. */
 export interface CrashLoopBackOffConfig {
@@ -1587,7 +1587,7 @@ export interface NodeKubeletConfig {
   /** Set the CPU CFS quota period value 'cpu.cfs_period_us'. The string must be a sequence of decimal numbers, each with optional fraction and a unit suffix, such as "300ms". Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h". The value must be a positive duration between 1ms and 1 second, inclusive. */
   cpuCfsQuotaPeriod?: string | undefined;
   /** Set the Pod PID limits. See https://kubernetes.io/docs/concepts/policy/pid-limiting/#pod-pid-limits Controls the maximum number of processes allowed to run in a pod. The value must be greater than or equal to 1024 and less than 4194304. */
-  podPidsLimit?: string | undefined;
+  podPidsLimit?: bigint | undefined;
   /** Optional. Controls NUMA-aware Memory Manager configuration on the node. For more information, see: https://kubernetes.io/docs/tasks/administer-cluster/memory-manager/ */
   memoryManager?: MemoryManager | undefined;
   /** Optional. eviction_soft is a map of signal names to quantities that defines soft eviction thresholds. Each signal is compared to its corresponding threshold to determine if a pod eviction should occur. */
@@ -1622,7 +1622,7 @@ export interface NodeKubeletConfig {
 /** EphemeralStorageLocalSsdConfig contains configuration for the node ephemeral storage using Local SSDs. */
 export interface EphemeralStorageLocalSsdConfig {
   /** Capacity set aside for Ephemeral Storage if using mixed Local SSD modes. The remaining capacity is Raw Block. */
-  ephemeralCapacityGb?: string | undefined;
+  ephemeralCapacityGb?: bigint | undefined;
   /** Number of local SSDs to use for GKE Data Cache. */
   dataCacheCount?: number | undefined;
   /** Number of local SSDs to use to back ephemeral storage. Uses NVMe interfaces. A zero (or unset) value has different meanings depending on machine type being used: 1. For pre-Gen3 machines, which support flexible numbers of local ssds, zero (or unset) means to disable using local SSDs as ephemeral storage. The limit for this value is dependent upon the maximum number of disk available on a machine per zone. See: https://cloud.google.com/compute/docs/disks/local-ssd for more information. 2. For Gen3 machines which dictate a specific number of local ssds, zero (or unset) means to use the default number of local ssds that goes with that machine type. For example, for a c3-standard-8-lssd machine, 2 local ssds would be provisioned. For c3-standard-8 (which doesn't support local ssds), 0 will be provisioned. See https://cloud.google.com/compute/docs/disks/local-ssd#choose_number_local_ssds for more info. */
@@ -1651,11 +1651,11 @@ export interface BootDisk {
   /** Disk type of the boot disk. (i.e. Hyperdisk-Balanced, PD-Balanced, etc.) */
   diskType?: string | undefined;
   /** Disk size in GB. Replaces NodeConfig.disk_size_gb */
-  sizeGb?: string | undefined;
+  sizeGb?: bigint | undefined;
   /** For Hyperdisk-Balanced only, the provisioned throughput config value. */
-  provisionedThroughput?: string | undefined;
+  provisionedThroughput?: bigint | undefined;
   /** For Hyperdisk-Balanced only, the provisioned IOPS config value. */
-  provisionedIops?: string | undefined;
+  provisionedIops?: bigint | undefined;
 }
 export type ReservationAffinityConsumeReservationTypeEnum =
   | "UNSPECIFIED"
@@ -1849,7 +1849,7 @@ export type NodePoolStatusEnum =
 /** Constraints applied to pods. */
 export interface MaxPodsConstraint {
   /** Constraint enforced on the max num of pods per node. */
-  maxPodsPerNode?: string | undefined;
+  maxPodsPerNode?: bigint | undefined;
 }
 /** NodeDrainConfig contains the node drain related configurations for this node pool. */
 export interface NodeDrainConfig {
@@ -3190,7 +3190,7 @@ export type JwkList = Array<Jwk>;
 /** RFC-2616: cache control support */
 export interface HttpCacheControlResponseHeader {
   /** 14.6 response cache age, in seconds since the response is generated */
-  age?: string | undefined;
+  age?: bigint | undefined;
   /** 14.9 request and response directives */
   directive?: string | undefined;
   /** 14.21 response cache expires, in RFC 1123 date format */
@@ -4332,7 +4332,7 @@ export interface UpdateNodePoolRequest {
   /** Logging configuration. */
   loggingConfig?: NodePoolLoggingConfig | undefined;
   /** Optional. The desired disk size for nodes in the node pool specified in GB. The smallest allowed disk size is 10GB. Initiates an upgrade operation that migrates the nodes in the node pool to the specified disk size. */
-  diskSizeGb?: string | undefined;
+  diskSizeGb?: bigint | undefined;
   /** Optional. The desired disk type (e.g. 'pd-standard', 'pd-ssd' or 'pd-balanced') for nodes in the node pool. Initiates an upgrade operation that migrates the nodes in the node pool to the specified disk type. */
   diskType?: string | undefined;
   /** A list of hardware accelerators to be attached to each node. See https://cloud.google.com/compute/docs/gpus for more information about support for GPUs. */
@@ -6204,7 +6204,7 @@ function __c9(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          threadsPerCore: S.optional(S.String),
+          threadsPerCore: S.optional(S.BigInt.pipe(T.BigIntString())),
           enableNestedVirtualization: S.optional(S.Boolean),
           performanceMonitoringUnit: S.optional(S.String),
         }),
@@ -6237,7 +6237,7 @@ function __c9(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          ephemeralCapacityGb: S.optional(S.String),
+          ephemeralCapacityGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           dataCacheCount: S.optional(S.Number),
           localSsdCount: S.optional(S.Number),
         }),
@@ -6554,19 +6554,19 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           swapSizePercent: S.optional(S.Number),
-          swapSizeGib: S.optional(S.String),
+          swapSizeGib: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BootDiskProfile" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          diskCount: S.optional(S.String),
+          diskCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DedicatedLocalSsdProfile" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          swapSizeGib: S.optional(S.String),
+          swapSizeGib: S.optional(S.BigInt.pipe(T.BigIntString())),
           swapSizePercent: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EphemeralLocalSsdProfile" });
@@ -6615,7 +6615,7 @@ function __c13(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          gcsGeneration: S.optional(S.String),
+          gcsGeneration: S.optional(S.BigInt.pipe(T.BigIntString())),
           args: S.optional(__S(3936, __c123, 0)),
           gcpSecretManagerSecretUri: S.optional(S.String),
           gcsUri: S.optional(S.String),
@@ -6664,10 +6664,10 @@ function __c13(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          cpuReservedMillicore: S.optional(S.String),
-          memoryReservedMib: S.optional(S.String),
-          effectiveMemoryReservedMib: S.optional(S.String),
-          effectiveCpuReservedMillicore: S.optional(S.String),
+          cpuReservedMillicore: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryReservedMib: S.optional(S.BigInt.pipe(T.BigIntString())),
+          effectiveMemoryReservedMib: S.optional(S.BigInt.pipe(T.BigIntString())),
+          effectiveCpuReservedMillicore: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ReservedResourcesConfig" });
     case 10:
@@ -6736,7 +6736,7 @@ function __c13(j: number): any {
           evictionMaxPodGracePeriodSeconds: S.optional(S.Number),
           containerLogMaxWorkers: S.optional(S.Number),
           cpuCfsQuotaPeriod: S.optional(S.String),
-          podPidsLimit: S.optional(S.String),
+          podPidsLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           memoryManager: S.optional(__S(427, __c13, 11)),
           evictionSoft: S.optional(__S(428, __c13, 12)),
           containerLogMonitorInterval: S.optional(S.String),
@@ -6792,7 +6792,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           gpuSharingStrategy: S.optional(S.String),
-          maxSharedClientsPerGpu: S.optional(S.String),
+          maxSharedClientsPerGpu: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GPUSharingConfig" });
     case 3:
@@ -6800,7 +6800,7 @@ function __c15(j: number): any {
         S.Struct({
           gpuDriverInstallationConfig: S.optional(__S(481, __c15, 1)),
           gpuPartitionSize: S.optional(S.String),
-          acceleratorCount: S.optional(S.String),
+          acceleratorCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           gpuSharingConfig: S.optional(__S(482, __c15, 2)),
           acceleratorType: S.optional(S.String),
         }),
@@ -6827,9 +6827,9 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           diskType: S.optional(S.String),
-          sizeGb: S.optional(S.String),
-          provisionedThroughput: S.optional(S.String),
-          provisionedIops: S.optional(S.String),
+          sizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
+          provisionedThroughput: S.optional(S.BigInt.pipe(T.BigIntString())),
+          provisionedIops: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BootDisk" });
     case 9:
@@ -6856,7 +6856,7 @@ function __c15(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          maxPodsPerNode: S.optional(S.String),
+          maxPodsPerNode: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MaxPodsConstraint" });
     case 13:
@@ -7306,9 +7306,9 @@ function __c23(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          maximum: S.optional(S.String),
+          maximum: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceType: S.optional(S.String),
-          minimum: S.optional(S.String),
+          minimum: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ResourceLimit" });
     case 6:
@@ -8032,7 +8032,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          age: S.optional(S.String),
+          age: S.optional(S.BigInt.pipe(T.BigIntString())),
           directive: S.optional(S.String),
           expires: S.optional(S.String),
         }),
@@ -8826,7 +8826,7 @@ function __c79(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          intValue: S.optional(S.String),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           stringValue: S.optional(S.String),
           name: S.optional(S.String),
           doubleValue: S.optional(S.Number),
@@ -9732,7 +9732,7 @@ function __c118(j: number): any {
           clusterId: S.optional(S.String),
           nodeDrainConfig: S.optional(__S(493, __c15, 13)),
           loggingConfig: S.optional(__S(407, __c12, 23)),
-          diskSizeGb: S.optional(S.String),
+          diskSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           diskType: S.optional(S.String),
           accelerators: S.optional(__S(484, __c15, 4)),
           kubeletConfig: S.optional(__S(432, __c13, 16)),

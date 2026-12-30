@@ -570,7 +570,7 @@ export interface GoogleCloudRetailV2alphaCollectUserEventRequest {
   /** Required. URL encoded UserEvent proto with a length limit of 2,000,000 characters. */
   userEvent?: string | undefined;
   /** The event timestamp in milliseconds. This prevents browser caching of otherwise identical get requests. The name is abbreviated to reduce the payload bytes. */
-  ets?: string | undefined;
+  ets?: bigint | undefined;
   /** The URL including cgi-parameters but excluding the hash fragment with a length limit of 5,000 characters. This is often more useful than the referer URL, because many browsers only send the domain for 3rd party requests. */
   uri?: string | undefined;
   /** The prebuilt rule name that can convert a specific type of raw_json. For example: "ga4_bq" rule for the GA4 user event schema. */
@@ -626,7 +626,7 @@ export interface GoogleCloudRetailV2alphaSearchResponseFacetFacetValue {
   /** Interval value for a facet, such as [10, 20) for facet "price". */
   interval?: GoogleCloudRetailV2alphaInterval | undefined;
   /** Number of items that have this facet value. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type GoogleCloudRetailV2alphaSearchResponseFacetFacetValueList =
   Array<GoogleCloudRetailV2alphaSearchResponseFacetFacetValue>;
@@ -1218,9 +1218,9 @@ export interface GoogleCloudRetailV2alphaMerchantCenterAccountLinkMerchantCenter
   /** Merchant Center primary feed name. The name is used for the display purposes only. */
   primaryFeedName?: string | undefined;
   /** Merchant Center primary feed ID. Deprecated: use data_source_id instead. */
-  primaryFeedId?: string | undefined;
+  primaryFeedId?: bigint | undefined;
   /** AFM data source ID. */
-  dataSourceId?: string | undefined;
+  dataSourceId?: bigint | undefined;
 }
 export type GoogleCloudRetailV2alphaMerchantCenterAccountLinkMerchantCenterFeedFilterList =
   Array<GoogleCloudRetailV2alphaMerchantCenterAccountLinkMerchantCenterFeedFilter>;
@@ -1250,7 +1250,7 @@ export interface GoogleCloudRetailV2alphaMerchantCenterAccountLink {
   /** Output only. Immutable. MerchantCenterAccountLink identifier, which is the final component of name. This field is auto generated and follows the convention: `BranchId_MerchantCenterAccountId`. `projects/*\/locations/global/catalogs/default_catalog/merchantCenterAccountLinks/id_1`. */
   id?: string | undefined;
   /** Required. The linked [Merchant center account id](https://developers.google.com/shopping-content/guides/accountstatuses). The account must be a standalone account or a sub-account of a MCA. */
-  merchantCenterAccountId?: string | undefined;
+  merchantCenterAccountId?: bigint | undefined;
   /** Optional. An optional arbitrary string that could be used as a tag for tracking link source. */
   source?: string | undefined;
 }
@@ -1778,6 +1778,7 @@ export interface GoogleCloudRetailV2alphaBranchQualityMetric {
 }
 export type GoogleCloudRetailV2alphaBranchQualityMetricList =
   Array<GoogleCloudRetailV2alphaBranchQualityMetric>;
+export type LongMap = { [key: string]: bigint | undefined };
 export type GoogleCloudRetailV2alphaBranchProductCountStatisticScopeEnum =
   | "PRODUCT_COUNT_SCOPE_UNSPECIFIED"
   | "ALL_PRODUCTS"
@@ -1785,7 +1786,7 @@ export type GoogleCloudRetailV2alphaBranchProductCountStatisticScopeEnum =
 /** A statistic about the number of products in a branch. */
 export interface GoogleCloudRetailV2alphaBranchProductCountStatistic {
   /** The number of products in scope broken down into different groups. The key is a group representing a set of products, and the value is the number of products in that group. Note: keys in this map may change over time. Possible keys: * "primary-in-stock", products have Product.Type.PRIMARY type and Product.Availability.IN_STOCK availability. * "primary-out-of-stock", products have Product.Type.PRIMARY type and Product.Availability.OUT_OF_STOCK availability. * "primary-preorder", products have Product.Type.PRIMARY type and Product.Availability.PREORDER availability. * "primary-backorder", products have Product.Type.PRIMARY type and Product.Availability.BACKORDER availability. * "variant-in-stock", products have Product.Type.VARIANT type and Product.Availability.IN_STOCK availability. * "variant-out-of-stock", products have Product.Type.VARIANT type and Product.Availability.OUT_OF_STOCK availability. * "variant-preorder", products have Product.Type.VARIANT type and Product.Availability.PREORDER availability. * "variant-backorder", products have Product.Type.VARIANT type and Product.Availability.BACKORDER availability. * "price-discounted", products have [Product.price_info.price] < [Product.price_info.original_price]. */
-  counts?: StringMap | undefined;
+  counts?: LongMap | undefined;
   /** [ProductCountScope] of the [counts]. */
   scope?: GoogleCloudRetailV2alphaBranchProductCountStatisticScopeEnum | undefined;
 }
@@ -2089,9 +2090,9 @@ export interface ListProjectsLocationsCatalogsRequest {
 /** Merchant Center Feed filter criterion. */
 export interface GoogleCloudRetailV2alphaMerchantCenterFeedFilter {
   /** AFM data source ID. */
-  dataSourceId?: string | undefined;
+  dataSourceId?: bigint | undefined;
   /** Merchant Center primary feed ID. Deprecated: use data_source_id instead. */
-  primaryFeedId?: string | undefined;
+  primaryFeedId?: bigint | undefined;
   /** Merchant Center primary feed name. The name is used for the display purposes only. */
   primaryFeedName?: string | undefined;
 }
@@ -2110,7 +2111,7 @@ export interface GoogleCloudRetailV2alphaMerchantCenterLink {
   /** The branch ID (e.g. 0/1/2) within this catalog that products from merchant_center_account_id are streamed to. When updating this field, an empty value will use the currently configured default branch. However, changing the default branch later on won't change the linked branch here. A single branch ID can only have one linked Merchant Center account ID. */
   branchId?: string | undefined;
   /** Required. The linked [Merchant Center account ID](https://developers.google.com/shopping-content/guides/accountstatuses). The account must be a standalone account or a sub-account of a MCA. */
-  merchantCenterAccountId?: string | undefined;
+  merchantCenterAccountId?: bigint | undefined;
 }
 export type GoogleCloudRetailV2alphaMerchantCenterLinkList =
   Array<GoogleCloudRetailV2alphaMerchantCenterLink>;
@@ -2766,7 +2767,7 @@ export interface SearchProjectsLocationsCatalogsPlacementsRequest extends Google
 /** Information describing query expansion including whether expansion has occurred. */
 export interface GoogleCloudRetailV2alphaSearchResponseQueryExpansionInfo {
   /** Number of pinned results. This field will only be set when expansion happens and SearchRequest.QueryExpansionSpec.pin_unexpanded_results is set to true. */
-  pinnedResultCount?: string | undefined;
+  pinnedResultCount?: bigint | undefined;
   /** Bool describing whether query expansion has occurred. */
   expandedQuery?: boolean | undefined;
 }
@@ -3861,7 +3862,7 @@ export const getProjectsLocationsCatalogsBranches: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1472, __c46, 0) as any as S.Schema<GetProjectsLocationsCatalogsBranchesRequest>,
-  output: __S(1508, __c47, 4) as any as S.Schema<GoogleCloudRetailV2alphaBranch>,
+  output: __S(1509, __c47, 5) as any as S.Schema<GoogleCloudRetailV2alphaBranch>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5274,7 +5275,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userEvent: S.optional(S.String),
-          ets: S.optional(S.String),
+          ets: S.optional(S.BigInt.pipe(T.BigIntString())),
           uri: S.optional(S.String),
           prebuiltRule: S.optional(S.String),
           rawJson: S.optional(S.String),
@@ -5386,7 +5387,7 @@ function __c5(j: number): any {
           value: S.optional(S.String),
           maxValue: S.optional(S.Number),
           interval: S.optional(__S(2272, __c71, 0)),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2alphaSearchResponseFacetFacetValue" });
     case 1:
@@ -5906,8 +5907,8 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           primaryFeedName: S.optional(S.String),
-          primaryFeedId: S.optional(S.String),
-          dataSourceId: S.optional(S.String),
+          primaryFeedId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          dataSourceId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleCloudRetailV2alphaMerchantCenterAccountLinkMerchantCenterFeedFilter",
@@ -5925,7 +5926,7 @@ function __c17(j: number): any {
           feedLabel: S.optional(S.String),
           state: S.optional(S.String),
           id: S.optional(S.String),
-          merchantCenterAccountId: S.optional(S.String),
+          merchantCenterAccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           source: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2alphaMerchantCenterAccountLink" });
@@ -6599,15 +6600,17 @@ function __c47(j: number): any {
     case 1:
       return S.Array(__S(1504, __c47, 0));
     case 2:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          counts: S.optional(__S(256, __c8, 0)),
+          counts: S.optional(__S(1506, __c47, 2)),
           scope: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2alphaBranchProductCountStatistic" });
-    case 3:
-      return S.Array(__S(1506, __c47, 2));
     case 4:
+      return S.Array(__S(1507, __c47, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           lastProductImportTime: S.optional(S.String),
@@ -6615,7 +6618,7 @@ function __c47(j: number): any {
           displayName: S.optional(S.String),
           isDefault: S.optional(S.Boolean),
           qualityMetrics: S.optional(__S(1505, __c47, 1)),
-          productCountStats: S.optional(__S(1507, __c47, 3)),
+          productCountStats: S.optional(__S(1508, __c47, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2alphaBranch" });
   }
@@ -7221,8 +7224,8 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dataSourceId: S.optional(S.String),
-          primaryFeedId: S.optional(S.String),
+          dataSourceId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          primaryFeedId: S.optional(S.BigInt.pipe(T.BigIntString())),
           primaryFeedName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2alphaMerchantCenterFeedFilter" });
@@ -7236,7 +7239,7 @@ function __c74(j: number): any {
           feeds: S.optional(__S(2369, __c74, 1)),
           languageCode: S.optional(S.String),
           branchId: S.optional(S.String),
-          merchantCenterAccountId: S.optional(S.String),
+          merchantCenterAccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2alphaMerchantCenterLink" });
     case 3:
@@ -7282,7 +7285,7 @@ function __c75(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsCatalogsBranchesRequest" });
     case 1:
-      return S.Array(__S(1508, __c47, 4));
+      return S.Array(__S(1509, __c47, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8248,7 +8251,7 @@ function __c115(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          pinnedResultCount: S.optional(S.String),
+          pinnedResultCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           expandedQuery: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2alphaSearchResponseQueryExpansionInfo" });

@@ -160,7 +160,7 @@ export interface InstanceShape {
 }
 export interface EnsureBuildInstanceRequestExperimentalFeatures {
   shape?: InstanceShape | undefined;
-  cacheSizeMb?: string | undefined;
+  cacheSizeMb?: bigint | undefined;
   builderName?: string | undefined;
   sku?: string | undefined;
   /** Allows specifying a custom cache tag to allow sharing caches between differently named builders. */
@@ -201,7 +201,7 @@ export interface GetBuilderConfigurationRequest {
   /** Shape of the remote builder instance. Optional - overrides the default if given. */
   builderShape?: InstanceShape | undefined;
   /** If given, overrides the default cache volume size of the remote builder. Usable values are constrained by policy. */
-  cacheSizeMb?: string | undefined;
+  cacheSizeMb?: bigint | undefined;
   /** JSON serialized set of experimental values. Reach out to the Namespace team for more details. */
   experimental?: string | undefined;
 }
@@ -217,7 +217,7 @@ export interface GetBuilderConfigurationResponse {
   /** The instance shape (CPU, memory) of the builder. */
   shape?: InstanceShape | undefined;
   /** The size of the builder's cache volume in megabytes. */
-  cacheSizeMb: string;
+  cacheSizeMb: bigint;
   /** The endpoint to connect to (e.g. for the buildx remote driver). */
   buildkitEndpoint: string;
   /** The endpoint to connect to (e.g. for the buildx remote driver). Including protocol prefix (e.g. tcp:// ) and port (e.g. :443) */
@@ -242,9 +242,9 @@ export interface GetBuilderUsageRequest {
   periodEnd?: Date | undefined;
 }
 export interface GetBuilderUsageResponseUsage {
-  buildCount: string;
-  buildWallMinutes: string;
-  buildUnitMinutes: string;
+  buildCount: bigint;
+  buildWallMinutes: bigint;
+  buildUnitMinutes: bigint;
 }
 export interface GetBuilderUsageResponsePerDay {
   date?: Date | undefined;
@@ -460,7 +460,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           shape: S.optional(__S(18, __c2, 2)),
-          cacheSizeMb: S.optional(S.String),
+          cacheSizeMb: S.optional(S.BigInt.pipe(T.BigIntString())),
           builderName: S.optional(S.String),
           sku: S.optional(S.String),
           cacheIdentity: S.optional(S.String),
@@ -525,7 +525,7 @@ function __c3(j: number): any {
           returnNewCredentials: S.optional(S.Boolean),
           builderName: S.optional(S.String),
           builderShape: S.optional(__S(18, __c2, 2)),
-          cacheSizeMb: S.optional(S.String),
+          cacheSizeMb: S.optional(S.BigInt.pipe(T.BigIntString())),
           experimental: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -547,7 +547,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           shape: S.optional(__S(18, __c2, 2)),
-          cacheSizeMb: S.String.pipe(S.withDecodingDefaultKey("0")),
+          cacheSizeMb: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           buildkitEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
           fullBuildkitEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
           serverCaPem: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -582,9 +582,9 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          buildCount: S.String.pipe(S.withDecodingDefaultKey("0")),
-          buildWallMinutes: S.String.pipe(S.withDecodingDefaultKey("0")),
-          buildUnitMinutes: S.String.pipe(S.withDecodingDefaultKey("0")),
+          buildCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          buildWallMinutes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          buildUnitMinutes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetBuilderUsageResponseUsage" });
     case 3:

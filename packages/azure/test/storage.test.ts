@@ -462,7 +462,7 @@ describe("Storage errors", () => {
     const expected: Record<string, string> = {
       ContainerBeingDeleted: "StorageBeingDeleted",
       ConditionNotMet: "PreconditionFailed",
-      AuthorizationPermissionMismatch: "SchemaRegistryStorageAccessDenied",
+      AuthorizationPermissionMismatch: "StorageAuthorizationFailure",
       AuthenticationFailed: "StorageAuthenticationFailed",
     };
     expect(failureTag(exit)).toBe(expected[code] ?? code);

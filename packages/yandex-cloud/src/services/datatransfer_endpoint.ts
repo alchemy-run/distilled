@@ -47,7 +47,7 @@ export interface TLSMode {
 }
 export interface OnPremiseMysql {
   /** Port for the database connection */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** Identifier of the Yandex Cloud VPC subnetwork to user for accessing the database. If omitted, the server has to be accessible via Internet */
   subnetId?: string | undefined;
   /** List of host names of the MySQL server. Exactly one host is expected */
@@ -114,7 +114,7 @@ export interface MysqlSource {
 }
 export interface OnPremisePostgres {
   /** PG port. Will be used if the cluster ID is not specified. */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** Identifier of the Yandex Cloud VPC subnetwork to user for accessing the database. If omitted, the server has to be accessible via Internet */
   subnetId?: string | undefined;
   /** PG installation hosts */
@@ -182,7 +182,7 @@ export interface PostgresSource {
   /** List of tables which will not be transfered, formatted as `schemaname.tablename` If omitted or empty list is specified, all tables are replicated. Can contain schema_name.* patterns. */
   excludeTables?: StringList | undefined;
   /** Maximum WAL size held by the replication slot (API - in bytes, terraform - in gigabytes); Exceeding this limit will result in a replication failure and deletion of the replication slot. Default is 50 gigabytes */
-  slotByteLagLimit?: string | undefined;
+  slotByteLagLimit?: bigint | undefined;
   /** Name of the database schema in which auxiliary tables needed for the transfer will be created (__consumer_keeper, __data_transfer_mole_finder). Empty `service_schema` implies schema `public` */
   serviceSchema?: string | undefined;
   /** Will collapse pg_inherit table into one big table in replication process */
@@ -459,7 +459,7 @@ export interface DataTransformationOptions {
   /** Cloud function */
   cloudFunction?: string | undefined;
   /** Number of retries */
-  numberOfRetries?: string | undefined;
+  numberOfRetries?: bigint | undefined;
   /** Buffer size for function. Maximum 4 GB. Use value with units, i.e. 10 B, 20 kB, 2.0 MB, 30 MB, 1.0 GB */
   bufferSize?: string | undefined;
   /** Flush interval */
@@ -490,7 +490,7 @@ export interface OnPremiseMongo {
   /** Host names of the replica set */
   hosts?: StringList | undefined;
   /** TCP Port number */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** Replica set name */
   replicaSet?: string | undefined;
   /** TLS settings for the server connection. Empty implies plaintext connection */
@@ -546,8 +546,8 @@ export interface ClickhouseShard {
 export type ClickhouseShardList = Array<ClickhouseShard>;
 export interface OnPremiseClickhouse {
   shards?: ClickhouseShardList | undefined;
-  httpPort?: string | undefined;
-  nativePort?: string | undefined;
+  httpPort?: bigint | undefined;
+  nativePort?: bigint | undefined;
   /** TLS settings for server connection. Disabled by default */
   tlsMode?: TLSMode | undefined;
 }
@@ -794,6 +794,7 @@ export interface MongoTarget {
   /** List of security groups that the transfer associated with this endpoint should use */
   securityGroups?: StringList | undefined;
 }
+export type LongList = Array<bigint>;
 export type MetrikaStreamType =
   | "METRIKA_STREAM_TYPE_UNSPECIFIED"
   | "METRIKA_STREAM_TYPE_HITS"
@@ -810,7 +811,7 @@ export type MetrikaStreamList = Array<MetrikaStream>;
 /** Settings specific to the Yandex Metrika source endpoint */
 export interface MetrikaSource {
   /** Counter IDs */
-  counterIds?: StringList | undefined;
+  counterIds?: LongList | undefined;
   /** Authentication token */
   token?: Secret | undefined;
   /** Streams */
@@ -940,7 +941,7 @@ export interface ListEndpointsRequest {
   /** Identifier of the folder containing the endpoints to be listed. */
   folderId: string;
   /** The maximum number of endpoints to be sent in the response message. If the folder contains more endpoints than `page_size`, `next_page_token` will be included in the response message. Include it into the subsequent `ListEndpointRequest` to fetch the next page. Defaults to `100` if not specified. The maximum allowed value for this field is `1000`. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Opaque value identifying the endpoints page to be fetched. Should be empty in the first `ListEndpointsRequest`. Subsequent requests should have this field filled with the `next_page_token` from the previous `ListEndpointsResponse`. */
   pageToken?: string | undefined;
 }
@@ -1105,7 +1106,7 @@ function __c0(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           labels: S.optional(__S(64, __c2, 0)),
-          settings: S.optional(__S(144, __c4, 16)),
+          settings: S.optional(__S(145, __c4, 17)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1169,7 +1170,7 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           subnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           hosts: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
           tlsMode: S.optional(__S(68, __c2, 4)),
@@ -1296,7 +1297,9 @@ function __c2(j: number): any {
           password: S.optional(__S(72, __c2, 8).pipe(T.SensitiveValue({}))),
           includeTables: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
           excludeTables: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
-          slotByteLagLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          slotByteLagLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           serviceSchema: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           collapseInheritTable: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           objectTransferSettings: S.optional(__S(75, __c2, 11)),
@@ -1539,7 +1542,9 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cloudFunction: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          numberOfRetries: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          numberOfRetries: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           bufferSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           bufferFlushInterval: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           invocationTimeout: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
@@ -1562,7 +1567,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           hosts: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
-          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           replicaSet: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           tlsMode: S.optional(__S(68, __c2, 4)),
         }),
@@ -1624,8 +1629,10 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           shards: S.optional(__S(115, __c3, 19)).pipe(S.withDecodingDefaultKey([])),
-          httpPort: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          nativePort: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          httpPort: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          nativePort: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           tlsMode: S.optional(__S(68, __c2, 4)),
         }),
       ).annotate({ identifier: "OnPremiseClickhouse" });
@@ -1836,6 +1843,8 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "MongoTarget" });
     case 12:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String).pipe(
@@ -1844,17 +1853,17 @@ function __c4(j: number): any {
           columns: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "MetrikaStream" });
-    case 13:
-      return S.Array(__S(140, __c4, 12));
     case 14:
+      return S.Array(__S(141, __c4, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          counterIds: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
+          counterIds: S.optional(__S(140, __c4, 12)).pipe(S.withDecodingDefaultKey([])),
           token: S.optional(__S(72, __c2, 8)),
-          streams: S.optional(__S(141, __c4, 13)).pipe(S.withDecodingDefaultKey([])),
+          streams: S.optional(__S(142, __c4, 14)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "MetrikaSource" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           database: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
@@ -1872,7 +1881,7 @@ function __c4(j: number): any {
           ydbConnection: S.optional(__S(99, __c3, 3)),
         }),
       ).annotate({ identifier: "YDSTarget" });
-    case 16:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           mysqlSource: S.optional(__S(74, __c2, 10)),
@@ -1888,8 +1897,8 @@ function __c4(j: number): any {
           ydbTarget: S.optional(__S(131, __c4, 3)),
           kafkaTarget: S.optional(__S(138, __c4, 10)),
           mongoTarget: S.optional(__S(139, __c4, 11)),
-          metrikaSource: S.optional(__S(142, __c4, 14)),
-          ydsTarget: S.optional(__S(143, __c4, 15)),
+          metrikaSource: S.optional(__S(143, __c4, 15)),
+          ydsTarget: S.optional(__S(144, __c4, 16)),
         }),
       ).annotate({ identifier: "EndpointSettings" });
   }
@@ -1938,7 +1947,7 @@ function __c7(j: number): any {
           name: S.String.pipe(S.withDecodingDefaultKey("")),
           description: S.String.pipe(S.withDecodingDefaultKey("")),
           labels: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey({})),
-          settings: S.optional(__S(144, __c4, 16)),
+          settings: S.optional(__S(145, __c4, 17)),
         }),
       ).annotate({ identifier: "GetEndpointResponse" });
   }
@@ -1949,7 +1958,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1980,7 +1989,7 @@ function __c9(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           labels: S.optional(__S(64, __c2, 0)),
-          settings: S.optional(__S(144, __c4, 16)),
+          settings: S.optional(__S(145, __c4, 17)),
           updateMask: S.optional(S.String),
         }).pipe(
           T.Http({

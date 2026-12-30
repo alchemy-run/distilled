@@ -169,12 +169,12 @@ export interface GetBackupResponse {
   backupSettings?: BackupSettings | undefined;
   type: BackupType;
   /** size of backup in bytes. */
-  size: string;
+  size: bigint;
 }
 export interface ListBackupsRequest {
   folderId?: string | undefined;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `page_size`, the service returns a `next_page_token` that can be used to get the next page of results in subsequent ListBackups requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set `page_token` to the `next_page_token` returned by a previous ListBackups request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -196,7 +196,7 @@ export interface Backup {
   backupSettings?: BackupSettings | undefined;
   type: BackupType;
   /** size of backup in bytes. */
-  size: string;
+  size: bigint;
 }
 export type BackupList = Array<Backup>;
 export interface ListBackupsResponse {
@@ -208,7 +208,7 @@ export interface ListPathsRequest {
   /** Required. ID of the YDB backup. */
   backupId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `page_size`, the service returns a `next_page_token` that can be used to get the next page of results in subsequent ListPaths requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set `page_token` to the `next_page_token` returned by a previous ListPaths request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -443,7 +443,7 @@ function __c2(j: number): any {
           status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           backupSettings: S.optional(__S(40, __c2, 8)),
           type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetBackupResponse" });
   }
@@ -460,7 +460,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -488,7 +488,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           backupId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

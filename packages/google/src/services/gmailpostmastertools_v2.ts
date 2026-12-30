@@ -245,7 +245,7 @@ export interface StatisticValue {
   /** String value. */
   stringValue?: string | undefined;
   /** Integer value. */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** List of string values. */
   stringList?: StringList | undefined;
 }
@@ -1260,7 +1260,7 @@ function __c10(j: number): any {
           floatValue: S.optional(S.Number),
           doubleValue: S.optional(S.Number),
           stringValue: S.optional(S.String),
-          intValue: S.optional(S.String),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           stringList: S.optional(__S(332, __c10, 12)),
         }),
       ).annotate({ identifier: "StatisticValue" });

@@ -2868,7 +2868,7 @@ export interface GoldengateDeploymentProperties {
     | (string & {})
     | undefined;
   /** Output only. The storage utilization in bytes of the GoldengateDeployment. */
-  storageUtilizationBytes?: string | undefined;
+  storageUtilizationBytes?: bigint | undefined;
   /** Output only. The time ogg version supported until of the GoldengateDeployment. */
   oggVersionSupportEndTime?: string | undefined;
   /** Output only. The nsg ids of the GoldengateDeployment. */
@@ -9590,7 +9590,7 @@ function __c36(j: number): any {
           deploymentUrl: S.optional(S.String),
           publicIpAddress: S.optional(S.String),
           nextMaintenanceActionType: S.optional(S.String),
-          storageUtilizationBytes: S.optional(S.String),
+          storageUtilizationBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           oggVersionSupportEndTime: S.optional(S.String),
           nsgIds: S.optional(__S(3392, __c106, 0)),
           fqdn: S.optional(S.String),

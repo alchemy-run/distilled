@@ -450,7 +450,7 @@ export interface Money {
   /** The three-letter currency code defined in ISO 4217. */
   currencyCode?: string | undefined;
   /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
+  units?: bigint | undefined;
   /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
   nanos?: number | undefined;
 }
@@ -895,7 +895,7 @@ export interface Dimensions {
 /** Insights and statistics for the media item. */
 export interface MediaInsights {
   /** Output only. The number of times the media item has been viewed. */
-  viewCount?: string | undefined;
+  viewCount?: bigint | undefined;
 }
 /** Attribution information for customer media items, such as the contributor's name and profile picture. */
 export interface Attribution {
@@ -4213,7 +4213,7 @@ export interface FollowersMetadata {
   /** The resource name for this. accounts/{account_id}/locations/{location_id}/followers/metadata */
   name?: string | undefined;
   /** Total number of followers for the location. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export interface GetNotificationsAccountsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -4865,7 +4865,7 @@ export interface DimensionalMetricValue {
   /** The dimension for the value. */
   timeDimension?: TimeDimension | undefined;
   /** The value. If no value is set, then the requested data is missing. */
-  value?: string | undefined;
+  value?: bigint | undefined;
 }
 export type DimensionalMetricValueList = Array<DimensionalMetricValue>;
 /** A value for a single Metric from a starting time. */
@@ -4895,7 +4895,7 @@ export interface RegionCount {
   /** Human-readable label for the region. */
   label?: string | undefined;
   /** Number of driving-direction requests from this region. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type RegionCountList = Array<RegionCount>;
 /** Top regions where driving-direction requests originated from. */
@@ -6998,7 +6998,7 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          viewCount: S.optional(S.String),
+          viewCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MediaInsights" });
     case 3:
@@ -8631,7 +8631,7 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "FollowersMetadata" });
   }
@@ -9257,7 +9257,7 @@ function __c81(j: number): any {
       return S.suspend(() =>
         S.Struct({
           currencyCode: S.optional(S.String),
-          units: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
           nanos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Money" });
@@ -9835,7 +9835,7 @@ function __c98(j: number): any {
         S.Struct({
           latlng: S.optional(__S(2656, __c83, 0)),
           label: S.optional(S.String),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RegionCount" });
     case 6:
@@ -9906,7 +9906,7 @@ function __c99(j: number): any {
         S.Struct({
           metricOption: S.optional(S.String),
           timeDimension: S.optional(__S(3172, __c99, 4)),
-          value: S.optional(S.String),
+          value: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DimensionalMetricValue" });
     case 6:

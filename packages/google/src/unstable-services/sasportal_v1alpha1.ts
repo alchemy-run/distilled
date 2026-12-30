@@ -794,7 +794,7 @@ export interface SasPortalOrganization {
   /** Name of organization */
   displayName?: string | undefined;
   /** Id of organization */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 export type SasPortalOrganizationList = Array<SasPortalOrganization>;
 /** Response for [ListLegacyOrganizations]. [spectrum.sas.portal.v1alpha1.Provisioning.ListLegacyOrganizations]. */
@@ -889,7 +889,7 @@ export interface ListNodesNodesNodesRequest {
 /** Request for [MigrateOrganization]. [spectrum.sas.portal.v1alpha1.Provisioning.MigrateOrganization]. GCP Project, Organization Info, and caller's GAIA ID should be retrieved from the RPC handler, and used to check authorization on SAS Portal organization and to create GCP Projects. */
 export interface SasPortalMigrateOrganizationRequest {
   /** Required. Id of the SAS organization to be migrated. */
-  organizationId?: string | undefined;
+  organizationId?: bigint | undefined;
 }
 export interface MigrateOrganizationCustomersRequest extends SasPortalMigrateOrganizationRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1047,7 +1047,7 @@ export interface SasPortalProvisionDeploymentRequest {
   /** Optional. If this field is set, and a new SAS Portal Deployment needs to be created, its display name will be set to the value of this field. */
   newDeploymentDisplayName?: string | undefined;
   /** Optional. If this field is set then a new deployment will be created under the organization specified by this id. */
-  organizationId?: string | undefined;
+  organizationId?: bigint | undefined;
 }
 export interface ProvisionDeploymentCustomersRequest extends SasPortalProvisionDeploymentRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3972,7 +3972,7 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SasPortalOrganization" });
     case 2:
@@ -4286,7 +4286,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          organizationId: S.optional(S.String),
+          organizationId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SasPortalMigrateOrganizationRequest" });
     case 1:
@@ -4677,7 +4677,7 @@ function __c81(j: number): any {
         S.Struct({
           newOrganizationDisplayName: S.optional(S.String),
           newDeploymentDisplayName: S.optional(S.String),
-          organizationId: S.optional(S.String),
+          organizationId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SasPortalProvisionDeploymentRequest" });
     case 1:

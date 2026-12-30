@@ -119,7 +119,7 @@ export interface GetApplicationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** ID of the application resource to be retrieved. */
-  applicationId: string;
+  applicationId: bigint;
 }
 export type StringList = Array<string>;
 /** Template for application transfer parameters. */
@@ -139,7 +139,7 @@ export interface Application {
   /** The application's name. */
   name?: string | undefined;
   /** The application's ID. Retrievable by using the [`applications.list()`](https://developers.google.com/workspace/admin/data-transfer/reference/rest/v1/applications/list) method. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Etag of the resource. */
   etag?: string | undefined;
 }
@@ -154,7 +154,7 @@ export interface ApplicationDataTransfer {
   /** The transfer parameters for the application. These parameters are used to select the data which will get transferred in context of this application. For more information about the specific values available for each application, see the [Transfer parameters](https://developers.google.com/workspace/admin/data-transfer/v1/parameters) reference. */
   applicationTransferParams?: ApplicationTransferParamList | undefined;
   /** The application's ID. */
-  applicationId?: string | undefined;
+  applicationId?: bigint | undefined;
   /** Read-only. Current status of transfer for this application. */
   applicationTransferStatus?: string | undefined;
 }
@@ -333,7 +333,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          applicationId: S.String.pipe(T.Label()),
+          applicationId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -367,7 +367,7 @@ function __c2(j: number): any {
           kind: S.optional(S.String),
           transferParams: S.optional(__S(6, __c1, 2)),
           name: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Application" });
@@ -396,7 +396,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           applicationTransferParams: S.optional(__S(6, __c1, 2)),
-          applicationId: S.optional(S.String),
+          applicationId: S.optional(S.BigInt.pipe(T.BigIntString())),
           applicationTransferStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApplicationDataTransfer" });

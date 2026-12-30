@@ -494,7 +494,7 @@ export interface QueryBuilderConfig {
   /** Required. The view/resource to query. For now only a single view/resource will be sent, but there are plans to allow multiple views in the future. Marking as repeated for that purpose. Example: - "projects/123/locations/global/buckets/456/views/_Default" - "projects/123/locations/global/metricBuckets/456/views/_Default" */
   resourceNames?: StringList | undefined;
   /** The limit to use for the query. This equates to the LIMIT clause in SQL. A limit of 0 will be treated as not enabled. */
-  limit?: string | undefined;
+  limit?: bigint | undefined;
 }
 /** Describes a query that can be run in Log Analytics. */
 export interface OpsAnalyticsQuery {
@@ -1933,7 +1933,7 @@ export interface LogEntrySourceLocation {
   /** Optional. Human-readable name of the function or method being invoked, with optional context such as the class or package name. This information may be used in contexts such as the logs viewer, where a file and line number are less meaningful. The format can vary by language. For example: qual.if.ied.Class.method (Java), dir/package.func (Go), function (Python). */
   function?: string | undefined;
   /** Optional. Line within the source file. 1-based; 0 indicates no line number available. */
-  line?: string | undefined;
+  line?: bigint | undefined;
 }
 /** An object representing a resource that can be used for monitoring, logging, billing, or other purposes. Examples include virtual machine instances, databases, and storage devices such as disks. The type field identifies a MonitoredResourceDescriptor object that describes the resource's schema. Information in the labels field identifies the actual resource and its attributes according to the schema. For example, a particular Compute Engine VM instance could be represented by the following object, because the MonitoredResourceDescriptor for "gce_instance" has labels "project_id", "instance_id" and "zone": { "type": "gce_instance", "labels": { "project_id": "my-project", "instance_id": "12345678901234", "zone": "us-central1-a" }} */
 export interface MonitoredResource {
@@ -1967,7 +1967,7 @@ export interface LogSplit {
 /** A common proto for logging HTTP requests. Only contains semantics defined by the HTTP specification. Product-specific logging information MUST be defined in a separate message. */
 export interface HttpRequest {
   /** The size of the HTTP response message sent back to the client, in bytes, including the response headers and the response body. */
-  responseSize?: string | undefined;
+  responseSize?: bigint | undefined;
   /** The request method. Examples: "GET", "HEAD", "PUT", "POST". */
   requestMethod?: string | undefined;
   /** Whether or not the response was validated with the origin server before being served from cache. This field is only meaningful if cache_hit is True. */
@@ -1981,13 +1981,13 @@ export interface HttpRequest {
   /** The scheme (http, https), the host name, the path and the query portion of the URL that was requested. Example: "http://example.com/some/info?color=red". */
   requestUrl?: string | undefined;
   /** The size of the HTTP request message in bytes, including the request headers and the request body. */
-  requestSize?: string | undefined;
+  requestSize?: bigint | undefined;
   /** Whether or not a cache lookup was attempted. */
   cacheLookup?: boolean | undefined;
   /** The response code indicating the status of response. Examples: 200, 404. */
   status?: number | undefined;
   /** The number of HTTP response bytes inserted into cache. Set only when a cache fill was attempted. */
-  cacheFillBytes?: string | undefined;
+  cacheFillBytes?: bigint | undefined;
   /** Whether or not an entity was served from cache (with or without validation). */
   cacheHit?: boolean | undefined;
   /** The user agent sent by the client. Example: "Mozilla/4.0 (compatible; MSIE 6.0; Windows 98; Q312461; .NET CLR 1.0.3705)". */
@@ -9761,7 +9761,7 @@ function __c78(j: number): any {
         S.Struct({
           file: S.optional(S.String),
           function: S.optional(S.String),
-          line: S.optional(S.String),
+          line: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "LogEntrySourceLocation" });
     case 5:
@@ -9797,17 +9797,17 @@ function __c78(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          responseSize: S.optional(S.String),
+          responseSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           requestMethod: S.optional(S.String),
           cacheValidatedWithOriginServer: S.optional(S.Boolean),
           referer: S.optional(S.String),
           latency: S.optional(S.String),
           remoteIp: S.optional(S.String),
           requestUrl: S.optional(S.String),
-          requestSize: S.optional(S.String),
+          requestSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           cacheLookup: S.optional(S.Boolean),
           status: S.optional(S.Number),
-          cacheFillBytes: S.optional(S.String),
+          cacheFillBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           cacheHit: S.optional(S.Boolean),
           userAgent: S.optional(S.String),
           protocol: S.optional(S.String),
@@ -10767,7 +10767,7 @@ function __c121(j: number): any {
           filter: S.optional(__S(1946, __c121, 10)),
           searchTerm: S.optional(S.String),
           resourceNames: S.optional(__S(16, __c1, 0)),
-          limit: S.optional(S.String),
+          limit: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "QueryBuilderConfig" });
     case 12:

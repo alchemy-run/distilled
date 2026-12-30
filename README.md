@@ -20,6 +20,8 @@ Browse the SDKs at [distilled.cloud](https://distilled.cloud).
 > distilled is in release candidates (`1.0.0-rc.*`). A release can still
 > change a public type. A breaking commit has `!` in its title.
 
+Each SDK supports only the latest version of its provider's API.
+
 ## Install
 
 Install the provider's package and `effect`:

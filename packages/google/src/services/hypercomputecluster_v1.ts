@@ -184,9 +184,9 @@ export interface ExistingBucketConfig {
 /** When set in a StorageResourceConfig, indicates that a new [Managed Lustre](https://cloud.google.com/products/managed-lustre) instance should be created. */
 export interface NewLustreConfig {
   /** Required. Immutable. Storage capacity of the instance in gibibytes (GiB). Allowed values are between 18000 and 7632000. */
-  capacityGb?: string | undefined;
+  capacityGb?: bigint | undefined;
   /** Optional. Immutable. Throughput of the instance in MB/s/TiB. Valid values are 125, 250, 500, 1000. See [Performance tiers and maximum storage capacities](https://cloud.google.com/managed-lustre/docs/create-instance#performance-tiers) for more information. */
-  perUnitStorageThroughput?: string | undefined;
+  perUnitStorageThroughput?: bigint | undefined;
   /** Optional. Immutable. Description of the Managed Lustre instance. Maximum of 2048 characters. */
   description?: string | undefined;
   /** Required. Immutable. Name of the Managed Lustre instance to create, in the format `projects/{project}/locations/{location}/instances/{instance}` */
@@ -198,7 +198,7 @@ export type NewFilestoreConfigProtocolEnum = "PROTOCOL_UNSPECIFIED" | "NFSV3" | 
 /** Message describing filestore configuration */
 export interface FileShareConfig {
   /** Required. Size of the filestore in GB. Must be between 1024 and 102400, and must meet scalability requirements described at https://cloud.google.com/filestore/docs/service-tiers. */
-  capacityGb?: string | undefined;
+  capacityGb?: bigint | undefined;
   /** Required. Filestore share location */
   fileShare?: string | undefined;
 }
@@ -310,7 +310,7 @@ export interface BootDisk {
   /** Optional. [Persistent disk type](https://cloud.google.com/compute/docs/disks#disk-types), in the format `projects/{project}/zones/{zone}/diskTypes/{disk_type}`. */
   type?: string | undefined;
   /** Optional. The size of the disk in gigabytes (GB). */
-  sizeGb?: string | undefined;
+  sizeGb?: bigint | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
 /** When set in a SlurmNodeSet, indicates that the nodeset should be backed by Compute Engine VM instances. */
@@ -343,7 +343,7 @@ export interface SlurmNodeSet {
   /** Optional. If set, indicates that the nodeset should be backed by Compute Engine instances. */
   computeInstance?: ComputeInstanceSlurmNodeSet | undefined;
   /** Optional. Controls how many additional nodes a cluster can bring online to handle workloads. Set this value to enable dynamic node creation and limit the number of additional nodes the cluster can bring online. Leave empty if you do not want the cluster to create nodes dynamically, and instead rely only on static nodes. */
-  maxDynamicNodeCount?: string | undefined;
+  maxDynamicNodeCount?: bigint | undefined;
   /** Optional. Immutable. Service account to be used by instances in the nodeset. */
   serviceAccount?: ServiceAccount | undefined;
   /** Required. The ID for the nodeset, which allows it to be referenced by cluster partitions. The nodeset ID must start with a lowercase letter (`a`-`z`), use only lowercase letters or numbers, and contain up to 15 characters. For example, specify `nodeset001`. */
@@ -353,7 +353,7 @@ export interface SlurmNodeSet {
   /** Optional. How storage resources should be mounted on each compute node. */
   storageConfigs?: StorageConfigList | undefined;
   /** Optional. Number of nodes to be statically created for this nodeset. The cluster will attempt to ensure that at least this many nodes exist at all times. */
-  staticNodeCount?: string | undefined;
+  staticNodeCount?: bigint | undefined;
 }
 export type SlurmNodeSetList = Array<SlurmNodeSet>;
 /** Details about a Compute Engine [instance](https://cloud.google.com/compute/docs/instances). */
@@ -383,7 +383,7 @@ export interface SlurmLoginNodes {
   /** Required. Name of the Compute Engine [machine type](https://cloud.google.com/compute/docs/machine-resource) to use for login nodes, e.g. `n2-standard-2`. */
   machineType?: string | undefined;
   /** Required. Number of login node instances to create. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Optional. How storage resources should be mounted on each login node. */
   storageConfigs?: StorageConfigList | undefined;
 }
@@ -1132,8 +1132,8 @@ function __c12(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          capacityGb: S.optional(S.String),
-          perUnitStorageThroughput: S.optional(S.String),
+          capacityGb: S.optional(S.BigInt.pipe(T.BigIntString())),
+          perUnitStorageThroughput: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
           lustre: S.optional(S.String),
           filesystem: S.optional(S.String),
@@ -1142,7 +1142,7 @@ function __c12(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          capacityGb: S.optional(S.String),
+          capacityGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           fileShare: S.optional(S.String),
         }),
       ).annotate({ identifier: "FileShareConfig" });
@@ -1230,7 +1230,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          sizeGb: S.optional(S.String),
+          sizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BootDisk" });
     case 21:
@@ -1261,12 +1261,12 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           computeInstance: S.optional(__S(405, __c12, 21)),
-          maxDynamicNodeCount: S.optional(S.String),
+          maxDynamicNodeCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           serviceAccount: S.optional(__S(406, __c12, 22)),
           id: S.optional(S.String),
           computeId: S.optional(S.String),
           storageConfigs: S.optional(__S(408, __c12, 24)),
-          staticNodeCount: S.optional(S.String),
+          staticNodeCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SlurmNodeSet" });
     case 26:
@@ -1291,7 +1291,7 @@ function __c12(j: number): any {
           bootDisk: S.optional(__S(404, __c12, 20)),
           instances: S.optional(__S(412, __c12, 28)),
           machineType: S.optional(S.String),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           storageConfigs: S.optional(__S(408, __c12, 24)),
         }),
       ).annotate({ identifier: "SlurmLoginNodes" });

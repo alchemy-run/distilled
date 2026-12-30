@@ -536,7 +536,7 @@ export interface SqlSubOperationType {
 /** Backup context. */
 export interface BackupContext {
   /** The identifier of the backup. */
-  backupId?: string | undefined;
+  backupId?: bigint | undefined;
   /** The name of the backup. Format: projects/{project}/backups/{backup} */
   name?: string | undefined;
   /** This is always `sql#backupContext`. */
@@ -695,14 +695,14 @@ export interface BinLogCoordinates {
   /** This is always `sql#binLogCoordinates`. */
   kind?: string | undefined;
   /** Position (offset) within the binary log file. */
-  binLogPosition?: string | undefined;
+  binLogPosition?: bigint | undefined;
 }
 /** Database instance clone context. */
 export interface CloneContext {
   /** Optional. The project ID of the destination project where the cloned instance will be created. To perform a cross-project clone, this field is required. If not specified, the clone is created in the same project as the source instance. */
   destinationProject?: string | undefined;
   /** Reserved for future use. */
-  pitrTimestampMs?: string | undefined;
+  pitrTimestampMs?: bigint | undefined;
   /** Optional. Copy clone and point-in-time recovery clone of an instance to the specified zone. If no zone is specified, clone to the same primary zone as the source instance. This field applies to all DB types. */
   preferredZone?: string | undefined;
   /** Binary log coordinates, if specified, identify the position up to which the source instance is cloned. If not specified, the source instance is cloned up to the most recent binary log coordinates. */
@@ -1692,11 +1692,11 @@ export interface Settings {
   /** The location preference settings. This allows the instance to be located as near as possible to either an App Engine app or Compute Engine zone for better performance. App Engine co-location was only applicable to First Generation instances. */
   locationPreference?: LocationPreference | undefined;
   /** Optional. Provisioned throughput measured in MiB per second for the data disk. This field is only used for hyperdisk-balanced disk types. */
-  dataDiskProvisionedThroughput?: string | undefined;
+  dataDiskProvisionedThroughput?: bigint | undefined;
   /** The local user password validation policy of the instance for PostgreSQL and MySQL. For SQL Server, see `sql_server_password_validation_policy`. */
   passwordValidationPolicy?: PasswordValidationPolicy | undefined;
   /** The version of instance settings. This is a required field for update method to make sure concurrent updates are handled properly. During update, use the most recent settingsVersion value for this instance and do not try to update this value. */
-  settingsVersion?: string | undefined;
+  settingsVersion?: bigint | undefined;
   /** Optional. By default, Cloud SQL instances have schema extraction disabled for Dataplex. When this parameter is set to true, schema extraction for Dataplex on Cloud SQL instances is activated. */
   enableDataplexIntegration?: boolean | undefined;
   /** This parameter controls whether to allow using ExecuteSql API to connect to the instance. Not allowed by default. */
@@ -1716,7 +1716,7 @@ export interface Settings {
   /** The type of data disk: `PD_SSD` (default) or `PD_HDD`. Not used for First Generation instances. */
   dataDiskType?: SettingsDataDiskTypeEnum | (string & {}) | undefined;
   /** The maximum size to which storage capacity can be automatically increased. The default value is 0, which specifies that there is no limit. */
-  storageAutoResizeLimit?: string | undefined;
+  storageAutoResizeLimit?: bigint | undefined;
   /** Optional. Instance-level password validation policy configuration for SQL Server local logins. */
   sqlServerPasswordValidationPolicy?: SqlServerPasswordValidationPolicy | undefined;
   /** The settings for IP Management. This allows to enable or disable the instance IP and manage which external networks can connect to the instance. The IPv4 address cannot be disabled for Second Generation instances. */
@@ -1728,7 +1728,7 @@ export interface Settings {
   /** The pricing plan for this instance. This can be either `PER_USE` or `PACKAGE`. Only `PER_USE` is supported for Second Generation instances. */
   pricingPlan?: SettingsPricingPlanEnum | (string & {}) | undefined;
   /** The size of data disk, in GB. The data disk size minimum is 10GB. */
-  dataDiskSizeGb?: string | undefined;
+  dataDiskSizeGb?: bigint | undefined;
   /** Configuration specific to read replica instances. Indicates whether replication is enabled or not. WARNING: Changing this restarts the instance. */
   databaseReplicationEnabled?: boolean | undefined;
   /** Insights configuration, for now relevant only for Postgres. */
@@ -1762,7 +1762,7 @@ export interface Settings {
   /** Optional. The final backup configuration for the instance. */
   finalBackupConfig?: FinalBackupConfig | undefined;
   /** Optional. Provisioned number of I/O operations per second for the data disk. This field is only used for hyperdisk-balanced disk types. */
-  dataDiskProvisionedIops?: string | undefined;
+  dataDiskProvisionedIops?: bigint | undefined;
   /** Optional. Configuration value for recreation of replica after certain replication lag */
   replicationLagMaxSeconds?: number | undefined;
   /** Server timezone, relevant only for Cloud SQL for SQL Server. */
@@ -1801,7 +1801,7 @@ export interface MySqlReplicaConfiguration {
   /** The username for the replication connection. */
   username?: string | undefined;
   /** Interval in milliseconds between replication heartbeats. */
-  masterHeartbeatPeriod?: string | undefined;
+  masterHeartbeatPeriod?: bigint | undefined;
   /** PEM representation of the replica's x509 certificate. */
   clientCertificate?: string | undefined;
   /** PEM representation of the trusted CA's x509 certificate. */
@@ -1871,7 +1871,7 @@ export interface DatabaseInstance {
   /** Output only. Entries containing information about each read pool node of the read pool. */
   nodes?: PoolNodeConfigList | undefined;
   /** The current disk usage of the instance in bytes. This property has been deprecated. Use the "cloudsql.googleapis.com/database/disk/bytes_used" metric in Cloud Monitoring API instead. Please see [this announcement](https://groups.google.com/d/msg/google-cloud-sql-announce/I_7-F9EBhT0/BtvFtdFeAgAJ) for details. */
-  currentDiskSize?: string | undefined;
+  currentDiskSize?: bigint | undefined;
   /** This is always `sql#instance`. */
   kind?: string | undefined;
   /** Optional. Input only. Immutable. Tag keys and tag values that are bound to this instance. You must represent each item in the map as: `"" : ""`. For example, a single resource can have the following tags: ``` "123/environment": "production", "123/costCenter": "marketing", ``` For more information on tag creation and management, see https://cloud.google.com/resource-manager/docs/tags/tags-overview. */
@@ -1977,7 +1977,7 @@ export interface DatabaseInstance {
   /** If the instance state is SUSPENDED, the reason for the suspension. */
   suspensionReason?: DatabaseInstanceSuspensionReasonItemEnumList | undefined;
   /** The maximum disk size of the instance in bytes. */
-  maxDiskSize?: string | undefined;
+  maxDiskSize?: bigint | undefined;
   /** Output only. List all maintenance versions applicable on the instance */
   availableMaintenanceVersions?: StringList | undefined;
   /** Input only. Whether Cloud SQL is enabled to switch storing point-in-time recovery log files from a data disk to Cloud Storage. */
@@ -2071,9 +2071,9 @@ export interface Backup {
   /** Backup expiration time. A UTC timestamp of when this backup expired. */
   expiryTime?: string | undefined;
   /** Output only. The maximum chargeable bytes for the backup. */
-  maxChargeableBytes?: string | undefined;
+  maxChargeableBytes?: bigint | undefined;
   /** Input only. The time-to-live (TTL) interval for this resource (in days). For example: ttlDays:7, means 7 days from the current time. The expiration time can't exceed 365 days from the time that the backup is created. */
-  ttlDays?: string | undefined;
+  ttlDays?: bigint | undefined;
   /** Output only. This is always `sql#backup`. */
   kind?: string | undefined;
   /** Output only. This status indicates whether the backup satisfies PZS. The status is reserved for future use. */
@@ -2262,7 +2262,7 @@ export interface DeleteBackupRunsRequest {
   /** Project ID of the project that contains the instance. */
   project: string;
   /** The ID of the backup run to delete. To find a backup run ID, use the [list](https://cloud.google.com/sql/docs/mysql/admin-api/rest/v1/backupRuns/list) method. */
-  id: string;
+  id: bigint;
 }
 export interface DeleteBlueGreenDeploymentsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2306,7 +2306,7 @@ export interface DeleteInstancesRequest {
   /** Optional. Final Backup expiration time. Timestamp in UTC of when this resource is considered expired. */
   finalBackupExpiryTime?: string | undefined;
   /** Optional. Retention period of the final backup. */
-  finalBackupTtlDays?: string | undefined;
+  finalBackupTtlDays?: bigint | undefined;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** Optional. Region of the Cloud SQL instance. */
@@ -2423,7 +2423,7 @@ export interface ExecuteSqlPayload {
   /** Optional. Name of the database on which the statement will be executed. For Postgres and SQL Server it's required, for MySQL it's optional. */
   database?: string | undefined;
   /** Optional. The maximum number of rows returned per SQL statement. */
-  rowLimit?: string | undefined;
+  rowLimit?: bigint | undefined;
   /** Optional. When set to `true`, the API caller identity associated with the request is used for database authentication. The API caller must be an IAM user in the database. */
   autoIamAuthn?: boolean | undefined;
   /** Required. SQL statements to run on the database. It can be a single statement or a sequence of statements separated by semicolons. */
@@ -2516,7 +2516,7 @@ export interface ExecuteSqlReadOnlyPayload {
   /** Optional. Name of the database on which the statement will be executed. For Postgres and SQL Server it's required, for MySQL it's optional. */
   database?: string | undefined;
   /** Optional. The maximum number of rows returned per SQL statement. */
-  rowLimit?: string | undefined;
+  rowLimit?: bigint | undefined;
   /** Optional. The name of an existing database user to connect to the database. When `auto_iam_authn` is set to true, this field is ignored and the API caller's IAM user is used. */
   user?: string | undefined;
   /** Optional. The resource name of the Secret Manager secret holding the password for the user to log into the database. The secret should be created using the regional endpoint (for API) or from the Regional Secrets page (for UI), and stored in the same region as the Cloud SQL instance. The expected resource name format is `projects/{project}/locations/{location}/secrets/{secret}/versions/{secret_version}`. This field is used together with the `user` field. The secret resource name will not be stored. */
@@ -2565,7 +2565,7 @@ export interface ExportInstancesRequest extends InstancesExportRequest {
 /** Database instance failover context. */
 export interface FailoverContext {
   /** The current settings version of this instance. Request will be rejected if this version doesn't match the current settings version. */
-  settingsVersion?: string | undefined;
+  settingsVersion?: bigint | undefined;
   /** This is always `sql#failoverContext`. */
   kind?: string | undefined;
 }
@@ -2622,7 +2622,7 @@ export interface GetBackupRunsRequest {
   /** Project ID of the project that contains the instance. */
   project: string;
   /** The ID of this backup run. */
-  id: string;
+  id: bigint;
 }
 export type BackupRunStatusEnum =
   | "SQL_BACKUP_RUN_STATUS_UNSPECIFIED"
@@ -2717,13 +2717,13 @@ export interface BackupRun {
   /** The URI of this resource. */
   selfLink?: string | undefined;
   /** The identifier for this backup run. Unique only for a specific Cloud SQL instance. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Specifies the kind of backup, PHYSICAL or DEFAULT_SNAPSHOT. */
   backupKind?: BackupRunBackupKindEnum | (string & {}) | undefined;
   /** Backup time zone to prevent restores to an instance with a different time zone. Now relevant only for SQL Server. */
   timeZone?: string | undefined;
   /** Output only. The maximum chargeable bytes for the backup. */
-  maxChargeableBytes?: string | undefined;
+  maxChargeableBytes?: bigint | undefined;
   /** The start time of the backup window during which this the backup was attempted in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. */
   windowStartTime?: string | undefined;
   /** Encryption configuration specific to a backup. */
@@ -2809,7 +2809,7 @@ export interface GetDiskShrinkConfigProjectsInstancesRequest {
 /** Instance get disk shrink config response. */
 export interface SqlInstancesGetDiskShrinkConfigResponse {
   /** The minimum size to which a disk can be shrunk in GigaBytes. */
-  minimalTargetSizeGb?: string | undefined;
+  minimalTargetSizeGb?: bigint | undefined;
   /** This is always `sql#getDiskShrinkConfig`. */
   kind?: string | undefined;
   /** Additional message to customers. */
@@ -3227,6 +3227,7 @@ export type FlagTypeEnum =
   | "MYSQL_TIMEZONE_OFFSET"
   | "FLOAT"
   | "REPEATED_STRING";
+export type LongList = Array<bigint>;
 export type FlagAppliesToItemEnum =
   | "SQL_DATABASE_VERSION_UNSPECIFIED"
   | "MYSQL_5_1"
@@ -3288,17 +3289,17 @@ export type FlagAppliesToItemEnumList = Array<FlagAppliesToItemEnum>;
 /** A flag resource. */
 export interface Flag {
   /** For `INTEGER` flags, the maximum allowed value. */
-  maxValue?: string | undefined;
+  maxValue?: bigint | undefined;
   /** Scope of flag. */
   flagScope?: FlagFlagScopeEnum | undefined;
   /** Recommended int value in integer format for UI display. */
-  recommendedIntValue?: string | undefined;
+  recommendedIntValue?: bigint | undefined;
   /** Indicates whether changing this flag will trigger a database restart. Only applicable to Second Generation instances. */
   requiresRestart?: boolean | undefined;
   /** The type of the flag. Flags are typed to being `BOOLEAN`, `STRING`, `INTEGER` or `NONE`. `NONE` is used for flags that do not take a value, such as `skip_grant_tables`. */
   type?: FlagTypeEnum | undefined;
   /** Use this field if only certain integers are accepted. Can be combined with min_value and max_value to add additional values. */
-  allowedIntValues?: StringList | undefined;
+  allowedIntValues?: LongList | undefined;
   /** For `STRING` flags, a list of strings that the value can be set to. */
   allowedStringValues?: StringList | undefined;
   /** This is always `sql#flag`. */
@@ -3312,7 +3313,7 @@ export interface Flag {
   /** This is the name of the flag. Flag names always use underscores, not hyphens, for example: `max_allowed_packet` */
   name?: string | undefined;
   /** For `INTEGER` flags, the minimum allowed value. */
-  minValue?: string | undefined;
+  minValue?: bigint | undefined;
 }
 export type FlagList = Array<Flag>;
 /** Flags list response. */
@@ -3435,7 +3436,7 @@ export interface ListTiersRequest {
 /** A Google Cloud SQL service tier resource. */
 export interface Tier {
   /** The maximum RAM usage of this tier in bytes. */
-  RAM?: string | undefined;
+  RAM?: bigint | undefined;
   /** The applicable regions for this tier. */
   region?: StringList | undefined;
   /** An identifier for the machine type, for example, `db-custom-1-3840`. For related information, see [Pricing](/sql/pricing). */
@@ -3443,7 +3444,7 @@ export interface Tier {
   /** This is always `sql#tier`. */
   kind?: string | undefined;
   /** The maximum disk size of this tier in bytes. */
-  DiskQuota?: string | undefined;
+  DiskQuota?: bigint | undefined;
 }
 export type TierList = Array<Tier>;
 /** Tiers list response. */
@@ -3551,7 +3552,7 @@ export interface PatchInstancesRequest extends Omit<DatabaseInstance, "project">
 /** Perform disk shrink context. */
 export interface PerformDiskShrinkContext {
   /** The target disk shrink size in GigaBytes. */
-  targetSizeGb?: string | undefined;
+  targetSizeGb?: bigint | undefined;
 }
 export interface PerformDiskShrinkProjectsInstancesRequest extends PerformDiskShrinkContext {
   /** Selector specifying which fields to include in a partial response. */
@@ -3750,7 +3751,7 @@ export interface RestartInstancesRequest {
 /** Database instance restore from backup context. Backup context contains source instance id and project id. */
 export interface RestoreBackupContext {
   /** The ID of the backup run to restore from. */
-  backupRunId?: string | undefined;
+  backupRunId?: bigint | undefined;
   /** The ID of the instance that the backup was taken from. */
   instanceId?: string | undefined;
   /** This is always `sql#restoreBackupContext`. */
@@ -5223,7 +5224,7 @@ export const listFlags: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2016, __c63, 0) as any as S.Schema<ListFlagsRequest>,
-  output: __S(2019, __c63, 3) as any as S.Schema<FlagsListResponse>,
+  output: __S(2020, __c63, 4) as any as S.Schema<FlagsListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6155,14 +6156,14 @@ function __c1(j: number): any {
         S.Struct({
           binLogFileName: S.optional(S.String),
           kind: S.optional(S.String),
-          binLogPosition: S.optional(S.String),
+          binLogPosition: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BinLogCoordinates" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           destinationProject: S.optional(S.String),
-          pitrTimestampMs: S.optional(S.String),
+          pitrTimestampMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           preferredZone: S.optional(S.String),
           binLogCoordinates: S.optional(__S(32, __c1, 0)),
           destinationInstanceName: S.optional(S.String),
@@ -6768,9 +6769,9 @@ function __c12(j: number): any {
           authorizedGaeApplications: S.optional(__S(2688, __c84, 0)),
           autoUpgradeEnabled: S.optional(S.Boolean),
           locationPreference: S.optional(__S(370, __c11, 18)),
-          dataDiskProvisionedThroughput: S.optional(S.String),
+          dataDiskProvisionedThroughput: S.optional(S.BigInt.pipe(T.BigIntString())),
           passwordValidationPolicy: S.optional(__S(371, __c11, 19)),
-          settingsVersion: S.optional(S.String),
+          settingsVersion: S.optional(S.BigInt.pipe(T.BigIntString())),
           enableDataplexIntegration: S.optional(S.Boolean),
           dataApiAccess: S.optional(S.String),
           collation: S.optional(S.String),
@@ -6780,13 +6781,13 @@ function __c12(j: number): any {
           storageAutoResize: S.optional(S.Boolean),
           maintenanceWindow: S.optional(__S(377, __c11, 25)),
           dataDiskType: S.optional(S.String),
-          storageAutoResizeLimit: S.optional(S.String),
+          storageAutoResizeLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           sqlServerPasswordValidationPolicy: S.optional(__S(378, __c11, 26)),
           ipConfiguration: S.optional(__S(382, __c11, 30)),
           performanceCaptureConfig: S.optional(__S(383, __c11, 31)),
           entraidConfig: S.optional(__S(384, __c12, 0)),
           pricingPlan: S.optional(S.String),
-          dataDiskSizeGb: S.optional(S.String),
+          dataDiskSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           databaseReplicationEnabled: S.optional(S.Boolean),
           insightsConfig: S.optional(__S(385, __c12, 1)),
           edition: S.optional(S.String),
@@ -6803,7 +6804,7 @@ function __c12(j: number): any {
           kind: S.optional(S.String),
           readPoolAutoScaleConfig: S.optional(__S(395, __c12, 11)),
           finalBackupConfig: S.optional(__S(396, __c12, 12)),
-          dataDiskProvisionedIops: S.optional(S.String),
+          dataDiskProvisionedIops: S.optional(S.BigInt.pipe(T.BigIntString())),
           replicationLagMaxSeconds: S.optional(S.Number),
           timeZone: S.optional(S.String),
           msdtcRpcAuthMode: S.optional(S.String),
@@ -6824,7 +6825,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           username: S.optional(S.String),
-          masterHeartbeatPeriod: S.optional(S.String),
+          masterHeartbeatPeriod: S.optional(S.BigInt.pipe(T.BigIntString())),
           clientCertificate: S.optional(S.String),
           caCertificate: S.optional(S.String),
           clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -6861,7 +6862,7 @@ function __c12(j: number): any {
         S.Struct({
           gceZone: S.optional(S.String),
           nodes: S.optional(__S(355, __c11, 3)),
-          currentDiskSize: S.optional(S.String),
+          currentDiskSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
           tags: S.optional(__S(356, __c11, 4)),
           etag: S.optional(S.String),
@@ -6913,7 +6914,7 @@ function __c12(j: number): any {
           workloadReplayConfig: S.optional(__S(402, __c12, 18)),
           databaseCenterIntegrationEnabled: S.optional(S.Boolean),
           suspensionReason: S.optional(__S(160, __c5, 0)),
-          maxDiskSize: S.optional(S.String),
+          maxDiskSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           availableMaintenanceVersions: S.optional(__S(2688, __c84, 0)),
           switchTransactionLogsToCloudStorageEnabled: S.optional(S.Boolean),
         }),
@@ -6950,8 +6951,8 @@ function __c14(j: number): any {
           timeZone: S.optional(S.String),
           description: S.optional(S.String),
           expiryTime: S.optional(S.String),
-          maxChargeableBytes: S.optional(S.String),
-          ttlDays: S.optional(S.String),
+          maxChargeableBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          ttlDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
           satisfiesPzs: S.optional(S.Boolean),
           instanceSettings: S.optional(__S(403, __c12, 19)),
@@ -7119,7 +7120,7 @@ function __c19(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7197,7 +7198,7 @@ function __c23(j: number): any {
           finalBackupDescription: S.optional(S.String.pipe(T.Query())),
           enableFinalBackup: S.optional(S.Boolean.pipe(T.Query())),
           finalBackupExpiryTime: S.optional(S.String.pipe(T.Query())),
-          finalBackupTtlDays: S.optional(S.String.pipe(T.Query())),
+          finalBackupTtlDays: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -7350,7 +7351,7 @@ function __c28(j: number): any {
           passwordSecretVersion: S.optional(S.String),
           application: S.optional(S.String),
           database: S.optional(S.String),
-          rowLimit: S.optional(S.String),
+          rowLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           autoIamAuthn: S.optional(S.Boolean),
           sqlStatement: S.optional(S.String),
           partialResultMode: S.optional(S.String),
@@ -7460,7 +7461,7 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           database: S.optional(S.String),
-          rowLimit: S.optional(S.String),
+          rowLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           user: S.optional(S.String),
           passwordSecretVersion: S.optional(S.String),
           autoIamAuthn: S.optional(S.Boolean),
@@ -7529,7 +7530,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          settingsVersion: S.optional(S.String),
+          settingsVersion: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "FailoverContext" });
@@ -7616,7 +7617,7 @@ function __c35(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7642,10 +7643,10 @@ function __c36(j: number): any {
           enqueuedTime: S.optional(S.String),
           error: S.optional(__S(2720, __c85, 0)),
           selfLink: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           backupKind: S.optional(S.String),
           timeZone: S.optional(S.String),
-          maxChargeableBytes: S.optional(S.String),
+          maxChargeableBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           windowStartTime: S.optional(S.String),
           diskEncryptionConfiguration: S.optional(__S(289, __c9, 1)),
           endTime: S.optional(S.String),
@@ -7753,7 +7754,7 @@ function __c41(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          minimalTargetSizeGb: S.optional(S.String),
+          minimalTargetSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
           message: S.optional(S.String),
         }),
@@ -8305,29 +8306,31 @@ function __c63(j: number): any {
         ),
       ).annotate({ identifier: "ListFlagsRequest" });
     case 1:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          maxValue: S.optional(S.String),
+          maxValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           flagScope: S.optional(S.String),
-          recommendedIntValue: S.optional(S.String),
+          recommendedIntValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           requiresRestart: S.optional(S.Boolean),
           type: S.optional(S.String),
-          allowedIntValues: S.optional(__S(2688, __c84, 0)),
+          allowedIntValues: S.optional(__S(2017, __c63, 1)),
           allowedStringValues: S.optional(__S(2688, __c84, 0)),
           kind: S.optional(S.String),
           recommendedStringValue: S.optional(S.String),
           inBeta: S.optional(S.Boolean),
           appliesTo: S.optional(__S(160, __c5, 0)),
           name: S.optional(S.String),
-          minValue: S.optional(S.String),
+          minValue: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Flag" });
-    case 2:
-      return S.Array(__S(2017, __c63, 1));
     case 3:
+      return S.Array(__S(2018, __c63, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(2018, __c63, 2)),
+          items: S.optional(__S(2019, __c63, 3)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "FlagsListResponse" });
@@ -8545,11 +8548,11 @@ function __c72(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          RAM: S.optional(S.String),
+          RAM: S.optional(S.BigInt.pipe(T.BigIntString())),
           region: S.optional(__S(2688, __c84, 0)),
           tier: S.optional(S.String),
           kind: S.optional(S.String),
-          DiskQuota: S.optional(S.String),
+          DiskQuota: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Tier" });
     case 2:
@@ -8686,7 +8689,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          targetSizeGb: S.optional(S.String),
+          targetSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PerformDiskShrinkContext" });
     case 1:
@@ -9081,7 +9084,7 @@ function __c87(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          backupId: S.optional(S.String),
+          backupId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           kind: S.optional(S.String),
         }),
@@ -9277,7 +9280,7 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          backupRunId: S.optional(S.String),
+          backupRunId: S.optional(S.BigInt.pipe(T.BigIntString())),
           instanceId: S.optional(S.String),
           kind: S.optional(S.String),
           project: S.optional(S.String),

@@ -316,7 +316,7 @@ export type SpokeStateReasonCountStateReasonCodeEnum =
 /** The number of spokes in the hub that are inactive for this reason. */
 export interface SpokeStateReasonCount {
   /** Output only. The total number of spokes that are inactive for a particular reason and associated with a given hub. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Output only. The reason that a spoke is inactive. */
   stateReasonCode?: SpokeStateReasonCountStateReasonCodeEnum | (string & {}) | undefined;
 }
@@ -337,7 +337,7 @@ export interface SpokeStateCount {
   /** Output only. The state of the spokes. */
   state?: SpokeStateCountStateEnum | (string & {}) | undefined;
   /** Output only. The total number of spokes that are in this state and associated with a given hub. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type SpokeStateCountList = Array<SpokeStateCount>;
 export type SpokeTypeCountSpokeTypeEnum =
@@ -353,7 +353,7 @@ export interface SpokeTypeCount {
   /** Output only. The type of the spokes. */
   spokeType?: SpokeTypeCountSpokeTypeEnum | (string & {}) | undefined;
   /** Output only. The total number of spokes of this type that are associated with the hub. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type SpokeTypeCountList = Array<SpokeTypeCount>;
 /** Summarizes information about the spokes associated with a hub. The summary includes a count of spokes according to type and according to state. If any spokes are inactive, the summary also lists the reasons they are inactive, including a count for each reason. */
@@ -666,7 +666,7 @@ export type DestinationEndpointStateEnum = "STATE_UNSPECIFIED" | "VALID" | "INVA
 /** The metadata for a `DestinationEndpoint` resource. */
 export interface DestinationEndpoint {
   /** Required. The ASN of the remote IP prefix. */
-  asn?: string | undefined;
+  asn?: bigint | undefined;
   /** Output only. The state of the `DestinationEndpoint` resource. */
   state?: DestinationEndpointStateEnum | (string & {}) | undefined;
   /** Required. The CSP of the remote IP prefix. */
@@ -962,7 +962,7 @@ export interface PscConfig {
   /** Optional. ProducerInstanceLocation is used to specify which authorization mechanism to use to determine which projects the Producer instance can be within. */
   producerInstanceLocation?: PscConfigProducerInstanceLocationEnum | (string & {}) | undefined;
   /** Optional. Max number of PSC connections for this policy. */
-  limit?: string | undefined;
+  limit?: bigint | undefined;
   /** The resource paths of subnetworks to use for IP address management. Example: projects/{projectNumOrId}/regions/{region}/subnetworks/{resourceId}. */
   subnetworks?: StringList | undefined;
 }
@@ -1881,7 +1881,7 @@ export interface Route {
   /** An optional description of the route. */
   description?: string | undefined;
   /** Output only. The priority of this route. Priority is used to break ties in cases where a destination matches more than one route. In these cases the route with the lowest-numbered priority value wins. */
-  priority?: string | undefined;
+  priority?: bigint | undefined;
   /** The destination IP address range. */
   ipCidrRange?: string | undefined;
   /** Output only. The time the route was last updated. */
@@ -5948,7 +5948,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(S.String),
+          asn: S.optional(S.BigInt.pipe(T.BigIntString())),
           state: S.optional(S.String),
           csp: S.optional(S.String),
           updateTime: S.optional(S.String),
@@ -6212,7 +6212,7 @@ function __c31(j: number): any {
         S.Struct({
           allowedGoogleProducersResourceHierarchyLevel: S.optional(__S(1888, __c118, 0)),
           producerInstanceLocation: S.optional(S.String),
-          limit: S.optional(S.String),
+          limit: S.optional(S.BigInt.pipe(T.BigIntString())),
           subnetworks: S.optional(__S(1888, __c118, 0)),
         }),
       ).annotate({ identifier: "PscConfig" });
@@ -7251,7 +7251,7 @@ function __c75(j: number): any {
           location: S.optional(S.String),
           uid: S.optional(S.String),
           description: S.optional(S.String),
-          priority: S.optional(S.String),
+          priority: S.optional(S.BigInt.pipe(T.BigIntString())),
           ipCidrRange: S.optional(S.String),
           updateTime: S.optional(S.String),
           nextHopVpnTunnel: S.optional(__S(1201, __c75, 1)),
@@ -8550,7 +8550,7 @@ function __c131(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           stateReasonCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "SpokeStateReasonCount" });
@@ -8560,7 +8560,7 @@ function __c131(j: number): any {
       return S.suspend(() =>
         S.Struct({
           state: S.optional(S.String),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SpokeStateCount" });
     case 3:
@@ -8569,7 +8569,7 @@ function __c131(j: number): any {
       return S.suspend(() =>
         S.Struct({
           spokeType: S.optional(S.String),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SpokeTypeCount" });
     case 5:

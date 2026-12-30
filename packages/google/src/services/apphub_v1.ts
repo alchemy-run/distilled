@@ -655,7 +655,7 @@ export interface ExtendedMetadataSchema {
   /** Identifier. Resource name of the schema. Format: projects//locations//extendedMetadataSchemas/ */
   name?: string | undefined;
   /** Output only. The version of the schema. New versions are required to be backwards compatible. */
-  schemaVersion?: string | undefined;
+  schemaVersion?: bigint | undefined;
   /** Output only. The JSON schema as a string. */
   jsonSchema?: string | undefined;
 }
@@ -2291,7 +2291,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          schemaVersion: S.optional(S.String),
+          schemaVersion: S.optional(S.BigInt.pipe(T.BigIntString())),
           jsonSchema: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExtendedMetadataSchema" });

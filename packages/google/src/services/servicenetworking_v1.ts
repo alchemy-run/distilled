@@ -403,7 +403,7 @@ export interface GetServicesProjectsGlobalNetworksRequest {
 /** Cloud SQL configuration. */
 export interface CloudSQLConfig {
   /** Required. The project number of the Cloud SQL umbrella project. */
-  umbrellaProject?: string | undefined;
+  umbrellaProject?: bigint | undefined;
   /** Required. Peering service used for peering with the Cloud SQL project. */
   service?: string | undefined;
   /** Required. The name of the umbrella network in the Cloud SQL umbrella project. */
@@ -650,7 +650,7 @@ export interface UpdateServicesDnsRecordSetsRequest extends UpdateDnsRecordSetRe
 /** Represents a consumer project. */
 export interface ConsumerProject {
   /** Required. Project number of the consumer that is launching the service instance. It can own the network that is peered with Google or, be a service project in an XPN where the host project has the network. */
-  projectNum?: string | undefined;
+  projectNum?: bigint | undefined;
 }
 export interface SecondaryIpRange {
   /** Secondary IP CIDR range in `x.x.x.x/y` format. */
@@ -1567,7 +1567,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          umbrellaProject: S.optional(S.String),
+          umbrellaProject: S.optional(S.BigInt.pipe(T.BigIntString())),
           service: S.optional(S.String),
           umbrellaNetwork: S.optional(S.String),
         }),
@@ -1946,7 +1946,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectNum: S.optional(S.String),
+          projectNum: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ConsumerProject" });
     case 1:

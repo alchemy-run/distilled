@@ -151,7 +151,7 @@ export interface GetSubtitleResponse {
 }
 export interface ListSubtitlesRequest {
   /** The maximum number of subtitles to return per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for retrieving the next page of results. This token is obtained from the next_page_token field in the previous ListSubtitlesResponse. */
   pageToken?: string | undefined;
   /** ID of the video containing the subtitles to list. */
@@ -461,7 +461,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           videoId: S.optional(S.String.pipe(T.Query())),
         }).pipe(

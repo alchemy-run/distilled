@@ -51,7 +51,7 @@ const missingError = (name: string) =>
 /** The value of `name` from the fiber's `ConfigProvider`, or undefined when unset. */
 const lookup = (name: string): Effect.Effect<string | undefined, SourceError> =>
   Effect.flatMap(Effect.service(ConfigProvider.ConfigProvider), (provider) =>
-    Effect.map(provider.load([name]), (node) => (node?._tag === "Value" ? node.value : undefined)),
+    Effect.map(provider.load([name]), (node) => node?.value),
   );
 
 const required = (name: string): Effect.Effect<string, ConfigError | SourceError> =>

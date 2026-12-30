@@ -148,9 +148,9 @@ export interface ActivateSubscriptionsRequest {
 }
 export interface SubscriptionPlanCommitmentInterval {
   /** An annual commitment plan's interval's `startTime` in milliseconds using UNIX Epoch format. See an example Epoch converter. */
-  startTime?: string | undefined;
+  startTime?: bigint | undefined;
   /** An annual commitment plan's interval's `endTime` in milliseconds using the UNIX Epoch format. See an example Epoch converter. */
-  endTime?: string | undefined;
+  endTime?: bigint | undefined;
 }
 export interface SubscriptionPlan {
   /** The `isCommitmentPlan` property's boolean value identifies the plan as an annual commitment plan: - `true` -- The subscription's plan is an annual commitment plan. - `false` -- The plan is not an annual commitment plan. */
@@ -173,7 +173,7 @@ export interface SubscriptionTransferInfo {
   /** The `skuId` of the current resold subscription. This is populated only when the customer has a subscription with a legacy SKU and the subscription resource is populated with the `skuId` of the SKU recommended for the transfer. */
   currentLegacySkuId?: string | undefined;
   /** The time when transfer token or intent to transfer will expire. The time is in milliseconds using UNIX Epoch format. */
-  transferabilityExpirationTime?: string | undefined;
+  transferabilityExpirationTime?: bigint | undefined;
 }
 /** JSON template for subscription seats. */
 export interface Seats {
@@ -191,14 +191,14 @@ export interface SubscriptionTrialSettings {
   /** Determines if a subscription's plan is in a 30-day free trial or not: - `true` -- The plan is in trial. - `false` -- The plan is not in trial. */
   isInTrial?: boolean | undefined;
   /** Date when the trial ends. The value is in milliseconds using the UNIX Epoch format. See an example Epoch converter. */
-  trialEndTime?: string | undefined;
+  trialEndTime?: bigint | undefined;
 }
 /** JSON template for a subscription. */
 export interface Subscription {
   /** Primary domain name of the customer */
   customerDomain?: string | undefined;
   /** The `creationTime` property is the date when subscription was created. It is in milliseconds using the Epoch format. See an example Epoch converter. */
-  creationTime?: string | undefined;
+  creationTime?: bigint | undefined;
   /** The `plan` property is required. In this version of the API, the G Suite plans are the flexible plan, annual commitment plan, and the 30-day free trial plan. For more information about the API"s payment plans, see the API concepts. */
   plan?: SubscriptionPlan | undefined;
   /** This is an optional property. This purchase order (PO) information is for resellers to use for their company tracking usage. If a `purchaseOrderId` value is given it appears in the API responses and shows up in the invoice. The property accepts up to 80 plain text characters. */
@@ -1161,8 +1161,8 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
+          startTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          endTime: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SubscriptionPlanCommitmentInterval" });
     case 1:
@@ -1185,7 +1185,7 @@ function __c16(j: number): any {
         S.Struct({
           minimumTransferableSeats: S.optional(S.Number),
           currentLegacySkuId: S.optional(S.String),
-          transferabilityExpirationTime: S.optional(S.String),
+          transferabilityExpirationTime: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SubscriptionTransferInfo" });
     case 4:
@@ -1201,14 +1201,14 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           isInTrial: S.optional(S.Boolean),
-          trialEndTime: S.optional(S.String),
+          trialEndTime: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SubscriptionTrialSettings" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           customerDomain: S.optional(S.String),
-          creationTime: S.optional(S.String),
+          creationTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           plan: S.optional(__S(129, __c16, 1)),
           purchaseOrderId: S.optional(S.String),
           renewalSettings: S.optional(__S(130, __c16, 2)),

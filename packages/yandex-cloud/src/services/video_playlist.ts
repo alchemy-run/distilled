@@ -36,7 +36,7 @@ export interface PlaylistItem {
   /** Identifier of an episode included in the playlist. */
   episodeId?: string | undefined;
   /** Position of this item in the playlist sequence (zero-indexed). Determines the playback order of content in the playlist. */
-  position?: string | undefined;
+  position?: bigint | undefined;
 }
 export type PlaylistItemList = Array<PlaylistItem>;
 export interface CreatePlaylistRequest {
@@ -178,7 +178,7 @@ export interface ListPlaylistsRequest {
   /** ID of the channel containing the playlists to list. */
   channelId?: string | undefined;
   /** The maximum number of playlists to return per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for retrieving the next page of results. This token is obtained from the next_page_token field in the previous ListPlaylistsResponse. */
   pageToken?: string | undefined;
   /** Specifies the ordering of results. Format is "<field> <order>" (e.g., "createdAt desc"). Default: "id asc". Supported fields: ["id", "title", "createdAt", "updatedAt"]. Both snake_case and camelCase field names are supported. */
@@ -439,7 +439,7 @@ function __c2(j: number): any {
         S.Struct({
           videoId: S.optional(S.String),
           episodeId: S.optional(S.String),
-          position: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          position: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "PlaylistItem" });
     case 1:
@@ -556,7 +556,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           channelId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),

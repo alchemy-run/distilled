@@ -35,7 +35,7 @@ export interface AssertionConsumerServiceURL {
   /** The URL where SAML responses are sent. */
   url?: string | undefined;
   /** Optional index for the assertion consumer service. */
-  index?: string | undefined;
+  index?: bigint | undefined;
 }
 export type AssertionConsumerServiceURLList = Array<AssertionConsumerServiceURL>;
 /** Protocol bindings supported by the logout endpoint. */
@@ -62,6 +62,8 @@ export interface ServiceProvider {
   acsUrls?: AssertionConsumerServiceURLList | undefined;
   /** Single Logout Service URLs. */
   sloUrls?: SingleLogoutServiceURLList | undefined;
+  /** SP-initiated sign-on URL. */
+  signOnUrl?: string | undefined;
 }
 /** Signature modes for SAML messages. */
 export type SecuritySettingsSignatureMode =
@@ -113,6 +115,15 @@ export type GroupAttributeValue =
   | "ID"
   | "EXTERNAL_ID"
   | (string & {});
+export type StringList = Array<string>;
+/** Mapping of a group to SAML attribute values. */
+export interface GroupMappingEntry {
+  /** ID of the group. Subject IDs cannot contain whitespace or colons. */
+  groupId?: string | undefined;
+  /** Values provided to the application for the group. */
+  outputValues?: StringList | undefined;
+}
+export type GroupMappingEntryList = Array<GroupMappingEntry>;
 /** Group claims settings for SAML applications. */
 export interface GroupClaimsSettings {
   /** Distribution type for group claims. */
@@ -121,6 +132,8 @@ export interface GroupClaimsSettings {
   groupAttributeName?: string | undefined;
   /** Source of the group value provided to the application. */
   groupAttributeValue?: GroupAttributeValue | undefined;
+  /** Mapping of groups to SAML attribute values. */
+  mapping?: GroupMappingEntryList | undefined;
 }
 export interface CreateApplicationRequest {
   /** ID of the organization to create the application in. */
@@ -139,6 +152,10 @@ export interface CreateApplicationRequest {
   attributeMapping?: AttributeMappingSpec | undefined;
   /** Group claims settings for the SAML application. */
   groupClaimsSettings?: GroupClaimsSettings | undefined;
+  /** Whether the application is visible to assigned users in the My Applications portal. Default value: false. */
+  visibleInMyApps?: boolean | undefined;
+  /** Convenient name of the application. */
+  displayName?: string | undefined;
 }
 export type DocumentList = Array<unknown>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). The error model is designed to be: - Simple to use and understand for most users - Flexible enough to meet unexpected needs # Overview The `Status` message contains three pieces of data: error code, error message, and error details. The error code should be an enum value of [google.rpc.Code][google.rpc.Code], but it may accept additional error codes if needed. The error message should be a developer-facing English message that helps developers *understand* and *resolve* the error. If a localized user-facing error message is needed, put the localized message in the error details or localize it in the client. The optional error details may contain arbitrary information about the error. There is a predefined set of error detail types in the package `google.rpc` that can be used for common error conditions. # Language mapping The `Status` message is the logical representation of the error model, but it is not necessarily the actual wire format. When the `Status` message is exposed in different client libraries and different wire protocols, it can be mapped differently. For example, it will likely be mapped to some exceptions in Java, but more likely mapped to some error codes in C. # Other uses The error model and the `Status` message can be used in a variety of environments, either with or without APIs, to provide a consistent developer experience across different environments. Example uses of this error model include: - Partial errors. If a service needs to return partial errors to the client, it may embed the `Status` in the normal response to indicate the partial errors. - Workflow errors. A typical workflow has multiple steps. Each step may have a `Status` message for error reporting. - Batch operations. If a client uses batch request and batch response, the `Status` message should be used directly inside batch response, one for each error sub-response. - Asynchronous operations. If an API call embeds asynchronous operation results in its response, the status of those operations should be represented directly using the `Status` message. - Logging. If some API errors are stored in logs, the message `Status` could be used directly after any stripping needed for security/privacy reasons. */
@@ -206,12 +223,37 @@ export type ApplicationStatus =
   | "SUSPENDED"
   | "DELETING"
   | (string & {});
+/** Algorithms for encrypting SAML assertions. */
+export type ResponseEncryptionDataEncryptionAlgorithm =
+  | "DATA_ENCRYPTION_ALGORITHM_UNSPECIFIED"
+  | "AES_128_CBC"
+  | "AES_256_CBC"
+  | (string & {});
+/** Algorithms for encrypting the data encryption key. */
+export type ResponseEncryptionKeyEncryptionAlgorithm =
+  | "KEY_ENCRYPTION_ALGORITHM_UNSPECIFIED"
+  | "RSA_OAEP_SHA1"
+  | "RSA_OAEP_SHA256"
+  | (string & {});
+/** Settings for encrypting assertions in SAML responses. */
+export interface ResponseEncryption {
+  /** Whether to encrypt assertions in SAML responses. Disabled by default. */
+  requireResponseEncryption?: boolean | undefined;
+  /** ID of the service provider certificate uploaded for this application with type ENCRYPT_RESPONSE. Required when encryption is enabled. */
+  encryptionCertificateId?: string | undefined;
+  /** Algorithm for encrypting SAML assertions. Defaults to AES_128_CBC. */
+  dataEncryptionAlgorithm?: ResponseEncryptionDataEncryptionAlgorithm | undefined;
+  /** Algorithm for encrypting the data encryption key. Defaults to RSA_OAEP_SHA1. */
+  keyEncryptionAlgorithm?: ResponseEncryptionKeyEncryptionAlgorithm | undefined;
+}
 /** Security settings for SAML applications. */
 export interface SecuritySettings {
   /** Signature mode for SAML messages. */
   signatureMode?: SecuritySettingsSignatureMode | undefined;
   /** ID of the signature certificate to use. */
   signatureCertificateId?: string | undefined;
+  /** Settings for encrypting responses. */
+  responseEncryption?: ResponseEncryption | undefined;
 }
 /** NameID configuration for SAML applications. */
 export interface NameId {
@@ -265,12 +307,16 @@ export interface GetApplicationResponse {
   groupClaimsSettings?: GroupClaimsSettings | undefined;
   /** Identity provider metadata for the SAML application. */
   identityProviderMetadata?: IdentityProviderMetadata | undefined;
+  /** Whether the application is visible to assigned users in the My Applications portal. Default value: false. */
+  visibleInMyApps: boolean;
+  /** Convenient name of the application. */
+  displayName: string;
 }
 export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -300,7 +346,7 @@ export interface ListApplicationsRequest {
   /** ID of the organization to list applications in. */
   organizationId?: string | undefined;
   /** The maximum number of results per page to return. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for pagination. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. */
@@ -334,6 +380,10 @@ export interface Application {
   groupClaimsSettings?: GroupClaimsSettings | undefined;
   /** Identity provider metadata for the SAML application. */
   identityProviderMetadata?: IdentityProviderMetadata | undefined;
+  /** Whether the application is visible to assigned users in the My Applications portal. Default value: false. */
+  visibleInMyApps: boolean;
+  /** Convenient name of the application. */
+  displayName: string;
 }
 export type ApplicationList = Array<Application>;
 export interface ListApplicationsResponse {
@@ -346,7 +396,7 @@ export interface ListAssignmentsRequest {
   /** ID of the SAML application to list assignments for. */
   applicationId: string;
   /** The maximum number of results per page to return. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for pagination. */
   pageToken?: string | undefined;
 }
@@ -366,7 +416,7 @@ export interface ListOperationsRequest {
   /** ID of the SAML application to list operations for. */
   applicationId: string;
   /** The maximum number of results per page to return. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for pagination. */
   pageToken?: string | undefined;
 }
@@ -540,6 +590,10 @@ export interface UpdateApplicationRequest {
   attributeMapping?: AttributeMappingSpec | undefined;
   /** New group claims settings for the SAML application. */
   groupClaimsSettings?: GroupClaimsSettings | undefined;
+  /** Whether the application is visible to assigned users in the My Applications portal. Default value: false. */
+  visibleInMyApps?: boolean | undefined;
+  /** Convenient name of the application. */
+  displayName?: string | undefined;
 }
 export interface UpdateApplicationResponse {
   /** ID of the operation. */
@@ -908,7 +962,9 @@ function __c0(j: number): any {
           serviceProvider: S.optional(__S(53, __c3, 5)),
           securitySettings: S.optional(__S(0, __c0, 0)),
           attributeMapping: S.optional(__S(33, __c2, 1)),
-          groupClaimsSettings: S.optional(__S(56, __c3, 8)),
+          groupClaimsSettings: S.optional(__S(59, __c3, 11)),
+          visibleInMyApps: S.optional(S.Boolean),
+          displayName: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
@@ -974,7 +1030,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          index: S.optional(S.String),
+          index: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AssertionConsumerServiceURL" });
     case 2:
@@ -997,6 +1053,7 @@ function __c3(j: number): any {
           entityId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           acsUrls: S.optional(__S(50, __c3, 2)).pipe(S.withDecodingDefaultKey([])),
           sloUrls: S.optional(__S(52, __c3, 4)).pipe(S.withDecodingDefaultKey([])),
+          signOnUrl: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ServiceProvider" });
     case 6:
@@ -1009,6 +1066,17 @@ function __c3(j: number): any {
     case 7:
       return S.Array(__S(54, __c3, 6));
     case 8:
+      return S.Array(S.String);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          groupId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          outputValues: S.optional(__S(56, __c3, 8)).pipe(S.withDecodingDefaultKey([])),
+        }),
+      ).annotate({ identifier: "GroupMappingEntry" });
+    case 10:
+      return S.Array(__S(57, __c3, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           groupDistributionType: S.optional(S.String).pipe(
@@ -1018,6 +1086,7 @@ function __c3(j: number): any {
           groupAttributeValue: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("GROUP_ATTRIBUTE_VALUE_UNSPECIFIED"),
           ),
+          mapping: S.optional(__S(58, __c3, 10)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GroupClaimsSettings" });
   }
@@ -1094,9 +1163,11 @@ function __c7(j: number): any {
           description: S.optional(S.String),
           labels: S.optional(__S(48, __c3, 0)),
           serviceProvider: S.optional(__S(53, __c3, 5)),
-          securitySettings: S.optional(__S(176, __c11, 0)),
+          securitySettings: S.optional(__S(177, __c11, 1)),
           attributeMapping: S.optional(__S(33, __c2, 1)),
-          groupClaimsSettings: S.optional(__S(56, __c3, 8)),
+          groupClaimsSettings: S.optional(__S(59, __c3, 11)),
+          visibleInMyApps: S.optional(S.Boolean),
+          displayName: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -1189,10 +1260,12 @@ function __c10(j: number): any {
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
           serviceProvider: S.optional(__S(53, __c3, 5)),
-          securitySettings: S.optional(__S(176, __c11, 0)),
+          securitySettings: S.optional(__S(177, __c11, 1)),
           attributeMapping: S.optional(__S(161, __c10, 1)),
-          groupClaimsSettings: S.optional(__S(56, __c3, 8)),
+          groupClaimsSettings: S.optional(__S(59, __c3, 11)),
           identityProviderMetadata: S.optional(__S(162, __c10, 2)),
+          visibleInMyApps: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          displayName: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetApplicationResponse" });
   }
@@ -1202,10 +1275,24 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          requireResponseEncryption: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          encryptionCertificateId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          dataEncryptionAlgorithm: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("DATA_ENCRYPTION_ALGORITHM_UNSPECIFIED"),
+          ),
+          keyEncryptionAlgorithm: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("KEY_ENCRYPTION_ALGORITHM_UNSPECIFIED"),
+          ),
+        }),
+      ).annotate({ identifier: "ResponseEncryption" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           signatureMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("SIGNATURE_MODE_UNSPECIFIED"),
           ),
           signatureCertificateId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          responseEncryption: S.optional(__S(176, __c11, 0)),
         }),
       ).annotate({ identifier: "SecuritySettings" });
   }
@@ -1216,7 +1303,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1267,7 +1354,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organizationId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1296,7 +1383,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           applicationId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1334,7 +1421,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           applicationId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

@@ -201,7 +201,7 @@ export interface RegionsVersion {
 /** Configuration specific to discounted offers. */
 export interface OneTimeProductDiscountedOffer {
   /** Optional. The number of times this offer can be redeemed. If unset or set to 0, allows for unlimited offer redemptions. Otherwise must be a number between 1 and 50 inclusive. */
-  redemptionLimit?: string | undefined;
+  redemptionLimit?: bigint | undefined;
   /** Time when the offer will start being available. */
   startTime?: string | undefined;
   /** Time when the offer will stop being available. */
@@ -234,7 +234,7 @@ export interface OneTimeProductPreOrderOffer {
 /** Configuration specific to game reward offers. */
 export interface OneTimeProductGameRewardOffer {
   /** Optional. The number of times this offer can be redeemed. If unset or set to 0, allows for unlimited offer redemptions. Otherwise must be a number between 1 and 50 inclusive. */
-  redemptionLimit?: string | undefined;
+  redemptionLimit?: bigint | undefined;
 }
 /** Represents a custom tag specified for a product offer. */
 export interface OfferTag {
@@ -245,7 +245,7 @@ export type OfferTagList = Array<OfferTag>;
 /** Represents an amount of money with its currency type. */
 export interface Money {
   /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
+  units?: bigint | undefined;
   /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
   nanos?: number | undefined;
   /** The three-letter currency code defined in ISO 4217. */
@@ -758,7 +758,7 @@ export interface ExternallyHostedApk {
   /** The native code environments supported by this APK (optional). */
   nativeCodes?: StringList | undefined;
   /** The file size in bytes of this APK. */
-  fileSize?: string | undefined;
+  fileSize?: bigint | undefined;
   /** The icon image from the APK, as a base64 encoded byte array. */
   iconBase64?: string | undefined;
   /** The sha256 checksum of this APK, represented as a base64 encoded byte array. */
@@ -797,10 +797,11 @@ export interface Regions {
   /** Regions targeted by the recovery action. Region codes are ISO 3166 Alpha-2 country codes. For example, US stands for United States of America. See https://www.iso.org/iso-3166-country-codes.html for the complete list of country codes. */
   regionCode?: StringList | undefined;
 }
+export type LongList = Array<bigint>;
 /** Android api level targeting data for app recovery action targeting. */
 export interface AndroidSdks {
   /** Android api levels of devices targeted by recovery action. See https://developer.android.com/guide/topics/manifest/uses-sdk-element#ApiLevels for different api levels in android. */
-  sdkLevels?: StringList | undefined;
+  sdkLevels?: LongList | undefined;
 }
 /** Object representation to describe all set of users. */
 export interface AllUsers {
@@ -827,7 +828,7 @@ export interface AddTargetingApprecoveryRequest extends AddTargetingRequest {
   /** Required. Package name of the app for which recovery action is to be updated. */
   packageName: string;
   /** Required. ID corresponding to the app recovery action. */
-  appRecoveryId: string;
+  appRecoveryId: bigint;
 }
 /** Response message for AddTargeting. */
 export interface AddTargetingResponse {}
@@ -1311,9 +1312,9 @@ export interface BatchgetOrdersRequest {
 /** Details relating to any Play Points applied to an order. */
 export interface PointsDetails {
   /** The number of Play Points applied in this order. E.g. for a 100 points for $2 coupon, this is 100. For coupon stacked with base offer, this is the total points spent across both. */
-  pointsSpent?: string | undefined;
+  pointsSpent?: bigint | undefined;
   /** The percentage rate which the Play Points promotion reduces the cost by. E.g. for a 100 points for $2 coupon, this is 500,000. Since $2 has an estimate of 200 points, but the actual Points required, 100, is 50% of this, and 50% in micros is 500,000. Between 0 and 1,000,000. */
-  pointsDiscountRateMicros?: string | undefined;
+  pointsDiscountRateMicros?: bigint | undefined;
   /** ID unique to the play points offer in use for this order. */
   pointsOfferId?: string | undefined;
   /** The monetary value of a Play Points coupon. This is the discount the coupon provides, which may not be the total amount. Only set when Play Points coupons have been used. E.g. for a 100 points for $2 coupon, this is $2. */
@@ -1988,7 +1989,7 @@ export interface CancelApprecoveryRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. ID corresponding to the app recovery action. */
-  appRecoveryId: string;
+  appRecoveryId: bigint;
   /** Required. Package name of the app for which recovery action cancellation is requested. */
   packageName: string;
   /** Request body */
@@ -2155,9 +2156,9 @@ export type DeviceIdList = Array<DeviceId>;
 /** Conditions about a device's RAM capabilities. */
 export interface DeviceRam {
   /** Minimum RAM in bytes (bound included). */
-  minBytes?: string | undefined;
+  minBytes?: bigint | undefined;
   /** Maximum RAM in bytes (bound excluded). */
-  maxBytes?: string | undefined;
+  maxBytes?: bigint | undefined;
 }
 /** Representation of a System-on-Chip (SoC) of an Android device. Can be used to target S+ devices. */
 export interface SystemOnChip {
@@ -2215,7 +2216,7 @@ export type UserCountrySetList = Array<UserCountrySet>;
 /** Configuration describing device targeting criteria for the content of an app. */
 export interface DeviceTierConfig {
   /** Output only. The device tier config ID. */
-  deviceTierConfigId?: string | undefined;
+  deviceTierConfigId?: bigint | undefined;
   /** Definition of device groups for the app. */
   deviceGroups?: DeviceGroupList | undefined;
   /** Definition of the set of device tiers for the app. */
@@ -2239,14 +2240,14 @@ export interface RemoteInAppUpdate {
 /** Data format for a list of app versions. */
 export interface AppVersionList {
   /** List of app version codes. */
-  versionCodes?: StringList | undefined;
+  versionCodes?: LongList | undefined;
 }
 /** Data format for a continuous range of app versions. */
 export interface AppVersionRange {
   /** Lowest app version in the range, inclusive. */
-  versionCodeStart?: string | undefined;
+  versionCodeStart?: bigint | undefined;
   /** Highest app version in the range, inclusive. */
-  versionCodeEnd?: string | undefined;
+  versionCodeEnd?: bigint | undefined;
 }
 /** Targeting details for a recovery action such as regions, android sdk levels, app versions etc. */
 export interface Targeting {
@@ -2277,11 +2278,11 @@ export interface CreateApprecoveryRequest extends CreateDraftAppRecoveryRequest 
 /** Data related to the recovery action at bundle level. */
 export interface RemoteInAppUpdateDataPerBundle {
   /** Total number of devices which have been rescued. */
-  recoveredDeviceCount?: string | undefined;
+  recoveredDeviceCount?: bigint | undefined;
   /** Total number of devices affected by this recovery action associated with bundle of the app. */
-  totalDeviceCount?: string | undefined;
+  totalDeviceCount?: bigint | undefined;
   /** Version Code corresponding to the target bundle. */
-  versionCode?: string | undefined;
+  versionCode?: bigint | undefined;
 }
 export type RemoteInAppUpdateDataPerBundleList = Array<RemoteInAppUpdateDataPerBundle>;
 /** Data related to Remote In-App Update action such as recovered user count, affected user count etc. */
@@ -2311,7 +2312,7 @@ export interface AppRecoveryAction {
   /** The status of the recovery action. */
   status?: AppRecoveryActionStatusEnum | undefined;
   /** ID corresponding to the app recovery action. */
-  appRecoveryId?: string | undefined;
+  appRecoveryId?: bigint | undefined;
   /** Timestamp of when the developer last updated recovery action. In case the action is cancelled, it corresponds to cancellation time. It is always set after creation of the recovery action. */
   lastUpdateTime?: string | undefined;
 }
@@ -2379,7 +2380,7 @@ export interface TrackRelease {
   /** Restricts a release to a specific set of countries. Note this is only allowed to be set for inProgress releases in the production track. */
   countryTargeting?: CountryTargeting | undefined;
   /** Version codes of all APKs in the release. Must include version codes to retain from previous releases. */
-  versionCodes?: StringList | undefined;
+  versionCodes?: LongList | undefined;
   /** In-app update priority of the release. All newly added APKs in the release will be considered at this priority. Can take values in the range [0, 5], with 5 the highest priority. Defaults to 0. in_app_update_priority can not be updated once the release is rolled out. See https://developer.android.com/guide/playcore/in-app-updates. */
   inAppUpdatePriority?: number | undefined;
   /** A description of what is new in this release. */
@@ -2628,7 +2629,7 @@ export interface CreateSystemapksVariantsRequest extends Variant {
   /** Package name of the app. */
   packageName: string;
   /** The version code of the App Bundle. */
-  versionCode: string;
+  versionCode: bigint;
 }
 export type GrantList = Array<Grant>;
 export type UserDeveloperAccountPermissionsItemEnum =
@@ -2756,9 +2757,9 @@ export interface DeactivateOfferTargetingResponse {}
 /** A SubscriptionDeferralInfo contains the data needed to defer a subscription purchase to a future expiry time. */
 export interface SubscriptionDeferralInfo {
   /** The expected expiry time for the subscription. If the current expiry time for the subscription is not the value specified here, the deferral will not occur. */
-  expectedExpiryTimeMillis?: string | undefined;
+  expectedExpiryTimeMillis?: bigint | undefined;
   /** The desired next expiry time to assign to the subscription, in milliseconds since the Epoch. The given time must be later/greater than the current expiry time for the subscription. */
-  desiredExpiryTimeMillis?: string | undefined;
+  desiredExpiryTimeMillis?: bigint | undefined;
 }
 /** Request for the purchases.subscriptions.defer API. */
 export interface SubscriptionPurchasesDeferRequest {
@@ -2778,7 +2779,7 @@ export interface DeferPurchasesSubscriptionsRequest extends SubscriptionPurchase
 /** Response for the purchases.subscriptions.defer API. */
 export interface SubscriptionPurchasesDeferResponse {
   /** The new expiry time for the subscription in milliseconds since the Epoch. */
-  newExpiryTimeMillis?: string | undefined;
+  newExpiryTimeMillis?: bigint | undefined;
 }
 /** Deferral context of the purchases.subscriptionsv2.defer API. */
 export interface DeferralContext {
@@ -3000,7 +3001,7 @@ export interface DeployApprecoveryRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. ID corresponding to the app recovery action to deploy. */
-  appRecoveryId: string;
+  appRecoveryId: bigint;
   /** Required. Package name of the app for which recovery action is deployed. */
   packageName: string;
   /** Request body */
@@ -3027,7 +3028,7 @@ export interface DownloadSystemapksVariantsRequest {
   /** Package name of the app. */
   packageName: string;
   /** The version code of the App Bundle. */
-  versionCode: string;
+  versionCode: bigint;
 }
 export interface DownloadSystemapksVariantsResponse {}
 /** Reference to a private key hosted in developer-managed Google Cloud KMS. */
@@ -3089,7 +3090,7 @@ export interface GetApplicationsDeviceTierConfigsRequest {
   /** Package name of the app. */
   packageName: string;
   /** Required. Id of an existing device tier config. */
-  deviceTierConfigId: string;
+  deviceTierConfigId: bigint;
 }
 export interface GetAppstorecatalogRecentappviewsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3102,11 +3103,11 @@ export interface GetAppstorecatalogRecentappviewsRequest {
 /** Defines a range of SDK versions. A device is considered compatible uf its\ SDK version falls within the min_sdk_version and max_sdk_version range. */
 export interface CatalogSdkVersion {
   /** The minimum SDK version required for the app (inclusive). */
-  minSdkVersion?: string | undefined;
+  minSdkVersion?: bigint | undefined;
   /** The maximum SDK version required for the app (inclusive). */
-  maxSdkVersion?: string | undefined;
+  maxSdkVersion?: bigint | undefined;
   /** The target SDK version for the app. */
-  targetSdkVersion?: string | undefined;
+  targetSdkVersion?: bigint | undefined;
 }
 export type DeviceCompatibilityRequirementsSupportedScreensItemEnum =
   | "SCREEN_SIZE_UNSPECIFIED"
@@ -3185,7 +3186,7 @@ export type CompatibleScreenList = Array<CompatibleScreen>;
 /** Defines a set of device compatibility requirements for the app. A device must satisfy all of the requirements in a set to be considered compatible with the app. */
 export interface DeviceCompatibilityRequirements {
   /** Specifies the minimum smallest width required of the screen. */
-  requiresSmallestWidthDp?: string | undefined;
+  requiresSmallestWidthDp?: bigint | undefined;
   /** Defines a range of SDK versions that the app is compatible with. */
   sdkVersion?: CatalogSdkVersion | undefined;
   /** Required version of OpenGL ES. */
@@ -3246,7 +3247,7 @@ export type SocSelectorList = Array<SocSelector>;
 /** Defines a RAM selector for a device. */
 export interface RamSelector {
   /** This will match any device that has less than or equal ram_mb_less_than_or_equal mb of RAM. */
-  ramMbLessThanOrEqual?: string | undefined;
+  ramMbLessThanOrEqual?: bigint | undefined;
 }
 /** Defines a device selector for a device. A device is considered matched if it matches any of given the selectors. */
 export interface CatalogDeviceSelector {
@@ -3455,7 +3456,7 @@ export interface GetEditsExpansionfilesRequest {
 /** An expansion file. The resource for ExpansionFilesService. */
 export interface ExpansionFile {
   /** If set, this field indicates that this APK has an expansion file uploaded to it: this APK does not reference another APK's expansion file. The field's value is the size of the uploaded expansion file in bytes. */
-  fileSize?: string | undefined;
+  fileSize?: bigint | undefined;
   /** If set, this APK's expansion file references another APK's expansion file. The file_size field will not be set. */
   referencesVersion?: number | undefined;
 }
@@ -3661,7 +3662,7 @@ export interface GetPurchasesProductsRequest {
 /** A ProductPurchase resource indicates the status of a user's inapp product purchase. */
 export interface ProductPurchase {
   /** The time the product was purchased, in milliseconds since the epoch (Jan 1, 1970). */
-  purchaseTimeMillis?: string | undefined;
+  purchaseTimeMillis?: bigint | undefined;
   /** The acknowledgement state of the inapp product. Possible values are: 0. Yet to be acknowledged 1. Acknowledged */
   acknowledgementState?: number | undefined;
   /** This kind represents an inappPurchase object in the androidpublisher service. */
@@ -4054,7 +4055,7 @@ export interface GetReviewsRequest {
 /** A Timestamp represents a point in time independent of any time zone or local calendar, encoded as a count of seconds and fractions of seconds at nanosecond resolution. The count is relative to an epoch at UTC midnight on January 1, 1970. */
 export interface Timestamp {
   /** Represents seconds of UTC time since Unix epoch. */
-  seconds?: string | undefined;
+  seconds?: bigint | undefined;
   /** Non-negative fractions of a second at nanosecond resolution. Must be from 0 to 999,999,999 inclusive. */
   nanos?: number | undefined;
 }
@@ -4140,7 +4141,7 @@ export interface GetSystemapksVariantsRequest {
   /** Package name of the app. */
   packageName: string;
   /** The version code of the App Bundle. */
-  versionCode: string;
+  versionCode: bigint;
   /** The ID of a previously created system APK variant. */
   variantId: number;
 }
@@ -4218,7 +4219,7 @@ export interface ListApprecoveryRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Version code targeted by the list of recovery actions. */
-  versionCode?: string | undefined;
+  versionCode?: bigint | undefined;
   /** Required. Package name of the app for which list of recovery actions is requested. */
   packageName: string;
 }
@@ -4422,7 +4423,7 @@ export interface GeneratedRecoveryApk {
   /** Download ID, which uniquely identifies the APK to download. Should be supplied to `generatedapks.download` method. */
   downloadId?: string | undefined;
   /** ID of the recovery action. */
-  recoveryId?: string | undefined;
+  recoveryId?: bigint | undefined;
   /** The status of the recovery action corresponding to the recovery apk. */
   recoveryStatus?: GeneratedRecoveryApkRecoveryStatusEnum | undefined;
   /** Name of the module which recovery apk belongs to. */
@@ -4687,7 +4688,7 @@ export interface TargetingInfo {
 /** Download metadata for an asset pack slice. */
 export interface GeneratedAssetPackSlice {
   /** Asset module version. */
-  version?: string | undefined;
+  version?: bigint | undefined;
   /** Name of the module that this asset slice belongs to. */
   moduleName?: string | undefined;
   /** Asset slice ID. */
@@ -4843,9 +4844,9 @@ export interface ListPurchasesVoidedpurchasesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The time, in milliseconds since the Epoch, of the newest voided purchase that you want to see in the response. The value of this parameter cannot be greater than the current time and is ignored if a pagination token is set. Default value is current time. Note: This filter is applied on the time at which the record is seen as voided by our systems and not the actual voided time returned in the response. */
-  endTime?: string | undefined;
+  endTime?: bigint | undefined;
   /** The time, in milliseconds since the Epoch, of the oldest voided purchase that you want to see in the response. The value of this parameter cannot be older than 30 days and is ignored if a pagination token is set. Default value is current time minus 30 days. Note: This filter is applied on the time at which the record is seen as voided by our systems and not the actual voided time returned in the response. */
-  startTime?: string | undefined;
+  startTime?: bigint | undefined;
   /** The type of voided purchases that you want to see in the response. Possible values are: 0. Only voided in-app product purchases will be returned in the response. This is the default value. 1. Both voided in-app purchases and voided subscription purchases will be returned in the response. Note: Before requesting to receive voided subscription purchases, you must switch to use orderId in the response which uniquely identifies one-time purchases and subscriptions. Otherwise, you will receive multiple subscription orders with the same PurchaseToken, because subscription renewal orders share the same PurchaseToken. */
   type?: number | undefined;
   /** Defines the index of the first element to return. This can only be used if indexed paging is enabled. */
@@ -4864,7 +4865,7 @@ export interface VoidedPurchase {
   /** The token which uniquely identifies a one-time purchase or subscription. To uniquely identify subscription renewals use order_id (available starting from version 3 of the API). */
   purchaseToken?: Redacted.Redacted<string> | undefined;
   /** The time at which the purchase was canceled/refunded/charged-back, in milliseconds since the epoch (Jan 1, 1970). */
-  voidedTimeMillis?: string | undefined;
+  voidedTimeMillis?: bigint | undefined;
   /** The voided quantity as the result of a quantity-based partial refund. Voided purchases of quantity-based partial refunds may only be returned when includeQuantityBasedPartialRefund is set to true. */
   voidedQuantity?: number | undefined;
   /** This kind represents a voided purchase object in the androidpublisher service. */
@@ -4874,7 +4875,7 @@ export interface VoidedPurchase {
   /** The initiator of voided purchase, possible values are: 0. User 1. Developer 2. Google */
   voidedSource?: number | undefined;
   /** The time at which the purchase was made, in milliseconds since the epoch (Jan 1, 1970). */
-  purchaseTimeMillis?: string | undefined;
+  purchaseTimeMillis?: bigint | undefined;
   /** The reason why the purchase was voided, possible values are: 0. Other 1. Remorse 2. Not_received 3. Defective 4. Accidental_purchase 5. Fraud 6. Friendly_fraud 7. Chargeback 8. Unacknowledged_purchase */
   voidedReason?: number | undefined;
 }
@@ -4917,7 +4918,7 @@ export interface ListSystemapksVariantsRequest {
   /** Package name of the app. */
   packageName: string;
   /** The version code of the App Bundle. */
-  versionCode: string;
+  versionCode: bigint;
 }
 export type VariantList = Array<Variant>;
 /** Response to list previously created system APK variants. */
@@ -5432,7 +5433,7 @@ export type AppStoreAppPolicyDeclarationList = Array<AppStoreAppPolicyDeclaratio
 /** An installable set of active APKs. All APKs in this set should belong to the same version of the app. A set of APKs might only contain 1 APK if the app in question publishes using APKs. If the app uses app bundles (or a similar technology), this set should contain all APKs (even optional ones) that might be installed for this app. A set of APKs should be installable together. If certain APKs are exclusive to one another and cannot be installed together, then a separate AppStoreAppActiveApkSet should be created. */
 export interface AppStoreAppActiveApkSet {
   /** Optional. Version code for the version this APK set represents. */
-  versionCode?: string | undefined;
+  versionCode?: bigint | undefined;
   /** Optional. IDs for split modules that might be installed in combination with the base APK. Can be empty if app bundles (or a similar technology) are not used. Example: config.en.apk. */
   splitApkId?: StringList | undefined;
   /** Required. The ID for the main base application module. Example: base.apk or app.apk. */
@@ -5832,8 +5833,8 @@ export const acknowledgePurchasesProducts: API.OperationMethod<
   AcknowledgePurchasesProductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3457, __c108, 1) as any as S.Schema<AcknowledgePurchasesProductsRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<AcknowledgePurchasesProductsResponse>,
+  input: __S(3489, __c109, 1) as any as S.Schema<AcknowledgePurchasesProductsRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<AcknowledgePurchasesProductsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5855,8 +5856,8 @@ export const acknowledgePurchasesSubscriptions: API.OperationMethod<
   AcknowledgePurchasesSubscriptionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4066, __c127, 2) as any as S.Schema<AcknowledgePurchasesSubscriptionsRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<AcknowledgePurchasesSubscriptionsResponse>,
+  input: __S(4098, __c128, 2) as any as S.Schema<AcknowledgePurchasesSubscriptionsRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<AcknowledgePurchasesSubscriptionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5879,11 +5880,11 @@ export const activateMonetizationOnetimeproductsPurchaseOptionsOffers: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4512,
-    __c141,
+    4544,
+    __c142,
     0,
   ) as any as S.Schema<ActivateMonetizationOnetimeproductsPurchaseOptionsOffersRequest>,
-  output: __S(4581, __c143, 5) as any as S.Schema<OneTimeProductOffer>,
+  output: __S(4613, __c144, 5) as any as S.Schema<OneTimeProductOffer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5905,8 +5906,8 @@ export const activateMonetizationSubscriptionsBasePlans: API.OperationMethod<
   ActivateMonetizationSubscriptionsBasePlansError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<ActivateMonetizationSubscriptionsBasePlansRequest>,
-  output: __S(5195, __c162, 11) as any as S.Schema<Subscription>,
+  input: __S(5056, __c158, 0) as any as S.Schema<ActivateMonetizationSubscriptionsBasePlansRequest>,
+  output: __S(5227, __c163, 11) as any as S.Schema<Subscription>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5929,11 +5930,11 @@ export const activateMonetizationSubscriptionsBasePlansOffers: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5696,
-    __c178,
+    5728,
+    __c179,
     0,
   ) as any as S.Schema<ActivateMonetizationSubscriptionsBasePlansOffersRequest>,
-  output: __S(5742, __c179, 14) as any as S.Schema<SubscriptionOffer>,
+  output: __S(5774, __c180, 14) as any as S.Schema<SubscriptionOffer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5956,11 +5957,11 @@ export const activateoffertargetingPurchasesSubscriptionsv2: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6176,
-    __c193,
+    6208,
+    __c194,
     0,
   ) as any as S.Schema<ActivateoffertargetingPurchasesSubscriptionsv2Request>,
-  output: __S(3488, __c109, 0) as any as S.Schema<ActivateOfferTargetingResponse>,
+  output: __S(3520, __c110, 0) as any as S.Schema<ActivateOfferTargetingResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6006,7 +6007,7 @@ export const addTargetingApprecovery: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(482, __c15, 2) as any as S.Schema<AddTargetingApprecoveryRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<AddTargetingResponse>,
+  output: __S(3520, __c110, 0) as any as S.Schema<AddTargetingResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6028,8 +6029,8 @@ export const archiveMonetizationSubscriptions: API.OperationMethod<
   ArchiveMonetizationSubscriptionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<ArchiveMonetizationSubscriptionsRequest>,
-  output: __S(5195, __c162, 11) as any as S.Schema<Subscription>,
+  input: __S(896, __c28, 0) as any as S.Schema<ArchiveMonetizationSubscriptionsRequest>,
+  output: __S(5227, __c163, 11) as any as S.Schema<Subscription>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6051,8 +6052,8 @@ export const batchDeleteInappproducts: API.OperationMethod<
   BatchDeleteInappproductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1219, __c38, 3) as any as S.Schema<BatchDeleteInappproductsRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<BatchDeleteInappproductsResponse>,
+  input: __S(1251, __c39, 3) as any as S.Schema<BatchDeleteInappproductsRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<BatchDeleteInappproductsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6074,8 +6075,8 @@ export const batchDeleteMonetizationOnetimeproducts: API.OperationMethod<
   BatchDeleteMonetizationOnetimeproductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1571, __c49, 3) as any as S.Schema<BatchDeleteMonetizationOnetimeproductsRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<BatchDeleteMonetizationOnetimeproductsResponse>,
+  input: __S(1603, __c50, 3) as any as S.Schema<BatchDeleteMonetizationOnetimeproductsRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<BatchDeleteMonetizationOnetimeproductsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6098,13 +6099,13 @@ export const batchDeleteMonetizationOnetimeproductsPurchaseOptions: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1955,
-    __c61,
+    1987,
+    __c62,
     3,
   ) as any as S.Schema<BatchDeleteMonetizationOnetimeproductsPurchaseOptionsRequest>,
   output: __S(
-    3488,
-    __c109,
+    3520,
+    __c110,
     0,
   ) as any as S.Schema<BatchDeleteMonetizationOnetimeproductsPurchaseOptionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -6129,13 +6130,13 @@ export const batchDeleteMonetizationOnetimeproductsPurchaseOptionsOffers: API.Op
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2083,
-    __c65,
+    2115,
+    __c66,
     3,
   ) as any as S.Schema<BatchDeleteMonetizationOnetimeproductsPurchaseOptionsOffersRequest>,
   output: __S(
-    3488,
-    __c109,
+    3520,
+    __c110,
     0,
   ) as any as S.Schema<BatchDeleteMonetizationOnetimeproductsPurchaseOptionsOffersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -6154,8 +6155,8 @@ export const batchGetInappproducts: API.OperationMethod<
   BatchGetInappproductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<BatchGetInappproductsRequest>,
-  output: __S(2113, __c66, 1) as any as S.Schema<InappproductsBatchGetResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<BatchGetInappproductsRequest>,
+  output: __S(2145, __c67, 1) as any as S.Schema<InappproductsBatchGetResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6172,8 +6173,8 @@ export const batchGetMonetizationOnetimeproducts: API.OperationMethod<
   BatchGetMonetizationOnetimeproductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<BatchGetMonetizationOnetimeproductsRequest>,
-  output: __S(2272, __c71, 0) as any as S.Schema<BatchGetOneTimeProductsResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<BatchGetMonetizationOnetimeproductsRequest>,
+  output: __S(2304, __c72, 0) as any as S.Schema<BatchGetOneTimeProductsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6196,11 +6197,11 @@ export const batchGetMonetizationOnetimeproductsPurchaseOptionsOffers: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2371,
-    __c74,
+    2403,
+    __c75,
     3,
   ) as any as S.Schema<BatchGetMonetizationOnetimeproductsPurchaseOptionsOffersRequest>,
-  output: __S(2400, __c75, 0) as any as S.Schema<BatchGetOneTimeProductOffersResponse>,
+  output: __S(2432, __c76, 0) as any as S.Schema<BatchGetOneTimeProductOffersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6217,8 +6218,8 @@ export const batchGetMonetizationSubscriptions: API.OperationMethod<
   BatchGetMonetizationSubscriptionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<BatchGetMonetizationSubscriptionsRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<BatchGetSubscriptionsResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<BatchGetMonetizationSubscriptionsRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<BatchGetSubscriptionsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6241,11 +6242,11 @@ export const batchGetMonetizationSubscriptionsBasePlansOffers: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2563,
-    __c80,
+    2595,
+    __c81,
     3,
   ) as any as S.Schema<BatchGetMonetizationSubscriptionsBasePlansOffersRequest>,
-  output: __S(2592, __c81, 0) as any as S.Schema<BatchGetSubscriptionOffersResponse>,
+  output: __S(2624, __c82, 0) as any as S.Schema<BatchGetSubscriptionOffersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6262,8 +6263,8 @@ export const batchgetOrders: API.OperationMethod<
   BatchgetOrdersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<BatchgetOrdersRequest>,
-  output: __S(2658, __c83, 2) as any as S.Schema<BatchGetOrdersResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<BatchgetOrdersRequest>,
+  output: __S(2690, __c84, 2) as any as S.Schema<BatchGetOrdersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6286,11 +6287,11 @@ export const batchMigratePricesMonetizationSubscriptionsBasePlans: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2722,
-    __c85,
+    2754,
+    __c86,
     2,
   ) as any as S.Schema<BatchMigratePricesMonetizationSubscriptionsBasePlansRequest>,
-  output: __S(2724, __c85, 4) as any as S.Schema<BatchMigrateBasePlanPricesResponse>,
+  output: __S(2756, __c86, 4) as any as S.Schema<BatchMigrateBasePlanPricesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6312,8 +6313,8 @@ export const batchUpdateInappproducts: API.OperationMethod<
   BatchUpdateInappproductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2787, __c87, 3) as any as S.Schema<BatchUpdateInappproductsRequest>,
-  output: __S(2788, __c87, 4) as any as S.Schema<InappproductsBatchUpdateResponse>,
+  input: __S(2819, __c88, 3) as any as S.Schema<BatchUpdateInappproductsRequest>,
+  output: __S(2820, __c88, 4) as any as S.Schema<InappproductsBatchUpdateResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6335,8 +6336,8 @@ export const batchUpdateMonetizationOnetimeproducts: API.OperationMethod<
   BatchUpdateMonetizationOnetimeproductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2819, __c88, 3) as any as S.Schema<BatchUpdateMonetizationOnetimeproductsRequest>,
-  output: __S(2272, __c71, 0) as any as S.Schema<BatchUpdateOneTimeProductsResponse>,
+  input: __S(2851, __c89, 3) as any as S.Schema<BatchUpdateMonetizationOnetimeproductsRequest>,
+  output: __S(2304, __c72, 0) as any as S.Schema<BatchUpdateOneTimeProductsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6359,11 +6360,11 @@ export const batchUpdateMonetizationOnetimeproductsPurchaseOptionsOffers: API.Op
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2851,
-    __c89,
+    2883,
+    __c90,
     3,
   ) as any as S.Schema<BatchUpdateMonetizationOnetimeproductsPurchaseOptionsOffersRequest>,
-  output: __S(2400, __c75, 0) as any as S.Schema<BatchUpdateOneTimeProductOffersResponse>,
+  output: __S(2432, __c76, 0) as any as S.Schema<BatchUpdateOneTimeProductOffersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6385,8 +6386,8 @@ export const batchUpdateMonetizationSubscriptions: API.OperationMethod<
   BatchUpdateMonetizationSubscriptionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2883, __c90, 3) as any as S.Schema<BatchUpdateMonetizationSubscriptionsRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<BatchUpdateSubscriptionsResponse>,
+  input: __S(2915, __c91, 3) as any as S.Schema<BatchUpdateMonetizationSubscriptionsRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<BatchUpdateSubscriptionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6409,11 +6410,11 @@ export const batchUpdateMonetizationSubscriptionsBasePlansOffers: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2915,
-    __c91,
+    2947,
+    __c92,
     3,
   ) as any as S.Schema<BatchUpdateMonetizationSubscriptionsBasePlansOffersRequest>,
-  output: __S(2592, __c81, 0) as any as S.Schema<BatchUpdateSubscriptionOffersResponse>,
+  output: __S(2624, __c82, 0) as any as S.Schema<BatchUpdateSubscriptionOffersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6436,11 +6437,11 @@ export const batchUpdateStatesMonetizationOnetimeproductsPurchaseOptions: API.Op
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2949,
-    __c92,
+    2981,
+    __c93,
     5,
   ) as any as S.Schema<BatchUpdateStatesMonetizationOnetimeproductsPurchaseOptionsRequest>,
-  output: __S(2272, __c71, 0) as any as S.Schema<BatchUpdatePurchaseOptionStatesResponse>,
+  output: __S(2304, __c72, 0) as any as S.Schema<BatchUpdatePurchaseOptionStatesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6463,11 +6464,11 @@ export const batchUpdateStatesMonetizationOnetimeproductsPurchaseOptionsOffers: 
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2979,
-    __c93,
+    3011,
+    __c94,
     3,
   ) as any as S.Schema<BatchUpdateStatesMonetizationOnetimeproductsPurchaseOptionsOffersRequest>,
-  output: __S(2400, __c75, 0) as any as S.Schema<BatchUpdateOneTimeProductOfferStatesResponse>,
+  output: __S(2432, __c76, 0) as any as S.Schema<BatchUpdateOneTimeProductOfferStatesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6490,11 +6491,11 @@ export const batchUpdateStatesMonetizationSubscriptionsBasePlans: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3075,
-    __c96,
+    3107,
+    __c97,
     3,
   ) as any as S.Schema<BatchUpdateStatesMonetizationSubscriptionsBasePlansRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<BatchUpdateBasePlanStatesResponse>,
+  output: __S(2528, __c79, 0) as any as S.Schema<BatchUpdateBasePlanStatesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6517,11 +6518,11 @@ export const batchUpdateStatesMonetizationSubscriptionsBasePlansOffers: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3139,
-    __c98,
+    3171,
+    __c99,
     3,
   ) as any as S.Schema<BatchUpdateStatesMonetizationSubscriptionsBasePlansOffersRequest>,
-  output: __S(2592, __c81, 0) as any as S.Schema<BatchUpdateSubscriptionOfferStatesResponse>,
+  output: __S(2624, __c82, 0) as any as S.Schema<BatchUpdateSubscriptionOfferStatesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6538,8 +6539,8 @@ export const cancelApprecovery: API.OperationMethod<
   CancelApprecoveryError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<CancelApprecoveryRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<CancelAppRecoveryResponse>,
+  input: __S(3232, __c101, 0) as any as S.Schema<CancelApprecoveryRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<CancelAppRecoveryResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6562,11 +6563,11 @@ export const cancelMonetizationOnetimeproductsPurchaseOptionsOffers: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3232,
-    __c101,
+    3264,
+    __c102,
     0,
   ) as any as S.Schema<CancelMonetizationOnetimeproductsPurchaseOptionsOffersRequest>,
-  output: __S(4581, __c143, 5) as any as S.Schema<OneTimeProductOffer>,
+  output: __S(4613, __c144, 5) as any as S.Schema<OneTimeProductOffer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6589,11 +6590,11 @@ export const cancelplantransitionPurchasesSubscriptionsv2: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3265,
-    __c102,
+    3297,
+    __c103,
     1,
   ) as any as S.Schema<CancelplantransitionPurchasesSubscriptionsv2Request>,
-  output: __S(3488, __c109, 0) as any as S.Schema<CancelPlanTransitionResponse>,
+  output: __S(3520, __c110, 0) as any as S.Schema<CancelPlanTransitionResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6615,8 +6616,8 @@ export const cancelPurchasesSubscriptions: API.OperationMethod<
   CancelPurchasesSubscriptionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<CancelPurchasesSubscriptionsRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<CancelPurchasesSubscriptionsResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<CancelPurchasesSubscriptionsRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<CancelPurchasesSubscriptionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6638,8 +6639,8 @@ export const cancelPurchasesSubscriptionsv2: API.OperationMethod<
   CancelPurchasesSubscriptionsv2Error,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3330, __c104, 2) as any as S.Schema<CancelPurchasesSubscriptionsv2Request>,
-  output: __S(3488, __c109, 0) as any as S.Schema<CancelSubscriptionPurchaseResponse>,
+  input: __S(3362, __c105, 2) as any as S.Schema<CancelPurchasesSubscriptionsv2Request>,
+  output: __S(3520, __c110, 0) as any as S.Schema<CancelSubscriptionPurchaseResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6656,8 +6657,8 @@ export const commitEdits: API.OperationMethod<
   CommitEditsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<CommitEditsRequest>,
-  output: __S(3392, __c106, 0) as any as S.Schema<AppEdit>,
+  input: __S(3392, __c106, 0) as any as S.Schema<CommitEditsRequest>,
+  output: __S(3424, __c107, 0) as any as S.Schema<AppEdit>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6679,8 +6680,8 @@ export const consumePurchasesProducts: API.OperationMethod<
   ConsumePurchasesProductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<ConsumePurchasesProductsRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<ConsumePurchasesProductsResponse>,
+  input: __S(3456, __c108, 0) as any as S.Schema<ConsumePurchasesProductsRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<ConsumePurchasesProductsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6702,8 +6703,8 @@ export const convertRegionPricesMonetization: API.OperationMethod<
   ConvertRegionPricesMonetizationError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3521, __c110, 1) as any as S.Schema<ConvertRegionPricesMonetizationRequest>,
-  output: __S(3525, __c110, 5) as any as S.Schema<ConvertRegionPricesResponse>,
+  input: __S(3553, __c111, 1) as any as S.Schema<ConvertRegionPricesMonetizationRequest>,
+  output: __S(3557, __c111, 5) as any as S.Schema<ConvertRegionPricesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6725,8 +6726,8 @@ export const createApplicationsDeviceTierConfigs: API.OperationMethod<
   CreateApplicationsDeviceTierConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<CreateApplicationsDeviceTierConfigsRequest>,
-  output: __S(3600, __c112, 16) as any as S.Schema<DeviceTierConfig>,
+  input: __S(3584, __c112, 0) as any as S.Schema<CreateApplicationsDeviceTierConfigsRequest>,
+  output: __S(3632, __c113, 16) as any as S.Schema<DeviceTierConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6743,8 +6744,8 @@ export const createApprecovery: API.OperationMethod<
   CreateApprecoveryError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3618, __c113, 2) as any as S.Schema<CreateApprecoveryRequest>,
-  output: __S(3654, __c114, 6) as any as S.Schema<AppRecoveryAction>,
+  input: __S(3650, __c114, 2) as any as S.Schema<CreateApprecoveryRequest>,
+  output: __S(3686, __c115, 6) as any as S.Schema<AppRecoveryAction>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6766,8 +6767,8 @@ export const createappstorehostedappAppstoreappsreview: API.OperationMethod<
   CreateappstorehostedappAppstoreappsreviewError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3681, __c115, 1) as any as S.Schema<CreateappstorehostedappAppstoreappsreviewRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<CreateAppStoreHostedAppResponse>,
+  input: __S(3713, __c116, 1) as any as S.Schema<CreateappstorehostedappAppstoreappsreviewRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<CreateAppStoreHostedAppResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6784,8 +6785,8 @@ export const createEditsTracks: API.OperationMethod<
   CreateEditsTracksError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3713, __c116, 1) as any as S.Schema<CreateEditsTracksRequest>,
-  output: __S(3749, __c117, 5) as any as S.Schema<Track>,
+  input: __S(3745, __c117, 1) as any as S.Schema<CreateEditsTracksRequest>,
+  output: __S(3781, __c118, 5) as any as S.Schema<Track>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6808,11 +6809,11 @@ export const createexternaltransactionExternaltransactions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3776,
-    __c118,
+    3808,
+    __c119,
     0,
   ) as any as S.Schema<CreateexternaltransactionExternaltransactionsRequest>,
-  output: __S(3814, __c119, 6) as any as S.Schema<ExternalTransaction>,
+  output: __S(3846, __c120, 6) as any as S.Schema<ExternalTransaction>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6829,8 +6830,8 @@ export const createGrants: API.OperationMethod<
   CreateGrantsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<CreateGrantsRequest>,
-  output: __S(3872, __c121, 0) as any as S.Schema<Grant>,
+  input: __S(3872, __c121, 0) as any as S.Schema<CreateGrantsRequest>,
+  output: __S(3904, __c122, 0) as any as S.Schema<Grant>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6852,8 +6853,8 @@ export const createMonetizationSubscriptions: API.OperationMethod<
   CreateMonetizationSubscriptionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<CreateMonetizationSubscriptionsRequest>,
-  output: __S(5195, __c162, 11) as any as S.Schema<Subscription>,
+  input: __S(3968, __c124, 0) as any as S.Schema<CreateMonetizationSubscriptionsRequest>,
+  output: __S(5227, __c163, 11) as any as S.Schema<Subscription>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6876,11 +6877,11 @@ export const createMonetizationSubscriptionsBasePlansOffers: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3968,
-    __c124,
+    4000,
+    __c125,
     0,
   ) as any as S.Schema<CreateMonetizationSubscriptionsBasePlansOffersRequest>,
-  output: __S(5742, __c179, 14) as any as S.Schema<SubscriptionOffer>,
+  output: __S(5774, __c180, 14) as any as S.Schema<SubscriptionOffer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6902,8 +6903,8 @@ export const createSystemapksVariants: API.OperationMethod<
   CreateSystemapksVariantsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<CreateSystemapksVariantsRequest>,
-  output: __S(4034, __c126, 2) as any as S.Schema<Variant>,
+  input: __S(4032, __c126, 0) as any as S.Schema<CreateSystemapksVariantsRequest>,
+  output: __S(4066, __c127, 2) as any as S.Schema<Variant>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6920,8 +6921,8 @@ export const createUsers: API.OperationMethod<
   CreateUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<CreateUsersRequest>,
-  output: __S(4129, __c129, 1) as any as S.Schema<User>,
+  input: __S(4128, __c129, 0) as any as S.Schema<CreateUsersRequest>,
+  output: __S(4161, __c130, 1) as any as S.Schema<User>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6938,8 +6939,8 @@ export const dataSafetyApplications: API.OperationMethod<
   DataSafetyApplicationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4161, __c130, 1) as any as S.Schema<DataSafetyApplicationsRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<SafetyLabelsUpdateResponse>,
+  input: __S(4193, __c131, 1) as any as S.Schema<DataSafetyApplicationsRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<SafetyLabelsUpdateResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6962,11 +6963,11 @@ export const deactivateMonetizationOnetimeproductsPurchaseOptionsOffers: API.Ope
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4192,
-    __c131,
+    4224,
+    __c132,
     0,
   ) as any as S.Schema<DeactivateMonetizationOnetimeproductsPurchaseOptionsOffersRequest>,
-  output: __S(4581, __c143, 5) as any as S.Schema<OneTimeProductOffer>,
+  output: __S(4613, __c144, 5) as any as S.Schema<OneTimeProductOffer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6989,11 +6990,11 @@ export const deactivateMonetizationSubscriptionsBasePlans: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4224,
-    __c132,
+    4256,
+    __c133,
     0,
   ) as any as S.Schema<DeactivateMonetizationSubscriptionsBasePlansRequest>,
-  output: __S(5195, __c162, 11) as any as S.Schema<Subscription>,
+  output: __S(5227, __c163, 11) as any as S.Schema<Subscription>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7016,11 +7017,11 @@ export const deactivateMonetizationSubscriptionsBasePlansOffers: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4256,
-    __c133,
+    4288,
+    __c134,
     0,
   ) as any as S.Schema<DeactivateMonetizationSubscriptionsBasePlansOffersRequest>,
-  output: __S(5742, __c179, 14) as any as S.Schema<SubscriptionOffer>,
+  output: __S(5774, __c180, 14) as any as S.Schema<SubscriptionOffer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7043,11 +7044,11 @@ export const deactivateoffertargetingPurchasesSubscriptionsv2: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4288,
-    __c134,
+    4320,
+    __c135,
     0,
   ) as any as S.Schema<DeactivateoffertargetingPurchasesSubscriptionsv2Request>,
-  output: __S(3488, __c109, 0) as any as S.Schema<DeactivateOfferTargetingResponse>,
+  output: __S(3520, __c110, 0) as any as S.Schema<DeactivateOfferTargetingResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7069,8 +7070,8 @@ export const deferPurchasesSubscriptions: API.OperationMethod<
   DeferPurchasesSubscriptionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4322, __c135, 2) as any as S.Schema<DeferPurchasesSubscriptionsRequest>,
-  output: __S(4323, __c135, 3) as any as S.Schema<SubscriptionPurchasesDeferResponse>,
+  input: __S(4354, __c136, 2) as any as S.Schema<DeferPurchasesSubscriptionsRequest>,
+  output: __S(4355, __c136, 3) as any as S.Schema<SubscriptionPurchasesDeferResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7092,8 +7093,8 @@ export const deferPurchasesSubscriptionsv2: API.OperationMethod<
   DeferPurchasesSubscriptionsv2Error,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4354, __c136, 2) as any as S.Schema<DeferPurchasesSubscriptionsv2Request>,
-  output: __S(4357, __c136, 5) as any as S.Schema<DeferSubscriptionPurchaseResponse>,
+  input: __S(4386, __c137, 2) as any as S.Schema<DeferPurchasesSubscriptionsv2Request>,
+  output: __S(4389, __c137, 5) as any as S.Schema<DeferSubscriptionPurchaseResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7110,8 +7111,8 @@ export const deleteallEditsImages: API.OperationMethod<
   DeleteallEditsImagesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<DeleteallEditsImagesRequest>,
-  output: __S(4385, __c137, 1) as any as S.Schema<ImagesDeleteAllResponse>,
+  input: __S(4416, __c138, 0) as any as S.Schema<DeleteallEditsImagesRequest>,
+  output: __S(4417, __c138, 1) as any as S.Schema<ImagesDeleteAllResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7128,8 +7129,8 @@ export const deleteallEditsListings: API.OperationMethod<
   DeleteallEditsListingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<DeleteallEditsListingsRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<DeleteallEditsListingsResponse>,
+  input: __S(4512, __c141, 0) as any as S.Schema<DeleteallEditsListingsRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<DeleteallEditsListingsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7146,8 +7147,8 @@ export const deleteEdits: API.OperationMethod<
   DeleteEditsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<DeleteEditsRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<DeleteEditsResponse>,
+  input: __S(4736, __c148, 0) as any as S.Schema<DeleteEditsRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<DeleteEditsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7164,8 +7165,8 @@ export const deleteEditsImages: API.OperationMethod<
   DeleteEditsImagesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<DeleteEditsImagesRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<DeleteEditsImagesResponse>,
+  input: __S(4768, __c149, 0) as any as S.Schema<DeleteEditsImagesRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<DeleteEditsImagesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7182,8 +7183,8 @@ export const deleteEditsListings: API.OperationMethod<
   DeleteEditsListingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<DeleteEditsListingsRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<DeleteEditsListingsResponse>,
+  input: __S(4800, __c150, 0) as any as S.Schema<DeleteEditsListingsRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<DeleteEditsListingsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7200,8 +7201,8 @@ export const deleteGrants: API.OperationMethod<
   DeleteGrantsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<DeleteGrantsRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<DeleteGrantsResponse>,
+  input: __S(4832, __c151, 0) as any as S.Schema<DeleteGrantsRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<DeleteGrantsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7218,8 +7219,8 @@ export const deleteInappproducts: API.OperationMethod<
   DeleteInappproductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<DeleteInappproductsRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<DeleteInappproductsResponse>,
+  input: __S(4864, __c152, 0) as any as S.Schema<DeleteInappproductsRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<DeleteInappproductsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7241,8 +7242,8 @@ export const deleteMonetizationOnetimeproducts: API.OperationMethod<
   DeleteMonetizationOnetimeproductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<DeleteMonetizationOnetimeproductsRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<DeleteMonetizationOnetimeproductsResponse>,
+  input: __S(4896, __c153, 0) as any as S.Schema<DeleteMonetizationOnetimeproductsRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<DeleteMonetizationOnetimeproductsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7264,8 +7265,8 @@ export const deleteMonetizationSubscriptions: API.OperationMethod<
   DeleteMonetizationSubscriptionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<DeleteMonetizationSubscriptionsRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<DeleteMonetizationSubscriptionsResponse>,
+  input: __S(4928, __c154, 0) as any as S.Schema<DeleteMonetizationSubscriptionsRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<DeleteMonetizationSubscriptionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7287,8 +7288,8 @@ export const deleteMonetizationSubscriptionsBasePlans: API.OperationMethod<
   DeleteMonetizationSubscriptionsBasePlansError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<DeleteMonetizationSubscriptionsBasePlansRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<DeleteMonetizationSubscriptionsBasePlansResponse>,
+  input: __S(4960, __c155, 0) as any as S.Schema<DeleteMonetizationSubscriptionsBasePlansRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<DeleteMonetizationSubscriptionsBasePlansResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7311,13 +7312,13 @@ export const deleteMonetizationSubscriptionsBasePlansOffers: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4960,
-    __c155,
+    4992,
+    __c156,
     0,
   ) as any as S.Schema<DeleteMonetizationSubscriptionsBasePlansOffersRequest>,
   output: __S(
-    3488,
-    __c109,
+    3520,
+    __c110,
     0,
   ) as any as S.Schema<DeleteMonetizationSubscriptionsBasePlansOffersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -7336,8 +7337,8 @@ export const deleteUsers: API.OperationMethod<
   DeleteUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<DeleteUsersRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<DeleteUsersResponse>,
+  input: __S(5024, __c157, 0) as any as S.Schema<DeleteUsersRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<DeleteUsersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7354,8 +7355,8 @@ export const deployApprecovery: API.OperationMethod<
   DeployApprecoveryError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<DeployApprecoveryRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<DeployAppRecoveryResponse>,
+  input: __S(5280, __c165, 0) as any as S.Schema<DeployApprecoveryRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<DeployAppRecoveryResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7372,8 +7373,8 @@ export const downloadGeneratedapks: API.OperationMethod<
   DownloadGeneratedapksError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<DownloadGeneratedapksRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<DownloadGeneratedapksResponse>,
+  input: __S(5312, __c166, 0) as any as S.Schema<DownloadGeneratedapksRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<DownloadGeneratedapksResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7390,8 +7391,8 @@ export const downloadSystemapksVariants: API.OperationMethod<
   DownloadSystemapksVariantsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5312, __c166, 0) as any as S.Schema<DownloadSystemapksVariantsRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<DownloadSystemapksVariantsResponse>,
+  input: __S(5344, __c167, 0) as any as S.Schema<DownloadSystemapksVariantsRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<DownloadSystemapksVariantsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7408,8 +7409,8 @@ export const enrollAppAppsigning: API.OperationMethod<
   EnrollAppAppsigningError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5347, __c167, 3) as any as S.Schema<EnrollAppAppsigningRequest>,
-  output: __S(5348, __c167, 4) as any as S.Schema<EnrollAppResponse>,
+  input: __S(5379, __c168, 3) as any as S.Schema<EnrollAppAppsigningRequest>,
+  output: __S(5380, __c168, 4) as any as S.Schema<EnrollAppResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7426,8 +7427,8 @@ export const getApplicationsDeviceTierConfigs: API.OperationMethod<
   GetApplicationsDeviceTierConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<GetApplicationsDeviceTierConfigsRequest>,
-  output: __S(3600, __c112, 16) as any as S.Schema<DeviceTierConfig>,
+  input: __S(5440, __c170, 0) as any as S.Schema<GetApplicationsDeviceTierConfigsRequest>,
+  output: __S(3632, __c113, 16) as any as S.Schema<DeviceTierConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7444,8 +7445,8 @@ export const getAppstorecatalogRecentappviews: API.OperationMethod<
   GetAppstorecatalogRecentappviewsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5440, __c170, 0) as any as S.Schema<GetAppstorecatalogRecentappviewsRequest>,
-  output: __S(5467, __c170, 27) as any as S.Schema<RecentAppView>,
+  input: __S(5472, __c171, 0) as any as S.Schema<GetAppstorecatalogRecentappviewsRequest>,
+  output: __S(5499, __c171, 27) as any as S.Schema<RecentAppView>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7458,8 +7459,8 @@ export type GetEditsError = NotFound | Forbidden | GcpOpError;
 /** Gets an app edit. */
 export const getEdits: API.OperationMethod<GetEditsRequest, AppEdit, GetEditsError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(5504, __c172, 0) as any as S.Schema<GetEditsRequest>,
-    output: __S(3392, __c106, 0) as any as S.Schema<AppEdit>,
+    input: __S(5536, __c173, 0) as any as S.Schema<GetEditsRequest>,
+    output: __S(3424, __c107, 0) as any as S.Schema<AppEdit>,
     errors: [NotFound, Forbidden],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -7476,8 +7477,8 @@ export const getEditsCountryavailability: API.OperationMethod<
   GetEditsCountryavailabilityError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<GetEditsCountryavailabilityRequest>,
-  output: __S(5539, __c173, 3) as any as S.Schema<TrackCountryAvailability>,
+  input: __S(5568, __c174, 0) as any as S.Schema<GetEditsCountryavailabilityRequest>,
+  output: __S(5571, __c174, 3) as any as S.Schema<TrackCountryAvailability>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7494,8 +7495,8 @@ export const getEditsDetails: API.OperationMethod<
   GetEditsDetailsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5568, __c174, 0) as any as S.Schema<GetEditsDetailsRequest>,
-  output: __S(5600, __c175, 0) as any as S.Schema<AppDetails>,
+  input: __S(5600, __c175, 0) as any as S.Schema<GetEditsDetailsRequest>,
+  output: __S(5632, __c176, 0) as any as S.Schema<AppDetails>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7512,8 +7513,8 @@ export const getEditsExpansionfiles: API.OperationMethod<
   GetEditsExpansionfilesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<GetEditsExpansionfilesRequest>,
-  output: __S(5664, __c177, 0) as any as S.Schema<ExpansionFile>,
+  input: __S(5664, __c177, 0) as any as S.Schema<GetEditsExpansionfilesRequest>,
+  output: __S(5696, __c178, 0) as any as S.Schema<ExpansionFile>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7530,8 +7531,8 @@ export const getEditsListings: API.OperationMethod<
   GetEditsListingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<GetEditsListingsRequest>,
-  output: __S(5824, __c182, 0) as any as S.Schema<Listing>,
+  input: __S(5824, __c182, 0) as any as S.Schema<GetEditsListingsRequest>,
+  output: __S(5856, __c183, 0) as any as S.Schema<Listing>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7548,8 +7549,8 @@ export const getEditsTesters: API.OperationMethod<
   GetEditsTestersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<GetEditsTestersRequest>,
-  output: __S(5888, __c184, 0) as any as S.Schema<Testers>,
+  input: __S(5888, __c184, 0) as any as S.Schema<GetEditsTestersRequest>,
+  output: __S(5920, __c185, 0) as any as S.Schema<Testers>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7566,8 +7567,8 @@ export const getEditsTracks: API.OperationMethod<
   GetEditsTracksError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<GetEditsTracksRequest>,
-  output: __S(3749, __c117, 5) as any as S.Schema<Track>,
+  input: __S(5952, __c186, 0) as any as S.Schema<GetEditsTracksRequest>,
+  output: __S(3781, __c118, 5) as any as S.Schema<Track>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7584,8 +7585,8 @@ export const getexternaltransactionExternaltransactions: API.OperationMethod<
   GetexternaltransactionExternaltransactionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<GetexternaltransactionExternaltransactionsRequest>,
-  output: __S(3814, __c119, 6) as any as S.Schema<ExternalTransaction>,
+  input: __S(5984, __c187, 0) as any as S.Schema<GetexternaltransactionExternaltransactionsRequest>,
+  output: __S(3846, __c120, 6) as any as S.Schema<ExternalTransaction>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7602,8 +7603,8 @@ export const getInappproducts: API.OperationMethod<
   GetInappproductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c187, 0) as any as S.Schema<GetInappproductsRequest>,
-  output: __S(2212, __c69, 4) as any as S.Schema<InAppProduct>,
+  input: __S(6016, __c188, 0) as any as S.Schema<GetInappproductsRequest>,
+  output: __S(2244, __c70, 4) as any as S.Schema<InAppProduct>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7620,8 +7621,8 @@ export const getMonetizationOnetimeproducts: API.OperationMethod<
   GetMonetizationOnetimeproductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<GetMonetizationOnetimeproductsRequest>,
-  output: __S(2349, __c73, 13) as any as S.Schema<OneTimeProduct>,
+  input: __S(6048, __c189, 0) as any as S.Schema<GetMonetizationOnetimeproductsRequest>,
+  output: __S(2381, __c74, 13) as any as S.Schema<OneTimeProduct>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7638,8 +7639,8 @@ export const getMonetizationSubscriptions: API.OperationMethod<
   GetMonetizationSubscriptionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<GetMonetizationSubscriptionsRequest>,
-  output: __S(5195, __c162, 11) as any as S.Schema<Subscription>,
+  input: __S(6080, __c190, 0) as any as S.Schema<GetMonetizationSubscriptionsRequest>,
+  output: __S(5227, __c163, 11) as any as S.Schema<Subscription>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7657,11 +7658,11 @@ export const getMonetizationSubscriptionsBasePlansOffers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6080,
-    __c190,
+    6112,
+    __c191,
     0,
   ) as any as S.Schema<GetMonetizationSubscriptionsBasePlansOffersRequest>,
-  output: __S(5742, __c179, 14) as any as S.Schema<SubscriptionOffer>,
+  output: __S(5774, __c180, 14) as any as S.Schema<SubscriptionOffer>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7674,8 +7675,8 @@ export type GetOrdersError = NotFound | Forbidden | GcpOpError;
 /** Get order details for a single order. */
 export const getOrders: API.OperationMethod<GetOrdersRequest, Order, GetOrdersError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(6112, __c191, 0) as any as S.Schema<GetOrdersRequest>,
-    output: __S(2703, __c84, 15) as any as S.Schema<Order>,
+    input: __S(6144, __c192, 0) as any as S.Schema<GetOrdersRequest>,
+    output: __S(2735, __c85, 15) as any as S.Schema<Order>,
     errors: [NotFound, Forbidden],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -7692,8 +7693,8 @@ export const getproductpurchasev2PurchasesProductsv2: API.OperationMethod<
   Getproductpurchasev2PurchasesProductsv2Error,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<Getproductpurchasev2PurchasesProductsv2Request>,
-  output: __S(6151, __c192, 7) as any as S.Schema<ProductPurchaseV2>,
+  input: __S(6176, __c193, 0) as any as S.Schema<Getproductpurchasev2PurchasesProductsv2Request>,
+  output: __S(6183, __c193, 7) as any as S.Schema<ProductPurchaseV2>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7710,8 +7711,8 @@ export const getPurchasesProducts: API.OperationMethod<
   GetPurchasesProductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6240, __c195, 0) as any as S.Schema<GetPurchasesProductsRequest>,
-  output: __S(6241, __c195, 1) as any as S.Schema<ProductPurchase>,
+  input: __S(6272, __c196, 0) as any as S.Schema<GetPurchasesProductsRequest>,
+  output: __S(6273, __c196, 1) as any as S.Schema<ProductPurchase>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7728,8 +7729,8 @@ export const getPurchasesSubscriptionsv2: API.OperationMethod<
   GetPurchasesSubscriptionsv2Error,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<GetPurchasesSubscriptionsv2Request>,
-  output: __S(6297, __c196, 25) as any as S.Schema<SubscriptionPurchaseV2>,
+  input: __S(6304, __c197, 0) as any as S.Schema<GetPurchasesSubscriptionsv2Request>,
+  output: __S(6329, __c197, 25) as any as S.Schema<SubscriptionPurchaseV2>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7746,8 +7747,8 @@ export const getReviews: API.OperationMethod<
   GetReviewsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6368, __c199, 0) as any as S.Schema<GetReviewsRequest>,
-  output: __S(6405, __c200, 5) as any as S.Schema<Review>,
+  input: __S(6400, __c200, 0) as any as S.Schema<GetReviewsRequest>,
+  output: __S(6437, __c201, 5) as any as S.Schema<Review>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7764,8 +7765,8 @@ export const getSystemapksVariants: API.OperationMethod<
   GetSystemapksVariantsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6464, __c202, 0) as any as S.Schema<GetSystemapksVariantsRequest>,
-  output: __S(4034, __c126, 2) as any as S.Schema<Variant>,
+  input: __S(6496, __c203, 0) as any as S.Schema<GetSystemapksVariantsRequest>,
+  output: __S(4066, __c127, 2) as any as S.Schema<Variant>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7782,8 +7783,8 @@ export const insertEdits: API.OperationMethod<
   InsertEditsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<InsertEditsRequest>,
-  output: __S(3392, __c106, 0) as any as S.Schema<AppEdit>,
+  input: __S(6528, __c204, 0) as any as S.Schema<InsertEditsRequest>,
+  output: __S(3424, __c107, 0) as any as S.Schema<AppEdit>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7800,8 +7801,8 @@ export const insertInappproducts: API.OperationMethod<
   InsertInappproductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6528, __c204, 0) as any as S.Schema<InsertInappproductsRequest>,
-  output: __S(2212, __c69, 4) as any as S.Schema<InAppProduct>,
+  input: __S(6560, __c205, 0) as any as S.Schema<InsertInappproductsRequest>,
+  output: __S(2244, __c70, 4) as any as S.Schema<InAppProduct>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7819,8 +7820,8 @@ export const listApplicationsDeviceTierConfigs: API.PaginatedOperationMethod<
   GcpOpContext,
   ListDeviceTierConfigsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6560, __c205, 0) as any as S.Schema<ListApplicationsDeviceTierConfigsRequest>,
-  output: __S(6562, __c205, 2) as any as S.Schema<ListDeviceTierConfigsResponse>,
+  input: __S(6592, __c206, 0) as any as S.Schema<ListApplicationsDeviceTierConfigsRequest>,
+  output: __S(6594, __c206, 2) as any as S.Schema<ListDeviceTierConfigsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7838,8 +7839,8 @@ export const listApplicationsTracksReleases: API.OperationMethod<
   ListApplicationsTracksReleasesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c206, 0) as any as S.Schema<ListApplicationsTracksReleasesRequest>,
-  output: __S(6597, __c206, 5) as any as S.Schema<ListReleaseSummariesResponse>,
+  input: __S(6624, __c207, 0) as any as S.Schema<ListApplicationsTracksReleasesRequest>,
+  output: __S(6629, __c207, 5) as any as S.Schema<ListReleaseSummariesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7856,8 +7857,8 @@ export const listApprecovery: API.OperationMethod<
   ListApprecoveryError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6624, __c207, 0) as any as S.Schema<ListApprecoveryRequest>,
-  output: __S(6626, __c207, 2) as any as S.Schema<ListAppRecoveriesResponse>,
+  input: __S(6656, __c208, 0) as any as S.Schema<ListApprecoveryRequest>,
+  output: __S(6658, __c208, 2) as any as S.Schema<ListAppRecoveriesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7875,8 +7876,8 @@ export const listAppstorecatalogRecentupdateevents: API.PaginatedOperationMethod
   GcpOpContext,
   ListRecentUpdateEventsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6656, __c208, 0) as any as S.Schema<ListAppstorecatalogRecentupdateeventsRequest>,
-  output: __S(6659, __c208, 3) as any as S.Schema<ListRecentUpdateEventsResponse>,
+  input: __S(6688, __c209, 0) as any as S.Schema<ListAppstorecatalogRecentupdateeventsRequest>,
+  output: __S(6691, __c209, 3) as any as S.Schema<ListRecentUpdateEventsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8088,8 +8089,8 @@ export const listMonetizationSubscriptionsBasePlansOffers: API.PaginatedOperatio
   GcpOpContext,
   ListSubscriptionOffersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<ListMonetizationSubscriptionsBasePlansOffersRequest>,
-  output: __S(545, __c17, 1) as any as S.Schema<ListSubscriptionOffersResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<ListMonetizationSubscriptionsBasePlansOffersRequest>,
+  output: __S(577, __c18, 1) as any as S.Schema<ListSubscriptionOffersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8107,8 +8108,8 @@ export const listPurchasesVoidedpurchases: API.OperationMethod<
   ListPurchasesVoidedpurchasesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<ListPurchasesVoidedpurchasesRequest>,
-  output: __S(579, __c18, 3) as any as S.Schema<VoidedPurchasesListResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<ListPurchasesVoidedpurchasesRequest>,
+  output: __S(611, __c19, 3) as any as S.Schema<VoidedPurchasesListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8125,8 +8126,8 @@ export const listReviews: API.OperationMethod<
   ListReviewsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<ListReviewsRequest>,
-  output: __S(610, __c19, 2) as any as S.Schema<ReviewsListResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<ListReviewsRequest>,
+  output: __S(642, __c20, 2) as any as S.Schema<ReviewsListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8143,8 +8144,8 @@ export const listSystemapksVariants: API.OperationMethod<
   ListSystemapksVariantsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<ListSystemapksVariantsRequest>,
-  output: __S(642, __c20, 2) as any as S.Schema<SystemApksListResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<ListSystemapksVariantsRequest>,
+  output: __S(674, __c21, 2) as any as S.Schema<SystemApksListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8162,8 +8163,8 @@ export const listUsers: API.PaginatedOperationMethod<
   GcpOpContext,
   ListUsersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<ListUsersRequest>,
-  output: __S(674, __c21, 2) as any as S.Schema<ListUsersResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<ListUsersRequest>,
+  output: __S(706, __c22, 2) as any as S.Schema<ListUsersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8187,11 +8188,11 @@ export const migratePricesMonetizationSubscriptionsBasePlans: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    704,
-    __c22,
+    736,
+    __c23,
     0,
   ) as any as S.Schema<MigratePricesMonetizationSubscriptionsBasePlansRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<MigrateBasePlanPricesResponse>,
+  output: __S(3520, __c110, 0) as any as S.Schema<MigrateBasePlanPricesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8208,8 +8209,8 @@ export const patchEditsDetails: API.OperationMethod<
   PatchEditsDetailsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<PatchEditsDetailsRequest>,
-  output: __S(5600, __c175, 0) as any as S.Schema<AppDetails>,
+  input: __S(768, __c24, 0) as any as S.Schema<PatchEditsDetailsRequest>,
+  output: __S(5632, __c176, 0) as any as S.Schema<AppDetails>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8231,8 +8232,8 @@ export const patchEditsExpansionfiles: API.OperationMethod<
   PatchEditsExpansionfilesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<PatchEditsExpansionfilesRequest>,
-  output: __S(5664, __c177, 0) as any as S.Schema<ExpansionFile>,
+  input: __S(800, __c25, 0) as any as S.Schema<PatchEditsExpansionfilesRequest>,
+  output: __S(5696, __c178, 0) as any as S.Schema<ExpansionFile>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8249,8 +8250,8 @@ export const patchEditsListings: API.OperationMethod<
   PatchEditsListingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<PatchEditsListingsRequest>,
-  output: __S(5824, __c182, 0) as any as S.Schema<Listing>,
+  input: __S(832, __c26, 0) as any as S.Schema<PatchEditsListingsRequest>,
+  output: __S(5856, __c183, 0) as any as S.Schema<Listing>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8267,8 +8268,8 @@ export const patchEditsTesters: API.OperationMethod<
   PatchEditsTestersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<PatchEditsTestersRequest>,
-  output: __S(5888, __c184, 0) as any as S.Schema<Testers>,
+  input: __S(864, __c27, 0) as any as S.Schema<PatchEditsTestersRequest>,
+  output: __S(5920, __c185, 0) as any as S.Schema<Testers>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8285,8 +8286,8 @@ export const patchEditsTracks: API.OperationMethod<
   PatchEditsTracksError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<PatchEditsTracksRequest>,
-  output: __S(3749, __c117, 5) as any as S.Schema<Track>,
+  input: __S(928, __c29, 0) as any as S.Schema<PatchEditsTracksRequest>,
+  output: __S(3781, __c118, 5) as any as S.Schema<Track>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8303,8 +8304,8 @@ export const patchGrants: API.OperationMethod<
   PatchGrantsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<PatchGrantsRequest>,
-  output: __S(3872, __c121, 0) as any as S.Schema<Grant>,
+  input: __S(960, __c30, 0) as any as S.Schema<PatchGrantsRequest>,
+  output: __S(3904, __c122, 0) as any as S.Schema<Grant>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8321,8 +8322,8 @@ export const patchInappproducts: API.OperationMethod<
   PatchInappproductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<PatchInappproductsRequest>,
-  output: __S(2212, __c69, 4) as any as S.Schema<InAppProduct>,
+  input: __S(992, __c31, 0) as any as S.Schema<PatchInappproductsRequest>,
+  output: __S(2244, __c70, 4) as any as S.Schema<InAppProduct>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8344,8 +8345,8 @@ export const patchMonetizationOnetimeproducts: API.OperationMethod<
   PatchMonetizationOnetimeproductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<PatchMonetizationOnetimeproductsRequest>,
-  output: __S(2349, __c73, 13) as any as S.Schema<OneTimeProduct>,
+  input: __S(1024, __c32, 0) as any as S.Schema<PatchMonetizationOnetimeproductsRequest>,
+  output: __S(2381, __c74, 13) as any as S.Schema<OneTimeProduct>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8367,8 +8368,8 @@ export const patchMonetizationSubscriptions: API.OperationMethod<
   PatchMonetizationSubscriptionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<PatchMonetizationSubscriptionsRequest>,
-  output: __S(5195, __c162, 11) as any as S.Schema<Subscription>,
+  input: __S(1056, __c33, 0) as any as S.Schema<PatchMonetizationSubscriptionsRequest>,
+  output: __S(5227, __c163, 11) as any as S.Schema<Subscription>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8391,11 +8392,11 @@ export const patchMonetizationSubscriptionsBasePlansOffers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1056,
-    __c33,
+    1088,
+    __c34,
     0,
   ) as any as S.Schema<PatchMonetizationSubscriptionsBasePlansOffersRequest>,
-  output: __S(5742, __c179, 14) as any as S.Schema<SubscriptionOffer>,
+  output: __S(5774, __c180, 14) as any as S.Schema<SubscriptionOffer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8412,8 +8413,8 @@ export const patchUsers: API.OperationMethod<
   PatchUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<PatchUsersRequest>,
-  output: __S(4129, __c129, 1) as any as S.Schema<User>,
+  input: __S(1120, __c35, 0) as any as S.Schema<PatchUsersRequest>,
+  output: __S(4161, __c130, 1) as any as S.Schema<User>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8436,11 +8437,11 @@ export const refundexternaltransactionExternaltransactions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1122,
-    __c35,
+    1154,
+    __c36,
     2,
   ) as any as S.Schema<RefundexternaltransactionExternaltransactionsRequest>,
-  output: __S(3814, __c119, 6) as any as S.Schema<ExternalTransaction>,
+  output: __S(3846, __c120, 6) as any as S.Schema<ExternalTransaction>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8457,8 +8458,8 @@ export const refundOrders: API.OperationMethod<
   RefundOrdersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<RefundOrdersRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<RefundOrdersResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<RefundOrdersRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<RefundOrdersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8475,8 +8476,8 @@ export const replyReviews: API.OperationMethod<
   ReplyReviewsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1185, __c37, 1) as any as S.Schema<ReplyReviewsRequest>,
-  output: __S(1187, __c37, 3) as any as S.Schema<ReviewsReplyResponse>,
+  input: __S(1217, __c38, 1) as any as S.Schema<ReplyReviewsRequest>,
+  output: __S(1219, __c38, 3) as any as S.Schema<ReviewsReplyResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8493,8 +8494,8 @@ export const reviewrefundOrders: API.OperationMethod<
   ReviewrefundOrdersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1252, __c39, 4) as any as S.Schema<ReviewrefundOrdersRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<ReviewrefundOrdersResponse>,
+  input: __S(1284, __c40, 4) as any as S.Schema<ReviewrefundOrdersRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<ReviewrefundOrdersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8516,8 +8517,8 @@ export const revokePurchasesSubscriptionsv2: API.OperationMethod<
   RevokePurchasesSubscriptionsv2Error,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1282, __c40, 2) as any as S.Schema<RevokePurchasesSubscriptionsv2Request>,
-  output: __S(3488, __c109, 0) as any as S.Schema<RevokeSubscriptionPurchaseResponse>,
+  input: __S(1314, __c41, 2) as any as S.Schema<RevokePurchasesSubscriptionsv2Request>,
+  output: __S(3520, __c110, 0) as any as S.Schema<RevokeSubscriptionPurchaseResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8539,8 +8540,8 @@ export const rotateAppSigningKeyAppsigning: API.OperationMethod<
   RotateAppSigningKeyAppsigningError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1314, __c41, 2) as any as S.Schema<RotateAppSigningKeyAppsigningRequest>,
-  output: __S(1315, __c41, 3) as any as S.Schema<RotateAppSigningKeyResponse>,
+  input: __S(1346, __c42, 2) as any as S.Schema<RotateAppSigningKeyAppsigningRequest>,
+  output: __S(1347, __c42, 3) as any as S.Schema<RotateAppSigningKeyResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8563,11 +8564,11 @@ export const scheduleplantransitionPurchasesSubscriptionsv2: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1345,
-    __c42,
+    1377,
+    __c43,
     1,
   ) as any as S.Schema<ScheduleplantransitionPurchasesSubscriptionsv2Request>,
-  output: __S(1346, __c42, 2) as any as S.Schema<SchedulePlanTransitionResponse>,
+  output: __S(1378, __c43, 2) as any as S.Schema<SchedulePlanTransitionResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8589,8 +8590,8 @@ export const updateappstorehostedappAppstoreappsreview: API.OperationMethod<
   UpdateappstorehostedappAppstoreappsreviewError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1399, __c43, 23) as any as S.Schema<UpdateappstorehostedappAppstoreappsreviewRequest>,
-  output: __S(1400, __c43, 24) as any as S.Schema<UpdateAppStoreHostedAppResponse>,
+  input: __S(1431, __c44, 23) as any as S.Schema<UpdateappstorehostedappAppstoreappsreviewRequest>,
+  output: __S(1432, __c44, 24) as any as S.Schema<UpdateAppStoreHostedAppResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8613,11 +8614,11 @@ export const updateappstorehostedapppublishstatusAppstoreappsreview: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1409,
-    __c44,
+    1441,
+    __c45,
     1,
   ) as any as S.Schema<UpdateappstorehostedapppublishstatusAppstoreappsreviewRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<UpdateAppStoreHostedAppPublishStatusResponse>,
+  output: __S(3520, __c110, 0) as any as S.Schema<UpdateAppStoreHostedAppPublishStatusResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8634,8 +8635,8 @@ export const updateEditsDetails: API.OperationMethod<
   UpdateEditsDetailsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<UpdateEditsDetailsRequest>,
-  output: __S(5600, __c175, 0) as any as S.Schema<AppDetails>,
+  input: __S(1472, __c46, 0) as any as S.Schema<UpdateEditsDetailsRequest>,
+  output: __S(5632, __c176, 0) as any as S.Schema<AppDetails>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8657,8 +8658,8 @@ export const updateEditsExpansionfiles: API.OperationMethod<
   UpdateEditsExpansionfilesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<UpdateEditsExpansionfilesRequest>,
-  output: __S(5664, __c177, 0) as any as S.Schema<ExpansionFile>,
+  input: __S(1504, __c47, 0) as any as S.Schema<UpdateEditsExpansionfilesRequest>,
+  output: __S(5696, __c178, 0) as any as S.Schema<ExpansionFile>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8675,8 +8676,8 @@ export const updateEditsListings: API.OperationMethod<
   UpdateEditsListingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<UpdateEditsListingsRequest>,
-  output: __S(5824, __c182, 0) as any as S.Schema<Listing>,
+  input: __S(1536, __c48, 0) as any as S.Schema<UpdateEditsListingsRequest>,
+  output: __S(5856, __c183, 0) as any as S.Schema<Listing>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8693,8 +8694,8 @@ export const updateEditsTesters: API.OperationMethod<
   UpdateEditsTestersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<UpdateEditsTestersRequest>,
-  output: __S(5888, __c184, 0) as any as S.Schema<Testers>,
+  input: __S(1568, __c49, 0) as any as S.Schema<UpdateEditsTestersRequest>,
+  output: __S(5920, __c185, 0) as any as S.Schema<Testers>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8711,8 +8712,8 @@ export const updateEditsTracks: API.OperationMethod<
   UpdateEditsTracksError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<UpdateEditsTracksRequest>,
-  output: __S(3749, __c117, 5) as any as S.Schema<Track>,
+  input: __S(1632, __c51, 0) as any as S.Schema<UpdateEditsTracksRequest>,
+  output: __S(3781, __c118, 5) as any as S.Schema<Track>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8729,8 +8730,8 @@ export const updateInappproducts: API.OperationMethod<
   UpdateInappproductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<UpdateInappproductsRequest>,
-  output: __S(2212, __c69, 4) as any as S.Schema<InAppProduct>,
+  input: __S(1664, __c52, 0) as any as S.Schema<UpdateInappproductsRequest>,
+  output: __S(2244, __c70, 4) as any as S.Schema<InAppProduct>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8752,8 +8753,8 @@ export const uploadapkAppstoreappsreview: API.OperationMethod<
   UploadapkAppstoreappsreviewError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<UploadapkAppstoreappsreviewRequest>,
-  output: __S(1665, __c52, 1) as any as S.Schema<UploadApkResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<UploadapkAppstoreappsreviewRequest>,
+  output: __S(1697, __c53, 1) as any as S.Schema<UploadApkResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8775,8 +8776,8 @@ export const uploadapkInternalappsharingartifacts: API.OperationMethod<
   UploadapkInternalappsharingartifactsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<UploadapkInternalappsharingartifactsRequest>,
-  output: __S(1728, __c54, 0) as any as S.Schema<InternalAppSharingArtifact>,
+  input: __S(1728, __c54, 0) as any as S.Schema<UploadapkInternalappsharingartifactsRequest>,
+  output: __S(1760, __c55, 0) as any as S.Schema<InternalAppSharingArtifact>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8799,11 +8800,11 @@ export const uploadappstoreapppolicydeclarationfileAppstoreappsreview: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1761,
-    __c55,
+    1793,
+    __c56,
     1,
   ) as any as S.Schema<UploadappstoreapppolicydeclarationfileAppstoreappsreviewRequest>,
-  output: __S(1762, __c55, 2) as any as S.Schema<UploadAppStoreAppPolicyDeclarationFileResponse>,
+  output: __S(1794, __c56, 2) as any as S.Schema<UploadAppStoreAppPolicyDeclarationFileResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8825,8 +8826,8 @@ export const uploadbundleInternalappsharingartifacts: API.OperationMethod<
   UploadbundleInternalappsharingartifactsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<UploadbundleInternalappsharingartifactsRequest>,
-  output: __S(1728, __c54, 0) as any as S.Schema<InternalAppSharingArtifact>,
+  input: __S(1824, __c57, 0) as any as S.Schema<UploadbundleInternalappsharingartifactsRequest>,
+  output: __S(1760, __c55, 0) as any as S.Schema<InternalAppSharingArtifact>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8843,7 +8844,7 @@ export const uploadEditsApks: API.OperationMethod<
   UploadEditsApksError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<UploadEditsApksRequest>,
+  input: __S(1856, __c58, 0) as any as S.Schema<UploadEditsApksRequest>,
   output: __S(65, __c2, 1) as any as S.Schema<Apk>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -8861,7 +8862,7 @@ export const uploadEditsBundles: API.OperationMethod<
   UploadEditsBundlesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<UploadEditsBundlesRequest>,
+  input: __S(1888, __c59, 0) as any as S.Schema<UploadEditsBundlesRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<Bundle>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -8884,8 +8885,8 @@ export const uploadEditsDeobfuscationfiles: API.OperationMethod<
   UploadEditsDeobfuscationfilesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<UploadEditsDeobfuscationfilesRequest>,
-  output: __S(1890, __c59, 2) as any as S.Schema<DeobfuscationFilesUploadResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<UploadEditsDeobfuscationfilesRequest>,
+  output: __S(1922, __c60, 2) as any as S.Schema<DeobfuscationFilesUploadResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8907,8 +8908,8 @@ export const uploadEditsExpansionfiles: API.OperationMethod<
   UploadEditsExpansionfilesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<UploadEditsExpansionfilesRequest>,
-  output: __S(1921, __c60, 1) as any as S.Schema<ExpansionFilesUploadResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<UploadEditsExpansionfilesRequest>,
+  output: __S(1953, __c61, 1) as any as S.Schema<ExpansionFilesUploadResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8925,8 +8926,8 @@ export const uploadEditsImages: API.OperationMethod<
   UploadEditsImagesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<UploadEditsImagesRequest>,
-  output: __S(1985, __c62, 1) as any as S.Schema<ImagesUploadResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<UploadEditsImagesRequest>,
+  output: __S(2017, __c63, 1) as any as S.Schema<ImagesUploadResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8948,8 +8949,8 @@ export const uploadimageAppstoreappsreview: API.OperationMethod<
   UploadimageAppstoreappsreviewError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<UploadimageAppstoreappsreviewRequest>,
-  output: __S(2017, __c63, 1) as any as S.Schema<UploadImageResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<UploadimageAppstoreappsreviewRequest>,
+  output: __S(2049, __c64, 1) as any as S.Schema<UploadImageResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8966,8 +8967,8 @@ export const validateEdits: API.OperationMethod<
   ValidateEditsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<ValidateEditsRequest>,
-  output: __S(3392, __c106, 0) as any as S.Schema<AppEdit>,
+  input: __S(2080, __c65, 0) as any as S.Schema<ValidateEditsRequest>,
+  output: __S(3424, __c107, 0) as any as S.Schema<AppEdit>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8992,19 +8993,19 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           usesPermissions: S.optional(__S(1, __c0, 1)),
-          usesFeatures: S.optional(__S(5056, __c158, 0)),
+          usesFeatures: S.optional(__S(5088, __c159, 0)),
           applicationLabel: S.optional(S.String),
           fileSha1Base64: S.optional(S.String),
           minimumSdk: S.optional(S.Number),
           versionCode: S.optional(S.Number),
-          nativeCodes: S.optional(__S(5056, __c158, 0)),
-          fileSize: S.optional(S.String),
+          nativeCodes: S.optional(__S(5088, __c159, 0)),
+          fileSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           iconBase64: S.optional(S.String),
           fileSha256Base64: S.optional(S.String),
           maximumSdk: S.optional(S.Number),
           versionName: S.optional(S.String),
           packageName: S.optional(S.String),
-          certificateBase64s: S.optional(__S(5056, __c158, 0)),
+          certificateBase64s: S.optional(__S(5088, __c159, 0)),
           externallyHostedUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExternallyHostedApk" });
@@ -9138,7 +9139,7 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          images: S.optional(__S(4416, __c138, 0)),
+          images: S.optional(__S(4448, __c139, 0)),
         }),
       ).annotate({ identifier: "ImagesListResponse" });
   }
@@ -9160,7 +9161,7 @@ function __c6(j: number): any {
         ),
       ).annotate({ identifier: "ListEditsListingsRequest" });
     case 1:
-      return S.Array(__S(5824, __c182, 0));
+      return S.Array(__S(5856, __c183, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9187,7 +9188,7 @@ function __c7(j: number): any {
         ),
       ).annotate({ identifier: "ListEditsTracksRequest" });
     case 1:
-      return S.Array(__S(3749, __c117, 5));
+      return S.Array(__S(3781, __c118, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9243,7 +9244,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           downloadId: S.optional(S.String),
-          recoveryId: S.optional(S.String),
+          recoveryId: S.optional(S.BigInt.pipe(T.BigIntString())),
           recoveryStatus: S.optional(S.String),
           moduleName: S.optional(S.String),
         }),
@@ -9253,7 +9254,7 @@ function __c8(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          fusedModuleName: S.optional(__S(5056, __c158, 0)),
+          fusedModuleName: S.optional(__S(5088, __c159, 0)),
         }),
       ).annotate({ identifier: "StandaloneApkMetadata" });
     case 9:
@@ -9320,8 +9321,8 @@ function __c8(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(5056, __c158, 0)),
-          alternatives: S.optional(__S(5056, __c158, 0)),
+          value: S.optional(__S(5088, __c159, 0)),
+          alternatives: S.optional(__S(5088, __c159, 0)),
         }),
       ).annotate({ identifier: "LanguageTargeting" });
     case 22:
@@ -9374,7 +9375,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           exclude: S.optional(S.Boolean),
-          countryCodes: S.optional(__S(5056, __c158, 0)),
+          countryCodes: S.optional(__S(5088, __c159, 0)),
         }),
       ).annotate({ identifier: "UserCountriesTargeting" });
     case 30:
@@ -9389,7 +9390,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           deliveryType: S.optional(S.String),
-          dependencies: S.optional(__S(5056, __c158, 0)),
+          dependencies: S.optional(__S(5088, __c159, 0)),
           targeting: S.optional(__S(286, __c8, 30)),
           name: S.optional(S.String),
           moduleType: S.optional(S.String),
@@ -9455,7 +9456,7 @@ function __c9(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
           moduleName: S.optional(S.String),
           sliceId: S.optional(S.String),
           downloadId: S.optional(S.String),
@@ -9510,7 +9511,7 @@ function __c10(j: number): any {
         S.Struct({
           pageInfo: S.optional(__S(352, __c11, 0)),
           kind: S.optional(S.String),
-          inappproduct: S.optional(__S(2144, __c67, 0)),
+          inappproduct: S.optional(__S(2176, __c68, 0)),
           tokenPagination: S.optional(__S(353, __c11, 1)),
         }),
       ).annotate({ identifier: "InappproductsListResponse" });
@@ -9556,7 +9557,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          oneTimeProducts: S.optional(__S(2304, __c72, 0)),
+          oneTimeProducts: S.optional(__S(2336, __c73, 0)),
         }),
       ).annotate({ identifier: "ListOneTimeProductsResponse" });
   }
@@ -9583,7 +9584,7 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          oneTimeProductOffers: S.optional(__S(2432, __c76, 0)),
+          oneTimeProductOffers: S.optional(__S(2464, __c77, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOneTimeProductOffersResponse" });
@@ -9611,7 +9612,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          subscriptions: S.optional(__S(2528, __c79, 0)),
+          subscriptions: S.optional(__S(2560, __c80, 0)),
         }),
       ).annotate({ identifier: "ListSubscriptionsResponse" });
   }
@@ -9621,9 +9622,9 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          regions: S.optional(__S(512, __c16, 0)),
-          androidSdks: S.optional(__S(513, __c16, 1)),
-          allUsers: S.optional(__S(514, __c16, 2)),
+          regions: S.optional(__S(544, __c17, 0)),
+          androidSdks: S.optional(__S(545, __c17, 1)),
+          allUsers: S.optional(__S(546, __c17, 2)),
         }),
       ).annotate({ identifier: "TargetingUpdate" });
     case 1:
@@ -9639,7 +9640,7 @@ function __c15(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
-            appRecoveryId: S.String.pipe(T.Label()),
+            appRecoveryId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9654,15 +9655,21 @@ function __c15(j: number): any {
 function __c16(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          regionCode: S.optional(__S(5056, __c158, 0)),
+          regionCode: S.optional(__S(5088, __c159, 0)),
         }),
       ).annotate({ identifier: "Regions" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sdkLevels: S.optional(__S(5056, __c158, 0)),
+          sdkLevels: S.optional(__S(512, __c16, 0)),
         }),
       ).annotate({ identifier: "AndroidSdks" });
     case 2:
@@ -9673,7 +9680,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "AllUsers" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9695,20 +9702,20 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          subscriptionOffers: S.optional(__S(2624, __c82, 0)),
+          subscriptionOffers: S.optional(__S(2656, __c83, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSubscriptionOffersResponse" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          endTime: S.optional(S.String.pipe(T.Query())),
-          startTime: S.optional(S.String.pipe(T.Query())),
+          endTime: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          startTime: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           type: S.optional(S.Number.pipe(T.Query())),
           startIndex: S.optional(S.Number.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
@@ -9727,28 +9734,28 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           purchaseToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          voidedTimeMillis: S.optional(S.String),
+          voidedTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           voidedQuantity: S.optional(S.Number),
           kind: S.optional(S.String),
           orderId: S.optional(S.String),
           voidedSource: S.optional(S.Number),
-          purchaseTimeMillis: S.optional(S.String),
+          purchaseTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           voidedReason: S.optional(S.Number),
         }),
       ).annotate({ identifier: "VoidedPurchase" });
     case 2:
-      return S.Array(__S(577, __c18, 1));
+      return S.Array(__S(609, __c19, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           tokenPagination: S.optional(__S(353, __c11, 1)),
-          voidedPurchases: S.optional(__S(578, __c18, 2)),
+          voidedPurchases: S.optional(__S(610, __c19, 2)),
           pageInfo: S.optional(__S(352, __c11, 0)),
         }),
       ).annotate({ identifier: "VoidedPurchasesListResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9768,25 +9775,25 @@ function __c19(j: number): any {
         ),
       ).annotate({ identifier: "ListReviewsRequest" });
     case 1:
-      return S.Array(__S(6405, __c200, 5));
+      return S.Array(__S(6437, __c201, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
           tokenPagination: S.optional(__S(353, __c11, 1)),
-          reviews: S.optional(__S(609, __c19, 1)),
+          reviews: S.optional(__S(641, __c20, 1)),
           pageInfo: S.optional(__S(352, __c11, 0)),
         }),
       ).annotate({ identifier: "ReviewsListResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
-          versionCode: S.String.pipe(T.Label()),
+          versionCode: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9796,16 +9803,16 @@ function __c20(j: number): any {
         ),
       ).annotate({ identifier: "ListSystemapksVariantsRequest" });
     case 1:
-      return S.Array(__S(4034, __c126, 2));
+      return S.Array(__S(4066, __c127, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          variants: S.optional(__S(641, __c20, 1)),
+          variants: S.optional(__S(673, __c21, 1)),
         }),
       ).annotate({ identifier: "SystemApksListResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9823,22 +9830,22 @@ function __c21(j: number): any {
         ),
       ).annotate({ identifier: "ListUsersRequest" });
     case 1:
-      return S.Array(__S(4129, __c129, 1));
+      return S.Array(__S(4161, __c130, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          users: S.optional(__S(673, __c21, 1)),
+          users: S.optional(__S(705, __c22, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListUsersResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2754, __c86, 2),
+          __S(2786, __c87, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             productId: S.String.pipe(T.Label()),
@@ -9855,12 +9862,12 @@ function __c22(j: number): any {
       ).annotate({ identifier: "MigratePricesMonetizationSubscriptionsBasePlansRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5600, __c175, 0),
+          __S(5632, __c176, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             editId: S.String.pipe(T.Label()),
@@ -9876,12 +9883,12 @@ function __c23(j: number): any {
       ).annotate({ identifier: "PatchEditsDetailsRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5664, __c177, 0),
+          __S(5696, __c178, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             expansionFileType: S.String.pipe(T.Label()),
@@ -9899,12 +9906,12 @@ function __c24(j: number): any {
       ).annotate({ identifier: "PatchEditsExpansionfilesRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5824, __c182, 0),
+          __S(5856, __c183, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             language: S.String.pipe(T.Label()),
@@ -9921,12 +9928,12 @@ function __c25(j: number): any {
       ).annotate({ identifier: "PatchEditsListingsRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5888, __c184, 0),
+          __S(5920, __c185, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             editId: S.String.pipe(T.Label()),
@@ -9943,7 +9950,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "PatchEditsTestersRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9951,7 +9958,7 @@ function __c27(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           productId: S.String.pipe(T.Label()),
-          body: S.optional(__S(3488, __c109, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(3520, __c110, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -9962,12 +9969,12 @@ function __c27(j: number): any {
       ).annotate({ identifier: "ArchiveMonetizationSubscriptionsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3749, __c117, 5),
+          __S(3781, __c118, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -9984,12 +9991,12 @@ function __c28(j: number): any {
       ).annotate({ identifier: "PatchEditsTracksRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3872, __c121, 0),
+          __S(3904, __c122, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -10005,12 +10012,12 @@ function __c29(j: number): any {
       ).annotate({ identifier: "PatchGrantsRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2212, __c69, 4),
+          __S(2244, __c70, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             latencyTolerance: S.optional(S.String.pipe(T.Query())),
@@ -10028,12 +10035,12 @@ function __c30(j: number): any {
       ).annotate({ identifier: "PatchInappproductsRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2349, __c73, 13),
+          __S(2381, __c74, 13),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -10053,12 +10060,12 @@ function __c31(j: number): any {
       ).annotate({ identifier: "PatchMonetizationOnetimeproductsRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5195, __c162, 11),
+          __S(5227, __c163, 11),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -10078,12 +10085,12 @@ function __c32(j: number): any {
       ).annotate({ identifier: "PatchMonetizationSubscriptionsRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5742, __c179, 14),
+          __S(5774, __c180, 14),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             offerId: S.String.pipe(T.Label()),
@@ -10105,12 +10112,12 @@ function __c33(j: number): any {
       ).annotate({ identifier: "PatchMonetizationSubscriptionsBasePlansOffersRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4129, __c129, 1),
+          __S(4161, __c130, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -10126,12 +10133,12 @@ function __c34(j: number): any {
       ).annotate({ identifier: "PatchUsersRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          refundPreTaxAmount: S.optional(__S(2176, __c68, 0)),
+          refundPreTaxAmount: S.optional(__S(2208, __c69, 0)),
           refundId: S.optional(S.String),
         }),
       ).annotate({ identifier: "PartialRefund" });
@@ -10139,14 +10146,14 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           refundTime: S.optional(S.String),
-          partialRefund: S.optional(__S(1120, __c35, 0)),
-          fullRefund: S.optional(__S(3488, __c109, 0)),
+          partialRefund: S.optional(__S(1152, __c36, 0)),
+          fullRefund: S.optional(__S(3520, __c110, 0)),
         }),
       ).annotate({ identifier: "RefundExternalTransactionRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(1121, __c35, 1),
+          __S(1153, __c36, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -10161,7 +10168,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "RefundexternaltransactionExternaltransactionsRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10180,7 +10187,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "RefundOrdersRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10191,7 +10198,7 @@ function __c37(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1184, __c37, 0),
+          __S(1216, __c38, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             reviewId: S.String.pipe(T.Label()),
@@ -10209,18 +10216,18 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           replyText: S.optional(S.String),
-          lastEdited: S.optional(__S(6432, __c201, 0)),
+          lastEdited: S.optional(__S(6464, __c202, 0)),
         }),
       ).annotate({ identifier: "ReviewReplyResult" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(1186, __c37, 2)),
+          result: S.optional(__S(1218, __c38, 2)),
         }),
       ).annotate({ identifier: "ReviewsReplyResponse" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10231,17 +10238,17 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "InappproductsDeleteRequest" });
     case 1:
-      return S.Array(__S(1216, __c38, 0));
+      return S.Array(__S(1248, __c39, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(1217, __c38, 1)),
+          requests: S.optional(__S(1249, __c39, 1)),
         }),
       ).annotate({ identifier: "InappproductsBatchDeleteRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(1218, __c38, 2),
+          __S(1250, __c39, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -10256,7 +10263,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "BatchDeleteInappproductsRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10272,14 +10279,14 @@ function __c39(j: number): any {
         S.Struct({
           obfuscatedProfileId: S.optional(S.String),
           consumptionItemDescription: S.optional(S.String),
-          location: S.optional(__S(1248, __c39, 0)),
+          location: S.optional(__S(1280, __c40, 0)),
           ipAddress: S.optional(S.String),
           obfuscatedAccountId: S.optional(S.String),
           consumptionTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConsumptionUsageEvent" });
     case 2:
-      return S.Array(__S(1249, __c39, 1));
+      return S.Array(__S(1281, __c40, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -10287,13 +10294,13 @@ function __c39(j: number): any {
           pendingRefundToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           refundPreference: S.optional(S.String),
           sampleContentProvided: S.optional(S.Boolean),
-          consumptionUsageEvents: S.optional(__S(1250, __c39, 2)),
+          consumptionUsageEvents: S.optional(__S(1282, __c40, 2)),
         }),
       ).annotate({ identifier: "OrdersReviewRefundRequest" });
     case 4:
       return S.suspend(() =>
         S.Extend(
-          __S(1251, __c39, 3),
+          __S(1283, __c40, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             orderId: S.String.pipe(T.Label()),
@@ -10309,27 +10316,27 @@ function __c39(j: number): any {
       ).annotate({ identifier: "ReviewrefundOrdersRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fullRefund: S.optional(__S(3488, __c109, 0)),
-          itemBasedRefund: S.optional(__S(6304, __c197, 0)),
-          proratedRefund: S.optional(__S(3488, __c109, 0)),
+          fullRefund: S.optional(__S(3520, __c110, 0)),
+          itemBasedRefund: S.optional(__S(6336, __c198, 0)),
+          proratedRefund: S.optional(__S(3520, __c110, 0)),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "RevocationContext" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          revocationContext: S.optional(__S(1280, __c40, 0)),
+          revocationContext: S.optional(__S(1312, __c41, 0)),
         }),
       ).annotate({ identifier: "RevokeSubscriptionPurchaseRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(1281, __c40, 1),
+          __S(1313, __c41, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -10345,26 +10352,26 @@ function __c40(j: number): any {
       ).annotate({ identifier: "RevokePurchasesSubscriptionsv2Request" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cloudKmsKeyAndCert: S.optional(__S(5377, __c168, 1)),
+          cloudKmsKeyAndCert: S.optional(__S(5409, __c169, 1)),
           signingCertificateLineage: S.optional(S.String),
         }),
       ).annotate({ identifier: "RotatedCloudKmsKey" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rotatedCloudKmsKey: S.optional(__S(1312, __c41, 0)),
+          rotatedCloudKmsKey: S.optional(__S(1344, __c42, 0)),
           keyRotationReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "RotateAppSigningKeyRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(1313, __c41, 1),
+          __S(1345, __c42, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -10380,19 +10387,19 @@ function __c41(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          rotatedKeyCertificate: S.optional(__S(5378, __c168, 2)),
+          rotatedKeyCertificate: S.optional(__S(5410, __c169, 2)),
         }),
       ).annotate({ identifier: "RotateAppSigningKeyResponse" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tentativeTransition: S.optional(__S(3488, __c109, 0)),
+          tentativeTransition: S.optional(__S(3520, __c110, 0)),
           earliestTransitionEffectiveTime: S.optional(S.String),
-          definiteTransition: S.optional(__S(3488, __c109, 0)),
+          definiteTransition: S.optional(__S(3520, __c110, 0)),
           etag: S.optional(S.String),
           productId: S.optional(S.String),
         }),
@@ -10400,7 +10407,7 @@ function __c42(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1344, __c42, 0),
+          __S(1376, __c43, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -10417,12 +10424,12 @@ function __c42(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          planTransitionDetails: S.optional(__S(6337, __c198, 1)),
+          planTransitionDetails: S.optional(__S(6369, __c199, 1)),
         }),
       ).annotate({ identifier: "SchedulePlanTransitionResponse" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10439,7 +10446,7 @@ function __c43(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(5056, __c158, 0)),
+          values: S.optional(__S(5088, __c159, 0)),
         }),
       ).annotate({ identifier: "PolicyMultipleChoiceResponse" });
     case 3:
@@ -10447,97 +10454,97 @@ function __c43(j: number): any {
         S.Struct({
           documentId: S.optional(S.String),
           nonExpiring: S.optional(S.Boolean),
-          expiryDate: S.optional(__S(5472, __c171, 0)),
+          expiryDate: S.optional(__S(5504, __c172, 0)),
         }),
       ).annotate({ identifier: "PolicyDocumentResponse" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          multipleChoiceResponse: S.optional(__S(1378, __c43, 2)),
+          multipleChoiceResponse: S.optional(__S(1410, __c44, 2)),
           questionId: S.optional(S.String),
-          stringResponse: S.optional(__S(1376, __c43, 0)),
-          singleChoiceResponse: S.optional(__S(1376, __c43, 0)),
-          booleanResponse: S.optional(__S(1377, __c43, 1)),
-          documentResponse: S.optional(__S(1379, __c43, 3)),
+          stringResponse: S.optional(__S(1408, __c44, 0)),
+          singleChoiceResponse: S.optional(__S(1408, __c44, 0)),
+          booleanResponse: S.optional(__S(1409, __c44, 1)),
+          documentResponse: S.optional(__S(1411, __c44, 3)),
         }),
       ).annotate({ identifier: "NestedPolicyResponse" });
     case 5:
-      return S.Array(__S(1380, __c43, 4));
+      return S.Array(__S(1412, __c44, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          responses: S.optional(__S(1381, __c43, 5)),
+          responses: S.optional(__S(1413, __c44, 5)),
           key: S.optional(S.String),
         }),
       ).annotate({ identifier: "KeyedGroup" });
     case 7:
-      return S.Array(__S(1382, __c43, 6));
+      return S.Array(__S(1414, __c44, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          groups: S.optional(__S(1383, __c43, 7)),
+          groups: S.optional(__S(1415, __c44, 7)),
         }),
       ).annotate({ identifier: "PolicyKeyedGroupResponse" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          responses: S.optional(__S(1381, __c43, 5)),
+          responses: S.optional(__S(1413, __c44, 5)),
         }),
       ).annotate({ identifier: "Group" });
     case 10:
-      return S.Array(__S(1385, __c43, 9));
+      return S.Array(__S(1417, __c44, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          groups: S.optional(__S(1386, __c43, 10)),
+          groups: S.optional(__S(1418, __c44, 10)),
         }),
       ).annotate({ identifier: "PolicyGroupResponse" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          stringResponse: S.optional(__S(1376, __c43, 0)),
-          booleanResponse: S.optional(__S(1377, __c43, 1)),
-          multipleChoiceResponse: S.optional(__S(1378, __c43, 2)),
-          documentResponse: S.optional(__S(1379, __c43, 3)),
-          singleChoiceResponse: S.optional(__S(1376, __c43, 0)),
-          keyedGroupResponse: S.optional(__S(1384, __c43, 8)),
-          groupResponse: S.optional(__S(1387, __c43, 11)),
+          stringResponse: S.optional(__S(1408, __c44, 0)),
+          booleanResponse: S.optional(__S(1409, __c44, 1)),
+          multipleChoiceResponse: S.optional(__S(1410, __c44, 2)),
+          documentResponse: S.optional(__S(1411, __c44, 3)),
+          singleChoiceResponse: S.optional(__S(1408, __c44, 0)),
+          keyedGroupResponse: S.optional(__S(1416, __c44, 8)),
+          groupResponse: S.optional(__S(1419, __c44, 11)),
           questionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "PolicyResponse" });
     case 13:
-      return S.Array(__S(1388, __c43, 12));
+      return S.Array(__S(1420, __c44, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           declarationId: S.optional(S.String),
-          responses: S.optional(__S(1389, __c43, 13)),
+          responses: S.optional(__S(1421, __c44, 13)),
         }),
       ).annotate({ identifier: "AppStoreAppPolicyDeclaration" });
     case 15:
-      return S.Array(__S(1390, __c43, 14));
+      return S.Array(__S(1422, __c44, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          versionCode: S.optional(S.String),
-          splitApkId: S.optional(__S(5056, __c158, 0)),
+          versionCode: S.optional(S.BigInt.pipe(T.BigIntString())),
+          splitApkId: S.optional(__S(5088, __c159, 0)),
           baseApkId: S.optional(S.String),
           alreadyPublishedOnPlay: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AppStoreAppActiveApkSet" });
     case 17:
-      return S.Array(__S(1392, __c43, 16));
+      return S.Array(__S(1424, __c44, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          activeApkSets: S.optional(__S(1393, __c43, 17)),
+          activeApkSets: S.optional(__S(1425, __c44, 17)),
         }),
       ).annotate({ identifier: "AppStoreAppActiveApks" });
     case 19:
       return S.suspend(() =>
         S.Struct({
           languageCode: S.optional(S.String),
-          screenshotId: S.optional(__S(5056, __c158, 0)),
+          screenshotId: S.optional(__S(5088, __c159, 0)),
           appName: S.optional(S.String),
           shortDescription: S.optional(S.String),
           videoLink: S.optional(S.String),
@@ -10546,7 +10553,7 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "AppStoreAppStoreListing" });
     case 20:
-      return S.Array(__S(1395, __c43, 19));
+      return S.Array(__S(1427, __c44, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
@@ -10558,17 +10565,17 @@ function __c43(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          policyDeclarations: S.optional(__S(1391, __c43, 15)),
-          activeApks: S.optional(__S(1394, __c43, 18)),
-          activeLocalizedStoreListings: S.optional(__S(1396, __c43, 20)),
+          policyDeclarations: S.optional(__S(1423, __c44, 15)),
+          activeApks: S.optional(__S(1426, __c44, 18)),
+          activeLocalizedStoreListings: S.optional(__S(1428, __c44, 20)),
           packageName: S.optional(S.String),
-          appDetails: S.optional(__S(1397, __c43, 21)),
+          appDetails: S.optional(__S(1429, __c44, 21)),
         }),
       ).annotate({ identifier: "UpdateAppStoreHostedAppRequest" });
     case 23:
       return S.suspend(() =>
         S.Extend(
-          __S(1398, __c43, 22),
+          __S(1430, __c44, 22),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             appStorePackageName: S.String.pipe(T.Label()),
@@ -10589,7 +10596,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "UpdateAppStoreHostedAppResponse" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10600,7 +10607,7 @@ function __c44(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1408, __c44, 0),
+          __S(1440, __c45, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             appStorePackageName: S.String.pipe(T.Label()),
@@ -10616,12 +10623,12 @@ function __c44(j: number): any {
       ).annotate({ identifier: "UpdateappstorehostedapppublishstatusAppstoreappsreviewRequest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5600, __c175, 0),
+          __S(5632, __c176, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -10637,12 +10644,12 @@ function __c45(j: number): any {
       ).annotate({ identifier: "UpdateEditsDetailsRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5664, __c177, 0),
+          __S(5696, __c178, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             expansionFileType: S.String.pipe(T.Label()),
@@ -10660,12 +10667,12 @@ function __c46(j: number): any {
       ).annotate({ identifier: "UpdateEditsExpansionfilesRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5824, __c182, 0),
+          __S(5856, __c183, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             language: S.String.pipe(T.Label()),
@@ -10682,12 +10689,12 @@ function __c47(j: number): any {
       ).annotate({ identifier: "UpdateEditsListingsRequest" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5888, __c184, 0),
+          __S(5920, __c185, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             track: S.String.pipe(T.Label()),
@@ -10704,7 +10711,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "UpdateEditsTestersRequest" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10715,17 +10722,17 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "DeleteOneTimeProductRequest" });
     case 1:
-      return S.Array(__S(1568, __c49, 0));
+      return S.Array(__S(1600, __c50, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(1569, __c49, 1)),
+          requests: S.optional(__S(1601, __c50, 1)),
         }),
       ).annotate({ identifier: "BatchDeleteOneTimeProductsRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(1570, __c49, 2),
+          __S(1602, __c50, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -10740,12 +10747,12 @@ function __c49(j: number): any {
       ).annotate({ identifier: "BatchDeleteMonetizationOnetimeproductsRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3749, __c117, 5),
+          __S(3781, __c118, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             track: S.String.pipe(T.Label()),
@@ -10762,12 +10769,12 @@ function __c50(j: number): any {
       ).annotate({ identifier: "UpdateEditsTracksRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2212, __c69, 4),
+          __S(2244, __c70, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             autoConvertMissingPrices: S.optional(S.Boolean.pipe(T.Query())),
@@ -10786,7 +10793,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "UpdateInappproductsRequest" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10794,7 +10801,7 @@ function __c52(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           appStorePackageName: S.String.pipe(T.Label()),
-          body: S.optional(__S(3488, __c109, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(3520, __c110, 0).pipe(T.HttpBody())),
           media: S.optional(RawBody.pipe(T.Media())),
           mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
         }).pipe(
@@ -10818,7 +10825,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "UploadApkResponse" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10842,7 +10849,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "UploadapkInternalappsharingartifactsRequest" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10854,7 +10861,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "InternalAppSharingArtifact" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10865,7 +10872,7 @@ function __c55(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1760, __c55, 0),
+          __S(1792, __c56, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             appStorePackageName: S.String.pipe(T.Label()),
@@ -10894,7 +10901,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "UploadAppStoreAppPolicyDeclarationFileResponse" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10918,7 +10925,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "UploadbundleInternalappsharingartifactsRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10943,7 +10950,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "UploadEditsApksRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10970,7 +10977,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "UploadEditsBundlesRequest" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11004,12 +11011,12 @@ function __c59(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          deobfuscationFile: S.optional(__S(1889, __c59, 1)),
+          deobfuscationFile: S.optional(__S(1921, __c60, 1)),
         }),
       ).annotate({ identifier: "DeobfuscationFilesUploadResponse" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11037,12 +11044,12 @@ function __c60(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          expansionFile: S.optional(__S(5664, __c177, 0)),
+          expansionFile: S.optional(__S(5696, __c178, 0)),
         }),
       ).annotate({ identifier: "ExpansionFilesUploadResponse" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11055,17 +11062,17 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "DeletePurchaseOptionRequest" });
     case 1:
-      return S.Array(__S(1952, __c61, 0));
+      return S.Array(__S(1984, __c62, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(1953, __c61, 1)),
+          requests: S.optional(__S(1985, __c62, 1)),
         }),
       ).annotate({ identifier: "BatchDeletePurchaseOptionsRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(1954, __c61, 2),
+          __S(1986, __c62, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             productId: S.String.pipe(T.Label()),
@@ -11081,7 +11088,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "BatchDeleteMonetizationOnetimeproductsPurchaseOptionsRequest" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11110,12 +11117,12 @@ function __c62(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          image: S.optional(__S(4448, __c139, 0)),
+          image: S.optional(__S(4480, __c140, 0)),
         }),
       ).annotate({ identifier: "ImagesUploadResponse" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11123,7 +11130,7 @@ function __c63(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
           appStorePackageName: S.String.pipe(T.Label()),
-          body: S.optional(__S(3488, __c109, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(3520, __c110, 0).pipe(T.HttpBody())),
           media: S.optional(RawBody.pipe(T.Media())),
           mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
         }).pipe(
@@ -11147,7 +11154,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "UploadImageResponse" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11165,7 +11172,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "ValidateEditsRequest" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11178,17 +11185,17 @@ function __c65(j: number): any {
         }),
       ).annotate({ identifier: "DeleteOneTimeProductOfferRequest" });
     case 1:
-      return S.Array(__S(2080, __c65, 0));
+      return S.Array(__S(2112, __c66, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(2081, __c65, 1)),
+          requests: S.optional(__S(2113, __c66, 1)),
         }),
       ).annotate({ identifier: "BatchDeleteOneTimeProductOffersRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(2082, __c65, 2),
+          __S(2114, __c66, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             productId: S.String.pipe(T.Label()),
@@ -11207,14 +11214,14 @@ function __c65(j: number): any {
       });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
-          sku: S.optional(__S(5056, __c158, 0).pipe(T.Query())),
+          sku: S.optional(__S(5088, __c159, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11226,18 +11233,18 @@ function __c66(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          inappproduct: S.optional(__S(2144, __c67, 0)),
+          inappproduct: S.optional(__S(2176, __c68, 0)),
         }),
       ).annotate({ identifier: "InappproductsBatchGetResponse" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2212, __c69, 4));
+      return S.Array(__S(2244, __c70, 4));
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11248,28 +11255,28 @@ function __c68(j: number): any {
       ).annotate({ identifier: "Price" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(2176, __c68, 0));
+      return S.Record(S.String, __S(2208, __c69, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
-          benefits: S.optional(__S(5056, __c158, 0)),
+          benefits: S.optional(__S(5088, __c159, 0)),
           title: S.optional(S.String),
         }),
       ).annotate({ identifier: "InAppProductListing" });
     case 2:
-      return S.Record(S.String, __S(2209, __c69, 1));
+      return S.Record(S.String, __S(2241, __c70, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           eeaWithdrawalRightType: S.optional(S.String),
-          taxRateInfoByRegionCode: S.optional(__S(5121, __c160, 1)),
+          taxRateInfoByRegionCode: S.optional(__S(5153, __c161, 1)),
           isTokenizedDigitalAsset: S.optional(S.Boolean),
           productTaxCategoryCode: S.optional(S.String),
-          regionalProductAgeRatingInfos: S.optional(__S(5089, __c159, 1)),
+          regionalProductAgeRatingInfos: S.optional(__S(5121, __c160, 1)),
         }),
       ).annotate({ identifier: "ManagedProductTaxAndComplianceSettings" });
     case 4:
@@ -11277,29 +11284,29 @@ function __c69(j: number): any {
         S.Struct({
           subscriptionPeriod: S.optional(S.String),
           sku: S.optional(S.String),
-          defaultPrice: S.optional(__S(2176, __c68, 0)),
+          defaultPrice: S.optional(__S(2208, __c69, 0)),
           trialPeriod: S.optional(S.String),
-          prices: S.optional(__S(2208, __c69, 0)),
+          prices: S.optional(__S(2240, __c70, 0)),
           status: S.optional(S.String),
           purchaseType: S.optional(S.String),
           gracePeriod: S.optional(S.String),
-          listings: S.optional(__S(2210, __c69, 2)),
+          listings: S.optional(__S(2242, __c70, 2)),
           packageName: S.optional(S.String),
           defaultLanguage: S.optional(S.String),
-          managedProductTaxesAndComplianceSettings: S.optional(__S(2211, __c69, 3)),
-          subscriptionTaxesAndComplianceSettings: S.optional(__S(5122, __c160, 2)),
+          managedProductTaxesAndComplianceSettings: S.optional(__S(2243, __c70, 3)),
+          subscriptionTaxesAndComplianceSettings: S.optional(__S(5154, __c161, 2)),
         }),
       ).annotate({ identifier: "InAppProduct" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
-          productIds: S.optional(__S(5056, __c158, 0).pipe(T.Query())),
+          productIds: S.optional(__S(5088, __c159, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11310,23 +11317,23 @@ function __c70(j: number): any {
       ).annotate({ identifier: "BatchGetMonetizationOnetimeproductsRequest" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          oneTimeProducts: S.optional(__S(2304, __c72, 0)),
+          oneTimeProducts: S.optional(__S(2336, __c73, 0)),
         }),
       ).annotate({ identifier: "BatchGetOneTimeProductsResponse" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2349, __c73, 13));
+      return S.Array(__S(2381, __c74, 13));
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11337,7 +11344,7 @@ function __c73(j: number): any {
         }),
       ).annotate({ identifier: "OneTimeProductListing" });
     case 1:
-      return S.Array(__S(2336, __c73, 0));
+      return S.Array(__S(2368, __c74, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -11363,36 +11370,36 @@ function __c73(j: number): any {
         S.Struct({
           availability: S.optional(S.String),
           regionCode: S.optional(S.String),
-          price: S.optional(__S(4640, __c145, 0)),
+          price: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({
         identifier: "OneTimeProductPurchaseOptionRegionalPricingAndAvailabilityConfig",
       });
     case 6:
-      return S.Array(__S(2341, __c73, 5));
+      return S.Array(__S(2373, __c74, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          usdPrice: S.optional(__S(4640, __c145, 0)),
+          usdPrice: S.optional(__S(4672, __c146, 0)),
           availability: S.optional(S.String),
-          eurPrice: S.optional(__S(4640, __c145, 0)),
+          eurPrice: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "OneTimeProductPurchaseOptionNewRegionsConfig" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           purchaseOptionId: S.optional(S.String),
-          rentOption: S.optional(__S(2338, __c73, 2)),
-          buyOption: S.optional(__S(2339, __c73, 3)),
-          offerTags: S.optional(__S(4673, __c146, 1)),
-          taxAndComplianceSettings: S.optional(__S(2340, __c73, 4)),
-          regionalPricingAndAvailabilityConfigs: S.optional(__S(2342, __c73, 6)),
+          rentOption: S.optional(__S(2370, __c74, 2)),
+          buyOption: S.optional(__S(2371, __c74, 3)),
+          offerTags: S.optional(__S(4705, __c147, 1)),
+          taxAndComplianceSettings: S.optional(__S(2372, __c74, 4)),
+          regionalPricingAndAvailabilityConfigs: S.optional(__S(2374, __c74, 6)),
           state: S.optional(S.String),
-          newRegionsConfig: S.optional(__S(2343, __c73, 7)),
+          newRegionsConfig: S.optional(__S(2375, __c74, 7)),
         }),
       ).annotate({ identifier: "OneTimeProductPurchaseOption" });
     case 9:
-      return S.Array(__S(2344, __c73, 8));
+      return S.Array(__S(2376, __c74, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -11403,32 +11410,32 @@ function __c73(j: number): any {
         }),
       ).annotate({ identifier: "RegionalTaxConfig" });
     case 11:
-      return S.Array(__S(2346, __c73, 10));
+      return S.Array(__S(2378, __c74, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           productTaxCategoryCode: S.optional(S.String),
-          regionalProductAgeRatingInfos: S.optional(__S(5089, __c159, 1)),
+          regionalProductAgeRatingInfos: S.optional(__S(5121, __c160, 1)),
           isTokenizedDigitalAsset: S.optional(S.Boolean),
-          regionalTaxConfigs: S.optional(__S(2347, __c73, 11)),
+          regionalTaxConfigs: S.optional(__S(2379, __c74, 11)),
         }),
       ).annotate({ identifier: "OneTimeProductTaxAndComplianceSettings" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          listings: S.optional(__S(2337, __c73, 1)),
-          offerTags: S.optional(__S(4673, __c146, 1)),
-          regionsVersion: S.optional(__S(4544, __c142, 0)),
+          listings: S.optional(__S(2369, __c74, 1)),
+          offerTags: S.optional(__S(4705, __c147, 1)),
+          regionsVersion: S.optional(__S(4576, __c143, 0)),
           packageName: S.optional(S.String),
-          purchaseOptions: S.optional(__S(2345, __c73, 9)),
-          taxAndComplianceSettings: S.optional(__S(2348, __c73, 12)),
+          purchaseOptions: S.optional(__S(2377, __c74, 9)),
+          taxAndComplianceSettings: S.optional(__S(2380, __c74, 12)),
           productId: S.optional(S.String),
-          restrictedPaymentCountries: S.optional(__S(5152, __c161, 0)),
+          restrictedPaymentCountries: S.optional(__S(5184, __c162, 0)),
         }),
       ).annotate({ identifier: "OneTimeProduct" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11440,17 +11447,17 @@ function __c74(j: number): any {
         }),
       ).annotate({ identifier: "GetOneTimeProductOfferRequest" });
     case 1:
-      return S.Array(__S(2368, __c74, 0));
+      return S.Array(__S(2400, __c75, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(2369, __c74, 1)),
+          requests: S.optional(__S(2401, __c75, 1)),
         }),
       ).annotate({ identifier: "BatchGetOneTimeProductOffersRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(2370, __c74, 2),
+          __S(2402, __c75, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -11467,29 +11474,29 @@ function __c74(j: number): any {
       ).annotate({ identifier: "BatchGetMonetizationOnetimeproductsPurchaseOptionsOffersRequest" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          oneTimeProductOffers: S.optional(__S(2432, __c76, 0)),
+          oneTimeProductOffers: S.optional(__S(2464, __c77, 0)),
         }),
       ).annotate({ identifier: "BatchGetOneTimeProductOffersResponse" });
-  }
-}
-function __c76(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(4581, __c143, 5));
   }
 }
 function __c77(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(4613, __c144, 5));
+  }
+}
+function __c78(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          productIds: S.optional(__S(5056, __c158, 0).pipe(T.Query())),
+          productIds: S.optional(__S(5088, __c159, 0).pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11501,23 +11508,23 @@ function __c77(j: number): any {
       ).annotate({ identifier: "BatchGetMonetizationSubscriptionsRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subscriptions: S.optional(__S(2528, __c79, 0)),
+          subscriptions: S.optional(__S(2560, __c80, 0)),
         }),
       ).annotate({ identifier: "BatchGetSubscriptionsResponse" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5195, __c162, 11));
+      return S.Array(__S(5227, __c163, 11));
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11529,17 +11536,17 @@ function __c80(j: number): any {
         }),
       ).annotate({ identifier: "GetSubscriptionOfferRequest" });
     case 1:
-      return S.Array(__S(2560, __c80, 0));
+      return S.Array(__S(2592, __c81, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(2561, __c80, 1)),
+          requests: S.optional(__S(2593, __c81, 1)),
         }),
       ).annotate({ identifier: "BatchGetSubscriptionOffersRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(2562, __c80, 2),
+          __S(2594, __c81, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             productId: S.String.pipe(T.Label()),
@@ -11556,29 +11563,29 @@ function __c80(j: number): any {
       ).annotate({ identifier: "BatchGetMonetizationSubscriptionsBasePlansOffersRequest" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subscriptionOffers: S.optional(__S(2624, __c82, 0)),
+          subscriptionOffers: S.optional(__S(2656, __c83, 0)),
         }),
       ).annotate({ identifier: "BatchGetSubscriptionOffersResponse" });
-  }
-}
-function __c82(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(5742, __c179, 14));
   }
 }
 function __c83(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(5774, __c180, 14));
+  }
+}
+function __c84(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          orderIds: S.optional(__S(5056, __c158, 0).pipe(T.Query())),
+          orderIds: S.optional(__S(5088, __c159, 0).pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11589,34 +11596,34 @@ function __c83(j: number): any {
         ),
       ).annotate({ identifier: "BatchgetOrdersRequest" });
     case 1:
-      return S.Array(__S(2703, __c84, 15));
+      return S.Array(__S(2735, __c85, 15));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          orders: S.optional(__S(2657, __c83, 1)),
+          orders: S.optional(__S(2689, __c84, 1)),
         }),
       ).annotate({ identifier: "BatchGetOrdersResponse" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pointsSpent: S.optional(S.String),
-          pointsDiscountRateMicros: S.optional(S.String),
+          pointsSpent: S.optional(S.BigInt.pipe(T.BigIntString())),
+          pointsDiscountRateMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           pointsOfferId: S.optional(S.String),
-          pointsCouponValue: S.optional(__S(4640, __c145, 0)),
+          pointsCouponValue: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "PointsDetails" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           offerId: S.optional(S.String),
-          rentalDetails: S.optional(__S(3488, __c109, 0)),
+          rentalDetails: S.optional(__S(3520, __c110, 0)),
           quantity: S.optional(S.Number),
           purchaseOptionId: S.optional(S.String),
-          preorderDetails: S.optional(__S(3488, __c109, 0)),
+          preorderDetails: S.optional(__S(3520, __c110, 0)),
         }),
       ).annotate({ identifier: "OneTimePurchaseDetails" });
     case 2:
@@ -11628,17 +11635,17 @@ function __c84(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          introductoryPriceDetails: S.optional(__S(3488, __c109, 0)),
-          baseDetails: S.optional(__S(3488, __c109, 0)),
-          prorationPeriodDetails: S.optional(__S(2690, __c84, 2)),
-          freeTrialDetails: S.optional(__S(3488, __c109, 0)),
+          introductoryPriceDetails: S.optional(__S(3520, __c110, 0)),
+          baseDetails: S.optional(__S(3520, __c110, 0)),
+          prorationPeriodDetails: S.optional(__S(2722, __c85, 2)),
+          freeTrialDetails: S.optional(__S(3520, __c110, 0)),
         }),
       ).annotate({ identifier: "OfferPhaseDetails" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           servicePeriodStartTime: S.optional(S.String),
-          offerPhaseDetails: S.optional(__S(2691, __c84, 3)),
+          offerPhaseDetails: S.optional(__S(2723, __c85, 3)),
           servicePeriodEndTime: S.optional(S.String),
           offerId: S.optional(S.String),
           offerPhase: S.optional(S.String),
@@ -11648,18 +11655,18 @@ function __c84(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(__S(4640, __c145, 0)),
-          tax: S.optional(__S(4640, __c145, 0)),
-          paidAppDetails: S.optional(__S(3488, __c109, 0)),
-          listingPrice: S.optional(__S(4640, __c145, 0)),
-          oneTimePurchaseDetails: S.optional(__S(2689, __c84, 1)),
+          total: S.optional(__S(4672, __c146, 0)),
+          tax: S.optional(__S(4672, __c146, 0)),
+          paidAppDetails: S.optional(__S(3520, __c110, 0)),
+          listingPrice: S.optional(__S(4672, __c146, 0)),
+          oneTimePurchaseDetails: S.optional(__S(2721, __c85, 1)),
           productTitle: S.optional(S.String),
           productId: S.optional(S.String),
-          subscriptionDetails: S.optional(__S(2692, __c84, 4)),
+          subscriptionDetails: S.optional(__S(2724, __c85, 4)),
         }),
       ).annotate({ identifier: "LineItem" });
     case 6:
-      return S.Array(__S(2693, __c84, 5));
+      return S.Array(__S(2725, __c85, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -11683,8 +11690,8 @@ function __c84(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(__S(4640, __c145, 0)),
-          tax: S.optional(__S(4640, __c145, 0)),
+          total: S.optional(__S(4672, __c146, 0)),
+          tax: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "RefundDetails" });
     case 11:
@@ -11692,64 +11699,64 @@ function __c84(j: number): any {
         S.Struct({
           eventTime: S.optional(S.String),
           refundReason: S.optional(S.String),
-          refundDetails: S.optional(__S(2698, __c84, 10)),
+          refundDetails: S.optional(__S(2730, __c85, 10)),
         }),
       ).annotate({ identifier: "RefundEvent" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          refundDetails: S.optional(__S(2698, __c84, 10)),
+          refundDetails: S.optional(__S(2730, __c85, 10)),
           createTime: S.optional(S.String),
           state: S.optional(S.String),
           processTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "PartialRefundEvent" });
     case 13:
-      return S.Array(__S(2700, __c84, 12));
+      return S.Array(__S(2732, __c85, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          cancellationEvent: S.optional(__S(2697, __c84, 9)),
-          processedEvent: S.optional(__S(2697, __c84, 9)),
-          refundEvent: S.optional(__S(2699, __c84, 11)),
-          partialRefundEvents: S.optional(__S(2701, __c84, 13)),
+          cancellationEvent: S.optional(__S(2729, __c85, 9)),
+          processedEvent: S.optional(__S(2729, __c85, 9)),
+          refundEvent: S.optional(__S(2731, __c85, 11)),
+          partialRefundEvents: S.optional(__S(2733, __c85, 13)),
         }),
       ).annotate({ identifier: "OrderHistory" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(__S(4640, __c145, 0)),
+          total: S.optional(__S(4672, __c146, 0)),
           orderId: S.optional(S.String),
-          pointsDetails: S.optional(__S(2688, __c84, 0)),
-          lineItems: S.optional(__S(2694, __c84, 6)),
-          developerRevenueInBuyerCurrency: S.optional(__S(4640, __c145, 0)),
-          orderDetails: S.optional(__S(2695, __c84, 7)),
+          pointsDetails: S.optional(__S(2720, __c85, 0)),
+          lineItems: S.optional(__S(2726, __c85, 6)),
+          developerRevenueInBuyerCurrency: S.optional(__S(4672, __c146, 0)),
+          orderDetails: S.optional(__S(2727, __c85, 7)),
           purchaseToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           createTime: S.optional(S.String),
-          tax: S.optional(__S(4640, __c145, 0)),
-          buyerAddress: S.optional(__S(2696, __c84, 8)),
+          tax: S.optional(__S(4672, __c146, 0)),
+          buyerAddress: S.optional(__S(2728, __c85, 8)),
           state: S.optional(S.String),
-          orderHistory: S.optional(__S(2702, __c84, 14)),
+          orderHistory: S.optional(__S(2734, __c85, 14)),
           salesChannel: S.optional(S.String),
           lastEventTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Order" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2754, __c86, 2));
+      return S.Array(__S(2786, __c87, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(2720, __c85, 0)),
+          requests: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "BatchMigrateBasePlanPricesRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(2721, __c85, 1),
+          __S(2753, __c86, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             productId: S.String.pipe(T.Label()),
@@ -11764,16 +11771,16 @@ function __c85(j: number): any {
         ),
       ).annotate({ identifier: "BatchMigratePricesMonetizationSubscriptionsBasePlansRequest" });
     case 3:
-      return S.Array(__S(3488, __c109, 0));
+      return S.Array(__S(3520, __c110, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          responses: S.optional(__S(2723, __c85, 3)),
+          responses: S.optional(__S(2755, __c86, 3)),
         }),
       ).annotate({ identifier: "BatchMigrateBasePlanPricesResponse" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11784,45 +11791,45 @@ function __c86(j: number): any {
         }),
       ).annotate({ identifier: "RegionalPriceMigrationConfig" });
     case 1:
-      return S.Array(__S(2752, __c86, 0));
+      return S.Array(__S(2784, __c87, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           latencyTolerance: S.optional(S.String),
-          regionalPriceMigrations: S.optional(__S(2753, __c86, 1)),
+          regionalPriceMigrations: S.optional(__S(2785, __c87, 1)),
           productId: S.optional(S.String),
-          regionsVersion: S.optional(__S(4544, __c142, 0)),
+          regionsVersion: S.optional(__S(4576, __c143, 0)),
           packageName: S.optional(S.String),
           basePlanId: S.optional(S.String),
         }),
       ).annotate({ identifier: "MigrateBasePlanPricesRequest" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           autoConvertMissingPrices: S.optional(S.Boolean),
           latencyTolerance: S.optional(S.String),
-          inappproduct: S.optional(__S(2212, __c69, 4)),
+          inappproduct: S.optional(__S(2244, __c70, 4)),
           allowMissing: S.optional(S.Boolean),
           sku: S.optional(S.String),
           packageName: S.optional(S.String),
         }),
       ).annotate({ identifier: "InappproductsUpdateRequest" });
     case 1:
-      return S.Array(__S(2784, __c87, 0));
+      return S.Array(__S(2816, __c88, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(2785, __c87, 1)),
+          requests: S.optional(__S(2817, __c88, 1)),
         }),
       ).annotate({ identifier: "InappproductsBatchUpdateRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(2786, __c87, 2),
+          __S(2818, __c88, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -11838,35 +11845,35 @@ function __c87(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          inappproducts: S.optional(__S(2144, __c67, 0)),
+          inappproducts: S.optional(__S(2176, __c68, 0)),
         }),
       ).annotate({ identifier: "InappproductsBatchUpdateResponse" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           updateMask: S.optional(S.String),
           latencyTolerance: S.optional(S.String),
-          regionsVersion: S.optional(__S(4544, __c142, 0)),
+          regionsVersion: S.optional(__S(4576, __c143, 0)),
           allowMissing: S.optional(S.Boolean),
-          oneTimeProduct: S.optional(__S(2349, __c73, 13)),
+          oneTimeProduct: S.optional(__S(2381, __c74, 13)),
         }),
       ).annotate({ identifier: "UpdateOneTimeProductRequest" });
     case 1:
-      return S.Array(__S(2816, __c88, 0));
+      return S.Array(__S(2848, __c89, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(2817, __c88, 1)),
+          requests: S.optional(__S(2849, __c89, 1)),
         }),
       ).annotate({ identifier: "BatchUpdateOneTimeProductsRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(2818, __c88, 2),
+          __S(2850, __c89, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -11881,30 +11888,30 @@ function __c88(j: number): any {
       ).annotate({ identifier: "BatchUpdateMonetizationOnetimeproductsRequest" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          regionsVersion: S.optional(__S(4544, __c142, 0)),
+          regionsVersion: S.optional(__S(4576, __c143, 0)),
           latencyTolerance: S.optional(S.String),
           allowMissing: S.optional(S.Boolean),
           updateMask: S.optional(S.String),
-          oneTimeProductOffer: S.optional(__S(4581, __c143, 5)),
+          oneTimeProductOffer: S.optional(__S(4613, __c144, 5)),
         }),
       ).annotate({ identifier: "UpdateOneTimeProductOfferRequest" });
     case 1:
-      return S.Array(__S(2848, __c89, 0));
+      return S.Array(__S(2880, __c90, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(2849, __c89, 1)),
+          requests: S.optional(__S(2881, __c90, 1)),
         }),
       ).annotate({ identifier: "BatchUpdateOneTimeProductOffersRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(2850, __c89, 2),
+          __S(2882, __c90, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             purchaseOptionId: S.String.pipe(T.Label()),
@@ -11923,30 +11930,30 @@ function __c89(j: number): any {
       });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          regionsVersion: S.optional(__S(4544, __c142, 0)),
-          subscription: S.optional(__S(5195, __c162, 11)),
+          regionsVersion: S.optional(__S(4576, __c143, 0)),
+          subscription: S.optional(__S(5227, __c163, 11)),
           allowMissing: S.optional(S.Boolean),
           latencyTolerance: S.optional(S.String),
           updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateSubscriptionRequest" });
     case 1:
-      return S.Array(__S(2880, __c90, 0));
+      return S.Array(__S(2912, __c91, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(2881, __c90, 1)),
+          requests: S.optional(__S(2913, __c91, 1)),
         }),
       ).annotate({ identifier: "BatchUpdateSubscriptionsRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(2882, __c90, 2),
+          __S(2914, __c91, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -11961,30 +11968,30 @@ function __c90(j: number): any {
       ).annotate({ identifier: "BatchUpdateMonetizationSubscriptionsRequest" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subscriptionOffer: S.optional(__S(5742, __c179, 14)),
+          subscriptionOffer: S.optional(__S(5774, __c180, 14)),
           updateMask: S.optional(S.String),
-          regionsVersion: S.optional(__S(4544, __c142, 0)),
+          regionsVersion: S.optional(__S(4576, __c143, 0)),
           allowMissing: S.optional(S.Boolean),
           latencyTolerance: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateSubscriptionOfferRequest" });
     case 1:
-      return S.Array(__S(2912, __c91, 0));
+      return S.Array(__S(2944, __c92, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(2913, __c91, 1)),
+          requests: S.optional(__S(2945, __c92, 1)),
         }),
       ).annotate({ identifier: "BatchUpdateSubscriptionOffersRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(2914, __c91, 2),
+          __S(2946, __c92, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -12001,7 +12008,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "BatchUpdateMonetizationSubscriptionsBasePlansOffersRequest" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12024,22 +12031,22 @@ function __c92(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          deactivatePurchaseOptionRequest: S.optional(__S(2944, __c92, 0)),
-          activatePurchaseOptionRequest: S.optional(__S(2945, __c92, 1)),
+          deactivatePurchaseOptionRequest: S.optional(__S(2976, __c93, 0)),
+          activatePurchaseOptionRequest: S.optional(__S(2977, __c93, 1)),
         }),
       ).annotate({ identifier: "UpdatePurchaseOptionStateRequest" });
     case 3:
-      return S.Array(__S(2946, __c92, 2));
+      return S.Array(__S(2978, __c93, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(2947, __c92, 3)),
+          requests: S.optional(__S(2979, __c93, 3)),
         }),
       ).annotate({ identifier: "BatchUpdatePurchaseOptionStatesRequest" });
     case 5:
       return S.suspend(() =>
         S.Extend(
-          __S(2948, __c92, 4),
+          __S(2980, __c93, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             productId: S.String.pipe(T.Label()),
@@ -12057,28 +12064,28 @@ function __c92(j: number): any {
       });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cancelOneTimeProductOfferRequest: S.optional(__S(3008, __c94, 0)),
-          activateOneTimeProductOfferRequest: S.optional(__S(4608, __c144, 0)),
-          deactivateOneTimeProductOfferRequest: S.optional(__S(3040, __c95, 0)),
+          cancelOneTimeProductOfferRequest: S.optional(__S(3040, __c95, 0)),
+          activateOneTimeProductOfferRequest: S.optional(__S(4640, __c145, 0)),
+          deactivateOneTimeProductOfferRequest: S.optional(__S(3072, __c96, 0)),
         }),
       ).annotate({ identifier: "UpdateOneTimeProductOfferStateRequest" });
     case 1:
-      return S.Array(__S(2976, __c93, 0));
+      return S.Array(__S(3008, __c94, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(2977, __c93, 1)),
+          requests: S.optional(__S(3009, __c94, 1)),
         }),
       ).annotate({ identifier: "BatchUpdateOneTimeProductOfferStatesRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(2978, __c93, 2),
+          __S(3010, __c94, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -12097,7 +12104,7 @@ function __c93(j: number): any {
       });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12111,7 +12118,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "CancelOneTimeProductOfferRequest" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12125,27 +12132,27 @@ function __c95(j: number): any {
       ).annotate({ identifier: "DeactivateOneTimeProductOfferRequest" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          activateBasePlanRequest: S.optional(__S(5216, __c163, 0)),
-          deactivateBasePlanRequest: S.optional(__S(3104, __c97, 0)),
+          activateBasePlanRequest: S.optional(__S(5248, __c164, 0)),
+          deactivateBasePlanRequest: S.optional(__S(3136, __c98, 0)),
         }),
       ).annotate({ identifier: "UpdateBasePlanStateRequest" });
     case 1:
-      return S.Array(__S(3072, __c96, 0));
+      return S.Array(__S(3104, __c97, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(3073, __c96, 1)),
+          requests: S.optional(__S(3105, __c97, 1)),
         }),
       ).annotate({ identifier: "BatchUpdateBasePlanStatesRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(3074, __c96, 2),
+          __S(3106, __c97, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -12161,7 +12168,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "BatchUpdateStatesMonetizationSubscriptionsBasePlansRequest" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12174,27 +12181,27 @@ function __c97(j: number): any {
       ).annotate({ identifier: "DeactivateBasePlanRequest" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          activateSubscriptionOfferRequest: S.optional(__S(5760, __c180, 0)),
-          deactivateSubscriptionOfferRequest: S.optional(__S(3168, __c99, 0)),
+          activateSubscriptionOfferRequest: S.optional(__S(5792, __c181, 0)),
+          deactivateSubscriptionOfferRequest: S.optional(__S(3200, __c100, 0)),
         }),
       ).annotate({ identifier: "UpdateSubscriptionOfferStateRequest" });
     case 1:
-      return S.Array(__S(3136, __c98, 0));
+      return S.Array(__S(3168, __c99, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(3137, __c98, 1)),
+          requests: S.optional(__S(3169, __c99, 1)),
         }),
       ).annotate({ identifier: "BatchUpdateSubscriptionOfferStatesRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(3138, __c98, 2),
+          __S(3170, __c99, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             productId: S.String.pipe(T.Label()),
@@ -12213,7 +12220,7 @@ function __c98(j: number): any {
       });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12227,15 +12234,15 @@ function __c99(j: number): any {
       ).annotate({ identifier: "DeactivateSubscriptionOfferRequest" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          appRecoveryId: S.String.pipe(T.Label()),
+          appRecoveryId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
-          body: S.optional(__S(3488, __c109, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(3520, __c110, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -12246,12 +12253,12 @@ function __c100(j: number): any {
       ).annotate({ identifier: "CancelApprecoveryRequest" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3008, __c94, 0),
+          __S(3040, __c95, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             purchaseOptionId: S.String.pipe(T.Label()),
@@ -12269,7 +12276,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "CancelMonetizationOnetimeproductsPurchaseOptionsOffersRequest" });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12281,7 +12288,7 @@ function __c102(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3264, __c102, 0),
+          __S(3296, __c103, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             token: S.String.pipe(T.Label()),
@@ -12297,7 +12304,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "CancelplantransitionPurchasesSubscriptionsv2Request" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12316,7 +12323,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "CancelPurchasesSubscriptionsRequest" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12328,13 +12335,13 @@ function __c104(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cancellationContext: S.optional(__S(3328, __c104, 0)),
+          cancellationContext: S.optional(__S(3360, __c105, 0)),
         }),
       ).annotate({ identifier: "CancelSubscriptionPurchaseRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(3329, __c104, 1),
+          __S(3361, __c105, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -12350,7 +12357,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "CancelPurchasesSubscriptionsv2Request" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12370,7 +12377,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "CommitEditsRequest" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12381,7 +12388,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "AppEdit" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12400,7 +12407,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "ConsumePurchasesProductsRequest" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12411,7 +12418,7 @@ function __c108(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3456, __c108, 0),
+          __S(3488, __c109, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             token: S.String.pipe(T.Label()),
@@ -12428,7 +12435,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "AcknowledgePurchasesProductsRequest" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -12436,19 +12443,19 @@ function __c109(j: number): any {
       });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           productTaxCategoryCode: S.optional(S.String),
-          price: S.optional(__S(4640, __c145, 0)),
+          price: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "ConvertRegionPricesRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3520, __c110, 0),
+          __S(3552, __c111, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -12464,36 +12471,36 @@ function __c110(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          taxAmount: S.optional(__S(4640, __c145, 0)),
-          price: S.optional(__S(4640, __c145, 0)),
+          taxAmount: S.optional(__S(4672, __c146, 0)),
+          price: S.optional(__S(4672, __c146, 0)),
           regionCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConvertedRegionPrice" });
     case 3:
-      return S.Record(S.String, __S(3522, __c110, 2));
+      return S.Record(S.String, __S(3554, __c111, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          eurPrice: S.optional(__S(4640, __c145, 0)),
-          usdPrice: S.optional(__S(4640, __c145, 0)),
+          eurPrice: S.optional(__S(4672, __c146, 0)),
+          usdPrice: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "ConvertedOtherRegionsPrice" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          convertedRegionPrices: S.optional(__S(3523, __c110, 3)),
-          convertedOtherRegionsPrice: S.optional(__S(3524, __c110, 4)),
-          regionVersion: S.optional(__S(4544, __c142, 0)),
+          convertedRegionPrices: S.optional(__S(3555, __c111, 3)),
+          convertedOtherRegionsPrice: S.optional(__S(3556, __c111, 4)),
+          regionVersion: S.optional(__S(4576, __c143, 0)),
         }),
       ).annotate({ identifier: "ConvertRegionPricesResponse" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3600, __c112, 16),
+          __S(3632, __c113, 16),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             allowUnknownDevices: S.optional(S.Boolean.pipe(T.Query())),
@@ -12509,7 +12516,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "CreateApplicationsDeviceTierConfigsRequest" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12518,7 +12525,7 @@ function __c112(j: number): any {
         }),
       ).annotate({ identifier: "SystemFeature" });
     case 1:
-      return S.Array(__S(3584, __c112, 0));
+      return S.Array(__S(3616, __c113, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -12527,12 +12534,12 @@ function __c112(j: number): any {
         }),
       ).annotate({ identifier: "DeviceId" });
     case 3:
-      return S.Array(__S(3586, __c112, 2));
+      return S.Array(__S(3618, __c113, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          minBytes: S.optional(S.String),
-          maxBytes: S.optional(S.String),
+          minBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DeviceRam" });
     case 5:
@@ -12543,65 +12550,65 @@ function __c112(j: number): any {
         }),
       ).annotate({ identifier: "SystemOnChip" });
     case 6:
-      return S.Array(__S(3589, __c112, 5));
+      return S.Array(__S(3621, __c113, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          forbiddenSystemFeatures: S.optional(__S(3585, __c112, 1)),
-          includedDeviceIds: S.optional(__S(3587, __c112, 3)),
-          deviceRam: S.optional(__S(3588, __c112, 4)),
-          requiredSystemFeatures: S.optional(__S(3585, __c112, 1)),
-          excludedDeviceIds: S.optional(__S(3587, __c112, 3)),
-          systemOnChips: S.optional(__S(3590, __c112, 6)),
+          forbiddenSystemFeatures: S.optional(__S(3617, __c113, 1)),
+          includedDeviceIds: S.optional(__S(3619, __c113, 3)),
+          deviceRam: S.optional(__S(3620, __c113, 4)),
+          requiredSystemFeatures: S.optional(__S(3617, __c113, 1)),
+          excludedDeviceIds: S.optional(__S(3619, __c113, 3)),
+          systemOnChips: S.optional(__S(3622, __c113, 6)),
         }),
       ).annotate({ identifier: "DeviceSelector" });
     case 8:
-      return S.Array(__S(3591, __c112, 7));
+      return S.Array(__S(3623, __c113, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          deviceSelectors: S.optional(__S(3592, __c112, 8)),
+          deviceSelectors: S.optional(__S(3624, __c113, 8)),
         }),
       ).annotate({ identifier: "DeviceGroup" });
     case 10:
-      return S.Array(__S(3593, __c112, 9));
+      return S.Array(__S(3625, __c113, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          deviceGroupNames: S.optional(__S(5056, __c158, 0)),
+          deviceGroupNames: S.optional(__S(5088, __c159, 0)),
           level: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DeviceTier" });
     case 12:
-      return S.Array(__S(3595, __c112, 11));
+      return S.Array(__S(3627, __c113, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          deviceTiers: S.optional(__S(3596, __c112, 12)),
+          deviceTiers: S.optional(__S(3628, __c113, 12)),
         }),
       ).annotate({ identifier: "DeviceTierSet" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          countryCodes: S.optional(__S(5056, __c158, 0)),
+          countryCodes: S.optional(__S(5088, __c159, 0)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserCountrySet" });
     case 15:
-      return S.Array(__S(3598, __c112, 14));
+      return S.Array(__S(3630, __c113, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          deviceTierConfigId: S.optional(S.String),
-          deviceGroups: S.optional(__S(3594, __c112, 10)),
-          deviceTierSet: S.optional(__S(3597, __c112, 13)),
-          userCountrySets: S.optional(__S(3599, __c112, 15)),
+          deviceTierConfigId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          deviceGroups: S.optional(__S(3626, __c113, 10)),
+          deviceTierSet: S.optional(__S(3629, __c113, 13)),
+          userCountrySets: S.optional(__S(3631, __c113, 15)),
         }),
       ).annotate({ identifier: "DeviceTierConfig" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12612,14 +12619,14 @@ function __c113(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          remoteInAppUpdate: S.optional(__S(3616, __c113, 0)),
-          targeting: S.optional(__S(3650, __c114, 2)),
+          remoteInAppUpdate: S.optional(__S(3648, __c114, 0)),
+          targeting: S.optional(__S(3682, __c115, 2)),
         }),
       ).annotate({ identifier: "CreateDraftAppRecoveryRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(3617, __c113, 1),
+          __S(3649, __c114, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -12634,45 +12641,45 @@ function __c113(j: number): any {
       ).annotate({ identifier: "CreateApprecoveryRequest" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          versionCodes: S.optional(__S(5056, __c158, 0)),
+          versionCodes: S.optional(__S(512, __c16, 0)),
         }),
       ).annotate({ identifier: "AppVersionList" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          versionCodeStart: S.optional(S.String),
-          versionCodeEnd: S.optional(S.String),
+          versionCodeStart: S.optional(S.BigInt.pipe(T.BigIntString())),
+          versionCodeEnd: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AppVersionRange" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          versionList: S.optional(__S(3648, __c114, 0)),
-          androidSdks: S.optional(__S(513, __c16, 1)),
-          versionRange: S.optional(__S(3649, __c114, 1)),
-          regions: S.optional(__S(512, __c16, 0)),
-          allUsers: S.optional(__S(514, __c16, 2)),
+          versionList: S.optional(__S(3680, __c115, 0)),
+          androidSdks: S.optional(__S(545, __c17, 1)),
+          versionRange: S.optional(__S(3681, __c115, 1)),
+          regions: S.optional(__S(544, __c17, 0)),
+          allUsers: S.optional(__S(546, __c17, 2)),
         }),
       ).annotate({ identifier: "Targeting" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          recoveredDeviceCount: S.optional(S.String),
-          totalDeviceCount: S.optional(S.String),
-          versionCode: S.optional(S.String),
+          recoveredDeviceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalDeviceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          versionCode: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RemoteInAppUpdateDataPerBundle" });
     case 4:
-      return S.Array(__S(3651, __c114, 3));
+      return S.Array(__S(3683, __c115, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          remoteAppUpdateDataPerBundle: S.optional(__S(3652, __c114, 4)),
+          remoteAppUpdateDataPerBundle: S.optional(__S(3684, __c115, 4)),
         }),
       ).annotate({ identifier: "RemoteInAppUpdateData" });
     case 6:
@@ -12680,17 +12687,17 @@ function __c114(j: number): any {
         S.Struct({
           cancelTime: S.optional(S.String),
           createTime: S.optional(S.String),
-          targeting: S.optional(__S(3650, __c114, 2)),
+          targeting: S.optional(__S(3682, __c115, 2)),
           deployTime: S.optional(S.String),
-          remoteInAppUpdateData: S.optional(__S(3653, __c114, 5)),
+          remoteInAppUpdateData: S.optional(__S(3685, __c115, 5)),
           status: S.optional(S.String),
-          appRecoveryId: S.optional(S.String),
+          appRecoveryId: S.optional(S.BigInt.pipe(T.BigIntString())),
           lastUpdateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "AppRecoveryAction" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12701,7 +12708,7 @@ function __c115(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3680, __c115, 0),
+          __S(3712, __c116, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             appStorePackageName: S.String.pipe(T.Label()),
@@ -12716,7 +12723,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "CreateappstorehostedappAppstoreappsreviewRequest" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12729,7 +12736,7 @@ function __c116(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3712, __c116, 0),
+          __S(3744, __c117, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             editId: S.String.pipe(T.Label()),
@@ -12745,12 +12752,12 @@ function __c116(j: number): any {
       ).annotate({ identifier: "CreateEditsTracksRequest" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          countries: S.optional(__S(5056, __c158, 0)),
+          countries: S.optional(__S(5088, __c159, 0)),
           includeRestOfWorld: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CountryTargeting" });
@@ -12762,36 +12769,36 @@ function __c117(j: number): any {
         }),
       ).annotate({ identifier: "LocalizedText" });
     case 2:
-      return S.Array(__S(3745, __c117, 1));
+      return S.Array(__S(3777, __c118, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          countryTargeting: S.optional(__S(3744, __c117, 0)),
-          versionCodes: S.optional(__S(5056, __c158, 0)),
+          countryTargeting: S.optional(__S(3776, __c118, 0)),
+          versionCodes: S.optional(__S(512, __c16, 0)),
           inAppUpdatePriority: S.optional(S.Number),
-          releaseNotes: S.optional(__S(3746, __c117, 2)),
+          releaseNotes: S.optional(__S(3778, __c118, 2)),
           userFraction: S.optional(S.Number),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "TrackRelease" });
     case 4:
-      return S.Array(__S(3747, __c117, 3));
+      return S.Array(__S(3779, __c118, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           track: S.optional(S.String),
-          releases: S.optional(__S(3748, __c117, 4)),
+          releases: S.optional(__S(3780, __c118, 4)),
         }),
       ).annotate({ identifier: "Track" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3814, __c119, 6),
+          __S(3846, __c120, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             externalTransactionId: S.optional(S.String.pipe(T.Query())),
@@ -12807,7 +12814,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "CreateexternaltransactionExternaltransactionsRequest" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12842,9 +12849,9 @@ function __c119(j: number): any {
         S.Struct({
           initialExternalTransactionId: S.optional(S.String),
           externalTransactionToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          otherRecurringProduct: S.optional(__S(3488, __c109, 0)),
+          otherRecurringProduct: S.optional(__S(3520, __c110, 0)),
           migratedTransactionProgram: S.optional(S.String),
-          externalSubscription: S.optional(__S(3811, __c119, 3)),
+          externalSubscription: S.optional(__S(3843, __c120, 3)),
         }),
       ).annotate({ identifier: "RecurringExternalTransaction" });
     case 5:
@@ -12862,28 +12869,28 @@ function __c119(j: number): any {
           transactionProgramCode: S.optional(S.Number),
           transactionState: S.optional(S.String),
           externalTransactionId: S.optional(S.String),
-          originalPreTaxAmount: S.optional(__S(2176, __c68, 0)),
+          originalPreTaxAmount: S.optional(__S(2208, __c69, 0)),
           createTime: S.optional(S.String),
-          testPurchase: S.optional(__S(3488, __c109, 0)),
+          testPurchase: S.optional(__S(3520, __c110, 0)),
           packageName: S.optional(S.String),
-          externalOfferDetails: S.optional(__S(3808, __c119, 0)),
-          originalTaxAmount: S.optional(__S(2176, __c68, 0)),
-          oneTimeTransaction: S.optional(__S(3809, __c119, 1)),
-          userTaxAddress: S.optional(__S(3810, __c119, 2)),
-          recurringTransaction: S.optional(__S(3812, __c119, 4)),
-          externalContentLinkDetails: S.optional(__S(3813, __c119, 5)),
-          currentPreTaxAmount: S.optional(__S(2176, __c68, 0)),
-          currentTaxAmount: S.optional(__S(2176, __c68, 0)),
+          externalOfferDetails: S.optional(__S(3840, __c120, 0)),
+          originalTaxAmount: S.optional(__S(2208, __c69, 0)),
+          oneTimeTransaction: S.optional(__S(3841, __c120, 1)),
+          userTaxAddress: S.optional(__S(3842, __c120, 2)),
+          recurringTransaction: S.optional(__S(3844, __c120, 4)),
+          externalContentLinkDetails: S.optional(__S(3845, __c120, 5)),
+          currentPreTaxAmount: S.optional(__S(2208, __c69, 0)),
+          currentTaxAmount: S.optional(__S(2208, __c69, 0)),
         }),
       ).annotate({ identifier: "ExternalTransaction" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3872, __c121, 0),
+          __S(3904, __c122, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -12898,30 +12905,30 @@ function __c120(j: number): any {
       ).annotate({ identifier: "CreateGrantsRequest" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          appLevelPermissions: S.optional(__S(3904, __c122, 0)),
+          appLevelPermissions: S.optional(__S(3936, __c123, 0)),
           packageName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Grant" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5195, __c162, 11),
+          __S(5227, __c163, 11),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             productId: S.optional(S.String.pipe(T.Query())),
@@ -12938,12 +12945,12 @@ function __c123(j: number): any {
       ).annotate({ identifier: "CreateMonetizationSubscriptionsRequest" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5742, __c179, 14),
+          __S(5774, __c180, 14),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             basePlanId: S.String.pipe(T.Label()),
@@ -12962,16 +12969,16 @@ function __c124(j: number): any {
       ).annotate({ identifier: "CreateMonetizationSubscriptionsBasePlansOffersRequest" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4034, __c126, 2),
+          __S(4066, __c127, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
-            versionCode: S.String.pipe(T.Label()),
+            versionCode: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12983,14 +12990,14 @@ function __c125(j: number): any {
       ).annotate({ identifier: "CreateSystemapksVariantsRequest" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           screenDensity: S.optional(S.Number),
-          supportedLocales: S.optional(__S(5056, __c158, 0)),
-          supportedAbis: S.optional(__S(5056, __c158, 0)),
+          supportedLocales: S.optional(__S(5088, __c159, 0)),
+          supportedAbis: S.optional(__S(5088, __c159, 0)),
         }),
       ).annotate({ identifier: "DeviceSpec" });
     case 1:
@@ -13005,13 +13012,13 @@ function __c126(j: number): any {
       return S.suspend(() =>
         S.Struct({
           variantId: S.optional(S.Number),
-          deviceSpec: S.optional(__S(4032, __c126, 0)),
-          options: S.optional(__S(4033, __c126, 1)),
+          deviceSpec: S.optional(__S(4064, __c127, 0)),
+          options: S.optional(__S(4065, __c127, 1)),
         }),
       ).annotate({ identifier: "Variant" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13023,14 +13030,14 @@ function __c127(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          externalAccountIds: S.optional(__S(4064, __c127, 0)),
+          externalAccountIds: S.optional(__S(4096, __c128, 0)),
           developerPayload: S.optional(S.String),
         }),
       ).annotate({ identifier: "SubscriptionPurchasesAcknowledgeRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(4065, __c127, 1),
+          __S(4097, __c128, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             token: S.String.pipe(T.Label()),
@@ -13047,12 +13054,12 @@ function __c127(j: number): any {
       ).annotate({ identifier: "AcknowledgePurchasesSubscriptionsRequest" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4129, __c129, 1),
+          __S(4161, __c130, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -13067,10 +13074,10 @@ function __c128(j: number): any {
       ).annotate({ identifier: "CreateUsersRequest" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3872, __c121, 0));
+      return S.Array(__S(3904, __c122, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -13078,14 +13085,14 @@ function __c129(j: number): any {
           email: S.optional(S.String),
           expirationTime: S.optional(S.String),
           name: S.optional(S.String),
-          grants: S.optional(__S(4128, __c129, 0)),
-          developerAccountPermissions: S.optional(__S(3904, __c122, 0)),
+          grants: S.optional(__S(4160, __c130, 0)),
+          developerAccountPermissions: S.optional(__S(3936, __c123, 0)),
           accessState: S.optional(S.String),
         }),
       ).annotate({ identifier: "User" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13096,7 +13103,7 @@ function __c130(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4160, __c130, 0),
+          __S(4192, __c131, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -13111,12 +13118,12 @@ function __c130(j: number): any {
       ).annotate({ identifier: "DataSafetyApplicationsRequest" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3040, __c95, 0),
+          __S(3072, __c96, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -13136,12 +13143,12 @@ function __c131(j: number): any {
       });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3104, __c97, 0),
+          __S(3136, __c98, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             productId: S.String.pipe(T.Label()),
@@ -13158,12 +13165,12 @@ function __c132(j: number): any {
       ).annotate({ identifier: "DeactivateMonetizationSubscriptionsBasePlansRequest" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3168, __c99, 0),
+          __S(3200, __c100, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             productId: S.String.pipe(T.Label()),
@@ -13181,12 +13188,12 @@ function __c133(j: number): any {
       ).annotate({ identifier: "DeactivateMonetizationSubscriptionsBasePlansOffersRequest" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6208, __c194, 0),
+          __S(6240, __c195, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             purchaseToken: S.String.pipe(T.Label()),
@@ -13202,25 +13209,25 @@ function __c134(j: number): any {
       ).annotate({ identifier: "DeactivateoffertargetingPurchasesSubscriptionsv2Request" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expectedExpiryTimeMillis: S.optional(S.String),
-          desiredExpiryTimeMillis: S.optional(S.String),
+          expectedExpiryTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          desiredExpiryTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SubscriptionDeferralInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deferralInfo: S.optional(__S(4320, __c135, 0)),
+          deferralInfo: S.optional(__S(4352, __c136, 0)),
         }),
       ).annotate({ identifier: "SubscriptionPurchasesDeferRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(4321, __c135, 1),
+          __S(4353, __c136, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             subscriptionId: S.String.pipe(T.Label()),
@@ -13238,12 +13245,12 @@ function __c135(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          newExpiryTimeMillis: S.optional(S.String),
+          newExpiryTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SubscriptionPurchasesDeferResponse" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13256,13 +13263,13 @@ function __c136(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deferralContext: S.optional(__S(4352, __c136, 0)),
+          deferralContext: S.optional(__S(4384, __c137, 0)),
         }),
       ).annotate({ identifier: "DeferSubscriptionPurchaseRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(4353, __c136, 1),
+          __S(4385, __c137, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -13284,16 +13291,16 @@ function __c136(j: number): any {
         }),
       ).annotate({ identifier: "ItemExpiryTimeDetails" });
     case 4:
-      return S.Array(__S(4355, __c136, 3));
+      return S.Array(__S(4387, __c137, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          itemExpiryTimeDetails: S.optional(__S(4356, __c136, 4)),
+          itemExpiryTimeDetails: S.optional(__S(4388, __c137, 4)),
         }),
       ).annotate({ identifier: "DeferSubscriptionPurchaseResponse" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13314,18 +13321,18 @@ function __c137(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deleted: S.optional(__S(4416, __c138, 0)),
+          deleted: S.optional(__S(4448, __c139, 0)),
         }),
       ).annotate({ identifier: "ImagesDeleteAllResponse" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4448, __c139, 0));
+      return S.Array(__S(4480, __c140, 0));
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13339,7 +13346,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "Image" });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13357,12 +13364,12 @@ function __c140(j: number): any {
       ).annotate({ identifier: "DeleteallEditsListingsRequest" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4608, __c144, 0),
+          __S(4640, __c145, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             productId: S.String.pipe(T.Label()),
@@ -13380,7 +13387,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "ActivateMonetizationOnetimeproductsPurchaseOptionsOffersRequest" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13390,12 +13397,12 @@ function __c142(j: number): any {
       ).annotate({ identifier: "RegionsVersion" });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          redemptionLimit: S.optional(S.String),
+          redemptionLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           startTime: S.optional(S.String),
           endTime: S.optional(S.String),
         }),
@@ -13412,40 +13419,40 @@ function __c143(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          redemptionLimit: S.optional(S.String),
+          redemptionLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "OneTimeProductGameRewardOffer" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          absoluteDiscount: S.optional(__S(4640, __c145, 0)),
-          noOverride: S.optional(__S(3488, __c109, 0)),
+          absoluteDiscount: S.optional(__S(4672, __c146, 0)),
+          noOverride: S.optional(__S(3520, __c110, 0)),
           relativeDiscount: S.optional(S.Number),
           availability: S.optional(S.String),
           regionCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "OneTimeProductOfferRegionalPricingAndAvailabilityConfig" });
     case 4:
-      return S.Array(__S(4579, __c143, 3));
+      return S.Array(__S(4611, __c144, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          regionsVersion: S.optional(__S(4544, __c142, 0)),
+          regionsVersion: S.optional(__S(4576, __c143, 0)),
           packageName: S.optional(S.String),
-          discountedOffer: S.optional(__S(4576, __c143, 0)),
+          discountedOffer: S.optional(__S(4608, __c144, 0)),
           state: S.optional(S.String),
           purchaseOptionId: S.optional(S.String),
-          preOrderOffer: S.optional(__S(4577, __c143, 1)),
-          gameRewardOffer: S.optional(__S(4578, __c143, 2)),
-          offerTags: S.optional(__S(4673, __c146, 1)),
+          preOrderOffer: S.optional(__S(4609, __c144, 1)),
+          gameRewardOffer: S.optional(__S(4610, __c144, 2)),
+          offerTags: S.optional(__S(4705, __c147, 1)),
           offerId: S.optional(S.String),
           productId: S.optional(S.String),
-          regionalPricingAndAvailabilityConfigs: S.optional(__S(4580, __c143, 4)),
+          regionalPricingAndAvailabilityConfigs: S.optional(__S(4612, __c144, 4)),
         }),
       ).annotate({ identifier: "OneTimeProductOffer" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13459,19 +13466,19 @@ function __c144(j: number): any {
       ).annotate({ identifier: "ActivateOneTimeProductOfferRequest" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          units: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
           nanos: S.optional(S.Number),
           currencyCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Money" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13480,10 +13487,10 @@ function __c146(j: number): any {
         }),
       ).annotate({ identifier: "OfferTag" });
     case 1:
-      return S.Array(__S(4672, __c146, 0));
+      return S.Array(__S(4704, __c147, 0));
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13501,7 +13508,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "DeleteEditsRequest" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13522,7 +13529,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "DeleteEditsImagesRequest" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13541,7 +13548,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "DeleteEditsListingsRequest" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13558,7 +13565,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "DeleteGrantsRequest" });
   }
 }
-function __c151(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13577,7 +13584,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "DeleteInappproductsRequest" });
   }
 }
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13596,7 +13603,7 @@ function __c152(j: number): any {
       ).annotate({ identifier: "DeleteMonetizationOnetimeproductsRequest" });
   }
 }
-function __c153(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13614,7 +13621,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "DeleteMonetizationSubscriptionsRequest" });
   }
 }
-function __c154(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13633,7 +13640,7 @@ function __c154(j: number): any {
       ).annotate({ identifier: "DeleteMonetizationSubscriptionsBasePlansRequest" });
   }
 }
-function __c155(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13653,7 +13660,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "DeleteMonetizationSubscriptionsBasePlansOffersRequest" });
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13670,12 +13677,12 @@ function __c156(j: number): any {
       ).annotate({ identifier: "DeleteUsersRequest" });
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5216, __c163, 0),
+          __S(5248, __c164, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -13692,13 +13699,13 @@ function __c157(j: number): any {
       ).annotate({ identifier: "ActivateMonetizationSubscriptionsBasePlansRequest" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c159(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13708,10 +13715,10 @@ function __c159(j: number): any {
         }),
       ).annotate({ identifier: "RegionalProductAgeRatingInfo" });
     case 1:
-      return S.Array(__S(5088, __c159, 0));
+      return S.Array(__S(5120, __c160, 0));
   }
 }
-function __c160(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13722,27 +13729,17 @@ function __c160(j: number): any {
         }),
       ).annotate({ identifier: "RegionalTaxRateInfo" });
     case 1:
-      return S.Record(S.String, __S(5120, __c160, 0));
+      return S.Record(S.String, __S(5152, __c161, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           isTokenizedDigitalAsset: S.optional(S.Boolean),
           eeaWithdrawalRightType: S.optional(S.String),
           productTaxCategoryCode: S.optional(S.String),
-          regionalProductAgeRatingInfos: S.optional(__S(5089, __c159, 1)),
-          taxRateInfoByRegionCode: S.optional(__S(5121, __c160, 1)),
+          regionalProductAgeRatingInfos: S.optional(__S(5121, __c160, 1)),
+          taxRateInfoByRegionCode: S.optional(__S(5153, __c161, 1)),
         }),
       ).annotate({ identifier: "SubscriptionTaxAndComplianceSettings" });
-  }
-}
-function __c161(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          regionCodes: S.optional(__S(5056, __c158, 0)),
-        }),
-      ).annotate({ identifier: "RestrictedPaymentCountries" });
   }
 }
 function __c162(j: number): any {
@@ -13750,19 +13747,29 @@ function __c162(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          regionCodes: S.optional(__S(5088, __c159, 0)),
+        }),
+      ).annotate({ identifier: "RestrictedPaymentCountries" });
+  }
+}
+function __c163(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           regionCode: S.optional(S.String),
           newSubscriberAvailability: S.optional(S.Boolean),
-          price: S.optional(__S(4640, __c145, 0)),
+          price: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "RegionalBasePlanConfig" });
     case 1:
-      return S.Array(__S(5184, __c162, 0));
+      return S.Array(__S(5216, __c163, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          usdPrice: S.optional(__S(4640, __c145, 0)),
+          usdPrice: S.optional(__S(4672, __c146, 0)),
           newSubscriberAvailability: S.optional(S.Boolean),
-          eurPrice: S.optional(__S(4640, __c145, 0)),
+          eurPrice: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "OtherRegionsBasePlanConfig" });
     case 3:
@@ -13806,45 +13813,45 @@ function __c162(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          regionalConfigs: S.optional(__S(5185, __c162, 1)),
+          regionalConfigs: S.optional(__S(5217, __c163, 1)),
           state: S.optional(S.String),
-          otherRegionsConfig: S.optional(__S(5186, __c162, 2)),
-          autoRenewingBasePlanType: S.optional(__S(5187, __c162, 3)),
-          installmentsBasePlanType: S.optional(__S(5188, __c162, 4)),
-          prepaidBasePlanType: S.optional(__S(5189, __c162, 5)),
-          transitionTargetConfig: S.optional(__S(5190, __c162, 6)),
-          offerTags: S.optional(__S(4673, __c146, 1)),
+          otherRegionsConfig: S.optional(__S(5218, __c163, 2)),
+          autoRenewingBasePlanType: S.optional(__S(5219, __c163, 3)),
+          installmentsBasePlanType: S.optional(__S(5220, __c163, 4)),
+          prepaidBasePlanType: S.optional(__S(5221, __c163, 5)),
+          transitionTargetConfig: S.optional(__S(5222, __c163, 6)),
+          offerTags: S.optional(__S(4705, __c147, 1)),
           basePlanId: S.optional(S.String),
         }),
       ).annotate({ identifier: "BasePlan" });
     case 8:
-      return S.Array(__S(5191, __c162, 7));
+      return S.Array(__S(5223, __c163, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          benefits: S.optional(__S(5056, __c158, 0)),
+          benefits: S.optional(__S(5088, __c159, 0)),
           title: S.optional(S.String),
           languageCode: S.optional(S.String),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "SubscriptionListing" });
     case 10:
-      return S.Array(__S(5193, __c162, 9));
+      return S.Array(__S(5225, __c163, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          basePlans: S.optional(__S(5192, __c162, 8)),
+          basePlans: S.optional(__S(5224, __c163, 8)),
           packageName: S.optional(S.String),
           productId: S.optional(S.String),
-          restrictedPaymentCountries: S.optional(__S(5152, __c161, 0)),
+          restrictedPaymentCountries: S.optional(__S(5184, __c162, 0)),
           archived: S.optional(S.Boolean),
-          listings: S.optional(__S(5194, __c162, 10)),
-          taxAndComplianceSettings: S.optional(__S(5122, __c160, 2)),
+          listings: S.optional(__S(5226, __c163, 10)),
+          taxAndComplianceSettings: S.optional(__S(5154, __c161, 2)),
         }),
       ).annotate({ identifier: "Subscription" });
   }
 }
-function __c163(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13857,15 +13864,15 @@ function __c163(j: number): any {
       ).annotate({ identifier: "ActivateBasePlanRequest" });
   }
 }
-function __c164(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          appRecoveryId: S.String.pipe(T.Label()),
+          appRecoveryId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
-          body: S.optional(__S(3488, __c109, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(3520, __c110, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -13876,7 +13883,7 @@ function __c164(j: number): any {
       ).annotate({ identifier: "DeployApprecoveryRequest" });
   }
 }
-function __c165(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13895,7 +13902,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "DownloadGeneratedapksRequest" });
   }
 }
-function __c166(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13903,7 +13910,7 @@ function __c166(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           variantId: S.Number.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
-          versionCode: S.String.pipe(T.Label()),
+          versionCode: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13914,32 +13921,32 @@ function __c166(j: number): any {
       ).annotate({ identifier: "DownloadSystemapksVariantsRequest" });
   }
 }
-function __c167(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cloudKmsKeyAndCert: S.optional(__S(5377, __c168, 1)),
+          cloudKmsKeyAndCert: S.optional(__S(5409, __c169, 1)),
         }),
       ).annotate({ identifier: "EnrollNewApp" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cloudKmsKey: S.optional(__S(5376, __c168, 0)),
+          cloudKmsKey: S.optional(__S(5408, __c169, 0)),
         }),
       ).annotate({ identifier: "EnrollExistingApp" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          enrollNewApp: S.optional(__S(5344, __c167, 0)),
+          enrollNewApp: S.optional(__S(5376, __c168, 0)),
           pemUploadCertificate: S.optional(S.String),
-          enrollExistingApp: S.optional(__S(5345, __c167, 1)),
+          enrollExistingApp: S.optional(__S(5377, __c168, 1)),
         }),
       ).annotate({ identifier: "EnrollAppRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(5346, __c167, 2),
+          __S(5378, __c168, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -13955,13 +13962,13 @@ function __c167(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          uploadCertificate: S.optional(__S(5378, __c168, 2)),
-          signingCertificate: S.optional(__S(5378, __c168, 2)),
+          uploadCertificate: S.optional(__S(5410, __c169, 2)),
+          signingCertificate: S.optional(__S(5410, __c169, 2)),
         }),
       ).annotate({ identifier: "EnrollAppResponse" });
   }
 }
-function __c168(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13973,7 +13980,7 @@ function __c168(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pemCertificate: S.optional(S.String),
-          cloudKmsKey: S.optional(__S(5376, __c168, 0)),
+          cloudKmsKey: S.optional(__S(5408, __c169, 0)),
         }),
       ).annotate({ identifier: "CloudKmsKeyAndCert" });
     case 2:
@@ -13986,14 +13993,14 @@ function __c168(j: number): any {
       ).annotate({ identifier: "CertificateHashes" });
   }
 }
-function __c169(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
-          deviceTierConfigId: S.String.pipe(T.Label()),
+          deviceTierConfigId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14004,7 +14011,7 @@ function __c169(j: number): any {
       ).annotate({ identifier: "GetApplicationsDeviceTierConfigsRequest" });
   }
 }
-function __c170(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14023,9 +14030,9 @@ function __c170(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          minSdkVersion: S.optional(S.String),
-          maxSdkVersion: S.optional(S.String),
-          targetSdkVersion: S.optional(S.String),
+          minSdkVersion: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxSdkVersion: S.optional(S.BigInt.pipe(T.BigIntString())),
+          targetSdkVersion: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CatalogSdkVersion" });
     case 2:
@@ -14039,7 +14046,7 @@ function __c170(j: number): any {
         }),
       ).annotate({ identifier: "UsesConfiguration" });
     case 3:
-      return S.Array(__S(5442, __c170, 2));
+      return S.Array(__S(5474, __c171, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -14048,26 +14055,26 @@ function __c170(j: number): any {
         }),
       ).annotate({ identifier: "CompatibleScreen" });
     case 5:
-      return S.Array(__S(5444, __c170, 4));
+      return S.Array(__S(5476, __c171, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          requiresSmallestWidthDp: S.optional(S.String),
-          sdkVersion: S.optional(__S(5441, __c170, 1)),
+          requiresSmallestWidthDp: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sdkVersion: S.optional(__S(5473, __c171, 1)),
           glEsVersion: S.optional(S.Number),
           isScreenRequired: S.optional(S.Boolean),
-          supportedScreens: S.optional(__S(3904, __c122, 0)),
+          supportedScreens: S.optional(__S(3936, __c123, 0)),
           use32BitAbi: S.optional(S.String),
-          usesConfigurations: S.optional(__S(5443, __c170, 3)),
-          requiredSoftwareLibraries: S.optional(__S(5056, __c158, 0)),
-          requiredSystemFeatures: S.optional(__S(5056, __c158, 0)),
-          compatibleScreens: S.optional(__S(5445, __c170, 5)),
-          supportedGlTextures: S.optional(__S(5056, __c158, 0)),
-          nativePlatforms: S.optional(__S(5056, __c158, 0)),
+          usesConfigurations: S.optional(__S(5475, __c171, 3)),
+          requiredSoftwareLibraries: S.optional(__S(5088, __c159, 0)),
+          requiredSystemFeatures: S.optional(__S(5088, __c159, 0)),
+          compatibleScreens: S.optional(__S(5477, __c171, 5)),
+          supportedGlTextures: S.optional(__S(5088, __c159, 0)),
+          nativePlatforms: S.optional(__S(5088, __c159, 0)),
         }),
       ).annotate({ identifier: "DeviceCompatibilityRequirements" });
     case 7:
-      return S.Array(__S(5446, __c170, 6));
+      return S.Array(__S(5478, __c171, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -14086,7 +14093,7 @@ function __c170(j: number): any {
         }),
       ).annotate({ identifier: "DeviceIdentifier" });
     case 10:
-      return S.Array(__S(5449, __c170, 9));
+      return S.Array(__S(5481, __c171, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -14095,23 +14102,23 @@ function __c170(j: number): any {
         }),
       ).annotate({ identifier: "SocSelector" });
     case 12:
-      return S.Array(__S(5451, __c170, 11));
+      return S.Array(__S(5483, __c171, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          ramMbLessThanOrEqual: S.optional(S.String),
+          ramMbLessThanOrEqual: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RamSelector" });
     case 14:
       return S.suspend(() =>
         S.Struct({
           deviceTypeSelector: S.optional(S.String),
-          socSelectors: S.optional(__S(5452, __c170, 12)),
-          ramSelector: S.optional(__S(5453, __c170, 13)),
+          socSelectors: S.optional(__S(5484, __c171, 12)),
+          ramSelector: S.optional(__S(5485, __c171, 13)),
         }),
       ).annotate({ identifier: "CatalogDeviceSelector" });
     case 15:
-      return S.Array(__S(5454, __c170, 14));
+      return S.Array(__S(5486, __c171, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -14119,11 +14126,11 @@ function __c170(j: number): any {
         }),
       ).annotate({ identifier: "ImageAsset" });
     case 17:
-      return S.Array(__S(5456, __c170, 16));
+      return S.Array(__S(5488, __c171, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          screenshots: S.optional(__S(5457, __c170, 17)),
+          screenshots: S.optional(__S(5489, __c171, 17)),
         }),
       ).annotate({ identifier: "ScreenshotSet" });
     case 19:
@@ -14136,23 +14143,23 @@ function __c170(j: number): any {
       return S.suspend(() =>
         S.Struct({
           shortDescription: S.optional(S.String),
-          tabletRegularScreenshots: S.optional(__S(5458, __c170, 18)),
-          icon: S.optional(__S(5456, __c170, 16)),
-          featureGraphic: S.optional(__S(5456, __c170, 16)),
+          tabletRegularScreenshots: S.optional(__S(5490, __c171, 18)),
+          icon: S.optional(__S(5488, __c171, 16)),
+          featureGraphic: S.optional(__S(5488, __c171, 16)),
           fullDescription: S.optional(S.String),
-          video: S.optional(__S(5459, __c170, 19)),
+          video: S.optional(__S(5491, __c171, 19)),
           languageCode: S.optional(S.String),
-          phoneScreenshots: S.optional(__S(5458, __c170, 18)),
+          phoneScreenshots: S.optional(__S(5490, __c171, 18)),
           appName: S.optional(S.String),
-          tabletSmallScreenshots: S.optional(__S(5458, __c170, 18)),
+          tabletSmallScreenshots: S.optional(__S(5490, __c171, 18)),
         }),
       ).annotate({ identifier: "LocalizedStoreListing" });
     case 21:
-      return S.Array(__S(5460, __c170, 20));
+      return S.Array(__S(5492, __c171, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          localizedStoreListings: S.optional(__S(5461, __c170, 21)),
+          localizedStoreListings: S.optional(__S(5493, __c171, 21)),
           defaultLanguageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "LocalizedStoreListings" });
@@ -14172,44 +14179,44 @@ function __c170(j: number): any {
         }),
       ).annotate({ identifier: "CatalogPermission" });
     case 25:
-      return S.Array(__S(5464, __c170, 24));
+      return S.Array(__S(5496, __c171, 24));
     case 26:
       return S.suspend(() =>
         S.Struct({
           isAdultOnlyAudience: S.optional(S.Boolean),
-          deviceCompatibilityRequirements: S.optional(__S(5447, __c170, 7)),
+          deviceCompatibilityRequirements: S.optional(__S(5479, __c171, 7)),
           deliveryToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          developerDetails: S.optional(__S(5448, __c170, 8)),
+          developerDetails: S.optional(__S(5480, __c171, 8)),
           appCategory: S.optional(S.String),
-          priceInTheUnitedStates: S.optional(__S(4640, __c145, 0)),
+          priceInTheUnitedStates: S.optional(__S(4672, __c146, 0)),
           packageName: S.optional(S.String),
           hasInAppAds: S.optional(S.Boolean),
           appSubcategory: S.optional(S.String),
           lastPublishTime: S.optional(S.String),
-          salePriceInTheUnitedStates: S.optional(__S(4640, __c145, 0)),
-          excludedDevicesByIdentifier: S.optional(__S(5450, __c170, 10)),
-          excludedDevicesBySelector: S.optional(__S(5455, __c170, 15)),
+          salePriceInTheUnitedStates: S.optional(__S(4672, __c146, 0)),
+          excludedDevicesByIdentifier: S.optional(__S(5482, __c171, 10)),
+          excludedDevicesBySelector: S.optional(__S(5487, __c171, 15)),
           iarcCertificateId: S.optional(S.String),
-          localizedStoreListings: S.optional(__S(5462, __c170, 22)),
-          firstReleaseDate: S.optional(__S(5472, __c171, 0)),
+          localizedStoreListings: S.optional(__S(5494, __c171, 22)),
+          firstReleaseDate: S.optional(__S(5504, __c172, 0)),
           hasInAppPurchases: S.optional(S.Boolean),
-          firstReleaseDateInTheUnitedStates: S.optional(__S(5472, __c171, 0)),
-          activeVersionNames: S.optional(__S(5056, __c158, 0)),
-          appContactInformation: S.optional(__S(5463, __c170, 23)),
-          permissionsSdk23: S.optional(__S(5465, __c170, 25)),
+          firstReleaseDateInTheUnitedStates: S.optional(__S(5504, __c172, 0)),
+          activeVersionNames: S.optional(__S(5088, __c159, 0)),
+          appContactInformation: S.optional(__S(5495, __c171, 23)),
+          permissionsSdk23: S.optional(__S(5497, __c171, 25)),
           privacyPolicyUrl: S.optional(S.String),
-          permissions: S.optional(__S(5465, __c170, 25)),
+          permissions: S.optional(__S(5497, __c171, 25)),
         }),
       ).annotate({ identifier: "CatalogAppView" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          appView: S.optional(__S(5466, __c170, 26)),
+          appView: S.optional(__S(5498, __c171, 26)),
         }),
       ).annotate({ identifier: "RecentAppView" });
   }
 }
-function __c171(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14221,7 +14228,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "Androidpublisher_Date" });
   }
 }
-function __c172(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14239,7 +14246,7 @@ function __c172(j: number): any {
       ).annotate({ identifier: "GetEditsRequest" });
   }
 }
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14263,18 +14270,18 @@ function __c173(j: number): any {
         }),
       ).annotate({ identifier: "TrackTargetedCountry" });
     case 2:
-      return S.Array(__S(5537, __c173, 1));
+      return S.Array(__S(5569, __c174, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           syncWithProduction: S.optional(S.Boolean),
           restOfWorld: S.optional(S.Boolean),
-          countries: S.optional(__S(5538, __c173, 2)),
+          countries: S.optional(__S(5570, __c174, 2)),
         }),
       ).annotate({ identifier: "TrackCountryAvailability" });
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14292,7 +14299,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "GetEditsDetailsRequest" });
   }
 }
-function __c175(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14305,7 +14312,7 @@ function __c175(j: number): any {
       ).annotate({ identifier: "AppDetails" });
   }
 }
-function __c176(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14325,23 +14332,23 @@ function __c176(j: number): any {
       ).annotate({ identifier: "GetEditsExpansionfilesRequest" });
   }
 }
-function __c177(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fileSize: S.optional(S.String),
+          fileSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           referencesVersion: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ExpansionFile" });
   }
 }
-function __c178(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5760, __c180, 0),
+          __S(5792, __c181, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             offerId: S.String.pipe(T.Label()),
@@ -14359,21 +14366,21 @@ function __c178(j: number): any {
       ).annotate({ identifier: "ActivateMonetizationSubscriptionsBasePlansOffersRequest" });
   }
 }
-function __c179(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          anySubscriptionInApp: S.optional(__S(3488, __c109, 0)),
+          anySubscriptionInApp: S.optional(__S(3520, __c110, 0)),
           specificSubscriptionInApp: S.optional(S.String),
-          thisSubscription: S.optional(__S(3488, __c109, 0)),
+          thisSubscription: S.optional(__S(3520, __c110, 0)),
         }),
       ).annotate({ identifier: "TargetingRuleScope" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           allowMultipleClaims: S.optional(S.Boolean),
-          scope: S.optional(__S(5728, __c179, 0)),
+          scope: S.optional(__S(5760, __c180, 0)),
           minOfferCooldownDuration: S.optional(S.String),
           minDuration: S.optional(S.String),
         }),
@@ -14381,24 +14388,24 @@ function __c179(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          scope: S.optional(__S(5728, __c179, 0)),
+          scope: S.optional(__S(5760, __c180, 0)),
         }),
       ).annotate({ identifier: "AcquisitionTargetingRule" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           oncePerUser: S.optional(S.Boolean),
-          scope: S.optional(__S(5728, __c179, 0)),
+          scope: S.optional(__S(5760, __c180, 0)),
           billingPeriodDuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpgradeTargetingRule" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          retentionPerUserRule: S.optional(__S(3488, __c109, 0)),
-          retentionRule: S.optional(__S(5729, __c179, 1)),
-          acquisitionRule: S.optional(__S(5730, __c179, 2)),
-          upgradeRule: S.optional(__S(5731, __c179, 3)),
+          retentionPerUserRule: S.optional(__S(3520, __c110, 0)),
+          retentionRule: S.optional(__S(5761, __c180, 1)),
+          acquisitionRule: S.optional(__S(5762, __c180, 2)),
+          upgradeRule: S.optional(__S(5763, __c180, 3)),
         }),
       ).annotate({ identifier: "SubscriptionOfferTargeting" });
     case 5:
@@ -14415,66 +14422,66 @@ function __c179(j: number): any {
         }),
       ).annotate({ identifier: "RegionalSubscriptionOfferConfig" });
     case 7:
-      return S.Array(__S(5734, __c179, 6));
+      return S.Array(__S(5766, __c180, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          usdPrice: S.optional(__S(4640, __c145, 0)),
-          eurPrice: S.optional(__S(4640, __c145, 0)),
+          usdPrice: S.optional(__S(4672, __c146, 0)),
+          eurPrice: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "OtherRegionsSubscriptionOfferPhasePrices" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          absoluteDiscounts: S.optional(__S(5736, __c179, 8)),
+          absoluteDiscounts: S.optional(__S(5768, __c180, 8)),
           relativeDiscount: S.optional(S.Number),
-          free: S.optional(__S(3488, __c109, 0)),
-          otherRegionsPrices: S.optional(__S(5736, __c179, 8)),
+          free: S.optional(__S(3520, __c110, 0)),
+          otherRegionsPrices: S.optional(__S(5768, __c180, 8)),
         }),
       ).annotate({ identifier: "OtherRegionsSubscriptionOfferPhaseConfig" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           relativeDiscount: S.optional(S.Number),
-          absoluteDiscount: S.optional(__S(4640, __c145, 0)),
+          absoluteDiscount: S.optional(__S(4672, __c146, 0)),
           regionCode: S.optional(S.String),
-          free: S.optional(__S(3488, __c109, 0)),
-          price: S.optional(__S(4640, __c145, 0)),
+          free: S.optional(__S(3520, __c110, 0)),
+          price: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "RegionalSubscriptionOfferPhaseConfig" });
     case 11:
-      return S.Array(__S(5738, __c179, 10));
+      return S.Array(__S(5770, __c180, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          otherRegionsConfig: S.optional(__S(5737, __c179, 9)),
+          otherRegionsConfig: S.optional(__S(5769, __c180, 9)),
           recurrenceCount: S.optional(S.Number),
-          regionalConfigs: S.optional(__S(5739, __c179, 11)),
+          regionalConfigs: S.optional(__S(5771, __c180, 11)),
           duration: S.optional(S.String),
         }),
       ).annotate({ identifier: "SubscriptionOfferPhase" });
     case 13:
-      return S.Array(__S(5740, __c179, 12));
+      return S.Array(__S(5772, __c180, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          targeting: S.optional(__S(5732, __c179, 4)),
+          targeting: S.optional(__S(5764, __c180, 4)),
           offerId: S.optional(S.String),
-          otherRegionsConfig: S.optional(__S(5733, __c179, 5)),
-          regionalConfigs: S.optional(__S(5735, __c179, 7)),
+          otherRegionsConfig: S.optional(__S(5765, __c180, 5)),
+          regionalConfigs: S.optional(__S(5767, __c180, 7)),
           basePlanId: S.optional(S.String),
           packageName: S.optional(S.String),
           productId: S.optional(S.String),
           endTime: S.optional(S.String),
-          phases: S.optional(__S(5741, __c179, 13)),
+          phases: S.optional(__S(5773, __c180, 13)),
           state: S.optional(S.String),
-          offerTags: S.optional(__S(4673, __c146, 1)),
+          offerTags: S.optional(__S(4705, __c147, 1)),
           startTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "SubscriptionOffer" });
   }
 }
-function __c180(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14488,7 +14495,7 @@ function __c180(j: number): any {
       ).annotate({ identifier: "ActivateSubscriptionOfferRequest" });
   }
 }
-function __c181(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14507,7 +14514,7 @@ function __c181(j: number): any {
       ).annotate({ identifier: "GetEditsListingsRequest" });
   }
 }
-function __c182(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14521,7 +14528,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "Listing" });
   }
 }
-function __c183(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14540,17 +14547,17 @@ function __c183(j: number): any {
       ).annotate({ identifier: "GetEditsTestersRequest" });
   }
 }
-function __c184(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          googleGroups: S.optional(__S(5056, __c158, 0)),
+          googleGroups: S.optional(__S(5088, __c159, 0)),
         }),
       ).annotate({ identifier: "Testers" });
   }
 }
-function __c185(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14569,7 +14576,7 @@ function __c185(j: number): any {
       ).annotate({ identifier: "GetEditsTracksRequest" });
   }
 }
-function __c186(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14586,7 +14593,7 @@ function __c186(j: number): any {
       ).annotate({ identifier: "GetexternaltransactionExternaltransactionsRequest" });
   }
 }
-function __c187(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14604,7 +14611,7 @@ function __c187(j: number): any {
       ).annotate({ identifier: "GetInappproductsRequest" });
   }
 }
-function __c188(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14622,7 +14629,7 @@ function __c188(j: number): any {
       ).annotate({ identifier: "GetMonetizationOnetimeproductsRequest" });
   }
 }
-function __c189(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14640,7 +14647,7 @@ function __c189(j: number): any {
       ).annotate({ identifier: "GetMonetizationSubscriptionsRequest" });
   }
 }
-function __c190(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14660,7 +14667,7 @@ function __c190(j: number): any {
       ).annotate({ identifier: "GetMonetizationSubscriptionsBasePlansOffersRequest" });
   }
 }
-function __c191(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14678,7 +14685,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "GetOrdersRequest" });
   }
 }
-function __c192(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14720,9 +14727,9 @@ function __c192(j: number): any {
           offerToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           consumptionState: S.optional(S.String),
           offerId: S.optional(S.String),
-          offerTags: S.optional(__S(5056, __c158, 0)),
-          preorderOfferDetails: S.optional(__S(6147, __c192, 3)),
-          rentOfferDetails: S.optional(__S(3488, __c109, 0)),
+          offerTags: S.optional(__S(5088, __c159, 0)),
+          preorderOfferDetails: S.optional(__S(6179, __c193, 3)),
+          rentOfferDetails: S.optional(__S(3520, __c110, 0)),
           refundableQuantity: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ProductOfferDetails" });
@@ -14730,18 +14737,18 @@ function __c192(j: number): any {
       return S.suspend(() =>
         S.Struct({
           productId: S.optional(S.String),
-          productOfferDetails: S.optional(__S(6148, __c192, 4)),
+          productOfferDetails: S.optional(__S(6180, __c193, 4)),
         }),
       ).annotate({ identifier: "ProductLineItem" });
     case 6:
-      return S.Array(__S(6149, __c192, 5));
+      return S.Array(__S(6181, __c193, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          testPurchaseContext: S.optional(__S(6145, __c192, 1)),
-          purchaseStateContext: S.optional(__S(6146, __c192, 2)),
+          testPurchaseContext: S.optional(__S(6177, __c193, 1)),
+          purchaseStateContext: S.optional(__S(6178, __c193, 2)),
           obfuscatedExternalProfileId: S.optional(S.String),
-          productLineItem: S.optional(__S(6150, __c192, 6)),
+          productLineItem: S.optional(__S(6182, __c193, 6)),
           kind: S.optional(S.String),
           purchaseCompletionTime: S.optional(S.String),
           orderId: S.optional(S.String),
@@ -14752,12 +14759,12 @@ function __c192(j: number): any {
       ).annotate({ identifier: "ProductPurchaseV2" });
   }
 }
-function __c193(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6208, __c194, 0),
+          __S(6240, __c195, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -14773,7 +14780,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "ActivateoffertargetingPurchasesSubscriptionsv2Request" });
   }
 }
-function __c194(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14783,7 +14790,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "ActivateOfferTargetingRequest" });
   }
 }
-function __c195(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14803,7 +14810,7 @@ function __c195(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          purchaseTimeMillis: S.optional(S.String),
+          purchaseTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           acknowledgementState: S.optional(S.Number),
           kind: S.optional(S.String),
           regionCode: S.optional(S.String),
@@ -14822,7 +14829,7 @@ function __c195(j: number): any {
       ).annotate({ identifier: "ProductPurchase" });
   }
 }
-function __c196(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14857,7 +14864,7 @@ function __c196(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          renewalDeclined: S.optional(__S(6274, __c196, 2)),
+          renewalDeclined: S.optional(__S(6306, __c197, 2)),
         }),
       ).annotate({ identifier: "OnHoldStateContext" });
     case 4:
@@ -14872,7 +14879,7 @@ function __c196(j: number): any {
       return S.suspend(() =>
         S.Struct({
           expiredPurchaseToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          expiredExternalAccountIdentifiers: S.optional(__S(6276, __c196, 4)),
+          expiredExternalAccountIdentifiers: S.optional(__S(6308, __c197, 4)),
         }),
       ).annotate({ identifier: "OutOfAppPurchaseContext" });
     case 6:
@@ -14886,7 +14893,7 @@ function __c196(j: number): any {
         S.Struct({
           state: S.optional(S.String),
           consentDeadlineTime: S.optional(S.String),
-          newPrice: S.optional(__S(4640, __c145, 0)),
+          newPrice: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "PriceStepUpConsentDetails" });
     case 8:
@@ -14895,7 +14902,7 @@ function __c196(j: number): any {
           priceChangeMode: S.optional(S.String),
           expectedNewPriceChargeTime: S.optional(S.String),
           priceChangeState: S.optional(S.String),
-          newPrice: S.optional(__S(4640, __c145, 0)),
+          newPrice: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "SubscriptionItemPriceChangeDetails" });
     case 9:
@@ -14904,17 +14911,17 @@ function __c196(j: number): any {
           initialCommittedPaymentsCount: S.optional(S.Number),
           subsequentCommittedPaymentsCount: S.optional(S.Number),
           remainingCommittedPaymentsCount: S.optional(S.Number),
-          pendingCancellation: S.optional(__S(3488, __c109, 0)),
+          pendingCancellation: S.optional(__S(3520, __c110, 0)),
         }),
       ).annotate({ identifier: "InstallmentPlan" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          recurringPrice: S.optional(__S(4640, __c145, 0)),
-          priceStepUpConsentDetails: S.optional(__S(6279, __c196, 7)),
-          priceChangeDetails: S.optional(__S(6280, __c196, 8)),
-          installmentDetails: S.optional(__S(6281, __c196, 9)),
-          planTransitionDetails: S.optional(__S(6337, __c198, 1)),
+          recurringPrice: S.optional(__S(4672, __c146, 0)),
+          priceStepUpConsentDetails: S.optional(__S(6311, __c197, 7)),
+          priceChangeDetails: S.optional(__S(6312, __c197, 8)),
+          installmentDetails: S.optional(__S(6313, __c197, 9)),
+          planTransitionDetails: S.optional(__S(6369, __c199, 1)),
           autoRenewEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AutoRenewingPlan" });
@@ -14926,7 +14933,7 @@ function __c196(j: number): any {
         }),
       ).annotate({ identifier: "DeveloperTargetedOffer" });
     case 12:
-      return S.Array(__S(6283, __c196, 11));
+      return S.Array(__S(6315, __c197, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -14936,10 +14943,10 @@ function __c196(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          basePrice: S.optional(__S(3488, __c109, 0)),
-          prorationPeriod: S.optional(__S(6285, __c196, 13)),
-          introductoryPrice: S.optional(__S(3488, __c109, 0)),
-          freeTrial: S.optional(__S(3488, __c109, 0)),
+          basePrice: S.optional(__S(3520, __c110, 0)),
+          prorationPeriod: S.optional(__S(6317, __c197, 13)),
+          introductoryPrice: S.optional(__S(3520, __c110, 0)),
+          freeTrial: S.optional(__S(3520, __c110, 0)),
         }),
       ).annotate({ identifier: "OfferPhase" });
     case 15:
@@ -14951,8 +14958,8 @@ function __c196(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          vanityCode: S.optional(__S(6287, __c196, 15)),
-          oneTimeCode: S.optional(__S(3488, __c109, 0)),
+          vanityCode: S.optional(__S(6319, __c197, 15)),
+          oneTimeCode: S.optional(__S(3520, __c110, 0)),
         }),
       ).annotate({ identifier: "SignupPromotion" });
     case 17:
@@ -14964,7 +14971,7 @@ function __c196(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          offerTags: S.optional(__S(5056, __c158, 0)),
+          offerTags: S.optional(__S(5088, __c159, 0)),
           offerId: S.optional(S.String),
           basePlanId: S.optional(S.String),
         }),
@@ -14981,22 +14988,22 @@ function __c196(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          autoRenewingPlan: S.optional(__S(6282, __c196, 10)),
+          autoRenewingPlan: S.optional(__S(6314, __c197, 10)),
           latestSuccessfulOrderId: S.optional(S.String),
           productId: S.optional(S.String),
-          developerTargetedOffers: S.optional(__S(6284, __c196, 12)),
+          developerTargetedOffers: S.optional(__S(6316, __c197, 12)),
           expiryTime: S.optional(S.String),
-          offerPhase: S.optional(__S(6286, __c196, 14)),
-          deferredItemRemoval: S.optional(__S(3488, __c109, 0)),
-          signupPromotion: S.optional(__S(6288, __c196, 16)),
-          prepaidPlan: S.optional(__S(6289, __c196, 17)),
-          offerDetails: S.optional(__S(6290, __c196, 18)),
-          itemReplacement: S.optional(__S(6291, __c196, 19)),
-          deferredItemReplacement: S.optional(__S(6304, __c197, 0)),
+          offerPhase: S.optional(__S(6318, __c197, 14)),
+          deferredItemRemoval: S.optional(__S(3520, __c110, 0)),
+          signupPromotion: S.optional(__S(6320, __c197, 16)),
+          prepaidPlan: S.optional(__S(6321, __c197, 17)),
+          offerDetails: S.optional(__S(6322, __c197, 18)),
+          itemReplacement: S.optional(__S(6323, __c197, 19)),
+          deferredItemReplacement: S.optional(__S(6336, __c198, 0)),
         }),
       ).annotate({ identifier: "SubscriptionPurchaseLineItem" });
     case 21:
-      return S.Array(__S(6292, __c196, 20));
+      return S.Array(__S(6324, __c197, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
@@ -15007,43 +15014,43 @@ function __c196(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          cancelSurveyResult: S.optional(__S(6294, __c196, 22)),
+          cancelSurveyResult: S.optional(__S(6326, __c197, 22)),
           cancelTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserInitiatedCancellation" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          systemInitiatedCancellation: S.optional(__S(3488, __c109, 0)),
-          developerInitiatedCancellation: S.optional(__S(3488, __c109, 0)),
-          replacementCancellation: S.optional(__S(3488, __c109, 0)),
-          userInitiatedCancellation: S.optional(__S(6295, __c196, 23)),
+          systemInitiatedCancellation: S.optional(__S(3520, __c110, 0)),
+          developerInitiatedCancellation: S.optional(__S(3520, __c110, 0)),
+          replacementCancellation: S.optional(__S(3520, __c110, 0)),
+          userInitiatedCancellation: S.optional(__S(6327, __c197, 23)),
         }),
       ).annotate({ identifier: "CanceledStateContext" });
     case 25:
       return S.suspend(() =>
         S.Struct({
           regionCode: S.optional(S.String),
-          subscribeWithGoogleInfo: S.optional(__S(6273, __c196, 1)),
-          onHoldStateContext: S.optional(__S(6275, __c196, 3)),
+          subscribeWithGoogleInfo: S.optional(__S(6305, __c197, 1)),
+          onHoldStateContext: S.optional(__S(6307, __c197, 3)),
           startTime: S.optional(S.String),
-          outOfAppPurchaseContext: S.optional(__S(6277, __c196, 5)),
-          pausedStateContext: S.optional(__S(6278, __c196, 6)),
+          outOfAppPurchaseContext: S.optional(__S(6309, __c197, 5)),
+          pausedStateContext: S.optional(__S(6310, __c197, 6)),
           acknowledgementState: S.optional(S.String),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
-          externalAccountIdentifiers: S.optional(__S(6276, __c196, 4)),
-          lineItems: S.optional(__S(6293, __c196, 21)),
-          canceledStateContext: S.optional(__S(6296, __c196, 24)),
-          inGracePeriodStateContext: S.optional(__S(6275, __c196, 3)),
+          externalAccountIdentifiers: S.optional(__S(6308, __c197, 4)),
+          lineItems: S.optional(__S(6325, __c197, 21)),
+          canceledStateContext: S.optional(__S(6328, __c197, 24)),
+          inGracePeriodStateContext: S.optional(__S(6307, __c197, 3)),
           linkedPurchaseToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           subscriptionState: S.optional(S.String),
-          testPurchase: S.optional(__S(3488, __c109, 0)),
+          testPurchase: S.optional(__S(3520, __c110, 0)),
         }),
       ).annotate({ identifier: "SubscriptionPurchaseV2" });
   }
 }
-function __c197(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15053,12 +15060,12 @@ function __c197(j: number): any {
       ).annotate({ identifier: "DeferredItemReplacement" });
   }
 }
-function __c198(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          price: S.optional(__S(4640, __c145, 0)),
+          price: S.optional(__S(4672, __c146, 0)),
           transitionState: S.optional(S.String),
           expectedTransitionTime: S.optional(S.String),
         }),
@@ -15067,14 +15074,14 @@ function __c198(j: number): any {
       return S.suspend(() =>
         S.Struct({
           offerId: S.optional(S.String),
-          transitionInfo: S.optional(__S(6336, __c198, 0)),
+          transitionInfo: S.optional(__S(6368, __c199, 0)),
           productId: S.optional(S.String),
           basePlanId: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlanTransitionDetails" });
   }
 }
-function __c199(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15093,12 +15100,12 @@ function __c199(j: number): any {
       ).annotate({ identifier: "GetReviewsRequest" });
   }
 }
-function __c200(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lastModified: S.optional(__S(6432, __c201, 0)),
+          lastModified: S.optional(__S(6464, __c202, 0)),
           text: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeveloperComment" });
@@ -15122,7 +15129,7 @@ function __c200(j: number): any {
       return S.suspend(() =>
         S.Struct({
           appVersionName: S.optional(S.String),
-          lastModified: S.optional(__S(6432, __c201, 0)),
+          lastModified: S.optional(__S(6464, __c202, 0)),
           starRating: S.optional(S.Number),
           reviewerLanguage: S.optional(S.String),
           thumbsDownCount: S.optional(S.Number),
@@ -15132,37 +15139,26 @@ function __c200(j: number): any {
           originalText: S.optional(S.String),
           androidOsVersion: S.optional(S.Number),
           text: S.optional(S.String),
-          deviceMetadata: S.optional(__S(6401, __c200, 1)),
+          deviceMetadata: S.optional(__S(6433, __c201, 1)),
         }),
       ).annotate({ identifier: "UserComment" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          developerComment: S.optional(__S(6400, __c200, 0)),
-          userComment: S.optional(__S(6402, __c200, 2)),
+          developerComment: S.optional(__S(6432, __c201, 0)),
+          userComment: S.optional(__S(6434, __c201, 2)),
         }),
       ).annotate({ identifier: "Comment" });
     case 4:
-      return S.Array(__S(6403, __c200, 3));
+      return S.Array(__S(6435, __c201, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           authorName: S.optional(S.String),
           reviewId: S.optional(S.String),
-          comments: S.optional(__S(6404, __c200, 4)),
+          comments: S.optional(__S(6436, __c201, 4)),
         }),
       ).annotate({ identifier: "Review" });
-  }
-}
-function __c201(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          seconds: S.optional(S.String),
-          nanos: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Timestamp" });
   }
 }
 function __c202(j: number): any {
@@ -15170,9 +15166,20 @@ function __c202(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          seconds: S.optional(S.BigInt.pipe(T.BigIntString())),
+          nanos: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Timestamp" });
+  }
+}
+function __c203(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
-          versionCode: S.String.pipe(T.Label()),
+          versionCode: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           variantId: S.Number.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15184,12 +15191,12 @@ function __c202(j: number): any {
       ).annotate({ identifier: "GetSystemapksVariantsRequest" });
   }
 }
-function __c203(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3392, __c106, 0),
+          __S(3424, __c107, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
@@ -15204,12 +15211,12 @@ function __c203(j: number): any {
       ).annotate({ identifier: "InsertEditsRequest" });
   }
 }
-function __c204(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2212, __c69, 4),
+          __S(2244, __c70, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             autoConvertMissingPrices: S.optional(S.Boolean.pipe(T.Query())),
@@ -15225,7 +15232,7 @@ function __c204(j: number): any {
       ).annotate({ identifier: "InsertInappproductsRequest" });
   }
 }
-function __c205(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15243,17 +15250,17 @@ function __c205(j: number): any {
         ),
       ).annotate({ identifier: "ListApplicationsDeviceTierConfigsRequest" });
     case 1:
-      return S.Array(__S(3600, __c112, 16));
+      return S.Array(__S(3632, __c113, 16));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          deviceTierConfigs: S.optional(__S(6561, __c205, 1)),
+          deviceTierConfigs: S.optional(__S(6593, __c206, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDeviceTierConfigsResponse" });
   }
 }
-function __c206(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15275,33 +15282,33 @@ function __c206(j: number): any {
         }),
       ).annotate({ identifier: "ArtifactSummary" });
     case 2:
-      return S.Array(__S(6593, __c206, 1));
+      return S.Array(__S(6625, __c207, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          activeArtifacts: S.optional(__S(6594, __c206, 2)),
+          activeArtifacts: S.optional(__S(6626, __c207, 2)),
           releaseName: S.optional(S.String),
           track: S.optional(S.String),
           releaseLifecycleState: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReleaseSummary" });
     case 4:
-      return S.Array(__S(6595, __c206, 3));
+      return S.Array(__S(6627, __c207, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          releases: S.optional(__S(6596, __c206, 4)),
+          releases: S.optional(__S(6628, __c207, 4)),
         }),
       ).annotate({ identifier: "ListReleaseSummariesResponse" });
   }
 }
-function __c207(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          versionCode: S.optional(S.String.pipe(T.Query())),
+          versionCode: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           packageName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15312,16 +15319,16 @@ function __c207(j: number): any {
         ),
       ).annotate({ identifier: "ListApprecoveryRequest" });
     case 1:
-      return S.Array(__S(3654, __c114, 6));
+      return S.Array(__S(3686, __c115, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          recoveryActions: S.optional(__S(6625, __c207, 1)),
+          recoveryActions: S.optional(__S(6657, __c208, 1)),
         }),
       ).annotate({ identifier: "ListAppRecoveriesResponse" });
   }
 }
-function __c208(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15349,11 +15356,11 @@ function __c208(j: number): any {
         }),
       ).annotate({ identifier: "RecentUpdateEvent" });
     case 2:
-      return S.Array(__S(6657, __c208, 1));
+      return S.Array(__S(6689, __c209, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          recentUpdateEvents: S.optional(__S(6658, __c208, 2)),
+          recentUpdateEvents: S.optional(__S(6690, __c209, 2)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRecentUpdateEventsResponse" });

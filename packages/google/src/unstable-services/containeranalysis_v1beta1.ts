@@ -430,7 +430,7 @@ export interface InToto {
   /** This field contains the public keys that can be used to verify the signatures on the step metadata. */
   signingKeys?: SigningKeyList | undefined;
   /** This field contains a value that indicates the minimum number of keys that need to be used to sign the step's in-toto link. */
-  threshold?: string | undefined;
+  threshold?: bigint | undefined;
   expectedProducts?: ArtifactRuleList | undefined;
   /** The following fields contain in-toto artifact rules identifying the artifacts that enter this supply chain step, and exit the supply chain step, i.e. materials and products of the step. */
   expectedMaterials?: ArtifactRuleList | undefined;
@@ -1419,15 +1419,15 @@ export interface DocumentOccurrence {
 /** Token usage associated with an AI scan. */
 export interface TokenUsage {
   /** Cache matched tokens for implicit cache. */
-  cacheCount?: string | undefined;
+  cacheCount?: bigint | undefined;
   /** Prompt tokens for using tools. */
-  toolUsePromptCount?: string | undefined;
+  toolUsePromptCount?: bigint | undefined;
   /** Tokens in the thinking output. */
-  thinkingCount?: string | undefined;
+  thinkingCount?: bigint | undefined;
   /** Tokens in the model response. */
-  candidateCount?: string | undefined;
+  candidateCount?: bigint | undefined;
   /** Tokens in the user request. */
-  promptCount?: string | undefined;
+  promptCount?: bigint | undefined;
 }
 export type MaliciousContentLLMResultMaxSeverityEnum = "SEVERITY_UNSPECIFIED" | "CRITICAL" | "HIGH";
 export type MaliciousContentLLMResultScanStatusEnum =
@@ -1499,7 +1499,7 @@ export type AISkillAnalysisOccurrenceMaxSeverityEnum = "SEVERITY_UNSPECIFIED" | 
 /** Location details with file path and line number. */
 export interface FindingLocation {
   /** Line number (1-based), or 0 if whole File / unknown. */
-  lineNumber?: string | undefined;
+  lineNumber?: bigint | undefined;
   /** Relative path of the file containing the finding. */
   filePath?: string | undefined;
 }
@@ -2016,7 +2016,7 @@ export interface LicensesSummary {
   /** The license of the package. Note that the format of this value is not guaranteed. It may be nil, an empty string, a boolean value (A | B), a differently formed boolean value (A OR B), etc... */
   license?: string | undefined;
   /** The number of fixable vulnerabilities associated with this resource. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type LicensesSummaryList = Array<LicensesSummary>;
 /** A summary of the packages found within the given resource. */
@@ -2156,9 +2156,9 @@ export interface FixableTotalByDigest {
   /** The severity for this count. SEVERITY_UNSPECIFIED indicates total across all severities. */
   severity?: FixableTotalByDigestSeverityEnum | undefined;
   /** The number of fixable vulnerabilities associated with this resource. */
-  fixableCount?: string | undefined;
+  fixableCount?: bigint | undefined;
   /** The total number of vulnerabilities associated with this resource. */
-  totalCount?: string | undefined;
+  totalCount?: bigint | undefined;
   /** The affected resource. */
   resource?: Resource | undefined;
 }
@@ -3572,7 +3572,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           license: S.optional(S.String),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "LicensesSummary" });
     case 1:
@@ -3858,8 +3858,8 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           severity: S.optional(S.String),
-          fixableCount: S.optional(S.String),
-          totalCount: S.optional(S.String),
+          fixableCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           resource: S.optional(__S(1953, __c61, 1)),
         }),
       ).annotate({ identifier: "FixableTotalByDigest" });
@@ -4380,7 +4380,7 @@ function __c44(j: number): any {
           stepName: S.optional(S.String),
           expectedCommand: S.optional(__S(1248, __c39, 0)),
           signingKeys: S.optional(__S(1422, __c44, 14)),
-          threshold: S.optional(S.String),
+          threshold: S.optional(S.BigInt.pipe(T.BigIntString())),
           expectedProducts: S.optional(__S(1424, __c44, 16)),
           expectedMaterials: S.optional(__S(1424, __c44, 16)),
         }),
@@ -5252,11 +5252,11 @@ function __c63(j: number): any {
     case 27:
       return S.suspend(() =>
         S.Struct({
-          cacheCount: S.optional(S.String),
-          toolUsePromptCount: S.optional(S.String),
-          thinkingCount: S.optional(S.String),
-          candidateCount: S.optional(S.String),
-          promptCount: S.optional(S.String),
+          cacheCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          toolUsePromptCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          thinkingCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          candidateCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          promptCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "TokenUsage" });
     case 28:
@@ -5298,7 +5298,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lineNumber: S.optional(S.String),
+          lineNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           filePath: S.optional(S.String),
         }),
       ).annotate({ identifier: "FindingLocation" });

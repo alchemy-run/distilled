@@ -40,6 +40,7 @@ export type InstanceState =
   | "EXPIRED"
   | "DEPRECATED"
   | "DELETED"
+  | "PURCHASE_CANCELLED"
   | (string & {});
 export type LockState = "STATE_UNSPECIFIED" | "UNLOCKED" | "LOCKED" | "DELETED" | (string & {});
 export type StringMap = { [key: string]: string | undefined };

@@ -13841,7 +13841,7 @@ export type SubscriptionAutomaticTaxDisabledReason = "requires_location_inputs";
 /** The connected account being referenced when `type` is `account`. */
 export type ConnectAccountReferenceAccount = string | Account;
 /** Type of the account referenced. */
-export type ConnectAccountReferenceType = "account" | "self";
+export type ConnectAccountReferenceType = "account" | "self" | "stripe";
 export interface ConnectAccountReference {
   /** The connected account being referenced when `type` is `account`. */
   account?: ConnectAccountReferenceAccount | undefined;

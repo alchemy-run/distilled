@@ -6,6 +6,7 @@
  * with no success envelope, so there are no provider-specific traits.
  */
 export {
+  BigIntString,
   Body,
   Header,
   IdempotencyToken,

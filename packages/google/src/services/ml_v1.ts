@@ -148,7 +148,7 @@ export type GoogleCloudMlV1_Measurement_MetricList = Array<GoogleCloudMlV1_Measu
 /** A message representing a measurement. */
 export interface GoogleCloudMlV1__Measurement {
   /** The number of steps a machine learning model has been trained for. Must be non-negative. */
-  stepCount?: string | undefined;
+  stepCount?: bigint | undefined;
   /** Output only. Time that the trial has been running at the point of this measurement. */
   elapsedTime?: string | undefined;
   /** Provides a list of metrics that act as inputs into the objective function. */
@@ -181,7 +181,7 @@ export interface GoogleCloudMlV1_Trial_Parameter {
   /** Must be set if ParameterTypeis CATEGORICAL */
   stringValue?: string | undefined;
   /** Must be set if ParameterType is INTEGER */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
 }
 export type GoogleCloudMlV1_Trial_ParameterList = Array<GoogleCloudMlV1_Trial_Parameter>;
 /** A message representing a trial. */
@@ -298,7 +298,7 @@ export interface GoogleCloudMlV1_HyperparameterOutput_HyperparameterMetric {
   /** The objective value at this training step. */
   objectiveValue?: number | undefined;
   /** The global training step for this metric. */
-  trainingStep?: string | undefined;
+  trainingStep?: bigint | undefined;
 }
 export type GoogleCloudMlV1_HyperparameterOutput_HyperparameterMetricList =
   Array<GoogleCloudMlV1_HyperparameterOutput_HyperparameterMetric>;
@@ -351,7 +351,7 @@ export interface GoogleCloudMlV1__TrainingOutput {
   /** The TensorFlow summary tag name used for optimizing hyperparameter tuning trials. See [`HyperparameterSpec.hyperparameterMetricTag`](#HyperparameterSpec.FIELDS.hyperparameter_metric_tag) for more information. Only set for hyperparameter tuning jobs. */
   hyperparameterMetricTag?: string | undefined;
   /** The number of hyperparameter tuning trials that completed successfully. Only set for hyperparameter tuning jobs. */
-  completedTrialCount?: string | undefined;
+  completedTrialCount?: bigint | undefined;
   /** Details related to built-in algorithms jobs. Only set for built-in algorithms jobs. */
   builtInAlgorithmOutput?: GoogleCloudMlV1__BuiltInAlgorithmOutput | undefined;
 }
@@ -384,7 +384,7 @@ export type GoogleCloudMlV1__AcceleratorConfigTypeEnum =
 /** Represents a hardware accelerator request config. Note that the AcceleratorConfig can be used in both Jobs and Versions. Learn more about [accelerators for training](/ml-engine/docs/using-gpus) and [accelerators for online prediction](/ml-engine/docs/machine-types-online-prediction#gpus). */
 export interface GoogleCloudMlV1__AcceleratorConfig {
   /** The number of accelerators to attach to each machine running the job. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** The type of accelerator to use. */
   type?: GoogleCloudMlV1__AcceleratorConfigTypeEnum | (string & {}) | undefined;
 }
@@ -495,11 +495,11 @@ export interface GoogleCloudMlV1__TrainingInput {
   /** Optional. Scheduling options for a training job. */
   scheduling?: GoogleCloudMlV1__Scheduling | undefined;
   /** Optional. The number of worker replicas to use for the training job. Each replica in the cluster will be of the type specified in `worker_type`. This value can only be used when `scale_tier` is set to `CUSTOM`. If you set this value, you must also set `worker_type`. The default value is zero. */
-  workerCount?: string | undefined;
+  workerCount?: bigint | undefined;
   /** Optional. Specifies the type of virtual machine to use for your training job's master worker. You must specify this field when `scaleTier` is set to `CUSTOM`. You can use certain Compute Engine machine types directly in this field. See the [list of compatible Compute Engine machine types](/ai-platform/training/docs/machine-types#compute-engine-machine-types). Alternatively, you can use the certain legacy machine types in this field. See the [list of legacy machine types](/ai-platform/training/docs/machine-types#legacy-machine-types). Finally, if you want to use a TPU for training, specify `cloud_tpu` in this field. Learn more about the [special configuration options for training with TPUs](/ai-platform/training/docs/using-tpus#configuring_a_custom_tpu_machine). */
   masterType?: string | undefined;
   /** Optional. The number of evaluator replicas to use for the training job. Each replica in the cluster will be of the type specified in `evaluator_type`. This value can only be used when `scale_tier` is set to `CUSTOM`. If you set this value, you must also set `evaluator_type`. The default value is zero. */
-  evaluatorCount?: string | undefined;
+  evaluatorCount?: bigint | undefined;
   /** Optional. The full name of the [Compute Engine network](/vpc/docs/vpc) to which the Job is peered. For example, `projects/12345/global/networks/myVPC`. The format of this field is `projects/{project}/global/networks/{network}`, where {project} is a project number (like `12345`) and {network} is network name. Private services access must already be configured for the network. If left unspecified, the Job is not peered with any network. [Learn about using VPC Network Peering.](/ai-platform/training/docs/vpc-peering). */
   network?: string | undefined;
   /** Optional. The configuration for parameter servers. You should only set `parameterServerConfig.acceleratorConfig` if `parameterServerType` is set to a Compute Engine machine type. [Learn about restrictions on accelerator configurations for training.](/ai-platform/training/docs/using-gpus#compute-engine-machine-types-with-gpu) Set `parameterServerConfig.imageUri` only if you build a custom image for your parameter server. If `parameterServerConfig.imageUri` has not been set, AI Platform uses the value of `masterConfig.imageUri`. Learn more about [configuring custom containers](/ai-platform/training/docs/distributed-training-containers). */
@@ -527,7 +527,7 @@ export interface GoogleCloudMlV1__TrainingInput {
   /** Required. The Python module name to run after installing the packages. */
   pythonModule?: string | undefined;
   /** Optional. The number of parameter server replicas to use for the training job. Each replica in the cluster will be of the type specified in `parameter_server_type`. This value can only be used when `scale_tier` is set to `CUSTOM`. If you set this value, you must also set `parameter_server_type`. The default value is zero. */
-  parameterServerCount?: string | undefined;
+  parameterServerCount?: bigint | undefined;
   /** Required. Specifies the machine types, the number of replicas for workers and parameter servers. */
   scaleTier?: GoogleCloudMlV1__TrainingInputScaleTierEnum | (string & {}) | undefined;
   /** Optional. Whether you want AI Platform Training to enable [interactive shell access](https://cloud.google.com/ai-platform/training/docs/monitor-debug-interactive-shell) to training containers. If set to `true`, you can access interactive shells at the URIs given by TrainingOutput.web_access_uris or HyperparameterOutput.web_access_uris (within TrainingOutput.trials). */
@@ -560,7 +560,7 @@ export interface GoogleCloudMlV1__PredictionInput {
   /** Use this field if you want to specify a version of the model to use. The string is formatted the same way as `model_version`, with the addition of the version information: `"projects/YOUR_PROJECT/models/YOUR_MODEL/versions/YOUR_VERSION"` */
   versionName?: string | undefined;
   /** Optional. The maximum number of workers to be used for parallel processing. Defaults to 10 if not specified. */
-  maxWorkerCount?: string | undefined;
+  maxWorkerCount?: bigint | undefined;
   /** Optional. Format of the output data files, defaults to JSON. */
   outputDataFormat?:
     | GoogleCloudMlV1__PredictionInputOutputDataFormatEnum
@@ -569,7 +569,7 @@ export interface GoogleCloudMlV1__PredictionInput {
   /** Use this field if you want to specify a Google Cloud Storage path for the model to use. */
   uri?: string | undefined;
   /** Optional. Number of records per batch, defaults to 64. The service will buffer batch_size number of records in memory before invoking one Tensorflow prediction call internally. So take the record size and memory available into consideration when setting this parameter. */
-  batchSize?: string | undefined;
+  batchSize?: bigint | undefined;
   /** Optional. The AI Platform runtime version to use for this batch prediction. If not set, AI Platform will pick the runtime version used during the CreateVersion request for this model version, or choose the latest stable version when model version information is not available such as when the model is specified by uri. */
   runtimeVersion?: string | undefined;
   /** Optional. The name of the signature defined in the SavedModel to use for this job. Please refer to [SavedModel](https://tensorflow.github.io/serving/serving_basic.html) for information about how to use signatures. Defaults to [DEFAULT_SERVING_SIGNATURE_DEF_KEY](https://www.tensorflow.org/api_docs/python/tf/saved_model/signature_constants) , which is "serving_default". */
@@ -580,9 +580,9 @@ export interface GoogleCloudMlV1__PredictionInput {
 /** Represents results of a prediction job. */
 export interface GoogleCloudMlV1__PredictionOutput {
   /** The number of generated predictions. */
-  predictionCount?: string | undefined;
+  predictionCount?: bigint | undefined;
   /** The number of data instances which resulted in errors. */
-  errorCount?: string | undefined;
+  errorCount?: bigint | undefined;
   /** Node hours used by the batch prediction job. */
   nodeHours?: number | undefined;
   /** The output Google Cloud Storage location provided at the job creation time. */
@@ -624,7 +624,7 @@ export interface GoogleCloudMlV1__Job {
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a job from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform job updates in order to avoid race conditions: An `etag` is returned in the response to `GetJob`, and systems are expected to put that etag in the request to `UpdateJob` to ensure that their change will be applied to the same version of the job. */
   etag?: string | undefined;
   /** Output only. It's only effect when the job is in QUEUED state. If it's positive, it indicates the job's position in the job scheduler. It's 0 when the job is already scheduled. */
-  jobPosition?: string | undefined;
+  jobPosition?: bigint | undefined;
 }
 export interface CreateProjectsJobsRequest extends GoogleCloudMlV1__Job {
   /** Selector specifying which fields to include in a partial response. */
@@ -677,10 +677,11 @@ export interface GoogleCloudMlV1_StudyConfigParameterSpec_MatchingParentDiscrete
   /** Matches values of the parent parameter with type 'DISCRETE'. All values must exist in `discrete_value_spec` of parent parameter. */
   values?: DoubleList | undefined;
 }
+export type LongList = Array<bigint>;
 /** Represents the spec to match integer values from parent parameter. */
 export interface GoogleCloudMlV1_StudyConfigParameterSpec_MatchingParentIntValueSpec {
   /** Matches values of the parent parameter with type 'INTEGER'. All values must lie in `integer_value_spec` of parent parameter. */
-  values?: StringList | undefined;
+  values?: LongList | undefined;
 }
 export interface GoogleCloudMlV1_StudyConfigParameterSpec_DoubleValueSpec {
   /** Must be specified if type is `DOUBLE`. Maximum value of the parameter. */
@@ -699,9 +700,9 @@ export type GoogleCloudMlV1_StudyConfig_ParameterSpecScaleTypeEnum =
   | "UNIT_REVERSE_LOG_SCALE";
 export interface GoogleCloudMlV1_StudyConfigParameterSpec_IntegerValueSpec {
   /** Must be specified if type is `INTEGER`. Maximum value of the parameter. */
-  maxValue?: string | undefined;
+  maxValue?: bigint | undefined;
   /** Must be specified if type is `INTEGER`. Minimum value of the parameter. */
-  minValue?: string | undefined;
+  minValue?: bigint | undefined;
 }
 export type GoogleCloudMlV1_StudyConfig_ParameterSpecTypeEnum =
   | "PARAMETER_TYPE_UNSPECIFIED"
@@ -1028,7 +1029,7 @@ export interface GoogleCloudMlV1__Config {
 /** Returns service account information associated with a project. */
 export interface GoogleCloudMlV1__GetConfigResponse {
   /** The project number for `service_account`. */
-  serviceAccountProject?: string | undefined;
+  serviceAccountProject?: bigint | undefined;
   /** The service account Cloud ML uses to access resources in the project. */
   serviceAccount?: string | undefined;
   config?: GoogleCloudMlV1__Config | undefined;
@@ -1601,7 +1602,7 @@ export const createProjectsLocationsStudies: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<CreateProjectsLocationsStudiesRequest>,
-  output: __S(235, __c7, 11) as any as S.Schema<GoogleCloudMlV1__Study>,
+  output: __S(237, __c7, 13) as any as S.Schema<GoogleCloudMlV1__Study>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1903,7 +1904,7 @@ export const getProjectsLocationsStudies: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(864, __c27, 0) as any as S.Schema<GetProjectsLocationsStudiesRequest>,
-  output: __S(235, __c7, 11) as any as S.Schema<GoogleCloudMlV1__Study>,
+  output: __S(237, __c7, 13) as any as S.Schema<GoogleCloudMlV1__Study>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2453,7 +2454,7 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudMlV1__AcceleratorConfig" });
@@ -2474,7 +2475,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           objectiveValue: S.optional(S.Number),
-          trainingStep: S.optional(S.String),
+          trainingStep: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudMlV1_HyperparameterOutput_HyperparameterMetric" });
     case 2:
@@ -2505,7 +2506,7 @@ function __c5(j: number): any {
           consumedMLUnits: S.optional(S.Number),
           webAccessUris: S.optional(__S(128, __c4, 0)),
           hyperparameterMetricTag: S.optional(S.String),
-          completedTrialCount: S.optional(S.String),
+          completedTrialCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           builtInAlgorithmOutput: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudMlV1__TrainingOutput" });
@@ -2579,9 +2580,9 @@ function __c5(j: number): any {
           parameterServerType: S.optional(S.String),
           evaluatorType: S.optional(S.String),
           scheduling: S.optional(__S(169, __c5, 9)),
-          workerCount: S.optional(S.String),
+          workerCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           masterType: S.optional(S.String),
-          evaluatorCount: S.optional(S.String),
+          evaluatorCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           network: S.optional(S.String),
           parameterServerConfig: S.optional(__S(168, __c5, 8)),
           useChiefInTfConfig: S.optional(S.Boolean),
@@ -2595,7 +2596,7 @@ function __c5(j: number): any {
           packageUris: S.optional(__S(64, __c2, 0)),
           pythonVersion: S.optional(S.String),
           pythonModule: S.optional(S.String),
-          parameterServerCount: S.optional(S.String),
+          parameterServerCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           scaleTier: S.optional(S.String),
           enableWebAccess: S.optional(S.Boolean),
         }),
@@ -2608,10 +2609,10 @@ function __c5(j: number): any {
           modelName: S.optional(S.String),
           outputPath: S.optional(S.String),
           versionName: S.optional(S.String),
-          maxWorkerCount: S.optional(S.String),
+          maxWorkerCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           outputDataFormat: S.optional(S.String),
           uri: S.optional(S.String),
-          batchSize: S.optional(S.String),
+          batchSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           runtimeVersion: S.optional(S.String),
           signatureName: S.optional(S.String),
           inputPaths: S.optional(__S(64, __c2, 0)),
@@ -2620,8 +2621,8 @@ function __c5(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          predictionCount: S.optional(S.String),
-          errorCount: S.optional(S.String),
+          predictionCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          errorCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           nodeHours: S.optional(S.Number),
           outputPath: S.optional(S.String),
         }),
@@ -2641,7 +2642,7 @@ function __c5(j: number): any {
           labels: S.optional(__S(128, __c4, 0)),
           state: S.optional(S.String),
           etag: S.optional(S.String),
-          jobPosition: S.optional(S.String),
+          jobPosition: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudMlV1__Job" });
   }
@@ -2651,7 +2652,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(235, __c7, 11),
+          __S(237, __c7, 13),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             studyId: S.optional(S.String.pipe(T.Query())),
@@ -2708,50 +2709,60 @@ function __c7(j: number): any {
         identifier: "GoogleCloudMlV1_StudyConfigParameterSpec_MatchingParentDiscreteValueSpec",
       });
     case 6:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(230, __c7, 6)),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudMlV1_StudyConfigParameterSpec_MatchingParentIntValueSpec",
+      });
+    case 8:
       return S.suspend(() =>
         S.Struct({
           maxValue: S.optional(S.Number),
           minValue: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudMlV1_StudyConfigParameterSpec_DoubleValueSpec" });
-    case 7:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          maxValue: S.optional(S.String),
-          minValue: S.optional(S.String),
+          maxValue: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minValue: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudMlV1_StudyConfigParameterSpec_IntegerValueSpec" });
-    case 8:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           categoricalValueSpec: S.optional(__S(228, __c7, 4)),
           parentDiscreteValues: S.optional(__S(229, __c7, 5)),
-          parentIntValues: S.optional(__S(228, __c7, 4)),
+          parentIntValues: S.optional(__S(231, __c7, 7)),
           parameter: S.optional(S.String),
-          doubleValueSpec: S.optional(__S(230, __c7, 6)),
-          childParameterSpecs: S.optional(S.suspend(() => __S(233, __c7, 9))),
+          doubleValueSpec: S.optional(__S(232, __c7, 8)),
+          childParameterSpecs: S.optional(S.suspend(() => __S(235, __c7, 11))),
           discreteValueSpec: S.optional(__S(229, __c7, 5)),
           scaleType: S.optional(S.String),
-          integerValueSpec: S.optional(__S(231, __c7, 7)),
+          integerValueSpec: S.optional(__S(233, __c7, 9)),
           type: S.optional(S.String),
           parentCategoricalValues: S.optional(__S(228, __c7, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudMlV1_StudyConfig_ParameterSpec" });
-    case 9:
-      return S.Array(__S(232, __c7, 8));
-    case 10:
+    case 11:
+      return S.Array(__S(234, __c7, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           automatedStoppingConfig: S.optional(__S(225, __c7, 1)),
           metrics: S.optional(__S(227, __c7, 3)),
           algorithm: S.optional(S.String),
-          parameters: S.optional(__S(233, __c7, 9)),
+          parameters: S.optional(__S(235, __c7, 11)),
         }),
       ).annotate({ identifier: "GoogleCloudMlV1__StudyConfig" });
-    case 11:
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          studyConfig: S.optional(__S(234, __c7, 10)),
+          studyConfig: S.optional(__S(236, __c7, 12)),
           state: S.optional(S.String),
           inactiveReason: S.optional(S.String),
           name: S.optional(S.String),
@@ -3070,7 +3081,7 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          serviceAccountProject: S.optional(S.String),
+          serviceAccountProject: S.optional(S.BigInt.pipe(T.BigIntString())),
           serviceAccount: S.optional(S.String),
           config: S.optional(__S(609, __c19, 1)),
         }),
@@ -3392,7 +3403,7 @@ function __c36(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsStudiesRequest" });
     case 1:
-      return S.Array(__S(235, __c7, 11));
+      return S.Array(__S(237, __c7, 13));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3758,7 +3769,7 @@ function __c54(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          stepCount: S.optional(S.String),
+          stepCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           elapsedTime: S.optional(S.String),
           metrics: S.optional(__S(1729, __c54, 1)),
         }),
@@ -3771,7 +3782,7 @@ function __c54(j: number): any {
           parameter: S.optional(S.String),
           floatValue: S.optional(S.Number),
           stringValue: S.optional(S.String),
-          intValue: S.optional(S.String),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudMlV1_Trial_Parameter" });
     case 5:

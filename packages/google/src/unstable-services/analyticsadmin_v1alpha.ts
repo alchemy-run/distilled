@@ -498,7 +498,7 @@ export interface GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumer
   /** Double value. */
   doubleValue?: number | undefined;
   /** Integer value. */
-  int64Value?: string | undefined;
+  int64Value?: bigint | undefined;
 }
 /** A filter for numeric or date values between certain values on a dimension or metric. */
 export interface GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterBetweenFilter {
@@ -1087,7 +1087,7 @@ export interface GoogleAnalyticsAdminV1alphaEventEditRule {
   /** Required. Conditions on the source event must match for this rule to be applied. Must have at least one condition, and can have up to 10 max. */
   eventConditions?: GoogleAnalyticsAdminV1alphaMatchingConditionList | undefined;
   /** Output only. The order for which this rule will be processed. Rules with an order value lower than this will be processed before this rule, rules with an order value higher than this will be processed after this rule. New event edit rules will be assigned an order value at the end of the order. This value does not apply to event create rules. */
-  processingOrder?: string | undefined;
+  processingOrder?: bigint | undefined;
   /** Identifier. Resource name for this EventEditRule resource. Format: properties/{property}/dataStreams/{data_stream}/eventEditRules/{event_edit_rule} */
   name?: string | undefined;
   /** Required. Parameter mutations define parameter behavior on the new event, and are applied in order. A maximum of 20 mutations can be applied. */
@@ -1123,9 +1123,9 @@ export interface GoogleAnalyticsAdminV1alphaEventMapping {
   /** Required. Name of the Google Analytics event. It must always be set. The max allowed display name length is 40 UTF-16 code units. */
   eventName?: string | undefined;
   /** The maximum number of times the event occurred. If not set, maximum event count won't be checked. */
-  maxEventCount?: string | undefined;
+  maxEventCount?: bigint | undefined;
   /** At least one of the following four min/max values must be set. The values set will be ANDed together to qualify an event. The minimum number of times the event occurred. If not set, minimum event count won't be checked. */
-  minEventCount?: string | undefined;
+  minEventCount?: bigint | undefined;
   /** The minimum revenue generated due to the event. Revenue currency will be defined at the property level. If not set, minimum event value won't be checked. */
   minEventValue?: number | undefined;
 }
@@ -2995,7 +2995,7 @@ export type GoogleAnalyticsAdminV1alphaAccessNumericFilterOperationEnum =
 /** To represent a number. */
 export interface GoogleAnalyticsAdminV1alphaNumericValue {
   /** Integer value */
-  int64Value?: string | undefined;
+  int64Value?: bigint | undefined;
   /** Double value */
   doubleValue?: number | undefined;
 }
@@ -3117,7 +3117,7 @@ export interface GoogleAnalyticsAdminV1alphaRunAccessReportRequest {
   /** This request's time zone if specified. If unspecified, the property's time zone is used. The request's time zone is used to interpret the start & end dates of the report. Formatted as strings from the IANA Time Zone database (https://www.iana.org/time-zones); for example "America/New_York" or "Asia/Tokyo". */
   timeZone?: string | undefined;
   /** The row count of the start row. The first row is counted as row 0. If offset is unspecified, it is treated as 0. If offset is zero, then this method will return the first page of results with `limit` entries. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
-  offset?: string | undefined;
+  offset?: bigint | undefined;
   /** Optional. Decides whether to return the users within user groups. This field works only when include_all_users is set to true. If true, it will return all users with access to the specified property or account. If false, only the users with direct access will be returned. */
   expandGroups?: boolean | undefined;
   /** Optional. Determines whether to include users who have never made an API call in the response. If true, all users with access to the specified property or account are included in the response, regardless of whether they have made an API call or not. If false, only the users who have made an API call will be included. */
@@ -3125,7 +3125,7 @@ export interface GoogleAnalyticsAdminV1alphaRunAccessReportRequest {
   /** Date ranges of access records to read. If multiple date ranges are requested, each response row will contain a zero based date range index. If two date ranges overlap, the access records for the overlapping days is included in the response rows for both date ranges. Requests are allowed up to 2 date ranges. */
   dateRanges?: GoogleAnalyticsAdminV1alphaAccessDateRangeList | undefined;
   /** The number of rows to return. If unspecified, 10,000 rows are returned. The API returns a maximum of 100,000 rows per request, no matter how many you ask for. `limit` must be positive. The API may return fewer rows than the requested `limit`, if there aren't as many remaining rows as the `limit`. For instance, there are fewer than 300 possible values for the dimension `country`, so when reporting on only `country`, you can't get more than 300 rows, even if you set `limit` to a higher value. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
-  limit?: string | undefined;
+  limit?: bigint | undefined;
   /** Toggles whether to return the current state of this Analytics Property's quota. Quota is returned in [AccessQuota](#AccessQuota). For account-level requests, this field must be false. */
   returnEntityQuota?: boolean | undefined;
   /** Metric filters allow you to restrict report response to specific metric values which match the filter. Metric filters are applied after aggregating the report's rows, similar to SQL having-clause. Dimensions cannot be used in this filter. */
@@ -9162,7 +9162,7 @@ function __c74(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          int64Value: S.optional(S.String),
+          int64Value: S.optional(S.BigInt.pipe(T.BigIntString())),
           doubleValue: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaNumericValue" });
@@ -9244,11 +9244,11 @@ function __c74(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timeZone: S.optional(S.String),
-          offset: S.optional(S.String),
+          offset: S.optional(S.BigInt.pipe(T.BigIntString())),
           expandGroups: S.optional(S.Boolean),
           includeAllUsers: S.optional(S.Boolean),
           dateRanges: S.optional(__S(2369, __c74, 1)),
-          limit: S.optional(S.String),
+          limit: S.optional(S.BigInt.pipe(T.BigIntString())),
           returnEntityQuota: S.optional(S.Boolean),
           metricFilter: S.optional(__S(2377, __c74, 9)),
           orderBys: S.optional(__S(2381, __c74, 13)),
@@ -9810,7 +9810,7 @@ function __c95(j: number): any {
       return S.suspend(() =>
         S.Struct({
           doubleValue: S.optional(S.Number),
-          int64Value: S.optional(S.String),
+          int64Value: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericValue",
@@ -10341,7 +10341,7 @@ function __c115(j: number): any {
       return S.suspend(() =>
         S.Struct({
           eventConditions: S.optional(__S(3587, __c112, 3)),
-          processingOrder: S.optional(S.String),
+          processingOrder: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           parameterMutations: S.optional(__S(3585, __c112, 1)),
           displayName: S.optional(S.String),
@@ -10410,8 +10410,8 @@ function __c119(j: number): any {
         S.Struct({
           maxEventValue: S.optional(S.Number),
           eventName: S.optional(S.String),
-          maxEventCount: S.optional(S.String),
-          minEventCount: S.optional(S.String),
+          maxEventCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minEventCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           minEventValue: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1alphaEventMapping" });

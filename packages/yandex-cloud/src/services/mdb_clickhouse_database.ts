@@ -130,7 +130,7 @@ export interface ListDatabasesRequest {
   /** ID of the ClickHouse cluster to list databases in. To get the cluster ID, use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListDatabasesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. to get the next page of results, set [page_token] to the [ListDatabasesResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -394,7 +394,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

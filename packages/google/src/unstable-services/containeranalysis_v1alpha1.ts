@@ -1375,15 +1375,15 @@ export type MaliciousContentLLMResultMaxSeverityEnum = "SEVERITY_UNSPECIFIED" | 
 /** Token usage associated with an AI scan. */
 export interface TokenUsage {
   /** Output only. Cache matched tokens for implicit cache. */
-  cacheCount?: string | undefined;
+  cacheCount?: bigint | undefined;
   /** Output only. Prompt tokens for using tools. */
-  toolUsePromptCount?: string | undefined;
+  toolUsePromptCount?: bigint | undefined;
   /** Output only. Tokens in the user request. */
-  promptCount?: string | undefined;
+  promptCount?: bigint | undefined;
   /** Output only. Tokens in the model response. */
-  candidateCount?: string | undefined;
+  candidateCount?: bigint | undefined;
   /** Output only. Tokens in the thinking output. */
-  thinkingCount?: string | undefined;
+  thinkingCount?: bigint | undefined;
 }
 export type MaliciousContentLLMResultScanStateEnum =
   | "SCAN_STATE_UNSPECIFIED"
@@ -1450,7 +1450,7 @@ export interface FindingLocation {
   /** Optional. Relative path of the file containing the finding. */
   filePath?: string | undefined;
   /** Optional. Line number (1-based), or 0 if whole File / unknown. */
-  lineNumber?: string | undefined;
+  lineNumber?: bigint | undefined;
 }
 export type FindingSeverityEnum = "SEVERITY_UNSPECIFIED" | "CRITICAL" | "HIGH";
 /** Finding provides details for a single finding within an AISkillAnalysisOccurrence. */
@@ -1572,7 +1572,7 @@ export interface Recipe {
   /** URI indicating what type of recipe was performed. It determines the meaning of recipe.entryPoint, recipe.arguments, recipe.environment, and materials. */
   type?: string | undefined;
   /** Index in materials containing the recipe steps that are not implied by recipe.type. For example, if the recipe type were "make", then this would point to the source containing the Makefile, not the make program itself. Set to -1 if the recipe doesn't come from a material, as zero is default unset value for int64. */
-  definedInMaterial?: string | undefined;
+  definedInMaterial?: bigint | undefined;
   /** String identifying the entry point into the build. This is often a path to a configuration file and/or a target label within that file. The syntax and meaning are defined by recipe.type. For example, if the recipe type were "make", then this would reference the directory in which to run make as well as which target to use. */
   entryPoint?: string | undefined;
 }
@@ -1684,7 +1684,7 @@ export interface SlsaRecipe {
   /** Collection of all external inputs that influenced the build on top of recipe.definedInMaterial and recipe.entryPoint. For example, if the recipe type were "make", then this might be the flags passed to make aside from the target, which is captured in recipe.entryPoint. Depending on the recipe Type, the structure may be different. */
   arguments?: DocumentMap | undefined;
   /** Index in materials containing the recipe steps that are not implied by recipe.type. For example, if the recipe type were "make", then this would point to the source containing the Makefile, not the make program itself. Set to -1 if the recipe doesn't come from a material, as zero is default unset value for int64. */
-  definedInMaterial?: string | undefined;
+  definedInMaterial?: bigint | undefined;
   /** URI indicating what type of recipe was performed. It determines the meaning of recipe.entryPoint, recipe.arguments, recipe.environment, and materials. */
   type?: string | undefined;
 }
@@ -2001,7 +2001,7 @@ export type GoogleDevtoolsContaineranalysisV1alpha1SourceContextList =
 /** StorageSource describes the location of the source in an archive file in Google Cloud Storage. */
 export interface StorageSource {
   /** Google Cloud Storage generation for the object. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Google Cloud Storage bucket containing source (see [Bucket Name Requirements] (https://cloud.google.com/storage/docs/bucket-naming#requirements)). */
   bucket?: string | undefined;
   /** Google Cloud Storage object containing source. */
@@ -2321,7 +2321,7 @@ export type SeverityCountSeverityEnum =
 /** The number of occurrences created for a specific severity. */
 export interface SeverityCount {
   /** The number of occurrences with the severity. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** The severity of the occurrences. */
   severity?: SeverityCountSeverityEnum | undefined;
 }
@@ -3482,7 +3482,7 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           severity: S.optional(S.String),
         }),
       ).annotate({ identifier: "SeverityCount" });
@@ -4680,11 +4680,11 @@ function __c42(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cacheCount: S.optional(S.String),
-          toolUsePromptCount: S.optional(S.String),
-          promptCount: S.optional(S.String),
-          candidateCount: S.optional(S.String),
-          thinkingCount: S.optional(S.String),
+          cacheCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          toolUsePromptCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          promptCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          candidateCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          thinkingCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "TokenUsage" });
     case 3:
@@ -4716,7 +4716,7 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filePath: S.optional(S.String),
-          lineNumber: S.optional(S.String),
+          lineNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "FindingLocation" });
     case 7:
@@ -4788,7 +4788,7 @@ function __c42(j: number): any {
           arguments: S.optional(__S(1441, __c45, 1)),
           environment: S.optional(__S(1441, __c45, 1)),
           type: S.optional(S.String),
-          definedInMaterial: S.optional(S.String),
+          definedInMaterial: S.optional(S.BigInt.pipe(T.BigIntString())),
           entryPoint: S.optional(S.String),
         }),
       ).annotate({ identifier: "Recipe" });
@@ -4880,7 +4880,7 @@ function __c42(j: number): any {
           environment: S.optional(__S(1440, __c45, 0)),
           entryPoint: S.optional(S.String),
           arguments: S.optional(__S(1440, __c45, 0)),
-          definedInMaterial: S.optional(S.String),
+          definedInMaterial: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "SlsaRecipe" });
@@ -5133,7 +5133,7 @@ function __c43(j: number): any {
     case 27:
       return S.suspend(() =>
         S.Struct({
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           bucket: S.optional(S.String),
           object: S.optional(S.String),
         }),

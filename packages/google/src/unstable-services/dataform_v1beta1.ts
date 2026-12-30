@@ -309,7 +309,7 @@ export interface GcsRepositorySnapshotMetadata {
   /** Output only. The crc32c checksum of the repository snapshot, big-endian base64 encoded. */
   crc32cChecksum?: string | undefined;
   /** Output only. The generation number of the Cloud Storage object. See https://cloud.google.com/storage/docs/metadata#generation-number. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
 }
 /** Represents an action identifier. If the action writes output, the output will be written to the referenced database object. */
 export interface Target {
@@ -1579,7 +1579,7 @@ export interface QueryDirectoryContentsProjectsLocationsRepositoriesRequest {
 /** Represents metadata for a single entry in a filesystem. */
 export interface FilesystemEntryMetadata {
   /** Output only. Provides the size of the entry in bytes. For directories, this will be 0. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** Output only. Represents the time of the last modification of the entry. */
   updateTime?: string | undefined;
 }
@@ -2032,7 +2032,7 @@ export interface BigQueryAction {
 /** Represents a workflow action that will run a BigQuery unit test. */
 export interface BigQueryUnitTestAction {
   /** Output only. Total bytes billed for this action. Combined total for actual and expected jobs. */
-  totalBilledBytes?: string | undefined;
+  totalBilledBytes?: bigint | undefined;
   /** Output only. Job ID for the expected results. */
   expectedResultsJobId?: string | undefined;
   /** Output only. Job ID for the actual results. */
@@ -2040,7 +2040,7 @@ export interface BigQueryUnitTestAction {
   /** Output only. SQL script for the actual results. */
   actualResultsSqlScript?: string | undefined;
   /** Output only. Total bytes processed for this action. Combined total for actual and expected jobs. */
-  totalProcessedBytes?: string | undefined;
+  totalProcessedBytes?: bigint | undefined;
   /** Output only. SQL script for the expected results. */
   expectedResultsSqlScript?: string | undefined;
 }
@@ -4848,7 +4848,7 @@ function __c10(j: number): any {
         S.Struct({
           repositorySnapshotUri: S.optional(S.String),
           crc32cChecksum: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GcsRepositorySnapshotMetadata" });
     case 1:
@@ -6942,7 +6942,7 @@ function __c106(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "FilesystemEntryMetadata" });
@@ -7372,11 +7372,11 @@ function __c114(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          totalBilledBytes: S.optional(S.String),
+          totalBilledBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           expectedResultsJobId: S.optional(S.String),
           actualResultsJobId: S.optional(S.String),
           actualResultsSqlScript: S.optional(S.String),
-          totalProcessedBytes: S.optional(S.String),
+          totalProcessedBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           expectedResultsSqlScript: S.optional(S.String),
         }),
       ).annotate({ identifier: "BigQueryUnitTestAction" });

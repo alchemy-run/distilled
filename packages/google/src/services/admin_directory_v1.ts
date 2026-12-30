@@ -452,7 +452,7 @@ export interface CountChromeOsDevicesCustomerDevicesChromeosRequest {
 /** A response for counting ChromeOS devices. */
 export interface CountChromeOsDevicesResponse {
   /** The total number of devices matching the request. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export interface CreateCustomersChromePrintersRequest extends Printer {
   /** Selector specifying which fields to include in a partial response. */
@@ -785,9 +785,9 @@ export interface GetAspsRequest {
 /** An application-specific password (ASP) is used with applications that do not accept a verification code when logging into the application on certain devices. The ASP access code is used instead of the login and password you commonly use when accessing an application through a browser. For more information about ASPs and how to create one, see the [help center](https://support.google.com/a/answer/2537800#asp). */
 export interface Asp {
   /** The time when the ASP was last used. Expressed in [Unix time](https://en.wikipedia.org/wiki/Epoch_time) format. */
-  lastTimeUsed?: string | undefined;
+  lastTimeUsed?: bigint | undefined;
   /** The time when the ASP was created. Expressed in [Unix time](https://en.wikipedia.org/wiki/Epoch_time) format. */
-  creationTime?: string | undefined;
+  creationTime?: bigint | undefined;
   /** The unique ID of the ASP. */
   codeId?: number | undefined;
   /** ETag of the ASP. */
@@ -872,18 +872,19 @@ export interface ChromeOsDeviceScreenshotFilesItem {
   type?: string | undefined;
 }
 export type ChromeOsDeviceScreenshotFilesItemList = Array<ChromeOsDeviceScreenshotFilesItem>;
+export type LongList = Array<bigint>;
 export interface ChromeOsDeviceSystemRamFreeReportsItem {
   /** Date and time the report was received. */
   reportTime?: string | undefined;
-  systemRamFreeInfo?: StringList | undefined;
+  systemRamFreeInfo?: LongList | undefined;
 }
 export type ChromeOsDeviceSystemRamFreeReportsItemList =
   Array<ChromeOsDeviceSystemRamFreeReportsItem>;
 export interface ChromeOsDeviceDiskVolumeReportsItemVolumeInfoItem {
   /** Total disk space [in bytes] */
-  storageTotal?: string | undefined;
+  storageTotal?: bigint | undefined;
   /** Free disk space [in bytes] */
-  storageFree?: string | undefined;
+  storageFree?: bigint | undefined;
   /** Volume id */
   volumeId?: string | undefined;
 }
@@ -978,9 +979,9 @@ export type ChromeOsDeviceChromeOsTypeEnum =
 /** Represents a data capacity with some amount of current usage in bytes. */
 export interface ByteUsage {
   /** Output only. The total capacity value, in bytes. */
-  capacityBytes?: string | undefined;
+  capacityBytes?: bigint | undefined;
   /** Output only. The current usage value, in bytes. */
-  usedBytes?: string | undefined;
+  usedBytes?: bigint | undefined;
 }
 export interface ChromeOsDeviceLastKnownNetworkItem {
   /** The IP address. */
@@ -1066,11 +1067,11 @@ export interface ChromeOsDevice {
   /** Date and time the device was last enrolled (Read-only) */
   lastEnrollmentTime?: string | undefined;
   /** Total RAM on the device [in bytes] (Read-only) */
-  systemRamTotal?: string | undefined;
+  systemRamTotal?: bigint | undefined;
   /** Date and time for the first time the device was enrolled. */
   firstEnrollmentTime?: string | undefined;
   /** (Read-only) The timestamp after which the device will stop receiving Chrome updates or support. Please use "autoUpdateThrough" instead. */
-  autoUpdateExpiration?: string | undefined;
+  autoUpdateExpiration?: bigint | undefined;
   /** Date and time the device was last synchronized with the policy settings in the G Suite administrator control panel (Read-only) */
   lastSync?: string | undefined;
   /** Trusted Platform Module (TPM) (Read-only) */
@@ -1130,7 +1131,7 @@ export interface GetCustomerDevicesChromeosCommandsRequest {
   /** Immutable. ID of Chrome OS Device. */
   deviceId: string;
   /** Immutable. ID of Chrome OS Device Command. */
-  commandId: string;
+  commandId: bigint;
 }
 export type DirectoryChromeosdevicesCommandTypeEnum =
   | "COMMAND_TYPE_UNSPECIFIED"
@@ -1180,7 +1181,7 @@ export interface DirectoryChromeosdevicesCommand {
   /** The result of the command execution. */
   commandResult?: DirectoryChromeosdevicesCommandResult | undefined;
   /** Unique ID of a device command. */
-  commandId?: string | undefined;
+  commandId?: bigint | undefined;
   /** The payload that the command specified, if any. */
   payload?: string | undefined;
 }
@@ -1262,7 +1263,7 @@ export interface DomainAlias {
   /** ETag of the resource. */
   etag?: string | undefined;
   /** The creation time of the domain alias. (Read-only). */
-  creationTime?: string | undefined;
+  creationTime?: bigint | undefined;
 }
 export interface GetDomainsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1279,7 +1280,7 @@ export interface Domains {
   /** Indicates the verification state of a domain. (Read-only). */
   verified?: boolean | undefined;
   /** Creation time of the domain. Expressed in [Unix time](https://en.wikipedia.org/wiki/Epoch_time) format. (Read-only). */
-  creationTime?: string | undefined;
+  creationTime?: bigint | undefined;
   /** The domain name of the customer. */
   domainName?: string | undefined;
   /** Kind of resource this is. */
@@ -1318,7 +1319,7 @@ export interface Group {
   /** Optional. The list of external IDs for the group, such as an immutable identifier from an external identity provider or directory sync client. Each entry contains a namespace and an ID value. */
   externalIds?: ExternalIdList | undefined;
   /** The number of users that are direct members of the group. If a group is a member (child) of this group (the parent), members of the child group are not counted in the `directMembersCount` property of the parent group. */
-  directMembersCount?: string | undefined;
+  directMembersCount?: bigint | undefined;
   /** An extended description to help users determine the purpose of a group. For example, you can include information about who should join the group, the types of messages to send to the group, links to FAQs about the group, or related groups. Maximum length is `4,096` characters. */
   description?: string | undefined;
   /** Read-only. The list of the group's non-editable alias email addresses that are outside of the account's primary domain or subdomains. These are functioning email addresses used by the group. This is a read-only property returned in the API's response for a group. If edited in a group's POST or PUT request, the edit is ignored. */
@@ -1400,7 +1401,7 @@ export interface MobileDevice {
   /** The device's serial number. */
   serialNumber?: string | undefined;
   /** Mobile Device Security patch level (Read-only) */
-  securityPatchLevel?: string | undefined;
+  securityPatchLevel?: bigint | undefined;
   /** The serial number for a Google Sync mobile device. For Android and iOS devices, this is a software generated unique identifier. */
   deviceId?: string | undefined;
   /** Unknown sources enabled or disabled on device (Read-only) */
@@ -1629,9 +1630,9 @@ export interface RoleAssignment {
   /** Output only. The type of the assignee (`USER` or `GROUP`). */
   assigneeType?: RoleAssignmentAssigneeTypeEnum | (string & {}) | undefined;
   /** ID of this roleAssignment. */
-  roleAssignmentId?: string | undefined;
+  roleAssignmentId?: bigint | undefined;
   /** The ID of the role that is assigned. */
-  roleId?: string | undefined;
+  roleId?: bigint | undefined;
   /** If the role is restricted to an organization unit, this contains the ID for the organization unit the exercise of this role is restricted to. */
   orgUnitId?: string | undefined;
   /** The scope in which this role is assigned. */
@@ -1666,7 +1667,7 @@ export interface Role {
   /** Returns `true` if the role is a super admin role. */
   isSuperAdminRole?: boolean | undefined;
   /** ID of the role. */
-  roleId?: string | undefined;
+  roleId?: bigint | undefined;
   /** The set of privileges that are granted to this role. */
   rolePrivileges?: RoleRolePrivilegesItemList | undefined;
 }
@@ -1934,7 +1935,7 @@ export interface IssueCommandCustomerDevicesChromeosRequest extends DirectoryChr
 /** A response for issuing a command. */
 export interface DirectoryChromeosdevicesIssueCommandResponse {
   /** The unique ID of the issued command, used to retrieve the command status. */
-  commandId?: string | undefined;
+  commandId?: bigint | undefined;
 }
 export interface ListAspsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2655,7 +2656,7 @@ export interface Channel {
   /** A UUID or similar unique string that identifies this channel. */
   id?: string | undefined;
   /** Date and time of notification channel expiration, expressed as a Unix timestamp, in milliseconds. Optional. */
-  expiration?: string | undefined;
+  expiration?: bigint | undefined;
   /** Identifies this as a notification channel used to watch for changes to a resource, which is `api#channel`. */
   kind?: string | undefined;
   /** The address where notifications are delivered for this channel. */
@@ -3509,7 +3510,7 @@ export const getChromeosdevices: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2048, __c64, 0) as any as S.Schema<GetChromeosdevicesRequest>,
-  output: __S(2114, __c66, 2) as any as S.Schema<ChromeOsDevice>,
+  output: __S(2115, __c66, 3) as any as S.Schema<ChromeOsDevice>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4667,7 +4668,7 @@ export const patchChromeosdevices: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<PatchChromeosdevicesRequest>,
-  output: __S(2114, __c66, 2) as any as S.Schema<ChromeOsDevice>,
+  output: __S(2115, __c66, 3) as any as S.Schema<ChromeOsDevice>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5045,7 +5046,7 @@ export const updateChromeosdevices: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<UpdateChromeosdevicesRequest>,
-  output: __S(2114, __c66, 2) as any as S.Schema<ChromeOsDevice>,
+  output: __S(2115, __c66, 3) as any as S.Schema<ChromeOsDevice>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5348,7 +5349,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2114, __c66, 2),
+          __S(2115, __c66, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             projection: S.optional(S.String.pipe(T.Query())),
@@ -5740,7 +5741,7 @@ function __c19(j: number): any {
         S.Struct({
           params: S.optional(__S(608, __c19, 0)),
           id: S.optional(S.String),
-          expiration: S.optional(S.String),
+          expiration: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
           address: S.optional(S.String),
           resourceUri: S.optional(S.String),
@@ -5800,7 +5801,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2114, __c66, 2),
+          __S(2115, __c66, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -5838,7 +5839,7 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CountChromeOsDevicesResponse" });
   }
@@ -6659,8 +6660,8 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lastTimeUsed: S.optional(S.String),
-          creationTime: S.optional(S.String),
+          lastTimeUsed: S.optional(S.BigInt.pipe(T.BigIntString())),
+          creationTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           codeId: S.optional(S.Number),
           etag: S.optional(S.String),
           name: S.optional(S.String),
@@ -6745,54 +6746,56 @@ function __c65(j: number): any {
     case 8:
       return S.Array(__S(2087, __c65, 7));
     case 9:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           reportTime: S.optional(S.String),
-          systemRamFreeInfo: S.optional(__S(3808, __c119, 0)),
+          systemRamFreeInfo: S.optional(__S(2089, __c65, 9)),
         }),
       ).annotate({ identifier: "ChromeOsDeviceSystemRamFreeReportsItem" });
-    case 10:
-      return S.Array(__S(2089, __c65, 9));
     case 11:
+      return S.Array(__S(2090, __c65, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          storageTotal: S.optional(S.String),
-          storageFree: S.optional(S.String),
+          storageTotal: S.optional(S.BigInt.pipe(T.BigIntString())),
+          storageFree: S.optional(S.BigInt.pipe(T.BigIntString())),
           volumeId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChromeOsDeviceDiskVolumeReportsItemVolumeInfoItem" });
-    case 12:
-      return S.Array(__S(2091, __c65, 11));
     case 13:
+      return S.Array(__S(2092, __c65, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          volumeInfo: S.optional(__S(2092, __c65, 12)),
+          volumeInfo: S.optional(__S(2093, __c65, 13)),
         }),
       ).annotate({ identifier: "ChromeOsDeviceDiskVolumeReportsItem" });
-    case 14:
-      return S.Array(__S(2093, __c65, 13));
     case 15:
-      return S.Array(S.Number);
+      return S.Array(__S(2094, __c65, 14));
     case 16:
+      return S.Array(S.Number);
+    case 17:
       return S.suspend(() =>
         S.Struct({
           temperature: S.optional(S.Number),
           label: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChromeOsDeviceCpuStatusReportsItemCpuTemperatureInfoItem" });
-    case 17:
-      return S.Array(__S(2096, __c65, 16));
     case 18:
+      return S.Array(__S(2097, __c65, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
           reportTime: S.optional(S.String),
-          cpuUtilizationPercentageInfo: S.optional(__S(2095, __c65, 15)),
-          cpuTemperatureInfo: S.optional(__S(2097, __c65, 17)),
+          cpuUtilizationPercentageInfo: S.optional(__S(2096, __c65, 16)),
+          cpuTemperatureInfo: S.optional(__S(2098, __c65, 18)),
         }),
       ).annotate({ identifier: "ChromeOsDeviceCpuStatusReportsItem" });
-    case 19:
-      return S.Array(__S(2098, __c65, 18));
     case 20:
+      return S.Array(__S(2099, __c65, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           manufacturer: S.optional(S.String),
@@ -6803,62 +6806,62 @@ function __c65(j: number): any {
           tpmModel: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChromeOsDeviceTpmVersionInfo" });
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           speedRpm: S.optional(S.Number),
         }),
       ).annotate({ identifier: "FanInfo" });
-    case 22:
-      return S.Array(__S(2101, __c65, 21));
     case 23:
+      return S.Array(__S(2102, __c65, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
           activeTime: S.optional(S.Number),
           date: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChromeOsDeviceActiveTimeRangesItem" });
-    case 24:
-      return S.Array(__S(2103, __c65, 23));
     case 25:
+      return S.Array(__S(2104, __c65, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
           address: S.optional(S.String),
           numConnectedDevices: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BluetoothAdapterInfo" });
-    case 26:
-      return S.Array(__S(2105, __c65, 25));
     case 27:
+      return S.Array(__S(2106, __c65, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
-          capacityBytes: S.optional(S.String),
-          usedBytes: S.optional(S.String),
+          capacityBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          usedBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ByteUsage" });
-    case 28:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           ipAddress: S.optional(S.String),
           wanIpAddress: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChromeOsDeviceLastKnownNetworkItem" });
-    case 29:
-      return S.Array(__S(2108, __c65, 28));
     case 30:
+      return S.Array(__S(2109, __c65, 29));
+    case 31:
       return S.suspend(() =>
         S.Struct({
           email: S.optional(S.String),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChromeOsDeviceRecentUsersItem" });
-    case 31:
-      return S.Array(__S(2110, __c65, 30));
   }
 }
 function __c66(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(2111, __c65, 31));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           brightness: S.optional(S.Number),
@@ -6866,9 +6869,9 @@ function __c66(j: number): any {
           maxBrightness: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BacklightInfo" });
-    case 1:
-      return S.Array(__S(2112, __c66, 0));
     case 2:
+      return S.Array(__S(2113, __c66, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           extendedSupportEnabled: S.optional(S.Boolean),
@@ -6882,47 +6885,47 @@ function __c66(j: number): any {
           autoUpdateThrough: S.optional(S.String),
           osVersion: S.optional(S.String),
           manufactureDate: S.optional(S.String),
-          systemRamFreeReports: S.optional(__S(2090, __c65, 10)),
+          systemRamFreeReports: S.optional(__S(2091, __c65, 11)),
           annotatedAssetId: S.optional(S.String),
           firmwareVersion: S.optional(S.String),
           meid: S.optional(S.String),
           willAutoRenew: S.optional(S.Boolean),
           dockMacAddress: S.optional(S.String),
           annotatedUser: S.optional(S.String),
-          diskVolumeReports: S.optional(__S(2094, __c65, 14)),
+          diskVolumeReports: S.optional(__S(2095, __c65, 15)),
           deviceId: S.optional(S.String),
           bootMode: S.optional(S.String),
           supportEndDate: S.optional(S.String),
-          cpuStatusReports: S.optional(__S(2099, __c65, 19)),
+          cpuStatusReports: S.optional(__S(2100, __c65, 20)),
           etag: S.optional(S.String),
           deviceLicenseType: S.optional(S.String),
           lastEnrollmentTime: S.optional(S.String),
-          systemRamTotal: S.optional(S.String),
+          systemRamTotal: S.optional(S.BigInt.pipe(T.BigIntString())),
           firstEnrollmentTime: S.optional(S.String),
-          autoUpdateExpiration: S.optional(S.String),
+          autoUpdateExpiration: S.optional(S.BigInt.pipe(T.BigIntString())),
           lastSync: S.optional(S.String),
-          tpmVersionInfo: S.optional(__S(2100, __c65, 20)),
+          tpmVersionInfo: S.optional(__S(2101, __c65, 21)),
           ethernetMacAddress0: S.optional(S.String),
           ethernetMacAddress: S.optional(S.String),
           model: S.optional(S.String),
-          fanInfo: S.optional(__S(2102, __c65, 22)),
+          fanInfo: S.optional(__S(2103, __c65, 23)),
           lastDeprovisionTimestamp: S.optional(S.String),
           macAddress: S.optional(S.String),
           deprovisionReason: S.optional(S.String),
           platformVersion: S.optional(S.String),
           kind: S.optional(S.String),
-          activeTimeRanges: S.optional(__S(2104, __c65, 24)),
-          bluetoothAdapterInfo: S.optional(__S(2106, __c65, 26)),
+          activeTimeRanges: S.optional(__S(2105, __c65, 25)),
+          bluetoothAdapterInfo: S.optional(__S(2107, __c65, 27)),
           status: S.optional(S.String),
           deviceFiles: S.optional(__S(2088, __c65, 8)),
           chromeOsType: S.optional(S.String),
-          diskSpaceUsage: S.optional(__S(2107, __c65, 27)),
+          diskSpaceUsage: S.optional(__S(2108, __c65, 28)),
           orgUnitPath: S.optional(S.String),
           orgUnitId: S.optional(S.String),
-          lastKnownNetwork: S.optional(__S(2109, __c65, 29)),
+          lastKnownNetwork: S.optional(__S(2110, __c65, 30)),
           orderNumber: S.optional(S.String),
-          recentUsers: S.optional(__S(2111, __c65, 31)),
-          backlightInfo: S.optional(__S(2113, __c66, 1)),
+          recentUsers: S.optional(__S(2112, __c66, 0)),
+          backlightInfo: S.optional(__S(2114, __c66, 2)),
           osVersionCompliance: S.optional(S.String),
           notes: S.optional(S.String),
         }),
@@ -6937,7 +6940,7 @@ function __c67(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           customerId: S.String.pipe(T.Label()),
           deviceId: S.String.pipe(T.Label()),
-          commandId: S.String.pipe(T.Label()),
+          commandId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6963,7 +6966,7 @@ function __c67(j: number): any {
           commandExpireTime: S.optional(S.String),
           state: S.optional(S.String),
           commandResult: S.optional(__S(2145, __c67, 1)),
-          commandId: S.optional(S.String),
+          commandId: S.optional(S.BigInt.pipe(T.BigIntString())),
           payload: S.optional(S.String),
         }),
       ).annotate({ identifier: "DirectoryChromeosdevicesCommand" });
@@ -7080,7 +7083,7 @@ function __c73(j: number): any {
           verified: S.optional(S.Boolean),
           parentDomainName: S.optional(S.String),
           etag: S.optional(S.String),
-          creationTime: S.optional(S.String),
+          creationTime: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DomainAlias" });
   }
@@ -7116,7 +7119,7 @@ function __c76(j: number): any {
         S.Struct({
           domainAliases: S.optional(__S(2400, __c75, 0)),
           verified: S.optional(S.Boolean),
-          creationTime: S.optional(S.String),
+          creationTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           domainName: S.optional(S.String),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
@@ -7162,7 +7165,7 @@ function __c78(j: number): any {
           kind: S.optional(S.String),
           etag: S.optional(S.String),
           externalIds: S.optional(__S(2497, __c78, 1)),
-          directMembersCount: S.optional(S.String),
+          directMembersCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
           nonEditableAliases: S.optional(__S(3808, __c119, 0)),
           email: S.optional(S.String),
@@ -7251,7 +7254,7 @@ function __c82(j: number): any {
           resourceId: S.optional(S.String),
           wifiMacAddress: S.optional(S.String),
           serialNumber: S.optional(S.String),
-          securityPatchLevel: S.optional(S.String),
+          securityPatchLevel: S.optional(S.BigInt.pipe(T.BigIntString())),
           deviceId: S.optional(S.String),
           unknownSourcesStatus: S.optional(S.Boolean),
           devicePasswordStatus: S.optional(S.String),
@@ -7519,8 +7522,8 @@ function __c94(j: number): any {
           condition: S.optional(S.String),
           assignedTo: S.optional(S.String),
           assigneeType: S.optional(S.String),
-          roleAssignmentId: S.optional(S.String),
-          roleId: S.optional(S.String),
+          roleAssignmentId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          roleId: S.optional(S.BigInt.pipe(T.BigIntString())),
           orgUnitId: S.optional(S.String),
           scopeType: S.optional(S.String),
         }),
@@ -7565,7 +7568,7 @@ function __c96(j: number): any {
           roleDescription: S.optional(S.String),
           kind: S.optional(S.String),
           isSuperAdminRole: S.optional(S.Boolean),
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.BigInt.pipe(T.BigIntString())),
           rolePrivileges: S.optional(__S(3073, __c96, 1)),
         }),
       ).annotate({ identifier: "Role" });
@@ -8173,7 +8176,7 @@ function __c125(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          commandId: S.optional(S.String),
+          commandId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DirectoryChromeosdevicesIssueCommandResponse" });
   }
@@ -8229,7 +8232,7 @@ function __c127(j: number): any {
         ),
       ).annotate({ identifier: "ListChromeosdevicesRequest" });
     case 1:
-      return S.Array(__S(2114, __c66, 2));
+      return S.Array(__S(2115, __c66, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({

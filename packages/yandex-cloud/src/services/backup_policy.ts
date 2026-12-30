@@ -87,7 +87,7 @@ export interface PolicySettingsInterval {
   /** A type of the interval. */
   type?: PolicySettingsIntervalType | undefined;
   /** The amount of value specified in `Interval.Type`. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export interface PolicySettingsRetriesConfiguration {
   /** If true, enables retry on errors. */
@@ -95,11 +95,11 @@ export interface PolicySettingsRetriesConfiguration {
   /** An interval between retry attempts. */
   interval?: PolicySettingsInterval | undefined;
   /** Max number of retry attempts. Operation will be considered as failed when max number of retry attempts is reached. */
-  maxAttempts?: string | undefined;
+  maxAttempts?: bigint | undefined;
 }
 export interface PolicySettingsSplitting {
   /** The size of split backup file in bytes. */
-  size?: string | undefined;
+  size?: bigint | undefined;
 }
 export type PolicySettingsVolumeShadowCopyServiceSettingsVSSProvider =
   | "VSS_PROVIDER_UNSPECIFIED"
@@ -131,7 +131,7 @@ export type PolicySettingsRepeatePeriod =
 export type PolicySettingsRepeatePeriodList = Array<PolicySettingsRepeatePeriod>;
 export interface PolicySettingsRetentionRetentionRule {
   maxAge?: PolicySettingsInterval | undefined;
-  maxCount?: string | undefined;
+  maxCount?: bigint | undefined;
   /** A list of backup sets where rules are effective. */
   backupSet?: PolicySettingsRepeatePeriodList | undefined;
 }
@@ -155,12 +155,12 @@ export type PolicySettingsDay =
 export type PolicySettingsDayList = Array<PolicySettingsDay>;
 export interface PolicySettingsTimeOfDay {
   /** Hours. */
-  hour?: string | undefined;
+  hour?: bigint | undefined;
   /** Minutes. */
-  minute?: string | undefined;
+  minute?: bigint | undefined;
 }
 export type PolicySettingsTimeOfDayList = Array<PolicySettingsTimeOfDay>;
-export type StringList = Array<string>;
+export type LongList = Array<bigint>;
 export interface PolicySettingsSchedulingBackupSetTime {
   /** Days in a week to perform a backup. */
   weekdays?: PolicySettingsDayList | undefined;
@@ -173,11 +173,11 @@ export interface PolicySettingsSchedulingBackupSetTime {
   /** The end time of the backup time interval. */
   timeTo?: PolicySettingsTimeOfDay | undefined;
   /** Days in a month to perform a backup. Allowed values are from 1 to 31. */
-  monthdays?: StringList | undefined;
+  monthdays?: LongList | undefined;
   /** If set to true, last day of month will activate the policy. */
   includeLastDayOfMonth?: boolean | undefined;
   /** Set of values. Allowed values form 1 to 12. */
-  months?: StringList | undefined;
+  months?: LongList | undefined;
   /** Possible types: `REPEATE_PERIOD_UNSPECIFIED`, `HOURLY`, `DAILY`, `WEEKLY`, `MONTHLY`. */
   type?: PolicySettingsRepeatePeriod | undefined;
   /** If the machine is off, launch missed tasks on boot up. */
@@ -218,7 +218,7 @@ export interface PolicySettingsScheduling {
   /** If true, the backup schedule will be enabled. */
   enabled?: boolean | undefined;
   /** Max number of backup processes allowed to run in parallel. Unlimited if not set. */
-  maxParallelBackups?: string | undefined;
+  maxParallelBackups?: bigint | undefined;
   /** Configuration of the random delay between the execution of parallel tasks. */
   randMaxDelay?: PolicySettingsInterval | undefined;
   /** A backup scheme. Available values: `simple`, `always_full`, `always_incremental`, `weekly_incremental`, `weekly_full_daily_incremental`, `custom`, `cdp`. */
@@ -234,6 +234,7 @@ export type PolicySettingsChangedBlockTracking =
   | "ENABLE_AND_USE"
   | "DO_NOT_USE"
   | (string & {});
+export type StringList = Array<string>;
 export interface PolicySettingsFileFilters {
   /** Do not backup files that match the following criteria */
   exclusionMasks?: StringList | undefined;
@@ -726,7 +727,7 @@ function __c2(j: number): any {
         S.Struct({
           folderId: S.optional(S.String),
           name: S.optional(S.String),
-          settings: S.optional(__S(117, __c3, 21)),
+          settings: S.optional(__S(118, __c3, 22)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -744,7 +745,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String).pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
-          count: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "PolicySettingsInterval" });
     case 1:
@@ -752,13 +753,15 @@ function __c3(j: number): any {
         S.Struct({
           enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           interval: S.optional(__S(96, __c3, 0)),
-          maxAttempts: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          maxAttempts: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "PolicySettingsRetriesConfiguration" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          size: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "PolicySettingsSplitting" });
     case 3:
@@ -786,7 +789,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           maxAge: S.optional(__S(96, __c3, 0)),
-          maxCount: S.optional(S.String),
+          maxCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           backupSet: S.optional(__S(102, __c3, 6)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PolicySettingsRetentionRetentionRule" });
@@ -802,14 +805,14 @@ function __c3(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          hour: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          minute: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          hour: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          minute: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "PolicySettingsTimeOfDay" });
     case 11:
       return S.Array(__S(106, __c3, 10));
     case 12:
-      return S.Array(S.String);
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -846,7 +849,9 @@ function __c3(j: number): any {
         S.Struct({
           backupSets: S.optional(__S(112, __c3, 16)).pipe(S.withDecodingDefaultKey([])),
           enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
-          maxParallelBackups: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          maxParallelBackups: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           randMaxDelay: S.optional(__S(96, __c3, 0)),
           scheme: S.optional(S.String).pipe(S.withDecodingDefaultKey("SCHEME_UNSPECIFIED")),
           weeklyBackupDay: S.optional(S.String).pipe(S.withDecodingDefaultKey("DAY_UNSPECIFIED")),
@@ -854,13 +859,15 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "PolicySettingsScheduling" });
     case 18:
+      return S.Array(S.String);
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          exclusionMasks: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
-          inclusionMasks: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
+          exclusionMasks: S.optional(__S(114, __c3, 18)).pipe(S.withDecodingDefaultKey([])),
+          inclusionMasks: S.optional(__S(114, __c3, 18)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PolicySettingsFileFilters" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           cmd: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
@@ -872,9 +879,9 @@ function __c3(j: number): any {
           workdir: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PolicySettingsPrePostCommand" });
-    case 20:
-      return S.Array(__S(115, __c3, 19));
     case 21:
+      return S.Array(__S(116, __c3, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           compression: S.optional(S.String).pipe(
@@ -899,11 +906,11 @@ function __c3(j: number): any {
           ),
           fastBackupEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           quiesceSnapshottingEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
-          fileFilters: S.optional(__S(114, __c3, 18)),
+          fileFilters: S.optional(__S(115, __c3, 19)),
           sectorBySector: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           validationEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           lvmSnapshottingEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
-          prePostCommands: S.optional(__S(116, __c3, 20)).pipe(S.withDecodingDefaultKey([])),
+          prePostCommands: S.optional(__S(117, __c3, 21)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PolicySettings" });
   }
@@ -970,7 +977,7 @@ function __c7(j: number): any {
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
           enabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
-          settings: S.optional(__S(117, __c3, 21)),
+          settings: S.optional(__S(118, __c3, 22)),
           folderId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetPolicyResponse" });
@@ -1065,7 +1072,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           policyId: S.String.pipe(T.Label()),
-          settings: S.optional(__S(117, __c3, 21)),
+          settings: S.optional(__S(118, __c3, 22)),
         }).pipe(
           T.Http({
             method: "PATCH",

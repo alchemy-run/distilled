@@ -368,9 +368,9 @@ export interface Backup {
   /** Output only. Region in which backup is stored. Format: `projects/{project_id}/locations/{location}` */
   backupRegion?: string | undefined;
   /** Output only. Total size of all backups in a chain in bytes = baseline backup size + sum(incremental backup size) */
-  chainStorageBytes?: string | undefined;
+  chainStorageBytes?: bigint | undefined;
   /** Output only. Size of the file system when the backup was created. When creating a new volume from the backup, the volume capacity will have to be at least as big. */
-  volumeUsageBytes?: string | undefined;
+  volumeUsageBytes?: bigint | undefined;
   /** Output only. The time when the backup was created. */
   createTime?: string | undefined;
   /** Output only. Type of backup, manually created or created by a backup policy. */
@@ -497,7 +497,7 @@ export interface StoragePool {
   /** Required. VPC Network name. Format: projects/{project}/global/networks/{network} */
   network?: string | undefined;
   /** Optional. Custom Performance Total Throughput of the pool (in MiBps) */
-  totalThroughputMibps?: string | undefined;
+  totalThroughputMibps?: bigint | undefined;
   /** Optional. Type of the storage pool. This field is used to control whether the pool supports `FILE` based volumes only or `UNIFIED` (both `FILE` and `BLOCK`) volumes. If not specified during creation, it defaults to `FILE`. */
   type?: StoragePoolTypeEnum | (string & {}) | undefined;
   /** Output only. Volume count of the storage pool */
@@ -521,9 +521,9 @@ export interface StoragePool {
   /** Output only. Create time of the storage pool */
   createTime?: string | undefined;
   /** Required. Capacity in GIB of the pool */
-  capacityGib?: string | undefined;
+  capacityGib?: bigint | undefined;
   /** Optional. Total hot tier capacity for the Storage Pool. It is applicable only to Flex service level. It should be less than the minimum storage pool size and cannot be more than the current storage pool size. It cannot be decreased once set. */
-  hotTierSizeGib?: string | undefined;
+  hotTierSizeGib?: bigint | undefined;
   /** Optional. Flag indicating that the hot-tier threshold will be auto-increased by 10% of the hot-tier when it hits 100%. Default is true. The increment will kick in only if the new size after increment is still less than or equal to storage pool size. */
   enableHotTierAutoResize?: boolean | undefined;
   /** Optional. Description of the storage pool */
@@ -531,15 +531,15 @@ export interface StoragePool {
   /** Identifier. Name of the storage pool */
   name?: string | undefined;
   /** Optional. Custom Performance Total IOPS of the pool if not provided, it will be calculated based on the total_throughput_mibps */
-  totalIops?: string | undefined;
+  totalIops?: bigint | undefined;
   /** Output only. Reserved for future use */
   satisfiesPzi?: boolean | undefined;
   /** Optional. The scale type of the storage pool. Defaults to `SCALE_TYPE_DEFAULT` if not specified. */
   scaleType?: StoragePoolScaleTypeEnum | (string & {}) | undefined;
   /** Output only. Total cold tier data rounded down to the nearest GiB used by the storage pool. */
-  coldTierSizeUsedGib?: string | undefined;
+  coldTierSizeUsedGib?: bigint | undefined;
   /** Output only. Allocated size of all volumes in GIB in the storage pool */
-  volumeCapacityGib?: string | undefined;
+  volumeCapacityGib?: bigint | undefined;
   /** Output only. Specifies the current pool encryption key source. */
   encryptionType?: StoragePoolEncryptionTypeEnum | (string & {}) | undefined;
   /** Output only. Available throughput of the storage pool (in MiB/s). */
@@ -547,7 +547,7 @@ export interface StoragePool {
   /** Optional. This field is not implemented. The values provided in this field are ignored. */
   psaRange?: string | undefined;
   /** Output only. Total hot tier data rounded down to the nearest GiB used by the storage pool. */
-  hotTierSizeUsedGib?: string | undefined;
+  hotTierSizeUsedGib?: bigint | undefined;
   /** Optional. Flag indicating if the pool is NFS LDAP enabled or not. */
   ldapEnabled?: boolean | undefined;
   /** Output only. Reserved for future use */
@@ -586,7 +586,7 @@ export interface BlockDevice {
   /** Optional. A list of host groups that identify hosts that can mount the block volume. Format: `projects/{project_id}/locations/{location}/hostGroups/{host_group_id}` This field can be updated after the block device is created. */
   hostGroups?: StringList | undefined;
   /** Optional. The size of the block device in GiB. Any value provided for the `size_gib` field during volume creation is ignored. The block device's size is system-managed and will be set to match the parent Volume's `capacity_gib`. */
-  sizeGib?: string | undefined;
+  sizeGib?: bigint | undefined;
   /** Optional. User-defined name for the block device, unique within the volume. In case no user input is provided, name will be auto-generated in the backend. The name must meet the following requirements: * Be between 1 and 255 characters long. * Contain only uppercase or lowercase letters (A-Z, a-z), numbers (0-9), and the following special characters: "-", "_", "}", "{", ".". * Spaces are not allowed. */
   name?: string | undefined;
   /** Required. Immutable. The OS type of the volume. This field can't be changed after the block device is created. */
@@ -607,7 +607,7 @@ export interface BackupConfig {
   /** Optional. When specified, schedule backups will be created based on the policy configuration. */
   backupPolicies?: StringList | undefined;
   /** Output only. Total size of all backups in a chain in bytes = baseline backup size + sum(incremental backup size). */
-  backupChainBytes?: string | undefined;
+  backupChainBytes?: bigint | undefined;
   /** Optional. Name of backup vault. Format: projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id} */
   backupVault?: string | undefined;
   /** Optional. When set to true, scheduled backup is enabled on the volume. This field should be nil when there's no backup policy attached. */
@@ -748,7 +748,7 @@ export interface CloneDetails {
   /** Output only. Specifies the full resource name of the source snapshot from which this volume was cloned. Format: projects/{project}/locations/{location}/volumes/{volume}/snapshots/{snapshot} */
   sourceSnapshot?: string | undefined;
   /** Output only. Shared space in GiB. Determined at volume creation time based on size of source snapshot. */
-  sharedSpaceGib?: string | undefined;
+  sharedSpaceGib?: bigint | undefined;
   /** Output only. Full name of the source volume resource. Format: projects/{project}/locations/{location}/volumes/{volume} */
   sourceVolume?: string | undefined;
   /** Output only. The current state of the clone split operation. */
@@ -791,7 +791,7 @@ export interface SimpleExportPolicyRule {
   /** If enabled (true) the rule defines a read only access for clients matching the 'allowedClients' specification. It enables nfs clients to mount using 'authentication' kerberos security mode. */
   kerberos5ReadOnly?: boolean | undefined;
   /** Optional. An integer representing the anonymous user ID. Range is 0 to `4294967295`. Required when `squash_mode` is `ROOT_SQUASH` or `ALL_SQUASH`. */
-  anonUid?: string | undefined;
+  anonUid?: bigint | undefined;
   /** NFS V3 protocol. */
   nfsv3?: boolean | undefined;
   /** Comma separated list of allowed clients IP addresses */
@@ -914,7 +914,7 @@ export interface Volume {
   /** Output only. Create time of the volume */
   createTime?: string | undefined;
   /** Required. Capacity in GIB of the volume */
-  capacityGib?: string | undefined;
+  capacityGib?: bigint | undefined;
   /** Optional. Security Style of the Volume */
   securityStyle?: VolumeSecurityStyleEnum | (string & {}) | undefined;
   /** Optional. Block devices for the volume. Currently, only one block device is permitted per Volume. */
@@ -926,11 +926,11 @@ export interface Volume {
   /** Optional. Snapshot_directory if enabled (true) the volume will contain a read-only .snapshot directory which provides access to each of the volume's snapshots. */
   snapshotDirectory?: boolean | undefined;
   /** Output only. Size of the volume cold tier data rounded down to the nearest GiB. */
-  coldTierSizeGib?: string | undefined;
+  coldTierSizeGib?: bigint | undefined;
   /** Optional. Specifies the source of the volume to be created from. */
   restoreParameters?: RestoreParameters | undefined;
   /** Output only. Total hot tier data rounded down to the nearest GiB used by the Volume. This field is only used for flex Service Level */
-  hotTierSizeUsedGib?: string | undefined;
+  hotTierSizeUsedGib?: bigint | undefined;
   /** Output only. Specifies the replica zone for regional volume. */
   replicaZone?: string | undefined;
   /** Optional. Default unix style permission (e.g. 777) the mount point will be created with. Applicable for NFS protocol types only. */
@@ -942,7 +942,7 @@ export interface Volume {
   /** Output only. Indicates whether the volume is part of a replication relationship. */
   hasReplication?: boolean | undefined;
   /** Output only. Used capacity in GIB of the volume. This is computed periodically and it does not represent the realtime usage. */
-  usedGib?: string | undefined;
+  usedGib?: bigint | undefined;
   /** Optional. The Hybrid Replication parameters for the volume. */
   hybridReplicationParameters?: HybridReplicationParameters | undefined;
   /** Optional. Flag indicating if the volume is a kerberos volume or not, export policy rules control kerberos security modes (krb5, krb5i, krb5p). */
@@ -1113,13 +1113,13 @@ export interface TransferStats {
   /** Time when last transfer completed. */
   lastTransferEndTime?: string | undefined;
   /** Cumulative bytes transferred so far for the replication relationship. */
-  transferBytes?: string | undefined;
+  transferBytes?: bigint | undefined;
   /** A message describing the cause of the last transfer failure. */
   lastTransferError?: string | undefined;
   /** Cumulative time taken across all transfers for the replication relationship. */
   totalTransferDuration?: string | undefined;
   /** Last transfer size in bytes. */
-  lastTransferBytes?: string | undefined;
+  lastTransferBytes?: bigint | undefined;
   /** Lag duration indicates the duration by which Destination region volume content lags behind the primary region volume content. */
   lagDuration?: string | undefined;
 }
@@ -3992,7 +3992,7 @@ function __c3(j: number): any {
         S.Struct({
           qosType: S.optional(S.String),
           network: S.optional(S.String),
-          totalThroughputMibps: S.optional(S.String),
+          totalThroughputMibps: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
           volumeCount: S.optional(S.Number),
           labels: S.optional(__S(1792, __c56, 0)),
@@ -4004,20 +4004,20 @@ function __c3(j: number): any {
           activeDirectory: S.optional(S.String),
           stateDetails: S.optional(S.String),
           createTime: S.optional(S.String),
-          capacityGib: S.optional(S.String),
-          hotTierSizeGib: S.optional(S.String),
+          capacityGib: S.optional(S.BigInt.pipe(T.BigIntString())),
+          hotTierSizeGib: S.optional(S.BigInt.pipe(T.BigIntString())),
           enableHotTierAutoResize: S.optional(S.Boolean),
           description: S.optional(S.String),
           name: S.optional(S.String),
-          totalIops: S.optional(S.String),
+          totalIops: S.optional(S.BigInt.pipe(T.BigIntString())),
           satisfiesPzi: S.optional(S.Boolean),
           scaleType: S.optional(S.String),
-          coldTierSizeUsedGib: S.optional(S.String),
-          volumeCapacityGib: S.optional(S.String),
+          coldTierSizeUsedGib: S.optional(S.BigInt.pipe(T.BigIntString())),
+          volumeCapacityGib: S.optional(S.BigInt.pipe(T.BigIntString())),
           encryptionType: S.optional(S.String),
           availableThroughputMibps: S.optional(S.Number),
           psaRange: S.optional(S.String),
-          hotTierSizeUsedGib: S.optional(S.String),
+          hotTierSizeUsedGib: S.optional(S.BigInt.pipe(T.BigIntString())),
           ldapEnabled: S.optional(S.Boolean),
           satisfiesPzs: S.optional(S.Boolean),
           replicaZone: S.optional(S.String),
@@ -4067,7 +4067,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           backupPolicies: S.optional(__S(1824, __c57, 0)),
-          backupChainBytes: S.optional(S.String),
+          backupChainBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           backupVault: S.optional(S.String),
           scheduledBackupEnabled: S.optional(S.Boolean),
         }),
@@ -4082,7 +4082,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           hostGroups: S.optional(__S(1824, __c57, 0)),
-          sizeGib: S.optional(S.String),
+          sizeGib: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           osType: S.optional(S.String),
           identifier: S.optional(S.String),
@@ -4168,7 +4168,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sourceSnapshot: S.optional(S.String),
-          sharedSpaceGib: S.optional(S.String),
+          sharedSpaceGib: S.optional(S.BigInt.pipe(T.BigIntString())),
           sourceVolume: S.optional(S.String),
           splitState: S.optional(S.String),
         }),
@@ -4183,7 +4183,7 @@ function __c7(j: number): any {
           hasRootAccess: S.optional(S.String),
           kerberos5pReadWrite: S.optional(S.Boolean),
           kerberos5ReadOnly: S.optional(S.Boolean),
-          anonUid: S.optional(S.String),
+          anonUid: S.optional(S.BigInt.pipe(T.BigIntString())),
           nfsv3: S.optional(S.Boolean),
           allowedClients: S.optional(S.String),
           kerberos5ReadWrite: S.optional(S.Boolean),
@@ -4253,21 +4253,21 @@ function __c7(j: number): any {
           description: S.optional(S.String),
           zone: S.optional(S.String),
           createTime: S.optional(S.String),
-          capacityGib: S.optional(S.String),
+          capacityGib: S.optional(S.BigInt.pipe(T.BigIntString())),
           securityStyle: S.optional(S.String),
           blockDevices: S.optional(__S(226, __c7, 2)),
           kmsConfig: S.optional(S.String),
           storagePool: S.optional(S.String),
           snapshotDirectory: S.optional(S.Boolean),
-          coldTierSizeGib: S.optional(S.String),
+          coldTierSizeGib: S.optional(S.BigInt.pipe(T.BigIntString())),
           restoreParameters: S.optional(__S(227, __c7, 3)),
-          hotTierSizeUsedGib: S.optional(S.String),
+          hotTierSizeUsedGib: S.optional(S.BigInt.pipe(T.BigIntString())),
           replicaZone: S.optional(S.String),
           unixPermissions: S.optional(S.String),
           backupConfig: S.optional(__S(192, __c6, 0)),
           labels: S.optional(__S(1792, __c56, 0)),
           hasReplication: S.optional(S.Boolean),
-          usedGib: S.optional(S.String),
+          usedGib: S.optional(S.BigInt.pipe(T.BigIntString())),
           hybridReplicationParameters: S.optional(__S(228, __c7, 4)),
           kerberosEnabled: S.optional(S.Boolean),
           snapReserve: S.optional(S.Number),
@@ -4389,10 +4389,10 @@ function __c11(j: number): any {
           lastTransferDuration: S.optional(S.String),
           updateTime: S.optional(S.String),
           lastTransferEndTime: S.optional(S.String),
-          transferBytes: S.optional(S.String),
+          transferBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           lastTransferError: S.optional(S.String),
           totalTransferDuration: S.optional(S.String),
-          lastTransferBytes: S.optional(S.String),
+          lastTransferBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           lagDuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "TransferStats" });
@@ -6064,8 +6064,8 @@ function __c93(j: number): any {
           ontapSource: S.optional(__S(2976, __c93, 0)),
           enforcedRetentionEndTime: S.optional(S.String),
           backupRegion: S.optional(S.String),
-          chainStorageBytes: S.optional(S.String),
-          volumeUsageBytes: S.optional(S.String),
+          chainStorageBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          volumeUsageBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           createTime: S.optional(S.String),
           backupType: S.optional(S.String),
           state: S.optional(S.String),

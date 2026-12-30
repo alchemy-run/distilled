@@ -132,7 +132,7 @@ export interface ListApiKeysRequest {
   /** ID of the service account to list API keys for. To get the service account ID, use a [yandex.cloud.iam.v1.ServiceAccountService.List] request. If not specified, it defaults to the subject that made the request. */
   serviceAccountId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListApiKeysResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListApiKeysResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -147,7 +147,7 @@ export interface ListOperationsRequest {
   /** ID of the key to list operations for. */
   apiKeyId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListApiKeyOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListApiKeyOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -181,7 +181,7 @@ export interface ListOperationsResponse {
 }
 export interface ListScopesRequest {
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListApiKeyScopesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListApiKeyScopesResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -500,7 +500,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serviceAccountId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -528,7 +528,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           apiKeyId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -555,7 +555,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

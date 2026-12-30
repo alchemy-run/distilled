@@ -4,7 +4,7 @@ Effect-native Snap API SDK. Each Snap API is a service, imported from its own su
 
 | Service | Import | Operations | Source |
 | --- | --- | --- | --- |
-| Marketing (Ads) API | `@distilled.cloud/snapchat/ads` | 198 | [Ads API reference](https://developers.snap.com/api/marketing-api/Ads-API/introduction) |
+| Marketing (Ads) API | `@distilled.cloud/snapchat/ads` | 204 | [Ads API reference](https://developers.snap.com/api/marketing-api/Ads-API/introduction) |
 | Public Profile API | `@distilled.cloud/snapchat/public-profile` | 46 | [Public Profile API reference](https://developers.snap.com/api/marketing-api/Public-Profile-API/GetStarted) |
 | Conversions API v3 | `@distilled.cloud/snapchat/conversions` | 4 | [`api/openapi.yaml`](https://github.com/Snapchat/business-sdk-v3-java/blob/main/api/openapi.yaml) in Snap's Java business SDK |
 

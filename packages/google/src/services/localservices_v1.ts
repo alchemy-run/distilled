@@ -102,35 +102,35 @@ export interface GoogleAdsHomeservicesLocalservicesV1AggregatorInfo {
 /** An Account Report of a GLS account identified by their account id containing aggregate data gathered from a particular date range. Next ID: 18 */
 export interface GoogleAdsHomeservicesLocalservicesV1AccountReport {
   /** Number of charged leads the account received in current specified period. */
-  currentPeriodChargedLeads?: string | undefined;
+  currentPeriodChargedLeads?: bigint | undefined;
   /** Average review rating score from 1-5 stars. */
   averageFiveStarRating?: number | undefined;
   /** Average weekly budget in the currency code of the account. */
   averageWeeklyBudget?: number | undefined;
   /** Unique identifier of the GLS account. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Business name of the account. */
   businessName?: string | undefined;
   /** Number of impressions that customers have had in the past 2 days. */
-  impressionsLastTwoDays?: string | undefined;
+  impressionsLastTwoDays?: bigint | undefined;
   /** Number of phone calls in current specified period, including both connected and unconnected calls. */
-  currentPeriodPhoneCalls?: string | undefined;
+  currentPeriodPhoneCalls?: bigint | undefined;
   /** Number of charged leads the account received in previous specified period. */
-  previousPeriodChargedLeads?: string | undefined;
+  previousPeriodChargedLeads?: bigint | undefined;
   /** Total cost of the account in current specified period in the account's specified currency. */
   currentPeriodTotalCost?: number | undefined;
   /** Number of connected phone calls (duration over 30s) in current specified period. */
-  currentPeriodConnectedPhoneCalls?: string | undefined;
+  currentPeriodConnectedPhoneCalls?: bigint | undefined;
   /** Phone lead responsiveness of the account for the past 90 days from current date. This is computed by taking the total number of connected calls from charged phone leads and dividing by the total number of calls received. */
   phoneLeadResponsiveness?: number | undefined;
   /** Number of connected phone calls (duration over 30s) in previous specified period. */
-  previousPeriodConnectedPhoneCalls?: string | undefined;
+  previousPeriodConnectedPhoneCalls?: bigint | undefined;
   /** Total cost of the account in previous specified period in the account's specified currency. */
   previousPeriodTotalCost?: number | undefined;
   /** Currency code of the account. */
   currencyCode?: string | undefined;
   /** Number of phone calls in previous specified period, including both connected and unconnected calls. */
-  previousPeriodPhoneCalls?: string | undefined;
+  previousPeriodPhoneCalls?: bigint | undefined;
   /** Total number of reviews the account has up to current date. */
   totalReview?: number | undefined;
   /** Aggregator specific information related to the account. */
@@ -219,7 +219,7 @@ export type GoogleAdsHomeservicesLocalservicesV1DetailedLeadReportChargeStatusEn
 /** A Detailed Lead Report of a lead identified by their lead id and contains consumer, account, monetization, and lead data. */
 export interface GoogleAdsHomeservicesLocalservicesV1DetailedLeadReport {
   /** Unique identifier of a Detailed Lead Report. */
-  googleAdsLeadId?: string | undefined;
+  googleAdsLeadId?: bigint | undefined;
   /** More information associated to only phone leads. */
   phoneLead?: GoogleAdsHomeservicesLocalservicesV1PhoneLead | undefined;
   /** Timezone of the particular provider associated to a lead. */
@@ -227,7 +227,7 @@ export interface GoogleAdsHomeservicesLocalservicesV1DetailedLeadReport {
   /** More information associated to only message leads. */
   messageLead?: GoogleAdsHomeservicesLocalservicesV1MessageLead | undefined;
   /** Identifies account that received the lead. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Timestamp of when the lead was created. */
   leadCreationTimestamp?: string | undefined;
   /** More information associated to only booking leads. */
@@ -239,7 +239,7 @@ export interface GoogleAdsHomeservicesLocalservicesV1DetailedLeadReport {
   /** Price of the lead (available only after it has been charged). */
   leadPrice?: number | undefined;
   /** Deprecated in favor of google_ads_lead_id. Unique identifier of a Detailed Lead Report. */
-  leadId?: string | undefined;
+  leadId?: bigint | undefined;
   /** Lead type. */
   leadType?: GoogleAdsHomeservicesLocalservicesV1DetailedLeadReportLeadTypeEnum | undefined;
   /** Whether the lead has been charged. */
@@ -337,21 +337,21 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          currentPeriodChargedLeads: S.optional(S.String),
+          currentPeriodChargedLeads: S.optional(S.BigInt.pipe(T.BigIntString())),
           averageFiveStarRating: S.optional(S.Number),
           averageWeeklyBudget: S.optional(S.Number),
-          accountId: S.optional(S.String),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           businessName: S.optional(S.String),
-          impressionsLastTwoDays: S.optional(S.String),
-          currentPeriodPhoneCalls: S.optional(S.String),
-          previousPeriodChargedLeads: S.optional(S.String),
+          impressionsLastTwoDays: S.optional(S.BigInt.pipe(T.BigIntString())),
+          currentPeriodPhoneCalls: S.optional(S.BigInt.pipe(T.BigIntString())),
+          previousPeriodChargedLeads: S.optional(S.BigInt.pipe(T.BigIntString())),
           currentPeriodTotalCost: S.optional(S.Number),
-          currentPeriodConnectedPhoneCalls: S.optional(S.String),
+          currentPeriodConnectedPhoneCalls: S.optional(S.BigInt.pipe(T.BigIntString())),
           phoneLeadResponsiveness: S.optional(S.Number),
-          previousPeriodConnectedPhoneCalls: S.optional(S.String),
+          previousPeriodConnectedPhoneCalls: S.optional(S.BigInt.pipe(T.BigIntString())),
           previousPeriodTotalCost: S.optional(S.Number),
           currencyCode: S.optional(S.String),
-          previousPeriodPhoneCalls: S.optional(S.String),
+          previousPeriodPhoneCalls: S.optional(S.BigInt.pipe(T.BigIntString())),
           totalReview: S.optional(S.Number),
           aggregatorInfo: S.optional(__S(8, __c1, 0)),
         }),
@@ -439,17 +439,17 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          googleAdsLeadId: S.optional(S.String),
+          googleAdsLeadId: S.optional(S.BigInt.pipe(T.BigIntString())),
           phoneLead: S.optional(__S(17, __c2, 1)),
           timezone: S.optional(__S(18, __c2, 2)),
           messageLead: S.optional(__S(19, __c2, 3)),
-          accountId: S.optional(S.String),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           leadCreationTimestamp: S.optional(S.String),
           bookingLead: S.optional(__S(20, __c2, 4)),
           aggregatorInfo: S.optional(__S(8, __c1, 0)),
           businessName: S.optional(S.String),
           leadPrice: S.optional(S.Number),
-          leadId: S.optional(S.String),
+          leadId: S.optional(S.BigInt.pipe(T.BigIntString())),
           leadType: S.optional(S.String),
           chargeStatus: S.optional(S.String),
           currencyCode: S.optional(S.String),

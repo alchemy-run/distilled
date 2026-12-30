@@ -472,9 +472,9 @@ export type GoogleChromePolicyVersionsV1PolicySchemaRequiredItemsList =
 /** A constraint on upper and/or lower bounds, with at least one being set. */
 export interface GoogleChromePolicyVersionsV1NumericRangeConstraint {
   /** Minimum value. */
-  minimum?: string | undefined;
+  minimum?: bigint | undefined;
   /** Maximum value. */
-  maximum?: string | undefined;
+  maximum?: bigint | undefined;
 }
 export type GoogleChromePolicyVersionsV1UploadedFileConstraintsSupportedContentTypesItemEnum =
   | "CONTENT_TYPE_UNSPECIFIED"
@@ -494,7 +494,7 @@ export type GoogleChromePolicyVersionsV1UploadedFileConstraintsSupportedContentT
 /** Constraints on the uploaded file of a file policy. */
 export interface GoogleChromePolicyVersionsV1UploadedFileConstraints {
   /** The size limit of uploaded files for a setting, in bytes. */
-  sizeLimitBytes?: string | undefined;
+  sizeLimitBytes?: bigint | undefined;
   /** File types that can be uploaded for a setting. */
   supportedContentTypes?:
     | GoogleChromePolicyVersionsV1UploadedFileConstraintsSupportedContentTypesItemEnumList
@@ -1226,14 +1226,14 @@ function __c1(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          minimum: S.optional(S.String),
-          maximum: S.optional(S.String),
+          minimum: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maximum: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleChromePolicyVersionsV1NumericRangeConstraint" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          sizeLimitBytes: S.optional(S.String),
+          sizeLimitBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           supportedContentTypes: S.optional(__S(47, __c1, 15)),
         }),
       ).annotate({ identifier: "GoogleChromePolicyVersionsV1UploadedFileConstraints" });

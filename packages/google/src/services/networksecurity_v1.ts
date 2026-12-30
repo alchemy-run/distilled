@@ -482,7 +482,7 @@ export interface SecurityProfileGroup {
   /** Immutable. Identifier. Name of the `SecurityProfileGroup` resource. Format: `organizations/{organization}/locations/{location}/securityProfileGroups/{security_profile_group}` or `projects/{project}/locations/{location}/securityProfileGroups/{security_profile_group}`. */
   name?: string | undefined;
   /** Output only. Identifier used by the data path. Unique within `{container, location}`. */
-  dataPathId?: string | undefined;
+  dataPathId?: bigint | undefined;
   /** Optional. Labels as key-value pairs. */
   labels?: StringMap | undefined;
   /** Optional. Reference to a `SecurityProfile` with the threat prevention configuration. */
@@ -933,10 +933,11 @@ export interface AuthzPolicyAuthzRuleStringMatch {
   /** The input string must match exactly the string specified here. Examples: * ``abc`` only matches the value ``abc``. */
   exact?: string | undefined;
 }
+export type LongList = Array<bigint>;
 /** Describes a set of resource tag value permanent IDs to match against the resource manager tags value associated with the source VM of a request. */
 export interface AuthzPolicyAuthzRuleRequestResourceTagValueIdSet {
   /** Required. A list of resource tag value permanent IDs to match against the resource manager tags value associated with the source VM of a request. The match follows AND semantics which means all the ids must match. Limited to 5 ids in the Tag value id set. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
 }
 /** Describes the properties of a client VM resource accessing the internal application load balancers. */
 export interface AuthzPolicyAuthzRuleRequestResource {
@@ -5758,7 +5759,7 @@ export const getProjectsLocationsAuthzPolicies: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7072, __c221, 0) as any as S.Schema<GetProjectsLocationsAuthzPoliciesRequest>,
-  output: __S(3418, __c106, 26) as any as S.Schema<AuthzPolicy>,
+  output: __S(3419, __c106, 27) as any as S.Schema<AuthzPolicy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8793,7 +8794,7 @@ function __c37(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAuthzPoliciesRequest" });
     case 1:
-      return S.Array(__S(3418, __c106, 26));
+      return S.Array(__S(3419, __c106, 27));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9343,7 +9344,7 @@ function __c57(j: number): any {
           updateTime: S.optional(S.String),
           urlFilteringProfile: S.optional(S.String),
           name: S.optional(S.String),
-          dataPathId: S.optional(S.String),
+          dataPathId: S.optional(S.BigInt.pipe(T.BigIntString())),
           labels: S.optional(__S(384, __c12, 0)),
           threatPreventionProfile: S.optional(S.String),
           wildfireAnalysisProfile: S.optional(S.String),
@@ -9945,7 +9946,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3418, __c106, 26),
+          __S(3419, __c106, 27),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -10565,7 +10566,7 @@ function __c105(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3418, __c106, 26),
+          __S(3419, __c106, 27),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             authzPolicyId: S.optional(S.String.pipe(T.Query())),
@@ -10595,152 +10596,154 @@ function __c106(j: number): any {
         }),
       ).annotate({ identifier: "AuthzPolicyAuthzRuleStringMatch" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ids: S.optional(__S(5536, __c173, 0)),
-        }),
-      ).annotate({ identifier: "AuthzPolicyAuthzRuleRequestResourceTagValueIdSet" });
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          ids: S.optional(__S(3393, __c106, 1)),
+        }),
+      ).annotate({ identifier: "AuthzPolicyAuthzRuleRequestResourceTagValueIdSet" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           iamServiceAccount: S.optional(__S(3392, __c106, 0)),
-          tagValueIdSet: S.optional(__S(3393, __c106, 1)),
+          tagValueIdSet: S.optional(__S(3394, __c106, 2)),
         }),
       ).annotate({ identifier: "AuthzPolicyAuthzRuleRequestResource" });
-    case 3:
-      return S.Array(__S(3394, __c106, 2));
     case 4:
+      return S.Array(__S(3395, __c106, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           length: S.optional(S.Number),
           prefix: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthzPolicyAuthzRuleIpBlock" });
-    case 5:
-      return S.Array(__S(3396, __c106, 4));
     case 6:
+      return S.Array(__S(3397, __c106, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           principal: S.optional(__S(3392, __c106, 0)),
           principalSelector: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthzPolicyAuthzRulePrincipal" });
-    case 7:
-      return S.Array(__S(3398, __c106, 6));
     case 8:
+      return S.Array(__S(3399, __c106, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(3395, __c106, 3)),
-          ipBlocks: S.optional(__S(3397, __c106, 5)),
-          principals: S.optional(__S(3399, __c106, 7)),
+          resources: S.optional(__S(3396, __c106, 4)),
+          ipBlocks: S.optional(__S(3398, __c106, 6)),
+          principals: S.optional(__S(3400, __c106, 8)),
         }),
       ).annotate({ identifier: "AuthzPolicyAuthzRuleFromRequestSource" });
-    case 9:
-      return S.Array(__S(3400, __c106, 8));
     case 10:
+      return S.Array(__S(3401, __c106, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          sources: S.optional(__S(3401, __c106, 9)),
-          notSources: S.optional(__S(3401, __c106, 9)),
+          sources: S.optional(__S(3402, __c106, 10)),
+          notSources: S.optional(__S(3402, __c106, 10)),
         }),
       ).annotate({ identifier: "AuthzPolicyAuthzRuleFrom" });
-    case 11:
-      return S.Array(__S(3392, __c106, 0));
     case 12:
+      return S.Array(__S(3392, __c106, 0));
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          params: S.optional(__S(3403, __c106, 11)),
+          params: S.optional(__S(3404, __c106, 12)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthzPolicyAuthzRuleToRequestOperationMCPMethod" });
-    case 13:
-      return S.Array(__S(3404, __c106, 12));
     case 14:
+      return S.Array(__S(3405, __c106, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           baseProtocolMethodsOption: S.optional(S.String),
-          methods: S.optional(__S(3405, __c106, 13)),
+          methods: S.optional(__S(3406, __c106, 14)),
         }),
       ).annotate({ identifier: "AuthzPolicyAuthzRuleToRequestOperationMCP" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(__S(3392, __c106, 0)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthzPolicyAuthzRuleHeaderMatch" });
-    case 16:
-      return S.Array(__S(3407, __c106, 15));
     case 17:
-      return S.suspend(() =>
-        S.Struct({
-          headers: S.optional(__S(3408, __c106, 16)),
-        }),
-      ).annotate({ identifier: "AuthzPolicyAuthzRuleToRequestOperationHeaderSet" });
+      return S.Array(__S(3408, __c106, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          mcp: S.optional(__S(3406, __c106, 14)),
-          headerSet: S.optional(__S(3409, __c106, 17)),
-          paths: S.optional(__S(3403, __c106, 11)),
-          methods: S.optional(__S(5536, __c173, 0)),
-          hosts: S.optional(__S(3403, __c106, 11)),
-          snis: S.optional(__S(3403, __c106, 11)),
+          headers: S.optional(__S(3409, __c106, 17)),
         }),
-      ).annotate({ identifier: "AuthzPolicyAuthzRuleToRequestOperation" });
+      ).annotate({ identifier: "AuthzPolicyAuthzRuleToRequestOperationHeaderSet" });
     case 19:
-      return S.Array(__S(3410, __c106, 18));
-    case 20:
       return S.suspend(() =>
         S.Struct({
-          notOperations: S.optional(__S(3411, __c106, 19)),
-          operations: S.optional(__S(3411, __c106, 19)),
+          mcp: S.optional(__S(3407, __c106, 15)),
+          headerSet: S.optional(__S(3410, __c106, 18)),
+          paths: S.optional(__S(3404, __c106, 12)),
+          methods: S.optional(__S(5536, __c173, 0)),
+          hosts: S.optional(__S(3404, __c106, 12)),
+          snis: S.optional(__S(3404, __c106, 12)),
         }),
-      ).annotate({ identifier: "AuthzPolicyAuthzRuleTo" });
+      ).annotate({ identifier: "AuthzPolicyAuthzRuleToRequestOperation" });
+    case 20:
+      return S.Array(__S(3411, __c106, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
-          from: S.optional(__S(3402, __c106, 10)),
-          to: S.optional(__S(3412, __c106, 20)),
+          notOperations: S.optional(__S(3412, __c106, 20)),
+          operations: S.optional(__S(3412, __c106, 20)),
+        }),
+      ).annotate({ identifier: "AuthzPolicyAuthzRuleTo" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(__S(3403, __c106, 11)),
+          to: S.optional(__S(3413, __c106, 21)),
           when: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthzPolicyAuthzRule" });
-    case 22:
-      return S.Array(__S(3413, __c106, 21));
     case 23:
+      return S.Array(__S(3414, __c106, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
           loadBalancingScheme: S.optional(S.String),
           resources: S.optional(__S(5536, __c173, 0)),
         }),
       ).annotate({ identifier: "AuthzPolicyTarget" });
-    case 24:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           resources: S.optional(__S(5536, __c173, 0)),
         }),
       ).annotate({ identifier: "AuthzPolicyCustomProviderAuthzExtension" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          cloudIap: S.optional(__S(6368, __c199, 0)),
-          authzExtension: S.optional(__S(3416, __c106, 24)),
-        }),
-      ).annotate({ identifier: "AuthzPolicyCustomProvider" });
     case 26:
       return S.suspend(() =>
         S.Struct({
+          cloudIap: S.optional(__S(6368, __c199, 0)),
+          authzExtension: S.optional(__S(3417, __c106, 25)),
+        }),
+      ).annotate({ identifier: "AuthzPolicyCustomProvider" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
           action: S.optional(S.String),
-          httpRules: S.optional(__S(3414, __c106, 22)),
+          httpRules: S.optional(__S(3415, __c106, 23)),
           updateTime: S.optional(S.String),
-          networkRules: S.optional(__S(3414, __c106, 22)),
+          networkRules: S.optional(__S(3415, __c106, 23)),
           description: S.optional(S.String),
           policyProfile: S.optional(S.String),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
           labels: S.optional(__S(384, __c12, 0)),
-          target: S.optional(__S(3415, __c106, 23)),
-          customProvider: S.optional(__S(3417, __c106, 25)),
+          target: S.optional(__S(3416, __c106, 24)),
+          customProvider: S.optional(__S(3418, __c106, 26)),
         }),
       ).annotate({ identifier: "AuthzPolicy" });
   }

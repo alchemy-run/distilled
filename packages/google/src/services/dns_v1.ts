@@ -392,7 +392,7 @@ export interface ManagedZone {
   /** User labels. */
   labels?: StringMap | undefined;
   /** Unique identifier for the resource; defined by the server (output only) */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** The presence for this field indicates that outbound forwarding is enabled for this zone. The value of this field contains the set of destinations to forward to. */
   forwardingConfig?: ManagedZoneForwardingConfig | undefined;
   /** The presence of this field indicates that DNS Peering is enabled for this zone. The value of this field contains the network to peer with. */
@@ -538,7 +538,7 @@ export interface Policy {
   /** User-assigned name for this policy. */
   name?: string | undefined;
   /** Unique identifier for the resource; defined by the server (output only). */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** List of network names specifying networks to which this policy is applied. */
   networks?: PolicyNetworkList | undefined;
   /** Allows networks bound to this policy to receive DNS queries sent by VMs or applications over VPN connections. When enabled, a virtual IP address is allocated from each of the subnetworks that are bound to this policy. */
@@ -584,7 +584,7 @@ export interface ResponsePolicy {
   responsePolicyName?: string | undefined;
   kind?: string | undefined;
   /** Unique identifier for the resource; defined by the server (output only). */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** User labels. */
   labels?: StringMap | undefined;
   /** List of network names specifying networks to which this policy is applied. */
@@ -1001,7 +1001,7 @@ export interface Project {
   id?: string | undefined;
   kind?: string | undefined;
   /** Unique numeric identifier for the resource; defined by the server (output only). */
-  number?: string | undefined;
+  number?: bigint | undefined;
   /** Quotas assigned to this project (output only). */
   quota?: Quota | undefined;
 }
@@ -2473,7 +2473,7 @@ function __c1(j: number): any {
           description: S.optional(S.String),
           responsePolicyName: S.optional(S.String),
           kind: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           labels: S.optional(__S(1040, __c65, 0)),
           networks: S.optional(__S(1057, __c66, 1)),
         }),
@@ -3004,7 +3004,7 @@ function __c24(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           kind: S.optional(S.String),
-          number: S.optional(S.String),
+          number: S.optional(S.BigInt.pipe(T.BigIntString())),
           quota: S.optional(__S(385, __c24, 1)),
         }),
       ).annotate({ identifier: "Project" });
@@ -4019,7 +4019,7 @@ function __c64(j: number): any {
           name: S.optional(S.String),
           reverseLookupConfig: S.optional(__S(1025, __c64, 1)),
           labels: S.optional(__S(1040, __c65, 0)),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           forwardingConfig: S.optional(__S(1028, __c64, 4)),
           peeringConfig: S.optional(__S(1030, __c64, 6)),
           dnsName: S.optional(S.String),
@@ -4203,7 +4203,7 @@ function __c73(j: number): any {
           kind: S.optional(S.String),
           enableLogging: S.optional(S.Boolean),
           name: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           networks: S.optional(__S(1057, __c66, 1)),
           enableInboundForwarding: S.optional(S.Boolean),
         }),

@@ -153,7 +153,7 @@ export interface ItemLevelIssue {
   /** Whether the issue can be resolved by the merchant. */
   resolution?: ItemLevelIssueResolutionEnum | undefined;
   /** The number of products affected by this issue. */
-  productCount?: string | undefined;
+  productCount?: bigint | undefined;
 }
 export type ItemLevelIssueList = Array<ItemLevelIssue>;
 export type AggregateProductStatusReportingContextEnum =
@@ -181,13 +181,13 @@ export type AggregateProductStatusReportingContextEnum =
 /** Products statistics. */
 export interface Stats {
   /** The number of products that are expiring. */
-  expiringCount?: string | undefined;
+  expiringCount?: bigint | undefined;
   /** The number of products that are pending. */
-  pendingCount?: string | undefined;
+  pendingCount?: bigint | undefined;
   /** The number of products that are disapproved. */
-  disapprovedCount?: string | undefined;
+  disapprovedCount?: bigint | undefined;
   /** The number of products that are active. */
-  activeCount?: string | undefined;
+  activeCount?: bigint | undefined;
 }
 /** Aggregate product statuses for a given reporting context and country. For more information, see [View Aggregate Product Statuses](https://developers.google.com/merchant/api/guides/accounts/aggregate-product-statuses). */
 export interface AggregateProductStatus {
@@ -631,7 +631,7 @@ function __c0(j: number): any {
           attribute: S.optional(S.String),
           severity: S.optional(S.String),
           resolution: S.optional(S.String),
-          productCount: S.optional(S.String),
+          productCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ItemLevelIssue" });
     case 2:
@@ -639,10 +639,10 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          expiringCount: S.optional(S.String),
-          pendingCount: S.optional(S.String),
-          disapprovedCount: S.optional(S.String),
-          activeCount: S.optional(S.String),
+          expiringCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          pendingCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          disapprovedCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          activeCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Stats" });
     case 4:

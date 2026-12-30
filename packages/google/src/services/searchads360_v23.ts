@@ -144,9 +144,9 @@ export interface GoogleAdsSearchads360V23Common__HotelCheckInDayInfo {
 /** Criterion for length of hotel stay in nights. */
 export interface GoogleAdsSearchads360V23Common__HotelLengthOfStayInfo {
   /** High end of the number of nights in the stay. */
-  maxNights?: string | undefined;
+  maxNights?: bigint | undefined;
   /** Low end of the number of nights in the stay. */
-  minNights?: string | undefined;
+  minNights?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Common__DeviceInfoTypeEnum =
   | "UNSPECIFIED"
@@ -182,14 +182,14 @@ export type GoogleAdsSearchads360V23Resources__AdGroupBidModifierBidModifierSour
 /** Criterion for number of days prior to the stay the booking is being made. */
 export interface GoogleAdsSearchads360V23Common__HotelAdvanceBookingWindowInfo {
   /** Low end of the number of days prior to the stay. */
-  minDays?: string | undefined;
+  minDays?: bigint | undefined;
   /** High end of the number of days prior to the stay. */
-  maxDays?: string | undefined;
+  maxDays?: bigint | undefined;
 }
 /** Represents an ad group bid modifier. */
 export interface GoogleAdsSearchads360V23Resources__AdGroupBidModifier {
   /** Output only. The ID of the criterion to bid modify. This field is ignored for mutates. */
-  criterionId?: string | undefined;
+  criterionId?: bigint | undefined;
   /** Immutable. Criterion for a hotel check-in date range. */
   hotelCheckInDateRange?: GoogleAdsSearchads360V23Common__HotelCheckInDateRangeInfo | undefined;
   /** Immutable. The resource name of the ad group bid modifier. Ad group bid modifier resource names have the form: `customers/{customer_id}/adGroupBidModifiers/{ad_group_id}~{criterion_id}` */
@@ -234,7 +234,7 @@ export interface GoogleAdsSearchads360V23Resources_ConversionAction_FloodlightSe
   /** Output only. String used to identify a Floodlight activity when reporting conversions. */
   activityTag?: string | undefined;
   /** Output only. ID of the Floodlight activity in DoubleClick Campaign Manager (DCM). */
-  activityId?: string | undefined;
+  activityId?: bigint | undefined;
   /** Output only. String used to identify a Floodlight activity group when reporting conversions. */
   activityGroupTag?: string | undefined;
 }
@@ -275,7 +275,7 @@ export interface GoogleAdsSearchads360V23Resources_ConversionAction_GoogleAnalyt
   /** Output only. The name of the GA 4 property. */
   propertyName?: string | undefined;
   /** Output only. The ID of the GA 4 property. */
-  propertyId?: string | undefined;
+  propertyId?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Resources__ConversionActionTypeEnum =
   | "UNSPECIFIED"
@@ -330,7 +330,7 @@ export interface GoogleAdsSearchads360V23Resources_ConversionAction_ThirdPartyAp
 /** Settings related to a Firebase conversion action. */
 export interface GoogleAdsSearchads360V23Resources_ConversionAction_FirebaseSettings {
   /** Output only. The GA property ID of the conversion. */
-  propertyId?: string | undefined;
+  propertyId?: bigint | undefined;
   /** Output only. The event name of a Firebase conversion. */
   eventName?: string | undefined;
   /** Output only. The Firebase project ID of the conversion. */
@@ -451,7 +451,7 @@ export interface GoogleAdsSearchads360V23Resources__ConversionAction {
     | GoogleAdsSearchads360V23Resources_ConversionAction_FirebaseSettings
     | undefined;
   /** Output only. The ID of the conversion action. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. Mobile app vendor for an app conversion action. */
   mobileAppVendor?:
     | GoogleAdsSearchads360V23Resources__ConversionActionMobileAppVendorEnum
@@ -470,9 +470,9 @@ export interface GoogleAdsSearchads360V23Resources__ConversionAction {
   /** App ID for an app conversion action. */
   appId?: string | undefined;
   /** The phone call duration in seconds after which a conversion should be reported for this conversion action. The value must be between 0 and 10000, inclusive. */
-  phoneCallDurationSeconds?: string | undefined;
+  phoneCallDurationSeconds?: bigint | undefined;
   /** The maximum number of days which may elapse between an impression and a conversion without an interaction. */
-  viewThroughLookbackWindowDays?: string | undefined;
+  viewThroughLookbackWindowDays?: bigint | undefined;
   /** Output only. Timestamp of the Floodlight activity's creation, formatted in ISO 8601. */
   creationTime?: string | undefined;
   /** The status of this conversion action for conversion event accrual. */
@@ -483,7 +483,7 @@ export interface GoogleAdsSearchads360V23Resources__ConversionAction {
   /** Whether this conversion action should be included in the "client_account_conversions" metric. */
   includeInClientAccountConversionsMetric?: boolean | undefined;
   /** The maximum number of days that may elapse between an interaction (for example, a click) and a conversion event. */
-  clickThroughLookbackWindowDays?: string | undefined;
+  clickThroughLookbackWindowDays?: bigint | undefined;
   /** Settings related to the value for conversion events associated with this conversion action. */
   valueSettings?: GoogleAdsSearchads360V23Resources_ConversionAction_ValueSettings | undefined;
   /** Output only. The resource name of the conversion action owner customer, or null if this is a system-defined conversion action. */
@@ -520,7 +520,7 @@ export interface GoogleAdsSearchads360V23Resources__AdParameter {
   /** Immutable. The resource name of the ad parameter. Ad parameter resource names have the form: `customers/{customer_id}/adParameters/{ad_group_id}~{criterion_id}~{parameter_index}` */
   resourceName?: string | undefined;
   /** Immutable. The unique index of this ad parameter. Must be either 1 or 2. */
-  parameterIndex?: string | undefined;
+  parameterIndex?: bigint | undefined;
 }
 /** A single operation (create, update, remove) on ad parameter. */
 export interface GoogleAdsSearchads360V23Services__AdParameterOperation {
@@ -637,7 +637,7 @@ export interface GoogleAdsSearchads360V23Common_PolicyTopicEvidence_DestinationN
     | (string & {})
     | undefined;
   /** The HTTP error code. */
-  httpErrorCode?: string | undefined;
+  httpErrorCode?: bigint | undefined;
   /** The time the URL was last checked. The format is "YYYY-MM-DD HH:MM:SS". Examples: "2018-03-05 09:15:00" or "2018-02-01 14:34:30" */
   lastCheckedDateTime?: string | undefined;
   /** The full URL that didn't work. */
@@ -828,7 +828,7 @@ export interface GoogleAdsSearchads360V23Common__SearchAds360ResponsiveSearchAdI
   /** List of text assets for headlines. When the ad serves the headlines will be selected from this list. */
   headlines?: GoogleAdsSearchads360V23Common__AdTextAssetList | undefined;
   /** The tracking id of the ad. */
-  adTrackingId?: string | undefined;
+  adTrackingId?: bigint | undefined;
   /** List of text assets for descriptions. When the ad serves the descriptions will be selected from this list. */
   descriptions?: GoogleAdsSearchads360V23Common__AdTextAssetList | undefined;
 }
@@ -917,7 +917,7 @@ export interface GoogleAdsSearchads360V23Common__SearchAds360ExpandedDynamicSear
   /** The second line of the ad's description. */
   description2?: string | undefined;
   /** The tracking id of the ad. */
-  adTrackingId?: string | undefined;
+  adTrackingId?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Resources__AdTypeEnum =
   | "UNSPECIFIED"
@@ -1064,7 +1064,7 @@ export interface GoogleAdsSearchads360V23Common__SearchAds360TextAdInfo {
   /** The displayed mobile URL of the ad. */
   displayMobileUrl?: string | undefined;
   /** The tracking id of the ad. */
-  adTrackingId?: string | undefined;
+  adTrackingId?: bigint | undefined;
   /** The displayed URL of the ad. */
   displayUrl?: string | undefined;
   /** The first line of the ad's description. */
@@ -1139,7 +1139,7 @@ export interface GoogleAdsSearchads360V23Common__SearchAds360ExpandedTextAdInfo 
   /** The headline of the ad. */
   headline?: string | undefined;
   /** The tracking id of the ad. */
-  adTrackingId?: string | undefined;
+  adTrackingId?: bigint | undefined;
   /** The third headline of the ad. */
   headline3?: string | undefined;
   /** The second line of the ad's description. */
@@ -1188,19 +1188,19 @@ export interface GoogleAdsSearchads360V23Common__ImageAdInfo {
   /** Raw image data as bytes. */
   data?: string | undefined;
   /** Width in pixels of the full size image. */
-  pixelWidth?: string | undefined;
+  pixelWidth?: bigint | undefined;
   /** URL of the preview size image. */
   previewImageUrl?: string | undefined;
   /** Height in pixels of the full size image. */
-  pixelHeight?: string | undefined;
+  pixelHeight?: bigint | undefined;
   /** An ad ID to copy the image from. */
-  adIdToCopyImageFrom?: string | undefined;
+  adIdToCopyImageFrom?: bigint | undefined;
   /** The image assets used for the ad. */
   imageAsset?: GoogleAdsSearchads360V23Common__AdImageAsset | undefined;
   /** Height in pixels of the preview size image. */
-  previewPixelHeight?: string | undefined;
+  previewPixelHeight?: bigint | undefined;
   /** Width in pixels of the preview size image. */
-  previewPixelWidth?: string | undefined;
+  previewPixelWidth?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Common__AdMediaBundleAssetList =
   Array<GoogleAdsSearchads360V23Common__AdMediaBundleAsset>;
@@ -1464,7 +1464,7 @@ export interface GoogleAdsSearchads360V23Resources__Ad {
   /** Details pertaining to a hotel ad. */
   hotelAd?: GoogleAdsSearchads360V23Common_PolicyTopicConstraint_ResellerConstraint | undefined;
   /** Output only. The ID of the ad. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. Indicates if this ad was automatically added by Google Ads and not by a user. For example, this could happen when ads are automatically created as suggestions for new ads based on knowledge of how existing ads are performing. */
   addedByGoogleAds?: boolean | undefined;
   /** The device preference for the ad. You can only specify a preference for mobile devices. When this preference is set the ad will be preferred over other ads when being displayed on a mobile device. The ad can still be displayed on other device types, for example, if no other ads are available. If unspecified (no device preference), all devices are targeted. This is only supported by some ad types. */
@@ -1729,7 +1729,7 @@ export interface GoogleAdsSearchads360V23Resources__AdGroupAdLabel {
   /** Immutable. The label assigned to the ad group ad. */
   label?: string | undefined;
   /** Output only. The ID of the Customer which owns the label. */
-  ownerCustomerId?: string | undefined;
+  ownerCustomerId?: bigint | undefined;
 }
 /** A single operation (create, remove) on an ad group ad label. */
 export interface GoogleAdsSearchads360V23Services__AdGroupAdLabelOperation {
@@ -2032,7 +2032,7 @@ export interface GoogleAdsSearchads360V23Resources__CustomerNegativeCriterion {
   /** Immutable. Placement. */
   placement?: GoogleAdsSearchads360V23Common__PlacementInfo | undefined;
   /** Output only. The ID of the criterion. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Immutable. YouTube Channel. */
   youtubeChannel?: GoogleAdsSearchads360V23Common__YouTubeChannelInfo | undefined;
   /** Immutable. MobileAppCategory. */
@@ -2222,7 +2222,7 @@ export interface GoogleAdsSearchads360V23Common__UserListDateRuleItemInfo {
   /** String representing date value to be compared with the rule variable. Supported date format is YYYY-MM-DD. Times are reported in the customer's time zone. */
   value?: string | undefined;
   /** The relative date value of the right hand side denoted by number of days offset from now. The value field will override this field when both are present. */
-  offsetInDays?: string | undefined;
+  offsetInDays?: bigint | undefined;
 }
 /** An atomic rule item. */
 export interface GoogleAdsSearchads360V23Common__UserListRuleItemInfo {
@@ -2264,7 +2264,7 @@ export interface GoogleAdsSearchads360V23Common__FlexibleRuleOperandInfo {
   /** List of rule item groups that defines this rule. Rule item groups are grouped together. */
   rule?: GoogleAdsSearchads360V23Common__UserListRuleInfo | undefined;
   /** Lookback window for this rule in days. From now until X days ago. */
-  lookbackWindowDays?: string | undefined;
+  lookbackWindowDays?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Common__FlexibleRuleOperandInfoList =
   Array<GoogleAdsSearchads360V23Common__FlexibleRuleOperandInfo>;
@@ -2325,6 +2325,7 @@ export interface GoogleAdsSearchads360V23Common__LogicalUserListInfo {
   /** Logical list rules that define this user list. The rules are defined as a logical operator (ALL/ANY/NONE) and a list of user lists. All the rules are ANDed when they are evaluated. Required for creating a logical user list. */
   rules?: GoogleAdsSearchads360V23Common__UserListLogicalRuleInfoList | undefined;
 }
+export type LongList = Array<bigint>;
 export type GoogleAdsSearchads360V23Common__LookalikeUserListInfoExpansionLevelEnum =
   | "UNSPECIFIED"
   | "UNKNOWN"
@@ -2334,7 +2335,7 @@ export type GoogleAdsSearchads360V23Common__LookalikeUserListInfoExpansionLevelE
 /** LookalikeUserlist, composed of users similar to those of a configurable seed (set of UserLists) */
 export interface GoogleAdsSearchads360V23Common__LookalikeUserListInfo {
   /** Seed UserList ID from which this list is derived, provided by user. */
-  seedUserListIds?: StringList | undefined;
+  seedUserListIds?: LongList | undefined;
   /** Countries targeted by the Lookalike. Two-letter country code as defined by ISO-3166 */
   countryCodes?: StringList | undefined;
   /** Expansion level, reflecting the size of the lookalike audience */
@@ -2378,14 +2379,14 @@ export interface GoogleAdsSearchads360V23Resources__UserList {
   /** Description of this user list. */
   description?: string | undefined;
   /** Output only. Id of the user list. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. Indicates the reason this account has been granted access to the list. The reason can be SHARED, OWNED, LICENSED or SUBSCRIBED. This field is read-only. */
   accessReason?:
     | GoogleAdsSearchads360V23Resources__UserListAccessReasonEnum
     | (string & {})
     | undefined;
   /** Output only. Estimated number of users in this user list, on the Google Display Network. This value is if the number of users has not yet been determined. This field is -only. */
-  sizeForDisplay?: string | undefined;
+  sizeForDisplay?: bigint | undefined;
   /** Output only. User list which are similar to users from another UserList. These lists are readonly and automatically created by google. */
   similarUserList?: GoogleAdsSearchads360V23Common__SimilarUserListInfo | undefined;
   /** Indicates if this user list is eligible for Google Search Network. */
@@ -2414,7 +2415,7 @@ export interface GoogleAdsSearchads360V23Resources__UserList {
   /** User list that is a custom combination of user lists. */
   logicalUserList?: GoogleAdsSearchads360V23Common__LogicalUserListInfo | undefined;
   /** Output only. Estimated number of users in this user list in the google.com domain. These are the users available for targeting in Search campaigns. This value is null if the number of users has not yet been determined. This field is read-only. */
-  sizeForSearch?: string | undefined;
+  sizeForSearch?: bigint | undefined;
   /** An ID from external system. It is used by user list sellers to correlate IDs on their systems. */
   integrationCode?: string | undefined;
   /** Output only. An option that indicates if a user may edit a list. Depends on the list ownership and list type. For example, external remarketing user lists are not editable. This field is -only. */
@@ -2424,7 +2425,7 @@ export interface GoogleAdsSearchads360V23Resources__UserList {
   /** Output only. Indicates this user list is eligible for Google Display Network. This field is read-only. */
   eligibleForDisplay?: boolean | undefined;
   /** Number of days a user's cookie stays on your list since its most recent addition to the list. This field must be between 0 and 540 inclusive. However, for CRM based userlists, this field can be set to 10000 which means no expiration. Beginning on April 7, 2025, using a value of 10000 to indicate no expiration will no longer be supported. This field is ignored for logical_user_list and rule_based_user_list types. Membership to lists of these types depends on the rules defined by the lists. */
-  membershipLifeSpan?: string | undefined;
+  membershipLifeSpan?: bigint | undefined;
   /** Output only. Size range in terms of number of users of the UserList, on the Google Display Network. This field is read-only. */
   sizeRangeForDisplay?:
     | GoogleAdsSearchads360V23Resources__UserListSizeRangeForDisplayEnum
@@ -2454,7 +2455,7 @@ export interface GoogleAdsSearchads360V23Resources__CampaignGroup {
   /** The name of the campaign group. This field is required and should not be empty when creating new campaign groups. It must not contain any null (code point 0x0), NL line feed (code point 0xA) or carriage return (code point 0xD) characters. */
   name?: string | undefined;
   /** Output only. The ID of the campaign group. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** The status of the campaign group. When a new campaign group is added, the status defaults to ENABLED. */
   status?: GoogleAdsSearchads360V23Resources__CampaignGroupStatusEnum | (string & {}) | undefined;
   /** Immutable. The resource name of the campaign group. Campaign group resource names have the form: `customers/{customer_id}/campaignGroups/{campaign_group_id}` */
@@ -2637,7 +2638,7 @@ export interface GoogleAdsSearchads360V23Resources_AdGroupCriterion_QualityInfo 
 /** A Video lineup criterion. */
 export interface GoogleAdsSearchads360V23Common__VideoLineupInfo {
   /** ID for a Video lineup. Contact your Google business development representative for details. */
-  videoLineupId?: string | undefined;
+  videoLineupId?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Resources__AdGroupCriterionApprovalStatusEnum =
   | "UNSPECIFIED"
@@ -2690,7 +2691,7 @@ export interface GoogleAdsSearchads360V23Common__LanguageInfo {
 /** Represents an extended demographic criterion. */
 export interface GoogleAdsSearchads360V23Common__ExtendedDemographicInfo {
   /** Taxonomy id of the extended demographic group. */
-  extendedDemographicId?: string | undefined;
+  extendedDemographicId?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Common__WebpageConditionInfoOperatorEnum =
   | "UNSPECIFIED"
@@ -2747,7 +2748,7 @@ export type GoogleAdsSearchads360V23Resources__AdGroupCriterionEffectiveCpcBidSo
 /** Represents a life event criterion. */
 export interface GoogleAdsSearchads360V23Common__LifeEventInfo {
   /** Taxonomy id of the life event. */
-  lifeEventId?: string | undefined;
+  lifeEventId?: bigint | undefined;
 }
 /** A custom affinity criterion. A criterion of this type is only targetable. */
 export interface GoogleAdsSearchads360V23Common__CustomAffinityInfo {
@@ -2824,7 +2825,7 @@ export type GoogleAdsSearchads360V23Common__ProductCategoryInfoLevelEnum =
 /** Category of a product offer. */
 export interface GoogleAdsSearchads360V23Common__ProductCategoryInfo {
   /** ID of the product category. This ID is equivalent to the google_product_category ID as described in this article: https://support.google.com/merchants/answer/6324436 */
-  categoryId?: string | undefined;
+  categoryId?: bigint | undefined;
   /** Level of the product category. */
   level?: GoogleAdsSearchads360V23Common__ProductCategoryInfoLevelEnum | (string & {}) | undefined;
 }
@@ -2839,7 +2840,7 @@ export interface GoogleAdsSearchads360V23Common__ProductBrandInfo {
 /** Class of the hotel as a number of stars 1 to 5. */
 export interface GoogleAdsSearchads360V23Common__HotelClassInfo {
   /** Long value of the hotel class. */
-  value?: string | undefined;
+  value?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Common__ProductTypeInfoLevelEnum =
   | "UNSPECIFIED"
@@ -2859,7 +2860,7 @@ export interface GoogleAdsSearchads360V23Common__ProductTypeInfo {
 /** Rating of the activity as a number 1 to 5, where 5 is the best. */
 export interface GoogleAdsSearchads360V23Common__ActivityRatingInfo {
   /** Long value of the activity rating. */
-  value?: string | undefined;
+  value?: bigint | undefined;
 }
 /** The country where the travel activity is available. */
 export interface GoogleAdsSearchads360V23Common__ActivityCountryInfo {
@@ -3101,15 +3102,15 @@ export type GoogleAdsSearchads360V23Resources__AdGroupCriterionEffectiveCpmBidSo
 /** Estimates for criterion bids at various positions. */
 export interface GoogleAdsSearchads360V23Resources_AdGroupCriterion_PositionEstimates {
   /** Output only. The estimate of the CPC bid required for ad to be displayed at the top of the first page of search results. */
-  topOfPageCpcMicros?: string | undefined;
+  topOfPageCpcMicros?: bigint | undefined;
   /** Output only. The estimate of the CPC bid required for ad to be displayed in first position, at the top of the first page of search results. */
-  firstPositionCpcMicros?: string | undefined;
+  firstPositionCpcMicros?: bigint | undefined;
   /** Output only. Estimate of how your cost per week might change when changing your keyword bid to the value in first_position_cpc_micros. */
-  estimatedAddCostAtFirstPositionCpc?: string | undefined;
+  estimatedAddCostAtFirstPositionCpc?: bigint | undefined;
   /** Output only. The estimate of the CPC bid required for ad to be shown on first page of search results. */
-  firstPageCpcMicros?: string | undefined;
+  firstPageCpcMicros?: bigint | undefined;
   /** Output only. Estimate of how many clicks per week you might get by changing your keyword bid to the value in first_position_cpc_micros. */
-  estimatedAddClicksAtFirstPositionCpc?: string | undefined;
+  estimatedAddClicksAtFirstPositionCpc?: bigint | undefined;
 }
 /** An ad group criterion. The ad_group_criterion report only returns criteria that were explicitly added to the ad group. */
 export interface GoogleAdsSearchads360V23Resources__AdGroupCriterion {
@@ -3130,7 +3131,7 @@ export interface GoogleAdsSearchads360V23Resources__AdGroupCriterion {
   /** The list of possible final URLs after all cross-domain redirects for the ad. */
   finalUrls?: StringList | undefined;
   /** The CPC bid amount, expressed as a fraction of the advertised price for some good or service. The valid range for the fraction is [0,1) and the value stored here is 1,000,000 * [fraction]. */
-  percentCpcBidMicros?: string | undefined;
+  percentCpcBidMicros?: bigint | undefined;
   /** Immutable. YouTube Channel. */
   youtubeChannel?: GoogleAdsSearchads360V23Common__YouTubeChannelInfo | undefined;
   /** Immutable. Placement. */
@@ -3176,7 +3177,7 @@ export interface GoogleAdsSearchads360V23Resources__AdGroupCriterion {
   /** Immutable. Extended demographic criterion. */
   extendedDemographic?: GoogleAdsSearchads360V23Common__ExtendedDemographicInfo | undefined;
   /** Output only. The ID of the criterion. */
-  criterionId?: string | undefined;
+  criterionId?: bigint | undefined;
   /** Output only. The display name of the criterion. */
   displayName?: string | undefined;
   /** Immutable. Webpage */
@@ -3195,7 +3196,7 @@ export interface GoogleAdsSearchads360V23Resources__AdGroupCriterion {
   /** Immutable. Life event campaign criterion. */
   lifeEvent?: GoogleAdsSearchads360V23Common__LifeEventInfo | undefined;
   /** Output only. The effective CPC (cost-per-click) bid. */
-  effectiveCpcBidMicros?: string | undefined;
+  effectiveCpcBidMicros?: bigint | undefined;
   /** Immutable. Custom Affinity. */
   customAffinity?: GoogleAdsSearchads360V23Common__CustomAffinityInfo | undefined;
   /** Immutable. Topic. */
@@ -3210,11 +3211,11 @@ export interface GoogleAdsSearchads360V23Resources__AdGroupCriterion {
     | (string & {})
     | undefined;
   /** Output only. The effective CPM (cost-per-thousand viewable impressions) bid. */
-  effectiveCpmBidMicros?: string | undefined;
+  effectiveCpmBidMicros?: bigint | undefined;
   /** Immutable. Custom Intent. */
   customIntent?: GoogleAdsSearchads360V23Common__CustomIntentInfo | undefined;
   /** The CPC (cost-per-click) bid. */
-  cpcBidMicros?: string | undefined;
+  cpcBidMicros?: bigint | undefined;
   /** Immutable. Whether to target (`false`) or exclude (`true`) the criterion. This field is immutable. To switch a criterion from positive to negative, remove then re-add it. */
   negative?: boolean | undefined;
   /** Output only. The timestamp when this ad group criterion was created. The timestamp is in the customer's time zone and in "yyyy-MM-dd HH:mm:ss" format. */
@@ -3235,14 +3236,14 @@ export interface GoogleAdsSearchads360V23Resources__AdGroupCriterion {
   /** Immutable. Income range. */
   incomeRange?: GoogleAdsSearchads360V23Common__IncomeRangeInfo | undefined;
   /** Output only. The effective CPV (cost-per-view) bid. */
-  effectiveCpvBidMicros?: string | undefined;
+  effectiveCpvBidMicros?: bigint | undefined;
   /** Output only. Serving status of the criterion. */
   systemServingStatus?:
     | GoogleAdsSearchads360V23Resources__AdGroupCriterionSystemServingStatusEnum
     | (string & {})
     | undefined;
   /** Output only. The effective Percent CPC bid amount. */
-  effectivePercentCpcBidMicros?: string | undefined;
+  effectivePercentCpcBidMicros?: bigint | undefined;
   /** Immutable. Mobile application. */
   mobileApplication?: GoogleAdsSearchads360V23Common__MobileApplicationInfo | undefined;
   /** Output only. Source of the effective Percent CPC bid. */
@@ -3275,9 +3276,9 @@ export interface GoogleAdsSearchads360V23Resources__AdGroupCriterion {
     | GoogleAdsSearchads360V23Resources_AdGroupCriterion_PositionEstimates
     | undefined;
   /** The CPM (cost-per-thousand viewable impressions) bid. */
-  cpmBidMicros?: string | undefined;
+  cpmBidMicros?: bigint | undefined;
   /** The CPV (cost-per-view) bid. */
-  cpvBidMicros?: string | undefined;
+  cpvBidMicros?: bigint | undefined;
 }
 /** A single operation (create, remove, update) on an ad group criterion. */
 export interface GoogleAdsSearchads360V23Services__AdGroupCriterionOperation {
@@ -3295,7 +3296,7 @@ export interface GoogleAdsSearchads360V23Services__AdGroupCriterionOperation {
 /** Merchant ID and Feed Label from Google Merchant Center. */
 export interface GoogleAdsSearchads360V23Resources_AssetSet_MerchantCenterFeed {
   /** Required. Merchant ID from Google Merchant Center */
-  merchantId?: string | undefined;
+  merchantId?: bigint | undefined;
   /** Optional. Feed Label from Google Merchant Center. */
   feedLabel?: string | undefined;
 }
@@ -3304,7 +3305,7 @@ export interface GoogleAdsSearchads360V23Common__BusinessProfileLocationSet {
   /** Used to filter Google Business Profile listings by labels. If entries exist in labelFilters, only listings that have any of the labels set are candidates to be synchronized into Assets. If no entries exist in labelFilters, then all listings are candidates for syncing. Label filters are OR'ed together. */
   labelFilters?: StringList | undefined;
   /** Used to filter Google Business Profile listings by listing id. If entries exist in listingIdFilters, only listings specified by the filters are candidates to be synchronized into Assets. If no entries exist in listingIdFilters, then all listings are candidates for syncing. Listing ID filters are OR'ed together. */
-  listingIdFilters?: StringList | undefined;
+  listingIdFilters?: LongList | undefined;
   /** Used to filter Google Business Profile listings by business name. If businessNameFilter is set, only listings with a matching business name are candidates to be sync'd into Assets. */
   businessNameFilter?: string | undefined;
   /** Required. Immutable. The HTTP authorization token used to obtain authorization. */
@@ -3324,7 +3325,7 @@ export interface GoogleAdsSearchads360V23Common__ChainFilter {
   /** Used to filter chain locations by location attributes. Only chain locations that belong to all of the specified attribute(s) will be in the asset set. If this field is empty, it means no filtering on this field. */
   locationAttributes?: StringList | undefined;
   /** Required. Used to filter chain locations by chain id. Only chain locations that belong to the specified chain will be in the asset set. */
-  chainId?: string | undefined;
+  chainId?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Common__ChainFilterList =
   Array<GoogleAdsSearchads360V23Common__ChainFilter>;
@@ -3413,7 +3414,7 @@ export interface GoogleAdsSearchads360V23Common__DynamicBusinessProfileLocationG
     | GoogleAdsSearchads360V23Common__BusinessProfileBusinessNameFilter
     | undefined;
   /** Used to filter Business Profile locations by listing ids. */
-  listingIdFilters?: StringList | undefined;
+  listingIdFilters?: LongList | undefined;
 }
 /** Information about a Business Profile dynamic location group. Only applicable if the sync level AssetSet's type is LOCATION_SYNC and sync source is Business Profile. */
 export interface GoogleAdsSearchads360V23Common__BusinessProfileLocationGroup {
@@ -3432,7 +3433,7 @@ export interface GoogleAdsSearchads360V23Resources_AssetSet_HotelPropertyData {
   /** Output only. Name of the hotel partner. */
   partnerName?: string | undefined;
   /** Output only. The hotel center ID of the partner. */
-  hotelCenterId?: string | undefined;
+  hotelCenterId?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Resources__AssetSetStatusEnum =
   | "UNSPECIFIED"
@@ -3442,7 +3443,7 @@ export type GoogleAdsSearchads360V23Resources__AssetSetStatusEnum =
 /** An asset set representing a collection of assets. Use AssetSetAsset to link an asset to the asset set. */
 export interface GoogleAdsSearchads360V23Resources__AssetSet {
   /** Output only. The ID of the asset set. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Merchant ID and Feed Label from Google Merchant Center. */
   merchantCenterFeed?: GoogleAdsSearchads360V23Resources_AssetSet_MerchantCenterFeed | undefined;
   /** Location asset set data. This will be used for sync level location set. This can only be set if AssetSet's type is LOCATION_SYNC. */
@@ -3460,7 +3461,7 @@ export interface GoogleAdsSearchads360V23Resources__AssetSet {
   /** Output only. For Performance Max for travel goals campaigns with a Hotel Center account link. Read-only. */
   hotelPropertyData?: GoogleAdsSearchads360V23Resources_AssetSet_HotelPropertyData | undefined;
   /** Immutable. Parent asset set ID for the asset set where the elements of this asset set come from. For example: the sync level location AssetSet id where the elements in LocationGroup AssetSet come from. This field is required and only applicable for Location Group typed AssetSet. */
-  locationGroupParentAssetSetId?: string | undefined;
+  locationGroupParentAssetSetId?: bigint | undefined;
   /** Output only. The status of the asset set. Read-only. */
   status?: GoogleAdsSearchads360V23Resources__AssetSetStatusEnum | (string & {}) | undefined;
   /** Required. Name of the asset set. Required. It must have a minimum length of 1 and maximum length of 128. */
@@ -3491,9 +3492,9 @@ export interface GoogleAdsSearchads360V23Common__TargetImpressionShare {
     | (string & {})
     | undefined;
   /** The chosen fraction of ads to be shown in the targeted location in micros. For example, 1% equals 10,000. */
-  locationFractionMicros?: string | undefined;
+  locationFractionMicros?: bigint | undefined;
   /** The highest CPC bid the automated bidding system is permitted to specify. This is a required field entered by the advertiser that sets the ceiling and specified in local micros. */
-  cpcBidCeilingMicros?: string | undefined;
+  cpcBidCeilingMicros?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Resources__BiddingStrategyTypeEnum =
   | "UNSPECIFIED"
@@ -3519,18 +3520,18 @@ export type GoogleAdsSearchads360V23Resources__BiddingStrategyTypeEnum =
 /** An automated bid strategy that sets your bids to help get as many clicks as possible within your budget. */
 export interface GoogleAdsSearchads360V23Common__TargetSpend {
   /** Deprecated: The spend target under which to maximize clicks. A TargetSpend bidder will attempt to spend the smaller of this value or the natural throttling spend amount. If not specified, the budget is used as the spend target. This field is deprecated and should no longer be used. See https://ads-developers.googleblog.com/2020/05/reminder-about-sunset-creation-of.html for details. */
-  targetSpendMicros?: string | undefined;
+  targetSpendMicros?: bigint | undefined;
   /** Maximum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. */
-  cpcBidCeilingMicros?: string | undefined;
+  cpcBidCeilingMicros?: bigint | undefined;
 }
 /** An automated bidding strategy to help get the most conversions for your campaigns while spending your budget. */
 export interface GoogleAdsSearchads360V23Common__MaximizeConversions {
   /** Minimum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. Mutable for portfolio bidding strategies only. */
-  cpcBidFloorMicros?: string | undefined;
+  cpcBidFloorMicros?: bigint | undefined;
   /** Maximum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. Mutable for portfolio bidding strategies only. */
-  cpcBidCeilingMicros?: string | undefined;
+  cpcBidCeilingMicros?: bigint | undefined;
   /** The target cost-per-action (CPA) option. This is the average amount that you would like to spend per conversion action specified in micro units of the bidding strategy's currency. If set, the bid strategy will get as many conversions as possible at or below the target cost-per-action. If the target CPA is not set, the bid strategy will aim to achieve the lowest possible CPA given the budget. */
-  targetCpaMicros?: string | undefined;
+  targetCpaMicros?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Resources__BiddingStrategyStatusEnum =
   | "UNSPECIFIED"
@@ -3542,31 +3543,31 @@ export interface GoogleAdsSearchads360V23Common__TargetRoas {
   /** Required. The chosen revenue (based on conversion data) per unit of spend. Value must be between 0.01 and 1000.0, inclusive. */
   targetRoas?: number | undefined;
   /** Minimum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. This should only be set for portfolio bid strategies. */
-  cpcBidFloorMicros?: string | undefined;
+  cpcBidFloorMicros?: bigint | undefined;
   /** Maximum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. This should only be set for portfolio bid strategies. */
-  cpcBidCeilingMicros?: string | undefined;
+  cpcBidCeilingMicros?: bigint | undefined;
   /** The percent of ROAS(return on advertising spend) degradation tolerance allowed to increase traffic diversity and conversion volume, specified in millis (for example, 10,000 = 10%). A value of 10,000 means that the advertiser can expect ROAS degradation of up to 10% of the specified target ROAS. This field is only mutable for portfolio bidding strategies. */
-  targetRoasTolerancePercentMillis?: string | undefined;
+  targetRoasTolerancePercentMillis?: bigint | undefined;
 }
 /** An automated bid strategy that sets bids to help get as many conversions as possible at the target cost-per-acquisition (CPA) you set. */
 export interface GoogleAdsSearchads360V23Common__TargetCpa {
   /** Minimum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. This should only be set for portfolio bid strategies. */
-  cpcBidFloorMicros?: string | undefined;
+  cpcBidFloorMicros?: bigint | undefined;
   /** Average CPA target. This target should be greater than or equal to minimum billable unit based on the currency for the account. */
-  targetCpaMicros?: string | undefined;
+  targetCpaMicros?: bigint | undefined;
   /** Maximum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. This should only be set for portfolio bid strategies. */
-  cpcBidCeilingMicros?: string | undefined;
+  cpcBidCeilingMicros?: bigint | undefined;
 }
 /** An automated bidding strategy to help get the most conversion value for your campaigns while spending your budget. */
 export interface GoogleAdsSearchads360V23Common__MaximizeConversionValue {
   /** The target return on ad spend (ROAS) option. If set, the bid strategy will maximize revenue while averaging the target return on ad spend. If the target ROAS is high, the bid strategy may not be able to spend the full budget. If the target ROAS is not set, the bid strategy will aim to achieve the highest possible ROAS for the budget. */
   targetRoas?: number | undefined;
   /** The percent of ROAS(return on advertising spend) degradation tolerance allowed to increase traffic diversity and conversion volume, specified in millis (for example, 10,000 = 10%). A value of 10,000 means that the advertiser can expect ROAS degradation of up to 10% of the specified target ROAS. */
-  targetRoasTolerancePercentMillis?: string | undefined;
+  targetRoasTolerancePercentMillis?: bigint | undefined;
   /** Maximum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. Mutable for portfolio bidding strategies only. */
-  cpcBidCeilingMicros?: string | undefined;
+  cpcBidCeilingMicros?: bigint | undefined;
   /** Minimum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. Mutable for portfolio bidding strategies only. */
-  cpcBidFloorMicros?: string | undefined;
+  cpcBidFloorMicros?: bigint | undefined;
 }
 /** An automated bidding strategy that raises bids for clicks that seem more likely to lead to a conversion and lowers them for clicks where they seem less likely. This bidding strategy is deprecated and cannot be created anymore. Use ManualCpc with enhanced_cpc_enabled set to true for equivalent functionality. */
 export type GoogleAdsSearchads360V23Common__EnhancedCpc =
@@ -3584,7 +3585,7 @@ export interface GoogleAdsSearchads360V23Resources__BiddingStrategy {
   /** A bid strategy that sets your bids to help get as many clicks as possible within your budget. */
   targetSpend?: GoogleAdsSearchads360V23Common__TargetSpend | undefined;
   /** Output only. The ID of the bidding strategy. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** An automated bidding strategy to help get the most conversions for your campaigns while spending your budget. */
   maximizeConversions?: GoogleAdsSearchads360V23Common__MaximizeConversions | undefined;
   /** Output only. The status of the bidding strategy. This field is read-only. */
@@ -3598,17 +3599,17 @@ export interface GoogleAdsSearchads360V23Resources__BiddingStrategy {
   /** A bidding strategy that sets bids to help get as many conversions as possible at the target cost-per-acquisition (CPA) you set. */
   targetCpa?: GoogleAdsSearchads360V23Common__TargetCpa | undefined;
   /** ID of the campaign budget that this portfolio bidding strategy is aligned with. When a portfolio and a campaign budget are aligned, that means that they are attached to the same set of campaigns. After a bidding strategy is aligned with a campaign budget, campaigns that are added to the bidding strategy must also use the aligned campaign budget. */
-  alignedCampaignBudgetId?: string | undefined;
+  alignedCampaignBudgetId?: bigint | undefined;
   /** An automated bidding strategy to help get the most conversion value for your campaigns while spending your budget. */
   maximizeConversionValue?: GoogleAdsSearchads360V23Common__MaximizeConversionValue | undefined;
   /** Output only. The number of non-removed campaigns attached to this bidding strategy. This field is read-only. */
-  nonRemovedCampaignCount?: string | undefined;
+  nonRemovedCampaignCount?: bigint | undefined;
   /** A bidding strategy that raises bids for clicks that seem more likely to lead to a conversion and lowers them for clicks where they seem less likely. */
   enhancedCpc?: GoogleAdsSearchads360V23Common_PolicyTopicConstraint_ResellerConstraint | undefined;
   /** The name of the bidding strategy. All bidding strategies within an account must be named distinctly. The length of this string should be between 1 and 255, inclusive, in UTF-8 bytes, (trimmed). */
   name?: string | undefined;
   /** Output only. The number of campaigns attached to this bidding strategy. This field is read-only. */
-  campaignCount?: string | undefined;
+  campaignCount?: bigint | undefined;
   /** Immutable. Whether Google Ads auction-time bidding is enabled for this bidding strategy. This field does not cover Microsoft Advertising auction-time bidding. You can set this field only when you create the bidding strategy. The default value is false. */
   auctionTimeBiddingEnabled?: boolean | undefined;
 }
@@ -3734,7 +3735,7 @@ export interface GoogleAdsSearchads360V23Common__VerticalAdsItemGroupRuleInfo {
   /** The resource name of the Geo Target Constant for the city. */
   cityCriterionId?: string | undefined;
   /** Integer value specifying the class rating for a hotel. Ranges from 1 to 5 stars. */
-  hotelClass?: string | undefined;
+  hotelClass?: bigint | undefined;
   /** The id specifying a particular Vertical Ad listing. */
   itemCode?: string | undefined;
   /** The resource name of the Geo Target Constant for the region. */
@@ -3761,7 +3762,7 @@ export interface GoogleAdsSearchads360V23Resources__SharedCriterion {
   /** Output only. The type of the criterion. */
   type?: GoogleAdsSearchads360V23Resources__SharedCriterionTypeEnum | (string & {}) | undefined;
   /** Output only. The ID of the criterion. This field is ignored for mutates. */
-  criterionId?: string | undefined;
+  criterionId?: bigint | undefined;
   /** Immutable. Vertical ads item group rule. */
   verticalAdsItemGroupRule?:
     | GoogleAdsSearchads360V23Common__VerticalAdsItemGroupRuleInfo
@@ -3955,7 +3956,7 @@ export interface GoogleAdsSearchads360V23Resources__AdGroupLabel {
   /** Immutable. The label assigned to the ad group. */
   label?: string | undefined;
   /** Output only. The ID of the Customer which owns the label. */
-  ownerCustomerId?: string | undefined;
+  ownerCustomerId?: bigint | undefined;
   /** Immutable. The resource name of the ad group label. Ad group label resource names have the form: `customers/{owner_customer_id}/adGroupLabels/{ad_group_id}~{label_id}` */
   resourceName?: string | undefined;
   /** Immutable. The ad group to which the label is attached. */
@@ -4031,7 +4032,7 @@ export interface GoogleAdsSearchads360V23Resources__BiddingDataExclusion {
     | (string & {})
     | undefined;
   /** Output only. The ID of the data exclusion. */
-  dataExclusionId?: string | undefined;
+  dataExclusionId?: bigint | undefined;
   /** The name of the data exclusion. The name can be at most 255 characters. */
   name?: string | undefined;
   /** Immutable. The resource name of the data exclusion. Data exclusion resource names have the form: `customers/{customer_id}/biddingDataExclusions/{data_exclusion_id}` */
@@ -4194,7 +4195,7 @@ export interface GoogleAdsSearchads360V23Resources__AssetGroup {
   /** Output only. The asset coverage of this asset group. */
   assetCoverage?: GoogleAdsSearchads360V23Resources__AssetCoverage | undefined;
   /** Output only. The ID of the asset group. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Second part of text that may appear appended to the url displayed in the ad. This field can only be set when path1 is set. */
   path2?: string | undefined;
   /** Output only. Overall ad strength of this asset group. */
@@ -4303,7 +4304,7 @@ export interface GoogleAdsSearchads360V23Resources__CustomizerAttribute {
     | (string & {})
     | undefined;
   /** Output only. The ID of the customizer attribute. */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 /** A single operation (create, remove) on a customizer attribute. */
 export interface GoogleAdsSearchads360V23Services__CustomizerAttributeOperation {
@@ -4393,7 +4394,7 @@ export interface GoogleAdsSearchads360V23Resources__Experiment {
   /** Output only. The resource name of the long-running operation that can be used to poll for completion of experiment schedule or promote. The most recent long running operation is returned. */
   longRunningOperation?: string | undefined;
   /** Output only. The ID of the experiment. Read only. */
-  experimentId?: string | undefined;
+  experimentId?: bigint | undefined;
   /** Date when the experiment starts. By default, the experiment starts now or on the campaign's start date, whichever is later. If this field is set, then the experiment starts at the beginning of the specified date in the customer's time zone. Format: YYYY-MM-DD Example: 2019-03-14 */
   startDate?: string | undefined;
   /** Output only. The status of the experiment promotion process. */
@@ -4664,7 +4665,7 @@ export type GoogleAdsSearchads360V23Resources_ListingGroupFilterDimension_Produc
 /** One element of a category at a certain level. Top-level categories are at level 1, their children at level 2, and so on. We currently support up to 5 levels. The user must specify a dimension type that indicates the level of the category. All cases of the same subdivision must have the same dimension type (category level). */
 export interface GoogleAdsSearchads360V23Resources_ListingGroupFilterDimension_ProductCategory {
   /** ID of the product category. This ID is equivalent to the google_product_category ID as described in this article: https://support.google.com/merchants/answer/6324436 */
-  categoryId?: string | undefined;
+  categoryId?: bigint | undefined;
   /** Indicates the level of the category in the taxonomy. */
   level?:
     | GoogleAdsSearchads360V23Resources_ListingGroupFilterDimension_ProductCategoryLevelEnum
@@ -4733,7 +4734,7 @@ export interface GoogleAdsSearchads360V23Resources__AssetGroupListingGroupFilter
     | (string & {})
     | undefined;
   /** Output only. The ID of the ListingGroupFilter. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Dimension value with which this listing group is refining its parent. Undefined for the root group. */
   caseValue?: GoogleAdsSearchads360V23Resources__ListingGroupFilterDimension | undefined;
 }
@@ -4816,7 +4817,7 @@ export interface GoogleAdsSearchads360V23Resources__BiddingSeasonalityAdjustment
   /** The name of the seasonality adjustment. The name can be at most 255 characters. */
   name?: string | undefined;
   /** Output only. The ID of the seasonality adjustment. */
-  seasonalityAdjustmentId?: string | undefined;
+  seasonalityAdjustmentId?: bigint | undefined;
   /** If not specified, all devices will be included in this adjustment. Otherwise, only the specified targeted devices will be included in this adjustment. */
   devices?:
     | GoogleAdsSearchads360V23Resources__BiddingSeasonalityAdjustmentDevicesItemEnumList
@@ -4974,7 +4975,7 @@ export interface GoogleAdsSearchads360V23Resources__ExperimentArm {
   /** List of campaigns in the trial arm. The max length is one. */
   campaigns?: StringList | undefined;
   /** Traffic split of the trial arm. The value should be between 1 and 100 and must total 100 between the two trial arms. */
-  trafficSplit?: string | undefined;
+  trafficSplit?: bigint | undefined;
   /** List of asset groups in the experiment arm. The max length is one. In the Optimize Assets experiment construction, the control arm and treatment arm should both contain the same asset group ID. */
   assetGroups?: GoogleAdsSearchads360V23Resources_ExperimentArm_AssetGroupInfoList | undefined;
   /** Required. The name of the experiment arm. It must have a minimum length of 1 and maximum length of 1024. It must be unique under an experiment. */
@@ -5059,13 +5060,13 @@ export interface GoogleAdsSearchads360V23Resources__ConversionTrackingSetting {
   /** The resource name of the customer where conversions are created and managed. This field is read-only. */
   googleAdsConversionCustomer?: string | undefined;
   /** Output only. The conversion tracking id of the customer's manager. This is set when the customer is opted into cross-account conversion tracking, and it overrides conversion_tracking_id. */
-  crossAccountConversionTrackingId?: string | undefined;
+  crossAccountConversionTrackingId?: bigint | undefined;
   /** Output only. The conversion tracking id used for this account. This id doesn't indicate whether the customer uses conversion tracking (conversion_tracking_status does). This field is read-only. */
-  conversionTrackingId?: string | undefined;
+  conversionTrackingId?: bigint | undefined;
   /** Output only. Whether the customer has accepted customer data terms. If using cross-account conversion tracking, this value is inherited from the manager. This field is read-only. For more information, see https://support.google.com/adspolicy/answer/7475709. */
   acceptedCustomerDataTerms?: boolean | undefined;
   /** Output only. The conversion tracking id of the customer's manager. This is set when the customer is opted into conversion tracking, and it overrides conversion_tracking_id. This field can only be managed through the Google Ads UI. This field is read-only. */
-  googleAdsCrossAccountConversionTrackingId?: string | undefined;
+  googleAdsCrossAccountConversionTrackingId?: bigint | undefined;
   /** Output only. Conversion tracking status. It indicates whether the customer is using conversion tracking, and who is the conversion tracking owner of this customer. If this customer is using cross-account conversion tracking, the value returned will differ based on the `login-customer-id` of the request. */
   conversionTrackingStatus?:
     | GoogleAdsSearchads360V23Resources__ConversionTrackingSettingConversionTrackingStatusEnum
@@ -5084,9 +5085,9 @@ export interface GoogleAdsSearchads360V23Resources__DoubleClickCampaignManagerSe
   /** Output only. Time zone of the Campaign Manager network associated with this customer in IANA Time Zone Database format, such as America/New_York. */
   timeZone?: string | undefined;
   /** Output only. ID of the Campaign Manager network associated with this customer. */
-  networkId?: string | undefined;
+  networkId?: bigint | undefined;
   /** Output only. ID of the Campaign Manager advertiser associated with this customer. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Common__CustomerThirdPartyReachIntegrationPartnerReachIntegrationPartnerEnum =
   | "UNSPECIFIED"
@@ -5212,7 +5213,7 @@ export type GoogleAdsSearchads360V23Resources__GranularInsuranceStatusVerificati
 /** Insurance status at geo + vertical level. */
 export interface GoogleAdsSearchads360V23Resources__GranularInsuranceStatus {
   /** Output only. Geotarget criterion ID associated with the status. Can be on country or state/province geo level, depending on requirements and location. See https://developers.google.com/google-ads/api/data/geotargets for more information. */
-  geoCriterionId?: string | undefined;
+  geoCriterionId?: bigint | undefined;
   /** Output only. Granular insurance status, per geo + vertical. */
   verificationStatus?:
     | GoogleAdsSearchads360V23Resources__GranularInsuranceStatusVerificationStatusEnum
@@ -5238,7 +5239,7 @@ export interface GoogleAdsSearchads360V23Resources__GranularLicenseStatus {
   /** Output only. Service category associated with the status. For example, xcat:service_area_business_plumber. For more details see: https://developers.google.com/google-ads/api/data/codes-formats#local_services_ids */
   categoryId?: string | undefined;
   /** Output only. Geotarget criterion ID associated with the status. Can be on country or state/province geo level, depending on requirements and location. See https://developers.google.com/google-ads/api/data/geotargets for more information. */
-  geoCriterionId?: string | undefined;
+  geoCriterionId?: bigint | undefined;
   /** Output only. Granular license status, per geo + vertical. */
   verificationStatus?:
     | GoogleAdsSearchads360V23Resources__GranularLicenseStatusVerificationStatusEnum
@@ -5284,7 +5285,7 @@ export interface GoogleAdsSearchads360V23Resources__Customer {
   /** Output only. Whether the customer is a manager. */
   manager?: boolean | undefined;
   /** Output only. The ID of the customer. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. True if feed based image has been migrated to asset based image. */
   imageAssetAutoMigrationDone?: boolean | undefined;
   /** Output only. The account level of the customer: Manager, Sub-manager, Associate manager, Service account. */
@@ -5311,7 +5312,7 @@ export interface GoogleAdsSearchads360V23Resources__Customer {
   /** The URL template for appending params to the final URL. */
   finalUrlSuffix?: string | undefined;
   /** Output only. The customer ID of the associate manager. A 0 value indicates that the customer has no SA360 associate manager. */
-  associateManagerId?: string | undefined;
+  associateManagerId?: bigint | undefined;
   /** Conversion tracking setting for a customer. */
   conversionTrackingSetting?:
     | GoogleAdsSearchads360V23Resources__ConversionTrackingSetting
@@ -5324,7 +5325,7 @@ export interface GoogleAdsSearchads360V23Resources__Customer {
   /** Whether auto-tagging is enabled for the customer. */
   autoTaggingEnabled?: boolean | undefined;
   /** Output only. The customer ID of the sub manager. A 0 value indicates that the customer has no sub SA360 manager. */
-  subManagerId?: string | undefined;
+  subManagerId?: bigint | undefined;
   /** Output only. ID of the account in the external engine account. */
   engineId?: string | undefined;
   /** Immutable. The resource name of the customer. Customer resource names have the form: `customers/{customer_id}` */
@@ -5346,7 +5347,7 @@ export interface GoogleAdsSearchads360V23Resources__Customer {
   /** Output only. Optimization score weight of the customer. Optimization score weight can be used to compare/aggregate optimization scores across multiple non-manager customers. The aggregate optimization score of a manager is computed as the sum over all of their customers of `Customer.optimization_score * Customer.optimization_score_weight`. This field is 0 for all manager customers, and for unscored non-manager customers. This field is read-only. */
   optimizationScoreWeight?: number | undefined;
   /** Output only. The customer ID of the manager. A 0 value indicates that the customer has no SA360 manager. */
-  managerId?: string | undefined;
+  managerId?: bigint | undefined;
   /** The URL template for constructing a tracking URL out of parameters. */
   trackingUrlTemplate?: string | undefined;
   /** Output only. The descriptive name of the manager. */
@@ -5704,9 +5705,9 @@ export interface GoogleAdsSearchads360V23Resources__AdGroup {
   /** True if optimized targeting is enabled. Optimized Targeting is the replacement for Audience Expansion. */
   optimizedTargetingEnabled?: boolean | undefined;
   /** Output only. Value will be same as that of the CPC (cost-per-click) bid value when the bidding strategy is one of manual cpc, enhanced cpc, page one promoted or target outrank share, otherwise the value will be null. */
-  effectiveCpcBidMicros?: string | undefined;
+  effectiveCpcBidMicros?: bigint | undefined;
   /** Output only. The effective target CPC (cost-per-click). This field is read-only. */
-  effectiveTargetCpc?: string | undefined;
+  effectiveTargetCpc?: bigint | undefined;
   /** The URL template for constructing a tracking URL. */
   trackingUrlTemplate?: string | undefined;
   /** Output only. The Engine Status for ad group. */
@@ -5717,7 +5718,7 @@ export interface GoogleAdsSearchads360V23Resources__AdGroup {
   /** Output only. The language of the ads and keywords in an ad group. This field is only available for Microsoft Advertising accounts. More details: https://docs.microsoft.com/en-us/advertising/guides/ad-languages?view=bingads-13#adlanguage */
   languageCode?: string | undefined;
   /** The percent cpc bid amount, expressed as a fraction of the advertised price for some good or service. The valid range for the fraction is [0,1) and the value stored here is 1,000,000 * [fraction]. */
-  percentCpcBidMicros?: string | undefined;
+  percentCpcBidMicros?: bigint | undefined;
   /** Immutable. The resource name of the ad group. Ad group resource names have the form: `customers/{customer_id}/adGroups/{ad_group_id}` */
   resourceName?: string | undefined;
   /** Immutable. The type of the ad group. */
@@ -5732,11 +5733,11 @@ export interface GoogleAdsSearchads360V23Resources__AdGroup {
     | GoogleAdsSearchads360V23Resources__AdGroupExcludedParentAssetSetTypesItemEnumList
     | undefined;
   /** Average amount in micros that the advertiser is willing to pay for every ad click. Overrides the target CPC configured at the campaign level. */
-  targetCpcMicros?: string | undefined;
+  targetCpcMicros?: bigint | undefined;
   /** Immutable. The campaign to which the ad group belongs. */
   campaign?: string | undefined;
   /** Output only. The ID of the ad group. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** The list of mappings used to substitute custom parameter tags in a `tracking_url_template`, `final_urls`, or `mobile_final_urls`. */
   urlCustomParameters?: GoogleAdsSearchads360V23Common__CustomParameterList | undefined;
   /** Settings for Demand Gen ad groups. */
@@ -5744,7 +5745,7 @@ export interface GoogleAdsSearchads360V23Resources__AdGroup {
     | GoogleAdsSearchads360V23Resources_AdGroup_DemandGenAdGroupSettings
     | undefined;
   /** The maximum CPM (cost-per-thousand viewable impressions) bid. */
-  cpmBidMicros?: string | undefined;
+  cpmBidMicros?: bigint | undefined;
   /** The asset field types that should be excluded from this ad group. Asset links with these field types will not be inherited by this ad group from the upper levels. */
   excludedParentAssetFieldTypes?:
     | GoogleAdsSearchads360V23Resources__AdGroupExcludedParentAssetFieldTypesItemEnumList
@@ -5757,15 +5758,15 @@ export interface GoogleAdsSearchads360V23Resources__AdGroup {
   /** Output only. ID of the ad group in the external engine account. This field is for non-Google Ads account only, for example, Yahoo Japan, Microsoft, Baidu etc. For Google Ads entity, use "ad_group.id" instead. */
   engineId?: string | undefined;
   /** The CPV (cost-per-view) bid. */
-  cpvBidMicros?: string | undefined;
+  cpvBidMicros?: bigint | undefined;
   /** The name of the ad group. This field is required and should not be empty when creating new ad groups. It must contain fewer than 255 UTF-8 full-width characters. It must not contain any null (code point 0x0), NL line feed (code point 0xA) or carriage return (code point 0xD) characters. */
   name?: string | undefined;
   /** The maximum CPC (cost-per-click) bid. This field is used when the ad group's effective bidding strategy is Manual CPC. This field is not applicable and will be ignored if the ad group's campaign is using a portfolio bidding strategy. */
-  cpcBidMicros?: string | undefined;
+  cpcBidMicros?: bigint | undefined;
   /** The target CPA (cost-per-acquisition). If the ad group's campaign bidding strategy is TargetCpa or MaximizeConversions (with its target_cpa field set), then this field overrides the target CPA specified in the campaign's bidding strategy. Otherwise, this value is ignored. */
-  targetCpaMicros?: string | undefined;
+  targetCpaMicros?: bigint | undefined;
   /** Average amount in micros that the advertiser is willing to pay for every thousand times the ad is shown. */
-  targetCpmMicros?: string | undefined;
+  targetCpmMicros?: bigint | undefined;
   /** Output only. The datetime when this ad group was last modified. The datetime is in the customer's time zone and in "yyyy-MM-dd HH:mm:ss.ssssss" format. */
   lastModifiedTime?: string | undefined;
   /** Settings for AI Max feature in standard search adgroups. */
@@ -5778,15 +5779,15 @@ export interface GoogleAdsSearchads360V23Resources__AdGroup {
     | (string & {})
     | undefined;
   /** Average amount in micros that the advertiser is willing to pay for every ad view. */
-  targetCpvMicros?: string | undefined;
+  targetCpvMicros?: bigint | undefined;
   /** When this value is true, demographics will be excluded from the types of targeting which are expanded when optimized_targeting_enabled is true. When optimized_targeting_enabled is false, this field is ignored. Default is false. */
   excludeDemographicExpansion?: boolean | undefined;
   /** Output only. For draft or experiment ad groups, this field is the resource name of the base ad group from which this ad group was created. If a draft or experiment ad group does not have a base ad group, then this field is null. For base ad groups, this field equals the ad group resource name. This field is read-only. */
   baseAdGroup?: string | undefined;
   /** Output only. The effective target CPA (cost-per-acquisition). This field is read-only. */
-  effectiveTargetCpaMicros?: string | undefined;
+  effectiveTargetCpaMicros?: bigint | undefined;
   /** The fixed amount in micros that the advertiser pays for every thousand impressions of the ad. */
-  fixedCpmMicros?: string | undefined;
+  fixedCpmMicros?: bigint | undefined;
   /** The status of the ad group. */
   status?: GoogleAdsSearchads360V23Resources__AdGroupStatusEnum | (string & {}) | undefined;
   /** Output only. Provides aggregated view into why an ad group is not serving or not serving optimally. */
@@ -5957,7 +5958,7 @@ export interface GoogleAdsSearchads360V23Resources_ConversionValueRule_ValueRule
 /** A conversion value rule */
 export interface GoogleAdsSearchads360V23Resources__ConversionValueRule {
   /** Output only. The ID of the conversion value rule. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Immutable. The resource name of the conversion value rule. Conversion value rule resource names have the form: `customers/{customer_id}/conversionValueRules/{conversion_value_rule_id}` */
   resourceName?: string | undefined;
   /** Action applied when the rule is triggered. */
@@ -6141,7 +6142,7 @@ export interface GoogleAdsSearchads360V23Common__PercentCpc {
   /** Adjusts the bid for each auction upward or downward, depending on the likelihood of a conversion. Individual bids may exceed cpc_bid_ceiling_micros, but the average bid amount for a campaign should not. */
   enhancedCpcEnabled?: boolean | undefined;
   /** Maximum bid limit that can be set by the bid strategy. This is an optional field entered by the advertiser and specified in local micros. Note: A zero value is interpreted in the same way as having bid_ceiling undefined. */
-  cpcBidCeilingMicros?: string | undefined;
+  cpcBidCeilingMicros?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Resources_Campaign_VanityPharmaVanityPharmaTextEnum =
   | "UNSPECIFIED"
@@ -6288,7 +6289,7 @@ export interface GoogleAdsSearchads360V23Resources_Campaign_NetworkSettings {
 /** Settings for Travel campaign. */
 export interface GoogleAdsSearchads360V23Resources_Campaign_TravelCampaignSettings {
   /** Immutable. The Travel account ID associated with the Travel campaign. */
-  travelAccountId?: string | undefined;
+  travelAccountId?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Resources__CampaignAdvertisingChannelTypeEnum =
   | "UNSPECIFIED"
@@ -6321,11 +6322,11 @@ export interface GoogleAdsSearchads360V23Resources_Campaign_ShoppingSetting {
   /** Feed label of products to include in the campaign. Valid feed labels may contain a maximum of 20 characters including uppercase letters, numbers, hyphens, and underscores. If you previously used the deprecated `sales_country` in the two-letter country code (`XX`) format, the `feed_label` field should be used instead. For more information see the [feed label](https://support.google.com/merchants/answer/12453549) support article. */
   feedLabel?: string | undefined;
   /** ID of the Merchant Center account. This field is required for create operations. This field is immutable for Shopping campaigns. */
-  merchantId?: string | undefined;
+  merchantId?: bigint | undefined;
   /** Disable the optional product feed. This field is currently supported only for Demand Gen campaigns. See https://support.google.com/google-ads/answer/13721750 to learn more about this feature. */
   disableProductFeed?: boolean | undefined;
   /** The list of Google Ads accounts IDs of advertising partners cooperating within the campaign. This feature is currently available only for accounts having an advertising partner link. This feature is currently supported only for Performance Max, Shopping, Search and Demand Gen campaign types. */
-  advertisingPartnerIds?: StringList | undefined;
+  advertisingPartnerIds?: LongList | undefined;
   /** Whether to include local products. */
   enableLocal?: boolean | undefined;
 }
@@ -6342,7 +6343,7 @@ export type GoogleAdsSearchads360V23Resources__CampaignExperimentTypeEnum =
 /** Campaign-level settings for hotel ads. */
 export interface GoogleAdsSearchads360V23Resources_Campaign_HotelSettingInfo {
   /** Output only. The linked Hotel Center account. */
-  hotelCenterId?: string | undefined;
+  hotelCenterId?: bigint | undefined;
 }
 /** Settings for Real-Time Bidding, a feature only available for campaigns targeting the Ad Exchange network. */
 export interface GoogleAdsSearchads360V23Common__RealTimeBiddingSetting {
@@ -6419,7 +6420,7 @@ export interface GoogleAdsSearchads360V23Resources_Campaign_PmaxCampaignSettings
 /** Commission is an automatic bidding strategy in which the advertiser pays a certain portion of the conversion value. */
 export interface GoogleAdsSearchads360V23Common__Commission {
   /** Commission rate defines the portion of the conversion value that the advertiser will be billed. A commission rate of x should be passed into this field as (x * 1,000,000). For example, 106,000 represents a commission rate of 0.106 (10.6%). */
-  commissionRateMicros?: string | undefined;
+  commissionRateMicros?: bigint | undefined;
 }
 /** Manual click-based bidding where user pays per click. */
 export interface GoogleAdsSearchads360V23Common__ManualCpc {
@@ -6429,7 +6430,7 @@ export interface GoogleAdsSearchads360V23Common__ManualCpc {
 /** An automated bidding strategy that sets bids to help get as many clicks as possible at the target cost-per-click (CPC) you set. */
 export interface GoogleAdsSearchads360V23Common__TargetCpc {
   /** Average CPC target. This target should be greater than or equal to minimum billable unit based on the currency for the account. */
-  targetCpcMicros?: string | undefined;
+  targetCpcMicros?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Resources__CampaignAdServingOptimizationStatusEnum =
   | "UNSPECIFIED"
@@ -6544,11 +6545,11 @@ export interface GoogleAdsSearchads360V23Resources_Campaign_DynamicSearchAdsSett
 /** Category bids in LocalServicesReportingCampaignSettings. */
 export interface GoogleAdsSearchads360V23Resources_Campaign_CategoryBid {
   /** Target CPA bid for the category. Value is in micros and in the advertiser's currency. */
-  targetCpaBidMicros?: string | undefined;
+  targetCpaBidMicros?: bigint | undefined;
   /** Category for which the bid will be associated with. For example, xcat:service_area_business_plumber. */
   categoryId?: string | undefined;
   /** Manual CPA bid for the category. Bid must be greater than the reserve price associated for that category. Value is in micros and in the advertiser's currency. */
-  manualCpaBidMicros?: string | undefined;
+  manualCpaBidMicros?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Resources_Campaign_CategoryBidList =
   Array<GoogleAdsSearchads360V23Resources_Campaign_CategoryBid>;
@@ -6888,7 +6889,7 @@ export interface GoogleAdsSearchads360V23Resources__Campaign {
   /** Immutable. The resource name for a set of hotel properties for Performance Max for travel goals campaigns. */
   hotelPropertyAssetSet?: string | undefined;
   /** Output only. The ID of the campaign. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Selective optimization setting for this campaign, which includes a set of conversion actions to optimize this campaign towards. This feature only applies to app campaigns that use MULTI_CHANNEL as AdvertisingChannelType and APP_CAMPAIGN or APP_CAMPAIGN_FOR_ENGAGEMENT as AdvertisingChannelSubType. */
   selectiveOptimization?:
     | GoogleAdsSearchads360V23Resources_Campaign_SelectiveOptimization
@@ -7098,7 +7099,7 @@ export interface GoogleAdsSearchads360V23Resources__ConversionValueRuleSet {
     | (string & {})
     | undefined;
   /** Output only. The ID of the conversion value rule set. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The resource name of the conversion value rule set's owner customer. When the value rule set is inherited from a manager customer, owner_customer will be the resource name of the manager whereas the customer in the resource_name will be of the requesting serving customer. ** Read-only ** */
   ownerCustomer?: string | undefined;
 }
@@ -7136,7 +7137,7 @@ export interface GoogleAdsSearchads360V23Resources__CampaignDraft {
   /** Immutable. The base campaign to which the draft belongs. */
   baseCampaign?: string | undefined;
   /** Output only. The ID of the draft. This field is read-only. */
-  draftId?: string | undefined;
+  draftId?: bigint | undefined;
   /** Output only. Resource name of the Campaign that results from overlaying the draft changes onto the base campaign. This field is read-only. */
   draftCampaign?: string | undefined;
 }
@@ -7176,25 +7177,25 @@ export type GoogleAdsSearchads360V23Resources__CampaignBudgetDeliveryMethodEnum 
 /** A campaign budget. */
 export interface GoogleAdsSearchads360V23Resources__CampaignBudget {
   /** The total amount to be spent by the campaign over its entire duration. This field is used *only* when the CampaignBudget `period` is set to `CUSTOM_PERIOD`. It represents the budget cap for the campaign's lifetime, rather than a daily limit. The amount is specified in micros in the account's local currency. One million micros is equivalent to one currency unit. This field is mutually exclusive with 'amount_micros'. Only one of 'total_amount_micros' or 'amount_micros' should be set. */
-  totalAmountMicros?: string | undefined;
+  totalAmountMicros?: bigint | undefined;
   /** Output only. The estimated change in weekly interactions if the recommended budget is applied. This field is read-only. */
-  recommendedBudgetEstimatedChangeWeeklyInteractions?: string | undefined;
+  recommendedBudgetEstimatedChangeWeeklyInteractions?: bigint | undefined;
   /** The average daily amount to be spent by the campaign. This field is used when the CampaignBudget `period` is set to `DAILY`, which is the default. Amount is specified in micros in the account's local currency. One million micros is equivalent to one currency unit. The effective monthly spend is capped at 30.4 times this daily amount. This field is mutually exclusive with 'total_amount_micros'. Only one of 'amount_micros' or 'total_amount_micros' should be set. */
-  amountMicros?: string | undefined;
+  amountMicros?: bigint | undefined;
   /** Output only. The estimated change in weekly cost in micros if the recommended budget is applied. One million is equivalent to one currency unit. This field is read-only. */
-  recommendedBudgetEstimatedChangeWeeklyCostMicros?: string | undefined;
+  recommendedBudgetEstimatedChangeWeeklyCostMicros?: bigint | undefined;
   /** Immutable. Period over which to spend the budget. Defaults to DAILY if not specified. */
   period?: GoogleAdsSearchads360V23Resources__CampaignBudgetPeriodEnum | (string & {}) | undefined;
   /** Output only. The recommended budget amount. If no recommendation is available, this will be set to the budget amount. Amount is specified in micros, where one million is equivalent to one currency unit. This field is read-only. */
-  recommendedBudgetAmountMicros?: string | undefined;
+  recommendedBudgetAmountMicros?: bigint | undefined;
   /** Specifies whether the budget is explicitly shared. Defaults to true if unspecified in a create operation. If true, the budget was created with the purpose of sharing across one or more campaigns. If false, the budget was created with the intention of only being used with a single campaign. The budget's name and status will stay in sync with the campaign's name and status. Attempting to share the budget with a second campaign will result in an error. A non-shared budget can become an explicitly shared. The same operation must also assign the budget a name. A shared campaign budget can never become non-shared. */
   explicitlyShared?: boolean | undefined;
   /** Output only. The number of campaigns actively using the budget. This field is read-only. */
-  referenceCount?: string | undefined;
+  referenceCount?: bigint | undefined;
   /** Output only. The estimated change in weekly views if the recommended budget is applied. This field is read-only. */
-  recommendedBudgetEstimatedChangeWeeklyViews?: string | undefined;
+  recommendedBudgetEstimatedChangeWeeklyViews?: bigint | undefined;
   /** ID of the portfolio bidding strategy that this shared campaign budget is aligned with. When a bidding strategy and a campaign budget are aligned, they are attached to the same set of campaigns. After a campaign budget is aligned with a bidding strategy, campaigns that are added to the campaign budget must also use the aligned bidding strategy. */
-  alignedBiddingStrategyId?: string | undefined;
+  alignedBiddingStrategyId?: bigint | undefined;
   /** Output only. Indicates whether there is a recommended budget for this campaign budget. This field is read-only. */
   hasRecommendedBudget?: boolean | undefined;
   /** Immutable. The type of the campaign budget. */
@@ -7202,13 +7203,13 @@ export interface GoogleAdsSearchads360V23Resources__CampaignBudget {
   /** The name of the campaign budget. When creating a campaign budget through CampaignBudgetService, every explicitly shared campaign budget must have a non-null, non-empty name. Campaign budgets that are not explicitly shared derive their name from the attached campaign's name. The length of this string must be between 1 and 255, inclusive, in UTF-8 bytes, (trimmed). */
   name?: string | undefined;
   /** Output only. The estimated change in weekly clicks if the recommended budget is applied. This field is read-only. */
-  recommendedBudgetEstimatedChangeWeeklyClicks?: string | undefined;
+  recommendedBudgetEstimatedChangeWeeklyClicks?: bigint | undefined;
   /** Output only. The status of this campaign budget. This field is read-only. */
   status?: GoogleAdsSearchads360V23Resources__CampaignBudgetStatusEnum | (string & {}) | undefined;
   /** Immutable. The resource name of the campaign budget. Campaign budget resource names have the form: `customers/{customer_id}/campaignBudgets/{campaign_budget_id}` */
   resourceName?: string | undefined;
   /** Output only. The ID of the campaign budget. A campaign budget is created using the CampaignBudgetService create operation and is assigned a budget ID. A budget ID can be shared across different campaigns; the system will then allocate the campaign budget among different campaigns to get optimum results. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** The delivery method that determines the rate at which the campaign budget is spent. Defaults to STANDARD if unspecified in a create operation. */
   deliveryMethod?:
     | GoogleAdsSearchads360V23Resources__CampaignBudgetDeliveryMethodEnum
@@ -7391,7 +7392,7 @@ export interface GoogleAdsSearchads360V23Common__BusinessProfileLocation {
   /** Business Profile store code of this location. This is synced from the Business Profile account. */
   storeCode?: string | undefined;
   /** Listing ID of this Business Profile location. This is synced from the linked Business Profile account. */
-  listingId?: string | undefined;
+  listingId?: bigint | undefined;
   /** Advertiser specified label for the location on the Business Profile account. This is synced from the Business Profile account. */
   labels?: StringList | undefined;
 }
@@ -7593,7 +7594,7 @@ export interface GoogleAdsSearchads360V23Common__DynamicLocalAsset {
   /** Subtitle, for example, Groceries. */
   subtitle?: string | undefined;
   /** iOS app store ID. This is used to check if the user has the app installed on their device before deep linking. If this field is set, then the ios_app_link field must also be present. */
-  iosAppStoreId?: string | undefined;
+  iosAppStoreId?: bigint | undefined;
   /** Price which can be a number followed by the alphabetic currency code, ISO 4217 standard. Use '.' as the decimal mark, for example, 100.00 USD. */
   price?: string | undefined;
 }
@@ -7639,7 +7640,7 @@ export interface GoogleAdsSearchads360V23Common__DynamicTravelAsset {
   /** Sale price which can be a number followed by the alphabetic currency code, ISO 4217 standard. Use '.' as the decimal mark, for example, 80.00 USD. Must be less than the 'price' field. */
   salePrice?: string | undefined;
   /** iOS app store ID. This is used to check if the user has the app installed on their device before deep linking. If this field is set, then the ios_app_link field must also be present. */
-  iosAppStoreId?: string | undefined;
+  iosAppStoreId?: bigint | undefined;
   /** Destination address which can be specified in one of the following formats. (1) City, state, code, country, for example, Mountain View, CA, USA. (2) Full address, for example, 123 Boulevard St, Mountain View, CA 94043. (3) Latitude-longitude in the DDD format, for example, 41.40338, 2.17403. */
   destinationAddress?: string | undefined;
   /** Android deep link, for example, android-app://com.example.android/http/example.com/gizmos?1234. */
@@ -7774,7 +7775,7 @@ export interface GoogleAdsSearchads360V23Common__DynamicCustomAsset {
   /** Required. ID which can be any sequence of letters and digits, and must be unique and match the values of remarketing tag, for example, sedan. Required. */
   id?: string | undefined;
   /** iOS app store ID. This is used to check if the user has the app installed on their device before deep linking. If this field is set, then the ios_app_link field must also be present. */
-  iosAppStoreId?: string | undefined;
+  iosAppStoreId?: bigint | undefined;
   /** Sale price which can be number followed by the alphabetic currency code, ISO 4217 standard. Use '.' as the decimal mark, for example, 15,000.00 USD. Must be less than the 'price' field. */
   salePrice?: string | undefined;
   /** ID2 which can be any sequence of letters and digits, for example, red. ID sequence (ID + ID2) must be unique. */
@@ -7841,7 +7842,7 @@ export interface GoogleAdsSearchads360V23Common__DynamicFlightsAsset {
   /** Formatted price which can be any characters. If set, this attribute will be used instead of 'price', for example, Starting at $100.00. */
   formattedPrice?: string | undefined;
   /** iOS app store ID. This is used to check if the user has the app installed on their device before deep linking. If this field is set, then the ios_app_link field must also be present. */
-  iosAppStoreId?: string | undefined;
+  iosAppStoreId?: bigint | undefined;
   /** Android deep link, for example, android-app://com.example.android/http/example.com/gizmos?1234. */
   androidAppLink?: string | undefined;
   /** Destination name, for example, Paris. */
@@ -7860,7 +7861,7 @@ export interface GoogleAdsSearchads360V23Common__DynamicEducationAsset {
   /** School address which can be specified in one of the following formats. (1) City, state, code, country, for example, Mountain View, CA, USA. (2) Full address, for example, 123 Boulevard St, Mountain View, CA 94043. (3) Latitude-longitude in the DDD format, for example, 41.40338, 2.17403 */
   address?: string | undefined;
   /** iOS app store ID. This is used to check if the user has the app installed on their device before deep linking. If this field is set, then the ios_app_link field must also be present. */
-  iosAppStoreId?: string | undefined;
+  iosAppStoreId?: bigint | undefined;
   /** iOS deep link, for example, exampleApp://content/page. */
   iosAppLink?: string | undefined;
   /** Required. Program ID which can be any sequence of letters and digits, and must be unique and match the values of remarketing tag. Required. */
@@ -7904,7 +7905,7 @@ export interface GoogleAdsSearchads360V23Common__DynamicJobsAsset {
   /** Contextual keywords, for example, Software engineering job. */
   contextualKeywords?: StringList | undefined;
   /** iOS app store ID. This is used to check if the user has the app installed on their device before deep linking. If this field is set, then the ios_app_link field must also be present. */
-  iosAppStoreId?: string | undefined;
+  iosAppStoreId?: bigint | undefined;
   /** Required. Job title, for example, Software engineer. Required. */
   jobTitle?: string | undefined;
   /** Similar job IDs, for example, 1275. */
@@ -7952,7 +7953,7 @@ export interface GoogleAdsSearchads360V23Common__Money {
   /** Three-character ISO 4217 currency code. */
   currencyCode?: string | undefined;
   /** Amount in micros. One million is equivalent to one unit. */
-  amountMicros?: string | undefined;
+  amountMicros?: bigint | undefined;
 }
 /** A single price offering within a PriceAsset. */
 export interface GoogleAdsSearchads360V23Common__PriceOffering {
@@ -8018,7 +8019,7 @@ export interface GoogleAdsSearchads360V23Common__ZaloBusinessMessageInfo {
   /** Custom name generated by the advertiser for their Zalo Account. These names will usually be registered brands or trademarks. */
   customName?: string | undefined;
   /** Zalo Official Account ID of the advertiser. */
-  oaId?: string | undefined;
+  oaId?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Common__BusinessMessageAssetMessageProviderEnum =
   | "UNSPECIFIED"
@@ -8119,7 +8120,7 @@ export interface GoogleAdsSearchads360V23Common__DynamicRealEstateAsset {
   /** Required. Listing name, for example, Boulevard Bungalow. Required. */
   listingName?: string | undefined;
   /** iOS app store ID. This is used to check if the user has the app installed on their device before deep linking. If this field is set, then the ios_app_link field must also be present. */
-  iosAppStoreId?: string | undefined;
+  iosAppStoreId?: bigint | undefined;
   /** Listing type, for example, For sale. */
   listingType?: string | undefined;
   /** Similar listing IDs. */
@@ -8340,7 +8341,7 @@ export interface GoogleAdsSearchads360V23Common__WebhookDelivery {
   /** Webhook url specified by advertiser to send the lead. */
   advertiserWebhookUrl?: string | undefined;
   /** The schema version that this delivery instance will use. */
-  payloadSchemaVersion?: string | undefined;
+  payloadSchemaVersion?: bigint | undefined;
 }
 /** A configuration of how leads are delivered to the advertiser. */
 export interface GoogleAdsSearchads360V23Common__LeadFormDeliveryMethod {
@@ -8477,7 +8478,7 @@ export interface GoogleAdsSearchads360V23Common__PromotionAsset {
   /** A code the user should use in order to be eligible for the promotion. */
   promotionCode?: string | undefined;
   /** Percentage off discount in the promotion. 1,000,000 = 100%. Either this or money_amount_off is required. */
-  percentOff?: string | undefined;
+  percentOff?: bigint | undefined;
   /** Required. A freeform description of what the promotion is targeting. */
   promotionTarget?: string | undefined;
   /** Start date of when the promotion is eligible to be redeemed, in yyyy-MM-dd format. */
@@ -8533,7 +8534,7 @@ export interface GoogleAdsSearchads360V23Common__DynamicHotelsAndRentalsAsset {
   /** iOS deep link, for example, exampleApp://content/page. */
   iosAppLink?: string | undefined;
   /** Star rating. Must be a number between 1 to 5, inclusive. */
-  starRating?: string | undefined;
+  starRating?: bigint | undefined;
   /** Contextual keywords, for example, Mountain View "Hotels", South Bay hotels. */
   contextualKeywords?: StringList | undefined;
   /** Formatted sale price which can be any characters. If set, this attribute will be used instead of 'sale price', for example, On sale for $80.00. */
@@ -8541,7 +8542,7 @@ export interface GoogleAdsSearchads360V23Common__DynamicHotelsAndRentalsAsset {
   /** Price which can be number followed by the alphabetic currency code, ISO 4217 standard. Use '.' as the decimal mark, for example, 100.00 USD. */
   price?: string | undefined;
   /** iOS app store ID. This is used to check if the user has the app installed on their device before deep linking. If this field is set, then the ios_app_link field must also be present. */
-  iosAppStoreId?: string | undefined;
+  iosAppStoreId?: bigint | undefined;
   /** Image URL, for example, http://www.example.com/image.png. The image will not be uploaded as image asset. */
   imageUrl?: string | undefined;
   /** Required. Property ID which can be any sequence of letters and digits, and must be unique and match the values of remarketing tag. Required. */
@@ -8556,9 +8557,9 @@ export interface GoogleAdsSearchads360V23Common__ImageDimension {
   /** A URL that returns the image with this height and width. */
   url?: string | undefined;
   /** Width of the image. */
-  widthPixels?: string | undefined;
+  widthPixels?: bigint | undefined;
   /** Height of the image. */
-  heightPixels?: string | undefined;
+  heightPixels?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Common__ImageAssetMimeTypeEnum =
   | "UNSPECIFIED"
@@ -8582,7 +8583,7 @@ export interface GoogleAdsSearchads360V23Common__ImageAsset {
   /** MIME type of the image asset. */
   mimeType?: GoogleAdsSearchads360V23Common__ImageAssetMimeTypeEnum | (string & {}) | undefined;
   /** File size of the image asset in bytes. */
-  fileSize?: string | undefined;
+  fileSize?: bigint | undefined;
   /** The raw bytes data of an image. This field is mutate only. */
   data?: string | undefined;
 }
@@ -8639,7 +8640,7 @@ export interface GoogleAdsSearchads360V23Common__UnifiedSitelinkAsset {
   /** First line of the description for the sitelink. If set, the length should be between 1 and 35, inclusive, and description2 must also be set. */
   description1?: string | undefined;
   /** ID used for tracking clicks for the sitelink asset. This is a Yahoo! Japan only field. */
-  trackingId?: string | undefined;
+  trackingId?: bigint | undefined;
   /** Start date of when this asset is effective and can begin serving, in yyyy-MM-dd format. */
   startDate?: string | undefined;
   /** Second line of the description for the sitelink. If set, the length should be between 1 and 35, inclusive, and description1 must also be set. */
@@ -8654,7 +8655,7 @@ export interface GoogleAdsSearchads360V23Resources__Asset {
     | GoogleAdsSearchads360V23Common__DemandGenCarouselCardAsset
     | undefined;
   /** Output only. The ID of the asset. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Immutable. A text asset. */
   textAsset?: GoogleAdsSearchads360V23Common__TextAsset | undefined;
   /** Optional name of the asset. */
@@ -8781,7 +8782,7 @@ export interface GoogleAdsSearchads360V23Resources__CampaignLabel {
   /** Immutable. Name of the resource. Campaign label resource names have the form: `customers/{owner_customer_id}/campaignLabels/{campaign_id}~{label_id}` */
   resourceName?: string | undefined;
   /** Output only. The ID of the Customer which owns the label. */
-  ownerCustomerId?: string | undefined;
+  ownerCustomerId?: bigint | undefined;
 }
 /** A single operation (create, remove) on a campaign-label relationship. */
 export interface GoogleAdsSearchads360V23Services__CampaignLabelOperation {
@@ -8805,7 +8806,7 @@ export interface GoogleAdsSearchads360V23Common__TextLabel {
 /** A label. */
 export interface GoogleAdsSearchads360V23Resources__Label {
   /** Output only. ID of the label. Read only. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Immutable. Name of the resource. Label resource names have the form: `customers/{owner_customer_id}/labels/{label_id}` */
   resourceName?: string | undefined;
   /** The name of the label. This field is required and should not be empty when creating a new label. The length of this string should be between 1 and 80, inclusive. */
@@ -9018,7 +9019,7 @@ export interface GoogleAdsSearchads360V23Resources__Audience {
   /** Immutable. The resource name of the audience. Audience names have the form: `customers/{customer_id}/audiences/{audience_id}` */
   resourceName?: string | undefined;
   /** Output only. ID of the audience. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Description of this audience. */
   description?: string | undefined;
   /** Negative dimension specifying the audience composition. */
@@ -9080,9 +9081,9 @@ export type GoogleAdsSearchads360V23Resources__ConversionCustomVariableFamilyEnu
 /** A conversion custom variable. See "About custom Floodlight metrics and dimensions in the new Search Ads 360" at https://support.google.com/sa360/answer/13567857 */
 export interface GoogleAdsSearchads360V23Resources__ConversionCustomVariable {
   /** Output only. The ID of the conversion custom variable. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The IDs of custom columns that use this conversion custom variable. */
-  customColumnIds?: StringList | undefined;
+  customColumnIds?: LongList | undefined;
   /** Required. The name of the conversion custom variable. Name should be unique. The maximum length of name is 100 characters. There should not be any extra spaces before and after. */
   name?: string | undefined;
   /** Output only. Fields for Search Ads 360 floodlight conversion custom variables. */
@@ -9127,7 +9128,7 @@ export interface GoogleAdsSearchads360V23Resources__RemarketingAction {
   /** Immutable. The resource name of the remarketing action. Remarketing action resource names have the form: `customers/{customer_id}/remarketingActions/{remarketing_action_id}` */
   resourceName?: string | undefined;
   /** Output only. Id of the remarketing action. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The snippets used for tracking remarketing actions. */
   tagSnippets?: GoogleAdsSearchads360V23Common__TagSnippetList | undefined;
 }
@@ -9145,7 +9146,7 @@ export interface GoogleAdsSearchads360V23Resources__AdGroupCriterionLabel {
   /** Immutable. The ad group criterion to which the label is attached. */
   adGroupCriterion?: string | undefined;
   /** Output only. The ID of the Customer which owns the label. */
-  ownerCustomerId?: string | undefined;
+  ownerCustomerId?: bigint | undefined;
   /** Immutable. The label assigned to the ad group criterion. */
   label?: string | undefined;
   /** Immutable. The resource name of the ad group criterion label. Ad group criterion label resource names have the form: `customers/{owner_customer_id}/adGroupCriterionLabels/{ad_group_id}~{criterion_id}~{label_id}` */
@@ -9166,7 +9167,7 @@ export type GoogleAdsSearchads360V23Resources__CustomConversionGoalStatusEnum =
 /** Custom conversion goal that can make arbitrary conversion actions biddable. */
 export interface GoogleAdsSearchads360V23Resources__CustomConversionGoal {
   /** Immutable. The ID for this custom conversion goal. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** The status of the custom conversion goal. */
   status?:
     | GoogleAdsSearchads360V23Resources__CustomConversionGoalStatusEnum
@@ -9216,7 +9217,7 @@ export type GoogleAdsSearchads360V23Resources__SharedSetTypeEnum =
 /** SharedSets are used for sharing criterion exclusions across multiple campaigns. */
 export interface GoogleAdsSearchads360V23Resources__SharedSet {
   /** Output only. The number of campaigns associated with this shared set. Read only. */
-  referenceCount?: string | undefined;
+  referenceCount?: bigint | undefined;
   /** The name of this shared set. Required. Shared Sets must have names that are unique among active shared sets of the same type. The length of this string should be between 1 and 255 UTF-8 bytes, inclusive. */
   name?: string | undefined;
   /** Immutable. Shared sets of type VERTICAL_ADS_ITEM_GROUP_RULE_LIST are associated with a particular vertical (e.g. hotels, things to do, flights, etc.). This field is required for shared sets of type VERTICAL_ADS_ITEM_GROUP_RULE_LIST. */
@@ -9231,9 +9232,9 @@ export interface GoogleAdsSearchads360V23Resources__SharedSet {
   /** Immutable. The resource name of the shared set. Shared set resource names have the form: `customers/{customer_id}/sharedSets/{shared_set_id}` */
   resourceName?: string | undefined;
   /** Output only. The ID of this shared set. Read only. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The number of shared criteria within this shared set. Read only. */
-  memberCount?: string | undefined;
+  memberCount?: bigint | undefined;
 }
 /** A single operation (create, update, remove) on an shared set. */
 export interface GoogleAdsSearchads360V23Services__SharedSetOperation {
@@ -9555,7 +9556,7 @@ export interface GoogleAdsSearchads360V23Common__LocationGroupInfo {
   /** AssetSets whose Assets are targeted. If multiple IDs are specified, then all items that appear in at least one set are targeted. This field cannot be used with feed, geo target constants or feed item sets. When using asset sets, either this field or enable_customer_level_location_asset_set should be specified. Both cannot be used at the same time. This can only be set in CREATE operations. */
   locationGroupAssetSets?: StringList | undefined;
   /** Distance in units specifying the radius around targeted locations. This is required and must be set in CREATE operations. */
-  radius?: string | undefined;
+  radius?: bigint | undefined;
   /** Unit of the radius. Miles and meters are supported for geo target constants. Milli miles and meters are supported for feed item sets. This is required and must be set in CREATE operations. */
   radiusUnits?:
     | GoogleAdsSearchads360V23Common__LocationGroupInfoRadiusUnitsEnum
@@ -9636,7 +9637,7 @@ export interface GoogleAdsSearchads360V23Resources__CampaignCriterion {
   /** Immutable. Topic. */
   topic?: GoogleAdsSearchads360V23Common__TopicInfo | undefined;
   /** Output only. The ID of the criterion. This field is ignored during mutate. */
-  criterionId?: string | undefined;
+  criterionId?: bigint | undefined;
   /** Output only. The display name of the criterion. This field is ignored for mutates. */
   displayName?: string | undefined;
   /** Immutable. Ad Schedule. */
@@ -9685,7 +9686,7 @@ export interface GoogleAdsSearchads360V23Resources__CampaignBidModifier {
   /** Immutable. The resource name of the campaign bid modifier. Campaign bid modifier resource names have the form: `customers/{customer_id}/campaignBidModifiers/{campaign_id}~{criterion_id}` */
   resourceName?: string | undefined;
   /** Output only. The ID of the criterion to bid modify. This field is ignored for mutates. */
-  criterionId?: string | undefined;
+  criterionId?: bigint | undefined;
 }
 /** A single operation (create, remove, update) on a campaign bid modifier. */
 export interface GoogleAdsSearchads360V23Services__CampaignBidModifierOperation {
@@ -10072,7 +10073,7 @@ export interface AddOperationsCustomersBatchJobsRequest extends GoogleAdsSearcha
 /** Response message for BatchJobService.AddBatchJobOperations. */
 export interface GoogleAdsSearchads360V23Services__AddBatchJobOperationsResponse {
   /** The total number of operations added so far for this batch job. */
-  totalOperations?: string | undefined;
+  totalOperations?: bigint | undefined;
   /** The sequence token to be used when calling AddBatchJobOperations again if more operations need to be added. The next AddBatchJobOperations request must set the sequence_token field to the value of this field. */
   nextSequenceToken?: string | undefined;
 }
@@ -10360,7 +10361,7 @@ export interface GoogleAdsSearchads360V23Resources__CustomColumn {
   /** Output only. The list of the referenced system columns of this custom column. For example, A custom column "sum of impressions and clicks" has referenced system columns of {"metrics.clicks", "metrics.impressions"}. */
   referencedSystemColumns?: StringList | undefined;
   /** Output only. ID of the custom column. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. True when the custom column is available to be used in the query of SearchAds360Service.Search and SearchAds360Service.SearchStream. */
   queryable?: boolean | undefined;
   /** Output only. How the result value of the custom column should be interpreted. */
@@ -11107,7 +11108,7 @@ export interface GoogleAdsSearchads360V23Services__MutateOperationResponse {
 /** An individual batch job result. */
 export interface GoogleAdsSearchads360V23Services__BatchJobResult {
   /** Index of the mutate operation. */
-  operationIndex?: string | undefined;
+  operationIndex?: bigint | undefined;
   /** Response for the mutate. May be empty if errors occurred. */
   mutateOperationResponse?: GoogleAdsSearchads360V23Services__MutateOperationResponse | undefined;
   /** Details of the errors when processing the operation. */
@@ -11896,9 +11897,9 @@ export interface GoogleAdsSearchads360V23Resources_BatchJob_BatchJobMetadata {
   /** Output only. The fraction (between 0.0 and 1.0) of mutates that have been processed. This is empty if the job hasn't started running yet. */
   estimatedCompletionRatio?: number | undefined;
   /** Output only. The number of mutate operations executed by the batch job. Present only if the job has started running. */
-  executedOperationCount?: string | undefined;
+  executedOperationCount?: bigint | undefined;
   /** Output only. The number of mutate operations in the batch job. */
-  operationCount?: string | undefined;
+  operationCount?: bigint | undefined;
   /** Output only. The time when this batch job was created. Formatted as yyyy-mm-dd hh:mm:ss. Example: "2018-03-05 09:15:00" */
   creationDateTime?: string | undefined;
   /** Immutable. The approximate upper bound for how long a batch job can be executed, in seconds. If the job runs more than the given upper bound, the job will be canceled. */
@@ -11919,7 +11920,7 @@ export interface GoogleAdsSearchads360V23Resources__BatchJob {
   /** Output only. Contains additional information about this batch job. */
   metadata?: GoogleAdsSearchads360V23Resources_BatchJob_BatchJobMetadata | undefined;
   /** Output only. ID of this batch job. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Immutable. The resource name of the batch job. Batch job resource names have the form: `customers/{customer_id}/batchJobs/{batch_job_id}` */
   resourceName?: string | undefined;
   /** Output only. The resource name of the long-running operation that can be used to poll for completion. Only set when the batch job status is RUNNING or DONE. */
@@ -12691,7 +12692,7 @@ export interface GoogleAdsSearchads360V23Resources__CustomAudienceMember {
   /** An HTTP URL, protocol-included -- at most 2048 characters, which includes contents users have interests in. */
   url?: string | undefined;
   /** A place type described by a place category users visit. */
-  placeCategory?: string | undefined;
+  placeCategory?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Resources__CustomAudienceMemberList =
   Array<GoogleAdsSearchads360V23Resources__CustomAudienceMember>;
@@ -12715,7 +12716,7 @@ export interface GoogleAdsSearchads360V23Resources__CustomAudience {
   /** Type of the custom audience. ("INTEREST" OR "PURCHASE_INTENT" is not allowed for newly created custom audience but kept for existing audiences) */
   type?: GoogleAdsSearchads360V23Resources__CustomAudienceTypeEnum | (string & {}) | undefined;
   /** Output only. ID of the custom audience. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Immutable. The resource name of the custom audience. Custom audience resource names have the form: `customers/{customer_id}/customAudiences/{custom_audience_id}` */
   resourceName?: string | undefined;
 }
@@ -12900,7 +12901,7 @@ export type GoogleAdsSearchads360V23Resources__CustomerClientLinkStatusEnum =
 /** Represents customer client link relationship. */
 export interface GoogleAdsSearchads360V23Resources__CustomerClientLink {
   /** Output only. This is uniquely identifies a customer client link. Read only. */
-  managerLinkId?: string | undefined;
+  managerLinkId?: bigint | undefined;
   /** This is the status of the link between client and manager. */
   status?:
     | GoogleAdsSearchads360V23Resources__CustomerClientLinkStatusEnum
@@ -13037,7 +13038,7 @@ export type GoogleAdsSearchads360V23Resources__CustomerManagerLinkStatusEnum =
 /** Represents customer-manager link relationship. */
 export interface GoogleAdsSearchads360V23Resources__CustomerManagerLink {
   /** Output only. ID of the customer-manager link. This field is read only. */
-  managerLinkId?: string | undefined;
+  managerLinkId?: bigint | undefined;
   /** Immutable. Name of the resource. CustomerManagerLink resource names have the form: `customers/{customer_id}/customerManagerLinks/{manager_customer_id}~{manager_link_id}` */
   resourceName?: string | undefined;
   /** Output only. The timestamp when the CustomerManagerLink was created. The timestamp is in the customer's time zone and in "yyyy-MM-dd HH:mm:ss" format. */
@@ -13127,16 +13128,16 @@ export interface GoogleAdsSearchads360V23Resources_CustomerSkAdNetworkConversion
 /** Defines a range for event counter values. */
 export interface GoogleAdsSearchads360V23Resources_CustomerSkAdNetworkConversionValueSchemaSkAdNetworkConversionValueSchemaEvent_EventOccurrenceRange {
   /** Output only. For event counter ranges, the maximum of the defined range. A value of 0 will be treated as unset. */
-  maxEventCount?: string | undefined;
+  maxEventCount?: bigint | undefined;
   /** Output only. For event counter ranges, the minimum of the defined range. A value of 0 will be treated as unset. */
-  minEventCount?: string | undefined;
+  minEventCount?: bigint | undefined;
 }
 /** Defines a Google conversion event that the conversion value is mapped to. */
 export interface GoogleAdsSearchads360V23Resources_CustomerSkAdNetworkConversionValueSchemaSkAdNetworkConversionValueSchema_Event {
   /** Output only. Google event name represented by this conversion value. */
   mappedEventName?: string | undefined;
   /** Output only. For specific event counter values. */
-  eventCounter?: string | undefined;
+  eventCounter?: bigint | undefined;
   /** Output only. The specific event revenue value. */
   eventRevenueValue?: number | undefined;
   /** Output only. The reported currency for the event_revenue. ISO 4217 three-letter currency code, for example, "USD" */
@@ -13155,9 +13156,9 @@ export type GoogleAdsSearchads360V23Resources_CustomerSkAdNetworkConversionValue
 /** Represents mapping from one conversion value to one or more conversion events. */
 export interface GoogleAdsSearchads360V23Resources_CustomerSkAdNetworkConversionValueSchemaSkAdNetworkConversionValueSchema_ConversionValueMapping {
   /** Output only. The minimum of the time range in which a user was last active during the measurement window. */
-  minTimePostInstallHours?: string | undefined;
+  minTimePostInstallHours?: bigint | undefined;
   /** Output only. The maximum of the time range in which a user was last active during the measurement window. */
-  maxTimePostInstallHours?: string | undefined;
+  maxTimePostInstallHours?: bigint | undefined;
   /** Output only. The conversion value may be mapped to multiple events with various attributes. */
   mappedEvents?:
     | GoogleAdsSearchads360V23Resources_CustomerSkAdNetworkConversionValueSchemaSkAdNetworkConversionValueSchema_EventList
@@ -13317,7 +13318,7 @@ export interface GoogleAdsSearchads360V23Resources__CustomInterest {
   /** Status of this custom interest. Indicates whether the custom interest is enabled or removed. */
   status?: GoogleAdsSearchads360V23Resources__CustomInterestStatusEnum | (string & {}) | undefined;
   /** Output only. Id of the custom interest. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Type of the custom interest, CUSTOM_AFFINITY or CUSTOM_INTENT. By default the type is set to CUSTOM_AFFINITY. */
   type?: GoogleAdsSearchads360V23Resources__CustomInterestTypeEnum | (string & {}) | undefined;
   /** List of custom interest members that this custom interest is composed of. Members can be added during CustomInterest creation. If members are presented in UPDATE operation, existing members will be overridden. */
@@ -13487,7 +13488,7 @@ export interface GoogleAdsSearchads360V23Resources__Goal {
   /** Output only. The resource name of the goal owner customer. */
   ownerCustomer?: string | undefined;
   /** Output only. The ID of this goal. */
-  goalId?: string | undefined;
+  goalId?: bigint | undefined;
 }
 /** A single mutate operation on the goal. */
 export interface GoogleAdsSearchads360V23Services__GoalOperation {
@@ -14147,7 +14148,7 @@ export interface GoogleAdsSearchads360V23Resources__MobileDeviceConstant {
   /** Output only. The name of the mobile device. */
   name?: string | undefined;
   /** Output only. The ID of the mobile device constant. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The resource name of the mobile device constant. Mobile device constant resource names have the form: `mobileDeviceConstants/{criterion_id}` */
   resourceName?: string | undefined;
   /** Output only. The manufacturer of the mobile device. */
@@ -14192,11 +14193,11 @@ export interface GoogleAdsSearchads360V23Resources__DataLink {
   /** Immutable. Resource name of the product data link. DataLink resource names have the form: ` */
   resourceName?: string | undefined;
   /** Output only. The ID of the data link. This field is read only. */
-  dataLinkId?: string | undefined;
+  dataLinkId?: bigint | undefined;
   /** Output only. The status of the data link. */
   status?: GoogleAdsSearchads360V23Resources__DataLinkStatusEnum | undefined;
   /** Output only. The ID of the link. This field is read only. */
-  productLinkId?: string | undefined;
+  productLinkId?: bigint | undefined;
   /** Output only. The type of the data. */
   type?: GoogleAdsSearchads360V23Resources__DataLinkTypeEnum | undefined;
   /** Immutable. A data link to YouTube video. */
@@ -14256,7 +14257,7 @@ export interface GoogleAdsSearchads360V23Common__StoreSalesThirdPartyMetadata {
   /** Time the advertiser uploaded the data to the partner. Required. The format is "YYYY-MM-DD HH:MM:SS". Examples: "2018-03-05 09:15:00" or "2018-02-01 14:34:30" */
   advertiserUploadDateTime?: string | undefined;
   /** ID of the third party partner updating the transaction feed. */
-  partnerId?: string | undefined;
+  partnerId?: bigint | undefined;
   /** Version of partner IDs to be used for uploads. Required. */
   bridgeMapVersionId?: string | undefined;
 }
@@ -14318,7 +14319,7 @@ export interface GoogleAdsSearchads360V23Resources__OfflineUserDataJob {
   /** Immutable. Metadata for store sales data update. */
   storeSalesMetadata?: GoogleAdsSearchads360V23Common__StoreSalesMetadata | undefined;
   /** Immutable. User specified job ID. */
-  externalId?: string | undefined;
+  externalId?: bigint | undefined;
   /** Output only. Status of the job. */
   status?: GoogleAdsSearchads360V23Resources__OfflineUserDataJobStatusEnum | undefined;
   /** Immutable. Metadata for data updates to a CRM-based user list. */
@@ -14328,7 +14329,7 @@ export interface GoogleAdsSearchads360V23Resources__OfflineUserDataJob {
   /** Immutable. The resource name of the offline user data job. Offline user data job resource names have the form: `customers/{customer_id}/offlineUserDataJobs/{offline_user_data_job_id}` */
   resourceName?: string | undefined;
   /** Output only. ID of this offline user data job. */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 /** A Smart campaign search term view. */
 export interface GoogleAdsSearchads360V23Resources__SmartCampaignSearchTermView {
@@ -14410,7 +14411,7 @@ export interface GoogleAdsSearchads360V23Resources__LocalServicesLead {
   /** Output only. Service category of the lead. For example: `xcat:service_area_business_hvac`, `xcat:service_area_business_real_estate_agent`, etc. For more details see: https://developers.google.com/google-ads/api/data/codes-formats#local_services_ids */
   categoryId?: string | undefined;
   /** Output only. ID of this Lead. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. True if the advertiser submitted feedback for the lead. */
   leadFeedbackSubmitted?: boolean | undefined;
   /** Output only. Note added by advertiser for the lead. */
@@ -14423,7 +14424,7 @@ export interface GoogleAdsSearchads360V23Resources__CurrencyConstant {
   /** Output only. ISO 4217 three-letter currency code, for example, "USD" */
   code?: string | undefined;
   /** Output only. The billable unit for this currency. Billed amounts should be multiples of this value. */
-  billableUnitMicros?: string | undefined;
+  billableUnitMicros?: bigint | undefined;
   /** Output only. Full English name of the currency. */
   name?: string | undefined;
   /** Output only. Standard symbol for describing this currency, for example, '$' for US Dollars. */
@@ -14447,15 +14448,15 @@ export type GoogleAdsSearchads360V23Resources__OfflineConversionUploadConversion
 /** Historical upload summary, grouped by upload date or job. */
 export interface GoogleAdsSearchads360V23Resources__OfflineConversionSummary {
   /** Output only. Total count of pending uploaded event. */
-  pendingCount?: string | undefined;
+  pendingCount?: bigint | undefined;
   /** Output only. Total count of failed event. */
-  failedCount?: string | undefined;
+  failedCount?: bigint | undefined;
   /** Output only. Dimension key for last N days. */
   uploadDate?: string | undefined;
   /** Output only. Total count of successful event. */
-  successfulCount?: string | undefined;
+  successfulCount?: bigint | undefined;
   /** Output only. Dimension key for last N jobs. */
-  jobId?: string | undefined;
+  jobId?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Resources__OfflineConversionSummaryList =
   Array<GoogleAdsSearchads360V23Resources__OfflineConversionSummary>;
@@ -14649,7 +14650,7 @@ export type GoogleAdsSearchads360V23Resources__OfflineConversionAlertList =
 /** Offline conversion upload summary at conversion action level. */
 export interface GoogleAdsSearchads360V23Resources__OfflineConversionUploadConversionActionSummary {
   /** Output only. Total count of uploaded events. */
-  totalEventCount?: string | undefined;
+  totalEventCount?: bigint | undefined;
   /** Output only. Overall status for offline conversion upload conversion action summary. Status is generated from most recent calendar day with upload stats. */
   status?:
     | GoogleAdsSearchads360V23Resources__OfflineConversionUploadConversionActionSummaryStatusEnum
@@ -14659,19 +14660,19 @@ export interface GoogleAdsSearchads360V23Resources__OfflineConversionUploadConve
     | GoogleAdsSearchads360V23Resources__OfflineConversionUploadConversionActionSummaryClientEnum
     | undefined;
   /** Output only. Conversion action id. */
-  conversionActionId?: string | undefined;
+  conversionActionId?: bigint | undefined;
   /** Output only. Summary of history stats by last N jobs. */
   jobSummaries?: GoogleAdsSearchads360V23Resources__OfflineConversionSummaryList | undefined;
   /** Output only. Details for each error code. Alerts are generated from most recent calendar day with upload stats. */
   alerts?: GoogleAdsSearchads360V23Resources__OfflineConversionAlertList | undefined;
   /** Output only. Total count of successful uploaded events. */
-  successfulEventCount?: string | undefined;
+  successfulEventCount?: bigint | undefined;
   /** Output only. Summary of history stats by last N days. */
   dailySummaries?: GoogleAdsSearchads360V23Resources__OfflineConversionSummaryList | undefined;
   /** Output only. The resource name of the offline conversion upload summary at conversion action level. Offline conversion upload conversion action summary resource names have the form: `customers/{customer_id}/offlineConversionUploadConversionActionSummaries/{conversion_action_id}~{client}` */
   resourceName?: string | undefined;
   /** Output only. Total count of pending uploaded events. */
-  pendingEventCount?: string | undefined;
+  pendingEventCount?: bigint | undefined;
   /** Output only. Date for the latest upload batch. The format is "yyyy-mm-dd hh:mm:ss", and it's in the time zone of the Google Ads account. */
   lastUploadDateTime?: string | undefined;
   /** Output only. The name of the conversion action. */
@@ -14745,7 +14746,7 @@ export interface GoogleAdsSearchads360V23Resources__AssetGroupTopCombinationView
 /** A relationship between an ad group criterion and an effective label. An effective label is a label inherited or directly assigned to this ad group criterion. */
 export interface GoogleAdsSearchads360V23Resources__AdGroupCriterionEffectiveLabel {
   /** Output only. The ID of the Customer which owns the effective label. */
-  ownerCustomerId?: string | undefined;
+  ownerCustomerId?: bigint | undefined;
   /** Immutable. The ad group criterion to which the effective label is attached. */
   adGroupCriterion?: string | undefined;
   /** Immutable. The resource name of the ad group criterion effective label. Ad group criterion effective label resource names have the form: `customers/{owner_customer_id}/adGroupCriterionEffectiveLabels/{ad_group_id}~{criterion_id}~{label_id}` */
@@ -14862,7 +14863,7 @@ export interface GoogleAdsSearchads360V23Resources__UserInterest {
   /** Output only. Taxonomy type of the user interest. */
   taxonomyType?: GoogleAdsSearchads360V23Resources__UserInterestTaxonomyTypeEnum | undefined;
   /** Output only. The ID of the user interest. */
-  userInterestId?: string | undefined;
+  userInterestId?: bigint | undefined;
   /** Output only. True if the user interest is launched to all channels and locales. When true, `availabilities` is empty. When false, `availabilities` is populated for user interests that are launched only to specific channels or locales, and is empty if the user interest is not generally available for targeting (for example, deprecated or restricted user interests). */
   launchedToAll?: boolean | undefined;
   /** Output only. The resource name of the user interest. User interest resource names have the form: `customers/{customer_id}/userInterests/{user_interest_id}` */
@@ -14972,13 +14973,13 @@ export interface GoogleAdsSearchads360V23Resources__Conversion {
   /** Output only. Asset field type of the conversion event. */
   assetFieldType?: GoogleAdsSearchads360V23Resources__ConversionAssetFieldTypeEnum | undefined;
   /** Output only. The ID of the conversion */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The quantity of items recorded by the conversion, as determined by the qty url parameter. The advertiser is responsible for dynamically populating the parameter (such as number of items sold in the conversion), otherwise it defaults to 1. */
-  conversionQuantity?: string | undefined;
+  conversionQuantity?: bigint | undefined;
   /** Output only. The original, unchanged revenue associated with the Floodlight event (in the currency of the current report), before Floodlight currency instruction modifications. */
-  floodlightOriginalRevenue?: string | undefined;
+  floodlightOriginalRevenue?: bigint | undefined;
   /** Output only. Search Ads 360 criterion ID. A value of 0 indicates that the criterion is unattributed. */
-  criterionId?: string | undefined;
+  criterionId?: bigint | undefined;
   /** Output only. The Floodlight order ID provided by the advertiser for the conversion. */
   floodlightOrderId?: string | undefined;
   /** Output only. The country (ISO-3166-format) registered for the inventory feed that contains the product clicked on. */
@@ -14988,15 +14989,15 @@ export interface GoogleAdsSearchads360V23Resources__Conversion {
   /** Output only. For offline conversions, this is an ID provided by advertisers. If an advertiser doesn't specify such an ID, Search Ads 360 generates one. For online conversions, this is equal to the id column or the floodlight_order_id column depending on the advertiser's Floodlight instructions. */
   advertiserConversionId?: string | undefined;
   /** Output only. The Search Ads 360 inventory account ID containing the product that was clicked on. Search Ads 360 generates this ID when you link an inventory account in Search Ads 360. */
-  merchantId?: string | undefined;
+  merchantId?: bigint | undefined;
   /** Output only. ID of the asset which was interacted with during the conversion event. */
-  assetId?: string | undefined;
+  assetId?: bigint | undefined;
   /** Output only. The timestamp of the visit that the conversion is attributed to. */
   conversionVisitDateTime?: string | undefined;
   /** Output only. A unique string, for the visit that the conversion is attributed to, that is passed to the landing page as the click id URL parameter. */
   clickId?: string | undefined;
   /** Output only. The Search Ads 360 visit ID that the conversion is attributed to. */
-  visitId?: string | undefined;
+  visitId?: bigint | undefined;
   /** Output only. The timestamp of the conversion event. */
   conversionDateTime?: string | undefined;
   /** Output only. The ID of the product clicked on. */
@@ -15008,9 +15009,9 @@ export interface GoogleAdsSearchads360V23Resources__Conversion {
   /** Output only. The language (ISO-639-1) that has been set for the Merchant Center feed containing data about the product. */
   productLanguageCode?: string | undefined;
   /** Output only. The adjusted revenue in micros for the conversion event. This will always be in the currency of the serving account. */
-  conversionRevenueMicros?: string | undefined;
+  conversionRevenueMicros?: bigint | undefined;
   /** Output only. Ad ID. A value of 0 indicates that the ad is unattributed. */
-  adId?: string | undefined;
+  adId?: bigint | undefined;
   /** Output only. The sales channel of the product that was clicked on: Online or Local. */
   productChannel?: GoogleAdsSearchads360V23Resources__ConversionProductChannelEnum | undefined;
 }
@@ -15073,7 +15074,7 @@ export interface GoogleAdsSearchads360V23Common__Value {
   /** A string. */
   stringValue?: string | undefined;
   /** An int64. */
-  int64Value?: string | undefined;
+  int64Value?: bigint | undefined;
   /** A float. */
   floatValue?: number | undefined;
 }
@@ -15107,7 +15108,7 @@ export interface GoogleAdsSearchads360V23Common__Metrics {
   /** The number estimating how often your ad wasn't the very first ad among the top ads in the search results due to poor Ad Rank. Note: Search rank lost absolute top impression share is reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001. */
   searchRankLostAbsoluteTopImpressionShare?: number | undefined;
   /** Client account cross-sell gross profit is the profit you made from products sold as a result of advertising a different product, minus cost of goods sold (COGS). How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the purchase is a sold product. If these products don't match then this is considered cross-sell. Cross-sell gross profit is the revenue you made from cross-sell attributed to your ads minus the cost of the goods sold. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The shirt is priced $20 and has a cost of goods sold value of $5. The cross-sell gross profit of this order is $15 = $20 - $5. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  clientAccountCrossSellGrossProfitMicros?: string | undefined;
+  clientAccountCrossSellGrossProfitMicros?: bigint | undefined;
   /** The number of clicks you've received on the Search Network divided by the estimated number of clicks you were eligible to receive. Note: Search click share is reported in the range of 0.1 to 1. Any value below 0.1 is reported as 0.0999. */
   searchClickShare?: number | undefined;
   /** Number of menu link clicks on any location surface after a chargeable ad event (click or impression). This measure is coming from Asset based location. */
@@ -15117,13 +15118,13 @@ export interface GoogleAdsSearchads360V23Common__Metrics {
     | GoogleAdsSearchads360V23Common__MetricsHistoricalSearchPredictedCtrEnum
     | undefined;
   /** Lead gross profit is the profit you made from products sold as a result of advertising the same product, minus cost of goods sold (COGS). How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If the advertised and sold products match, then the revenue you made from these sales minus the cost of goods sold is your lead gross profit. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat is priced $10 and has a cost of goods sold value of $3. The lead gross profit of this order is $7 = $10 - $3. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  leadGrossProfitMicros?: string | undefined;
+  leadGrossProfitMicros?: bigint | undefined;
   /** The impressions you've received divided by the estimated number of impressions you were eligible to receive on the Search Network for search terms that matched your keywords exactly (or were close variants of your keyword), regardless of your keyword match types. Note: Search exact match impression share is reported in the range of 0.1 to 1. Any value below 0.1 is reported as 0.0999. */
   searchExactMatchImpressionShare?: number | undefined;
   /** Number of offline phone impressions. */
-  phoneImpressions?: string | undefined;
+  phoneImpressions?: bigint | undefined;
   /** Unique query intent cluster count for client account conversions. */
-  clientAccountConversionsUniqueQueryClusters?: string | undefined;
+  clientAccountConversionsUniqueQueryClusters?: bigint | undefined;
   /** Shows how your historic client account conversions data would look under the attribution model you've currently selected. This only includes conversion actions which include_in_client_account_conversions_metric attribute is set to true. If you use conversion-based bidding, your bid strategies will optimize for these conversions. */
   clientAccountCurrentModelAttributedConversions?: number | undefined;
   /** The sum of conversions by conversion date for biddable conversion types. Can be fractional due to attribution modeling. When this column is selected with date, the values in the date column mean the conversion date. */
@@ -15139,7 +15140,7 @@ export interface GoogleAdsSearchads360V23Common__Metrics {
   /** The estimated percentage of times your ad wasn't the very first ad among the top ads in the search results due to a low budget. Note: Search budget lost absolute top impression share is reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001. */
   searchBudgetLostAbsoluteTopImpressionShare?: number | undefined;
   /** The number of clicks. */
-  clicks?: string | undefined;
+  clicks?: bigint | undefined;
   /** The value of all conversions. */
   allConversionsValue?: number | undefined;
   /** The date of the most recent conversion for this conversion action. The date is in the customer's time zone. */
@@ -15169,13 +15170,13 @@ export interface GoogleAdsSearchads360V23Common__Metrics {
   /** Search Ads 360 units sold is the total number of products sold from orders attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Units sold is the total number of products sold from all orders attributed to your ads. Example: Someone clicked on a Shopping ad for a hat then bought the same hat, a shirt and a jacket. The units sold in this order is 3. This metric is only available if you report conversions with cart data. This metric only includes conversion actions whose `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use `units_sold`. */
   searchAds360UnitsSold?: number | undefined;
   /** Cross-sell cost of goods sold (COGS) is the total cost of products sold as a result of advertising a different product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If these products don't match then this is considered cross-sell. Cross-sell cost of goods sold is the total cost of the products sold that weren't advertised. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value of $5. The cross-sell cost of goods sold for this order is $5. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  crossSellCostOfGoodsSoldMicros?: string | undefined;
+  crossSellCostOfGoodsSoldMicros?: bigint | undefined;
   /** Number of impressions in which the business location was shown or the location was used for targeting. This measure is coming from Asset based location. */
-  eligibleImpressionsFromLocationAssetStoreReach?: string | undefined;
+  eligibleImpressionsFromLocationAssetStoreReach?: bigint | undefined;
   /** The number of cross-device conversions by conversion date. Details for the `by_conversion_date` columns are available at [About the "All conversions" column](https://support.google.com/sa360/answer/9250611) */
   crossDeviceConversionsByConversionDate?: number | undefined;
   /** Cross-sell gross profit is the profit you made from products sold as a result of advertising a different product, minus cost of goods sold (COGS). How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the purchase is a sold product. If these products don't match then this is considered cross-sell. Cross-sell gross profit is the revenue you made from cross-sell attributed to your ads minus the cost of the goods sold. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The shirt is priced $20 and has a cost of goods sold value of $5. The cross-sell gross profit of this order is $15 = $20 - $5. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  crossSellGrossProfitMicros?: string | undefined;
+  crossSellGrossProfitMicros?: bigint | undefined;
   /** The number of times people placed an order at a business after clicking an ad. This metric applies to feed items only. */
   allConversionsFromOrder?: number | undefined;
   /** The conversion custom metrics. */
@@ -15185,7 +15186,7 @@ export interface GoogleAdsSearchads360V23Common__Metrics {
   /** The total cost of all clicks divided by the total number of clicks received. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
   averageCpc?: number | undefined;
   /** A measure of how quickly your page loads after clicks on your mobile ads. The score is a range from 1 to 10, 10 being the fastest. */
-  speedScore?: string | undefined;
+  speedScore?: bigint | undefined;
   /** The value of client account current model attributed conversions divided by the number of the conversions. This only includes conversion actions for which the `include_in_client_account_conversions_metric` attribute is set to `true`. If you use conversion-based bidding, your bid strategies will optimize for these conversions. */
   clientAccountValuePerCurrentModelAttributedConversion?: number | undefined;
   /** Number of driving directions clicks on any location surface after an impression. This measure is coming from Asset based location. This metric only includes client account conversions. */
@@ -15193,7 +15194,7 @@ export interface GoogleAdsSearchads360V23Common__Metrics {
   /** Search Ads 360 average cart size is the average number of products in each order attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Average cart size is the total number of products sold divided by the total number of orders you received. Example: You received 2 orders, the first included 3 products and the second included 2. The average cart size is 2.5 products = (3+2)/2. This metric is only available if you report conversions with cart data. This metric only includes conversion actions whose `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use `average_cart_size`. */
   searchAds360AverageCartSize?: number | undefined;
   /** Revenue is the total amount you made from orders attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Revenue is the total value of all the orders you received attributed to your ads, minus any discount. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order from your website. The hat is priced $10 and the shirt is priced $20. The entire order has a $5 discount. The revenue from this order is $25 = ($10 + $20) - $5. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360 conversions, use `search_ads360_revenue_micros`. */
-  revenueMicros?: string | undefined;
+  revenueMicros?: bigint | undefined;
   /** Orders is the total number of purchase conversions you received attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. If a conversion is attributed to previous interactions with your ads (clicks for text or Shopping ads, views for video ads etc.) it's counted as an order. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order on your website. Even though they bought 2 products, this would count as 1 order. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360 conversions, use `search_ads360_orders`. */
   orders?: number | undefined;
   /** Number of menu link clicks on any location surface after an impression. This measure is coming from Asset based location. This metric only includes client account conversions. */
@@ -15201,19 +15202,19 @@ export interface GoogleAdsSearchads360V23Common__Metrics {
   /** The sum of cross-device conversions value by conversion date. Details for the `by_conversion_date` columns are available at [About the "All conversions" column](https://support.google.com/sa360/answer/9250611) */
   crossDeviceConversionsValueByConversionDate?: number | undefined;
   /** Count of how often your ad has appeared on a search results page or website on the Google Network. */
-  impressions?: string | undefined;
+  impressions?: bigint | undefined;
   /** The value of all conversions divided by the total cost of ad interactions (such as clicks for text ads or views for video ads). */
   allConversionsValuePerCost?: number | undefined;
   /** All lead gross profit is the profit you made from products sold as a result of advertising the same product, minus cost of goods sold (COGS). Includes the amount from the client_account_lead_gross_profit_micros metric, plus lead gross profit from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
-  allLeadGrossProfitMicros?: string | undefined;
+  allLeadGrossProfitMicros?: bigint | undefined;
   /** The value of client account current model attributed conversions. This only includes conversion actions which include_in_client_account_conversions_metric attribute is set to true. If you use conversion-based bidding, your bid strategies will optimize for these conversions. */
   clientAccountCurrentModelAttributedConversionsValue?: number | undefined;
   /** Gross profit is the profit you made from orders attributed to your ads minus the cost of goods sold (COGS). How it works: Gross profit is the revenue you made from sales attributed to your ads minus cost of goods sold. Gross profit calculations only include products that have a cost of goods sold value in Merchant Center. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order from your website. The hat is priced $10 and the shirt is priced $20. The hat has a cost of goods sold value of $3, but the shirt has no cost of goods sold value. Gross profit for this order will only take into account the hat, so it's $7 = $10 - $3. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360 conversions, use `search_ads360_gross_profit_micros`. */
-  grossProfitMicros?: string | undefined;
+  grossProfitMicros?: bigint | undefined;
   /** Lead revenue is the total amount you made from products sold as a result of advertising the same product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If the advertised and sold products match, then the total value you made from the sales of these products is shown under lead revenue. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat is priced $10 and the shirt is priced $20. The lead revenue of this order is $10. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  leadRevenueMicros?: string | undefined;
+  leadRevenueMicros?: bigint | undefined;
   /** The sum of your cost-per-click (CPC) and cost-per-thousand impressions (CPM) costs during this period. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause) for more details. */
-  costMicros?: string | undefined;
+  costMicros?: bigint | undefined;
   /** The average amount you pay per interaction. This amount is the total cost of your ads divided by the total number of interactions. */
   averageCost?: number | undefined;
   /** The number of conversions. This only includes conversion actions which include_in_conversions_metric attribute is set to true. If you use conversion-based bidding, your bid strategies will optimize for these conversions. */
@@ -15227,29 +15228,29 @@ export interface GoogleAdsSearchads360V23Common__Metrics {
   /** The value of all conversions divided by the number of all conversions. */
   valuePerAllConversions?: number | undefined;
   /** Lead cost of goods sold (COGS) is the total cost of products sold as a result of advertising the same product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If the advertised and sold products match, then the cost of these goods is counted under lead cost of goods sold. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value of $5. The lead cost of goods sold for this order is $3. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  leadCostOfGoodsSoldMicros?: string | undefined;
+  leadCostOfGoodsSoldMicros?: bigint | undefined;
   /** The value of client account conversions. This only includes conversion actions which `include_in_client_account_conversions_metric` attribute is set to `true`. If you use conversion-based bidding, your bid strategies will optimize for these conversions. */
   clientAccountConversionsValue?: number | undefined;
   /** Client account lead revenue is the total amount you made from products sold as a result of advertising the same product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If the advertised and sold products match, then the total value you made from the sales of these products is shown under lead revenue. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat is priced $10 and the shirt is priced $20. The lead revenue of this order is $10. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  clientAccountLeadRevenueMicros?: string | undefined;
+  clientAccountLeadRevenueMicros?: bigint | undefined;
   /** Client account lead cost of goods sold (COGS) is the total cost of products sold as a result of advertising the same product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If the advertised and sold products match, then the cost of these goods is counted under lead cost of goods sold. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value of $5. The lead cost of goods sold for this order is $3. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  clientAccountLeadCostOfGoodsSoldMicros?: string | undefined;
+  clientAccountLeadCostOfGoodsSoldMicros?: bigint | undefined;
   /** Client account lead units sold is the total number of products sold as a result of advertising the same product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If the advertised and sold products match, then the total number of these products sold is shown under lead units sold. Example: Someone clicked on a Shopping ad for a hat then bought the same hat, a shirt and a jacket. The lead units sold in this order is 1. This metric is only available if you report conversions with cart data. */
   clientAccountLeadUnitsSold?: number | undefined;
   /** The amount of business visits attributed by the last click model. This metric only includes client account conversions. */
   clientAccountStoreVisitsLastClickModelAttributedConversions?: number | undefined;
   /** Search Ads 360 average order value is the average revenue you made per order attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Average order value is the total revenue from your orders divided by the total number of orders. Example: You received 3 orders which made $10, $15 and $20 worth of revenue. The average order value is $15 = ($10 + $15 + $20)/3. This metric is only available if you report conversions with cart data. This metric only includes conversion actions whose `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use `average_order_value_micros`. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  searchAds360AverageOrderValueMicros?: string | undefined;
+  searchAds360AverageOrderValueMicros?: bigint | undefined;
   /** The impressions you've received among the top ads compared to the estimated number of impressions you were eligible to receive among the top ads. Note: Search top impression share is reported in the range of 0.1 to 1. Any value below 0.1 is reported as 0.0999. Top ads are typically above the top organic results, although they may show below the top organic results on certain queries. */
   searchTopImpressionShare?: number | undefined;
   /** Number of general invalid clicks. These are a subset of your invalid clicks that are detected through routine means of filtration (such as known invalid data-center traffic, bots and spiders or other crawlers, irregular patterns, etc.). You're not charged for them, and they don't affect your account statistics. See [Filtering invalid traffic to ensure quality](https://support.google.com/campaignmanager/answer/6076504). */
-  generalInvalidClicks?: string | undefined;
+  generalInvalidClicks?: bigint | undefined;
   /** All average order value is the average revenue you made per order attributed to your ads. Includes the amount from the average_order_value metric, plus avg. order value from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
-  allAverageOrderValueMicros?: string | undefined;
+  allAverageOrderValueMicros?: bigint | undefined;
   /** Search absolute top impression share is the percentage of your Search ad impressions that are shown in the most prominent Search position. */
   absoluteTopImpressionPercentage?: number | undefined;
   /** Client account lead gross profit is the profit you made from products sold as a result of advertising the same product, minus cost of goods sold (COGS). How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If the advertised and sold products match, then the revenue you made from these sales minus the cost of goods sold is your lead gross profit. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat is priced $10 and has a cost of goods sold value of $3. The lead gross profit of this order is $7 = $10 - $3. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  clientAccountLeadGrossProfitMicros?: string | undefined;
+  clientAccountLeadGrossProfitMicros?: bigint | undefined;
   /** All cross-sell units sold is the total number of products sold as a result of advertising a different product. Includes the amount shown in the client_account_cross_sell_units_sold metric, plus cross-sell units sold from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
   allCrossSellUnitsSold?: number | undefined;
   /** The value of conversions from interactions divided by the number of ad interactions. This only includes conversion actions which `include_in_conversions_metric` attribute is set to `true`. If you use conversion-based bidding, your bid strategies will optimize for these conversions. */
@@ -15263,23 +15264,23 @@ export interface GoogleAdsSearchads360V23Common__Metrics {
   /** The estimated percentage of impressions on the Display Network that your ads didn't receive due to poor Ad Rank. Note: Content rank lost impression share is reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001. */
   contentRankLostImpressionShare?: number | undefined;
   /** Cost of goods sold (COGS) is the total cost of the products you sold in orders attributed to your ads. How it works: You can add a cost of goods sold value to every product in Merchant Center. If you report conversions with cart data, the products you sold are matched with their cost of goods sold value and this can be used to calculate the gross profit you made on each order. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value of $5. The cost of goods sold for this order is $8 = $3 + $5. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360 conversions, use `search_ads360_cost_of_goods_sold_micros`. */
-  costOfGoodsSoldMicros?: string | undefined;
+  costOfGoodsSoldMicros?: bigint | undefined;
   /** Average cost-per-thousand impressions (CPM). This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
   averageCpm?: number | undefined;
   /** Number of offline phone calls. */
-  phoneCalls?: string | undefined;
+  phoneCalls?: bigint | undefined;
   /** Search Ads 360 revenue is the total amount you made from orders attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Revenue is the total value of all the orders you received attributed to your ads, minus any discount. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order from your website. The hat is priced $10 and the shirt is priced $20. The entire order has a $5 discount. The revenue from this order is $25 = ($10 + $20) - $5. This metric is only available if you report conversions with cart data. This metric only includes conversion actions whose `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use `revenue_micros`. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  searchAds360RevenueMicros?: string | undefined;
+  searchAds360RevenueMicros?: bigint | undefined;
   /** The conversion value rule adjustment from all conversions in all conversion categories. */
   allValueAdjustment?: number | undefined;
   /** The sum of conversion values for the conversions included in the "conversions" field. This metric is useful only if you entered a value for your conversion actions. */
   conversionsValue?: number | undefined;
   /** Client account cross-sell cost of goods sold (COGS) is the total cost of products sold as a result of advertising a different product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If these products don't match then this is considered cross-sell. Cross-sell cost of goods sold is the total cost of the products sold that weren't advertised. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value of $5. The cross-sell cost of goods sold for this order is $5. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  clientAccountCrossSellCostOfGoodsSoldMicros?: string | undefined;
+  clientAccountCrossSellCostOfGoodsSoldMicros?: bigint | undefined;
   /** The percentage of your ad impressions that are shown adjacent to the top organic search results. */
   topImpressionPercentage?: number | undefined;
   /** The historical quality score. */
-  historicalQualityScore?: string | undefined;
+  historicalQualityScore?: bigint | undefined;
   /** The value of client account current model attributed conversions divided by the cost of ad interactions. This only includes conversion actions which include_in_client_account_conversions_metric attribute is set to true. If you use conversion-based bidding, your bid strategies will optimize for these conversions. */
   clientAccountCurrentModelAttributedConversionsValuePerCost?: number | undefined;
   /** The cost of ad interactions divided by all conversions. */
@@ -15289,23 +15290,23 @@ export interface GoogleAdsSearchads360V23Common__Metrics {
     | GoogleAdsSearchads360V23Common__MetricsInteractionEventTypesItemEnumList
     | undefined;
   /** All gross profit is the total profit made from orders attributed to your ads minus the cost of goods sold (COGS). Includes the amount from the gross_profit_micros metric, plus gross profit from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
-  allGrossProfitMicros?: string | undefined;
+  allGrossProfitMicros?: bigint | undefined;
   /** The total number of conversions. This includes all conversions regardless of the value of include_in_conversions_metric. When this column is selected with date, the values in date column means the conversion date. Details for the `by_conversion_date` columns are available at [About the "All conversions" column](https://support.google.com/sa360/answer/9250611). */
   allConversionsByConversionDate?: number | undefined;
   /** All cost of goods sold is the total cost of the products you sold in orders attributed to your ads. Includes the amount from the cost_of_goods_sold_micros metric, plus cost of goods sold from all conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
-  allCostOfGoodsSoldMicros?: string | undefined;
+  allCostOfGoodsSoldMicros?: bigint | undefined;
   /** Average order value is the average revenue you made per order attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Average order value is the total revenue from your orders divided by the total number of orders. Example: You received 3 orders which made $10, $15 and $20 worth of revenue. The average order value is $15 = ($10 + $15 + $20)/3. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360 conversions, use `search_ads360_average_order_value_micros`. */
-  averageOrderValueMicros?: string | undefined;
+  averageOrderValueMicros?: bigint | undefined;
   /** Biddable conversions value by conversion date divided by biddable conversions by conversion date. Shows how much, on average, each of the biddable conversions is worth (by conversion date). When this column is selected with date, the values in date column means the conversion date. */
   valuePerConversionsByConversionDate?: number | undefined;
   /** The percentage of clicks filtered out of your total number of clicks (filtered + non-filtered clicks) during the reporting period. */
   invalidClickRate?: number | undefined;
   /** All cross-sell revenue is the total amount you made from products sold as a result of advertising a different product. Includes the amount from the client_account_cross_sell_revenue_micros metric, plus cross-sell revenue from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
-  allCrossSellRevenueMicros?: string | undefined;
+  allCrossSellRevenueMicros?: bigint | undefined;
   /** Number of order clicks on any location surface after a chargeable ad event (click or impression). This measure is coming from Asset based location. */
   allConversionsFromLocationAssetOrder?: number | undefined;
   /** Search Ads 360 cost of goods sold (COGS) is the total cost of the products you sold in orders attributed to your ads. How it works: You can add a cost of goods sold value to every product in Merchant Center. If you report conversions with cart data, the products you sold are matched with their cost of goods sold value and this can be used to calculate the gross profit you made on each order. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value of $5. The cost of goods sold for this order is $8 = $3 + $5. This metric is only available if you report conversions with cart data. This metric only includes conversion actions whose `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use `cost_of_goods_sold_micros`. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  searchAds360CostOfGoodsSoldMicros?: string | undefined;
+  searchAds360CostOfGoodsSoldMicros?: bigint | undefined;
   /** The value of all conversions. When this column is selected with date, the values in date column means the conversion date. Details for the `by_conversion_date` columns are available at [About the "All conversions" column](https://support.google.com/sa360/answer/9250611). */
   allConversionsValueByConversionDate?: number | undefined;
   /** Clicks that Search Ads 360 has successfully recorded and forwarded to an advertiser's landing page. */
@@ -15313,29 +15314,29 @@ export interface GoogleAdsSearchads360V23Common__Metrics {
   /** Gross profit margin is the percentage gross profit you made from orders attributed to your ads, after taking out the cost of goods sold (COGS). How it works: You report conversions with cart data for completed purchases on your website. Gross profit margin is the gross profit you made divided by your total revenue and multiplied by 100%. Gross profit margin calculations only include products that have a cost of goods sold value in Merchant Center. Example: Someone bought a hat and a shirt in an order on your website. The hat is priced $10 and has a cost of goods sold value of $3. The shirt is priced $20 but has no cost of goods sold value. Gross profit margin for this order will only take into account the hat because it has a cost of goods sold value, so it's 70% = ($10 - $3)/$10 x 100%. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. */
   grossProfitMargin?: number | undefined;
   /** Number of clicks Google considers illegitimate and doesn't charge you for. */
-  invalidClicks?: string | undefined;
+  invalidClicks?: bigint | undefined;
   /** The estimated percentage of impressions on the Search Network that your ads didn't receive due to poor Ad Rank. Note: Search rank lost impression share is reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001. */
   searchRankLostImpressionShare?: number | undefined;
   /** All cross-sell cost of goods sold is the total cost of products sold as a result of advertising a different product. Includes the amount from the client_account_cross_sell_cost_of_goods_sold_micros metric, plus cross-sell cost of goods sold from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
-  allCrossSellCostOfGoodsSoldMicros?: string | undefined;
+  allCrossSellCostOfGoodsSoldMicros?: bigint | undefined;
   /** The average Target CPA, or unset if not available (for example, for campaigns that had traffic from portfolio bidding strategies or non-tCPA). */
-  averageTargetCpaMicros?: string | undefined;
+  averageTargetCpaMicros?: bigint | undefined;
   /** The number of interactions. An interaction is the main user action associated with an ad format-clicks for text and shopping ads, views for video ads, and so on. */
-  interactions?: string | undefined;
+  interactions?: bigint | undefined;
   /** The creative historical quality score. */
   historicalCreativeQualityScore?:
     | GoogleAdsSearchads360V23Common__MetricsHistoricalCreativeQualityScoreEnum
     | undefined;
   /** Unique query intent cluster count for clicks. */
-  clicksUniqueQueryClusters?: string | undefined;
+  clicksUniqueQueryClusters?: bigint | undefined;
   /** All gross profit margin is the percentage gross profit you made from orders attributed to your ads, after taking out the cost of goods sold (COGS). This value is between 0.0 and 1.0, where 1.0 means 100%. Includes the amount from the gross_profit_margin metric, plus gross profit margin across all conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
   allGrossProfitMargin?: number | undefined;
   /** Number of phone calls received (`phone_calls`) divided by the number of times your phone number is shown (`phone_impressions`). */
   phoneThroughRate?: number | undefined;
   /** Unique query intent cluster count for impressions. */
-  impressionsUniqueQueryClusters?: string | undefined;
+  impressionsUniqueQueryClusters?: bigint | undefined;
   /** Cross-sell revenue is the total amount you made from products sold as a result of advertising a different product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If these products don't match then this is considered cross-sell. Cross-sell revenue is the total value you made from cross-sell attributed to your ads. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat is priced $10 and the shirt is priced $20. The cross-sell revenue of this order is $20. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  crossSellRevenueMicros?: string | undefined;
+  crossSellRevenueMicros?: bigint | undefined;
   /** Number of call button clicks on any location surface after a chargeable ad event (click or impression). This measure is coming from Asset based location. */
   allConversionsFromLocationAssetClickToCall?: number | undefined;
   /** The average Target ROAS, or unset if not available (for example, for campaigns that had traffic from portfolio bidding strategies or non-tROAS). */
@@ -15361,7 +15362,7 @@ export interface GoogleAdsSearchads360V23Common__Metrics {
   /** All average cart size is the average number of products in each order attributed to your ads. Includes the amount from the average_cart_size metric, plus avg. cart size from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
   allAverageCartSize?: number | undefined;
   /** The number of unique users who saw your ad during the requested time period. This metric cannot be aggregated, and can only be requested for date ranges of 92 days or less. Data is only available for the last 3 years. */
-  uniqueUsers?: string | undefined;
+  uniqueUsers?: bigint | undefined;
   /** An indication of how other advertisers are bidding on similar products. */
   benchmarkAverageMaxCpc?: number | undefined;
   /** The number of times people clicked the "Call" button to call a business during or after clicking an ad. This number doesn't include whether or not calls were connected, or the duration of any calls. This metric applies to feed items only. */
@@ -15377,15 +15378,15 @@ export interface GoogleAdsSearchads360V23Common__Metrics {
   /** The total number of conversions. This includes all conversions regardless of the value of include_in_conversions_metric. */
   allConversions?: number | undefined;
   /** All lead cost of goods sold is the total cost of products sold as a result of advertising the same product. Includes the amount shown in the client_account_lead_cost_of_goods_sold_micros metric, plus lead cost of goods sold from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
-  allLeadCostOfGoodsSoldMicros?: string | undefined;
+  allLeadCostOfGoodsSoldMicros?: bigint | undefined;
   /** All lead revenue is the total amount you made from products sold as a result of advertising the same product. Includes the amount shown in the client_account_lead_revenue_micros metric, plus lead revenue from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
-  allLeadRevenueMicros?: string | undefined;
+  allLeadRevenueMicros?: bigint | undefined;
   /** The number estimating how often your ad didn't show adjacent to the top organic search results due to poor Ad Rank. Note: Search rank lost top impression share is reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001. */
   searchRankLostTopImpressionShare?: number | undefined;
   /** The estimated percent of times that your ad didn't show adjacent to the top organic search results due to a low budget. Note: Search budget lost top impression share is reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001. */
   searchBudgetLostTopImpressionShare?: number | undefined;
   /** Client account cross-sell revenue is the total amount you made from products sold as a result of advertising a different product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If these products don't match then this is considered cross-sell. Cross-sell revenue is the total value you made from cross-sell attributed to your ads. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat is priced $10 and the shirt is priced $20. The cross-sell revenue of this order is $20. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  clientAccountCrossSellRevenueMicros?: string | undefined;
+  clientAccountCrossSellRevenueMicros?: bigint | undefined;
   /** The number of times people clicked a "Get directions" button to navigate to a business after clicking an ad. This metric applies to feed items only. */
   allConversionsFromDirections?: number | undefined;
   /** The number of times that people were taken to a business's URL after clicking an ad. This metric applies to feed items only. */
@@ -15393,17 +15394,17 @@ export interface GoogleAdsSearchads360V23Common__Metrics {
   /** Average biddable conversions (from interaction) per conversion eligible interaction. Shows how often, on average, an ad interaction leads to a biddable conversion. */
   conversionsFromInteractionsRate?: number | undefined;
   /** All cross-sell gross profit is the profit you made from products sold as a result of advertising a different product, minus cost of goods sold (COGS). Includes the amount from the client_account_cross_sell_gross_profit_micros metric, plus cross-sell gross profit from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
-  allCrossSellGrossProfitMicros?: string | undefined;
+  allCrossSellGrossProfitMicros?: bigint | undefined;
   /** The cost of ad interactions divided by current model attributed conversions. This only includes conversion actions which `include_in_conversions_metric` attribute is set to `true`. If you use conversion-based bidding, your bid strategies will optimize for these conversions. */
   costPerCurrentModelAttributedConversion?: number | undefined;
   /** All revenue is the total you made from orders attributed to your ads. Includes the amount from the revenue_micros metric, plus revenue from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
-  allRevenueMicros?: string | undefined;
+  allRevenueMicros?: bigint | undefined;
   /** Conversions from when a customer clicks on an ad on one device, then converts on a different device or browser. Cross-device conversions are already included in `all_conversions`. */
   crossDeviceConversions?: number | undefined;
   /** Number of order clicks on any location surface after an impression. This measure is coming from Asset based location. This metric only includes client account conversions. */
   clientAccountViewThroughConversionsFromLocationAssetOrder?: number | undefined;
   /** The total number of view-through conversions. These happen when a customer sees an image or rich media ad, then later completes a conversion on your site without interacting with (for example, clicking on) another ad. */
-  clientAccountViewThroughConversions?: string | undefined;
+  clientAccountViewThroughConversions?: bigint | undefined;
   /** The raw event conversion metrics. */
   rawEventConversionMetrics?: GoogleAdsSearchads360V23Common__ValueList | undefined;
   /** Units sold is the total number of products sold from orders attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Units sold is the total number of products sold from all orders attributed to your ads. Example: Someone clicked on a Shopping ad for a hat then bought the same hat, a shirt and a jacket. The units sold in this order is 3. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360 conversions, use `search_ads360_units_sold`. */
@@ -15411,7 +15412,7 @@ export interface GoogleAdsSearchads360V23Common__Metrics {
   /** The average quality score. */
   averageQualityScore?: number | undefined;
   /** Search Ads 360 gross profit is the profit you made from orders attributed to your ads minus the cost of goods sold (COGS). How it works: Gross profit is the revenue you made from sales attributed to your ads minus cost of goods sold. Gross profit calculations only include products that have a cost of goods sold value in Merchant Center. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order from your website. The hat is priced $10 and the shirt is priced $20. The hat has a cost of goods sold value of $3, but the shirt has no cost of goods sold value. Gross profit for this order will only take into account the hat, so it's $7 = $10 - $3. This metric is only available if you report conversions with cart data. This metric only includes conversion actions whose `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use `gross_profit_micros`. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  searchAds360GrossProfitMicros?: string | undefined;
+  searchAds360GrossProfitMicros?: bigint | undefined;
   /** The percentage of mobile clicks that go to a mobile-friendly page. */
   mobileFriendlyClicksPercentage?: number | undefined;
   /** The number of client account conversions. This only includes conversion actions which `include_in_client_account_conversions_metric` attribute is set to `true`. If you use conversion-based bidding, your bid strategies will optimize for these conversions. */
@@ -15426,11 +15427,11 @@ export interface GoogleAdsSearchads360V23Common__Metrics {
 /** This report provides a high-level view of search demand at the campaign level by grouping similar search terms into categories and showing their search volume. Historical data is available starting March 2023. */
 export interface GoogleAdsSearchads360V23Resources__CampaignSearchTermInsight {
   /** Output only. The ID of the campaign. */
-  campaignId?: string | undefined;
+  campaignId?: bigint | undefined;
   /** Output only. The resource name of the campaign level search term insight. Campaign level search term insight resource names have the form: `customers/{customer_id}/campaignSearchTermInsights/{campaign_id}~{category_id}` */
   resourceName?: string | undefined;
   /** Output only. The ID of the insight. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The label for the search category. An empty string denotes the catch-all category for search terms that didn't fit into another category. */
   categoryLabel?: string | undefined;
 }
@@ -15453,12 +15454,12 @@ export interface GoogleAdsSearchads360V23Resources__GoogleAdsIdentifier {
 /** The identifier for Data Partner account. */
 export interface GoogleAdsSearchads360V23Resources__DataPartnerIdentifier {
   /** Immutable. The customer ID of the Data partner account. This field is required and should not be empty when creating a new data partner link. It is unable to be modified after the creation of the link. */
-  dataPartnerId?: string | undefined;
+  dataPartnerId?: bigint | undefined;
 }
 /** The identifier for Google Merchant Center account */
 export interface GoogleAdsSearchads360V23Resources__MerchantCenterIdentifier {
   /** Immutable. The customer ID of the Google Merchant Center account. This field is required and should not be empty when creating a new Merchant Center link. It is unable to be modified after the creation of the link. */
-  merchantCenterId?: string | undefined;
+  merchantCenterId?: bigint | undefined;
 }
 /** The identifier for the Advertising Partner Google Ads account. */
 export interface GoogleAdsSearchads360V23Resources__AdvertisingPartnerIdentifier {
@@ -15480,7 +15481,7 @@ export interface GoogleAdsSearchads360V23Resources__ProductLink {
   /** Immutable. Resource name of the product link. ProductLink resource names have the form: ` ` */
   resourceName?: string | undefined;
   /** Output only. The ID of the link. This field is read only. */
-  productLinkId?: string | undefined;
+  productLinkId?: bigint | undefined;
   /** Immutable. Data partner link. */
   dataPartner?: GoogleAdsSearchads360V23Resources__DataPartnerIdentifier | undefined;
   /** Immutable. Google Merchant Center link. */
@@ -15523,7 +15524,7 @@ export interface GoogleAdsSearchads360V23Resources__CombinedAudience {
   /** Immutable. The resource name of the combined audience. Combined audience names have the form: `customers/{customer_id}/combinedAudience/{combined_audience_id}` */
   resourceName?: string | undefined;
   /** Output only. ID of the combined audience. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. Name of the combined audience. It should be unique across all combined audiences. */
   name?: string | undefined;
 }
@@ -15562,7 +15563,7 @@ export interface GoogleAdsSearchads360V23Resources__KeywordPlanCampaignKeyword {
   /** The Keyword Plan campaign to which this negative keyword belongs. */
   keywordPlanCampaign?: string | undefined;
   /** Output only. The ID of the Keyword Plan negative keyword. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Immutable. The resource name of the Keyword Plan Campaign keyword. KeywordPlanCampaignKeyword resource names have the form: `customers/{customer_id}/keywordPlanCampaignKeywords/{kp_campaign_keyword_id}` */
   resourceName?: string | undefined;
   /** The keyword text. */
@@ -15586,7 +15587,7 @@ export interface GoogleAdsSearchads360V23Resources__LifeEvent {
   /** Output only. Availability information of the life event. */
   availabilities?: GoogleAdsSearchads360V23Common__CriterionCategoryAvailabilityList | undefined;
   /** Output only. The ID of the life event. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The parent of the life_event. */
   parent?: string | undefined;
   /** Output only. The name of the life event, for example,"Recently Moved" */
@@ -15630,7 +15631,7 @@ export interface GoogleAdsSearchads360V23Resources__GeographicView {
   /** Output only. Type of the geo targeting of the campaign. */
   locationType?: GoogleAdsSearchads360V23Resources__GeographicViewLocationTypeEnum | undefined;
   /** Output only. Criterion Id for the country. */
-  countryCriterionId?: string | undefined;
+  countryCriterionId?: bigint | undefined;
 }
 /** Localization for the product category. */
 export interface GoogleAdsSearchads360V23Resources_ProductCategoryConstant_ProductCategoryLocalization {
@@ -15671,7 +15672,7 @@ export interface GoogleAdsSearchads360V23Resources__ProductCategoryConstant {
   /** Output only. State of the product category. */
   state?: GoogleAdsSearchads360V23Resources__ProductCategoryConstantStateEnum | undefined;
   /** Output only. The ID of the product category. This ID is equivalent to the google_product_category ID as described in this article: https://support.google.com/merchants/answer/6324436. */
-  categoryId?: string | undefined;
+  categoryId?: bigint | undefined;
 }
 /** A view providing performance data for placements explicitly targeted in your ad groups. */
 export interface GoogleAdsSearchads360V23Resources__ManagedPlacementView {
@@ -15829,7 +15830,7 @@ export interface GoogleAdsSearchads360V23Resources__OperatingSystemVersionConsta
   /** Output only. Name of the operating system. */
   name?: string | undefined;
   /** Output only. The ID of the operating system version. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The OS Major Version number. */
   osMajorVersion?: number | undefined;
 }
@@ -16115,7 +16116,7 @@ export interface GoogleAdsSearchads360V23Common__Segments {
   /** The listing associated with a listing impression, click or conversion. */
   verticalAdsListing?: string | undefined;
   /** The class of the hotel. Generally in the range of 1 to 5 stars, but fully customizable in the hotel feed. */
-  verticalAdsHotelClass?: string | undefined;
+  verticalAdsHotelClass?: bigint | undefined;
   /** Resource name of the ad group criterion that represents webpage criterion. */
   webpage?: string | undefined;
   /** Date to which metrics apply. yyyy-MM-dd format, for example, 2018-04-17. */
@@ -16165,13 +16166,13 @@ export interface GoogleAdsSearchads360V23Common__Segments {
   /** Resource name of the geo target constant that represents a region. */
   geoTargetRegion?: string | undefined;
   /** Integer value specifying the user rating of the vertical ads listing as a number from 1 to 5, where 5 is the best. The value will always be within this range. */
-  verticalAdsListingUserRating?: string | undefined;
+  verticalAdsListingUserRating?: bigint | undefined;
   /** Type (level 3) of the product sold. */
   productSoldTypeL3?: string | undefined;
   /** Resource name of the language constant for the language of the product. */
   productLanguage?: string | undefined;
   /** Aggregator ID of the product. */
-  productAggregatorId?: string | undefined;
+  productAggregatorId?: bigint | undefined;
   /** Resource name of the geo target constant that represents a county. */
   geoTargetCounty?: string | undefined;
   /** Custom attribute 1 of the product. */
@@ -16181,7 +16182,7 @@ export interface GoogleAdsSearchads360V23Common__Segments {
   /** The city where the vertical ads listing is located. */
   verticalAdsListingCity?: string | undefined;
   /** A specific partner account within a Partner Center (for example, Hotel Center) that supplies inventory feed data for Vertical Ads. */
-  verticalAdsPartnerAccount?: string | undefined;
+  verticalAdsPartnerAccount?: bigint | undefined;
   /** Store ID of the product. */
   productStoreId?: string | undefined;
   /** The name of the venue for the vertical ads listing, for example, the venue for a concert event. */
@@ -16191,7 +16192,7 @@ export interface GoogleAdsSearchads360V23Common__Segments {
   /** Bidding category (level 3) of the product sold. */
   productSoldBiddingCategoryLevel3?: string | undefined;
   /** Merchant ID of the product. */
-  productMerchantId?: string | undefined;
+  productMerchantId?: bigint | undefined;
   /** Resource name of the geo target constant that represents a district. */
   geoTargetDistrict?: string | undefined;
   /** Week as defined as Monday through Sunday, and represented by the date of Monday. Formatted as yyyy-MM-dd. */
@@ -16292,7 +16293,7 @@ export interface GoogleAdsSearchads360V23Resources__LanguageConstant {
   /** Output only. The resource name of the language constant. Language constant resource names have the form: `languageConstants/{criterion_id}` */
   resourceName?: string | undefined;
   /** Output only. The ID of the language constant. */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Resources__AndroidPrivacySharedKeyGoogleCampaignAndroidPrivacyInteractionTypeEnum =
   | "UNSPECIFIED"
@@ -16305,7 +16306,7 @@ export interface GoogleAdsSearchads360V23Resources__AndroidPrivacySharedKeyGoogl
   /** Output only. 128 bit hex string of the encoded shared campaign key, including a '0x' prefix. This key can be used to do a bitwise OR operator with the aggregate conversion key to create a full aggregation key to retrieve the Aggregate API Report in Android Privacy Sandbox. */
   sharedCampaignKey?: string | undefined;
   /** Output only. The campaign ID used in the share key encoding. */
-  campaignId?: string | undefined;
+  campaignId?: bigint | undefined;
   /** Output only. The resource name of the Android privacy shared key. Android privacy shared key resource names have the form: `customers/{customer_id}/androidPrivacySharedKeyGoogleCampaigns/{campaign_id}~{android_privacy_interaction_type}~{android_privacy_interaction_date(yyyy-mm-dd)}` */
   resourceName?: string | undefined;
   /** Output only. The interaction type enum used in the share key encoding. */
@@ -16333,7 +16334,7 @@ export interface GoogleAdsSearchads360V23Resources__OfflineConversionUploadClien
   /** Output only. Summary of history stats by last N jobs. */
   jobSummaries?: GoogleAdsSearchads360V23Resources__OfflineConversionSummaryList | undefined;
   /** Output only. Total count of pending uploaded events. */
-  pendingEventCount?: string | undefined;
+  pendingEventCount?: bigint | undefined;
   /** Output only. Date for the latest upload batch. The format is "yyyy-mm-dd hh:mm:ss", and it's in the time zone of the Google Ads account. */
   lastUploadDateTime?: string | undefined;
   /** Output only. The ratio of total pending events to total events. */
@@ -16347,7 +16348,7 @@ export interface GoogleAdsSearchads360V23Resources__OfflineConversionUploadClien
     | GoogleAdsSearchads360V23Resources__OfflineConversionUploadClientSummaryStatusEnum
     | undefined;
   /** Output only. Total count of successful uploaded events. */
-  successfulEventCount?: string | undefined;
+  successfulEventCount?: bigint | undefined;
   /** Output only. Details for each error code. Alerts are generated from most recent calendar day with upload stats. */
   alerts?: GoogleAdsSearchads360V23Resources__OfflineConversionAlertList | undefined;
   /** Output only. The resource name of the offline conversion upload summary at customer level. Offline conversion upload client summary resource names have the form: `customers/{customer_id}/offlineConversionUploadClientSummaries/{client}` */
@@ -16355,7 +16356,7 @@ export interface GoogleAdsSearchads360V23Resources__OfflineConversionUploadClien
   /** Output only. Successful rate. */
   successRate?: number | undefined;
   /** Output only. Total count of uploaded events. */
-  totalEventCount?: string | undefined;
+  totalEventCount?: bigint | undefined;
   /** Output only. Summary of history stats by last N days. */
   dailySummaries?: GoogleAdsSearchads360V23Resources__OfflineConversionSummaryList | undefined;
 }
@@ -16371,7 +16372,7 @@ export interface GoogleAdsSearchads360V23Resources__HotelReconciliation {
   /** Output only. The resource name for the Campaign associated with the conversion. */
   campaign?: string | undefined;
   /** Output only. Identifier for the Hotel Center account which provides the rates for the Hotel campaign. */
-  hotelCenterId?: string | undefined;
+  hotelCenterId?: bigint | undefined;
   /** Immutable. The resource name of the hotel reconciliation. Hotel reconciliation resource names have the form: `customers/{customer_id}/hotelReconciliations/{commission_id}` */
   resourceName?: string | undefined;
   /** Output only. The order ID is the identifier for this booking as provided in the 'transaction_id' parameter of the conversion tracking tag. */
@@ -16383,7 +16384,7 @@ export interface GoogleAdsSearchads360V23Resources__HotelReconciliation {
   /** Output only. Unique identifier for the booked property, as provided in the Hotel Center feed. The hotel ID comes from the 'ID' parameter of the conversion tracking tag. */
   hotelId?: string | undefined;
   /** Required. Output only. Reconciled value is the final value of a booking as paid by the guest. If original booking value changes for any reason, such as itinerary changes or room upsells, the reconciled value should be the full final amount collected. If a booking is canceled, the reconciled value should include the value of any cancellation fees or non-refundable nights charged. Value is in millionths of the base unit currency. For example, $12.35 would be represented as 12350000. Currency unit is in the default customer currency. */
-  reconciledValueMicros?: string | undefined;
+  reconciledValueMicros?: bigint | undefined;
   /** Required. Output only. The commission ID is Google's ID for this booking. Every booking event is assigned a Commission ID to help you match it to a guest stay. */
   commissionId?: string | undefined;
   /** Required. Output only. Current status of a booking with regards to reconciliation and billing. Bookings should be reconciled within 45 days after the check-out date. Any booking not reconciled within 45 days will be billed at its original value. */
@@ -16416,19 +16417,19 @@ export type GoogleAdsSearchads360V23Resources__BiddingStrategySimulationModifica
 /** Projected metrics for a specific target CPA amount. */
 export interface GoogleAdsSearchads360V23Common__TargetCpaSimulationPoint {
   /** Projected number of clicks. */
-  clicks?: string | undefined;
+  clicks?: bigint | undefined;
   /** The simulated scaling modifier upon which projected metrics are based. All CPA targets relevant to the simulated entity are scaled by this modifier. */
   targetCpaScalingModifier?: number | undefined;
   /** Projected number of impressions. */
-  impressions?: string | undefined;
+  impressions?: bigint | undefined;
   /** Projected number of biddable conversions. */
   biddableConversions?: number | undefined;
   /** Projected required daily budget that the advertiser must set in order to receive the estimated traffic, in micros of advertiser currency. */
-  requiredBudgetAmountMicros?: string | undefined;
+  requiredBudgetAmountMicros?: bigint | undefined;
   /** The simulated target CPA upon which projected metrics are based. */
-  targetCpaMicros?: string | undefined;
+  targetCpaMicros?: bigint | undefined;
   /** Projected number of interactions. Only discovery advertising channel type supports this field. */
-  interactions?: string | undefined;
+  interactions?: bigint | undefined;
   /** Projected total value of biddable conversions. */
   biddableConversionsValue?: number | undefined;
   /** Projected number of app installs. */
@@ -16436,9 +16437,9 @@ export interface GoogleAdsSearchads360V23Common__TargetCpaSimulationPoint {
   /** Projected number of in-app actions. */
   inAppActions?: number | undefined;
   /** Projected cost in micros. */
-  costMicros?: string | undefined;
+  costMicros?: bigint | undefined;
   /** Projected number of top slot impressions. Only search advertising channel type supports this field. */
-  topSlotImpressions?: string | undefined;
+  topSlotImpressions?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Common__TargetCpaSimulationPointList_ =
   Array<GoogleAdsSearchads360V23Common__TargetCpaSimulationPoint>;
@@ -16452,17 +16453,17 @@ export interface GoogleAdsSearchads360V23Common__TargetRoasSimulationPoint {
   /** The simulated target ROAS upon which projected metrics are based. */
   targetRoas?: number | undefined;
   /** Projected required daily budget that the advertiser must set in order to receive the estimated traffic, in micros of advertiser currency. */
-  requiredBudgetAmountMicros?: string | undefined;
+  requiredBudgetAmountMicros?: bigint | undefined;
   /** Projected cost in micros. */
-  costMicros?: string | undefined;
+  costMicros?: bigint | undefined;
   /** Projected total value of biddable conversions. */
   biddableConversionsValue?: number | undefined;
   /** Projected number of clicks. */
-  clicks?: string | undefined;
+  clicks?: bigint | undefined;
   /** Projected number of top slot impressions. Only Search advertising channel type supports this field. */
-  topSlotImpressions?: string | undefined;
+  topSlotImpressions?: bigint | undefined;
   /** Projected number of impressions. */
-  impressions?: string | undefined;
+  impressions?: bigint | undefined;
   /** Projected number of biddable conversions. */
   biddableConversions?: number | undefined;
 }
@@ -16476,7 +16477,7 @@ export interface GoogleAdsSearchads360V23Common__TargetRoasSimulationPointList {
 /** A bidding strategy simulation. Supported combinations of simulation type and simulation modification method are detailed below respectively. 1. TARGET_CPA - UNIFORM 2. TARGET_ROAS - UNIFORM */
 export interface GoogleAdsSearchads360V23Resources__BiddingStrategySimulation {
   /** Output only. Bidding strategy shared set id of the simulation. */
-  biddingStrategyId?: string | undefined;
+  biddingStrategyId?: bigint | undefined;
   /** Output only. The field that the simulation modifies. */
   type?: GoogleAdsSearchads360V23Resources__BiddingStrategySimulationTypeEnum | undefined;
   /** Output only. How the simulation modifies the field. */
@@ -16537,7 +16538,7 @@ export interface GoogleAdsSearchads360V23Resources__MediaImage {
 /** Encapsulates a Video. */
 export interface GoogleAdsSearchads360V23Resources__MediaVideo {
   /** Output only. The duration of the Video in milliseconds. */
-  adDurationMillis?: string | undefined;
+  adDurationMillis?: bigint | undefined;
   /** Immutable. The YouTube video ID (as seen in YouTube URLs). Adding prefix "https://www.youtube.com/watch?v=" to this ID will get the YouTube streaming URL for this video. */
   youtubeVideoId?: string | undefined;
   /** Output only. The Industry Standard Commercial Identifier code for this video, used mainly for television commercials. */
@@ -16548,7 +16549,7 @@ export interface GoogleAdsSearchads360V23Resources__MediaVideo {
 /** Encapsulates an Audio. */
 export interface GoogleAdsSearchads360V23Resources__MediaAudio {
   /** Output only. The duration of the Audio in milliseconds. */
-  adDurationMillis?: string | undefined;
+  adDurationMillis?: bigint | undefined;
 }
 /** A media file. */
 export interface GoogleAdsSearchads360V23Resources__MediaFile {
@@ -16561,9 +16562,9 @@ export interface GoogleAdsSearchads360V23Resources__MediaFile {
   /** Immutable. A ZIP archive media the content of which contains HTML5 assets. */
   mediaBundle?: GoogleAdsSearchads360V23Resources__MediaBundle | undefined;
   /** Output only. The ID of the media file. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The size of the media file in bytes. */
-  fileSize?: string | undefined;
+  fileSize?: bigint | undefined;
   /** Immutable. The name of the media file. The name can be used by clients to help identify previously uploaded media. */
   name?: string | undefined;
   /** Immutable. Encapsulates an Image. */
@@ -16587,7 +16588,7 @@ export interface GoogleAdsSearchads360V23Resources__PhoneCallDetails {
   /** Output only. URL to the call recording audio file. */
   callRecordingUrl?: string | undefined;
   /** Output only. The duration (in milliseconds) of the phone call (end to end). */
-  callDurationMillis?: string | undefined;
+  callDurationMillis?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Resources__LocalServicesLeadConversationConversationChannelEnum =
   | "UNSPECIFIED"
@@ -16611,7 +16612,7 @@ export interface GoogleAdsSearchads360V23Resources__LocalServicesLeadConversatio
   /** Output only. The resource name of the local services lead conversation data. Local Services Lead Conversation resource name have the form `customers/{customer_id}/localServicesLeadConversation/{local_services_lead_conversation_id}` */
   resourceName?: string | undefined;
   /** Output only. ID of this Lead Conversation. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The date time at which lead conversation was created by Local Services Ads. The format is "YYYY-MM-DD HH:MM:SS" in the Google Ads account's timezone. Examples: "2018-03-05 09:15:00" or "2018-02-01 14:34:30" */
   eventDateTime?: string | undefined;
   /** Output only. Details of message conversation in case of EMAIL, MESSAGE or SMS. */
@@ -16630,7 +16631,7 @@ export interface GoogleAdsSearchads360V23Resources__LocalServicesLeadConversatio
 /** The identifier for Hotel account. */
 export interface GoogleAdsSearchads360V23Resources__HotelCenterLinkInvitationIdentifier {
   /** Output only. The hotel center id of the hotel account. This field is read only */
-  hotelCenterId?: string | undefined;
+  hotelCenterId?: bigint | undefined;
 }
 /** The identifier for the Advertising Partner Google Ads account. */
 export interface GoogleAdsSearchads360V23Resources__AdvertisingPartnerLinkInvitationIdentifier {
@@ -16657,7 +16658,7 @@ export type GoogleAdsSearchads360V23Resources__ProductLinkInvitationTypeEnum =
 /** The identifier for Merchant Center Account. */
 export interface GoogleAdsSearchads360V23Resources__MerchantCenterLinkInvitationIdentifier {
   /** Output only. The Merchant Center id of the Merchant account. This field is read only */
-  merchantCenterId?: string | undefined;
+  merchantCenterId?: bigint | undefined;
 }
 /** Represents an invitation for data sharing connection between a Google Ads account and another account. */
 export interface GoogleAdsSearchads360V23Resources__ProductLinkInvitation {
@@ -16674,7 +16675,7 @@ export interface GoogleAdsSearchads360V23Resources__ProductLinkInvitation {
   /** Immutable. The resource name of a product link invitation. Product link invitation resource names have the form: `customers/{customer_id}/productLinkInvitations/{product_link_invitation_id}` */
   resourceName?: string | undefined;
   /** Output only. The ID of the product link invitation. This field is read only. */
-  productLinkInvitationId?: string | undefined;
+  productLinkInvitationId?: bigint | undefined;
   /** Output only. Merchant Center link invitation. */
   merchantCenter?:
     | GoogleAdsSearchads360V23Resources__MerchantCenterLinkInvitationIdentifier
@@ -16847,7 +16848,7 @@ export interface GoogleAdsSearchads360V23Resources__LeadFormSubmissionData {
 /** A carrier criterion that can be used in campaign targeting. */
 export interface GoogleAdsSearchads360V23Resources__CarrierConstant {
   /** Output only. The ID of the carrier criterion. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The full name of the carrier in English. */
   name?: string | undefined;
   /** Output only. The country code of the country where the carrier is located, for example, "AR", "FR", etc. */
@@ -16858,12 +16859,12 @@ export interface GoogleAdsSearchads360V23Resources__CarrierConstant {
 /** An automated bid strategy that sets bids to help get as many conversions as possible at the target cost-per-acquisition (CPA) you set. */
 export interface GoogleAdsSearchads360V23Resources_AccessibleBiddingStrategy_TargetCpa {
   /** Output only. Average CPA target. This target should be greater than or equal to minimum billable unit based on the currency for the account. */
-  targetCpaMicros?: string | undefined;
+  targetCpaMicros?: bigint | undefined;
 }
 /** An automated bidding strategy to help get the most conversions for your campaigns while spending your budget. */
 export interface GoogleAdsSearchads360V23Resources_AccessibleBiddingStrategy_MaximizeConversions {
   /** Output only. The target cost per acquisition (CPA) option. This is the average amount that you would like to spend per acquisition. */
-  targetCpaMicros?: string | undefined;
+  targetCpaMicros?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Resources_AccessibleBiddingStrategy_TargetImpressionShareLocationEnum =
   | "UNSPECIFIED"
@@ -16874,13 +16875,13 @@ export type GoogleAdsSearchads360V23Resources_AccessibleBiddingStrategy_TargetIm
 /** An automated bidding strategy that sets bids so that a certain percentage of search ads are shown at the top of the first page (or other targeted location). */
 export interface GoogleAdsSearchads360V23Resources_AccessibleBiddingStrategy_TargetImpressionShare {
   /** The chosen fraction of ads to be shown in the targeted location in micros. For example, 1% equals 10,000. */
-  locationFractionMicros?: string | undefined;
+  locationFractionMicros?: bigint | undefined;
   /** Output only. The targeted location on the search results page. */
   location?:
     | GoogleAdsSearchads360V23Resources_AccessibleBiddingStrategy_TargetImpressionShareLocationEnum
     | undefined;
   /** Output only. The highest CPC bid the automated bidding system is permitted to specify. This is a required field entered by the advertiser that sets the ceiling and specified in local micros. */
-  cpcBidCeilingMicros?: string | undefined;
+  cpcBidCeilingMicros?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Resources__AccessibleBiddingStrategyTypeEnum =
   | "UNSPECIFIED"
@@ -16916,9 +16917,9 @@ export interface GoogleAdsSearchads360V23Resources_AccessibleBiddingStrategy_Tar
 /** An automated bid strategy that sets your bids to help get as many clicks as possible within your budget. */
 export interface GoogleAdsSearchads360V23Resources_AccessibleBiddingStrategy_TargetSpend {
   /** Output only. The spend target under which to maximize clicks. A TargetSpend bidder will attempt to spend the smaller of this value or the natural throttling spend amount. If not specified, the budget is used as the spend target. This field is deprecated and should no longer be used. See https://ads-developers.googleblog.com/2020/05/reminder-about-sunset-creation-of.html for details. */
-  targetSpendMicros?: string | undefined;
+  targetSpendMicros?: bigint | undefined;
   /** Output only. Maximum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. */
-  cpcBidCeilingMicros?: string | undefined;
+  cpcBidCeilingMicros?: bigint | undefined;
 }
 /** Represents a view of BiddingStrategies owned by and shared with the customer. In contrast to BiddingStrategy, this resource includes strategies owned by managers of the customer and shared with this customer - in addition to strategies owned by this customer. This resource does not provide metrics and only exposes a limited subset of the BiddingStrategy attributes. */
 export interface GoogleAdsSearchads360V23Resources__AccessibleBiddingStrategy {
@@ -16945,9 +16946,9 @@ export interface GoogleAdsSearchads360V23Resources__AccessibleBiddingStrategy {
     | GoogleAdsSearchads360V23Resources_AccessibleBiddingStrategy_MaximizeConversionValue
     | undefined;
   /** Output only. The ID of the Customer which owns the bidding strategy. */
-  ownerCustomerId?: string | undefined;
+  ownerCustomerId?: bigint | undefined;
   /** Output only. The ID of the bidding strategy. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. A bidding strategy that helps you maximize revenue while averaging a specific target Return On Ad Spend (ROAS). */
   targetRoas?: GoogleAdsSearchads360V23Resources_AccessibleBiddingStrategy_TargetRoas | undefined;
   /** Output only. A bid strategy that sets your bids to help get as many clicks as possible within your budget. */
@@ -16991,7 +16992,7 @@ export interface GoogleAdsSearchads360V23Resources__AdGroupAdEffectiveLabel {
   /** Immutable. The ad group ad to which the effective label is attached. */
   adGroupAd?: string | undefined;
   /** Output only. The ID of the Customer which owns the effective label. */
-  ownerCustomerId?: string | undefined;
+  ownerCustomerId?: bigint | undefined;
   /** Immutable. The resource name of the ad group ad effective label. Ad group ad effective label resource names have the form: `customers/{owner_customer_id}/adGroupAdEffectiveLabels/{ad_group_id}~{ad_id}~{label_id}` */
   resourceName?: string | undefined;
   /** Immutable. The effective label assigned to the ad group ad. */
@@ -17028,7 +17029,7 @@ export interface GoogleAdsSearchads360V23Resources__KeywordPlan {
   /** The name of the keyword plan. This field is required and should not be empty when creating new keyword plans. */
   name?: string | undefined;
   /** Output only. The ID of the keyword plan. */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Resources__ChangeStatusResourceStatusEnum =
   | "UNSPECIFIED"
@@ -17154,13 +17155,13 @@ export type GoogleAdsSearchads360V23Resources__VisitAssetFieldTypeEnum =
 /** A visit. */
 export interface GoogleAdsSearchads360V23Resources__Visit {
   /** Output only. The ID of the visit. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The sales channel of the product that was clicked on: Online or Local. */
   productChannel?: GoogleAdsSearchads360V23Resources__VisitProductChannelEnum | undefined;
   /** Output only. The Search Ads 360 inventory account ID containing the product that was clicked on. Search Ads 360 generates this ID when you link an inventory account in Search Ads 360. */
-  merchantId?: string | undefined;
+  merchantId?: bigint | undefined;
   /** Output only. Ad ID. A value of 0 indicates that the ad is unattributed. */
-  adId?: string | undefined;
+  adId?: bigint | undefined;
   /** Output only. The ID of the product clicked on. */
   productId?: string | undefined;
   /** Output only. The resource name of the visit. Visit resource names have the form: `customers/{customer_id}/visits/{ad_group_id}~{criterion_id}~{ds_visit_id}` */
@@ -17170,11 +17171,11 @@ export interface GoogleAdsSearchads360V23Resources__Visit {
   /** Output only. The country (ISO-3166 format) registered for the inventory feed that contains the product clicked on. */
   productCountryCode?: string | undefined;
   /** Output only. Search Ads 360 keyword ID. A value of 0 indicates that the keyword is unattributed. */
-  criterionId?: string | undefined;
+  criterionId?: bigint | undefined;
   /** Output only. A unique string for each visit that is passed to the landing page as the click id URL parameter. */
   clickId?: string | undefined;
   /** Output only. ID of the asset which was interacted with during the visit event. */
-  assetId?: string | undefined;
+  assetId?: bigint | undefined;
   /** Output only. Asset field type of the visit event. */
   assetFieldType?: GoogleAdsSearchads360V23Resources__VisitAssetFieldTypeEnum | undefined;
   /** Output only. The store in the Local Inventory Ad that was clicked on. This should match the store IDs used in your local products feed. */
@@ -17271,7 +17272,7 @@ export type GoogleAdsSearchads360V23Resources__InsuranceVerificationArtifactReje
 /** specific to a local services insurance. */
 export interface GoogleAdsSearchads360V23Resources__InsuranceVerificationArtifact {
   /** Output only. Insurance amount. This is measured in "micros" of the currency mentioned in the insurance document. */
-  amountMicros?: string | undefined;
+  amountMicros?: bigint | undefined;
   /** Output only. The timestamp when this insurance expires. The format is "YYYY-MM-DD HH:MM:SS" in the Google Ads account's timezone. Examples: "2018-03-05 09:15:00" or "2018-02-01 14:34:30" */
   expirationDateTime?: string | undefined;
   /** Output only. Insurance document's rejection reason. */
@@ -17331,7 +17332,7 @@ export type GoogleAdsSearchads360V23Resources__LocalServicesVerificationArtifact
 /** A local services verification resource. */
 export interface GoogleAdsSearchads360V23Resources__LocalServicesVerificationArtifact {
   /** Output only. The ID of the verification artifact. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Immutable. The resource name of the Local Services Verification. Local Services Verification resource names have the form: `customers/{customer_id}/localServicesVerificationArtifacts/{verification_artifact_id}` */
   resourceName?: string | undefined;
   /** Output only. The status of the verification artifact. */
@@ -17392,7 +17393,7 @@ export type GoogleAdsSearchads360V23Resources__ThirdPartyAppAnalyticsLinkIdentif
 /** The identifiers of a Third Party App Analytics Link. */
 export interface GoogleAdsSearchads360V23Resources__ThirdPartyAppAnalyticsLinkIdentifier {
   /** Immutable. The ID of the app analytics provider. This field should not be empty when creating a new third party app analytics link. It is unable to be modified after the creation of the link. */
-  appAnalyticsProviderId?: string | undefined;
+  appAnalyticsProviderId?: bigint | undefined;
   /** Immutable. A string that uniquely identifies a mobile application from which the data was collected to the Google Ads API. For iOS, the ID string is the 9 digit string that appears at the end of an App Store URL (for example, "422689480" for "Gmail" whose App Store link is https://apps.apple.com/us/app/gmail-email-by-google/id422689480). For Android, the ID string is the application's package name (for example, "com.google.android.gm" for "Gmail" given Google Play link https://play.google.com/store/apps/details?id=com.google.android.gm) This field should not be empty when creating a new third party app analytics link. It is unable to be modified after the creation of the link. */
   appId?: string | undefined;
   /** Immutable. The vendor of the app. This field should not be empty when creating a new third party app analytics link. It is unable to be modified after the creation of the link. */
@@ -17420,7 +17421,7 @@ export interface GoogleAdsSearchads360V23Resources__AccountLink {
     | GoogleAdsSearchads360V23Resources__ThirdPartyAppAnalyticsLinkIdentifier
     | undefined;
   /** Output only. The ID of the link. This field is read only. */
-  accountLinkId?: string | undefined;
+  accountLinkId?: bigint | undefined;
   /** Output only. The type of the linked account. */
   type?: GoogleAdsSearchads360V23Resources__AccountLinkTypeEnum | undefined;
   /** The status of the link. */
@@ -17437,7 +17438,7 @@ export interface GoogleAdsSearchads360V23Resources__TopicConstant {
   /** Output only. The resource name of the topic constant. topic constant resource names have the form: `topicConstants/{topic_id}` */
   resourceName?: string | undefined;
   /** Output only. The ID of the topic. */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 /** An asset group product group view. */
 export interface GoogleAdsSearchads360V23Resources__AssetGroupProductGroupView {
@@ -17460,7 +17461,7 @@ export interface GoogleAdsSearchads360V23Resources__GeoTargetConstant {
   /** Output only. The resource name of the parent geo target constant. Geo target constant resource names have the form: `geoTargetConstants/{parent_geo_target_constant_id}` */
   parentGeoTarget?: string | undefined;
   /** Output only. The ID of the geo target constant. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The ISO-3166-1 alpha-2 country code that is associated with the target. */
   countryCode?: string | undefined;
   /** Output only. The fully qualified English name, consisting of the target's name and that of its parent and country. */
@@ -17539,9 +17540,9 @@ export interface GoogleAdsSearchads360V23Resources__AccountBudgetProposal {
     | GoogleAdsSearchads360V23Resources__AccountBudgetProposalProposedSpendingLimitTypeEnum
     | undefined;
   /** Immutable. The proposed spending limit in micros. One million is equivalent to one unit. */
-  proposedSpendingLimitMicros?: string | undefined;
+  proposedSpendingLimitMicros?: bigint | undefined;
   /** Output only. The ID of the proposal. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Immutable. The proposed end date time as a well-defined type, for example, FOREVER. */
   proposedEndTimeType?:
     | GoogleAdsSearchads360V23Resources__AccountBudgetProposalProposedEndTimeTypeEnum
@@ -17577,16 +17578,16 @@ export interface GoogleAdsSearchads360V23Resources__AccountBudgetProposal {
   /** Output only. The date time when this account-level budget was approved, if applicable. */
   approvalDateTime?: string | undefined;
   /** Output only. The approved spending limit in micros. One million is equivalent to one unit. */
-  approvedSpendingLimitMicros?: string | undefined;
+  approvedSpendingLimitMicros?: bigint | undefined;
   /** Immutable. The resource name of the billing setup associated with this proposal. */
   billingSetup?: string | undefined;
 }
 /** A Keyword Planner ad group. Max number of keyword plan ad groups per plan: 200. */
 export interface GoogleAdsSearchads360V23Resources__KeywordPlanAdGroup {
   /** A default ad group max cpc bid in micros in account currency for all biddable keywords under the keyword plan ad group. If not set, will inherit from parent campaign. */
-  cpcBidMicros?: string | undefined;
+  cpcBidMicros?: bigint | undefined;
   /** Output only. The ID of the keyword plan ad group. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Immutable. The resource name of the Keyword Planner ad group. KeywordPlanAdGroup resource names have the form: `customers/{customer_id}/keywordPlanAdGroups/{kp_ad_group_id}` */
   resourceName?: string | undefined;
   /** The name of the keyword plan ad group. This field is required and should not be empty when creating keyword plan ad group. */
@@ -17606,7 +17607,7 @@ export interface GoogleAdsSearchads360V23Resources__CustomerUserAccess {
   /** Output only. The email address of the inviter user. Read only field */
   inviterUserEmailAddress?: string | undefined;
   /** Output only. User id of the user with the customer access. Read only field */
-  userId?: string | undefined;
+  userId?: bigint | undefined;
   /** Output only. Email address of the user. Read only field */
   emailAddress?: string | undefined;
   /** Output only. The customer user access creation time. Read only field The format is "YYYY-MM-DD HH:MM:SS". Examples: "2018-03-05 09:15:00" or "2018-02-01 14:34:30" */
@@ -17637,7 +17638,7 @@ export type GoogleAdsSearchads360V23Resources__CustomerUserAccessInvitationAcces
 /** Represent an invitation to a new user on this customer account. */
 export interface GoogleAdsSearchads360V23Resources__CustomerUserAccessInvitation {
   /** Output only. The ID of the invitation. This field is read-only. */
-  invitationId?: string | undefined;
+  invitationId?: bigint | undefined;
   /** Output only. Invitation status of the user. */
   invitationStatus?:
     | GoogleAdsSearchads360V23Resources__CustomerUserAccessInvitationInvitationStatusEnum
@@ -17685,9 +17686,9 @@ export interface GoogleAdsSearchads360V23Resources__KeywordPlanCampaign {
   /** The keyword plan this campaign belongs to. */
   keywordPlan?: string | undefined;
   /** A default max cpc bid in micros, and in the account currency, for all ad groups under the campaign. This field is required and should not be empty when creating Keyword Plan campaigns. */
-  cpcBidMicros?: string | undefined;
+  cpcBidMicros?: bigint | undefined;
   /** Output only. The ID of the Keyword Plan campaign. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Immutable. The resource name of the Keyword Plan campaign. KeywordPlanCampaign resource names have the form: `customers/{customer_id}/keywordPlanCampaigns/{kp_campaign_id}` */
   resourceName?: string | undefined;
 }
@@ -17724,9 +17725,9 @@ export interface GoogleAdsSearchads360V23Resources__CustomerClient {
   /** Output only. Identifies if the client is a test account. Read only. */
   testAccount?: boolean | undefined;
   /** Output only. Distance between given customer and client. For self link, the level value will be 0. Read only. */
-  level?: string | undefined;
+  level?: bigint | undefined;
   /** Output only. The ID of the client customer. Read only. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. Currency code (for example, 'USD', 'EUR') for the client. Read only. */
   currencyCode?: string | undefined;
 }
@@ -17741,19 +17742,19 @@ export interface GoogleAdsSearchads360V23Common__CpcBidSimulationPoint {
   /** Projected number of biddable conversions. */
   biddableConversions?: number | undefined;
   /** Projected number of top slot impressions. Only search advertising channel type supports this field. */
-  topSlotImpressions?: string | undefined;
+  topSlotImpressions?: bigint | undefined;
   /** Projected number of impressions. */
-  impressions?: string | undefined;
+  impressions?: bigint | undefined;
   /** Projected total value of biddable conversions. */
   biddableConversionsValue?: number | undefined;
   /** Projected required daily budget that the advertiser must set in order to receive the estimated traffic, in micros of advertiser currency. */
-  requiredBudgetAmountMicros?: string | undefined;
+  requiredBudgetAmountMicros?: bigint | undefined;
   /** Projected cost in micros. */
-  costMicros?: string | undefined;
+  costMicros?: bigint | undefined;
   /** The simulated CPC bid upon which projected metrics are based. */
-  cpcBidMicros?: string | undefined;
+  cpcBidMicros?: bigint | undefined;
   /** Projected number of clicks. */
-  clicks?: string | undefined;
+  clicks?: bigint | undefined;
   /** The simulated scaling modifier upon which projected metrics are based. All CPC bids relevant to the simulated entity are scaled by this modifier. */
   cpcBidScalingModifier?: number | undefined;
 }
@@ -17778,17 +17779,17 @@ export type GoogleAdsSearchads360V23Resources__AdGroupCriterionSimulationTypeEnu
 /** Projected metrics for a specific percent CPC amount. Only Hotel advertising channel type supports this field. */
 export interface GoogleAdsSearchads360V23Common__PercentCpcBidSimulationPoint {
   /** Projected cost in micros. */
-  costMicros?: string | undefined;
+  costMicros?: bigint | undefined;
   /** The simulated percent CPC upon which projected metrics are based. Percent CPC expressed as fraction of the advertised price for some good or service. The value stored here is 1,000,000 * [fraction]. */
-  percentCpcBidMicros?: string | undefined;
+  percentCpcBidMicros?: bigint | undefined;
   /** Projected number of impressions. */
-  impressions?: string | undefined;
+  impressions?: bigint | undefined;
   /** Projected number of clicks. */
-  clicks?: string | undefined;
+  clicks?: bigint | undefined;
   /** Projected total value of biddable conversions in local currency. */
   biddableConversionsValue?: number | undefined;
   /** Projected number of top slot impressions. */
-  topSlotImpressions?: string | undefined;
+  topSlotImpressions?: bigint | undefined;
   /** Projected number of biddable conversions. */
   biddableConversions?: number | undefined;
 }
@@ -17806,11 +17807,11 @@ export interface GoogleAdsSearchads360V23Resources__AdGroupCriterionSimulation {
     | GoogleAdsSearchads360V23Resources__AdGroupCriterionSimulationModificationMethodEnum
     | undefined;
   /** Output only. Criterion ID of the simulation. */
-  criterionId?: string | undefined;
+  criterionId?: bigint | undefined;
   /** Output only. Simulation points if the simulation type is CPC_BID. */
   cpcBidPointList?: GoogleAdsSearchads360V23Common__CpcBidSimulationPointList | undefined;
   /** Output only. AdGroup ID of the simulation. */
-  adGroupId?: string | undefined;
+  adGroupId?: bigint | undefined;
   /** Output only. The field that the simulation modifies. */
   type?: GoogleAdsSearchads360V23Resources__AdGroupCriterionSimulationTypeEnum | undefined;
   /** Output only. First day on which the simulation is based, in YYYY-MM-DD format. */
@@ -17829,7 +17830,7 @@ export interface GoogleAdsSearchads360V23Resources__CustomerSearchTermInsight {
   /** Output only. The resource name of the customer level search term insight. Customer level search term insight resource names have the form: `customers/{customer_id}/customerSearchTermInsights/{category_id}` */
   resourceName?: string | undefined;
   /** Output only. The ID of the insight. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The label for the search category. An empty string denotes the catch-all category for search terms that didn't fit into another category. */
   categoryLabel?: string | undefined;
 }
@@ -17853,13 +17854,13 @@ export type GoogleAdsSearchads360V23Resources__AdGroupSimulationTypeEnum =
 /** Projected metrics for a specific CPV bid amount. */
 export interface GoogleAdsSearchads360V23Common__CpvBidSimulationPoint {
   /** Projected number of views. */
-  views?: string | undefined;
+  views?: bigint | undefined;
   /** The simulated CPV bid upon which projected metrics are based. */
-  cpvBidMicros?: string | undefined;
+  cpvBidMicros?: bigint | undefined;
   /** Projected number of impressions. */
-  impressions?: string | undefined;
+  impressions?: bigint | undefined;
   /** Projected cost in micros. */
-  costMicros?: string | undefined;
+  costMicros?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Common__CpvBidSimulationPointList_ =
   Array<GoogleAdsSearchads360V23Common__CpvBidSimulationPoint>;
@@ -17889,7 +17890,7 @@ export interface GoogleAdsSearchads360V23Resources__AdGroupSimulation {
   /** Output only. Simulation points if the simulation type is CPV_BID. */
   cpvBidPointList?: GoogleAdsSearchads360V23Common__CpvBidSimulationPointList | undefined;
   /** Output only. Ad group id of the simulation. */
-  adGroupId?: string | undefined;
+  adGroupId?: bigint | undefined;
   /** Output only. Simulation points if the simulation type is TARGET_ROAS. */
   targetRoasPointList?: GoogleAdsSearchads360V23Common__TargetRoasSimulationPointList | undefined;
 }
@@ -17921,7 +17922,7 @@ export type GoogleAdsSearchads360V23Resources__CallViewCallStatusEnum =
 /** A call view that includes data for call tracking of call-only ads or call extensions. */
 export interface GoogleAdsSearchads360V23Resources__CallView {
   /** Output only. The advertiser-provided call duration in seconds. */
-  callDurationSeconds?: string | undefined;
+  callDurationSeconds?: bigint | undefined;
   /** Output only. Area code of the caller. Null if the call duration is shorter than 15 seconds. */
   callerAreaCode?: string | undefined;
   /** Output only. The type of the call. */
@@ -17945,7 +17946,7 @@ export interface GoogleAdsSearchads360V23Resources__Video {
   /** Output only. The ID of the video. */
   id?: string | undefined;
   /** Output only. The duration of the video in milliseconds. */
-  durationMillis?: string | undefined;
+  durationMillis?: bigint | undefined;
   /** Output only. The resource name of the video. Video resource names have the form: `customers/{customer_id}/videos/{video_id}` */
   resourceName?: string | undefined;
   /** Output only. The title of the video. */
@@ -17956,7 +17957,7 @@ export interface GoogleAdsSearchads360V23Resources__Video {
 /** The Merchant Center account details. */
 export interface GoogleAdsSearchads360V23Resources_Recommendation_MerchantInfo {
   /** Output only. The Merchant Center account ID. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The name of the Merchant Center account. */
   name?: string | undefined;
   /** Output only. Whether the Merchant Center account is a Multi-Client account (MCA). */
@@ -17967,29 +17968,29 @@ export interface GoogleAdsSearchads360V23Resources_Recommendation_ShoppingFixDis
   /** Output only. The feed label for the campaign. */
   feedLabel?: string | undefined;
   /** Output only. The numbers of products of the campaign that are disapproved. */
-  disapprovedProductsCount?: string | undefined;
+  disapprovedProductsCount?: bigint | undefined;
   /** Output only. The details of the Merchant Center account. */
   merchant?: GoogleAdsSearchads360V23Resources_Recommendation_MerchantInfo | undefined;
   /** Output only. The number of products of the campaign. */
-  productsCount?: string | undefined;
+  productsCount?: bigint | undefined;
 }
 /** The Target ROAS opt-in recommendation. */
 export interface GoogleAdsSearchads360V23Resources_Recommendation_TargetRoasOptInRecommendation {
   /** Output only. The recommended target ROAS (revenue per unit of spend). The value is between 0.01 and 1000.0, inclusive. */
   recommendedTargetRoas?: number | undefined;
   /** Output only. The minimum campaign budget, in local currency for the account, required to achieve the target ROAS. Amount is specified in micros, where one million is equivalent to one currency unit. */
-  requiredCampaignBudgetAmountMicros?: string | undefined;
+  requiredCampaignBudgetAmountMicros?: bigint | undefined;
 }
 /** The shopping recommendation to add an attribute to offers that are demoted because it is missing. */
 export interface GoogleAdsSearchads360V23Resources_Recommendation_ShoppingOfferAttributeRecommendation {
   /** Output only. The number of online, servable offers. */
-  offersCount?: string | undefined;
+  offersCount?: bigint | undefined;
   /** Output only. The campaign feed label. */
   feedLabel?: string | undefined;
   /** Output only. The details of the Merchant Center account. */
   merchant?: GoogleAdsSearchads360V23Resources_Recommendation_MerchantInfo | undefined;
   /** Output only. The number of online, servable offers that are demoted for missing attributes. Visit the Merchant Center for more details. */
-  demotedOffersCount?: string | undefined;
+  demotedOffersCount?: bigint | undefined;
 }
 /** The responsive search ad improve ad strength recommendation. */
 export interface GoogleAdsSearchads360V23Resources_Recommendation_ResponsiveSearchAdImproveAdStrengthRecommendation {
@@ -18003,9 +18004,9 @@ export interface GoogleAdsSearchads360V23Resources_Recommendation_CampaignBudget
   /** Output only. The date when the new budget would start being used. This field will be set for the following recommendation types: FORECASTING_SET_TARGET_ROAS YYYY-MM-DD format, for example, 2018-04-17. */
   newStartDate?: string | undefined;
   /** Output only. Recommended budget amount. */
-  recommendedNewAmountMicros?: string | undefined;
+  recommendedNewAmountMicros?: bigint | undefined;
   /** Output only. Current budget amount. */
-  currentAmountMicros?: string | undefined;
+  currentAmountMicros?: bigint | undefined;
 }
 /** The forecasting set target ROAS recommendation. */
 export interface GoogleAdsSearchads360V23Resources_Recommendation_ForecastingSetTargetRoasRecommendation {
@@ -18017,7 +18018,7 @@ export interface GoogleAdsSearchads360V23Resources_Recommendation_ForecastingSet
 /** Information about a search term as related to a keyword recommendation. */
 export interface GoogleAdsSearchads360V23Resources_RecommendationKeywordRecommendation_SearchTerm {
   /** Output only. Estimated number of historical weekly searches for this search term. */
-  estimatedWeeklySearchCount?: string | undefined;
+  estimatedWeeklySearchCount?: bigint | undefined;
   /** Output only. The text of the search term. */
   text?: string | undefined;
 }
@@ -18028,7 +18029,7 @@ export interface GoogleAdsSearchads360V23Resources_Recommendation_KeywordRecomme
   /** Output only. The recommended keyword. */
   keyword?: GoogleAdsSearchads360V23Common__KeywordInfo | undefined;
   /** Output only. The recommended CPC (cost-per-click) bid. */
-  recommendedCpcBidMicros?: string | undefined;
+  recommendedCpcBidMicros?: bigint | undefined;
   /** Output only. A list of search terms this keyword matches. The same search term may be repeated for multiple keywords. */
   searchTerms?:
     | GoogleAdsSearchads360V23Resources_RecommendationKeywordRecommendation_SearchTermList
@@ -18041,7 +18042,7 @@ export interface GoogleAdsSearchads360V23Resources_Recommendation_ShoppingTarget
   /** Output only. The details of the Merchant Center account. */
   merchant?: GoogleAdsSearchads360V23Resources_Recommendation_MerchantInfo | undefined;
   /** Output only. The number of untargeted offers. */
-  untargetedOffersCount?: string | undefined;
+  untargetedOffersCount?: bigint | undefined;
 }
 /** The shopping recommendation to fix Merchant Center account suspension issues. */
 export interface GoogleAdsSearchads360V23Resources_Recommendation_ShoppingMerchantCenterAccountSuspensionRecommendation {
@@ -18086,7 +18087,7 @@ export interface GoogleAdsSearchads360V23Resources_Recommendation_RaiseTargetCpa
   /** Output only. A number greater than 1.0 indicating the factor by which we recommend the target CPA should be increased. */
   recommendedTargetMultiplier?: number | undefined;
   /** Output only. The current average target CPA of the campaign, in micros of customer local currency. */
-  averageTargetCpaMicros?: string | undefined;
+  averageTargetCpaMicros?: bigint | undefined;
 }
 /** The Optimize Ad Rotation recommendation. */
 export type GoogleAdsSearchads360V23Resources_Recommendation_OptimizeAdRotationRecommendation =
@@ -18102,7 +18103,7 @@ export interface GoogleAdsSearchads360V23Resources_Recommendation_Recommendation
   /** Output only. Number of ad clicks. */
   clicks?: number | undefined;
   /** Output only. Cost (in micros) for advertising, in the local currency for the account. */
-  costMicros?: string | undefined;
+  costMicros?: bigint | undefined;
   /** Output only. Sum of the conversion value of the conversions. */
   conversionsValue?: number | undefined;
 }
@@ -18118,7 +18119,7 @@ export interface GoogleAdsSearchads360V23Resources_Recommendation_Recommendation
 /** The impact estimates for a given budget amount. */
 export interface GoogleAdsSearchads360V23Resources_RecommendationCampaignBudgetRecommendation_CampaignBudgetRecommendationOption {
   /** Output only. The budget amount for this option. */
-  budgetAmountMicros?: string | undefined;
+  budgetAmountMicros?: bigint | undefined;
   /** Output only. The impact estimate if budget is changed to amount specified in this option. */
   impact?: GoogleAdsSearchads360V23Resources_Recommendation_RecommendationImpact | undefined;
 }
@@ -18127,13 +18128,13 @@ export type GoogleAdsSearchads360V23Resources_RecommendationCampaignBudgetRecomm
 /** The budget recommendation for budget constrained campaigns. */
 export interface GoogleAdsSearchads360V23Resources_Recommendation_CampaignBudgetRecommendation {
   /** Output only. The current budget amount in micros. */
-  currentBudgetAmountMicros?: string | undefined;
+  currentBudgetAmountMicros?: bigint | undefined;
   /** Output only. The budget amounts and associated impact estimates for some values of possible budget amounts. */
   budgetOptions?:
     | GoogleAdsSearchads360V23Resources_RecommendationCampaignBudgetRecommendation_CampaignBudgetRecommendationOptionList
     | undefined;
   /** Output only. The recommended budget amount in micros. */
-  recommendedBudgetAmountMicros?: string | undefined;
+  recommendedBudgetAmountMicros?: bigint | undefined;
 }
 /** Recommendation to enable dynamic image extensions on the account, allowing Google to find the best images from ad landing pages and complement text ads. */
 export type GoogleAdsSearchads360V23Resources_Recommendation_DynamicImageExtensionOptInRecommendation =
@@ -18189,7 +18190,7 @@ export interface GoogleAdsSearchads360V23Resources_Recommendation_KeywordMatchTy
 /** The Maximize Conversions Opt-In recommendation. */
 export interface GoogleAdsSearchads360V23Resources_Recommendation_MaximizeConversionsOptInRecommendation {
   /** Output only. The recommended new budget amount. */
-  recommendedBudgetAmountMicros?: string | undefined;
+  recommendedBudgetAmountMicros?: bigint | undefined;
 }
 /** The callout asset recommendation. */
 export interface GoogleAdsSearchads360V23Resources_Recommendation_CalloutAssetRecommendation {
@@ -18201,7 +18202,7 @@ export interface GoogleAdsSearchads360V23Resources_Recommendation_CalloutAssetRe
 /** The set target CPA recommendations. */
 export interface GoogleAdsSearchads360V23Resources_Recommendation_ForecastingSetTargetCpaRecommendation {
   /** Output only. The recommended target CPA. */
-  recommendedTargetCpaMicros?: string | undefined;
+  recommendedTargetCpaMicros?: bigint | undefined;
   /** Output only. The campaign budget. */
   campaignBudget?: GoogleAdsSearchads360V23Resources_Recommendation_CampaignBudget | undefined;
 }
@@ -18223,7 +18224,7 @@ export interface GoogleAdsSearchads360V23Resources_Recommendation_TargetAdjustme
   /** Output only. The factor by which we recommend the target to be adjusted by. */
   recommendedTargetMultiplier?: number | undefined;
   /** Output only. The current average target of the campaign or portfolio targeted by this recommendation. */
-  currentAverageTargetMicros?: string | undefined;
+  currentAverageTargetMicros?: bigint | undefined;
 }
 /** Recommendation to lower Target ROAS. */
 export interface GoogleAdsSearchads360V23Resources_Recommendation_LowerTargetRoasRecommendation {
@@ -18259,7 +18260,7 @@ export interface GoogleAdsSearchads360V23Resources_Recommendation_ImprovePerform
 /** The Maximize Clicks opt-in recommendation. */
 export interface GoogleAdsSearchads360V23Resources_Recommendation_MaximizeClicksOptInRecommendation {
   /** Output only. The recommended new budget amount. Only set if the current budget is too high. */
-  recommendedBudgetAmountMicros?: string | undefined;
+  recommendedBudgetAmountMicros?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Resources__RecommendationTypeEnum =
   | "UNSPECIFIED"
@@ -18328,7 +18329,7 @@ export type GoogleAdsSearchads360V23Resources_RecommendationTargetCpaOptInRecomm
 /** The Target CPA opt-in option with impact estimate. */
 export interface GoogleAdsSearchads360V23Resources_RecommendationTargetCpaOptInRecommendation_TargetCpaOptInRecommendationOption {
   /** Output only. Average CPA target. */
-  targetCpaMicros?: string | undefined;
+  targetCpaMicros?: bigint | undefined;
   /** Output only. The impact estimate if this option is selected. */
   impact?: GoogleAdsSearchads360V23Resources_Recommendation_RecommendationImpact | undefined;
   /** Output only. The goal achieved by this option. */
@@ -18336,14 +18337,14 @@ export interface GoogleAdsSearchads360V23Resources_RecommendationTargetCpaOptInR
     | GoogleAdsSearchads360V23Resources_RecommendationTargetCpaOptInRecommendation_TargetCpaOptInRecommendationOptionGoalEnum
     | undefined;
   /** Output only. The minimum campaign budget, in local currency for the account, required to achieve the target CPA. Amount is specified in micros, where one million is equivalent to one currency unit. */
-  requiredCampaignBudgetAmountMicros?: string | undefined;
+  requiredCampaignBudgetAmountMicros?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Resources_RecommendationTargetCpaOptInRecommendation_TargetCpaOptInRecommendationOptionList =
   Array<GoogleAdsSearchads360V23Resources_RecommendationTargetCpaOptInRecommendation_TargetCpaOptInRecommendationOption>;
 /** The Target CPA opt-in recommendation. */
 export interface GoogleAdsSearchads360V23Resources_Recommendation_TargetCpaOptInRecommendation {
   /** Output only. The recommended average CPA target. See required budget amount and impact of using this recommendation in options list. */
-  recommendedTargetCpaMicros?: string | undefined;
+  recommendedTargetCpaMicros?: bigint | undefined;
   /** Output only. The available goals and corresponding options for Target CPA strategy. */
   options?:
     | GoogleAdsSearchads360V23Resources_RecommendationTargetCpaOptInRecommendation_TargetCpaOptInRecommendationOptionList
@@ -18388,11 +18389,11 @@ export type GoogleAdsSearchads360V23Resources_Recommendation_DisplayExpansionOpt
 /** The use broad match keyword recommendation. */
 export interface GoogleAdsSearchads360V23Resources_Recommendation_UseBroadMatchKeywordRecommendation {
   /** Output only. Total number of keywords to be expanded to Broad Match in the campaign. */
-  suggestedKeywordsCount?: string | undefined;
+  suggestedKeywordsCount?: bigint | undefined;
   /** Output only. The budget recommended to avoid becoming budget constrained after applying the recommendation. */
-  requiredCampaignBudgetAmountMicros?: string | undefined;
+  requiredCampaignBudgetAmountMicros?: bigint | undefined;
   /** Output only. Total number of keywords in the campaign. */
-  campaignKeywordsCount?: string | undefined;
+  campaignKeywordsCount?: bigint | undefined;
   /** Output only. Sample of keywords to be expanded to Broad Match. */
   keyword?: GoogleAdsSearchads360V23Common__KeywordInfoList | undefined;
   /** Output only. Whether the associated campaign uses a shared budget. */
@@ -18424,7 +18425,7 @@ export type GoogleAdsSearchads360V23Resources_Recommendation_ImproveGoogleTagCov
 /** Wrapper for information about a Google Ads account. */
 export interface GoogleAdsSearchads360V23Resources_Recommendation_AccountInfo {
   /** Output only. The customer ID of the account. */
-  customerId?: string | undefined;
+  customerId?: bigint | undefined;
   /** Output only. The descriptive name of the account. */
   descriptiveName?: string | undefined;
 }
@@ -18437,13 +18438,13 @@ export interface GoogleAdsSearchads360V23Resources_Recommendation_RefreshCustome
   /** Output only. The owner account. This is the account that should update the customer list. */
   ownerAccount?: GoogleAdsSearchads360V23Resources_Recommendation_AccountInfo | undefined;
   /** Output only. The user list ID. */
-  userListId?: string | undefined;
+  userListId?: bigint | undefined;
   /** Output only. User lists can be shared with other accounts by the owner. targeting_accounts_count is the number of those accounts that can use it for targeting. */
-  targetingAccountsCount?: string | undefined;
+  targetingAccountsCount?: bigint | undefined;
   /** Output only. The name of the list. */
   userListName?: string | undefined;
   /** Output only. Days since last refresh. */
-  daysSinceLastRefresh?: string | undefined;
+  daysSinceLastRefresh?: bigint | undefined;
 }
 /** The shopping recommendation to migrate Regular Shopping Campaign targeted offers to Performance Max campaigns. */
 export interface GoogleAdsSearchads360V23Resources_Recommendation_ShoppingMigrateRegularShoppingCampaignOffersToPerformanceMaxRecommendation {
@@ -18455,7 +18456,7 @@ export interface GoogleAdsSearchads360V23Resources_Recommendation_ShoppingMigrat
 /** The upgrade a Smart Shopping campaign to a Performance Max campaign recommendation. */
 export interface GoogleAdsSearchads360V23Resources_Recommendation_UpgradeSmartShoppingCampaignToPerformanceMaxRecommendation {
   /** Output only. ID of Merchant Center account. */
-  merchantId?: string | undefined;
+  merchantId?: bigint | undefined;
   /** Output only. Country whose products from merchant's inventory should be included. */
   salesCountryCode?: string | undefined;
 }
@@ -18709,7 +18710,7 @@ export interface GoogleAdsSearchads360V23Resources__CampaignEffectiveLabel {
   /** Immutable. Name of the resource. CampaignEffectivelabel resource names have the form: `customers/{owner_customer_id}/campaignEffectiveLabels/{campaign_id}~{label_id}` */
   resourceName?: string | undefined;
   /** Output only. The ID of the Customer which owns the effective label. */
-  ownerCustomerId?: string | undefined;
+  ownerCustomerId?: bigint | undefined;
   /** Immutable. The campaign to which the effective label is attached. */
   campaign?: string | undefined;
   /** Immutable. The effective label assigned to the campaign. */
@@ -18727,7 +18728,7 @@ export interface GoogleAdsSearchads360V23Resources__UserLocationView {
   /** Output only. Indicates whether location was targeted or not. */
   targetingLocation?: boolean | undefined;
   /** Output only. Criterion Id for the country. */
-  countryCriterionId?: string | undefined;
+  countryCriterionId?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Resources__ShoppingProductAvailabilityEnum =
   | "UNSPECIFIED"
@@ -18792,7 +18793,7 @@ export interface GoogleAdsSearchads360V23Resources__ShoppingProduct {
   /** Output only. The custom attribute 0 of the product as provided by the merchant. */
   customAttribute0?: string | undefined;
   /** Output only. The id of the merchant that owns the product. */
-  merchantCenterId?: string | undefined;
+  merchantCenterId?: bigint | undefined;
   /** Output only. The category level 2 of the product. */
   categoryLevel2?: string | undefined;
   /** Output only. The availability of the product as provided by the merchant. */
@@ -18820,13 +18821,13 @@ export interface GoogleAdsSearchads360V23Resources__ShoppingProduct {
   /** Output only. The status that indicates whether the product can show in ads. The value of this field is restricted to the scope specified in the query, see the documentation of the resource. This field can take up to 24 hours to update. This field is not supported for App campaigns. */
   status?: GoogleAdsSearchads360V23Resources__ShoppingProductStatusEnum | undefined;
   /** Output only. The effective maximum cost-per-click (effective max. CPC) of the product. This field is available only if the query specifies the campaign or ad group scope, and if the campaign uses manual bidding. The value is the highest bid set for the product in product groups across all enabled ad groups. It represents the most you're willing to pay for a click on the product. This field can take up to 24 hours to update. */
-  effectiveMaxCpcMicros?: string | undefined;
+  effectiveMaxCpcMicros?: bigint | undefined;
   /** Output only. The product type level 3 as provided by the merchant. */
   productTypeLevel3?: string | undefined;
   /** Output only. The category level 3 of the product. */
   categoryLevel3?: string | undefined;
   /** Output only. The price of the product in micros as provided by the merchant, in the currency specified in `currency_code` (e.g. $2.97 is reported as 2970000). */
-  priceMicros?: string | undefined;
+  priceMicros?: bigint | undefined;
   /** Output only. The product type level 2 as provided by the merchant. */
   productTypeLevel2?: string | undefined;
   /** Output only. The currency code as provided by the merchant, in ISO 4217 format. */
@@ -18854,7 +18855,7 @@ export interface GoogleAdsSearchads360V23Resources__ShoppingProduct {
   /** Output only. The language code as provided by the merchant, in BCP 47 format. */
   languageCode?: string | undefined;
   /** Output only. The id of the Multi Client Account of the merchant, if present. */
-  multiClientAccountId?: string | undefined;
+  multiClientAccountId?: bigint | undefined;
   /** Output only. The brand of the product as provided by the merchant. */
   brand?: string | undefined;
   /** Output only. The category level 1 of the product. */
@@ -18891,7 +18892,7 @@ export interface GoogleAdsSearchads360V23Resources__QualifyingQuestion {
   /** Output only. The resource name of the qualifying question. 'qualifyingQuestions/{qualifyingQuestionId}' */
   resourceName?: string | undefined;
   /** Output only. The id of the qualifying question. */
-  qualifyingQuestionId?: string | undefined;
+  qualifyingQuestionId?: bigint | undefined;
   /** Output only. The qualifying question. */
   text?: string | undefined;
   /** Output only. The locale of the qualifying question. */
@@ -18915,7 +18916,7 @@ export interface GoogleAdsSearchads360V23Resources__ClickView {
   /** Output only. The Google Click ID. */
   gclid?: string | undefined;
   /** Output only. Page number in search results where the ad was shown. */
-  pageNumber?: string | undefined;
+  pageNumber?: bigint | undefined;
   /** Output only. The location criteria matching the location of presence associated with the impression. */
   locationOfPresence?: GoogleAdsSearchads360V23Common__ClickLocation | undefined;
   /** Output only. Basic information about the associated keyword, if it exists. */
@@ -18954,7 +18955,7 @@ export interface GoogleAdsSearchads360V23Resources__AndroidPrivacySharedKeyGoogl
     | GoogleAdsSearchads360V23Resources__AndroidPrivacySharedKeyGoogleAdGroupAndroidPrivacyInteractionTypeEnum
     | undefined;
   /** Output only. The campaign ID used in the share key encoding. */
-  campaignId?: string | undefined;
+  campaignId?: bigint | undefined;
   /** Output only. The network type enum used in the share key encoding. */
   androidPrivacyNetworkType?:
     | GoogleAdsSearchads360V23Resources__AndroidPrivacySharedKeyGoogleAdGroupAndroidPrivacyNetworkTypeEnum
@@ -18962,7 +18963,7 @@ export interface GoogleAdsSearchads360V23Resources__AndroidPrivacySharedKeyGoogl
   /** Output only. The resource name of the Android privacy shared key. Android privacy shared key resource names have the form: `customers/{customer_id}/androidPrivacySharedKeyGoogleAdGroups/{campaign_id}~{ad_group_id}~{android_privacy_interaction_type}~{android_privacy_network_type}~{android_privacy_interaction_date(yyyy-mm-dd)}` */
   resourceName?: string | undefined;
   /** Output only. The ad group ID used in the share key encoding. */
-  adGroupId?: string | undefined;
+  adGroupId?: bigint | undefined;
   /** Output only. 128 bit hex string of the encoded shared ad group key, including a '0x' prefix. This key can be used to do a bitwise OR operator with the aggregate conversion key to create a full aggregation key to retrieve the Aggregate API Report in Android Privacy Sandbox. */
   sharedAdGroupKey?: string | undefined;
 }
@@ -18981,7 +18982,7 @@ export type GoogleAdsSearchads360V23Resources__AndroidPrivacySharedKeyGoogleNetw
 /** An Android privacy shared key view for Google network type key. */
 export interface GoogleAdsSearchads360V23Resources__AndroidPrivacySharedKeyGoogleNetworkType {
   /** Output only. The campaign ID used in the share key encoding. */
-  campaignId?: string | undefined;
+  campaignId?: bigint | undefined;
   /** Output only. The interaction type enum used in the share key encoding. */
   androidPrivacyInteractionType?:
     | GoogleAdsSearchads360V23Resources__AndroidPrivacySharedKeyGoogleNetworkTypeAndroidPrivacyInteractionTypeEnum
@@ -19075,7 +19076,7 @@ export interface GoogleAdsSearchads360V23Resources__BillingSetup {
   /** Immutable. The start date time in yyyy-MM-dd or yyyy-MM-dd HH:mm:ss format. Only a future time is allowed. */
   startDateTime?: string | undefined;
   /** Output only. The ID of the billing setup. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Immutable. The resource name of the billing setup. BillingSetup resource names have the form: `customers/{customer_id}/billingSetups/{billing_setup_id}` */
   resourceName?: string | undefined;
 }
@@ -19088,7 +19089,7 @@ export interface GoogleAdsSearchads360V23Resources__DetailedDemographic {
   /** Output only. Availability information of the detailed demographic. */
   availabilities?: GoogleAdsSearchads360V23Common__CriterionCategoryAvailabilityList | undefined;
   /** Output only. The ID of the detailed demographic. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. True if the detailed demographic is launched to all channels and locales. */
   launchedToAll?: boolean | undefined;
   /** Output only. The parent of the detailed_demographic. */
@@ -19257,7 +19258,7 @@ export interface GoogleAdsSearchads360V23Resources__LocalServicesEmployee {
   /** Output only. Category of the employee. A list of Local Services category IDs can be found at https://developers.google.com/google-ads/api/data/codes-formats#local_services_ids. */
   categoryIds?: StringList | undefined;
   /** Output only. The ID of the employee. */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 /** A content criterion view. */
 export interface GoogleAdsSearchads360V23Resources__ContentCriterionView {
@@ -19313,7 +19314,7 @@ export interface GoogleAdsSearchads360V23Resources_AccountBudget_PendingAccountB
   /** Output only. The resource name of the proposal. AccountBudgetProposal resource names have the form: `customers/{customer_id}/accountBudgetProposals/{account_budget_proposal_id}` */
   accountBudgetProposal?: string | undefined;
   /** Output only. The spending limit in micros. One million is equivalent to one unit. */
-  spendingLimitMicros?: string | undefined;
+  spendingLimitMicros?: bigint | undefined;
   /** Output only. The end time in yyyy-MM-dd HH:mm:ss format. */
   endDateTime?: string | undefined;
   /** Output only. A purchase order number is a value that helps users reference this budget in their monthly invoices. */
@@ -19358,9 +19359,9 @@ export interface GoogleAdsSearchads360V23Resources__AccountBudget {
   /** Output only. The name of the account-level budget. */
   name?: string | undefined;
   /** Output only. The ID of the account-level budget. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The total adjustments amount. An example of an adjustment is courtesy credits. */
-  totalAdjustmentsMicros?: string | undefined;
+  totalAdjustmentsMicros?: bigint | undefined;
   /** Output only. The proposed spending limit as a well-defined type, for example, INFINITE. */
   proposedSpendingLimitType?:
     | GoogleAdsSearchads360V23Resources__AccountBudgetProposedSpendingLimitTypeEnum
@@ -19370,7 +19371,7 @@ export interface GoogleAdsSearchads360V23Resources__AccountBudget {
   /** Output only. The approved end time in yyyy-MM-dd HH:mm:ss format. */
   approvedEndDateTime?: string | undefined;
   /** Output only. The approved spending limit in micros. One million is equivalent to one unit. This will only be populated if the proposed spending limit is finite, and will always be greater than or equal to the proposed spending limit. */
-  approvedSpendingLimitMicros?: string | undefined;
+  approvedSpendingLimitMicros?: bigint | undefined;
   /** Output only. The proposed end time as a well-defined type, for example, FOREVER. */
   proposedEndTimeType?:
     | GoogleAdsSearchads360V23Resources__AccountBudgetProposedEndTimeTypeEnum
@@ -19388,11 +19389,11 @@ export interface GoogleAdsSearchads360V23Resources__AccountBudget {
     | GoogleAdsSearchads360V23Resources_AccountBudget_PendingAccountBudgetProposal
     | undefined;
   /** Output only. The proposed spending limit in micros. One million is equivalent to one unit. */
-  proposedSpendingLimitMicros?: string | undefined;
+  proposedSpendingLimitMicros?: bigint | undefined;
   /** Output only. The adjusted spending limit in micros. One million is equivalent to one unit. If the approved spending limit is finite, the adjusted spending limit may vary depending on the types of adjustments applied to this budget, if applicable. The different kinds of adjustments are described here: https://support.google.com/google-ads/answer/1704323 For example, a debit adjustment reduces how much the account is allowed to spend. */
-  adjustedSpendingLimitMicros?: string | undefined;
+  adjustedSpendingLimitMicros?: bigint | undefined;
   /** Output only. The value of Ads that have been served, in micros. This includes overdelivery costs, in which case a credit might be automatically applied to the budget (see total_adjustments_micros). */
-  amountServedMicros?: string | undefined;
+  amountServedMicros?: bigint | undefined;
   /** Output only. The proposed start time of the account-level budget in yyyy-MM-dd HH:mm:ss format. If a start time type of NOW was proposed, this is the time of request. */
   proposedStartDateTime?: string | undefined;
   /** Output only. The status of this account-level budget. */
@@ -19578,23 +19579,23 @@ export interface GoogleAdsSearchads360V23Resources__AdGroupAdAssetView {
 /** Projected metrics for a specific budget amount. */
 export interface GoogleAdsSearchads360V23Common__BudgetSimulationPoint {
   /** Projected number of interactions. Only discovery advertising channel type supports this field. */
-  interactions?: string | undefined;
+  interactions?: bigint | undefined;
   /** Projected required daily cpc bid ceiling that the advertiser must set to realize this simulation, in micros of the advertiser currency. Only campaigns with the Target Spend bidding strategy support this field. */
-  requiredCpcBidCeilingMicros?: string | undefined;
+  requiredCpcBidCeilingMicros?: bigint | undefined;
   /** Projected total value of biddable conversions. */
   biddableConversionsValue?: number | undefined;
   /** Projected number of biddable conversions. */
   biddableConversions?: number | undefined;
   /** Projected number of impressions. */
-  impressions?: string | undefined;
+  impressions?: bigint | undefined;
   /** Projected number of top slot impressions. Only search advertising channel type supports this field. */
-  topSlotImpressions?: string | undefined;
+  topSlotImpressions?: bigint | undefined;
   /** Projected cost in micros. */
-  costMicros?: string | undefined;
+  costMicros?: bigint | undefined;
   /** The simulated budget upon which projected metrics are based. */
-  budgetAmountMicros?: string | undefined;
+  budgetAmountMicros?: bigint | undefined;
   /** Projected number of clicks. */
-  clicks?: string | undefined;
+  clicks?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Common__BudgetSimulationPointList_ =
   Array<GoogleAdsSearchads360V23Common__BudgetSimulationPoint>;
@@ -19606,25 +19607,25 @@ export interface GoogleAdsSearchads360V23Common__BudgetSimulationPointList {
 /** Projected metrics for a specific target impression share value. */
 export interface GoogleAdsSearchads360V23Common__TargetImpressionShareSimulationPoint {
   /** Projected required daily cpc bid ceiling that the advertiser must set to realize this simulation, in micros of the advertiser currency. */
-  requiredCpcBidCeilingMicros?: string | undefined;
+  requiredCpcBidCeilingMicros?: bigint | undefined;
   /** The simulated target impression share value (in micros) upon which projected metrics are based. For example, 10% impression share, which is equal to 0.1, is stored as 100_000. This value is validated and will not exceed 1M (100%). */
-  targetImpressionShareMicros?: string | undefined;
+  targetImpressionShareMicros?: bigint | undefined;
   /** Projected number of top slot impressions. Only search advertising channel type supports this field. */
-  topSlotImpressions?: string | undefined;
+  topSlotImpressions?: bigint | undefined;
   /** Projected cost in micros. */
-  costMicros?: string | undefined;
+  costMicros?: bigint | undefined;
   /** Projected number of biddable conversions. */
   biddableConversions?: number | undefined;
   /** Projected total value of biddable conversions. */
   biddableConversionsValue?: number | undefined;
   /** Projected number of impressions. */
-  impressions?: string | undefined;
+  impressions?: bigint | undefined;
   /** Projected number of clicks. */
-  clicks?: string | undefined;
+  clicks?: bigint | undefined;
   /** Projected required daily budget that the advertiser must set in order to receive the estimated traffic, in micros of advertiser currency. */
-  requiredBudgetAmountMicros?: string | undefined;
+  requiredBudgetAmountMicros?: bigint | undefined;
   /** Projected number of absolute top impressions. Only search advertising channel type supports this field. */
-  absoluteTopImpressions?: string | undefined;
+  absoluteTopImpressions?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Common__TargetImpressionShareSimulationPointList_ =
   Array<GoogleAdsSearchads360V23Common__TargetImpressionShareSimulationPoint>;
@@ -19669,7 +19670,7 @@ export interface GoogleAdsSearchads360V23Resources__CampaignSimulation {
   /** Output only. The field that the simulation modifies. */
   type?: GoogleAdsSearchads360V23Resources__CampaignSimulationTypeEnum | undefined;
   /** Output only. Campaign id of the simulation. */
-  campaignId?: string | undefined;
+  campaignId?: bigint | undefined;
   /** Output only. Simulation points if the simulation type is TARGET_CPA. */
   targetCpaPointList?: GoogleAdsSearchads360V23Common__TargetCpaSimulationPointList | undefined;
   /** Output only. The resource name of the campaign simulation. Campaign simulation resource names have the form: `customers/{customer_id}/campaignSimulations/{campaign_id}~{type}~{modification_method}~{start_date}~{end_date}` */
@@ -19688,7 +19689,7 @@ export type GoogleAdsSearchads360V23Resources__KeywordPlanAdGroupKeywordMatchTyp
 /** A Keyword Plan ad group keyword. Max number of keyword plan keywords per plan: 10000. */
 export interface GoogleAdsSearchads360V23Resources__KeywordPlanAdGroupKeyword {
   /** A keyword level max cpc bid in micros (for example, $1 = 1mm). The currency is the same as the account currency code. This will override any CPC bid set at the keyword plan ad group level. Not applicable for negative keywords. (negative = true) This field is Optional. */
-  cpcBidMicros?: string | undefined;
+  cpcBidMicros?: bigint | undefined;
   /** The Keyword Plan ad group to which this keyword belongs. */
   keywordPlanAdGroup?: string | undefined;
   /** The keyword text. */
@@ -19698,7 +19699,7 @@ export interface GoogleAdsSearchads360V23Resources__KeywordPlanAdGroupKeyword {
   /** The keyword match type. */
   matchType?: GoogleAdsSearchads360V23Resources__KeywordPlanAdGroupKeywordMatchTypeEnum | undefined;
   /** Output only. The ID of the Keyword Plan keyword. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Immutable. The resource name of the Keyword Plan ad group keyword. KeywordPlanAdGroupKeyword resource names have the form: `customers/{customer_id}/keywordPlanAdGroupKeywords/{kp_ad_group_keyword_id}` */
   resourceName?: string | undefined;
 }
@@ -19707,7 +19708,7 @@ export interface GoogleAdsSearchads360V23Resources__AdGroupEffectiveLabel {
   /** Immutable. The resource name of the ad group effective label. Ad group effective label resource names have the form: `customers/{owner_customer_id}/adGroupEffectiveLabels/{ad_group_id}~{label_id}` */
   resourceName?: string | undefined;
   /** Output only. The ID of the Customer which owns the effective label. */
-  ownerCustomerId?: string | undefined;
+  ownerCustomerId?: bigint | undefined;
   /** Immutable. The effective label assigned to the ad group. */
   label?: string | undefined;
   /** Immutable. The ad group to which the effective label is attached. */
@@ -20218,7 +20219,7 @@ export interface GoogleAdsSearchads360V23Services__CustomColumnHeader {
   /** The user defined name of the custom column. */
   name?: string | undefined;
   /** The custom column ID. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** True when the custom column references metrics. */
   referencesMetrics?: boolean | undefined;
 }
@@ -20227,7 +20228,7 @@ export type GoogleAdsSearchads360V23Services__CustomColumnHeaderList =
 /** Message for raw event conversion metric header. */
 export interface GoogleAdsSearchads360V23Services__RawEventConversionMetricHeader {
   /** The conversion custom variable ID. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** The user defined name of the raw event metric. */
   name?: string | undefined;
 }
@@ -20236,7 +20237,7 @@ export type GoogleAdsSearchads360V23Services__RawEventConversionMetricHeaderList
 /** Message for conversion custom dimension header. */
 export interface GoogleAdsSearchads360V23Services__ConversionCustomDimensionHeader {
   /** The conversion custom dimension ID. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** The user defined name of the conversion custom dimension. */
   name?: string | undefined;
 }
@@ -20263,7 +20264,7 @@ export type GoogleAdsSearchads360V23Services__MetricAttributesList =
 /** Message for raw event conversion dimension header. */
 export interface GoogleAdsSearchads360V23Services__RawEventConversionDimensionHeader {
   /** The conversion custom variable ID. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** The user defined name of the raw event dimension. */
   name?: string | undefined;
 }
@@ -20274,7 +20275,7 @@ export interface GoogleAdsSearchads360V23Services__ConversionCustomMetricHeader 
   /** The user defined name of the conversion custom metric. */
   name?: string | undefined;
   /** The conversion custom metric ID. */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V23Services__ConversionCustomMetricHeaderList =
   Array<GoogleAdsSearchads360V23Services__ConversionCustomMetricHeader>;
@@ -20299,11 +20300,11 @@ export interface GoogleAdsSearchads360V23Services__SearchSearchAds360Response {
   /** The metric attributes of the metrics in the results. */
   metricAttributes?: GoogleAdsSearchads360V23Services__MetricAttributesList | undefined;
   /** Total number of results that match the query ignoring the LIMIT clause. */
-  totalResultsCount?: string | undefined;
+  totalResultsCount?: bigint | undefined;
   /** Summary row that contains summary of metrics in results. Summary of metrics means aggregation of metrics across all results, here aggregation could be sum, average, rate, etc. */
   summaryRow?: GoogleAdsSearchads360V23Services__SearchAds360Row | undefined;
   /** The amount of resources consumed to serve the query. */
-  queryResourceConsumption?: string | undefined;
+  queryResourceConsumption?: bigint | undefined;
   /** The headers of the raw event conversion dimensions in the results. */
   rawEventConversionDimensionHeaders?:
     | GoogleAdsSearchads360V23Services__RawEventConversionDimensionHeaderList
@@ -20331,7 +20332,7 @@ export type GoogleAdsSearchads360V23Resources__SearchAds360FieldList =
 /** Response message for SearchAds360FieldService.SearchSearchAds360Fields. */
 export interface GoogleAdsSearchads360V23Services__SearchSearchAds360FieldsResponse {
   /** Total number of results that match the query ignoring the LIMIT clause. */
-  totalResultsCount?: string | undefined;
+  totalResultsCount?: bigint | undefined;
   /** The list of fields that matched the query. */
   results?: GoogleAdsSearchads360V23Resources__SearchAds360FieldList | undefined;
   /** Pagination token used to retrieve the next page of results. Pass the content of this string as the `page_token` attribute of the next request. `next_page_token` is not returned for the last page. */
@@ -20377,7 +20378,7 @@ export interface GoogleAdsSearchads360V23Services__GeoTargetConstantSuggestion {
   /** The list of parents of the geo target constant. */
   geoTargetConstantParents?: GoogleAdsSearchads360V23Resources__GeoTargetConstantList | undefined;
   /** Approximate user population that will be targeted, rounded to the nearest 100. */
-  reach?: string | undefined;
+  reach?: bigint | undefined;
   /** The GeoTargetConstant result. */
   geoTargetConstant?: GoogleAdsSearchads360V23Resources__GeoTargetConstant | undefined;
 }
@@ -20634,7 +20635,7 @@ export type GoogleAdsSearchads360V23Services_CartData_ItemList =
 /** Contains additional information about cart data. */
 export interface GoogleAdsSearchads360V23Services__CartData {
   /** The Merchant Center ID where the items are uploaded. */
-  merchantId?: string | undefined;
+  merchantId?: bigint | undefined;
   /** Data of the items purchased. */
   items?: GoogleAdsSearchads360V23Services_CartData_ItemList | undefined;
   /** The language code associated with the feed where the items are uploaded. */
@@ -20795,7 +20796,7 @@ export interface GoogleAdsSearchads360V23Services__UploadClickConversionsRespons
   /** Errors that pertain to conversion failures in the partial failure mode. Returned when all errors occur inside the conversions. If any errors occur outside the conversions (for example, auth errors), we return an RPC level error. */
   partialFailureError?: GoogleRpc__Status | undefined;
   /** Job ID for the upload batch. */
-  jobId?: string | undefined;
+  jobId?: bigint | undefined;
 }
 /** Uniquely identifies a conversion that was reported without an order ID specified. */
 export interface GoogleAdsSearchads360V23Services__GclidDateTimePair {
@@ -20888,7 +20889,7 @@ export interface GoogleAdsSearchads360V23Services__UploadConversionAdjustmentsRe
   /** Returned for successfully processed conversion adjustments. Proto will be empty for rows that received an error. Results are not returned when validate_only is true. */
   results?: GoogleAdsSearchads360V23Services__ConversionAdjustmentResultList | undefined;
   /** Job ID for the upload batch. */
-  jobId?: string | undefined;
+  jobId?: bigint | undefined;
 }
 export type AddOperationsCustomersBatchJobsError =
   | NotFound
@@ -20931,13 +20932,13 @@ export const appendLeadConversationCustomersLocalServices: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8099,
-    __c253,
+    8131,
+    __c254,
     3,
   ) as any as S.Schema<AppendLeadConversationCustomersLocalServicesRequest>,
   output: __S(
-    8102,
-    __c253,
+    8134,
+    __c254,
     6,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__AppendLeadConversationResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -20962,13 +20963,13 @@ export const configureCampaignLifecycleGoalsCustomersCampaignLifecycleGoal: API.
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8514,
-    __c266,
+    8546,
+    __c267,
     2,
   ) as any as S.Schema<ConfigureCampaignLifecycleGoalsCustomersCampaignLifecycleGoalRequest>,
   output: __S(
-    8576,
-    __c268,
+    8608,
+    __c269,
     0,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__ConfigureCampaignLifecycleGoalsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -20993,13 +20994,13 @@ export const configureCustomerLifecycleGoalsCustomersCustomerLifecycleGoal: API.
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9090,
-    __c284,
+    9122,
+    __c285,
     2,
   ) as any as S.Schema<ConfigureCustomerLifecycleGoalsCustomersCustomerLifecycleGoalRequest>,
   output: __S(
-    8576,
-    __c268,
+    8608,
+    __c269,
     0,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__ConfigureCustomerLifecycleGoalsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -21023,10 +21024,10 @@ export const createCustomerClientCustomers: API.OperationMethod<
   CreateCustomerClientCustomersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9537, __c298, 1) as any as S.Schema<CreateCustomerClientCustomersRequest>,
+  input: __S(9569, __c299, 1) as any as S.Schema<CreateCustomerClientCustomersRequest>,
   output: __S(
-    9538,
-    __c298,
+    9570,
+    __c299,
     2,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__CreateCustomerClientResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -21051,13 +21052,13 @@ export const enablePMaxBrandGuidelinesCustomersCampaigns: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9956,
-    __c311,
+    9988,
+    __c312,
     4,
   ) as any as S.Schema<EnablePMaxBrandGuidelinesCustomersCampaignsRequest>,
   output: __S(
-    9959,
-    __c311,
+    9991,
+    __c312,
     7,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__EnablePMaxBrandGuidelinesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -21311,8 +21312,8 @@ export const moveManagerLinkCustomersCustomerManagerLinks: API.OperationMethod<
     1,
   ) as any as S.Schema<MoveManagerLinkCustomersCustomerManagerLinksRequest>,
   output: __S(
-    8544,
-    __c267,
+    8576,
+    __c268,
     0,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MoveManagerLinkResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -21838,10 +21839,10 @@ export const mutateCustomersAssetSetAssets: API.OperationMethod<
   MutateCustomersAssetSetAssetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7746, __c242, 2) as any as S.Schema<MutateCustomersAssetSetAssetsRequest>,
+  input: __S(7778, __c243, 2) as any as S.Schema<MutateCustomersAssetSetAssetsRequest>,
   output: __S(
-    7748,
-    __c242,
+    7780,
+    __c243,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateAssetSetAssetsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -21865,10 +21866,10 @@ export const mutateCustomersAssetSets: API.OperationMethod<
   MutateCustomersAssetSetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7778, __c243, 2) as any as S.Schema<MutateCustomersAssetSetsRequest>,
+  input: __S(7810, __c244, 2) as any as S.Schema<MutateCustomersAssetSetsRequest>,
   output: __S(
-    7780,
-    __c243,
+    7812,
+    __c244,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateAssetSetsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -21892,10 +21893,10 @@ export const mutateCustomersAudiences: API.OperationMethod<
   MutateCustomersAudiencesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7810, __c244, 2) as any as S.Schema<MutateCustomersAudiencesRequest>,
+  input: __S(7842, __c245, 2) as any as S.Schema<MutateCustomersAudiencesRequest>,
   output: __S(
-    7812,
-    __c244,
+    7844,
+    __c245,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateAudiencesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -21919,10 +21920,10 @@ export const mutateCustomersBatchJobs: API.OperationMethod<
   MutateCustomersBatchJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7842, __c245, 2) as any as S.Schema<MutateCustomersBatchJobsRequest>,
+  input: __S(7874, __c246, 2) as any as S.Schema<MutateCustomersBatchJobsRequest>,
   output: __S(
-    8576,
-    __c268,
+    8608,
+    __c269,
     0,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateBatchJobResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -21946,10 +21947,10 @@ export const mutateCustomersBiddingDataExclusions: API.OperationMethod<
   MutateCustomersBiddingDataExclusionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7906, __c247, 2) as any as S.Schema<MutateCustomersBiddingDataExclusionsRequest>,
+  input: __S(7938, __c248, 2) as any as S.Schema<MutateCustomersBiddingDataExclusionsRequest>,
   output: __S(
-    7908,
-    __c247,
+    7940,
+    __c248,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateBiddingDataExclusionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -21974,13 +21975,13 @@ export const mutateCustomersBiddingSeasonalityAdjustments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7938,
-    __c248,
+    7970,
+    __c249,
     2,
   ) as any as S.Schema<MutateCustomersBiddingSeasonalityAdjustmentsRequest>,
   output: __S(
-    7940,
-    __c248,
+    7972,
+    __c249,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateBiddingSeasonalityAdjustmentsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22004,10 +22005,10 @@ export const mutateCustomersBiddingStrategies: API.OperationMethod<
   MutateCustomersBiddingStrategiesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7970, __c249, 2) as any as S.Schema<MutateCustomersBiddingStrategiesRequest>,
+  input: __S(8002, __c250, 2) as any as S.Schema<MutateCustomersBiddingStrategiesRequest>,
   output: __S(
-    7972,
-    __c249,
+    8004,
+    __c250,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateBiddingStrategiesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22031,10 +22032,10 @@ export const mutateCustomersCampaignAssets: API.OperationMethod<
   MutateCustomersCampaignAssetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8002, __c250, 2) as any as S.Schema<MutateCustomersCampaignAssetsRequest>,
+  input: __S(8034, __c251, 2) as any as S.Schema<MutateCustomersCampaignAssetsRequest>,
   output: __S(
-    8004,
-    __c250,
+    8036,
+    __c251,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCampaignAssetsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22058,10 +22059,10 @@ export const mutateCustomersCampaignAssetSets: API.OperationMethod<
   MutateCustomersCampaignAssetSetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8034, __c251, 2) as any as S.Schema<MutateCustomersCampaignAssetSetsRequest>,
+  input: __S(8066, __c252, 2) as any as S.Schema<MutateCustomersCampaignAssetSetsRequest>,
   output: __S(
-    8036,
-    __c251,
+    8068,
+    __c252,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCampaignAssetSetsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22085,10 +22086,10 @@ export const mutateCustomersCampaignBidModifiers: API.OperationMethod<
   MutateCustomersCampaignBidModifiersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8066, __c252, 2) as any as S.Schema<MutateCustomersCampaignBidModifiersRequest>,
+  input: __S(8098, __c253, 2) as any as S.Schema<MutateCustomersCampaignBidModifiersRequest>,
   output: __S(
-    8068,
-    __c252,
+    8100,
+    __c253,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCampaignBidModifiersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22112,10 +22113,10 @@ export const mutateCustomersCampaignBudgets: API.OperationMethod<
   MutateCustomersCampaignBudgetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8162, __c255, 2) as any as S.Schema<MutateCustomersCampaignBudgetsRequest>,
+  input: __S(8194, __c256, 2) as any as S.Schema<MutateCustomersCampaignBudgetsRequest>,
   output: __S(
-    8164,
-    __c255,
+    8196,
+    __c256,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCampaignBudgetsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22139,10 +22140,10 @@ export const mutateCustomersCampaignConversionGoals: API.OperationMethod<
   MutateCustomersCampaignConversionGoalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8194, __c256, 2) as any as S.Schema<MutateCustomersCampaignConversionGoalsRequest>,
+  input: __S(8226, __c257, 2) as any as S.Schema<MutateCustomersCampaignConversionGoalsRequest>,
   output: __S(
-    8224,
-    __c257,
+    8256,
+    __c258,
     0,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCampaignConversionGoalsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22166,10 +22167,10 @@ export const mutateCustomersCampaignCriteria: API.OperationMethod<
   MutateCustomersCampaignCriteriaError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8258, __c258, 2) as any as S.Schema<MutateCustomersCampaignCriteriaRequest>,
+  input: __S(8290, __c259, 2) as any as S.Schema<MutateCustomersCampaignCriteriaRequest>,
   output: __S(
-    8260,
-    __c258,
+    8292,
+    __c259,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCampaignCriteriaResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22193,10 +22194,10 @@ export const mutateCustomersCampaignCustomizers: API.OperationMethod<
   MutateCustomersCampaignCustomizersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8290, __c259, 2) as any as S.Schema<MutateCustomersCampaignCustomizersRequest>,
+  input: __S(8322, __c260, 2) as any as S.Schema<MutateCustomersCampaignCustomizersRequest>,
   output: __S(
-    8292,
-    __c259,
+    8324,
+    __c260,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCampaignCustomizersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22220,10 +22221,10 @@ export const mutateCustomersCampaignDrafts: API.OperationMethod<
   MutateCustomersCampaignDraftsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8322, __c260, 2) as any as S.Schema<MutateCustomersCampaignDraftsRequest>,
+  input: __S(8354, __c261, 2) as any as S.Schema<MutateCustomersCampaignDraftsRequest>,
   output: __S(
-    8324,
-    __c260,
+    8356,
+    __c261,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCampaignDraftsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22247,7 +22248,7 @@ export const mutateCustomersCampaignGoalConfigs: API.OperationMethod<
   MutateCustomersCampaignGoalConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8354, __c261, 2) as any as S.Schema<MutateCustomersCampaignGoalConfigsRequest>,
+  input: __S(8386, __c262, 2) as any as S.Schema<MutateCustomersCampaignGoalConfigsRequest>,
   output: __S(
     2272,
     __c71,
@@ -22274,10 +22275,10 @@ export const mutateCustomersCampaignGroups: API.OperationMethod<
   MutateCustomersCampaignGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8386, __c262, 2) as any as S.Schema<MutateCustomersCampaignGroupsRequest>,
+  input: __S(8418, __c263, 2) as any as S.Schema<MutateCustomersCampaignGroupsRequest>,
   output: __S(
-    8388,
-    __c262,
+    8420,
+    __c263,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCampaignGroupsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22301,7 +22302,7 @@ export const mutateCustomersCampaignLabels: API.OperationMethod<
   MutateCustomersCampaignLabelsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8418, __c263, 2) as any as S.Schema<MutateCustomersCampaignLabelsRequest>,
+  input: __S(8450, __c264, 2) as any as S.Schema<MutateCustomersCampaignLabelsRequest>,
   output: __S(
     2272,
     __c71,
@@ -22328,10 +22329,10 @@ export const mutateCustomersCampaigns: API.OperationMethod<
   MutateCustomersCampaignsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8450, __c264, 2) as any as S.Schema<MutateCustomersCampaignsRequest>,
+  input: __S(8482, __c265, 2) as any as S.Schema<MutateCustomersCampaignsRequest>,
   output: __S(
-    8452,
-    __c264,
+    8484,
+    __c265,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCampaignsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22355,10 +22356,10 @@ export const mutateCustomersCampaignSharedSets: API.OperationMethod<
   MutateCustomersCampaignSharedSetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8482, __c265, 2) as any as S.Schema<MutateCustomersCampaignSharedSetsRequest>,
+  input: __S(8514, __c266, 2) as any as S.Schema<MutateCustomersCampaignSharedSetsRequest>,
   output: __S(
-    8484,
-    __c265,
+    8516,
+    __c266,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCampaignSharedSetsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22382,10 +22383,10 @@ export const mutateCustomersConversionActions: API.OperationMethod<
   MutateCustomersConversionActionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8674, __c271, 2) as any as S.Schema<MutateCustomersConversionActionsRequest>,
+  input: __S(8706, __c272, 2) as any as S.Schema<MutateCustomersConversionActionsRequest>,
   output: __S(
-    8676,
-    __c271,
+    8708,
+    __c272,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateConversionActionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22409,10 +22410,10 @@ export const mutateCustomersConversionCustomVariables: API.OperationMethod<
   MutateCustomersConversionCustomVariablesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8706, __c272, 2) as any as S.Schema<MutateCustomersConversionCustomVariablesRequest>,
+  input: __S(8738, __c273, 2) as any as S.Schema<MutateCustomersConversionCustomVariablesRequest>,
   output: __S(
-    8708,
-    __c272,
+    8740,
+    __c273,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateConversionCustomVariablesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22437,13 +22438,13 @@ export const mutateCustomersConversionGoalCampaignConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8738,
-    __c273,
+    8770,
+    __c274,
     2,
   ) as any as S.Schema<MutateCustomersConversionGoalCampaignConfigsRequest>,
   output: __S(
-    8740,
-    __c273,
+    8772,
+    __c274,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateConversionGoalCampaignConfigsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22467,10 +22468,10 @@ export const mutateCustomersConversionValueRules: API.OperationMethod<
   MutateCustomersConversionValueRulesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8770, __c274, 2) as any as S.Schema<MutateCustomersConversionValueRulesRequest>,
+  input: __S(8802, __c275, 2) as any as S.Schema<MutateCustomersConversionValueRulesRequest>,
   output: __S(
-    8772,
-    __c274,
+    8804,
+    __c275,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateConversionValueRulesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22494,10 +22495,10 @@ export const mutateCustomersConversionValueRuleSets: API.OperationMethod<
   MutateCustomersConversionValueRuleSetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8802, __c275, 2) as any as S.Schema<MutateCustomersConversionValueRuleSetsRequest>,
+  input: __S(8834, __c276, 2) as any as S.Schema<MutateCustomersConversionValueRuleSetsRequest>,
   output: __S(
-    8804,
-    __c275,
+    8836,
+    __c276,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateConversionValueRuleSetsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22521,10 +22522,10 @@ export const mutateCustomersCustomAudiences: API.OperationMethod<
   MutateCustomersCustomAudiencesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8835, __c276, 3) as any as S.Schema<MutateCustomersCustomAudiencesRequest>,
+  input: __S(8867, __c277, 3) as any as S.Schema<MutateCustomersCustomAudiencesRequest>,
   output: __S(
-    8224,
-    __c257,
+    8256,
+    __c258,
     0,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCustomAudiencesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22548,10 +22549,10 @@ export const mutateCustomersCustomConversionGoals: API.OperationMethod<
   MutateCustomersCustomConversionGoalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8898, __c278, 2) as any as S.Schema<MutateCustomersCustomConversionGoalsRequest>,
+  input: __S(8930, __c279, 2) as any as S.Schema<MutateCustomersCustomConversionGoalsRequest>,
   output: __S(
-    8900,
-    __c278,
+    8932,
+    __c279,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCustomConversionGoalsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22575,10 +22576,10 @@ export const mutateCustomersCustomerAssets: API.OperationMethod<
   MutateCustomersCustomerAssetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8930, __c279, 2) as any as S.Schema<MutateCustomersCustomerAssetsRequest>,
+  input: __S(8962, __c280, 2) as any as S.Schema<MutateCustomersCustomerAssetsRequest>,
   output: __S(
-    8932,
-    __c279,
+    8964,
+    __c280,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCustomerAssetsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22602,10 +22603,10 @@ export const mutateCustomersCustomerAssetSets: API.OperationMethod<
   MutateCustomersCustomerAssetSetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8963, __c280, 3) as any as S.Schema<MutateCustomersCustomerAssetSetsRequest>,
+  input: __S(8995, __c281, 3) as any as S.Schema<MutateCustomersCustomerAssetSetsRequest>,
   output: __S(
-    8966,
-    __c280,
+    8998,
+    __c281,
     6,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCustomerAssetSetsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22629,10 +22630,10 @@ export const mutateCustomersCustomerClientLinks: API.OperationMethod<
   MutateCustomersCustomerClientLinksError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9026, __c282, 2) as any as S.Schema<MutateCustomersCustomerClientLinksRequest>,
+  input: __S(9058, __c283, 2) as any as S.Schema<MutateCustomersCustomerClientLinksRequest>,
   output: __S(
-    8576,
-    __c268,
+    8608,
+    __c269,
     0,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCustomerClientLinkResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22656,10 +22657,10 @@ export const mutateCustomersCustomerConversionGoals: API.OperationMethod<
   MutateCustomersCustomerConversionGoalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9154, __c286, 2) as any as S.Schema<MutateCustomersCustomerConversionGoalsRequest>,
+  input: __S(9186, __c287, 2) as any as S.Schema<MutateCustomersCustomerConversionGoalsRequest>,
   output: __S(
-    8224,
-    __c257,
+    8256,
+    __c258,
     0,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCustomerConversionGoalsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22683,10 +22684,10 @@ export const mutateCustomersCustomerCustomizers: API.OperationMethod<
   MutateCustomersCustomerCustomizersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9186, __c287, 2) as any as S.Schema<MutateCustomersCustomerCustomizersRequest>,
+  input: __S(9218, __c288, 2) as any as S.Schema<MutateCustomersCustomerCustomizersRequest>,
   output: __S(
-    9188,
-    __c287,
+    9220,
+    __c288,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCustomerCustomizersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22710,7 +22711,7 @@ export const mutateCustomersCustomerLabels: API.OperationMethod<
   MutateCustomersCustomerLabelsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9218, __c288, 2) as any as S.Schema<MutateCustomersCustomerLabelsRequest>,
+  input: __S(9250, __c289, 2) as any as S.Schema<MutateCustomersCustomerLabelsRequest>,
   output: __S(
     2272,
     __c71,
@@ -22737,10 +22738,10 @@ export const mutateCustomersCustomerManagerLinks: API.OperationMethod<
   MutateCustomersCustomerManagerLinksError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9251, __c289, 3) as any as S.Schema<MutateCustomersCustomerManagerLinksRequest>,
+  input: __S(9283, __c290, 3) as any as S.Schema<MutateCustomersCustomerManagerLinksRequest>,
   output: __S(
-    8224,
-    __c257,
+    8256,
+    __c258,
     0,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCustomerManagerLinkResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22764,10 +22765,10 @@ export const mutateCustomersCustomerNegativeCriteria: API.OperationMethod<
   MutateCustomersCustomerNegativeCriteriaError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9314, __c291, 2) as any as S.Schema<MutateCustomersCustomerNegativeCriteriaRequest>,
+  input: __S(9346, __c292, 2) as any as S.Schema<MutateCustomersCustomerNegativeCriteriaRequest>,
   output: __S(
-    9316,
-    __c291,
+    9348,
+    __c292,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCustomerNegativeCriteriaResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22792,13 +22793,13 @@ export const mutateCustomersCustomerSkAdNetworkConversionValueSchemas: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9358,
-    __c292,
+    9390,
+    __c293,
     14,
   ) as any as S.Schema<MutateCustomersCustomerSkAdNetworkConversionValueSchemasRequest>,
   output: __S(
-    9360,
-    __c292,
+    9392,
+    __c293,
     16,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCustomerSkAdNetworkConversionValueSchemaResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22822,10 +22823,10 @@ export const mutateCustomersCustomInterests: API.OperationMethod<
   MutateCustomersCustomInterestsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9379, __c293, 3) as any as S.Schema<MutateCustomersCustomInterestsRequest>,
+  input: __S(9411, __c294, 3) as any as S.Schema<MutateCustomersCustomInterestsRequest>,
   output: __S(
-    8224,
-    __c257,
+    8256,
+    __c258,
     0,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCustomInterestsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22849,10 +22850,10 @@ export const mutateCustomersCustomizerAttributes: API.OperationMethod<
   MutateCustomersCustomizerAttributesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9442, __c295, 2) as any as S.Schema<MutateCustomersCustomizerAttributesRequest>,
+  input: __S(9474, __c296, 2) as any as S.Schema<MutateCustomersCustomizerAttributesRequest>,
   output: __S(
-    9444,
-    __c295,
+    9476,
+    __c296,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateCustomizerAttributesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22876,10 +22877,10 @@ export const mutateCustomersExperimentArms: API.OperationMethod<
   MutateCustomersExperimentArmsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9474, __c296, 2) as any as S.Schema<MutateCustomersExperimentArmsRequest>,
+  input: __S(9506, __c297, 2) as any as S.Schema<MutateCustomersExperimentArmsRequest>,
   output: __S(
-    9476,
-    __c296,
+    9508,
+    __c297,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateExperimentArmsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22903,7 +22904,7 @@ export const mutateCustomersExperiments: API.OperationMethod<
   MutateCustomersExperimentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9506, __c297, 2) as any as S.Schema<MutateCustomersExperimentsRequest>,
+  input: __S(9538, __c298, 2) as any as S.Schema<MutateCustomersExperimentsRequest>,
   output: __S(
     2272,
     __c71,
@@ -22925,7 +22926,7 @@ export const mutateCustomersGoals: API.OperationMethod<
   MutateCustomersGoalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9571, __c299, 3) as any as S.Schema<MutateCustomersGoalsRequest>,
+  input: __S(9603, __c300, 3) as any as S.Schema<MutateCustomersGoalsRequest>,
   output: __S(
     2272,
     __c71,
@@ -22947,10 +22948,10 @@ export const mutateCustomersLabels: API.OperationMethod<
   MutateCustomersLabelsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9634, __c301, 2) as any as S.Schema<MutateCustomersLabelsRequest>,
+  input: __S(9666, __c302, 2) as any as S.Schema<MutateCustomersLabelsRequest>,
   output: __S(
-    9636,
-    __c301,
+    9668,
+    __c302,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateLabelsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -22974,7 +22975,7 @@ export const mutateCustomersRemarketingActions: API.OperationMethod<
   MutateCustomersRemarketingActionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9666, __c302, 2) as any as S.Schema<MutateCustomersRemarketingActionsRequest>,
+  input: __S(9698, __c303, 2) as any as S.Schema<MutateCustomersRemarketingActionsRequest>,
   output: __S(
     2560,
     __c80,
@@ -23001,10 +23002,10 @@ export const mutateCustomersSearchAds360: API.OperationMethod<
   MutateCustomersSearchAds360Error,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9697, __c303, 1) as any as S.Schema<MutateCustomersSearchAds360Request>,
+  input: __S(9729, __c304, 1) as any as S.Schema<MutateCustomersSearchAds360Request>,
   output: __S(
-    9699,
-    __c303,
+    9731,
+    __c304,
     3,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateSearchAds360Response>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -23028,10 +23029,10 @@ export const mutateCustomersSearchAds360Campaigns: API.OperationMethod<
   MutateCustomersSearchAds360CampaignsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9730, __c304, 2) as any as S.Schema<MutateCustomersSearchAds360CampaignsRequest>,
+  input: __S(9762, __c305, 2) as any as S.Schema<MutateCustomersSearchAds360CampaignsRequest>,
   output: __S(
-    9732,
-    __c304,
+    9764,
+    __c305,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateSearchAds360CampaignsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -23055,10 +23056,10 @@ export const mutateCustomersSharedCriteria: API.OperationMethod<
   MutateCustomersSharedCriteriaError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9762, __c305, 2) as any as S.Schema<MutateCustomersSharedCriteriaRequest>,
+  input: __S(9794, __c306, 2) as any as S.Schema<MutateCustomersSharedCriteriaRequest>,
   output: __S(
-    9764,
-    __c305,
+    9796,
+    __c306,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateSharedCriteriaResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -23082,10 +23083,10 @@ export const mutateCustomersSharedSets: API.OperationMethod<
   MutateCustomersSharedSetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9794, __c306, 2) as any as S.Schema<MutateCustomersSharedSetsRequest>,
+  input: __S(9826, __c307, 2) as any as S.Schema<MutateCustomersSharedSetsRequest>,
   output: __S(
-    9796,
-    __c306,
+    9828,
+    __c307,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateSharedSetsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -23109,7 +23110,7 @@ export const mutateCustomersUserListCustomerTypes: API.OperationMethod<
   MutateCustomersUserListCustomerTypesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9827, __c307, 3) as any as S.Schema<MutateCustomersUserListCustomerTypesRequest>,
+  input: __S(9859, __c308, 3) as any as S.Schema<MutateCustomersUserListCustomerTypesRequest>,
   output: __S(
     2272,
     __c71,
@@ -23136,7 +23137,7 @@ export const mutateCustomersUserLists: API.OperationMethod<
   MutateCustomersUserListsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9890, __c309, 2) as any as S.Schema<MutateCustomersUserListsRequest>,
+  input: __S(9922, __c310, 2) as any as S.Schema<MutateCustomersUserListsRequest>,
   output: __S(
     2560,
     __c80,
@@ -23164,13 +23165,13 @@ export const mutateRecommendationSubscriptionCustomersRecommendationSubscription
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9922,
-    __c310,
+    9954,
+    __c311,
     2,
   ) as any as S.Schema<MutateRecommendationSubscriptionCustomersRecommendationSubscriptionsRequest>,
   output: __S(
-    9924,
-    __c310,
+    9956,
+    __c311,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__MutateRecommendationSubscriptionResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -23194,7 +23195,7 @@ export const promoteCustomersCampaignDrafts: API.OperationMethod<
   PromoteCustomersCampaignDraftsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9984, __c312, 0) as any as S.Schema<PromoteCustomersCampaignDraftsRequest>,
+  input: __S(10016, __c313, 0) as any as S.Schema<PromoteCustomersCampaignDraftsRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<GoogleLongrunning__Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -23217,7 +23218,7 @@ export const promoteExperimentCustomersExperiments: API.OperationMethod<
   PromoteExperimentCustomersExperimentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10016, __c313, 0) as any as S.Schema<PromoteExperimentCustomersExperimentsRequest>,
+  input: __S(10048, __c314, 0) as any as S.Schema<PromoteExperimentCustomersExperimentsRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<GoogleLongrunning__Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -23241,13 +23242,13 @@ export const provideLeadFeedbackCustomersLocalServicesLeads: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10051,
-    __c314,
+    10083,
+    __c315,
     3,
   ) as any as S.Schema<ProvideLeadFeedbackCustomersLocalServicesLeadsRequest>,
   output: __S(
-    10052,
-    __c314,
+    10084,
+    __c315,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__ProvideLeadFeedbackResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -23272,8 +23273,8 @@ export const removeAutomaticallyCreatedAssetsCustomersAdGroupAds: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10083,
-    __c315,
+    10115,
+    __c316,
     3,
   ) as any as S.Schema<RemoveAutomaticallyCreatedAssetsCustomersAdGroupAdsRequest>,
   output: __S(2944, __c92, 0) as any as S.Schema<GoogleProtobuf__Empty>,
@@ -23299,13 +23300,13 @@ export const removeCampaignAutomaticallyCreatedAssetCustomers: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10115,
-    __c316,
+    10147,
+    __c317,
     3,
   ) as any as S.Schema<RemoveCampaignAutomaticallyCreatedAssetCustomersRequest>,
   output: __S(
-    10116,
-    __c316,
+    10148,
+    __c317,
     4,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__RemoveCampaignAutomaticallyCreatedAssetResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -23324,7 +23325,7 @@ export const runCustomersBatchJobs: API.OperationMethod<
   RunCustomersBatchJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10144, __c317, 0) as any as S.Schema<RunCustomersBatchJobsRequest>,
+  input: __S(10176, __c318, 0) as any as S.Schema<RunCustomersBatchJobsRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<GoogleLongrunning__Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -23347,7 +23348,7 @@ export const scheduleExperimentCustomersExperiments: API.OperationMethod<
   ScheduleExperimentCustomersExperimentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10176, __c318, 0) as any as S.Schema<ScheduleExperimentCustomersExperimentsRequest>,
+  input: __S(10208, __c319, 0) as any as S.Schema<ScheduleExperimentCustomersExperimentsRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<GoogleLongrunning__Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -23370,10 +23371,10 @@ export const searchCustomersSearchAds360: API.OperationMethod<
   SearchCustomersSearchAds360Error,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10210, __c319, 2) as any as S.Schema<SearchCustomersSearchAds360Request>,
+  input: __S(10242, __c320, 2) as any as S.Schema<SearchCustomersSearchAds360Request>,
   output: __S(
-    10443,
-    __c326,
+    10475,
+    __c327,
     11,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__SearchSearchAds360Response>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -23397,10 +23398,10 @@ export const searchSearchAds360Fields: API.OperationMethod<
   SearchSearchAds360FieldsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10529, __c329, 1) as any as S.Schema<SearchSearchAds360FieldsRequest>,
+  input: __S(10561, __c330, 1) as any as S.Schema<SearchSearchAds360FieldsRequest>,
   output: __S(
-    10531,
-    __c329,
+    10563,
+    __c330,
     3,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__SearchSearchAds360FieldsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -23424,10 +23425,10 @@ export const suggestGeoTargetConstants: API.OperationMethod<
   SuggestGeoTargetConstantsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10563, __c330, 3) as any as S.Schema<SuggestGeoTargetConstantsRequest>,
+  input: __S(10595, __c331, 3) as any as S.Schema<SuggestGeoTargetConstantsRequest>,
   output: __S(
-    10567,
-    __c330,
+    10599,
+    __c331,
     7,
   ) as any as S.Schema<GoogleAdsSearchads360V23Services__SuggestGeoTargetConstantsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -23583,7 +23584,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           languageOption: S.optional(S.String),
-          placeIds: S.optional(__S(7712, __c241, 0)),
+          placeIds: S.optional(__S(7744, __c242, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__SuggestTravelAssetsRequest" });
     case 1:
@@ -23653,7 +23654,7 @@ function __c3(j: number): any {
           conversionDateTime: S.optional(S.String),
           callStartDateTime: S.optional(S.String),
           callerId: S.optional(S.String),
-          consent: S.optional(__S(10464, __c327, 0)),
+          consent: S.optional(__S(10496, __c328, 0)),
           currencyCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CallConversion" });
@@ -23698,7 +23699,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           results: S.optional(__S(101, __c3, 5)),
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__UploadCallConversionsResponse" });
   }
@@ -23738,7 +23739,7 @@ function __c5(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          merchantId: S.optional(S.String),
+          merchantId: S.optional(S.BigInt.pipe(T.BigIntString())),
           items: S.optional(__S(162, __c5, 2)),
           feedLanguageCode: S.optional(S.String),
           localTransactionCost: S.optional(S.Number),
@@ -23769,7 +23770,7 @@ function __c5(j: number): any {
           currencyCode: S.optional(S.String),
           externalAttributionData: S.optional(__S(160, __c5, 0)),
           conversionEnvironment: S.optional(S.String),
-          consent: S.optional(__S(10464, __c327, 0)),
+          consent: S.optional(__S(10496, __c328, 0)),
           cartData: S.optional(__S(163, __c5, 3)),
           conversionAction: S.optional(S.String),
           customVariables: S.optional(__S(129, __c4, 1)),
@@ -23829,8 +23830,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           results: S.optional(__S(172, __c5, 12)),
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          jobId: S.optional(S.String),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          jobId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__UploadClickConversionsResponse",
@@ -23939,9 +23940,9 @@ function __c7(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
           results: S.optional(__S(231, __c7, 7)),
-          jobId: S.optional(S.String),
+          jobId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__UploadConversionAdjustmentsResponse",
@@ -23973,8 +23974,8 @@ function __c9(j: number): any {
           description: S.optional(S.String),
           name: S.optional(S.String),
           referencesMetrics: S.optional(S.Boolean),
-          referencedSystemColumns: S.optional(__S(7712, __c241, 0)),
-          id: S.optional(S.String),
+          referencedSystemColumns: S.optional(__S(7744, __c242, 0)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           queryable: S.optional(S.Boolean),
           renderType: S.optional(S.String),
           referencesAttributes: S.optional(S.Boolean),
@@ -24006,11 +24007,11 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(8130, __c254, 2)),
+          error: S.optional(__S(8162, __c255, 2)),
           name: S.optional(S.String),
           done: S.optional(S.Boolean),
-          response: S.optional(__S(8128, __c254, 0)),
-          metadata: S.optional(__S(8128, __c254, 0)),
+          response: S.optional(__S(8160, __c255, 0)),
+          metadata: S.optional(__S(8160, __c255, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunning__Operation" });
   }
@@ -24039,14 +24040,14 @@ function __c13(j: number): any {
         S.Struct({
           resourceName: S.optional(S.String),
           filterable: S.optional(S.Boolean),
-          enumValues: S.optional(__S(7712, __c241, 0)),
+          enumValues: S.optional(__S(7744, __c242, 0)),
           isRepeated: S.optional(S.Boolean),
-          metrics: S.optional(__S(7712, __c241, 0)),
+          metrics: S.optional(__S(7744, __c242, 0)),
           category: S.optional(S.String),
           dataType: S.optional(S.String),
-          segments: S.optional(__S(7712, __c241, 0)),
-          selectableWith: S.optional(__S(7712, __c241, 0)),
-          attributeResources: S.optional(__S(7712, __c241, 0)),
+          segments: S.optional(__S(7744, __c242, 0)),
+          selectableWith: S.optional(__S(7744, __c242, 0)),
+          attributeResources: S.optional(__S(7744, __c242, 0)),
           name: S.optional(S.String),
           sortable: S.optional(S.Boolean),
           typeUrl: S.optional(S.String),
@@ -24108,7 +24109,7 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resourceNames: S.optional(__S(7712, __c241, 0)),
+          resourceNames: S.optional(__S(7744, __c242, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__ListAccessibleCustomersResponse",
@@ -24146,7 +24147,7 @@ function __c16(j: number): any {
 function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8130, __c254, 2));
+      return S.Array(__S(8162, __c255, 2));
   }
 }
 function __c18(j: number): any {
@@ -24223,9 +24224,9 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operationIndex: S.optional(S.String),
+          operationIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
           mutateOperationResponse: S.optional(__S(1985, __c62, 1)),
-          status: S.optional(__S(8130, __c254, 2)),
+          status: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__BatchJobResult" });
     case 2:
@@ -24245,7 +24246,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          customer: S.optional(__S(7380, __c230, 20)),
+          customer: S.optional(__S(7412, __c231, 20)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCustomerResult" });
   }
@@ -24404,7 +24405,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          assetSet: S.optional(__S(4110, __c128, 14)),
+          assetSet: S.optional(__S(4142, __c129, 14)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateAssetSetResult" });
@@ -24416,7 +24417,7 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          audience: S.optional(__S(4144, __c129, 16)),
+          audience: S.optional(__S(4176, __c130, 16)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateAudienceResult" });
   }
@@ -24427,7 +24428,7 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          biddingDataExclusion: S.optional(__S(4160, __c130, 0)),
+          biddingDataExclusion: S.optional(__S(4192, __c131, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateBiddingDataExclusionsResult",
@@ -24439,7 +24440,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          biddingSeasonalityAdjustment: S.optional(__S(4192, __c131, 0)),
+          biddingSeasonalityAdjustment: S.optional(__S(4224, __c132, 0)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({
@@ -24452,7 +24453,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          biddingStrategy: S.optional(__S(4256, __c133, 0)),
+          biddingStrategy: S.optional(__S(4288, __c134, 0)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateBiddingStrategyResult" });
@@ -24463,7 +24464,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          campaignAsset: S.optional(__S(4288, __c134, 0)),
+          campaignAsset: S.optional(__S(4320, __c135, 0)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCampaignAssetResult" });
@@ -24474,7 +24475,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          campaignAssetSet: S.optional(__S(4320, __c135, 0)),
+          campaignAssetSet: S.optional(__S(4352, __c136, 0)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCampaignAssetSetResult" });
@@ -24485,7 +24486,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          campaignBidModifier: S.optional(__S(4352, __c136, 0)),
+          campaignBidModifier: S.optional(__S(4384, __c137, 0)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({
@@ -24499,7 +24500,7 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          campaignBudget: S.optional(__S(4384, __c137, 0)),
+          campaignBudget: S.optional(__S(4416, __c138, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCampaignBudgetResult" });
   }
@@ -24510,7 +24511,7 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          campaignCriterion: S.optional(__S(4457, __c139, 9)),
+          campaignCriterion: S.optional(__S(4489, __c140, 9)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCampaignCriterionResult" });
   }
@@ -24520,7 +24521,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          campaignCustomizer: S.optional(__S(4480, __c140, 0)),
+          campaignCustomizer: S.optional(__S(4512, __c141, 0)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({
@@ -24533,7 +24534,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          campaignDraft: S.optional(__S(4512, __c141, 0)),
+          campaignDraft: S.optional(__S(4544, __c142, 0)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCampaignDraftResult" });
@@ -24544,7 +24545,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          campaignGroup: S.optional(__S(4544, __c142, 0)),
+          campaignGroup: S.optional(__S(4576, __c143, 0)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCampaignGroupResult" });
@@ -24555,7 +24556,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          campaign: S.optional(__S(4615, __c144, 7)),
+          campaign: S.optional(__S(4647, __c145, 7)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCampaignResult" });
@@ -24566,7 +24567,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          campaignSharedSet: S.optional(__S(4640, __c145, 0)),
+          campaignSharedSet: S.optional(__S(4672, __c146, 0)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCampaignSharedSetResult" });
@@ -24577,7 +24578,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          conversionAction: S.optional(__S(4710, __c147, 6)),
+          conversionAction: S.optional(__S(4742, __c148, 6)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateConversionActionResult" });
@@ -24588,7 +24589,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          conversionCustomVariable: S.optional(__S(4737, __c148, 1)),
+          conversionCustomVariable: S.optional(__S(4769, __c149, 1)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({
@@ -24602,7 +24603,7 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          conversionGoalCampaignConfig: S.optional(__S(4768, __c149, 0)),
+          conversionGoalCampaignConfig: S.optional(__S(4800, __c150, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateConversionGoalCampaignConfigResult",
@@ -24614,7 +24615,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          conversionValueRule: S.optional(__S(4808, __c150, 8)),
+          conversionValueRule: S.optional(__S(4840, __c151, 8)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({
@@ -24627,7 +24628,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          conversionValueRuleSet: S.optional(__S(4832, __c151, 0)),
+          conversionValueRuleSet: S.optional(__S(4864, __c152, 0)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({
@@ -24641,7 +24642,7 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          customConversionGoal: S.optional(__S(4864, __c152, 0)),
+          customConversionGoal: S.optional(__S(4896, __c153, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateCustomConversionGoalResult",
@@ -24653,7 +24654,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customerAsset: S.optional(__S(4896, __c153, 0)),
+          customerAsset: S.optional(__S(4928, __c154, 0)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCustomerAssetResult" });
@@ -24664,7 +24665,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customerCustomizer: S.optional(__S(4928, __c154, 0)),
+          customerCustomizer: S.optional(__S(4960, __c155, 0)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({
@@ -24677,7 +24678,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customerNegativeCriterion: S.optional(__S(4960, __c155, 0)),
+          customerNegativeCriterion: S.optional(__S(4992, __c156, 0)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({
@@ -24691,7 +24692,7 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          customizerAttribute: S.optional(__S(4992, __c156, 0)),
+          customizerAttribute: S.optional(__S(5024, __c157, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateCustomizerAttributeResult",
@@ -24703,7 +24704,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          experimentArm: S.optional(__S(5028, __c157, 4)),
+          experimentArm: S.optional(__S(5060, __c158, 4)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateExperimentArmResult" });
@@ -24715,7 +24716,7 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          label: S.optional(__S(5057, __c158, 1)),
+          label: S.optional(__S(5089, __c159, 1)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateLabelResult" });
   }
@@ -24725,7 +24726,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          searchAds360BiddingStrategy: S.optional(__S(5216, __c163, 0)),
+          searchAds360BiddingStrategy: S.optional(__S(5248, __c164, 0)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({
@@ -24741,8 +24742,8 @@ function __c62(j: number): any {
           campaignBidModifierResult: S.optional(__S(1344, __c42, 0)),
           conversionValueRuleResult: S.optional(__S(1696, __c53, 0)),
           customerCustomizerResult: S.optional(__S(1824, __c57, 0)),
-          customerLabelResult: S.optional(__S(8544, __c267, 0)),
-          assetGroupResult: S.optional(__S(8544, __c267, 0)),
+          customerLabelResult: S.optional(__S(8576, __c268, 0)),
+          assetGroupResult: S.optional(__S(8576, __c268, 0)),
           campaignResult: S.optional(__S(1536, __c48, 0)),
           adGroupResult: S.optional(__S(896, __c28, 0)),
           assetSetResult: S.optional(__S(1120, __c35, 0)),
@@ -24751,23 +24752,23 @@ function __c62(j: number): any {
           assetSetAssetResult: S.optional(__S(1088, __c34, 0)),
           campaignCustomizerResult: S.optional(__S(1440, __c45, 0)),
           campaignCriterionResult: S.optional(__S(1408, __c44, 0)),
-          userListResult: S.optional(__S(8544, __c267, 0)),
+          userListResult: S.optional(__S(8576, __c268, 0)),
           adGroupAssetResult: S.optional(__S(736, __c23, 0)),
           adParameterResult: S.optional(__S(928, __c29, 0)),
           adGroupCustomizerResult: S.optional(__S(864, __c27, 0)),
           campaignAssetResult: S.optional(__S(1280, __c40, 0)),
           assetGroupSignalResult: S.optional(__S(1024, __c32, 0)),
-          campaignConversionGoalResult: S.optional(__S(8544, __c267, 0)),
+          campaignConversionGoalResult: S.optional(__S(8576, __c268, 0)),
           adResult: S.optional(__S(960, __c30, 0)),
-          adGroupCriterionLabelResult: S.optional(__S(8544, __c267, 0)),
+          adGroupCriterionLabelResult: S.optional(__S(8576, __c268, 0)),
           campaignAssetSetResult: S.optional(__S(1312, __c41, 0)),
           campaignSharedSetResult: S.optional(__S(1568, __c49, 0)),
           biddingDataExclusionResult: S.optional(__S(1184, __c37, 0)),
           campaignDraftResult: S.optional(__S(1472, __c46, 0)),
-          remarketingActionResult: S.optional(__S(8544, __c267, 0)),
+          remarketingActionResult: S.optional(__S(8576, __c268, 0)),
           sharedSetResult: S.optional(__S(2080, __c65, 0)),
-          campaignGoalConfigResult: S.optional(__S(8544, __c267, 0)),
-          assetGroupAssetResult: S.optional(__S(8544, __c267, 0)),
+          campaignGoalConfigResult: S.optional(__S(8576, __c268, 0)),
+          assetGroupAssetResult: S.optional(__S(8576, __c268, 0)),
           recommendationSubscriptionResult: S.optional(__S(2112, __c66, 0)),
           assetResult: S.optional(__S(1056, __c33, 0)),
           searchAds360CampaignResult: S.optional(__S(2016, __c63, 0)),
@@ -24776,18 +24777,18 @@ function __c62(j: number): any {
           customizerAttributeResult: S.optional(__S(1888, __c59, 0)),
           campaignGroupResult: S.optional(__S(1504, __c47, 0)),
           customerNegativeCriterionResult: S.optional(__S(1856, __c58, 0)),
-          experimentResult: S.optional(__S(8544, __c267, 0)),
+          experimentResult: S.optional(__S(8576, __c268, 0)),
           adGroupCriterionCustomizerResult: S.optional(__S(832, __c26, 0)),
           biddingStrategyResult: S.optional(__S(1248, __c39, 0)),
           experimentArmResult: S.optional(__S(1920, __c60, 0)),
           biddingSeasonalityAdjustmentResult: S.optional(__S(1216, __c38, 0)),
           adGroupCriterionResult: S.optional(__S(800, __c25, 0)),
-          adGroupLabelResult: S.optional(__S(8544, __c267, 0)),
-          adGroupAdLabelResult: S.optional(__S(8544, __c267, 0)),
+          adGroupLabelResult: S.optional(__S(8576, __c268, 0)),
+          adGroupAdLabelResult: S.optional(__S(8576, __c268, 0)),
           customerResult: S.optional(__S(672, __c21, 0)),
           searchAds360BiddingStrategyResult: S.optional(__S(1984, __c62, 0)),
-          campaignLabelResult: S.optional(__S(8544, __c267, 0)),
-          customerConversionGoalResult: S.optional(__S(8544, __c267, 0)),
+          campaignLabelResult: S.optional(__S(8576, __c268, 0)),
+          customerConversionGoalResult: S.optional(__S(8576, __c268, 0)),
           adGroupAdResult: S.optional(__S(704, __c22, 0)),
           assetGroupListingGroupFilterResult: S.optional(__S(992, __c31, 0)),
           labelResult: S.optional(__S(1952, __c61, 0)),
@@ -24803,7 +24804,7 @@ function __c63(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          searchAds360Campaign: S.optional(__S(5088, __c159, 0)),
+          searchAds360Campaign: S.optional(__S(5120, __c160, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateSearchAds360CampaignResult",
@@ -24816,7 +24817,7 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          sharedCriterion: S.optional(__S(5122, __c160, 2)),
+          sharedCriterion: S.optional(__S(5154, __c161, 2)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateSharedCriterionResult" });
   }
@@ -24827,7 +24828,7 @@ function __c65(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          sharedSet: S.optional(__S(5152, __c161, 0)),
+          sharedSet: S.optional(__S(5184, __c162, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateSharedSetResult" });
   }
@@ -24838,7 +24839,7 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          recommendationSubscription: S.optional(__S(5184, __c162, 0)),
+          recommendationSubscription: S.optional(__S(5216, __c163, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateRecommendationSubscriptionResult",
@@ -24878,7 +24879,7 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          operation: S.optional(__S(5248, __c164, 0)),
+          operation: S.optional(__S(5280, __c165, 0)),
           validateOnly: S.optional(S.Boolean),
           responseContentType: S.optional(S.String),
         }),
@@ -24910,7 +24911,7 @@ function __c68(j: number): any {
 function __c69(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5280, __c165, 0));
+      return S.Array(__S(5312, __c166, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -24940,7 +24941,7 @@ function __c69(j: number): any {
 function __c70(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8544, __c267, 0));
+      return S.Array(__S(8576, __c268, 0));
   }
 }
 function __c71(j: number): any {
@@ -24948,7 +24949,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
           results: S.optional(__S(2240, __c70, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateAdGroupAdLabelsResponse" });
@@ -24957,7 +24958,7 @@ function __c71(j: number): any {
 function __c72(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5408, __c169, 0));
+      return S.Array(__S(5440, __c170, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -24989,7 +24990,7 @@ function __c72(j: number): any {
       return S.suspend(() =>
         S.Struct({
           results: S.optional(__S(2307, __c72, 3)),
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateAdGroupAdsResponse" });
   }
@@ -24997,7 +24998,7 @@ function __c72(j: number): any {
 function __c73(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5440, __c170, 0));
+      return S.Array(__S(5472, __c171, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -25028,7 +25029,7 @@ function __c73(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
           results: S.optional(__S(2339, __c73, 3)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateAdGroupAssetsResponse" });
@@ -25082,7 +25083,7 @@ function __c74(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
           results: S.optional(__S(2373, __c74, 5)),
         }),
       ).annotate({
@@ -25106,7 +25107,7 @@ function __c75(j: number): any {
 function __c76(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5472, __c171, 0));
+      return S.Array(__S(5504, __c172, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -25139,7 +25140,7 @@ function __c76(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
           results: S.optional(__S(2435, __c76, 3)),
         }),
       ).annotate({
@@ -25150,7 +25151,7 @@ function __c76(j: number): any {
 function __c77(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5504, __c172, 0));
+      return S.Array(__S(5536, __c173, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -25181,7 +25182,7 @@ function __c77(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
           results: S.optional(__S(2467, __c77, 3)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateAdGroupCriteriaResponse" });
@@ -25190,7 +25191,7 @@ function __c77(j: number): any {
 function __c78(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5536, __c173, 0));
+      return S.Array(__S(5568, __c174, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -25223,7 +25224,7 @@ function __c78(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
           results: S.optional(__S(2499, __c78, 3)),
         }),
       ).annotate({
@@ -25234,7 +25235,7 @@ function __c78(j: number): any {
 function __c79(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5568, __c174, 0));
+      return S.Array(__S(5600, __c175, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -25269,7 +25270,7 @@ function __c80(j: number): any {
       return S.suspend(() =>
         S.Struct({
           results: S.optional(__S(2240, __c70, 0)),
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateAdGroupCriterionLabelsResponse",
@@ -25279,7 +25280,7 @@ function __c80(j: number): any {
 function __c81(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5632, __c176, 0));
+      return S.Array(__S(5664, __c177, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -25313,7 +25314,7 @@ function __c81(j: number): any {
       return S.suspend(() =>
         S.Struct({
           results: S.optional(__S(2595, __c81, 3)),
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateAdGroupCustomizersResponse",
@@ -25323,7 +25324,7 @@ function __c81(j: number): any {
 function __c82(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5664, __c177, 0));
+      return S.Array(__S(5696, __c178, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -25353,7 +25354,7 @@ function __c82(j: number): any {
 function __c83(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5728, __c179, 0));
+      return S.Array(__S(5760, __c180, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -25385,7 +25386,7 @@ function __c83(j: number): any {
       return S.suspend(() =>
         S.Struct({
           results: S.optional(__S(2659, __c83, 3)),
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateAdGroupsResponse" });
   }
@@ -25393,7 +25394,7 @@ function __c83(j: number): any {
 function __c84(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5760, __c180, 0));
+      return S.Array(__S(5792, __c181, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -25424,7 +25425,7 @@ function __c84(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
           results: S.optional(__S(2691, __c84, 3)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateAdParametersResponse" });
@@ -25433,7 +25434,7 @@ function __c84(j: number): any {
 function __c85(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5792, __c181, 0));
+      return S.Array(__S(5824, __c182, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -25464,7 +25465,7 @@ function __c85(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
           results: S.optional(__S(2723, __c85, 3)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateAdsResponse" });
@@ -25473,7 +25474,7 @@ function __c85(j: number): any {
 function __c86(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5824, __c182, 0));
+      return S.Array(__S(5856, __c183, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -25503,7 +25504,7 @@ function __c86(j: number): any {
 function __c87(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5888, __c184, 0));
+      return S.Array(__S(5920, __c185, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -25545,7 +25546,7 @@ function __c87(j: number): any {
 function __c88(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5920, __c185, 0));
+      return S.Array(__S(5952, __c186, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -25574,7 +25575,7 @@ function __c88(j: number): any {
 function __c89(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5984, __c187, 0));
+      return S.Array(__S(6016, __c188, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -25607,7 +25608,7 @@ function __c89(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
           results: S.optional(__S(2851, __c89, 3)),
         }),
       ).annotate({
@@ -25618,7 +25619,7 @@ function __c89(j: number): any {
 function __c90(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6016, __c188, 0));
+      return S.Array(__S(6048, __c189, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -25649,7 +25650,7 @@ function __c90(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
           results: S.optional(__S(2883, __c90, 3)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateAssetsResponse" });
@@ -25660,7 +25661,7 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          mutateOperations: S.optional(__S(7490, __c234, 2)),
+          mutateOperations: S.optional(__S(7522, __c235, 2)),
           sequenceToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AddBatchJobOperationsRequest" });
@@ -25683,7 +25684,7 @@ function __c91(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          totalOperations: S.optional(S.String),
+          totalOperations: S.optional(S.BigInt.pipe(T.BigIntString())),
           nextSequenceToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AddBatchJobOperationsResponse" });
@@ -25746,7 +25747,7 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dnsErrorType: S.optional(S.String),
-          httpErrorCode: S.optional(S.String),
+          httpErrorCode: S.optional(S.BigInt.pipe(T.BigIntString())),
           lastCheckedDateTime: S.optional(S.String),
           expandedUrl: S.optional(S.String),
           device: S.optional(S.String),
@@ -25757,7 +25758,7 @@ function __c94(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          urlTypes: S.optional(__S(7328, __c229, 0)),
+          urlTypes: S.optional(__S(7360, __c230, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Common_PolicyTopicEvidence_DestinationMismatch",
@@ -25765,7 +25766,7 @@ function __c94(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          destinationTexts: S.optional(__S(7712, __c241, 0)),
+          destinationTexts: S.optional(__S(7744, __c242, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Common_PolicyTopicEvidence_DestinationTextList",
@@ -25773,13 +25774,13 @@ function __c94(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          websites: S.optional(__S(7712, __c241, 0)),
+          websites: S.optional(__S(7744, __c242, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common_PolicyTopicEvidence_WebsiteList" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          texts: S.optional(__S(7712, __c241, 0)),
+          texts: S.optional(__S(7744, __c242, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common_PolicyTopicEvidence_TextList" });
     case 10:
@@ -25875,7 +25876,7 @@ function __c97(j: number): any {
           path2: S.optional(S.String),
           path1: S.optional(S.String),
           headlines: S.optional(__S(3107, __c97, 3)),
-          adTrackingId: S.optional(S.String),
+          adTrackingId: S.optional(S.BigInt.pipe(T.BigIntString())),
           descriptions: S.optional(__S(3107, __c97, 3)),
         }),
       ).annotate({
@@ -25919,7 +25920,7 @@ function __c97(j: number): any {
         S.Struct({
           description1: S.optional(S.String),
           description2: S.optional(S.String),
-          adTrackingId: S.optional(S.String),
+          adTrackingId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Common__SearchAds360ExpandedDynamicSearchAdInfo",
@@ -25986,7 +25987,7 @@ function __c97(j: number): any {
           headline: S.optional(S.String),
           description2: S.optional(S.String),
           displayMobileUrl: S.optional(S.String),
-          adTrackingId: S.optional(S.String),
+          adTrackingId: S.optional(S.BigInt.pipe(T.BigIntString())),
           displayUrl: S.optional(S.String),
           description1: S.optional(S.String),
         }),
@@ -26023,7 +26024,7 @@ function __c97(j: number): any {
           headline2: S.optional(S.String),
           path2: S.optional(S.String),
           headline: S.optional(S.String),
-          adTrackingId: S.optional(S.String),
+          adTrackingId: S.optional(S.BigInt.pipe(T.BigIntString())),
           headline3: S.optional(S.String),
           description2: S.optional(S.String),
         }),
@@ -26044,13 +26045,13 @@ function __c97(j: number): any {
           mimeType: S.optional(S.String),
           name: S.optional(S.String),
           data: S.optional(S.String),
-          pixelWidth: S.optional(S.String),
+          pixelWidth: S.optional(S.BigInt.pipe(T.BigIntString())),
           previewImageUrl: S.optional(S.String),
-          pixelHeight: S.optional(S.String),
-          adIdToCopyImageFrom: S.optional(S.String),
+          pixelHeight: S.optional(S.BigInt.pipe(T.BigIntString())),
+          adIdToCopyImageFrom: S.optional(S.BigInt.pipe(T.BigIntString())),
           imageAsset: S.optional(__S(3105, __c97, 1)),
-          previewPixelHeight: S.optional(S.String),
-          previewPixelWidth: S.optional(S.String),
+          previewPixelHeight: S.optional(S.BigInt.pipe(T.BigIntString())),
+          previewPixelWidth: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__ImageAdInfo" });
     case 25:
@@ -26107,10 +26108,10 @@ function __c97(j: number): any {
     case 29:
       return S.suspend(() =>
         S.Struct({
-          finalMobileUrls: S.optional(__S(7712, __c241, 0)),
+          finalMobileUrls: S.optional(__S(7744, __c242, 0)),
           trackingUrlTemplate: S.optional(S.String),
           urlCollectionId: S.optional(S.String),
-          finalUrls: S.optional(__S(7712, __c241, 0)),
+          finalUrls: S.optional(__S(7744, __c242, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__UrlCollection" });
     case 30:
@@ -26196,14 +26197,14 @@ function __c98(j: number): any {
           appPreRegistrationAd: S.optional(__S(3121, __c97, 17)),
           systemManagedResourceSource: S.optional(S.String),
           displayUrl: S.optional(S.String),
-          finalMobileUrls: S.optional(__S(7712, __c241, 0)),
+          finalMobileUrls: S.optional(__S(7744, __c242, 0)),
           smartCampaignAd: S.optional(__S(3122, __c97, 18)),
           resourceName: S.optional(S.String),
           travelAd: S.optional(__S(2944, __c92, 0)),
           searchAds360TextAd: S.optional(__S(3123, __c97, 19)),
           legacyAppInstallAd: S.optional(__S(3124, __c97, 20)),
           hotelAd: S.optional(__S(2944, __c92, 0)),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           addedByGoogleAds: S.optional(S.Boolean),
           devicePreference: S.optional(S.String),
           demandGenMultiAssetAd: S.optional(__S(3125, __c97, 21)),
@@ -26212,7 +26213,7 @@ function __c98(j: number): any {
           shoppingSmartAd: S.optional(__S(2944, __c92, 0)),
           shoppingProductAd: S.optional(__S(2944, __c92, 0)),
           imageAd: S.optional(__S(3128, __c97, 24)),
-          finalUrls: S.optional(__S(7712, __c241, 0)),
+          finalUrls: S.optional(__S(7744, __c242, 0)),
           appAd: S.optional(__S(3129, __c97, 25)),
           demandGenVideoResponsiveAd: S.optional(__S(3130, __c97, 26)),
           urlCustomParameters: S.optional(__S(2977, __c93, 1)),
@@ -26262,13 +26263,13 @@ function __c100(j: number): any {
           adGroup: S.optional(S.String),
           status: S.optional(S.String),
           lastModifiedTime: S.optional(S.String),
-          effectiveLabels: S.optional(__S(7712, __c241, 0)),
-          actionItems: S.optional(__S(7712, __c241, 0)),
-          primaryStatusReasons: S.optional(__S(7328, __c229, 0)),
+          effectiveLabels: S.optional(__S(7744, __c242, 0)),
+          actionItems: S.optional(__S(7744, __c242, 0)),
+          primaryStatusReasons: S.optional(__S(7360, __c230, 0)),
           resourceName: S.optional(S.String),
           engineId: S.optional(S.String),
           adStrength: S.optional(S.String),
-          labels: S.optional(__S(7712, __c241, 0)),
+          labels: S.optional(__S(7744, __c242, 0)),
           adGroupAdAssetAutomationSettings: S.optional(__S(3169, __c99, 1)),
           engineStatus: S.optional(S.String),
         }),
@@ -26280,7 +26281,7 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          offlineEvaluationErrorReasons: S.optional(__S(7328, __c229, 0)),
+          offlineEvaluationErrorReasons: S.optional(__S(7360, __c230, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__AssetDisapproved" });
     case 1:
@@ -26301,7 +26302,7 @@ function __c102(j: number): any {
       return S.suspend(() =>
         S.Struct({
           primaryStatus: S.optional(S.String),
-          primaryStatusReasons: S.optional(__S(7328, __c229, 0)),
+          primaryStatusReasons: S.optional(__S(7360, __c230, 0)),
           source: S.optional(S.String),
           status: S.optional(S.String),
           adGroup: S.optional(S.String),
@@ -26341,21 +26342,21 @@ function __c104(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          maxNights: S.optional(S.String),
-          minNights: S.optional(S.String),
+          maxNights: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minNights: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__HotelLengthOfStayInfo" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          minDays: S.optional(S.String),
-          maxDays: S.optional(S.String),
+          minDays: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxDays: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__HotelAdvanceBookingWindowInfo" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          criterionId: S.optional(S.String),
+          criterionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           hotelCheckInDateRange: S.optional(__S(3328, __c104, 0)),
           resourceName: S.optional(S.String),
           hotelCheckInDay: S.optional(__S(3329, __c104, 1)),
@@ -26382,7 +26383,7 @@ function __c105(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          categoryId: S.optional(S.String),
+          categoryId: S.optional(S.BigInt.pipe(T.BigIntString())),
           level: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__ProductCategoryInfo" });
@@ -26514,7 +26515,7 @@ function __c112(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sampleUrls: S.optional(__S(7712, __c241, 0)),
+          sampleUrls: S.optional(__S(7744, __c242, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__WebpageSampleInfo" });
     case 3:
@@ -26552,7 +26553,7 @@ function __c113(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          videoLineupId: S.optional(S.String),
+          videoLineupId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__VideoLineupInfo" });
     case 3:
@@ -26564,47 +26565,53 @@ function __c113(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          extendedDemographicId: S.optional(S.String),
+          extendedDemographicId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__ExtendedDemographicInfo" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          lifeEventId: S.optional(S.String),
+          lifeEventId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__LifeEventInfo" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           topicConstant: S.optional(S.String),
-          path: S.optional(__S(7712, __c241, 0)),
+          path: S.optional(__S(7744, __c242, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__TopicInfo" });
     case 7:
       return S.suspend(() =>
         S.Struct({
+          value: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Common__HotelClassInfo" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
           stateCriterion: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__HotelStateInfo" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           channelExclusivity: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__ProductChannelExclusivityInfo" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           cityCriterion: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__HotelCityInfo" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           countryRegionCriterion: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__HotelCountryRegionInfo" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           productLabels: S.optional(__S(3360, __c105, 0)),
@@ -26613,9 +26620,9 @@ function __c113(j: number): any {
           productCategory: S.optional(__S(3361, __c105, 1)),
           unknownListingDimension: S.optional(__S(2944, __c92, 0)),
           productBrand: S.optional(__S(3360, __c105, 0)),
-          hotelClass: S.optional(__S(3360, __c105, 0)),
+          hotelClass: S.optional(__S(3623, __c113, 7)),
           productType: S.optional(__S(3362, __c105, 2)),
-          activityRating: S.optional(__S(3360, __c105, 0)),
+          activityRating: S.optional(__S(3623, __c113, 7)),
           activityCountry: S.optional(__S(3360, __c105, 0)),
           productTypeFull: S.optional(__S(3360, __c105, 0)),
           hotelId: S.optional(__S(3360, __c105, 0)),
@@ -26623,21 +26630,21 @@ function __c113(j: number): any {
           activityState: S.optional(__S(3360, __c105, 0)),
           activityCity: S.optional(__S(3360, __c105, 0)),
           productCondition: S.optional(__S(3363, __c105, 3)),
-          hotelState: S.optional(__S(3623, __c113, 7)),
-          productChannelExclusivity: S.optional(__S(3624, __c113, 8)),
+          hotelState: S.optional(__S(3624, __c113, 8)),
+          productChannelExclusivity: S.optional(__S(3625, __c113, 9)),
           productLegacyCondition: S.optional(__S(3360, __c105, 0)),
           productChannel: S.optional(__S(3364, __c105, 4)),
           productCustomAttribute: S.optional(__S(3365, __c105, 5)),
-          hotelCity: S.optional(__S(3625, __c113, 9)),
-          hotelCountryRegion: S.optional(__S(3626, __c113, 10)),
+          hotelCity: S.optional(__S(3626, __c113, 10)),
+          hotelCountryRegion: S.optional(__S(3627, __c113, 11)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__ListingDimensionInfo" });
-    case 12:
-      return S.Array(__S(3627, __c113, 11));
     case 13:
+      return S.Array(__S(3628, __c113, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          dimensions: S.optional(__S(3628, __c113, 12)),
+          dimensions: S.optional(__S(3629, __c113, 13)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__ListingDimensionPath" });
   }
@@ -26669,19 +26676,19 @@ function __c114(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parentAdGroupCriterion: S.optional(S.String),
-          caseValue: S.optional(__S(3627, __c113, 11)),
-          path: S.optional(__S(3629, __c113, 13)),
+          caseValue: S.optional(__S(3628, __c113, 12)),
+          path: S.optional(__S(3630, __c113, 14)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__ListingGroupInfo" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          topOfPageCpcMicros: S.optional(S.String),
-          firstPositionCpcMicros: S.optional(S.String),
-          estimatedAddCostAtFirstPositionCpc: S.optional(S.String),
-          firstPageCpcMicros: S.optional(S.String),
-          estimatedAddClicksAtFirstPositionCpc: S.optional(S.String),
+          topOfPageCpcMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          firstPositionCpcMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          estimatedAddCostAtFirstPositionCpc: S.optional(S.BigInt.pipe(T.BigIntString())),
+          firstPageCpcMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          estimatedAddClicksAtFirstPositionCpc: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Resources_AdGroupCriterion_PositionEstimates",
@@ -26696,15 +26703,15 @@ function __c114(j: number): any {
           appPaymentModel: S.optional(__S(3296, __c103, 0)),
           adGroup: S.optional(S.String),
           customAudience: S.optional(__S(3488, __c109, 0)),
-          finalUrls: S.optional(__S(7712, __c241, 0)),
-          percentCpcBidMicros: S.optional(S.String),
+          finalUrls: S.optional(__S(7744, __c242, 0)),
+          percentCpcBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           youtubeChannel: S.optional(__S(3521, __c110, 1)),
           placement: S.optional(__S(3520, __c110, 0)),
           userList: S.optional(__S(3424, __c107, 0)),
           engineStatus: S.optional(S.String),
-          labels: S.optional(__S(7712, __c241, 0)),
+          labels: S.optional(__S(7744, __c242, 0)),
           type: S.optional(S.String),
-          effectiveLabels: S.optional(__S(7712, __c241, 0)),
+          effectiveLabels: S.optional(__S(7744, __c242, 0)),
           lastModifiedTime: S.optional(S.String),
           gender: S.optional(__S(3296, __c103, 0)),
           engineId: S.optional(S.String),
@@ -26712,38 +26719,38 @@ function __c114(j: number): any {
           qualityInfo: S.optional(__S(3648, __c114, 0)),
           videoLineup: S.optional(__S(3618, __c113, 2)),
           approvalStatus: S.optional(S.String),
-          primaryStatusReasons: S.optional(__S(7328, __c229, 0)),
+          primaryStatusReasons: S.optional(__S(7360, __c230, 0)),
           parentalStatus: S.optional(__S(3296, __c103, 0)),
           language: S.optional(__S(3619, __c113, 3)),
           extendedDemographic: S.optional(__S(3620, __c113, 4)),
-          criterionId: S.optional(S.String),
+          criterionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           displayName: S.optional(S.String),
           webpage: S.optional(__S(3587, __c112, 3)),
           bidModifier: S.optional(S.Number),
-          finalMobileUrls: S.optional(__S(7712, __c241, 0)),
+          finalMobileUrls: S.optional(__S(7744, __c242, 0)),
           youtubeVideo: S.optional(__S(3524, __c110, 4)),
           effectiveCpcBidSource: S.optional(S.String),
           lifeEvent: S.optional(__S(3621, __c113, 5)),
-          effectiveCpcBidMicros: S.optional(S.String),
+          effectiveCpcBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           customAffinity: S.optional(__S(3649, __c114, 1)),
           topic: S.optional(__S(3622, __c113, 6)),
           mobileAppCategory: S.optional(__S(3522, __c110, 2)),
           finalUrlSuffix: S.optional(S.String),
           status: S.optional(S.String),
-          effectiveCpmBidMicros: S.optional(S.String),
+          effectiveCpmBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           customIntent: S.optional(__S(3650, __c114, 2)),
-          cpcBidMicros: S.optional(S.String),
+          cpcBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           negative: S.optional(S.Boolean),
           creationTime: S.optional(S.String),
           primaryStatus: S.optional(S.String),
-          disapprovalReasons: S.optional(__S(7712, __c241, 0)),
+          disapprovalReasons: S.optional(__S(7744, __c242, 0)),
           brandList: S.optional(__S(3552, __c111, 0)),
           keyword: S.optional(__S(3588, __c112, 4)),
           listingGroup: S.optional(__S(3651, __c114, 3)),
           incomeRange: S.optional(__S(3296, __c103, 0)),
-          effectiveCpvBidMicros: S.optional(S.String),
+          effectiveCpvBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           systemServingStatus: S.optional(S.String),
-          effectivePercentCpcBidMicros: S.optional(S.String),
+          effectivePercentCpcBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           mobileApplication: S.optional(__S(3523, __c110, 3)),
           effectivePercentCpcBidSource: S.optional(S.String),
           userInterest: S.optional(__S(3456, __c108, 0)),
@@ -26753,8 +26760,8 @@ function __c114(j: number): any {
           effectiveCpvBidSource: S.optional(S.String),
           effectiveCpmBidSource: S.optional(S.String),
           positionEstimates: S.optional(__S(3652, __c114, 4)),
-          cpmBidMicros: S.optional(S.String),
-          cpvBidMicros: S.optional(S.String),
+          cpmBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpvBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__AdGroupCriterion" });
   }
@@ -26887,10 +26894,10 @@ function __c119(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          effectiveLabels: S.optional(__S(7712, __c241, 0)),
+          effectiveLabels: S.optional(__S(7744, __c242, 0)),
           verticalAdsFormatSetting: S.optional(__S(3808, __c119, 0)),
           targetingSetting: S.optional(__S(3780, __c118, 4)),
-          primaryStatusReasons: S.optional(__S(7328, __c229, 0)),
+          primaryStatusReasons: S.optional(__S(7360, __c230, 0)),
           effectiveTargetCpaSource: S.optional(S.String),
           finalUrlSuffix: S.optional(S.String),
           endDate: S.optional(S.String),
@@ -26898,41 +26905,41 @@ function __c119(j: number): any {
           targetRoas: S.optional(S.Number),
           startDate: S.optional(S.String),
           effectiveTargetRoasSource: S.optional(S.String),
-          labels: S.optional(__S(7712, __c241, 0)),
+          labels: S.optional(__S(7744, __c242, 0)),
           optimizedTargetingEnabled: S.optional(S.Boolean),
-          effectiveCpcBidMicros: S.optional(S.String),
-          effectiveTargetCpc: S.optional(S.String),
+          effectiveCpcBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          effectiveTargetCpc: S.optional(S.BigInt.pipe(T.BigIntString())),
           trackingUrlTemplate: S.optional(S.String),
           engineStatus: S.optional(S.String),
           languageCode: S.optional(S.String),
-          percentCpcBidMicros: S.optional(S.String),
+          percentCpcBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
           type: S.optional(S.String),
           effectiveTargetCpcSource: S.optional(S.String),
-          excludedParentAssetSetTypes: S.optional(__S(7328, __c229, 0)),
-          targetCpcMicros: S.optional(S.String),
+          excludedParentAssetSetTypes: S.optional(__S(7360, __c230, 0)),
+          targetCpcMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           campaign: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           urlCustomParameters: S.optional(__S(2977, __c93, 1)),
           demandGenAdGroupSettings: S.optional(__S(3811, __c119, 3)),
-          cpmBidMicros: S.optional(S.String),
-          excludedParentAssetFieldTypes: S.optional(__S(7328, __c229, 0)),
+          cpmBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          excludedParentAssetFieldTypes: S.optional(__S(7360, __c230, 0)),
           adRotationMode: S.optional(S.String),
           engineId: S.optional(S.String),
-          cpvBidMicros: S.optional(S.String),
+          cpvBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
-          cpcBidMicros: S.optional(S.String),
-          targetCpaMicros: S.optional(S.String),
-          targetCpmMicros: S.optional(S.String),
+          cpcBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          targetCpaMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          targetCpmMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           lastModifiedTime: S.optional(S.String),
           aiMaxAdGroupSetting: S.optional(__S(3812, __c119, 4)),
           creationTime: S.optional(S.String),
           displayCustomBidDimension: S.optional(S.String),
-          targetCpvMicros: S.optional(S.String),
+          targetCpvMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           excludeDemographicExpansion: S.optional(S.Boolean),
           baseAdGroup: S.optional(S.String),
-          effectiveTargetCpaMicros: S.optional(S.String),
-          fixedCpmMicros: S.optional(S.String),
+          effectiveTargetCpaMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          fixedCpmMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           status: S.optional(S.String),
           primaryStatus: S.optional(S.String),
           effectiveTargetRoas: S.optional(S.Number),
@@ -26948,7 +26955,7 @@ function __c120(j: number): any {
           insertionText: S.optional(S.String),
           adGroupCriterion: S.optional(S.String),
           resourceName: S.optional(S.String),
-          parameterIndex: S.optional(S.String),
+          parameterIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__AdParameter" });
   }
@@ -27007,7 +27014,7 @@ function __c121(j: number): any {
           resourceName: S.optional(S.String),
           parentListingGroupFilter: S.optional(S.String),
           listingSource: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           caseValue: S.optional(__S(3875, __c121, 3)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__AssetGroupListingGroupFilter" });
@@ -27030,7 +27037,7 @@ function __c123(j: number): any {
         S.Struct({
           approvalStatus: S.optional(S.String),
           searchTheme: S.optional(__S(3904, __c122, 0)),
-          disapprovalReasons: S.optional(__S(7712, __c241, 0)),
+          disapprovalReasons: S.optional(__S(7744, __c242, 0)),
           resourceName: S.optional(S.String),
           assetGroup: S.optional(S.String),
           audience: S.optional(__S(3392, __c106, 0)),
@@ -27058,8 +27065,8 @@ function __c125(j: number): any {
       return S.suspend(() =>
         S.Struct({
           storeCode: S.optional(S.String),
-          listingId: S.optional(S.String),
-          labels: S.optional(__S(7712, __c241, 0)),
+          listingId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          labels: S.optional(__S(7744, __c242, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__BusinessProfileLocation" });
     case 1:
@@ -27117,11 +27124,11 @@ function __c125(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          similarDealIds: S.optional(__S(7712, __c241, 0)),
+          similarDealIds: S.optional(__S(7744, __c242, 0)),
           androidAppLink: S.optional(S.String),
           category: S.optional(S.String),
           imageUrl: S.optional(S.String),
-          contextualKeywords: S.optional(__S(7712, __c241, 0)),
+          contextualKeywords: S.optional(__S(7744, __c242, 0)),
           formattedSalePrice: S.optional(S.String),
           dealName: S.optional(S.String),
           address: S.optional(S.String),
@@ -27131,7 +27138,7 @@ function __c125(j: number): any {
           salePrice: S.optional(S.String),
           dealId: S.optional(S.String),
           subtitle: S.optional(S.String),
-          iosAppStoreId: S.optional(S.String),
+          iosAppStoreId: S.optional(S.BigInt.pipe(T.BigIntString())),
           price: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__DynamicLocalAsset" });
@@ -27139,7 +27146,7 @@ function __c125(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageUrl: S.optional(S.String),
-          labels: S.optional(__S(7712, __c241, 0)),
+          labels: S.optional(__S(7744, __c242, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__PageFeedAsset" });
     case 11:
@@ -27155,15 +27162,15 @@ function __c125(j: number): any {
         S.Struct({
           originId: S.optional(S.String),
           formattedSalePrice: S.optional(S.String),
-          contextualKeywords: S.optional(__S(7712, __c241, 0)),
+          contextualKeywords: S.optional(__S(7744, __c242, 0)),
           salePrice: S.optional(S.String),
-          iosAppStoreId: S.optional(S.String),
+          iosAppStoreId: S.optional(S.BigInt.pipe(T.BigIntString())),
           destinationAddress: S.optional(S.String),
           androidAppLink: S.optional(S.String),
           destinationName: S.optional(S.String),
           price: S.optional(S.String),
           title: S.optional(S.String),
-          similarDestinationIds: S.optional(__S(7712, __c241, 0)),
+          similarDestinationIds: S.optional(__S(7744, __c242, 0)),
           formattedPrice: S.optional(S.String),
           destinationId: S.optional(S.String),
           imageUrl: S.optional(S.String),
@@ -27198,14 +27205,14 @@ function __c125(j: number): any {
           price: S.optional(S.String),
           imageUrl: S.optional(S.String),
           iosAppLink: S.optional(S.String),
-          similarIds: S.optional(__S(7712, __c241, 0)),
+          similarIds: S.optional(__S(7744, __c242, 0)),
           id: S.optional(S.String),
-          iosAppStoreId: S.optional(S.String),
+          iosAppStoreId: S.optional(S.BigInt.pipe(T.BigIntString())),
           salePrice: S.optional(S.String),
           id2: S.optional(S.String),
           itemCategory: S.optional(S.String),
           formattedSalePrice: S.optional(S.String),
-          contextualKeywords: S.optional(__S(7712, __c241, 0)),
+          contextualKeywords: S.optional(__S(7744, __c242, 0)),
           itemSubtitle: S.optional(S.String),
           itemAddress: S.optional(S.String),
           androidAppLink: S.optional(S.String),
@@ -27234,9 +27241,9 @@ function __c125(j: number): any {
           originName: S.optional(S.String),
           iosAppLink: S.optional(S.String),
           flightPrice: S.optional(S.String),
-          similarDestinationIds: S.optional(__S(7712, __c241, 0)),
+          similarDestinationIds: S.optional(__S(7744, __c242, 0)),
           formattedPrice: S.optional(S.String),
-          iosAppStoreId: S.optional(S.String),
+          iosAppStoreId: S.optional(S.BigInt.pipe(T.BigIntString())),
           androidAppLink: S.optional(S.String),
           destinationName: S.optional(S.String),
           imageUrl: S.optional(S.String),
@@ -27247,15 +27254,15 @@ function __c125(j: number): any {
       return S.suspend(() =>
         S.Struct({
           subject: S.optional(S.String),
-          similarProgramIds: S.optional(__S(7712, __c241, 0)),
+          similarProgramIds: S.optional(__S(7744, __c242, 0)),
           address: S.optional(S.String),
-          iosAppStoreId: S.optional(S.String),
+          iosAppStoreId: S.optional(S.BigInt.pipe(T.BigIntString())),
           iosAppLink: S.optional(S.String),
           programId: S.optional(S.String),
           imageUrl: S.optional(S.String),
           thumbnailImageUrl: S.optional(S.String),
           programDescription: S.optional(S.String),
-          contextualKeywords: S.optional(__S(7712, __c241, 0)),
+          contextualKeywords: S.optional(__S(7744, __c242, 0)),
           programName: S.optional(S.String),
           schoolName: S.optional(S.String),
           androidAppLink: S.optional(S.String),
@@ -27265,7 +27272,7 @@ function __c125(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(7712, __c241, 0)),
+          labels: S.optional(__S(7744, __c242, 0)),
           pageUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__UnifiedPageFeedAsset" });
@@ -27277,10 +27284,10 @@ function __c125(j: number): any {
           jobSubtitle: S.optional(S.String),
           locationId: S.optional(S.String),
           jobCategory: S.optional(S.String),
-          contextualKeywords: S.optional(__S(7712, __c241, 0)),
-          iosAppStoreId: S.optional(S.String),
+          contextualKeywords: S.optional(__S(7744, __c242, 0)),
+          iosAppStoreId: S.optional(S.BigInt.pipe(T.BigIntString())),
           jobTitle: S.optional(S.String),
-          similarJobIds: S.optional(__S(7712, __c241, 0)),
+          similarJobIds: S.optional(__S(7744, __c242, 0)),
           salary: S.optional(S.String),
           iosAppLink: S.optional(S.String),
           jobId: S.optional(S.String),
@@ -27292,7 +27299,7 @@ function __c125(j: number): any {
       return S.suspend(() =>
         S.Struct({
           currencyCode: S.optional(S.String),
-          amountMicros: S.optional(S.String),
+          amountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__Money" });
     case 23:
@@ -27335,7 +27342,7 @@ function __c125(j: number): any {
       return S.suspend(() =>
         S.Struct({
           customName: S.optional(S.String),
-          oaId: S.optional(S.String),
+          oaId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__ZaloBusinessMessageInfo" });
     case 29:
@@ -27400,13 +27407,13 @@ function __c126(j: number): any {
       return S.suspend(() =>
         S.Struct({
           listingName: S.optional(S.String),
-          iosAppStoreId: S.optional(S.String),
+          iosAppStoreId: S.optional(S.BigInt.pipe(T.BigIntString())),
           listingType: S.optional(S.String),
-          similarListingIds: S.optional(__S(7712, __c241, 0)),
+          similarListingIds: S.optional(__S(7744, __c242, 0)),
           address: S.optional(S.String),
           description: S.optional(S.String),
           iosAppLink: S.optional(S.String),
-          contextualKeywords: S.optional(__S(7712, __c241, 0)),
+          contextualKeywords: S.optional(__S(7744, __c242, 0)),
           imageUrl: S.optional(S.String),
           formattedPrice: S.optional(S.String),
           listingId: S.optional(S.String),
@@ -27419,7 +27426,7 @@ function __c126(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          answers: S.optional(__S(7712, __c241, 0)),
+          answers: S.optional(__S(7744, __c242, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__LeadFormSingleChoiceAnswers" });
     case 4:
@@ -27447,7 +27454,7 @@ function __c126(j: number): any {
         S.Struct({
           googleSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           advertiserWebhookUrl: S.optional(S.String),
-          payloadSchemaVersion: S.optional(S.String),
+          payloadSchemaVersion: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__WebhookDelivery" });
     case 9:
@@ -27500,7 +27507,7 @@ function __c126(j: number): any {
           ordersOverAmount: S.optional(__S(4022, __c125, 22)),
           endDate: S.optional(S.String),
           promotionCode: S.optional(S.String),
-          percentOff: S.optional(S.String),
+          percentOff: S.optional(S.BigInt.pipe(T.BigIntString())),
           promotionTarget: S.optional(S.String),
           redemptionStartDate: S.optional(S.String),
           termsAndConditionsUri: S.optional(S.String),
@@ -27516,7 +27523,7 @@ function __c126(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(7712, __c241, 0)),
+          values: S.optional(__S(7744, __c242, 0)),
           header: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__StructuredSnippetAsset" });
@@ -27537,23 +27544,23 @@ function __c126(j: number): any {
           androidAppLink: S.optional(S.String),
           propertyName: S.optional(S.String),
           iosAppLink: S.optional(S.String),
-          starRating: S.optional(S.String),
-          contextualKeywords: S.optional(__S(7712, __c241, 0)),
+          starRating: S.optional(S.BigInt.pipe(T.BigIntString())),
+          contextualKeywords: S.optional(__S(7744, __c242, 0)),
           formattedSalePrice: S.optional(S.String),
           price: S.optional(S.String),
-          iosAppStoreId: S.optional(S.String),
+          iosAppStoreId: S.optional(S.BigInt.pipe(T.BigIntString())),
           imageUrl: S.optional(S.String),
           propertyId: S.optional(S.String),
           category: S.optional(S.String),
-          similarPropertyIds: S.optional(__S(7712, __c241, 0)),
+          similarPropertyIds: S.optional(__S(7744, __c242, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__DynamicHotelsAndRentalsAsset" });
     case 18:
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.String),
-          widthPixels: S.optional(S.String),
-          heightPixels: S.optional(S.String),
+          widthPixels: S.optional(S.BigInt.pipe(T.BigIntString())),
+          heightPixels: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__ImageDimension" });
     case 19:
@@ -27561,7 +27568,7 @@ function __c126(j: number): any {
         S.Struct({
           fullSize: S.optional(__S(4050, __c126, 18)),
           mimeType: S.optional(S.String),
-          fileSize: S.optional(S.String),
+          fileSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           data: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__ImageAsset" });
@@ -27597,7 +27604,7 @@ function __c126(j: number): any {
           linkText: S.optional(S.String),
           useSearcherTimeZone: S.optional(S.Boolean),
           description1: S.optional(S.String),
-          trackingId: S.optional(S.String),
+          trackingId: S.optional(S.BigInt.pipe(T.BigIntString())),
           startDate: S.optional(S.String),
           description2: S.optional(S.String),
         }),
@@ -27607,7 +27614,7 @@ function __c126(j: number): any {
         S.Struct({
           searchAds360LocationAsset: S.optional(__S(4002, __c125, 2)),
           demandGenCarouselCardAsset: S.optional(__S(4003, __c125, 3)),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           textAsset: S.optional(__S(3904, __c122, 0)),
           name: S.optional(S.String),
           hotelPropertyAsset: S.optional(__S(4004, __c125, 4)),
@@ -27622,7 +27629,7 @@ function __c126(j: number): any {
           dynamicTravelAsset: S.optional(__S(4012, __c125, 12)),
           sitelinkAsset: S.optional(__S(4014, __c125, 14)),
           trackingUrlTemplate: S.optional(S.String),
-          finalUrls: S.optional(__S(7712, __c241, 0)),
+          finalUrls: S.optional(__S(7744, __c242, 0)),
           callToActionAsset: S.optional(__S(4015, __c125, 15)),
           bookOnGoogleAsset: S.optional(__S(2944, __c92, 0)),
           dynamicCustomAsset: S.optional(__S(4016, __c125, 16)),
@@ -27634,7 +27641,7 @@ function __c126(j: number): any {
           dynamicJobsAsset: S.optional(__S(4021, __c125, 21)),
           priceAsset: S.optional(__S(4025, __c125, 25)),
           finalUrlSuffix: S.optional(S.String),
-          finalMobileUrls: S.optional(__S(7712, __c241, 0)),
+          finalMobileUrls: S.optional(__S(7744, __c242, 0)),
           businessMessageAsset: S.optional(__S(4030, __c125, 30)),
           policySummary: S.optional(__S(4006, __c125, 6)),
           searchAds360CallAsset: S.optional(__S(4031, __c125, 31)),
@@ -27677,17 +27684,23 @@ function __c127(j: number): any {
 function __c128(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+  }
+}
+function __c129(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          merchantId: S.optional(S.String),
+          merchantId: S.optional(S.BigInt.pipe(T.BigIntString())),
           feedLabel: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources_AssetSet_MerchantCenterFeed" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          labelFilters: S.optional(__S(7712, __c241, 0)),
-          listingIdFilters: S.optional(__S(7712, __c241, 0)),
+          labelFilters: S.optional(__S(7744, __c242, 0)),
+          listingIdFilters: S.optional(__S(4096, __c128, 0)),
           businessNameFilter: S.optional(S.String),
           httpAuthorizationToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           businessAccountId: S.optional(S.String),
@@ -27697,16 +27710,16 @@ function __c128(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locationAttributes: S.optional(__S(7712, __c241, 0)),
-          chainId: S.optional(S.String),
+          locationAttributes: S.optional(__S(7744, __c242, 0)),
+          chainId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__ChainFilter" });
     case 3:
-      return S.Array(__S(4098, __c128, 2));
+      return S.Array(__S(4130, __c129, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          chains: S.optional(__S(4099, __c128, 3)),
+          chains: S.optional(__S(4131, __c129, 3)),
           relationshipType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__ChainSet" });
@@ -27717,20 +27730,20 @@ function __c128(j: number): any {
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__MapsLocationInfo" });
     case 6:
-      return S.Array(__S(4101, __c128, 5));
+      return S.Array(__S(4133, __c129, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          mapsLocations: S.optional(__S(4102, __c128, 6)),
+          mapsLocations: S.optional(__S(4134, __c129, 6)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__MapsLocationSet" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          businessProfileLocationSet: S.optional(__S(4097, __c128, 1)),
+          businessProfileLocationSet: S.optional(__S(4129, __c129, 1)),
           locationOwnershipType: S.optional(S.String),
-          chainLocationSet: S.optional(__S(4100, __c128, 4)),
-          mapsLocationSet: S.optional(__S(4103, __c128, 7)),
+          chainLocationSet: S.optional(__S(4132, __c129, 4)),
+          mapsLocationSet: S.optional(__S(4135, __c129, 7)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__LocationSet" });
     case 9:
@@ -27745,9 +27758,9 @@ function __c128(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          labelFilters: S.optional(__S(7712, __c241, 0)),
-          businessNameFilter: S.optional(__S(4105, __c128, 9)),
-          listingIdFilters: S.optional(__S(7712, __c241, 0)),
+          labelFilters: S.optional(__S(7744, __c242, 0)),
+          businessNameFilter: S.optional(__S(4137, __c129, 9)),
+          listingIdFilters: S.optional(__S(4096, __c128, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Common__DynamicBusinessProfileLocationGroupFilter",
@@ -27755,53 +27768,53 @@ function __c128(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          dynamicBusinessProfileLocationGroupFilter: S.optional(__S(4106, __c128, 10)),
+          dynamicBusinessProfileLocationGroupFilter: S.optional(__S(4138, __c129, 10)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__BusinessProfileLocationGroup" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          dynamicChainLocationGroupFilters: S.optional(__S(4099, __c128, 3)),
+          dynamicChainLocationGroupFilters: S.optional(__S(4131, __c129, 3)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__ChainLocationGroup" });
     case 13:
       return S.suspend(() =>
         S.Struct({
           partnerName: S.optional(S.String),
-          hotelCenterId: S.optional(S.String),
+          hotelCenterId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources_AssetSet_HotelPropertyData" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          merchantCenterFeed: S.optional(__S(4096, __c128, 0)),
-          locationSet: S.optional(__S(4104, __c128, 8)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          merchantCenterFeed: S.optional(__S(4128, __c129, 0)),
+          locationSet: S.optional(__S(4136, __c129, 8)),
           type: S.optional(S.String),
-          businessProfileLocationGroup: S.optional(__S(4107, __c128, 11)),
-          chainLocationGroup: S.optional(__S(4108, __c128, 12)),
+          businessProfileLocationGroup: S.optional(__S(4139, __c129, 11)),
+          chainLocationGroup: S.optional(__S(4140, __c129, 12)),
           resourceName: S.optional(S.String),
-          hotelPropertyData: S.optional(__S(4109, __c128, 13)),
-          locationGroupParentAssetSetId: S.optional(S.String),
+          hotelPropertyData: S.optional(__S(4141, __c129, 13)),
+          locationGroupParentAssetSetId: S.optional(S.BigInt.pipe(T.BigIntString())),
           status: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__AssetSet" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          incomeRanges: S.optional(__S(7328, __c229, 0)),
+          incomeRanges: S.optional(__S(7360, __c230, 0)),
           includeUndetermined: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__HouseholdIncomeDimension" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          parentalStatuses: S.optional(__S(7328, __c229, 0)),
+          parentalStatuses: S.optional(__S(7360, __c230, 0)),
           includeUndetermined: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__ParentalStatusDimension" });
@@ -27813,18 +27826,18 @@ function __c129(j: number): any {
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__AgeSegment" });
     case 3:
-      return S.Array(__S(4130, __c129, 2));
+      return S.Array(__S(4162, __c130, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          ageRanges: S.optional(__S(4131, __c129, 3)),
+          ageRanges: S.optional(__S(4163, __c130, 3)),
           includeUndetermined: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__AgeDimension" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          genders: S.optional(__S(7328, __c229, 0)),
+          genders: S.optional(__S(7360, __c230, 0)),
           includeUndetermined: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__GenderDimension" });
@@ -27844,32 +27857,32 @@ function __c129(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userList: S.optional(__S(3424, __c107, 0)),
-          lifeEvent: S.optional(__S(4134, __c129, 6)),
-          detailedDemographic: S.optional(__S(4135, __c129, 7)),
+          lifeEvent: S.optional(__S(4166, __c130, 6)),
+          detailedDemographic: S.optional(__S(4167, __c130, 7)),
           userInterest: S.optional(__S(3456, __c108, 0)),
           customAudience: S.optional(__S(3488, __c109, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__AudienceSegment" });
     case 9:
-      return S.Array(__S(4136, __c129, 8));
+      return S.Array(__S(4168, __c130, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          segments: S.optional(__S(4137, __c129, 9)),
+          segments: S.optional(__S(4169, __c130, 9)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__AudienceSegmentDimension" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          householdIncome: S.optional(__S(4128, __c129, 0)),
-          parentalStatus: S.optional(__S(4129, __c129, 1)),
-          age: S.optional(__S(4132, __c129, 4)),
-          gender: S.optional(__S(4133, __c129, 5)),
-          audienceSegments: S.optional(__S(4138, __c129, 10)),
+          householdIncome: S.optional(__S(4160, __c130, 0)),
+          parentalStatus: S.optional(__S(4161, __c130, 1)),
+          age: S.optional(__S(4164, __c130, 4)),
+          gender: S.optional(__S(4165, __c130, 5)),
+          audienceSegments: S.optional(__S(4170, __c130, 10)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__AudienceDimension" });
     case 12:
-      return S.Array(__S(4139, __c129, 11));
+      return S.Array(__S(4171, __c130, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -27877,11 +27890,11 @@ function __c129(j: number): any {
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__ExclusionSegment" });
     case 14:
-      return S.Array(__S(4141, __c129, 13));
+      return S.Array(__S(4173, __c130, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          exclusions: S.optional(__S(4142, __c129, 14)),
+          exclusions: S.optional(__S(4174, __c130, 14)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__AudienceExclusionDimension" });
     case 16:
@@ -27890,34 +27903,14 @@ function __c129(j: number): any {
           name: S.optional(S.String),
           scope: S.optional(S.String),
           status: S.optional(S.String),
-          dimensions: S.optional(__S(4140, __c129, 12)),
+          dimensions: S.optional(__S(4172, __c130, 12)),
           resourceName: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
-          exclusionDimension: S.optional(__S(4143, __c129, 15)),
+          exclusionDimension: S.optional(__S(4175, __c130, 15)),
           assetGroup: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__Audience" });
-  }
-}
-function __c130(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          endDateTime: S.optional(S.String),
-          startDateTime: S.optional(S.String),
-          advertisingChannelTypes: S.optional(__S(7328, __c229, 0)),
-          description: S.optional(S.String),
-          campaigns: S.optional(__S(7712, __c241, 0)),
-          scope: S.optional(S.String),
-          dataExclusionId: S.optional(S.String),
-          name: S.optional(S.String),
-          resourceName: S.optional(S.String),
-          status: S.optional(S.String),
-          devices: S.optional(__S(7328, __c229, 0)),
-        }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__BiddingDataExclusion" });
   }
 }
 function __c131(j: number): any {
@@ -27925,20 +27918,19 @@ function __c131(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          scope: S.optional(S.String),
-          resourceName: S.optional(S.String),
-          advertisingChannelTypes: S.optional(__S(7328, __c229, 0)),
           endDateTime: S.optional(S.String),
           startDateTime: S.optional(S.String),
-          conversionRateModifier: S.optional(S.Number),
+          advertisingChannelTypes: S.optional(__S(7360, __c230, 0)),
+          description: S.optional(S.String),
+          campaigns: S.optional(__S(7744, __c242, 0)),
+          scope: S.optional(S.String),
+          dataExclusionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
-          seasonalityAdjustmentId: S.optional(S.String),
-          devices: S.optional(__S(7328, __c229, 0)),
-          campaigns: S.optional(__S(7712, __c241, 0)),
+          resourceName: S.optional(S.String),
           status: S.optional(S.String),
+          devices: S.optional(__S(7360, __c230, 0)),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__BiddingSeasonalityAdjustment" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__BiddingDataExclusion" });
   }
 }
 function __c132(j: number): any {
@@ -27946,52 +27938,20 @@ function __c132(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(S.String),
-          locationFractionMicros: S.optional(S.String),
-          cpcBidCeilingMicros: S.optional(S.String),
+          description: S.optional(S.String),
+          scope: S.optional(S.String),
+          resourceName: S.optional(S.String),
+          advertisingChannelTypes: S.optional(__S(7360, __c230, 0)),
+          endDateTime: S.optional(S.String),
+          startDateTime: S.optional(S.String),
+          conversionRateModifier: S.optional(S.Number),
+          name: S.optional(S.String),
+          seasonalityAdjustmentId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          devices: S.optional(__S(7360, __c230, 0)),
+          campaigns: S.optional(__S(7744, __c242, 0)),
+          status: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Common__TargetImpressionShare" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          targetSpendMicros: S.optional(S.String),
-          cpcBidCeilingMicros: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Common__TargetSpend" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          cpcBidFloorMicros: S.optional(S.String),
-          cpcBidCeilingMicros: S.optional(S.String),
-          targetCpaMicros: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Common__MaximizeConversions" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          targetRoas: S.optional(S.Number),
-          cpcBidFloorMicros: S.optional(S.String),
-          cpcBidCeilingMicros: S.optional(S.String),
-          targetRoasTolerancePercentMillis: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Common__TargetRoas" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          cpcBidFloorMicros: S.optional(S.String),
-          targetCpaMicros: S.optional(S.String),
-          cpcBidCeilingMicros: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Common__TargetCpa" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          targetRoas: S.optional(S.Number),
-          targetRoasTolerancePercentMillis: S.optional(S.String),
-          cpcBidCeilingMicros: S.optional(S.String),
-          cpcBidFloorMicros: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Common__MaximizeConversionValue" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__BiddingSeasonalityAdjustment" });
   }
 }
 function __c133(j: number): any {
@@ -27999,30 +27959,83 @@ function __c133(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          location: S.optional(S.String),
+          locationFractionMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpcBidCeilingMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Common__TargetImpressionShare" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          targetSpendMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpcBidCeilingMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Common__TargetSpend" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          cpcBidFloorMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpcBidCeilingMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          targetCpaMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Common__MaximizeConversions" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          targetRoas: S.optional(S.Number),
+          cpcBidFloorMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpcBidCeilingMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          targetRoasTolerancePercentMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Common__TargetRoas" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          cpcBidFloorMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          targetCpaMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpcBidCeilingMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Common__TargetCpa" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          targetRoas: S.optional(S.Number),
+          targetRoasTolerancePercentMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpcBidCeilingMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpcBidFloorMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Common__MaximizeConversionValue" });
+  }
+}
+function __c134(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           portfolioGroupEnabled: S.optional(S.Boolean),
-          targetImpressionShare: S.optional(__S(4224, __c132, 0)),
+          targetImpressionShare: S.optional(__S(4256, __c133, 0)),
           type: S.optional(S.String),
           currencyCode: S.optional(S.String),
-          targetSpend: S.optional(__S(4225, __c132, 1)),
-          id: S.optional(S.String),
-          maximizeConversions: S.optional(__S(4226, __c132, 2)),
+          targetSpend: S.optional(__S(4257, __c133, 1)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maximizeConversions: S.optional(__S(4258, __c133, 2)),
           status: S.optional(S.String),
           resourceName: S.optional(S.String),
           effectiveCurrencyCode: S.optional(S.String),
-          targetRoas: S.optional(__S(4227, __c132, 3)),
-          targetCpa: S.optional(__S(4228, __c132, 4)),
-          alignedCampaignBudgetId: S.optional(S.String),
-          maximizeConversionValue: S.optional(__S(4229, __c132, 5)),
-          nonRemovedCampaignCount: S.optional(S.String),
+          targetRoas: S.optional(__S(4259, __c133, 3)),
+          targetCpa: S.optional(__S(4260, __c133, 4)),
+          alignedCampaignBudgetId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maximizeConversionValue: S.optional(__S(4261, __c133, 5)),
+          nonRemovedCampaignCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           enhancedCpc: S.optional(__S(2944, __c92, 0)),
           name: S.optional(S.String),
-          campaignCount: S.optional(S.String),
+          campaignCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           auctionTimeBiddingEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__BiddingStrategy" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28031,7 +28044,7 @@ function __c134(j: number): any {
           source: S.optional(S.String),
           status: S.optional(S.String),
           campaign: S.optional(S.String),
-          primaryStatusReasons: S.optional(__S(7328, __c229, 0)),
+          primaryStatusReasons: S.optional(__S(7360, __c230, 0)),
           asset: S.optional(S.String),
           resourceName: S.optional(S.String),
           primaryStatus: S.optional(S.String),
@@ -28040,7 +28053,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CampaignAsset" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28053,7 +28066,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CampaignAssetSet" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28062,39 +28075,43 @@ function __c136(j: number): any {
           campaign: S.optional(S.String),
           bidModifier: S.optional(S.Number),
           resourceName: S.optional(S.String),
-          criterionId: S.optional(S.String),
+          criterionId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CampaignBidModifier" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          totalAmountMicros: S.optional(S.String),
-          recommendedBudgetEstimatedChangeWeeklyInteractions: S.optional(S.String),
-          amountMicros: S.optional(S.String),
-          recommendedBudgetEstimatedChangeWeeklyCostMicros: S.optional(S.String),
+          totalAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          recommendedBudgetEstimatedChangeWeeklyInteractions: S.optional(
+            S.BigInt.pipe(T.BigIntString()),
+          ),
+          amountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          recommendedBudgetEstimatedChangeWeeklyCostMicros: S.optional(
+            S.BigInt.pipe(T.BigIntString()),
+          ),
           period: S.optional(S.String),
-          recommendedBudgetAmountMicros: S.optional(S.String),
+          recommendedBudgetAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           explicitlyShared: S.optional(S.Boolean),
-          referenceCount: S.optional(S.String),
-          recommendedBudgetEstimatedChangeWeeklyViews: S.optional(S.String),
-          alignedBiddingStrategyId: S.optional(S.String),
+          referenceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          recommendedBudgetEstimatedChangeWeeklyViews: S.optional(S.BigInt.pipe(T.BigIntString())),
+          alignedBiddingStrategyId: S.optional(S.BigInt.pipe(T.BigIntString())),
           hasRecommendedBudget: S.optional(S.Boolean),
           type: S.optional(S.String),
           name: S.optional(S.String),
-          recommendedBudgetEstimatedChangeWeeklyClicks: S.optional(S.String),
+          recommendedBudgetEstimatedChangeWeeklyClicks: S.optional(S.BigInt.pipe(T.BigIntString())),
           status: S.optional(S.String),
           resourceName: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           deliveryMethod: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CampaignBudget" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28104,7 +28121,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__IpBlockInfo" });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28161,30 +28178,30 @@ function __c139(j: number): any {
         S.Struct({
           radius: S.optional(S.Number),
           radiusUnits: S.optional(S.String),
-          geoPoint: S.optional(__S(4453, __c139, 5)),
-          address: S.optional(__S(4454, __c139, 6)),
+          geoPoint: S.optional(__S(4485, __c140, 5)),
+          address: S.optional(__S(4486, __c140, 6)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__ProximityInfo" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           enableCustomerLevelLocationAssetSet: S.optional(S.Boolean),
-          feedItemSets: S.optional(__S(7712, __c241, 0)),
-          geoTargetConstants: S.optional(__S(7712, __c241, 0)),
-          locationGroupAssetSets: S.optional(__S(7712, __c241, 0)),
-          radius: S.optional(S.String),
+          feedItemSets: S.optional(__S(7744, __c242, 0)),
+          geoTargetConstants: S.optional(__S(7744, __c242, 0)),
+          locationGroupAssetSets: S.optional(__S(7744, __c242, 0)),
+          radius: S.optional(S.BigInt.pipe(T.BigIntString())),
           radiusUnits: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__LocationGroupInfo" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          mobileDevice: S.optional(__S(4448, __c139, 0)),
-          ipBlock: S.optional(__S(4416, __c138, 0)),
-          localServiceId: S.optional(__S(4449, __c139, 1)),
+          mobileDevice: S.optional(__S(4480, __c140, 0)),
+          ipBlock: S.optional(__S(4448, __c139, 0)),
+          localServiceId: S.optional(__S(4481, __c140, 1)),
           incomeRange: S.optional(__S(3296, __c103, 0)),
           brandList: S.optional(__S(3552, __c111, 0)),
-          carrier: S.optional(__S(4450, __c139, 2)),
+          carrier: S.optional(__S(4482, __c140, 2)),
           device: S.optional(__S(3296, __c103, 0)),
           mobileApplication: S.optional(__S(3523, __c110, 3)),
           videoLineup: S.optional(__S(3618, __c113, 2)),
@@ -28195,38 +28212,38 @@ function __c139(j: number): any {
           language: S.optional(__S(3619, __c113, 3)),
           type: S.optional(S.String),
           placement: S.optional(__S(3520, __c110, 0)),
-          keywordTheme: S.optional(__S(4451, __c139, 3)),
+          keywordTheme: S.optional(__S(4483, __c140, 3)),
           parentalStatus: S.optional(__S(3296, __c103, 0)),
-          operatingSystemVersion: S.optional(__S(4452, __c139, 4)),
+          operatingSystemVersion: S.optional(__S(4484, __c140, 4)),
           webpageList: S.optional(__S(3552, __c111, 0)),
           gender: S.optional(__S(3296, __c103, 0)),
           userList: S.optional(__S(3424, __c107, 0)),
           webpage: S.optional(__S(3587, __c112, 3)),
           mobileAppCategory: S.optional(__S(3522, __c110, 2)),
-          proximity: S.optional(__S(4455, __c139, 7)),
+          proximity: S.optional(__S(4487, __c140, 7)),
           extendedDemographic: S.optional(__S(3620, __c113, 4)),
           combinedAudience: S.optional(__S(3617, __c113, 1)),
           ageRange: S.optional(__S(3296, __c103, 0)),
           campaign: S.optional(S.String),
-          listingScope: S.optional(__S(3629, __c113, 13)),
+          listingScope: S.optional(__S(3630, __c113, 14)),
           status: S.optional(S.String),
           userInterest: S.optional(__S(3456, __c108, 0)),
           location: S.optional(__S(3616, __c113, 0)),
           topic: S.optional(__S(3622, __c113, 6)),
-          criterionId: S.optional(S.String),
+          criterionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           displayName: S.optional(S.String),
           adSchedule: S.optional(__S(3968, __c124, 0)),
           lifeEvent: S.optional(__S(3621, __c113, 5)),
           youtubeVideo: S.optional(__S(3524, __c110, 4)),
           negative: S.optional(S.Boolean),
-          locationGroup: S.optional(__S(4456, __c139, 8)),
+          locationGroup: S.optional(__S(4488, __c140, 8)),
           bidModifier: S.optional(S.Number),
           lastModifiedTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CampaignCriterion" });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28240,7 +28257,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CampaignCustomizer" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28251,26 +28268,26 @@ function __c141(j: number): any {
           longRunningOperation: S.optional(S.String),
           resourceName: S.optional(S.String),
           baseCampaign: S.optional(S.String),
-          draftId: S.optional(S.String),
+          draftId: S.optional(S.BigInt.pipe(T.BigIntString())),
           draftCampaign: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CampaignDraft" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           status: S.optional(S.String),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CampaignGroup" });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28308,7 +28325,7 @@ function __c143(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enhancedCpcEnabled: S.optional(S.Boolean),
-          cpcBidCeilingMicros: S.optional(S.String),
+          cpcBidCeilingMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__PercentCpc" });
     case 5:
@@ -28321,7 +28338,7 @@ function __c143(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          optimizationGoalTypes: S.optional(__S(7328, __c229, 0)),
+          optimizationGoalTypes: S.optional(__S(7360, __c230, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Resources_Campaign_OptimizationGoalSetting",
@@ -28340,7 +28357,7 @@ function __c143(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          travelAccountId: S.optional(S.String),
+          travelAccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Resources_Campaign_TravelCampaignSettings",
@@ -28351,16 +28368,16 @@ function __c143(j: number): any {
           useVehicleInventory: S.optional(S.Boolean),
           campaignPriority: S.optional(S.Number),
           feedLabel: S.optional(S.String),
-          merchantId: S.optional(S.String),
+          merchantId: S.optional(S.BigInt.pipe(T.BigIntString())),
           disableProductFeed: S.optional(S.Boolean),
-          advertisingPartnerIds: S.optional(__S(7712, __c241, 0)),
+          advertisingPartnerIds: S.optional(__S(4096, __c128, 0)),
           enableLocal: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources_Campaign_ShoppingSetting" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          hotelCenterId: S.optional(S.String),
+          hotelCenterId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources_Campaign_HotelSettingInfo" });
     case 11:
@@ -28379,7 +28396,7 @@ function __c143(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          conversionActions: S.optional(__S(7712, __c241, 0)),
+          conversionActions: S.optional(__S(7744, __c242, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Resources_Campaign_SelectiveOptimization",
@@ -28402,13 +28419,13 @@ function __c143(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          brandTargetingOverrides: S.optional(__S(4591, __c143, 15)),
+          brandTargetingOverrides: S.optional(__S(4623, __c144, 15)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources_Campaign_PmaxCampaignSettings" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          commissionRateMicros: S.optional(S.String),
+          commissionRateMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__Commission" });
     case 18:
@@ -28420,7 +28437,7 @@ function __c143(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          targetCpcMicros: S.optional(S.String),
+          targetCpcMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__TargetCpc" });
     case 20:
@@ -28444,17 +28461,17 @@ function __c143(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          targetCpaBidMicros: S.optional(S.String),
+          targetCpaBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           categoryId: S.optional(S.String),
-          manualCpaBidMicros: S.optional(S.String),
+          manualCpaBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources_Campaign_CategoryBid" });
     case 23:
-      return S.Array(__S(4598, __c143, 22));
+      return S.Array(__S(4630, __c144, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
-          categoryBids: S.optional(__S(4599, __c143, 23)),
+          categoryBids: S.optional(__S(4631, __c144, 23)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Resources_Campaign_LocalServicesCampaignSettings",
@@ -28473,61 +28490,61 @@ function __c143(j: number): any {
         S.Struct({
           shareCost: S.optional(S.Boolean),
           viewabilityIntegrationPartner: S.optional(S.String),
-          viewabilityIntegrationPartnerData: S.optional(__S(4601, __c143, 25)),
+          viewabilityIntegrationPartnerData: S.optional(__S(4633, __c144, 25)),
         }),
       ).annotate({
         identifier:
           "GoogleAdsSearchads360V23Common__CampaignThirdPartyViewabilityIntegrationPartner",
       });
     case 27:
-      return S.Array(__S(4602, __c143, 26));
+      return S.Array(__S(4634, __c144, 26));
     case 28:
       return S.suspend(() =>
         S.Struct({
           brandSafetyIntegrationPartner: S.optional(S.String),
-          brandSafetyIntegrationPartnerData: S.optional(__S(4601, __c143, 25)),
+          brandSafetyIntegrationPartnerData: S.optional(__S(4633, __c144, 25)),
         }),
       ).annotate({
         identifier:
           "GoogleAdsSearchads360V23Common__CampaignThirdPartyBrandSafetyIntegrationPartner",
       });
     case 29:
-      return S.Array(__S(4604, __c143, 28));
+      return S.Array(__S(4636, __c144, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
           shareCost: S.optional(S.Boolean),
-          reachIntegrationPartnerData: S.optional(__S(4601, __c143, 25)),
+          reachIntegrationPartnerData: S.optional(__S(4633, __c144, 25)),
           reachIntegrationPartner: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Common__CampaignThirdPartyReachIntegrationPartner",
       });
     case 31:
-      return S.Array(__S(4606, __c143, 30));
+      return S.Array(__S(4638, __c144, 30));
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           brandLiftIntegrationPartner: S.optional(S.String),
           shareCost: S.optional(S.Boolean),
-          brandLiftIntegrationPartnerData: S.optional(__S(4601, __c143, 25)),
+          brandLiftIntegrationPartnerData: S.optional(__S(4633, __c144, 25)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Common__CampaignThirdPartyBrandLiftIntegrationPartner",
       });
     case 1:
-      return S.Array(__S(4608, __c144, 0));
+      return S.Array(__S(4640, __c145, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          viewabilityIntegrationPartners: S.optional(__S(4603, __c143, 27)),
-          brandSafetyIntegrationPartners: S.optional(__S(4605, __c143, 29)),
-          reachIntegrationPartners: S.optional(__S(4607, __c143, 31)),
-          brandLiftIntegrationPartners: S.optional(__S(4609, __c144, 1)),
+          viewabilityIntegrationPartners: S.optional(__S(4635, __c144, 27)),
+          brandSafetyIntegrationPartners: S.optional(__S(4637, __c144, 29)),
+          reachIntegrationPartners: S.optional(__S(4639, __c144, 31)),
+          brandLiftIntegrationPartners: S.optional(__S(4641, __c145, 1)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Common__CampaignThirdPartyIntegrationPartners",
@@ -28552,89 +28569,89 @@ function __c144(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cap: S.optional(S.Number),
-          key: S.optional(__S(4612, __c144, 4)),
+          key: S.optional(__S(4644, __c145, 4)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__FrequencyCapEntry" });
     case 6:
-      return S.Array(__S(4613, __c144, 5));
+      return S.Array(__S(4645, __c145, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          performanceMaxUpgrade: S.optional(__S(4576, __c143, 0)),
-          targetSpend: S.optional(__S(4225, __c132, 1)),
+          performanceMaxUpgrade: S.optional(__S(4608, __c144, 0)),
+          targetSpend: S.optional(__S(4257, __c133, 1)),
           servingStatus: S.optional(S.String),
           lastModifiedTime: S.optional(S.String),
           campaignBudget: S.optional(S.String),
-          trackingSetting: S.optional(__S(4577, __c143, 1)),
-          appCampaignSetting: S.optional(__S(4578, __c143, 2)),
-          excludedParentAssetSetTypes: S.optional(__S(7328, __c229, 0)),
-          primaryStatusReasons: S.optional(__S(7328, __c229, 0)),
-          targetImpressionShare: S.optional(__S(4224, __c132, 0)),
-          brandGuidelines: S.optional(__S(4579, __c143, 3)),
-          percentCpc: S.optional(__S(4580, __c143, 4)),
-          vanityPharma: S.optional(__S(4581, __c143, 5)),
+          trackingSetting: S.optional(__S(4609, __c144, 1)),
+          appCampaignSetting: S.optional(__S(4610, __c144, 2)),
+          excludedParentAssetSetTypes: S.optional(__S(7360, __c230, 0)),
+          primaryStatusReasons: S.optional(__S(7360, __c230, 0)),
+          targetImpressionShare: S.optional(__S(4256, __c133, 0)),
+          brandGuidelines: S.optional(__S(4611, __c144, 3)),
+          percentCpc: S.optional(__S(4612, __c144, 4)),
+          vanityPharma: S.optional(__S(4613, __c144, 5)),
           selectiveOptimizationMode: S.optional(S.String),
           biddingStrategy: S.optional(S.String),
-          optimizationGoalSetting: S.optional(__S(4582, __c143, 6)),
-          excludedParentAssetFieldTypes: S.optional(__S(7328, __c229, 0)),
+          optimizationGoalSetting: S.optional(__S(4614, __c144, 6)),
+          excludedParentAssetFieldTypes: S.optional(__S(7360, __c230, 0)),
           manualCpm: S.optional(__S(2944, __c92, 0)),
           biddingStrategySystemStatus: S.optional(S.String),
           engineId: S.optional(S.String),
-          networkSettings: S.optional(__S(4583, __c143, 7)),
-          travelCampaignSettings: S.optional(__S(4584, __c143, 8)),
+          networkSettings: S.optional(__S(4615, __c144, 7)),
+          travelCampaignSettings: S.optional(__S(4616, __c144, 8)),
           advertisingChannelType: S.optional(S.String),
           videoBrandSafetySuitability: S.optional(S.String),
-          shoppingSetting: S.optional(__S(4585, __c143, 9)),
+          shoppingSetting: S.optional(__S(4617, __c144, 9)),
           urlCustomParameters: S.optional(__S(2977, __c93, 1)),
           endDateTime: S.optional(S.String),
           resourceName: S.optional(S.String),
-          effectiveLabels: S.optional(__S(7712, __c241, 0)),
+          effectiveLabels: S.optional(__S(7744, __c242, 0)),
           keywordMatchType: S.optional(S.String),
           experimentType: S.optional(S.String),
-          targetCpa: S.optional(__S(4228, __c132, 4)),
-          hotelSetting: S.optional(__S(4586, __c143, 10)),
-          realTimeBiddingSetting: S.optional(__S(4587, __c143, 11)),
+          targetCpa: S.optional(__S(4260, __c133, 4)),
+          hotelSetting: S.optional(__S(4618, __c144, 10)),
+          realTimeBiddingSetting: S.optional(__S(4619, __c144, 11)),
           audienceSetting: S.optional(__S(3781, __c118, 5)),
-          aiMaxSetting: S.optional(__S(4588, __c143, 12)),
+          aiMaxSetting: S.optional(__S(4620, __c144, 12)),
           hotelPropertyAssetSet: S.optional(S.String),
-          id: S.optional(S.String),
-          selectiveOptimization: S.optional(__S(4589, __c143, 13)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          selectiveOptimization: S.optional(__S(4621, __c144, 13)),
           campaignGroup: S.optional(S.String),
           status: S.optional(S.String),
           listingType: S.optional(S.String),
           name: S.optional(S.String),
-          localCampaignSetting: S.optional(__S(4590, __c143, 14)),
+          localCampaignSetting: S.optional(__S(4622, __c144, 14)),
           paymentMode: S.optional(S.String),
-          pmaxCampaignSettings: S.optional(__S(4592, __c143, 16)),
-          maximizeConversionValue: S.optional(__S(4229, __c132, 5)),
-          commission: S.optional(__S(4593, __c143, 17)),
-          manualCpc: S.optional(__S(4594, __c143, 18)),
+          pmaxCampaignSettings: S.optional(__S(4624, __c144, 16)),
+          maximizeConversionValue: S.optional(__S(4261, __c133, 5)),
+          commission: S.optional(__S(4625, __c144, 17)),
+          manualCpc: S.optional(__S(4626, __c144, 18)),
           accessibleBiddingStrategy: S.optional(S.String),
-          targetCpc: S.optional(__S(4595, __c143, 19)),
+          targetCpc: S.optional(__S(4627, __c144, 19)),
           trackingUrlTemplate: S.optional(S.String),
           adServingOptimizationStatus: S.optional(S.String),
           missingEuPoliticalAdvertisingDeclaration: S.optional(S.Boolean),
           advertisingChannelSubType: S.optional(S.String),
-          maximizeConversions: S.optional(__S(4226, __c132, 2)),
+          maximizeConversions: S.optional(__S(4258, __c133, 2)),
           biddingStrategyType: S.optional(S.String),
           assetAutomationSettings: S.optional(__S(3169, __c99, 1)),
           finalUrlSuffix: S.optional(S.String),
-          demandGenCampaignSettings: S.optional(__S(4596, __c143, 20)),
+          demandGenCampaignSettings: S.optional(__S(4628, __c144, 20)),
           brandGuidelinesEnabled: S.optional(S.Boolean),
-          targetRoas: S.optional(__S(4227, __c132, 3)),
+          targetRoas: S.optional(__S(4259, __c133, 3)),
           manualCpv: S.optional(__S(2944, __c92, 0)),
           manualCpa: S.optional(__S(2944, __c92, 0)),
           baseCampaign: S.optional(S.String),
           containsEuPoliticalAdvertising: S.optional(S.String),
-          dynamicSearchAdsSetting: S.optional(__S(4597, __c143, 21)),
-          localServicesCampaignSettings: S.optional(__S(4600, __c143, 24)),
-          thirdPartyIntegrationPartners: S.optional(__S(4610, __c144, 2)),
+          dynamicSearchAdsSetting: S.optional(__S(4629, __c144, 21)),
+          localServicesCampaignSettings: S.optional(__S(4632, __c144, 24)),
+          thirdPartyIntegrationPartners: S.optional(__S(4642, __c145, 2)),
           primaryStatus: S.optional(S.String),
-          feedTypes: S.optional(__S(7328, __c229, 0)),
-          labels: S.optional(__S(7712, __c241, 0)),
+          feedTypes: S.optional(__S(7360, __c230, 0)),
+          labels: S.optional(__S(7744, __c242, 0)),
           targetCpm: S.optional(__S(2944, __c92, 0)),
-          geoTargetTypeSetting: S.optional(__S(4611, __c144, 3)),
-          frequencyCaps: S.optional(__S(4614, __c144, 6)),
+          geoTargetTypeSetting: S.optional(__S(4643, __c145, 3)),
+          frequencyCaps: S.optional(__S(4646, __c145, 6)),
           targetingSetting: S.optional(__S(3780, __c118, 4)),
           startDateTime: S.optional(S.String),
           optimizationScore: S.optional(S.Number),
@@ -28642,7 +28659,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__Campaign" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28655,7 +28672,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CampaignSharedSet" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28667,16 +28684,16 @@ function __c146(j: number): any {
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__TagSnippet" });
     case 1:
-      return S.Array(__S(4672, __c146, 0));
+      return S.Array(__S(4704, __c147, 0));
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           activityTag: S.optional(S.String),
-          activityId: S.optional(S.String),
+          activityId: S.optional(S.BigInt.pipe(T.BigIntString())),
           activityGroupTag: S.optional(S.String),
         }),
       ).annotate({
@@ -28696,7 +28713,7 @@ function __c147(j: number): any {
         S.Struct({
           eventName: S.optional(S.String),
           propertyName: S.optional(S.String),
-          propertyId: S.optional(S.String),
+          propertyId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Resources_ConversionAction_GoogleAnalytics4Settings",
@@ -28714,7 +28731,7 @@ function __c147(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          propertyId: S.optional(S.String),
+          propertyId: S.optional(S.BigInt.pipe(T.BigIntString())),
           eventName: S.optional(S.String),
           projectId: S.optional(S.String),
           propertyName: S.optional(S.String),
@@ -28736,35 +28753,35 @@ function __c147(j: number): any {
       return S.suspend(() =>
         S.Struct({
           primaryForGoal: S.optional(S.Boolean),
-          floodlightSettings: S.optional(__S(4704, __c147, 0)),
-          attributionModelSettings: S.optional(__S(4705, __c147, 1)),
-          googleAnalytics4Settings: S.optional(__S(4706, __c147, 2)),
+          floodlightSettings: S.optional(__S(4736, __c148, 0)),
+          attributionModelSettings: S.optional(__S(4737, __c148, 1)),
+          googleAnalytics4Settings: S.optional(__S(4738, __c148, 2)),
           type: S.optional(S.String),
-          thirdPartyAppAnalyticsSettings: S.optional(__S(4707, __c147, 3)),
+          thirdPartyAppAnalyticsSettings: S.optional(__S(4739, __c148, 3)),
           name: S.optional(S.String),
-          firebaseSettings: S.optional(__S(4708, __c147, 4)),
-          id: S.optional(S.String),
+          firebaseSettings: S.optional(__S(4740, __c148, 4)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           mobileAppVendor: S.optional(S.String),
           countingType: S.optional(S.String),
           origin: S.optional(S.String),
           appId: S.optional(S.String),
-          phoneCallDurationSeconds: S.optional(S.String),
-          viewThroughLookbackWindowDays: S.optional(S.String),
+          phoneCallDurationSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
+          viewThroughLookbackWindowDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           creationTime: S.optional(S.String),
           status: S.optional(S.String),
           includeInClientAccountConversionsMetric: S.optional(S.Boolean),
-          clickThroughLookbackWindowDays: S.optional(S.String),
-          valueSettings: S.optional(__S(4709, __c147, 5)),
+          clickThroughLookbackWindowDays: S.optional(S.BigInt.pipe(T.BigIntString())),
+          valueSettings: S.optional(__S(4741, __c148, 5)),
           ownerCustomer: S.optional(S.String),
           category: S.optional(S.String),
           resourceName: S.optional(S.String),
           includeInConversionsMetric: S.optional(S.Boolean),
-          tagSnippets: S.optional(__S(4673, __c146, 1)),
+          tagSnippets: S.optional(__S(4705, __c147, 1)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__ConversionAction" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28779,10 +28796,10 @@ function __c148(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          customColumnIds: S.optional(__S(7712, __c241, 0)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          customColumnIds: S.optional(__S(4096, __c128, 0)),
           name: S.optional(S.String),
-          floodlightConversionCustomVariableInfo: S.optional(__S(4736, __c148, 0)),
+          floodlightConversionCustomVariableInfo: S.optional(__S(4768, __c149, 0)),
           status: S.optional(S.String),
           tag: S.optional(S.String),
           cardinality: S.optional(S.String),
@@ -28793,7 +28810,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__ConversionCustomVariable" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28808,7 +28825,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__ConversionGoalCampaignConfig" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28857,9 +28874,9 @@ function __c150(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          advanceBookingWindow: S.optional(__S(4801, __c150, 1)),
-          travelStartDay: S.optional(__S(4802, __c150, 2)),
-          travelLength: S.optional(__S(4803, __c150, 3)),
+          advanceBookingWindow: S.optional(__S(4833, __c151, 1)),
+          travelStartDay: S.optional(__S(4834, __c151, 2)),
+          travelLength: S.optional(__S(4835, __c151, 3)),
         }),
       ).annotate({
         identifier:
@@ -28868,8 +28885,8 @@ function __c150(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          geoTargetConstants: S.optional(__S(7712, __c241, 0)),
-          excludedGeoTargetConstants: S.optional(__S(7712, __c241, 0)),
+          geoTargetConstants: S.optional(__S(7744, __c242, 0)),
+          excludedGeoTargetConstants: S.optional(__S(7744, __c242, 0)),
           excludedGeoMatchType: S.optional(S.String),
           geoMatchType: S.optional(S.String),
         }),
@@ -28880,8 +28897,8 @@ function __c150(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          userLists: S.optional(__S(7712, __c241, 0)),
-          userInterests: S.optional(__S(7712, __c241, 0)),
+          userLists: S.optional(__S(7744, __c242, 0)),
+          userInterests: S.optional(__S(7744, __c242, 0)),
         }),
       ).annotate({
         identifier:
@@ -28890,7 +28907,7 @@ function __c150(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          deviceTypes: S.optional(__S(7328, __c229, 0)),
+          deviceTypes: S.optional(__S(7360, __c230, 0)),
         }),
       ).annotate({
         identifier:
@@ -28899,35 +28916,17 @@ function __c150(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
-          action: S.optional(__S(4800, __c150, 0)),
-          itineraryCondition: S.optional(__S(4804, __c150, 4)),
+          action: S.optional(__S(4832, __c151, 0)),
+          itineraryCondition: S.optional(__S(4836, __c151, 4)),
           ownerCustomer: S.optional(S.String),
-          geoLocationCondition: S.optional(__S(4805, __c150, 5)),
+          geoLocationCondition: S.optional(__S(4837, __c151, 5)),
           status: S.optional(S.String),
-          audienceCondition: S.optional(__S(4806, __c150, 6)),
-          deviceCondition: S.optional(__S(4807, __c150, 7)),
+          audienceCondition: S.optional(__S(4838, __c151, 6)),
+          deviceCondition: S.optional(__S(4839, __c151, 7)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__ConversionValueRule" });
-  }
-}
-function __c151(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          conversionValueRules: S.optional(__S(7712, __c241, 0)),
-          conversionActionCategories: S.optional(__S(7328, __c229, 0)),
-          dimensions: S.optional(__S(7328, __c229, 0)),
-          status: S.optional(S.String),
-          campaign: S.optional(S.String),
-          resourceName: S.optional(S.String),
-          attachmentType: S.optional(S.String),
-          id: S.optional(S.String),
-          ownerCustomer: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__ConversionValueRuleSet" });
   }
 }
 function __c152(j: number): any {
@@ -28935,16 +28934,34 @@ function __c152(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          conversionValueRules: S.optional(__S(7744, __c242, 0)),
+          conversionActionCategories: S.optional(__S(7360, __c230, 0)),
+          dimensions: S.optional(__S(7360, __c230, 0)),
+          status: S.optional(S.String),
+          campaign: S.optional(S.String),
+          resourceName: S.optional(S.String),
+          attachmentType: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          ownerCustomer: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__ConversionValueRuleSet" });
+  }
+}
+function __c153(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           status: S.optional(S.String),
           resourceName: S.optional(S.String),
-          conversionActions: S.optional(__S(7712, __c241, 0)),
+          conversionActions: S.optional(__S(7744, __c242, 0)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CustomConversionGoal" });
   }
 }
-function __c153(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28956,12 +28973,12 @@ function __c153(j: number): any {
           primaryStatusDetails: S.optional(__S(3234, __c101, 2)),
           source: S.optional(S.String),
           status: S.optional(S.String),
-          primaryStatusReasons: S.optional(__S(7328, __c229, 0)),
+          primaryStatusReasons: S.optional(__S(7360, __c230, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CustomerAsset" });
   }
 }
-function __c154(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28974,14 +28991,14 @@ function __c154(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CustomerCustomizer" });
   }
 }
-function __c155(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ipBlock: S.optional(__S(4416, __c138, 0)),
+          ipBlock: S.optional(__S(4448, __c139, 0)),
           placement: S.optional(__S(3520, __c110, 0)),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           youtubeChannel: S.optional(__S(3521, __c110, 1)),
           mobileAppCategory: S.optional(__S(3522, __c110, 2)),
           mobileApplication: S.optional(__S(3523, __c110, 3)),
@@ -28995,7 +29012,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CustomerNegativeCriterion" });
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29004,12 +29021,12 @@ function __c156(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           status: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CustomizerAttribute" });
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29021,32 +29038,32 @@ function __c157(j: number): any {
         identifier: "GoogleAdsSearchads360V23Resources_ExperimentArm_AssetGroupAssetInfo",
       });
     case 1:
-      return S.Array(__S(5024, __c157, 0));
+      return S.Array(__S(5056, __c158, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           assetGroup: S.optional(S.String),
-          assetGroupAssets: S.optional(__S(5025, __c157, 1)),
+          assetGroupAssets: S.optional(__S(5057, __c158, 1)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources_ExperimentArm_AssetGroupInfo" });
     case 3:
-      return S.Array(__S(5026, __c157, 2));
+      return S.Array(__S(5058, __c158, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          inDesignCampaigns: S.optional(__S(7712, __c241, 0)),
+          inDesignCampaigns: S.optional(__S(7744, __c242, 0)),
           control: S.optional(S.Boolean),
           experiment: S.optional(S.String),
           resourceName: S.optional(S.String),
-          campaigns: S.optional(__S(7712, __c241, 0)),
-          trafficSplit: S.optional(S.String),
-          assetGroups: S.optional(__S(5027, __c157, 3)),
+          campaigns: S.optional(__S(7744, __c242, 0)),
+          trafficSplit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          assetGroups: S.optional(__S(5059, __c158, 3)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__ExperimentArm" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29058,16 +29075,16 @@ function __c158(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
           name: S.optional(S.String),
           status: S.optional(S.String),
-          textLabel: S.optional(__S(5056, __c158, 0)),
+          textLabel: S.optional(__S(5088, __c159, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__Label" });
   }
 }
-function __c159(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29078,7 +29095,7 @@ function __c159(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__SearchAds360Campaign" });
   }
 }
-function __c160(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29094,7 +29111,7 @@ function __c160(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cityCriterionId: S.optional(S.String),
-          hotelClass: S.optional(S.String),
+          hotelClass: S.optional(S.BigInt.pipe(T.BigIntString())),
           itemCode: S.optional(S.String),
           regionCriterionId: S.optional(S.String),
           countryCriterionId: S.optional(S.String),
@@ -29105,14 +29122,14 @@ function __c160(j: number): any {
         S.Struct({
           youtubeChannel: S.optional(__S(3521, __c110, 1)),
           resourceName: S.optional(S.String),
-          brand: S.optional(__S(5120, __c160, 0)),
+          brand: S.optional(__S(5152, __c161, 0)),
           negative: S.optional(S.Boolean),
           mobileAppCategory: S.optional(__S(3522, __c110, 2)),
           mobileApplication: S.optional(__S(3523, __c110, 3)),
           sharedSet: S.optional(S.String),
           type: S.optional(S.String),
-          criterionId: S.optional(S.String),
-          verticalAdsItemGroupRule: S.optional(__S(5121, __c160, 1)),
+          criterionId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          verticalAdsItemGroupRule: S.optional(__S(5153, __c161, 1)),
           webpage: S.optional(__S(3587, __c112, 3)),
           placement: S.optional(__S(3520, __c110, 0)),
           keyword: S.optional(__S(3588, __c112, 4)),
@@ -29121,24 +29138,24 @@ function __c160(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__SharedCriterion" });
   }
 }
-function __c161(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          referenceCount: S.optional(S.String),
+          referenceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           verticalAdsItemVerticalType: S.optional(S.String),
           status: S.optional(S.String),
           type: S.optional(S.String),
           resourceName: S.optional(S.String),
-          id: S.optional(S.String),
-          memberCount: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memberCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__SharedSet" });
   }
 }
-function __c162(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29152,7 +29169,7 @@ function __c162(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__RecommendationSubscription" });
   }
 }
-function __c163(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29163,26 +29180,15 @@ function __c163(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__SearchAds360BiddingStrategy" });
   }
 }
-function __c164(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          updateMask: S.optional(S.String),
-          update: S.optional(__S(7380, __c230, 20)),
-        }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CustomerOperation" });
-  }
-}
 function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          remove: S.optional(S.String),
-          create: S.optional(__S(5312, __c166, 0)),
+          updateMask: S.optional(S.String),
+          update: S.optional(__S(7412, __c231, 20)),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AdGroupAdLabelOperation" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CustomerOperation" });
   }
 }
 function __c166(j: number): any {
@@ -29190,15 +29196,26 @@ function __c166(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          remove: S.optional(S.String),
+          create: S.optional(__S(5344, __c167, 0)),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AdGroupAdLabelOperation" });
+  }
+}
+function __c167(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           adGroupAd: S.optional(S.String),
           resourceName: S.optional(S.String),
           label: S.optional(S.String),
-          ownerCustomerId: S.optional(S.String),
+          ownerCustomerId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__AdGroupAdLabel" });
   }
 }
-function __c167(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29208,21 +29225,21 @@ function __c167(j: number): any {
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__PolicyViolationKey" });
     case 1:
-      return S.Array(__S(5344, __c167, 0));
+      return S.Array(__S(5376, __c168, 0));
   }
 }
-function __c168(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          exemptPolicyViolationKeys: S.optional(__S(5345, __c167, 1)),
-          ignorablePolicyTopics: S.optional(__S(7712, __c241, 0)),
+          exemptPolicyViolationKeys: S.optional(__S(5377, __c168, 1)),
+          ignorablePolicyTopics: S.optional(__S(7744, __c242, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__PolicyValidationParameter" });
   }
 }
-function __c169(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29231,12 +29248,12 @@ function __c169(j: number): any {
           update: S.optional(__S(3201, __c100, 1)),
           remove: S.optional(S.String),
           updateMask: S.optional(S.String),
-          policyValidationParameter: S.optional(__S(5376, __c168, 0)),
+          policyValidationParameter: S.optional(__S(5408, __c169, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AdGroupAdOperation" });
   }
 }
-function __c170(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29249,7 +29266,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AdGroupAssetOperation" });
   }
 }
-function __c171(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29262,13 +29279,13 @@ function __c171(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AdGroupBidModifierOperation" });
   }
 }
-function __c172(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           create: S.optional(__S(3653, __c114, 5)),
-          exemptPolicyViolationKeys: S.optional(__S(5345, __c167, 1)),
+          exemptPolicyViolationKeys: S.optional(__S(5377, __c168, 1)),
           update: S.optional(__S(3653, __c114, 5)),
           updateMask: S.optional(S.String),
           remove: S.optional(S.String),
@@ -29276,7 +29293,7 @@ function __c172(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AdGroupCriterionOperation" });
   }
 }
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29289,33 +29306,33 @@ function __c173(j: number): any {
       });
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           remove: S.optional(S.String),
-          create: S.optional(__S(5600, __c175, 0)),
+          create: S.optional(__S(5632, __c176, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__AdGroupCriterionLabelOperation",
       });
   }
 }
-function __c175(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           adGroupCriterion: S.optional(S.String),
-          ownerCustomerId: S.optional(S.String),
+          ownerCustomerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           label: S.optional(S.String),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__AdGroupCriterionLabel" });
   }
 }
-function __c176(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29326,31 +29343,31 @@ function __c176(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AdGroupCustomizerOperation" });
   }
 }
-function __c177(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          remove: S.optional(S.String),
-          create: S.optional(__S(5696, __c178, 0)),
-        }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AdGroupLabelOperation" });
-  }
-}
 function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          remove: S.optional(S.String),
+          create: S.optional(__S(5728, __c179, 0)),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AdGroupLabelOperation" });
+  }
+}
+function __c179(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           label: S.optional(S.String),
-          ownerCustomerId: S.optional(S.String),
+          ownerCustomerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
           adGroup: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__AdGroupLabel" });
   }
 }
-function __c179(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29363,7 +29380,7 @@ function __c179(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AdGroupOperation" });
   }
 }
-function __c180(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29376,29 +29393,16 @@ function __c180(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AdParameterOperation" });
   }
 }
-function __c181(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          policyValidationParameter: S.optional(__S(5376, __c168, 0)),
-          update: S.optional(__S(3140, __c98, 4)),
-          updateMask: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AdOperation" });
-  }
-}
 function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          update: S.optional(__S(5856, __c183, 0)),
+          policyValidationParameter: S.optional(__S(5408, __c169, 0)),
+          update: S.optional(__S(3140, __c98, 4)),
           updateMask: S.optional(S.String),
-          create: S.optional(__S(5856, __c183, 0)),
-          remove: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AssetGroupAssetOperation" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AdOperation" });
   }
 }
 function __c183(j: number): any {
@@ -29406,7 +29410,20 @@ function __c183(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          primaryStatusReasons: S.optional(__S(7328, __c229, 0)),
+          update: S.optional(__S(5888, __c184, 0)),
+          updateMask: S.optional(S.String),
+          create: S.optional(__S(5888, __c184, 0)),
+          remove: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AssetGroupAssetOperation" });
+  }
+}
+function __c184(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          primaryStatusReasons: S.optional(__S(7360, __c230, 0)),
           fieldType: S.optional(S.String),
           asset: S.optional(S.String),
           primaryStatus: S.optional(S.String),
@@ -29420,7 +29437,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__AssetGroupAsset" });
   }
 }
-function __c184(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29435,20 +29452,20 @@ function __c184(j: number): any {
       });
   }
 }
-function __c185(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          update: S.optional(__S(5956, __c186, 4)),
+          update: S.optional(__S(5988, __c187, 4)),
           updateMask: S.optional(S.String),
-          create: S.optional(__S(5956, __c186, 4)),
+          create: S.optional(__S(5988, __c187, 4)),
           remove: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AssetGroupOperation" });
   }
 }
-function __c186(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29463,51 +29480,51 @@ function __c186(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          addAssetDetails: S.optional(__S(5952, __c186, 0)),
+          addAssetDetails: S.optional(__S(5984, __c187, 0)),
           actionItemType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__AdStrengthActionItem" });
     case 2:
-      return S.Array(__S(5953, __c186, 1));
+      return S.Array(__S(5985, __c187, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          adStrengthActionItems: S.optional(__S(5954, __c186, 2)),
+          adStrengthActionItems: S.optional(__S(5986, __c187, 2)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__AssetCoverage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           campaign: S.optional(S.String),
-          finalMobileUrls: S.optional(__S(7712, __c241, 0)),
-          finalUrls: S.optional(__S(7712, __c241, 0)),
+          finalMobileUrls: S.optional(__S(7744, __c242, 0)),
+          finalUrls: S.optional(__S(7744, __c242, 0)),
           path1: S.optional(S.String),
           name: S.optional(S.String),
           primaryStatus: S.optional(S.String),
-          assetCoverage: S.optional(__S(5955, __c186, 3)),
-          id: S.optional(S.String),
+          assetCoverage: S.optional(__S(5987, __c187, 3)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           path2: S.optional(S.String),
           adStrength: S.optional(S.String),
           resourceName: S.optional(S.String),
-          primaryStatusReasons: S.optional(__S(7328, __c229, 0)),
+          primaryStatusReasons: S.optional(__S(7360, __c230, 0)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__AssetGroup" });
   }
 }
-function __c187(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           create: S.optional(__S(3936, __c123, 0)),
           remove: S.optional(S.String),
-          exemptPolicyViolationKeys: S.optional(__S(5345, __c167, 1)),
+          exemptPolicyViolationKeys: S.optional(__S(5377, __c168, 1)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AssetGroupSignalOperation" });
   }
 }
-function __c188(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29519,7 +29536,7 @@ function __c188(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AssetOperation" });
   }
 }
-function __c189(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29530,29 +29547,17 @@ function __c189(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AssetSetAssetOperation" });
   }
 }
-function __c190(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          create: S.optional(__S(4110, __c128, 14)),
-          remove: S.optional(S.String),
-          update: S.optional(__S(4110, __c128, 14)),
-          updateMask: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AssetSetOperation" });
-  }
-}
 function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          update: S.optional(__S(4144, __c129, 16)),
+          create: S.optional(__S(4142, __c129, 14)),
+          remove: S.optional(S.String),
+          update: S.optional(__S(4142, __c129, 14)),
           updateMask: S.optional(S.String),
-          create: S.optional(__S(4144, __c129, 16)),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AudienceOperation" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AssetSetOperation" });
   }
 }
 function __c192(j: number): any {
@@ -29560,12 +29565,11 @@ function __c192(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          update: S.optional(__S(4160, __c130, 0)),
+          update: S.optional(__S(4176, __c130, 16)),
           updateMask: S.optional(S.String),
-          create: S.optional(__S(4160, __c130, 0)),
-          remove: S.optional(S.String),
+          create: S.optional(__S(4176, __c130, 16)),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__BiddingDataExclusionOperation" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AudienceOperation" });
   }
 }
 function __c193(j: number): any {
@@ -29573,14 +29577,12 @@ function __c193(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          update: S.optional(__S(4192, __c131, 0)),
+          updateMask: S.optional(S.String),
           create: S.optional(__S(4192, __c131, 0)),
           remove: S.optional(S.String),
-          updateMask: S.optional(S.String),
-          update: S.optional(__S(4192, __c131, 0)),
         }),
-      ).annotate({
-        identifier: "GoogleAdsSearchads360V23Services__BiddingSeasonalityAdjustmentOperation",
-      });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__BiddingDataExclusionOperation" });
   }
 }
 function __c194(j: number): any {
@@ -29588,12 +29590,14 @@ function __c194(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          update: S.optional(__S(4256, __c133, 0)),
-          create: S.optional(__S(4256, __c133, 0)),
+          create: S.optional(__S(4224, __c132, 0)),
           remove: S.optional(S.String),
           updateMask: S.optional(S.String),
+          update: S.optional(__S(4224, __c132, 0)),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__BiddingStrategyOperation" });
+      ).annotate({
+        identifier: "GoogleAdsSearchads360V23Services__BiddingSeasonalityAdjustmentOperation",
+      });
   }
 }
 function __c195(j: number): any {
@@ -29601,12 +29605,12 @@ function __c195(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          update: S.optional(__S(4288, __c134, 0)),
           create: S.optional(__S(4288, __c134, 0)),
           remove: S.optional(S.String),
-          update: S.optional(__S(4288, __c134, 0)),
           updateMask: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignAssetOperation" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__BiddingStrategyOperation" });
   }
 }
 function __c196(j: number): any {
@@ -29616,8 +29620,10 @@ function __c196(j: number): any {
         S.Struct({
           create: S.optional(__S(4320, __c135, 0)),
           remove: S.optional(S.String),
+          update: S.optional(__S(4320, __c135, 0)),
+          updateMask: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignAssetSetOperation" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignAssetOperation" });
   }
 }
 function __c197(j: number): any {
@@ -29625,12 +29631,10 @@ function __c197(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          update: S.optional(__S(4352, __c136, 0)),
-          updateMask: S.optional(S.String),
           create: S.optional(__S(4352, __c136, 0)),
           remove: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignBidModifierOperation" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignAssetSetOperation" });
   }
 }
 function __c198(j: number): any {
@@ -29638,12 +29642,12 @@ function __c198(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          update: S.optional(__S(4384, __c137, 0)),
+          updateMask: S.optional(S.String),
           create: S.optional(__S(4384, __c137, 0)),
           remove: S.optional(S.String),
-          updateMask: S.optional(S.String),
-          update: S.optional(__S(4384, __c137, 0)),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignBudgetOperation" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignBidModifierOperation" });
   }
 }
 function __c199(j: number): any {
@@ -29651,7 +29655,20 @@ function __c199(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          update: S.optional(__S(6400, __c200, 0)),
+          create: S.optional(__S(4416, __c138, 0)),
+          remove: S.optional(S.String),
+          updateMask: S.optional(S.String),
+          update: S.optional(__S(4416, __c138, 0)),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignBudgetOperation" });
+  }
+}
+function __c200(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          update: S.optional(__S(6432, __c201, 0)),
           updateMask: S.optional(S.String),
         }),
       ).annotate({
@@ -29659,7 +29676,7 @@ function __c199(j: number): any {
       });
   }
 }
-function __c200(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29674,28 +29691,17 @@ function __c200(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CampaignConversionGoal" });
   }
 }
-function __c201(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          update: S.optional(__S(4457, __c139, 9)),
-          updateMask: S.optional(S.String),
-          create: S.optional(__S(4457, __c139, 9)),
-          remove: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignCriterionOperation" });
-  }
-}
 function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          update: S.optional(__S(4489, __c140, 9)),
+          updateMask: S.optional(S.String),
+          create: S.optional(__S(4489, __c140, 9)),
           remove: S.optional(S.String),
-          create: S.optional(__S(4480, __c140, 0)),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignCustomizerOperation" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignCriterionOperation" });
   }
 }
 function __c203(j: number): any {
@@ -29703,15 +29709,26 @@ function __c203(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          update: S.optional(__S(4512, __c141, 0)),
+          remove: S.optional(S.String),
           create: S.optional(__S(4512, __c141, 0)),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignCustomizerOperation" });
+  }
+}
+function __c204(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          update: S.optional(__S(4544, __c142, 0)),
+          create: S.optional(__S(4544, __c142, 0)),
           remove: S.optional(S.String),
           updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignDraftOperation" });
   }
 }
-function __c204(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29724,27 +29741,27 @@ function __c204(j: number): any {
       });
   }
 }
-function __c205(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          update: S.optional(__S(6595, __c206, 3)),
+          update: S.optional(__S(6627, __c207, 3)),
           updateMask: S.optional(S.String),
-          create: S.optional(__S(6595, __c206, 3)),
+          create: S.optional(__S(6627, __c207, 3)),
           remove: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignGoalConfigOperation" });
   }
 }
-function __c206(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           enableBidAdjustmentsForLoyaltyMembers: S.optional(S.Boolean),
           showTargetedLoyaltyMemberBenefitsInPla: S.optional(S.Boolean),
-          valueSettingsOverride: S.optional(__S(6528, __c204, 0)),
+          valueSettingsOverride: S.optional(__S(6560, __c205, 0)),
         }),
       ).annotate({
         identifier:
@@ -29753,7 +29770,7 @@ function __c206(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          valueSettingsOverride: S.optional(__S(6528, __c204, 0)),
+          valueSettingsOverride: S.optional(__S(6560, __c205, 0)),
           targetOption: S.optional(S.String),
         }),
       ).annotate({
@@ -29764,7 +29781,7 @@ function __c206(j: number): any {
       return S.suspend(() =>
         S.Struct({
           targetOption: S.optional(S.String),
-          valueSettingsOverride: S.optional(__S(6528, __c204, 0)),
+          valueSettingsOverride: S.optional(__S(6560, __c205, 0)),
         }),
       ).annotate({
         identifier:
@@ -29773,28 +29790,15 @@ function __c206(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          campaignLoyaltyRetentionSettings: S.optional(__S(6592, __c206, 0)),
+          campaignLoyaltyRetentionSettings: S.optional(__S(6624, __c207, 0)),
           goalType: S.optional(S.String),
           resourceName: S.optional(S.String),
-          campaignRetentionSettings: S.optional(__S(6593, __c206, 1)),
-          campaignNewCustomerAcquisitionSettings: S.optional(__S(6594, __c206, 2)),
+          campaignRetentionSettings: S.optional(__S(6625, __c207, 1)),
+          campaignNewCustomerAcquisitionSettings: S.optional(__S(6626, __c207, 2)),
           campaign: S.optional(S.String),
           goal: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CampaignGoalConfig" });
-  }
-}
-function __c207(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          create: S.optional(__S(4544, __c142, 0)),
-          remove: S.optional(S.String),
-          updateMask: S.optional(S.String),
-          update: S.optional(__S(4544, __c142, 0)),
-        }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignGroupOperation" });
   }
 }
 function __c208(j: number): any {
@@ -29802,10 +29806,12 @@ function __c208(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          create: S.optional(__S(6688, __c209, 0)),
+          create: S.optional(__S(4576, __c143, 0)),
           remove: S.optional(S.String),
+          updateMask: S.optional(S.String),
+          update: S.optional(__S(4576, __c143, 0)),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignLabelOperation" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignGroupOperation" });
   }
 }
 function __c209(j: number): any {
@@ -29813,12 +29819,10 @@ function __c209(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          campaign: S.optional(S.String),
-          label: S.optional(S.String),
-          resourceName: S.optional(S.String),
-          ownerCustomerId: S.optional(S.String),
+          create: S.optional(__S(6720, __c210, 0)),
+          remove: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CampaignLabel" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignLabelOperation" });
   }
 }
 function __c210(j: number): any {
@@ -29826,12 +29830,12 @@ function __c210(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          create: S.optional(__S(4615, __c144, 7)),
-          remove: S.optional(S.String),
-          updateMask: S.optional(S.String),
-          update: S.optional(__S(4615, __c144, 7)),
+          campaign: S.optional(S.String),
+          label: S.optional(S.String),
+          resourceName: S.optional(S.String),
+          ownerCustomerId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignOperation" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CampaignLabel" });
   }
 }
 function __c211(j: number): any {
@@ -29839,10 +29843,12 @@ function __c211(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          create: S.optional(__S(4640, __c145, 0)),
+          create: S.optional(__S(4647, __c145, 7)),
           remove: S.optional(S.String),
+          updateMask: S.optional(S.String),
+          update: S.optional(__S(4647, __c145, 7)),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignSharedSetOperation" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignOperation" });
   }
 }
 function __c212(j: number): any {
@@ -29850,12 +29856,10 @@ function __c212(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          update: S.optional(__S(4710, __c147, 6)),
-          updateMask: S.optional(S.String),
-          create: S.optional(__S(4710, __c147, 6)),
+          create: S.optional(__S(4672, __c146, 0)),
           remove: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__ConversionActionOperation" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CampaignSharedSetOperation" });
   }
 }
 function __c213(j: number): any {
@@ -29863,13 +29867,12 @@ function __c213(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          update: S.optional(__S(4737, __c148, 1)),
+          update: S.optional(__S(4742, __c148, 6)),
           updateMask: S.optional(S.String),
-          create: S.optional(__S(4737, __c148, 1)),
+          create: S.optional(__S(4742, __c148, 6)),
+          remove: S.optional(S.String),
         }),
-      ).annotate({
-        identifier: "GoogleAdsSearchads360V23Services__ConversionCustomVariableOperation",
-      });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__ConversionActionOperation" });
   }
 }
 function __c214(j: number): any {
@@ -29877,11 +29880,12 @@ function __c214(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          update: S.optional(__S(4768, __c149, 0)),
+          update: S.optional(__S(4769, __c149, 1)),
           updateMask: S.optional(S.String),
+          create: S.optional(__S(4769, __c149, 1)),
         }),
       ).annotate({
-        identifier: "GoogleAdsSearchads360V23Services__ConversionGoalCampaignConfigOperation",
+        identifier: "GoogleAdsSearchads360V23Services__ConversionCustomVariableOperation",
       });
   }
 }
@@ -29890,12 +29894,12 @@ function __c215(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          update: S.optional(__S(4808, __c150, 8)),
+          update: S.optional(__S(4800, __c150, 0)),
           updateMask: S.optional(S.String),
-          create: S.optional(__S(4808, __c150, 8)),
-          remove: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__ConversionValueRuleOperation" });
+      ).annotate({
+        identifier: "GoogleAdsSearchads360V23Services__ConversionGoalCampaignConfigOperation",
+      });
   }
 }
 function __c216(j: number): any {
@@ -29903,8 +29907,21 @@ function __c216(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          update: S.optional(__S(4832, __c151, 0)),
-          create: S.optional(__S(4832, __c151, 0)),
+          update: S.optional(__S(4840, __c151, 8)),
+          updateMask: S.optional(S.String),
+          create: S.optional(__S(4840, __c151, 8)),
+          remove: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__ConversionValueRuleOperation" });
+  }
+}
+function __c217(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          update: S.optional(__S(4864, __c152, 0)),
+          create: S.optional(__S(4864, __c152, 0)),
           remove: S.optional(S.String),
           updateMask: S.optional(S.String),
         }),
@@ -29913,30 +29930,17 @@ function __c216(j: number): any {
       });
   }
 }
-function __c217(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          create: S.optional(__S(4864, __c152, 0)),
-          remove: S.optional(S.String),
-          updateMask: S.optional(S.String),
-          update: S.optional(__S(4864, __c152, 0)),
-        }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CustomConversionGoalOperation" });
-  }
-}
 function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateMask: S.optional(S.String),
           create: S.optional(__S(4896, __c153, 0)),
           remove: S.optional(S.String),
+          updateMask: S.optional(S.String),
           update: S.optional(__S(4896, __c153, 0)),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CustomerAssetOperation" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CustomConversionGoalOperation" });
   }
 }
 function __c219(j: number): any {
@@ -29945,14 +29949,27 @@ function __c219(j: number): any {
       return S.suspend(() =>
         S.Struct({
           updateMask: S.optional(S.String),
-          update: S.optional(__S(7040, __c220, 0)),
+          create: S.optional(__S(4928, __c154, 0)),
+          remove: S.optional(S.String),
+          update: S.optional(__S(4928, __c154, 0)),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CustomerAssetOperation" });
+  }
+}
+function __c220(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          updateMask: S.optional(S.String),
+          update: S.optional(__S(7072, __c221, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__CustomerConversionGoalOperation",
       });
   }
 }
-function __c220(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29965,29 +29982,29 @@ function __c220(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CustomerConversionGoal" });
   }
 }
-function __c221(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          remove: S.optional(S.String),
-          create: S.optional(__S(4928, __c154, 0)),
-        }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CustomerCustomizerOperation" });
-  }
-}
 function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          create: S.optional(__S(7136, __c223, 0)),
+          remove: S.optional(S.String),
+          create: S.optional(__S(4960, __c155, 0)),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CustomerCustomizerOperation" });
+  }
+}
+function __c223(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          create: S.optional(__S(7168, __c224, 0)),
           remove: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CustomerLabelOperation" });
   }
 }
-function __c223(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29999,29 +30016,17 @@ function __c223(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CustomerLabel" });
   }
 }
-function __c224(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          create: S.optional(__S(4960, __c155, 0)),
-          remove: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "GoogleAdsSearchads360V23Services__CustomerNegativeCriterionOperation",
-      });
-  }
-}
 function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateMask: S.optional(S.String),
           create: S.optional(__S(4992, __c156, 0)),
           remove: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CustomizerAttributeOperation" });
+      ).annotate({
+        identifier: "GoogleAdsSearchads360V23Services__CustomerNegativeCriterionOperation",
+      });
   }
 }
 function __c226(j: number): any {
@@ -30030,11 +30035,10 @@ function __c226(j: number): any {
       return S.suspend(() =>
         S.Struct({
           updateMask: S.optional(S.String),
-          update: S.optional(__S(5028, __c157, 4)),
-          create: S.optional(__S(5028, __c157, 4)),
+          create: S.optional(__S(5024, __c157, 0)),
           remove: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__ExperimentArmOperation" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CustomizerAttributeOperation" });
   }
 }
 function __c227(j: number): any {
@@ -30042,15 +30046,28 @@ function __c227(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          update: S.optional(__S(7298, __c228, 2)),
           updateMask: S.optional(S.String),
-          create: S.optional(__S(7298, __c228, 2)),
+          update: S.optional(__S(5060, __c158, 4)),
+          create: S.optional(__S(5060, __c158, 4)),
+          remove: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__ExperimentArmOperation" });
+  }
+}
+function __c228(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          update: S.optional(__S(7330, __c229, 2)),
+          updateMask: S.optional(S.String),
+          create: S.optional(__S(7330, __c229, 2)),
           remove: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__ExperimentOperation" });
   }
 }
-function __c228(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30060,7 +30077,7 @@ function __c228(j: number): any {
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__MetricGoal" });
     case 1:
-      return S.Array(__S(7296, __c228, 0));
+      return S.Array(__S(7328, __c229, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -30068,9 +30085,9 @@ function __c228(j: number): any {
           type: S.optional(S.String),
           description: S.optional(S.String),
           resourceName: S.optional(S.String),
-          goals: S.optional(__S(7297, __c228, 1)),
+          goals: S.optional(__S(7329, __c229, 1)),
           longRunningOperation: S.optional(S.String),
-          experimentId: S.optional(S.String),
+          experimentId: S.optional(S.BigInt.pipe(T.BigIntString())),
           startDate: S.optional(S.String),
           promoteStatus: S.optional(S.String),
           status: S.optional(S.String),
@@ -30081,13 +30098,13 @@ function __c228(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__Experiment" });
   }
 }
-function __c229(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c230(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30099,10 +30116,10 @@ function __c230(j: number): any {
       return S.suspend(() =>
         S.Struct({
           googleAdsConversionCustomer: S.optional(S.String),
-          crossAccountConversionTrackingId: S.optional(S.String),
-          conversionTrackingId: S.optional(S.String),
+          crossAccountConversionTrackingId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          conversionTrackingId: S.optional(S.BigInt.pipe(T.BigIntString())),
           acceptedCustomerDataTerms: S.optional(S.Boolean),
-          googleAdsCrossAccountConversionTrackingId: S.optional(S.String),
+          googleAdsCrossAccountConversionTrackingId: S.optional(S.BigInt.pipe(T.BigIntString())),
           conversionTrackingStatus: S.optional(S.String),
           enhancedConversionsForLeadsEnabled: S.optional(S.Boolean),
         }),
@@ -30111,8 +30128,8 @@ function __c230(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timeZone: S.optional(S.String),
-          networkId: S.optional(S.String),
-          advertiserId: S.optional(S.String),
+          networkId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Resources__DoubleClickCampaignManagerSetting",
@@ -30127,7 +30144,7 @@ function __c230(j: number): any {
         identifier: "GoogleAdsSearchads360V23Common__CustomerThirdPartyReachIntegrationPartner",
       });
     case 4:
-      return S.Array(__S(7363, __c230, 3));
+      return S.Array(__S(7395, __c231, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -30139,7 +30156,7 @@ function __c230(j: number): any {
           "GoogleAdsSearchads360V23Common__CustomerThirdPartyViewabilityIntegrationPartner",
       });
     case 6:
-      return S.Array(__S(7365, __c230, 5));
+      return S.Array(__S(7397, __c231, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -30150,7 +30167,7 @@ function __c230(j: number): any {
           "GoogleAdsSearchads360V23Common__CustomerThirdPartyBrandSafetyIntegrationPartner",
       });
     case 8:
-      return S.Array(__S(7367, __c230, 7));
+      return S.Array(__S(7399, __c231, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -30161,14 +30178,14 @@ function __c230(j: number): any {
         identifier: "GoogleAdsSearchads360V23Common__CustomerThirdPartyBrandLiftIntegrationPartner",
       });
     case 10:
-      return S.Array(__S(7369, __c230, 9));
+      return S.Array(__S(7401, __c231, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          reachIntegrationPartners: S.optional(__S(7364, __c230, 4)),
-          viewabilityIntegrationPartners: S.optional(__S(7366, __c230, 6)),
-          brandSafetyIntegrationPartners: S.optional(__S(7368, __c230, 8)),
-          brandLiftIntegrationPartners: S.optional(__S(7370, __c230, 10)),
+          reachIntegrationPartners: S.optional(__S(7396, __c231, 4)),
+          viewabilityIntegrationPartners: S.optional(__S(7398, __c231, 6)),
+          brandSafetyIntegrationPartners: S.optional(__S(7400, __c231, 8)),
+          brandLiftIntegrationPartners: S.optional(__S(7402, __c231, 10)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Common__CustomerThirdPartyIntegrationPartners",
@@ -30176,7 +30193,7 @@ function __c230(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          thirdPartyIntegrationPartners: S.optional(__S(7371, __c230, 11)),
+          thirdPartyIntegrationPartners: S.optional(__S(7403, __c231, 11)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__VideoCustomer" });
     case 13:
@@ -30190,28 +30207,28 @@ function __c230(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          geoCriterionId: S.optional(S.String),
+          geoCriterionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           verificationStatus: S.optional(S.String),
           categoryId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__GranularInsuranceStatus" });
     case 15:
-      return S.Array(__S(7374, __c230, 14));
+      return S.Array(__S(7406, __c231, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
           categoryId: S.optional(S.String),
-          geoCriterionId: S.optional(S.String),
+          geoCriterionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           verificationStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__GranularLicenseStatus" });
     case 17:
-      return S.Array(__S(7376, __c230, 16));
+      return S.Array(__S(7408, __c231, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          granularInsuranceStatuses: S.optional(__S(7375, __c230, 15)),
-          granularLicenseStatuses: S.optional(__S(7377, __c230, 17)),
+          granularInsuranceStatuses: S.optional(__S(7407, __c231, 15)),
+          granularLicenseStatuses: S.optional(__S(7409, __c231, 17)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__LocalServicesSettings" });
     case 19:
@@ -30224,42 +30241,42 @@ function __c230(j: number): any {
       return S.suspend(() =>
         S.Struct({
           videoBrandSafetySuitability: S.optional(S.String),
-          payPerConversionEligibilityFailureReasons: S.optional(__S(7328, __c229, 0)),
+          payPerConversionEligibilityFailureReasons: S.optional(__S(7360, __c230, 0)),
           manager: S.optional(S.Boolean),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           imageAssetAutoMigrationDone: S.optional(S.Boolean),
           accountLevel: S.optional(S.String),
           currencyCode: S.optional(S.String),
           accountStatus: S.optional(S.String),
           creationTime: S.optional(S.String),
           accountType: S.optional(S.String),
-          remarketingSetting: S.optional(__S(7360, __c230, 0)),
+          remarketingSetting: S.optional(__S(7392, __c231, 0)),
           finalUrlSuffix: S.optional(S.String),
-          associateManagerId: S.optional(S.String),
-          conversionTrackingSetting: S.optional(__S(7361, __c230, 1)),
+          associateManagerId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          conversionTrackingSetting: S.optional(__S(7393, __c231, 1)),
           containsEuPoliticalAdvertising: S.optional(S.String),
           autoTaggingEnabled: S.optional(S.Boolean),
-          subManagerId: S.optional(S.String),
+          subManagerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           engineId: S.optional(S.String),
           resourceName: S.optional(S.String),
-          doubleClickCampaignManagerSetting: S.optional(__S(7362, __c230, 2)),
+          doubleClickCampaignManagerSetting: S.optional(__S(7394, __c231, 2)),
           locationAssetAutoMigrationDone: S.optional(S.Boolean),
-          videoCustomer: S.optional(__S(7372, __c230, 12)),
+          videoCustomer: S.optional(__S(7404, __c231, 12)),
           subManagerDescriptiveName: S.optional(S.String),
           timeZone: S.optional(S.String),
           associateManagerDescriptiveName: S.optional(S.String),
           optimizationScoreWeight: S.optional(S.Number),
-          managerId: S.optional(S.String),
+          managerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           trackingUrlTemplate: S.optional(S.String),
           managerDescriptiveName: S.optional(S.String),
-          callReportingSetting: S.optional(__S(7373, __c230, 13)),
+          callReportingSetting: S.optional(__S(7405, __c231, 13)),
           locationAssetAutoMigrationDoneDateTime: S.optional(S.String),
           optimizationScore: S.optional(S.Number),
-          localServicesSettings: S.optional(__S(7378, __c230, 18)),
+          localServicesSettings: S.optional(__S(7410, __c231, 18)),
           hasPartnersBadge: S.optional(S.Boolean),
           testAccount: S.optional(S.Boolean),
           imageAssetAutoMigrationDoneDateTime: S.optional(S.String),
-          customerAgreementSetting: S.optional(__S(7379, __c230, 19)),
+          customerAgreementSetting: S.optional(__S(7411, __c231, 19)),
           status: S.optional(S.String),
           descriptiveName: S.optional(S.String),
           lastModifiedTime: S.optional(S.String),
@@ -30267,29 +30284,17 @@ function __c230(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__Customer" });
   }
 }
-function __c231(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          create: S.optional(__S(5057, __c158, 1)),
-          remove: S.optional(S.String),
-          update: S.optional(__S(5057, __c158, 1)),
-          updateMask: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__LabelOperation" });
-  }
-}
 function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          create: S.optional(__S(7456, __c233, 0)),
+          create: S.optional(__S(5089, __c159, 1)),
+          remove: S.optional(S.String),
+          update: S.optional(__S(5089, __c159, 1)),
           updateMask: S.optional(S.String),
-          update: S.optional(__S(7456, __c233, 0)),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__RemarketingActionOperation" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__LabelOperation" });
   }
 }
 function __c233(j: number): any {
@@ -30297,12 +30302,11 @@ function __c233(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          resourceName: S.optional(S.String),
-          id: S.optional(S.String),
-          tagSnippets: S.optional(__S(4673, __c146, 1)),
+          create: S.optional(__S(7488, __c234, 0)),
+          updateMask: S.optional(S.String),
+          update: S.optional(__S(7488, __c234, 0)),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__RemarketingAction" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__RemarketingActionOperation" });
   }
 }
 function __c234(j: number): any {
@@ -30310,7 +30314,20 @@ function __c234(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          update: S.optional(__S(5216, __c163, 0)),
+          name: S.optional(S.String),
+          resourceName: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          tagSnippets: S.optional(__S(4705, __c147, 1)),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__RemarketingAction" });
+  }
+}
+function __c235(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          update: S.optional(__S(5248, __c164, 0)),
           updateMask: S.optional(S.String),
         }),
       ).annotate({
@@ -30319,80 +30336,69 @@ function __c234(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          adGroupBidModifierOperation: S.optional(__S(5472, __c171, 0)),
-          conversionActionOperation: S.optional(__S(6784, __c212, 0)),
-          adParameterOperation: S.optional(__S(5760, __c180, 0)),
-          searchAds360BiddingStrategyOperation: S.optional(__S(7488, __c234, 0)),
-          adGroupAdOperation: S.optional(__S(5408, __c169, 0)),
-          adGroupAdLabelOperation: S.optional(__S(5280, __c165, 0)),
-          customerAssetOperation: S.optional(__S(6976, __c218, 0)),
-          customerNegativeCriterionOperation: S.optional(__S(7168, __c224, 0)),
-          userListOperation: S.optional(__S(7616, __c238, 0)),
-          campaignGroupOperation: S.optional(__S(6624, __c207, 0)),
-          adGroupCriterionOperation: S.optional(__S(5504, __c172, 0)),
-          assetSetOperation: S.optional(__S(6080, __c190, 0)),
-          biddingStrategyOperation: S.optional(__S(6208, __c194, 0)),
-          campaignSharedSetOperation: S.optional(__S(6752, __c211, 0)),
-          sharedCriterionOperation: S.optional(__S(7552, __c236, 0)),
-          customerConversionGoalOperation: S.optional(__S(7008, __c219, 0)),
-          campaignAssetOperation: S.optional(__S(6240, __c195, 0)),
-          adGroupLabelOperation: S.optional(__S(5664, __c177, 0)),
-          biddingDataExclusionOperation: S.optional(__S(6144, __c192, 0)),
-          assetGroupOperation: S.optional(__S(5920, __c185, 0)),
-          assetGroupSignalOperation: S.optional(__S(5984, __c187, 0)),
-          customerLabelOperation: S.optional(__S(7104, __c222, 0)),
-          customizerAttributeOperation: S.optional(__S(7200, __c225, 0)),
-          experimentOperation: S.optional(__S(7264, __c227, 0)),
-          assetGroupAssetOperation: S.optional(__S(5824, __c182, 0)),
-          assetGroupListingGroupFilterOperation: S.optional(__S(5888, __c184, 0)),
-          biddingSeasonalityAdjustmentOperation: S.optional(__S(6176, __c193, 0)),
-          campaignConversionGoalOperation: S.optional(__S(6368, __c199, 0)),
-          experimentArmOperation: S.optional(__S(7232, __c226, 0)),
-          customerOperation: S.optional(__S(5248, __c164, 0)),
-          adGroupOperation: S.optional(__S(5728, __c179, 0)),
-          campaignAssetSetOperation: S.optional(__S(6272, __c196, 0)),
-          conversionValueRuleOperation: S.optional(__S(6880, __c215, 0)),
-          campaignOperation: S.optional(__S(6720, __c210, 0)),
-          conversionValueRuleSetOperation: S.optional(__S(6912, __c216, 0)),
-          campaignDraftOperation: S.optional(__S(6496, __c203, 0)),
-          campaignBudgetOperation: S.optional(__S(6336, __c198, 0)),
-          adGroupCustomizerOperation: S.optional(__S(5632, __c176, 0)),
-          assetSetAssetOperation: S.optional(__S(6048, __c189, 0)),
-          recommendationSubscriptionOperation: S.optional(__S(7680, __c240, 0)),
-          assetOperation: S.optional(__S(6016, __c188, 0)),
-          campaignLabelOperation: S.optional(__S(6656, __c208, 0)),
-          labelOperation: S.optional(__S(7392, __c231, 0)),
-          searchAds360CampaignOperation: S.optional(__S(7520, __c235, 0)),
-          audienceOperation: S.optional(__S(6112, __c191, 0)),
-          conversionCustomVariableOperation: S.optional(__S(6816, __c213, 0)),
-          remarketingActionOperation: S.optional(__S(7424, __c232, 0)),
-          adGroupCriterionLabelOperation: S.optional(__S(5568, __c174, 0)),
-          customConversionGoalOperation: S.optional(__S(6944, __c217, 0)),
-          sharedSetOperation: S.optional(__S(7584, __c237, 0)),
-          customerCustomizerOperation: S.optional(__S(7072, __c221, 0)),
-          campaignCustomizerOperation: S.optional(__S(6464, __c202, 0)),
-          campaignGoalConfigOperation: S.optional(__S(6560, __c205, 0)),
-          adOperation: S.optional(__S(5792, __c181, 0)),
-          campaignCriterionOperation: S.optional(__S(6432, __c201, 0)),
-          campaignBidModifierOperation: S.optional(__S(6304, __c197, 0)),
-          adGroupAssetOperation: S.optional(__S(5440, __c170, 0)),
-          adGroupCriterionCustomizerOperation: S.optional(__S(5536, __c173, 0)),
-          conversionGoalCampaignConfigOperation: S.optional(__S(6848, __c214, 0)),
+          adGroupBidModifierOperation: S.optional(__S(5504, __c172, 0)),
+          conversionActionOperation: S.optional(__S(6816, __c213, 0)),
+          adParameterOperation: S.optional(__S(5792, __c181, 0)),
+          searchAds360BiddingStrategyOperation: S.optional(__S(7520, __c235, 0)),
+          adGroupAdOperation: S.optional(__S(5440, __c170, 0)),
+          adGroupAdLabelOperation: S.optional(__S(5312, __c166, 0)),
+          customerAssetOperation: S.optional(__S(7008, __c219, 0)),
+          customerNegativeCriterionOperation: S.optional(__S(7200, __c225, 0)),
+          userListOperation: S.optional(__S(7648, __c239, 0)),
+          campaignGroupOperation: S.optional(__S(6656, __c208, 0)),
+          adGroupCriterionOperation: S.optional(__S(5536, __c173, 0)),
+          assetSetOperation: S.optional(__S(6112, __c191, 0)),
+          biddingStrategyOperation: S.optional(__S(6240, __c195, 0)),
+          campaignSharedSetOperation: S.optional(__S(6784, __c212, 0)),
+          sharedCriterionOperation: S.optional(__S(7584, __c237, 0)),
+          customerConversionGoalOperation: S.optional(__S(7040, __c220, 0)),
+          campaignAssetOperation: S.optional(__S(6272, __c196, 0)),
+          adGroupLabelOperation: S.optional(__S(5696, __c178, 0)),
+          biddingDataExclusionOperation: S.optional(__S(6176, __c193, 0)),
+          assetGroupOperation: S.optional(__S(5952, __c186, 0)),
+          assetGroupSignalOperation: S.optional(__S(6016, __c188, 0)),
+          customerLabelOperation: S.optional(__S(7136, __c223, 0)),
+          customizerAttributeOperation: S.optional(__S(7232, __c226, 0)),
+          experimentOperation: S.optional(__S(7296, __c228, 0)),
+          assetGroupAssetOperation: S.optional(__S(5856, __c183, 0)),
+          assetGroupListingGroupFilterOperation: S.optional(__S(5920, __c185, 0)),
+          biddingSeasonalityAdjustmentOperation: S.optional(__S(6208, __c194, 0)),
+          campaignConversionGoalOperation: S.optional(__S(6400, __c200, 0)),
+          experimentArmOperation: S.optional(__S(7264, __c227, 0)),
+          customerOperation: S.optional(__S(5280, __c165, 0)),
+          adGroupOperation: S.optional(__S(5760, __c180, 0)),
+          campaignAssetSetOperation: S.optional(__S(6304, __c197, 0)),
+          conversionValueRuleOperation: S.optional(__S(6912, __c216, 0)),
+          campaignOperation: S.optional(__S(6752, __c211, 0)),
+          conversionValueRuleSetOperation: S.optional(__S(6944, __c217, 0)),
+          campaignDraftOperation: S.optional(__S(6528, __c204, 0)),
+          campaignBudgetOperation: S.optional(__S(6368, __c199, 0)),
+          adGroupCustomizerOperation: S.optional(__S(5664, __c177, 0)),
+          assetSetAssetOperation: S.optional(__S(6080, __c190, 0)),
+          recommendationSubscriptionOperation: S.optional(__S(7712, __c241, 0)),
+          assetOperation: S.optional(__S(6048, __c189, 0)),
+          campaignLabelOperation: S.optional(__S(6688, __c209, 0)),
+          labelOperation: S.optional(__S(7424, __c232, 0)),
+          searchAds360CampaignOperation: S.optional(__S(7552, __c236, 0)),
+          audienceOperation: S.optional(__S(6144, __c192, 0)),
+          conversionCustomVariableOperation: S.optional(__S(6848, __c214, 0)),
+          remarketingActionOperation: S.optional(__S(7456, __c233, 0)),
+          adGroupCriterionLabelOperation: S.optional(__S(5600, __c175, 0)),
+          customConversionGoalOperation: S.optional(__S(6976, __c218, 0)),
+          sharedSetOperation: S.optional(__S(7616, __c238, 0)),
+          customerCustomizerOperation: S.optional(__S(7104, __c222, 0)),
+          campaignCustomizerOperation: S.optional(__S(6496, __c203, 0)),
+          campaignGoalConfigOperation: S.optional(__S(6592, __c206, 0)),
+          adOperation: S.optional(__S(5824, __c182, 0)),
+          campaignCriterionOperation: S.optional(__S(6464, __c202, 0)),
+          campaignBidModifierOperation: S.optional(__S(6336, __c198, 0)),
+          adGroupAssetOperation: S.optional(__S(5472, __c171, 0)),
+          adGroupCriterionCustomizerOperation: S.optional(__S(5568, __c174, 0)),
+          conversionGoalCampaignConfigOperation: S.optional(__S(6880, __c215, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateOperation" });
     case 2:
-      return S.Array(__S(7489, __c234, 1));
-  }
-}
-function __c235(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          update: S.optional(__S(5088, __c159, 0)),
-          updateMask: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__SearchAds360CampaignOperation" });
+      return S.Array(__S(7521, __c235, 1));
   }
 }
 function __c236(j: number): any {
@@ -30400,10 +30406,10 @@ function __c236(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          remove: S.optional(S.String),
-          create: S.optional(__S(5122, __c160, 2)),
+          update: S.optional(__S(5120, __c160, 0)),
+          updateMask: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__SharedCriterionOperation" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__SearchAds360CampaignOperation" });
   }
 }
 function __c237(j: number): any {
@@ -30411,12 +30417,10 @@ function __c237(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          create: S.optional(__S(5152, __c161, 0)),
           remove: S.optional(S.String),
-          updateMask: S.optional(S.String),
-          update: S.optional(__S(5152, __c161, 0)),
+          create: S.optional(__S(5154, __c161, 2)),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__SharedSetOperation" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__SharedCriterionOperation" });
   }
 }
 function __c238(j: number): any {
@@ -30424,15 +30428,28 @@ function __c238(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          create: S.optional(__S(7670, __c239, 22)),
+          create: S.optional(__S(5184, __c162, 0)),
           remove: S.optional(S.String),
-          update: S.optional(__S(7670, __c239, 22)),
+          updateMask: S.optional(S.String),
+          update: S.optional(__S(5184, __c162, 0)),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V23Services__SharedSetOperation" });
+  }
+}
+function __c239(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          create: S.optional(__S(7702, __c240, 22)),
+          remove: S.optional(S.String),
+          update: S.optional(__S(7702, __c240, 22)),
           updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__UserListOperation" });
   }
 }
-function __c239(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30442,11 +30459,11 @@ function __c239(j: number): any {
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__UserListActionInfo" });
     case 1:
-      return S.Array(__S(7648, __c239, 0));
+      return S.Array(__S(7680, __c240, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(__S(7649, __c239, 1)),
+          actions: S.optional(__S(7681, __c240, 1)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__BasicUserListInfo" });
     case 3:
@@ -30482,49 +30499,49 @@ function __c239(j: number): any {
         S.Struct({
           operator: S.optional(S.String),
           value: S.optional(S.String),
-          offsetInDays: S.optional(S.String),
+          offsetInDays: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__UserListDateRuleItemInfo" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          numberRuleItem: S.optional(__S(7653, __c239, 5)),
-          stringRuleItem: S.optional(__S(7654, __c239, 6)),
+          numberRuleItem: S.optional(__S(7685, __c240, 5)),
+          stringRuleItem: S.optional(__S(7686, __c240, 6)),
           name: S.optional(S.String),
-          dateRuleItem: S.optional(__S(7655, __c239, 7)),
+          dateRuleItem: S.optional(__S(7687, __c240, 7)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__UserListRuleItemInfo" });
     case 9:
-      return S.Array(__S(7656, __c239, 8));
+      return S.Array(__S(7688, __c240, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          ruleItems: S.optional(__S(7657, __c239, 9)),
+          ruleItems: S.optional(__S(7689, __c240, 9)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__UserListRuleItemGroupInfo" });
     case 11:
-      return S.Array(__S(7658, __c239, 10));
+      return S.Array(__S(7690, __c240, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          ruleItemGroups: S.optional(__S(7659, __c239, 11)),
+          ruleItemGroups: S.optional(__S(7691, __c240, 11)),
           ruleType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__UserListRuleInfo" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          rule: S.optional(__S(7660, __c239, 12)),
-          lookbackWindowDays: S.optional(S.String),
+          rule: S.optional(__S(7692, __c240, 12)),
+          lookbackWindowDays: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__FlexibleRuleOperandInfo" });
     case 14:
-      return S.Array(__S(7661, __c239, 13));
+      return S.Array(__S(7693, __c240, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          exclusiveOperands: S.optional(__S(7662, __c239, 14)),
-          inclusiveOperands: S.optional(__S(7662, __c239, 14)),
+          exclusiveOperands: S.optional(__S(7694, __c240, 14)),
+          inclusiveOperands: S.optional(__S(7694, __c240, 14)),
           inclusiveRuleOperator: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__FlexibleRuleUserListInfo" });
@@ -30532,7 +30549,7 @@ function __c239(j: number): any {
       return S.suspend(() =>
         S.Struct({
           prepopulationStatus: S.optional(S.String),
-          flexibleRuleUserList: S.optional(__S(7663, __c239, 15)),
+          flexibleRuleUserList: S.optional(__S(7695, __c240, 15)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__RuleBasedUserListInfo" });
     case 17:
@@ -30541,22 +30558,22 @@ function __c239(j: number): any {
       return S.suspend(() =>
         S.Struct({
           operator: S.optional(S.String),
-          ruleOperands: S.optional(__S(7665, __c239, 17)),
+          ruleOperands: S.optional(__S(7697, __c240, 17)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__UserListLogicalRuleInfo" });
     case 19:
-      return S.Array(__S(7666, __c239, 18));
+      return S.Array(__S(7698, __c240, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          rules: S.optional(__S(7667, __c239, 19)),
+          rules: S.optional(__S(7699, __c240, 19)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__LogicalUserListInfo" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          seedUserListIds: S.optional(__S(7712, __c241, 0)),
-          countryCodes: S.optional(__S(7712, __c241, 0)),
+          seedUserListIds: S.optional(__S(4096, __c128, 0)),
+          countryCodes: S.optional(__S(7744, __c242, 0)),
           expansionLevel: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__LookalikeUserListInfo" });
@@ -30566,69 +30583,69 @@ function __c239(j: number): any {
           resourceName: S.optional(S.String),
           membershipStatus: S.optional(S.String),
           name: S.optional(S.String),
-          basicUserList: S.optional(__S(7650, __c239, 2)),
+          basicUserList: S.optional(__S(7682, __c240, 2)),
           description: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           accessReason: S.optional(S.String),
-          sizeForDisplay: S.optional(S.String),
-          similarUserList: S.optional(__S(7651, __c239, 3)),
+          sizeForDisplay: S.optional(S.BigInt.pipe(T.BigIntString())),
+          similarUserList: S.optional(__S(7683, __c240, 3)),
           eligibleForSearch: S.optional(S.Boolean),
           type: S.optional(S.String),
-          crmBasedUserList: S.optional(__S(7652, __c239, 4)),
+          crmBasedUserList: S.optional(__S(7684, __c240, 4)),
           closingReason: S.optional(S.String),
           sizeRangeForSearch: S.optional(S.String),
           accountUserListStatus: S.optional(S.String),
-          ruleBasedUserList: S.optional(__S(7664, __c239, 16)),
-          logicalUserList: S.optional(__S(7668, __c239, 20)),
-          sizeForSearch: S.optional(S.String),
+          ruleBasedUserList: S.optional(__S(7696, __c240, 16)),
+          logicalUserList: S.optional(__S(7700, __c240, 20)),
+          sizeForSearch: S.optional(S.BigInt.pipe(T.BigIntString())),
           integrationCode: S.optional(S.String),
           readOnly: S.optional(S.Boolean),
-          lookalikeUserList: S.optional(__S(7669, __c239, 21)),
+          lookalikeUserList: S.optional(__S(7701, __c240, 21)),
           eligibleForDisplay: S.optional(S.Boolean),
-          membershipLifeSpan: S.optional(S.String),
+          membershipLifeSpan: S.optional(S.BigInt.pipe(T.BigIntString())),
           sizeRangeForDisplay: S.optional(S.String),
           matchRatePercentage: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__UserList" });
   }
 }
-function __c240(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          create: S.optional(__S(5184, __c162, 0)),
+          create: S.optional(__S(5216, __c163, 0)),
           updateMask: S.optional(S.String),
-          update: S.optional(__S(5184, __c162, 0)),
+          update: S.optional(__S(5216, __c163, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__RecommendationSubscriptionOperation",
       });
   }
 }
-function __c241(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c242(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6048, __c189, 0));
+      return S.Array(__S(6080, __c190, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           responseContentType: S.optional(S.String),
           partialFailure: S.optional(S.Boolean),
           validateOnly: S.optional(S.Boolean),
-          operations: S.optional(__S(7744, __c242, 0)),
+          operations: S.optional(__S(7776, __c243, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateAssetSetAssetsRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(7745, __c242, 1),
+          __S(7777, __c243, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -30646,21 +30663,21 @@ function __c242(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          results: S.optional(__S(7747, __c242, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          results: S.optional(__S(7779, __c243, 3)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateAssetSetAssetsResponse" });
   }
 }
-function __c243(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6080, __c190, 0));
+      return S.Array(__S(6112, __c191, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           validateOnly: S.optional(S.Boolean),
-          operations: S.optional(__S(7776, __c243, 0)),
+          operations: S.optional(__S(7808, __c244, 0)),
           partialFailure: S.optional(S.Boolean),
           responseContentType: S.optional(S.String),
         }),
@@ -30668,7 +30685,7 @@ function __c243(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(7777, __c243, 1),
+          __S(7809, __c244, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -30686,21 +30703,21 @@ function __c243(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(7779, __c243, 3)),
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          results: S.optional(__S(7811, __c244, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateAssetSetsResponse" });
   }
 }
-function __c244(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6112, __c191, 0));
+      return S.Array(__S(6144, __c192, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           responseContentType: S.optional(S.String),
-          operations: S.optional(__S(7808, __c244, 0)),
+          operations: S.optional(__S(7840, __c245, 0)),
           partialFailure: S.optional(S.Boolean),
           validateOnly: S.optional(S.Boolean),
         }),
@@ -30708,7 +30725,7 @@ function __c244(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(7809, __c244, 1),
+          __S(7841, __c245, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -30726,31 +30743,31 @@ function __c244(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          results: S.optional(__S(7811, __c244, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          results: S.optional(__S(7843, __c245, 3)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateAudiencesResponse" });
   }
 }
-function __c245(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           remove: S.optional(S.String),
-          create: S.optional(__S(7873, __c246, 1)),
+          create: S.optional(__S(7905, __c247, 1)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__BatchJobOperation" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operation: S.optional(__S(7840, __c245, 0)),
+          operation: S.optional(__S(7872, __c246, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateBatchJobRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(7841, __c245, 1),
+          __S(7873, __c246, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -30765,14 +30782,14 @@ function __c245(j: number): any {
       ).annotate({ identifier: "MutateCustomersBatchJobsRequest" });
   }
 }
-function __c246(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           estimatedCompletionRatio: S.optional(S.Number),
-          executedOperationCount: S.optional(S.String),
-          operationCount: S.optional(S.String),
+          executedOperationCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          operationCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           creationDateTime: S.optional(S.String),
           executionLimitSeconds: S.optional(S.Number),
           completionDateTime: S.optional(S.String),
@@ -30782,8 +30799,8 @@ function __c246(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(7872, __c246, 0)),
-          id: S.optional(S.String),
+          metadata: S.optional(__S(7904, __c247, 0)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
           longRunningOperation: S.optional(S.String),
           status: S.optional(S.String),
@@ -30792,14 +30809,14 @@ function __c246(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__BatchJob" });
   }
 }
-function __c247(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6144, __c192, 0));
+      return S.Array(__S(6176, __c193, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(7904, __c247, 0)),
+          operations: S.optional(__S(7936, __c248, 0)),
           partialFailure: S.optional(S.Boolean),
           responseContentType: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
@@ -30810,7 +30827,7 @@ function __c247(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(7905, __c247, 1),
+          __S(7937, __c248, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -30828,24 +30845,24 @@ function __c247(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(7907, __c247, 3)),
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          results: S.optional(__S(7939, __c248, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateBiddingDataExclusionsResponse",
       });
   }
 }
-function __c248(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6176, __c193, 0));
+      return S.Array(__S(6208, __c194, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           validateOnly: S.optional(S.Boolean),
           responseContentType: S.optional(S.String),
-          operations: S.optional(__S(7936, __c248, 0)),
+          operations: S.optional(__S(7968, __c249, 0)),
           partialFailure: S.optional(S.Boolean),
         }),
       ).annotate({
@@ -30854,7 +30871,7 @@ function __c248(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(7937, __c248, 1),
+          __S(7969, __c249, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -30872,23 +30889,23 @@ function __c248(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          results: S.optional(__S(7939, __c248, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          results: S.optional(__S(7971, __c249, 3)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateBiddingSeasonalityAdjustmentsResponse",
       });
   }
 }
-function __c249(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6208, __c194, 0));
+      return S.Array(__S(6240, __c195, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           partialFailure: S.optional(S.Boolean),
-          operations: S.optional(__S(7968, __c249, 0)),
+          operations: S.optional(__S(8000, __c250, 0)),
           responseContentType: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
         }),
@@ -30898,7 +30915,7 @@ function __c249(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(7969, __c249, 1),
+          __S(8001, __c250, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -30916,31 +30933,31 @@ function __c249(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(7971, __c249, 3)),
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          results: S.optional(__S(8003, __c250, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateBiddingStrategiesResponse",
       });
   }
 }
-function __c250(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6240, __c195, 0));
+      return S.Array(__S(6272, __c196, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           partialFailure: S.optional(S.Boolean),
           validateOnly: S.optional(S.Boolean),
           responseContentType: S.optional(S.String),
-          operations: S.optional(__S(8000, __c250, 0)),
+          operations: S.optional(__S(8032, __c251, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCampaignAssetsRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8001, __c250, 1),
+          __S(8033, __c251, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -30958,23 +30975,23 @@ function __c250(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          results: S.optional(__S(8003, __c250, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          results: S.optional(__S(8035, __c251, 3)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCampaignAssetsResponse" });
   }
 }
-function __c251(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6272, __c196, 0));
+      return S.Array(__S(6304, __c197, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           partialFailure: S.optional(S.Boolean),
           validateOnly: S.optional(S.Boolean),
           responseContentType: S.optional(S.String),
-          operations: S.optional(__S(8032, __c251, 0)),
+          operations: S.optional(__S(8064, __c252, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateCampaignAssetSetsRequest",
@@ -30982,7 +30999,7 @@ function __c251(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8033, __c251, 1),
+          __S(8065, __c252, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31000,25 +31017,25 @@ function __c251(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(8035, __c251, 3)),
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          results: S.optional(__S(8067, __c252, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateCampaignAssetSetsResponse",
       });
   }
 }
-function __c252(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6304, __c197, 0));
+      return S.Array(__S(6336, __c198, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           responseContentType: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
           partialFailure: S.optional(S.Boolean),
-          operations: S.optional(__S(8064, __c252, 0)),
+          operations: S.optional(__S(8096, __c253, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateCampaignBidModifiersRequest",
@@ -31026,7 +31043,7 @@ function __c252(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8065, __c252, 1),
+          __S(8097, __c253, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31044,15 +31061,15 @@ function __c252(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          results: S.optional(__S(8067, __c252, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          results: S.optional(__S(8099, __c253, 3)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateCampaignBidModifiersResponse",
       });
   }
 }
-function __c253(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31062,17 +31079,17 @@ function __c253(j: number): any {
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__Conversation" });
     case 1:
-      return S.Array(__S(8096, __c253, 0));
+      return S.Array(__S(8128, __c254, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          conversations: S.optional(__S(8097, __c253, 1)),
+          conversations: S.optional(__S(8129, __c254, 1)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AppendLeadConversationRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(8098, __c253, 2),
+          __S(8130, __c254, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31089,54 +31106,54 @@ function __c253(j: number): any {
       return S.suspend(() =>
         S.Struct({
           localServicesLeadConversation: S.optional(S.String),
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__ConversationOrError" });
     case 5:
-      return S.Array(__S(8100, __c253, 4));
+      return S.Array(__S(8132, __c254, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          responses: S.optional(__S(8101, __c253, 5)),
+          responses: S.optional(__S(8133, __c254, 5)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__AppendLeadConversationResponse",
       });
   }
 }
-function __c254(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
     case 1:
-      return S.Array(__S(8128, __c254, 0));
+      return S.Array(__S(8160, __c255, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(8129, __c254, 1)),
+          details: S.optional(__S(8161, __c255, 1)),
           code: S.optional(S.Number),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleRpc__Status" });
   }
 }
-function __c255(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6336, __c198, 0));
+      return S.Array(__S(6368, __c199, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           partialFailure: S.optional(S.Boolean),
           responseContentType: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
-          operations: S.optional(__S(8160, __c255, 0)),
+          operations: S.optional(__S(8192, __c256, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCampaignBudgetsRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8161, __c255, 1),
+          __S(8193, __c256, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31154,21 +31171,21 @@ function __c255(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          results: S.optional(__S(8163, __c255, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          results: S.optional(__S(8195, __c256, 3)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCampaignBudgetsResponse" });
   }
 }
-function __c256(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6368, __c199, 0));
+      return S.Array(__S(6400, __c200, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           validateOnly: S.optional(S.Boolean),
-          operations: S.optional(__S(8192, __c256, 0)),
+          operations: S.optional(__S(8224, __c257, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateCampaignConversionGoalsRequest",
@@ -31176,7 +31193,7 @@ function __c256(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8193, __c256, 1),
+          __S(8225, __c257, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31191,7 +31208,7 @@ function __c256(j: number): any {
       ).annotate({ identifier: "MutateCustomersCampaignConversionGoalsRequest" });
   }
 }
-function __c257(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31203,23 +31220,23 @@ function __c257(j: number): any {
       });
   }
 }
-function __c258(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6432, __c201, 0));
+      return S.Array(__S(6464, __c202, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           responseContentType: S.optional(S.String),
           partialFailure: S.optional(S.Boolean),
           validateOnly: S.optional(S.Boolean),
-          operations: S.optional(__S(8256, __c258, 0)),
+          operations: S.optional(__S(8288, __c259, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCampaignCriteriaRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8257, __c258, 1),
+          __S(8289, __c259, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31237,23 +31254,23 @@ function __c258(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          results: S.optional(__S(8259, __c258, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          results: S.optional(__S(8291, __c259, 3)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateCampaignCriteriaResponse",
       });
   }
 }
-function __c259(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6464, __c202, 0));
+      return S.Array(__S(6496, __c203, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           responseContentType: S.optional(S.String),
-          operations: S.optional(__S(8288, __c259, 0)),
+          operations: S.optional(__S(8320, __c260, 0)),
           validateOnly: S.optional(S.Boolean),
           partialFailure: S.optional(S.Boolean),
         }),
@@ -31263,7 +31280,7 @@ function __c259(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8289, __c259, 1),
+          __S(8321, __c260, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31281,31 +31298,31 @@ function __c259(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          results: S.optional(__S(8291, __c259, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          results: S.optional(__S(8323, __c260, 3)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateCampaignCustomizersResponse",
       });
   }
 }
-function __c260(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6496, __c203, 0));
+      return S.Array(__S(6528, __c204, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           validateOnly: S.optional(S.Boolean),
           partialFailure: S.optional(S.Boolean),
           responseContentType: S.optional(S.String),
-          operations: S.optional(__S(8320, __c260, 0)),
+          operations: S.optional(__S(8352, __c261, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCampaignDraftsRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8321, __c260, 1),
+          __S(8353, __c261, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31323,22 +31340,22 @@ function __c260(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          results: S.optional(__S(8323, __c260, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          results: S.optional(__S(8355, __c261, 3)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCampaignDraftsResponse" });
   }
 }
-function __c261(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6560, __c205, 0));
+      return S.Array(__S(6592, __c206, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           partialFailure: S.optional(S.Boolean),
           validateOnly: S.optional(S.Boolean),
-          operations: S.optional(__S(8352, __c261, 0)),
+          operations: S.optional(__S(8384, __c262, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateCampaignGoalConfigsRequest",
@@ -31346,7 +31363,7 @@ function __c261(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8353, __c261, 1),
+          __S(8385, __c262, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31361,14 +31378,14 @@ function __c261(j: number): any {
       ).annotate({ identifier: "MutateCustomersCampaignGoalConfigsRequest" });
   }
 }
-function __c262(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6624, __c207, 0));
+      return S.Array(__S(6656, __c208, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(8384, __c262, 0)),
+          operations: S.optional(__S(8416, __c263, 0)),
           partialFailure: S.optional(S.Boolean),
           responseContentType: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
@@ -31377,7 +31394,7 @@ function __c262(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8385, __c262, 1),
+          __S(8417, __c263, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31395,20 +31412,20 @@ function __c262(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(8387, __c262, 3)),
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          results: S.optional(__S(8419, __c263, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCampaignGroupsResponse" });
   }
 }
-function __c263(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6656, __c208, 0));
+      return S.Array(__S(6688, __c209, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(8416, __c263, 0)),
+          operations: S.optional(__S(8448, __c264, 0)),
           validateOnly: S.optional(S.Boolean),
           partialFailure: S.optional(S.Boolean),
         }),
@@ -31416,7 +31433,7 @@ function __c263(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8417, __c263, 1),
+          __S(8449, __c264, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31431,14 +31448,14 @@ function __c263(j: number): any {
       ).annotate({ identifier: "MutateCustomersCampaignLabelsRequest" });
   }
 }
-function __c264(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6720, __c210, 0));
+      return S.Array(__S(6752, __c211, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(8448, __c264, 0)),
+          operations: S.optional(__S(8480, __c265, 0)),
           validateOnly: S.optional(S.Boolean),
           responseContentType: S.optional(S.String),
           partialFailure: S.optional(S.Boolean),
@@ -31447,7 +31464,7 @@ function __c264(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8449, __c264, 1),
+          __S(8481, __c265, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31465,20 +31482,20 @@ function __c264(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(8451, __c264, 3)),
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          results: S.optional(__S(8483, __c265, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCampaignsResponse" });
   }
 }
-function __c265(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6752, __c211, 0));
+      return S.Array(__S(6784, __c212, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(8480, __c265, 0)),
+          operations: S.optional(__S(8512, __c266, 0)),
           partialFailure: S.optional(S.Boolean),
           responseContentType: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
@@ -31489,7 +31506,7 @@ function __c265(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8481, __c265, 1),
+          __S(8513, __c266, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31507,22 +31524,22 @@ function __c265(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          results: S.optional(__S(8483, __c265, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          results: S.optional(__S(8515, __c266, 3)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateCampaignSharedSetsResponse",
       });
   }
 }
-function __c266(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           updateMask: S.optional(S.String),
-          update: S.optional(__S(8641, __c270, 1)),
-          create: S.optional(__S(8641, __c270, 1)),
+          update: S.optional(__S(8673, __c271, 1)),
+          create: S.optional(__S(8673, __c271, 1)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__CampaignLifecycleGoalOperation",
@@ -31531,7 +31548,7 @@ function __c266(j: number): any {
       return S.suspend(() =>
         S.Struct({
           validateOnly: S.optional(S.Boolean),
-          operation: S.optional(__S(8512, __c266, 0)),
+          operation: S.optional(__S(8544, __c267, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__ConfigureCampaignLifecycleGoalsRequest",
@@ -31539,7 +31556,7 @@ function __c266(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8513, __c266, 1),
+          __S(8545, __c267, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31556,7 +31573,7 @@ function __c266(j: number): any {
       });
   }
 }
-function __c267(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31568,19 +31585,19 @@ function __c267(j: number): any {
       });
   }
 }
-function __c268(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(8544, __c267, 0)),
+          result: S.optional(__S(8576, __c268, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__ConfigureCampaignLifecycleGoalsResponse",
       });
   }
 }
-function __c269(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31591,13 +31608,13 @@ function __c269(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__LifecycleGoalValueSettings" });
   }
 }
-function __c270(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           optimizationMode: S.optional(S.String),
-          valueSettings: S.optional(__S(8608, __c269, 0)),
+          valueSettings: S.optional(__S(8640, __c270, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Resources__CustomerAcquisitionGoalSettings",
@@ -31605,24 +31622,24 @@ function __c270(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          customerAcquisitionGoalSettings: S.optional(__S(8640, __c270, 0)),
+          customerAcquisitionGoalSettings: S.optional(__S(8672, __c271, 0)),
           resourceName: S.optional(S.String),
           campaign: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CampaignLifecycleGoal" });
   }
 }
-function __c271(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6784, __c212, 0));
+      return S.Array(__S(6816, __c213, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           responseContentType: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
           partialFailure: S.optional(S.Boolean),
-          operations: S.optional(__S(8672, __c271, 0)),
+          operations: S.optional(__S(8704, __c272, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateConversionActionsRequest",
@@ -31630,7 +31647,7 @@ function __c271(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8673, __c271, 1),
+          __S(8705, __c272, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31648,23 +31665,23 @@ function __c271(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(8675, __c271, 3)),
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          results: S.optional(__S(8707, __c272, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateConversionActionsResponse",
       });
   }
 }
-function __c272(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6816, __c213, 0));
+      return S.Array(__S(6848, __c214, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           partialFailure: S.optional(S.Boolean),
-          operations: S.optional(__S(8704, __c272, 0)),
+          operations: S.optional(__S(8736, __c273, 0)),
           validateOnly: S.optional(S.Boolean),
           responseContentType: S.optional(S.String),
         }),
@@ -31674,7 +31691,7 @@ function __c272(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8705, __c272, 1),
+          __S(8737, __c273, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31692,23 +31709,23 @@ function __c272(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          results: S.optional(__S(8707, __c272, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          results: S.optional(__S(8739, __c273, 3)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateConversionCustomVariablesResponse",
       });
   }
 }
-function __c273(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6848, __c214, 0));
+      return S.Array(__S(6880, __c215, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           responseContentType: S.optional(S.String),
-          operations: S.optional(__S(8736, __c273, 0)),
+          operations: S.optional(__S(8768, __c274, 0)),
           validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({
@@ -31717,7 +31734,7 @@ function __c273(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8737, __c273, 1),
+          __S(8769, __c274, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31735,22 +31752,22 @@ function __c273(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(8739, __c273, 3)),
+          results: S.optional(__S(8771, __c274, 3)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateConversionGoalCampaignConfigsResponse",
       });
   }
 }
-function __c274(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6880, __c215, 0));
+      return S.Array(__S(6912, __c216, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           partialFailure: S.optional(S.Boolean),
-          operations: S.optional(__S(8768, __c274, 0)),
+          operations: S.optional(__S(8800, __c275, 0)),
           responseContentType: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
         }),
@@ -31760,7 +31777,7 @@ function __c274(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8769, __c274, 1),
+          __S(8801, __c275, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31778,22 +31795,22 @@ function __c274(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(8771, __c274, 3)),
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          results: S.optional(__S(8803, __c275, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateConversionValueRulesResponse",
       });
   }
 }
-function __c275(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6912, __c216, 0));
+      return S.Array(__S(6944, __c217, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(8800, __c275, 0)),
+          operations: S.optional(__S(8832, __c276, 0)),
           partialFailure: S.optional(S.Boolean),
           validateOnly: S.optional(S.Boolean),
           responseContentType: S.optional(S.String),
@@ -31804,7 +31821,7 @@ function __c275(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8801, __c275, 1),
+          __S(8833, __c276, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31822,38 +31839,38 @@ function __c275(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(8803, __c275, 3)),
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          results: S.optional(__S(8835, __c276, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateConversionValueRuleSetsResponse",
       });
   }
 }
-function __c276(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           updateMask: S.optional(S.String),
-          update: S.optional(__S(8866, __c277, 2)),
-          create: S.optional(__S(8866, __c277, 2)),
+          update: S.optional(__S(8898, __c278, 2)),
+          create: S.optional(__S(8898, __c278, 2)),
           remove: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CustomAudienceOperation" });
     case 1:
-      return S.Array(__S(8832, __c276, 0));
+      return S.Array(__S(8864, __c277, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(8833, __c276, 1)),
+          operations: S.optional(__S(8865, __c277, 1)),
           validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCustomAudiencesRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(8834, __c276, 2),
+          __S(8866, __c277, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31868,7 +31885,7 @@ function __c276(j: number): any {
       ).annotate({ identifier: "MutateCustomersCustomAudiencesRequest" });
   }
 }
-function __c277(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31877,35 +31894,35 @@ function __c277(j: number): any {
           app: S.optional(S.String),
           memberType: S.optional(S.String),
           url: S.optional(S.String),
-          placeCategory: S.optional(S.String),
+          placeCategory: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CustomAudienceMember" });
     case 1:
-      return S.Array(__S(8864, __c277, 0));
+      return S.Array(__S(8896, __c278, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
           name: S.optional(S.String),
           status: S.optional(S.String),
-          members: S.optional(__S(8865, __c277, 1)),
+          members: S.optional(__S(8897, __c278, 1)),
           type: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CustomAudience" });
   }
 }
-function __c278(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6944, __c217, 0));
+      return S.Array(__S(6976, __c218, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           responseContentType: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
-          operations: S.optional(__S(8896, __c278, 0)),
+          operations: S.optional(__S(8928, __c279, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateCustomConversionGoalsRequest",
@@ -31913,7 +31930,7 @@ function __c278(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8897, __c278, 1),
+          __S(8929, __c279, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31931,30 +31948,30 @@ function __c278(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(8899, __c278, 3)),
+          results: S.optional(__S(8931, __c279, 3)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateCustomConversionGoalsResponse",
       });
   }
 }
-function __c279(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6976, __c218, 0));
+      return S.Array(__S(7008, __c219, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           validateOnly: S.optional(S.Boolean),
           partialFailure: S.optional(S.Boolean),
-          operations: S.optional(__S(8928, __c279, 0)),
+          operations: S.optional(__S(8960, __c280, 0)),
           responseContentType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCustomerAssetsRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(8929, __c279, 1),
+          __S(8961, __c280, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -31972,29 +31989,29 @@ function __c279(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(8931, __c279, 3)),
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          results: S.optional(__S(8963, __c280, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCustomerAssetsResponse" });
   }
 }
-function __c280(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          create: S.optional(__S(8992, __c281, 0)),
+          create: S.optional(__S(9024, __c282, 0)),
           remove: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CustomerAssetSetOperation" });
     case 1:
-      return S.Array(__S(8960, __c280, 0));
+      return S.Array(__S(8992, __c281, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           validateOnly: S.optional(S.Boolean),
           partialFailure: S.optional(S.Boolean),
-          operations: S.optional(__S(8961, __c280, 1)),
+          operations: S.optional(__S(8993, __c281, 1)),
           responseContentType: S.optional(S.String),
         }),
       ).annotate({
@@ -32003,7 +32020,7 @@ function __c280(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(8962, __c280, 2),
+          __S(8994, __c281, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -32020,23 +32037,23 @@ function __c280(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          customerAssetSet: S.optional(__S(8992, __c281, 0)),
+          customerAssetSet: S.optional(__S(9024, __c282, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCustomerAssetSetResult" });
     case 5:
-      return S.Array(__S(8964, __c280, 4));
+      return S.Array(__S(8996, __c281, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          results: S.optional(__S(8965, __c280, 5)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          results: S.optional(__S(8997, __c281, 5)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateCustomerAssetSetsResponse",
       });
   }
 }
-function __c281(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32049,20 +32066,20 @@ function __c281(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CustomerAssetSet" });
   }
 }
-function __c282(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          create: S.optional(__S(9056, __c283, 0)),
+          create: S.optional(__S(9088, __c284, 0)),
           updateMask: S.optional(S.String),
-          update: S.optional(__S(9056, __c283, 0)),
+          update: S.optional(__S(9088, __c284, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CustomerClientLinkOperation" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operation: S.optional(__S(9024, __c282, 0)),
+          operation: S.optional(__S(9056, __c283, 0)),
           validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({
@@ -32071,7 +32088,7 @@ function __c282(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(9025, __c282, 1),
+          __S(9057, __c283, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -32086,12 +32103,12 @@ function __c282(j: number): any {
       ).annotate({ identifier: "MutateCustomersCustomerClientLinksRequest" });
   }
 }
-function __c283(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          managerLinkId: S.optional(S.String),
+          managerLinkId: S.optional(S.BigInt.pipe(T.BigIntString())),
           status: S.optional(S.String),
           hidden: S.optional(S.Boolean),
           clientCustomer: S.optional(S.String),
@@ -32100,14 +32117,14 @@ function __c283(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CustomerClientLink" });
   }
 }
-function __c284(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          create: S.optional(__S(9120, __c285, 0)),
+          create: S.optional(__S(9152, __c286, 0)),
           updateMask: S.optional(S.String),
-          update: S.optional(__S(9120, __c285, 0)),
+          update: S.optional(__S(9152, __c286, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__CustomerLifecycleGoalOperation",
@@ -32115,7 +32132,7 @@ function __c284(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operation: S.optional(__S(9088, __c284, 0)),
+          operation: S.optional(__S(9120, __c285, 0)),
           validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({
@@ -32124,7 +32141,7 @@ function __c284(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(9089, __c284, 1),
+          __S(9121, __c285, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -32141,26 +32158,26 @@ function __c284(j: number): any {
       });
   }
 }
-function __c285(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ownerCustomer: S.optional(S.String),
           resourceName: S.optional(S.String),
-          customerAcquisitionGoalValueSettings: S.optional(__S(8608, __c269, 0)),
+          customerAcquisitionGoalValueSettings: S.optional(__S(8640, __c270, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CustomerLifecycleGoal" });
   }
 }
-function __c286(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7008, __c219, 0));
+      return S.Array(__S(7040, __c220, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(9152, __c286, 0)),
+          operations: S.optional(__S(9184, __c287, 0)),
           validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({
@@ -32169,7 +32186,7 @@ function __c286(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(9153, __c286, 1),
+          __S(9185, __c287, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -32184,14 +32201,14 @@ function __c286(j: number): any {
       ).annotate({ identifier: "MutateCustomersCustomerConversionGoalsRequest" });
   }
 }
-function __c287(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7072, __c221, 0));
+      return S.Array(__S(7104, __c222, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(9184, __c287, 0)),
+          operations: S.optional(__S(9216, __c288, 0)),
           responseContentType: S.optional(S.String),
           partialFailure: S.optional(S.Boolean),
           validateOnly: S.optional(S.Boolean),
@@ -32202,7 +32219,7 @@ function __c287(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(9185, __c287, 1),
+          __S(9217, __c288, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -32220,22 +32237,22 @@ function __c287(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          results: S.optional(__S(9187, __c287, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          results: S.optional(__S(9219, __c288, 3)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateCustomerCustomizersResponse",
       });
   }
 }
-function __c288(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7104, __c222, 0));
+      return S.Array(__S(7136, __c223, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(9216, __c288, 0)),
+          operations: S.optional(__S(9248, __c289, 0)),
           partialFailure: S.optional(S.Boolean),
           validateOnly: S.optional(S.Boolean),
         }),
@@ -32243,7 +32260,7 @@ function __c288(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(9217, __c288, 1),
+          __S(9249, __c289, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -32258,21 +32275,21 @@ function __c288(j: number): any {
       ).annotate({ identifier: "MutateCustomersCustomerLabelsRequest" });
   }
 }
-function __c289(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          update: S.optional(__S(9280, __c290, 0)),
+          update: S.optional(__S(9312, __c291, 0)),
           updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CustomerManagerLinkOperation" });
     case 1:
-      return S.Array(__S(9248, __c289, 0));
+      return S.Array(__S(9280, __c290, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(9249, __c289, 1)),
+          operations: S.optional(__S(9281, __c290, 1)),
           validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({
@@ -32281,7 +32298,7 @@ function __c289(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(9250, __c289, 2),
+          __S(9282, __c290, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -32296,12 +32313,12 @@ function __c289(j: number): any {
       ).annotate({ identifier: "MutateCustomersCustomerManagerLinksRequest" });
   }
 }
-function __c290(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          managerLinkId: S.optional(S.String),
+          managerLinkId: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
           startTime: S.optional(S.String),
           managerCustomer: S.optional(S.String),
@@ -32310,14 +32327,14 @@ function __c290(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CustomerManagerLink" });
   }
 }
-function __c291(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7168, __c224, 0));
+      return S.Array(__S(7200, __c225, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(9312, __c291, 0)),
+          operations: S.optional(__S(9344, __c292, 0)),
           partialFailure: S.optional(S.Boolean),
           responseContentType: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
@@ -32328,7 +32345,7 @@ function __c291(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(9313, __c291, 1),
+          __S(9345, __c292, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -32346,15 +32363,15 @@ function __c291(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          results: S.optional(__S(9315, __c291, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          results: S.optional(__S(9347, __c292, 3)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateCustomerNegativeCriteriaResponse",
       });
   }
 }
-function __c292(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32369,8 +32386,8 @@ function __c292(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          maxEventCount: S.optional(S.String),
-          minEventCount: S.optional(S.String),
+          maxEventCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minEventCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier:
@@ -32380,24 +32397,24 @@ function __c292(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mappedEventName: S.optional(S.String),
-          eventCounter: S.optional(S.String),
+          eventCounter: S.optional(S.BigInt.pipe(T.BigIntString())),
           eventRevenueValue: S.optional(S.Number),
           currencyCode: S.optional(S.String),
-          eventRevenueRange: S.optional(__S(9344, __c292, 0)),
-          eventOccurrenceRange: S.optional(__S(9345, __c292, 1)),
+          eventRevenueRange: S.optional(__S(9376, __c293, 0)),
+          eventOccurrenceRange: S.optional(__S(9377, __c293, 1)),
         }),
       ).annotate({
         identifier:
           "GoogleAdsSearchads360V23Resources_CustomerSkAdNetworkConversionValueSchemaSkAdNetworkConversionValueSchema_Event",
       });
     case 3:
-      return S.Array(__S(9346, __c292, 2));
+      return S.Array(__S(9378, __c293, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          minTimePostInstallHours: S.optional(S.String),
-          maxTimePostInstallHours: S.optional(S.String),
-          mappedEvents: S.optional(__S(9347, __c292, 3)),
+          minTimePostInstallHours: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxTimePostInstallHours: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mappedEvents: S.optional(__S(9379, __c293, 3)),
         }),
       ).annotate({
         identifier:
@@ -32406,9 +32423,9 @@ function __c292(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          lowConversionValueMapping: S.optional(__S(9348, __c292, 4)),
-          highConversionValueMapping: S.optional(__S(9348, __c292, 4)),
-          mediumConversionValueMapping: S.optional(__S(9348, __c292, 4)),
+          lowConversionValueMapping: S.optional(__S(9380, __c293, 4)),
+          highConversionValueMapping: S.optional(__S(9380, __c293, 4)),
+          mediumConversionValueMapping: S.optional(__S(9380, __c293, 4)),
         }),
       ).annotate({
         identifier:
@@ -32417,7 +32434,7 @@ function __c292(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          coarseGrainedConversionValueMappings: S.optional(__S(9349, __c292, 5)),
+          coarseGrainedConversionValueMappings: S.optional(__S(9381, __c293, 5)),
           lockWindowCoarseConversionValue: S.optional(S.String),
           lockWindowFineConversionValue: S.optional(S.Number),
           postbackSequenceIndex: S.optional(S.Number),
@@ -32428,26 +32445,26 @@ function __c292(j: number): any {
           "GoogleAdsSearchads360V23Resources_CustomerSkAdNetworkConversionValueSchemaSkAdNetworkConversionValueSchema_PostbackMapping",
       });
     case 7:
-      return S.Array(__S(9350, __c292, 6));
+      return S.Array(__S(9382, __c293, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           fineGrainedConversionValue: S.optional(S.Number),
-          conversionValueMapping: S.optional(__S(9348, __c292, 4)),
+          conversionValueMapping: S.optional(__S(9380, __c293, 4)),
         }),
       ).annotate({
         identifier:
           "GoogleAdsSearchads360V23Resources_CustomerSkAdNetworkConversionValueSchemaSkAdNetworkConversionValueSchema_FineGrainedConversionValueMappings",
       });
     case 9:
-      return S.Array(__S(9352, __c292, 8));
+      return S.Array(__S(9384, __c293, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           measurementWindowHours: S.optional(S.Number),
           appId: S.optional(S.String),
-          postbackMappings: S.optional(__S(9351, __c292, 7)),
-          fineGrainedConversionValueMappings: S.optional(__S(9353, __c292, 9)),
+          postbackMappings: S.optional(__S(9383, __c293, 7)),
+          fineGrainedConversionValueMappings: S.optional(__S(9385, __c293, 9)),
         }),
       ).annotate({
         identifier:
@@ -32457,7 +32474,7 @@ function __c292(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          schema: S.optional(__S(9354, __c292, 10)),
+          schema: S.optional(__S(9386, __c293, 10)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Resources__CustomerSkAdNetworkConversionValueSchema",
@@ -32465,7 +32482,7 @@ function __c292(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          update: S.optional(__S(9355, __c292, 11)),
+          update: S.optional(__S(9387, __c293, 11)),
         }),
       ).annotate({
         identifier:
@@ -32476,7 +32493,7 @@ function __c292(j: number): any {
         S.Struct({
           validateOnly: S.optional(S.Boolean),
           enableWarnings: S.optional(S.Boolean),
-          operation: S.optional(__S(9356, __c292, 12)),
+          operation: S.optional(__S(9388, __c293, 12)),
         }),
       ).annotate({
         identifier:
@@ -32485,7 +32502,7 @@ function __c292(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Extend(
-          __S(9357, __c292, 13),
+          __S(9389, __c293, 13),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -32511,8 +32528,8 @@ function __c292(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          warning: S.optional(__S(8130, __c254, 2)),
-          result: S.optional(__S(9359, __c292, 15)),
+          warning: S.optional(__S(8162, __c255, 2)),
+          result: S.optional(__S(9391, __c293, 15)),
         }),
       ).annotate({
         identifier:
@@ -32520,29 +32537,29 @@ function __c292(j: number): any {
       });
   }
 }
-function __c293(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          create: S.optional(__S(9410, __c294, 2)),
-          update: S.optional(__S(9410, __c294, 2)),
+          create: S.optional(__S(9442, __c295, 2)),
+          update: S.optional(__S(9442, __c295, 2)),
           updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CustomInterestOperation" });
     case 1:
-      return S.Array(__S(9376, __c293, 0));
+      return S.Array(__S(9408, __c294, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(9377, __c293, 1)),
+          operations: S.optional(__S(9409, __c294, 1)),
           validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateCustomInterestsRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(9378, __c293, 2),
+          __S(9410, __c294, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -32557,7 +32574,7 @@ function __c293(j: number): any {
       ).annotate({ identifier: "MutateCustomersCustomInterestsRequest" });
   }
 }
-function __c294(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32567,7 +32584,7 @@ function __c294(j: number): any {
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CustomInterestMember" });
     case 1:
-      return S.Array(__S(9408, __c294, 0));
+      return S.Array(__S(9440, __c295, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -32575,23 +32592,23 @@ function __c294(j: number): any {
           resourceName: S.optional(S.String),
           name: S.optional(S.String),
           status: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
-          members: S.optional(__S(9409, __c294, 1)),
+          members: S.optional(__S(9441, __c295, 1)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CustomInterest" });
   }
 }
-function __c295(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7200, __c225, 0));
+      return S.Array(__S(7232, __c226, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           partialFailure: S.optional(S.Boolean),
           responseContentType: S.optional(S.String),
-          operations: S.optional(__S(9440, __c295, 0)),
+          operations: S.optional(__S(9472, __c296, 0)),
           validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({
@@ -32600,7 +32617,7 @@ function __c295(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(9441, __c295, 1),
+          __S(9473, __c296, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -32618,22 +32635,22 @@ function __c295(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(9443, __c295, 3)),
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          results: S.optional(__S(9475, __c296, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateCustomizerAttributesResponse",
       });
   }
 }
-function __c296(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7232, __c226, 0));
+      return S.Array(__S(7264, __c227, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(9472, __c296, 0)),
+          operations: S.optional(__S(9504, __c297, 0)),
           partialFailure: S.optional(S.Boolean),
           validateOnly: S.optional(S.Boolean),
           responseContentType: S.optional(S.String),
@@ -32642,7 +32659,7 @@ function __c296(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(9473, __c296, 1),
+          __S(9505, __c297, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -32660,28 +32677,28 @@ function __c296(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          results: S.optional(__S(9475, __c296, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          results: S.optional(__S(9507, __c297, 3)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateExperimentArmsResponse" });
   }
 }
-function __c297(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7264, __c227, 0));
+      return S.Array(__S(7296, __c228, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           partialFailure: S.optional(S.Boolean),
           validateOnly: S.optional(S.Boolean),
-          operations: S.optional(__S(9504, __c297, 0)),
+          operations: S.optional(__S(9536, __c298, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateExperimentsRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(9505, __c297, 1),
+          __S(9537, __c298, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -32696,12 +32713,12 @@ function __c297(j: number): any {
       ).annotate({ identifier: "MutateCustomersExperimentsRequest" });
   }
 }
-function __c298(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customerClient: S.optional(__S(7380, __c230, 20)),
+          customerClient: S.optional(__S(7412, __c231, 20)),
           accessRole: S.optional(S.String),
           emailAddress: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
@@ -32710,7 +32727,7 @@ function __c298(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(9536, __c298, 0),
+          __S(9568, __c299, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -32732,22 +32749,22 @@ function __c298(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CreateCustomerClientResponse" });
   }
 }
-function __c299(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          update: S.optional(__S(9601, __c300, 1)),
-          create: S.optional(__S(9601, __c300, 1)),
+          update: S.optional(__S(9633, __c301, 1)),
+          create: S.optional(__S(9633, __c301, 1)),
           updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__GoalOperation" });
     case 1:
-      return S.Array(__S(9568, __c299, 0));
+      return S.Array(__S(9600, __c300, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(9569, __c299, 1)),
+          operations: S.optional(__S(9601, __c300, 1)),
           partialFailure: S.optional(S.Boolean),
           validateOnly: S.optional(S.Boolean),
         }),
@@ -32755,7 +32772,7 @@ function __c299(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(9570, __c299, 2),
+          __S(9602, __c300, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -32770,12 +32787,12 @@ function __c299(j: number): any {
       ).annotate({ identifier: "MutateCustomersGoalsRequest" });
   }
 }
-function __c300(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          valueSettings: S.optional(__S(6528, __c204, 0)),
+          valueSettings: S.optional(__S(6560, __c205, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common_GoalSetting_RetentionGoal" });
     case 1:
@@ -32783,22 +32800,22 @@ function __c300(j: number): any {
         S.Struct({
           resourceName: S.optional(S.String),
           optimizationEligibility: S.optional(S.String),
-          retentionGoalSettings: S.optional(__S(9600, __c300, 0)),
+          retentionGoalSettings: S.optional(__S(9632, __c301, 0)),
           goalType: S.optional(S.String),
           ownerCustomer: S.optional(S.String),
-          goalId: S.optional(S.String),
+          goalId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__Goal" });
   }
 }
-function __c301(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7392, __c231, 0));
+      return S.Array(__S(7424, __c232, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(9632, __c301, 0)),
+          operations: S.optional(__S(9664, __c302, 0)),
           responseContentType: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
           partialFailure: S.optional(S.Boolean),
@@ -32807,7 +32824,7 @@ function __c301(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(9633, __c301, 1),
+          __S(9665, __c302, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -32825,22 +32842,22 @@ function __c301(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          results: S.optional(__S(9635, __c301, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          results: S.optional(__S(9667, __c302, 3)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateLabelsResponse" });
   }
 }
-function __c302(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7424, __c232, 0));
+      return S.Array(__S(7456, __c233, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           partialFailure: S.optional(S.Boolean),
           validateOnly: S.optional(S.Boolean),
-          operations: S.optional(__S(9664, __c302, 0)),
+          operations: S.optional(__S(9696, __c303, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateRemarketingActionsRequest",
@@ -32848,7 +32865,7 @@ function __c302(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(9665, __c302, 1),
+          __S(9697, __c303, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -32863,13 +32880,13 @@ function __c302(j: number): any {
       ).annotate({ identifier: "MutateCustomersRemarketingActionsRequest" });
   }
 }
-function __c303(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           validateOnly: S.optional(S.Boolean),
-          mutateOperations: S.optional(__S(7490, __c234, 2)),
+          mutateOperations: S.optional(__S(7522, __c235, 2)),
           partialFailure: S.optional(S.Boolean),
           responseContentType: S.optional(S.String),
         }),
@@ -32877,7 +32894,7 @@ function __c303(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(9696, __c303, 0),
+          __S(9728, __c304, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -32895,20 +32912,20 @@ function __c303(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          mutateOperationResponses: S.optional(__S(9698, __c303, 2)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          mutateOperationResponses: S.optional(__S(9730, __c304, 2)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateSearchAds360Response" });
   }
 }
-function __c304(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7520, __c235, 0));
+      return S.Array(__S(7552, __c236, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(9728, __c304, 0)),
+          operations: S.optional(__S(9760, __c305, 0)),
           validateOnly: S.optional(S.Boolean),
           partialFailure: S.optional(S.Boolean),
           responseContentType: S.optional(S.String),
@@ -32919,7 +32936,7 @@ function __c304(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(9729, __c304, 1),
+          __S(9761, __c305, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -32937,30 +32954,30 @@ function __c304(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(9731, __c304, 3)),
+          results: S.optional(__S(9763, __c305, 3)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateSearchAds360CampaignsResponse",
       });
   }
 }
-function __c305(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7552, __c236, 0));
+      return S.Array(__S(7584, __c237, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           partialFailure: S.optional(S.Boolean),
           responseContentType: S.optional(S.String),
-          operations: S.optional(__S(9760, __c305, 0)),
+          operations: S.optional(__S(9792, __c306, 0)),
           validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateSharedCriteriaRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(9761, __c305, 1),
+          __S(9793, __c306, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -32978,29 +32995,29 @@ function __c305(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          results: S.optional(__S(9763, __c305, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          results: S.optional(__S(9795, __c306, 3)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateSharedCriteriaResponse" });
   }
 }
-function __c306(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7584, __c237, 0));
+      return S.Array(__S(7616, __c238, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           responseContentType: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
-          operations: S.optional(__S(9792, __c306, 0)),
+          operations: S.optional(__S(9824, __c307, 0)),
           partialFailure: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateSharedSetsRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(9793, __c306, 1),
+          __S(9825, __c307, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -33018,27 +33035,27 @@ function __c306(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          results: S.optional(__S(9795, __c306, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          results: S.optional(__S(9827, __c307, 3)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateSharedSetsResponse" });
   }
 }
-function __c307(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           remove: S.optional(S.String),
-          create: S.optional(__S(9856, __c308, 0)),
+          create: S.optional(__S(9888, __c309, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__UserListCustomerTypeOperation" });
     case 1:
-      return S.Array(__S(9824, __c307, 0));
+      return S.Array(__S(9856, __c308, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(9825, __c307, 1)),
+          operations: S.optional(__S(9857, __c308, 1)),
           validateOnly: S.optional(S.Boolean),
           partialFailure: S.optional(S.Boolean),
         }),
@@ -33048,7 +33065,7 @@ function __c307(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(9826, __c307, 2),
+          __S(9858, __c308, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -33063,7 +33080,7 @@ function __c307(j: number): any {
       ).annotate({ identifier: "MutateCustomersUserListCustomerTypesRequest" });
   }
 }
-function __c308(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33075,22 +33092,22 @@ function __c308(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__UserListCustomerType" });
   }
 }
-function __c309(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7616, __c238, 0));
+      return S.Array(__S(7648, __c239, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           partialFailure: S.optional(S.Boolean),
           validateOnly: S.optional(S.Boolean),
-          operations: S.optional(__S(9888, __c309, 0)),
+          operations: S.optional(__S(9920, __c310, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MutateUserListsRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(9889, __c309, 1),
+          __S(9921, __c310, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -33105,14 +33122,14 @@ function __c309(j: number): any {
       ).annotate({ identifier: "MutateCustomersUserListsRequest" });
   }
 }
-function __c310(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7680, __c240, 0));
+      return S.Array(__S(7712, __c241, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(9920, __c310, 0)),
+          operations: S.optional(__S(9952, __c311, 0)),
           responseContentType: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
           partialFailure: S.optional(S.Boolean),
@@ -33123,7 +33140,7 @@ function __c310(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(9921, __c310, 1),
+          __S(9953, __c311, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -33143,29 +33160,29 @@ function __c310(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
-          results: S.optional(__S(9923, __c310, 3)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
+          results: S.optional(__S(9955, __c311, 3)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__MutateRecommendationSubscriptionResponse",
       });
   }
 }
-function __c311(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           businessNameAsset: S.optional(S.String),
-          logoAsset: S.optional(__S(7712, __c241, 0)),
-          landscapeLogoAsset: S.optional(__S(7712, __c241, 0)),
+          logoAsset: S.optional(__S(7744, __c242, 0)),
+          landscapeLogoAsset: S.optional(__S(7744, __c242, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__BrandCampaignAssets" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           autoPopulateBrandAssets: S.optional(S.Boolean),
-          brandAssets: S.optional(__S(9952, __c311, 0)),
+          brandAssets: S.optional(__S(9984, __c312, 0)),
           mainColor: S.optional(S.String),
           accentColor: S.optional(S.String),
           campaign: S.optional(S.String),
@@ -33174,11 +33191,11 @@ function __c311(j: number): any {
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__EnableOperation" });
     case 2:
-      return S.Array(__S(9953, __c311, 1));
+      return S.Array(__S(9985, __c312, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(9954, __c311, 2)),
+          operations: S.optional(__S(9986, __c312, 2)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__EnablePMaxBrandGuidelinesRequest",
@@ -33186,7 +33203,7 @@ function __c311(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Extend(
-          __S(9955, __c311, 3),
+          __S(9987, __c312, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -33203,22 +33220,22 @@ function __c311(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaign: S.optional(S.String),
-          enablementError: S.optional(__S(8130, __c254, 2)),
+          enablementError: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__EnablementResult" });
     case 6:
-      return S.Array(__S(9957, __c311, 5));
+      return S.Array(__S(9989, __c312, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(9958, __c311, 6)),
+          results: S.optional(__S(9990, __c312, 6)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__EnablePMaxBrandGuidelinesResponse",
       });
   }
 }
-function __c312(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33238,7 +33255,7 @@ function __c312(j: number): any {
       ).annotate({ identifier: "PromoteCustomersCampaignDraftsRequest" });
   }
 }
-function __c313(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33258,7 +33275,7 @@ function __c313(j: number): any {
       ).annotate({ identifier: "PromoteExperimentCustomersExperimentsRequest" });
   }
 }
-function __c314(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33277,15 +33294,15 @@ function __c314(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          surveyDissatisfied: S.optional(__S(10048, __c314, 0)),
-          surveySatisfied: S.optional(__S(10049, __c314, 1)),
+          surveyDissatisfied: S.optional(__S(10080, __c315, 0)),
+          surveySatisfied: S.optional(__S(10081, __c315, 1)),
           surveyAnswer: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__ProvideLeadFeedbackRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(10050, __c314, 2),
+          __S(10082, __c315, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceName: S.String.pipe(T.Label()),
@@ -33306,7 +33323,7 @@ function __c314(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__ProvideLeadFeedbackResponse" });
   }
 }
-function __c315(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33316,11 +33333,11 @@ function __c315(j: number): any {
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__AssetsWithFieldType" });
     case 1:
-      return S.Array(__S(10080, __c315, 0));
+      return S.Array(__S(10112, __c316, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          assetsWithFieldType: S.optional(__S(10081, __c315, 1)),
+          assetsWithFieldType: S.optional(__S(10113, __c316, 1)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__RemoveAutomaticallyCreatedAssetsRequest",
@@ -33328,7 +33345,7 @@ function __c315(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(10082, __c315, 2),
+          __S(10114, __c316, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             adGroupAd: S.String.pipe(T.Label()),
@@ -33343,7 +33360,7 @@ function __c315(j: number): any {
       ).annotate({ identifier: "RemoveAutomaticallyCreatedAssetsCustomersAdGroupAdsRequest" });
   }
 }
-function __c316(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33357,12 +33374,12 @@ function __c316(j: number): any {
           "GoogleAdsSearchads360V23Services__RemoveCampaignAutomaticallyCreatedAssetOperation",
       });
     case 1:
-      return S.Array(__S(10112, __c316, 0));
+      return S.Array(__S(10144, __c317, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           partialFailure: S.optional(S.Boolean),
-          operations: S.optional(__S(10113, __c316, 1)),
+          operations: S.optional(__S(10145, __c317, 1)),
         }),
       ).annotate({
         identifier:
@@ -33371,7 +33388,7 @@ function __c316(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(10114, __c316, 2),
+          __S(10146, __c317, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -33387,7 +33404,7 @@ function __c316(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partialFailureError: S.optional(__S(8130, __c254, 2)),
+          partialFailureError: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({
         identifier:
@@ -33395,7 +33412,7 @@ function __c316(j: number): any {
       });
   }
 }
-function __c317(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33413,7 +33430,7 @@ function __c317(j: number): any {
       ).annotate({ identifier: "RunCustomersBatchJobsRequest" });
   }
 }
-function __c318(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33433,7 +33450,7 @@ function __c318(j: number): any {
       ).annotate({ identifier: "ScheduleExperimentCustomersExperimentsRequest" });
   }
 }
-function __c319(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33447,7 +33464,7 @@ function __c319(j: number): any {
       return S.suspend(() =>
         S.Struct({
           query: S.optional(S.String),
-          searchSettings: S.optional(__S(10208, __c319, 0)),
+          searchSettings: S.optional(__S(10240, __c320, 0)),
           validateOnly: S.optional(S.Boolean),
           pageToken: S.optional(S.String),
           pageSize: S.optional(S.Number),
@@ -33456,7 +33473,7 @@ function __c319(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(10209, __c319, 1),
+          __S(10241, __c320, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
@@ -33473,7 +33490,7 @@ function __c319(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
           manufacturerName: S.optional(S.String),
           operatingSystemName: S.optional(S.String),
@@ -33491,11 +33508,11 @@ function __c319(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          dataLinkId: S.optional(S.String),
+          dataLinkId: S.optional(S.BigInt.pipe(T.BigIntString())),
           status: S.optional(S.String),
-          productLinkId: S.optional(S.String),
+          productLinkId: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
-          youtubeVideo: S.optional(__S(10212, __c319, 4)),
+          youtubeVideo: S.optional(__S(10244, __c320, 4)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__DataLink" });
     case 6:
@@ -33519,7 +33536,7 @@ function __c319(j: number): any {
           partnerUploadFraction: S.optional(S.Number),
           partnerMatchFraction: S.optional(S.Number),
           advertiserUploadDateTime: S.optional(S.String),
-          partnerId: S.optional(S.String),
+          partnerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           bridgeMapVersionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__StoreSalesThirdPartyMetadata" });
@@ -33528,14 +33545,14 @@ function __c319(j: number): any {
         S.Struct({
           customKey: S.optional(S.String),
           transactionUploadFraction: S.optional(S.Number),
-          thirdPartyMetadata: S.optional(__S(10216, __c319, 8)),
+          thirdPartyMetadata: S.optional(__S(10248, __c320, 8)),
           loyaltyFraction: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__StoreSalesMetadata" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          consent: S.optional(__S(10464, __c327, 0)),
+          consent: S.optional(__S(10496, __c328, 0)),
           userList: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__CustomerMatchUserListMetadata" });
@@ -33543,14 +33560,14 @@ function __c319(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          operationMetadata: S.optional(__S(10215, __c319, 7)),
+          operationMetadata: S.optional(__S(10247, __c320, 7)),
           failureReason: S.optional(S.String),
-          storeSalesMetadata: S.optional(__S(10217, __c319, 9)),
-          externalId: S.optional(S.String),
+          storeSalesMetadata: S.optional(__S(10249, __c320, 9)),
+          externalId: S.optional(S.BigInt.pipe(T.BigIntString())),
           status: S.optional(S.String),
-          customerMatchUserListMetadata: S.optional(__S(10218, __c319, 10)),
+          customerMatchUserListMetadata: S.optional(__S(10250, __c320, 10)),
           resourceName: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__OfflineUserDataJob" });
     case 12:
@@ -33587,17 +33604,17 @@ function __c319(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          creditDetails: S.optional(__S(10221, __c319, 13)),
+          creditDetails: S.optional(__S(10253, __c320, 13)),
           leadType: S.optional(S.String),
           leadCharged: S.optional(S.Boolean),
           serviceId: S.optional(S.String),
           creationDateTime: S.optional(S.String),
           locale: S.optional(S.String),
-          contactDetails: S.optional(__S(10222, __c319, 14)),
+          contactDetails: S.optional(__S(10254, __c320, 14)),
           categoryId: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           leadFeedbackSubmitted: S.optional(S.Boolean),
-          note: S.optional(__S(10223, __c319, 15)),
+          note: S.optional(__S(10255, __c320, 15)),
           leadStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__LocalServicesLead" });
@@ -33605,7 +33622,7 @@ function __c319(j: number): any {
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.String),
-          billableUnitMicros: S.optional(S.String),
+          billableUnitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           symbol: S.optional(S.String),
           resourceName: S.optional(S.String),
@@ -33614,15 +33631,15 @@ function __c319(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          pendingCount: S.optional(S.String),
-          failedCount: S.optional(S.String),
+          pendingCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          failedCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           uploadDate: S.optional(S.String),
-          successfulCount: S.optional(S.String),
-          jobId: S.optional(S.String),
+          successfulCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          jobId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__OfflineConversionSummary" });
     case 19:
-      return S.Array(__S(10226, __c319, 18));
+      return S.Array(__S(10258, __c320, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
@@ -33641,25 +33658,25 @@ function __c319(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(10228, __c319, 20)),
+          error: S.optional(__S(10260, __c320, 20)),
           errorPercentage: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__OfflineConversionAlert" });
     case 22:
-      return S.Array(__S(10229, __c319, 21));
+      return S.Array(__S(10261, __c320, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
-          totalEventCount: S.optional(S.String),
+          totalEventCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           status: S.optional(S.String),
           client: S.optional(S.String),
-          conversionActionId: S.optional(S.String),
-          jobSummaries: S.optional(__S(10227, __c319, 19)),
-          alerts: S.optional(__S(10230, __c319, 22)),
-          successfulEventCount: S.optional(S.String),
-          dailySummaries: S.optional(__S(10227, __c319, 19)),
+          conversionActionId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          jobSummaries: S.optional(__S(10259, __c320, 19)),
+          alerts: S.optional(__S(10262, __c320, 22)),
+          successfulEventCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          dailySummaries: S.optional(__S(10259, __c320, 19)),
           resourceName: S.optional(S.String),
-          pendingEventCount: S.optional(S.String),
+          pendingEventCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           lastUploadDateTime: S.optional(S.String),
           conversionActionName: S.optional(S.String),
         }),
@@ -33675,28 +33692,28 @@ function __c319(j: number): any {
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__AssetUsage" });
     case 25:
-      return S.Array(__S(10232, __c319, 24));
+      return S.Array(__S(10264, __c320, 24));
     case 26:
       return S.suspend(() =>
         S.Struct({
-          assetCombinationServedAssets: S.optional(__S(10233, __c319, 25)),
+          assetCombinationServedAssets: S.optional(__S(10265, __c320, 25)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Resources__AssetGroupAssetCombinationData",
       });
     case 27:
-      return S.Array(__S(10234, __c319, 26));
+      return S.Array(__S(10266, __c320, 26));
     case 28:
       return S.suspend(() =>
         S.Struct({
-          assetGroupTopCombinations: S.optional(__S(10235, __c319, 27)),
+          assetGroupTopCombinations: S.optional(__S(10267, __c320, 27)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__AssetGroupTopCombinationView" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          ownerCustomerId: S.optional(S.String),
+          ownerCustomerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           adGroupCriterion: S.optional(S.String),
           resourceName: S.optional(S.String),
           label: S.optional(S.String),
@@ -33710,7 +33727,7 @@ function __c319(j: number): any {
           advertisingChannelType: S.optional(S.String),
           includeDefaultChannelSubType: S.optional(S.Boolean),
           availabilityMode: S.optional(S.String),
-          advertisingChannelSubType: S.optional(__S(7328, __c229, 0)),
+          advertisingChannelSubType: S.optional(__S(7360, __c230, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Common__CriterionCategoryChannelAvailability",
@@ -33727,29 +33744,29 @@ function __c319(j: number): any {
       });
   }
 }
-function __c320(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(10239, __c319, 31));
+      return S.Array(__S(10271, __c320, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          channel: S.optional(__S(10238, __c319, 30)),
-          locale: S.optional(__S(10240, __c320, 0)),
+          channel: S.optional(__S(10270, __c320, 30)),
+          locale: S.optional(__S(10272, __c321, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__CriterionCategoryAvailability" });
     case 2:
-      return S.Array(__S(10241, __c320, 1));
+      return S.Array(__S(10273, __c321, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           userInterestParent: S.optional(S.String),
           taxonomyType: S.optional(S.String),
-          userInterestId: S.optional(S.String),
+          userInterestId: S.optional(S.BigInt.pipe(T.BigIntString())),
           launchedToAll: S.optional(S.Boolean),
           resourceName: S.optional(S.String),
-          availabilities: S.optional(__S(10242, __c320, 2)),
+          availabilities: S.optional(__S(10274, __c321, 2)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__UserInterest" });
     case 4:
@@ -33777,8 +33794,8 @@ function __c320(j: number): any {
           campaign: S.optional(S.String),
           finalUrl: S.optional(S.String),
           businessName: S.optional(S.String),
-          phoneNumber: S.optional(__S(10244, __c320, 4)),
-          adOptimizedBusinessProfileSetting: S.optional(__S(10245, __c320, 5)),
+          phoneNumber: S.optional(__S(10276, __c321, 4)),
+          adOptimizedBusinessProfileSetting: S.optional(__S(10277, __c321, 5)),
           resourceName: S.optional(S.String),
           advertisingLanguageCode: S.optional(S.String),
         }),
@@ -33787,7 +33804,7 @@ function __c320(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
-          servedAssets: S.optional(__S(10233, __c319, 25)),
+          servedAssets: S.optional(__S(10265, __c320, 25)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({
@@ -33799,26 +33816,26 @@ function __c320(j: number): any {
           productStoreId: S.optional(S.String),
           resourceName: S.optional(S.String),
           assetFieldType: S.optional(S.String),
-          id: S.optional(S.String),
-          conversionQuantity: S.optional(S.String),
-          floodlightOriginalRevenue: S.optional(S.String),
-          criterionId: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          conversionQuantity: S.optional(S.BigInt.pipe(T.BigIntString())),
+          floodlightOriginalRevenue: S.optional(S.BigInt.pipe(T.BigIntString())),
+          criterionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           floodlightOrderId: S.optional(S.String),
           productCountryCode: S.optional(S.String),
           attributionType: S.optional(S.String),
           advertiserConversionId: S.optional(S.String),
-          merchantId: S.optional(S.String),
-          assetId: S.optional(S.String),
+          merchantId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          assetId: S.optional(S.BigInt.pipe(T.BigIntString())),
           conversionVisitDateTime: S.optional(S.String),
           clickId: S.optional(S.String),
-          visitId: S.optional(S.String),
+          visitId: S.optional(S.BigInt.pipe(T.BigIntString())),
           conversionDateTime: S.optional(S.String),
           productId: S.optional(S.String),
           conversionLastModifiedDateTime: S.optional(S.String),
           status: S.optional(S.String),
           productLanguageCode: S.optional(S.String),
-          conversionRevenueMicros: S.optional(S.String),
-          adId: S.optional(S.String),
+          conversionRevenueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          adId: S.optional(S.BigInt.pipe(T.BigIntString())),
           productChannel: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__Conversion" });
@@ -33844,25 +33861,25 @@ function __c320(j: number): any {
           booleanValue: S.optional(S.Boolean),
           doubleValue: S.optional(S.Number),
           stringValue: S.optional(S.String),
-          int64Value: S.optional(S.String),
+          int64Value: S.optional(S.BigInt.pipe(T.BigIntString())),
           floatValue: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__Value" });
     case 12:
-      return S.Array(__S(10251, __c320, 11));
+      return S.Array(__S(10283, __c321, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
           contentImpressionShare: S.optional(S.Number),
           searchRankLostAbsoluteTopImpressionShare: S.optional(S.Number),
-          clientAccountCrossSellGrossProfitMicros: S.optional(S.String),
+          clientAccountCrossSellGrossProfitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           searchClickShare: S.optional(S.Number),
           allConversionsFromLocationAssetMenu: S.optional(S.Number),
           historicalSearchPredictedCtr: S.optional(S.String),
-          leadGrossProfitMicros: S.optional(S.String),
+          leadGrossProfitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           searchExactMatchImpressionShare: S.optional(S.Number),
-          phoneImpressions: S.optional(S.String),
-          clientAccountConversionsUniqueQueryClusters: S.optional(S.String),
+          phoneImpressions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          clientAccountConversionsUniqueQueryClusters: S.optional(S.BigInt.pipe(T.BigIntString())),
           clientAccountCurrentModelAttributedConversions: S.optional(S.Number),
           conversionsByConversionDate: S.optional(S.Number),
           allConversionsFromInteractionsRate: S.optional(S.Number),
@@ -33870,7 +33887,7 @@ function __c320(j: number): any {
           searchAds360Orders: S.optional(S.Number),
           conversionsValueByConversionDate: S.optional(S.Number),
           searchBudgetLostAbsoluteTopImpressionShare: S.optional(S.Number),
-          clicks: S.optional(S.String),
+          clicks: S.optional(S.BigInt.pipe(T.BigIntString())),
           allConversionsValue: S.optional(S.Number),
           conversionLastConversionDate: S.optional(S.String),
           allConversionsFromOtherEngagement: S.optional(S.Number),
@@ -33885,88 +33902,90 @@ function __c320(j: number): any {
           searchAbsoluteTopImpressionShare: S.optional(S.Number),
           interactionRate: S.optional(S.Number),
           searchAds360UnitsSold: S.optional(S.Number),
-          crossSellCostOfGoodsSoldMicros: S.optional(S.String),
-          eligibleImpressionsFromLocationAssetStoreReach: S.optional(S.String),
+          crossSellCostOfGoodsSoldMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          eligibleImpressionsFromLocationAssetStoreReach: S.optional(
+            S.BigInt.pipe(T.BigIntString()),
+          ),
           crossDeviceConversionsByConversionDate: S.optional(S.Number),
-          crossSellGrossProfitMicros: S.optional(S.String),
+          crossSellGrossProfitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           allConversionsFromOrder: S.optional(S.Number),
-          conversionCustomMetrics: S.optional(__S(10252, __c320, 12)),
+          conversionCustomMetrics: S.optional(__S(10284, __c321, 12)),
           allConversionsFromLocationAssetWebsite: S.optional(S.Number),
           averageCpc: S.optional(S.Number),
-          speedScore: S.optional(S.String),
+          speedScore: S.optional(S.BigInt.pipe(T.BigIntString())),
           clientAccountValuePerCurrentModelAttributedConversion: S.optional(S.Number),
           clientAccountViewThroughConversionsFromLocationAssetDirections: S.optional(S.Number),
           searchAds360AverageCartSize: S.optional(S.Number),
-          revenueMicros: S.optional(S.String),
+          revenueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           orders: S.optional(S.Number),
           clientAccountViewThroughConversionsFromLocationAssetMenu: S.optional(S.Number),
           crossDeviceConversionsValueByConversionDate: S.optional(S.Number),
-          impressions: S.optional(S.String),
+          impressions: S.optional(S.BigInt.pipe(T.BigIntString())),
           allConversionsValuePerCost: S.optional(S.Number),
-          allLeadGrossProfitMicros: S.optional(S.String),
+          allLeadGrossProfitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           clientAccountCurrentModelAttributedConversionsValue: S.optional(S.Number),
-          grossProfitMicros: S.optional(S.String),
-          leadRevenueMicros: S.optional(S.String),
-          costMicros: S.optional(S.String),
+          grossProfitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          leadRevenueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          costMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           averageCost: S.optional(S.Number),
           conversions: S.optional(S.Number),
           allConversionsFromMenu: S.optional(S.Number),
           costPerConversion: S.optional(S.Number),
           generalInvalidClickRate: S.optional(S.Number),
           valuePerAllConversions: S.optional(S.Number),
-          leadCostOfGoodsSoldMicros: S.optional(S.String),
+          leadCostOfGoodsSoldMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           clientAccountConversionsValue: S.optional(S.Number),
-          clientAccountLeadRevenueMicros: S.optional(S.String),
-          clientAccountLeadCostOfGoodsSoldMicros: S.optional(S.String),
+          clientAccountLeadRevenueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          clientAccountLeadCostOfGoodsSoldMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           clientAccountLeadUnitsSold: S.optional(S.Number),
           clientAccountStoreVisitsLastClickModelAttributedConversions: S.optional(S.Number),
-          searchAds360AverageOrderValueMicros: S.optional(S.String),
+          searchAds360AverageOrderValueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           searchTopImpressionShare: S.optional(S.Number),
-          generalInvalidClicks: S.optional(S.String),
-          allAverageOrderValueMicros: S.optional(S.String),
+          generalInvalidClicks: S.optional(S.BigInt.pipe(T.BigIntString())),
+          allAverageOrderValueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           absoluteTopImpressionPercentage: S.optional(S.Number),
-          clientAccountLeadGrossProfitMicros: S.optional(S.String),
+          clientAccountLeadGrossProfitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           allCrossSellUnitsSold: S.optional(S.Number),
           conversionsFromInteractionsValuePerInteraction: S.optional(S.Number),
           allConversionsFromLocationAssetDirections: S.optional(S.Number),
           clientAccountCrossSellUnitsSold: S.optional(S.Number),
           allOrders: S.optional(S.Number),
           contentRankLostImpressionShare: S.optional(S.Number),
-          costOfGoodsSoldMicros: S.optional(S.String),
+          costOfGoodsSoldMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           averageCpm: S.optional(S.Number),
-          phoneCalls: S.optional(S.String),
-          searchAds360RevenueMicros: S.optional(S.String),
+          phoneCalls: S.optional(S.BigInt.pipe(T.BigIntString())),
+          searchAds360RevenueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           allValueAdjustment: S.optional(S.Number),
           conversionsValue: S.optional(S.Number),
-          clientAccountCrossSellCostOfGoodsSoldMicros: S.optional(S.String),
+          clientAccountCrossSellCostOfGoodsSoldMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           topImpressionPercentage: S.optional(S.Number),
-          historicalQualityScore: S.optional(S.String),
+          historicalQualityScore: S.optional(S.BigInt.pipe(T.BigIntString())),
           clientAccountCurrentModelAttributedConversionsValuePerCost: S.optional(S.Number),
           costPerAllConversions: S.optional(S.Number),
-          interactionEventTypes: S.optional(__S(7328, __c229, 0)),
-          allGrossProfitMicros: S.optional(S.String),
+          interactionEventTypes: S.optional(__S(7360, __c230, 0)),
+          allGrossProfitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           allConversionsByConversionDate: S.optional(S.Number),
-          allCostOfGoodsSoldMicros: S.optional(S.String),
-          averageOrderValueMicros: S.optional(S.String),
+          allCostOfGoodsSoldMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          averageOrderValueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           valuePerConversionsByConversionDate: S.optional(S.Number),
           invalidClickRate: S.optional(S.Number),
-          allCrossSellRevenueMicros: S.optional(S.String),
+          allCrossSellRevenueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           allConversionsFromLocationAssetOrder: S.optional(S.Number),
-          searchAds360CostOfGoodsSoldMicros: S.optional(S.String),
+          searchAds360CostOfGoodsSoldMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           allConversionsValueByConversionDate: S.optional(S.Number),
           visits: S.optional(S.Number),
           grossProfitMargin: S.optional(S.Number),
-          invalidClicks: S.optional(S.String),
+          invalidClicks: S.optional(S.BigInt.pipe(T.BigIntString())),
           searchRankLostImpressionShare: S.optional(S.Number),
-          allCrossSellCostOfGoodsSoldMicros: S.optional(S.String),
-          averageTargetCpaMicros: S.optional(S.String),
-          interactions: S.optional(S.String),
+          allCrossSellCostOfGoodsSoldMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          averageTargetCpaMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          interactions: S.optional(S.BigInt.pipe(T.BigIntString())),
           historicalCreativeQualityScore: S.optional(S.String),
-          clicksUniqueQueryClusters: S.optional(S.String),
+          clicksUniqueQueryClusters: S.optional(S.BigInt.pipe(T.BigIntString())),
           allGrossProfitMargin: S.optional(S.Number),
           phoneThroughRate: S.optional(S.Number),
-          impressionsUniqueQueryClusters: S.optional(S.String),
-          crossSellRevenueMicros: S.optional(S.String),
+          impressionsUniqueQueryClusters: S.optional(S.BigInt.pipe(T.BigIntString())),
+          crossSellRevenueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           allConversionsFromLocationAssetClickToCall: S.optional(S.Number),
           averageTargetRoas: S.optional(S.Number),
           contentBudgetLostImpressionShare: S.optional(S.Number),
@@ -33978,7 +33997,7 @@ function __c320(j: number): any {
           searchImpressionShare: S.optional(S.Number),
           benchmarkCtr: S.optional(S.Number),
           allAverageCartSize: S.optional(S.Number),
-          uniqueUsers: S.optional(S.String),
+          uniqueUsers: S.optional(S.BigInt.pipe(T.BigIntString())),
           benchmarkAverageMaxCpc: S.optional(S.Number),
           allConversionsFromClickToCall: S.optional(S.Number),
           clientAccountValueAdjustment: S.optional(S.Number),
@@ -33986,24 +34005,24 @@ function __c320(j: number): any {
           crossDeviceConversionsValue: S.optional(S.Number),
           allLeadUnitsSold: S.optional(S.Number),
           allConversions: S.optional(S.Number),
-          allLeadCostOfGoodsSoldMicros: S.optional(S.String),
-          allLeadRevenueMicros: S.optional(S.String),
+          allLeadCostOfGoodsSoldMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          allLeadRevenueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           searchRankLostTopImpressionShare: S.optional(S.Number),
           searchBudgetLostTopImpressionShare: S.optional(S.Number),
-          clientAccountCrossSellRevenueMicros: S.optional(S.String),
+          clientAccountCrossSellRevenueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           allConversionsFromDirections: S.optional(S.Number),
           allConversionsFromStoreWebsite: S.optional(S.Number),
           conversionsFromInteractionsRate: S.optional(S.Number),
-          allCrossSellGrossProfitMicros: S.optional(S.String),
+          allCrossSellGrossProfitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           costPerCurrentModelAttributedConversion: S.optional(S.Number),
-          allRevenueMicros: S.optional(S.String),
+          allRevenueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           crossDeviceConversions: S.optional(S.Number),
           clientAccountViewThroughConversionsFromLocationAssetOrder: S.optional(S.Number),
-          clientAccountViewThroughConversions: S.optional(S.String),
-          rawEventConversionMetrics: S.optional(__S(10252, __c320, 12)),
+          clientAccountViewThroughConversions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          rawEventConversionMetrics: S.optional(__S(10284, __c321, 12)),
           unitsSold: S.optional(S.Number),
           averageQualityScore: S.optional(S.Number),
-          searchAds360GrossProfitMicros: S.optional(S.String),
+          searchAds360GrossProfitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           mobileFriendlyClicksPercentage: S.optional(S.Number),
           clientAccountConversions: S.optional(S.Number),
           valuePerAllConversionsByConversionDate: S.optional(S.Number),
@@ -34014,9 +34033,9 @@ function __c320(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          campaignId: S.optional(S.String),
+          campaignId: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           categoryLabel: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CampaignSearchTermInsight" });
@@ -34038,24 +34057,24 @@ function __c320(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          dataPartnerId: S.optional(S.String),
+          dataPartnerId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__DataPartnerIdentifier" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          merchantCenterId: S.optional(S.String),
+          merchantCenterId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__MerchantCenterIdentifier" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          googleAds: S.optional(__S(10256, __c320, 16)),
+          googleAds: S.optional(__S(10288, __c321, 16)),
           resourceName: S.optional(S.String),
-          productLinkId: S.optional(S.String),
-          dataPartner: S.optional(__S(10257, __c320, 17)),
-          merchantCenter: S.optional(__S(10258, __c320, 18)),
-          advertisingPartner: S.optional(__S(10256, __c320, 16)),
+          productLinkId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          dataPartner: S.optional(__S(10289, __c321, 17)),
+          merchantCenter: S.optional(__S(10290, __c321, 18)),
+          advertisingPartner: S.optional(__S(10288, __c321, 16)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__ProductLink" });
@@ -34079,7 +34098,7 @@ function __c320(j: number): any {
           status: S.optional(S.String),
           description: S.optional(S.String),
           resourceName: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CombinedAudience" });
@@ -34099,7 +34118,7 @@ function __c320(j: number): any {
       return S.suspend(() =>
         S.Struct({
           keywordPlanCampaign: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
           text: S.optional(S.String),
           negative: S.optional(S.Boolean),
@@ -34110,8 +34129,8 @@ function __c320(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          availabilities: S.optional(__S(10242, __c320, 2)),
-          id: S.optional(S.String),
+          availabilities: S.optional(__S(10274, __c321, 2)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           parent: S.optional(S.String),
           name: S.optional(S.String),
           launchedToAll: S.optional(S.Boolean),
@@ -34132,7 +34151,7 @@ function __c320(j: number): any {
         S.Struct({
           resourceName: S.optional(S.String),
           locationType: S.optional(S.String),
-          countryCriterionId: S.optional(S.String),
+          countryCriterionId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__GeographicView" });
     case 28:
@@ -34147,16 +34166,16 @@ function __c320(j: number): any {
           "GoogleAdsSearchads360V23Resources_ProductCategoryConstant_ProductCategoryLocalization",
       });
     case 29:
-      return S.Array(__S(10268, __c320, 28));
+      return S.Array(__S(10300, __c321, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          localizations: S.optional(__S(10269, __c320, 29)),
+          localizations: S.optional(__S(10301, __c321, 29)),
           level: S.optional(S.String),
           productCategoryConstantParent: S.optional(S.String),
           state: S.optional(S.String),
-          categoryId: S.optional(S.String),
+          categoryId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__ProductCategoryConstant" });
     case 31:
@@ -34173,7 +34192,7 @@ function __c320(j: number): any {
       });
   }
 }
-function __c321(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34181,16 +34200,16 @@ function __c321(j: number): any {
           adGroupAd: S.optional(__S(3201, __c100, 1)),
           ad: S.optional(__S(3140, __c98, 4)),
           assetSetAsset: S.optional(__S(4064, __c127, 0)),
-          campaignAssetSet: S.optional(__S(4320, __c135, 0)),
-          campaignAsset: S.optional(__S(4288, __c134, 0)),
-          campaignBudget: S.optional(__S(4384, __c137, 0)),
+          campaignAssetSet: S.optional(__S(4352, __c136, 0)),
+          campaignAsset: S.optional(__S(4320, __c135, 0)),
+          campaignBudget: S.optional(__S(4416, __c138, 0)),
           adGroupCriterion: S.optional(__S(3653, __c114, 5)),
-          campaign: S.optional(__S(4615, __c144, 7)),
-          assetSet: S.optional(__S(4110, __c128, 14)),
+          campaign: S.optional(__S(4647, __c145, 7)),
+          assetSet: S.optional(__S(4142, __c129, 14)),
           adGroupAsset: S.optional(__S(3264, __c102, 0)),
-          customerAsset: S.optional(__S(4896, __c153, 0)),
+          customerAsset: S.optional(__S(4928, __c154, 0)),
           asset: S.optional(__S(4056, __c126, 24)),
-          campaignCriterion: S.optional(__S(4457, __c139, 9)),
+          campaignCriterion: S.optional(__S(4489, __c140, 9)),
           adGroupBidModifier: S.optional(__S(3332, __c104, 4)),
           adGroup: S.optional(__S(3813, __c119, 5)),
         }),
@@ -34201,7 +34220,7 @@ function __c321(j: number): any {
           clientType: S.optional(S.String),
           changeDateTime: S.optional(S.String),
           userEmail: S.optional(S.String),
-          newResource: S.optional(__S(10272, __c321, 0)),
+          newResource: S.optional(__S(10304, __c322, 0)),
           resourceName: S.optional(S.String),
           campaign: S.optional(S.String),
           resourceChangeOperation: S.optional(S.String),
@@ -34210,7 +34229,7 @@ function __c321(j: number): any {
           asset: S.optional(S.String),
           changeResourceType: S.optional(S.String),
           changedFields: S.optional(S.String),
-          oldResource: S.optional(__S(10272, __c321, 0)),
+          oldResource: S.optional(__S(10304, __c322, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__ChangeEvent" });
     case 2:
@@ -34220,7 +34239,7 @@ function __c321(j: number): any {
           resourceName: S.optional(S.String),
           osMinorVersion: S.optional(S.Number),
           name: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           osMajorVersion: S.optional(S.Number),
         }),
       ).annotate({
@@ -34248,7 +34267,7 @@ function __c321(j: number): any {
           productItemId: S.optional(S.String),
           conversionActionName: S.optional(S.String),
           productCustomAttribute3: S.optional(S.String),
-          assetInteractionTarget: S.optional(__S(10275, __c321, 3)),
+          assetInteractionTarget: S.optional(__S(10307, __c322, 3)),
           productCustomAttribute2: S.optional(S.String),
           conversionActionCategory: S.optional(S.String),
           adFormatType: S.optional(S.String),
@@ -34258,7 +34277,7 @@ function __c321(j: number): any {
           productSoldCustomAttribute0: S.optional(S.String),
           geoTargetCity: S.optional(S.String),
           verticalAdsListing: S.optional(S.String),
-          verticalAdsHotelClass: S.optional(S.String),
+          verticalAdsHotelClass: S.optional(S.BigInt.pipe(T.BigIntString())),
           webpage: S.optional(S.String),
           date: S.optional(S.String),
           productTypeL5: S.optional(S.String),
@@ -34277,26 +34296,26 @@ function __c321(j: number): any {
           productTypeL2: S.optional(S.String),
           geoTargetCanton: S.optional(S.String),
           verticalAdsListingBrand: S.optional(S.String),
-          conversionCustomDimensions: S.optional(__S(10252, __c320, 12)),
+          conversionCustomDimensions: S.optional(__S(10284, __c321, 12)),
           adUsingVideo: S.optional(S.Boolean),
           productSoldCustomAttribute3: S.optional(S.String),
-          keyword: S.optional(__S(10276, __c321, 4)),
+          keyword: S.optional(__S(10308, __c322, 4)),
           productCustomAttribute0: S.optional(S.String),
           geoTargetRegion: S.optional(S.String),
-          verticalAdsListingUserRating: S.optional(S.String),
+          verticalAdsListingUserRating: S.optional(S.BigInt.pipe(T.BigIntString())),
           productSoldTypeL3: S.optional(S.String),
           productLanguage: S.optional(S.String),
-          productAggregatorId: S.optional(S.String),
+          productAggregatorId: S.optional(S.BigInt.pipe(T.BigIntString())),
           geoTargetCounty: S.optional(S.String),
           productCustomAttribute1: S.optional(S.String),
-          rawEventConversionDimensions: S.optional(__S(10252, __c320, 12)),
+          rawEventConversionDimensions: S.optional(__S(10284, __c321, 12)),
           verticalAdsListingCity: S.optional(S.String),
-          verticalAdsPartnerAccount: S.optional(S.String),
+          verticalAdsPartnerAccount: S.optional(S.BigInt.pipe(T.BigIntString())),
           productStoreId: S.optional(S.String),
           verticalAdsListingVenue: S.optional(S.String),
           productSoldCustomAttribute2: S.optional(S.String),
           productSoldBiddingCategoryLevel3: S.optional(S.String),
-          productMerchantId: S.optional(S.String),
+          productMerchantId: S.optional(S.BigInt.pipe(T.BigIntString())),
           geoTargetDistrict: S.optional(S.String),
           week: S.optional(S.String),
           productSoldItemId: S.optional(S.String),
@@ -34348,14 +34367,14 @@ function __c321(j: number): any {
           name: S.optional(S.String),
           code: S.optional(S.String),
           resourceName: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__LanguageConstant" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           sharedCampaignKey: S.optional(S.String),
-          campaignId: S.optional(S.String),
+          campaignId: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
           androidPrivacyInteractionType: S.optional(S.String),
           androidPrivacyInteractionDate: S.optional(S.String),
@@ -34366,18 +34385,18 @@ function __c321(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          jobSummaries: S.optional(__S(10227, __c319, 19)),
-          pendingEventCount: S.optional(S.String),
+          jobSummaries: S.optional(__S(10259, __c320, 19)),
+          pendingEventCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           lastUploadDateTime: S.optional(S.String),
           pendingRate: S.optional(S.Number),
           client: S.optional(S.String),
           status: S.optional(S.String),
-          successfulEventCount: S.optional(S.String),
-          alerts: S.optional(__S(10230, __c319, 22)),
+          successfulEventCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          alerts: S.optional(__S(10262, __c320, 22)),
           resourceName: S.optional(S.String),
           successRate: S.optional(S.Number),
-          totalEventCount: S.optional(S.String),
-          dailySummaries: S.optional(__S(10227, __c319, 19)),
+          totalEventCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          dailySummaries: S.optional(__S(10259, __c320, 19)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Resources__OfflineConversionUploadClientSummary",
@@ -34386,13 +34405,13 @@ function __c321(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaign: S.optional(S.String),
-          hotelCenterId: S.optional(S.String),
+          hotelCenterId: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
           orderId: S.optional(S.String),
           checkOutDate: S.optional(S.String),
           checkInDate: S.optional(S.String),
           hotelId: S.optional(S.String),
-          reconciledValueMicros: S.optional(S.String),
+          reconciledValueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           commissionId: S.optional(S.String),
           status: S.optional(S.String),
           billed: S.optional(S.Boolean),
@@ -34401,57 +34420,57 @@ function __c321(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          clicks: S.optional(S.String),
+          clicks: S.optional(S.BigInt.pipe(T.BigIntString())),
           targetCpaScalingModifier: S.optional(S.Number),
-          impressions: S.optional(S.String),
+          impressions: S.optional(S.BigInt.pipe(T.BigIntString())),
           biddableConversions: S.optional(S.Number),
-          requiredBudgetAmountMicros: S.optional(S.String),
-          targetCpaMicros: S.optional(S.String),
-          interactions: S.optional(S.String),
+          requiredBudgetAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          targetCpaMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          interactions: S.optional(S.BigInt.pipe(T.BigIntString())),
           biddableConversionsValue: S.optional(S.Number),
           appInstalls: S.optional(S.Number),
           inAppActions: S.optional(S.Number),
-          costMicros: S.optional(S.String),
-          topSlotImpressions: S.optional(S.String),
+          costMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          topSlotImpressions: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__TargetCpaSimulationPoint" });
     case 11:
-      return S.Array(__S(10282, __c321, 10));
+      return S.Array(__S(10314, __c322, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          points: S.optional(__S(10283, __c321, 11)),
+          points: S.optional(__S(10315, __c322, 11)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__TargetCpaSimulationPointList" });
     case 13:
       return S.suspend(() =>
         S.Struct({
           targetRoas: S.optional(S.Number),
-          requiredBudgetAmountMicros: S.optional(S.String),
-          costMicros: S.optional(S.String),
+          requiredBudgetAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          costMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           biddableConversionsValue: S.optional(S.Number),
-          clicks: S.optional(S.String),
-          topSlotImpressions: S.optional(S.String),
-          impressions: S.optional(S.String),
+          clicks: S.optional(S.BigInt.pipe(T.BigIntString())),
+          topSlotImpressions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          impressions: S.optional(S.BigInt.pipe(T.BigIntString())),
           biddableConversions: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__TargetRoasSimulationPoint" });
     case 14:
-      return S.Array(__S(10285, __c321, 13));
+      return S.Array(__S(10317, __c322, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          points: S.optional(__S(10286, __c321, 14)),
+          points: S.optional(__S(10318, __c322, 14)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__TargetRoasSimulationPointList" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          biddingStrategyId: S.optional(S.String),
+          biddingStrategyId: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
           modificationMethod: S.optional(S.String),
-          targetCpaPointList: S.optional(__S(10284, __c321, 12)),
-          targetRoasPointList: S.optional(__S(10287, __c321, 15)),
+          targetCpaPointList: S.optional(__S(10316, __c322, 12)),
+          targetRoasPointList: S.optional(__S(10319, __c322, 15)),
           startDate: S.optional(S.String),
           endDate: S.optional(S.String),
           resourceName: S.optional(S.String),
@@ -34475,7 +34494,7 @@ function __c321(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          adDurationMillis: S.optional(S.String),
+          adDurationMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           youtubeVideoId: S.optional(S.String),
           isciCode: S.optional(S.String),
           advertisingIdCode: S.optional(S.String),
@@ -34484,7 +34503,7 @@ function __c321(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          adDurationMillis: S.optional(S.String),
+          adDurationMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__MediaAudio" });
     case 21:
@@ -34493,20 +34512,20 @@ function __c321(j: number): any {
           mimeType: S.optional(S.String),
           type: S.optional(S.String),
           sourceUrl: S.optional(S.String),
-          mediaBundle: S.optional(__S(10289, __c321, 17)),
-          id: S.optional(S.String),
-          fileSize: S.optional(S.String),
+          mediaBundle: S.optional(__S(10321, __c322, 17)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          fileSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
-          image: S.optional(__S(10290, __c321, 18)),
-          video: S.optional(__S(10291, __c321, 19)),
+          image: S.optional(__S(10322, __c322, 18)),
+          video: S.optional(__S(10323, __c322, 19)),
           resourceName: S.optional(S.String),
-          audio: S.optional(__S(10292, __c321, 20)),
+          audio: S.optional(__S(10324, __c322, 20)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__MediaFile" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          attachmentUrls: S.optional(__S(7712, __c241, 0)),
+          attachmentUrls: S.optional(__S(7744, __c242, 0)),
           text: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__MessageDetails" });
@@ -34514,7 +34533,7 @@ function __c321(j: number): any {
       return S.suspend(() =>
         S.Struct({
           callRecordingUrl: S.optional(S.String),
-          callDurationMillis: S.optional(S.String),
+          callDurationMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__PhoneCallDetails" });
     case 24:
@@ -34522,10 +34541,10 @@ function __c321(j: number): any {
         S.Struct({
           lead: S.optional(S.String),
           resourceName: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           eventDateTime: S.optional(S.String),
-          messageDetails: S.optional(__S(10294, __c321, 22)),
-          phoneCallDetails: S.optional(__S(10295, __c321, 23)),
+          messageDetails: S.optional(__S(10326, __c322, 22)),
+          phoneCallDetails: S.optional(__S(10327, __c322, 23)),
           conversationChannel: S.optional(S.String),
           participantType: S.optional(S.String),
         }),
@@ -34535,13 +34554,13 @@ function __c321(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
-          hotelCenter: S.optional(__S(4586, __c143, 10)),
-          advertisingPartner: S.optional(__S(10256, __c320, 16)),
+          hotelCenter: S.optional(__S(4618, __c144, 10)),
+          advertisingPartner: S.optional(__S(10288, __c321, 16)),
           status: S.optional(S.String),
           type: S.optional(S.String),
           resourceName: S.optional(S.String),
-          productLinkInvitationId: S.optional(S.String),
-          merchantCenter: S.optional(__S(10258, __c320, 18)),
+          productLinkInvitationId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          merchantCenter: S.optional(__S(10290, __c321, 18)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__ProductLinkInvitation" });
     case 26:
@@ -34554,7 +34573,7 @@ function __c321(j: number): any {
         identifier: "GoogleAdsSearchads360V23Resources__CustomLeadFormSubmissionField",
       });
     case 27:
-      return S.Array(__S(10298, __c321, 26));
+      return S.Array(__S(10330, __c322, 26));
     case 28:
       return S.suspend(() =>
         S.Struct({
@@ -34563,11 +34582,11 @@ function __c321(j: number): any {
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__LeadFormSubmissionField" });
     case 29:
-      return S.Array(__S(10300, __c321, 28));
+      return S.Array(__S(10332, __c322, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
-          customLeadFormSubmissionFields: S.optional(__S(10299, __c321, 27)),
+          customLeadFormSubmissionFields: S.optional(__S(10331, __c322, 27)),
           asset: S.optional(S.String),
           resourceName: S.optional(S.String),
           submissionDateTime: S.optional(S.String),
@@ -34576,13 +34595,13 @@ function __c321(j: number): any {
           id: S.optional(S.String),
           campaign: S.optional(S.String),
           adGroup: S.optional(S.String),
-          leadFormSubmissionFields: S.optional(__S(10301, __c321, 29)),
+          leadFormSubmissionFields: S.optional(__S(10333, __c322, 29)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__LeadFormSubmissionData" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           countryCode: S.optional(S.String),
           resourceName: S.optional(S.String),
@@ -34590,12 +34609,12 @@ function __c321(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CarrierConstant" });
   }
 }
-function __c322(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          targetCpaMicros: S.optional(S.String),
+          targetCpaMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Resources_AccessibleBiddingStrategy_TargetCpa",
@@ -34603,9 +34622,9 @@ function __c322(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          locationFractionMicros: S.optional(S.String),
+          locationFractionMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           location: S.optional(S.String),
-          cpcBidCeilingMicros: S.optional(S.String),
+          cpcBidCeilingMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier:
@@ -34623,18 +34642,18 @@ function __c322(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          targetCpa: S.optional(__S(10304, __c322, 0)),
+          targetCpa: S.optional(__S(10336, __c323, 0)),
           name: S.optional(S.String),
           ownerDescriptiveName: S.optional(S.String),
           resourceName: S.optional(S.String),
-          maximizeConversions: S.optional(__S(10304, __c322, 0)),
-          targetImpressionShare: S.optional(__S(10305, __c322, 1)),
+          maximizeConversions: S.optional(__S(10336, __c323, 0)),
+          targetImpressionShare: S.optional(__S(10337, __c323, 1)),
           type: S.optional(S.String),
-          maximizeConversionValue: S.optional(__S(10306, __c322, 2)),
-          ownerCustomerId: S.optional(S.String),
-          id: S.optional(S.String),
-          targetRoas: S.optional(__S(10306, __c322, 2)),
-          targetSpend: S.optional(__S(4225, __c132, 1)),
+          maximizeConversionValue: S.optional(__S(10338, __c323, 2)),
+          ownerCustomerId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          targetRoas: S.optional(__S(10338, __c323, 2)),
+          targetSpend: S.optional(__S(4257, __c133, 1)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__AccessibleBiddingStrategy" });
     case 4:
@@ -34661,7 +34680,7 @@ function __c322(j: number): any {
       return S.suspend(() =>
         S.Struct({
           adGroupAd: S.optional(S.String),
-          ownerCustomerId: S.optional(S.String),
+          ownerCustomerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
           label: S.optional(S.String),
         }),
@@ -34676,10 +34695,10 @@ function __c322(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          forecastPeriod: S.optional(__S(10311, __c322, 7)),
+          forecastPeriod: S.optional(__S(10343, __c323, 7)),
           resourceName: S.optional(S.String),
           name: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__KeywordPlan" });
     case 9:
@@ -34711,17 +34730,17 @@ function __c322(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           productChannel: S.optional(S.String),
-          merchantId: S.optional(S.String),
-          adId: S.optional(S.String),
+          merchantId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          adId: S.optional(S.BigInt.pipe(T.BigIntString())),
           productId: S.optional(S.String),
           resourceName: S.optional(S.String),
           visitDateTime: S.optional(S.String),
           productCountryCode: S.optional(S.String),
-          criterionId: S.optional(S.String),
+          criterionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           clickId: S.optional(S.String),
-          assetId: S.optional(S.String),
+          assetId: S.optional(S.BigInt.pipe(T.BigIntString())),
           assetFieldType: S.optional(S.String),
           productStoreId: S.optional(S.String),
           productLanguageCode: S.optional(S.String),
@@ -34736,7 +34755,7 @@ function __c322(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          documentReadonly: S.optional(__S(10315, __c322, 11)),
+          documentReadonly: S.optional(__S(10347, __c323, 11)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__BusinessRegistrationDocument" });
     case 13:
@@ -34749,9 +34768,9 @@ function __c322(j: number): any {
       return S.suspend(() =>
         S.Struct({
           checkId: S.optional(S.String),
-          registrationDocument: S.optional(__S(10316, __c322, 12)),
+          registrationDocument: S.optional(__S(10348, __c323, 12)),
           registrationType: S.optional(S.String),
-          registrationNumber: S.optional(__S(10317, __c322, 13)),
+          registrationNumber: S.optional(__S(10349, __c323, 13)),
           rejectionReason: S.optional(S.String),
         }),
       ).annotate({
@@ -34761,10 +34780,10 @@ function __c322(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          amountMicros: S.optional(S.String),
+          amountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           expirationDateTime: S.optional(S.String),
           rejectionReason: S.optional(S.String),
-          insuranceDocumentReadonly: S.optional(__S(10315, __c322, 11)),
+          insuranceDocumentReadonly: S.optional(__S(10347, __c323, 11)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Resources__InsuranceVerificationArtifact",
@@ -34774,7 +34793,7 @@ function __c322(j: number): any {
         S.Struct({
           licenseeLastName: S.optional(S.String),
           licenseNumber: S.optional(S.String),
-          licenseDocumentReadonly: S.optional(__S(10315, __c322, 11)),
+          licenseDocumentReadonly: S.optional(__S(10347, __c323, 11)),
           rejectionReason: S.optional(S.String),
           expirationDateTime: S.optional(S.String),
           licenseType: S.optional(S.String),
@@ -34793,13 +34812,13 @@ function __c322(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
           status: S.optional(S.String),
-          businessRegistrationCheckVerificationArtifact: S.optional(__S(10318, __c322, 14)),
-          insuranceVerificationArtifact: S.optional(__S(10319, __c322, 15)),
-          licenseVerificationArtifact: S.optional(__S(10320, __c322, 16)),
-          backgroundCheckVerificationArtifact: S.optional(__S(10321, __c322, 17)),
+          businessRegistrationCheckVerificationArtifact: S.optional(__S(10350, __c323, 14)),
+          insuranceVerificationArtifact: S.optional(__S(10351, __c323, 15)),
+          licenseVerificationArtifact: S.optional(__S(10352, __c323, 16)),
+          backgroundCheckVerificationArtifact: S.optional(__S(10353, __c323, 17)),
           creationDateTime: S.optional(S.String),
           artifactType: S.optional(S.String),
         }),
@@ -34824,7 +34843,7 @@ function __c322(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          appAnalyticsProviderId: S.optional(S.String),
+          appAnalyticsProviderId: S.optional(S.BigInt.pipe(T.BigIntString())),
           appId: S.optional(S.String),
           appVendor: S.optional(S.String),
         }),
@@ -34834,8 +34853,8 @@ function __c322(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          thirdPartyAppAnalytics: S.optional(__S(10324, __c322, 20)),
-          accountLinkId: S.optional(S.String),
+          thirdPartyAppAnalytics: S.optional(__S(10356, __c323, 20)),
+          accountLinkId: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
           status: S.optional(S.String),
           resourceName: S.optional(S.String),
@@ -34845,9 +34864,9 @@ function __c322(j: number): any {
       return S.suspend(() =>
         S.Struct({
           topicConstantParent: S.optional(S.String),
-          path: S.optional(__S(7712, __c241, 0)),
+          path: S.optional(__S(7744, __c242, 0)),
           resourceName: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__TopicConstant" });
     case 23:
@@ -34873,8 +34892,8 @@ function __c322(j: number): any {
           proposalType: S.optional(S.String),
           creationDateTime: S.optional(S.String),
           proposedSpendingLimitType: S.optional(S.String),
-          proposedSpendingLimitMicros: S.optional(S.String),
-          id: S.optional(S.String),
+          proposedSpendingLimitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           proposedEndTimeType: S.optional(S.String),
           proposedStartTimeType: S.optional(S.String),
           approvedStartDateTime: S.optional(S.String),
@@ -34888,15 +34907,15 @@ function __c322(j: number): any {
           proposedEndDateTime: S.optional(S.String),
           approvedEndTimeType: S.optional(S.String),
           approvalDateTime: S.optional(S.String),
-          approvedSpendingLimitMicros: S.optional(S.String),
+          approvedSpendingLimitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           billingSetup: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__AccountBudgetProposal" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          cpcBidMicros: S.optional(S.String),
-          id: S.optional(S.String),
+          cpcBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
           name: S.optional(S.String),
           keywordPlanCampaign: S.optional(S.String),
@@ -34906,7 +34925,7 @@ function __c322(j: number): any {
       return S.suspend(() =>
         S.Struct({
           inviterUserEmailAddress: S.optional(S.String),
-          userId: S.optional(S.String),
+          userId: S.optional(S.BigInt.pipe(T.BigIntString())),
           emailAddress: S.optional(S.String),
           accessCreationDateTime: S.optional(S.String),
           accessRole: S.optional(S.String),
@@ -34916,7 +34935,7 @@ function __c322(j: number): any {
     case 28:
       return S.suspend(() =>
         S.Struct({
-          invitationId: S.optional(S.String),
+          invitationId: S.optional(S.BigInt.pipe(T.BigIntString())),
           invitationStatus: S.optional(S.String),
           accessRole: S.optional(S.String),
           emailAddress: S.optional(S.String),
@@ -34929,13 +34948,13 @@ function __c322(j: number): any {
     case 30:
       return S.suspend(() =>
         S.Struct({
-          geoTargets: S.optional(__S(10333, __c322, 29)),
+          geoTargets: S.optional(__S(10365, __c323, 29)),
           name: S.optional(S.String),
-          languageConstants: S.optional(__S(7712, __c241, 0)),
+          languageConstants: S.optional(__S(7744, __c242, 0)),
           keywordPlanNetwork: S.optional(S.String),
           keywordPlan: S.optional(S.String),
-          cpcBidMicros: S.optional(S.String),
-          id: S.optional(S.String),
+          cpcBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__KeywordPlanCampaign" });
@@ -34947,59 +34966,59 @@ function __c322(j: number): any {
           status: S.optional(S.String),
           clientCustomer: S.optional(S.String),
           descriptiveName: S.optional(S.String),
-          appliedLabels: S.optional(__S(7712, __c241, 0)),
+          appliedLabels: S.optional(__S(7744, __c242, 0)),
           manager: S.optional(S.Boolean),
           resourceName: S.optional(S.String),
           testAccount: S.optional(S.Boolean),
-          level: S.optional(S.String),
-          id: S.optional(S.String),
+          level: S.optional(S.BigInt.pipe(T.BigIntString())),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           currencyCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CustomerClient" });
   }
 }
-function __c323(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           biddableConversions: S.optional(S.Number),
-          topSlotImpressions: S.optional(S.String),
-          impressions: S.optional(S.String),
+          topSlotImpressions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          impressions: S.optional(S.BigInt.pipe(T.BigIntString())),
           biddableConversionsValue: S.optional(S.Number),
-          requiredBudgetAmountMicros: S.optional(S.String),
-          costMicros: S.optional(S.String),
-          cpcBidMicros: S.optional(S.String),
-          clicks: S.optional(S.String),
+          requiredBudgetAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          costMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpcBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          clicks: S.optional(S.BigInt.pipe(T.BigIntString())),
           cpcBidScalingModifier: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__CpcBidSimulationPoint" });
     case 1:
-      return S.Array(__S(10336, __c323, 0));
+      return S.Array(__S(10368, __c324, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          points: S.optional(__S(10337, __c323, 1)),
+          points: S.optional(__S(10369, __c324, 1)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__CpcBidSimulationPointList" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          costMicros: S.optional(S.String),
-          percentCpcBidMicros: S.optional(S.String),
-          impressions: S.optional(S.String),
-          clicks: S.optional(S.String),
+          costMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          percentCpcBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          impressions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          clicks: S.optional(S.BigInt.pipe(T.BigIntString())),
           biddableConversionsValue: S.optional(S.Number),
-          topSlotImpressions: S.optional(S.String),
+          topSlotImpressions: S.optional(S.BigInt.pipe(T.BigIntString())),
           biddableConversions: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__PercentCpcBidSimulationPoint" });
     case 4:
-      return S.Array(__S(10339, __c323, 3));
+      return S.Array(__S(10371, __c324, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          points: S.optional(__S(10340, __c323, 4)),
+          points: S.optional(__S(10372, __c324, 4)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Common__PercentCpcBidSimulationPointList",
@@ -35008,12 +35027,12 @@ function __c323(j: number): any {
       return S.suspend(() =>
         S.Struct({
           modificationMethod: S.optional(S.String),
-          criterionId: S.optional(S.String),
-          cpcBidPointList: S.optional(__S(10338, __c323, 2)),
-          adGroupId: S.optional(S.String),
+          criterionId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpcBidPointList: S.optional(__S(10370, __c324, 2)),
+          adGroupId: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
           startDate: S.optional(S.String),
-          percentCpcBidPointList: S.optional(__S(10341, __c323, 5)),
+          percentCpcBidPointList: S.optional(__S(10373, __c324, 5)),
           endDate: S.optional(S.String),
           resourceName: S.optional(S.String),
         }),
@@ -35022,46 +35041,46 @@ function __c323(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           categoryLabel: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__CustomerSearchTermInsight" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          views: S.optional(S.String),
-          cpvBidMicros: S.optional(S.String),
-          impressions: S.optional(S.String),
-          costMicros: S.optional(S.String),
+          views: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpvBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          impressions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          costMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__CpvBidSimulationPoint" });
     case 9:
-      return S.Array(__S(10344, __c323, 8));
+      return S.Array(__S(10376, __c324, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          points: S.optional(__S(10345, __c323, 9)),
+          points: S.optional(__S(10377, __c324, 9)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__CpvBidSimulationPointList" });
     case 11:
       return S.suspend(() =>
         S.Struct({
           endDate: S.optional(S.String),
-          targetCpaPointList: S.optional(__S(10284, __c321, 12)),
+          targetCpaPointList: S.optional(__S(10316, __c322, 12)),
           startDate: S.optional(S.String),
-          cpcBidPointList: S.optional(__S(10338, __c323, 2)),
+          cpcBidPointList: S.optional(__S(10370, __c324, 2)),
           modificationMethod: S.optional(S.String),
           type: S.optional(S.String),
           resourceName: S.optional(S.String),
-          cpvBidPointList: S.optional(__S(10346, __c323, 10)),
-          adGroupId: S.optional(S.String),
-          targetRoasPointList: S.optional(__S(10287, __c321, 15)),
+          cpvBidPointList: S.optional(__S(10378, __c324, 10)),
+          adGroupId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          targetRoasPointList: S.optional(__S(10319, __c322, 15)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__AdGroupSimulation" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          callDurationSeconds: S.optional(S.String),
+          callDurationSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           callerAreaCode: S.optional(S.String),
           type: S.optional(S.String),
           startCallDateTime: S.optional(S.String),
@@ -35076,7 +35095,7 @@ function __c323(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          durationMillis: S.optional(S.String),
+          durationMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
           title: S.optional(S.String),
           channelId: S.optional(S.String),
@@ -35085,7 +35104,7 @@ function __c323(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           multiClient: S.optional(S.Boolean),
         }),
@@ -35094,9 +35113,9 @@ function __c323(j: number): any {
       return S.suspend(() =>
         S.Struct({
           feedLabel: S.optional(S.String),
-          disapprovedProductsCount: S.optional(S.String),
-          merchant: S.optional(__S(10350, __c323, 14)),
-          productsCount: S.optional(S.String),
+          disapprovedProductsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          merchant: S.optional(__S(10382, __c324, 14)),
+          productsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier:
@@ -35106,7 +35125,7 @@ function __c323(j: number): any {
       return S.suspend(() =>
         S.Struct({
           recommendedTargetRoas: S.optional(S.Number),
-          requiredCampaignBudgetAmountMicros: S.optional(S.String),
+          requiredCampaignBudgetAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier:
@@ -35115,10 +35134,10 @@ function __c323(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          offersCount: S.optional(S.String),
+          offersCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           feedLabel: S.optional(S.String),
-          merchant: S.optional(__S(10350, __c323, 14)),
-          demotedOffersCount: S.optional(S.String),
+          merchant: S.optional(__S(10382, __c324, 14)),
+          demotedOffersCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier:
@@ -35138,14 +35157,14 @@ function __c323(j: number): any {
       return S.suspend(() =>
         S.Struct({
           newStartDate: S.optional(S.String),
-          recommendedNewAmountMicros: S.optional(S.String),
-          currentAmountMicros: S.optional(S.String),
+          recommendedNewAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          currentAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources_Recommendation_CampaignBudget" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          campaignBudget: S.optional(__S(10355, __c323, 19)),
+          campaignBudget: S.optional(__S(10387, __c324, 19)),
           recommendedTargetRoas: S.optional(S.Number),
         }),
       ).annotate({
@@ -35155,7 +35174,7 @@ function __c323(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          estimatedWeeklySearchCount: S.optional(S.String),
+          estimatedWeeklySearchCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           text: S.optional(S.String),
         }),
       ).annotate({
@@ -35163,13 +35182,13 @@ function __c323(j: number): any {
           "GoogleAdsSearchads360V23Resources_RecommendationKeywordRecommendation_SearchTerm",
       });
     case 22:
-      return S.Array(__S(10357, __c323, 21));
+      return S.Array(__S(10389, __c324, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
           keyword: S.optional(__S(3588, __c112, 4)),
-          recommendedCpcBidMicros: S.optional(S.String),
-          searchTerms: S.optional(__S(10358, __c323, 22)),
+          recommendedCpcBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          searchTerms: S.optional(__S(10390, __c324, 22)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Resources_Recommendation_KeywordRecommendation",
@@ -35178,8 +35197,8 @@ function __c323(j: number): any {
       return S.suspend(() =>
         S.Struct({
           feedLabel: S.optional(S.String),
-          merchant: S.optional(__S(10350, __c323, 14)),
-          untargetedOffersCount: S.optional(S.String),
+          merchant: S.optional(__S(10382, __c324, 14)),
+          untargetedOffersCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier:
@@ -35188,7 +35207,7 @@ function __c323(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
-          merchant: S.optional(__S(10350, __c323, 14)),
+          merchant: S.optional(__S(10382, __c324, 14)),
           feedLabel: S.optional(S.String),
         }),
       ).annotate({
@@ -35200,8 +35219,8 @@ function __c323(j: number): any {
     case 27:
       return S.suspend(() =>
         S.Struct({
-          recommendedCustomerSitelinkAssets: S.optional(__S(10362, __c323, 26)),
-          recommendedCampaignSitelinkAssets: S.optional(__S(10362, __c323, 26)),
+          recommendedCustomerSitelinkAssets: S.optional(__S(10394, __c324, 26)),
+          recommendedCampaignSitelinkAssets: S.optional(__S(10394, __c324, 26)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Resources_Recommendation_SitelinkAssetRecommendation",
@@ -35230,7 +35249,7 @@ function __c323(j: number): any {
     case 31:
       return S.suspend(() =>
         S.Struct({
-          keywords: S.optional(__S(10366, __c323, 30)),
+          keywords: S.optional(__S(10398, __c324, 30)),
         }),
       ).annotate({
         identifier:
@@ -35238,13 +35257,13 @@ function __c323(j: number): any {
       });
   }
 }
-function __c324(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           recommendedTargetMultiplier: S.optional(S.Number),
-          averageTargetCpaMicros: S.optional(S.String),
+          averageTargetCpaMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier:
@@ -35257,7 +35276,7 @@ function __c324(j: number): any {
           conversions: S.optional(S.Number),
           impressions: S.optional(S.Number),
           clicks: S.optional(S.Number),
-          costMicros: S.optional(S.String),
+          costMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           conversionsValue: S.optional(S.Number),
         }),
       ).annotate({
@@ -35266,8 +35285,8 @@ function __c324(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          potentialMetrics: S.optional(__S(10369, __c324, 1)),
-          baseMetrics: S.optional(__S(10369, __c324, 1)),
+          potentialMetrics: S.optional(__S(10401, __c325, 1)),
+          baseMetrics: S.optional(__S(10401, __c325, 1)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Resources_Recommendation_RecommendationImpact",
@@ -35275,21 +35294,21 @@ function __c324(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          budgetAmountMicros: S.optional(S.String),
-          impact: S.optional(__S(10370, __c324, 2)),
+          budgetAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          impact: S.optional(__S(10402, __c325, 2)),
         }),
       ).annotate({
         identifier:
           "GoogleAdsSearchads360V23Resources_RecommendationCampaignBudgetRecommendation_CampaignBudgetRecommendationOption",
       });
     case 4:
-      return S.Array(__S(10371, __c324, 3));
+      return S.Array(__S(10403, __c325, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          currentBudgetAmountMicros: S.optional(S.String),
-          budgetOptions: S.optional(__S(10372, __c324, 4)),
-          recommendedBudgetAmountMicros: S.optional(S.String),
+          currentBudgetAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          budgetOptions: S.optional(__S(10404, __c325, 4)),
+          recommendedBudgetAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Resources_Recommendation_CampaignBudgetRecommendation",
@@ -35299,7 +35318,7 @@ function __c324(j: number): any {
         S.Struct({
           feedLabel: S.optional(S.String),
           reason: S.optional(S.String),
-          merchant: S.optional(__S(10350, __c323, 14)),
+          merchant: S.optional(__S(10382, __c324, 14)),
         }),
       ).annotate({
         identifier:
@@ -35309,7 +35328,7 @@ function __c324(j: number): any {
       return S.suspend(() =>
         S.Struct({
           excessCampaignBudget: S.optional(S.String),
-          budgetRecommendation: S.optional(__S(10373, __c324, 5)),
+          budgetRecommendation: S.optional(__S(10405, __c325, 5)),
         }),
       ).annotate({
         identifier:
@@ -35328,7 +35347,7 @@ function __c324(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          recommendedBudgetAmountMicros: S.optional(S.String),
+          recommendedBudgetAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier:
@@ -35337,8 +35356,8 @@ function __c324(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          recommendedCustomerCalloutAssets: S.optional(__S(10362, __c323, 26)),
-          recommendedCampaignCalloutAssets: S.optional(__S(10362, __c323, 26)),
+          recommendedCustomerCalloutAssets: S.optional(__S(10394, __c324, 26)),
+          recommendedCampaignCalloutAssets: S.optional(__S(10394, __c324, 26)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Resources_Recommendation_CalloutAssetRecommendation",
@@ -35346,8 +35365,8 @@ function __c324(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          recommendedTargetCpaMicros: S.optional(S.String),
-          campaignBudget: S.optional(__S(10355, __c323, 19)),
+          recommendedTargetCpaMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          campaignBudget: S.optional(__S(10387, __c324, 19)),
         }),
       ).annotate({
         identifier:
@@ -35367,7 +35386,7 @@ function __c324(j: number): any {
         S.Struct({
           sharedSet: S.optional(S.String),
           recommendedTargetMultiplier: S.optional(S.Number),
-          currentAverageTargetMicros: S.optional(S.String),
+          currentAverageTargetMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Resources_Recommendation_TargetAdjustmentInfo",
@@ -35375,7 +35394,7 @@ function __c324(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          targetAdjustment: S.optional(__S(10381, __c324, 13)),
+          targetAdjustment: S.optional(__S(10413, __c325, 13)),
         }),
       ).annotate({
         identifier:
@@ -35394,22 +35413,22 @@ function __c324(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          targetCpaMicros: S.optional(S.String),
-          impact: S.optional(__S(10370, __c324, 2)),
+          targetCpaMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          impact: S.optional(__S(10402, __c325, 2)),
           goal: S.optional(S.String),
-          requiredCampaignBudgetAmountMicros: S.optional(S.String),
+          requiredCampaignBudgetAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier:
           "GoogleAdsSearchads360V23Resources_RecommendationTargetCpaOptInRecommendation_TargetCpaOptInRecommendationOption",
       });
     case 17:
-      return S.Array(__S(10384, __c324, 16));
+      return S.Array(__S(10416, __c325, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          recommendedTargetCpaMicros: S.optional(S.String),
-          options: S.optional(__S(10385, __c324, 17)),
+          recommendedTargetCpaMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          options: S.optional(__S(10417, __c325, 17)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Resources_Recommendation_TargetCpaOptInRecommendation",
@@ -35417,7 +35436,7 @@ function __c324(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          targetAdjustment: S.optional(__S(10381, __c324, 13)),
+          targetAdjustment: S.optional(__S(10413, __c325, 13)),
           appBiddingGoal: S.optional(S.String),
         }),
       ).annotate({
@@ -35436,10 +35455,10 @@ function __c324(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          suggestedKeywordsCount: S.optional(S.String),
-          requiredCampaignBudgetAmountMicros: S.optional(S.String),
-          campaignKeywordsCount: S.optional(S.String),
-          keyword: S.optional(__S(10366, __c323, 30)),
+          suggestedKeywordsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          requiredCampaignBudgetAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          campaignKeywordsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          keyword: S.optional(__S(10398, __c324, 30)),
           campaignUsesSharedBudget: S.optional(S.Boolean),
         }),
       ).annotate({
@@ -35450,7 +35469,7 @@ function __c324(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ad: S.optional(S.String),
-          demandGenAssetActionItems: S.optional(__S(7712, __c241, 0)),
+          demandGenAssetActionItems: S.optional(__S(7744, __c242, 0)),
           adStrength: S.optional(S.String),
         }),
       ).annotate({
@@ -35460,21 +35479,21 @@ function __c324(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          customerId: S.optional(S.String),
+          customerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           descriptiveName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources_Recommendation_AccountInfo" });
     case 24:
-      return S.Array(__S(10391, __c324, 23));
+      return S.Array(__S(10423, __c325, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
-          topSpendingAccount: S.optional(__S(10392, __c324, 24)),
-          ownerAccount: S.optional(__S(10391, __c324, 23)),
-          userListId: S.optional(S.String),
-          targetingAccountsCount: S.optional(S.String),
+          topSpendingAccount: S.optional(__S(10424, __c325, 24)),
+          ownerAccount: S.optional(__S(10423, __c325, 23)),
+          userListId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          targetingAccountsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           userListName: S.optional(S.String),
-          daysSinceLastRefresh: S.optional(S.String),
+          daysSinceLastRefresh: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier:
@@ -35483,7 +35502,7 @@ function __c324(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          merchantId: S.optional(S.String),
+          merchantId: S.optional(S.BigInt.pipe(T.BigIntString())),
           salesCountryCode: S.optional(S.String),
         }),
       ).annotate({
@@ -35493,77 +35512,77 @@ function __c324(j: number): any {
     case 27:
       return S.suspend(() =>
         S.Struct({
-          shoppingFixDisapprovedProductsRecommendation: S.optional(__S(10351, __c323, 15)),
-          targetRoasOptInRecommendation: S.optional(__S(10352, __c323, 16)),
-          shoppingAddGtinRecommendation: S.optional(__S(10353, __c323, 17)),
-          responsiveSearchAdImproveAdStrengthRecommendation: S.optional(__S(10354, __c323, 18)),
-          setTargetRoasRecommendation: S.optional(__S(10356, __c323, 20)),
-          keywordRecommendation: S.optional(__S(10359, __c323, 23)),
+          shoppingFixDisapprovedProductsRecommendation: S.optional(__S(10383, __c324, 15)),
+          targetRoasOptInRecommendation: S.optional(__S(10384, __c324, 16)),
+          shoppingAddGtinRecommendation: S.optional(__S(10385, __c324, 17)),
+          responsiveSearchAdImproveAdStrengthRecommendation: S.optional(__S(10386, __c324, 18)),
+          setTargetRoasRecommendation: S.optional(__S(10388, __c324, 20)),
+          keywordRecommendation: S.optional(__S(10391, __c324, 23)),
           campaignBudget: S.optional(S.String),
-          shoppingAddColorRecommendation: S.optional(__S(10353, __c323, 17)),
-          shoppingTargetAllOffersRecommendation: S.optional(__S(10360, __c323, 24)),
+          shoppingAddColorRecommendation: S.optional(__S(10385, __c324, 17)),
+          shoppingTargetAllOffersRecommendation: S.optional(__S(10392, __c324, 24)),
           shoppingFixMerchantCenterAccountSuspensionWarningRecommendation: S.optional(
-            __S(10361, __c323, 25),
+            __S(10393, __c324, 25),
           ),
           performanceMaxFinalUrlOptInRecommendation: S.optional(__S(2944, __c92, 0)),
           adGroup: S.optional(S.String),
-          sitelinkAssetRecommendation: S.optional(__S(10363, __c323, 27)),
-          responsiveSearchAdRecommendation: S.optional(__S(10364, __c323, 28)),
-          responsiveSearchAdAssetRecommendation: S.optional(__S(10365, __c323, 29)),
-          customAudienceOptInRecommendation: S.optional(__S(10367, __c323, 31)),
-          raiseTargetCpaBidTooLowRecommendation: S.optional(__S(10368, __c324, 0)),
+          sitelinkAssetRecommendation: S.optional(__S(10395, __c324, 27)),
+          responsiveSearchAdRecommendation: S.optional(__S(10396, __c324, 28)),
+          responsiveSearchAdAssetRecommendation: S.optional(__S(10397, __c324, 29)),
+          customAudienceOptInRecommendation: S.optional(__S(10399, __c324, 31)),
+          raiseTargetCpaBidTooLowRecommendation: S.optional(__S(10400, __c325, 0)),
           optimizeAdRotationRecommendation: S.optional(__S(2944, __c92, 0)),
-          campaignBudgetRecommendation: S.optional(__S(10373, __c324, 5)),
+          campaignBudgetRecommendation: S.optional(__S(10405, __c325, 5)),
           dynamicImageExtensionOptInRecommendation: S.optional(__S(2944, __c92, 0)),
-          shoppingAddProductsToCampaignRecommendation: S.optional(__S(10374, __c324, 6)),
+          shoppingAddProductsToCampaignRecommendation: S.optional(__S(10406, __c325, 6)),
           maximizeConversionValueOptInRecommendation: S.optional(__S(2944, __c92, 0)),
-          moveUnusedBudgetRecommendation: S.optional(__S(10375, __c324, 7)),
+          moveUnusedBudgetRecommendation: S.optional(__S(10407, __c325, 7)),
           performanceMaxOptInRecommendation: S.optional(__S(2944, __c92, 0)),
-          keywordMatchTypeRecommendation: S.optional(__S(10376, __c324, 8)),
-          maximizeConversionsOptInRecommendation: S.optional(__S(10377, __c324, 9)),
-          calloutAssetRecommendation: S.optional(__S(10378, __c324, 10)),
-          forecastingSetTargetCpaRecommendation: S.optional(__S(10379, __c324, 11)),
+          keywordMatchTypeRecommendation: S.optional(__S(10408, __c325, 8)),
+          maximizeConversionsOptInRecommendation: S.optional(__S(10409, __c325, 9)),
+          calloutAssetRecommendation: S.optional(__S(10410, __c325, 10)),
+          forecastingSetTargetCpaRecommendation: S.optional(__S(10411, __c325, 11)),
           upgradeLocalCampaignToPerformanceMaxRecommendation: S.optional(__S(2944, __c92, 0)),
           migrateDynamicSearchAdsCampaignToPerformanceMaxRecommendation: S.optional(
-            __S(10380, __c324, 12),
+            __S(10412, __c325, 12),
           ),
           dismissed: S.optional(S.Boolean),
           enhancedCpcOptInRecommendation: S.optional(__S(2944, __c92, 0)),
-          lowerTargetRoasRecommendation: S.optional(__S(10382, __c324, 14)),
+          lowerTargetRoasRecommendation: S.optional(__S(10414, __c325, 14)),
           leadFormAssetRecommendation: S.optional(__S(2944, __c92, 0)),
-          campaigns: S.optional(__S(7712, __c241, 0)),
+          campaigns: S.optional(__S(7744, __c242, 0)),
           searchPartnersOptInRecommendation: S.optional(__S(2944, __c92, 0)),
-          improvePerformanceMaxAdStrengthRecommendation: S.optional(__S(10383, __c324, 15)),
-          maximizeClicksOptInRecommendation: S.optional(__S(10377, __c324, 9)),
-          impact: S.optional(__S(10370, __c324, 2)),
-          forecastingCampaignBudgetRecommendation: S.optional(__S(10373, __c324, 5)),
-          shoppingAddSizeRecommendation: S.optional(__S(10353, __c323, 17)),
+          improvePerformanceMaxAdStrengthRecommendation: S.optional(__S(10415, __c325, 15)),
+          maximizeClicksOptInRecommendation: S.optional(__S(10409, __c325, 9)),
+          impact: S.optional(__S(10402, __c325, 2)),
+          forecastingCampaignBudgetRecommendation: S.optional(__S(10405, __c325, 5)),
+          shoppingAddSizeRecommendation: S.optional(__S(10385, __c324, 17)),
           type: S.optional(S.String),
-          targetCpaOptInRecommendation: S.optional(__S(10386, __c324, 18)),
-          raiseTargetCpaRecommendation: S.optional(__S(10387, __c324, 19)),
-          marginalRoiCampaignBudgetRecommendation: S.optional(__S(10373, __c324, 5)),
+          targetCpaOptInRecommendation: S.optional(__S(10418, __c325, 18)),
+          raiseTargetCpaRecommendation: S.optional(__S(10419, __c325, 19)),
+          marginalRoiCampaignBudgetRecommendation: S.optional(__S(10405, __c325, 5)),
           callAssetRecommendation: S.optional(__S(2944, __c92, 0)),
-          setTargetCpaRecommendation: S.optional(__S(10379, __c324, 11)),
-          textAdRecommendation: S.optional(__S(10388, __c324, 20)),
+          setTargetCpaRecommendation: S.optional(__S(10411, __c325, 11)),
+          textAdRecommendation: S.optional(__S(10420, __c325, 20)),
           shoppingFixSuspendedMerchantCenterAccountRecommendation: S.optional(
-            __S(10361, __c323, 25),
+            __S(10393, __c324, 25),
           ),
-          forecastingSetTargetRoasRecommendation: S.optional(__S(10356, __c323, 20)),
+          forecastingSetTargetRoasRecommendation: S.optional(__S(10388, __c324, 20)),
           resourceName: S.optional(S.String),
           displayExpansionOptInRecommendation: S.optional(__S(2944, __c92, 0)),
-          shoppingAddMoreIdentifiersRecommendation: S.optional(__S(10353, __c323, 17)),
-          useBroadMatchKeywordRecommendation: S.optional(__S(10389, __c324, 21)),
-          improveDemandGenAdStrengthRecommendation: S.optional(__S(10390, __c324, 22)),
+          shoppingAddMoreIdentifiersRecommendation: S.optional(__S(10385, __c324, 17)),
+          useBroadMatchKeywordRecommendation: S.optional(__S(10421, __c325, 21)),
+          improveDemandGenAdStrengthRecommendation: S.optional(__S(10422, __c325, 22)),
           improveGoogleTagCoverageRecommendation: S.optional(__S(2944, __c92, 0)),
-          refreshCustomerMatchListRecommendation: S.optional(__S(10393, __c324, 25)),
+          refreshCustomerMatchListRecommendation: S.optional(__S(10425, __c325, 25)),
           campaign: S.optional(S.String),
-          shoppingAddAgeGroupRecommendation: S.optional(__S(10353, __c323, 17)),
+          shoppingAddAgeGroupRecommendation: S.optional(__S(10385, __c324, 17)),
           shoppingMigrateRegularShoppingCampaignOffersToPerformanceMaxRecommendation: S.optional(
-            __S(10361, __c323, 25),
+            __S(10393, __c324, 25),
           ),
-          shoppingAddGenderRecommendation: S.optional(__S(10353, __c323, 17)),
+          shoppingAddGenderRecommendation: S.optional(__S(10385, __c324, 17)),
           upgradeSmartShoppingCampaignToPerformanceMaxRecommendation: S.optional(
-            __S(10394, __c324, 26),
+            __S(10426, __c325, 26),
           ),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__Recommendation" });
@@ -35571,7 +35590,7 @@ function __c324(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          ownerCustomerId: S.optional(S.String),
+          ownerCustomerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           campaign: S.optional(S.String),
           label: S.optional(S.String),
         }),
@@ -35581,7 +35600,7 @@ function __c324(j: number): any {
         S.Struct({
           resourceName: S.optional(S.String),
           targetingLocation: S.optional(S.Boolean),
-          countryCriterionId: S.optional(S.String),
+          countryCriterionId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__UserLocationView" });
     case 30:
@@ -35590,17 +35609,17 @@ function __c324(j: number): any {
           attributeName: S.optional(S.String),
           description: S.optional(S.String),
           detail: S.optional(S.String),
-          affectedRegions: S.optional(__S(7712, __c241, 0)),
+          affectedRegions: S.optional(__S(7744, __c242, 0)),
           adsSeverity: S.optional(S.String),
           documentation: S.optional(S.String),
           errorCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources_ShoppingProduct_ProductIssue" });
     case 31:
-      return S.Array(__S(10398, __c324, 30));
+      return S.Array(__S(10430, __c325, 30));
   }
 }
-function __c325(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35608,11 +35627,11 @@ function __c325(j: number): any {
           categoryLevel5: S.optional(S.String),
           categoryLevel4: S.optional(S.String),
           customAttribute0: S.optional(S.String),
-          merchantCenterId: S.optional(S.String),
+          merchantCenterId: S.optional(S.BigInt.pipe(T.BigIntString())),
           categoryLevel2: S.optional(S.String),
           availability: S.optional(S.String),
           campaign: S.optional(S.String),
-          targetCountries: S.optional(__S(7712, __c241, 0)),
+          targetCountries: S.optional(__S(7744, __c242, 0)),
           customAttribute2: S.optional(S.String),
           customAttribute4: S.optional(S.String),
           productImageUri: S.optional(S.String),
@@ -35621,10 +35640,10 @@ function __c325(j: number): any {
           itemId: S.optional(S.String),
           channelExclusivity: S.optional(S.String),
           status: S.optional(S.String),
-          effectiveMaxCpcMicros: S.optional(S.String),
+          effectiveMaxCpcMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           productTypeLevel3: S.optional(S.String),
           categoryLevel3: S.optional(S.String),
-          priceMicros: S.optional(S.String),
+          priceMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           productTypeLevel2: S.optional(S.String),
           currencyCode: S.optional(S.String),
           customAttribute3: S.optional(S.String),
@@ -35632,13 +35651,13 @@ function __c325(j: number): any {
           title: S.optional(S.String),
           feedLabel: S.optional(S.String),
           adGroup: S.optional(S.String),
-          issues: S.optional(__S(10399, __c324, 31)),
+          issues: S.optional(__S(10431, __c325, 31)),
           resourceName: S.optional(S.String),
           productTypeLevel5: S.optional(S.String),
           customAttribute1: S.optional(S.String),
           productTypeLevel1: S.optional(S.String),
           languageCode: S.optional(S.String),
-          multiClientAccountId: S.optional(S.String),
+          multiClientAccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           brand: S.optional(S.String),
           categoryLevel1: S.optional(S.String),
         }),
@@ -35658,7 +35677,7 @@ function __c325(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          qualifyingQuestionId: S.optional(S.String),
+          qualifyingQuestionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           text: S.optional(S.String),
           locale: S.optional(S.String),
         }),
@@ -35677,12 +35696,12 @@ function __c325(j: number): any {
       return S.suspend(() =>
         S.Struct({
           gclid: S.optional(S.String),
-          pageNumber: S.optional(S.String),
-          locationOfPresence: S.optional(__S(10403, __c325, 3)),
+          pageNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
+          locationOfPresence: S.optional(__S(10435, __c326, 3)),
           keywordInfo: S.optional(__S(3588, __c112, 4)),
           campaignLocationTarget: S.optional(S.String),
           keyword: S.optional(S.String),
-          areaOfInterest: S.optional(__S(10403, __c325, 3)),
+          areaOfInterest: S.optional(__S(10435, __c326, 3)),
           adGroupAd: S.optional(S.String),
           userList: S.optional(S.String),
           resourceName: S.optional(S.String),
@@ -35693,10 +35712,10 @@ function __c325(j: number): any {
         S.Struct({
           androidPrivacyInteractionDate: S.optional(S.String),
           androidPrivacyInteractionType: S.optional(S.String),
-          campaignId: S.optional(S.String),
+          campaignId: S.optional(S.BigInt.pipe(T.BigIntString())),
           androidPrivacyNetworkType: S.optional(S.String),
           resourceName: S.optional(S.String),
-          adGroupId: S.optional(S.String),
+          adGroupId: S.optional(S.BigInt.pipe(T.BigIntString())),
           sharedAdGroupKey: S.optional(S.String),
         }),
       ).annotate({
@@ -35705,7 +35724,7 @@ function __c325(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          campaignId: S.optional(S.String),
+          campaignId: S.optional(S.BigInt.pipe(T.BigIntString())),
           androidPrivacyInteractionType: S.optional(S.String),
           sharedNetworkTypeKey: S.optional(S.String),
           androidPrivacyInteractionDate: S.optional(S.String),
@@ -35743,11 +35762,11 @@ function __c325(j: number): any {
           startTimeType: S.optional(S.String),
           paymentsAccount: S.optional(S.String),
           status: S.optional(S.String),
-          paymentsAccountInfo: S.optional(__S(10408, __c325, 8)),
+          paymentsAccountInfo: S.optional(__S(10440, __c326, 8)),
           endTimeType: S.optional(S.String),
           endDateTime: S.optional(S.String),
           startDateTime: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__BillingSetup" });
@@ -35756,8 +35775,8 @@ function __c325(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           resourceName: S.optional(S.String),
-          availabilities: S.optional(__S(10242, __c320, 2)),
-          id: S.optional(S.String),
+          availabilities: S.optional(__S(10274, __c321, 2)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           launchedToAll: S.optional(S.Boolean),
           parent: S.optional(S.String),
         }),
@@ -35805,7 +35824,7 @@ function __c325(j: number): any {
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__Fellowship" });
     case 15:
-      return S.Array(__S(10414, __c325, 14));
+      return S.Array(__S(10446, __c326, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -35815,27 +35834,27 @@ function __c325(j: number): any {
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__UniversityDegree" });
     case 17:
-      return S.Array(__S(10416, __c325, 16));
+      return S.Array(__S(10448, __c326, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
           creationDateTime: S.optional(S.String),
-          fellowships: S.optional(__S(10415, __c325, 15)),
+          fellowships: S.optional(__S(10447, __c326, 15)),
           emailAddress: S.optional(S.String),
-          residencies: S.optional(__S(10415, __c325, 15)),
+          residencies: S.optional(__S(10447, __c326, 15)),
           status: S.optional(S.String),
           type: S.optional(S.String),
           firstName: S.optional(S.String),
           nationalProviderIdNumber: S.optional(S.String),
           jobTitle: S.optional(S.String),
-          languagesSpoken: S.optional(__S(7712, __c241, 0)),
+          languagesSpoken: S.optional(__S(7744, __c242, 0)),
           yearStartedPracticing: S.optional(S.Number),
           middleName: S.optional(S.String),
           resourceName: S.optional(S.String),
-          universityDegrees: S.optional(__S(10417, __c325, 17)),
+          universityDegrees: S.optional(__S(10449, __c326, 17)),
           lastName: S.optional(S.String),
-          categoryIds: S.optional(__S(7712, __c241, 0)),
-          id: S.optional(S.String),
+          categoryIds: S.optional(__S(7744, __c242, 0)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__LocalServicesEmployee" });
     case 19:
@@ -35844,7 +35863,7 @@ function __c325(j: number): any {
           creationDateTime: S.optional(S.String),
           proposalType: S.optional(S.String),
           accountBudgetProposal: S.optional(S.String),
-          spendingLimitMicros: S.optional(S.String),
+          spendingLimitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           endDateTime: S.optional(S.String),
           purchaseOrderNumber: S.optional(S.String),
           name: S.optional(S.String),
@@ -35865,20 +35884,20 @@ function __c325(j: number): any {
           adjustedSpendingLimitType: S.optional(S.String),
           billingSetup: S.optional(S.String),
           name: S.optional(S.String),
-          id: S.optional(S.String),
-          totalAdjustmentsMicros: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalAdjustmentsMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           proposedSpendingLimitType: S.optional(S.String),
           purchaseOrderNumber: S.optional(S.String),
           approvedEndDateTime: S.optional(S.String),
-          approvedSpendingLimitMicros: S.optional(S.String),
+          approvedSpendingLimitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           proposedEndTimeType: S.optional(S.String),
           resourceName: S.optional(S.String),
           approvedSpendingLimitType: S.optional(S.String),
           notes: S.optional(S.String),
-          pendingProposal: S.optional(__S(10419, __c325, 19)),
-          proposedSpendingLimitMicros: S.optional(S.String),
-          adjustedSpendingLimitMicros: S.optional(S.String),
-          amountServedMicros: S.optional(S.String),
+          pendingProposal: S.optional(__S(10451, __c326, 19)),
+          proposedSpendingLimitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          adjustedSpendingLimitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          amountServedMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           proposedStartDateTime: S.optional(S.String),
           status: S.optional(S.String),
         }),
@@ -35908,48 +35927,48 @@ function __c325(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          interactions: S.optional(S.String),
-          requiredCpcBidCeilingMicros: S.optional(S.String),
+          interactions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          requiredCpcBidCeilingMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           biddableConversionsValue: S.optional(S.Number),
           biddableConversions: S.optional(S.Number),
-          impressions: S.optional(S.String),
-          topSlotImpressions: S.optional(S.String),
-          costMicros: S.optional(S.String),
-          budgetAmountMicros: S.optional(S.String),
-          clicks: S.optional(S.String),
+          impressions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          topSlotImpressions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          costMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          budgetAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          clicks: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__BudgetSimulationPoint" });
     case 24:
-      return S.Array(__S(10423, __c325, 23));
+      return S.Array(__S(10455, __c326, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
-          points: S.optional(__S(10424, __c325, 24)),
+          points: S.optional(__S(10456, __c326, 24)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__BudgetSimulationPointList" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          requiredCpcBidCeilingMicros: S.optional(S.String),
-          targetImpressionShareMicros: S.optional(S.String),
-          topSlotImpressions: S.optional(S.String),
-          costMicros: S.optional(S.String),
+          requiredCpcBidCeilingMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          targetImpressionShareMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          topSlotImpressions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          costMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           biddableConversions: S.optional(S.Number),
           biddableConversionsValue: S.optional(S.Number),
-          impressions: S.optional(S.String),
-          clicks: S.optional(S.String),
-          requiredBudgetAmountMicros: S.optional(S.String),
-          absoluteTopImpressions: S.optional(S.String),
+          impressions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          clicks: S.optional(S.BigInt.pipe(T.BigIntString())),
+          requiredBudgetAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          absoluteTopImpressions: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Common__TargetImpressionShareSimulationPoint",
       });
     case 27:
-      return S.Array(__S(10426, __c325, 26));
+      return S.Array(__S(10458, __c326, 26));
     case 28:
       return S.suspend(() =>
         S.Struct({
-          points: S.optional(__S(10427, __c325, 27)),
+          points: S.optional(__S(10459, __c326, 27)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Common__TargetImpressionShareSimulationPointList",
@@ -35958,14 +35977,14 @@ function __c325(j: number): any {
       return S.suspend(() =>
         S.Struct({
           endDate: S.optional(S.String),
-          budgetPointList: S.optional(__S(10425, __c325, 25)),
+          budgetPointList: S.optional(__S(10457, __c326, 25)),
           startDate: S.optional(S.String),
-          targetRoasPointList: S.optional(__S(10287, __c321, 15)),
-          cpcBidPointList: S.optional(__S(10338, __c323, 2)),
-          targetImpressionSharePointList: S.optional(__S(10428, __c325, 28)),
+          targetRoasPointList: S.optional(__S(10319, __c322, 15)),
+          cpcBidPointList: S.optional(__S(10370, __c324, 2)),
+          targetImpressionSharePointList: S.optional(__S(10460, __c326, 28)),
           type: S.optional(S.String),
-          campaignId: S.optional(S.String),
-          targetCpaPointList: S.optional(__S(10284, __c321, 12)),
+          campaignId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          targetCpaPointList: S.optional(__S(10316, __c322, 12)),
           resourceName: S.optional(S.String),
           modificationMethod: S.optional(S.String),
         }),
@@ -35973,12 +35992,12 @@ function __c325(j: number): any {
     case 30:
       return S.suspend(() =>
         S.Struct({
-          cpcBidMicros: S.optional(S.String),
+          cpcBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           keywordPlanAdGroup: S.optional(S.String),
           text: S.optional(S.String),
           negative: S.optional(S.Boolean),
           matchType: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__KeywordPlanAdGroupKeyword" });
@@ -35986,14 +36005,14 @@ function __c325(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          ownerCustomerId: S.optional(S.String),
+          ownerCustomerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           label: S.optional(S.String),
           adGroup: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__AdGroupEffectiveLabel" });
   }
 }
-function __c326(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36005,217 +36024,217 @@ function __c326(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          incomeRangeView: S.optional(__S(8544, __c267, 0)),
-          mobileDeviceConstant: S.optional(__S(10211, __c319, 3)),
-          travelActivityGroupView: S.optional(__S(8544, __c267, 0)),
-          campaignBudget: S.optional(__S(4384, __c137, 0)),
-          customConversionGoal: S.optional(__S(4864, __c152, 0)),
-          conversionValueRuleSet: S.optional(__S(4832, __c151, 0)),
-          locationView: S.optional(__S(8544, __c267, 0)),
-          dataLink: S.optional(__S(10213, __c319, 5)),
+          incomeRangeView: S.optional(__S(8576, __c268, 0)),
+          mobileDeviceConstant: S.optional(__S(10243, __c320, 3)),
+          travelActivityGroupView: S.optional(__S(8576, __c268, 0)),
+          campaignBudget: S.optional(__S(4416, __c138, 0)),
+          customConversionGoal: S.optional(__S(4896, __c153, 0)),
+          conversionValueRuleSet: S.optional(__S(4864, __c152, 0)),
+          locationView: S.optional(__S(8576, __c268, 0)),
+          dataLink: S.optional(__S(10245, __c320, 5)),
           assetSetAsset: S.optional(__S(4064, __c127, 0)),
-          campaignSearchTermView: S.optional(__S(10214, __c319, 6)),
-          offlineUserDataJob: S.optional(__S(10219, __c319, 11)),
-          customerClientLink: S.optional(__S(9056, __c283, 0)),
-          adGroupLabel: S.optional(__S(5696, __c178, 0)),
-          smartCampaignSearchTermView: S.optional(__S(10220, __c319, 12)),
-          campaignBidModifier: S.optional(__S(4352, __c136, 0)),
-          biddingSeasonalityAdjustment: S.optional(__S(4192, __c131, 0)),
-          campaignCriterion: S.optional(__S(4457, __c139, 9)),
+          campaignSearchTermView: S.optional(__S(10246, __c320, 6)),
+          offlineUserDataJob: S.optional(__S(10251, __c320, 11)),
+          customerClientLink: S.optional(__S(9088, __c284, 0)),
+          adGroupLabel: S.optional(__S(5728, __c179, 0)),
+          smartCampaignSearchTermView: S.optional(__S(10252, __c320, 12)),
+          campaignBidModifier: S.optional(__S(4384, __c137, 0)),
+          biddingSeasonalityAdjustment: S.optional(__S(4224, __c132, 0)),
+          campaignCriterion: S.optional(__S(4489, __c140, 9)),
           adGroupAsset: S.optional(__S(3264, __c102, 0)),
-          displayKeywordView: S.optional(__S(8544, __c267, 0)),
-          localServicesLead: S.optional(__S(10224, __c319, 16)),
-          campaignConversionGoal: S.optional(__S(6400, __c200, 0)),
-          currencyConstant: S.optional(__S(10225, __c319, 17)),
-          offlineConversionUploadConversionActionSummary: S.optional(__S(10231, __c319, 23)),
-          assetSet: S.optional(__S(4110, __c128, 14)),
-          assetGroupTopCombinationView: S.optional(__S(10236, __c319, 28)),
-          adGroupCriterionEffectiveLabel: S.optional(__S(10237, __c319, 29)),
-          userInterest: S.optional(__S(10243, __c320, 3)),
-          smartCampaignSetting: S.optional(__S(10246, __c320, 6)),
-          adGroupAdAssetCombinationView: S.optional(__S(10247, __c320, 7)),
-          conversion: S.optional(__S(10248, __c320, 8)),
-          assetSetTypeView: S.optional(__S(10249, __c320, 9)),
-          userListCustomerType: S.optional(__S(9856, __c308, 0)),
-          searchTermView: S.optional(__S(10250, __c320, 10)),
-          metrics: S.optional(__S(10253, __c320, 13)),
-          goal: S.optional(__S(9601, __c300, 1)),
-          campaignSearchTermInsight: S.optional(__S(10254, __c320, 14)),
-          campaignDraft: S.optional(__S(4512, __c141, 0)),
-          keywordThemeConstant: S.optional(__S(10255, __c320, 15)),
-          productLink: S.optional(__S(10259, __c320, 19)),
-          landingPageView: S.optional(__S(10260, __c320, 20)),
-          adGroupAudienceView: S.optional(__S(8544, __c267, 0)),
-          campaignGroup: S.optional(__S(4544, __c142, 0)),
-          customerManagerLink: S.optional(__S(9280, __c290, 0)),
-          thirdPartyAppAnalyticsLink: S.optional(__S(10261, __c320, 21)),
-          customerCustomizer: S.optional(__S(4928, __c154, 0)),
-          combinedAudience: S.optional(__S(10262, __c320, 22)),
-          detailContentSuitabilityPlacementView: S.optional(__S(10263, __c320, 23)),
-          keywordPlanCampaignKeyword: S.optional(__S(10264, __c320, 24)),
-          webpageView: S.optional(__S(8544, __c267, 0)),
-          conversionValueRule: S.optional(__S(4808, __c150, 8)),
-          lifeEvent: S.optional(__S(10265, __c320, 25)),
-          performanceMaxPlacementView: S.optional(__S(10266, __c320, 26)),
+          displayKeywordView: S.optional(__S(8576, __c268, 0)),
+          localServicesLead: S.optional(__S(10256, __c320, 16)),
+          campaignConversionGoal: S.optional(__S(6432, __c201, 0)),
+          currencyConstant: S.optional(__S(10257, __c320, 17)),
+          offlineConversionUploadConversionActionSummary: S.optional(__S(10263, __c320, 23)),
+          assetSet: S.optional(__S(4142, __c129, 14)),
+          assetGroupTopCombinationView: S.optional(__S(10268, __c320, 28)),
+          adGroupCriterionEffectiveLabel: S.optional(__S(10269, __c320, 29)),
+          userInterest: S.optional(__S(10275, __c321, 3)),
+          smartCampaignSetting: S.optional(__S(10278, __c321, 6)),
+          adGroupAdAssetCombinationView: S.optional(__S(10279, __c321, 7)),
+          conversion: S.optional(__S(10280, __c321, 8)),
+          assetSetTypeView: S.optional(__S(10281, __c321, 9)),
+          userListCustomerType: S.optional(__S(9888, __c309, 0)),
+          searchTermView: S.optional(__S(10282, __c321, 10)),
+          metrics: S.optional(__S(10285, __c321, 13)),
+          goal: S.optional(__S(9633, __c301, 1)),
+          campaignSearchTermInsight: S.optional(__S(10286, __c321, 14)),
+          campaignDraft: S.optional(__S(4544, __c142, 0)),
+          keywordThemeConstant: S.optional(__S(10287, __c321, 15)),
+          productLink: S.optional(__S(10291, __c321, 19)),
+          landingPageView: S.optional(__S(10292, __c321, 20)),
+          adGroupAudienceView: S.optional(__S(8576, __c268, 0)),
+          campaignGroup: S.optional(__S(4576, __c143, 0)),
+          customerManagerLink: S.optional(__S(9312, __c291, 0)),
+          thirdPartyAppAnalyticsLink: S.optional(__S(10293, __c321, 21)),
+          customerCustomizer: S.optional(__S(4960, __c155, 0)),
+          combinedAudience: S.optional(__S(10294, __c321, 22)),
+          detailContentSuitabilityPlacementView: S.optional(__S(10295, __c321, 23)),
+          keywordPlanCampaignKeyword: S.optional(__S(10296, __c321, 24)),
+          webpageView: S.optional(__S(8576, __c268, 0)),
+          conversionValueRule: S.optional(__S(4840, __c151, 8)),
+          lifeEvent: S.optional(__S(10297, __c321, 25)),
+          performanceMaxPlacementView: S.optional(__S(10298, __c321, 26)),
           adParameter: S.optional(__S(3840, __c120, 0)),
-          biddingDataExclusion: S.optional(__S(4160, __c130, 0)),
-          geographicView: S.optional(__S(10267, __c320, 27)),
-          sharedSet: S.optional(__S(5152, __c161, 0)),
-          productCategoryConstant: S.optional(__S(10270, __c320, 30)),
-          managedPlacementView: S.optional(__S(8544, __c267, 0)),
-          shoppingPerformanceView: S.optional(__S(8544, __c267, 0)),
-          aiMaxSearchTermAdCombinationView: S.optional(__S(10271, __c320, 31)),
-          changeEvent: S.optional(__S(10273, __c321, 1)),
+          biddingDataExclusion: S.optional(__S(4192, __c131, 0)),
+          geographicView: S.optional(__S(10299, __c321, 27)),
+          sharedSet: S.optional(__S(5184, __c162, 0)),
+          productCategoryConstant: S.optional(__S(10302, __c321, 30)),
+          managedPlacementView: S.optional(__S(8576, __c268, 0)),
+          shoppingPerformanceView: S.optional(__S(8576, __c268, 0)),
+          aiMaxSearchTermAdCombinationView: S.optional(__S(10303, __c321, 31)),
+          changeEvent: S.optional(__S(10305, __c322, 1)),
           adGroupCriterion: S.optional(__S(3653, __c114, 5)),
-          campaign: S.optional(__S(4615, __c144, 7)),
-          locationInterestView: S.optional(__S(8544, __c267, 0)),
-          operatingSystemVersionConstant: S.optional(__S(10274, __c321, 2)),
+          campaign: S.optional(__S(4647, __c145, 7)),
+          locationInterestView: S.optional(__S(8576, __c268, 0)),
+          operatingSystemVersionConstant: S.optional(__S(10306, __c322, 2)),
           adGroupCriterionCustomizer: S.optional(__S(3712, __c116, 0)),
-          segments: S.optional(__S(10277, __c321, 5)),
-          languageConstant: S.optional(__S(10278, __c321, 6)),
-          androidPrivacySharedKeyGoogleCampaign: S.optional(__S(10279, __c321, 7)),
-          offlineConversionUploadClientSummary: S.optional(__S(10280, __c321, 8)),
-          hotelReconciliation: S.optional(__S(10281, __c321, 9)),
-          parentalStatusView: S.optional(__S(8544, __c267, 0)),
-          label: S.optional(__S(5057, __c158, 1)),
-          biddingStrategySimulation: S.optional(__S(10288, __c321, 16)),
-          mediaFile: S.optional(__S(10293, __c321, 21)),
-          customerLabel: S.optional(__S(7136, __c223, 0)),
+          segments: S.optional(__S(10309, __c322, 5)),
+          languageConstant: S.optional(__S(10310, __c322, 6)),
+          androidPrivacySharedKeyGoogleCampaign: S.optional(__S(10311, __c322, 7)),
+          offlineConversionUploadClientSummary: S.optional(__S(10312, __c322, 8)),
+          hotelReconciliation: S.optional(__S(10313, __c322, 9)),
+          parentalStatusView: S.optional(__S(8576, __c268, 0)),
+          label: S.optional(__S(5089, __c159, 1)),
+          biddingStrategySimulation: S.optional(__S(10320, __c322, 16)),
+          mediaFile: S.optional(__S(10325, __c322, 21)),
+          customerLabel: S.optional(__S(7168, __c224, 0)),
           adGroupCustomizer: S.optional(__S(3744, __c117, 0)),
-          campaignSharedSet: S.optional(__S(4640, __c145, 0)),
-          localServicesLeadConversation: S.optional(__S(10296, __c321, 24)),
-          productLinkInvitation: S.optional(__S(10297, __c321, 25)),
-          leadFormSubmissionData: S.optional(__S(10302, __c321, 30)),
-          carrierConstant: S.optional(__S(10303, __c321, 31)),
-          searchAds360Campaign: S.optional(__S(5088, __c159, 0)),
-          customColumns: S.optional(__S(10252, __c320, 12)),
-          accessibleBiddingStrategy: S.optional(__S(10307, __c322, 3)),
-          campaignAsset: S.optional(__S(4288, __c134, 0)),
-          groupContentSuitabilityPlacementView: S.optional(__S(10308, __c322, 4)),
-          campaignAssetSet: S.optional(__S(4320, __c135, 0)),
-          experimentArm: S.optional(__S(5028, __c157, 4)),
-          sharedCriterion: S.optional(__S(5122, __c160, 2)),
-          customizerAttribute: S.optional(__S(4992, __c156, 0)),
-          mobileAppCategoryConstant: S.optional(__S(10309, __c322, 5)),
-          adGroupAdEffectiveLabel: S.optional(__S(10310, __c322, 6)),
-          audience: S.optional(__S(4144, __c129, 16)),
+          campaignSharedSet: S.optional(__S(4672, __c146, 0)),
+          localServicesLeadConversation: S.optional(__S(10328, __c322, 24)),
+          productLinkInvitation: S.optional(__S(10329, __c322, 25)),
+          leadFormSubmissionData: S.optional(__S(10334, __c322, 30)),
+          carrierConstant: S.optional(__S(10335, __c322, 31)),
+          searchAds360Campaign: S.optional(__S(5120, __c160, 0)),
+          customColumns: S.optional(__S(10284, __c321, 12)),
+          accessibleBiddingStrategy: S.optional(__S(10339, __c323, 3)),
+          campaignAsset: S.optional(__S(4320, __c135, 0)),
+          groupContentSuitabilityPlacementView: S.optional(__S(10340, __c323, 4)),
+          campaignAssetSet: S.optional(__S(4352, __c136, 0)),
+          experimentArm: S.optional(__S(5060, __c158, 4)),
+          sharedCriterion: S.optional(__S(5154, __c161, 2)),
+          customizerAttribute: S.optional(__S(5024, __c157, 0)),
+          mobileAppCategoryConstant: S.optional(__S(10341, __c323, 5)),
+          adGroupAdEffectiveLabel: S.optional(__S(10342, __c323, 6)),
+          audience: S.optional(__S(4176, __c130, 16)),
           assetGroupListingGroupFilter: S.optional(__S(3878, __c121, 6)),
-          batchJob: S.optional(__S(7873, __c246, 1)),
-          keywordPlan: S.optional(__S(10312, __c322, 8)),
-          changeStatus: S.optional(__S(10313, __c322, 9)),
-          targetingExpansionView: S.optional(__S(8544, __c267, 0)),
-          conversionCustomVariable: S.optional(__S(4737, __c148, 1)),
-          visit: S.optional(__S(10314, __c322, 10)),
-          hotelPerformanceView: S.optional(__S(8544, __c267, 0)),
-          productGroupView: S.optional(__S(8544, __c267, 0)),
+          batchJob: S.optional(__S(7905, __c247, 1)),
+          keywordPlan: S.optional(__S(10344, __c323, 8)),
+          changeStatus: S.optional(__S(10345, __c323, 9)),
+          targetingExpansionView: S.optional(__S(8576, __c268, 0)),
+          conversionCustomVariable: S.optional(__S(4769, __c149, 1)),
+          visit: S.optional(__S(10346, __c323, 10)),
+          hotelPerformanceView: S.optional(__S(8576, __c268, 0)),
+          productGroupView: S.optional(__S(8576, __c268, 0)),
           asset: S.optional(__S(4056, __c126, 24)),
-          localServicesVerificationArtifact: S.optional(__S(10322, __c322, 18)),
-          recommendationSubscription: S.optional(__S(5184, __c162, 0)),
-          perStoreView: S.optional(__S(10323, __c322, 19)),
-          accountLink: S.optional(__S(10325, __c322, 21)),
-          topicConstant: S.optional(__S(10326, __c322, 22)),
-          assetGroupProductGroupView: S.optional(__S(10327, __c322, 23)),
-          geoTargetConstant: S.optional(__S(10496, __c328, 0)),
-          expandedLandingPageView: S.optional(__S(10328, __c322, 24)),
-          customAudience: S.optional(__S(8866, __c277, 2)),
-          topicView: S.optional(__S(8544, __c267, 0)),
-          campaignCustomizer: S.optional(__S(4480, __c140, 0)),
-          campaignGoalConfig: S.optional(__S(6595, __c206, 3)),
-          customInterest: S.optional(__S(9410, __c294, 2)),
-          accountBudgetProposal: S.optional(__S(10329, __c322, 25)),
-          keywordPlanAdGroup: S.optional(__S(10330, __c322, 26)),
-          searchAds360BiddingStrategy: S.optional(__S(5216, __c163, 0)),
-          customerUserAccess: S.optional(__S(10331, __c322, 27)),
-          customer: S.optional(__S(7380, __c230, 20)),
-          keywordView: S.optional(__S(8544, __c267, 0)),
-          campaignLabel: S.optional(__S(6688, __c209, 0)),
-          customerUserAccessInvitation: S.optional(__S(10332, __c322, 28)),
-          adGroupCriterionLabel: S.optional(__S(5600, __c175, 0)),
-          genderView: S.optional(__S(8544, __c267, 0)),
-          experiment: S.optional(__S(7298, __c228, 2)),
-          keywordPlanCampaign: S.optional(__S(10334, __c322, 30)),
-          adScheduleView: S.optional(__S(8544, __c267, 0)),
-          customerClient: S.optional(__S(10335, __c322, 31)),
-          adGroupCriterionSimulation: S.optional(__S(10342, __c323, 6)),
+          localServicesVerificationArtifact: S.optional(__S(10354, __c323, 18)),
+          recommendationSubscription: S.optional(__S(5216, __c163, 0)),
+          perStoreView: S.optional(__S(10355, __c323, 19)),
+          accountLink: S.optional(__S(10357, __c323, 21)),
+          topicConstant: S.optional(__S(10358, __c323, 22)),
+          assetGroupProductGroupView: S.optional(__S(10359, __c323, 23)),
+          geoTargetConstant: S.optional(__S(10528, __c329, 0)),
+          expandedLandingPageView: S.optional(__S(10360, __c323, 24)),
+          customAudience: S.optional(__S(8898, __c278, 2)),
+          topicView: S.optional(__S(8576, __c268, 0)),
+          campaignCustomizer: S.optional(__S(4512, __c141, 0)),
+          campaignGoalConfig: S.optional(__S(6627, __c207, 3)),
+          customInterest: S.optional(__S(9442, __c295, 2)),
+          accountBudgetProposal: S.optional(__S(10361, __c323, 25)),
+          keywordPlanAdGroup: S.optional(__S(10362, __c323, 26)),
+          searchAds360BiddingStrategy: S.optional(__S(5248, __c164, 0)),
+          customerUserAccess: S.optional(__S(10363, __c323, 27)),
+          customer: S.optional(__S(7412, __c231, 20)),
+          keywordView: S.optional(__S(8576, __c268, 0)),
+          campaignLabel: S.optional(__S(6720, __c210, 0)),
+          customerUserAccessInvitation: S.optional(__S(10364, __c323, 28)),
+          adGroupCriterionLabel: S.optional(__S(5632, __c176, 0)),
+          genderView: S.optional(__S(8576, __c268, 0)),
+          experiment: S.optional(__S(7330, __c229, 2)),
+          keywordPlanCampaign: S.optional(__S(10366, __c323, 30)),
+          adScheduleView: S.optional(__S(8576, __c268, 0)),
+          customerClient: S.optional(__S(10367, __c323, 31)),
+          adGroupCriterionSimulation: S.optional(__S(10374, __c324, 6)),
           assetGroupSignal: S.optional(__S(3936, __c123, 0)),
-          customerSearchTermInsight: S.optional(__S(10343, __c323, 7)),
-          biddingStrategy: S.optional(__S(4256, __c133, 0)),
-          adGroupSimulation: S.optional(__S(10347, __c323, 11)),
-          hotelGroupView: S.optional(__S(8544, __c267, 0)),
-          travelActivityPerformanceView: S.optional(__S(8544, __c267, 0)),
-          campaignLifecycleGoal: S.optional(__S(8641, __c270, 1)),
-          callView: S.optional(__S(10348, __c323, 12)),
-          video: S.optional(__S(10349, __c323, 13)),
-          recommendation: S.optional(__S(10395, __c324, 27)),
-          campaignAudienceView: S.optional(__S(8544, __c267, 0)),
-          cartDataSalesView: S.optional(__S(8544, __c267, 0)),
+          customerSearchTermInsight: S.optional(__S(10375, __c324, 7)),
+          biddingStrategy: S.optional(__S(4288, __c134, 0)),
+          adGroupSimulation: S.optional(__S(10379, __c324, 11)),
+          hotelGroupView: S.optional(__S(8576, __c268, 0)),
+          travelActivityPerformanceView: S.optional(__S(8576, __c268, 0)),
+          campaignLifecycleGoal: S.optional(__S(8673, __c271, 1)),
+          callView: S.optional(__S(10380, __c324, 12)),
+          video: S.optional(__S(10381, __c324, 13)),
+          recommendation: S.optional(__S(10427, __c325, 27)),
+          campaignAudienceView: S.optional(__S(8576, __c268, 0)),
+          cartDataSalesView: S.optional(__S(8576, __c268, 0)),
           adGroup: S.optional(__S(3813, __c119, 5)),
           adGroupBidModifier: S.optional(__S(3332, __c104, 4)),
-          campaignEffectiveLabel: S.optional(__S(10396, __c324, 28)),
-          conversionGoalCampaignConfig: S.optional(__S(4768, __c149, 0)),
+          campaignEffectiveLabel: S.optional(__S(10428, __c325, 28)),
+          conversionGoalCampaignConfig: S.optional(__S(4800, __c150, 0)),
           adGroupAd: S.optional(__S(3201, __c100, 1)),
-          matchedLocationInterestView: S.optional(__S(8544, __c267, 0)),
-          userLocationView: S.optional(__S(10397, __c324, 29)),
-          shoppingProduct: S.optional(__S(10400, __c325, 0)),
-          detailPlacementView: S.optional(__S(10401, __c325, 1)),
-          qualifyingQuestion: S.optional(__S(10402, __c325, 2)),
-          customerAsset: S.optional(__S(4896, __c153, 0)),
-          assetGroup: S.optional(__S(5956, __c186, 4)),
-          clickView: S.optional(__S(10404, __c325, 4)),
-          androidPrivacySharedKeyGoogleAdGroup: S.optional(__S(10405, __c325, 5)),
-          androidPrivacySharedKeyGoogleNetworkType: S.optional(__S(10406, __c325, 6)),
-          ageRangeView: S.optional(__S(8544, __c267, 0)),
-          customerAssetSet: S.optional(__S(8992, __c281, 0)),
-          groupPlacementView: S.optional(__S(10407, __c325, 7)),
-          billingSetup: S.optional(__S(10409, __c325, 9)),
-          detailedDemographic: S.optional(__S(10410, __c325, 10)),
-          finalUrlExpansionAssetView: S.optional(__S(10411, __c325, 11)),
-          paidOrganicSearchTermView: S.optional(__S(10412, __c325, 12)),
-          dynamicSearchAdsSearchTermView: S.optional(__S(10413, __c325, 13)),
-          conversionAction: S.optional(__S(4710, __c147, 6)),
-          localServicesEmployee: S.optional(__S(10418, __c325, 18)),
-          adGroupAdLabel: S.optional(__S(5312, __c166, 0)),
-          assetGroupAsset: S.optional(__S(5856, __c183, 0)),
-          userList: S.optional(__S(7670, __c239, 22)),
-          contentCriterionView: S.optional(__S(8544, __c267, 0)),
-          customerLifecycleGoal: S.optional(__S(9120, __c285, 0)),
-          accountBudget: S.optional(__S(10420, __c325, 20)),
-          customerConversionGoal: S.optional(__S(7040, __c220, 0)),
-          customerNegativeCriterion: S.optional(__S(4960, __c155, 0)),
-          remarketingAction: S.optional(__S(7456, __c233, 0)),
-          distanceView: S.optional(__S(10421, __c325, 21)),
-          adGroupAdAssetView: S.optional(__S(10422, __c325, 22)),
-          campaignSimulation: S.optional(__S(10429, __c325, 29)),
+          matchedLocationInterestView: S.optional(__S(8576, __c268, 0)),
+          userLocationView: S.optional(__S(10429, __c325, 29)),
+          shoppingProduct: S.optional(__S(10432, __c326, 0)),
+          detailPlacementView: S.optional(__S(10433, __c326, 1)),
+          qualifyingQuestion: S.optional(__S(10434, __c326, 2)),
+          customerAsset: S.optional(__S(4928, __c154, 0)),
+          assetGroup: S.optional(__S(5988, __c187, 4)),
+          clickView: S.optional(__S(10436, __c326, 4)),
+          androidPrivacySharedKeyGoogleAdGroup: S.optional(__S(10437, __c326, 5)),
+          androidPrivacySharedKeyGoogleNetworkType: S.optional(__S(10438, __c326, 6)),
+          ageRangeView: S.optional(__S(8576, __c268, 0)),
+          customerAssetSet: S.optional(__S(9024, __c282, 0)),
+          groupPlacementView: S.optional(__S(10439, __c326, 7)),
+          billingSetup: S.optional(__S(10441, __c326, 9)),
+          detailedDemographic: S.optional(__S(10442, __c326, 10)),
+          finalUrlExpansionAssetView: S.optional(__S(10443, __c326, 11)),
+          paidOrganicSearchTermView: S.optional(__S(10444, __c326, 12)),
+          dynamicSearchAdsSearchTermView: S.optional(__S(10445, __c326, 13)),
+          conversionAction: S.optional(__S(4742, __c148, 6)),
+          localServicesEmployee: S.optional(__S(10450, __c326, 18)),
+          adGroupAdLabel: S.optional(__S(5344, __c167, 0)),
+          assetGroupAsset: S.optional(__S(5888, __c184, 0)),
+          userList: S.optional(__S(7702, __c240, 22)),
+          contentCriterionView: S.optional(__S(8576, __c268, 0)),
+          customerLifecycleGoal: S.optional(__S(9152, __c286, 0)),
+          accountBudget: S.optional(__S(10452, __c326, 20)),
+          customerConversionGoal: S.optional(__S(7072, __c221, 0)),
+          customerNegativeCriterion: S.optional(__S(4992, __c156, 0)),
+          remarketingAction: S.optional(__S(7488, __c234, 0)),
+          distanceView: S.optional(__S(10453, __c326, 21)),
+          adGroupAdAssetView: S.optional(__S(10454, __c326, 22)),
+          campaignSimulation: S.optional(__S(10461, __c326, 29)),
           adGroupAssetSet: S.optional(__S(2400, __c75, 0)),
-          keywordPlanAdGroupKeyword: S.optional(__S(10430, __c325, 30)),
+          keywordPlanAdGroupKeyword: S.optional(__S(10462, __c326, 30)),
           ad: S.optional(__S(3140, __c98, 4)),
-          adGroupEffectiveLabel: S.optional(__S(10431, __c325, 31)),
-          assetFieldTypeView: S.optional(__S(10432, __c326, 0)),
+          adGroupEffectiveLabel: S.optional(__S(10463, __c326, 31)),
+          assetFieldTypeView: S.optional(__S(10464, __c327, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__SearchAds360Row" });
     case 2:
-      return S.Array(__S(10433, __c326, 1));
+      return S.Array(__S(10465, __c327, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           referencesMetrics: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__CustomColumnHeader" });
     case 4:
-      return S.Array(__S(10435, __c326, 3));
+      return S.Array(__S(10467, __c327, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__RawEventConversionMetricHeader",
       });
     case 6:
-      return S.Array(__S(10437, __c326, 5));
+      return S.Array(__S(10469, __c327, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -36224,36 +36243,36 @@ function __c326(j: number): any {
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__MetricAttributes" });
     case 8:
-      return S.Array(__S(10439, __c326, 7));
+      return S.Array(__S(10471, __c327, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__ConversionCustomMetricHeader" });
     case 10:
-      return S.Array(__S(10441, __c326, 9));
+      return S.Array(__S(10473, __c327, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(10434, __c326, 2)),
+          results: S.optional(__S(10466, __c327, 2)),
           fieldMask: S.optional(S.String),
-          customColumnHeaders: S.optional(__S(10436, __c326, 4)),
-          rawEventConversionMetricHeaders: S.optional(__S(10438, __c326, 6)),
-          conversionCustomDimensionHeaders: S.optional(__S(10438, __c326, 6)),
+          customColumnHeaders: S.optional(__S(10468, __c327, 4)),
+          rawEventConversionMetricHeaders: S.optional(__S(10470, __c327, 6)),
+          conversionCustomDimensionHeaders: S.optional(__S(10470, __c327, 6)),
           nextPageToken: S.optional(S.String),
-          metricAttributes: S.optional(__S(10440, __c326, 8)),
-          totalResultsCount: S.optional(S.String),
-          summaryRow: S.optional(__S(10433, __c326, 1)),
-          queryResourceConsumption: S.optional(S.String),
-          rawEventConversionDimensionHeaders: S.optional(__S(10438, __c326, 6)),
-          conversionCustomMetricHeaders: S.optional(__S(10442, __c326, 10)),
+          metricAttributes: S.optional(__S(10472, __c327, 8)),
+          totalResultsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          summaryRow: S.optional(__S(10465, __c327, 1)),
+          queryResourceConsumption: S.optional(S.BigInt.pipe(T.BigIntString())),
+          rawEventConversionDimensionHeaders: S.optional(__S(10470, __c327, 6)),
+          conversionCustomMetricHeaders: S.optional(__S(10474, __c327, 10)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__SearchSearchAds360Response" });
   }
 }
-function __c327(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36264,14 +36283,14 @@ function __c327(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Common__Consent" });
   }
 }
-function __c328(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
           parentGeoTarget: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           countryCode: S.optional(S.String),
           canonicalName: S.optional(S.String),
           targetType: S.optional(S.String),
@@ -36281,7 +36300,7 @@ function __c328(j: number): any {
       ).annotate({ identifier: "GoogleAdsSearchads360V23Resources__GeoTargetConstant" });
   }
 }
-function __c329(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36296,7 +36315,7 @@ function __c329(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(10528, __c329, 0),
+          __S(10560, __c330, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -36313,8 +36332,8 @@ function __c329(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          totalResultsCount: S.optional(S.String),
-          results: S.optional(__S(10530, __c329, 2)),
+          totalResultsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          results: S.optional(__S(10562, __c330, 2)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({
@@ -36322,12 +36341,12 @@ function __c329(j: number): any {
       });
   }
 }
-function __c330(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          geoTargetConstants: S.optional(__S(7712, __c241, 0)),
+          geoTargetConstants: S.optional(__S(7744, __c242, 0)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services_SuggestGeoTargetConstantsRequest_GeoTargets",
@@ -36335,7 +36354,7 @@ function __c330(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          names: S.optional(__S(7712, __c241, 0)),
+          names: S.optional(__S(7744, __c242, 0)),
         }),
       ).annotate({
         identifier:
@@ -36345,9 +36364,9 @@ function __c330(j: number): any {
       return S.suspend(() =>
         S.Struct({
           locale: S.optional(S.String),
-          geoTargets: S.optional(__S(10560, __c330, 0)),
+          geoTargets: S.optional(__S(10592, __c331, 0)),
           countryCode: S.optional(S.String),
-          locationNames: S.optional(__S(10561, __c330, 1)),
+          locationNames: S.optional(__S(10593, __c331, 1)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__SuggestGeoTargetConstantsRequest",
@@ -36355,7 +36374,7 @@ function __c330(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(10562, __c330, 2),
+          __S(10594, __c331, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -36368,23 +36387,23 @@ function __c330(j: number): any {
         ),
       ).annotate({ identifier: "SuggestGeoTargetConstantsRequest" });
     case 4:
-      return S.Array(__S(10496, __c328, 0));
+      return S.Array(__S(10528, __c329, 0));
     case 5:
       return S.suspend(() =>
         S.Struct({
           searchTerm: S.optional(S.String),
           locale: S.optional(S.String),
-          geoTargetConstantParents: S.optional(__S(10564, __c330, 4)),
-          reach: S.optional(S.String),
-          geoTargetConstant: S.optional(__S(10496, __c328, 0)),
+          geoTargetConstantParents: S.optional(__S(10596, __c331, 4)),
+          reach: S.optional(S.BigInt.pipe(T.BigIntString())),
+          geoTargetConstant: S.optional(__S(10528, __c329, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V23Services__GeoTargetConstantSuggestion" });
     case 6:
-      return S.Array(__S(10565, __c330, 5));
+      return S.Array(__S(10597, __c331, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          geoTargetConstantSuggestions: S.optional(__S(10566, __c330, 6)),
+          geoTargetConstantSuggestions: S.optional(__S(10598, __c331, 6)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V23Services__SuggestGeoTargetConstantsResponse",

@@ -45,19 +45,19 @@ export interface GetResourcePresetResponse {
   /** IDs of availability disk types available in the resource preset. */
   diskTypeIds: StringList;
   /** Number of CPU cores for a Greenplum® host created with the preset. */
-  cores: string;
+  cores: bigint;
   /** RAM volume for a Greenplum® host created with the preset, in bytes. */
-  memory: string;
+  memory: bigint;
   /** Host type. */
   type: ResourcePresetType;
   /** The number of hosts must be divisible by [host_count_divider]. */
-  hostCountDivider: string;
+  hostCountDivider: bigint;
   /** Maximum number of segments in segment host. */
-  maxSegmentInHostCount: string;
+  maxSegmentInHostCount: bigint;
 }
 export interface ListResourcePresetsRequest {
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListResourcePresetsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListResourcePresetsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** Required. ResourcePreset type - master or segment. */
@@ -72,15 +72,15 @@ export interface ResourcePreset {
   /** IDs of availability disk types available in the resource preset. */
   diskTypeIds: StringList;
   /** Number of CPU cores for a Greenplum® host created with the preset. */
-  cores: string;
+  cores: bigint;
   /** RAM volume for a Greenplum® host created with the preset, in bytes. */
-  memory: string;
+  memory: bigint;
   /** Host type. */
   type: ResourcePresetType;
   /** The number of hosts must be divisible by [host_count_divider]. */
-  hostCountDivider: string;
+  hostCountDivider: bigint;
   /** Maximum number of segments in segment host. */
-  maxSegmentInHostCount: string;
+  maxSegmentInHostCount: bigint;
 }
 export type ResourcePresetList = Array<ResourcePreset>;
 export interface ListResourcePresetsResponse {
@@ -164,11 +164,13 @@ function __c1(j: number): any {
           id: S.String.pipe(S.withDecodingDefaultKey("")),
           zoneIds: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
           diskTypeIds: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
-          cores: S.String.pipe(S.withDecodingDefaultKey("0")),
-          memory: S.String.pipe(S.withDecodingDefaultKey("0")),
+          cores: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          memory: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
-          hostCountDivider: S.String.pipe(S.withDecodingDefaultKey("0")),
-          maxSegmentInHostCount: S.String.pipe(S.withDecodingDefaultKey("0")),
+          hostCountDivider: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          maxSegmentInHostCount: S.BigInt.pipe(T.BigIntString()).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "GetResourcePresetResponse" });
   }
@@ -178,7 +180,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
         }).pipe(

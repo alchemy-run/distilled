@@ -326,7 +326,7 @@ export interface SearchQueriesRequestItem {
   /** Specifies that results should be sorted according to the specified expression. For example, sort by date. */
   sort?: string | undefined;
   /** Estimated number of total search results. May not be accurate. */
-  totalResults?: string | undefined;
+  totalResults?: bigint | undefined;
   /** Identifies a word or phrase that should not appear in any documents in the search results. */
   excludeTerms?: string | undefined;
   /** The search terms entered by the user. */
@@ -415,7 +415,7 @@ export interface SearchQueriesPreviousPageItem {
   /** The language of the search results. */
   language?: string | undefined;
   /** Estimated number of total search results. May not be accurate. */
-  totalResults?: string | undefined;
+  totalResults?: bigint | undefined;
   /** Specifies the interface language (host language) of your user interface. Explicitly setting this parameter improves the performance and the quality of your search results. See the [Interface Languages](https://developers.google.com/custom-search/docs/json_api_reference#wsInterfaceLanguages) section of [Internationalizing Queries and Results Presentation](https://developers.google.com/custom-search/docs/json_api_reference#wsInternationalizing) for more information, and [Supported Interface Languages](https://developers.google.com/custom-search/docs/json_api_reference#interfaceLanguages) for a list of supported languages. */
   hl?: string | undefined;
   /** Identifies a word or phrase that should not appear in any documents in the search results. */
@@ -460,7 +460,7 @@ export interface SearchQueriesNextPageItem {
   /** Enables or disables the [Simplified and Traditional Chinese Search](https://developers.google.com/custom-search/docs/json_api_reference#chineseSearch) feature. Supported values are: * `0`: enabled (default) * `1`: disabled */
   disableCnTwTranslation?: string | undefined;
   /** Estimated number of total search results. May not be accurate. */
-  totalResults?: string | undefined;
+  totalResults?: bigint | undefined;
   /** Filters based on licensing. Supported values include: * `cc_publicdomain` * `cc_attribute` * `cc_sharealike` * `cc_noncommercial` * `cc_nonderived` */
   rights?: string | undefined;
   /** The language of the search results. */
@@ -851,7 +851,7 @@ function __c1(j: number): any {
           language: S.optional(S.String),
           searchType: S.optional(S.String),
           sort: S.optional(S.String),
-          totalResults: S.optional(S.String),
+          totalResults: S.optional(S.BigInt.pipe(T.BigIntString())),
           excludeTerms: S.optional(S.String),
           searchTerms: S.optional(S.String),
           gl: S.optional(S.String),
@@ -901,7 +901,7 @@ function __c1(j: number): any {
           outputEncoding: S.optional(S.String),
           imgType: S.optional(S.String),
           language: S.optional(S.String),
-          totalResults: S.optional(S.String),
+          totalResults: S.optional(S.BigInt.pipe(T.BigIntString())),
           hl: S.optional(S.String),
           excludeTerms: S.optional(S.String),
           imgDominantColor: S.optional(S.String),
@@ -929,7 +929,7 @@ function __c1(j: number): any {
           startPage: S.optional(S.Number),
           filter: S.optional(S.String),
           disableCnTwTranslation: S.optional(S.String),
-          totalResults: S.optional(S.String),
+          totalResults: S.optional(S.BigInt.pipe(T.BigIntString())),
           rights: S.optional(S.String),
           language: S.optional(S.String),
           dateRestrict: S.optional(S.String),

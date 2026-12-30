@@ -87,7 +87,7 @@ export interface GetProtectedResourcesSummaryProjectsLocationsKeyRingsCryptoKeys
     | (string & {})
     | undefined;
 }
-export type StringMap = { [key: string]: string | undefined };
+export type LongMap = { [key: string]: bigint | undefined };
 export type GoogleCloudKmsInventoryV1WarningWarningCodeEnum =
   | "WARNING_CODE_UNSPECIFIED"
   | "INSUFFICIENT_PERMISSIONS_PARTIAL_DATA"
@@ -104,15 +104,15 @@ export type GoogleCloudKmsInventoryV1WarningList = Array<GoogleCloudKmsInventory
 /** Aggregate information about the resources protected by a Cloud KMS key in the same Cloud organization/project as the key. */
 export interface GoogleCloudKmsInventoryV1ProtectedResourcesSummary {
   /** The total number of protected resources in the same Cloud organization as the key. */
-  resourceCount?: string | undefined;
+  resourceCount?: bigint | undefined;
   /** The number of resources protected by the key grouped by Cloud product. */
-  cloudProducts?: StringMap | undefined;
+  cloudProducts?: LongMap | undefined;
   /** Warning messages for the state of response ProtectedResourcesSummary For example, if the organization service account is not configured, INSUFFICIENT_PERMISSIONS_PARTIAL_DATA warning will be returned. */
   warnings?: GoogleCloudKmsInventoryV1WarningList | undefined;
   /** The number of resources protected by the key grouped by resource type. */
-  resourceTypes?: StringMap | undefined;
+  resourceTypes?: LongMap | undefined;
   /** The number of resources protected by the key grouped by region. */
-  locations?: StringMap | undefined;
+  locations?: LongMap | undefined;
   /** The full name of the ProtectedResourcesSummary resource. Example: projects/test-project/locations/us/keyRings/test-keyring/cryptoKeys/test-key/protectedResourcesSummary */
   name?: string | undefined;
   /** The number of distinct Cloud projects in the same Cloud organization as the key that have resources protected by the key. */
@@ -150,6 +150,7 @@ export interface GoogleCloudKmsV1KeyAccessJustificationsPolicy {
     | GoogleCloudKmsV1KeyAccessJustificationsPolicyAllowedAccessReasonsItemEnumList
     | undefined;
 }
+export type StringMap = { [key: string]: string | undefined };
 export type GoogleCloudKmsV1CryptoKeyPurposeEnum =
   | "CRYPTO_KEY_PURPOSE_UNSPECIFIED"
   | "ENCRYPT_DECRYPT"
@@ -477,7 +478,7 @@ export const getProtectedResourcesSummaryProjectsLocationsKeyRingsCryptoKeys: AP
     __c0,
     0,
   ) as any as S.Schema<GetProtectedResourcesSummaryProjectsLocationsKeyRingsCryptoKeysRequest>,
-  output: __S(3, __c0, 3) as any as S.Schema<GoogleCloudKmsInventoryV1ProtectedResourcesSummary>,
+  output: __S(4, __c0, 4) as any as S.Schema<GoogleCloudKmsInventoryV1ProtectedResourcesSummary>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -495,8 +496,8 @@ export const listProjectsCryptoKeys: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudKmsInventoryV1ListCryptoKeysResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<ListProjectsCryptoKeysRequest>,
-  output: __S(42, __c2, 10) as any as S.Schema<GoogleCloudKmsInventoryV1ListCryptoKeysResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<ListProjectsCryptoKeysRequest>,
+  output: __S(26, __c1, 10) as any as S.Schema<GoogleCloudKmsInventoryV1ListCryptoKeysResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -515,10 +516,10 @@ export const searchOrganizationsProtectedResources: API.PaginatedOperationMethod
   GcpOpContext,
   GoogleCloudKmsInventoryV1SearchProtectedResourcesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<SearchOrganizationsProtectedResourcesRequest>,
+  input: __S(48, __c3, 0) as any as S.Schema<SearchOrganizationsProtectedResourcesRequest>,
   output: __S(
-    82,
-    __c5,
+    66,
+    __c4,
     2,
   ) as any as S.Schema<GoogleCloudKmsInventoryV1SearchProtectedResourcesResponse>,
   errors: [NotFound, Forbidden],
@@ -539,10 +540,10 @@ export const searchProjectsProtectedResources: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudKmsInventoryV1SearchProtectedResourcesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<SearchProjectsProtectedResourcesRequest>,
+  input: __S(80, __c5, 0) as any as S.Schema<SearchProjectsProtectedResourcesRequest>,
   output: __S(
-    82,
-    __c5,
+    66,
+    __c4,
     2,
   ) as any as S.Schema<GoogleCloudKmsInventoryV1SearchProtectedResourcesResponse>,
   errors: [NotFound, Forbidden],
@@ -574,22 +575,24 @@ function __c0(j: number): any {
         identifier: "GetProtectedResourcesSummaryProjectsLocationsKeyRingsCryptoKeysRequest",
       });
     case 1:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           displayMessage: S.optional(S.String),
           warningCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudKmsInventoryV1Warning" });
-    case 2:
-      return S.Array(__S(1, __c0, 1));
     case 3:
+      return S.Array(__S(2, __c0, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          resourceCount: S.optional(S.String),
-          cloudProducts: S.optional(__S(16, __c1, 0)),
-          warnings: S.optional(__S(2, __c0, 2)),
-          resourceTypes: S.optional(__S(16, __c1, 0)),
-          locations: S.optional(__S(16, __c1, 0)),
+          resourceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cloudProducts: S.optional(__S(1, __c0, 1)),
+          warnings: S.optional(__S(3, __c0, 3)),
+          resourceTypes: S.optional(__S(1, __c0, 1)),
+          locations: S.optional(__S(1, __c0, 1)),
           name: S.optional(S.String),
           projectCount: S.optional(S.Number),
         }),
@@ -597,12 +600,6 @@ function __c0(j: number): any {
   }
 }
 function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
-  }
-}
-function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -624,7 +621,7 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          allowedAccessReasons: S.optional(__S(33, __c2, 1)),
+          allowedAccessReasons: S.optional(__S(17, __c1, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudKmsV1KeyAccessJustificationsPolicy" });
     case 3:
@@ -645,15 +642,15 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          googlePartitionCerts: S.optional(__S(48, __c3, 0)),
-          googleCardCerts: S.optional(__S(48, __c3, 0)),
-          caviumCerts: S.optional(__S(48, __c3, 0)),
+          googlePartitionCerts: S.optional(__S(33, __c2, 1)),
+          googleCardCerts: S.optional(__S(33, __c2, 1)),
+          caviumCerts: S.optional(__S(33, __c2, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudKmsV1KeyOperationAttestationCertificateChains" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          certChains: S.optional(__S(37, __c2, 5)),
+          certChains: S.optional(__S(21, __c1, 5)),
           format: S.optional(S.String),
           content: S.optional(S.String),
         }),
@@ -672,11 +669,11 @@ function __c2(j: number): any {
           generateTime: S.optional(S.String),
           destroyEventTime: S.optional(S.String),
           externalDestructionFailureReason: S.optional(S.String),
-          externalProtectionLevelOptions: S.optional(__S(36, __c2, 4)),
+          externalProtectionLevelOptions: S.optional(__S(20, __c1, 4)),
           trustedWrappingEnabled: S.optional(S.Boolean),
           generationFailureReason: S.optional(S.String),
           createTime: S.optional(S.String),
-          attestation: S.optional(__S(38, __c2, 6)),
+          attestation: S.optional(__S(22, __c1, 6)),
           algorithm: S.optional(S.String),
           state: S.optional(S.String),
         }),
@@ -685,37 +682,39 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          keyAccessJustificationsPolicy: S.optional(__S(34, __c2, 2)),
-          labels: S.optional(__S(16, __c1, 0)),
+          keyAccessJustificationsPolicy: S.optional(__S(18, __c1, 2)),
+          labels: S.optional(__S(32, __c2, 0)),
           purpose: S.optional(S.String),
-          versionTemplate: S.optional(__S(35, __c2, 3)),
+          versionTemplate: S.optional(__S(19, __c1, 3)),
           createTime: S.optional(S.String),
           rotationPeriod: S.optional(S.String),
           cryptoKeyBackend: S.optional(S.String),
-          primary: S.optional(__S(39, __c2, 7)),
+          primary: S.optional(__S(23, __c1, 7)),
           nextRotationTime: S.optional(S.String),
           importOnly: S.optional(S.Boolean),
           destroyScheduledDuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudKmsV1CryptoKey" });
     case 9:
-      return S.Array(__S(40, __c2, 8));
+      return S.Array(__S(24, __c1, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          cryptoKeys: S.optional(__S(41, __c2, 9)),
+          cryptoKeys: S.optional(__S(25, __c1, 9)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudKmsInventoryV1ListCryptoKeysResponse" });
   }
 }
-function __c3(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.String);
+    case 1:
       return S.Array(S.String);
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -723,7 +722,7 @@ function __c4(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           cryptoKey: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          resourceTypes: S.optional(__S(48, __c3, 0).pipe(T.Query())),
+          resourceTypes: S.optional(__S(33, __c2, 1).pipe(T.Query())),
           scope: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -736,7 +735,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "SearchOrganizationsProtectedResourcesRequest" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -745,8 +744,8 @@ function __c5(j: number): any {
           cloudProduct: S.optional(S.String),
           name: S.optional(S.String),
           project: S.optional(S.String),
-          labels: S.optional(__S(16, __c1, 0)),
-          cryptoKeyVersions: S.optional(__S(48, __c3, 0)),
+          labels: S.optional(__S(32, __c2, 0)),
+          cryptoKeyVersions: S.optional(__S(33, __c2, 1)),
           resourceType: S.optional(S.String),
           cryptoKeyVersion: S.optional(S.String),
           projectId: S.optional(S.String),
@@ -754,17 +753,17 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudKmsInventoryV1ProtectedResource" });
     case 1:
-      return S.Array(__S(80, __c5, 0));
+      return S.Array(__S(64, __c4, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          protectedResources: S.optional(__S(81, __c5, 1)),
+          protectedResources: S.optional(__S(65, __c4, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudKmsInventoryV1SearchProtectedResourcesResponse" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -772,7 +771,7 @@ function __c6(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           scope: S.String.pipe(T.Label()),
-          resourceTypes: S.optional(__S(48, __c3, 0).pipe(T.Query())),
+          resourceTypes: S.optional(__S(33, __c2, 1).pipe(T.Query())),
           cryptoKey: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(

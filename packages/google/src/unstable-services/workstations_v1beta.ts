@@ -296,7 +296,7 @@ export type GceHyperdiskBalancedHighAvailabilityReclaimPolicyEnum =
 /** A Persistent Directory backed by a Compute Engine [Hyperdisk Balanced High Availability Disk](https://cloud.google.com/compute/docs/disks/hd-types/hyperdisk-balanced-ha). This is a high-availability block storage solution that offers a balance between performance and cost for most general-purpose workloads. */
 export interface GceHyperdiskBalancedHighAvailability {
   /** Optional. Indicates how many IOPS to provision for the disk. This sets the number of I/O operations per second that the disk can handle. Values must be between 3,000 and 100,000. */
-  provisionedIops?: string | undefined;
+  provisionedIops?: bigint | undefined;
   /** Optional. Name of the snapshot to use as the source for the disk. If set, size_gb must be empty. Must be formatted as ext4 file system with no partitions. */
   sourceSnapshot?: string | undefined;
   /** Optional. The GB capacity of a persistent home directory for each workstation created with this configuration. Must be empty if source_snapshot is set. Valid values are `10`, `50`, `100`, `200`, `500`, or `1000`. Defaults to `200`. */
@@ -306,7 +306,7 @@ export interface GceHyperdiskBalancedHighAvailability {
   /** Optional. Whether the persistent disk should be deleted when the workstation is deleted. Valid values are `DELETE` and `RETAIN`. Defaults to `DELETE`. */
   reclaimPolicy?: GceHyperdiskBalancedHighAvailabilityReclaimPolicyEnum | (string & {}) | undefined;
   /** Optional. Indicates how much throughput to provision for the disk. This sets the number of throughput MB per second that the disk can handle. Values must be between 1 and 2,400. */
-  provisionedThroughput?: string | undefined;
+  provisionedThroughput?: bigint | undefined;
   /** Optional. Maximum size in GB to which this persistent directory can be resized. Defaults to `0`, which indicates no maximum limit is enforced by this configuration. Resizing is still subject to the quotas and limits of the underlying disk type. */
   maxSizeGb?: number | undefined;
 }
@@ -2847,12 +2847,12 @@ function __c41(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          provisionedIops: S.optional(S.String),
+          provisionedIops: S.optional(S.BigInt.pipe(T.BigIntString())),
           sourceSnapshot: S.optional(S.String),
           sizeGb: S.optional(S.Number),
           archiveTimeout: S.optional(S.String),
           reclaimPolicy: S.optional(S.String),
-          provisionedThroughput: S.optional(S.String),
+          provisionedThroughput: S.optional(S.BigInt.pipe(T.BigIntString())),
           maxSizeGb: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GceHyperdiskBalancedHighAvailability" });

@@ -38,9 +38,9 @@ export interface RawAudio {
   /** Type of audio encoding. */
   audioEncoding?: RawAudioAudioEncoding | undefined;
   /** PCM sample rate. */
-  sampleRateHertz?: string | undefined;
+  sampleRateHertz?: bigint | undefined;
   /** PCM channel count. Currently only single channel audio is supported in real-time recognition. */
-  audioChannelCount?: string | undefined;
+  audioChannelCount?: bigint | undefined;
 }
 export type ContainerAudioContainerAudioType =
   | "CONTAINER_AUDIO_TYPE_UNSPECIFIED"
@@ -133,13 +133,13 @@ export interface RecognitionClassifierOptions {
 export type DoubleList = Array<number>;
 export interface SpeakerAnalysisOptions {
   /** threshold of the silence segment duration to acknowledge the segment to be silence */
-  silenceThresholdMs?: string | undefined;
+  silenceThresholdMs?: bigint | undefined;
 }
 export interface ConversationAnalysisOptions {
   /** threshold of the overlapping silence duration to acknowledge the segment to be simultaneous silence */
-  simultaneousSilenceThresholdMs?: string | undefined;
+  simultaneousSilenceThresholdMs?: bigint | undefined;
   /** threshold of the overlapping speech duration to acknowledge the segment to be simultaneous speech */
-  simultaneousSpeechThresholdMs?: string | undefined;
+  simultaneousSpeechThresholdMs?: bigint | undefined;
 }
 export interface SpeechAnalysisOptions {
   /** Analyse speech for every speaker */
@@ -292,8 +292,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           audioEncoding: S.optional(S.String),
-          sampleRateHertz: S.optional(S.String),
-          audioChannelCount: S.optional(S.String),
+          sampleRateHertz: S.optional(S.BigInt.pipe(T.BigIntString())),
+          audioChannelCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RawAudio" });
     case 1:
@@ -359,14 +359,14 @@ function __c1(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          silenceThresholdMs: S.optional(S.String),
+          silenceThresholdMs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SpeakerAnalysisOptions" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          simultaneousSilenceThresholdMs: S.optional(S.String),
-          simultaneousSpeechThresholdMs: S.optional(S.String),
+          simultaneousSilenceThresholdMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          simultaneousSpeechThresholdMs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ConversationAnalysisOptions" });
     case 14:

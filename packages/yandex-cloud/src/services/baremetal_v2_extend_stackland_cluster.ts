@@ -61,7 +61,7 @@ export interface NodeGroup {
   /** ID of the configuration. Required when automatically leasing new servers for the group (scenarios 1 and 2). Left blank when the group consists solely of custom servers (scenario 3). */
   configurationId?: string | undefined;
   /** Total number of nodes in the group, including both newly leased and already leased (existing) servers listed in `server_ids`. Must be greater than or equal to `len(server_ids)`. The number of new servers leased for the group is `node_count - len(server_ids)`. Required (non-zero) when automatically leasing new servers for the group; */
-  nodeCount?: string | undefined;
+  nodeCount?: bigint | undefined;
   /** Nodes in the group with detailed information. Set after group is filled. */
   nodes?: NodeList | undefined;
   /** IDs of already leased servers to include in the NodeGroup. WARNING: the OS on these servers will be reinstalled as part of cluster creation, just like for newly leased servers. All data on the servers will be lost. */
@@ -325,7 +325,7 @@ export interface ListStacklandClusterOperationsRequest {
   /** ID of the cluster to list operations for. */
   stacklandClusterId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListStacklandClusterOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListStacklandClusterOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -363,7 +363,7 @@ export interface ListStacklandClustersRequest {
   /** ID of the parent folder. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListStacklandClustersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListStacklandClustersResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** By which column the listing should be ordered and in which direction. */
@@ -380,7 +380,7 @@ export interface ListStacklandClustersResponse {
 }
 export interface ListStacklandVersionsRequest {
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListStacklandVersionsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListStacklandVersionsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -620,7 +620,9 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           configurationId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          nodeCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          nodeCount: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           nodes: S.optional(__S(34, __c2, 2)).pipe(S.withDecodingDefaultKey([])),
           serverIds: S.optional(__S(35, __c2, 3)).pipe(S.withDecodingDefaultKey([])),
         }),
@@ -818,7 +820,7 @@ function __c7(j: number): any {
           cloudId: S.String.pipe(T.Label()),
           folderId: S.String.pipe(T.Label()),
           stacklandClusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -847,7 +849,7 @@ function __c8(j: number): any {
         S.Struct({
           cloudId: S.String.pipe(T.Label()),
           folderId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -876,7 +878,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

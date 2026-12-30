@@ -152,14 +152,14 @@ export interface Empty {}
 /** A cursor that describes the position of a message within a topic partition. */
 export interface Cursor {
   /** The offset of a message within a topic partition. Must be greater than or equal 0. */
-  offset?: string | undefined;
+  offset?: bigint | undefined;
 }
 /** Request for CommitCursor. */
 export interface CommitCursorRequest {
   /** The new value for the committed cursor. */
   cursor?: Cursor | undefined;
   /** The partition for which to update the cursor. Partitions are zero indexed, so `partition` must be in the range [0, topic.num_partitions). */
-  partition?: string | undefined;
+  partition?: bigint | undefined;
 }
 export interface CommitCursorCursorProjectsLocationsSubscriptionsRequest extends CommitCursorRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -172,7 +172,7 @@ export interface CommitCursorResponse {}
 /** Compute the current head cursor for a partition. */
 export interface ComputeHeadCursorRequest {
   /** Required. The partition for which we should compute the head cursor. */
-  partition?: string | undefined;
+  partition?: bigint | undefined;
 }
 export interface ComputeHeadCursorTopicStatsProjectsLocationsTopicsRequest extends ComputeHeadCursorRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -190,7 +190,7 @@ export interface ComputeMessageStatsRequest {
   /** The inclusive start of the range. */
   startCursor?: Cursor | undefined;
   /** Required. The partition for which we should compute message stats. */
-  partition?: string | undefined;
+  partition?: bigint | undefined;
   /** The exclusive end of the range. The range is empty if end_cursor <= start_cursor. Specifying a start_cursor before the first message and an end_cursor after the last message will retrieve all messages. */
   endCursor?: Cursor | undefined;
 }
@@ -205,11 +205,11 @@ export interface ComputeMessageStatsResponse {
   /** The minimum publish timestamp across these messages. Note that publish timestamps within a partition are not guaranteed to be non-decreasing. The timestamp will be unset if there are no messages. */
   minimumPublishTime?: string | undefined;
   /** The number of quota bytes accounted to these messages. */
-  messageBytes?: string | undefined;
+  messageBytes?: bigint | undefined;
   /** The minimum event timestamp across these messages. For the purposes of this computation, if a message does not have an event time, we use the publish time. The timestamp will be unset if there are no messages. */
   minimumEventTime?: string | undefined;
   /** The count of messages. */
-  messageCount?: string | undefined;
+  messageCount?: bigint | undefined;
 }
 /** A target publish or event time. Can be used for seeking to or retrieving the corresponding cursor. */
 export interface TimeTarget {
@@ -221,7 +221,7 @@ export interface TimeTarget {
 /** Compute the corresponding cursor for a publish or event time in a topic partition. */
 export interface ComputeTimeCursorRequest {
   /** Required. The partition for which we should compute the cursor. */
-  partition?: string | undefined;
+  partition?: bigint | undefined;
   /** Required. The target publish or event time. Specifying a future time will return an unset cursor. */
   target?: TimeTarget | undefined;
 }
@@ -241,7 +241,7 @@ export interface Reservation {
   /** The name of the reservation. Structured like: projects/{project_number}/locations/{location}/reservations/{reservation_id} */
   name?: string | undefined;
   /** The reserved throughput capacity. Every unit of throughput capacity is equivalent to 1 MiB/s of published messages or 2 MiB/s of subscribed messages. Any topics which are declared as using capacity from a Reservation will consume resources from this reservation instead of being charged individually. */
-  throughputCapacity?: string | undefined;
+  throughputCapacity?: bigint | undefined;
 }
 export interface CreateAdminProjectsLocationsReservationsRequest extends Reservation {
   /** Selector specifying which fields to include in a partial response. */
@@ -326,7 +326,7 @@ export interface PartitionConfig {
   /** The capacity configuration. */
   capacity?: Capacity | undefined;
   /** The number of partitions in the topic. Must be at least 1. Once a topic has been created the number of partitions can be increased but not decreased. Message ordering is not guaranteed across a topic resize. For more information see https://cloud.google.com/pubsub/lite/docs/topics#scaling_capacity */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** DEPRECATED: Use capacity instead which can express a superset of configurations. Every partition in the topic is allocated throughput equivalent to `scale` times the standard partition throughput (4 MiB/s). This is also reflected in the cost of this topic; a topic with `scale` of 2 and count of 10 is charged for 20 partitions. This value must be in the range [1,4]. */
   scale?: number | undefined;
 }
@@ -335,7 +335,7 @@ export interface RetentionConfig {
   /** How long a published message is retained. If unset, messages will be retained as long as the bytes retained for each partition is below `per_partition_bytes`. */
   period?: string | undefined;
   /** The provisioned storage, in bytes, per partition. If the number of bytes stored in any of the topic's partitions grows beyond this value, older messages will be dropped to make room for newer ones, regardless of the value of `period`. */
-  perPartitionBytes?: string | undefined;
+  perPartitionBytes?: bigint | undefined;
 }
 /** Metadata about a topic resource. */
 export interface Topic {
@@ -437,7 +437,7 @@ export interface GetPartitionsAdminProjectsLocationsTopicsRequest {
 /** Response for GetTopicPartitions. */
 export interface TopicPartitions {
   /** The number of partitions in the topic. */
-  partitionCount?: string | undefined;
+  partitionCount?: bigint | undefined;
 }
 export interface ListAdminProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -567,7 +567,7 @@ export interface PartitionCursor {
   /** The value of the cursor. */
   cursor?: Cursor | undefined;
   /** The partition this is for. */
-  partition?: string | undefined;
+  partition?: bigint | undefined;
 }
 export type PartitionCursorList = Array<PartitionCursor>;
 /** Response for ListPartitionCursors */
@@ -1274,7 +1274,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          throughputCapacity: S.optional(S.String),
+          throughputCapacity: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Reservation" });
   }
@@ -1375,7 +1375,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           capacity: S.optional(__S(41, __c5, 1)),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           scale: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PartitionConfig" });
@@ -1383,7 +1383,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           period: S.optional(S.String),
-          perPartitionBytes: S.optional(S.String),
+          perPartitionBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RetentionConfig" });
     case 4:
@@ -1577,7 +1577,7 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          partitionCount: S.optional(S.String),
+          partitionCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "TopicPartitions" });
   }
@@ -1923,7 +1923,7 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(__S(256, __c32, 0)),
-          partition: S.optional(S.String),
+          partition: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CommitCursorRequest" });
   }
@@ -1933,7 +1933,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          offset: S.optional(S.String),
+          offset: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Cursor" });
   }
@@ -1943,7 +1943,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          partition: S.optional(S.String),
+          partition: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ComputeHeadCursorRequest" });
     case 1:
@@ -1976,7 +1976,7 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           startCursor: S.optional(__S(256, __c32, 0)),
-          partition: S.optional(S.String),
+          partition: S.optional(S.BigInt.pipe(T.BigIntString())),
           endCursor: S.optional(__S(256, __c32, 0)),
         }),
       ).annotate({ identifier: "ComputeMessageStatsRequest" });
@@ -2000,9 +2000,9 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           minimumPublishTime: S.optional(S.String),
-          messageBytes: S.optional(S.String),
+          messageBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           minimumEventTime: S.optional(S.String),
-          messageCount: S.optional(S.String),
+          messageCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ComputeMessageStatsResponse" });
   }
@@ -2012,7 +2012,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          partition: S.optional(S.String),
+          partition: S.optional(S.BigInt.pipe(T.BigIntString())),
           target: S.optional(__S(288, __c36, 0)),
         }),
       ).annotate({ identifier: "ComputeTimeCursorRequest" });

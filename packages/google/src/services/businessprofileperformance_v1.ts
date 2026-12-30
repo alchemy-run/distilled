@@ -122,7 +122,7 @@ export interface Businessprofileperformance_Date {
 /** Represents a single datapoint in the timeseries, where each datapoint is a date-value pair. */
 export interface DatedValue {
   /** The value of the datapoint. This will not be present when the value is zero. */
-  value?: string | undefined;
+  value?: bigint | undefined;
   /** The date that the datapoint corresponds to. This represents a month value if the day field is not set. */
   date?: Businessprofileperformance_Date | undefined;
 }
@@ -280,9 +280,9 @@ export interface ListLocationsSearchkeywordsImpressionsMonthlyRequest {
 /** Represents an insights value. */
 export interface InsightsValue {
   /** Represents the threshold below which the actual value falls. */
-  threshold?: string | undefined;
+  threshold?: bigint | undefined;
   /** Represents the actual value. */
-  value?: string | undefined;
+  value?: bigint | undefined;
 }
 /** Represents a single search keyword and its value. */
 export interface SearchKeywordCount {
@@ -435,7 +435,7 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
+          value: S.optional(S.BigInt.pipe(T.BigIntString())),
           date: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "DatedValue" });
@@ -510,8 +510,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          threshold: S.optional(S.String),
-          value: S.optional(S.String),
+          threshold: S.optional(S.BigInt.pipe(T.BigIntString())),
+          value: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "InsightsValue" });
     case 2:

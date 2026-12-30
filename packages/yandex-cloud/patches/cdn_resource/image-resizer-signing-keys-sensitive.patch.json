@@ -1,0 +1,23 @@
+{
+  "description": "`ImageResizerSecrets.values` holds the signing keys of the image resizer (\"Up to four signing keys of at most 256 bytes each\", yandex/cloud/cdn/v1/resource.proto). The spec has no sensitive mark on it, so each key gets one.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/cloud.yandex.cdn.resource#ImageResizerSigningKeyList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#sensitive": {}
+          }
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/cloud.yandex.cdn.resource#ImageResizerSecrets/members/values/target",
+      "value": "cloud.yandex.cdn.resource#ImageResizerSigningKeyList"
+    }
+  ]
+}

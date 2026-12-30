@@ -174,6 +174,12 @@ export const QUERY_PARAMS_TRAIT = "com.distilled.openapi#queryParams";
  * `T.Header(name, { json: true })`.
  */
 export const JSON_HEADER_TRAIT = "com.distilled.openapi#jsonHeader";
+/**
+ * A body member that JSON carries as a 64-bit integer past 2^53, set by a
+ * patch to `"signed"` or `"unsigned"`. Emitted as a `bigint`
+ * (`T.BigInt(kind)`), whatever the member's target.
+ */
+export const BIG_INT_TRAIT = "com.distilled.openapi#bigInt";
 const QUERY_STYLE_PIPES: ReadonlyArray<readonly [string, string]> = [
   [COMMA_DELIMITED_TRAIT, "T.CommaDelimited()"],
   [DEEP_OBJECT_TRAIT, "T.DeepObject()"],
@@ -1298,6 +1304,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
     tsRefFn: (target: string) => string,
   ): string | undefined =>
     (binaryBody(info) ? "BinaryStream" : rawUploadBody(info) ? "RawBody" : undefined) ??
+    (BIG_INT_TRAIT in info.traits ? `bigint${info.nullable ? " | null" : ""}` : undefined) ??
     secretTsType(info, tsRefFn) ??
     spec.memberTsType?.(info, tsRefFn) ??
     (spec.extraBindings ?? []).find((b) => b.binding === info.binding && b.tsType !== undefined)
@@ -1332,8 +1339,10 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       ? "BinaryStream"
       : rawUploadBody(info)
         ? "RawBody"
-        : (spec.memberSchema?.(info, (target) => ref(target, selfIdx)) ??
-          ref(info.target, selfIdx));
+        : BIG_INT_TRAIT in info.traits
+          ? `S.BigInt.pipe(T.BigInt(${q(info.traits[BIG_INT_TRAIT])}))`
+          : (spec.memberSchema?.(info, (target) => ref(target, selfIdx)) ??
+            ref(info.target, selfIdx));
     if (info.nullable) expr = `S.NullOr(${expr})`;
     const pipes = [...memberPipes(info), ...(binary ? ["T.BinaryResponse()"] : [])];
     if (pipes.length) expr = `${expr}.pipe(${pipes.join(", ")})`;

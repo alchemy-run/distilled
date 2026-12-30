@@ -266,16 +266,18 @@ export interface GetHealthOperationMetadata {
   /** Output only. The health information. */
   healthInfo?: GetHealthOperationMetadataHealthInfo | undefined;
 }
+export type LongList = Array<bigint>;
+export type LongMap = { [key: string]: bigint | undefined };
 export interface SetAutoscalerLinkOperationMetadata {
   /** List of zonal IGM IDs part of the RMIG. */
-  zonalIgmIds?: StringList | undefined;
+  zonalIgmIds?: LongList | undefined;
   /** Map of zone to an ID of the zonal IGM belonging to the RMIG. */
-  zoneToIgmIds?: StringMap | undefined;
+  zoneToIgmIds?: LongMap | undefined;
 }
 /** [Output Only] Operation metadata for microVms.export. */
 export interface MicroVmsExportOperationMetadata {
   /** Output only. [Output Only] Total files archived. */
-  filesTransferred?: string | undefined;
+  filesTransferred?: bigint | undefined;
   /** Output only. [Output Only] SHA-256 hex digest of the exported archive. */
   archiveSha256?: string | undefined;
   /** Output only. [Output Only] Target Cloud Storage bucket name. */
@@ -283,7 +285,7 @@ export interface MicroVmsExportOperationMetadata {
   /** Output only. [Output Only] Target Cloud Storage object name or prefix. */
   objectName?: string | undefined;
   /** Output only. [Output Only] Total bytes transferred to Cloud Storage. */
-  bytesTransferred?: string | undefined;
+  bytesTransferred?: bigint | undefined;
 }
 /** Metadata for FirewallPolicyRule operations. */
 export interface FirewallPolicyRuleOperationMetadata {
@@ -457,11 +459,11 @@ export interface MicroVmsImportOperationMetadata {
   /** Output only. [Output Only] The current phase of the import operation. */
   phase?: MicroVmsImportOperationMetadataPhaseEnum | (string & {}) | undefined;
   /** Output only. [Output Only] Total bytes transferred from Cloud Storage. */
-  bytesTransferred?: string | undefined;
+  bytesTransferred?: bigint | undefined;
   /** Output only. [Output Only] Total files imported. */
-  filesTransferred?: string | undefined;
+  filesTransferred?: bigint | undefined;
   /** Output only. [Output Only] Size of the source object in bytes. Unset for DIRECTORY_SYNC. */
-  totalBytes?: string | undefined;
+  totalBytes?: bigint | undefined;
   /** Output only. [Output Only] SHA-256 hex digest of the imported archive. */
   archiveSha256?: string | undefined;
   /** Output only. [Output Only] Source Cloud Storage bucket name. */
@@ -476,7 +478,7 @@ export interface Operation {
   /** [Output Only] If the operation fails, this field contains the HTTP error status code that was returned. For example, a `404` means the resource was not found. */
   httpErrorStatusCode?: number | undefined;
   /** [Output Only] The unique target ID, which identifies a specific incarnation of the target resource. */
-  targetId?: string | undefined;
+  targetId?: bigint | undefined;
   /** [Output Only] If errors are generated during processing of the operation, this field will be populated. */
   error?: OperationError | undefined;
   /** Output only. Metadata for GetHealth operations. */
@@ -544,7 +546,7 @@ export interface Operation {
   /** Output only. [Output Only] Operation metadata for microVms.import. */
   microVmsImportOperationMetadata?: MicroVmsImportOperationMetadata | undefined;
   /** [Output Only] The unique identifier for the operation. This identifier is defined by the server. */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 export type DeleteDeploymentsDeletePolicyEnum = "DELETE" | "ABANDON";
 export interface DeleteDeploymentsRequest {
@@ -621,7 +623,7 @@ export interface Deployment {
   fingerprint?: string | undefined;
   /** Output only. The Operation that most recently ran, or is currently running, on this deployment. */
   operation?: Operation | undefined;
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. Update timestamp in RFC3339 text format. */
   updateTime?: string | undefined;
   /** Map of One Platform labels; provided by the client when the resource is created or updated. Specifically: Label keys must be between 1 and 63 characters long and must conform to the following regular expression: `[a-z]([-a-z0-9]*[a-z0-9])?` Label values must be between 0 and 63 characters long and must conform to the regular expression `([a-z]([-a-z0-9]*[a-z0-9])?)?`. */
@@ -718,7 +720,7 @@ export interface Manifest {
   /** Output only. Creation timestamp in RFC3339 text format. */
   insertTime?: string | undefined;
   /** Output only. The computed size of the fully expanded manifest. */
-  manifestSizeBytes?: string | undefined;
+  manifestSizeBytes?: bigint | undefined;
   /** Output only. The imported files for this manifest. */
   imports?: ImportFileList | undefined;
   /** Output only. Self link for the manifest. */
@@ -726,8 +728,8 @@ export interface Manifest {
   /** Output only. The name of the manifest. */
   name?: string | undefined;
   /** Output only. The size limit for expanded manifests in the project. */
-  manifestSizeLimitBytes?: string | undefined;
-  id?: string | undefined;
+  manifestSizeLimitBytes?: bigint | undefined;
+  id?: bigint | undefined;
 }
 export interface GetOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -928,7 +930,7 @@ export interface ResourceWarningsItem {
 }
 export type ResourceWarningsItemList = Array<ResourceWarningsItem>;
 export interface Resource {
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The URL of the actual resource. */
   url?: string | undefined;
   /** Output only. The evaluated properties of the resource with references expanded. Returned as serialized YAML. */
@@ -1074,7 +1076,7 @@ export interface ListTypesRequest {
 export interface Type {
   /** Output only. Server defined URL for the resource. */
   selfLink?: string | undefined;
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The Operation that most recently ran, or is currently running, on this type. */
   operation?: Operation | undefined;
   /** Output only. Creation timestamp in RFC3339 text format. */
@@ -1185,7 +1187,7 @@ export const cancelPreviewDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<CancelPreviewDeploymentsRequest>,
-  output: __S(574, __c17, 30) as any as S.Schema<Operation>,
+  output: __S(576, __c18, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1202,8 +1204,8 @@ export const deleteDeployments: API.OperationMethod<
   DeleteDeploymentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<DeleteDeploymentsRequest>,
-  output: __S(574, __c17, 30) as any as S.Schema<Operation>,
+  input: __S(608, __c19, 0) as any as S.Schema<DeleteDeploymentsRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1220,8 +1222,8 @@ export const getDeployments: API.OperationMethod<
   GetDeploymentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetDeploymentsRequest>,
-  output: __S(674, __c21, 2) as any as S.Schema<Deployment>,
+  input: __S(640, __c20, 0) as any as S.Schema<GetDeploymentsRequest>,
+  output: __S(706, __c22, 2) as any as S.Schema<Deployment>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1238,8 +1240,8 @@ export const getIamPolicyDeployments: API.OperationMethod<
   GetIamPolicyDeploymentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<GetIamPolicyDeploymentsRequest>,
-  output: __S(775, __c24, 7) as any as S.Schema<Policy>,
+  input: __S(768, __c24, 0) as any as S.Schema<GetIamPolicyDeploymentsRequest>,
+  output: __S(807, __c25, 7) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1256,8 +1258,8 @@ export const getManifests: API.OperationMethod<
   GetManifestsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<GetManifestsRequest>,
-  output: __S(832, __c26, 0) as any as S.Schema<Manifest>,
+  input: __S(832, __c26, 0) as any as S.Schema<GetManifestsRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<Manifest>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1274,8 +1276,8 @@ export const getOperations: API.OperationMethod<
   GetOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<GetOperationsRequest>,
-  output: __S(574, __c17, 30) as any as S.Schema<Operation>,
+  input: __S(896, __c28, 0) as any as S.Schema<GetOperationsRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1311,7 +1313,7 @@ export const insertDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<InsertDeploymentsRequest>,
-  output: __S(574, __c17, 30) as any as S.Schema<Operation>,
+  output: __S(576, __c18, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1429,7 +1431,7 @@ export const patchDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<PatchDeploymentsRequest>,
-  output: __S(574, __c17, 30) as any as S.Schema<Operation>,
+  output: __S(576, __c18, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1452,7 +1454,7 @@ export const setIamPolicyDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(289, __c9, 1) as any as S.Schema<SetIamPolicyDeploymentsRequest>,
-  output: __S(775, __c24, 7) as any as S.Schema<Policy>,
+  output: __S(807, __c25, 7) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1470,7 +1472,7 @@ export const stopDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<StopDeploymentsRequest>,
-  output: __S(574, __c17, 30) as any as S.Schema<Operation>,
+  output: __S(576, __c18, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1511,7 +1513,7 @@ export const updateDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<UpdateDeploymentsRequest>,
-  output: __S(574, __c17, 30) as any as S.Schema<Operation>,
+  output: __S(576, __c18, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1578,7 +1580,7 @@ function __c1(j: number): any {
         S.Struct({
           code: S.optional(S.String),
           message: S.optional(S.String),
-          data: S.optional(__S(641, __c20, 1)),
+          data: S.optional(__S(673, __c21, 1)),
         }),
       ).annotate({ identifier: "ResourceUpdateWarningsItem" });
     case 6:
@@ -1615,7 +1617,7 @@ function __c1(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           url: S.optional(S.String),
           finalProperties: S.optional(S.String),
           manifest: S.optional(S.String),
@@ -1636,7 +1638,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(674, __c21, 2),
+          __S(706, __c22, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             createPolicy: S.optional(S.String.pipe(T.Query())),
@@ -1674,7 +1676,7 @@ function __c3(j: number): any {
         ),
       ).annotate({ identifier: "ListDeploymentsRequest" });
     case 1:
-      return S.Array(__S(674, __c21, 2));
+      return S.Array(__S(706, __c22, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1705,7 +1707,7 @@ function __c4(j: number): any {
         ),
       ).annotate({ identifier: "ListManifestsRequest" });
     case 1:
-      return S.Array(__S(832, __c26, 0));
+      return S.Array(__S(864, __c27, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1735,7 +1737,7 @@ function __c5(j: number): any {
         ),
       ).annotate({ identifier: "ListOperationsRequest" });
     case 1:
-      return S.Array(__S(574, __c17, 30));
+      return S.Array(__S(576, __c18, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1799,8 +1801,8 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           selfLink: S.optional(S.String),
-          id: S.optional(S.String),
-          operation: S.optional(__S(574, __c17, 30)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          operation: S.optional(__S(576, __c18, 0)),
           insertTime: S.optional(S.String),
           name: S.optional(S.String),
         }),
@@ -1821,7 +1823,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(674, __c21, 2),
+          __S(706, __c22, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
@@ -1848,8 +1850,8 @@ function __c9(j: number): any {
         S.Struct({
           updateMask: S.optional(S.String),
           etag: S.optional(S.String),
-          policy: S.optional(__S(775, __c24, 7)),
-          bindings: S.optional(__S(774, __c24, 6)),
+          policy: S.optional(__S(807, __c25, 7)),
+          bindings: S.optional(__S(806, __c25, 6)),
         }),
       ).annotate({ identifier: "GlobalSetPolicyRequest" });
     case 1:
@@ -1925,7 +1927,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(674, __c21, 2),
+          __S(706, __c22, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             createPolicy: S.optional(S.String.pipe(T.Query())),
@@ -2103,29 +2105,33 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "GetHealthOperationMetadata" });
     case 9:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 10:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          zonalIgmIds: S.optional(__S(480, __c15, 0)),
-          zoneToIgmIds: S.optional(__S(513, __c16, 1)),
+          zonalIgmIds: S.optional(__S(553, __c17, 9)),
+          zoneToIgmIds: S.optional(__S(554, __c17, 10)),
         }),
       ).annotate({ identifier: "SetAutoscalerLinkOperationMetadata" });
-    case 10:
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          filesTransferred: S.optional(S.String),
+          filesTransferred: S.optional(S.BigInt.pipe(T.BigIntString())),
           archiveSha256: S.optional(S.String),
           bucketName: S.optional(S.String),
           objectName: S.optional(S.String),
-          bytesTransferred: S.optional(S.String),
+          bytesTransferred: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MicroVmsExportOperationMetadata" });
-    case 11:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           allocatedPriority: S.optional(S.Number),
         }),
       ).annotate({ identifier: "FirewallPolicyRuleOperationMetadata" });
-    case 12:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           targetVmCount: S.optional(S.Number),
@@ -2136,57 +2142,57 @@ function __c17(j: number): any {
           createdVmCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BulkInsertOperationStatus" });
-    case 13:
-      return S.Record(S.String, __S(556, __c17, 12));
-    case 14:
+    case 15:
+      return S.Record(S.String, __S(558, __c17, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          perLocationStatus: S.optional(__S(557, __c17, 13)),
+          perLocationStatus: S.optional(__S(559, __c17, 15)),
           machineType: S.optional(S.String),
         }),
       ).annotate({ identifier: "InstancesBulkInsertOperationMetadata" });
-    case 15:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           troubleshootOutput: S.optional(S.String),
         }),
       ).annotate({ identifier: "InstancesTroubleshootOperationMetadata" });
-    case 16:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           conversation: S.optional(S.String),
           consoleUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "AgentConversationsSendMessageOperationMetadata" });
-    case 17:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           currentComponentVersions: S.optional(__S(513, __c16, 1)),
           targetComponentVersions: S.optional(__S(513, __c16, 1)),
         }),
       ).annotate({ identifier: "GetVersionOperationMetadataSbomInfo" });
-    case 18:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           values: S.optional(__S(480, __c15, 0)),
         }),
       ).annotate({ identifier: "GetVersionOperationMetadataHbomInfoComponentValues" });
-    case 19:
-      return S.Record(S.String, __S(562, __c17, 18));
-    case 20:
+    case 21:
+      return S.Record(S.String, __S(564, __c17, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
-          hardwareComponentInfo: S.optional(__S(563, __c17, 19)),
+          hardwareComponentInfo: S.optional(__S(565, __c17, 21)),
         }),
       ).annotate({ identifier: "GetVersionOperationMetadataHbomInfo" });
-    case 21:
+    case 23:
       return S.suspend(() =>
         S.Struct({
-          inlineSbomInfo: S.optional(__S(561, __c17, 17)),
-          inlineHbomInfo: S.optional(__S(564, __c17, 20)),
+          inlineSbomInfo: S.optional(__S(563, __c17, 19)),
+          inlineHbomInfo: S.optional(__S(566, __c17, 22)),
         }),
       ).annotate({ identifier: "GetVersionOperationMetadata" });
-    case 22:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
@@ -2194,92 +2200,96 @@ function __c17(j: number): any {
           code: S.optional(S.String),
         }),
       ).annotate({ identifier: "OperationWarningsItem" });
-    case 23:
-      return S.Array(__S(566, __c17, 22));
-    case 24:
-      return S.Array(__S(544, __c17, 0));
     case 25:
+      return S.Array(__S(568, __c17, 24));
+    case 26:
+      return S.Array(__S(544, __c17, 0));
+    case 27:
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.Number),
-          details: S.optional(__S(568, __c17, 24)),
+          details: S.optional(__S(570, __c17, 26)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
-    case 26:
+    case 28:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(569, __c17, 25)),
+          error: S.optional(__S(571, __c17, 27)),
           state: S.optional(S.String),
         }),
       ).annotate({
         identifier: "SetCommonInstanceMetadataOperationMetadataPerLocationOperationInfo",
       });
-    case 27:
-      return S.Record(S.String, __S(570, __c17, 26));
-    case 28:
+    case 29:
+      return S.Record(S.String, __S(572, __c17, 28));
+    case 30:
       return S.suspend(() =>
         S.Struct({
-          perLocationOperations: S.optional(__S(571, __c17, 27)),
+          perLocationOperations: S.optional(__S(573, __c17, 29)),
           clientOperationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetCommonInstanceMetadataOperationMetadata" });
-    case 29:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           phase: S.optional(S.String),
-          bytesTransferred: S.optional(S.String),
-          filesTransferred: S.optional(S.String),
-          totalBytes: S.optional(S.String),
+          bytesTransferred: S.optional(S.BigInt.pipe(T.BigIntString())),
+          filesTransferred: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           archiveSha256: S.optional(S.String),
           bucketName: S.optional(S.String),
           objectName: S.optional(S.String),
         }),
       ).annotate({ identifier: "MicroVmsImportOperationMetadata" });
-    case 30:
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           details: S.optional(__S(545, __c17, 1)),
           httpErrorStatusCode: S.optional(S.Number),
-          targetId: S.optional(S.String),
+          targetId: S.optional(S.BigInt.pipe(T.BigIntString())),
           error: S.optional(__S(550, __c17, 6)),
           getHealthOperationMetadata: S.optional(__S(552, __c17, 8)),
           httpErrorMessage: S.optional(S.String),
-          setAutoscalerLinkOperationMetadata: S.optional(__S(553, __c17, 9)),
+          setAutoscalerLinkOperationMetadata: S.optional(__S(555, __c17, 11)),
           zone: S.optional(S.String),
           targetLink: S.optional(S.String),
-          microVmsExportOperationMetadata: S.optional(__S(554, __c17, 10)),
+          microVmsExportOperationMetadata: S.optional(__S(556, __c17, 12)),
           insertTime: S.optional(S.String),
-          firewallPolicyRuleOperationMetadata: S.optional(__S(555, __c17, 11)),
-          instancesBulkInsertOperationMetadata: S.optional(__S(558, __c17, 14)),
+          firewallPolicyRuleOperationMetadata: S.optional(__S(557, __c17, 13)),
+          instancesBulkInsertOperationMetadata: S.optional(__S(560, __c17, 16)),
           endTime: S.optional(S.String),
           selfLink: S.optional(S.String),
-          instancesTroubleshootOperationMetadata: S.optional(__S(559, __c17, 15)),
+          instancesTroubleshootOperationMetadata: S.optional(__S(561, __c17, 17)),
           name: S.optional(S.String),
           clientOperationId: S.optional(S.String),
           status: S.optional(S.String),
           region: S.optional(S.String),
           user: S.optional(S.String),
           startTime: S.optional(S.String),
-          agentConversationsSendMessageOperationMetadata: S.optional(__S(560, __c17, 16)),
+          agentConversationsSendMessageOperationMetadata: S.optional(__S(562, __c17, 18)),
           kind: S.optional(S.String),
           selfLinkWithId: S.optional(S.String),
           operationGroupId: S.optional(S.String),
-          getVersionOperationMetadata: S.optional(__S(565, __c17, 21)),
-          warnings: S.optional(__S(567, __c17, 23)),
+          getVersionOperationMetadata: S.optional(__S(567, __c17, 23)),
+          warnings: S.optional(__S(569, __c17, 25)),
           description: S.optional(S.String),
           progress: S.optional(S.Number),
           creationTimestamp: S.optional(S.String),
           operationType: S.optional(S.String),
-          setCommonInstanceMetadataOperationMetadata: S.optional(__S(572, __c17, 28)),
+          setCommonInstanceMetadataOperationMetadata: S.optional(__S(574, __c17, 30)),
           statusMessage: S.optional(S.String),
-          microVmsImportOperationMetadata: S.optional(__S(573, __c17, 29)),
-          id: S.optional(S.String),
+          microVmsImportOperationMetadata: S.optional(__S(575, __c17, 31)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Operation" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2299,7 +2309,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteDeploymentsRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2318,7 +2328,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetDeploymentsRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2328,46 +2338,46 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "DeploymentUpdateLabelEntry" });
     case 1:
-      return S.Array(__S(640, __c20, 0));
+      return S.Array(__S(672, __c21, 0));
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          imports: S.optional(__S(705, __c22, 1)),
-          config: S.optional(__S(706, __c22, 2)),
+          imports: S.optional(__S(737, __c23, 1)),
+          config: S.optional(__S(738, __c23, 2)),
         }),
       ).annotate({ identifier: "TargetConfiguration" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
-          labels: S.optional(__S(641, __c20, 1)),
+          labels: S.optional(__S(673, __c21, 1)),
           manifest: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeploymentUpdate" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          target: S.optional(__S(672, __c21, 0)),
+          target: S.optional(__S(704, __c22, 0)),
           description: S.optional(S.String),
           insertTime: S.optional(S.String),
           selfLink: S.optional(S.String),
           fingerprint: S.optional(S.String),
-          operation: S.optional(__S(574, __c17, 30)),
-          id: S.optional(S.String),
+          operation: S.optional(__S(576, __c18, 0)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           updateTime: S.optional(S.String),
           labels: S.optional(__S(521, __c16, 9)),
           name: S.optional(S.String),
           manifest: S.optional(S.String),
-          update: S.optional(__S(673, __c21, 1)),
+          update: S.optional(__S(705, __c22, 1)),
         }),
       ).annotate({ identifier: "Deployment" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2377,7 +2387,7 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "ImportFile" });
     case 1:
-      return S.Array(__S(704, __c22, 0));
+      return S.Array(__S(736, __c23, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2386,7 +2396,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ConfigFile" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2406,7 +2416,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetIamPolicyDeploymentsRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2416,16 +2426,16 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "AuditLogConfig" });
     case 1:
-      return S.Array(__S(768, __c24, 0));
+      return S.Array(__S(800, __c25, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          auditLogConfigs: S.optional(__S(769, __c24, 1)),
+          auditLogConfigs: S.optional(__S(801, __c25, 1)),
           service: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditConfig" });
     case 3:
-      return S.Array(__S(770, __c24, 2));
+      return S.Array(__S(802, __c25, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2438,25 +2448,25 @@ function __c24(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(__S(772, __c24, 4)),
+          condition: S.optional(__S(804, __c25, 4)),
           members: S.optional(__S(480, __c15, 0)),
           role: S.optional(S.String),
         }),
       ).annotate({ identifier: "Binding" });
     case 6:
-      return S.Array(__S(773, __c24, 5));
+      return S.Array(__S(805, __c25, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          auditConfigs: S.optional(__S(771, __c24, 3)),
+          auditConfigs: S.optional(__S(803, __c25, 3)),
           etag: S.optional(S.String),
-          bindings: S.optional(__S(774, __c24, 6)),
+          bindings: S.optional(__S(806, __c25, 6)),
           version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Policy" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2476,26 +2486,26 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetManifestsRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           expandedConfig: S.optional(S.String),
-          config: S.optional(__S(706, __c22, 2)),
+          config: S.optional(__S(738, __c23, 2)),
           layout: S.optional(S.String),
           insertTime: S.optional(S.String),
-          manifestSizeBytes: S.optional(S.String),
-          imports: S.optional(__S(705, __c22, 1)),
+          manifestSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          imports: S.optional(__S(737, __c23, 1)),
           selfLink: S.optional(S.String),
           name: S.optional(S.String),
-          manifestSizeLimitBytes: S.optional(S.String),
-          id: S.optional(S.String),
+          manifestSizeLimitBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Manifest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
