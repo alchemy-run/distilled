@@ -1802,10 +1802,6 @@ export type StorageZoneModelReplicationRegionsList = Array<string>;
 /** The list of pull zones connected to this storage zone */
 export type StorageZoneModelPullZonesList = Array<PullZoneModel>;
 export interface StorageZoneModel {
-  /** Whether FTP access is enabled. */
-  FtpEnabled?: boolean | undefined;
-  /** Whether SFTP access is enabled. */
-  SftpEnabled?: boolean | undefined;
   /** The ID of the storage zone */
   Id: number;
   /** The ID of the user that owns the storage zone */
@@ -1848,6 +1844,12 @@ export interface StorageZoneModel {
   Discount?: number | undefined;
   /** The Storage Zone S3 support type 0 = Not Supported 1 = Supported */
   StorageZoneType?: StorageZoneS3Type | undefined;
+  /** Determines if the storage zone is temporarily read-only. While read-only, every write to the zone is rejected and reads continue. */
+  ReadOnly?: boolean | undefined;
+  /** Whether FTP access is enabled. */
+  FtpEnabled?: boolean | undefined;
+  /** Whether SFTP access is enabled. */
+  SftpEnabled?: boolean | undefined;
 }
 /** The geo-replication regions of the underlying storage zone */
 export type AddVideoLibraryRequestReplicationRegionsList = Array<string>;
@@ -8984,8 +8986,6 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          FtpEnabled: S.optional(S.Boolean),
-          SftpEnabled: S.optional(S.Boolean),
           Id: S.Number,
           UserId: S.optional(S.NullOr(S.String)),
           Name: S.String,
@@ -9007,6 +9007,9 @@ function __c83(j: number): any {
           PriceOverride: S.optional(S.Number),
           Discount: S.optional(S.Number),
           StorageZoneType: S.optional(S.Number),
+          ReadOnly: S.optional(S.Boolean),
+          FtpEnabled: S.optional(S.Boolean),
+          SftpEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "StorageZoneModel" });
   }

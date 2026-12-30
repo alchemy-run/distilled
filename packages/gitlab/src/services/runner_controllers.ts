@@ -59,6 +59,7 @@ export interface DeleteRunnerControllerRequest {
   /** ID of the runner controller. */
   id: number;
 }
+export interface DeleteRunnerControllerResponse {}
 export interface DeleteRunnerControllerScopesInstanceRequest {
   /** ID of the runner controller. */
   id: number;
@@ -166,12 +167,12 @@ export type DeleteRunnerControllerError = GitLabOpError;
 /** Delete a runner controller Deletes a specified runner controller. Administrators only. */
 export const deleteRunnerController: API.OperationMethod<
   DeleteRunnerControllerRequest,
-  APIEntitiesCiRunnerController,
+  DeleteRunnerControllerResponse,
   DeleteRunnerControllerError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12, __c3, 0) as any as S.Schema<DeleteRunnerControllerRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<APIEntitiesCiRunnerController>,
+  output: __S(16, __c4, 0) as any as S.Schema<DeleteRunnerControllerResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -188,8 +189,8 @@ export const deleteRunnerControllerScopesInstance: API.OperationMethod<
   DeleteRunnerControllerScopesInstanceError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<DeleteRunnerControllerScopesInstanceRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<DeleteRunnerControllerScopesInstanceResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<DeleteRunnerControllerScopesInstanceRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<DeleteRunnerControllerScopesInstanceResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -207,7 +208,7 @@ export const deleteRunnerControllerScopesRunner: API.OperationMethod<
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c6, 0) as any as S.Schema<DeleteRunnerControllerScopesRunnerRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<DeleteRunnerControllerScopesRunnerResponse>,
+  output: __S(16, __c4, 0) as any as S.Schema<DeleteRunnerControllerScopesRunnerResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -266,7 +267,7 @@ export const getRunnerControllerScopes: API.OperationMethod<
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(36, __c9, 0) as any as S.Schema<GetRunnerControllerScopesRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<GetRunnerControllerScopesResponse>,
+  output: __S(16, __c4, 0) as any as S.Schema<GetRunnerControllerScopesResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -373,6 +374,14 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "DeleteRunnerControllerResponse",
+      });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.Number.pipe(T.Label()),
@@ -384,14 +393,6 @@ function __c4(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DeleteRunnerControllerScopesInstanceRequest" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "DeleteRunnerControllerScopesInstanceResponse",
-      });
   }
 }
 function __c6(j: number): any {

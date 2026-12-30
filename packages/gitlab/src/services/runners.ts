@@ -106,29 +106,12 @@ export interface DeleteProjectRunnerRequest {
   /** ID of the runner. */
   runner_id: number;
 }
-export type APIEntitiesCiRunnerRunnerType = "instance_type" | "group_type" | "project_type";
-export type APIEntitiesCiRunnerJobExecutionStatus = "active" | "idle";
-export interface APIEntitiesCiRunner {
-  id?: number | undefined;
-  description?: string | undefined;
-  /** Always `null`. Deprecated. Use the runner manager fields in the GraphQL API instead. */
-  ip_address?: string | undefined;
-  /** If `true`, the runner is allowed to receive jobs. Deprecated. Use `paused` instead. */
-  active?: boolean | undefined;
-  paused?: boolean | undefined;
-  is_shared?: boolean | undefined;
-  runner_type?: APIEntitiesCiRunnerRunnerType | undefined;
-  name?: string | undefined;
-  online?: boolean | undefined;
-  created_by?: APIEntitiesUserBasic | undefined;
-  created_at?: string | undefined;
-  status?: string | undefined;
-  job_execution_status?: APIEntitiesCiRunnerJobExecutionStatus | undefined;
-}
+export interface DeleteProjectRunnerResponse {}
 export interface DeleteRunnerRequest {
   /** ID of the runner. */
   id: number;
 }
+export interface DeleteRunnerResponse {}
 export type GetGroupRunnersRequestType = "instance_type" | "group_type" | "project_type";
 export type GetGroupRunnersRequestStatus =
   | "active"
@@ -210,9 +193,9 @@ export interface GetRunnerRequest {
 export type APIEntitiesCiRunnerDetailsRunnerType = "instance_type" | "group_type" | "project_type";
 export type APIEntitiesCiRunnerDetailsJobExecutionStatus = "active" | "idle";
 export type APIEntitiesCiRunnerDetailsTagListList = Array<string>;
-/** Deprecated. Use `topics` instead. List of tags for the project. */
+/** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesBasicProjectDetailsTagListList = Array<string>;
-/** List of topics for the project. */
+/** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesBasicProjectDetailsTopicsList = Array<string>;
 export interface APIEntitiesLicenseBasic {
   /** Key of the license. */
@@ -262,9 +245,9 @@ export interface APIEntitiesBasicProjectDetails {
   created_at?: string | undefined;
   /** Default branch of the project. */
   default_branch?: string | undefined;
-  /** Deprecated. Use `topics` instead. List of tags for the project. */
+  /** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   tag_list?: APIEntitiesBasicProjectDetailsTagListList | undefined;
-  /** List of topics for the project. */
+  /** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   topics?: APIEntitiesBasicProjectDetailsTopicsList | undefined;
   /** SSH URL to clone the repository. */
   ssh_url_to_repo?: string | undefined;
@@ -690,7 +673,7 @@ export const createProjectRunner: API.OperationMethod<
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<CreateProjectRunnerRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<APIEntitiesCiRunnerWithUuid>,
+  output: __S(24, __c3, 0) as any as S.Schema<APIEntitiesCiRunnerWithUuid>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -757,12 +740,12 @@ export type DeleteProjectRunnerError = GitLabOpError;
 /** Unassign a runner from a project Unassigns a specified project runner from a project. You cannot unassign a runner from the owner project. Use the delete a runner operation instead. If the runner is locked, only administrators can unassign it. You must have the Maintainer or Owner role in the project, or a custom role with the `admin_runners` permission. Requires a token with the `api` scope. */
 export const deleteProjectRunner: API.OperationMethod<
   DeleteProjectRunnerRequest,
-  APIEntitiesCiRunner,
+  DeleteProjectRunnerResponse,
   DeleteProjectRunnerError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(120, __c15, 0) as any as S.Schema<DeleteProjectRunnerRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<APIEntitiesCiRunner>,
+  output: __S(128, __c16, 0) as any as S.Schema<DeleteProjectRunnerResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -775,12 +758,12 @@ export type DeleteRunnerError = GitLabOpError;
 /** Delete a runner Deletes a specified runner. For instance runners, you must be an administrator. For group runners, you must have the Owner role in the owner group. For project runners, you must have the Maintainer or Owner role in the project that owns the runner. A custom role with the `admin_runners` permission in the owner group or project also grants access. Requires a token with the `api` or `manage_runner` scope. */
 export const deleteRunner: API.OperationMethod<
   DeleteRunnerRequest,
-  APIEntitiesCiRunner,
+  DeleteRunnerResponse,
   DeleteRunnerError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(136, __c17, 0) as any as S.Schema<DeleteRunnerRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<APIEntitiesCiRunner>,
+  output: __S(128, __c16, 0) as any as S.Schema<DeleteRunnerResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -1025,15 +1008,38 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.Number),
+          description: S.optional(S.String),
+          ip_address: S.optional(S.String),
+          active: S.optional(S.Boolean),
+          paused: S.optional(S.Boolean),
+          is_shared: S.optional(S.Boolean),
+          runner_type: S.optional(S.String),
+          name: S.optional(S.String),
+          online: S.optional(S.Boolean),
+          created_by: S.optional(__S(40, __c5, 0)),
+          created_at: S.optional(S.String),
+          status: S.optional(S.String),
+          job_execution_status: S.optional(S.String),
+          uuid: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "APIEntitiesCiRunnerWithUuid" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           key: S.optional(S.String),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "APIEntitiesCustomAttribute" });
     case 1:
-      return S.Array(__S(24, __c3, 0));
+      return S.Array(__S(32, __c4, 0));
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1046,33 +1052,10 @@ function __c4(j: number): any {
           locked: S.optional(S.Boolean),
           avatar_url: S.optional(S.String),
           avatar_path: S.optional(S.String),
-          custom_attributes: S.optional(__S(25, __c3, 1)),
+          custom_attributes: S.optional(__S(33, __c4, 1)),
           web_url: S.optional(S.String),
         }),
       ).annotate({ identifier: "APIEntitiesUserBasic" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.Number),
-          description: S.optional(S.String),
-          ip_address: S.optional(S.String),
-          active: S.optional(S.Boolean),
-          paused: S.optional(S.Boolean),
-          is_shared: S.optional(S.Boolean),
-          runner_type: S.optional(S.String),
-          name: S.optional(S.String),
-          online: S.optional(S.Boolean),
-          created_by: S.optional(__S(32, __c4, 0)),
-          created_at: S.optional(S.String),
-          status: S.optional(S.String),
-          job_execution_status: S.optional(S.String),
-          uuid: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "APIEntitiesCiRunnerWithUuid" });
   }
 }
 function __c6(j: number): any {
@@ -1101,7 +1084,7 @@ function __c6(j: number): any {
           locked: S.optional(S.Boolean),
           avatar_url: S.optional(S.String),
           avatar_path: S.optional(S.String),
-          custom_attributes: S.optional(__S(25, __c3, 1)),
+          custom_attributes: S.optional(__S(33, __c4, 1)),
           web_url: S.optional(S.String),
           created_at: S.optional(S.String),
           bio: S.optional(S.String),
@@ -1361,23 +1344,7 @@ function __c15(j: number): any {
 function __c16(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.Number),
-          description: S.optional(S.String),
-          ip_address: S.optional(S.String),
-          active: S.optional(S.Boolean),
-          paused: S.optional(S.Boolean),
-          is_shared: S.optional(S.Boolean),
-          runner_type: S.optional(S.String),
-          name: S.optional(S.String),
-          online: S.optional(S.Boolean),
-          created_by: S.optional(__S(32, __c4, 0)),
-          created_at: S.optional(S.String),
-          status: S.optional(S.String),
-          job_execution_status: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "APIEntitiesCiRunner" });
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteProjectRunnerResponse" });
   }
 }
 function __c17(j: number): any {
@@ -1410,7 +1377,7 @@ function __c18(j: number): any {
 function __c19(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(40, __c5, 0));
+      return S.Array(__S(24, __c3, 0));
     case 1:
       return S.suspend(() => __S(152, __c19, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetGroupRunnersResponse",
@@ -1502,7 +1469,7 @@ function __c23(j: number): any {
           last_activity_at: S.optional(S.String),
           visibility: S.optional(S.String),
           namespace: S.optional(__S(185, __c23, 1)),
-          custom_attributes: S.optional(__S(25, __c3, 1)),
+          custom_attributes: S.optional(__S(33, __c4, 1)),
           repository_storage: S.optional(S.String),
         }),
       ).annotate({ identifier: "APIEntitiesBasicProjectDetails" });
@@ -1534,7 +1501,7 @@ function __c24(j: number): any {
           runner_type: S.optional(S.String),
           name: S.optional(S.String),
           online: S.optional(S.Boolean),
-          created_by: S.optional(__S(32, __c4, 0)),
+          created_by: S.optional(__S(40, __c5, 0)),
           created_at: S.optional(S.String),
           status: S.optional(S.String),
           job_execution_status: S.optional(S.String),

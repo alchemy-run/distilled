@@ -476,6 +476,7 @@ export interface BskyActorProfileViewBasic {
   displayName?: string | undefined;
   pronouns?: string | undefined;
   avatar?: string | undefined;
+  banner?: string | undefined;
   associated?: BskyActorProfileAssociated | undefined;
   viewer?: BskyActorViewerState | undefined;
   labels?: BskyActorProfileViewBasicLabelsList | undefined;
@@ -1271,6 +1272,7 @@ function __c4(j: number): any {
           displayName: S.optional(S.String),
           pronouns: S.optional(S.String),
           avatar: S.optional(S.String),
+          banner: S.optional(S.String),
           associated: S.optional(__S(131, __c4, 3)),
           viewer: S.optional(__S(140, __c4, 12)),
           labels: S.optional(__S(134, __c4, 6)),

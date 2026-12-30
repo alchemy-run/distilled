@@ -1,0 +1,25 @@
+{
+  "description": "The spec's own descriptions say these agent presence fields can be null, but its schema leaves out `nullable`: `agent_presence` is \"Null if no session created it\", `session_web_path` and `source_link` are \"Null unless the current user can read the session\", and `agent_catalog_web_path` is \"Null when the agent has no catalog profile\".",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gitlab.work_items#APIEntitiesWorkItemsFeaturesEntity/members/agent_presence/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gitlab.work_items#APIEntitiesWorkItemsFeaturesAgentPresence/members/session_web_path/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gitlab.work_items#APIEntitiesWorkItemsFeaturesAgentPresence/members/agent_catalog_web_path/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gitlab.work_items#APIEntitiesWorkItemsFeaturesAgentPresence/members/source_link/traits/com.distilled.openapi#nullable",
+      "value": {}
+    }
+  ]
+}

@@ -421,6 +421,7 @@ export interface ActorProfileViewBasic {
   displayName?: string | undefined;
   pronouns?: string | undefined;
   avatar?: string | undefined;
+  banner?: string | undefined;
   associated?: ActorProfileAssociated | undefined;
   viewer?: ActorViewerState | undefined;
   labels?: ActorProfileViewBasicLabelsList | undefined;
@@ -462,6 +463,7 @@ export interface ActorProfileView {
   pronouns?: string | undefined;
   description?: string | undefined;
   avatar?: string | undefined;
+  banner?: string | undefined;
   associated?: ActorProfileAssociated | undefined;
   indexedAt?: string | undefined;
   createdAt?: string | undefined;
@@ -1701,6 +1703,7 @@ function __c2(j: number): any {
           displayName: S.optional(S.String),
           pronouns: S.optional(S.String),
           avatar: S.optional(S.String),
+          banner: S.optional(S.String),
           associated: S.optional(__S(67, __c2, 3)),
           viewer: S.optional(__S(76, __c2, 12)),
           labels: S.optional(__S(70, __c2, 6)),
@@ -2015,6 +2018,7 @@ function __c18(j: number): any {
           pronouns: S.optional(S.String),
           description: S.optional(S.String),
           avatar: S.optional(S.String),
+          banner: S.optional(S.String),
           associated: S.optional(__S(67, __c2, 3)),
           indexedAt: S.optional(S.String),
           createdAt: S.optional(S.String),

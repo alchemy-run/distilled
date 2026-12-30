@@ -39,7 +39,7 @@ export interface GetApplicationPlanLimitsRequest {
   /** Name of the plan to get the limits from. */
   plan_name?: GetApplicationPlanLimitsRequestPlanName | (string & {}) | undefined;
 }
-export type APIEntitiesPlanLimitGitEgressLimitMode = "log" | "hard";
+export type APIEntitiesPlanLimitGitEgressLimitMode = "log" | "hard" | "throttle";
 export interface APIEntitiesPlanLimit {
   ai_project_memories_per_user?: number | undefined;
   cargo_max_file_size?: number | undefined;
@@ -60,6 +60,7 @@ export interface APIEntitiesPlanLimit {
   ci_registered_group_runners?: number | undefined;
   ci_registered_project_runners?: number | undefined;
   conan_max_file_size?: number | undefined;
+  dap_concurrent_sessions?: number | undefined;
   dotenv_variables?: number | undefined;
   dotenv_size?: number | undefined;
   draft_notes_per_merge_request?: number | undefined;
@@ -101,8 +102,8 @@ export type PutApplicationPlanLimitsRequestPlanName =
   | "ultimate_trial_paid_customer"
   | "premium_trial"
   | "opensource";
-/** What Gitway does with Git requests for a namespace that has reached `git_egress_bytes_per_month` this month. `log`, the default, allows them and logs them. `hard` refuses them. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014) in GitLab 19.7. */
-export type PutApplicationPlanLimitsRequestGitEgressLimitMode = "log" | "hard";
+/** What Gitway does with Git requests for a namespace that has reached `git_egress_bytes_per_month` this month. `log`, the default, allows them and logs them. `throttle` allows them and slows down clones and fetches over HTTPS and SSH at a rate configured in Gitway. `hard` refuses them. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014) in GitLab 19.7. `throttle` mode [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/648167) in GitLab 19.8. */
+export type PutApplicationPlanLimitsRequestGitEgressLimitMode = "log" | "hard" | "throttle";
 export interface PutApplicationPlanLimitsRequest {
   /** Name of the plan to update. */
   plan_name: PutApplicationPlanLimitsRequestPlanName | (string & {});
@@ -144,6 +145,8 @@ export interface PutApplicationPlanLimitsRequest {
   ci_registered_project_runners?: number | null | undefined;
   /** Maximum Conan package file size in bytes. */
   conan_max_file_size?: number | null | undefined;
+  /** Maximum number of active GitLab Duo Agent Platform sessions per top-level namespace. Set to `0` for unlimited. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281067) in GitLab 19.8. This parameter is in beta and might be changed or removed without notice. */
+  dap_concurrent_sessions?: number | null | undefined;
   /** Maximum size of a dotenv artifact in bytes. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/432529) in GitLab 17.1. */
   dotenv_size?: number | null | undefined;
   /** Maximum number of variables in a dotenv artifact. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/432529) in GitLab 17.1. */
@@ -156,7 +159,7 @@ export interface PutApplicationPlanLimitsRequest {
   generic_packages_max_file_size?: number | null | undefined;
   /** Maximum number of bytes a top-level group or personal namespace can fetch through Gitway each month. Set to `0` for unlimited. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014) in GitLab 19.7. */
   git_egress_bytes_per_month?: number | null | undefined;
-  /** What Gitway does with Git requests for a namespace that has reached `git_egress_bytes_per_month` this month. `log`, the default, allows them and logs them. `hard` refuses them. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014) in GitLab 19.7. */
+  /** What Gitway does with Git requests for a namespace that has reached `git_egress_bytes_per_month` this month. `log`, the default, allows them and logs them. `throttle` allows them and slows down clones and fetches over HTTPS and SSH at a rate configured in Gitway. `hard` refuses them. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014) in GitLab 19.7. `throttle` mode [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/648167) in GitLab 19.8. */
   git_egress_limit_mode?:
     | PutApplicationPlanLimitsRequestGitEgressLimitMode
     | (string & {})
@@ -272,6 +275,7 @@ function __c1(j: number): any {
           ci_registered_group_runners: S.optional(S.Number),
           ci_registered_project_runners: S.optional(S.Number),
           conan_max_file_size: S.optional(S.Number),
+          dap_concurrent_sessions: S.optional(S.Number),
           dotenv_variables: S.optional(S.Number),
           dotenv_size: S.optional(S.Number),
           draft_notes_per_merge_request: S.optional(S.Number),
@@ -328,6 +332,7 @@ function __c2(j: number): any {
           ci_registered_group_runners: S.optional(S.NullOr(S.Number)),
           ci_registered_project_runners: S.optional(S.NullOr(S.Number)),
           conan_max_file_size: S.optional(S.NullOr(S.Number)),
+          dap_concurrent_sessions: S.optional(S.NullOr(S.Number)),
           dotenv_size: S.optional(S.NullOr(S.Number)),
           dotenv_variables: S.optional(S.NullOr(S.Number)),
           draft_notes_per_merge_request: S.optional(S.NullOr(S.Number)),

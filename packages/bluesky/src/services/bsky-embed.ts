@@ -209,6 +209,7 @@ export interface ActorProfileViewBasic {
   displayName?: string | undefined;
   pronouns?: string | undefined;
   avatar?: string | undefined;
+  banner?: string | undefined;
   associated?: ActorProfileAssociated | undefined;
   viewer?: ActorViewerState | undefined;
   labels?: ActorProfileViewBasicLabelsList | undefined;
@@ -427,6 +428,15 @@ export type GetEmbedExternalViewResponseAssociatedRecordsList = Array<unknown>;
 /** StrongRefs (URI+CID) of the same persistence-selected Atmosphere records (the canonical record plus chosen additional records) when validation of the requested `url` failed. These must not be written to a post. Index-aligned with `unverifiedAssociatedRecords`. */
 export type GetEmbedExternalViewResponseUnverifiedAssociatedRefsList = Array<AtprotoRepoStrongRef>;
 export type GetEmbedExternalViewResponseUnverifiedAssociatedRecordsList = Array<unknown>;
+export interface GetEmbedExternalViewValidationError {
+  /** Stable validation failure code. Additional codes may be introduced. */
+  code: string;
+  /** Human-readable explanation of the validation failure. */
+  message: string;
+}
+/** Reasons the selected record could not be used for an enhanced external embed. These are enrichment validation failures, not XRPC request errors. An unchecked website association is not a compose-time validation error. */
+export type GetEmbedExternalViewResponseValidationErrorsList =
+  Array<GetEmbedExternalViewValidationError>;
 export interface GetEmbedExternalViewResponse {
   view?: ExternalView | undefined;
   /** Preferred to #view. Hydrated data of the embed. Present only when validation passed and the records supply enough information to populate the required fields. */
@@ -439,9 +449,11 @@ export interface GetEmbedExternalViewResponse {
   unverifiedAssociatedRecords?:
     | GetEmbedExternalViewResponseUnverifiedAssociatedRecordsList
     | undefined;
+  /** Reasons the selected record could not be used for an enhanced external embed. These are enrichment validation failures, not XRPC request errors. An unchecked website association is not a compose-time validation error. */
+  validationErrors?: GetEmbedExternalViewResponseValidationErrorsList | undefined;
 }
 export type GetEmbedExternalViewError = BlueskyOpError;
-/** Resolve one AT-URI record into the data needed to render an enhanced external embed. The records are validated against the requested `url` before any view is built. When validation passes, returns `data`, `associatedRefs` (strongRefs to embed into a post's external.associatedRefs) and the raw `associatedRecords`, plus a legacy `view` for Standard.site records only. When validation fails, only `unverifiedAssociatedRefs` and `unverifiedAssociatedRecords` are returned and no view or data is built. The response is empty (`{}`) when no record URI was usable or the record could not be resolved; clients should fall back to their own link-card rendering in that case and skip writing strongRefs to the post. */
+/** Resolve one AT-URI record into the data needed to render an enhanced external embed. URL eligibility checks are not independent website confirmation. When validation passes, returns data, associatedRefs and associatedRecords, plus a legacy view for Standard.site records only. Failed validation returns validationErrors and, when available, unverifiedAssociatedRefs and unverifiedAssociatedRecords; no view or data is built. An empty response means no usable record URI was selected. */
 export const getEmbedExternalView: API.OperationMethod<
   GetEmbedExternalViewRequest,
   GetEmbedExternalViewResponse,
@@ -449,7 +461,7 @@ export const getEmbedExternalView: API.OperationMethod<
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1, __c0, 1) as any as S.Schema<GetEmbedExternalViewRequest>,
-  output: __S(29, __c0, 29) as any as S.Schema<GetEmbedExternalViewResponse>,
+  output: __S(31, __c0, 31) as any as S.Schema<GetEmbedExternalViewResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -663,6 +675,7 @@ function __c0(j: number): any {
           displayName: S.optional(S.String),
           pronouns: S.optional(S.String),
           avatar: S.optional(S.String),
+          banner: S.optional(S.String),
           associated: S.optional(__S(13, __c0, 13)),
           viewer: S.optional(__S(19, __c0, 19)),
           labels: S.optional(__S(4, __c0, 4)),
@@ -703,12 +716,22 @@ function __c0(j: number): any {
     case 29:
       return S.suspend(() =>
         S.Struct({
+          code: S.String,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "GetEmbedExternalViewValidationError" });
+    case 30:
+      return S.Array(__S(29, __c0, 29));
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
           view: S.optional(__S(27, __c0, 27)),
           data: S.optional(S.Unknown),
           associatedRefs: S.optional(__S(9, __c0, 9)),
           associatedRecords: S.optional(__S(28, __c0, 28)),
           unverifiedAssociatedRefs: S.optional(__S(9, __c0, 9)),
           unverifiedAssociatedRecords: S.optional(__S(28, __c0, 28)),
+          validationErrors: S.optional(__S(30, __c0, 30)),
         }),
       ).annotate({ identifier: "GetEmbedExternalViewResponse" });
   }
