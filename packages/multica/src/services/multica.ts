@@ -1472,14 +1472,14 @@ export interface ChangeWorkspacePlanRequest {
 export type WorkspaceSubscriptionInterval = "month" | "year";
 export interface ChangeWorkspacePlanResponse {
   plan: WorkspaceSubscriptionPaidPlan;
-  previousPlan: WorkspaceSubscriptionPaidPlan;
+  previous_plan: WorkspaceSubscriptionPaidPlan;
   interval: WorkspaceSubscriptionInterval;
   seats: number;
   currency: string;
-  prorationAmount: number;
-  invoiceNow: boolean;
+  proration_amount: number;
+  invoice_now: boolean;
   /** Set when the change was only scheduled; `plan` starts then. */
-  effectiveAt: string | null;
+  effective_at?: string | null | undefined;
 }
 export type ChangeWorkspacePlanResponse2 = ChangeWorkspacePlanResponse | null;
 export interface CheckGithubStarViaDaemonRequest {
@@ -2196,20 +2196,20 @@ export interface CreateDocRequest {
 export type DocAuthorType = "member" | "agent";
 export interface Doc {
   id: string;
-  workspaceId: string;
-  folderId: string | null;
+  workspace_id: string;
+  folder_id: string | null;
   title: string;
   position?: number | null | undefined;
   revision: number;
-  versionCount: number;
+  version_count: number;
   visibility: DocVisibility;
-  ownerId: string | null;
-  createdByType: DocAuthorType;
-  createdById: string;
-  updatedByType: DocAuthorType;
-  updatedById: string;
-  createdAt: string;
-  updatedAt: string;
+  owner_id: string | null;
+  created_by_type: DocAuthorType;
+  created_by_id: string;
+  updated_by_type: DocAuthorType;
+  updated_by_id: string;
+  created_at: string;
+  updated_at: string;
   content: string;
 }
 export interface CreateDocCollabTicketRequest {
@@ -2221,7 +2221,7 @@ export interface DocCollabTicketCase0 {
   enabled: boolean;
   token: Redacted.Redacted<string>;
   document: string;
-  expiresAt: string;
+  expires_at: string;
   /** Base64 Yjs state saved with the doc's current revision, when asked for and the live session would load it unchanged. */
   state?: string | undefined;
 }
@@ -2242,19 +2242,19 @@ export interface CreateDocCommentRequest {
 }
 export interface DocComment {
   id: string;
-  docId: string;
-  parentId: string | null;
-  authorType: DocAuthorType;
-  authorId: string;
+  doc_id: string;
+  parent_id: string | null;
+  author_type: DocAuthorType;
+  author_id: string;
   content: string;
-  anchorQuote: string;
-  anchorPrefix: string;
-  anchorSuffix: string;
-  resolvedAt: string | null;
-  resolvedByType: DocAuthorType | null;
-  resolvedById: string | null;
-  createdAt: string;
-  updatedAt: string;
+  anchor_quote: string;
+  anchor_prefix: string;
+  anchor_suffix: string;
+  resolved_at: string | null;
+  resolved_by_type: DocAuthorType | null;
+  resolved_by_id: string | null;
+  created_at: string;
+  updated_at: string;
 }
 export interface CreateDocFolderRequest {
   /** The workspace this call acts on. Defaults to the credentials' workspace (MULTICA_WORKSPACE_ID). */
@@ -3180,7 +3180,7 @@ export interface CreateWorkspaceAutopilotAddonCheckoutRequest {
   trigger_source?: string | undefined;
 }
 export interface CreateWorkspaceAutopilotAddonCheckoutResponse {
-  sessionId: string;
+  session_id: string;
   /** Stripe Checkout page the payer completes the payment on. */
   url: string;
 }
@@ -3208,8 +3208,8 @@ export interface CreateWorkspaceSubscriptionCheckoutRequest {
   trigger_source?: string | undefined;
 }
 export interface CreateWorkspaceSubscriptionCheckoutResponse {
-  requestId: string;
-  sessionId: string;
+  request_id: string;
+  session_id: string;
   url: string;
 }
 export type CreateWorkspaceSubscriptionCheckoutResponse2 =
@@ -3711,20 +3711,20 @@ export interface GetAppCallUsageRequest {
 export type AppCallUsageAction = "off" | "observe" | "enforce";
 export interface AppCallMemberUsage {
   /** Null for runs no person started. */
-  userId: string | null;
+  user_id: string | null;
   calls: number;
 }
 /** This period's calls per person, for owners and admins; empty otherwise. */
 export type AppCallUsageMembersList = Array<AppCallMemberUsage>;
 export interface AppCallUsage {
   action: AppCallUsageAction;
-  used: number | null;
-  limit: number | null;
+  used?: number | null | undefined;
+  limit?: number | null | undefined;
   /** Set only under enforce: observe never refuses a call. */
-  reached: boolean | null;
-  resetAt: string | null;
+  reached?: boolean | null | undefined;
+  reset_at?: string | null | undefined;
   /** This period's calls per person, for owners and admins; empty otherwise. */
-  members: AppCallUsageMembersList;
+  members?: AppCallUsageMembersList | undefined;
 }
 export interface GetAppsOverviewRequest {
   /** The workspace this call acts on. Defaults to the credentials' workspace (MULTICA_WORKSPACE_ID). */
@@ -3813,7 +3813,7 @@ export interface ArchivedInboxFacets {
   projects: ArchivedInboxFacetsProjectsMap;
   assignees: ArchivedInboxFacetsAssigneesMap;
   labels: ArchivedInboxFacetsLabelsMap;
-  unreadCount: number;
+  unread_count: number;
 }
 export interface GetAttachmentRequest {
   id: string;
@@ -4232,23 +4232,23 @@ export interface DocVersionContributorsItem {
 /** Everyone whose edits the version carries. Empty for versions saved before live co-editing; the author is the one then. */
 export type DocVersionContributorsList = Array<DocVersionContributorsItem>;
 export interface DocVersion {
-  docId: string;
+  doc_id: string;
   number: number;
   title: string;
-  authorType: DocAuthorType;
-  authorId: string;
+  author_type: DocAuthorType;
+  author_id: string;
   message: string;
   action: DocVersionAction;
-  actionRef: number | null;
-  taskId: string | null;
-  issueId: string | null;
+  action_ref: number | null;
+  task_id: string | null;
+  issue_id: string | null;
   /** The discussion an agent was answering when it saved this version, with the text that discussion is about; null otherwise or once deleted. */
-  docThreadId: string | null;
-  docThreadQuote: string | null;
+  doc_thread_id: string | null;
+  doc_thread_quote: string | null;
   /** Everyone whose edits the version carries. Empty for versions saved before live co-editing; the author is the one then. */
   contributors: DocVersionContributorsList;
-  createdAt: string;
-  updatedAt: string;
+  created_at: string;
+  updated_at: string;
   content?: string | undefined;
 }
 export type GetDocVersionResponse = DocVersion | null;
@@ -4274,10 +4274,10 @@ export interface GetGuestLimitRequest {
 export type GuestLimitAction = "off" | "observe" | "enforce";
 export interface GuestLimit {
   action: GuestLimitAction;
-  limit: number | null;
-  guests: number | null;
+  limit?: number | null | undefined;
+  guests?: number | null | undefined;
   /** Pending guest invitations; each holds a guest slot. */
-  pendingInvitations: number | null;
+  pending_invitations?: number | null | undefined;
 }
 export interface GetImportLocalSkillResultRequest {
   runtimeId: string;
@@ -4599,9 +4599,9 @@ export interface GetMemberLimitRequest {
 export type MemberLimitAction = "off" | "observe" | "enforce";
 export interface MemberLimit {
   action: MemberLimitAction;
-  limit: number | null;
-  members: number | null;
-  pendingInvitations: number | null;
+  limit?: number | null | undefined;
+  members?: number | null | undefined;
+  pending_invitations?: number | null | undefined;
 }
 export type GetMyGitHubConnectURLRequestDesktop = "1";
 export interface GetMyGitHubConnectURLRequest {
@@ -5177,10 +5177,10 @@ export type StorageUsageAction = "off" | "observe" | "enforce";
 export interface StorageUsage {
   action: StorageUsageAction;
   /** Null also while a limit applies, when the server could not read usage in time. */
-  usedBytes: number | null;
-  limitBytes: number | null;
+  used_bytes?: number | null | undefined;
+  limit_bytes?: number | null | undefined;
   /** Set only under enforce: observe never refuses an upload. */
-  reached: boolean | null;
+  reached?: boolean | null | undefined;
 }
 export interface GetStoreThemePackageRequest {
   id: string;
@@ -5309,7 +5309,7 @@ export interface GetWorkspaceAutopilotAddonCheckoutRequest {
 }
 export type WorkspaceAutopilotAddonCheckoutStatus = "paid" | "open" | "unpaid" | "expired";
 export interface WorkspaceAutopilotAddonCheckout {
-  sessionId: string;
+  session_id: string;
   status: WorkspaceAutopilotAddonCheckoutStatus;
   packs: number;
   runs: number;
@@ -5323,10 +5323,13 @@ export interface GetWorkspaceFeaturesRequest {
   xWorkspaceID?: string | undefined;
 }
 export type WorkspaceFeatureState = "available" | "locked";
-export type WorkspaceFeaturesFeaturesMap = { [key: string]: WorkspaceFeatureState | undefined };
+export interface WorkspaceFeature {
+  state: WorkspaceFeatureState;
+}
+export type WorkspaceFeaturesFeaturesMap = { [key: string]: WorkspaceFeature | undefined };
 export interface WorkspaceFeatureLimits {
   /** How many calendar days back the dashboard can read (MUL-9490). Null when nothing is enforced: off, observed, or self-hosted. */
-  dashboardHistoryDays: number | null;
+  dashboard_history_days: number | null;
 }
 export interface WorkspaceFeatures {
   features: WorkspaceFeaturesFeaturesMap;
@@ -5340,9 +5343,9 @@ export interface GetWorkspaceSubscriptionPricesRequest {
 export interface WorkspaceSubscriptionPrice {
   currency: string;
   /** Minor currency units per licensed seat, e.g. 2000 for $20.00. */
-  unitAmount: number;
+  unit_amount: number;
   interval: WorkspaceSubscriptionInterval;
-  intervalCount: number;
+  interval_count: number;
 }
 export interface WorkspaceSubscriptionPlanPrices {
   month: WorkspaceSubscriptionPrice;
@@ -5351,8 +5354,8 @@ export interface WorkspaceSubscriptionPlanPrices {
 export interface WorkspaceAutopilotAddonPrice {
   currency: string;
   /** Minor currency units per pack, e.g. 1000 for $10.00. */
-  unitAmount: number;
-  runsPerPack: number;
+  unit_amount: number;
+  runs_per_pack: number;
 }
 export type WorkspaceLaunchDiscountInterval = "year";
 /** Stripe's Coupon duration: `repeating` lasts `durationInMonths`. */
@@ -5360,22 +5363,22 @@ export type WorkspaceLaunchDiscountDuration = "once" | "repeating" | "forever";
 export interface WorkspaceLaunchDiscount {
   interval: WorkspaceLaunchDiscountInterval;
   /** Percent off each discounted invoice, above 0 and below 100. */
-  percentOff: number;
+  percent_off: number;
   /** Stripe's Coupon duration: `repeating` lasts `durationInMonths`. */
   duration: WorkspaceLaunchDiscountDuration;
-  durationInMonths: number | null;
+  duration_in_months?: number | null | undefined;
   /** Checkouts started from this time on are not discounted. */
-  endsAt: string;
+  ends_at: string;
 }
 export interface WorkspacePlanLimit {
   /** Calendar days the dashboard can read on this plan; null when unknown. */
-  dashboardHistoryDays: number | null;
+  dashboard_history_days?: number | null | undefined;
   /** Fixed workspace-wide monthly autopilot runs (populated for flat-rate plans). */
-  autopilotRuns?: number | null | undefined;
+  autopilot_runs?: number | null | undefined;
   /** Fixed workspace-wide monthly app calls (populated for flat-rate plans). */
-  appToolCalls?: number | null | undefined;
+  app_tool_calls?: number | null | undefined;
   /** Fixed workspace-wide storage in bytes (populated for flat-rate plans). */
-  storageBytes?: number | null | undefined;
+  storage_bytes?: number | null | undefined;
 }
 export interface WorkspacePlanLimits {
   free: WorkspacePlanLimit;
@@ -5389,11 +5392,11 @@ export interface WorkspaceSubscriptionPrices {
   /** Flat-rate unlimited-seat Business tier. Null when Cloud has not configured Scale Stripe Prices yet or on an older Cloud. */
   scale?: WorkspaceSubscriptionPlanPrices | null | undefined;
   /** The one-time autopilot add-on pack. Null when Cloud does not sell one, or on a cloud that predates add-ons. */
-  autopilotAddon: WorkspaceAutopilotAddonPrice | null;
+  autopilot_addon?: WorkspaceAutopilotAddonPrice | null | undefined;
   /** The discount a yearly checkout started now gets. Null when there is none, and on a cloud that predates launch discounts. Checkout applies it exactly when Cloud sends it here. */
-  launchDiscount?: WorkspaceLaunchDiscount | null | undefined;
+  launch_discount?: WorkspaceLaunchDiscount | null | undefined;
   /** Each plan's limits, from the same configuration Cloud enforces. Null when Cloud did not send them (an older Cloud) or they could not be read. */
-  planLimits?: WorkspacePlanLimits | null | undefined;
+  plan_limits?: WorkspacePlanLimits | null | undefined;
 }
 export type GetWorkspaceSubscriptionPricesResponse = WorkspaceSubscriptionPrices | null;
 export interface GetWorkspaceSubscriptionSummaryRequest {
@@ -5403,10 +5406,10 @@ export interface GetWorkspaceSubscriptionSummaryRequest {
 /** Storage at checkout (including pending seats) or on a paid plan switch. `trialBytes` is the trial's own allowance, whatever the member count. */
 export interface WorkspaceSubscriptionSummaryStorageUpgrade {
   seats: number;
-  proBytes: number;
-  businessBytes: number;
-  scaleBytes?: number | null | undefined;
-  trialBytes: number | null;
+  pro_bytes: number;
+  business_bytes: number;
+  scale_bytes?: number | null | undefined;
+  trial_bytes: number | null;
 }
 export type WorkspaceEntitlementLimitCase0Mode = "limited";
 export interface WorkspaceEntitlementLimitCase0 {
@@ -5416,36 +5419,36 @@ export interface WorkspaceEntitlementLimitCase0 {
 export type WorkspaceEntitlementLimitCase1Mode = "unlimited";
 export interface WorkspaceEntitlementLimitCase1 {
   mode: WorkspaceEntitlementLimitCase1Mode;
-  limit: unknown | null;
+  limit?: unknown | null | undefined;
 }
 export type WorkspaceEntitlementLimit =
   | WorkspaceEntitlementLimitCase0
   | WorkspaceEntitlementLimitCase1;
 export interface WorkspaceSubscriptionEntitlementsLimits {
-  autopilotRuns: WorkspaceEntitlementLimit;
+  autopilot_runs: WorkspaceEntitlementLimit;
   /** Attachment storage in bytes (MUL-9489); absent from older Cloud. */
-  storageBytes?: WorkspaceEntitlementLimit | null | undefined;
+  storage_bytes?: WorkspaceEntitlementLimit | null | undefined;
   /** Dashboard history range in days. Null when Cloud did not send it. */
-  dashboardHistoryDays?: WorkspaceEntitlementLimit | null | undefined;
+  dashboard_history_days?: WorkspaceEntitlementLimit | null | undefined;
   /** Monthly app calls (MUL-10047); absent from older Cloud. */
-  appToolCalls?: WorkspaceEntitlementLimit | null | undefined;
+  app_tool_calls?: WorkspaceEntitlementLimit | null | undefined;
 }
 export interface WorkspaceSubscriptionEntitlements {
-  workspaceId: string;
+  workspace_id: string;
   plan: string;
   status: string;
   seats: number;
   limits: WorkspaceSubscriptionEntitlementsLimits;
-  currentPeriodEnd: string | null;
-  snapshotExpiresAt: string | null;
+  current_period_end?: string | null | undefined;
+  snapshot_expires_at?: string | null | undefined;
   version: number;
 }
 export type WorkspaceSeatPurchaseSummaryStatus = "pending" | "processing" | "submitted";
 export interface WorkspaceSeatPurchaseSummary {
-  requestId: string;
-  targetSeats: number;
+  request_id: string;
+  target_seats: number;
   status: WorkspaceSeatPurchaseSummaryStatus;
-  expiresAt: string | null;
+  expires_at?: string | null | undefined;
 }
 export interface WorkspaceSeatCapacity {
   purchased: number;
@@ -5457,79 +5460,79 @@ export interface WorkspaceSeatCapacity {
   overcommitted: boolean;
   version: number;
   /** A lower quantity already scheduled for the next period, if any. */
-  pendingQuantity: number | null;
-  activePurchase: WorkspaceSeatPurchaseSummary | null;
+  pending_quantity: number | null;
+  active_purchase?: WorkspaceSeatPurchaseSummary | null | undefined;
 }
 /** Cloud-authorized actions for this exact caller and effective snapshot. */
 export interface WorkspaceSubscriptionSummaryAvailableActions {
   checkout: boolean;
   portal: boolean;
-  purchaseSeats: boolean;
+  purchase_seats: boolean;
   /** Switch the active subscription between Pro and Business. */
-  changePlan: boolean;
+  change_plan?: boolean | undefined;
   /** Ask Cloud to settle a plan change that is still confirming. */
-  checkPlanChange: boolean;
+  check_plan_change?: boolean | undefined;
   /** Keep the current plan instead of the scheduled one. False on a cloud that predates scheduled plan changes. */
-  cancelScheduledPlanChange: boolean;
+  cancel_scheduled_plan_change?: boolean | undefined;
   /** Buy autopilot run add-on packs for the current month. False on a cloud that predates add-ons. */
-  purchaseAutopilotRuns: boolean;
+  purchase_autopilot_runs?: boolean | undefined;
   /** Start the Business trial of a workspace created before automatic trials launched: once per workspace, once per person, never after paying. It is answered for the caller. False on a cloud that predates it. */
-  startTrial: boolean;
+  start_trial?: boolean | undefined;
 }
 export interface WorkspaceAutopilotAddonSummary {
-  purchasedRuns: number;
-  periodStart: string;
-  periodEnd: string;
+  purchased_runs: number;
+  period_start: string;
+  period_end: string;
 }
 /** "confirming": Cloud is establishing Stripe's outcome. "unresolved": Cloud could not, and support has to settle it. */
 export type WorkspacePlanChangeHoldState = "confirming" | "unresolved";
 export interface WorkspacePlanChangeHold {
-  targetPlan: string;
+  target_plan: string;
   /** "confirming": Cloud is establishing Stripe's outcome. "unresolved": Cloud could not, and support has to settle it. */
   state: WorkspacePlanChangeHoldState;
   since: string;
 }
 export interface WorkspaceScheduledPlanChange {
-  targetPlan: string;
+  target_plan: string;
   /** End of the paid period, when the target plan starts. */
-  effectiveAt: string;
+  effective_at: string;
   /** Seats the renewal would bill with the members and pending invitations as they are now. Null when Cloud does not say. */
-  seats: number | null;
+  seats?: number | null | undefined;
 }
 export type WorkspaceTrialState = "active" | "expired" | "converted";
 export interface WorkspaceTrial {
   plan: string;
   state: WorkspaceTrialState;
-  startedAt: string;
-  endsAt: string;
+  started_at: string;
+  ends_at: string;
 }
 export interface WorkspaceSubscriptionSummary {
   /** Storage at checkout (including pending seats) or on a paid plan switch. `trialBytes` is the trial's own allowance, whatever the member count. */
-  storageUpgrade?: WorkspaceSubscriptionSummaryStorageUpgrade | null | undefined;
+  storage_upgrade?: WorkspaceSubscriptionSummaryStorageUpgrade | null | undefined;
   entitlement: WorkspaceSubscriptionEntitlements;
-  billingInterval: WorkspaceSubscriptionInterval | null;
+  billing_interval: WorkspaceSubscriptionInterval | null;
   /** Authoritative current human-member count. Agents never take a seat. */
-  humanMembers: number;
+  human_members: number;
   /** Null when the workspace has no currently effective purchased capacity. */
-  seatCapacity: WorkspaceSeatCapacity | null;
-  cancelAtPeriodEnd: boolean;
-  graceUntil: string | null;
+  seat_capacity: WorkspaceSeatCapacity | null;
+  cancel_at_period_end: boolean;
+  grace_until: string | null;
   /** Whether a local Stripe customer exists; never use this as an action gate. */
-  hasStripeCustomer: boolean;
+  has_stripe_customer: boolean;
   /** Cloud-authorized actions for this exact caller and effective snapshot. */
-  availableActions: WorkspaceSubscriptionSummaryAvailableActions;
+  available_actions: WorkspaceSubscriptionSummaryAvailableActions;
   /** This month's autopilot add-ons. Null on Free, without a subscription, and on a cloud that predates add-ons. `entitlement.limits.autopilotRuns` already includes `purchasedRuns`. */
-  autopilotAddon: WorkspaceAutopilotAddonSummary | null;
+  autopilot_addon?: WorkspaceAutopilotAddonSummary | null | undefined;
   /** The monthly autopilot run limit the workspace would have right after starting its trial. Null when it cannot start one, and on a cloud that predates the field. */
-  autopilotTrialRuns?: number | null | undefined;
+  autopilot_trial_runs?: number | null | undefined;
   /** When the autopilot usage being counted now began: the month's start, or the workspace's first payment in the month it first pays, which restarts the count. Null on a cloud that predates the field. */
-  autopilotPeriodStart?: string | null | undefined;
+  autopilot_period_start?: string | null | undefined;
   /** A plan change that still holds the subscription. While present, seat purchases and other plan changes are unavailable. */
-  planChange: WorkspacePlanChangeHold | null;
+  plan_change?: WorkspacePlanChangeHold | null | undefined;
   /** The lower plan the subscription renews on. The current plan stays in effect until then. Null when it renews on the current plan, and on a cloud that predates scheduled plan changes. */
-  scheduledPlanChange: WorkspaceScheduledPlanChange | null;
+  scheduled_plan_change?: WorkspaceScheduledPlanChange | null | undefined;
   /** The workspace's no-card trial. Null when it never had one, while a paid subscription is in effect, and on a cloud that predates trials. */
-  trial: WorkspaceTrial | null;
+  trial?: WorkspaceTrial | null | undefined;
 }
 export type GetWorkspaceSubscriptionSummaryResponse = WorkspaceSubscriptionSummary | null;
 export interface GetWorkspaceWorkingAgentsRequest {
@@ -6117,8 +6120,8 @@ export interface ListArchivedInboxPageRequest {
 export type ArchivedInboxPageItemsList = Array<InboxItem>;
 export interface ArchivedInboxPage {
   items: ArchivedInboxPageItemsList;
-  nextCursor: string | null;
-  hasMore: boolean;
+  next_cursor: string | null;
+  has_more: boolean;
 }
 export interface ListAttachmentsRequest {
   issueId: string;
@@ -6478,20 +6481,20 @@ export interface DocTaskRunCancelledBy {
 }
 export interface DocTaskRun {
   id: string;
-  agentId: string;
-  docThreadId: string;
+  agent_id: string;
+  doc_thread_id: string;
   /** Open wire value; the task statuses (queued, running, failed, ...). */
   status: string;
-  failureReason: string;
+  failure_reason?: string | undefined;
   /** Only for viewers who can see the agent. */
   error: string | null;
-  cancelledBy?: DocTaskRunCancelledBy | undefined;
-  createdAt: string;
-  completedAt: string | null;
+  cancelled_by?: DocTaskRunCancelledBy | undefined;
+  created_at: string;
+  completed_at: string | null;
   /** Whose two-step verification a `deferred` run waits for. */
-  needsVerificationFrom?: string | undefined;
+  needs_verification_from?: string | undefined;
   /** The viewer can see the agent and the run is still active. */
-  canCancel: boolean;
+  can_cancel: boolean;
 }
 export type ListDocTaskRunsResponseTasksList = Array<DocTaskRun>;
 export interface ListDocTaskRunsResponse {
@@ -6503,34 +6506,34 @@ export interface ListDocTreeRequest {
 }
 export interface DocFolder {
   id: string;
-  workspaceId: string;
-  parentId: string | null;
+  workspace_id: string;
+  parent_id: string | null;
   title: string;
   position?: number | null | undefined;
   visibility: DocVisibility;
-  ownerId: string | null;
-  createdByType: DocAuthorType;
-  createdById: string;
-  createdAt: string;
-  updatedAt: string;
+  owner_id: string | null;
+  created_by_type: DocAuthorType;
+  created_by_id: string;
+  created_at: string;
+  updated_at: string;
 }
 export type DocTreeFoldersList = Array<DocFolder>;
 export interface DocSummary {
   id: string;
-  workspaceId: string;
-  folderId: string | null;
+  workspace_id: string;
+  folder_id: string | null;
   title: string;
   position?: number | null | undefined;
   revision: number;
-  versionCount: number;
+  version_count: number;
   visibility: DocVisibility;
-  ownerId: string | null;
-  createdByType: DocAuthorType;
-  createdById: string;
-  updatedByType: DocAuthorType;
-  updatedById: string;
-  createdAt: string;
-  updatedAt: string;
+  owner_id: string | null;
+  created_by_type: DocAuthorType;
+  created_by_id: string;
+  updated_by_type: DocAuthorType;
+  updated_by_id: string;
+  created_at: string;
+  updated_at: string;
 }
 export type DocTreeDocsList = Array<DocSummary>;
 export interface DocTree {
@@ -8697,20 +8700,20 @@ export interface PreviewStorageCleanupRequest {
   older_than_days: PreviewStorageCleanupRequestOlderThanDaysList;
 }
 export interface StorageCleanupOption {
-  olderThanDays: number;
-  attachmentCount: number;
+  older_than_days: number;
+  attachment_count: number;
   /** How many done or closed issues those attachments belong to. */
-  issueCount: number;
+  issue_count: number;
   /** How many of those attachments belong to none: nothing uses them. */
-  unusedCount: number;
-  totalBytes: number;
+  unused_count: number;
+  total_bytes: number;
 }
 export type StorageCleanupPreviewOptionsList = Array<StorageCleanupOption>;
 export interface StorageCleanupPreview {
-  previewId: string;
+  preview_id: string;
   options: StorageCleanupPreviewOptionsList;
   /** The server could not look for unused files, so none are counted. */
-  unusedCheckFailed: boolean;
+  unused_check_failed: boolean;
 }
 export interface PreviewWorkflowHandoffRequest {
   issueId: string;
@@ -8747,23 +8750,23 @@ export interface PreviewWorkspacePlanChangeRequest {
   accept_period_end?: boolean | undefined;
 }
 export interface WorkspacePlanChangePreview {
-  currentPlan: WorkspaceSubscriptionPaidPlan;
-  targetPlan: WorkspaceSubscriptionPaidPlan;
+  current_plan: WorkspaceSubscriptionPaidPlan;
+  target_plan: WorkspaceSubscriptionPaidPlan;
   interval: WorkspaceSubscriptionInterval;
   seats: number;
-  subscriptionVersion: number;
+  subscription_version: number;
   currency: string;
   /** Proration in minor currency units. Positive for an upgrade, charged now; negative when the difference is credited against the next invoice; zero when the change waits for `effectiveAt`. */
-  prorationAmount: number;
+  proration_amount: number;
   /** Next full recurring invoice on the target plan, in minor units. */
-  nextInvoiceAmount: number;
+  next_invoice_amount: number;
   /** True when the proration is invoiced immediately (upgrades). */
-  invoiceNow: boolean;
-  quotedAt: string;
+  invoice_now: boolean;
+  quoted_at: string;
   /** When the change takes effect: the end of the paid period for a downgrade. Null when it applies on confirmation, always so on a cloud that predates scheduled plan changes. */
-  effectiveAt: string | null;
+  effective_at?: string | null | undefined;
   /** The monthly autopilot run limit right after the change, including this month's add-ons. Null on a cloud that predates add-ons. */
-  autopilotRunsLimitAfter: number | null;
+  autopilot_runs_limit_after?: number | null | undefined;
 }
 export type PreviewWorkspacePlanChangeResponse = WorkspacePlanChangePreview | null;
 export interface PreviewWorkspaceSeatPurchaseRequest {
@@ -8772,16 +8775,16 @@ export interface PreviewWorkspaceSeatPurchaseRequest {
   additional_seats: number;
 }
 export interface WorkspaceSeatPurchasePreview {
-  currentSeats: number;
-  additionalSeats: number;
-  resultingSeats: number;
-  purchaseVersion: number;
+  current_seats: number;
+  additional_seats: number;
+  resulting_seats: number;
+  purchase_version: number;
   currency: string;
   /** Estimated immediate proration in Stripe's minor currency unit. */
-  prorationAmount: number;
+  proration_amount: number;
   /** Estimated next full recurring invoice in minor currency units. */
-  nextInvoiceAmount: number;
-  quotedAt: string;
+  next_invoice_amount: number;
+  quoted_at: string;
 }
 export type PreviewWorkspaceSeatPurchaseResponse = WorkspaceSeatPurchasePreview | null;
 export interface PrioritizeQueuedChatTaskRequest {
@@ -8807,13 +8810,13 @@ export interface PurchaseWorkspaceSeatsRequest {
 }
 export type PurchaseWorkspaceSeatsResponseStatus = "pending" | "submitted" | "confirmed";
 export interface PurchaseWorkspaceSeatsResponse {
-  requestId: string;
-  currentSeats: number;
-  additionalSeats: number;
-  resultingSeats: number;
+  request_id: string;
+  current_seats: number;
+  additional_seats: number;
+  resulting_seats: number;
   currency: string;
-  prorationAmount: number;
-  nextInvoiceAmount: number;
+  proration_amount: number;
+  next_invoice_amount: number;
   status: PurchaseWorkspaceSeatsResponseStatus;
 }
 export type PurchaseWorkspaceSeatsResponse2 = PurchaseWorkspaceSeatsResponse | null;
@@ -8919,7 +8922,7 @@ export interface ReconcileWorkspaceSubscriptionSeatsRequest {
   xWorkspaceID?: string | undefined;
 }
 export interface WorkspaceSubscriptionSeatReconcileResult {
-  workspaceId: string;
+  workspace_id: string;
   action: string;
   version: number;
 }
@@ -9401,10 +9404,10 @@ export interface RunStorageCleanupRequest {
   older_than_days: number;
 }
 export interface StorageCleanupResult {
-  deletedCount: number;
-  freedBytes: number;
-  hasMore: boolean;
-  remainingCount: number;
+  deleted_count: number;
+  freed_bytes: number;
+  has_more: boolean;
+  remaining_count: number;
 }
 export interface SaveAgentBuilderDraftRequest {
   sessionId: string;
@@ -9451,22 +9454,22 @@ export interface SearchDocsRequest {
 export type SearchDocResultMatchSource = "title" | "content";
 export interface SearchDocResult {
   id: string;
-  workspaceId: string;
-  folderId: string | null;
+  workspace_id: string;
+  folder_id: string | null;
   title: string;
   position?: number | null | undefined;
   revision: number;
-  versionCount: number;
+  version_count: number;
   visibility: DocVisibility;
-  ownerId: string | null;
-  createdByType: DocAuthorType;
-  createdById: string;
-  updatedByType: DocAuthorType;
-  updatedById: string;
-  createdAt: string;
-  updatedAt: string;
-  matchSource: SearchDocResultMatchSource;
-  matchedSnippet: string | null;
+  owner_id: string | null;
+  created_by_type: DocAuthorType;
+  created_by_id: string;
+  updated_by_type: DocAuthorType;
+  updated_by_id: string;
+  created_at: string;
+  updated_at: string;
+  match_source: SearchDocResultMatchSource;
+  matched_snippet?: string | null | undefined;
 }
 export type SearchDocsResponseDocsList = Array<SearchDocResult>;
 export interface SearchDocsResponse {
@@ -14409,7 +14412,7 @@ export const getWorkspaceFeatures: API.OperationMethod<
   MulticaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2976, __c186, 0) as any as S.Schema<GetWorkspaceFeaturesRequest>,
-  output: __S(2979, __c186, 3) as any as S.Schema<WorkspaceFeatures>,
+  output: __S(2980, __c186, 4) as any as S.Schema<WorkspaceFeatures>,
   errors: [],
   serviceErrors: MulticaServiceErrors,
   protocol: MulticaProtocol,
@@ -20942,7 +20945,7 @@ function __c67(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          userId: S.NullOr(S.String),
+          user_id: S.NullOr(S.String),
           calls: S.Number,
         }),
       ).annotate({ identifier: "AppCallMemberUsage" });
@@ -20952,11 +20955,11 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.String,
-          used: S.NullOr(S.Number),
-          limit: S.NullOr(S.Number),
-          reached: S.NullOr(S.Boolean),
-          resetAt: S.NullOr(S.String),
-          members: __S(1074, __c67, 2),
+          used: S.optional(S.NullOr(S.Number)),
+          limit: S.optional(S.NullOr(S.Number)),
+          reached: S.optional(S.NullOr(S.Boolean)),
+          reset_at: S.optional(S.NullOr(S.String)),
+          members: S.optional(__S(1074, __c67, 2)),
         }),
       ).annotate({ identifier: "AppCallUsage" });
   }
@@ -21057,7 +21060,7 @@ function __c71(j: number): any {
           projects: __S(1152, __c72, 0),
           assignees: __S(1152, __c72, 0),
           labels: __S(1152, __c72, 0),
-          unreadCount: S.Number,
+          unread_count: S.Number,
         }),
       ).annotate({ identifier: "ArchivedInboxFacets" });
   }
@@ -21909,21 +21912,21 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          docId: S.String,
+          doc_id: S.String,
           number: S.Number,
           title: S.String,
-          authorType: S.String,
-          authorId: S.String,
+          author_type: S.String,
+          author_id: S.String,
           message: S.String,
           action: S.String,
-          actionRef: S.NullOr(S.Number),
-          taskId: S.NullOr(S.String),
-          issueId: S.NullOr(S.String),
-          docThreadId: S.NullOr(S.String),
-          docThreadQuote: S.NullOr(S.String),
+          action_ref: S.NullOr(S.Number),
+          task_id: S.NullOr(S.String),
+          issue_id: S.NullOr(S.String),
+          doc_thread_id: S.NullOr(S.String),
+          doc_thread_quote: S.NullOr(S.String),
           contributors: __S(1745, __c109, 1),
-          createdAt: S.String,
-          updatedAt: S.String,
+          created_at: S.String,
+          updated_at: S.String,
           content: S.optional(S.String),
         }),
       ).annotate({ identifier: "DocVersion" });
@@ -21984,9 +21987,9 @@ function __c112(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.String,
-          limit: S.NullOr(S.Number),
-          guests: S.NullOr(S.Number),
-          pendingInvitations: S.NullOr(S.Number),
+          limit: S.optional(S.NullOr(S.Number)),
+          guests: S.optional(S.NullOr(S.Number)),
+          pending_invitations: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "GuestLimit" });
   }
@@ -22496,9 +22499,9 @@ function __c134(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.String,
-          limit: S.NullOr(S.Number),
-          members: S.NullOr(S.Number),
-          pendingInvitations: S.NullOr(S.Number),
+          limit: S.optional(S.NullOr(S.Number)),
+          members: S.optional(S.NullOr(S.Number)),
+          pending_invitations: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "MemberLimit" });
   }
@@ -23400,9 +23403,9 @@ function __c172(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.String,
-          usedBytes: S.NullOr(S.Number),
-          limitBytes: S.NullOr(S.Number),
-          reached: S.NullOr(S.Boolean),
+          used_bytes: S.optional(S.NullOr(S.Number)),
+          limit_bytes: S.optional(S.NullOr(S.Number)),
+          reached: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "StorageUsage" });
   }
@@ -23725,7 +23728,7 @@ function __c185(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sessionId: S.String,
+          session_id: S.String,
           status: S.String,
           packs: S.Number,
           runs: S.Number,
@@ -23751,18 +23754,24 @@ function __c186(j: number): any {
         ),
       ).annotate({ identifier: "GetWorkspaceFeaturesRequest" });
     case 1:
-      return S.Record(S.String, S.String);
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          dashboardHistoryDays: S.NullOr(S.Number),
+          state: S.String,
         }),
-      ).annotate({ identifier: "WorkspaceFeatureLimits" });
+      ).annotate({ identifier: "WorkspaceFeature" });
+    case 2:
+      return S.Record(S.String, __S(2977, __c186, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          features: __S(2977, __c186, 1),
-          limits: S.optional(__S(2978, __c186, 2)),
+          dashboard_history_days: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "WorkspaceFeatureLimits" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          features: __S(2978, __c186, 2),
+          limits: S.optional(__S(2979, __c186, 3)),
         }),
       ).annotate({ identifier: "WorkspaceFeatures" });
   }
@@ -23779,9 +23788,9 @@ function __c187(j: number): any {
       return S.suspend(() =>
         S.Struct({
           currency: S.String,
-          unitAmount: S.Number,
+          unit_amount: S.Number,
           interval: S.String,
-          intervalCount: S.Number,
+          interval_count: S.Number,
         }),
       ).annotate({ identifier: "WorkspaceSubscriptionPrice" });
     case 2:
@@ -23795,27 +23804,27 @@ function __c187(j: number): any {
       return S.suspend(() =>
         S.Struct({
           currency: S.String,
-          unitAmount: S.Number,
-          runsPerPack: S.Number,
+          unit_amount: S.Number,
+          runs_per_pack: S.Number,
         }),
       ).annotate({ identifier: "WorkspaceAutopilotAddonPrice" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           interval: S.String,
-          percentOff: S.Number,
+          percent_off: S.Number,
           duration: S.String,
-          durationInMonths: S.NullOr(S.Number),
-          endsAt: S.String,
+          duration_in_months: S.optional(S.NullOr(S.Number)),
+          ends_at: S.String,
         }),
       ).annotate({ identifier: "WorkspaceLaunchDiscount" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          dashboardHistoryDays: S.NullOr(S.Number),
-          autopilotRuns: S.optional(S.NullOr(S.Number)),
-          appToolCalls: S.optional(S.NullOr(S.Number)),
-          storageBytes: S.optional(S.NullOr(S.Number)),
+          dashboard_history_days: S.optional(S.NullOr(S.Number)),
+          autopilot_runs: S.optional(S.NullOr(S.Number)),
+          app_tool_calls: S.optional(S.NullOr(S.Number)),
+          storage_bytes: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "WorkspacePlanLimit" });
     case 6:
@@ -23833,9 +23842,9 @@ function __c187(j: number): any {
           pro: __S(2994, __c187, 2),
           business: __S(2994, __c187, 2),
           scale: S.optional(S.NullOr(__S(2994, __c187, 2))),
-          autopilotAddon: S.NullOr(__S(2995, __c187, 3)),
-          launchDiscount: S.optional(S.NullOr(__S(2996, __c187, 4))),
-          planLimits: S.optional(S.NullOr(__S(2998, __c187, 6))),
+          autopilot_addon: S.optional(S.NullOr(__S(2995, __c187, 3))),
+          launch_discount: S.optional(S.NullOr(__S(2996, __c187, 4))),
+          plan_limits: S.optional(S.NullOr(__S(2998, __c187, 6))),
         }),
       ).annotate({ identifier: "WorkspaceSubscriptionPrices" });
     case 8:
@@ -23860,41 +23869,41 @@ function __c189(j: number): any {
       return S.suspend(() =>
         S.Struct({
           seats: S.Number,
-          proBytes: S.Number,
-          businessBytes: S.Number,
-          scaleBytes: S.optional(S.NullOr(S.Number)),
-          trialBytes: S.NullOr(S.Number),
+          pro_bytes: S.Number,
+          business_bytes: S.Number,
+          scale_bytes: S.optional(S.NullOr(S.Number)),
+          trial_bytes: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "WorkspaceSubscriptionSummaryStorageUpgrade" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          autopilotRuns: S.Unknown,
-          storageBytes: S.optional(S.NullOr(S.Unknown)),
-          dashboardHistoryDays: S.optional(S.NullOr(S.Unknown)),
-          appToolCalls: S.optional(S.NullOr(S.Unknown)),
+          autopilot_runs: S.Unknown,
+          storage_bytes: S.optional(S.NullOr(S.Unknown)),
+          dashboard_history_days: S.optional(S.NullOr(S.Unknown)),
+          app_tool_calls: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "WorkspaceSubscriptionEntitlementsLimits" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          workspaceId: S.String,
+          workspace_id: S.String,
           plan: S.String,
           status: S.String,
           seats: S.Number,
           limits: __S(3025, __c189, 1),
-          currentPeriodEnd: S.NullOr(S.String),
-          snapshotExpiresAt: S.NullOr(S.String),
+          current_period_end: S.optional(S.NullOr(S.String)),
+          snapshot_expires_at: S.optional(S.NullOr(S.String)),
           version: S.Number,
         }),
       ).annotate({ identifier: "WorkspaceSubscriptionEntitlements" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.String,
-          targetSeats: S.Number,
+          request_id: S.String,
+          target_seats: S.Number,
           status: S.String,
-          expiresAt: S.NullOr(S.String),
+          expires_at: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "WorkspaceSeatPurchaseSummary" });
     case 4:
@@ -23906,8 +23915,8 @@ function __c189(j: number): any {
           available: S.Number,
           overcommitted: S.Boolean,
           version: S.Number,
-          pendingQuantity: S.NullOr(S.Number),
-          activePurchase: S.NullOr(__S(3027, __c189, 3)),
+          pending_quantity: S.NullOr(S.Number),
+          active_purchase: S.optional(S.NullOr(__S(3027, __c189, 3))),
         }),
       ).annotate({ identifier: "WorkspaceSeatCapacity" });
     case 5:
@@ -23915,26 +23924,26 @@ function __c189(j: number): any {
         S.Struct({
           checkout: S.Boolean,
           portal: S.Boolean,
-          purchaseSeats: S.Boolean,
-          changePlan: S.Boolean,
-          checkPlanChange: S.Boolean,
-          cancelScheduledPlanChange: S.Boolean,
-          purchaseAutopilotRuns: S.Boolean,
-          startTrial: S.Boolean,
+          purchase_seats: S.Boolean,
+          change_plan: S.optional(S.Boolean),
+          check_plan_change: S.optional(S.Boolean),
+          cancel_scheduled_plan_change: S.optional(S.Boolean),
+          purchase_autopilot_runs: S.optional(S.Boolean),
+          start_trial: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "WorkspaceSubscriptionSummaryAvailableActions" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          purchasedRuns: S.Number,
-          periodStart: S.String,
-          periodEnd: S.String,
+          purchased_runs: S.Number,
+          period_start: S.String,
+          period_end: S.String,
         }),
       ).annotate({ identifier: "WorkspaceAutopilotAddonSummary" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          targetPlan: S.String,
+          target_plan: S.String,
           state: S.String,
           since: S.String,
         }),
@@ -23942,9 +23951,9 @@ function __c189(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          targetPlan: S.String,
-          effectiveAt: S.String,
-          seats: S.NullOr(S.Number),
+          target_plan: S.String,
+          effective_at: S.String,
+          seats: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "WorkspaceScheduledPlanChange" });
     case 9:
@@ -23952,28 +23961,28 @@ function __c189(j: number): any {
         S.Struct({
           plan: S.String,
           state: S.String,
-          startedAt: S.String,
-          endsAt: S.String,
+          started_at: S.String,
+          ends_at: S.String,
         }),
       ).annotate({ identifier: "WorkspaceTrial" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          storageUpgrade: S.optional(S.NullOr(__S(3024, __c189, 0))),
+          storage_upgrade: S.optional(S.NullOr(__S(3024, __c189, 0))),
           entitlement: __S(3026, __c189, 2),
-          billingInterval: S.NullOr(S.String),
-          humanMembers: S.Number,
-          seatCapacity: S.NullOr(__S(3028, __c189, 4)),
-          cancelAtPeriodEnd: S.Boolean,
-          graceUntil: S.NullOr(S.String),
-          hasStripeCustomer: S.Boolean,
-          availableActions: __S(3029, __c189, 5),
-          autopilotAddon: S.NullOr(__S(3030, __c189, 6)),
-          autopilotTrialRuns: S.optional(S.NullOr(S.Number)),
-          autopilotPeriodStart: S.optional(S.NullOr(S.String)),
-          planChange: S.NullOr(__S(3031, __c189, 7)),
-          scheduledPlanChange: S.NullOr(__S(3032, __c189, 8)),
-          trial: S.NullOr(__S(3033, __c189, 9)),
+          billing_interval: S.NullOr(S.String),
+          human_members: S.Number,
+          seat_capacity: S.NullOr(__S(3028, __c189, 4)),
+          cancel_at_period_end: S.Boolean,
+          grace_until: S.NullOr(S.String),
+          has_stripe_customer: S.Boolean,
+          available_actions: __S(3029, __c189, 5),
+          autopilot_addon: S.optional(S.NullOr(__S(3030, __c189, 6))),
+          autopilot_trial_runs: S.optional(S.NullOr(S.Number)),
+          autopilot_period_start: S.optional(S.NullOr(S.String)),
+          plan_change: S.optional(S.NullOr(__S(3031, __c189, 7))),
+          scheduled_plan_change: S.optional(S.NullOr(__S(3032, __c189, 8))),
+          trial: S.optional(S.NullOr(__S(3033, __c189, 9))),
         }),
       ).annotate({ identifier: "WorkspaceSubscriptionSummary" });
     case 11:
@@ -24788,8 +24797,8 @@ function __c227(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(3648, __c228, 0),
-          nextCursor: S.NullOr(S.String),
-          hasMore: S.Boolean,
+          next_cursor: S.NullOr(S.String),
+          has_more: S.Boolean,
         }),
       ).annotate({ identifier: "ArchivedInboxPage" });
   }
@@ -25486,16 +25495,16 @@ function __c260(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          agentId: S.String,
-          docThreadId: S.String,
+          agent_id: S.String,
+          doc_thread_id: S.String,
           status: S.String,
-          failureReason: S.String,
+          failure_reason: S.optional(S.String),
           error: S.NullOr(S.String),
-          cancelledBy: S.optional(__S(4864, __c304, 0)),
-          createdAt: S.String,
-          completedAt: S.NullOr(S.String),
-          needsVerificationFrom: S.optional(S.String),
-          canCancel: S.Boolean,
+          cancelled_by: S.optional(__S(4864, __c304, 0)),
+          created_at: S.String,
+          completed_at: S.NullOr(S.String),
+          needs_verification_from: S.optional(S.String),
+          can_cancel: S.Boolean,
         }),
       ).annotate({ identifier: "DocTaskRun" });
     case 2:
@@ -25520,16 +25529,16 @@ function __c261(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          workspaceId: S.String,
-          parentId: S.NullOr(S.String),
+          workspace_id: S.String,
+          parent_id: S.NullOr(S.String),
           title: S.String,
           position: S.optional(S.NullOr(S.Number)),
           visibility: S.String,
-          ownerId: S.NullOr(S.String),
-          createdByType: S.String,
-          createdById: S.String,
-          createdAt: S.String,
-          updatedAt: S.String,
+          owner_id: S.NullOr(S.String),
+          created_by_type: S.String,
+          created_by_id: S.String,
+          created_at: S.String,
+          updated_at: S.String,
         }),
       ).annotate({ identifier: "DocFolder" });
     case 2:
@@ -25551,20 +25560,20 @@ function __c262(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          workspaceId: S.String,
-          folderId: S.NullOr(S.String),
+          workspace_id: S.String,
+          folder_id: S.NullOr(S.String),
           title: S.String,
           position: S.optional(S.NullOr(S.Number)),
           revision: S.Number,
-          versionCount: S.Number,
+          version_count: S.Number,
           visibility: S.String,
-          ownerId: S.NullOr(S.String),
-          createdByType: S.String,
-          createdById: S.String,
-          updatedByType: S.String,
-          updatedById: S.String,
-          createdAt: S.String,
-          updatedAt: S.String,
+          owner_id: S.NullOr(S.String),
+          created_by_type: S.String,
+          created_by_id: S.String,
+          updated_by_type: S.String,
+          updated_by_id: S.String,
+          created_at: S.String,
+          updated_at: S.String,
         }),
       ).annotate({ identifier: "DocSummary" });
   }
@@ -28178,13 +28187,13 @@ function __c356(j: number): any {
       return S.suspend(() =>
         S.Struct({
           plan: S.String,
-          previousPlan: S.String,
+          previous_plan: S.String,
           interval: S.String,
           seats: S.Number,
           currency: S.String,
-          prorationAmount: S.Number,
-          invoiceNow: S.Boolean,
-          effectiveAt: S.NullOr(S.String),
+          proration_amount: S.Number,
+          invoice_now: S.Boolean,
+          effective_at: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ChangeWorkspacePlanResponse" });
     case 2:
@@ -28797,11 +28806,11 @@ function __c387(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          olderThanDays: S.Number,
-          attachmentCount: S.Number,
-          issueCount: S.Number,
-          unusedCount: S.Number,
-          totalBytes: S.Number,
+          older_than_days: S.Number,
+          attachment_count: S.Number,
+          issue_count: S.Number,
+          unused_count: S.Number,
+          total_bytes: S.Number,
         }),
       ).annotate({ identifier: "StorageCleanupOption" });
     case 3:
@@ -28809,9 +28818,9 @@ function __c387(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          previewId: S.String,
+          preview_id: S.String,
           options: __S(6195, __c387, 3),
-          unusedCheckFailed: S.Boolean,
+          unused_check_failed: S.Boolean,
         }),
       ).annotate({ identifier: "StorageCleanupPreview" });
   }
@@ -28876,18 +28885,18 @@ function __c389(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          currentPlan: S.String,
-          targetPlan: S.String,
+          current_plan: S.String,
+          target_plan: S.String,
           interval: S.String,
           seats: S.Number,
-          subscriptionVersion: S.Number,
+          subscription_version: S.Number,
           currency: S.String,
-          prorationAmount: S.Number,
-          nextInvoiceAmount: S.Number,
-          invoiceNow: S.Boolean,
-          quotedAt: S.String,
-          effectiveAt: S.NullOr(S.String),
-          autopilotRunsLimitAfter: S.NullOr(S.Number),
+          proration_amount: S.Number,
+          next_invoice_amount: S.Number,
+          invoice_now: S.Boolean,
+          quoted_at: S.String,
+          effective_at: S.optional(S.NullOr(S.String)),
+          autopilot_runs_limit_after: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "WorkspacePlanChangePreview" });
     case 2:
@@ -28953,14 +28962,14 @@ function __c392(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          currentSeats: S.Number,
-          additionalSeats: S.Number,
-          resultingSeats: S.Number,
-          purchaseVersion: S.Number,
+          current_seats: S.Number,
+          additional_seats: S.Number,
+          resulting_seats: S.Number,
+          purchase_version: S.Number,
           currency: S.String,
-          prorationAmount: S.Number,
-          nextInvoiceAmount: S.Number,
-          quotedAt: S.String,
+          proration_amount: S.Number,
+          next_invoice_amount: S.Number,
+          quoted_at: S.String,
         }),
       ).annotate({ identifier: "WorkspaceSeatPurchasePreview" });
     case 2:
@@ -29013,13 +29022,13 @@ function __c394(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.String,
-          currentSeats: S.Number,
-          additionalSeats: S.Number,
-          resultingSeats: S.Number,
+          request_id: S.String,
+          current_seats: S.Number,
+          additional_seats: S.Number,
+          resulting_seats: S.Number,
           currency: S.String,
-          prorationAmount: S.Number,
-          nextInvoiceAmount: S.Number,
+          proration_amount: S.Number,
+          next_invoice_amount: S.Number,
           status: S.String,
         }),
       ).annotate({ identifier: "PurchaseWorkspaceSeatsResponse" });
@@ -29221,7 +29230,7 @@ function __c407(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          workspaceId: S.String,
+          workspace_id: S.String,
           action: S.String,
           version: S.Number,
         }),
@@ -30438,10 +30447,10 @@ function __c481(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deletedCount: S.Number,
-          freedBytes: S.Number,
-          hasMore: S.Boolean,
-          remainingCount: S.Number,
+          deleted_count: S.Number,
+          freed_bytes: S.Number,
+          has_more: S.Boolean,
+          remaining_count: S.Number,
         }),
       ).annotate({ identifier: "StorageCleanupResult" });
   }
@@ -30519,22 +30528,22 @@ function __c485(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          workspaceId: S.String,
-          folderId: S.NullOr(S.String),
+          workspace_id: S.String,
+          folder_id: S.NullOr(S.String),
           title: S.String,
           position: S.optional(S.NullOr(S.Number)),
           revision: S.Number,
-          versionCount: S.Number,
+          version_count: S.Number,
           visibility: S.String,
-          ownerId: S.NullOr(S.String),
-          createdByType: S.String,
-          createdById: S.String,
-          updatedByType: S.String,
-          updatedById: S.String,
-          createdAt: S.String,
-          updatedAt: S.String,
-          matchSource: S.String,
-          matchedSnippet: S.NullOr(S.String),
+          owner_id: S.NullOr(S.String),
+          created_by_type: S.String,
+          created_by_id: S.String,
+          updated_by_type: S.String,
+          updated_by_id: S.String,
+          created_at: S.String,
+          updated_at: S.String,
+          match_source: S.String,
+          matched_snippet: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SearchDocResult" });
     case 2:
@@ -32593,20 +32602,20 @@ function __c592(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          workspaceId: S.String,
-          folderId: S.NullOr(S.String),
+          workspace_id: S.String,
+          folder_id: S.NullOr(S.String),
           title: S.String,
           position: S.optional(S.NullOr(S.Number)),
           revision: S.Number,
-          versionCount: S.Number,
+          version_count: S.Number,
           visibility: S.String,
-          ownerId: S.NullOr(S.String),
-          createdByType: S.String,
-          createdById: S.String,
-          updatedByType: S.String,
-          updatedById: S.String,
-          createdAt: S.String,
-          updatedAt: S.String,
+          owner_id: S.NullOr(S.String),
+          created_by_type: S.String,
+          created_by_id: S.String,
+          updated_by_type: S.String,
+          updated_by_id: S.String,
+          created_at: S.String,
+          updated_at: S.String,
           content: S.String,
         }),
       ).annotate({ identifier: "Doc" });
@@ -32653,19 +32662,19 @@ function __c596(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          docId: S.String,
-          parentId: S.NullOr(S.String),
-          authorType: S.String,
-          authorId: S.String,
+          doc_id: S.String,
+          parent_id: S.NullOr(S.String),
+          author_type: S.String,
+          author_id: S.String,
           content: S.String,
-          anchorQuote: S.String,
-          anchorPrefix: S.String,
-          anchorSuffix: S.String,
-          resolvedAt: S.NullOr(S.String),
-          resolvedByType: S.NullOr(S.String),
-          resolvedById: S.NullOr(S.String),
-          createdAt: S.String,
-          updatedAt: S.String,
+          anchor_quote: S.String,
+          anchor_prefix: S.String,
+          anchor_suffix: S.String,
+          resolved_at: S.NullOr(S.String),
+          resolved_by_type: S.NullOr(S.String),
+          resolved_by_id: S.NullOr(S.String),
+          created_at: S.String,
+          updated_at: S.String,
         }),
       ).annotate({ identifier: "DocComment" });
   }
@@ -34114,7 +34123,7 @@ function __c653(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sessionId: S.String,
+          session_id: S.String,
           url: S.String,
         }),
       ).annotate({ identifier: "CreateWorkspaceAutopilotAddonCheckoutResponse" });
@@ -34158,8 +34167,8 @@ function __c655(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.String,
-          sessionId: S.String,
+          request_id: S.String,
+          session_id: S.String,
           url: S.String,
         }),
       ).annotate({ identifier: "CreateWorkspaceSubscriptionCheckoutResponse" });
