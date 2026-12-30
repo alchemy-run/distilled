@@ -67,7 +67,10 @@ from image build/import/load are separate from these binary contracts.
 The Engine's newline-delimited JSON responses are consumed incrementally,
 with a 16 MiB limit per record. They produce an Effect `Stream`, not a
 buffered response. The normal response-validation policy applies to each
-record.
+record. The modeled 64-bit event timestamps, statistics counters and progress
+counters (`progressDetail.current`, `total`, and `start`) are decoded
+as exact `bigint` values instead of rounded JavaScript numbers. Other numerical
+members retain their existing types.
 
 ### Image and plugin progress
 

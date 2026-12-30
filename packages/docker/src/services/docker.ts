@@ -1066,75 +1066,75 @@ export interface ContainerStatsRequest {
   one_shot?: boolean | undefined;
 }
 /** Total CPU time (in nanoseconds) consumed per core (Linux). This field is Linux-specific when using cgroups v1. It is omitted when using cgroups v2 and Windows containers. */
-export type ContainerCPUUsagePercpuUsageList = Array<number>;
+export type ContainerCPUUsagePercpuUsageList = Array<bigint>;
 /** All CPU stats aggregated since container inception. */
 export interface ContainerCPUUsage {
   /** Total CPU time consumed in nanoseconds (Linux) or 100's of nanoseconds (Windows). */
-  total_usage?: number | undefined;
+  total_usage?: bigint | undefined;
   /** Total CPU time (in nanoseconds) consumed per core (Linux). This field is Linux-specific when using cgroups v1. It is omitted when using cgroups v2 and Windows containers. */
   percpu_usage?: ContainerCPUUsagePercpuUsageList | null | undefined;
   /** Time (in nanoseconds) spent by tasks of the cgroup in kernel mode (Linux), or time spent (in 100's of nanoseconds) by all container processes in kernel mode (Windows). Not populated for Windows containers using Hyper-V isolation. */
-  usage_in_kernelmode?: number | undefined;
+  usage_in_kernelmode?: bigint | undefined;
   /** Time (in nanoseconds) spent by tasks of the cgroup in user mode (Linux), or time spent (in 100's of nanoseconds) by all container processes in kernel mode (Windows). Not populated for Windows containers using Hyper-V isolation. */
-  usage_in_usermode?: number | undefined;
+  usage_in_usermode?: bigint | undefined;
 }
 /** CPU throttling stats of the container. This type is Linux-specific and omitted for Windows containers. */
 export interface ContainerThrottlingData {
   /** Number of periods with throttling active. */
-  periods?: number | undefined;
+  periods?: bigint | undefined;
   /** Number of periods when the container hit its throttling limit. */
-  throttled_periods?: number | undefined;
+  throttled_periods?: bigint | undefined;
   /** Aggregated time (in nanoseconds) the container was throttled for. */
-  throttled_time?: number | undefined;
+  throttled_time?: bigint | undefined;
 }
 /** CPU related info of the container */
 export interface ContainerCPUStats {
   cpu_usage?: ContainerCPUUsage | null | undefined;
   /** System Usage. This field is Linux-specific and omitted for Windows containers. */
-  system_cpu_usage?: number | null | undefined;
+  system_cpu_usage?: bigint | null | undefined;
   /** Number of online CPUs. This field is Linux-specific and omitted for Windows containers. */
   online_cpus?: number | null | undefined;
   throttling_data?: ContainerThrottlingData | null | undefined;
 }
 /** All the stats exported via memory.stat. The fields in this object differ between cgroups v1 and v2. On cgroups v1, fields such as `cache`, `rss`, `mapped_file` are available. On cgroups v2, fields such as `file`, `anon`, `inactive_file` are available. This field is Linux-specific and omitted for Windows containers. */
-export type ContainerMemoryStatsStatsMap = { [key: string]: number | null | undefined };
+export type ContainerMemoryStatsStatsMap = { [key: string]: bigint | null | undefined };
 /** Aggregates all memory stats since container inception on Linux. Windows returns stats for commit and private working set only. */
 export interface ContainerMemoryStats {
   /** Current `res_counter` usage for memory. This field is Linux-specific and omitted for Windows containers. */
-  usage?: number | null | undefined;
+  usage?: bigint | null | undefined;
   /** Maximum usage ever recorded. This field is Linux-specific and only supported on cgroups v1. It is omitted when using cgroups v2 and for Windows containers. */
-  max_usage?: number | null | undefined;
+  max_usage?: bigint | null | undefined;
   /** All the stats exported via memory.stat. The fields in this object differ between cgroups v1 and v2. On cgroups v1, fields such as `cache`, `rss`, `mapped_file` are available. On cgroups v2, fields such as `file`, `anon`, `inactive_file` are available. This field is Linux-specific and omitted for Windows containers. */
   stats?: ContainerMemoryStatsStatsMap | undefined;
   /** Number of times memory usage hits limits. This field is Linux-specific and only supported on cgroups v1. It is omitted when using cgroups v2 and for Windows containers. */
-  failcnt?: number | null | undefined;
+  failcnt?: bigint | null | undefined;
   /** This field is Linux-specific and omitted for Windows containers. */
-  limit?: number | null | undefined;
+  limit?: bigint | null | undefined;
   /** Committed bytes. This field is Windows-specific and omitted for Linux containers. */
-  commitbytes?: number | null | undefined;
+  commitbytes?: bigint | null | undefined;
   /** Peak committed bytes. This field is Windows-specific and omitted for Linux containers. */
-  commitpeakbytes?: number | null | undefined;
+  commitpeakbytes?: bigint | null | undefined;
   /** Private working set. This field is Windows-specific and omitted for Linux containers. */
-  privateworkingset?: number | null | undefined;
+  privateworkingset?: bigint | null | undefined;
 }
 /** Aggregates the network stats of one container */
 export interface ContainerNetworkStats {
   /** Bytes received. Windows and Linux. */
-  rx_bytes?: number | undefined;
+  rx_bytes?: bigint | undefined;
   /** Packets received. Windows and Linux. */
-  rx_packets?: number | undefined;
+  rx_packets?: bigint | undefined;
   /** Received errors. Not used on Windows. This field is Linux-specific and always zero for Windows containers. */
-  rx_errors?: number | undefined;
+  rx_errors?: bigint | undefined;
   /** Incoming packets dropped. Windows and Linux. */
-  rx_dropped?: number | undefined;
+  rx_dropped?: bigint | undefined;
   /** Bytes sent. Windows and Linux. */
-  tx_bytes?: number | undefined;
+  tx_bytes?: bigint | undefined;
   /** Packets sent. Windows and Linux. */
-  tx_packets?: number | undefined;
+  tx_packets?: bigint | undefined;
   /** Sent errors. Not used on Windows. This field is Linux-specific and always zero for Windows containers. */
-  tx_errors?: number | undefined;
+  tx_errors?: bigint | undefined;
   /** Outgoing packets dropped. Windows and Linux. */
-  tx_dropped?: number | undefined;
+  tx_dropped?: bigint | undefined;
   /** Endpoint ID. Not used on Linux. This field is Windows-specific and omitted for Linux containers. */
   endpoint_id?: string | null | undefined;
   /** Instance ID. Not used on Linux. This field is Windows-specific and omitted for Linux containers. */
@@ -1147,16 +1147,16 @@ export type ContainerStatsResponseNetworksMap = {
 /** PidsStats contains Linux-specific stats of a container's process-IDs (PIDs). This type is Linux-specific and omitted for Windows containers. */
 export interface ContainerPidsStats {
   /** Current is the number of PIDs in the cgroup. */
-  current?: number | null | undefined;
+  current?: bigint | null | undefined;
   /** Limit is the hard limit on the number of pids in the cgroup. A "Limit" of 0 means that there is no limit. */
-  limit?: number | null | undefined;
+  limit?: bigint | null | undefined;
 }
 /** Blkio stats entry. This type is Linux-specific and omitted for Windows containers. */
 export interface ContainerBlkioStatEntry {
-  major?: number | undefined;
-  minor?: number | undefined;
+  major?: bigint | undefined;
+  minor?: bigint | undefined;
   op?: string | undefined;
-  value?: number | undefined;
+  value?: bigint | undefined;
 }
 export type ContainerBlkioStatsIoServiceBytesRecursiveList = Array<ContainerBlkioStatEntry | null>;
 /** This field is only available when using Linux containers with cgroups v1. It is omitted or `null` when using cgroups v2. */
@@ -1193,10 +1193,10 @@ export interface ContainerBlkioStats {
 }
 /** StorageStats is the disk I/O stats for read/write on Windows. This type is Windows-specific and omitted for Linux containers. */
 export interface ContainerStorageStats {
-  read_count_normalized?: number | null | undefined;
-  read_size_bytes?: number | null | undefined;
-  write_count_normalized?: number | null | undefined;
-  write_size_bytes?: number | null | undefined;
+  read_count_normalized?: bigint | null | undefined;
+  read_size_bytes?: bigint | null | undefined;
+  write_count_normalized?: bigint | null | undefined;
+  write_size_bytes?: bigint | null | undefined;
 }
 /** Statistics sample for a container. */
 export interface ContainerStatsResponse {
@@ -1363,9 +1363,9 @@ export interface CreateImageRequest {
   body?: RawBody | undefined;
 }
 export interface DockerProgressDetail {
-  current?: number | undefined;
-  total?: number | undefined;
-  start?: number | undefined;
+  current?: bigint | undefined;
+  total?: bigint | undefined;
+  start?: bigint | undefined;
   hidecounts?: boolean | undefined;
   units?: string | undefined;
 }
@@ -3901,9 +3901,9 @@ export interface EventMessage {
   /** Scope of the event. Engine events are `local` scope. Cluster (Swarm) events are `swarm` scope. */
   scope?: EventMessageScope | undefined;
   /** Timestamp of event */
-  time?: number | undefined;
+  time?: bigint | undefined;
   /** Timestamp of event, with nanosecond accuracy */
-  timeNano?: number | undefined;
+  timeNano?: bigint | undefined;
 }
 export type DockerEventItems = Array<EventMessage>;
 export interface SystemEventsStreamResponse {
@@ -4872,7 +4872,7 @@ export const containerStats: API.StreamingOperationMethod<
   DockerOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<ContainerStatsRequest>,
-  output: __S(1039, __c32, 15) as any as S.Schema<ContainerStatsStreamResponse>,
+  output: __S(1040, __c32, 16) as any as S.Schema<ContainerStatsStreamResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6675,20 +6675,20 @@ function __c5(j: number): any {
           Memory: S.optional(S.Number),
           CgroupParent: S.optional(S.String),
           BlkioWeight: S.optional(S.Number),
-          BlkioWeightDevice: S.optional(__S(673, __c21, 1)),
-          BlkioDeviceReadBps: S.optional(__S(675, __c21, 3)),
-          BlkioDeviceWriteBps: S.optional(__S(675, __c21, 3)),
-          BlkioDeviceReadIOps: S.optional(__S(675, __c21, 3)),
-          BlkioDeviceWriteIOps: S.optional(__S(675, __c21, 3)),
+          BlkioWeightDevice: S.optional(__S(641, __c20, 1)),
+          BlkioDeviceReadBps: S.optional(__S(643, __c20, 3)),
+          BlkioDeviceWriteBps: S.optional(__S(643, __c20, 3)),
+          BlkioDeviceReadIOps: S.optional(__S(643, __c20, 3)),
+          BlkioDeviceWriteIOps: S.optional(__S(643, __c20, 3)),
           CpuPeriod: S.optional(S.Number),
           CpuQuota: S.optional(S.Number),
           CpuRealtimePeriod: S.optional(S.Number),
           CpuRealtimeRuntime: S.optional(S.Number),
           CpusetCpus: S.optional(S.String),
           CpusetMems: S.optional(S.String),
-          Devices: S.optional(__S(677, __c21, 5)),
+          Devices: S.optional(__S(645, __c20, 5)),
           DeviceCgroupRules: S.optional(__S(2944, __c92, 0)),
-          DeviceRequests: S.optional(__S(679, __c21, 7)),
+          DeviceRequests: S.optional(__S(647, __c20, 7)),
           MemoryReservation: S.optional(S.Number),
           MemorySwap: S.optional(S.Number),
           MemorySwappiness: S.optional(S.Number),
@@ -6696,12 +6696,12 @@ function __c5(j: number): any {
           OomKillDisable: S.optional(S.Boolean),
           Init: S.optional(S.NullOr(S.Boolean)),
           PidsLimit: S.optional(S.NullOr(S.Number)),
-          Ulimits: S.optional(__S(737, __c23, 1)),
+          Ulimits: S.optional(__S(705, __c22, 1)),
           CpuCount: S.optional(S.Number),
           CpuPercent: S.optional(S.Number),
           IOMaximumIOps: S.optional(S.Number),
           IOMaximumBandwidth: S.optional(S.Number),
-          RestartPolicy: S.optional(__S(680, __c21, 8)),
+          RestartPolicy: S.optional(__S(648, __c20, 8)),
         }).pipe(T.Http({ method: "POST", uri: "/containers/{id}/update", code: 200 })),
       ).annotate({ identifier: "UpdateContainerRequest" });
   }
@@ -6991,7 +6991,7 @@ function __c17(j: number): any {
         S.Struct({
           SandboxID: S.optional(S.String),
           SandboxKey: S.optional(S.String),
-          Ports: S.optional(__S(643, __c20, 3)),
+          Ports: S.optional(__S(611, __c19, 3)),
           Networks: S.optional(__S(800, __c25, 0)),
         }),
       ).annotate({ identifier: "NetworkSettings" });
@@ -7017,7 +7017,7 @@ function __c17(j: number): any {
           ProcessLabel: S.optional(S.String),
           AppArmorProfile: S.optional(S.String),
           ExecIDs: S.optional(S.NullOr(__S(2944, __c92, 0))),
-          HostConfig: S.optional(__S(644, __c20, 4)),
+          HostConfig: S.optional(__S(612, __c19, 4)),
           GraphDriver: S.optional(S.NullOr(__S(864, __c27, 0))),
           Storage: S.optional(S.NullOr(__S(551, __c17, 7))),
           SizeRw: S.optional(S.NullOr(S.Number)),
@@ -7032,16 +7032,10 @@ function __c17(j: number): any {
 function __c18(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Number);
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
       return S.Array(__S(2944, __c92, 0));
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7058,9 +7052,9 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "PortBinding" });
     case 2:
-      return S.Array(__S(641, __c20, 1));
+      return S.Array(__S(609, __c19, 1));
     case 3:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(642, __c20, 2)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(610, __c19, 2)));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -7068,20 +7062,20 @@ function __c20(j: number): any {
           Memory: S.optional(S.Number),
           CgroupParent: S.optional(S.String),
           BlkioWeight: S.optional(S.Number),
-          BlkioWeightDevice: S.optional(__S(673, __c21, 1)),
-          BlkioDeviceReadBps: S.optional(__S(675, __c21, 3)),
-          BlkioDeviceWriteBps: S.optional(__S(675, __c21, 3)),
-          BlkioDeviceReadIOps: S.optional(__S(675, __c21, 3)),
-          BlkioDeviceWriteIOps: S.optional(__S(675, __c21, 3)),
+          BlkioWeightDevice: S.optional(__S(641, __c20, 1)),
+          BlkioDeviceReadBps: S.optional(__S(643, __c20, 3)),
+          BlkioDeviceWriteBps: S.optional(__S(643, __c20, 3)),
+          BlkioDeviceReadIOps: S.optional(__S(643, __c20, 3)),
+          BlkioDeviceWriteIOps: S.optional(__S(643, __c20, 3)),
           CpuPeriod: S.optional(S.Number),
           CpuQuota: S.optional(S.Number),
           CpuRealtimePeriod: S.optional(S.Number),
           CpuRealtimeRuntime: S.optional(S.Number),
           CpusetCpus: S.optional(S.String),
           CpusetMems: S.optional(S.String),
-          Devices: S.optional(__S(677, __c21, 5)),
+          Devices: S.optional(__S(645, __c20, 5)),
           DeviceCgroupRules: S.optional(__S(2944, __c92, 0)),
-          DeviceRequests: S.optional(__S(679, __c21, 7)),
+          DeviceRequests: S.optional(__S(647, __c20, 7)),
           MemoryReservation: S.optional(S.Number),
           MemorySwap: S.optional(S.Number),
           MemorySwappiness: S.optional(S.Number),
@@ -7089,22 +7083,22 @@ function __c20(j: number): any {
           OomKillDisable: S.optional(S.Boolean),
           Init: S.optional(S.NullOr(S.Boolean)),
           PidsLimit: S.optional(S.NullOr(S.Number)),
-          Ulimits: S.optional(__S(737, __c23, 1)),
+          Ulimits: S.optional(__S(705, __c22, 1)),
           CpuCount: S.optional(S.Number),
           CpuPercent: S.optional(S.Number),
           IOMaximumIOps: S.optional(S.Number),
           IOMaximumBandwidth: S.optional(S.Number),
           Binds: S.optional(__S(2944, __c92, 0)),
           ContainerIDFile: S.optional(S.String),
-          LogConfig: S.optional(__S(640, __c20, 0)),
+          LogConfig: S.optional(__S(608, __c19, 0)),
           NetworkMode: S.optional(S.String),
-          PortBindings: S.optional(__S(643, __c20, 3)),
-          RestartPolicy: S.optional(__S(680, __c21, 8)),
+          PortBindings: S.optional(__S(611, __c19, 3)),
+          RestartPolicy: S.optional(__S(648, __c20, 8)),
           AutoRemove: S.optional(S.Boolean),
           VolumeDriver: S.optional(S.String),
           VolumesFrom: S.optional(__S(2944, __c92, 0)),
-          Mounts: S.optional(__S(773, __c24, 5)),
-          ConsoleSize: S.optional(S.NullOr(__S(576, __c18, 0))),
+          Mounts: S.optional(__S(741, __c23, 5)),
+          ConsoleSize: S.optional(S.NullOr(__S(768, __c24, 0))),
           Annotations: S.optional(__S(3648, __c114, 0)),
           CapAdd: S.optional(__S(2944, __c92, 0)),
           CapDrop: S.optional(__S(2944, __c92, 0)),
@@ -7138,7 +7132,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "HostConfig" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7148,7 +7142,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "HostConfigBlkioWeightDeviceItem" });
     case 1:
-      return S.Array(__S(672, __c21, 0));
+      return S.Array(__S(640, __c20, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7157,7 +7151,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "ThrottleDevice" });
     case 3:
-      return S.Array(__S(674, __c21, 2));
+      return S.Array(__S(642, __c20, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -7167,19 +7161,19 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "DeviceMapping" });
     case 5:
-      return S.Array(__S(676, __c21, 4));
+      return S.Array(__S(644, __c20, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           Driver: S.optional(S.String),
           Count: S.optional(S.Number),
           DeviceIDs: S.optional(__S(2944, __c92, 0)),
-          Capabilities: S.optional(__S(608, __c19, 0)),
+          Capabilities: S.optional(__S(576, __c18, 0)),
           Options: S.optional(__S(3648, __c114, 0)),
         }),
       ).annotate({ identifier: "DeviceRequest" });
     case 7:
-      return S.Array(__S(678, __c21, 6));
+      return S.Array(__S(646, __c20, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -7189,7 +7183,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "RestartPolicy" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7200,7 +7194,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "MountVolumeOptionsDriverConfig" });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7211,10 +7205,10 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "HostConfigUlimitsItem" });
     case 1:
-      return S.Array(__S(736, __c23, 0));
+      return S.Array(__S(704, __c22, 0));
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7231,7 +7225,7 @@ function __c24(j: number): any {
         S.Struct({
           NoCopy: S.optional(S.Boolean),
           Labels: S.optional(__S(3648, __c114, 0)),
-          DriverConfig: S.optional(__S(704, __c22, 0)),
+          DriverConfig: S.optional(__S(672, __c21, 0)),
           Subpath: S.optional(S.String),
         }),
       ).annotate({ identifier: "MountVolumeOptions" });
@@ -7246,7 +7240,7 @@ function __c24(j: number): any {
         S.Struct({
           SizeBytes: S.optional(S.Number),
           Mode: S.optional(S.Number),
-          Options: S.optional(__S(608, __c19, 0)),
+          Options: S.optional(__S(576, __c18, 0)),
         }),
       ).annotate({ identifier: "MountTmpfsOptions" });
     case 4:
@@ -7257,14 +7251,20 @@ function __c24(j: number): any {
           Type: S.optional(S.String),
           ReadOnly: S.optional(S.Boolean),
           Consistency: S.optional(S.String),
-          BindOptions: S.optional(__S(768, __c24, 0)),
-          VolumeOptions: S.optional(__S(769, __c24, 1)),
-          ImageOptions: S.optional(__S(770, __c24, 2)),
-          TmpfsOptions: S.optional(__S(771, __c24, 3)),
+          BindOptions: S.optional(__S(736, __c23, 0)),
+          VolumeOptions: S.optional(__S(737, __c23, 1)),
+          ImageOptions: S.optional(__S(738, __c23, 2)),
+          TmpfsOptions: S.optional(__S(739, __c23, 3)),
         }),
       ).annotate({ identifier: "Mount" });
     case 5:
-      return S.Array(__S(772, __c24, 4));
+      return S.Array(__S(740, __c23, 4));
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
   }
 }
 function __c25(j: number): any {
@@ -7386,127 +7386,132 @@ function __c32(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/containers/{id}/stats", code: 200 })),
       ).annotate({ identifier: "ContainerStatsRequest" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          total_usage: S.optional(S.Number),
-          percpu_usage: S.optional(S.NullOr(__S(576, __c18, 0))),
-          usage_in_kernelmode: S.optional(S.Number),
-          usage_in_usermode: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ContainerCPUUsage" });
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigInt("unsigned")));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          periods: S.optional(S.Number),
-          throttled_periods: S.optional(S.Number),
-          throttled_time: S.optional(S.Number),
+          total_usage: S.optional(S.BigInt.pipe(T.BigInt("unsigned"))),
+          percpu_usage: S.optional(S.NullOr(__S(1025, __c32, 1))),
+          usage_in_kernelmode: S.optional(S.BigInt.pipe(T.BigInt("unsigned"))),
+          usage_in_usermode: S.optional(S.BigInt.pipe(T.BigInt("unsigned"))),
         }),
-      ).annotate({ identifier: "ContainerThrottlingData" });
+      ).annotate({ identifier: "ContainerCPUUsage" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          cpu_usage: S.optional(S.NullOr(__S(1025, __c32, 1))),
-          system_cpu_usage: S.optional(S.NullOr(S.Number)),
-          online_cpus: S.optional(S.NullOr(S.Number)),
-          throttling_data: S.optional(S.NullOr(__S(1026, __c32, 2))),
+          periods: S.optional(S.BigInt.pipe(T.BigInt("unsigned"))),
+          throttled_periods: S.optional(S.BigInt.pipe(T.BigInt("unsigned"))),
+          throttled_time: S.optional(S.BigInt.pipe(T.BigInt("unsigned"))),
         }),
-      ).annotate({ identifier: "ContainerCPUStats" });
+      ).annotate({ identifier: "ContainerThrottlingData" });
     case 4:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Number));
-    case 5:
       return S.suspend(() =>
         S.Struct({
-          usage: S.optional(S.NullOr(S.Number)),
-          max_usage: S.optional(S.NullOr(S.Number)),
-          stats: S.optional(__S(1028, __c32, 4)),
-          failcnt: S.optional(S.NullOr(S.Number)),
-          limit: S.optional(S.NullOr(S.Number)),
-          commitbytes: S.optional(S.NullOr(S.Number)),
-          commitpeakbytes: S.optional(S.NullOr(S.Number)),
-          privateworkingset: S.optional(S.NullOr(S.Number)),
+          cpu_usage: S.optional(S.NullOr(__S(1026, __c32, 2))),
+          system_cpu_usage: S.optional(S.NullOr(S.BigInt.pipe(T.BigInt("unsigned")))),
+          online_cpus: S.optional(S.NullOr(S.Number)),
+          throttling_data: S.optional(S.NullOr(__S(1027, __c32, 3))),
         }),
-      ).annotate({ identifier: "ContainerMemoryStats" });
+      ).annotate({ identifier: "ContainerCPUStats" });
+    case 5:
+      return S.Record(
+        S.String,
+        /*@__PURE__*/ S.NullOr(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigInt("unsigned"))),
+      );
     case 6:
       return S.suspend(() =>
         S.Struct({
-          rx_bytes: S.optional(S.Number),
-          rx_packets: S.optional(S.Number),
-          rx_errors: S.optional(S.Number),
-          rx_dropped: S.optional(S.Number),
-          tx_bytes: S.optional(S.Number),
-          tx_packets: S.optional(S.Number),
-          tx_errors: S.optional(S.Number),
-          tx_dropped: S.optional(S.Number),
+          usage: S.optional(S.NullOr(S.BigInt.pipe(T.BigInt("unsigned")))),
+          max_usage: S.optional(S.NullOr(S.BigInt.pipe(T.BigInt("unsigned")))),
+          stats: S.optional(__S(1029, __c32, 5)),
+          failcnt: S.optional(S.NullOr(S.BigInt.pipe(T.BigInt("unsigned")))),
+          limit: S.optional(S.NullOr(S.BigInt.pipe(T.BigInt("unsigned")))),
+          commitbytes: S.optional(S.NullOr(S.BigInt.pipe(T.BigInt("unsigned")))),
+          commitpeakbytes: S.optional(S.NullOr(S.BigInt.pipe(T.BigInt("unsigned")))),
+          privateworkingset: S.optional(S.NullOr(S.BigInt.pipe(T.BigInt("unsigned")))),
+        }),
+      ).annotate({ identifier: "ContainerMemoryStats" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          rx_bytes: S.optional(S.BigInt.pipe(T.BigInt("unsigned"))),
+          rx_packets: S.optional(S.BigInt.pipe(T.BigInt("unsigned"))),
+          rx_errors: S.optional(S.BigInt.pipe(T.BigInt("unsigned"))),
+          rx_dropped: S.optional(S.BigInt.pipe(T.BigInt("unsigned"))),
+          tx_bytes: S.optional(S.BigInt.pipe(T.BigInt("unsigned"))),
+          tx_packets: S.optional(S.BigInt.pipe(T.BigInt("unsigned"))),
+          tx_errors: S.optional(S.BigInt.pipe(T.BigInt("unsigned"))),
+          tx_dropped: S.optional(S.BigInt.pipe(T.BigInt("unsigned"))),
           endpoint_id: S.optional(S.NullOr(S.String)),
           instance_id: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ContainerNetworkStats" });
-    case 7:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1030, __c32, 6)));
     case 8:
-      return S.suspend(() =>
-        S.Struct({
-          current: S.optional(S.NullOr(S.Number)),
-          limit: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "ContainerPidsStats" });
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1031, __c32, 7)));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          major: S.optional(S.Number),
-          minor: S.optional(S.Number),
-          op: S.optional(S.String),
-          value: S.optional(S.Number),
+          current: S.optional(S.NullOr(S.BigInt.pipe(T.BigInt("unsigned")))),
+          limit: S.optional(S.NullOr(S.BigInt.pipe(T.BigInt("unsigned")))),
         }),
-      ).annotate({ identifier: "ContainerBlkioStatEntry" });
+      ).annotate({ identifier: "ContainerPidsStats" });
     case 10:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(1033, __c32, 9)));
-    case 11:
       return S.suspend(() =>
         S.Struct({
-          io_service_bytes_recursive: S.optional(__S(1034, __c32, 10)),
-          io_serviced_recursive: S.optional(S.NullOr(__S(1034, __c32, 10))),
-          io_queue_recursive: S.optional(S.NullOr(__S(1034, __c32, 10))),
-          io_service_time_recursive: S.optional(S.NullOr(__S(1034, __c32, 10))),
-          io_wait_time_recursive: S.optional(S.NullOr(__S(1034, __c32, 10))),
-          io_merged_recursive: S.optional(S.NullOr(__S(1034, __c32, 10))),
-          io_time_recursive: S.optional(S.NullOr(__S(1034, __c32, 10))),
-          sectors_recursive: S.optional(S.NullOr(__S(1034, __c32, 10))),
+          major: S.optional(S.BigInt.pipe(T.BigInt("unsigned"))),
+          minor: S.optional(S.BigInt.pipe(T.BigInt("unsigned"))),
+          op: S.optional(S.String),
+          value: S.optional(S.BigInt.pipe(T.BigInt("unsigned"))),
         }),
-      ).annotate({ identifier: "ContainerBlkioStats" });
+      ).annotate({ identifier: "ContainerBlkioStatEntry" });
+    case 11:
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(1034, __c32, 10)));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          read_count_normalized: S.optional(S.NullOr(S.Number)),
-          read_size_bytes: S.optional(S.NullOr(S.Number)),
-          write_count_normalized: S.optional(S.NullOr(S.Number)),
-          write_size_bytes: S.optional(S.NullOr(S.Number)),
+          io_service_bytes_recursive: S.optional(__S(1035, __c32, 11)),
+          io_serviced_recursive: S.optional(S.NullOr(__S(1035, __c32, 11))),
+          io_queue_recursive: S.optional(S.NullOr(__S(1035, __c32, 11))),
+          io_service_time_recursive: S.optional(S.NullOr(__S(1035, __c32, 11))),
+          io_wait_time_recursive: S.optional(S.NullOr(__S(1035, __c32, 11))),
+          io_merged_recursive: S.optional(S.NullOr(__S(1035, __c32, 11))),
+          io_time_recursive: S.optional(S.NullOr(__S(1035, __c32, 11))),
+          sectors_recursive: S.optional(S.NullOr(__S(1035, __c32, 11))),
+        }),
+      ).annotate({ identifier: "ContainerBlkioStats" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          read_count_normalized: S.optional(S.NullOr(S.BigInt.pipe(T.BigInt("unsigned")))),
+          read_size_bytes: S.optional(S.NullOr(S.BigInt.pipe(T.BigInt("unsigned")))),
+          write_count_normalized: S.optional(S.NullOr(S.BigInt.pipe(T.BigInt("unsigned")))),
+          write_size_bytes: S.optional(S.NullOr(S.BigInt.pipe(T.BigInt("unsigned")))),
         }),
       ).annotate({ identifier: "ContainerStorageStats" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           os_type: S.optional(S.NullOr(S.String)),
           read: S.optional(S.String),
-          cpu_stats: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          memory_stats: S.optional(__S(1029, __c32, 5)),
-          networks: S.optional(S.NullOr(__S(1031, __c32, 7))),
-          pids_stats: S.optional(S.NullOr(__S(1032, __c32, 8))),
-          blkio_stats: S.optional(S.NullOr(__S(1035, __c32, 11))),
+          cpu_stats: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          memory_stats: S.optional(__S(1030, __c32, 6)),
+          networks: S.optional(S.NullOr(__S(1032, __c32, 8))),
+          pids_stats: S.optional(S.NullOr(__S(1033, __c32, 9))),
+          blkio_stats: S.optional(S.NullOr(__S(1036, __c32, 12))),
           num_procs: S.optional(S.Number),
-          storage_stats: S.optional(S.NullOr(__S(1036, __c32, 12))),
+          storage_stats: S.optional(S.NullOr(__S(1037, __c32, 13))),
           preread: S.optional(S.String),
-          precpu_stats: S.optional(S.NullOr(__S(1027, __c32, 3))),
+          precpu_stats: S.optional(S.NullOr(__S(1028, __c32, 4))),
         }),
       ).annotate({ identifier: "ContainerStatsResponse" });
-    case 14:
-      return S.Array(__S(1037, __c32, 13));
     case 15:
+      return S.Array(__S(1038, __c32, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1038, __c32, 14),
+          items: __S(1039, __c32, 15),
         }),
       ).annotate({ identifier: "ContainerStatsStreamResponse" });
   }
@@ -7524,7 +7529,7 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Titles: S.optional(__S(2944, __c92, 0)),
-          Processes: S.optional(__S(608, __c19, 0)),
+          Processes: S.optional(__S(576, __c18, 0)),
         }),
       ).annotate({ identifier: "ContainerTopResponse" });
   }
@@ -7579,7 +7584,7 @@ function __c35(j: number): any {
           StopSignal: S.optional(S.NullOr(S.String)),
           StopTimeout: S.optional(S.NullOr(S.Number)),
           Shell: S.optional(S.NullOr(__S(2944, __c92, 0))),
-          HostConfig: S.optional(__S(644, __c20, 4)),
+          HostConfig: S.optional(__S(612, __c19, 4)),
           NetworkingConfig: S.optional(__S(1120, __c35, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/containers/create", code: 200 })),
       ).annotate({ identifier: "CreateContainerRequest" });
@@ -7624,9 +7629,9 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          current: S.optional(S.Number),
-          total: S.optional(S.Number),
-          start: S.optional(S.Number),
+          current: S.optional(S.BigInt.pipe(T.BigInt("signed"))),
+          total: S.optional(S.BigInt.pipe(T.BigInt("signed"))),
+          start: S.optional(S.BigInt.pipe(T.BigInt("signed"))),
           hidecounts: S.optional(S.Boolean),
           units: S.optional(S.String),
         }),
@@ -7947,7 +7952,7 @@ function __c46(j: number): any {
           TTY: S.optional(S.Boolean),
           OpenStdin: S.optional(S.Boolean),
           ReadOnly: S.optional(S.Boolean),
-          Mounts: S.optional(__S(773, __c24, 5)),
+          Mounts: S.optional(__S(741, __c23, 5)),
           StopSignal: S.optional(S.String),
           StopGracePeriod: S.optional(S.Number),
           Healthcheck: S.optional(__S(3552, __c111, 0)),
@@ -7961,7 +7966,7 @@ function __c46(j: number): any {
           Sysctls: S.optional(__S(3648, __c114, 0)),
           CapabilityAdd: S.optional(__S(2944, __c92, 0)),
           CapabilityDrop: S.optional(__S(2944, __c92, 0)),
-          Ulimits: S.optional(__S(737, __c23, 1)),
+          Ulimits: S.optional(__S(705, __c22, 1)),
         }),
       ).annotate({ identifier: "TaskSpecContainerSpec" });
     case 13:
@@ -8043,7 +8048,7 @@ function __c46(j: number): any {
           ForceUpdate: S.optional(S.Number),
           Runtime: S.optional(S.String),
           Networks: S.optional(__S(1495, __c46, 23)),
-          LogDriver: S.optional(__S(704, __c22, 0)),
+          LogDriver: S.optional(__S(672, __c21, 0)),
         }),
       ).annotate({ identifier: "TaskSpec" });
     case 25:
@@ -8535,7 +8540,7 @@ function __c66(j: number): any {
           AttachStdin: S.optional(S.Boolean),
           AttachStdout: S.optional(S.Boolean),
           AttachStderr: S.optional(S.Boolean),
-          ConsoleSize: S.optional(S.NullOr(__S(576, __c18, 0))),
+          ConsoleSize: S.optional(S.NullOr(__S(768, __c24, 0))),
           DetachKeys: S.optional(S.String),
           Tty: S.optional(S.Boolean),
           Env: S.optional(__S(2944, __c92, 0)),
@@ -8624,7 +8629,7 @@ function __c70(j: number): any {
           id: S.String.pipe(T.Label()),
           Detach: S.optional(S.Boolean),
           Tty: S.optional(S.Boolean),
-          ConsoleSize: S.optional(S.NullOr(__S(576, __c18, 0))),
+          ConsoleSize: S.optional(S.NullOr(__S(768, __c24, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/exec/{id}/start", code: 200 })),
       ).annotate({ identifier: "ExecStartRequest" });
   }
@@ -10177,7 +10182,7 @@ function __c141(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          LogDriver: S.optional(__S(704, __c22, 0)),
+          LogDriver: S.optional(__S(672, __c21, 0)),
         }),
       ).annotate({ identifier: "SwarmSpecTaskDefaults" });
   }
@@ -10348,8 +10353,8 @@ function __c148(j: number): any {
           Action: S.optional(S.String),
           Actor: S.optional(__S(4737, __c148, 1)),
           scope: S.optional(S.String),
-          time: S.optional(S.Number),
-          timeNano: S.optional(S.Number),
+          time: S.optional(S.BigInt.pipe(T.BigInt("signed"))),
+          timeNano: S.optional(S.BigInt.pipe(T.BigInt("signed"))),
         }),
       ).annotate({ identifier: "EventMessage" });
     case 3:
@@ -10463,7 +10468,7 @@ function __c149(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Driver: S.optional(S.String),
-          Info: S.optional(__S(608, __c19, 0)),
+          Info: S.optional(__S(576, __c18, 0)),
         }),
       ).annotate({ identifier: "FirewallInfo" });
     case 15:
@@ -10478,7 +10483,7 @@ function __c149(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          Info: S.optional(__S(608, __c19, 0)),
+          Info: S.optional(__S(576, __c18, 0)),
         }),
       ).annotate({ identifier: "NRIInfo" });
     case 18:
@@ -10505,7 +10510,7 @@ function __c149(j: number): any {
           ContainersStopped: S.optional(S.Number),
           Images: S.optional(S.Number),
           Driver: S.optional(S.String),
-          DriverStatus: S.optional(__S(608, __c19, 0)),
+          DriverStatus: S.optional(__S(576, __c18, 0)),
           DockerRootDir: S.optional(S.String),
           Plugins: S.optional(__S(4769, __c149, 1)),
           MemoryLimit: S.optional(S.Boolean),
