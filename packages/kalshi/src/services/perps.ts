@@ -197,7 +197,10 @@ export interface CreateOrderGroupResponse {
   /** Deprecated: has no effect on Perps order groups. This field will be removed. */
   exchange_index?: number | undefined;
 }
-export interface CreateMarginSubaccountRequest {}
+export interface CreateMarginSubaccountRequest {
+  /** Select the futures account (default) or the swaps account. */
+  instrument_type?: InstrumentType | (string & {}) | undefined;
+}
 export interface CreateSubaccountResponse {
   /** The sequential number assigned to this subaccount (1-63). */
   subaccount_number: number;
@@ -239,9 +242,15 @@ export interface DeleteCrossMarginExitTriggerByIdRequest {
   subaccount?: number | undefined;
 }
 export interface DeleteCrossMarginExitTriggerByIdResponse {}
-export interface DeleteFCMIMCapRequest {}
+export interface DeleteFCMIMCapRequest {
+  /** Select the futures account (default) or the swaps account. */
+  instrument_type?: InstrumentType | (string & {}) | undefined;
+}
 export type DeleteFCMIMCapResponse = unknown;
-export interface DeleteFCMNotionalRiskLimitRequest {}
+export interface DeleteFCMNotionalRiskLimitRequest {
+  /** Select the futures account (default) or the swaps account. */
+  instrument_type?: InstrumentType | (string & {}) | undefined;
+}
 export type DeleteFCMNotionalRiskLimitResponse = unknown;
 export type DeleteFCMSubtraderRiskControlsRequestAssetClass =
   | "Crypto"
@@ -251,6 +260,8 @@ export type DeleteFCMSubtraderRiskControlsRequestAssetClass =
   | "Energy"
   | "FX";
 export interface DeleteFCMSubtraderRiskControlsRequest {
+  /** Select the futures account (default) or the swaps account. */
+  instrument_type?: InstrumentType | (string & {}) | undefined;
   /** The subtrader whose initial margin cap should be removed. Must belong to the requesting FCM. */
   subtrader_id: string;
   /** Scopes the initial margin cap removal to this market when supplied. */
@@ -350,7 +361,10 @@ export interface GetExitTriggersResponse {
   /** Live triggers on this position slot. Empty when none are set. */
   exit_triggers: GetExitTriggersResponseExitTriggersList;
 }
-export interface GetFCMIMCapRequest {}
+export interface GetFCMIMCapRequest {
+  /** Select the futures account (default) or the swaps account. */
+  instrument_type?: InstrumentType | (string & {}) | undefined;
+}
 export interface GetFCMIMCapResponse {
   /** The account-level initial margin cap, as a fixed-point US dollar string with 4 decimal places. Absent when no cap is set. */
   im_cap?: string | undefined;
@@ -365,6 +379,8 @@ export type GetFCMSubtraderRiskControlsRequestAssetClass =
   | "Energy"
   | "FX";
 export interface GetFCMSubtraderRiskControlsRequest {
+  /** Select the futures account (default) or the swaps account. */
+  instrument_type?: InstrumentType | (string & {}) | undefined;
   /** The subtrader whose risk controls and notional value risk limits should be returned. Must belong to the requesting FCM; newly created subtrader IDs take the form {your_account_id}_{suffix}, and any subtrader ID of yours (including legacy UUID-form IDs) is accepted. Required unless the API key is bound to a subtrader, in which case it defaults to the bound subtrader when omitted and must equal it when supplied. */
   subtrader_id?: string | undefined;
   /** Restricts the response to the cap scoped to this market when supplied. */
@@ -420,6 +436,8 @@ export interface GetIsolatedMarginExitTriggersRequest {
   kind?: ExitTriggerKind | (string & {}) | undefined;
 }
 export interface GetMarginBalanceRequest {
+  /** Instrument for cash, positions, and margin. Defaults to futures. */
+  instrument_type?: InstrumentType | (string & {}) | undefined;
   /** When true, computes available_balance per subaccount at an increased rate limit cost. Available balance is 0 when the flag is false or omitted. */
   compute_available_balance?: boolean | undefined;
 }
@@ -506,7 +524,7 @@ export type MarginCorporateActionType =
   | "final_settlement"
   | "ticker_change";
 /** Public notice status. */
-export type MarginCorporateActionStatus = "scheduled" | "cancelled" | "applied" | "lapsed";
+export type MarginCorporateActionStatus = "scheduled" | "cancelled" | "applied";
 /** Terms for cash_dividend, special_dividend, or spin_off. Omitted for other types and cancelled notices. */
 export interface MarginCorporateActionCashTerms {
   /** Cash in US dollars per underlying share. */
@@ -555,7 +573,7 @@ export interface MarginCorporateActionTickerChangeTerms {
   /** Approved replacement underlying ticker. */
   new_ticker: string;
 }
-/** A margin corporate action notice. Scheduled, applied, and lapsed notices have exactly one terms object matching type: cash for cash_dividend, special_dividend, or spin_off, split for stock_split, final_settlement for final_settlement, or ticker_change for ticker_change. Cancelled notices omit all four terms objects and execution_time. */
+/** A margin corporate action notice. Scheduled and applied notices have exactly one terms object matching type: cash for cash_dividend, special_dividend, or spin_off, split for stock_split, final_settlement for final_settlement, or ticker_change for ticker_change. Cancelled notices omit all four terms objects and execution_time. */
 export interface MarginCorporateAction {
   /** Stable corporate action id. */
   id: string;
@@ -1062,7 +1080,10 @@ export type GetMarginMarketSchedulesResponse = {
   [key: string]: MarginMarketScheduleDetails | undefined;
 };
 export type GetMarginMarketSchedulesResponse2 = GetMarginMarketSchedulesResponse;
-export interface GetMarginNotionalRiskLimitRequest {}
+export interface GetMarginNotionalRiskLimitRequest {
+  /** Select the futures account (default) or the swaps account. */
+  instrument_type?: InstrumentType | (string & {}) | undefined;
+}
 /** Map of market_ticker to notional value risk limit as a fixed-point dollar string with 4 decimal places (e.g., "5000.0000"). If present, the market-level risk limit overrides the default notional value risk limit. */
 export type NotionalRiskLimitResponseNotionalValueRiskLimitsByMarketTickerMap = {
   [key: string]: string | undefined;
@@ -1469,11 +1490,15 @@ export interface UpdateCrossMarginExitTriggerRequest {
   take_profit_slippage_bps?: number | undefined;
 }
 export interface UpdateFCMIMCapRequest {
+  /** Select the futures account (default) or the swaps account. */
+  instrument_type?: InstrumentType | (string & {}) | undefined;
   /** A non-negative fixed-point US dollar amount with up to 4 decimal places, at most 92233720368.5477. Zero is allowed and freezes new risk. */
   im_cap: string;
 }
 export type UpdateFCMIMCapResponse = unknown;
 export interface UpdateFCMNotionalRiskLimitRequest {
+  /** Select the futures account (default) or the swaps account. */
+  instrument_type?: InstrumentType | (string & {}) | undefined;
   /** A non-negative fixed-point US dollar amount with up to 4 decimal places. A value above the current Kalshi-set limit on the account gets a courtesy 400, since it would never govern. */
   notional_value_risk_limit: string;
 }
@@ -1487,6 +1512,8 @@ export type UpdateFCMSubtraderRiskControlsRequestAssetClass =
   | "Energy"
   | "FX";
 export interface UpdateFCMSubtraderRiskControlsRequest {
+  /** Select the futures account (default) or the swaps account. */
+  instrument_type?: InstrumentType | (string & {}) | undefined;
   /** The subtrader whose initial margin cap should be updated. Must belong to the requesting FCM. */
   subtrader_id: string;
   /** Scopes the initial margin cap to this market when supplied. */
@@ -1925,7 +1952,7 @@ export const getMarginCorporateActionPaymentHistory: API.OperationMethod<
 }));
 
 export type GetMarginCorporateActionsError = KalshiOpError;
-/** Get Margin Corporate Actions Returns scheduled notices and notices updated in the last 30 days for margin markets. Notices are sorted by ex-date ascending (earliest first), with notices without an ex-date last. Ties are ordered by updated_ts ascending, then id ascending. Covers cash dividends, special dividends, cash spin-offs, stock splits, final settlements, and ticker changes. Each notice identifies its type and has a scheduled, cancelled, applied, or lapsed status. Scheduled, applied, and lapsed notices include exactly one terms object matching the type: cash, split, final_settlement, or ticker_change. Cancelled notices omit all terms and execution_time; use the stable notice id to associate a cancellation with an earlier announcement. Amounts are US dollar strings. Per-contract amounts are computed by clearing and are not recalculated from contract size by this endpoint. */
+/** Get Margin Corporate Actions Returns scheduled notices and notices updated in the last 30 days for margin markets. Notices are sorted by ex-date ascending (earliest first), with notices without an ex-date last. Ties are ordered by updated_ts ascending, then id ascending. Covers cash dividends, special dividends, cash spin-offs, stock splits, final settlements, and ticker changes. Each notice identifies its type and has a scheduled, cancelled, or applied status. Scheduled and applied notices include exactly one terms object matching the type: cash, split, final_settlement, or ticker_change. Cancelled notices omit all terms and execution_time; use the stable notice id to associate a cancellation with an earlier announcement. Amounts are US dollar strings. Per-contract amounts are computed by clearing and are not recalculated from contract size by this endpoint. */
 export const getMarginCorporateActions: API.OperationMethod<
   GetMarginCorporateActionsRequest,
   GetMarginCorporateActionsResponse,
@@ -2701,7 +2728,9 @@ function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "DELETE", uri: "/margin/fcm/im_cap", code: 200 })),
+        S.Struct({
+          instrument_type: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "DELETE", uri: "/margin/fcm/im_cap", code: 200 })),
       ).annotate({ identifier: "DeleteFCMIMCapRequest" });
   }
 }
@@ -2709,9 +2738,9 @@ function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "DELETE", uri: "/margin/fcm/notional_risk_limit", code: 200 }),
-        ),
+        S.Struct({
+          instrument_type: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "DELETE", uri: "/margin/fcm/notional_risk_limit", code: 200 })),
       ).annotate({ identifier: "DeleteFCMNotionalRiskLimitRequest" });
   }
 }
@@ -2720,6 +2749,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          instrument_type: S.optional(S.String.pipe(T.Query())),
           subtrader_id: S.String.pipe(T.Query()),
           market_ticker: S.optional(S.String.pipe(T.Query())),
           asset_class: S.optional(S.String.pipe(T.Query())),
@@ -2826,7 +2856,9 @@ function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/margin/fcm/im_cap", code: 200 })),
+        S.Struct({
+          instrument_type: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/margin/fcm/im_cap", code: 200 })),
       ).annotate({ identifier: "GetFCMIMCapRequest" });
     case 1:
       return S.suspend(() =>
@@ -2842,6 +2874,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          instrument_type: S.optional(S.String.pipe(T.Query())),
           subtrader_id: S.optional(S.String.pipe(T.Query())),
           market_ticker: S.optional(S.String.pipe(T.Query())),
           asset_class: S.optional(S.String.pipe(T.Query())),
@@ -2919,6 +2952,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          instrument_type: S.optional(S.String.pipe(T.Query())),
           compute_available_balance: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/margin/balance", code: 200 })),
       ).annotate({ identifier: "GetMarginBalanceRequest" });
@@ -3579,7 +3613,9 @@ function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/margin/notional_risk_limit", code: 200 })),
+        S.Struct({
+          instrument_type: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/margin/notional_risk_limit", code: 200 })),
       ).annotate({ identifier: "GetMarginNotionalRiskLimitRequest" });
     case 1:
       return S.Record(S.String, S.String);
@@ -4075,6 +4111,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          instrument_type: S.optional(S.String.pipe(T.Query())),
           im_cap: S.String,
         }).pipe(T.Http({ method: "PUT", uri: "/margin/fcm/im_cap", code: 200 })),
       ).annotate({ identifier: "UpdateFCMIMCapRequest" });
@@ -4085,6 +4122,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          instrument_type: S.optional(S.String.pipe(T.Query())),
           notional_value_risk_limit: S.String,
         }).pipe(T.Http({ method: "PUT", uri: "/margin/fcm/notional_risk_limit", code: 200 })),
       ).annotate({ identifier: "UpdateFCMNotionalRiskLimitRequest" });
@@ -4095,6 +4133,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          instrument_type: S.optional(S.String.pipe(T.Query())),
           subtrader_id: S.String,
           market_ticker: S.optional(S.String),
           asset_class: S.optional(S.String),
@@ -4181,9 +4220,9 @@ function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "POST", uri: "/portfolio/margin/subaccounts", code: 200 }),
-        ),
+        S.Struct({
+          instrument_type: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "POST", uri: "/portfolio/margin/subaccounts", code: 200 })),
       ).annotate({ identifier: "CreateMarginSubaccountRequest" });
     case 1:
       return S.suspend(() =>
