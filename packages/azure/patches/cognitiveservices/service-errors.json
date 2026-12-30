@@ -1,0 +1,51 @@
+{
+  "description": "Microsoft.CognitiveServices answers a write to an account (or its projects, RAI policies, blocklists, ...) while another write is still in progress with `RequestConflict`. Type it on this service only: `RequestConflict` is a generic ARM conflict code other resource providers return too, so it cannot stay in the client-level `AZURE_ERROR_CODE_MAP`. Evidence: the wire response recorded on the class in #687 and the collision table in #2986.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.cognitiveservices#CognitiveServicesRequestConflict",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The service's error message."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "Microsoft.CognitiveServices: another write to the parent account (or its projects, RAI policies, blocklists, ...) is still in progress; retry once it finishes (code `RequestConflict`).",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/error/code": "RequestConflict"
+              }
+            },
+            {
+              "body": {
+                "/code": "RequestConflict"
+              }
+            },
+            {
+              "body": {
+                "/error/details/0/code": "RequestConflict"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.cognitiveservices#Cognitiveservices/errors",
+      "value": [
+        {
+          "target": "com.azure.cognitiveservices#CognitiveServicesRequestConflict"
+        }
+      ]
+    }
+  ]
+}

@@ -122,7 +122,7 @@ export interface ListHelmReleasesRequest {
   /** The ID of the Kubernetes cluster to list Helm releases from. */
   clusterId?: string | undefined;
   /** The maximum number of results per page that should be returned. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token for pagination to retrieve the next page of results. */
   pageToken?: string | undefined;
 }
@@ -420,7 +420,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

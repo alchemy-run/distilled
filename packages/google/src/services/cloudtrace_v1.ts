@@ -134,11 +134,11 @@ export interface TraceSpan {
   /** Optional. Distinguishes between spans generated in a particular context. For example, two spans with the same name may be distinguished using `RPC_CLIENT` and `RPC_SERVER` to identify queueing latency associated with the span. */
   kind?: TraceSpanKindEnum | (string & {}) | undefined;
   /** Optional. ID of the parent span, if any. */
-  parentSpanId?: string | undefined;
+  parentSpanId?: bigint | undefined;
   /** Optional. Collection of labels associated with the span. Label keys must be less than 128 bytes. Label values must be less than 16 KiB. Some keys might have predefined meaning, and you can also create your own. For more information, see [Cloud Trace labels](https://cloud.google.com/trace/docs/trace-labels). */
   labels?: StringMap | undefined;
   /** Required. Identifier for the span. Must be a 64-bit integer other than 0 and unique within a trace. For example, `2205310701640571284`. */
-  spanId?: string | undefined;
+  spanId?: bigint | undefined;
   /** Required. End time of the span in seconds and nanoseconds from the UNIX epoch. */
   endTime?: string | undefined;
 }
@@ -286,9 +286,9 @@ function __c1(j: number): any {
           startTime: S.optional(S.String),
           name: S.optional(S.String),
           kind: S.optional(S.String),
-          parentSpanId: S.optional(S.String),
+          parentSpanId: S.optional(S.BigInt.pipe(T.BigIntString())),
           labels: S.optional(__S(4, __c1, 0)),
-          spanId: S.optional(S.String),
+          spanId: S.optional(S.BigInt.pipe(T.BigIntString())),
           endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "TraceSpan" });

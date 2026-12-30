@@ -167,9 +167,9 @@ export type WmxSitemapContentTypeEnum =
 /** Information about the various content types in the sitemap. */
 export interface WmxSitemapContent {
   /** *Deprecated; do not use.* */
-  indexed?: string | undefined;
+  indexed?: bigint | undefined;
   /** The number of URLs in the sitemap (of the content type). */
-  submitted?: string | undefined;
+  submitted?: bigint | undefined;
   /** The specific type of content in this sitemap. For example: `web`. */
   type?: WmxSitemapContentTypeEnum | undefined;
 }
@@ -177,7 +177,7 @@ export type WmxSitemapContentList = Array<WmxSitemapContent>;
 /** Contains detailed information about a specific URL submitted as a [sitemap](https://support.google.com/webmasters/answer/156184). */
 export interface WmxSitemap {
   /** Number of warnings for the sitemap. These are generally non-critical issues with URLs in the sitemaps. */
-  warnings?: string | undefined;
+  warnings?: bigint | undefined;
   /** Date & time in which this sitemap was submitted. Date format is in RFC 3339 format (yyyy-mm-dd). */
   lastSubmitted?: string | undefined;
   /** The type of the sitemap. For example: `rssFeed`. */
@@ -187,7 +187,7 @@ export interface WmxSitemap {
   /** The various content types in the sitemap. */
   contents?: WmxSitemapContentList | undefined;
   /** Number of errors in the sitemap. These are issues with the sitemap itself that need to be fixed before it can be processed correctly. */
-  errors?: string | undefined;
+  errors?: bigint | undefined;
   /** If true, the sitemap has not been processed. */
   isPending?: boolean | undefined;
   /** Date & time in which this sitemap was last downloaded. Date format is in RFC 3339 format (yyyy-mm-dd). */
@@ -1224,8 +1224,8 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          indexed: S.optional(S.String),
-          submitted: S.optional(S.String),
+          indexed: S.optional(S.BigInt.pipe(T.BigIntString())),
+          submitted: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "WmxSitemapContent" });
@@ -1234,12 +1234,12 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          warnings: S.optional(S.String),
+          warnings: S.optional(S.BigInt.pipe(T.BigIntString())),
           lastSubmitted: S.optional(S.String),
           type: S.optional(S.String),
           path: S.optional(S.String),
           contents: S.optional(__S(321, __c10, 1)),
-          errors: S.optional(S.String),
+          errors: S.optional(S.BigInt.pipe(T.BigIntString())),
           isPending: S.optional(S.Boolean),
           lastDownloaded: S.optional(S.String),
           isSitemapsIndex: S.optional(S.Boolean),

@@ -205,7 +205,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -239,7 +239,7 @@ export interface ListPrivateSubnetOperationsRequest {
   /** ID of the private subnet to list operations for. To get the private subnet ID, use a [PrivateSubnetService.List] request. */
   privateSubnetId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListPrivateSubnetOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListPrivateSubnetOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -277,7 +277,7 @@ export interface ListPrivateSubnetsRequest {
   /** ID of the parent folder. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListPrivateSubnetsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListPrivateSubnetsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** Sorting order for the listing. Follows the [AIP-132](https://google.aip.dev/132) `order_by` format: `"field [asc|desc]"`, e.g. `"createTime desc"`. Supported fields: `privateSubnetId`, `createTime`, `updateTime`. Default order: `privateSubnetId asc`. */
@@ -699,7 +699,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -752,7 +752,7 @@ function __c9(j: number): any {
           cloudId: S.String.pipe(T.Label()),
           folderId: S.String.pipe(T.Label()),
           privateSubnetId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -781,7 +781,7 @@ function __c10(j: number): any {
         S.Struct({
           cloudId: S.String.pipe(T.Label()),
           folderId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),

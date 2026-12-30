@@ -3665,7 +3665,7 @@ export const decryptSecretKey: API.OperationMethod<
 }));
 
 export type DeleteAppError = Forbidden | NotFound | FlyIoOpError;
-/** Destroy App Delete an app by its name. */
+/** Destroy App Delete an app by its name. App deletions share a limit of 100 per minute across an organization. On a 429 from this limit, pause deletions across workers for that organization for the number of seconds in `Retry-After`. Without the header, the reset time is unknown. Before submitting another delete, check that the name still identifies the intended app. */
 export const deleteApp: API.OperationMethod<
   DeleteAppRequest,
   DeleteAppResponse,

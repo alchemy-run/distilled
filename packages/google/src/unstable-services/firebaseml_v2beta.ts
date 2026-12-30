@@ -133,11 +133,11 @@ export type GoogleCloudAiplatformV1beta1SchemaList = Array<GoogleCloudAiplatform
 /** Defines the schema of input and output data. This is a subset of the [OpenAPI 3.0 Schema Object](https://spec.openapis.org/oas/v3.0.3#schema-object). */
 export interface GoogleCloudAiplatformV1beta1Schema {
   /** Optional. If type is `STRING`, `min_length` specifies the minimum length of the string. */
-  minLength?: string | undefined;
+  minLength?: bigint | undefined;
   /** Optional. If type is `INTEGER` or `NUMBER`, `maximum` specifies the maximum allowed value. */
   maximum?: number | undefined;
   /** Optional. If type is `OBJECT`, `max_properties` specifies the maximum number of properties that can be provided. */
-  maxProperties?: string | undefined;
+  maxProperties?: bigint | undefined;
   /** Optional. If type is `ARRAY`, `items` specifies the schema of elements in the array. */
   items?: GoogleCloudAiplatformV1beta1Schema | undefined;
   /** Optional. If `type` is `OBJECT`, specifies how to handle properties not defined in `properties`. If it is a boolean `false`, no additional properties are allowed. If it is a schema, additional properties are allowed if they conform to the schema. */
@@ -145,19 +145,19 @@ export interface GoogleCloudAiplatformV1beta1Schema {
   /** Optional. If type is `STRING`, `pattern` specifies a regular expression that the string must match. */
   pattern?: string | undefined;
   /** Optional. If type is `OBJECT`, `min_properties` specifies the minimum number of properties that can be provided. */
-  minProperties?: string | undefined;
+  minProperties?: bigint | undefined;
   /** Optional. Default value to use if the field is not specified. */
   default?: unknown | undefined;
   /** Optional. If type is `OBJECT`, `required` lists the names of properties that must be present. */
   required?: StringList | undefined;
   /** Optional. If type is `STRING`, `max_length` specifies the maximum length of the string. */
-  maxLength?: string | undefined;
+  maxLength?: bigint | undefined;
   /** Optional. If type is `ARRAY`, `max_items` specifies the maximum number of items in an array. */
-  maxItems?: string | undefined;
+  maxItems?: bigint | undefined;
   /** Optional. Indicates if the value of this field can be null. */
   nullable?: boolean | undefined;
   /** Optional. If type is `ARRAY`, `min_items` specifies the minimum number of items in an array. */
-  minItems?: string | undefined;
+  minItems?: bigint | undefined;
   /** Optional. If type is `OBJECT`, `properties` is a map of property names to schema definitions for each property of the object. */
   properties?: GoogleCloudAiplatformV1beta1SchemaMap | undefined;
   /** Optional. Example of an instance of this schema. */
@@ -2117,19 +2117,19 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          minLength: S.optional(S.String),
+          minLength: S.optional(S.BigInt.pipe(T.BigIntString())),
           maximum: S.optional(S.Number),
-          maxProperties: S.optional(S.String),
+          maxProperties: S.optional(S.BigInt.pipe(T.BigIntString())),
           items: S.optional(__S(35, __c1, 3)),
           additionalProperties: S.optional(S.Unknown),
           pattern: S.optional(S.String),
-          minProperties: S.optional(S.String),
+          minProperties: S.optional(S.BigInt.pipe(T.BigIntString())),
           default: S.optional(S.Unknown),
           required: S.optional(__S(32, __c1, 0)),
-          maxLength: S.optional(S.String),
-          maxItems: S.optional(S.String),
+          maxLength: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxItems: S.optional(S.BigInt.pipe(T.BigIntString())),
           nullable: S.optional(S.Boolean),
-          minItems: S.optional(S.String),
+          minItems: S.optional(S.BigInt.pipe(T.BigIntString())),
           properties: S.optional(__S(33, __c1, 1)),
           example: S.optional(S.Unknown),
           minimum: S.optional(S.Number),

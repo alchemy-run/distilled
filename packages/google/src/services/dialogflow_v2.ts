@@ -2341,7 +2341,7 @@ export interface GoogleCloudDialogflowV2ConversationDataset {
   displayName?: string | undefined;
   inputConfig?: GoogleCloudDialogflowV2InputConfig | undefined;
   name?: string | undefined;
-  conversationCount?: string | undefined;
+  conversationCount?: bigint | undefined;
   conversationInfo?: GoogleCloudDialogflowV2ConversationInfo | undefined;
   satisfiesPzs?: boolean | undefined;
   description?: string | undefined;
@@ -2376,7 +2376,7 @@ export interface GoogleCloudDialogflowV2SmartReplyMetricsTopNMetrics {
 export type GoogleCloudDialogflowV2SmartReplyMetricsTopNMetricsList =
   Array<GoogleCloudDialogflowV2SmartReplyMetricsTopNMetrics>;
 export interface GoogleCloudDialogflowV2SmartReplyMetrics {
-  conversationCount?: string | undefined;
+  conversationCount?: bigint | undefined;
   topNMetrics?: GoogleCloudDialogflowV2SmartReplyMetricsTopNMetricsList | undefined;
   allowlistCoverage?: number | undefined;
 }
@@ -2529,7 +2529,7 @@ export type GoogleCloudDialogflowV2SummarizationEvaluationMetricsOverallScoresBy
   Array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsOverallScoresByMetric>;
 export interface GoogleCloudDialogflowV2SummarizationEvaluationMetricsSectionToken {
   section?: string | undefined;
-  tokenCount?: string | undefined;
+  tokenCount?: bigint | undefined;
 }
 export type GoogleCloudDialogflowV2SummarizationEvaluationMetricsSectionTokenList =
   Array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsSectionToken>;
@@ -19021,7 +19021,7 @@ function __c338(j: number): any {
           displayName: S.optional(S.String),
           inputConfig: S.optional(__S(10784, __c337, 0)),
           name: S.optional(S.String),
-          conversationCount: S.optional(S.String),
+          conversationCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           conversationInfo: S.optional(__S(10816, __c338, 0)),
           satisfiesPzs: S.optional(S.Boolean),
           description: S.optional(S.String),
@@ -19111,7 +19111,7 @@ function __c341(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          conversationCount: S.optional(S.String),
+          conversationCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           topNMetrics: S.optional(__S(10916, __c341, 4)),
           allowlistCoverage: S.optional(S.Number),
         }),
@@ -19368,7 +19368,7 @@ function __c347(j: number): any {
       return S.suspend(() =>
         S.Struct({
           section: S.optional(S.String),
-          tokenCount: S.optional(S.String),
+          tokenCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleCloudDialogflowV2SummarizationEvaluationMetricsSectionToken",

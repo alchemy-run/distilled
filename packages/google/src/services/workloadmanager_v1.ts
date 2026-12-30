@@ -1042,23 +1042,23 @@ export interface RuleExecutionResult {
   /** Rule name as plain text like `sap-hana-configured`. */
   rule?: string | undefined;
   /** Number of total scanned resources. */
-  scannedResourceCount?: string | undefined;
+  scannedResourceCount?: bigint | undefined;
   /** Execution message, if any. */
   message?: string | undefined;
   /** Output only. The execution status. */
   state?: RuleExecutionResultStateEnum | (string & {}) | undefined;
   /** Number of violations. */
-  resultCount?: string | undefined;
+  resultCount?: bigint | undefined;
 }
 export type RuleExecutionResultList = Array<RuleExecutionResult>;
 /** Execution summary. */
 export interface Summary {
   /** Output only. Number of failures. */
-  failures?: string | undefined;
+  failures?: bigint | undefined;
   /** Output only. Number of new fixes compared to the previous execution. */
-  newFixes?: string | undefined;
+  newFixes?: bigint | undefined;
   /** Output only. Number of new failures compared to the previous execution. */
-  newFailures?: string | undefined;
+  newFailures?: bigint | undefined;
 }
 /** Execution that represents a single run of an Evaluation. */
 export interface Execution {
@@ -1674,7 +1674,7 @@ export interface SapDiscoveryResourceInstancePropertiesKernelVersion {
 /** A set of properties only present for an instance type resource */
 export interface SapDiscoveryResourceInstanceProperties {
   /** Optional. The VM's instance number. */
-  instanceNumber?: string | undefined;
+  instanceNumber?: bigint | undefined;
   /** Optional. Bitmask of instance role, a resource may have multiple roles at once. */
   instanceRole?: SapDiscoveryResourceInstancePropertiesInstanceRoleEnum | (string & {}) | undefined;
   /** Optional. Disk mounts on the instance. */
@@ -3104,10 +3104,10 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           rule: S.optional(S.String),
-          scannedResourceCount: S.optional(S.String),
+          scannedResourceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           message: S.optional(S.String),
           state: S.optional(S.String),
-          resultCount: S.optional(S.String),
+          resultCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RuleExecutionResult" });
     case 5:
@@ -3115,9 +3115,9 @@ function __c16(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          failures: S.optional(S.String),
-          newFixes: S.optional(S.String),
-          newFailures: S.optional(S.String),
+          failures: S.optional(S.BigInt.pipe(T.BigIntString())),
+          newFixes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          newFailures: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Summary" });
     case 7:
@@ -3727,7 +3727,7 @@ function __c30(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          instanceNumber: S.optional(S.String),
+          instanceNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           instanceRole: S.optional(S.String),
           diskMounts: S.optional(__S(975, __c30, 15)),
           appInstances: S.optional(__S(977, __c30, 17)),

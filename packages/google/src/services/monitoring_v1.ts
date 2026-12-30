@@ -475,7 +475,7 @@ export interface LogsPanel {
 /** Preview: Parameter value applied to the aggregation function. This is a preview feature and may be subject to change before final release. */
 export interface Parameter {
   /** An integer parameter value. */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** A floating-point parameter value. */
   doubleValue?: number | undefined;
 }
@@ -823,7 +823,7 @@ export type WidgetList = Array<Widget>;
 /** A basic layout divides the available space into vertical columns of equal width and arranges a list of widgets using a row-first strategy. */
 export interface GridLayout {
   /** The number of columns into which the view's width is divided. If omitted or set to zero, a system default will be used while rendering. */
-  columns?: string | undefined;
+  columns?: bigint | undefined;
   /** The informational elements that are arranged into the columns row-first. */
   widgets?: WidgetList | undefined;
 }
@@ -866,7 +866,7 @@ export interface Row {
   /** The display widgets arranged horizontally in this row. */
   widgets?: WidgetList | undefined;
   /** The relative weight of this row. The row weight is used to adjust the height of rows on the screen (relative to peers). Greater the weight, greater the height of the row on the screen. If omitted, a value of 1 is used while rendering. */
-  weight?: string | undefined;
+  weight?: bigint | undefined;
 }
 export type RowList = Array<Row>;
 /** A simplified layout that divides the available space into rows and arranges a set of widgets horizontally in each row. */
@@ -900,7 +900,7 @@ export interface Column {
   /** The display widgets arranged vertically in this column. */
   widgets?: WidgetList | undefined;
   /** The relative weight of this column. The column weight is used to adjust the width of columns on the screen (relative to peers). Greater the weight, greater the width of the column on the screen. If omitted, a value of 1 is used while rendering. */
-  weight?: string | undefined;
+  weight?: bigint | undefined;
 }
 export type ColumnList = Array<Column>;
 /** A simplified layout that divides the available space into vertical columns and arranges a set of widgets vertically in each column. */
@@ -1098,7 +1098,7 @@ export interface ListProjectsLocationPrometheusApiV1MetadataRequest {
   /** Required. The workspace on which to execute the request. It is not part of the open source API but used as a request path prefix to distinguish different virtual Prometheus instances of Google Prometheus Engine. The format is: projects/PROJECT_ID_OR_NUMBER. */
   name: string;
   /** Maximum number of metrics to return. */
-  limit?: string | undefined;
+  limit?: bigint | undefined;
 }
 export interface PatchProjectsDashboardsRequest extends Omit<Dashboard, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -1202,7 +1202,7 @@ export interface Exemplar {
   /** labels_refs is an optional list of label name-value pair references, encoded as indices to the Request.symbols array. This list's len is always a multiple of 2, and the underlying labels should be sorted lexicographically. If the exemplar references a trace it should use the trace_id label name, as a best practice. */
   labelsRefs?: IntegerList | undefined;
   /** timestamp represents the timestamp of the exemplar in ms.For Go, see github.com/prometheus/prometheus/model/timestamp/timestamp.go for conversion from/to time.Time to Prometheus timestamp. */
-  timestamp?: string | undefined;
+  timestamp?: bigint | undefined;
 }
 export type ExemplarList = Array<Exemplar>;
 export type MetadataTypeEnum =
@@ -1225,9 +1225,9 @@ export interface Metadata {
 /** Sample represents series sample. */
 export interface Sample {
   /** timestamp represents timestamp of the sample in ms.For Go, see github.com/prometheus/prometheus/model/timestamp/timestamp.go for conversion from/to time.Time to Prometheus timestamp. */
-  timestamp?: string | undefined;
+  timestamp?: bigint | undefined;
   /** start_timestamp represents an optional start timestamp for the sample, in ms format. This information is typically used for counter, histogram (cumulative) or delta type metrics.For cumulative metrics, the start timestamp represents the time when the counter started counting (sometimes referred to as start timestamp), which can increase the accuracy of certain processing and query semantics (e.g. rates).Note: * That some receivers might require start timestamps for certain metric types; rejecting such samples within the Request as a result. * start timestamp is the same as "created timestamp" name Prometheus used in the past.For Go, see github.com/prometheus/prometheus/model/timestamp/timestamp.go for conversion from/to time.Time to Prometheus timestamp.Note that the "optional" keyword is omitted due to efficiency and consistency. Zero value means value not set. If you need to use exactly zero value for the timestamp, use 1 millisecond before or after. */
-  startTimestamp?: string | undefined;
+  startTimestamp?: bigint | undefined;
   /** value of the sample. */
   value?: number | undefined;
 }
@@ -1246,11 +1246,12 @@ export type HistogramResetHintEnum =
   | "RESET_HINT_YES"
   | "RESET_HINT_NO"
   | "RESET_HINT_GAUGE";
+export type LongList = Array<bigint>;
 /** A native histogram message, supporting * sparse exponential bucketing, custom bucketing. * float or integer histograms.See the full spec: https://prometheus.io/docs/specs/native_histograms/ */
 export interface Histogram {
   /** The schema defines the bucket schema. Currently, valid numbers are -53 and numbers in range of -4 <= n <= 8. More valid numbers might be added in future for new bucketing layouts.The schema equal to -53 means custom buckets. See custom_values field description for more details.Values between -4 and 8 represent base-2 bucket schema, where 1 is a bucket boundary in each case, and then each power of two is divided into 2^n (n is schema value) logarithmic buckets. Or in other words, each bucket boundary is the previous boundary times 2^(2^-n). */
   schema?: number | undefined;
-  zeroCountInt?: string | undefined;
+  zeroCountInt?: bigint | undefined;
   /** custom_values is an additional field used by non-exponential bucketing layouts.For custom buckets (-53 schema value) custom_values specify monotonically increasing upper inclusive boundaries for the bucket counts with arbitrary widths for this histogram. In other words, custom_values represents custom, explicit bucketing that could have been converted from the classic histograms.Those bounds are then referenced by spans in positive_spans with corresponding positive counts of deltas (refer to positive_spans for more details). This way we can have encode sparse histograms with custom bucketing (many buckets are often not used).Note that for custom bounds, even negative observations are placed in the positive counts to simplify the implementation and avoid ambiguity of where to place an underflow bucket, e.g. (-2, 1]. Therefore negative buckets and the zero bucket are unused, if the schema indicates custom bucketing.For each upper boundary the previous boundary represent the lower exclusive boundary for that bucket. The first element is the upper inclusive boundary for the first bucket, which implicitly has a lower inclusive bound of -Inf. This is similar to "le" label semantics on classic histograms. You may add a bucket with an upper bound of 0 to make sure that you really have no negative observations, but in practice, native histogram rendering will show both with or without first upper boundary 0 and no negative counts as the same case.The last element is not only the upper inclusive bound of the last regular bucket, but implicitly the lower exclusive bound of the +Inf bucket. */
   customValues?: DoubleList | undefined;
   /** Sum of observations in the histogram. */
@@ -1266,16 +1267,16 @@ export interface Histogram {
   zeroThreshold?: number | undefined;
   zeroCountFloat?: number | undefined;
   /** Use either "negative_deltas" or "negative_counts", the former for regular histograms with integer counts, the latter for float histograms. Count delta of each bucket compared to previous one (or to zero for 1st bucket). */
-  negativeDeltas?: StringList | undefined;
+  negativeDeltas?: LongList | undefined;
   /** start_timestamp represents an optional start timestamp for the histogram sample, in ms format. The start timestamp represents the time when the histogram started counting, which can increase the accuracy of certain processing and query semantics (e.g. rates).Note: * That some receivers might require start timestamps for certain metric types; rejecting such samples within the Request as a result. * start timestamp is the same as "created timestamp" name Prometheus used in the past.For Go, see github.com/prometheus/prometheus/model/timestamp/timestamp.go for conversion from/to time.Time to Prometheus timestamp.Note that the "optional" keyword is omitted due to efficiency and consistency. Zero value means value not set. If you need to use exactly zero value for the timestamp, use 1 millisecond before or after. */
-  startTimestamp?: string | undefined;
+  startTimestamp?: bigint | undefined;
   /** Use either "positive_deltas" or "positive_counts", the former for regular histograms with integer counts, the latter for float histograms. Count delta of each bucket compared to previous one (or to zero for 1st bucket). */
-  positiveDeltas?: StringList | undefined;
+  positiveDeltas?: LongList | undefined;
   /** timestamp represents timestamp of the sample in ms.For Go, see github.com/prometheus/prometheus/model/timestamp/timestamp.go for conversion from/to time.Time to Prometheus timestamp. */
-  timestamp?: string | undefined;
+  timestamp?: bigint | undefined;
   /** Absolute count of each bucket. */
   negativeCounts?: DoubleList | undefined;
-  countInt?: string | undefined;
+  countInt?: bigint | undefined;
   countFloat?: number | undefined;
 }
 export type HistogramList = Array<Histogram>;
@@ -1682,7 +1683,7 @@ export const writePrometheusApiV2: API.OperationMethod<
   WritePrometheusApiV2Error,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(397, __c12, 13) as any as S.Schema<WritePrometheusApiV2Request>,
+  input: __S(398, __c12, 14) as any as S.Schema<WritePrometheusApiV2Request>,
   output: __S(64, __c2, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -1815,7 +1816,7 @@ function __c5(j: number): any {
           location: S.String.pipe(T.Label()),
           metric: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          limit: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1995,7 +1996,7 @@ function __c12(j: number): any {
         S.Struct({
           value: S.optional(S.Number),
           labelsRefs: S.optional(__S(384, __c12, 0)),
-          timestamp: S.optional(S.String),
+          timestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Exemplar" });
     case 2:
@@ -2011,8 +2012,8 @@ function __c12(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          timestamp: S.optional(S.String),
-          startTimestamp: S.optional(S.String),
+          timestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
+          startTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
           value: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Sample" });
@@ -2028,10 +2029,12 @@ function __c12(j: number): any {
     case 7:
       return S.Array(__S(390, __c12, 6));
     case 8:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           schema: S.optional(S.Number),
-          zeroCountInt: S.optional(S.String),
+          zeroCountInt: S.optional(S.BigInt.pipe(T.BigIntString())),
           customValues: S.optional(__S(384, __c12, 0)),
           sum: S.optional(S.Number),
           positiveSpans: S.optional(__S(391, __c12, 7)),
@@ -2040,40 +2043,40 @@ function __c12(j: number): any {
           negativeSpans: S.optional(__S(391, __c12, 7)),
           zeroThreshold: S.optional(S.Number),
           zeroCountFloat: S.optional(S.Number),
-          negativeDeltas: S.optional(__S(672, __c21, 0)),
-          startTimestamp: S.optional(S.String),
-          positiveDeltas: S.optional(__S(672, __c21, 0)),
-          timestamp: S.optional(S.String),
+          negativeDeltas: S.optional(__S(392, __c12, 8)),
+          startTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
+          positiveDeltas: S.optional(__S(392, __c12, 8)),
+          timestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
           negativeCounts: S.optional(__S(384, __c12, 0)),
-          countInt: S.optional(S.String),
+          countInt: S.optional(S.BigInt.pipe(T.BigIntString())),
           countFloat: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Histogram" });
-    case 9:
-      return S.Array(__S(392, __c12, 8));
     case 10:
+      return S.Array(__S(393, __c12, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           labelsRefs: S.optional(__S(384, __c12, 0)),
           exemplars: S.optional(__S(386, __c12, 2)),
           metadata: S.optional(__S(387, __c12, 3)),
           samples: S.optional(__S(389, __c12, 5)),
-          histograms: S.optional(__S(393, __c12, 9)),
+          histograms: S.optional(__S(394, __c12, 10)),
         }),
       ).annotate({ identifier: "TimeSeries" });
-    case 11:
-      return S.Array(__S(394, __c12, 10));
     case 12:
+      return S.Array(__S(395, __c12, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           symbols: S.optional(__S(672, __c21, 0)),
-          timeseries: S.optional(__S(395, __c12, 11)),
+          timeseries: S.optional(__S(396, __c12, 12)),
         }),
       ).annotate({ identifier: "Request" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Extend(
-          __S(396, __c12, 12),
+          __S(397, __c12, 13),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2404,7 +2407,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          intValue: S.optional(S.String),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           doubleValue: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Parameter" });
@@ -2642,7 +2645,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          columns: S.optional(S.String),
+          columns: S.optional(S.BigInt.pipe(T.BigIntString())),
           widgets: S.optional(__S(639, __c19, 31)),
         }),
       ).annotate({ identifier: "GridLayout" });
@@ -2671,7 +2674,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           widgets: S.optional(__S(639, __c19, 31)),
-          weight: S.optional(S.String),
+          weight: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Row" });
     case 5:

@@ -161,7 +161,7 @@ export type StringList = Array<string>;
 /** BareMetalAdminBgpPeerConfig represents configuration parameters for a Border Gateway Protocol (BGP) peer. */
 export interface BareMetalAdminBgpPeerConfig {
   /** Required. BGP autonomous system number (ASN) for the network that contains the external peer device. */
-  asn?: string | undefined;
+  asn?: bigint | undefined;
   /** The IP address of the control plane node that connects to the external peer. If you don't specify any control plane nodes, all control plane nodes can connect to the external peer. If you specify one or more IP addresses, only the nodes specified participate in peering sessions. */
   controlPlaneNodes?: StringList | undefined;
   /** Required. The IP address of the external peer device. */
@@ -242,7 +242,7 @@ export interface BareMetalAdminBgpLbConfig {
   /** Required. AddressPools is a list of non-overlapping IP pools used by load balancer typed services. All addresses must be routable to load balancer nodes. IngressVIP must be included in the pools. */
   addressPools?: BareMetalAdminLoadBalancerAddressPoolList | undefined;
   /** Required. BGP autonomous system number (ASN) of the cluster. This field can be updated after cluster creation. */
-  asn?: string | undefined;
+  asn?: bigint | undefined;
 }
 /** BareMetalAdminVipConfig for bare metal load balancer configurations. */
 export interface BareMetalAdminVipConfig {
@@ -270,7 +270,7 @@ export interface Version {
   /** Resource version. */
   version?: string | undefined;
   /** Number of machines under the above version. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type VersionList = Array<Version>;
 /** Versions describes the mapping of a given version to the number of machines under this version. */
@@ -320,7 +320,7 @@ export interface BinaryAuthorization {
 /** BareMetalAdminWorkloadNodeConfig specifies the workload node configurations. */
 export interface BareMetalAdminWorkloadNodeConfig {
   /** The maximum number of pods a node can run. The size of the CIDR range assigned to the node will be derived from this parameter. By default 110 Pods are created per Node. Upper bound is 250 for both HA and non-HA admin cluster. Lower bound is 64 for non-HA admin cluster and 32 for HA admin cluster. */
-  maxPodsPerNode?: string | undefined;
+  maxPodsPerNode?: bigint | undefined;
 }
 /** BareMetalAdminDrainingMachine represents the machines that are currently draining. */
 export interface BareMetalAdminDrainingMachine {
@@ -640,7 +640,7 @@ export type BareMetalLoadBalancerNodePoolConfig = BareMetalAdminLoadBalancerNode
 /** BareMetalBgpLbConfig represents configuration parameters for a Border Gateway Protocol (BGP) load balancer. */
 export interface BareMetalBgpLbConfig {
   /** Required. BGP autonomous system number (ASN) of the cluster. This field can be updated after cluster creation. */
-  asn?: string | undefined;
+  asn?: bigint | undefined;
   /** Required. The list of BGP peers that the cluster will connect to. At least one peer must be configured for each control plane node. Control plane nodes will connect to these peers to advertise the control plane VIP. The Services load balancer also uses these peers by default. This field can be updated after cluster creation. */
   bgpPeerConfigs?: BareMetalBgpPeerConfigList | undefined;
   /** Required. AddressPools is a list of non-overlapping IP pools used by load balancer typed services. All addresses must be routable to load balancer nodes. IngressVIP must be included in the pools. */
@@ -744,7 +744,7 @@ export interface BareMetalWorkloadNodeConfig {
   /** Specifies which container runtime will be used. */
   containerRuntime?: BareMetalWorkloadNodeConfigContainerRuntimeEnum | (string & {}) | undefined;
   /** The maximum number of pods a node can run. The size of the CIDR range assigned to the node will be derived from this parameter. */
-  maxPodsPerNode?: string | undefined;
+  maxPodsPerNode?: bigint | undefined;
 }
 /** Specifies the node access related settings for the bare metal user cluster. */
 export interface BareMetalNodeAccessConfig {
@@ -929,11 +929,11 @@ export interface CreateProjectsLocationsBareMetalClustersBareMetalNodePoolsReque
 /** VmwareAdminControlPlaneNodeConfig contains control plane node configuration for VMware admin cluster. */
 export interface VmwareAdminControlPlaneNodeConfig {
   /** The number of vCPUs for the control-plane node of the admin cluster. */
-  cpus?: string | undefined;
+  cpus?: bigint | undefined;
   /** The number of mebibytes of memory for the control-plane node of the admin cluster. */
-  memory?: string | undefined;
+  memory?: bigint | undefined;
   /** The number of control plane nodes for this VMware admin cluster. (default: 1 replica). */
-  replicas?: string | undefined;
+  replicas?: bigint | undefined;
 }
 /** Specifies config to enable/disable auto repair. The cluster-health-controller is deployed only if Enabled is true. */
 export interface VmwareAutoRepairConfig {
@@ -1306,15 +1306,15 @@ export interface VmwareControlPlaneVsphereConfig {
 /** Specifies control plane node config for the VMware user cluster. */
 export interface VmwareControlPlaneNodeConfig {
   /** The megabytes of memory for each admin cluster node that serves as a control plane for this VMware user cluster (default: 8192 MB memory). */
-  memory?: string | undefined;
+  memory?: bigint | undefined;
   /** The number of control plane nodes for this VMware user cluster. (default: 1 replica). */
-  replicas?: string | undefined;
+  replicas?: bigint | undefined;
   /** Vsphere-specific config. */
   vsphereConfig?: VmwareControlPlaneVsphereConfig | undefined;
   /** AutoResizeConfig provides auto resizing configurations. */
   autoResizeConfig?: VmwareAutoResizeConfig | undefined;
   /** The number of CPUs for each admin cluster node that serve as control planes for this VMware user cluster. (default: 4 CPUs) */
-  cpus?: string | undefined;
+  cpus?: bigint | undefined;
 }
 /** Specifies control plane V2 config. */
 export interface VmwareControlPlaneV2Config {
@@ -1504,7 +1504,7 @@ export interface VmwareVsphereConfig {
 /** Parameters that describe the configuration of all nodes within a given node pool. */
 export interface VmwareNodeConfig {
   /** The number of CPUs for each node in the node pool. */
-  cpus?: string | undefined;
+  cpus?: bigint | undefined;
   /** The map of Kubernetes labels (key/value pairs) to be applied to each node. These will added in addition to any default label(s) that Kubernetes may apply to the node. In case of conflict in label keys, the applied set may differ depending on the Kubernetes version -- it's best to assume the behavior is undefined and conflicts should be avoided. For more information, including usage and the valid values, see: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/ */
   labels?: StringMap | undefined;
   /** The OS image name in vCenter, only valid when using Windows. */
@@ -1514,13 +1514,13 @@ export interface VmwareNodeConfig {
   /** Specifies the vSphere config for node pool. */
   vsphereConfig?: VmwareVsphereConfig | undefined;
   /** The megabytes of memory for each node in the node pool. */
-  memoryMb?: string | undefined;
+  memoryMb?: bigint | undefined;
   /** VMware disk size to be used during creation. */
-  bootDiskSizeGb?: string | undefined;
+  bootDiskSizeGb?: bigint | undefined;
   /** Allow node pool traffic to be load balanced. Only works for clusters with MetalLB load balancers. */
   enableLoadBalancer?: boolean | undefined;
   /** The number of nodes in the node pool. */
-  replicas?: string | undefined;
+  replicas?: bigint | undefined;
   /** Required. The OS image to be used for each node in a node pool. Currently `cos`, `cos_cgv2`, `ubuntu`, `ubuntu_cgv2`, `ubuntu_containerd` and `windows` are supported. */
   imageType?: string | undefined;
 }
@@ -4581,11 +4581,11 @@ function __c1(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          memory: S.optional(S.String),
-          replicas: S.optional(S.String),
+          memory: S.optional(S.BigInt.pipe(T.BigIntString())),
+          replicas: S.optional(S.BigInt.pipe(T.BigIntString())),
           vsphereConfig: S.optional(__S(23, __c1, 7)),
           autoResizeConfig: S.optional(__S(1088, __c68, 0)),
-          cpus: S.optional(S.String),
+          cpus: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "VmwareControlPlaneNodeConfig" });
     case 9:
@@ -4725,15 +4725,15 @@ function __c3(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          cpus: S.optional(S.String),
+          cpus: S.optional(S.BigInt.pipe(T.BigIntString())),
           labels: S.optional(__S(1040, __c65, 0)),
           image: S.optional(S.String),
           taints: S.optional(__S(977, __c61, 1)),
           vsphereConfig: S.optional(__S(51, __c3, 3)),
-          memoryMb: S.optional(S.String),
-          bootDiskSizeGb: S.optional(S.String),
+          memoryMb: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bootDiskSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           enableLoadBalancer: S.optional(S.Boolean),
-          replicas: S.optional(S.String),
+          replicas: S.optional(S.BigInt.pipe(T.BigIntString())),
           imageType: S.optional(S.String),
         }),
       ).annotate({ identifier: "VmwareNodeConfig" });
@@ -5957,7 +5957,7 @@ function __c58(j: number): any {
           bgpPeerConfigs: S.optional(__S(961, __c60, 1)),
           loadBalancerNodePoolConfig: S.optional(__S(962, __c60, 2)),
           addressPools: S.optional(__S(929, __c58, 1)),
-          asn: S.optional(S.String),
+          asn: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BareMetalAdminBgpLbConfig" });
     case 3:
@@ -5978,7 +5978,7 @@ function __c58(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          maxPodsPerNode: S.optional(S.String),
+          maxPodsPerNode: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BareMetalAdminWorkloadNodeConfig" });
     case 6:
@@ -6089,7 +6089,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(S.String),
+          asn: S.optional(S.BigInt.pipe(T.BigIntString())),
           controlPlaneNodes: S.optional(__S(1072, __c67, 0)),
           ipAddress: S.optional(S.String),
         }),
@@ -6265,7 +6265,7 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.String),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Version" });
     case 1:
@@ -6684,7 +6684,7 @@ function __c84(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(S.String),
+          asn: S.optional(S.BigInt.pipe(T.BigIntString())),
           bgpPeerConfigs: S.optional(__S(961, __c60, 1)),
           addressPools: S.optional(__S(1346, __c84, 2)),
           loadBalancerNodePoolConfig: S.optional(__S(962, __c60, 2)),
@@ -6740,7 +6740,7 @@ function __c84(j: number): any {
       return S.suspend(() =>
         S.Struct({
           containerRuntime: S.optional(S.String),
-          maxPodsPerNode: S.optional(S.String),
+          maxPodsPerNode: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BareMetalWorkloadNodeConfig" });
     case 11:
@@ -7248,9 +7248,9 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cpus: S.optional(S.String),
-          memory: S.optional(S.String),
-          replicas: S.optional(S.String),
+          cpus: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memory: S.optional(S.BigInt.pipe(T.BigIntString())),
+          replicas: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "VmwareAdminControlPlaneNodeConfig" });
     case 1:

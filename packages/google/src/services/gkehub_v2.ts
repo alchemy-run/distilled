@@ -303,7 +303,7 @@ export interface ConfigManagementPolicyController {
   /** Logs all denies and dry run failures. */
   logDeniesEnabled?: boolean | undefined;
   /** Sets the interval for Policy Controller Audit Scans (in seconds). When set to 0, this disables audit functionality altogether. */
-  auditIntervalSeconds?: string | undefined;
+  auditIntervalSeconds?: bigint | undefined;
   /** Output only. Last time this membership spec was updated. */
   updateTime?: string | undefined;
   /** Installs the default template library along with Policy Controller. */
@@ -335,7 +335,7 @@ export interface ConfigManagementOciConfig {
   /** Optional. The Google Cloud Service Account Email used for auth when secret_type is `gcpserviceaccount`. Annotates the `RootSync` or `RepoSync` controller's Kubernetes Service Account. */
   gcpServiceAccountEmail?: string | undefined;
   /** Optional. Period in seconds between consecutive syncs. Default: 15. */
-  syncWaitSecs?: string | undefined;
+  syncWaitSecs?: bigint | undefined;
 }
 /** Git repo configuration for a single cluster. */
 export interface ConfigManagementGitConfig {
@@ -346,7 +346,7 @@ export interface ConfigManagementGitConfig {
   /** Optional. The branch of the repository to sync from. Default: master. */
   syncBranch?: string | undefined;
   /** Optional. Period in seconds between consecutive syncs. Default: 15. */
-  syncWaitSecs?: string | undefined;
+  syncWaitSecs?: bigint | undefined;
   /** Optional. Git revision (tag or hash) or branch to sync from. Default `HEAD`. If not `HEAD`, takes precedence over `sync_branch` field. When using a hash, must be a full hash, and not an abbreviated form. */
   syncRev?: string | undefined;
   /** Optional. The path within the Git repository that represents the top level of the repo to sync. Default: the root directory of the repository. */
@@ -1295,7 +1295,7 @@ export interface PolicyControllerResourceRequirements {
 /** Deployment-specific configuration. */
 export interface PolicyControllerPolicyControllerDeploymentConfig {
   /** Pod replica count. */
-  replicaCount?: string | undefined;
+  replicaCount?: bigint | undefined;
   /** Pod tolerations of node taints. */
   podTolerations?: PolicyControllerTolerationList | undefined;
   /** Pod anti-affinity enablement. Deprecated: use `pod_affinity` instead. */
@@ -1370,11 +1370,11 @@ export interface PolicyControllerHubConfig {
   /** Enables the ability to use Constraint Templates that reference to objects other than the object currently being evaluated. */
   referentialRulesEnabled?: boolean | undefined;
   /** The maximum number of audit violations to be stored in a constraint. If not set, the internal default (currently 20) will be used. */
-  constraintViolationLimit?: string | undefined;
+  constraintViolationLimit?: bigint | undefined;
   /** Specifies the desired policy content on the cluster */
   policyContent?: PolicyControllerPolicyContentSpec | undefined;
   /** Sets the interval for Policy Controller Audit Scans (in seconds). When set to 0, this disables audit functionality altogether. */
-  auditIntervalSeconds?: string | undefined;
+  auditIntervalSeconds?: bigint | undefined;
 }
 /** Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller. **Policy Controller**: Configuration for a single cluster. Intended to parallel the PolicyController CR. */
 export interface PolicyControllerSpec {
@@ -2106,7 +2106,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           logDeniesEnabled: S.optional(S.Boolean),
-          auditIntervalSeconds: S.optional(S.String),
+          auditIntervalSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           updateTime: S.optional(S.String),
           templateLibraryInstalled: S.optional(S.Boolean),
           monitoring: S.optional(__S(367, __c11, 15)),
@@ -2129,7 +2129,7 @@ function __c11(j: number): any {
           secretType: S.optional(S.String),
           syncRepo: S.optional(S.String),
           gcpServiceAccountEmail: S.optional(S.String),
-          syncWaitSecs: S.optional(S.String),
+          syncWaitSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ConfigManagementOciConfig" });
     case 19:
@@ -2138,7 +2138,7 @@ function __c11(j: number): any {
           gcpServiceAccountEmail: S.optional(S.String),
           httpsProxy: S.optional(S.String),
           syncBranch: S.optional(S.String),
-          syncWaitSecs: S.optional(S.String),
+          syncWaitSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
           syncRev: S.optional(S.String),
           policyDir: S.optional(S.String),
           syncRepo: S.optional(S.String),
@@ -2694,7 +2694,7 @@ function __c13(j: number): any {
     case 27:
       return S.suspend(() =>
         S.Struct({
-          replicaCount: S.optional(S.String),
+          replicaCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           podTolerations: S.optional(__S(440, __c13, 24)),
           podAntiAffinity: S.optional(S.Boolean),
           podAffinity: S.optional(S.String),
@@ -2738,9 +2738,9 @@ function __c14(j: number): any {
           logDeniesEnabled: S.optional(S.Boolean),
           installSpec: S.optional(S.String),
           referentialRulesEnabled: S.optional(S.Boolean),
-          constraintViolationLimit: S.optional(S.String),
+          constraintViolationLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           policyContent: S.optional(__S(448, __c14, 0)),
-          auditIntervalSeconds: S.optional(S.String),
+          auditIntervalSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PolicyControllerHubConfig" });
     case 2:

@@ -83,7 +83,7 @@ export interface Descriptor {
   /** Digest of the content. */
   digest: string;
   /** Size of the content in bytes. */
-  size: string;
+  size: bigint;
 }
 export type DescriptorList = Array<Descriptor>;
 /** Image manifest describing a single-platform Docker image. */
@@ -193,7 +193,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -252,7 +252,7 @@ export interface ListArtifactsWithFiltersRequest {
   /** Match by registry type (for example LOCAL, REMOTE). Supported kinds: LOCAL, REMOTE Empty list means any type. */
   registryType?: RegistryTypeList | undefined;
   /** Page size. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token from the previous response. Empty for the first page. */
   pageToken?: string | undefined;
   /** Filter by artifact name. The expression must specify: 1. The field name 2. An operator: =, !=. 3. The value in double quotes. Examples: name = "my-pkg" name != "v1-release" No regular expressions allowed. */
@@ -632,7 +632,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           digest: S.String.pipe(S.withDecodingDefaultKey("")),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Descriptor" });
     case 2:
@@ -725,7 +725,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -783,7 +783,7 @@ function __c8(j: number): any {
           registryId: S.optional(S.String.pipe(T.Query())),
           registryKind: S.optional(__S(128, __c8, 0).pipe(T.Query())),
           registryType: S.optional(__S(128, __c8, 0).pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           nameFilter: S.optional(S.String.pipe(T.Query())),
           pathFilter: S.optional(S.String.pipe(T.Query())),

@@ -140,7 +140,7 @@ export interface AdminFilters {
   /** Optional. List of string values. */
   stringListValues?: StringListValues | undefined;
   /** Optional. A single integer value. */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** Optional. A single string value. */
   stringValue?: string | undefined;
   /** Required. Unique name for the filter, e.g., "SharePointSiteURL", "DocumentType", "ChatSpaceName". */
@@ -234,7 +234,7 @@ export interface ConfigVariable {
   /** Optional. Key of the config variable. */
   key?: string | undefined;
   /** Optional. Value is an integer */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** Optional. Value is a Encryption Key. */
   encryptionKeyValue?: EncryptionKey | undefined;
   /** Optional. Value is a bool. */
@@ -400,9 +400,9 @@ export type ConnectorVersionInfraConfigDeploymentModelEnum =
 /** Autoscaling config for connector deployment system metrics. */
 export interface HPAConfig {
   /** Output only. Percent CPU utilization where HPA triggers autoscaling. */
-  cpuUtilizationThreshold?: string | undefined;
+  cpuUtilizationThreshold?: bigint | undefined;
   /** Output only. Percent Memory utilization where HPA triggers autoscaling. */
-  memoryUtilizationThreshold?: string | undefined;
+  memoryUtilizationThreshold?: bigint | undefined;
 }
 export type ConnectorVersionInfraConfigDeploymentModelMigrationStateEnum =
   | "DEPLOYMENT_MODEL_MIGRATION_STATE_UNSPECIFIED"
@@ -413,7 +413,7 @@ export type ConnectorVersionInfraConfigDeploymentModelMigrationStateEnum =
 /** This configuration provides infra configs like rate limit threshold which need to be configurable for every connector version */
 export interface ConnectorVersionInfraConfig {
   /** Output only. Max QPS supported for internal requests originating from Connd. */
-  internalclientRatelimitThreshold?: string | undefined;
+  internalclientRatelimitThreshold?: bigint | undefined;
   /** Output only. System resource requests. */
   resourceRequests?: ResourceRequests | undefined;
   /** Output only. System resource limits. */
@@ -429,9 +429,9 @@ export interface ConnectorVersionInfraConfig {
   /** Output only. The name of shared connector deployment. */
   sharedDeployment?: string | undefined;
   /** Output only. The window used for ratelimiting runtime requests to connections. */
-  connectionRatelimitWindowSeconds?: string | undefined;
+  connectionRatelimitWindowSeconds?: bigint | undefined;
   /** Output only. Max QPS supported by the connector version before throttling of requests. */
-  ratelimitThreshold?: string | undefined;
+  ratelimitThreshold?: bigint | undefined;
   /** Output only. Status of the deployment model migration. */
   deploymentModelMigrationState?:
     | ConnectorVersionInfraConfigDeploymentModelMigrationStateEnum
@@ -542,7 +542,7 @@ export interface NodeConfig {
 /** * TrafficShapingConfig defines the configuration for shaping API traffic by specifying a quota limit and the duration over which this limit is enforced. This configuration helps to control and manage the rate at which API calls are made on the client side, preventing service overload on the backend. For example: - if the quota limit is 100 calls per 10 seconds, then the message would be: { quota_limit: 100 duration: { seconds: 10 } } - if the quota limit is 100 calls per 5 minutes, then the message would be: { quota_limit: 100 duration: { seconds: 300 } } - if the quota limit is 10000 calls per day, then the message would be: { quota_limit: 10000 duration: { seconds: 86400 } and so on. */
 export interface TrafficShapingConfig {
   /** Required. Maximum number of api calls allowed. */
-  quotaLimit?: string | undefined;
+  quotaLimit?: bigint | undefined;
   /** Required. Specifies the duration over which the API call quota limits are calculated. This duration is used to define the time window for evaluating if the number of API calls made by a user is within the allowed quota limits. For example: - To define a quota sampled over 16 seconds, set `seconds` to 16 - To define a quota sampled over 5 minutes, set `seconds` to 300 (5 * 60) - To define a quota sampled over 1 day, set `seconds` to 86400 (24 * 60 * 60) and so on. It is important to note that this duration is not the time the quota is valid for, but rather the time window over which the quota is evaluated. For example, if the quota is 100 calls per 10 seconds, then this duration field would be set to 10 seconds. */
   duration?: string | undefined;
 }
@@ -595,7 +595,7 @@ export interface Connection {
   /** Output only. Eventing Runtime Data. */
   eventingRuntimeData?: EventingRuntimeData | undefined;
   /** Output only. Connection revision. This field is only updated when the connection is created or updated by User. */
-  connectionRevision?: string | undefined;
+  connectionRevision?: bigint | undefined;
   /** Optional. Auth override enabled for the connection. If Auth Override is enabled, Connection allows the backend service auth to be overridden in the entities/actions API. */
   authOverrideEnabled?: boolean | undefined;
   /** Optional. Suspended indicates if a user has suspended a connection or not. */
@@ -678,7 +678,7 @@ export interface EndUserAuthenticationConfigSshPublicKey {
 /** EndUserAuthenticationConfigVariable represents a configuration variable present in a EndUserAuthentication. */
 export interface EndUserAuthenticationConfigVariable {
   /** Value is an integer */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** Required. Key of the config variable. */
   key?: string | undefined;
   /** Value is a bool. */
@@ -1138,7 +1138,7 @@ export type FieldComparisonComparatorEnum = "COMPARATOR_UNSPECIFIED" | "EQUALS" 
 /** Field that needs to be compared. */
 export interface FieldComparison {
   /** Integer value */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** Optional. Key of the field. */
   key?: string | undefined;
   /** String value */
@@ -2109,7 +2109,7 @@ export interface ConnectorInfraConfig {
   /** Max Instance Request Conncurrency for Cloud Run service. */
   maxInstanceRequestConcurrency?: number | undefined;
   /** Max QPS supported by the connector version before throttling of requests. */
-  ratelimitThreshold?: string | undefined;
+  ratelimitThreshold?: bigint | undefined;
   /** Indicate whether cloud spanner is required for connector job. */
   provisionCloudSpanner?: boolean | undefined;
   /** The name of shared connector deployment. */
@@ -2117,13 +2117,13 @@ export interface ConnectorInfraConfig {
   /** Indicate whether connector is being migrated to TLS. */
   migrateTls?: boolean | undefined;
   /** Max QPS supported for internal requests originating from Connd. */
-  internalclientRatelimitThreshold?: string | undefined;
+  internalclientRatelimitThreshold?: bigint | undefined;
   /** Network egress mode override to migrate to direct VPC egress. */
   networkEgressModeOverride?: NetworkEgressModeOverride | undefined;
   /** System resource limits. */
   resourceLimits?: ResourceLimits | undefined;
   /** The window used for ratelimiting runtime requests to connections. */
-  connectionRatelimitWindowSeconds?: string | undefined;
+  connectionRatelimitWindowSeconds?: bigint | undefined;
   /** Indicates that the Cloud Run CPU should always be allocated. */
   alwaysAllocateCpu?: boolean | undefined;
   /** Indicate whether connector is deployed on GKE/CloudRun */
@@ -5318,7 +5318,7 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          intValue: S.optional(S.String),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           key: S.optional(S.String),
           stringValue: S.optional(S.String),
           boolValue: S.optional(S.Boolean),
@@ -6414,14 +6414,14 @@ function __c43(j: number): any {
         S.Struct({
           publicNetworkIngressEnabled: S.optional(S.Boolean),
           maxInstanceRequestConcurrency: S.optional(S.Number),
-          ratelimitThreshold: S.optional(S.String),
+          ratelimitThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
           provisionCloudSpanner: S.optional(S.Boolean),
           sharedDeployment: S.optional(S.String),
           migrateTls: S.optional(S.Boolean),
-          internalclientRatelimitThreshold: S.optional(S.String),
+          internalclientRatelimitThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
           networkEgressModeOverride: S.optional(__S(1391, __c43, 15)),
           resourceLimits: S.optional(__S(2017, __c63, 1)),
-          connectionRatelimitWindowSeconds: S.optional(S.String),
+          connectionRatelimitWindowSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           alwaysAllocateCpu: S.optional(S.Boolean),
           deploymentModel: S.optional(S.String),
           hpaConfig: S.optional(__S(2018, __c63, 2)),
@@ -7016,8 +7016,8 @@ function __c63(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cpuUtilizationThreshold: S.optional(S.String),
-          memoryUtilizationThreshold: S.optional(S.String),
+          cpuUtilizationThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryUtilizationThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "HPAConfig" });
   }
@@ -7034,7 +7034,7 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           stringListValues: S.optional(__S(2048, __c64, 0)),
-          intValue: S.optional(S.String),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           stringValue: S.optional(S.String),
           filterKey: S.optional(S.String),
           filterType: S.optional(S.String),
@@ -7088,7 +7088,7 @@ function __c64(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          internalclientRatelimitThreshold: S.optional(S.String),
+          internalclientRatelimitThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceRequests: S.optional(__S(2016, __c63, 0)),
           resourceLimits: S.optional(__S(2017, __c63, 1)),
           tlsMigrationState: S.optional(S.String),
@@ -7096,8 +7096,8 @@ function __c64(j: number): any {
           deploymentModel: S.optional(S.String),
           hpaConfig: S.optional(__S(2018, __c63, 2)),
           sharedDeployment: S.optional(S.String),
-          connectionRatelimitWindowSeconds: S.optional(S.String),
-          ratelimitThreshold: S.optional(S.String),
+          connectionRatelimitWindowSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
+          ratelimitThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
           deploymentModelMigrationState: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectorVersionInfraConfig" });
@@ -7181,7 +7181,7 @@ function __c64(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          quotaLimit: S.optional(S.String),
+          quotaLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           duration: S.optional(S.String),
         }),
       ).annotate({ identifier: "TrafficShapingConfig" });
@@ -7211,7 +7211,7 @@ function __c64(j: number): any {
           description: S.optional(S.String),
           configVariables: S.optional(__S(2274, __c71, 2)),
           eventingRuntimeData: S.optional(__S(2064, __c64, 16)),
-          connectionRevision: S.optional(S.String),
+          connectionRevision: S.optional(S.BigInt.pipe(T.BigIntString())),
           authOverrideEnabled: S.optional(S.Boolean),
           suspended: S.optional(S.Boolean),
           name: S.optional(S.String),
@@ -7324,7 +7324,7 @@ function __c71(j: number): any {
       return S.suspend(() =>
         S.Struct({
           key: S.optional(S.String),
-          intValue: S.optional(S.String),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           encryptionKeyValue: S.optional(__S(2272, __c71, 0)),
           boolValue: S.optional(S.Boolean),
           stringValue: S.optional(S.String),
@@ -7691,7 +7691,7 @@ function __c85(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          intValue: S.optional(S.String),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           key: S.optional(S.String),
           boolValue: S.optional(S.Boolean),
           stringValue: S.optional(S.String),

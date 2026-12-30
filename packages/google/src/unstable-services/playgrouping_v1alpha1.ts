@@ -126,7 +126,7 @@ export interface Tag {
   /** Required. Key for the tag. */
   key?: string | undefined;
   /** A signed 64-bit integer value of the tag. */
-  int64Value?: string | undefined;
+  int64Value?: bigint | undefined;
 }
 export type TagList = Array<Tag>;
 /** Request message for CreateOrUpdateTags. VerifyToken. */
@@ -213,7 +213,7 @@ function __c0(j: number): any {
           booleanValue: S.optional(S.Boolean),
           stringValue: S.optional(S.String),
           key: S.optional(S.String),
-          int64Value: S.optional(S.String),
+          int64Value: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Tag" });
     case 1:

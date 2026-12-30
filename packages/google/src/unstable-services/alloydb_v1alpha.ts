@@ -210,7 +210,7 @@ export interface Backup {
   /** Output only. Update time stamp Users should not infer any meaning from this field. Its value is generally unrelated to the timing of the backup creation operation. */
   updateTime?: string | undefined;
   /** Output only. The size of the backup in bytes. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: ``` "123/environment": "production", "123/costCenter": "marketing" ``` */
   tags?: StringMap | undefined;
   /** Annotations to allow client tools to store small amount of arbitrary data. This is distinct from labels. https://google.aip.dev/128 */
@@ -461,7 +461,7 @@ export interface PscConfig {
   /** Optional. Create an instance that allows connections from Private Service Connect endpoints to the instance. */
   pscEnabled?: boolean | undefined;
   /** Output only. The project number that needs to be allowlisted on the network attachment to enable outbound connectivity. */
-  serviceOwnedProjectNumber?: string | undefined;
+  serviceOwnedProjectNumber?: bigint | undefined;
 }
 /** Message describing a BackupDrBackupSource. */
 export interface BackupDrBackupSource {
@@ -473,7 +473,7 @@ export interface CloudSQLBackupRunSource {
   /** Required. The CloudSQL instance ID. */
   instanceId?: string | undefined;
   /** Required. The CloudSQL backup run ID. */
-  backupRunId?: string | undefined;
+  backupRunId?: bigint | undefined;
   /** The project ID of the source CloudSQL instance. This should be the same as the AlloyDB cluster's project. */
   project?: string | undefined;
 }
@@ -948,7 +948,7 @@ export interface PscInstanceConfig {
 /** Connections count policy for the autoscaler. */
 export interface ConnectionsCount {
   /** Optional. The target number of connections for the autoscaler to scale the instance to. */
-  targetCount?: string | undefined;
+  targetCount?: bigint | undefined;
 }
 /** CPU utilization policy for the autoscaler. */
 export interface CpuUtilization {
@@ -960,11 +960,11 @@ export interface Policy {
   /** Optional. Connections count policy for the autoscaler. If not set, the autoscaler will not use connection count for scaling. */
   connectionsCount?: ConnectionsCount | undefined;
   /** The period of time in seconds after a new node is created before the autoscaler will incorporate its resource usage (e.g. CPU utilization) into the autoscaling recommendation algorithm. */
-  coolDownPeriodSec?: string | undefined;
+  coolDownPeriodSec?: bigint | undefined;
   /** CPU utilization policy for the autoscaler. */
   cpuUtilization?: CpuUtilization | undefined;
   /** Maximum number of nodes for the autoscaler. */
-  maxNodeCount?: string | undefined;
+  maxNodeCount?: bigint | undefined;
   /** If true, autoscaling is enabled for the instance. If not set, the default value is false. */
   enabled?: boolean | undefined;
 }
@@ -973,9 +973,9 @@ export interface Schedule {
   /** Cron expression for the triggering the schedule. See https://cloud.google.com/compute/docs/autoscaler/scaling-schedules#cron_expressions for the syntax. */
   cronExpression?: string | undefined;
   /** Duration of the schedule. */
-  durationSec?: string | undefined;
+  durationSec?: bigint | undefined;
   /** Minimum number of nodes in while the schedule is active. */
-  minNodeCount?: string | undefined;
+  minNodeCount?: bigint | undefined;
   /** The location-based IANA time zone for interpreting the schedule's start time. If no time zone is provided, UTC is used by default. */
   timeZone?: string | undefined;
   /** If true, the schedule is disabled. */
@@ -1681,9 +1681,9 @@ export interface ListProjectsLocationsSupportedDatabaseFlagsRequest {
 /** Restrictions on INTEGER type values. */
 export interface IntegerRestrictions {
   /** The maximum value that can be specified, if applicable. */
-  maxValue?: string | undefined;
+  maxValue?: bigint | undefined;
   /** The minimum value that can be specified, if applicable. */
-  minValue?: string | undefined;
+  minValue?: bigint | undefined;
 }
 export type SupportedDatabaseFlagScopeEnum = "SCOPE_UNSPECIFIED" | "DATABASE" | "CONNECTION_POOL";
 export type SupportedDatabaseFlagSupportedDbVersionsItemEnum =
@@ -1721,7 +1721,7 @@ export interface SupportedDatabaseFlag {
   /** Whether the database flag accepts multiple values. If true, a comma-separated list of stringified values may be specified. */
   acceptsMultipleValues?: boolean | undefined;
   /** The recommended value for an INTEGER flag. */
-  recommendedIntegerValue?: string | undefined;
+  recommendedIntegerValue?: bigint | undefined;
   /** The scope of the flag. */
   scope?: SupportedDatabaseFlagScopeEnum | undefined;
   /** Whether setting or updating this flag on an Instance requires a database restart. If a flag that requires database restart is set, the backend will automatically restart the database (making sure to satisfy any availability SLO's). */
@@ -3665,8 +3665,8 @@ function __c28(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          maxValue: S.optional(S.String),
-          minValue: S.optional(S.String),
+          maxValue: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minValue: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "IntegerRestrictions" });
     case 2:
@@ -3683,7 +3683,7 @@ function __c28(j: number): any {
           recommendedStringValue: S.optional(S.String),
           integerRestrictions: S.optional(__S(897, __c28, 1)),
           acceptsMultipleValues: S.optional(S.Boolean),
-          recommendedIntegerValue: S.optional(S.String),
+          recommendedIntegerValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           scope: S.optional(S.String),
           requiresDbRestart: S.optional(S.Boolean),
           flagName: S.optional(S.String),
@@ -4087,7 +4087,7 @@ function __c43(j: number): any {
           encryptionConfig: S.optional(__S(1409, __c44, 1)),
           labels: S.optional(__S(1536, __c48, 0)),
           updateTime: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           tags: S.optional(__S(1536, __c48, 0)),
           annotations: S.optional(__S(1536, __c48, 0)),
           deleteTime: S.optional(S.String),
@@ -4310,7 +4310,7 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pscEnabled: S.optional(S.Boolean),
-          serviceOwnedProjectNumber: S.optional(S.String),
+          serviceOwnedProjectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PscConfig" });
     case 17:
@@ -4323,7 +4323,7 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           instanceId: S.optional(S.String),
-          backupRunId: S.optional(S.String),
+          backupRunId: S.optional(S.BigInt.pipe(T.BigIntString())),
           project: S.optional(S.String),
         }),
       ).annotate({ identifier: "CloudSQLBackupRunSource" });
@@ -4666,7 +4666,7 @@ function __c54(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          targetCount: S.optional(S.String),
+          targetCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ConnectionsCount" });
     case 23:
@@ -4679,9 +4679,9 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           connectionsCount: S.optional(__S(1750, __c54, 22)),
-          coolDownPeriodSec: S.optional(S.String),
+          coolDownPeriodSec: S.optional(S.BigInt.pipe(T.BigIntString())),
           cpuUtilization: S.optional(__S(1751, __c54, 23)),
-          maxNodeCount: S.optional(S.String),
+          maxNodeCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Policy" });
@@ -4689,8 +4689,8 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cronExpression: S.optional(S.String),
-          durationSec: S.optional(S.String),
-          minNodeCount: S.optional(S.String),
+          durationSec: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minNodeCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           timeZone: S.optional(S.String),
           disabled: S.optional(S.Boolean),
           description: S.optional(S.String),

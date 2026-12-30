@@ -279,7 +279,7 @@ export type SkillRevisionStateEnum =
 /** Specifications for Cloud Storage objects. */
 export interface GcsSource {
   /** Optional. Cloud Storage object generation ID. If not specified, the latest generation is used. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Required. Cloud Storage object URI. Format: `gs://{bucket_name}/{object_name}` */
   uri?: string | undefined;
 }
@@ -323,7 +323,7 @@ export interface ScanResult {
 /** Represents an immutable, versioned snapshot of a Skill package. */
 export interface SkillRevision {
   /** Output only. Size of the compiled zip payload in bytes (assists client download progress). */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** Output only. The system-managed lifecycle state of this revision. */
   state?: SkillRevisionStateEnum | (string & {}) | undefined;
   /** Output only. Revision creation timestamp. */
@@ -843,7 +843,7 @@ export interface File {
   /** Optional. Relative path of the file containing the finding. */
   path?: string | undefined;
   /** Optional. Line number (1-based), or 0 if whole File / unknown. */
-  lineNumber?: string | undefined;
+  lineNumber?: bigint | undefined;
 }
 export type FileList = Array<File>;
 export type FindingFindingClassEnum = "FINDING_CLASS_UNSPECIFIED" | "VULNERABILITY" | "SECRET";
@@ -3085,7 +3085,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           path: S.optional(S.String),
-          lineNumber: S.optional(S.String),
+          lineNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "File" });
     case 1:
@@ -4206,7 +4206,7 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "GcsSource" });
@@ -4238,7 +4238,7 @@ function __c81(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           state: S.optional(S.String),
           createTime: S.optional(S.String),
           gcsSource: S.optional(__S(1296, __c81, 0)),

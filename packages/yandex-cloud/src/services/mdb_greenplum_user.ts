@@ -38,11 +38,11 @@ export interface UserSettingsConfig {
   /** Odyssey® route [server pool mode](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool). When POOL_MODE_UNSPECIFIED, uses the cluster-level pool.mode setting. */
   poolMode?: UserSettingsConfigPoolMode | undefined;
   /** Odyssey® server [pool size](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool_size). The number of servers in the server pool. Clients are placed in a wait queue when all servers are busy. Set to zero to disable the limit. If not set, uses the cluster-level pool.size setting. */
-  poolSize?: string | undefined;
+  poolSize?: bigint | undefined;
   /** Odyssey® [client pool idle timeout](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool_client_idle_timeout), in seconds. Drop stale client connection after this much seconds of idleness, which is not in transaction. Set to zero to disable. If not set, uses the cluster-level pool.client_idle_timeout setting. */
-  poolClientIdleTimeout?: string | undefined;
+  poolClientIdleTimeout?: bigint | undefined;
   /** Odyssey® [client pool idle in transaction timeout](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool_idle_in_transaction_timeout), in seconds. Drop client connection in transaction after this much seconds of idleness. Set to zero to disable. If not set, uses the cluster-level pool.idle_in_transaction_timeout setting. */
-  poolIdleInTransactionTimeout?: string | undefined;
+  poolIdleInTransactionTimeout?: bigint | undefined;
   /** Enables cleanup of server connections when they are returned to the connection pool. If not set, uses the cluster-level pool.pool_discard setting. */
   poolDiscard?: boolean | undefined;
 }
@@ -236,9 +236,9 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           poolMode: S.optional(S.String).pipe(S.withDecodingDefaultKey("POOL_MODE_UNSPECIFIED")),
-          poolSize: S.optional(S.String),
-          poolClientIdleTimeout: S.optional(S.String),
-          poolIdleInTransactionTimeout: S.optional(S.String),
+          poolSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          poolClientIdleTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          poolIdleInTransactionTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           poolDiscard: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "UserSettingsConfig" });

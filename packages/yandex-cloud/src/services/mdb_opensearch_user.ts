@@ -49,7 +49,7 @@ export interface ListUsersRequest {
   /** Required. ID of the OpenSearch cluster. */
   clusterId: string;
   /** The maximum number of results per page to return. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set it to the `next_page_token` returned by a previous request. */
   pageToken?: string | undefined;
 }
@@ -155,7 +155,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

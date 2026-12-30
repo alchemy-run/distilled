@@ -226,7 +226,7 @@ export interface CloudSqlSettings {
   /** The Google Cloud Platform zone where your Cloud SQL database instance is located. */
   zone?: string | undefined;
   /** The storage capacity available to the database, in GB. The minimum (and default) size is 10GB. */
-  dataDiskSizeGb?: string | undefined;
+  dataDiskSizeGb?: bigint | undefined;
   /** The settings for IP Management. This allows to enable or disable the instance IP and manage which external networks can connect to the instance. The IPv4 address cannot be disabled. */
   ipConfig?: SqlIpConfig | undefined;
   /** The resource labels for a Cloud SQL instance to use to annotate any related underlying resources such as Compute Engine VMs. An object containing a list of "key": "value" pairs. Example: `{ "name": "wrench", "mass": "18kg", "count": "3" }`. */
@@ -236,7 +236,7 @@ export interface CloudSqlSettings {
   /** The tier (or machine type) for this instance, for example: `db-n1-standard-1` (MySQL instances). For more information, see [Cloud SQL Instance Settings](https://cloud.google.com/sql/docs/mysql/instance-settings). */
   tier?: string | undefined;
   /** The maximum size to which storage capacity can be automatically increased. The default value is 0, which specifies that there is no limit. */
-  storageAutoResizeLimit?: string | undefined;
+  storageAutoResizeLimit?: bigint | undefined;
   /** The activation policy specifies when the instance is activated; it is applicable only when the instance state is 'RUNNABLE'. Valid values: 'ALWAYS': The instance is on, and remains so even in the absence of connection requests. `NEVER`: The instance is off; it is not activated, even if a connection request arrives. */
   activationPolicy?: CloudSqlSettingsActivationPolicyEnum | (string & {}) | undefined;
   /** The Database Migration Service source connection profile ID, in the format: `projects/my_project_name/locations/us-central1/connectionProfiles/connection_profile_ID` */
@@ -2129,12 +2129,12 @@ function __c31(j: number): any {
           databaseFlags: S.optional(__S(256, __c32, 0)),
           rootPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           zone: S.optional(S.String),
-          dataDiskSizeGb: S.optional(S.String),
+          dataDiskSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           ipConfig: S.optional(__S(252, __c31, 4)),
           userLabels: S.optional(__S(256, __c32, 0)),
           databaseVersion: S.optional(S.String),
           tier: S.optional(S.String),
-          storageAutoResizeLimit: S.optional(S.String),
+          storageAutoResizeLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           activationPolicy: S.optional(S.String),
           sourceId: S.optional(S.String),
           autoStorageIncrease: S.optional(S.Boolean),

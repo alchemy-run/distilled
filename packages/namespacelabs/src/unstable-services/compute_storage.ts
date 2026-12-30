@@ -182,13 +182,13 @@ export interface PersistentVolumeSnapshot {
   /** The timestamp of when the snapshot was created (in UTC). */
   createdAt?: string | undefined;
   /** The total size of the snapshot in bytes (sum of all pages). */
-  usedBytes: string;
+  usedBytes: bigint;
   /** The ID of the snapshot this snapshot was created from. Empty if this is the first snapshot. */
   snapshotFrom: string;
   /** The completed snapshot ID. Empty if the snapshot is still in progress. */
   completedSnapshot: string;
   /** The net new bytes added by this snapshot compared to its parent. */
-  netNewUsedBytes: string;
+  netNewUsedBytes: bigint;
   /** The instance ID that this snapshot is attached to. Empty if not attached. */
   attachedInstanceId: string;
   /** The timestamp of when the snapshot was released (detached from the instance). */
@@ -204,14 +204,14 @@ export interface PersistentVolumeSnapshot {
 export interface PersistentVolumeSnapshotUsage {
   snapshotBlobId: string;
   /** Distinct page blobs retained by the snapshot. */
-  pageCount: string;
+  pageCount: bigint;
   /** Sum of those blobs' lengths, including overwritten space within each page. Does not subtract sharing with other snapshots. */
-  pageBytes: string;
+  pageBytes: bigint;
   /** Logical blocks mapped to pages. Holes and blocks supplied by a base image are excluded. */
-  allocatedBlockCount: string;
-  blockSizeBytes: string;
+  allocatedBlockCount: bigint;
+  blockSizeBytes: bigint;
   /** allocated_block_count * block_size_bytes: effective allocated disk bytes. */
-  allocatedBytes: string;
+  allocatedBytes: bigint;
 }
 export interface DescribePersistentVolumeSnapshotResponse {
   snapshot?: PersistentVolumeSnapshot | undefined;
@@ -290,7 +290,7 @@ export interface CachedImage {
   /** The timestamp of when the cached image was last updated (in UTC). */
   updatedAt?: string | undefined;
   /** The size of the image in bytes (unpacked, on-disk size). */
-  sizeBytes: string;
+  sizeBytes: bigint;
 }
 export type CachedImageList = Array<CachedImage>;
 export interface ContainerImageCache {
@@ -309,7 +309,7 @@ export interface PathUtilization {
   /** Name of the system that configured this cache path usage. */
   source: string;
   /** The utilization of this path in the Cache Volume in megabytes. */
-  utilizationMb: string;
+  utilizationMb: bigint;
   /** When was this usage recorded. */
   createdAt?: string | undefined;
 }
@@ -379,7 +379,7 @@ export interface ListPersistentVolumesRequest {
   /** If a previous response returned a `pagination_cursor`, it can be specified to continue reading results with the same arguments as the original call. */
   paginationCursor?: string | undefined;
   /** The maximum number of entries to return as part of this ListPersistentVolumes request. A maximum number of entries may also be specified when `pagination_cursor` is set. We won't return more than `max_entries`, but may return fewer. */
-  maxEntries?: string | undefined;
+  maxEntries?: bigint | undefined;
   /** Filter by site/region. If not provided, all sites are queried. */
   site?: StringMatcher | undefined;
 }
@@ -899,7 +899,7 @@ function __c5(j: number): any {
           namespace: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          sizeBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
+          sizeBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "CachedImage" });
     case 2:
@@ -918,7 +918,7 @@ function __c5(j: number): any {
           cacheFramework: S.String.pipe(S.withDecodingDefaultKey("")),
           mountTarget: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
           source: S.String.pipe(S.withDecodingDefaultKey("")),
-          utilizationMb: S.String.pipe(S.withDecodingDefaultKey("0")),
+          utilizationMb: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "PathUtilization" });
@@ -1019,7 +1019,7 @@ function __c10(j: number): any {
         S.Struct({
           tag: S.optional(S.String),
           paginationCursor: S.optional(S.String),
-          maxEntries: S.optional(S.String),
+          maxEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
           site: S.optional(__S(16, __c2, 0)),
         }).pipe(
           T.Http({
@@ -1148,11 +1148,11 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           snapshotBlobId: S.String.pipe(S.withDecodingDefaultKey("")),
-          pageCount: S.String.pipe(S.withDecodingDefaultKey("0")),
-          pageBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
-          allocatedBlockCount: S.String.pipe(S.withDecodingDefaultKey("0")),
-          blockSizeBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
-          allocatedBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
+          pageCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          pageBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          allocatedBlockCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          blockSizeBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          allocatedBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "PersistentVolumeSnapshotUsage" });
     case 2:
@@ -1171,10 +1171,10 @@ function __c16(j: number): any {
         S.Struct({
           id: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          usedBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
+          usedBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           snapshotFrom: S.String.pipe(S.withDecodingDefaultKey("")),
           completedSnapshot: S.String.pipe(S.withDecodingDefaultKey("")),
-          netNewUsedBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
+          netNewUsedBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           attachedInstanceId: S.String.pipe(S.withDecodingDefaultKey("")),
           releasedAt: S.optional(S.String),
           releasedReason: S.String.pipe(S.withDecodingDefaultKey("")),

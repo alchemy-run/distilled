@@ -236,7 +236,7 @@ export interface RequestDetails {
   /** Required. Application package name this attestation was requested for. Note: This field makes no guarantees or promises on the caller integrity. For details on application integrity, check application_integrity. */
   requestPackageName?: string | undefined;
   /** Required. Timestamp, in milliseconds, of the integrity application request. */
-  timestampMillis?: string | undefined;
+  timestampMillis?: bigint | undefined;
   /** Nonce that was provided in the request (which is base64 web-safe no-wrap). */
   nonce?: string | undefined;
 }
@@ -297,7 +297,7 @@ export interface AppIntegrity {
   /** Package name of the application under attestation. Set iff app_recognition_verdict != UNEVALUATED. */
   packageName?: string | undefined;
   /** Version code of the application. Set iff app_recognition_verdict != UNEVALUATED. */
-  versionCode?: string | undefined;
+  versionCode?: bigint | undefined;
   /** Required. Details about the app recognition verdict */
   appRecognitionVerdict?: AppIntegrityAppRecognitionVerdictEnum | undefined;
   /** The SHA256 hash of the requesting app's signing certificates (base64 web-safe encoded). Set iff app_recognition_verdict != UNEVALUATED. */
@@ -529,7 +529,7 @@ function __c0(j: number): any {
         S.Struct({
           requestHash: S.optional(S.String),
           requestPackageName: S.optional(S.String),
-          timestampMillis: S.optional(S.String),
+          timestampMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           nonce: S.optional(S.String),
         }),
       ).annotate({ identifier: "RequestDetails" });
@@ -553,7 +553,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           packageName: S.optional(S.String),
-          versionCode: S.optional(S.String),
+          versionCode: S.optional(S.BigInt.pipe(T.BigIntString())),
           appRecognitionVerdict: S.optional(S.String),
           certificateSha256Digest: S.optional(__S(11, __c0, 11)),
         }),

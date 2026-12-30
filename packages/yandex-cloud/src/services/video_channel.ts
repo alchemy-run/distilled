@@ -35,9 +35,9 @@ export interface AdvertisementSettingsYandexDirect {
   /** Enables or disables Partner Ad for both Live and VOD content. When set to true, advertisements will be shown with content. When set to false, no advertisements will be shown. */
   enable?: boolean | undefined;
   /** Yandex.Direct page identifier. This ID is used to associate the channel with a specific page in the Yandex.Direct system for targeting and reporting. */
-  pageId?: string | undefined;
+  pageId?: bigint | undefined;
   /** Yandex.Direct category identifier. This ID is used to categorize the channel's content for appropriate advertisement targeting and compliance. */
-  category?: string | undefined;
+  category?: bigint | undefined;
 }
 /** Settings for advertisement display and behavior in the channel. These settings control whether and how advertisements are shown with content in this channel, including both videos and streams. */
 export interface AdvertisementSettings {
@@ -186,7 +186,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -216,7 +216,7 @@ export interface ListChannelsRequest {
   /** ID of the organization containing the channels to list. */
   organizationId?: string | undefined;
   /** The maximum number of channels to return per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for retrieving the next page of results. This token is obtained from the next_page_token field in the previous ListChannelsResponse. */
   pageToken?: string | undefined;
   /** Specifies the ordering of results. Format is "<field> <order>" (e.g., "createdAt desc"). Default: "id asc". Supported fields: ["id", "title", "createdAt", "updatedAt"]. Both snake_case and camelCase field names are supported. */
@@ -598,8 +598,8 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enable: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
-          pageId: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          category: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          pageId: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          category: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "AdvertisementSettingsYandexDirect" });
     case 2:
@@ -709,7 +709,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -760,7 +760,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organizationId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),

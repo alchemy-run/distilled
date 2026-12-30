@@ -270,7 +270,7 @@ export interface CommandOutput {
   /** An opaque identifier used to retrieve the actual content. Pass this to PrepareDownload to get a downloadable URL. */
   outputId: string;
   /** The size of the output stream in bytes. */
-  size: string;
+  size: bigint;
 }
 /** A cryptographic digest of content. */
 export interface Digest {
@@ -292,7 +292,7 @@ export interface BaseContents {
   /** An opaque identifier used to retrieve the actual content. Pass this to PrepareDownload to get a downloadable URL. */
   outputId: string;
   /** The size of the package in bytes. */
-  size: string;
+  size: bigint;
   /** The content digest of the base contents package. */
   digest?: Digest | undefined;
 }
@@ -303,7 +303,7 @@ export interface LargeFile {
   /** An opaque identifier used to retrieve the actual content. Pass this to PrepareDownload to get a downloadable URL. */
   outputId: string;
   /** The size of the file in bytes. */
-  size: string;
+  size: bigint;
   /** The file mode (permissions) as a POSIX mode_t. */
   mode: number;
   /** The status change time of the file (ctime). */
@@ -317,7 +317,7 @@ export type LargeFileList = Array<LargeFile>;
 /** A packed snapshot stored as a single packed object. */
 export interface PackedSnapshot {
   /** Total size of the packed snapshot in bytes. */
-  totalSize: string;
+  totalSize: bigint;
   /** Digest of the complete packed snapshot. */
   digest?: Digest | undefined;
   /** Opaque identifier used to retrieve the packed snapshot as a single object. Pass this to PrepareDownload to get a downloadable URL. */
@@ -381,7 +381,7 @@ export interface ListResultsRequest {
   /** If a previous response returned a `pagination_cursor`, it can be specified to continue reading results with the same arguments as the original call. */
   paginationCursor?: string | undefined;
   /** The maximum number of entries to return as part of this ListResults request. A maximum number of entries may also be specified when `pagination_cursor` is set. We won't return more than `max_entries`, but may return fewer. */
-  maxEntries?: string | undefined;
+  maxEntries?: bigint | undefined;
   /** Don't return results that were computed before the specified timestamp (in UTC). */
   notOlderThan?: string | undefined;
 }
@@ -412,14 +412,14 @@ export interface ListResultsResponse {
 /** Describes a command's output stream to be uploaded. The stream contains interleaved stdout and stderr chunks in a reproducible format. */
 export interface CommandOutputToUpload {
   /** The size of the output stream in bytes. */
-  size?: string | undefined;
+  size?: bigint | undefined;
 }
 /** Base contents of a snapshot to be uploaded. */
 export interface BaseContentsToUpload {
   /** The package kind used for the base contents. */
   kind?: PackageKind | undefined;
   /** The size of the package in bytes. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Optional content digest. If provided and content with this digest already exists, no upload is required. */
   digest?: Digest | undefined;
 }
@@ -428,7 +428,7 @@ export interface LargeFileToUpload {
   /** The file path relative to the snapshot root. */
   path?: string | undefined;
   /** The size of the file in bytes. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** The file mode (permissions) as a POSIX mode_t. */
   mode?: number | undefined;
   /** The status change time of the file (ctime). */
@@ -442,7 +442,7 @@ export type LargeFileToUploadList = Array<LargeFileToUpload>;
 /** Describes a packed snapshot to be uploaded. */
 export interface PackedSnapshotToUpload {
   /** Total size of the packed snapshot in bytes. */
-  totalSize?: string | undefined;
+  totalSize?: bigint | undefined;
   /** Digest of the complete packed snapshot. */
   digest?: Digest | undefined;
 }
@@ -499,9 +499,9 @@ export type LargeFileUploadList = Array<LargeFileUpload>;
 /** Upload target for a range within a packed snapshot object. */
 export interface PackedSnapshotUploadSlot {
   /** Byte offset within the packed snapshot object. */
-  offset: string;
+  offset: bigint;
   /** Number of bytes to upload for this slot. */
-  length: string;
+  length: bigint;
   /** The signed URL to upload this slot's content to. */
   uploadUrl: string;
 }
@@ -778,7 +778,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paginationCursor: S.optional(S.String),
-          maxEntries: S.optional(S.String),
+          maxEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
           notOlderThan: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -816,14 +816,14 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CommandOutputToUpload" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           digest: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "BaseContentsToUpload" });
@@ -831,7 +831,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           path: S.optional(S.String),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           mode: S.optional(S.Number),
           ctime: S.optional(S.String),
           digest: S.optional(__S(224, __c7, 0)),
@@ -843,7 +843,7 @@ function __c2(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          totalSize: S.optional(S.String),
+          totalSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           digest: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "PackedSnapshotToUpload" });
@@ -902,8 +902,8 @@ function __c2(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          offset: S.String.pipe(S.withDecodingDefaultKey("0")),
-          length: S.String.pipe(S.withDecodingDefaultKey("0")),
+          offset: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          length: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           uploadUrl: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PackedSnapshotUploadSlot" });
@@ -1121,7 +1121,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           outputId: S.String.pipe(S.withDecodingDefaultKey("")),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "CommandOutput" });
     case 15:
@@ -1129,7 +1129,7 @@ function __c6(j: number): any {
         S.Struct({
           kind: S.String.pipe(S.withDecodingDefaultKey("PACKAGE_KIND_UNSPECIFIED")),
           outputId: S.String.pipe(S.withDecodingDefaultKey("")),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           digest: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "BaseContents" });
@@ -1138,7 +1138,7 @@ function __c6(j: number): any {
         S.Struct({
           path: S.String.pipe(S.withDecodingDefaultKey("")),
           outputId: S.String.pipe(S.withDecodingDefaultKey("")),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           mode: S.Number.pipe(S.withDecodingDefaultKey(0)),
           ctime: S.optional(S.String),
           digest: S.optional(__S(224, __c7, 0)),
@@ -1150,7 +1150,7 @@ function __c6(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          totalSize: S.String.pipe(S.withDecodingDefaultKey("0")),
+          totalSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           digest: S.optional(__S(224, __c7, 0)),
           outputId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),

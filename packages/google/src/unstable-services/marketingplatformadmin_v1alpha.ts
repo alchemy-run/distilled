@@ -412,7 +412,7 @@ export interface ReportPropertyUsageOrganizationsRequest extends ReportPropertyU
 /** Represents an amount of money with its currency type. */
 export interface Money {
   /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
+  units?: bigint | undefined;
   /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
   nanos?: number | undefined;
   /** The three-letter currency code defined in ISO 4217. */
@@ -445,13 +445,13 @@ export interface PropertyUsage {
   /** The name of the Google Analytics Admin API property resource. Format: analyticsadmin.googleapis.com/properties/{property_id} */
   property?: string | undefined;
   /** Total event count that the property received during the requested month. */
-  totalEventCount?: string | undefined;
+  totalEventCount?: bigint | undefined;
   /** The service level of the property. */
   serviceLevel?: PropertyUsageServiceLevelEnum | undefined;
   /** The ID of the property's parent account. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** The number of events for which the property is billed in the requested month. */
-  billableEventCount?: string | undefined;
+  billableEventCount?: bigint | undefined;
   /** The display name of the property. */
   displayName?: string | undefined;
 }
@@ -1333,7 +1333,7 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          units: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
           nanos: S.optional(S.Number),
           currencyCode: S.optional(S.String),
         }),
@@ -1352,10 +1352,10 @@ function __c15(j: number): any {
         S.Struct({
           propertyType: S.optional(S.String),
           property: S.optional(S.String),
-          totalEventCount: S.optional(S.String),
+          totalEventCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           serviceLevel: S.optional(S.String),
-          accountId: S.optional(S.String),
-          billableEventCount: S.optional(S.String),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          billableEventCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "PropertyUsage" });

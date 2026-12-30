@@ -199,7 +199,7 @@ export interface Project {
   /** The unique, user-assigned ID of the Project. It must be 6 to 30 lowercase letters, digits, or hyphens. It must start with a letter. Trailing hyphens are prohibited. Example: `tokyo-rain-123` Read-only after creation. */
   projectId?: string | undefined;
   /** The number uniquely identifying the project. Example: `415104041262` Read-only. */
-  projectNumber?: string | undefined;
+  projectNumber?: bigint | undefined;
 }
 export interface CreateProjectsRequest extends Project {
   /** Selector specifying which fields to include in a partial response. */
@@ -2536,7 +2536,7 @@ function __c53(j: number): any {
           name: S.optional(S.String),
           lifecycleState: S.optional(S.String),
           projectId: S.optional(S.String),
-          projectNumber: S.optional(S.String),
+          projectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Project" });
   }

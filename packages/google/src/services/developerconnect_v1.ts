@@ -353,7 +353,7 @@ export interface GitHubEnterpriseConfig {
   /** Optional. Immutable. GitHub Enterprise organization in which the GitHub App is created. */
   organization?: string | undefined;
   /** Optional. ID of the installation of the GitHub App. */
-  appInstallationId?: string | undefined;
+  appInstallationId?: bigint | undefined;
   /** Output only. The URI to navigate to in order to manage the installation associated with this GitHubEnterpriseConfig. */
   installationUri?: string | undefined;
   /** Output only. The URL-friendly name of the GitHub App. */
@@ -361,7 +361,7 @@ export interface GitHubEnterpriseConfig {
   /** Optional. SecretManager resource containing the private key of the GitHub App, formatted as `projects/*\/secrets/*\/versions/*` or `projects/*\/locations/*\/secrets/*\/versions/*` (if regional secrets are supported in that location). */
   privateKeySecretVersion?: string | undefined;
   /** Optional. ID of the GitHub App created from the manifest. */
-  appId?: string | undefined;
+  appId?: bigint | undefined;
 }
 /** Configuration for connections to Secure Source Manager instance */
 export interface SecureSourceManagerInstanceConfig {
@@ -478,7 +478,7 @@ export interface GitHubConfig {
   /** Required. Immutable. The GitHub Application that was installed to the GitHub user or organization. */
   githubApp?: GitHubConfigGithubAppEnum | (string & {}) | undefined;
   /** Optional. GitHub App installation id. */
-  appInstallationId?: string | undefined;
+  appInstallationId?: bigint | undefined;
   /** Optional. OAuth credential of the account that authorized the GitHub App. It is recommended to use a robot account instead of a human user account. The OAuth token must be tied to the GitHub App of this config. */
   authorizerCredential?: OAuthCredential | undefined;
   /** Output only. The URI to navigate to in order to manage the installation associated with this GitHubConfig. */
@@ -934,7 +934,7 @@ export interface Installation {
   /** Either "user" or "organization". */
   type?: string | undefined;
   /** ID of the installation in GitHub. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Name of the GitHub user or organization that owns this installation. */
   name?: string | undefined;
 }
@@ -3425,7 +3425,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Installation" });
@@ -4725,11 +4725,11 @@ function __c73(j: number): any {
           serverVersion: S.optional(S.String),
           hostUri: S.optional(S.String),
           organization: S.optional(S.String),
-          appInstallationId: S.optional(S.String),
+          appInstallationId: S.optional(S.BigInt.pipe(T.BigIntString())),
           installationUri: S.optional(S.String),
           appSlug: S.optional(S.String),
           privateKeySecretVersion: S.optional(S.String),
-          appId: S.optional(S.String),
+          appId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GitHubEnterpriseConfig" });
     case 3:
@@ -4826,7 +4826,7 @@ function __c73(j: number): any {
       return S.suspend(() =>
         S.Struct({
           githubApp: S.optional(S.String),
-          appInstallationId: S.optional(S.String),
+          appInstallationId: S.optional(S.BigInt.pipe(T.BigIntString())),
           authorizerCredential: S.optional(__S(1181, __c73, 13)),
           installationUri: S.optional(S.String),
         }),

@@ -129,9 +129,9 @@ export interface BatchGetProjectsAppsEventsRequest {
 /** Mobile device disk/flash usage. Not reported for all devices. */
 export interface Storage {
   /** Bytes free. */
-  free?: string | undefined;
+  free?: bigint | undefined;
   /** Bytes used. */
-  used?: string | undefined;
+  used?: bigint | undefined;
 }
 /** A frame in a stacktrace. */
 export interface Frame {
@@ -142,13 +142,13 @@ export interface Frame {
   /** The frame symbol after it has been deobfuscated or symbolicated. The raw symbol from the device if it could not be hydrated. */
   symbol?: string | undefined;
   /** The byte offset into the binary image that contains the code. Present for native frames. */
-  offset?: string | undefined;
+  offset?: bigint | undefined;
   /** The line number in the file of the frame. */
-  line?: string | undefined;
+  line?: bigint | undefined;
   /** The column on the line. */
-  column?: string | undefined;
+  column?: bigint | undefined;
   /** The address in the binary image which contains the code. Present for native frames. */
-  address?: string | undefined;
+  address?: bigint | undefined;
   /** True when the Crashlytics analysis has determined that this frame is likely to be the cause of the error. */
   blamed?: boolean | undefined;
   /** One of DEVELOPER, VENDOR, RUNTIME, PLATFORM, or SYSTEM. */
@@ -176,9 +176,9 @@ export type ExceptionList = Array<Exception>;
 /** Mobile device memory usage. */
 export interface Memory {
   /** Bytes free. */
-  free?: string | undefined;
+  free?: bigint | undefined;
   /** Bytes in use. */
-  used?: string | undefined;
+  used?: bigint | undefined;
 }
 /** A variant is a subgroup of an issue where all events have very similar stack traces. Issues may contain one or more variants. */
 export interface IssueVariant {
@@ -235,7 +235,7 @@ export interface Issue {
   /** Output only. The most recent time this issue was seen. */
   lastSeenTime?: string | undefined;
   /** Output only. The number of notes attached to an issue. */
-  notesCount?: string | undefined;
+  notesCount?: bigint | undefined;
   /** Output only. Immutable. Indicates whether this issue is a crash, non-fatal exception, or ANR. */
   errorType?: IssueErrorTypeEnum | (string & {}) | undefined;
   /** Output only. The most recent app display_version in which this issue was seen, populated for mobile issues only. */
@@ -263,7 +263,7 @@ export type ThreadThreadStateEnum =
 /** An application thread. */
 export interface Thread {
   /** The id of the thread, only available for ANR threads. */
-  threadId?: string | undefined;
+  threadId?: bigint | undefined;
   /** The title of the thread. */
   title?: string | undefined;
   /** The subtitle of the thread. */
@@ -275,7 +275,7 @@ export interface Thread {
   /** The frames in the thread's stacktrace. */
   frames?: FrameList | undefined;
   /** The system id of the thread, only available for ANR threads. */
-  sysThreadId?: string | undefined;
+  sysThreadId?: bigint | undefined;
   /** True when the thread has crashed. */
   crashed?: boolean | undefined;
   /** The code of the signal that caused the app to crash. Only present on crashed native threads. */
@@ -287,7 +287,7 @@ export interface Thread {
   /** Output only. The state of the thread at the time the ANR occurred. */
   threadState?: ThreadThreadStateEnum | undefined;
   /** The address of the signal that caused the application to crash. Only present on crashed native threads. */
-  crashAddress?: string | undefined;
+  crashAddress?: bigint | undefined;
 }
 export type ThreadList = Array<Thread>;
 /** Mobile device operating system metadata. */
@@ -313,7 +313,7 @@ export interface User {
 /** A non-fatal error and its stacktrace, only from Apple apps. */
 export interface Firebasecrashlytics_Error {
   /** Error code associated with the app's custom logged NSError. */
-  code?: string | undefined;
+  code?: bigint | undefined;
   /** True when the Crashlytics analysis has determined that the stacktrace in this error is where the fault occurred. */
   blamed?: boolean | undefined;
   /** The subtitle of the error. */
@@ -699,19 +699,19 @@ export interface IntervalMetrics {
   /** The end of the interval covered by the computation. */
   endTime?: string | undefined;
   /** Deprecated: Prefer `impacted_sessions_count`. The number of distinct sessions in the set of events. */
-  sessionsCount?: string | undefined;
+  sessionsCount?: bigint | undefined;
   /** The number of distinct sessions. */
-  totalSessionsCount?: string | undefined;
+  totalSessionsCount?: bigint | undefined;
   /** The number of distinct sessions in the set of events. */
-  impactedSessionsCount?: string | undefined;
+  impactedSessionsCount?: bigint | undefined;
   /** Mobile only. Percentage of crash-free users. (total_users_count - impacted_users_count) / total_users_count * 100 */
   crashFreeUsersPercentage?: number | undefined;
   /** The number of distinct users. */
-  totalUsersCount?: string | undefined;
+  totalUsersCount?: bigint | undefined;
   /** The total count of events in the interval. */
-  eventsCount?: string | undefined;
+  eventsCount?: bigint | undefined;
   /** The number of distinct users in the set of events. */
-  impactedUsersCount?: string | undefined;
+  impactedUsersCount?: bigint | undefined;
   /** Mobile only. Percentage of crash-free sessions. (total_sessions_count - impacted_sessions_count) / total_sessions_count * 100. */
   crashFreeSessionsPercentage?: number | undefined;
   /** The start of the interval covered by the computation. */
@@ -1297,13 +1297,13 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           endTime: S.optional(S.String),
-          sessionsCount: S.optional(S.String),
-          totalSessionsCount: S.optional(S.String),
-          impactedSessionsCount: S.optional(S.String),
+          sessionsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalSessionsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          impactedSessionsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           crashFreeUsersPercentage: S.optional(S.Number),
-          totalUsersCount: S.optional(S.String),
-          eventsCount: S.optional(S.String),
-          impactedUsersCount: S.optional(S.String),
+          totalUsersCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          eventsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          impactedUsersCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           crashFreeSessionsPercentage: S.optional(S.Number),
           startTime: S.optional(S.String),
         }),
@@ -1573,8 +1573,8 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          free: S.optional(S.String),
-          used: S.optional(S.String),
+          free: S.optional(S.BigInt.pipe(T.BigIntString())),
+          used: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Storage" });
     case 1:
@@ -1583,10 +1583,10 @@ function __c14(j: number): any {
           file: S.optional(S.String),
           library: S.optional(S.String),
           symbol: S.optional(S.String),
-          offset: S.optional(S.String),
-          line: S.optional(S.String),
-          column: S.optional(S.String),
-          address: S.optional(S.String),
+          offset: S.optional(S.BigInt.pipe(T.BigIntString())),
+          line: S.optional(S.BigInt.pipe(T.BigIntString())),
+          column: S.optional(S.BigInt.pipe(T.BigIntString())),
+          address: S.optional(S.BigInt.pipe(T.BigIntString())),
           blamed: S.optional(S.Boolean),
           owner: S.optional(S.String),
         }),
@@ -1621,19 +1621,19 @@ function __c14(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          threadId: S.optional(S.String),
+          threadId: S.optional(S.BigInt.pipe(T.BigIntString())),
           title: S.optional(S.String),
           subtitle: S.optional(S.String),
           name: S.optional(S.String),
           blamed: S.optional(S.Boolean),
           frames: S.optional(__S(226, __c14, 2)),
-          sysThreadId: S.optional(S.String),
+          sysThreadId: S.optional(S.BigInt.pipe(T.BigIntString())),
           crashed: S.optional(S.Boolean),
           signalCode: S.optional(S.String),
           queue: S.optional(S.String),
           signal: S.optional(S.String),
           threadState: S.optional(S.String),
-          crashAddress: S.optional(S.String),
+          crashAddress: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Thread" });
     case 9:
@@ -1641,7 +1641,7 @@ function __c14(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.String),
+          code: S.optional(S.BigInt.pipe(T.BigIntString())),
           blamed: S.optional(S.Boolean),
           subtitle: S.optional(S.String),
           queue: S.optional(S.String),
@@ -1740,7 +1740,7 @@ function __c15(j: number): any {
           state: S.optional(S.String),
           firstSeenVersion: S.optional(S.String),
           lastSeenTime: S.optional(S.String),
-          notesCount: S.optional(S.String),
+          notesCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           errorType: S.optional(S.String),
           lastSeenVersion: S.optional(S.String),
         }),

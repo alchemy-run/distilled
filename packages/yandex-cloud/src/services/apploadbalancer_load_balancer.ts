@@ -52,12 +52,12 @@ export interface AddressSpec {
   externalIpv6AddressSpec?: ExternalIpv6AddressSpec | undefined;
 }
 export type AddressSpecList = Array<AddressSpec>;
-export type StringList = Array<string>;
+export type LongList = Array<bigint>;
 export interface EndpointSpec {
   /** Endpoint public (external) and internal addresses. */
   addressSpecs?: AddressSpecList | undefined;
   /** Endpoint ports. */
-  ports?: StringList | undefined;
+  ports?: LongList | undefined;
 }
 export type EndpointSpecList = Array<EndpointSpec>;
 /** A stream (TCP) handler resource. */
@@ -75,7 +75,7 @@ export interface StreamListener {
 /** An HTTP/2 options resource. */
 export interface Http2Options {
   /** Maximum number of concurrent HTTP/2 streams in a connection. */
-  maxConcurrentStreams?: string | undefined;
+  maxConcurrentStreams?: bigint | undefined;
 }
 /** An HTTP handler resource. */
 export interface HttpHandler {
@@ -102,6 +102,7 @@ export interface HttpListener {
   /** Redirects settings. Only one of `redirects` and [handler] can be specified. */
   redirects?: Redirects | undefined;
 }
+export type StringList = Array<string>;
 /** Client certificates verification settings. */
 export interface ClientCertificatesVerification {
   /** If true, ALB will reject connections without a valid client certificate. */
@@ -245,9 +246,9 @@ export type ListenerSpecList = Array<ListenerSpec>;
 /** A resource for scaling settings of an application load balancer. */
 export interface AutoScalePolicy {
   /** Lower limit for the number of resource units in each availability zone. If not specified previously (using other instruments such as management console), the default value is 2. To revert to it, specify it explicitly. The minimum value is 2. */
-  minZoneSize?: string | undefined;
+  minZoneSize?: bigint | undefined;
   /** Upper limit for the total number of resource units across all availability zones. If a positive value is specified, it must be at least [min_zone_size] multiplied by the size of [AllocationPolicy.locations]. If the value is 0, there is no upper limit. */
-  maxSize?: string | undefined;
+  maxSize?: bigint | undefined;
 }
 export type HttpCodeInterval =
   | "HTTP_CODE_INTERVAL_UNSPECIFIED"
@@ -283,13 +284,13 @@ export type CodeList = Array<Code>;
 /** LogDiscardRule discards a fraction of logs with certain codes. If neither codes or intervals are provided, rule applies to all logs. */
 export interface LogDiscardRule {
   /** HTTP codes that should be discarded. */
-  httpCodes?: StringList | undefined;
+  httpCodes?: LongList | undefined;
   /** Groups of HTTP codes like 4xx that should be discarded. */
   httpCodeIntervals?: HttpCodeIntervalList | undefined;
   /** GRPC codes that should be discarded */
   grpcCodes?: CodeList | undefined;
   /** Percent of logs to be discarded: 0 - keep all, 100 or unset - discard all */
-  discardPercent?: string | undefined;
+  discardPercent?: bigint | undefined;
 }
 export type LogDiscardRuleList = Array<LogDiscardRule>;
 export interface LogOptions {
@@ -469,7 +470,7 @@ export interface Endpoint {
   /** Endpoint public (external) and internal addresses. */
   addresses: AddressList;
   /** Endpoint ports. */
-  ports: StringList;
+  ports: LongList;
 }
 export type EndpointList = Array<Endpoint>;
 /** A listener resource. For details about the concept, see [documentation](/docs/application-load-balancer/concepts/application-load-balancer#listener). */
@@ -585,7 +586,7 @@ export interface ListLoadBalancersRequest {
   /** ID of the folder to list application load balancers in. To get the folder ID, make a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListLoadBalancersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListLoadBalancersResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters application load balancers listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on [LoadBalancer.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `name=my-load-balancer`. */
@@ -637,7 +638,7 @@ export interface ListOperationsRequest {
   /** ID of the application load balancer to get operations for. To get the application load balancer ID, use a [LoadBalancerService.List] request. */
   loadBalancerId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListLoadBalancerOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListLoadBalancerOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -1268,7 +1269,9 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          maxConcurrentStreams: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          maxConcurrentStreams: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "Http2Options" });
     case 2:
@@ -1330,7 +1333,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           addressSpecs: S.optional(__S(67, __c4, 3)),
-          ports: S.optional(__S(32, __c2, 0)),
+          ports: S.optional(__S(80, __c5, 0)),
         }),
       ).annotate({ identifier: "EndpointSpec" });
     case 5:
@@ -1340,9 +1343,9 @@ function __c4(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           endpointSpecs: S.optional(__S(69, __c4, 5)),
-          stream: S.optional(__S(80, __c5, 0)),
-          http: S.optional(__S(82, __c5, 2)),
-          tls: S.optional(__S(85, __c5, 5)),
+          stream: S.optional(__S(81, __c5, 1)),
+          http: S.optional(__S(83, __c5, 3)),
+          tls: S.optional(__S(86, __c5, 6)),
         }),
       ).annotate({ identifier: "ListenerSpec" });
   }
@@ -1350,25 +1353,27 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           handler: S.optional(__S(48, __c3, 0)),
         }),
       ).annotate({ identifier: "StreamListener" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           httpToHttps: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Redirects" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           handler: S.optional(__S(50, __c3, 2)),
-          redirects: S.optional(__S(81, __c5, 1)),
+          redirects: S.optional(__S(82, __c5, 2)),
         }),
       ).annotate({ identifier: "HttpListener" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
@@ -1376,13 +1381,13 @@ function __c5(j: number): any {
           handler: S.optional(__S(52, __c3, 4)),
         }),
       ).annotate({ identifier: "SniMatch" });
-    case 4:
-      return S.Array(__S(83, __c5, 3));
     case 5:
+      return S.Array(__S(84, __c5, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           defaultHandler: S.optional(__S(52, __c3, 4)),
-          sniHandlers: S.optional(__S(84, __c5, 4)).pipe(S.withDecodingDefaultKey([])),
+          sniHandlers: S.optional(__S(85, __c5, 5)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "TlsListener" });
   }
@@ -1606,8 +1611,10 @@ function __c16(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          minZoneSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          maxSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          minZoneSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          maxSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "AutoScalePolicy" });
     case 5:
@@ -1615,10 +1622,10 @@ function __c16(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          httpCodes: S.optional(__S(32, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
+          httpCodes: S.optional(__S(80, __c5, 0)).pipe(S.withDecodingDefaultKey([])),
           httpCodeIntervals: S.optional(__S(261, __c16, 5)).pipe(S.withDecodingDefaultKey([])),
           grpcCodes: S.optional(__S(261, __c16, 5)).pipe(S.withDecodingDefaultKey([])),
-          discardPercent: S.optional(S.String),
+          discardPercent: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "LogDiscardRule" });
     case 7:
@@ -1733,7 +1740,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           addresses: __S(339, __c21, 3).pipe(S.withDecodingDefaultKey([])),
-          ports: __S(32, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          ports: __S(80, __c5, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Endpoint" });
     case 5:
@@ -1743,9 +1750,9 @@ function __c21(j: number): any {
         S.Struct({
           name: S.String.pipe(S.withDecodingDefaultKey("")),
           endpoints: __S(341, __c21, 5).pipe(S.withDecodingDefaultKey([])),
-          stream: S.optional(__S(80, __c5, 0)),
-          http: S.optional(__S(82, __c5, 2)),
-          tls: S.optional(__S(85, __c5, 5)),
+          stream: S.optional(__S(81, __c5, 1)),
+          http: S.optional(__S(83, __c5, 3)),
+          tls: S.optional(__S(86, __c5, 6)),
         }),
       ).annotate({ identifier: "Listener" });
     case 7:
@@ -1845,7 +1852,7 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1874,7 +1881,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           loadBalancerId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

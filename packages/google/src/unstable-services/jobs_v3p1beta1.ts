@@ -359,12 +359,13 @@ export type JobDegreeTypesItemEnum =
   | "MASTERS_OR_EQUIVALENT"
   | "DOCTORAL_OR_EQUIVALENT";
 export type JobDegreeTypesItemEnumList = Array<JobDegreeTypesItemEnum | (string & {})>;
+export type LongList = Array<bigint>;
 /** Custom attribute values that are either filterable or non-filterable. */
 export interface CustomAttribute {
   /** Optional but exactly one of string_values or long_values must be specified. This field is used to perform a string match (`CASE_SENSITIVE_MATCH` or `CASE_INSENSITIVE_MATCH`) search. For filterable `string_value`s, a maximum total number of 200 values is allowed, with each `string_value` has a byte size of no more than 500B. For unfilterable `string_values`, the maximum total byte size of unfilterable `string_values` is 50KB. Empty string is not allowed. */
   stringValues?: StringList | undefined;
   /** Optional but exactly one of string_values or long_values must be specified. This field is used to perform number range search. (`EQ`, `GT`, `GE`, `LE`, `LT`) over filterable `long_value`. Currently at most 1 long_values is supported. */
-  longValues?: StringList | undefined;
+  longValues?: LongList | undefined;
   /** Optional. If the `filterable` flag is true, the custom field values may be used for custom attribute filters JobQuery.custom_attribute_filter. If false, these values may not be used for custom attribute filters. Default is false. */
   filterable?: boolean | undefined;
 }
@@ -408,7 +409,7 @@ export interface ProcessingOptions {
 /** Represents an amount of money with its currency type. */
 export interface Money {
   /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
+  units?: bigint | undefined;
   /** The three-letter currency code defined in ISO 4217. */
   currencyCode?: string | undefined;
   /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
@@ -1160,12 +1161,13 @@ export interface SpellingCorrection {
   /** Correction output consisting of the corrected keyword string. */
   correctedText?: string | undefined;
 }
+export type LongMap = { [key: string]: bigint | undefined };
 /** Output only. Histogram result that matches HistogramSpec specified in searches. */
 export interface HistogramQueryResult {
   /** Requested histogram expression. */
   histogramQuery?: string | undefined;
   /** A map from the values of the facet associated with distinct values to the number of matching entries with corresponding value. The key format is: * (for string histogram) string values stored in the field. * (for named numeric bucket) name specified in `bucket()` function, like for `bucket(0, MAX, "non-negative")`, the key will be `non-negative`. * (for anonymous numeric bucket) range formatted as `-`, for example, `0-1000`, `MIN-0`, and `0-MAX`. */
-  histogram?: StringMap | undefined;
+  histogram?: LongMap | undefined;
 }
 export type HistogramQueryResultList = Array<HistogramQueryResult>;
 /** Output only. Commute details related to this job. */
@@ -1272,8 +1274,8 @@ export const createProjectsClientEvents: API.OperationMethod<
   CreateProjectsClientEventsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(547, __c17, 3) as any as S.Schema<CreateProjectsClientEventsRequest>,
-  output: __S(545, __c17, 1) as any as S.Schema<ClientEvent>,
+  input: __S(548, __c17, 4) as any as S.Schema<CreateProjectsClientEventsRequest>,
+  output: __S(546, __c17, 2) as any as S.Schema<ClientEvent>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1295,8 +1297,8 @@ export const createProjectsCompanies: API.OperationMethod<
   CreateProjectsCompaniesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(609, __c19, 1) as any as S.Schema<CreateProjectsCompaniesRequest>,
-  output: __S(641, __c20, 1) as any as S.Schema<Company>,
+  input: __S(577, __c18, 1) as any as S.Schema<CreateProjectsCompaniesRequest>,
+  output: __S(609, __c19, 1) as any as S.Schema<Company>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1313,8 +1315,8 @@ export const createProjectsJobs: API.OperationMethod<
   CreateProjectsJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(705, __c22, 1) as any as S.Schema<CreateProjectsJobsRequest>,
-  output: __S(748, __c23, 12) as any as S.Schema<Job>,
+  input: __S(673, __c21, 1) as any as S.Schema<CreateProjectsJobsRequest>,
+  output: __S(717, __c22, 13) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1336,7 +1338,7 @@ export const deleteProjectsCompanies: API.OperationMethod<
   DeleteProjectsCompaniesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<DeleteProjectsCompaniesRequest>,
+  input: __S(736, __c23, 0) as any as S.Schema<DeleteProjectsCompaniesRequest>,
   output: __S(416, __c13, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -1373,7 +1375,7 @@ export const getProjectsCompanies: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<GetProjectsCompaniesRequest>,
-  output: __S(641, __c20, 1) as any as S.Schema<Company>,
+  output: __S(609, __c19, 1) as any as S.Schema<Company>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1391,7 +1393,7 @@ export const getProjectsJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<GetProjectsJobsRequest>,
-  output: __S(748, __c23, 12) as any as S.Schema<Job>,
+  output: __S(717, __c22, 13) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1467,7 +1469,7 @@ export const patchProjectsCompanies: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(193, __c6, 1) as any as S.Schema<PatchProjectsCompaniesRequest>,
-  output: __S(641, __c20, 1) as any as S.Schema<Company>,
+  output: __S(609, __c19, 1) as any as S.Schema<Company>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1485,7 +1487,7 @@ export const patchProjectsJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(225, __c7, 1) as any as S.Schema<PatchProjectsJobsRequest>,
-  output: __S(748, __c23, 12) as any as S.Schema<Job>,
+  output: __S(717, __c22, 13) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1508,7 +1510,7 @@ export const searchForAlertProjectsJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<SearchForAlertProjectsJobsRequest>,
-  output: __S(326, __c10, 6) as any as S.Schema<SearchJobsResponse>,
+  output: __S(327, __c10, 7) as any as S.Schema<SearchJobsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1526,7 +1528,7 @@ export const searchProjectsJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<SearchProjectsJobsRequest>,
-  output: __S(326, __c10, 6) as any as S.Schema<SearchJobsResponse>,
+  output: __S(327, __c10, 7) as any as S.Schema<SearchJobsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1645,7 +1647,7 @@ function __c4(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsCompaniesRequest" });
     case 1:
-      return S.Array(__S(641, __c20, 1));
+      return S.Array(__S(609, __c19, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1676,7 +1678,7 @@ function __c5(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsJobsRequest" });
     case 1:
-      return S.Array(__S(748, __c23, 12));
+      return S.Array(__S(717, __c22, 13));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1693,7 +1695,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           updateMask: S.optional(S.String),
-          company: S.optional(__S(641, __c20, 1)),
+          company: S.optional(__S(609, __c19, 1)),
         }),
       ).annotate({ identifier: "UpdateCompanyRequest" });
     case 1:
@@ -1720,7 +1722,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           updateMask: S.optional(S.String),
-          job: S.optional(__S(748, __c23, 12)),
+          job: S.optional(__S(717, __c22, 13)),
         }),
       ).annotate({ identifier: "UpdateJobRequest" });
     case 1:
@@ -1797,9 +1799,9 @@ function __c9(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          units: S.optional(__S(736, __c23, 0)),
+          units: S.optional(__S(704, __c22, 0)),
           includeJobsWithUnspecifiedCompensationRange: S.optional(S.Boolean),
-          range: S.optional(__S(741, __c23, 5)),
+          range: S.optional(__S(710, __c22, 6)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "CompensationFilter" });
@@ -1818,7 +1820,7 @@ function __c9(j: number): any {
           allowImpreciseAddresses: S.optional(S.Boolean),
           commuteMethod: S.optional(S.String),
           departureTime: S.optional(__S(294, __c9, 6)),
-          startCoordinates: S.optional(__S(672, __c21, 0)),
+          startCoordinates: S.optional(__S(640, __c20, 0)),
           travelDuration: S.optional(S.String),
           roadTraffic: S.optional(S.String),
         }),
@@ -1835,7 +1837,7 @@ function __c9(j: number): any {
         S.Struct({
           distanceInMiles: S.optional(S.Number),
           regionCode: S.optional(S.String),
-          latLng: S.optional(__S(672, __c21, 0)),
+          latLng: S.optional(__S(640, __c20, 0)),
           telecommutePreference: S.optional(S.String),
           address: S.optional(S.String),
         }),
@@ -1850,11 +1852,11 @@ function __c9(j: number): any {
           languageCodes: S.optional(__S(512, __c16, 0)),
           disableSpellCheck: S.optional(S.Boolean),
           compensationFilter: S.optional(__S(293, __c9, 5)),
-          jobCategories: S.optional(__S(736, __c23, 0)),
+          jobCategories: S.optional(__S(704, __c22, 0)),
           customAttributeFilter: S.optional(S.String),
           commuteFilter: S.optional(__S(295, __c9, 7)),
           publishTimeRange: S.optional(__S(296, __c9, 8)),
-          employmentTypes: S.optional(__S(736, __c23, 0)),
+          employmentTypes: S.optional(__S(704, __c22, 0)),
           queryLanguageCode: S.optional(S.String),
           excludedJobs: S.optional(__S(512, __c16, 0)),
           companyNames: S.optional(__S(512, __c16, 0)),
@@ -1894,7 +1896,7 @@ function __c9(j: number): any {
         S.Struct({
           compensationHistogramFacets: S.optional(__S(303, __c9, 15)),
           customAttributeHistogramFacets: S.optional(__S(305, __c9, 17)),
-          simpleHistogramFacets: S.optional(__S(736, __c23, 0)),
+          simpleHistogramFacets: S.optional(__S(704, __c22, 0)),
         }),
       ).annotate({ identifier: "HistogramFacets" });
     case 19:
@@ -1991,34 +1993,36 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "SpellingCorrection" });
     case 1:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           histogramQuery: S.optional(S.String),
-          histogram: S.optional(__S(576, __c18, 0)),
+          histogram: S.optional(__S(321, __c10, 1)),
         }),
       ).annotate({ identifier: "HistogramQueryResult" });
-    case 2:
-      return S.Array(__S(321, __c10, 1));
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          jobLocation: S.optional(__S(674, __c21, 2)),
-          travelDuration: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CommuteInfo" });
+      return S.Array(__S(322, __c10, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
+          jobLocation: S.optional(__S(642, __c20, 2)),
+          travelDuration: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CommuteInfo" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           jobTitleSnippet: S.optional(S.String),
-          job: S.optional(__S(748, __c23, 12)),
-          commuteInfo: S.optional(__S(323, __c10, 3)),
+          job: S.optional(__S(717, __c22, 13)),
+          commuteInfo: S.optional(__S(324, __c10, 4)),
           searchTextSnippet: S.optional(S.String),
           jobSummary: S.optional(S.String),
         }),
       ).annotate({ identifier: "MatchingJob" });
-    case 5:
-      return S.Array(__S(324, __c10, 4));
     case 6:
+      return S.Array(__S(325, __c10, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           histogramResults: S.optional(__S(319, __c9, 31)),
@@ -2026,11 +2030,11 @@ function __c10(j: number): any {
           spellCorrection: S.optional(__S(320, __c10, 0)),
           estimatedTotalSize: S.optional(S.Number),
           metadata: S.optional(__S(480, __c15, 0)),
-          locationFilters: S.optional(__S(745, __c23, 9)),
-          histogramQueryResults: S.optional(__S(322, __c10, 2)),
+          locationFilters: S.optional(__S(714, __c22, 10)),
+          histogramQueryResults: S.optional(__S(323, __c10, 3)),
           nextPageToken: S.optional(S.String),
           totalSize: S.optional(S.Number),
-          matchingJobs: S.optional(__S(325, __c10, 5)),
+          matchingJobs: S.optional(__S(326, __c10, 6)),
         }),
       ).annotate({ identifier: "SearchJobsResponse" });
   }
@@ -2147,33 +2151,35 @@ function __c16(j: number): any {
 function __c17(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           jobs: S.optional(__S(512, __c16, 0)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "JobEvent" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           requestId: S.optional(S.String),
           createTime: S.optional(S.String),
-          extraInfo: S.optional(__S(576, __c18, 0)),
-          jobEvent: S.optional(__S(544, __c17, 0)),
+          extraInfo: S.optional(__S(544, __c17, 0)),
+          jobEvent: S.optional(__S(545, __c17, 1)),
           eventId: S.optional(S.String),
           parentEventId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClientEvent" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          clientEvent: S.optional(__S(545, __c17, 1)),
-        }),
-      ).annotate({ identifier: "CreateClientEventRequest" });
     case 3:
       return S.suspend(() =>
+        S.Struct({
+          clientEvent: S.optional(__S(546, __c17, 2)),
+        }),
+      ).annotate({ identifier: "CreateClientEventRequest" });
+    case 4:
+      return S.suspend(() =>
         S.Extend(
-          __S(546, __c17, 2),
+          __S(547, __c17, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -2191,21 +2197,15 @@ function __c17(j: number): any {
 function __c18(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
-          company: S.optional(__S(641, __c20, 1)),
+          company: S.optional(__S(609, __c19, 1)),
         }),
       ).annotate({ identifier: "CreateCompanyRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(608, __c19, 0),
+          __S(576, __c18, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -2220,19 +2220,19 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CreateProjectsCompaniesRequest" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          headquartersLocation: S.optional(__S(674, __c21, 2)),
+          headquartersLocation: S.optional(__S(642, __c20, 2)),
         }),
       ).annotate({ identifier: "CompanyDerivedInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
-          derivedInfo: S.optional(__S(640, __c20, 0)),
+          derivedInfo: S.optional(__S(608, __c19, 0)),
           externalId: S.optional(S.String),
           size: S.optional(S.String),
           eeoText: S.optional(S.String),
@@ -2248,7 +2248,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "Company" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2278,24 +2278,24 @@ function __c21(j: number): any {
         S.Struct({
           locationType: S.optional(S.String),
           radiusInMiles: S.optional(S.Number),
-          latLng: S.optional(__S(672, __c21, 0)),
-          postalAddress: S.optional(__S(673, __c21, 1)),
+          latLng: S.optional(__S(640, __c20, 0)),
+          postalAddress: S.optional(__S(641, __c20, 1)),
         }),
       ).annotate({ identifier: "Location" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          job: S.optional(__S(748, __c23, 12)),
+          job: S.optional(__S(717, __c22, 13)),
         }),
       ).annotate({ identifier: "CreateJobRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(704, __c22, 0),
+          __S(672, __c21, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -2310,73 +2310,75 @@ function __c22(j: number): any {
       ).annotate({ identifier: "CreateProjectsJobsRequest" });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           stringValues: S.optional(__S(512, __c16, 0)),
-          longValues: S.optional(__S(512, __c16, 0)),
+          longValues: S.optional(__S(705, __c22, 1)),
           filterable: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CustomAttribute" });
-    case 2:
-      return S.Record(S.String, __S(737, __c23, 1));
     case 3:
+      return S.Record(S.String, __S(706, __c22, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           htmlSanitization: S.optional(S.String),
           disableStreetAddressResolution: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ProcessingOptions" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          units: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
           currencyCode: S.optional(S.String),
           nanos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Money" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          maxCompensation: S.optional(__S(740, __c23, 4)),
-          minCompensation: S.optional(__S(740, __c23, 4)),
-        }),
-      ).annotate({ identifier: "CompensationRange" });
     case 6:
       return S.suspend(() =>
         S.Struct({
+          maxCompensation: S.optional(__S(709, __c22, 5)),
+          minCompensation: S.optional(__S(709, __c22, 5)),
+        }),
+      ).annotate({ identifier: "CompensationRange" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           unit: S.optional(S.String),
-          amount: S.optional(__S(740, __c23, 4)),
+          amount: S.optional(__S(709, __c22, 5)),
           expectedUnitsPerYear: S.optional(S.Number),
-          range: S.optional(__S(741, __c23, 5)),
+          range: S.optional(__S(710, __c22, 6)),
           type: S.optional(S.String),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "CompensationEntry" });
-    case 7:
-      return S.Array(__S(742, __c23, 6));
     case 8:
+      return S.Array(__S(711, __c22, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          annualizedTotalCompensationRange: S.optional(__S(741, __c23, 5)),
-          entries: S.optional(__S(743, __c23, 7)),
-          annualizedBaseCompensationRange: S.optional(__S(741, __c23, 5)),
+          annualizedTotalCompensationRange: S.optional(__S(710, __c22, 6)),
+          entries: S.optional(__S(712, __c22, 8)),
+          annualizedBaseCompensationRange: S.optional(__S(710, __c22, 6)),
         }),
       ).annotate({ identifier: "CompensationInfo" });
-    case 9:
-      return S.Array(__S(674, __c21, 2));
     case 10:
+      return S.Array(__S(642, __c20, 2));
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          jobCategories: S.optional(__S(736, __c23, 0)),
-          locations: S.optional(__S(745, __c23, 9)),
+          jobCategories: S.optional(__S(704, __c22, 0)),
+          locations: S.optional(__S(714, __c22, 10)),
         }),
       ).annotate({ identifier: "JobDerivedInfo" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           instruction: S.optional(S.String),
@@ -2384,44 +2386,44 @@ function __c23(j: number): any {
           emails: S.optional(__S(512, __c16, 0)),
         }),
       ).annotate({ identifier: "ApplicationInfo" });
-    case 12:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           postingRegion: S.optional(S.String),
           jobEndTime: S.optional(S.String),
           responsibilities: S.optional(S.String),
-          degreeTypes: S.optional(__S(736, __c23, 0)),
+          degreeTypes: S.optional(__S(704, __c22, 0)),
           title: S.optional(S.String),
-          customAttributes: S.optional(__S(738, __c23, 2)),
+          customAttributes: S.optional(__S(707, __c22, 3)),
           jobLevel: S.optional(S.String),
           companyDisplayName: S.optional(S.String),
           postingUpdateTime: S.optional(S.String),
           addresses: S.optional(__S(512, __c16, 0)),
           promotionValue: S.optional(S.Number),
           postingPublishTime: S.optional(S.String),
-          employmentTypes: S.optional(__S(736, __c23, 0)),
+          employmentTypes: S.optional(__S(704, __c22, 0)),
           postingCreateTime: S.optional(S.String),
           jobStartTime: S.optional(S.String),
           visibility: S.optional(S.String),
           companyName: S.optional(S.String),
-          processingOptions: S.optional(__S(739, __c23, 3)),
+          processingOptions: S.optional(__S(708, __c22, 4)),
           description: S.optional(S.String),
-          compensationInfo: S.optional(__S(744, __c23, 8)),
-          jobBenefits: S.optional(__S(736, __c23, 0)),
+          compensationInfo: S.optional(__S(713, __c22, 9)),
+          jobBenefits: S.optional(__S(704, __c22, 0)),
           postingExpireTime: S.optional(S.String),
-          derivedInfo: S.optional(__S(746, __c23, 10)),
+          derivedInfo: S.optional(__S(715, __c22, 11)),
           name: S.optional(S.String),
           department: S.optional(S.String),
           incentives: S.optional(S.String),
           qualifications: S.optional(S.String),
           languageCode: S.optional(S.String),
           requisitionId: S.optional(S.String),
-          applicationInfo: S.optional(__S(747, __c23, 11)),
+          applicationInfo: S.optional(__S(716, __c22, 12)),
         }),
       ).annotate({ identifier: "Job" });
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

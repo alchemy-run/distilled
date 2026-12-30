@@ -487,7 +487,7 @@ export interface TaskSpec {
   /** Optional. The Node Selector configuration. Map of selector key to a value which matches a node. */
   nodeSelector?: StringMap | undefined;
   /** Optional. Duration in seconds the task may be active before the system will actively try to mark it failed and kill associated containers. This applies per attempt of a task, meaning each retry can run for the full timeout. Defaults to 600 seconds. */
-  timeoutSeconds?: string | undefined;
+  timeoutSeconds?: bigint | undefined;
   /** Optional. Number of retries allowed per task, before marking this job failed. Defaults to 3. */
   maxRetries?: number | undefined;
   /** Optional. Email address of the IAM service account associated with the task of a job execution. The service account represents the identity of the running task, and determines what permissions the task has. If not provided, the task will use the project's default service account. */
@@ -4897,7 +4897,7 @@ function __c48(j: number): any {
           sandboxes: S.optional(__S(1482, __c46, 10)),
           volumes: S.optional(__S(1491, __c46, 19)),
           nodeSelector: S.optional(__S(1408, __c44, 0)),
-          timeoutSeconds: S.optional(S.String),
+          timeoutSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           maxRetries: S.optional(S.Number),
           serviceAccountName: S.optional(S.String),
           containers: S.optional(__S(1508, __c47, 4)),

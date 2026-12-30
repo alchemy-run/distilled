@@ -44,7 +44,7 @@ export interface VLANSubinterface {
   /** IPv4 address that is assigned to the VLAN subinterface. Read only field. */
   ipAddress?: string | undefined;
   /** Limit of MAC addresses in the tagged subnet. Read only field. */
-  macLimit?: string | undefined;
+  macLimit?: bigint | undefined;
 }
 export type VLANSubinterfaceList = Array<VLANSubinterface>;
 export interface PrivateNetworkInterface {
@@ -53,7 +53,7 @@ export interface PrivateNetworkInterface {
   /** IPv4 address that is assigned to the server for this network interface. Read only field. */
   ipAddress?: string | undefined;
   /** Limit of MAC addresses in the native subnet. Read only field. */
-  macLimit?: string | undefined;
+  macLimit?: bigint | undefined;
   /** Array of VLAN subinterfaces. Additional tagged subnets for the interface. */
   vlanSubinterfaces?: VLANSubinterfaceList | undefined;
 }
@@ -83,7 +83,7 @@ export interface PublicNetworkInterface {
   /** ID of the public subnet which is used as native subnet for interface. Read only field. */
   nativeSubnetId?: string | undefined;
   /** Limit of MAC addresses in the native subnet. Read only field. */
-  macLimit?: string | undefined;
+  macLimit?: bigint | undefined;
 }
 /** (-- api-linter: yc::1704::file-separation=disabled --) */
 export interface NetworkInterfaceSpec {
@@ -118,9 +118,9 @@ export interface Disk {
   /** Type of the disk drive. */
   type?: DiskDriveType | undefined;
   /** Deprecated. Size of the disk in gibibytes (2^30 bytes). Use size_bytes instead. */
-  sizeGib?: string | undefined;
+  sizeGib?: bigint | undefined;
   /** Size in bytes. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
 }
 /** RaidType represents different RAID configurations. */
 export type RaidType = "RAID_TYPE_UNSPECIFIED" | "RAID0" | "RAID1" | "RAID10" | (string & {});
@@ -144,11 +144,11 @@ export interface StoragePartition {
   /** Partition type. */
   type?: StoragePartitionType | undefined;
   /** Deprecated. Size of the storage partition in gibibytes (2^30 bytes). Use size_bytes instead. */
-  sizeGib?: string | undefined;
+  sizeGib?: bigint | undefined;
   /** Storage mount point. */
   mountPoint?: string | undefined;
   /** Size in bytes. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
 }
 export type StoragePartitionList = Array<StoragePartition>;
 /** Storage, a OS-level storage entity used for creating partitions. For example, this could represent a plain disk or a software RAID of disks. */
@@ -196,7 +196,7 @@ export interface CreateBatchRequest {
   /** Resource labels as `key:value` pairs. */
   labels?: StringMap | undefined;
   /** Number of servers to create. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type DocumentList = Array<unknown>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). The error model is designed to be: - Simple to use and understand for most users - Flexible enough to meet unexpected needs # Overview The `Status` message contains three pieces of data: error code, error message, and error details. The error code should be an enum value of [google.rpc.Code][google.rpc.Code], but it may accept additional error codes if needed. The error message should be a developer-facing English message that helps developers *understand* and *resolve* the error. If a localized user-facing error message is needed, put the localized message in the error details or localize it in the client. The optional error details may contain arbitrary information about the error. There is a predefined set of error detail types in the package `google.rpc` that can be used for common error conditions. # Language mapping The `Status` message is the logical representation of the error model, but it is not necessarily the actual wire format. When the `Status` message is exposed in different client libraries and different wire protocols, it can be mapped differently. For example, it will likely be mapped to some exceptions in Java, but more likely mapped to some error codes in C. # Other uses The error model and the `Status` message can be used in a variety of environments, either with or without APIs, to provide a consistent developer experience across different environments. Example uses of this error model include: - Partial errors. If a service needs to return partial errors to the client, it may embed the `Status` in the normal response to indicate the partial errors. - Workflow errors. A typical workflow has multiple steps. Each step may have a `Status` message for error reporting. - Batch operations. If a client uses batch request and batch response, the `Status` message should be used directly inside batch response, one for each error sub-response. - Asynchronous operations. If an API call embeds asynchronous operation results in its response, the status of those operations should be represented directly using the `Status` message. - Logging. If some API errors are stored in logs, the message `Status` could be used directly after any stripping needed for security/privacy reasons. */
@@ -279,23 +279,23 @@ export interface CPU {
   /** Vendor of the CPU. */
   vendor: string;
   /** @deprecated. Number of cores. */
-  cores: string;
+  cores: bigint;
   /** Number of physical cores per CPU (socket). */
-  physicalCores: string;
+  physicalCores: bigint;
   /** Frequency of the CPU in megahertz (MHz). */
-  frequencyMhz: string;
+  frequencyMhz: bigint;
   /** Number of threads (logical cores) per CPU (socket). */
-  threads: string;
+  threads: bigint;
 }
 export interface DiskDriveConfiguration {
   /** Type of the disk drive. */
   type: DiskDriveType;
   /** Number of disk drives. */
-  diskCount: string;
+  diskCount: bigint;
   /** Deprecated. Size of a single disk drive in gibibytes (2^30 bytes). Use disk_size_bytes instead. */
-  diskSizeGib: string;
+  diskSizeGib: bigint;
   /** Size of a single disk drive in bytes. */
-  diskSizeBytes: string;
+  diskSizeBytes: bigint;
 }
 export type DiskDriveConfigurationList = Array<DiskDriveConfiguration>;
 /** Mode of the network interface. */
@@ -309,7 +309,7 @@ export type ConfigurationNetworkInterfaceInterfaceModeList =
 /** MC-LAG aggregation options for the network interface. */
 export interface ConfigurationNetworkInterfaceMCLagAggregationOptions {
   /** Number of interfaces in the MC-LAG aggregation. */
-  interfaceCount: string;
+  interfaceCount: bigint;
 }
 export interface ConfigurationNetworkInterface {
   /** Id of the network interface Not used while creating interfaces */
@@ -319,7 +319,7 @@ export interface ConfigurationNetworkInterface {
   /** Id of the configuration */
   configurationId: string;
   /** Link speed in gigabits per second */
-  linkSpeedGbps: string;
+  linkSpeedGbps: bigint;
   /** Available modes for the network interface */
   availableModes: ConfigurationNetworkInterfaceInterfaceModeList;
   /** MC-LAG configuration options for aggregated interfaces */
@@ -343,15 +343,15 @@ export interface Configuration {
   /** Name of the configuration. */
   name: string;
   /** Random-access memory (RAM) size in gibibytes (2^30 bytes). */
-  memoryGib: string;
+  memoryGib: bigint;
   /** CPU configuration. */
   cpu?: CPU | undefined;
   /** Array of disk drive configurations. */
   diskDrives: DiskDriveConfigurationList;
   /** Network capacity or bandwidth in gigabits per second. */
-  networkCapacityGbps: string;
+  networkCapacityGbps: bigint;
   /** Number of cpu. */
-  cpuNum: string;
+  cpuNum: bigint;
   /** Network interfaces of the configuration. */
   networkInterfaces: ConfigurationNetworkInterfaceList;
   /** Indicates whether the mounting option is available or not for this configuration. */
@@ -441,7 +441,7 @@ export interface ListOperationsRequest {
   /** ID of the Server resource to list operations for. */
   serverId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListServerOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListServerOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -477,7 +477,7 @@ export interface ListServerRequest {
   /** ID of the folder to list servers in. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListServerResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListServerResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** By which column the listing should be ordered and in which direction, format is "createdAt desc". "id asc" if omitted. Supported fields: ["id", "name", "createdAt"]. Both snake_case and camelCase are supported for fields. */
@@ -1005,7 +1005,7 @@ function __c0(j: number): any {
           networkInterfaces: S.optional(__S(17, __c1, 1)),
           osSettingsSpec: S.optional(__S(81, __c5, 1)),
           labels: S.optional(__S(40, __c2, 8)),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1053,7 +1053,7 @@ function __c2(j: number): any {
         S.Struct({
           taggedSubnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           ipAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          macLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          macLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "VLANSubinterface" });
     case 3:
@@ -1063,7 +1063,7 @@ function __c2(j: number): any {
         S.Struct({
           nativeSubnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           ipAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          macLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          macLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           vlanSubinterfaces: S.optional(__S(35, __c2, 3)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PrivateNetworkInterface" });
@@ -1088,7 +1088,7 @@ function __c2(j: number): any {
           newNativeSubnet: S.optional(__S(38, __c2, 6)),
           ipAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           nativeSubnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          macLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          macLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "PublicNetworkInterface" });
     case 8:
@@ -1102,8 +1102,10 @@ function __c3(j: number): any {
         S.Struct({
           id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           type: S.optional(S.String).pipe(S.withDecodingDefaultKey("DISK_DRIVE_TYPE_UNSPECIFIED")),
-          sizeGib: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          sizeBytes: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          sizeGib: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "Disk" });
     case 1:
@@ -1121,9 +1123,11 @@ function __c3(j: number): any {
           type: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("STORAGE_PARTITION_TYPE_UNSPECIFIED"),
           ),
-          sizeGib: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          sizeGib: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           mountPoint: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          sizeBytes: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "StoragePartition" });
     case 4:
@@ -1296,19 +1300,19 @@ function __c11(j: number): any {
         S.Struct({
           name: S.String.pipe(S.withDecodingDefaultKey("")),
           vendor: S.String.pipe(S.withDecodingDefaultKey("")),
-          cores: S.String.pipe(S.withDecodingDefaultKey("0")),
-          physicalCores: S.String.pipe(S.withDecodingDefaultKey("0")),
-          frequencyMhz: S.String.pipe(S.withDecodingDefaultKey("0")),
-          threads: S.String.pipe(S.withDecodingDefaultKey("0")),
+          cores: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          physicalCores: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          frequencyMhz: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          threads: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "CPU" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           type: S.String.pipe(S.withDecodingDefaultKey("DISK_DRIVE_TYPE_UNSPECIFIED")),
-          diskCount: S.String.pipe(S.withDecodingDefaultKey("0")),
-          diskSizeGib: S.String.pipe(S.withDecodingDefaultKey("0")),
-          diskSizeBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
+          diskCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          diskSizeGib: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          diskSizeBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "DiskDriveConfiguration" });
     case 2:
@@ -1318,7 +1322,7 @@ function __c11(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          interfaceCount: S.String.pipe(S.withDecodingDefaultKey("0")),
+          interfaceCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ConfigurationNetworkInterfaceMCLagAggregationOptions" });
     case 5:
@@ -1327,7 +1331,7 @@ function __c11(j: number): any {
           id: S.String.pipe(S.withDecodingDefaultKey("")),
           name: S.String.pipe(S.withDecodingDefaultKey("")),
           configurationId: S.String.pipe(S.withDecodingDefaultKey("")),
-          linkSpeedGbps: S.String.pipe(S.withDecodingDefaultKey("0")),
+          linkSpeedGbps: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           availableModes: __S(179, __c11, 3).pipe(S.withDecodingDefaultKey([])),
           mcLagOptions: S.optional(__S(180, __c11, 4)),
         }),
@@ -1339,11 +1343,11 @@ function __c11(j: number): any {
         S.Struct({
           id: S.String.pipe(S.withDecodingDefaultKey("")),
           name: S.String.pipe(S.withDecodingDefaultKey("")),
-          memoryGib: S.String.pipe(S.withDecodingDefaultKey("0")),
+          memoryGib: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           cpu: S.optional(__S(176, __c11, 0)),
           diskDrives: __S(178, __c11, 2).pipe(S.withDecodingDefaultKey([])),
-          networkCapacityGbps: S.String.pipe(S.withDecodingDefaultKey("0")),
-          cpuNum: S.String.pipe(S.withDecodingDefaultKey("0")),
+          networkCapacityGbps: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          cpuNum: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           networkInterfaces: __S(182, __c11, 6).pipe(S.withDecodingDefaultKey([])),
           mountingAvailability: S.String.pipe(
             S.withDecodingDefaultKey("MOUNTING_AVAILABILITY_UNSPECIFIED"),
@@ -1403,7 +1407,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serverId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1431,7 +1435,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),

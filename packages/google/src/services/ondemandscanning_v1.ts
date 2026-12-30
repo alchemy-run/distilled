@@ -364,7 +364,7 @@ export type FindingScannerEnum =
 /** Location details with file path and line number. */
 export interface FindingLocation {
   /** Line number (1-based), or 0 if whole File / unknown. */
-  lineNumber?: string | undefined;
+  lineNumber?: bigint | undefined;
   /** Relative path of the file containing the finding. */
   filePath?: string | undefined;
 }
@@ -403,15 +403,15 @@ export type MaliciousContentLLMResultMaxSeverityEnum = "SEVERITY_UNSPECIFIED" | 
 /** Token usage associated with an AI scan. */
 export interface TokenUsage {
   /** Tokens in the thinking output. */
-  thinkingCount?: string | undefined;
+  thinkingCount?: bigint | undefined;
   /** Cache matched tokens for implicit cache. */
-  cacheCount?: string | undefined;
+  cacheCount?: bigint | undefined;
   /** Tokens in the model response. */
-  candidateCount?: string | undefined;
+  candidateCount?: bigint | undefined;
   /** Prompt tokens for using tools. */
-  toolUsePromptCount?: string | undefined;
+  toolUsePromptCount?: bigint | undefined;
   /** Tokens in the user request. */
-  promptCount?: string | undefined;
+  promptCount?: bigint | undefined;
 }
 /** Result of Malicious Content LLM scan. */
 export interface MaliciousContentLLMResult {
@@ -929,7 +929,7 @@ export interface Recipe {
   /** Any other builder-controlled inputs necessary for correctly evaluating the recipe. Usually only needed for reproducing the build but not evaluated as part of policy. Since the environment field can greatly vary in structure, depending on the builder and recipe type, this is of form "Any". */
   environment?: DocumentMapList | undefined;
   /** Index in materials containing the recipe steps that are not implied by recipe.type. For example, if the recipe type were "make", then this would point to the source containing the Makefile, not the make program itself. Set to -1 if the recipe doesn't come from a material, as zero is default unset value for int64. */
-  definedInMaterial?: string | undefined;
+  definedInMaterial?: bigint | undefined;
   /** String identifying the entry point into the build. This is often a path to a configuration file and/or a target label within that file. The syntax and meaning are defined by recipe.type. For example, if the recipe type were "make", then this would reference the directory in which to run make as well as which target to use. */
   entryPoint?: string | undefined;
 }
@@ -1025,7 +1025,7 @@ export interface SlsaRecipe {
   /** URI indicating what type of recipe was performed. It determines the meaning of recipe.entryPoint, recipe.arguments, recipe.environment, and materials. */
   type?: string | undefined;
   /** Index in materials containing the recipe steps that are not implied by recipe.type. For example, if the recipe type were "make", then this would point to the source containing the Makefile, not the make program itself. Set to -1 if the recipe doesn't come from a material, as zero is default unset value for int64. */
-  definedInMaterial?: string | undefined;
+  definedInMaterial?: bigint | undefined;
 }
 export interface SlsaProvenance {
   /** required */
@@ -2118,7 +2118,7 @@ function __c10(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          lineNumber: S.optional(S.String),
+          lineNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           filePath: S.optional(S.String),
         }),
       ).annotate({ identifier: "FindingLocation" });
@@ -2144,11 +2144,11 @@ function __c10(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          thinkingCount: S.optional(S.String),
-          cacheCount: S.optional(S.String),
-          candidateCount: S.optional(S.String),
-          toolUsePromptCount: S.optional(S.String),
-          promptCount: S.optional(S.String),
+          thinkingCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cacheCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          candidateCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          toolUsePromptCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          promptCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "TokenUsage" });
     case 9:
@@ -2578,7 +2578,7 @@ function __c12(j: number): any {
           arguments: S.optional(__S(97, __c3, 1)),
           type: S.optional(S.String),
           environment: S.optional(__S(97, __c3, 1)),
-          definedInMaterial: S.optional(S.String),
+          definedInMaterial: S.optional(S.BigInt.pipe(T.BigIntString())),
           entryPoint: S.optional(S.String),
         }),
       ).annotate({ identifier: "Recipe" });
@@ -2679,7 +2679,7 @@ function __c12(j: number): any {
           arguments: S.optional(__S(96, __c3, 0)),
           environment: S.optional(__S(96, __c3, 0)),
           type: S.optional(S.String),
-          definedInMaterial: S.optional(S.String),
+          definedInMaterial: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SlsaRecipe" });
     case 19:

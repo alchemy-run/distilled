@@ -271,7 +271,7 @@ export interface GroupOrganizationsAssetsRequest extends GroupAssetsRequest {
 }
 export interface GroupResult {
   properties?: DocumentMap | undefined;
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type GroupResultList = Array<GroupResult>;
 export interface GroupAssetsResponse {
@@ -1065,7 +1065,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           properties: S.optional(__S(192, __c24, 0)),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GroupResult" });
     case 1:

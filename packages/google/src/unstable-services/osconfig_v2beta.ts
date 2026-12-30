@@ -302,7 +302,7 @@ export interface OSPolicyResourceFileRemote {
 /** Specifies a file available as a Cloud Storage Object. */
 export interface OSPolicyResourceFileGcs {
   /** Generation number of the Cloud Storage object. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Required. Bucket of the Cloud Storage object. */
   bucket?: string | undefined;
   /** Required. Name of the Cloud Storage object. */
@@ -517,9 +517,9 @@ export interface GoogleCloudOsconfigV2beta_PolicyOrchestrator_IterationState {
     | (string & {})
     | undefined;
   /** Output only. Number of orchestration actions which failed so far. For more details, query the Cloud Logs. */
-  failedActions?: string | undefined;
+  failedActions?: bigint | undefined;
   /** Output only. Overall number of actions done by the orchestrator so far. */
-  performedActions?: string | undefined;
+  performedActions?: bigint | undefined;
   /** Output only. Start time of the wave iteration. */
   startTime?: string | undefined;
   /** Output only. Error thrown in the wave iteration. */
@@ -2150,7 +2150,7 @@ function __c31(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           bucket: S.optional(S.String),
           object: S.optional(S.String),
         }),
@@ -2300,8 +2300,8 @@ function __c32(j: number): any {
           finishTime: S.optional(S.String),
           iterationId: S.optional(S.String),
           state: S.optional(S.String),
-          failedActions: S.optional(S.String),
-          performedActions: S.optional(S.String),
+          failedActions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          performedActions: S.optional(S.BigInt.pipe(T.BigIntString())),
           startTime: S.optional(S.String),
           error: S.optional(__S(898, __c28, 2)),
         }),

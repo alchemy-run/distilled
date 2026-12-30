@@ -213,7 +213,7 @@ export type RolloutDataList = Array<RolloutData>;
 /** A Release is owned by a Version. A Release contains information about the release(s) of its parent version. This includes when the release began and ended, as well as what percentage it was released at. If the version is released again, or if the serving percentage changes, it will create another release under the version. */
 export interface Release {
   /** Rollout fraction group. Only fractions with the same fraction_group are statistically comparable: there may be non-fractional differences between different fraction groups. */
-  fractionGroup?: string | undefined;
+  fractionGroup?: bigint | undefined;
   /** String containing just the version number. e.g. "84.0.4147.38" */
   version?: string | undefined;
   /** Whether or not the release was available for version pinning. */
@@ -463,7 +463,7 @@ function __c3(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          fractionGroup: S.optional(S.String),
+          fractionGroup: S.optional(S.BigInt.pipe(T.BigIntString())),
           version: S.optional(S.String),
           pinnable: S.optional(S.Boolean),
           serving: S.optional(__S(25, __c3, 1)),

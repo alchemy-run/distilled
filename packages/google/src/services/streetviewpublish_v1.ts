@@ -250,7 +250,7 @@ export interface Photo {
   /** Optional. Absolute time when the photo was captured. When the photo has no exif timestamp, this is used to set a timestamp in the photo metadata. */
   captureTime?: string | undefined;
   /** Output only. View count of the photo. */
-  viewCount?: string | undefined;
+  viewCount?: bigint | undefined;
   /** Output only. The download URL for the photo bytes. This field is set only when GetPhotoRequest.view is set to PhotoView.INCLUDE_DOWNLOAD_URL. */
   downloadUrl?: string | undefined;
 }
@@ -428,7 +428,7 @@ export interface PhotoSequence {
   /** Input only. Three axis IMU data for the collection. If this data is too large to put in the request, then it should be put in the CAMM track for the video. This data always takes precedence over the equivalent CAMM data, if it exists. */
   imu?: Imu | undefined;
   /** Output only. The total number of views that all the published images in this PhotoSequence have received. */
-  viewCount?: string | undefined;
+  viewCount?: bigint | undefined;
   /** Output only. If this sequence has `failure_reason` set, this may contain additional details about the failure. */
   failureDetails?: ProcessingFailureDetails | undefined;
   /** Input only. Required when creating photo sequence. The resource name where the bytes of the photo sequence (in the form of video) are uploaded. */
@@ -1147,7 +1147,7 @@ function __c14(j: number): any {
           uploadTime: S.optional(S.String),
           photoId: S.optional(__S(226, __c14, 2)),
           captureTime: S.optional(S.String),
-          viewCount: S.optional(S.String),
+          viewCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           downloadUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "Photo" });
@@ -1287,7 +1287,7 @@ function __c17(j: number): any {
           uploadTime: S.optional(S.String),
           rawGpsTimeline: S.optional(__S(272, __c17, 0)),
           imu: S.optional(__S(275, __c17, 3)),
-          viewCount: S.optional(S.String),
+          viewCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           failureDetails: S.optional(__S(280, __c17, 8)),
           uploadReference: S.optional(__S(208, __c13, 0)),
           sequenceBounds: S.optional(__S(281, __c17, 9)),

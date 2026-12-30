@@ -490,7 +490,7 @@ export type EventTicketClassConfirmationCodeLabelEnum =
 export type EventTicketClassNotifyPreferenceEnum =
   | "NOTIFICATION_SETTINGS_FOR_UPDATES_UNSPECIFIED"
   | "NOTIFY_ON_UPDATE";
-export type StringList = Array<string>;
+export type LongList = Array<bigint>;
 /** Locations of interest for this class or object. Currently, this location is used for geofenced notifications. When a user is within a set radius of this lat/long, and dwells there, Google will trigger a notification. When a user exits this radius, the notification will be hidden. */
 export interface MerchantLocation {
   /** The latitude specified as any value in the range of -90.0 through +90.0, both inclusive. Values outside these bounds will be rejected. */
@@ -593,7 +593,7 @@ export interface EventTicketClass {
   /** View Unlock Requirement options for the event ticket. */
   viewUnlockRequirement?: EventTicketClassViewUnlockRequirementEnum | (string & {}) | undefined;
   /** Deprecated */
-  version?: string | undefined;
+  version?: bigint | undefined;
   /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding object that will be used instead. */
   appLinkData?: AppLinkData | undefined;
   /** The fine print, terms, or conditions of the ticket. */
@@ -611,7 +611,7 @@ export interface EventTicketClass {
   /** Deprecated. Use `multipleDevicesAndHoldersAllowedStatus` instead. */
   allowMultipleUsersPerObject?: boolean | undefined;
   /** Identifies which redemption issuers can redeem the pass over Smart Tap. Redemption issuers are identified by their issuer ID. Redemption issuers must have at least one Smart Tap key configured. The `enableSmartTap` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
-  redemptionIssuers?: StringList | undefined;
+  redemptionIssuers?: LongList | undefined;
   /** The wide logo of the ticket. When provided, this will be used in place of the logo in the top left of the card view. */
   wideLogo?: Image | undefined;
   /** Merchant locations. There is a maximum of ten on the class. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
@@ -659,6 +659,7 @@ export interface AddmessageEventticketobjectRequest extends AddMessageRequest {
 export type EventTicketObjectNotifyPreferenceEnum =
   | "NOTIFICATION_SETTINGS_FOR_UPDATES_UNSPECIFIED"
   | "NOTIFY_ON_UPDATE";
+export type StringList = Array<string>;
 export type BarcodeTypeEnum =
   | "BARCODE_TYPE_UNSPECIFIED"
   | "AZTEC"
@@ -749,12 +750,12 @@ export interface RotatingBarcodeTotpDetails {
   /** The TOTP algorithm used to generate the OTP. */
   algorithm?: RotatingBarcodeTotpDetailsAlgorithmEnum | (string & {}) | undefined;
   /** The time interval used for the TOTP value generation, in milliseconds. */
-  periodMillis?: string | undefined;
+  periodMillis?: bigint | undefined;
 }
 /** A payload containing many barcode values and start date/time. */
 export interface RotatingBarcodeValues {
   /** Required. The amount of time each barcode is valid for. */
-  periodMillis?: string | undefined;
+  periodMillis?: bigint | undefined;
   /** Required. The date/time the first barcode is valid from. Barcodes will be rotated through using period_millis defined on the object's RotatingBarcodeValueInfo. This is an ISO 8601 extended format date/time, with an offset. Time may be specified up to nanosecond precision. Offsets may be specified with seconds precision (even though offset seconds is not part of ISO 8601). For example: `1985-04-12T23:20:50.52Z` would be 20 minutes and 50.52 seconds after the 23rd hour of April 12th, 1985 in UTC. `1985-04-12T19:20:50.52-04:00` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985, 4 hours before UTC (same instant in time as the above example). If the event were in New York, this would be the equivalent of Eastern Daylight Time (EDT). Remember that offset varies in regions that observe Daylight Saving Time (or Summer Time), depending on the time of the year. */
   startDateTime?: string | undefined;
   /** Required. The values to encode in the barcode. At least one value is required. */
@@ -818,7 +819,7 @@ export interface GroupingInfo {
 }
 export interface Money {
   /** The unit of money amount in micros. For example, $1 USD would be represented as 1000000 micros. */
-  micros?: string | undefined;
+  micros?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#money"`. */
   kind?: string | undefined;
   /** The currency code, such as "USD" or "EUR." */
@@ -878,7 +879,7 @@ export interface EventTicketObject {
   /** Required. The state of the object. This field is used to determine how an object is displayed in the app. For example, an `inactive` object is moved to the "Expired passes" section. */
   state?: EventTicketObjectStateEnum | (string & {}) | undefined;
   /** Deprecated */
-  version?: string | undefined;
+  version?: bigint | undefined;
   /** Restrictions on the object that needs to be verified before the user tries to save the pass. Note that this restrictions will only be applied during save time. If the restrictions changed after a user saves the pass, the new restrictions will not be applied to an already saved pass. */
   saveRestrictions?: SaveRestrictions | undefined;
   /** Optional banner image displayed on the front of the card. If none is present, hero image of the class, if present, will be displayed. If hero image of the class is also not present, nothing will be displayed. */
@@ -1070,7 +1071,7 @@ export interface FlightClass {
   /** Required. The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   id?: string | undefined;
   /** Identifies which redemption issuers can redeem the pass over Smart Tap. Redemption issuers are identified by their issuer ID. Redemption issuers must have at least one Smart Tap key configured. The `enableSmartTap` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
-  redemptionIssuers?: StringList | undefined;
+  redemptionIssuers?: LongList | undefined;
   /** Required. Destination airport. */
   destination?: AirportInfo | undefined;
   /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding object that will be used instead. */
@@ -1120,7 +1121,7 @@ export interface FlightClass {
   /** Deprecated. */
   wordMark?: Image | undefined;
   /** Deprecated */
-  version?: string | undefined;
+  version?: bigint | undefined;
 }
 export interface FlightClassAddMessageResponse {
   /** The updated FlightClass resource. */
@@ -1205,7 +1206,7 @@ export interface FlightObject {
   /** Required. The state of the object. This field is used to determine how an object is displayed in the app. For example, an `inactive` object is moved to the "Expired passes" section. */
   state?: FlightObjectStateEnum | (string & {}) | undefined;
   /** Deprecated */
-  version?: string | undefined;
+  version?: bigint | undefined;
   /** Pass constraints for the object. Includes limiting NFC and screenshot behaviors. */
   passConstraints?: PassConstraints | undefined;
   /** Required. The class associated with this object. The class must be of the same type as this object, must already exist, and must be approved. Class IDs should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. */
@@ -1301,7 +1302,7 @@ export interface GenericClass {
   /** Merchant locations. There is a maximum of ten on the class. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
   merchantLocations?: MerchantLocationList | undefined;
   /** Identifies which redemption issuers can redeem the pass over Smart Tap. Redemption issuers are identified by their issuer ID. Redemption issuers must have at least one Smart Tap key configured. The `enableSmartTap` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
-  redemptionIssuers?: StringList | undefined;
+  redemptionIssuers?: LongList | undefined;
   /** Callback options to be used to call the issuer back for every save/delete of an object for this class by the end-user. All objects of this class are eligible for the callback. */
   callbackOptions?: CallbackOptions | undefined;
   /** Text module data. If `textModulesData` is also defined on the object, both will be displayed. The maximum number of these fields displayed is 10 from class and 10 from object. */
@@ -1477,7 +1478,7 @@ export interface GiftCardClass {
   /** Identifies whether this class supports Smart Tap. The `redemptionIssuers` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
   enableSmartTap?: boolean | undefined;
   /** Deprecated */
-  version?: string | undefined;
+  version?: bigint | undefined;
   /** View Unlock Requirement options for the gift card. */
   viewUnlockRequirement?: GiftCardClassViewUnlockRequirementEnum | (string & {}) | undefined;
   /** Merchant name, such as "Adam's Apparel". The app may display an ellipsis after the first 20 characters to ensure full string is displayed on smaller screens. */
@@ -1523,7 +1524,7 @@ export interface GiftCardClass {
   /** The logo of the gift card program or company. This logo is displayed in both the details and list views of the app. */
   programLogo?: Image | undefined;
   /** Identifies which redemption issuers can redeem the pass over Smart Tap. Redemption issuers are identified by their issuer ID. Redemption issuers must have at least one Smart Tap key configured. The `enableSmartTap` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
-  redemptionIssuers?: StringList | undefined;
+  redemptionIssuers?: LongList | undefined;
   /** Deprecated. */
   wordMark?: Image | undefined;
   /** Whether or not field updates to this class should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If not specified, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
@@ -1597,7 +1598,7 @@ export interface GiftCardObject {
   /** Information that controls how passes are grouped together. */
   groupingInfo?: GroupingInfo | undefined;
   /** Deprecated */
-  version?: string | undefined;
+  version?: bigint | undefined;
   /** Indicates if the object has users. This field is set by the platform. */
   hasUsers?: boolean | undefined;
   /** Deprecated. Use textModulesData instead. */
@@ -1791,9 +1792,9 @@ export interface LoyaltyClass {
   /** Required. The program name, such as "Adam's Apparel". The app may display an ellipsis after the first 20 characters to ensure full string is displayed on smaller screens. */
   programName?: string | undefined;
   /** Deprecated */
-  version?: string | undefined;
+  version?: bigint | undefined;
   /** Identifies which redemption issuers can redeem the pass over Smart Tap. Redemption issuers are identified by their issuer ID. Redemption issuers must have at least one Smart Tap key configured. The `enableSmartTap` and one of object level `smartTapRedemptionValue`, barcode.value`, or `accountId` fields must also be set up correctly in order for a pass to support Smart Tap. */
-  redemptionIssuers?: StringList | undefined;
+  redemptionIssuers?: LongList | undefined;
   /** Translated strings for the account_id_label. Recommended maximum length is 15 characters to ensure full string is displayed on smaller screens. */
   localizedAccountIdLabel?: LocalizedString | undefined;
   /** Required. The status of the class. This field can be set to `draft` or `underReview` using the insert, patch, or update API calls. Once the review state is changed from `draft` it may not be changed back to `draft`. You should keep this field to `draft` when the class is under development. A `draft` class cannot be used to create any object. You should set this field to `underReview` when you believe the class is ready for use. The platform will automatically set this field to `approved` and it can be immediately used to create or migrate objects. When updating an already `approved` class you should keep setting this field to `underReview`. */
@@ -1926,7 +1927,7 @@ export interface LoyaltyObject {
   /** The time period this object will be `active` and object can be used. An object's state will be changed to `expired` when this time period has passed. */
   validTimeInterval?: TimeInterval | undefined;
   /** Deprecated */
-  version?: string | undefined;
+  version?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#loyaltyObject"`. */
   kind?: string | undefined;
   /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
@@ -1989,7 +1990,7 @@ export interface OfferClass {
   /** Required. The redemption channels applicable to this offer. */
   redemptionChannel?: OfferClassRedemptionChannelEnum | (string & {}) | undefined;
   /** Identifies which redemption issuers can redeem the pass over Smart Tap. Redemption issuers are identified by their issuer ID. Redemption issuers must have at least one Smart Tap key configured. The `enableSmartTap` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
-  redemptionIssuers?: StringList | undefined;
+  redemptionIssuers?: LongList | undefined;
   /** Merchant locations. There is a maximum of ten on the class. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
   merchantLocations?: MerchantLocationList | undefined;
   /** Optional information about the security animation. If this is set a security animation will be rendered on pass details. */
@@ -2054,7 +2055,7 @@ export interface OfferClass {
   /** The URI of your application's home page. Populating the URI in this field results in the exact same behavior as populating an URI in linksModuleData (when an object is rendered, a link to the homepage is shown in what would usually be thought of as the linksModuleData section of the object). */
   homepageUri?: Uri | undefined;
   /** Deprecated */
-  version?: string | undefined;
+  version?: bigint | undefined;
   /** The fine print or terms of the offer, such as "20% off any t-shirt at Adam's Apparel." */
   finePrint?: string | undefined;
   /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
@@ -2137,7 +2138,7 @@ export interface OfferObject {
   /** The time period this object will be `active` and object can be used. An object's state will be changed to `expired` when this time period has passed. */
   validTimeInterval?: TimeInterval | undefined;
   /** Deprecated */
-  version?: string | undefined;
+  version?: bigint | undefined;
   /** The rotating barcode type and value. */
   rotatingBarcode?: RotatingBarcode | undefined;
   /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding class only object AppLinkData will be displayed. */
@@ -2259,7 +2260,7 @@ export interface TransitClass {
   /** Deprecated. Use `multipleDevicesAndHoldersAllowedStatus` instead. */
   allowMultipleUsersPerObject?: boolean | undefined;
   /** Deprecated */
-  version?: string | undefined;
+  version?: bigint | undefined;
   /** A custom label to use for the boarding platform value (`transitObject.ticketLeg.platform`). */
   customPlatformLabel?: LocalizedString | undefined;
   /** Optional banner image displayed on the front of the card. If none is present, nothing will be displayed. The image will display at 100% width. */
@@ -2322,7 +2323,7 @@ export interface TransitClass {
   /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
   imageModulesData?: ImageModuleDataList | undefined;
   /** Identifies which redemption issuers can redeem the pass over Smart Tap. Redemption issuers are identified by their issuer ID. Redemption issuers must have at least one Smart Tap key configured. The `enableSmartTap` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
-  redemptionIssuers?: StringList | undefined;
+  redemptionIssuers?: LongList | undefined;
   /** A custom label to use for the confirmation code value (`transitObject.purchaseDetails.confirmationCode`). */
   customConfirmationCodeLabel?: LocalizedString | undefined;
   /** View Unlock Requirement options for the transit ticket. */
@@ -2526,7 +2527,7 @@ export interface TransitObject {
   /** Information about what kind of restrictions there are on using this ticket. For example, which days of the week it must be used, or which routes are allowed to be taken. */
   ticketRestrictions?: TicketRestrictions | undefined;
   /** Deprecated */
-  version?: string | undefined;
+  version?: bigint | undefined;
   /** The status of the ticket. For states which affect display, use the `state` field instead. */
   ticketStatus?: TransitObjectTicketStatusEnum | (string & {}) | undefined;
   /** Optional value added module data. Maximum of fifteen on the object. For a pass only fifteen will be displayed. */
@@ -2589,7 +2590,7 @@ export interface Blobstore2Info {
   /** A serialized External Read Token passed from Bigstore -> Scotty for a GCS download. This field must never be consumed outside of Bigstore, and is not applicable to non-GCS media uploads. */
   downloadExternalReadToken?: Redacted.Redacted<string> | undefined;
   /** The blob generation id. */
-  blobGeneration?: string | undefined;
+  blobGeneration?: bigint | undefined;
   /** The blob read token. Needed to read blobs that have not been replicated. Might not be available until the final call. */
   readToken?: Redacted.Redacted<string> | undefined;
   /** Metadata passed from Blobstore -> Scotty for a new GCS upload. This is a signed, serialized blobstore2.BlobMetadataContainer proto which must never be consumed outside of Bigstore, and is not applicable to non-GCS media uploads. */
@@ -2604,7 +2605,7 @@ export interface ObjectId {
   /** The name of the object. */
   objectName?: string | undefined;
   /** Generation of the object. Generations are monotonically increasing across writes, allowing them to be be compared to determine which generation is newer. If this is omitted in a request, then you are requesting the live object. See http://go/bigstore-versions */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
 }
 /** A sequence of media data references representing composite data. Introduced to support Bigstore composite objects. For details, visit http://go/bigstore-composites. */
 export interface CompositeMedia {
@@ -2613,7 +2614,7 @@ export interface CompositeMedia {
   /** MD5 hash for the payload. */
   md5Hash?: string | undefined;
   /** Size of the data, in bytes */
-  length?: string | undefined;
+  length?: bigint | undefined;
   /** Describes what the field reference contains. */
   referenceType?: CompositeMediaReferenceTypeEnum | (string & {}) | undefined;
   /** Path to the data, set if reference_type is PATH */
@@ -2665,9 +2666,9 @@ export interface DiffChecksumsResponse {
   /** The object version of the object the checksums are being returned for. */
   objectVersion?: string | undefined;
   /** The total size of the server object. */
-  objectSizeBytes?: string | undefined;
+  objectSizeBytes?: bigint | undefined;
   /** The chunk size of checksums. Must be a multiple of 256KB. */
-  chunkSizeBytes?: string | undefined;
+  chunkSizeBytes?: bigint | undefined;
   /** Exactly one of these fields must be populated. If checksums_location is filled, the server will return the corresponding contents to the user. If object_location is filled, the server will calculate the checksums based on the content there and return that to the user. For details on the format of the checksums, see http://go/scotty-diff-protocol. */
   checksumsLocation?: CompositeMedia | undefined;
   /** If set, calculate the checksums based on the contents and return them to the caller. */
@@ -2709,7 +2710,7 @@ export interface DiffVersionResponse {
   /** The version of the object stored at the server. */
   objectVersion?: string | undefined;
   /** The total size of the server object. */
-  objectSizeBytes?: string | undefined;
+  objectSizeBytes?: bigint | undefined;
 }
 /** A reference to data stored on the filesystem, on GFS or in blobstore. */
 export interface Media {
@@ -2720,7 +2721,7 @@ export interface Media {
   /** Blobstore v2 info, set if reference_type is BLOBSTORE_REF and it refers to a v2 blob. */
   blobstore2Info?: Blobstore2Info | undefined;
   /** Size of the data, in bytes */
-  length?: string | undefined;
+  length?: bigint | undefined;
   /** Deprecated, use one of explicit hash type fields instead. These two hash related fields will only be populated on Scotty based media uploads and will contain the content of the hash group in the NotificationRequest: http://cs/#google3/blobstore2/api/scotty/service/proto/upload_listener.proto&q=class:Hash Hex encoded hash value of the uploaded media. */
   hash?: string | undefined;
   /** Extended content type information provided for Scotty uploads. */
@@ -2740,7 +2741,7 @@ export interface Media {
   /** Media data, set if reference_type is INLINE */
   inline?: string | undefined;
   /** Time at which the media data was last updated, in milliseconds since UNIX epoch */
-  timestamp?: string | undefined;
+  timestamp?: bigint | undefined;
   /** Scotty-provided SHA256 hash for an upload. */
   sha256Hash?: string | undefined;
   /** Path to the data, set if reference_type is PATH */
@@ -2828,7 +2829,7 @@ export interface GetIssuerRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The unique identifier for an issuer. */
-  resourceId: string;
+  resourceId: bigint;
 }
 export interface IssuerContactInfo {
   /** The primary contact phone number. */
@@ -2851,7 +2852,7 @@ export interface SmartTapMerchantData {
   /** Available only to Smart Tap enabled partners. Contact support for additional guidance. */
   authenticationKeys?: AuthenticationKeyList | undefined;
   /** Available only to Smart Tap enabled partners. Contact support for additional guidance. */
-  smartTapMerchantId?: string | undefined;
+  smartTapMerchantId?: bigint | undefined;
 }
 export interface Issuer {
   /** The account name of the issuer. */
@@ -2861,7 +2862,7 @@ export interface Issuer {
   /** Allows the issuer to provide their callback settings. */
   callbackOptions?: CallbackOptions | undefined;
   /** The unique identifier for an issuer account. This is automatically generated when the issuer is inserted. */
-  issuerId?: string | undefined;
+  issuerId?: bigint | undefined;
   /** Available only to Smart Tap enabled partners. Contact support for additional guidance. */
   smartTapMerchantData?: SmartTapMerchantData | undefined;
   /** URL for the issuer's home page. */
@@ -2895,7 +2896,7 @@ export interface GetPermissionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The unique identifier for an issuer. This ID must be unique across all issuers. */
-  resourceId: string;
+  resourceId: bigint;
 }
 export type PermissionRoleEnum =
   | "ROLE_UNSPECIFIED"
@@ -2914,7 +2915,7 @@ export interface Permission {
 export type PermissionList = Array<Permission>;
 export interface Permissions {
   /** ID of the issuer the list of permissions refer to. */
-  issuerId?: string | undefined;
+  issuerId?: bigint | undefined;
   /** The complete list of permissions for the issuer account. */
   permissions?: PermissionList | undefined;
 }
@@ -3066,7 +3067,7 @@ export interface SmartTap {
   /** Communication from merchant to user. */
   infos?: IssuerToUserInfoList | undefined;
   /** Smart Tap merchant ID of who engaged in the Smart Tap interaction. */
-  merchantId?: string | undefined;
+  merchantId?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#smartTap"`. */
   kind?: string | undefined;
 }
@@ -3088,7 +3089,7 @@ export interface ListEventticketclassRequest {
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` classes are available in a list. For example, if you have a list of 200 classes and you call list with `maxResults` set to 20, list will return the first 20 classes and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 classes. */
   token?: string | undefined;
   /** The ID of the issuer authorized to list classes. */
-  issuerId?: string | undefined;
+  issuerId?: bigint | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
   maxResults?: number | undefined;
 }
@@ -3126,7 +3127,7 @@ export interface ListFlightclassRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The ID of the issuer authorized to list classes. */
-  issuerId?: string | undefined;
+  issuerId?: bigint | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` classes are available in a list. For example, if you have a list of 200 classes and you call list with `maxResults` set to 20, list will return the first 20 classes and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 classes. */
   token?: string | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
@@ -3158,7 +3159,7 @@ export interface ListGenericclassRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The ID of the issuer authorized to list classes. */
-  issuerId?: string | undefined;
+  issuerId?: bigint | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
   maxResults?: number | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` classes are available in a list. For example, if you have a list of 200 classes and you call list with `maxResults` set to 20, list will return the first 20 classes and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 classes. */
@@ -3192,7 +3193,7 @@ export interface ListGiftcardclassRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The ID of the issuer authorized to list classes. */
-  issuerId?: string | undefined;
+  issuerId?: bigint | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
   maxResults?: number | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` classes are available in a list. For example, if you have a list of 200 classes and you call list with `maxResults` set to 20, list will return the first 20 classes and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 classes. */
@@ -3233,7 +3234,7 @@ export interface ListLoyaltyclassRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The ID of the issuer authorized to list classes. */
-  issuerId?: string | undefined;
+  issuerId?: bigint | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` classes are available in a list. For example, if you have a list of 200 classes and you call list with `maxResults` set to 20, list will return the first 20 classes and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 classes. */
   token?: string | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
@@ -3265,7 +3266,7 @@ export interface ListOfferclassRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The ID of the issuer authorized to list classes. */
-  issuerId?: string | undefined;
+  issuerId?: bigint | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` classes are available in a list. For example, if you have a list of 200 classes and you call list with `maxResults` set to 20, list will return the first 20 classes and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 classes. */
   token?: string | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
@@ -3299,7 +3300,7 @@ export interface ListTransitclassRequest {
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` classes are available in a list. For example, if you have a list of 200 classes and you call list with `maxResults` set to 20, list will return the first 20 classes and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 classes. */
   token?: string | undefined;
   /** The ID of the issuer authorized to list classes. */
-  issuerId?: string | undefined;
+  issuerId?: bigint | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
   maxResults?: number | undefined;
 }
@@ -3399,7 +3400,7 @@ export interface PatchIssuerRequest extends Issuer {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The unique identifier for an issuer. */
-  resourceId: string;
+  resourceId: bigint;
 }
 export interface PatchLoyaltyclassRequest extends LoyaltyClass {
   /** Selector specifying which fields to include in a partial response. */
@@ -3441,7 +3442,7 @@ export interface QueryAnalyticsAnalyticsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The ID of the issuer account. */
-  issuerId: string;
+  issuerId: bigint;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
   "endDate.day"?: number | undefined;
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
@@ -3469,11 +3470,11 @@ export interface Walletobjects_Date {
 /** The aggregated metrics over a single time window. */
 export interface Metric {
   /** The number of objects created. */
-  objectsCreatedCount?: string | undefined;
+  objectsCreatedCount?: bigint | undefined;
   /** The number of views of saved passes. */
-  passViewsCount?: string | undefined;
+  passViewsCount?: bigint | undefined;
   /** The number of passes saved. */
-  passesSavedCount?: string | undefined;
+  passesSavedCount?: bigint | undefined;
 }
 /** The aggregated metrics over a single time window specified by the given dates. */
 export interface DatedMetric {
@@ -3557,7 +3558,7 @@ export interface UpdateIssuerRequest extends Issuer {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The unique identifier for an issuer. */
-  resourceId: string;
+  resourceId: bigint;
 }
 export interface UpdateLoyaltyclassRequest extends LoyaltyClass {
   /** Selector specifying which fields to include in a partial response. */
@@ -3587,7 +3588,7 @@ export interface UpdatePermissionsRequest extends Permissions {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The unique identifier for an issuer. This ID must be unique across all issuers. */
-  resourceId: string;
+  resourceId: bigint;
 }
 export interface UpdateTransitclassRequest extends TransitClass {
   /** Selector specifying which fields to include in a partial response. */
@@ -3614,7 +3615,7 @@ export interface MediaRequestInfo {
   /** The physical headers provided by RequestReceivedParameters in Scotty request. type is uploader_service.KeyValuePairs. */
   physicalHeaders?: string | undefined;
   /** The total size of the file. */
-  totalBytes?: string | undefined;
+  totalBytes?: bigint | undefined;
   /** The type of notification received from Scotty. */
   notificationType?: MediaRequestInfoNotificationTypeEnum | (string & {}) | undefined;
   /** Data to be copied to backend requests. Custom data is returned to Scotty in the agent_state field, which Scotty will then provide in subsequent upload notifications. */
@@ -3622,7 +3623,7 @@ export interface MediaRequestInfo {
   /** The Scotty request ID. */
   requestId?: string | undefined;
   /** The number of current bytes uploaded or downloaded. */
-  currentBytes?: string | undefined;
+  currentBytes?: bigint | undefined;
   /** The partition of the Scotty server handling this request. type is uploader_service.RequestReceivedParamsServingInfo LINT.IfChange(request_received_params_serving_info_annotations) LINT.ThenChange() */
   requestReceivedParamsServingInfo?: string | undefined;
   /** The existence of the final_status field indicates that this is the last call to the agent for this request_id. http://google3/uploader/agent/scotty_agent.proto?l=737&rcl=347601929 */
@@ -3703,8 +3704,8 @@ export const addmessageEventticketobject: API.OperationMethod<
   AddmessageEventticketobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<AddmessageEventticketobjectRequest>,
-  output: __S(2497, __c78, 1) as any as S.Schema<EventTicketObjectAddMessageResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<AddmessageEventticketobjectRequest>,
+  output: __S(2465, __c77, 1) as any as S.Schema<EventTicketObjectAddMessageResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3999,7 +4000,7 @@ export const getEventticketobject: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<GetEventticketobjectRequest>,
-  output: __S(2562, __c80, 2) as any as S.Schema<EventTicketObject>,
+  output: __S(2530, __c79, 2) as any as S.Schema<EventTicketObject>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4292,7 +4293,7 @@ export const insertEventticketobject: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1312, __c41, 0) as any as S.Schema<InsertEventticketobjectRequest>,
-  output: __S(2562, __c80, 2) as any as S.Schema<EventTicketObject>,
+  output: __S(2530, __c79, 2) as any as S.Schema<EventTicketObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4363,7 +4364,7 @@ export const insertGenericobject: API.OperationMethod<
   InsertGenericobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<InsertGenericobjectRequest>,
+  input: __S(1664, __c52, 0) as any as S.Schema<InsertGenericobjectRequest>,
   output: __S(4258, __c133, 2) as any as S.Schema<GenericObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4381,7 +4382,7 @@ export const insertGiftcardclass: API.OperationMethod<
   InsertGiftcardclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<InsertGiftcardclassRequest>,
+  input: __S(1696, __c53, 0) as any as S.Schema<InsertGiftcardclassRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GiftCardClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4399,7 +4400,7 @@ export const insertGiftcardobject: API.OperationMethod<
   InsertGiftcardobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<InsertGiftcardobjectRequest>,
+  input: __S(1728, __c54, 0) as any as S.Schema<InsertGiftcardobjectRequest>,
   output: __S(224, __c7, 0) as any as S.Schema<GiftCardObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4417,7 +4418,7 @@ export const insertIssuer: API.OperationMethod<
   InsertIssuerError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<InsertIssuerRequest>,
+  input: __S(1760, __c55, 0) as any as S.Schema<InsertIssuerRequest>,
   output: __S(996, __c31, 4) as any as S.Schema<Issuer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4435,8 +4436,8 @@ export const insertJwt: API.OperationMethod<
   InsertJwtError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<InsertJwtRequest>,
-  output: __S(1826, __c57, 2) as any as S.Schema<JwtInsertResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<InsertJwtRequest>,
+  output: __S(1794, __c56, 2) as any as S.Schema<JwtInsertResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4453,7 +4454,7 @@ export const insertLoyaltyclass: API.OperationMethod<
   InsertLoyaltyclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<InsertLoyaltyclassRequest>,
+  input: __S(2304, __c72, 0) as any as S.Schema<InsertLoyaltyclassRequest>,
   output: __S(291, __c9, 3) as any as S.Schema<LoyaltyClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4471,7 +4472,7 @@ export const insertLoyaltyobject: API.OperationMethod<
   InsertLoyaltyobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<InsertLoyaltyobjectRequest>,
+  input: __S(2336, __c73, 0) as any as S.Schema<InsertLoyaltyobjectRequest>,
   output: __S(354, __c11, 2) as any as S.Schema<LoyaltyObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4489,7 +4490,7 @@ export const insertOfferclass: API.OperationMethod<
   InsertOfferclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<InsertOfferclassRequest>,
+  input: __S(2368, __c74, 0) as any as S.Schema<InsertOfferclassRequest>,
   output: __S(416, __c13, 0) as any as S.Schema<OfferClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4507,7 +4508,7 @@ export const insertOfferobject: API.OperationMethod<
   InsertOfferobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<InsertOfferobjectRequest>,
+  input: __S(2400, __c75, 0) as any as S.Schema<InsertOfferobjectRequest>,
   output: __S(480, __c15, 0) as any as S.Schema<OfferObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4525,8 +4526,8 @@ export const insertSmarttap: API.OperationMethod<
   InsertSmarttapError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2468, __c77, 4) as any as S.Schema<InsertSmarttapRequest>,
-  output: __S(2467, __c77, 3) as any as S.Schema<SmartTap>,
+  input: __S(2436, __c76, 4) as any as S.Schema<InsertSmarttapRequest>,
+  output: __S(2435, __c76, 3) as any as S.Schema<SmartTap>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4855,7 +4856,7 @@ export const modifylinkedofferobjectsEventticketobject: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3296, __c103, 0) as any as S.Schema<ModifylinkedofferobjectsEventticketobjectRequest>,
-  output: __S(2562, __c80, 2) as any as S.Schema<EventTicketObject>,
+  output: __S(2530, __c79, 2) as any as S.Schema<EventTicketObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4914,7 +4915,7 @@ export const patchEventticketobject: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3488, __c109, 0) as any as S.Schema<PatchEventticketobjectRequest>,
-  output: __S(2562, __c80, 2) as any as S.Schema<EventTicketObject>,
+  output: __S(2530, __c79, 2) as any as S.Schema<EventTicketObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5234,7 +5235,7 @@ export const updateEventticketobject: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4128, __c129, 0) as any as S.Schema<UpdateEventticketobjectRequest>,
-  output: __S(2562, __c80, 2) as any as S.Schema<EventTicketObject>,
+  output: __S(2530, __c79, 2) as any as S.Schema<EventTicketObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5564,46 +5565,46 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pinLabel: S.optional(S.String),
-          localizedMerchantName: S.optional(__S(1666, __c52, 2)),
+          localizedMerchantName: S.optional(__S(1634, __c51, 2)),
           enableSmartTap: S.optional(S.Boolean),
-          version: S.optional(S.String),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
           viewUnlockRequirement: S.optional(S.String),
           merchantName: S.optional(S.String),
           kind: S.optional(S.String),
-          linksModuleData: S.optional(__S(1679, __c52, 15)),
-          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+          linksModuleData: S.optional(__S(1647, __c51, 15)),
+          valueAddedModuleData: S.optional(__S(1642, __c51, 10)),
           id: S.optional(S.String),
           reviewStatus: S.optional(S.String),
-          imageModulesData: S.optional(__S(1676, __c52, 12)),
+          imageModulesData: S.optional(__S(1644, __c51, 12)),
           hexBackgroundColor: S.optional(S.String),
           callbackOptions: S.optional(__S(1536, __c48, 0)),
           eventNumberLabel: S.optional(S.String),
           classTemplateInfo: S.optional(__S(1584, __c49, 16)),
-          localizedEventNumberLabel: S.optional(__S(1666, __c52, 2)),
+          localizedEventNumberLabel: S.optional(__S(1634, __c51, 2)),
           infoModuleData: S.optional(__S(1509, __c47, 5)),
-          localizedPinLabel: S.optional(__S(1666, __c52, 2)),
+          localizedPinLabel: S.optional(__S(1634, __c51, 2)),
           countryCode: S.optional(S.String),
           allowBarcodeRedemption: S.optional(S.Boolean),
           review: S.optional(__S(1504, __c47, 0)),
-          heroImage: S.optional(__S(1672, __c52, 8)),
-          merchantLocations: S.optional(__S(1684, __c52, 20)),
-          localizedCardNumberLabel: S.optional(__S(1666, __c52, 2)),
-          programLogo: S.optional(__S(1672, __c52, 8)),
-          redemptionIssuers: S.optional(__S(1632, __c51, 0)),
-          wordMark: S.optional(__S(1672, __c52, 8)),
+          heroImage: S.optional(__S(1640, __c51, 8)),
+          merchantLocations: S.optional(__S(1652, __c51, 20)),
+          localizedCardNumberLabel: S.optional(__S(1634, __c51, 2)),
+          programLogo: S.optional(__S(1640, __c51, 8)),
+          redemptionIssuers: S.optional(__S(1586, __c49, 18)),
+          wordMark: S.optional(__S(1640, __c51, 8)),
           notifyPreference: S.optional(S.String),
-          messages: S.optional(__S(1685, __c52, 21)),
-          homepageUri: S.optional(__S(1677, __c52, 13)),
-          textModulesData: S.optional(__S(1687, __c52, 23)),
+          messages: S.optional(__S(1653, __c51, 21)),
+          homepageUri: S.optional(__S(1645, __c51, 13)),
+          textModulesData: S.optional(__S(1655, __c51, 23)),
           securityAnimation: S.optional(__S(1585, __c49, 17)),
           issuerName: S.optional(S.String),
-          localizedIssuerName: S.optional(__S(1666, __c52, 2)),
+          localizedIssuerName: S.optional(__S(1634, __c51, 2)),
           locations: S.optional(__S(1511, __c47, 7)),
           cardNumberLabel: S.optional(S.String),
           allowMultipleUsersPerObject: S.optional(S.Boolean),
           multipleDevicesAndHoldersAllowedStatus: S.optional(S.String),
-          appLinkData: S.optional(__S(1682, __c52, 18)),
-          wideProgramLogo: S.optional(__S(1672, __c52, 8)),
+          appLinkData: S.optional(__S(1650, __c51, 18)),
+          wideProgramLogo: S.optional(__S(1640, __c51, 8)),
         }),
       ).annotate({ identifier: "GiftCardClass" });
   }
@@ -5655,11 +5656,11 @@ function __c4(j: number): any {
         S.Struct({
           totalBytesIsEstimated: S.optional(S.Boolean),
           physicalHeaders: S.optional(S.String),
-          totalBytes: S.optional(S.String),
+          totalBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           notificationType: S.optional(S.String),
           customData: S.optional(S.String),
           requestId: S.optional(S.String),
-          currentBytes: S.optional(S.String),
+          currentBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           requestReceivedParamsServingInfo: S.optional(S.String),
           finalStatus: S.optional(S.Number),
           diffObjectVersion: S.optional(S.String),
@@ -5708,7 +5709,7 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          jwtResource: S.optional(__S(1856, __c58, 0)),
+          jwtResource: S.optional(__S(1824, __c57, 0)),
           jsonResource: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "JwtValidateRequest" });
@@ -5761,37 +5762,37 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           rotatingBarcode: S.optional(__S(2629, __c82, 5)),
-          balanceUpdateTime: S.optional(__S(1667, __c52, 3)),
+          balanceUpdateTime: S.optional(__S(1635, __c51, 3)),
           hasLinkedDevice: S.optional(S.Boolean),
           classReference: S.optional(__S(32, __c1, 0)),
-          balance: S.optional(__S(2528, __c79, 0)),
-          messages: S.optional(__S(1685, __c52, 21)),
+          balance: S.optional(__S(2496, __c78, 0)),
+          messages: S.optional(__S(1653, __c51, 21)),
           eventNumber: S.optional(S.String),
           groupingInfo: S.optional(__S(2631, __c82, 7)),
-          version: S.optional(S.String),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
           hasUsers: S.optional(S.Boolean),
           infoModuleData: S.optional(__S(1509, __c47, 5)),
-          merchantLocations: S.optional(__S(1684, __c52, 20)),
+          merchantLocations: S.optional(__S(1652, __c51, 20)),
           id: S.optional(S.String),
           classId: S.optional(S.String),
-          textModulesData: S.optional(__S(1687, __c52, 23)),
-          appLinkData: S.optional(__S(1682, __c52, 18)),
+          textModulesData: S.optional(__S(1655, __c51, 23)),
+          appLinkData: S.optional(__S(1650, __c51, 18)),
           notifyPreference: S.optional(S.String),
-          linkedObjectIds: S.optional(__S(1632, __c51, 0)),
+          linkedObjectIds: S.optional(__S(2592, __c81, 0)),
           cardNumber: S.optional(S.String),
           barcode: S.optional(__S(2624, __c82, 0)),
           state: S.optional(S.String),
           kind: S.optional(S.String),
           pin: S.optional(S.String),
           passConstraints: S.optional(__S(2632, __c82, 8)),
-          heroImage: S.optional(__S(1672, __c52, 8)),
-          imageModulesData: S.optional(__S(1676, __c52, 12)),
-          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+          heroImage: S.optional(__S(1640, __c51, 8)),
+          imageModulesData: S.optional(__S(1644, __c51, 12)),
+          valueAddedModuleData: S.optional(__S(1642, __c51, 10)),
           saveRestrictions: S.optional(__S(2630, __c82, 6)),
-          linksModuleData: S.optional(__S(1679, __c52, 15)),
+          linksModuleData: S.optional(__S(1647, __c51, 15)),
           smartTapRedemptionValue: S.optional(S.String),
           locations: S.optional(__S(1511, __c47, 7)),
-          validTimeInterval: S.optional(__S(1668, __c52, 4)),
+          validTimeInterval: S.optional(__S(1636, __c51, 4)),
           disableExpirationNotification: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GiftCardObject" });
@@ -5828,14 +5829,14 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          signinWebsite: S.optional(__S(1677, __c52, 13)),
+          signinWebsite: S.optional(__S(1645, __c51, 13)),
         }),
       ).annotate({ identifier: "DiscoverableProgramMerchantSigninInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          signupSharedDatas: S.optional(__S(2592, __c81, 0)),
-          signupWebsite: S.optional(__S(1677, __c52, 13)),
+          signupSharedDatas: S.optional(__S(2560, __c80, 0)),
+          signupWebsite: S.optional(__S(1645, __c51, 13)),
         }),
       ).annotate({ identifier: "DiscoverableProgramMerchantSignupInfo" });
     case 2:
@@ -5851,51 +5852,51 @@ function __c9(j: number): any {
         S.Struct({
           multipleDevicesAndHoldersAllowedStatus: S.optional(S.String),
           countryCode: S.optional(S.String),
-          localizedIssuerName: S.optional(__S(1666, __c52, 2)),
+          localizedIssuerName: S.optional(__S(1634, __c51, 2)),
           kind: S.optional(S.String),
           viewUnlockRequirement: S.optional(S.String),
           enableSmartTap: S.optional(S.Boolean),
           allowMultipleUsersPerObject: S.optional(S.Boolean),
-          localizedRewardsTierLabel: S.optional(__S(1666, __c52, 2)),
+          localizedRewardsTierLabel: S.optional(__S(1634, __c51, 2)),
           secondaryRewardsTierLabel: S.optional(S.String),
           review: S.optional(__S(1504, __c47, 0)),
-          messages: S.optional(__S(1685, __c52, 21)),
+          messages: S.optional(__S(1653, __c51, 21)),
           id: S.optional(S.String),
-          linksModuleData: S.optional(__S(1679, __c52, 15)),
-          wordMark: S.optional(__S(1672, __c52, 8)),
-          localizedRewardsTier: S.optional(__S(1666, __c52, 2)),
+          linksModuleData: S.optional(__S(1647, __c51, 15)),
+          wordMark: S.optional(__S(1640, __c51, 8)),
+          localizedRewardsTier: S.optional(__S(1634, __c51, 2)),
           infoModuleData: S.optional(__S(1509, __c47, 5)),
-          imageModulesData: S.optional(__S(1676, __c52, 12)),
+          imageModulesData: S.optional(__S(1644, __c51, 12)),
           securityAnimation: S.optional(__S(1585, __c49, 17)),
           rewardsTier: S.optional(S.String),
           secondaryRewardsTier: S.optional(S.String),
-          localizedSecondaryRewardsTierLabel: S.optional(__S(1666, __c52, 2)),
+          localizedSecondaryRewardsTierLabel: S.optional(__S(1634, __c51, 2)),
           callbackOptions: S.optional(__S(1536, __c48, 0)),
           rewardsTierLabel: S.optional(S.String),
-          localizedSecondaryRewardsTier: S.optional(__S(1666, __c52, 2)),
-          merchantLocations: S.optional(__S(1684, __c52, 20)),
-          localizedProgramName: S.optional(__S(1666, __c52, 2)),
+          localizedSecondaryRewardsTier: S.optional(__S(1634, __c51, 2)),
+          merchantLocations: S.optional(__S(1652, __c51, 20)),
+          localizedProgramName: S.optional(__S(1634, __c51, 2)),
           discoverableProgram: S.optional(__S(290, __c9, 2)),
           programName: S.optional(S.String),
-          version: S.optional(S.String),
-          redemptionIssuers: S.optional(__S(1632, __c51, 0)),
-          localizedAccountIdLabel: S.optional(__S(1666, __c52, 2)),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
+          redemptionIssuers: S.optional(__S(1586, __c49, 18)),
+          localizedAccountIdLabel: S.optional(__S(1634, __c51, 2)),
           reviewStatus: S.optional(S.String),
           issuerName: S.optional(S.String),
-          appLinkData: S.optional(__S(1682, __c52, 18)),
+          appLinkData: S.optional(__S(1650, __c51, 18)),
           locations: S.optional(__S(1511, __c47, 7)),
           hexBackgroundColor: S.optional(S.String),
           accountNameLabel: S.optional(S.String),
-          wideProgramLogo: S.optional(__S(1672, __c52, 8)),
-          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
-          programLogo: S.optional(__S(1672, __c52, 8)),
+          wideProgramLogo: S.optional(__S(1640, __c51, 8)),
+          valueAddedModuleData: S.optional(__S(1642, __c51, 10)),
+          programLogo: S.optional(__S(1640, __c51, 8)),
           accountIdLabel: S.optional(S.String),
           classTemplateInfo: S.optional(__S(1584, __c49, 16)),
-          localizedAccountNameLabel: S.optional(__S(1666, __c52, 2)),
+          localizedAccountNameLabel: S.optional(__S(1634, __c51, 2)),
           notifyPreference: S.optional(S.String),
-          homepageUri: S.optional(__S(1677, __c52, 13)),
-          heroImage: S.optional(__S(1672, __c52, 8)),
-          textModulesData: S.optional(__S(1687, __c52, 23)),
+          homepageUri: S.optional(__S(1645, __c51, 13)),
+          heroImage: S.optional(__S(1640, __c51, 8)),
+          textModulesData: S.optional(__S(1655, __c51, 23)),
         }),
       ).annotate({ identifier: "LoyaltyClass" });
   }
@@ -5933,14 +5934,14 @@ function __c11(j: number): any {
         S.Struct({
           double: S.optional(S.Number),
           string: S.optional(S.String),
-          money: S.optional(__S(2528, __c79, 0)),
+          money: S.optional(__S(2496, __c78, 0)),
           int: S.optional(S.Number),
         }),
       ).annotate({ identifier: "LoyaltyPointsBalance" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          localizedLabel: S.optional(__S(1666, __c52, 2)),
+          localizedLabel: S.optional(__S(1634, __c51, 2)),
           label: S.optional(S.String),
           balance: S.optional(__S(352, __c11, 0)),
         }),
@@ -5949,36 +5950,36 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           rotatingBarcode: S.optional(__S(2629, __c82, 5)),
-          appLinkData: S.optional(__S(1682, __c52, 18)),
+          appLinkData: S.optional(__S(1650, __c51, 18)),
           hasUsers: S.optional(S.Boolean),
           hasLinkedDevice: S.optional(S.Boolean),
           barcode: S.optional(__S(2624, __c82, 0)),
           state: S.optional(S.String),
           accountName: S.optional(S.String),
           groupingInfo: S.optional(__S(2631, __c82, 7)),
-          textModulesData: S.optional(__S(1687, __c52, 23)),
+          textModulesData: S.optional(__S(1655, __c51, 23)),
           notifyPreference: S.optional(S.String),
-          messages: S.optional(__S(1685, __c52, 21)),
-          merchantLocations: S.optional(__S(1684, __c52, 20)),
-          linkedObjectIds: S.optional(__S(1632, __c51, 0)),
+          messages: S.optional(__S(1653, __c51, 21)),
+          merchantLocations: S.optional(__S(1652, __c51, 20)),
+          linkedObjectIds: S.optional(__S(2592, __c81, 0)),
           secondaryLoyaltyPoints: S.optional(__S(353, __c11, 1)),
           smartTapRedemptionValue: S.optional(S.String),
           locations: S.optional(__S(1511, __c47, 7)),
           infoModuleData: S.optional(__S(1509, __c47, 5)),
-          linkedOfferIds: S.optional(__S(1632, __c51, 0)),
+          linkedOfferIds: S.optional(__S(2592, __c81, 0)),
           disableExpirationNotification: S.optional(S.Boolean),
-          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+          valueAddedModuleData: S.optional(__S(1642, __c51, 10)),
           id: S.optional(S.String),
           passConstraints: S.optional(__S(2632, __c82, 8)),
-          heroImage: S.optional(__S(1672, __c52, 8)),
+          heroImage: S.optional(__S(1640, __c51, 8)),
           loyaltyPoints: S.optional(__S(353, __c11, 1)),
           classReference: S.optional(__S(291, __c9, 3)),
           saveRestrictions: S.optional(__S(2630, __c82, 6)),
-          validTimeInterval: S.optional(__S(1668, __c52, 4)),
-          version: S.optional(S.String),
+          validTimeInterval: S.optional(__S(1636, __c51, 4)),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
-          imageModulesData: S.optional(__S(1676, __c52, 12)),
-          linksModuleData: S.optional(__S(1679, __c52, 15)),
+          imageModulesData: S.optional(__S(1644, __c51, 12)),
+          linksModuleData: S.optional(__S(1647, __c51, 15)),
           classId: S.optional(S.String),
           accountId: S.optional(S.String),
         }),
@@ -6018,48 +6019,48 @@ function __c13(j: number): any {
         S.Struct({
           notifyPreference: S.optional(S.String),
           redemptionChannel: S.optional(S.String),
-          redemptionIssuers: S.optional(__S(1632, __c51, 0)),
-          merchantLocations: S.optional(__S(1684, __c52, 20)),
+          redemptionIssuers: S.optional(__S(1586, __c49, 18)),
+          merchantLocations: S.optional(__S(1652, __c51, 20)),
           securityAnimation: S.optional(__S(1585, __c49, 17)),
           multipleDevicesAndHoldersAllowedStatus: S.optional(S.String),
           details: S.optional(S.String),
-          localizedDetails: S.optional(__S(1666, __c52, 2)),
+          localizedDetails: S.optional(__S(1634, __c51, 2)),
           shortTitle: S.optional(S.String),
-          localizedProvider: S.optional(__S(1666, __c52, 2)),
+          localizedProvider: S.optional(__S(1634, __c51, 2)),
           reviewStatus: S.optional(S.String),
           title: S.optional(S.String),
           kind: S.optional(S.String),
-          textModulesData: S.optional(__S(1687, __c52, 23)),
+          textModulesData: S.optional(__S(1655, __c51, 23)),
           countryCode: S.optional(S.String),
           review: S.optional(__S(1504, __c47, 0)),
-          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
-          localizedFinePrint: S.optional(__S(1666, __c52, 2)),
+          valueAddedModuleData: S.optional(__S(1642, __c51, 10)),
+          localizedFinePrint: S.optional(__S(1634, __c51, 2)),
           hexBackgroundColor: S.optional(S.String),
-          titleImage: S.optional(__S(1672, __c52, 8)),
+          titleImage: S.optional(__S(1640, __c51, 8)),
           provider: S.optional(S.String),
           issuerName: S.optional(S.String),
           infoModuleData: S.optional(__S(1509, __c47, 5)),
           viewUnlockRequirement: S.optional(S.String),
-          localizedTitle: S.optional(__S(1666, __c52, 2)),
-          wideTitleImage: S.optional(__S(1672, __c52, 8)),
-          messages: S.optional(__S(1685, __c52, 21)),
-          wordMark: S.optional(__S(1672, __c52, 8)),
-          helpUri: S.optional(__S(1677, __c52, 13)),
-          heroImage: S.optional(__S(1672, __c52, 8)),
+          localizedTitle: S.optional(__S(1634, __c51, 2)),
+          wideTitleImage: S.optional(__S(1640, __c51, 8)),
+          messages: S.optional(__S(1653, __c51, 21)),
+          wordMark: S.optional(__S(1640, __c51, 8)),
+          helpUri: S.optional(__S(1645, __c51, 13)),
+          heroImage: S.optional(__S(1640, __c51, 8)),
           classTemplateInfo: S.optional(__S(1584, __c49, 16)),
-          localizedIssuerName: S.optional(__S(1666, __c52, 2)),
-          homepageUri: S.optional(__S(1677, __c52, 13)),
-          version: S.optional(S.String),
+          localizedIssuerName: S.optional(__S(1634, __c51, 2)),
+          homepageUri: S.optional(__S(1645, __c51, 13)),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
           finePrint: S.optional(S.String),
-          imageModulesData: S.optional(__S(1676, __c52, 12)),
+          imageModulesData: S.optional(__S(1644, __c51, 12)),
           callbackOptions: S.optional(__S(1536, __c48, 0)),
           enableSmartTap: S.optional(S.Boolean),
-          localizedShortTitle: S.optional(__S(1666, __c52, 2)),
+          localizedShortTitle: S.optional(__S(1634, __c51, 2)),
           locations: S.optional(__S(1511, __c47, 7)),
           allowMultipleUsersPerObject: S.optional(S.Boolean),
           id: S.optional(S.String),
-          linksModuleData: S.optional(__S(1679, __c52, 15)),
-          appLinkData: S.optional(__S(1682, __c52, 18)),
+          linksModuleData: S.optional(__S(1647, __c51, 15)),
+          appLinkData: S.optional(__S(1650, __c51, 18)),
         }),
       ).annotate({ identifier: "OfferClass" });
   }
@@ -6095,34 +6096,34 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          merchantLocations: S.optional(__S(1684, __c52, 20)),
-          messages: S.optional(__S(1685, __c52, 21)),
+          merchantLocations: S.optional(__S(1652, __c51, 20)),
+          messages: S.optional(__S(1653, __c51, 21)),
           disableExpirationNotification: S.optional(S.Boolean),
           passConstraints: S.optional(__S(2632, __c82, 8)),
           groupingInfo: S.optional(__S(2631, __c82, 7)),
           locations: S.optional(__S(1511, __c47, 7)),
-          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+          valueAddedModuleData: S.optional(__S(1642, __c51, 10)),
           smartTapRedemptionValue: S.optional(S.String),
           saveRestrictions: S.optional(__S(2630, __c82, 6)),
-          linksModuleData: S.optional(__S(1679, __c52, 15)),
+          linksModuleData: S.optional(__S(1647, __c51, 15)),
           barcode: S.optional(__S(2624, __c82, 0)),
           hasUsers: S.optional(S.Boolean),
-          imageModulesData: S.optional(__S(1676, __c52, 12)),
+          imageModulesData: S.optional(__S(1644, __c51, 12)),
           id: S.optional(S.String),
-          heroImage: S.optional(__S(1672, __c52, 8)),
+          heroImage: S.optional(__S(1640, __c51, 8)),
           classReference: S.optional(__S(416, __c13, 0)),
           state: S.optional(S.String),
-          validTimeInterval: S.optional(__S(1668, __c52, 4)),
-          version: S.optional(S.String),
+          validTimeInterval: S.optional(__S(1636, __c51, 4)),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
           rotatingBarcode: S.optional(__S(2629, __c82, 5)),
-          appLinkData: S.optional(__S(1682, __c52, 18)),
+          appLinkData: S.optional(__S(1650, __c51, 18)),
           hasLinkedDevice: S.optional(S.Boolean),
           classId: S.optional(S.String),
           kind: S.optional(S.String),
           notifyPreference: S.optional(S.String),
           infoModuleData: S.optional(__S(1509, __c47, 5)),
-          linkedObjectIds: S.optional(__S(1632, __c51, 0)),
-          textModulesData: S.optional(__S(1687, __c52, 23)),
+          linkedObjectIds: S.optional(__S(2592, __c81, 0)),
+          textModulesData: S.optional(__S(1655, __c51, 23)),
         }),
       ).annotate({ identifier: "OfferObject" });
   }
@@ -6165,61 +6166,61 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          customTransitTerminusNameLabel: S.optional(__S(1666, __c52, 2)),
+          customTransitTerminusNameLabel: S.optional(__S(1634, __c51, 2)),
           enableSingleLegItinerary: S.optional(S.Boolean),
-          customPurchaseReceiptNumberLabel: S.optional(__S(1666, __c52, 2)),
+          customPurchaseReceiptNumberLabel: S.optional(__S(1634, __c51, 2)),
           reviewStatus: S.optional(S.String),
           infoModuleData: S.optional(__S(1509, __c47, 5)),
           languageOverride: S.optional(S.String),
-          homepageUri: S.optional(__S(1677, __c52, 13)),
+          homepageUri: S.optional(__S(1645, __c51, 13)),
           classTemplateInfo: S.optional(__S(1584, __c49, 16)),
-          customFareNameLabel: S.optional(__S(1666, __c52, 2)),
+          customFareNameLabel: S.optional(__S(1634, __c51, 2)),
           enableSmartTap: S.optional(S.Boolean),
-          customRouteRestrictionsLabel: S.optional(__S(1666, __c52, 2)),
-          customOtherRestrictionsLabel: S.optional(__S(1666, __c52, 2)),
+          customRouteRestrictionsLabel: S.optional(__S(1634, __c51, 2)),
+          customOtherRestrictionsLabel: S.optional(__S(1634, __c51, 2)),
           countryCode: S.optional(S.String),
-          customSeatLabel: S.optional(__S(1666, __c52, 2)),
-          customFareClassLabel: S.optional(__S(1666, __c52, 2)),
+          customSeatLabel: S.optional(__S(1634, __c51, 2)),
+          customFareClassLabel: S.optional(__S(1634, __c51, 2)),
           locations: S.optional(__S(1511, __c47, 7)),
-          wordMark: S.optional(__S(1672, __c52, 8)),
+          wordMark: S.optional(__S(1640, __c51, 8)),
           activationOptions: S.optional(__S(544, __c17, 0)),
           transitType: S.optional(S.String),
-          watermark: S.optional(__S(1672, __c52, 8)),
-          wideLogo: S.optional(__S(1672, __c52, 8)),
+          watermark: S.optional(__S(1640, __c51, 8)),
+          wideLogo: S.optional(__S(1640, __c51, 8)),
           callbackOptions: S.optional(__S(1536, __c48, 0)),
           allowMultipleUsersPerObject: S.optional(S.Boolean),
-          version: S.optional(S.String),
-          customPlatformLabel: S.optional(__S(1666, __c52, 2)),
-          heroImage: S.optional(__S(1672, __c52, 8)),
-          customDiscountMessageLabel: S.optional(__S(1666, __c52, 2)),
-          customConcessionCategoryLabel: S.optional(__S(1666, __c52, 2)),
-          linksModuleData: S.optional(__S(1679, __c52, 15)),
-          customZoneLabel: S.optional(__S(1666, __c52, 2)),
-          appLinkData: S.optional(__S(1682, __c52, 18)),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
+          customPlatformLabel: S.optional(__S(1634, __c51, 2)),
+          heroImage: S.optional(__S(1640, __c51, 8)),
+          customDiscountMessageLabel: S.optional(__S(1634, __c51, 2)),
+          customConcessionCategoryLabel: S.optional(__S(1634, __c51, 2)),
+          linksModuleData: S.optional(__S(1647, __c51, 15)),
+          customZoneLabel: S.optional(__S(1634, __c51, 2)),
+          appLinkData: S.optional(__S(1650, __c51, 18)),
           review: S.optional(__S(1504, __c47, 0)),
-          localizedIssuerName: S.optional(__S(1666, __c52, 2)),
-          transitOperatorName: S.optional(__S(1666, __c52, 2)),
-          customPurchasePriceLabel: S.optional(__S(1666, __c52, 2)),
-          logo: S.optional(__S(1672, __c52, 8)),
+          localizedIssuerName: S.optional(__S(1634, __c51, 2)),
+          transitOperatorName: S.optional(__S(1634, __c51, 2)),
+          customPurchasePriceLabel: S.optional(__S(1634, __c51, 2)),
+          logo: S.optional(__S(1640, __c51, 8)),
           multipleDevicesAndHoldersAllowedStatus: S.optional(S.String),
-          customPurchaseFaceValueLabel: S.optional(__S(1666, __c52, 2)),
-          customCarriageLabel: S.optional(__S(1666, __c52, 2)),
+          customPurchaseFaceValueLabel: S.optional(__S(1634, __c51, 2)),
+          customCarriageLabel: S.optional(__S(1634, __c51, 2)),
           notifyPreference: S.optional(S.String),
-          textModulesData: S.optional(__S(1687, __c52, 23)),
-          customCoachLabel: S.optional(__S(1666, __c52, 2)),
+          textModulesData: S.optional(__S(1655, __c51, 23)),
+          customCoachLabel: S.optional(__S(1634, __c51, 2)),
           issuerName: S.optional(S.String),
-          customTimeRestrictionsLabel: S.optional(__S(1666, __c52, 2)),
+          customTimeRestrictionsLabel: S.optional(__S(1634, __c51, 2)),
           hexBackgroundColor: S.optional(S.String),
-          customTicketNumberLabel: S.optional(__S(1666, __c52, 2)),
-          customRouteRestrictionsDetailsLabel: S.optional(__S(1666, __c52, 2)),
-          messages: S.optional(__S(1685, __c52, 21)),
+          customTicketNumberLabel: S.optional(__S(1634, __c51, 2)),
+          customRouteRestrictionsDetailsLabel: S.optional(__S(1634, __c51, 2)),
+          messages: S.optional(__S(1653, __c51, 21)),
           id: S.optional(S.String),
-          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+          valueAddedModuleData: S.optional(__S(1642, __c51, 10)),
           securityAnimation: S.optional(__S(1585, __c49, 17)),
-          merchantLocations: S.optional(__S(1684, __c52, 20)),
-          imageModulesData: S.optional(__S(1676, __c52, 12)),
-          redemptionIssuers: S.optional(__S(1632, __c51, 0)),
-          customConfirmationCodeLabel: S.optional(__S(1666, __c52, 2)),
+          merchantLocations: S.optional(__S(1652, __c51, 20)),
+          imageModulesData: S.optional(__S(1644, __c51, 12)),
+          redemptionIssuers: S.optional(__S(1586, __c49, 18)),
+          customConfirmationCodeLabel: S.optional(__S(1634, __c51, 2)),
           viewUnlockRequirement: S.optional(S.String),
         }),
       ).annotate({ identifier: "TransitClass" });
@@ -6262,11 +6263,11 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          seatAssignment: S.optional(__S(1666, __c52, 2)),
+          seatAssignment: S.optional(__S(1634, __c51, 2)),
           seat: S.optional(S.String),
           fareClass: S.optional(S.String),
           coach: S.optional(S.String),
-          customFareClass: S.optional(__S(1666, __c52, 2)),
+          customFareClass: S.optional(__S(1634, __c51, 2)),
         }),
       ).annotate({ identifier: "TicketSeat" });
     case 2:
@@ -6274,19 +6275,19 @@ function __c19(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          transitOperatorName: S.optional(__S(1666, __c52, 2)),
+          transitOperatorName: S.optional(__S(1634, __c51, 2)),
           carriage: S.optional(S.String),
-          fareName: S.optional(__S(1666, __c52, 2)),
+          fareName: S.optional(__S(1634, __c51, 2)),
           ticketSeat: S.optional(__S(609, __c19, 1)),
           platform: S.optional(S.String),
           destinationStationCode: S.optional(S.String),
           zone: S.optional(S.String),
           originStationCode: S.optional(S.String),
-          transitTerminusName: S.optional(__S(1666, __c52, 2)),
+          transitTerminusName: S.optional(__S(1634, __c51, 2)),
           arrivalDateTime: S.optional(S.String),
           departureDateTime: S.optional(S.String),
-          destinationName: S.optional(__S(1666, __c52, 2)),
-          originName: S.optional(__S(1666, __c52, 2)),
+          destinationName: S.optional(__S(1634, __c51, 2)),
+          originName: S.optional(__S(1634, __c51, 2)),
           ticketSeats: S.optional(__S(610, __c19, 2)),
         }),
       ).annotate({ identifier: "TicketLeg" });
@@ -6301,18 +6302,18 @@ function __c19(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          routeRestrictions: S.optional(__S(1666, __c52, 2)),
-          routeRestrictionsDetails: S.optional(__S(1666, __c52, 2)),
-          timeRestrictions: S.optional(__S(1666, __c52, 2)),
-          otherRestrictions: S.optional(__S(1666, __c52, 2)),
+          routeRestrictions: S.optional(__S(1634, __c51, 2)),
+          routeRestrictionsDetails: S.optional(__S(1634, __c51, 2)),
+          timeRestrictions: S.optional(__S(1634, __c51, 2)),
+          otherRestrictions: S.optional(__S(1634, __c51, 2)),
         }),
       ).annotate({ identifier: "TicketRestrictions" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          faceValue: S.optional(__S(2528, __c79, 0)),
-          purchasePrice: S.optional(__S(2528, __c79, 0)),
-          discountMessage: S.optional(__S(1666, __c52, 2)),
+          faceValue: S.optional(__S(2496, __c78, 0)),
+          purchasePrice: S.optional(__S(2496, __c78, 0)),
+          discountMessage: S.optional(__S(1634, __c51, 2)),
         }),
       ).annotate({ identifier: "TicketCost" });
     case 8:
@@ -6334,37 +6335,37 @@ function __c19(j: number): any {
           ticketLeg: S.optional(__S(611, __c19, 3)),
           hasLinkedDevice: S.optional(S.Boolean),
           rotatingBarcode: S.optional(__S(2629, __c82, 5)),
-          customConcessionCategory: S.optional(__S(1666, __c52, 2)),
+          customConcessionCategory: S.optional(__S(1634, __c51, 2)),
           tripId: S.optional(S.String),
           id: S.optional(S.String),
           hasUsers: S.optional(S.Boolean),
           ticketNumber: S.optional(S.String),
           state: S.optional(S.String),
           activationStatus: S.optional(__S(613, __c19, 5)),
-          textModulesData: S.optional(__S(1687, __c52, 23)),
+          textModulesData: S.optional(__S(1655, __c51, 23)),
           hexBackgroundColor: S.optional(S.String),
           barcode: S.optional(__S(2624, __c82, 0)),
-          imageModulesData: S.optional(__S(1676, __c52, 12)),
-          messages: S.optional(__S(1685, __c52, 21)),
-          linkedObjectIds: S.optional(__S(1632, __c51, 0)),
+          imageModulesData: S.optional(__S(1644, __c51, 12)),
+          messages: S.optional(__S(1653, __c51, 21)),
+          linkedObjectIds: S.optional(__S(2592, __c81, 0)),
           saveRestrictions: S.optional(__S(2630, __c82, 6)),
-          merchantLocations: S.optional(__S(1684, __c52, 20)),
-          appLinkData: S.optional(__S(1682, __c52, 18)),
+          merchantLocations: S.optional(__S(1652, __c51, 20)),
+          appLinkData: S.optional(__S(1650, __c51, 18)),
           passengerNames: S.optional(S.String),
           ticketRestrictions: S.optional(__S(614, __c19, 6)),
-          version: S.optional(S.String),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
           ticketStatus: S.optional(S.String),
-          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+          valueAddedModuleData: S.optional(__S(1642, __c51, 10)),
           classId: S.optional(S.String),
           passConstraints: S.optional(__S(2632, __c82, 8)),
-          customTicketStatus: S.optional(__S(1666, __c52, 2)),
+          customTicketStatus: S.optional(__S(1634, __c51, 2)),
           infoModuleData: S.optional(__S(1509, __c47, 5)),
           smartTapRedemptionValue: S.optional(S.String),
-          heroImage: S.optional(__S(1672, __c52, 8)),
+          heroImage: S.optional(__S(1640, __c51, 8)),
           groupingInfo: S.optional(__S(2631, __c82, 7)),
-          validTimeInterval: S.optional(__S(1668, __c52, 4)),
+          validTimeInterval: S.optional(__S(1636, __c51, 4)),
           passengerType: S.optional(S.String),
-          linksModuleData: S.optional(__S(1679, __c52, 15)),
+          linksModuleData: S.optional(__S(1647, __c51, 15)),
           notifyPreference: S.optional(S.String),
           purchaseDetails: S.optional(__S(616, __c19, 8)),
           disableExpirationNotification: S.optional(S.Boolean),
@@ -6400,7 +6401,7 @@ function __c21(j: number): any {
           downloadReadHandle: S.optional(S.String),
           blobId: S.optional(S.String),
           downloadExternalReadToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          blobGeneration: S.optional(S.String),
+          blobGeneration: S.optional(S.BigInt.pipe(T.BigIntString())),
           readToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           uploadMetadataContainer: S.optional(S.String),
           uploadFragmentListCreationInfo: S.optional(S.String),
@@ -6411,7 +6412,7 @@ function __c21(j: number): any {
         S.Struct({
           bucketName: S.optional(S.String),
           objectName: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ObjectId" });
     case 2:
@@ -6419,7 +6420,7 @@ function __c21(j: number): any {
         S.Struct({
           blobRef: S.optional(S.String),
           md5Hash: S.optional(S.String),
-          length: S.optional(S.String),
+          length: S.optional(S.BigInt.pipe(T.BigIntString())),
           referenceType: S.optional(S.String),
           path: S.optional(S.String),
           sha1Hash: S.optional(S.String),
@@ -6459,8 +6460,8 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           objectVersion: S.optional(S.String),
-          objectSizeBytes: S.optional(S.String),
-          chunkSizeBytes: S.optional(S.String),
+          objectSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          chunkSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           checksumsLocation: S.optional(__S(674, __c21, 2)),
           objectLocation: S.optional(__S(674, __c21, 2)),
         }),
@@ -6486,7 +6487,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           objectVersion: S.optional(S.String),
-          objectSizeBytes: S.optional(S.String),
+          objectSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DiffVersionResponse" });
     case 11:
@@ -6495,7 +6496,7 @@ function __c21(j: number): any {
           hashVerified: S.optional(S.Boolean),
           diffDownloadResponse: S.optional(__S(675, __c21, 3)),
           blobstore2Info: S.optional(__S(672, __c21, 0)),
-          length: S.optional(S.String),
+          length: S.optional(S.BigInt.pipe(T.BigIntString())),
           hash: S.optional(S.String),
           contentTypeInfo: S.optional(__S(676, __c21, 4)),
           filename: S.optional(S.String),
@@ -6505,7 +6506,7 @@ function __c21(j: number): any {
           objectId: S.optional(__S(673, __c21, 1)),
           diffChecksumsResponse: S.optional(__S(678, __c21, 6)),
           inline: S.optional(S.String),
-          timestamp: S.optional(S.String),
+          timestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
           sha256Hash: S.optional(S.String),
           path: S.optional(S.String),
           md5Hash: S.optional(S.String),
@@ -6669,7 +6670,7 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          resourceId: S.String.pipe(T.Label()),
+          resourceId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6688,7 +6689,7 @@ function __c31(j: number): any {
           phone: S.optional(S.String),
           name: S.optional(S.String),
           email: S.optional(S.String),
-          alertsEmails: S.optional(__S(1632, __c51, 0)),
+          alertsEmails: S.optional(__S(2592, __c81, 0)),
         }),
       ).annotate({ identifier: "IssuerContactInfo" });
     case 1:
@@ -6704,7 +6705,7 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           authenticationKeys: S.optional(__S(994, __c31, 2)),
-          smartTapMerchantId: S.optional(S.String),
+          smartTapMerchantId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SmartTapMerchantData" });
     case 4:
@@ -6713,7 +6714,7 @@ function __c31(j: number): any {
           name: S.optional(S.String),
           contactInfo: S.optional(__S(992, __c31, 0)),
           callbackOptions: S.optional(__S(1536, __c48, 0)),
-          issuerId: S.optional(S.String),
+          issuerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           smartTapMerchantData: S.optional(__S(995, __c31, 3)),
           homepageUrl: S.optional(S.String),
         }),
@@ -6794,7 +6795,7 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          resourceId: S.String.pipe(T.Label()),
+          resourceId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6819,7 +6820,7 @@ function __c37(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          issuerId: S.optional(S.String),
+          issuerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           permissions: S.optional(__S(1185, __c37, 1)),
         }),
       ).annotate({ identifier: "Permissions" });
@@ -6883,7 +6884,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2562, __c80, 2),
+          __S(2530, __c79, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6985,8 +6986,8 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          address: S.optional(__S(1666, __c52, 2)),
-          name: S.optional(__S(1666, __c52, 2)),
+          address: S.optional(__S(1634, __c51, 2)),
+          name: S.optional(__S(1634, __c51, 2)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventVenue" });
@@ -6997,58 +6998,58 @@ function __c46(j: number): any {
           end: S.optional(S.String),
           kind: S.optional(S.String),
           doorsOpenLabel: S.optional(S.String),
-          customDoorsOpenLabel: S.optional(__S(1666, __c52, 2)),
+          customDoorsOpenLabel: S.optional(__S(1634, __c51, 2)),
           start: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventDateTime" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          customRowLabel: S.optional(__S(1666, __c52, 2)),
+          customRowLabel: S.optional(__S(1634, __c51, 2)),
           classTemplateInfo: S.optional(__S(1584, __c49, 16)),
           enableSmartTap: S.optional(S.Boolean),
-          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
-          customSeatLabel: S.optional(__S(1666, __c52, 2)),
+          valueAddedModuleData: S.optional(__S(1642, __c51, 10)),
+          customSeatLabel: S.optional(__S(1634, __c51, 2)),
           review: S.optional(__S(1504, __c47, 0)),
           venue: S.optional(__S(1472, __c46, 0)),
           countryCode: S.optional(S.String),
           seatLabel: S.optional(S.String),
-          eventName: S.optional(__S(1666, __c52, 2)),
-          imageModulesData: S.optional(__S(1676, __c52, 12)),
+          eventName: S.optional(__S(1634, __c51, 2)),
+          imageModulesData: S.optional(__S(1644, __c51, 12)),
           id: S.optional(S.String),
           eventId: S.optional(S.String),
           gateLabel: S.optional(S.String),
-          linksModuleData: S.optional(__S(1679, __c52, 15)),
+          linksModuleData: S.optional(__S(1647, __c51, 15)),
           kind: S.optional(S.String),
           infoModuleData: S.optional(__S(1509, __c47, 5)),
           rowLabel: S.optional(S.String),
-          customGateLabel: S.optional(__S(1666, __c52, 2)),
+          customGateLabel: S.optional(__S(1634, __c51, 2)),
           callbackOptions: S.optional(__S(1536, __c48, 0)),
           dateTime: S.optional(__S(1473, __c46, 1)),
           viewUnlockRequirement: S.optional(S.String),
-          version: S.optional(S.String),
-          appLinkData: S.optional(__S(1682, __c52, 18)),
-          finePrint: S.optional(__S(1666, __c52, 2)),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
+          appLinkData: S.optional(__S(1650, __c51, 18)),
+          finePrint: S.optional(__S(1634, __c51, 2)),
           securityAnimation: S.optional(__S(1585, __c49, 17)),
           confirmationCodeLabel: S.optional(S.String),
-          customConfirmationCodeLabel: S.optional(__S(1666, __c52, 2)),
+          customConfirmationCodeLabel: S.optional(__S(1634, __c51, 2)),
           notifyPreference: S.optional(S.String),
-          heroImage: S.optional(__S(1672, __c52, 8)),
+          heroImage: S.optional(__S(1640, __c51, 8)),
           allowMultipleUsersPerObject: S.optional(S.Boolean),
-          redemptionIssuers: S.optional(__S(1632, __c51, 0)),
-          wideLogo: S.optional(__S(1672, __c52, 8)),
-          merchantLocations: S.optional(__S(1684, __c52, 20)),
+          redemptionIssuers: S.optional(__S(1586, __c49, 18)),
+          wideLogo: S.optional(__S(1640, __c51, 8)),
+          merchantLocations: S.optional(__S(1652, __c51, 20)),
           multipleDevicesAndHoldersAllowedStatus: S.optional(S.String),
-          wordMark: S.optional(__S(1672, __c52, 8)),
-          homepageUri: S.optional(__S(1677, __c52, 13)),
-          messages: S.optional(__S(1685, __c52, 21)),
-          logo: S.optional(__S(1672, __c52, 8)),
+          wordMark: S.optional(__S(1640, __c51, 8)),
+          homepageUri: S.optional(__S(1645, __c51, 13)),
+          messages: S.optional(__S(1653, __c51, 21)),
+          logo: S.optional(__S(1640, __c51, 8)),
           hexBackgroundColor: S.optional(S.String),
           issuerName: S.optional(S.String),
           locations: S.optional(__S(1511, __c47, 7)),
-          textModulesData: S.optional(__S(1687, __c52, 23)),
-          customSectionLabel: S.optional(__S(1666, __c52, 2)),
-          localizedIssuerName: S.optional(__S(1666, __c52, 2)),
+          textModulesData: S.optional(__S(1655, __c51, 23)),
+          customSectionLabel: S.optional(__S(1634, __c51, 2)),
+          localizedIssuerName: S.optional(__S(1634, __c51, 2)),
           sectionLabel: S.optional(S.String),
           reviewStatus: S.optional(S.String),
         }),
@@ -7066,10 +7067,10 @@ function __c47(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          localizedValue: S.optional(__S(1666, __c52, 2)),
+          localizedValue: S.optional(__S(1634, __c51, 2)),
           label: S.optional(S.String),
           value: S.optional(S.String),
-          localizedLabel: S.optional(__S(1666, __c52, 2)),
+          localizedLabel: S.optional(__S(1634, __c51, 2)),
         }),
       ).annotate({ identifier: "LabelValue" });
     case 2:
@@ -7226,6 +7227,8 @@ function __c49(j: number): any {
           animationType: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecurityAnimation" });
+    case 18:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
   }
 }
 function __c50(j: number): any {
@@ -7233,18 +7236,12 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(__S(1669, __c52, 5)),
+          message: S.optional(__S(1637, __c51, 5)),
         }),
       ).annotate({ identifier: "AddMessageRequest" });
   }
 }
 function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7255,13 +7252,13 @@ function __c52(j: number): any {
         }),
       ).annotate({ identifier: "TranslatedString" });
     case 1:
-      return S.Array(__S(1664, __c52, 0));
+      return S.Array(__S(1632, __c51, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          defaultValue: S.optional(__S(1664, __c52, 0)),
-          translatedValues: S.optional(__S(1665, __c52, 1)),
+          defaultValue: S.optional(__S(1632, __c51, 0)),
+          translatedValues: S.optional(__S(1633, __c51, 1)),
         }),
       ).annotate({ identifier: "LocalizedString" });
     case 3:
@@ -7274,19 +7271,19 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          end: S.optional(__S(1667, __c52, 3)),
-          start: S.optional(__S(1667, __c52, 3)),
+          end: S.optional(__S(1635, __c51, 3)),
+          start: S.optional(__S(1635, __c51, 3)),
         }),
       ).annotate({ identifier: "TimeInterval" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           messageType: S.optional(S.String),
-          localizedBody: S.optional(__S(1666, __c52, 2)),
-          displayInterval: S.optional(__S(1668, __c52, 4)),
+          localizedBody: S.optional(__S(1634, __c51, 2)),
+          displayInterval: S.optional(__S(1636, __c51, 4)),
           header: S.optional(S.String),
           body: S.optional(S.String),
-          localizedHeader: S.optional(__S(1666, __c52, 2)),
+          localizedHeader: S.optional(__S(1634, __c51, 2)),
           id: S.optional(S.String),
           kind: S.optional(S.String),
         }),
@@ -7294,13 +7291,13 @@ function __c52(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          displayInterval: S.optional(__S(1668, __c52, 4)),
+          displayInterval: S.optional(__S(1636, __c51, 4)),
         }),
       ).annotate({ identifier: "ModuleViewConstraints" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          localizedDescription: S.optional(__S(1666, __c52, 2)),
+          localizedDescription: S.optional(__S(1634, __c51, 2)),
           description: S.optional(S.String),
           uri: S.optional(S.String),
         }),
@@ -7308,75 +7305,75 @@ function __c52(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          sourceUri: S.optional(__S(1671, __c52, 7)),
+          sourceUri: S.optional(__S(1639, __c51, 7)),
           privateImageId: S.optional(S.String),
           kind: S.optional(S.String),
-          contentDescription: S.optional(__S(1666, __c52, 2)),
+          contentDescription: S.optional(__S(1634, __c51, 2)),
         }),
       ).annotate({ identifier: "Image" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           uri: S.optional(S.String),
-          viewConstraints: S.optional(__S(1670, __c52, 6)),
+          viewConstraints: S.optional(__S(1638, __c51, 6)),
           sortIndex: S.optional(S.Number),
-          body: S.optional(__S(1666, __c52, 2)),
-          image: S.optional(__S(1672, __c52, 8)),
-          header: S.optional(__S(1666, __c52, 2)),
+          body: S.optional(__S(1634, __c51, 2)),
+          image: S.optional(__S(1640, __c51, 8)),
+          header: S.optional(__S(1634, __c51, 2)),
         }),
       ).annotate({ identifier: "ValueAddedModuleData" });
     case 10:
-      return S.Array(__S(1673, __c52, 9));
+      return S.Array(__S(1641, __c51, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          mainImage: S.optional(__S(1672, __c52, 8)),
+          mainImage: S.optional(__S(1640, __c51, 8)),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImageModuleData" });
     case 12:
-      return S.Array(__S(1675, __c52, 11));
+      return S.Array(__S(1643, __c51, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
           uri: S.optional(S.String),
-          localizedDescription: S.optional(__S(1666, __c52, 2)),
+          localizedDescription: S.optional(__S(1634, __c51, 2)),
           kind: S.optional(S.String),
           description: S.optional(S.String),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "Uri" });
     case 14:
-      return S.Array(__S(1677, __c52, 13));
+      return S.Array(__S(1645, __c51, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          uris: S.optional(__S(1678, __c52, 14)),
+          uris: S.optional(__S(1646, __c51, 14)),
         }),
       ).annotate({ identifier: "LinksModuleData" });
     case 16:
       return S.suspend(() =>
         S.Struct({
           packageName: S.optional(S.String),
-          targetUri: S.optional(__S(1677, __c52, 13)),
+          targetUri: S.optional(__S(1645, __c51, 13)),
         }),
       ).annotate({ identifier: "AppLinkDataAppLinkInfoAppTarget" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          appLogoImage: S.optional(__S(1672, __c52, 8)),
-          description: S.optional(__S(1666, __c52, 2)),
-          title: S.optional(__S(1666, __c52, 2)),
-          appTarget: S.optional(__S(1680, __c52, 16)),
+          appLogoImage: S.optional(__S(1640, __c51, 8)),
+          description: S.optional(__S(1634, __c51, 2)),
+          title: S.optional(__S(1634, __c51, 2)),
+          appTarget: S.optional(__S(1648, __c51, 16)),
         }),
       ).annotate({ identifier: "AppLinkDataAppLinkInfo" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          iosAppLinkInfo: S.optional(__S(1681, __c52, 17)),
-          displayText: S.optional(__S(1666, __c52, 2)),
-          androidAppLinkInfo: S.optional(__S(1681, __c52, 17)),
-          webAppLinkInfo: S.optional(__S(1681, __c52, 17)),
+          iosAppLinkInfo: S.optional(__S(1649, __c51, 17)),
+          displayText: S.optional(__S(1634, __c51, 2)),
+          androidAppLinkInfo: S.optional(__S(1649, __c51, 17)),
+          webAppLinkInfo: S.optional(__S(1649, __c51, 17)),
         }),
       ).annotate({ identifier: "AppLinkData" });
     case 19:
@@ -7387,24 +7384,24 @@ function __c52(j: number): any {
         }),
       ).annotate({ identifier: "MerchantLocation" });
     case 20:
-      return S.Array(__S(1683, __c52, 19));
+      return S.Array(__S(1651, __c51, 19));
     case 21:
-      return S.Array(__S(1669, __c52, 5));
+      return S.Array(__S(1637, __c51, 5));
     case 22:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           body: S.optional(S.String),
-          localizedBody: S.optional(__S(1666, __c52, 2)),
+          localizedBody: S.optional(__S(1634, __c51, 2)),
           header: S.optional(S.String),
-          localizedHeader: S.optional(__S(1666, __c52, 2)),
+          localizedHeader: S.optional(__S(1634, __c51, 2)),
         }),
       ).annotate({ identifier: "TextModuleData" });
     case 23:
-      return S.Array(__S(1686, __c52, 22));
+      return S.Array(__S(1654, __c51, 22));
   }
 }
-function __c53(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7423,7 +7420,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "InsertGenericobjectRequest" });
   }
 }
-function __c54(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7442,7 +7439,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "InsertGiftcardclassRequest" });
   }
 }
-function __c55(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7461,7 +7458,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "InsertGiftcardobjectRequest" });
   }
 }
-function __c56(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7480,12 +7477,12 @@ function __c56(j: number): any {
       ).annotate({ identifier: "InsertIssuerRequest" });
   }
 }
-function __c57(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1856, __c58, 0),
+          __S(1824, __c57, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7500,32 +7497,32 @@ function __c57(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          eventTicketClasses: S.optional(__S(1888, __c59, 0)),
-          flightClasses: S.optional(__S(1952, __c61, 0)),
-          offerObjects: S.optional(__S(2240, __c70, 0)),
-          genericClasses: S.optional(__S(2016, __c63, 0)),
-          offerClasses: S.optional(__S(2208, __c69, 0)),
-          flightObjects: S.optional(__S(1984, __c62, 0)),
-          transitObjects: S.optional(__S(2304, __c72, 0)),
-          giftCardClasses: S.optional(__S(2080, __c65, 0)),
-          transitClasses: S.optional(__S(2272, __c71, 0)),
-          giftCardObjects: S.optional(__S(2112, __c66, 0)),
-          loyaltyObjects: S.optional(__S(2176, __c68, 0)),
-          genericObjects: S.optional(__S(2048, __c64, 0)),
-          loyaltyClasses: S.optional(__S(2144, __c67, 0)),
-          eventTicketObjects: S.optional(__S(1920, __c60, 0)),
+          eventTicketClasses: S.optional(__S(1856, __c58, 0)),
+          flightClasses: S.optional(__S(1920, __c60, 0)),
+          offerObjects: S.optional(__S(2208, __c69, 0)),
+          genericClasses: S.optional(__S(1984, __c62, 0)),
+          offerClasses: S.optional(__S(2176, __c68, 0)),
+          flightObjects: S.optional(__S(1952, __c61, 0)),
+          transitObjects: S.optional(__S(2272, __c71, 0)),
+          giftCardClasses: S.optional(__S(2048, __c64, 0)),
+          transitClasses: S.optional(__S(2240, __c70, 0)),
+          giftCardObjects: S.optional(__S(2080, __c65, 0)),
+          loyaltyObjects: S.optional(__S(2144, __c67, 0)),
+          genericObjects: S.optional(__S(2016, __c63, 0)),
+          loyaltyClasses: S.optional(__S(2112, __c66, 0)),
+          eventTicketObjects: S.optional(__S(1888, __c59, 0)),
         }),
       ).annotate({ identifier: "Resources" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           saveUri: S.optional(S.String),
-          resources: S.optional(__S(1825, __c57, 1)),
+          resources: S.optional(__S(1793, __c56, 1)),
         }),
       ).annotate({ identifier: "JwtInsertResponse" });
   }
 }
-function __c58(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7535,91 +7532,91 @@ function __c58(j: number): any {
       ).annotate({ identifier: "JwtResource" });
   }
 }
-function __c59(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(1474, __c46, 2));
   }
 }
-function __c60(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2562, __c80, 2));
+      return S.Array(__S(2530, __c79, 2));
   }
 }
-function __c61(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(3044, __c95, 4));
   }
 }
-function __c62(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(3459, __c108, 3));
   }
 }
-function __c63(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(3840, __c120, 0));
   }
 }
-function __c64(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(4258, __c133, 2));
   }
 }
-function __c65(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(32, __c1, 0));
   }
 }
-function __c66(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(224, __c7, 0));
   }
 }
-function __c67(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(291, __c9, 3));
   }
 }
-function __c68(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(354, __c11, 2));
   }
 }
-function __c69(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(416, __c13, 0));
   }
 }
-function __c70(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(480, __c15, 0));
   }
 }
-function __c71(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(545, __c17, 1));
   }
 }
-function __c72(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(617, __c19, 9));
   }
 }
-function __c73(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7638,7 +7635,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "InsertLoyaltyclassRequest" });
   }
 }
-function __c74(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7657,7 +7654,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "InsertLoyaltyobjectRequest" });
   }
 }
-function __c75(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7676,7 +7673,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "InsertOfferclassRequest" });
   }
 }
-function __c76(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7695,7 +7692,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "InsertOfferobjectRequest" });
   }
 }
-function __c77(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7706,27 +7703,27 @@ function __c77(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          signUpInfo: S.optional(__S(2464, __c77, 0)),
+          signUpInfo: S.optional(__S(2432, __c76, 0)),
           action: S.optional(S.String),
           url: S.optional(S.String),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "IssuerToUserInfo" });
     case 2:
-      return S.Array(__S(2465, __c77, 1));
+      return S.Array(__S(2433, __c76, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          infos: S.optional(__S(2466, __c77, 2)),
-          merchantId: S.optional(S.String),
+          infos: S.optional(__S(2434, __c76, 2)),
+          merchantId: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "SmartTap" });
     case 4:
       return S.suspend(() =>
         S.Extend(
-          __S(2467, __c77, 3),
+          __S(2435, __c76, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7740,7 +7737,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "InsertSmarttapRequest" });
   }
 }
-function __c78(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7761,24 +7758,24 @@ function __c78(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resource: S.optional(__S(2562, __c80, 2)),
+          resource: S.optional(__S(2530, __c79, 2)),
         }),
       ).annotate({ identifier: "EventTicketObjectAddMessageResponse" });
   }
 }
-function __c79(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          micros: S.optional(S.String),
+          micros: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
           currencyCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Money" });
   }
 }
-function __c80(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7790,54 +7787,60 @@ function __c80(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          seat: S.optional(__S(1666, __c52, 2)),
-          row: S.optional(__S(1666, __c52, 2)),
+          seat: S.optional(__S(1634, __c51, 2)),
+          row: S.optional(__S(1634, __c51, 2)),
           kind: S.optional(S.String),
-          gate: S.optional(__S(1666, __c52, 2)),
-          section: S.optional(__S(1666, __c52, 2)),
+          gate: S.optional(__S(1634, __c51, 2)),
+          section: S.optional(__S(1634, __c51, 2)),
         }),
       ).annotate({ identifier: "EventSeat" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          textModulesData: S.optional(__S(1687, __c52, 23)),
+          textModulesData: S.optional(__S(1655, __c51, 23)),
           notifyPreference: S.optional(S.String),
           hexBackgroundColor: S.optional(S.String),
-          linkedObjectIds: S.optional(__S(1632, __c51, 0)),
+          linkedObjectIds: S.optional(__S(2592, __c81, 0)),
           infoModuleData: S.optional(__S(1509, __c47, 5)),
-          linkedOfferIds: S.optional(__S(1632, __c51, 0)),
+          linkedOfferIds: S.optional(__S(2592, __c81, 0)),
           barcode: S.optional(__S(2624, __c82, 0)),
           hasLinkedDevice: S.optional(S.Boolean),
           ticketNumber: S.optional(S.String),
           kind: S.optional(S.String),
           rotatingBarcode: S.optional(__S(2629, __c82, 5)),
-          reservationInfo: S.optional(__S(2560, __c80, 0)),
+          reservationInfo: S.optional(__S(2528, __c79, 0)),
           id: S.optional(S.String),
           classReference: S.optional(__S(1474, __c46, 2)),
-          merchantLocations: S.optional(__S(1684, __c52, 20)),
-          ticketType: S.optional(__S(1666, __c52, 2)),
+          merchantLocations: S.optional(__S(1652, __c51, 20)),
+          ticketType: S.optional(__S(1634, __c51, 2)),
           state: S.optional(S.String),
-          version: S.optional(S.String),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
           saveRestrictions: S.optional(__S(2630, __c82, 6)),
-          heroImage: S.optional(__S(1672, __c52, 8)),
-          seatInfo: S.optional(__S(2561, __c80, 1)),
+          heroImage: S.optional(__S(1640, __c51, 8)),
+          seatInfo: S.optional(__S(2529, __c79, 1)),
           disableExpirationNotification: S.optional(S.Boolean),
           classId: S.optional(S.String),
-          imageModulesData: S.optional(__S(1676, __c52, 12)),
-          linksModuleData: S.optional(__S(1679, __c52, 15)),
+          imageModulesData: S.optional(__S(1644, __c51, 12)),
+          linksModuleData: S.optional(__S(1647, __c51, 15)),
           groupingInfo: S.optional(__S(2631, __c82, 7)),
-          appLinkData: S.optional(__S(1682, __c52, 18)),
-          messages: S.optional(__S(1685, __c52, 21)),
-          validTimeInterval: S.optional(__S(1668, __c52, 4)),
+          appLinkData: S.optional(__S(1650, __c51, 18)),
+          messages: S.optional(__S(1653, __c51, 21)),
+          validTimeInterval: S.optional(__S(1636, __c51, 4)),
           hasUsers: S.optional(S.Boolean),
-          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
-          faceValue: S.optional(__S(2528, __c79, 0)),
+          valueAddedModuleData: S.optional(__S(1642, __c51, 10)),
+          faceValue: S.optional(__S(2496, __c78, 0)),
           locations: S.optional(__S(1511, __c47, 7)),
           passConstraints: S.optional(__S(2632, __c82, 8)),
           ticketHolderName: S.optional(S.String),
           smartTapRedemptionValue: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventTicketObject" });
+  }
+}
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
   }
 }
 function __c81(j: number): any {
@@ -7856,7 +7859,7 @@ function __c82(j: number): any {
           type: S.optional(S.String),
           kind: S.optional(S.String),
           renderEncoding: S.optional(S.String),
-          showCodeText: S.optional(__S(1666, __c52, 2)),
+          showCodeText: S.optional(__S(1634, __c51, 2)),
         }),
       ).annotate({ identifier: "Barcode" });
     case 1:
@@ -7873,15 +7876,15 @@ function __c82(j: number): any {
         S.Struct({
           parameters: S.optional(__S(2626, __c82, 2)),
           algorithm: S.optional(S.String),
-          periodMillis: S.optional(S.String),
+          periodMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RotatingBarcodeTotpDetails" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          periodMillis: S.optional(S.String),
+          periodMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           startDateTime: S.optional(S.String),
-          values: S.optional(__S(1632, __c51, 0)),
+          values: S.optional(__S(2592, __c81, 0)),
         }),
       ).annotate({ identifier: "RotatingBarcodeValues" });
     case 5:
@@ -7889,7 +7892,7 @@ function __c82(j: number): any {
         S.Struct({
           valuePattern: S.optional(S.String),
           alternateText: S.optional(S.String),
-          showCodeText: S.optional(__S(1666, __c52, 2)),
+          showCodeText: S.optional(__S(1634, __c51, 2)),
           type: S.optional(S.String),
           totpDetails: S.optional(__S(2627, __c82, 3)),
           initialRotatingBarcodeValues: S.optional(__S(2628, __c82, 4)),
@@ -7913,7 +7916,7 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           screenshotEligibility: S.optional(S.String),
-          nfcConstraint: S.optional(__S(2592, __c81, 0)),
+          nfcConstraint: S.optional(__S(2560, __c80, 0)),
         }),
       ).annotate({ identifier: "PassConstraints" });
   }
@@ -7963,7 +7966,7 @@ function __c85(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
-          issuerId: S.optional(S.String.pipe(T.Query())),
+          issuerId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -7977,7 +7980,7 @@ function __c85(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pagination: S.optional(__S(2752, __c86, 0)),
-          resources: S.optional(__S(1888, __c59, 0)),
+          resources: S.optional(__S(1856, __c58, 0)),
         }),
       ).annotate({ identifier: "EventTicketClassListResponse" });
   }
@@ -8015,7 +8018,7 @@ function __c87(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pagination: S.optional(__S(2752, __c86, 0)),
-          resources: S.optional(__S(1920, __c60, 0)),
+          resources: S.optional(__S(1888, __c59, 0)),
         }),
       ).annotate({ identifier: "EventTicketObjectListResponse" });
   }
@@ -8026,7 +8029,7 @@ function __c88(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          issuerId: S.optional(S.String.pipe(T.Query())),
+          issuerId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -8040,7 +8043,7 @@ function __c88(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(1952, __c61, 0)),
+          resources: S.optional(__S(1920, __c60, 0)),
           pagination: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "FlightClassListResponse" });
@@ -8066,7 +8069,7 @@ function __c89(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(1984, __c62, 0)),
+          resources: S.optional(__S(1952, __c61, 0)),
           pagination: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "FlightObjectListResponse" });
@@ -8078,7 +8081,7 @@ function __c90(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          issuerId: S.optional(S.String.pipe(T.Query())),
+          issuerId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -8092,7 +8095,7 @@ function __c90(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(2016, __c63, 0)),
+          resources: S.optional(__S(1984, __c62, 0)),
           pagination: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "GenericClassListResponse" });
@@ -8118,7 +8121,7 @@ function __c91(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(2048, __c64, 0)),
+          resources: S.optional(__S(2016, __c63, 0)),
           pagination: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "GenericObjectListResponse" });
@@ -8130,7 +8133,7 @@ function __c92(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          issuerId: S.optional(S.String.pipe(T.Query())),
+          issuerId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -8144,7 +8147,7 @@ function __c92(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(2080, __c65, 0)),
+          resources: S.optional(__S(2048, __c64, 0)),
           pagination: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "GiftCardClassListResponse" });
@@ -8171,7 +8174,7 @@ function __c93(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pagination: S.optional(__S(2752, __c86, 0)),
-          resources: S.optional(__S(2112, __c66, 0)),
+          resources: S.optional(__S(2080, __c65, 0)),
         }),
       ).annotate({ identifier: "GiftCardObjectListResponse" });
   }
@@ -8208,7 +8211,7 @@ function __c95(j: number): any {
       return S.suspend(() =>
         S.Struct({
           terminal: S.optional(S.String),
-          airportNameOverride: S.optional(__S(1666, __c52, 2)),
+          airportNameOverride: S.optional(__S(1634, __c51, 2)),
           kind: S.optional(S.String),
           gate: S.optional(S.String),
           airportIataCode: S.optional(S.String),
@@ -8228,10 +8231,10 @@ function __c95(j: number): any {
           kind: S.optional(S.String),
           carrierIataCode: S.optional(S.String),
           carrierIcaoCode: S.optional(S.String),
-          airlineAllianceLogo: S.optional(__S(1672, __c52, 8)),
-          airlineName: S.optional(__S(1666, __c52, 2)),
-          wideAirlineLogo: S.optional(__S(1672, __c52, 8)),
-          airlineLogo: S.optional(__S(1672, __c52, 8)),
+          airlineAllianceLogo: S.optional(__S(1640, __c51, 8)),
+          airlineName: S.optional(__S(1634, __c51, 2)),
+          wideAirlineLogo: S.optional(__S(1640, __c51, 8)),
+          airlineLogo: S.optional(__S(1640, __c51, 8)),
         }),
       ).annotate({ identifier: "FlightCarrier" });
     case 3:
@@ -8254,31 +8257,31 @@ function __c95(j: number): any {
           callbackOptions: S.optional(__S(1536, __c48, 0)),
           infoModuleData: S.optional(__S(1509, __c47, 5)),
           kind: S.optional(S.String),
-          homepageUri: S.optional(__S(1677, __c52, 13)),
+          homepageUri: S.optional(__S(1645, __c51, 13)),
           localScheduledArrivalDateTime: S.optional(S.String),
-          heroImage: S.optional(__S(1672, __c52, 8)),
-          linksModuleData: S.optional(__S(1679, __c52, 15)),
+          heroImage: S.optional(__S(1640, __c51, 8)),
+          linksModuleData: S.optional(__S(1647, __c51, 15)),
           securityAnimation: S.optional(__S(1585, __c49, 17)),
-          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+          valueAddedModuleData: S.optional(__S(1642, __c51, 10)),
           allowMultipleUsersPerObject: S.optional(S.Boolean),
           enableSmartTap: S.optional(S.Boolean),
           viewUnlockRequirement: S.optional(S.String),
           id: S.optional(S.String),
-          redemptionIssuers: S.optional(__S(1632, __c51, 0)),
+          redemptionIssuers: S.optional(__S(1586, __c49, 18)),
           destination: S.optional(__S(3040, __c95, 0)),
-          appLinkData: S.optional(__S(1682, __c52, 18)),
-          imageModulesData: S.optional(__S(1676, __c52, 12)),
+          appLinkData: S.optional(__S(1650, __c51, 18)),
+          imageModulesData: S.optional(__S(1644, __c51, 12)),
           locations: S.optional(__S(1511, __c47, 7)),
           flightStatus: S.optional(S.String),
-          merchantLocations: S.optional(__S(1684, __c52, 20)),
+          merchantLocations: S.optional(__S(1652, __c51, 20)),
           localBoardingDateTime: S.optional(S.String),
           boardingAndSeatingPolicy: S.optional(__S(3041, __c95, 1)),
           review: S.optional(__S(1504, __c47, 0)),
           localScheduledDepartureDateTime: S.optional(S.String),
           origin: S.optional(__S(3040, __c95, 0)),
-          textModulesData: S.optional(__S(1687, __c52, 23)),
+          textModulesData: S.optional(__S(1655, __c51, 23)),
           localGateClosingDateTime: S.optional(S.String),
-          localizedIssuerName: S.optional(__S(1666, __c52, 2)),
+          localizedIssuerName: S.optional(__S(1634, __c51, 2)),
           hexBackgroundColor: S.optional(S.String),
           languageOverride: S.optional(S.String),
           flightHeader: S.optional(__S(3043, __c95, 3)),
@@ -8286,10 +8289,10 @@ function __c95(j: number): any {
           classTemplateInfo: S.optional(__S(1584, __c49, 16)),
           notifyPreference: S.optional(S.String),
           reviewStatus: S.optional(S.String),
-          messages: S.optional(__S(1685, __c52, 21)),
+          messages: S.optional(__S(1653, __c51, 21)),
           localEstimatedOrActualArrivalDateTime: S.optional(S.String),
-          wordMark: S.optional(__S(1672, __c52, 8)),
-          version: S.optional(S.String),
+          wordMark: S.optional(__S(1640, __c51, 8)),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "FlightClass" });
   }
@@ -8324,7 +8327,7 @@ function __c97(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          issuerId: S.optional(S.String.pipe(T.Query())),
+          issuerId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -8338,7 +8341,7 @@ function __c97(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(2144, __c67, 0)),
+          resources: S.optional(__S(2112, __c66, 0)),
           pagination: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "LoyaltyClassListResponse" });
@@ -8364,7 +8367,7 @@ function __c98(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(2176, __c68, 0)),
+          resources: S.optional(__S(2144, __c67, 0)),
           pagination: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "LoyaltyObjectListResponse" });
@@ -8376,7 +8379,7 @@ function __c99(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          issuerId: S.optional(S.String.pipe(T.Query())),
+          issuerId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -8391,7 +8394,7 @@ function __c99(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pagination: S.optional(__S(2752, __c86, 0)),
-          resources: S.optional(__S(2208, __c69, 0)),
+          resources: S.optional(__S(2176, __c68, 0)),
         }),
       ).annotate({ identifier: "OfferClassListResponse" });
   }
@@ -8416,7 +8419,7 @@ function __c100(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(2240, __c70, 0)),
+          resources: S.optional(__S(2208, __c69, 0)),
           pagination: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "OfferObjectListResponse" });
@@ -8429,7 +8432,7 @@ function __c101(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
-          issuerId: S.optional(S.String.pipe(T.Query())),
+          issuerId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8443,7 +8446,7 @@ function __c101(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pagination: S.optional(__S(2752, __c86, 0)),
-          resources: S.optional(__S(2272, __c71, 0)),
+          resources: S.optional(__S(2240, __c70, 0)),
         }),
       ).annotate({ identifier: "TransitClassListResponse" });
   }
@@ -8469,7 +8472,7 @@ function __c102(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pagination: S.optional(__S(2752, __c86, 0)),
-          resources: S.optional(__S(2304, __c72, 0)),
+          resources: S.optional(__S(2272, __c71, 0)),
         }),
       ).annotate({ identifier: "TransitObjectListResponse" });
   }
@@ -8499,8 +8502,8 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          removeLinkedOfferObjectIds: S.optional(__S(1632, __c51, 0)),
-          addLinkedOfferObjectIds: S.optional(__S(1632, __c51, 0)),
+          removeLinkedOfferObjectIds: S.optional(__S(2592, __c81, 0)),
+          addLinkedOfferObjectIds: S.optional(__S(2592, __c81, 0)),
         }),
       ).annotate({ identifier: "ModifyLinkedOfferObjects" });
     case 1:
@@ -8584,19 +8587,19 @@ function __c108(j: number): any {
         S.Struct({
           seatNumber: S.optional(S.String),
           sequenceNumber: S.optional(S.String),
-          boardingPrivilegeImage: S.optional(__S(1672, __c52, 8)),
+          boardingPrivilegeImage: S.optional(__S(1640, __c51, 8)),
           boardingPosition: S.optional(S.String),
           seatClass: S.optional(S.String),
           kind: S.optional(S.String),
           boardingGroup: S.optional(S.String),
           boardingDoor: S.optional(S.String),
-          seatAssignment: S.optional(__S(1666, __c52, 2)),
+          seatAssignment: S.optional(__S(1634, __c51, 2)),
         }),
       ).annotate({ identifier: "BoardingAndSeatingInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          frequentFlyerProgramName: S.optional(__S(1666, __c52, 2)),
+          frequentFlyerProgramName: S.optional(__S(1634, __c51, 2)),
           frequentFlyerNumber: S.optional(S.String),
           kind: S.optional(S.String),
         }),
@@ -8613,38 +8616,38 @@ function __c108(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          linksModuleData: S.optional(__S(1679, __c52, 15)),
+          linksModuleData: S.optional(__S(1647, __c51, 15)),
           disableExpirationNotification: S.optional(S.Boolean),
-          messages: S.optional(__S(1685, __c52, 21)),
+          messages: S.optional(__S(1653, __c51, 21)),
           boardingAndSeatingInfo: S.optional(__S(3456, __c108, 0)),
           notifyPreference: S.optional(S.String),
           hasUsers: S.optional(S.Boolean),
           state: S.optional(S.String),
-          version: S.optional(S.String),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
           passConstraints: S.optional(__S(2632, __c82, 8)),
           classId: S.optional(S.String),
-          validTimeInterval: S.optional(__S(1668, __c52, 4)),
+          validTimeInterval: S.optional(__S(1636, __c51, 4)),
           hexBackgroundColor: S.optional(S.String),
           barcode: S.optional(__S(2624, __c82, 0)),
           passengerName: S.optional(S.String),
-          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
-          appLinkData: S.optional(__S(1682, __c52, 18)),
+          valueAddedModuleData: S.optional(__S(1642, __c51, 10)),
+          appLinkData: S.optional(__S(1650, __c51, 18)),
           groupingInfo: S.optional(__S(2631, __c82, 7)),
-          linkedObjectIds: S.optional(__S(1632, __c51, 0)),
+          linkedObjectIds: S.optional(__S(2592, __c81, 0)),
           kind: S.optional(S.String),
           locations: S.optional(__S(1511, __c47, 7)),
-          textModulesData: S.optional(__S(1687, __c52, 23)),
+          textModulesData: S.optional(__S(1655, __c51, 23)),
           classReference: S.optional(__S(3044, __c95, 4)),
           smartTapRedemptionValue: S.optional(S.String),
           id: S.optional(S.String),
           saveRestrictions: S.optional(__S(2630, __c82, 6)),
           reservationInfo: S.optional(__S(3458, __c108, 2)),
-          heroImage: S.optional(__S(1672, __c52, 8)),
+          heroImage: S.optional(__S(1640, __c51, 8)),
           rotatingBarcode: S.optional(__S(2629, __c82, 5)),
           infoModuleData: S.optional(__S(1509, __c47, 5)),
-          securityProgramLogo: S.optional(__S(1672, __c52, 8)),
-          merchantLocations: S.optional(__S(1684, __c52, 20)),
-          imageModulesData: S.optional(__S(1676, __c52, 12)),
+          securityProgramLogo: S.optional(__S(1640, __c51, 8)),
+          merchantLocations: S.optional(__S(1652, __c51, 20)),
+          imageModulesData: S.optional(__S(1644, __c51, 12)),
           hasLinkedDevice: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "FlightObject" });
@@ -8655,7 +8658,7 @@ function __c109(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2562, __c80, 2),
+          __S(2530, __c79, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8798,7 +8801,7 @@ function __c116(j: number): any {
           __S(996, __c31, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            resourceId: S.String.pipe(T.Label()),
+            resourceId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -8884,18 +8887,18 @@ function __c120(j: number): any {
           multipleDevicesAndHoldersAllowedStatus: S.optional(S.String),
           securityAnimation: S.optional(__S(1585, __c49, 17)),
           viewUnlockRequirement: S.optional(S.String),
-          messages: S.optional(__S(1685, __c52, 21)),
+          messages: S.optional(__S(1653, __c51, 21)),
           classTemplateInfo: S.optional(__S(1584, __c49, 16)),
           id: S.optional(S.String),
-          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
-          merchantLocations: S.optional(__S(1684, __c52, 20)),
-          redemptionIssuers: S.optional(__S(1632, __c51, 0)),
+          valueAddedModuleData: S.optional(__S(1642, __c51, 10)),
+          merchantLocations: S.optional(__S(1652, __c51, 20)),
+          redemptionIssuers: S.optional(__S(1586, __c49, 18)),
           callbackOptions: S.optional(__S(1536, __c48, 0)),
-          textModulesData: S.optional(__S(1687, __c52, 23)),
-          appLinkData: S.optional(__S(1682, __c52, 18)),
-          linksModuleData: S.optional(__S(1679, __c52, 15)),
+          textModulesData: S.optional(__S(1655, __c51, 23)),
+          appLinkData: S.optional(__S(1650, __c51, 18)),
+          linksModuleData: S.optional(__S(1647, __c51, 15)),
           enableSmartTap: S.optional(S.Boolean),
-          imageModulesData: S.optional(__S(1676, __c52, 12)),
+          imageModulesData: S.optional(__S(1644, __c51, 12)),
         }),
       ).annotate({ identifier: "GenericClass" });
   }
@@ -8986,7 +8989,7 @@ function __c125(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          issuerId: S.String.pipe(T.Label()),
+          issuerId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           "endDate.day": S.optional(S.Number.pipe(T.Query())),
           "startDate.year": S.optional(S.Number.pipe(T.Query())),
           "startDate.day": S.optional(S.Number.pipe(T.Query())),
@@ -9013,9 +9016,9 @@ function __c125(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          objectsCreatedCount: S.optional(S.String),
-          passViewsCount: S.optional(S.String),
-          passesSavedCount: S.optional(S.String),
+          objectsCreatedCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          passViewsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          passesSavedCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Metric" });
     case 3:
@@ -9094,7 +9097,7 @@ function __c129(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2562, __c80, 2),
+          __S(2530, __c79, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -9193,34 +9196,34 @@ function __c133(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          header: S.optional(__S(1666, __c52, 2)),
+          header: S.optional(__S(1634, __c51, 2)),
           passConstraints: S.optional(__S(2632, __c82, 8)),
-          logo: S.optional(__S(1672, __c52, 8)),
+          logo: S.optional(__S(1640, __c51, 8)),
           genericType: S.optional(S.String),
-          subheader: S.optional(__S(1666, __c52, 2)),
-          heroImage: S.optional(__S(1672, __c52, 8)),
+          subheader: S.optional(__S(1634, __c51, 2)),
+          heroImage: S.optional(__S(1640, __c51, 8)),
           hexBackgroundColor: S.optional(S.String),
-          linksModuleData: S.optional(__S(1679, __c52, 15)),
+          linksModuleData: S.optional(__S(1647, __c51, 15)),
           id: S.optional(S.String),
-          validTimeInterval: S.optional(__S(1668, __c52, 4)),
-          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+          validTimeInterval: S.optional(__S(1636, __c51, 4)),
+          valueAddedModuleData: S.optional(__S(1642, __c51, 10)),
           classId: S.optional(S.String),
-          appLinkData: S.optional(__S(1682, __c52, 18)),
+          appLinkData: S.optional(__S(1650, __c51, 18)),
           smartTapRedemptionValue: S.optional(S.String),
-          cardTitle: S.optional(__S(1666, __c52, 2)),
+          cardTitle: S.optional(__S(1634, __c51, 2)),
           barcode: S.optional(__S(2624, __c82, 0)),
           rotatingBarcode: S.optional(__S(2629, __c82, 5)),
-          messages: S.optional(__S(1685, __c52, 21)),
+          messages: S.optional(__S(1653, __c51, 21)),
           groupingInfo: S.optional(__S(2631, __c82, 7)),
-          merchantLocations: S.optional(__S(1684, __c52, 20)),
+          merchantLocations: S.optional(__S(1652, __c51, 20)),
           notifications: S.optional(__S(4257, __c133, 1)),
-          linkedObjectIds: S.optional(__S(1632, __c51, 0)),
-          imageModulesData: S.optional(__S(1676, __c52, 12)),
-          wideLogo: S.optional(__S(1672, __c52, 8)),
+          linkedObjectIds: S.optional(__S(2592, __c81, 0)),
+          imageModulesData: S.optional(__S(1644, __c51, 12)),
+          wideLogo: S.optional(__S(1640, __c51, 8)),
           hasUsers: S.optional(S.Boolean),
           state: S.optional(S.String),
           saveRestrictions: S.optional(__S(2630, __c82, 6)),
-          textModulesData: S.optional(__S(1687, __c52, 23)),
+          textModulesData: S.optional(__S(1655, __c51, 23)),
         }),
       ).annotate({ identifier: "GenericObject" });
   }
@@ -9313,7 +9316,7 @@ function __c138(j: number): any {
           __S(996, __c31, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            resourceId: S.String.pipe(T.Label()),
+            resourceId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9413,7 +9416,7 @@ function __c143(j: number): any {
           __S(1186, __c37, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            resourceId: S.String.pipe(T.Label()),
+            resourceId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({

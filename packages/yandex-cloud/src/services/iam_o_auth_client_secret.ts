@@ -108,7 +108,7 @@ export interface GetOAuthClientSecretResponse {
 }
 export interface ListOAuthClientSecretsRequest {
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListOAuthClientSecretsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListOAuthClientSecretsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** ID of the OAuthClient resource to list OAuthClientSecret resources for. To get the oauth client ID, use a [yandex.cloud.iam.v1.OAuthClientService.List] request. */
@@ -316,7 +316,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           oauthClientId: S.optional(S.String.pipe(T.Query())),
         }).pipe(

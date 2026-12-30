@@ -133,7 +133,7 @@ export interface ListSignatureCertificatesRequest {
   /** ID of the SAML application to list certificates for. */
   applicationId?: string | undefined;
   /** The maximum number of results per page to return. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for pagination. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. */
@@ -454,7 +454,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           applicationId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),

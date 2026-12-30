@@ -919,7 +919,7 @@ export interface GoogleCloudPolicytroubleshooterIamV3betaConditionContextPeer {
   /** The IPv4 or IPv6 address of the peer. */
   ip?: string | undefined;
   /** The network port of the peer. */
-  port?: string | undefined;
+  port?: bigint | undefined;
 }
 /** Core attributes for a resource. A resource is an addressable (named) entity provided by the destination service. For example, a Compute Engine instance. */
 export interface GoogleCloudPolicytroubleshooterIamV3betaConditionContextResource {
@@ -1495,7 +1495,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ip: S.optional(S.String),
-          port: S.optional(S.String),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudPolicytroubleshooterIamV3betaConditionContextPeer" });
     case 4:

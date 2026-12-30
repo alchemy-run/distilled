@@ -129,7 +129,7 @@ export interface Money {
   /** The three-letter currency code defined in ISO 4217. */
   currencyCode?: string | undefined;
   /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
+  units?: bigint | undefined;
 }
 export type DoubleList = Array<number>;
 /** Describing buckets with arbitrary user-provided width. */
@@ -158,7 +158,7 @@ export interface ExponentialBuckets {
   /** The number of finite buckets. With the underflow and overflow buckets, the total number of buckets is `num_finite_buckets` + 2. See comments on `bucket_options` for details. */
   numFiniteBuckets?: number | undefined;
 }
-export type StringList = Array<string>;
+export type LongList = Array<bigint>;
 /** Describing buckets with constant width. */
 export interface LinearBuckets {
   /** The number of finite buckets. With the underflow and overflow buckets, the total number of buckets is `num_finite_buckets` + 2. See comments on `bucket_options` for details. */
@@ -185,9 +185,9 @@ export interface Distribution {
   /** Buckets with exponentially growing width. */
   exponentialBuckets?: ExponentialBuckets | undefined;
   /** The total number of samples in the distribution. Must be >= 0. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** The number of samples in each histogram bucket. `bucket_counts` are optional. If present, they must sum to the `count` value. The buckets are defined below in `bucket_option`. There are N buckets. `bucket_counts[0]` is the number of samples in the underflow bucket. `bucket_counts[1]` to `bucket_counts[N-1]` are the numbers of samples in each of the finite buckets. And `bucket_counts[N]` is the number of samples in the overflow bucket. See the comments of `bucket_option` below for more details. Any suffix of trailing zeros may be omitted. */
-  bucketCounts?: StringList | undefined;
+  bucketCounts?: LongList | undefined;
   /** Buckets with constant width. */
   linearBuckets?: LinearBuckets | undefined;
 }
@@ -202,7 +202,7 @@ export interface MetricValue {
   /** A money value. */
   moneyValue?: Money | undefined;
   /** A signed 64-bit integer value. */
-  int64Value?: string | undefined;
+  int64Value?: bigint | undefined;
   /** A distribution value. */
   distributionValue?: Distribution | undefined;
   /** The end of the time period over which this metric value's measurement applies. If not specified, google.api.servicecontrol.v1.Operation.end_time will be used. */
@@ -285,6 +285,7 @@ export interface QuotaError {
   description?: string | undefined;
 }
 export type QuotaErrorList = Array<QuotaError>;
+export type StringList = Array<string>;
 export interface AllocateInfo {
   /** A list of label keys that were unused by the server in processing the request. Thus, for similar requests repeated in a certain future time window, the caller can choose to ignore these labels in the requests to achieve better client-side cache hits and quota aggregation for rate quota. This field is not populated for allocation quota checks. */
   unusedArguments?: StringList | undefined;
@@ -316,7 +317,7 @@ export type LogEntrySeverityEnum =
 /** A common proto for logging HTTP requests. Only contains semantics defined by the HTTP specification. Product-specific logging information MUST be defined in a separate message. */
 export interface HttpRequest {
   /** The size of the HTTP request message in bytes, including the request headers and the request body. */
-  requestSize?: string | undefined;
+  requestSize?: bigint | undefined;
   /** The user agent sent by the client. Example: `"Mozilla/4.0 (compatible; MSIE 6.0; Windows 98; Q312461; .NET CLR 1.0.3705)"`. */
   userAgent?: string | undefined;
   /** The referer URL of the request, as defined in [HTTP/1.1 Header Field Definitions](https://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html). */
@@ -336,9 +337,9 @@ export interface HttpRequest {
   /** The response code indicating the status of the response. Examples: 200, 404. */
   status?: number | undefined;
   /** The size of the HTTP response message sent back to the client, in bytes, including the response headers and the response body. */
-  responseSize?: string | undefined;
+  responseSize?: bigint | undefined;
   /** The number of HTTP response bytes inserted into cache. Set only when a cache fill was attempted. */
-  cacheFillBytes?: string | undefined;
+  cacheFillBytes?: bigint | undefined;
   /** The request method. Examples: `"GET"`, `"HEAD"`, `"PUT"`, `"POST"`. */
   requestMethod?: string | undefined;
   /** Whether or not the response was validated with the origin server before being served from cache. This field is only meaningful if `cache_hit` is True. */
@@ -351,7 +352,7 @@ export interface LogEntrySourceLocation {
   /** Optional. Human-readable name of the function or method being invoked, with optional context such as the class or package name. This information may be used in contexts such as the logs viewer, where a file and line number are less meaningful. The format can vary by language. For example: `qual.if.ied.Class.method` (Java), `dir/package.func` (Go), `function` (Python). */
   function?: string | undefined;
   /** Optional. Line within the source file. 1-based; 0 indicates no line number available. */
-  line?: string | undefined;
+  line?: bigint | undefined;
   /** Optional. Source file name. Depending on the runtime environment, this might be a simple name or a fully-qualified name. */
   file?: string | undefined;
 }
@@ -421,7 +422,7 @@ export interface AttributeValue {
   /** A string up to 256 bytes long. */
   stringValue?: TruncatableString | undefined;
   /** A 64-bit signed integer. */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
 }
 export type AttributeValueMap = { [key: string]: AttributeValue | undefined };
 /** A set of attributes, each in the format `[KEY]:[VALUE]`. */
@@ -540,11 +541,11 @@ export type ConsumerInfoTypeEnum =
 /** `ConsumerInfo` provides information about the consumer. */
 export interface ConsumerInfo {
   /** The Google cloud project number, e.g. 1234567890. A value of 0 indicates no project number is found. NOTE: This field is deprecated after Chemist support flexible consumer id. New code should not depend on this field anymore. */
-  projectNumber?: string | undefined;
+  projectNumber?: bigint | undefined;
   /** The type of the consumer which should have been defined in [Google Resource Manager](https://cloud.google.com/resource-manager/). */
   type?: ConsumerInfoTypeEnum | undefined;
   /** The consumer identity number, can be Google cloud project number, folder number or organization number e.g. 1234567890. A value of 0 indicates no consumer number is found. */
-  consumerNumber?: string | undefined;
+  consumerNumber?: bigint | undefined;
 }
 /** Contains additional information about the check operation. */
 export interface CheckInfo {
@@ -681,8 +682,8 @@ export const checkServices: API.OperationMethod<
   CheckServicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(65, __c2, 1) as any as S.Schema<CheckServicesRequest>,
-  output: __S(72, __c2, 8) as any as S.Schema<CheckResponse>,
+  input: __S(97, __c3, 1) as any as S.Schema<CheckServicesRequest>,
+  output: __S(104, __c3, 8) as any as S.Schema<CheckResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -699,8 +700,8 @@ export const reportServices: API.OperationMethod<
   ReportServicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(130, __c4, 2) as any as S.Schema<ReportServicesRequest>,
-  output: __S(133, __c4, 5) as any as S.Schema<ReportResponse>,
+  input: __S(162, __c5, 2) as any as S.Schema<ReportServicesRequest>,
+  output: __S(165, __c5, 5) as any as S.Schema<ReportResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -717,10 +718,10 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           methodName: S.optional(S.String),
-          labels: S.optional(__S(32, __c1, 0)),
+          labels: S.optional(__S(64, __c2, 0)),
           operationId: S.optional(S.String),
           quotaMode: S.optional(S.String),
-          quotaMetrics: S.optional(__S(47, __c1, 15)),
+          quotaMetrics: S.optional(__S(79, __c2, 15)),
           consumerId: S.optional(S.String),
         }),
       ).annotate({ identifier: "QuotaOperation" });
@@ -751,7 +752,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.String),
-          status: S.optional(__S(48, __c1, 16)),
+          status: S.optional(__S(80, __c2, 16)),
           subject: S.optional(S.String),
           description: S.optional(S.String),
         }),
@@ -761,13 +762,13 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          unusedArguments: S.optional(__S(41, __c1, 9)),
+          unusedArguments: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "AllocateInfo" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          quotaMetrics: S.optional(__S(47, __c1, 15)),
+          quotaMetrics: S.optional(__S(79, __c2, 15)),
           allocateErrors: S.optional(__S(4, __c0, 4)),
           serviceConfigId: S.optional(S.String),
           operationId: S.optional(S.String),
@@ -779,13 +780,19 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
       return S.Record(S.String, S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
           nanos: S.optional(S.Number),
           currencyCode: S.optional(S.String),
-          units: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Money" });
     case 2:
@@ -793,23 +800,23 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          bounds: S.optional(__S(34, __c1, 2)),
+          bounds: S.optional(__S(66, __c2, 2)),
         }),
       ).annotate({ identifier: "ExplicitBuckets" });
     case 4:
       return S.Record(S.String, S.Unknown);
     case 5:
-      return S.Array(__S(36, __c1, 4));
+      return S.Array(__S(68, __c2, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(S.Number),
           timestamp: S.optional(S.String),
-          attachments: S.optional(__S(37, __c1, 5)),
+          attachments: S.optional(__S(69, __c2, 5)),
         }),
       ).annotate({ identifier: "Exemplar" });
     case 7:
-      return S.Array(__S(38, __c1, 6));
+      return S.Array(__S(70, __c2, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -819,7 +826,7 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "ExponentialBuckets" });
     case 9:
-      return S.Array(S.String);
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -833,58 +840,58 @@ function __c1(j: number): any {
         S.Struct({
           sumOfSquaredDeviation: S.optional(S.Number),
           minimum: S.optional(S.Number),
-          explicitBuckets: S.optional(__S(35, __c1, 3)),
+          explicitBuckets: S.optional(__S(67, __c2, 3)),
           maximum: S.optional(S.Number),
           mean: S.optional(S.Number),
-          exemplars: S.optional(__S(39, __c1, 7)),
-          exponentialBuckets: S.optional(__S(40, __c1, 8)),
-          count: S.optional(S.String),
-          bucketCounts: S.optional(__S(41, __c1, 9)),
-          linearBuckets: S.optional(__S(42, __c1, 10)),
+          exemplars: S.optional(__S(71, __c2, 7)),
+          exponentialBuckets: S.optional(__S(72, __c2, 8)),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bucketCounts: S.optional(__S(73, __c2, 9)),
+          linearBuckets: S.optional(__S(74, __c2, 10)),
         }),
       ).annotate({ identifier: "Distribution" });
     case 12:
       return S.suspend(() =>
         S.Struct({
           stringValue: S.optional(S.String),
-          labels: S.optional(__S(32, __c1, 0)),
+          labels: S.optional(__S(64, __c2, 0)),
           boolValue: S.optional(S.Boolean),
-          moneyValue: S.optional(__S(33, __c1, 1)),
-          int64Value: S.optional(S.String),
-          distributionValue: S.optional(__S(43, __c1, 11)),
+          moneyValue: S.optional(__S(65, __c2, 1)),
+          int64Value: S.optional(S.BigInt.pipe(T.BigIntString())),
+          distributionValue: S.optional(__S(75, __c2, 11)),
           endTime: S.optional(S.String),
           startTime: S.optional(S.String),
           doubleValue: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MetricValue" });
     case 13:
-      return S.Array(__S(44, __c1, 12));
+      return S.Array(__S(76, __c2, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           metricName: S.optional(S.String),
-          metricValues: S.optional(__S(45, __c1, 13)),
+          metricValues: S.optional(__S(77, __c2, 13)),
         }),
       ).annotate({ identifier: "MetricValueSet" });
     case 15:
-      return S.Array(__S(46, __c1, 14));
+      return S.Array(__S(78, __c2, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(37, __c1, 5)),
+          details: S.optional(__S(69, __c2, 5)),
           code: S.optional(S.Number),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           skipActivationCheck: S.optional(S.Boolean),
-          operation: S.optional(__S(110, __c3, 14)),
+          operation: S.optional(__S(142, __c4, 14)),
           serviceConfigId: S.optional(S.String),
           requestProjectSettings: S.optional(S.Boolean),
         }),
@@ -892,7 +899,7 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(64, __c2, 0),
+          __S(96, __c3, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             serviceName: S.String.pipe(T.Label()),
@@ -911,59 +918,59 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           quotaExtractionState: S.optional(S.String),
-          limitExceeded: S.optional(__S(41, __c1, 9)),
-          quotaMetrics: S.optional(__S(47, __c1, 15)),
-          quotaConsumed: S.optional(__S(66, __c2, 2)),
+          limitExceeded: S.optional(__S(32, __c1, 0)),
+          quotaMetrics: S.optional(__S(79, __c2, 15)),
+          quotaConsumed: S.optional(__S(98, __c3, 2)),
         }),
       ).annotate({ identifier: "QuotaInfo" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          projectNumber: S.optional(S.String),
+          projectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
-          consumerNumber: S.optional(S.String),
+          consumerNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ConsumerInfo" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           ignoreApiKeyUidAsCredentialId: S.optional(S.Boolean),
-          consumerInfo: S.optional(__S(68, __c2, 4)),
+          consumerInfo: S.optional(__S(100, __c3, 4)),
           apiKeyUid: S.optional(S.String),
-          unusedArguments: S.optional(__S(41, __c1, 9)),
+          unusedArguments: S.optional(__S(32, __c1, 0)),
           apiKeyStringUid: S.optional(S.String),
         }),
       ).annotate({ identifier: "CheckInfo" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(48, __c1, 16)),
+          status: S.optional(__S(80, __c2, 16)),
           subject: S.optional(S.String),
           code: S.optional(S.String),
           detail: S.optional(S.String),
         }),
       ).annotate({ identifier: "CheckError" });
     case 7:
-      return S.Array(__S(70, __c2, 6));
+      return S.Array(__S(102, __c3, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          quotaInfo: S.optional(__S(67, __c2, 3)),
-          checkInfo: S.optional(__S(69, __c2, 5)),
+          quotaInfo: S.optional(__S(99, __c3, 3)),
+          checkInfo: S.optional(__S(101, __c3, 5)),
           serviceConfigId: S.optional(S.String),
           operationId: S.optional(S.String),
           serviceRolloutId: S.optional(S.String),
-          checkErrors: S.optional(__S(71, __c2, 7)),
+          checkErrors: S.optional(__S(103, __c3, 7)),
         }),
       ).annotate({ identifier: "CheckResponse" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestSize: S.optional(S.String),
+          requestSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           userAgent: S.optional(S.String),
           referer: S.optional(S.String),
           latency: S.optional(S.String),
@@ -973,8 +980,8 @@ function __c3(j: number): any {
           serverIp: S.optional(S.String),
           cacheLookup: S.optional(S.Boolean),
           status: S.optional(S.Number),
-          responseSize: S.optional(S.String),
-          cacheFillBytes: S.optional(S.String),
+          responseSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cacheFillBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           requestMethod: S.optional(S.String),
           cacheValidatedWithOriginServer: S.optional(S.Boolean),
           protocol: S.optional(S.String),
@@ -984,7 +991,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           function: S.optional(S.String),
-          line: S.optional(S.String),
+          line: S.optional(S.BigInt.pipe(T.BigIntString())),
           file: S.optional(S.String),
         }),
       ).annotate({ identifier: "LogEntrySourceLocation" });
@@ -1001,21 +1008,21 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           severity: S.optional(S.String),
-          protoPayload: S.optional(__S(36, __c1, 4)),
+          protoPayload: S.optional(__S(68, __c2, 4)),
           insertId: S.optional(S.String),
-          httpRequest: S.optional(__S(96, __c3, 0)),
-          sourceLocation: S.optional(__S(97, __c3, 1)),
+          httpRequest: S.optional(__S(128, __c4, 0)),
+          sourceLocation: S.optional(__S(129, __c4, 1)),
           textPayload: S.optional(S.String),
           timestamp: S.optional(S.String),
-          operation: S.optional(__S(98, __c3, 2)),
-          structPayload: S.optional(__S(36, __c1, 4)),
+          operation: S.optional(__S(130, __c4, 2)),
+          structPayload: S.optional(__S(68, __c2, 4)),
           name: S.optional(S.String),
           trace: S.optional(S.String),
-          labels: S.optional(__S(32, __c1, 0)),
+          labels: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "LogEntry" });
     case 4:
-      return S.Array(__S(99, __c3, 3));
+      return S.Array(__S(131, __c4, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -1033,26 +1040,26 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           boolValue: S.optional(S.Boolean),
-          stringValue: S.optional(__S(102, __c3, 6)),
-          intValue: S.optional(S.String),
+          stringValue: S.optional(__S(134, __c4, 6)),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AttributeValue" });
     case 8:
-      return S.Record(S.String, __S(103, __c3, 7));
+      return S.Record(S.String, __S(135, __c4, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          attributeMap: S.optional(__S(104, __c3, 8)),
+          attributeMap: S.optional(__S(136, __c4, 8)),
           droppedAttributesCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Attributes" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(48, __c1, 16)),
+          status: S.optional(__S(80, __c2, 16)),
           spanKind: S.optional(S.String),
-          displayName: S.optional(__S(102, __c3, 6)),
-          attributes: S.optional(__S(105, __c3, 9)),
+          displayName: S.optional(__S(134, __c4, 6)),
+          attributes: S.optional(__S(137, __c4, 9)),
           endTime: S.optional(S.String),
           name: S.optional(S.String),
           sameProcessAsParentSpan: S.optional(S.Boolean),
@@ -1063,7 +1070,7 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "TraceSpan" });
     case 11:
-      return S.Array(__S(106, __c3, 10));
+      return S.Array(__S(138, __c4, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -1074,42 +1081,42 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "ResourceInfo" });
     case 13:
-      return S.Array(__S(108, __c3, 12));
+      return S.Array(__S(140, __c4, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           importance: S.optional(S.String),
-          metricValueSets: S.optional(__S(47, __c1, 15)),
-          userLabels: S.optional(__S(32, __c1, 0)),
+          metricValueSets: S.optional(__S(79, __c2, 15)),
+          userLabels: S.optional(__S(64, __c2, 0)),
           consumerId: S.optional(S.String),
-          logEntries: S.optional(__S(100, __c3, 4)),
-          quotaProperties: S.optional(__S(101, __c3, 5)),
-          traceSpans: S.optional(__S(107, __c3, 11)),
+          logEntries: S.optional(__S(132, __c4, 4)),
+          quotaProperties: S.optional(__S(133, __c4, 5)),
+          traceSpans: S.optional(__S(139, __c4, 11)),
           operationName: S.optional(S.String),
-          resources: S.optional(__S(109, __c3, 13)),
+          resources: S.optional(__S(141, __c4, 13)),
           operationId: S.optional(S.String),
           startTime: S.optional(S.String),
           endTime: S.optional(S.String),
-          labels: S.optional(__S(32, __c1, 0)),
+          labels: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(110, __c3, 14));
+      return S.Array(__S(142, __c4, 14));
     case 1:
       return S.suspend(() =>
         S.Struct({
           serviceConfigId: S.optional(S.String),
-          operations: S.optional(__S(128, __c4, 0)),
+          operations: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "ReportRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(129, __c4, 1),
+          __S(161, __c5, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             serviceName: S.String.pipe(T.Label()),
@@ -1125,18 +1132,18 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(48, __c1, 16)),
+          status: S.optional(__S(80, __c2, 16)),
           operationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportError" });
     case 4:
-      return S.Array(__S(131, __c4, 3));
+      return S.Array(__S(163, __c5, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           serviceConfigId: S.optional(S.String),
           serviceRolloutId: S.optional(S.String),
-          reportErrors: S.optional(__S(132, __c4, 4)),
+          reportErrors: S.optional(__S(164, __c5, 4)),
         }),
       ).annotate({ identifier: "ReportResponse" });
   }

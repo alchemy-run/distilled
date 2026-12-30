@@ -234,7 +234,7 @@ export interface TransferConfig {
   /** Options customizing different types of data transfer schedule. This field replaces "schedule" and "schedule_options" fields. ScheduleOptionsV2 cannot be used together with ScheduleOptions/Schedule. */
   scheduleOptionsV2?: ScheduleOptionsV2 | undefined;
   /** Deprecated. Unique ID of the user on whose behalf transfer is done. */
-  userId?: string | undefined;
+  userId?: bigint | undefined;
   /** Identifier. The resource name of the transfer config. Transfer config names have the form either `projects/{project_id}/locations/{region}/transferConfigs/{config_id}` or `projects/{project_id}/transferConfigs/{config_id}`, where `config_id` is usually a UUID, even though it is not guaranteed or required. The name is ignored when creating a transfer config. */
   name?: string | undefined;
   /** Pub/Sub topic where notifications will be sent after transfer runs associated with this transfer config finish. The format for specifying a pubsub topic is: `projects/{project_id}/topics/{topic_id}` */
@@ -377,7 +377,7 @@ export interface DataSourceParameter {
   /** Parameter description. */
   description?: string | undefined;
   /** For list parameters, the max size of the list. */
-  maxListSize?: string | undefined;
+  maxListSize?: bigint | undefined;
   /** Deprecated. This field has no effect. */
   repeated?: boolean | undefined;
   /** Deprecated. This field has no effect. */
@@ -519,7 +519,7 @@ export interface TransferRun {
   /** Data transfer run state. Ignored for input requests. */
   state?: TransferRunStateEnum | undefined;
   /** Deprecated. Unique ID of the user on whose behalf transfer is done. */
-  userId?: string | undefined;
+  userId?: bigint | undefined;
   /** Output only. Email notifications will be sent according to these preferences to the email address of the user who owns the transfer config this run was derived from. */
   emailPreferences?: EmailPreferences | undefined;
   /** Output only. Parameters specific to each data source. For more information see the bq tab in the 'Setting up a data transfer' section for each data source. For example the parameters for Cloud Storage transfers are listed here: https://cloud.google.com/bigquery-transfer/docs/cloud-storage-transfer#bq */
@@ -556,15 +556,15 @@ export type TransferStatusMetricUnitEnum =
 /** Metrics for tracking the transfer status. */
 export interface TransferStatusMetric {
   /** Optional. Number of units transferred successfully. */
-  completed?: string | undefined;
+  completed?: bigint | undefined;
   /** Optional. Unit for measuring progress (e.g., BYTES). */
   unit?: TransferStatusMetricUnitEnum | undefined;
   /** Optional. Number of units that failed to transfer. */
-  failed?: string | undefined;
+  failed?: bigint | undefined;
   /** Optional. Number of units pending transfer. */
-  pending?: string | undefined;
+  pending?: bigint | undefined;
   /** Optional. Total number of units for the transfer. */
-  total?: string | undefined;
+  total?: bigint | undefined;
 }
 export type TransferStatusMetricList = Array<TransferStatusMetric>;
 /** Status summary of the resource being transferred. */
@@ -593,7 +593,7 @@ export interface PartitionDetail {
 /** Table details related to hierarchy. */
 export interface TableDetail {
   /** Optional. Total number of partitions being tracked within the table. */
-  partitionCount?: string | undefined;
+  partitionCount?: bigint | undefined;
 }
 /** Details about the hierarchy. */
 export interface HierarchyDetail {
@@ -1899,7 +1899,7 @@ function __c6(j: number): any {
           validationHelpUrl: S.optional(S.String),
           required: S.optional(S.Boolean),
           description: S.optional(S.String),
-          maxListSize: S.optional(S.String),
+          maxListSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           repeated: S.optional(S.Boolean),
           fields: S.optional(S.suspend(() => __S(97, __c6, 1))),
           allowedValues: S.optional(__S(816, __c51, 0)),
@@ -2042,7 +2042,7 @@ function __c12(j: number): any {
           destinationDatasetId: S.optional(S.String),
           schedule: S.optional(S.String),
           state: S.optional(S.String),
-          userId: S.optional(S.String),
+          userId: S.optional(S.BigInt.pipe(T.BigIntString())),
           emailPreferences: S.optional(__S(864, __c54, 0)),
           params: S.optional(__S(832, __c52, 0)),
         }),
@@ -2071,11 +2071,11 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          completed: S.optional(S.String),
+          completed: S.optional(S.BigInt.pipe(T.BigIntString())),
           unit: S.optional(S.String),
-          failed: S.optional(S.String),
-          pending: S.optional(S.String),
-          total: S.optional(S.String),
+          failed: S.optional(S.BigInt.pipe(T.BigIntString())),
+          pending: S.optional(S.BigInt.pipe(T.BigIntString())),
+          total: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "TransferStatusMetric" });
     case 1:
@@ -2105,7 +2105,7 @@ function __c14(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          partitionCount: S.optional(S.String),
+          partitionCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "TableDetail" });
     case 6:
@@ -2867,7 +2867,7 @@ function __c55(j: number): any {
           destinationDatasetId: S.optional(S.String),
           params: S.optional(__S(832, __c52, 0)),
           scheduleOptionsV2: S.optional(__S(882, __c55, 2)),
-          userId: S.optional(S.String),
+          userId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           notificationPubsubTopic: S.optional(S.String),
           state: S.optional(S.String),

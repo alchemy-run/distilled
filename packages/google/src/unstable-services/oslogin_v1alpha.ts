@@ -119,7 +119,7 @@ export class NotFound
 /** The SSH public key information associated with a Google account. */
 export interface SshPublicKey {
   /** An expiration time in microseconds since epoch. */
-  expirationTimeUsec?: string | undefined;
+  expirationTimeUsec?: bigint | undefined;
   /** Output only. The canonical resource name. */
   name?: string | undefined;
   /** Required. Public key text in SSH format, defined by [RFC4253](https://www.ietf.org/rfc/rfc4253.txt) section 6.6. */
@@ -192,11 +192,11 @@ export interface PosixAccount {
   /** The operating system type where this account applies. */
   operatingSystemType?: PosixAccountOperatingSystemTypeEnum | undefined;
   /** The user ID. */
-  uid?: string | undefined;
+  uid?: bigint | undefined;
   /** The username of the POSIX account. */
   username?: string | undefined;
   /** The default group ID. */
-  gid?: string | undefined;
+  gid?: bigint | undefined;
   /** The path to the logic shell for this account. */
   shell?: string | undefined;
   /** Output only. A POSIX account identifier. */
@@ -743,7 +743,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expirationTimeUsec: S.optional(S.String),
+          expirationTimeUsec: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           key: S.optional(S.String),
           fingerprint: S.optional(S.String),
@@ -864,9 +864,9 @@ function __c14(j: number): any {
           systemId: S.optional(S.String),
           primary: S.optional(S.Boolean),
           operatingSystemType: S.optional(S.String),
-          uid: S.optional(S.String),
+          uid: S.optional(S.BigInt.pipe(T.BigIntString())),
           username: S.optional(S.String),
-          gid: S.optional(S.String),
+          gid: S.optional(S.BigInt.pipe(T.BigIntString())),
           shell: S.optional(S.String),
           accountId: S.optional(S.String),
           name: S.optional(S.String),

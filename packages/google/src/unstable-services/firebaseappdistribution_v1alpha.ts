@@ -814,9 +814,9 @@ export interface GoogleFirebaseAppdistroV1alphaTestQuota {
   /** Identifier. The name of the `TestQuota` resource. Format: `projects/{project_number}/testQuota` */
   name?: string | undefined;
   /** Output only. Number of `ReleaseTests` run in the current month */
-  usage?: string | undefined;
+  usage?: bigint | undefined;
   /** Output only. Maximum number of `ReleaseTests` allotted for the current month. */
-  limit?: string | undefined;
+  limit?: bigint | undefined;
 }
 export interface GetUdidsProjectsTestersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1732,8 +1732,8 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          usage: S.optional(S.String),
-          limit: S.optional(S.String),
+          usage: S.optional(S.BigInt.pipe(T.BigIntString())),
+          limit: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaTestQuota" });
   }

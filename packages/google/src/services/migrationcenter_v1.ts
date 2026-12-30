@@ -201,10 +201,10 @@ export interface AggregateValuesProjectsLocationsAssetsRequest extends Aggregate
   /** Required. Parent value for `AggregateAssetsValuesRequest`. */
   parent: string;
 }
-export type StringMap = { [key: string]: string | undefined };
+export type LongMap = { [key: string]: bigint | undefined };
 /** The result of a frequency distribution aggregation. */
 export interface AggregationResultFrequency {
-  values?: StringMap | undefined;
+  values?: LongMap | undefined;
 }
 /** The result of a sum aggregation. */
 export interface AggregationResultSum {
@@ -217,7 +217,7 @@ export interface AggregationResultHistogramBucket {
   /** Upper bound - exclusive. */
   upperBound?: number | undefined;
   /** Count of items in the bucket. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type AggregationResultHistogramBucketList = Array<AggregationResultHistogramBucket>;
 /** The result of a bucketed histogram aggregation. */
@@ -227,7 +227,7 @@ export interface AggregationResultHistogram {
 }
 /** The result of a count aggregation. */
 export interface AggregationResultCount {
-  value?: string | undefined;
+  value?: bigint | undefined;
 }
 /** Message describing a result of an aggregation. */
 export interface AggregationResult {
@@ -268,6 +268,7 @@ export interface BatchDeleteProjectsLocationsAssetsRequest extends BatchDeleteAs
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
+export type StringMap = { [key: string]: string | undefined };
 /** Statistical aggregation of samples for a single resource usage. */
 export interface DailyResourceUsageAggregationStats {
   /** Average usage value. */
@@ -401,7 +402,7 @@ export interface DatabaseObjects {
   /** Optional. The category of the objects. */
   category?: DatabaseObjectsCategoryEnum | (string & {}) | undefined;
   /** Optional. The number of objects. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type DatabaseObjectsList = Array<DatabaseObjects>;
 /** Details of a database schema. */
@@ -417,7 +418,7 @@ export interface DatabaseSchema {
   /** Required. The name of the schema. */
   schemaName?: string | undefined;
   /** Optional. The total size of tables in bytes. */
-  tablesSizeBytes?: string | undefined;
+  tablesSizeBytes?: bigint | undefined;
 }
 export type DatabaseSchemaList = Array<DatabaseSchema>;
 /** Details of a logical database. */
@@ -429,7 +430,7 @@ export interface DatabaseDetails {
   /** Required. The name of the database. */
   databaseName?: string | undefined;
   /** Optional. The allocated storage for the database in bytes. */
-  allocatedStorageBytes?: string | undefined;
+  allocatedStorageBytes?: bigint | undefined;
 }
 export type ComputeStorageDescriptorTypeEnum =
   | "PERSISTENT_DISK_TYPE_UNSPECIFIED"
@@ -488,7 +489,7 @@ export interface GenericInsight {
   /** Output only. Additional information about the insight, each entry can be a logical entry and must make sense if it is displayed with line breaks between each entry. Text can contain md style links. */
   additionalInformation?: StringList | undefined;
   /** Output only. Represents a globally unique message id for this insight, can be used for localization purposes, in case message_code is not yet known by the client use default_message instead. */
-  messageId?: string | undefined;
+  messageId?: bigint | undefined;
 }
 /** An insight about an asset. */
 export interface Insight {
@@ -512,7 +513,7 @@ export interface MySqlProperty {
   /** Required. The property is enabled. */
   enabled?: boolean | undefined;
   /** Required. The property numeric value. */
-  numericValue?: string | undefined;
+  numericValue?: bigint | undefined;
 }
 export type MySqlPropertyList = Array<MySqlProperty>;
 /** MySql variable. */
@@ -558,7 +559,7 @@ export interface PostgreSqlProperty {
   /** Required. The property name. */
   property?: string | undefined;
   /** Required. The property numeric value. */
-  numericValue?: string | undefined;
+  numericValue?: bigint | undefined;
 }
 export type PostgreSqlPropertyList = Array<PostgreSqlProperty>;
 /** PostgreSql setting. */
@@ -568,7 +569,7 @@ export interface PostgreSqlSetting {
   /** Required. The setting real value. */
   realValue?: number | undefined;
   /** Required. The setting int value. */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** Required. The setting source. */
   source?: string | undefined;
   /** Required. The setting string value. Notice that enum values are stored as strings. */
@@ -647,19 +648,19 @@ export type DatabaseInstanceList = Array<DatabaseInstance>;
 /** Details of database deployment's topology. */
 export interface DatabaseDeploymentTopology {
   /** Optional. Total memory in bytes. */
-  memoryBytes?: string | undefined;
+  memoryBytes?: bigint | undefined;
   /** Optional. Disk allocated in bytes. */
-  diskAllocatedBytes?: string | undefined;
+  diskAllocatedBytes?: bigint | undefined;
   /** Optional. Number of total physical cores. */
   physicalCoreCount?: number | undefined;
   /** Optional. Number of total physical cores limited by db deployment. */
   physicalCoreLimit?: number | undefined;
   /** Optional. Disk used in bytes. */
-  diskUsedBytes?: string | undefined;
+  diskUsedBytes?: bigint | undefined;
   /** Optional. List of database instances. */
   instances?: DatabaseInstanceList | undefined;
   /** Optional. Total memory in bytes limited by db deployment. */
-  memoryLimitBytes?: string | undefined;
+  memoryLimitBytes?: bigint | undefined;
   /** Optional. Number of total logical cores limited by db deployment. */
   coreLimit?: number | undefined;
   /** Optional. Number of total logical cores. */
@@ -699,7 +700,7 @@ export interface RunningProcess {
   /** Process binary path. */
   exePath?: string | undefined;
   /** Process ID. */
-  pid?: string | undefined;
+  pid?: bigint | undefined;
 }
 export type RunningProcessList_ = Array<RunningProcess>;
 /** List of running guest OS processes. */
@@ -737,7 +738,7 @@ export type NetworkConnectionStateEnum =
   | "CLOSED";
 export interface NetworkConnection {
   /** Process ID. */
-  pid?: string | undefined;
+  pid?: bigint | undefined;
   /** Remote port. */
   remotePort?: number | undefined;
   /** Local IP address. */
@@ -802,7 +803,7 @@ export interface RunningService {
   /** Service binary path. */
   exePath?: string | undefined;
   /** Service pid. */
-  pid?: string | undefined;
+  pid?: bigint | undefined;
   /** Service command line. */
   cmdline?: string | undefined;
 }
@@ -955,11 +956,11 @@ export interface VmwareDiskConfig {
 /** Disk Partition details. */
 export interface DiskPartition {
   /** Partition capacity. */
-  capacityBytes?: string | undefined;
+  capacityBytes?: bigint | undefined;
   /** Sub-partitions. */
   subPartitions?: DiskPartitionList | undefined;
   /** Partition free space. */
-  freeBytes?: string | undefined;
+  freeBytes?: bigint | undefined;
   /** Partition type. */
   type?: string | undefined;
   /** Mount point (Linux/Windows) or drive letter (Windows). */
@@ -989,7 +990,7 @@ export interface DiskEntry {
   /** VMware disk details. */
   vmware?: VmwareDiskConfig | undefined;
   /** Disk free space. */
-  freeBytes?: string | undefined;
+  freeBytes?: bigint | undefined;
   /** Disk label type (e.g. BIOS/GPT) */
   diskLabelType?: string | undefined;
   /** Disk label. */
@@ -997,7 +998,7 @@ export interface DiskEntry {
   /** Partition layout. */
   partitions?: DiskPartitionList | undefined;
   /** Disk capacity. */
-  capacityBytes?: string | undefined;
+  capacityBytes?: bigint | undefined;
   /** Disks interface type. */
   interfaceType?: DiskEntryInterfaceTypeEnum | (string & {}) | undefined;
   /** Disk hardware address (e.g. 0:1 for SCSI). */
@@ -1012,9 +1013,9 @@ export interface DiskEntryList {
 /** Details of machine disks. */
 export interface MachineDiskDetails {
   /** Total disk free space. */
-  totalFreeBytes?: string | undefined;
+  totalFreeBytes?: bigint | undefined;
   /** Disk total Capacity. */
-  totalCapacityBytes?: string | undefined;
+  totalCapacityBytes?: bigint | undefined;
   /** List of disks. */
   disks?: DiskEntryList | undefined;
 }
@@ -1023,9 +1024,9 @@ export interface DiskPartitionDetails {
   /** Optional. List of partitions. */
   partitions?: DiskPartitionList | undefined;
   /** Output only. Total capacity of all partitions. */
-  totalCapacityBytes?: string | undefined;
+  totalCapacityBytes?: bigint | undefined;
   /** Output only. Total free space of all partitions. */
-  freeSpaceBytes?: string | undefined;
+  freeSpaceBytes?: bigint | undefined;
 }
 export type AwsEc2PlatformDetailsHyperthreadingEnum =
   | "HYPERTHREADING_STATUS_UNSPECIFIED"
@@ -1337,7 +1338,7 @@ export interface OutputFile {
   /** Output only. XLSX output file. */
   xlsxOutputFile?: XlsxOutputFile | undefined;
   /** Output only. File size in bytes. */
-  fileSizeBytes?: string | undefined;
+  fileSizeBytes?: bigint | undefined;
   /** Output only. CSV output file. */
   csvOutputFile?: CsvOutputFile | undefined;
 }
@@ -1843,11 +1844,11 @@ export type ReportTypeEnum = "TYPE_UNSPECIFIED" | "TOTAL_COST_OF_OWNERSHIP";
 /** A histogram bucket with a lower and upper bound, and a count of items with a field value between those bounds. The lower bound is inclusive and the upper bound is exclusive. Lower bound may be -infinity and upper bound may be infinity. */
 export interface ReportSummaryHistogramChartDataBucket {
   /** Count of items in the bucket. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Upper bound - exclusive. */
-  upperBound?: string | undefined;
+  upperBound?: bigint | undefined;
   /** Lower bound - inclusive. */
-  lowerBound?: string | undefined;
+  lowerBound?: bigint | undefined;
 }
 export type ReportSummaryHistogramChartDataBucketList =
   Array<ReportSummaryHistogramChartDataBucket>;
@@ -1872,9 +1873,9 @@ export interface ReportSummaryChartData {
 /** Utilization Chart is a specific type of visualization which displays a metric classified into "Used" and "Free" buckets. */
 export interface ReportSummaryUtilizationChartData {
   /** Aggregate value which falls into the "Free" bucket. */
-  free?: string | undefined;
+  free?: bigint | undefined;
   /** Aggregate value which falls into the "Used" bucket. */
-  used?: string | undefined;
+  used?: bigint | undefined;
 }
 /** Aggregate statistics for a collection of assets. */
 export interface ReportSummaryAssetAggregateStats {
@@ -1883,11 +1884,11 @@ export interface ReportSummaryAssetAggregateStats {
   /** Histogram showing a distribution of memory sizes. */
   memoryBytesHistogram?: ReportSummaryHistogramChartData | undefined;
   /** Count of the number of unique assets in this collection. */
-  totalAssets?: string | undefined;
+  totalAssets?: bigint | undefined;
   /** Count of assets grouped by Operating System families. */
   operatingSystem?: ReportSummaryChartData | undefined;
   /** Sum of the CPU core count of all the assets in this collection. */
-  totalCores?: string | undefined;
+  totalCores?: bigint | undefined;
   /** Total memory split into Used/Free buckets. */
   storageUtilizationChart?: ReportSummaryUtilizationChartData | undefined;
   /** Total memory split into Used/Free buckets. */
@@ -1895,11 +1896,11 @@ export interface ReportSummaryAssetAggregateStats {
   /** Histogram showing a distribution of storage sizes. */
   storageBytesHistogram?: ReportSummaryHistogramChartData | undefined;
   /** Sum of persistent storage in bytes of all the assets in this collection. */
-  totalStorageBytes?: string | undefined;
+  totalStorageBytes?: bigint | undefined;
   /** Output only. Count of assets grouped by software name. Only present for virtual machines. */
   softwareInstances?: ReportSummaryChartData | undefined;
   /** Sum of the memory in bytes of all the assets in this collection. */
-  totalMemoryBytes?: string | undefined;
+  totalMemoryBytes?: bigint | undefined;
 }
 /** Represents an amount of money with its currency type. */
 export interface Money {
@@ -1908,7 +1909,7 @@ export interface Money {
   /** The three-letter currency code defined in ISO 4217. */
   currencyCode?: string | undefined;
   /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
+  units?: bigint | undefined;
 }
 /** A VMWare Engine Node */
 export interface ReportSummaryVmwareNode {
@@ -1918,9 +1919,9 @@ export interface ReportSummaryVmwareNode {
 /** Represents assets allocated to a specific VMWare Node type. */
 export interface ReportSummaryVmwareNodeAllocation {
   /** Count of assets allocated to these nodes */
-  allocatedAssetCount?: string | undefined;
+  allocatedAssetCount?: bigint | undefined;
   /** Count of this node type to be provisioned */
-  nodeCount?: string | undefined;
+  nodeCount?: bigint | undefined;
   /** VMWare node type, e.g. "ve1-standard-72" */
   vmwareNode?: ReportSummaryVmwareNode | undefined;
 }
@@ -1930,7 +1931,7 @@ export interface ReportSummaryVmwareEngineFinding {
   /** Set of regions in which the assets were allocated */
   allocatedRegions?: StringList | undefined;
   /** Count of assets which are allocated */
-  allocatedAssetCount?: string | undefined;
+  allocatedAssetCount?: bigint | undefined;
   /** Set of per-nodetype allocation records */
   nodeAllocations?: ReportSummaryVmwareNodeAllocationList | undefined;
 }
@@ -1945,7 +1946,7 @@ export type ReportSummaryComputeEngineFindingAllocatedDiskTypesItemEnumList = Ar
 /** Represents a data point tracking the count of assets allocated for a specific Machine Series. */
 export interface ReportSummaryMachineSeriesAllocation {
   /** Count of assets allocated to this machine series. */
-  allocatedAssetCount?: string | undefined;
+  allocatedAssetCount?: bigint | undefined;
   /** The Machine Series (e.g. "E2", "N2") */
   machineSeries?: MachineSeries | undefined;
 }
@@ -1957,7 +1958,7 @@ export interface ReportSummaryComputeEngineFinding {
   /** Set of disk types allocated to assets. */
   allocatedDiskTypes?: ReportSummaryComputeEngineFindingAllocatedDiskTypesItemEnumList | undefined;
   /** Count of assets which were allocated. */
-  allocatedAssetCount?: string | undefined;
+  allocatedAssetCount?: bigint | undefined;
   /** Distribution of assets based on the Machine Series. */
   machineSeriesAllocations?: ReportSummaryMachineSeriesAllocationList | undefined;
 }
@@ -1966,9 +1967,9 @@ export interface ReportSummarySoleTenantNodeAllocation {
   /** Sole Tenant node type, e.g. "m3-node-128-3904" */
   node?: SoleTenantNodeType | undefined;
   /** Count of this node type to be provisioned */
-  nodeCount?: string | undefined;
+  nodeCount?: bigint | undefined;
   /** Count of assets allocated to these nodes */
-  allocatedAssetCount?: string | undefined;
+  allocatedAssetCount?: bigint | undefined;
 }
 export type ReportSummarySoleTenantNodeAllocationList =
   Array<ReportSummarySoleTenantNodeAllocation>;
@@ -1979,7 +1980,7 @@ export interface ReportSummarySoleTenantFinding {
   /** Set of regions in which the assets are allocated */
   allocatedRegions?: StringList | undefined;
   /** Count of assets which are allocated */
-  allocatedAssetCount?: string | undefined;
+  allocatedAssetCount?: bigint | undefined;
 }
 /** Summary Findings for a specific Group/PreferenceSet combination. */
 export interface ReportSummaryGroupPreferenceSetFinding {
@@ -2019,7 +2020,7 @@ export interface ReportSummaryGroupFinding {
   /** Findings for each of the PreferenceSets for this group. */
   preferenceSetFindings?: ReportSummaryGroupPreferenceSetFindingList | undefined;
   /** This field is deprecated, do not rely on it having a value. */
-  overlappingAssetCount?: string | undefined;
+  overlappingAssetCount?: bigint | undefined;
   /** Display Name for the Group. */
   displayName?: string | undefined;
 }
@@ -2966,7 +2967,7 @@ export const aggregateValuesProjectsLocationsAssets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1957, __c61, 5) as any as S.Schema<AggregateValuesProjectsLocationsAssetsRequest>,
-  output: __S(1966, __c61, 14) as any as S.Schema<AggregateAssetsValuesResponse>,
+  output: __S(1967, __c61, 15) as any as S.Schema<AggregateAssetsValuesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2988,7 +2989,7 @@ export const batchDeleteProjectsLocationsAssets: API.OperationMethod<
   BatchDeleteProjectsLocationsAssetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2371, __c74, 3) as any as S.Schema<BatchDeleteProjectsLocationsAssetsRequest>,
+  input: __S(2339, __c73, 3) as any as S.Schema<BatchDeleteProjectsLocationsAssetsRequest>,
   output: __S(1984, __c62, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -3011,8 +3012,8 @@ export const batchUpdateProjectsLocationsAssets: API.OperationMethod<
   BatchUpdateProjectsLocationsAssetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2755, __c86, 3) as any as S.Schema<BatchUpdateProjectsLocationsAssetsRequest>,
-  output: __S(2756, __c86, 4) as any as S.Schema<BatchUpdateAssetsResponse>,
+  input: __S(2723, __c85, 3) as any as S.Schema<BatchUpdateProjectsLocationsAssetsRequest>,
+  output: __S(2724, __c85, 4) as any as S.Schema<BatchUpdateAssetsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3539,7 +3540,7 @@ export const getProjectsLocationsAssets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<GetProjectsLocationsAssetsRequest>,
-  output: __S(2897, __c90, 17) as any as S.Schema<Asset>,
+  output: __S(2865, __c89, 17) as any as S.Schema<Asset>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3916,11 +3917,11 @@ export const listProjectsLocationsImportJobsImportDataFiles: API.PaginatedOperat
   ListImportDataFilesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    2048,
-    __c64,
+    2016,
+    __c63,
     0,
   ) as any as S.Schema<ListProjectsLocationsImportJobsImportDataFilesRequest>,
-  output: __S(2050, __c64, 2) as any as S.Schema<ListImportDataFilesResponse>,
+  output: __S(2018, __c63, 2) as any as S.Schema<ListImportDataFilesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3939,8 +3940,8 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListOperationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
-  output: __S(2082, __c65, 2) as any as S.Schema<ListOperationsResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
+  output: __S(2050, __c64, 2) as any as S.Schema<ListOperationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3959,8 +3960,8 @@ export const listProjectsLocationsPreferenceSets: API.PaginatedOperationMethod<
   GcpOpContext,
   ListPreferenceSetsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<ListProjectsLocationsPreferenceSetsRequest>,
-  output: __S(2114, __c66, 2) as any as S.Schema<ListPreferenceSetsResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<ListProjectsLocationsPreferenceSetsRequest>,
+  output: __S(2082, __c65, 2) as any as S.Schema<ListPreferenceSetsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3979,8 +3980,8 @@ export const listProjectsLocationsRelations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListRelationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<ListProjectsLocationsRelationsRequest>,
-  output: __S(2146, __c67, 2) as any as S.Schema<ListRelationsResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<ListProjectsLocationsRelationsRequest>,
+  output: __S(2114, __c66, 2) as any as S.Schema<ListRelationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3999,8 +4000,8 @@ export const listProjectsLocationsReportConfigs: API.PaginatedOperationMethod<
   GcpOpContext,
   ListReportConfigsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<ListProjectsLocationsReportConfigsRequest>,
-  output: __S(2178, __c68, 2) as any as S.Schema<ListReportConfigsResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<ListProjectsLocationsReportConfigsRequest>,
+  output: __S(2146, __c67, 2) as any as S.Schema<ListReportConfigsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4019,8 +4020,8 @@ export const listProjectsLocationsReportConfigsReports: API.PaginatedOperationMe
   GcpOpContext,
   ListReportsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<ListProjectsLocationsReportConfigsReportsRequest>,
-  output: __S(2210, __c69, 2) as any as S.Schema<ListReportsResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<ListProjectsLocationsReportConfigsReportsRequest>,
+  output: __S(2178, __c68, 2) as any as S.Schema<ListReportsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4039,8 +4040,8 @@ export const listProjectsLocationsSources: API.PaginatedOperationMethod<
   GcpOpContext,
   ListSourcesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<ListProjectsLocationsSourcesRequest>,
-  output: __S(2242, __c70, 2) as any as S.Schema<ListSourcesResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<ListProjectsLocationsSourcesRequest>,
+  output: __S(2210, __c69, 2) as any as S.Schema<ListSourcesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4059,8 +4060,8 @@ export const listProjectsLocationsSourcesErrorFrames: API.PaginatedOperationMeth
   GcpOpContext,
   ListErrorFramesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<ListProjectsLocationsSourcesErrorFramesRequest>,
-  output: __S(2274, __c71, 2) as any as S.Schema<ListErrorFramesResponse>,
+  input: __S(2240, __c70, 0) as any as S.Schema<ListProjectsLocationsSourcesErrorFramesRequest>,
+  output: __S(2242, __c70, 2) as any as S.Schema<ListErrorFramesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4083,8 +4084,8 @@ export const patchProjectsLocationsAssets: API.OperationMethod<
   PatchProjectsLocationsAssetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<PatchProjectsLocationsAssetsRequest>,
-  output: __S(2897, __c90, 17) as any as S.Schema<Asset>,
+  input: __S(2272, __c71, 0) as any as S.Schema<PatchProjectsLocationsAssetsRequest>,
+  output: __S(2865, __c89, 17) as any as S.Schema<Asset>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4106,7 +4107,7 @@ export const patchProjectsLocationsDiscoveryClients: API.OperationMethod<
   PatchProjectsLocationsDiscoveryClientsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<PatchProjectsLocationsDiscoveryClientsRequest>,
+  input: __S(2304, __c72, 0) as any as S.Schema<PatchProjectsLocationsDiscoveryClientsRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4129,7 +4130,7 @@ export const patchProjectsLocationsGroups: API.OperationMethod<
   PatchProjectsLocationsGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<PatchProjectsLocationsGroupsRequest>,
+  input: __S(2368, __c74, 0) as any as S.Schema<PatchProjectsLocationsGroupsRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4152,7 +4153,7 @@ export const patchProjectsLocationsImportJobs: API.OperationMethod<
   PatchProjectsLocationsImportJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<PatchProjectsLocationsImportJobsRequest>,
+  input: __S(2400, __c75, 0) as any as S.Schema<PatchProjectsLocationsImportJobsRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4175,7 +4176,7 @@ export const patchProjectsLocationsPreferenceSets: API.OperationMethod<
   PatchProjectsLocationsPreferenceSetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<PatchProjectsLocationsPreferenceSetsRequest>,
+  input: __S(2432, __c76, 0) as any as S.Schema<PatchProjectsLocationsPreferenceSetsRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4198,7 +4199,7 @@ export const patchProjectsLocationsSources: API.OperationMethod<
   PatchProjectsLocationsSourcesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<PatchProjectsLocationsSourcesRequest>,
+  input: __S(2464, __c77, 0) as any as S.Schema<PatchProjectsLocationsSourcesRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4221,7 +4222,7 @@ export const removeAssetsProjectsLocationsGroups: API.OperationMethod<
   RemoveAssetsProjectsLocationsGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2529, __c79, 1) as any as S.Schema<RemoveAssetsProjectsLocationsGroupsRequest>,
+  input: __S(2497, __c78, 1) as any as S.Schema<RemoveAssetsProjectsLocationsGroupsRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4244,7 +4245,7 @@ export const reportAssetFramesProjectsLocationsAssets: API.OperationMethod<
   ReportAssetFramesProjectsLocationsAssetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2562, __c80, 2) as any as S.Schema<ReportAssetFramesProjectsLocationsAssetsRequest>,
+  input: __S(2530, __c79, 2) as any as S.Schema<ReportAssetFramesProjectsLocationsAssetsRequest>,
   output: __S(1984, __c62, 0) as any as S.Schema<ReportAssetFramesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4267,7 +4268,7 @@ export const runProjectsLocationsAssetsExportJobs: API.OperationMethod<
   RunProjectsLocationsAssetsExportJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<RunProjectsLocationsAssetsExportJobsRequest>,
+  input: __S(2560, __c80, 0) as any as S.Schema<RunProjectsLocationsAssetsExportJobsRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4290,7 +4291,7 @@ export const runProjectsLocationsImportJobs: API.OperationMethod<
   RunProjectsLocationsImportJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<RunProjectsLocationsImportJobsRequest>,
+  input: __S(2624, __c82, 0) as any as S.Schema<RunProjectsLocationsImportJobsRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4314,8 +4315,8 @@ export const sendHeartbeatProjectsLocationsDiscoveryClients: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2689,
-    __c84,
+    2657,
+    __c83,
     1,
   ) as any as S.Schema<SendHeartbeatProjectsLocationsDiscoveryClientsRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<Operation>,
@@ -4340,7 +4341,7 @@ export const updateSettingsProjectsLocations: API.OperationMethod<
   UpdateSettingsProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<UpdateSettingsProjectsLocationsRequest>,
+  input: __S(2688, __c84, 0) as any as S.Schema<UpdateSettingsProjectsLocationsRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4413,7 +4414,7 @@ function __c1(j: number): any {
           updateTime: S.optional(S.String),
           serviceAccount: S.optional(S.String),
           heartbeatTime: S.optional(S.String),
-          labels: S.optional(__S(2016, __c63, 0)),
+          labels: S.optional(__S(2912, __c91, 0)),
           displayName: S.optional(S.String),
           source: S.optional(S.String),
         }),
@@ -4453,7 +4454,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(2016, __c63, 0)),
+          labels: S.optional(__S(2912, __c91, 0)),
           name: S.optional(S.String),
           displayName: S.optional(S.String),
           description: S.optional(S.String),
@@ -4569,7 +4570,7 @@ function __c6(j: number): any {
           executionReport: S.optional(__S(202, __c6, 10)),
           state: S.optional(S.String),
           displayName: S.optional(S.String),
-          labels: S.optional(__S(2016, __c63, 0)),
+          labels: S.optional(__S(2912, __c91, 0)),
         }),
       ).annotate({ identifier: "ImportJob" });
   }
@@ -4603,7 +4604,7 @@ function __c8(j: number): any {
         S.Struct({
           signedUri: S.optional(S.String),
           uriExpirationTime: S.optional(S.String),
-          headers: S.optional(__S(2016, __c63, 0)),
+          headers: S.optional(__S(2912, __c91, 0)),
         }),
       ).annotate({ identifier: "UploadFileInfo" });
     case 1:
@@ -4799,9 +4800,9 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
-          upperBound: S.optional(S.String),
-          lowerBound: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
+          upperBound: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lowerBound: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ReportSummaryHistogramChartDataBucket" });
     case 1:
@@ -4830,8 +4831,8 @@ function __c15(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          free: S.optional(S.String),
-          used: S.optional(S.String),
+          free: S.optional(S.BigInt.pipe(T.BigIntString())),
+          used: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ReportSummaryUtilizationChartData" });
     case 7:
@@ -4839,15 +4840,15 @@ function __c15(j: number): any {
         S.Struct({
           coreCountHistogram: S.optional(__S(482, __c15, 2)),
           memoryBytesHistogram: S.optional(__S(482, __c15, 2)),
-          totalAssets: S.optional(S.String),
+          totalAssets: S.optional(S.BigInt.pipe(T.BigIntString())),
           operatingSystem: S.optional(__S(485, __c15, 5)),
-          totalCores: S.optional(S.String),
+          totalCores: S.optional(S.BigInt.pipe(T.BigIntString())),
           storageUtilizationChart: S.optional(__S(486, __c15, 6)),
           memoryUtilizationChart: S.optional(__S(486, __c15, 6)),
           storageBytesHistogram: S.optional(__S(482, __c15, 2)),
-          totalStorageBytes: S.optional(S.String),
+          totalStorageBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           softwareInstances: S.optional(__S(485, __c15, 5)),
-          totalMemoryBytes: S.optional(S.String),
+          totalMemoryBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ReportSummaryAssetAggregateStats" });
     case 8:
@@ -4855,14 +4856,14 @@ function __c15(j: number): any {
         S.Struct({
           nanos: S.optional(S.Number),
           currencyCode: S.optional(S.String),
-          units: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Money" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          allocatedAssetCount: S.optional(S.String),
-          nodeCount: S.optional(S.String),
+          allocatedAssetCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          nodeCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           vmwareNode: S.optional(__S(325, __c10, 5)),
         }),
       ).annotate({ identifier: "ReportSummaryVmwareNodeAllocation" });
@@ -4872,7 +4873,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           allocatedRegions: S.optional(__S(1376, __c43, 0)),
-          allocatedAssetCount: S.optional(S.String),
+          allocatedAssetCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           nodeAllocations: S.optional(__S(490, __c15, 10)),
         }),
       ).annotate({ identifier: "ReportSummaryVmwareEngineFinding" });
@@ -4881,7 +4882,7 @@ function __c15(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          allocatedAssetCount: S.optional(S.String),
+          allocatedAssetCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           machineSeries: S.optional(__S(325, __c10, 5)),
         }),
       ).annotate({ identifier: "ReportSummaryMachineSeriesAllocation" });
@@ -4892,7 +4893,7 @@ function __c15(j: number): any {
         S.Struct({
           allocatedRegions: S.optional(__S(1376, __c43, 0)),
           allocatedDiskTypes: S.optional(__S(492, __c15, 12)),
-          allocatedAssetCount: S.optional(S.String),
+          allocatedAssetCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           machineSeriesAllocations: S.optional(__S(494, __c15, 14)),
         }),
       ).annotate({ identifier: "ReportSummaryComputeEngineFinding" });
@@ -4900,8 +4901,8 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           node: S.optional(__S(320, __c10, 0)),
-          nodeCount: S.optional(S.String),
-          allocatedAssetCount: S.optional(S.String),
+          nodeCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          allocatedAssetCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ReportSummarySoleTenantNodeAllocation" });
     case 17:
@@ -4911,7 +4912,7 @@ function __c15(j: number): any {
         S.Struct({
           nodeAllocations: S.optional(__S(497, __c15, 17)),
           allocatedRegions: S.optional(__S(1376, __c43, 0)),
-          allocatedAssetCount: S.optional(S.String),
+          allocatedAssetCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ReportSummarySoleTenantFinding" });
     case 19:
@@ -4939,7 +4940,7 @@ function __c15(j: number): any {
           description: S.optional(S.String),
           assetAggregateStats: S.optional(__S(487, __c15, 7)),
           preferenceSetFindings: S.optional(__S(500, __c15, 20)),
-          overlappingAssetCount: S.optional(S.String),
+          overlappingAssetCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportSummaryGroupFinding" });
@@ -5229,7 +5230,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(2016, __c63, 0)),
+          labels: S.optional(__S(2912, __c91, 0)),
           name: S.optional(S.String),
           metadata: S.optional(__S(1440, __c45, 0)),
           locationId: S.optional(S.String),
@@ -5617,13 +5618,13 @@ function __c52(j: number): any {
         S.Struct({
           performanceSamples: S.optional(__S(1668, __c52, 4)),
           traceToken: S.optional(S.String),
-          attributes: S.optional(__S(2016, __c63, 0)),
-          machineDetails: S.optional(__S(2875, __c89, 27)),
+          attributes: S.optional(__S(2912, __c91, 0)),
+          machineDetails: S.optional(__S(2843, __c88, 27)),
           collectionType: S.optional(S.String),
           reportTime: S.optional(S.String),
-          databaseDeploymentDetails: S.optional(__S(2822, __c88, 6)),
-          databaseDetails: S.optional(__S(2797, __c87, 13)),
-          labels: S.optional(__S(2016, __c63, 0)),
+          databaseDeploymentDetails: S.optional(__S(2790, __c87, 6)),
+          databaseDetails: S.optional(__S(2765, __c86, 13)),
+          labels: S.optional(__S(2912, __c91, 0)),
         }),
       ).annotate({ identifier: "AssetFrame" });
   }
@@ -5711,7 +5712,7 @@ function __c56(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          assets: S.optional(__S(2912, __c91, 0)),
+          assets: S.optional(__S(2880, __c90, 0)),
           unreachable: S.optional(__S(1376, __c43, 0)),
           nextPageToken: S.optional(S.String),
         }),
@@ -5887,55 +5888,57 @@ function __c61(j: number): any {
         ),
       ).annotate({ identifier: "AggregateValuesProjectsLocationsAssetsRequest" });
     case 6:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(2016, __c63, 0)),
+          values: S.optional(__S(1958, __c61, 6)),
         }),
       ).annotate({ identifier: "AggregationResultFrequency" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AggregationResultSum" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           lowerBound: S.optional(S.Number),
           upperBound: S.optional(S.Number),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AggregationResultHistogramBucket" });
-    case 9:
-      return S.Array(__S(1960, __c61, 8));
     case 10:
-      return S.suspend(() =>
-        S.Struct({
-          buckets: S.optional(__S(1961, __c61, 9)),
-        }),
-      ).annotate({ identifier: "AggregationResultHistogram" });
+      return S.Array(__S(1961, __c61, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
+          buckets: S.optional(__S(1962, __c61, 10)),
         }),
-      ).annotate({ identifier: "AggregationResultCount" });
+      ).annotate({ identifier: "AggregationResultHistogram" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          frequency: S.optional(__S(1958, __c61, 6)),
-          sum: S.optional(__S(1959, __c61, 7)),
-          histogram: S.optional(__S(1962, __c61, 10)),
-          count: S.optional(__S(1963, __c61, 11)),
+          value: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "AggregationResultCount" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          frequency: S.optional(__S(1959, __c61, 7)),
+          sum: S.optional(__S(1960, __c61, 8)),
+          histogram: S.optional(__S(1963, __c61, 11)),
+          count: S.optional(__S(1964, __c61, 12)),
           field: S.optional(S.String),
         }),
       ).annotate({ identifier: "AggregationResult" });
-    case 13:
-      return S.Array(__S(1964, __c61, 12));
     case 14:
+      return S.Array(__S(1965, __c61, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(1965, __c61, 13)),
+          results: S.optional(__S(1966, __c61, 14)),
         }),
       ).annotate({ identifier: "AggregateAssetsValuesResponse" });
   }
@@ -5947,12 +5950,6 @@ function __c62(j: number): any {
   }
 }
 function __c63(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
-  }
-}
-function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5978,12 +5975,12 @@ function __c64(j: number): any {
         S.Struct({
           unreachable: S.optional(__S(1376, __c43, 0)),
           nextPageToken: S.optional(S.String),
-          importDataFiles: S.optional(__S(2049, __c64, 1)),
+          importDataFiles: S.optional(__S(2017, __c63, 1)),
         }),
       ).annotate({ identifier: "ListImportDataFilesResponse" });
   }
 }
-function __c65(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6009,12 +6006,12 @@ function __c65(j: number): any {
         S.Struct({
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1376, __c43, 0)),
-          operations: S.optional(__S(2081, __c65, 1)),
+          operations: S.optional(__S(2049, __c64, 1)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
 }
-function __c66(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6039,12 +6036,12 @@ function __c66(j: number): any {
         S.Struct({
           unreachable: S.optional(__S(1376, __c43, 0)),
           nextPageToken: S.optional(S.String),
-          preferenceSets: S.optional(__S(2113, __c66, 1)),
+          preferenceSets: S.optional(__S(2081, __c65, 1)),
         }),
       ).annotate({ identifier: "ListPreferenceSetsResponse" });
   }
 }
-function __c67(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6069,12 +6066,12 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          relations: S.optional(__S(2145, __c67, 1)),
+          relations: S.optional(__S(2113, __c66, 1)),
         }),
       ).annotate({ identifier: "ListRelationsResponse" });
   }
 }
-function __c68(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6098,14 +6095,14 @@ function __c68(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          reportConfigs: S.optional(__S(2177, __c68, 1)),
+          reportConfigs: S.optional(__S(2145, __c67, 1)),
           unreachable: S.optional(__S(1376, __c43, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListReportConfigsResponse" });
   }
 }
-function __c69(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6132,12 +6129,12 @@ function __c69(j: number): any {
         S.Struct({
           unreachable: S.optional(__S(1376, __c43, 0)),
           nextPageToken: S.optional(S.String),
-          reports: S.optional(__S(2209, __c69, 1)),
+          reports: S.optional(__S(2177, __c68, 1)),
         }),
       ).annotate({ identifier: "ListReportsResponse" });
   }
 }
-function __c70(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6161,14 +6158,14 @@ function __c70(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sources: S.optional(__S(2241, __c70, 1)),
+          sources: S.optional(__S(2209, __c69, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1376, __c43, 0)),
         }),
       ).annotate({ identifier: "ListSourcesResponse" });
   }
 }
-function __c71(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6192,18 +6189,18 @@ function __c71(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          errorFrames: S.optional(__S(2273, __c71, 1)),
+          errorFrames: S.optional(__S(2241, __c70, 1)),
           unreachable: S.optional(__S(1376, __c43, 0)),
         }),
       ).annotate({ identifier: "ListErrorFramesResponse" });
   }
 }
-function __c72(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2897, __c90, 17),
+          __S(2865, __c89, 17),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -6220,7 +6217,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsAssetsRequest" });
   }
 }
-function __c73(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6242,7 +6239,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsDiscoveryClientsRequest" });
   }
 }
-function __c74(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6251,11 +6248,11 @@ function __c74(j: number): any {
         }),
       ).annotate({ identifier: "CascadingRule" });
     case 1:
-      return S.Array(__S(2368, __c74, 0));
+      return S.Array(__S(2336, __c73, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cascadingRules: S.optional(__S(2369, __c74, 1)),
+          cascadingRules: S.optional(__S(2337, __c73, 1)),
           names: S.optional(__S(1376, __c43, 0)),
           allowMissing: S.optional(S.Boolean),
         }),
@@ -6263,7 +6260,7 @@ function __c74(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(2370, __c74, 2),
+          __S(2338, __c73, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -6278,7 +6275,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "BatchDeleteProjectsLocationsAssetsRequest" });
   }
 }
-function __c75(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6300,7 +6297,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsGroupsRequest" });
   }
 }
-function __c76(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6322,7 +6319,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsImportJobsRequest" });
   }
 }
-function __c77(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6344,7 +6341,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsPreferenceSetsRequest" });
   }
 }
-function __c78(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6366,7 +6363,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsSourcesRequest" });
   }
 }
-function __c79(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6379,7 +6376,7 @@ function __c79(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2528, __c79, 0),
+          __S(2496, __c78, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             group: S.String.pipe(T.Label()),
@@ -6394,20 +6391,20 @@ function __c79(j: number): any {
       ).annotate({ identifier: "RemoveAssetsProjectsLocationsGroupsRequest" });
   }
 }
-function __c80(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(1669, __c52, 5));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          framesData: S.optional(__S(2560, __c80, 0)),
+          framesData: S.optional(__S(2528, __c79, 0)),
         }),
       ).annotate({ identifier: "Frames" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(2561, __c80, 1),
+          __S(2529, __c79, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -6423,12 +6420,12 @@ function __c80(j: number): any {
       ).annotate({ identifier: "ReportAssetFramesProjectsLocationsAssetsRequest" });
   }
 }
-function __c81(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2624, __c82, 0),
+          __S(2592, __c81, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -6443,7 +6440,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "RunProjectsLocationsAssetsExportJobsRequest" });
   }
 }
-function __c82(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6453,12 +6450,12 @@ function __c82(j: number): any {
       ).annotate({ identifier: "RunAssetsExportJobRequest" });
   }
 }
-function __c83(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2624, __c82, 0),
+          __S(2592, __c81, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -6473,7 +6470,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "RunProjectsLocationsImportJobsRequest" });
   }
 }
-function __c84(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6485,7 +6482,7 @@ function __c84(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2688, __c84, 0),
+          __S(2656, __c83, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -6500,7 +6497,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "SendHeartbeatProjectsLocationsDiscoveryClientsRequest" });
   }
 }
-function __c85(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6522,28 +6519,28 @@ function __c85(j: number): any {
       ).annotate({ identifier: "UpdateSettingsProjectsLocationsRequest" });
   }
 }
-function __c86(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           requestId: S.optional(S.String),
           updateMask: S.optional(S.String),
-          asset: S.optional(__S(2897, __c90, 17)),
+          asset: S.optional(__S(2865, __c89, 17)),
         }),
       ).annotate({ identifier: "UpdateAssetRequest" });
     case 1:
-      return S.Array(__S(2752, __c86, 0));
+      return S.Array(__S(2720, __c85, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(2753, __c86, 1)),
+          requests: S.optional(__S(2721, __c85, 1)),
         }),
       ).annotate({ identifier: "BatchUpdateAssetsRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(2754, __c86, 2),
+          __S(2722, __c85, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -6559,12 +6556,12 @@ function __c86(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          assets: S.optional(__S(2912, __c91, 0)),
+          assets: S.optional(__S(2880, __c90, 0)),
         }),
       ).annotate({ identifier: "BatchUpdateAssetsResponse" });
   }
 }
-function __c87(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6596,11 +6593,11 @@ function __c87(j: number): any {
         }),
       ).annotate({ identifier: "MySqlStorageEngineDetails" });
     case 4:
-      return S.Array(__S(2787, __c87, 3));
+      return S.Array(__S(2755, __c86, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          storageEngines: S.optional(__S(2788, __c87, 4)),
+          storageEngines: S.optional(__S(2756, __c86, 4)),
         }),
       ).annotate({ identifier: "MySqlSchemaDetails" });
     case 6:
@@ -6611,11 +6608,11 @@ function __c87(j: number): any {
         }),
       ).annotate({ identifier: "PostgreSqlExtension" });
     case 7:
-      return S.Array(__S(2790, __c87, 6));
+      return S.Array(__S(2758, __c86, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          postgresqlExtensions: S.optional(__S(2791, __c87, 7)),
+          postgresqlExtensions: S.optional(__S(2759, __c86, 7)),
           foreignTablesCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PostgreSqlSchemaDetails" });
@@ -6623,31 +6620,31 @@ function __c87(j: number): any {
       return S.suspend(() =>
         S.Struct({
           category: S.optional(S.String),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DatabaseObjects" });
     case 10:
-      return S.Array(__S(2793, __c87, 9));
+      return S.Array(__S(2761, __c86, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          sqlServer: S.optional(__S(2786, __c87, 2)),
-          mysql: S.optional(__S(2789, __c87, 5)),
-          postgresql: S.optional(__S(2792, __c87, 8)),
-          objects: S.optional(__S(2794, __c87, 10)),
+          sqlServer: S.optional(__S(2754, __c86, 2)),
+          mysql: S.optional(__S(2757, __c86, 5)),
+          postgresql: S.optional(__S(2760, __c86, 8)),
+          objects: S.optional(__S(2762, __c86, 10)),
           schemaName: S.optional(S.String),
-          tablesSizeBytes: S.optional(S.String),
+          tablesSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DatabaseSchema" });
     case 12:
-      return S.Array(__S(2795, __c87, 11));
+      return S.Array(__S(2763, __c86, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          parentDatabaseDeployment: S.optional(__S(2785, __c87, 1)),
-          schemas: S.optional(__S(2796, __c87, 12)),
+          parentDatabaseDeployment: S.optional(__S(2753, __c86, 1)),
+          schemas: S.optional(__S(2764, __c86, 12)),
           databaseName: S.optional(S.String),
-          allocatedStorageBytes: S.optional(S.String),
+          allocatedStorageBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DatabaseDetails" });
     case 14:
@@ -6655,11 +6652,11 @@ function __c87(j: number): any {
         S.Struct({
           property: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          numericValue: S.optional(S.String),
+          numericValue: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MySqlProperty" });
     case 15:
-      return S.Array(__S(2798, __c87, 14));
+      return S.Array(__S(2766, __c86, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -6669,7 +6666,7 @@ function __c87(j: number): any {
         }),
       ).annotate({ identifier: "MySqlVariable" });
     case 17:
-      return S.Array(__S(2800, __c87, 16));
+      return S.Array(__S(2768, __c86, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
@@ -6679,14 +6676,14 @@ function __c87(j: number): any {
         }),
       ).annotate({ identifier: "MySqlPlugin" });
     case 19:
-      return S.Array(__S(2802, __c87, 18));
+      return S.Array(__S(2770, __c86, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(2799, __c87, 15)),
-          variables: S.optional(__S(2801, __c87, 17)),
+          properties: S.optional(__S(2767, __c86, 15)),
+          variables: S.optional(__S(2769, __c86, 17)),
           resourceGroupsCount: S.optional(S.Number),
-          plugins: S.optional(__S(2803, __c87, 19)),
+          plugins: S.optional(__S(2771, __c86, 19)),
         }),
       ).annotate({ identifier: "MysqlDatabaseDeployment" });
     case 21:
@@ -6700,17 +6697,17 @@ function __c87(j: number): any {
         S.Struct({
           enabled: S.optional(S.Boolean),
           property: S.optional(S.String),
-          numericValue: S.optional(S.String),
+          numericValue: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PostgreSqlProperty" });
     case 23:
-      return S.Array(__S(2806, __c87, 22));
+      return S.Array(__S(2774, __c86, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
           setting: S.optional(S.String),
           realValue: S.optional(S.Number),
-          intValue: S.optional(S.String),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           source: S.optional(S.String),
           stringValue: S.optional(S.String),
           boolValue: S.optional(S.Boolean),
@@ -6718,12 +6715,12 @@ function __c87(j: number): any {
         }),
       ).annotate({ identifier: "PostgreSqlSetting" });
     case 25:
-      return S.Array(__S(2808, __c87, 24));
+      return S.Array(__S(2776, __c86, 24));
     case 26:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(2807, __c87, 23)),
-          settings: S.optional(__S(2809, __c87, 25)),
+          properties: S.optional(__S(2775, __c86, 23)),
+          settings: S.optional(__S(2777, __c86, 25)),
         }),
       ).annotate({ identifier: "PostgreSqlDatabaseDeployment" });
     case 27:
@@ -6735,7 +6732,7 @@ function __c87(j: number): any {
         }),
       ).annotate({ identifier: "SqlServerServerFlag" });
     case 28:
-      return S.Array(__S(2811, __c87, 27));
+      return S.Array(__S(2779, __c86, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
@@ -6744,7 +6741,7 @@ function __c87(j: number): any {
         }),
       ).annotate({ identifier: "SqlServerTraceFlag" });
     case 30:
-      return S.Array(__S(2813, __c87, 29));
+      return S.Array(__S(2781, __c86, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
@@ -6754,16 +6751,16 @@ function __c87(j: number): any {
       ).annotate({ identifier: "SqlServerFeature" });
   }
 }
-function __c88(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2815, __c87, 31));
+      return S.Array(__S(2783, __c86, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          serverFlags: S.optional(__S(2812, __c87, 28)),
-          traceFlags: S.optional(__S(2814, __c87, 30)),
-          features: S.optional(__S(2816, __c88, 0)),
+          serverFlags: S.optional(__S(2780, __c86, 28)),
+          traceFlags: S.optional(__S(2782, __c86, 30)),
+          features: S.optional(__S(2784, __c87, 0)),
         }),
       ).annotate({ identifier: "SqlServerDatabaseDeployment" });
     case 2:
@@ -6778,22 +6775,22 @@ function __c88(j: number): any {
       return S.suspend(() =>
         S.Struct({
           instanceName: S.optional(S.String),
-          network: S.optional(__S(2818, __c88, 2)),
+          network: S.optional(__S(2786, __c87, 2)),
           role: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatabaseInstance" });
     case 4:
-      return S.Array(__S(2819, __c88, 3));
+      return S.Array(__S(2787, __c87, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          memoryBytes: S.optional(S.String),
-          diskAllocatedBytes: S.optional(S.String),
+          memoryBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          diskAllocatedBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           physicalCoreCount: S.optional(S.Number),
           physicalCoreLimit: S.optional(S.Number),
-          diskUsedBytes: S.optional(S.String),
-          instances: S.optional(__S(2820, __c88, 4)),
-          memoryLimitBytes: S.optional(S.String),
+          diskUsedBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          instances: S.optional(__S(2788, __c87, 4)),
+          memoryLimitBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           coreLimit: S.optional(S.Number),
           coreCount: S.optional(S.Number),
         }),
@@ -6802,33 +6799,33 @@ function __c88(j: number): any {
       return S.suspend(() =>
         S.Struct({
           edition: S.optional(S.String),
-          mysql: S.optional(__S(2804, __c87, 20)),
+          mysql: S.optional(__S(2772, __c86, 20)),
           version: S.optional(S.String),
           generatedId: S.optional(S.String),
-          aggregatedStats: S.optional(__S(2805, __c87, 21)),
-          postgresql: S.optional(__S(2810, __c87, 26)),
+          aggregatedStats: S.optional(__S(2773, __c86, 21)),
+          postgresql: S.optional(__S(2778, __c86, 26)),
           manualUniqueId: S.optional(S.String),
           awsRds: S.optional(__S(1984, __c62, 0)),
-          sqlServer: S.optional(__S(2817, __c88, 1)),
-          topology: S.optional(__S(2821, __c88, 5)),
+          sqlServer: S.optional(__S(2785, __c87, 1)),
+          topology: S.optional(__S(2789, __c87, 5)),
         }),
       ).annotate({ identifier: "DatabaseDeploymentDetails" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           cmdline: S.optional(S.String),
-          attributes: S.optional(__S(2016, __c63, 0)),
+          attributes: S.optional(__S(2912, __c91, 0)),
           user: S.optional(S.String),
           exePath: S.optional(S.String),
-          pid: S.optional(S.String),
+          pid: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RunningProcess" });
     case 8:
-      return S.Array(__S(2823, __c88, 7));
+      return S.Array(__S(2791, __c87, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(2824, __c88, 8)),
+          entries: S.optional(__S(2792, __c87, 8)),
         }),
       ).annotate({ identifier: "RunningProcessList" });
     case 10:
@@ -6843,17 +6840,17 @@ function __c88(j: number): any {
         }),
       ).annotate({ identifier: "GuestInstalledApplication" });
     case 11:
-      return S.Array(__S(2826, __c88, 10));
+      return S.Array(__S(2794, __c87, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(2827, __c88, 11)),
+          entries: S.optional(__S(2795, __c87, 11)),
         }),
       ).annotate({ identifier: "GuestInstalledApplicationList" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          pid: S.optional(S.String),
+          pid: S.optional(S.BigInt.pipe(T.BigIntString())),
           remotePort: S.optional(S.Number),
           localIpAddress: S.optional(S.String),
           localPort: S.optional(S.Number),
@@ -6864,18 +6861,18 @@ function __c88(j: number): any {
         }),
       ).annotate({ identifier: "NetworkConnection" });
     case 14:
-      return S.Array(__S(2829, __c88, 13));
+      return S.Array(__S(2797, __c87, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(2830, __c88, 14)),
+          entries: S.optional(__S(2798, __c87, 14)),
         }),
       ).annotate({ identifier: "NetworkConnectionList" });
     case 16:
       return S.suspend(() =>
         S.Struct({
           scanTime: S.optional(S.String),
-          connections: S.optional(__S(2831, __c88, 15)),
+          connections: S.optional(__S(2799, __c87, 15)),
         }),
       ).annotate({ identifier: "RuntimeNetworkInfo" });
     case 17:
@@ -6888,11 +6885,11 @@ function __c88(j: number): any {
         }),
       ).annotate({ identifier: "OpenFileDetails" });
     case 18:
-      return S.Array(__S(2833, __c88, 17));
+      return S.Array(__S(2801, __c87, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(2834, __c88, 18)),
+          entries: S.optional(__S(2802, __c87, 18)),
         }),
       ).annotate({ identifier: "OpenFileList" });
     case 20:
@@ -6902,29 +6899,29 @@ function __c88(j: number): any {
           startMode: S.optional(S.String),
           state: S.optional(S.String),
           exePath: S.optional(S.String),
-          pid: S.optional(S.String),
+          pid: S.optional(S.BigInt.pipe(T.BigIntString())),
           cmdline: S.optional(S.String),
         }),
       ).annotate({ identifier: "RunningService" });
     case 21:
-      return S.Array(__S(2836, __c88, 20));
+      return S.Array(__S(2804, __c87, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(2837, __c88, 21)),
+          entries: S.optional(__S(2805, __c87, 21)),
         }),
       ).annotate({ identifier: "RunningServiceList" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          processes: S.optional(__S(2825, __c88, 9)),
-          installedApps: S.optional(__S(2828, __c88, 12)),
+          processes: S.optional(__S(2793, __c87, 9)),
+          installedApps: S.optional(__S(2796, __c87, 12)),
           lastBootTime: S.optional(S.String),
           domain: S.optional(S.String),
-          network: S.optional(__S(2832, __c88, 16)),
-          openFileList: S.optional(__S(2835, __c88, 19)),
+          network: S.optional(__S(2800, __c87, 16)),
+          openFileList: S.optional(__S(2803, __c87, 19)),
           machineName: S.optional(S.String),
-          services: S.optional(__S(2838, __c88, 22)),
+          services: S.optional(__S(2806, __c87, 22)),
         }),
       ).annotate({ identifier: "GuestRuntimeDetails" });
     case 24:
@@ -6935,11 +6932,11 @@ function __c88(j: number): any {
         }),
       ).annotate({ identifier: "NfsExport" });
     case 25:
-      return S.Array(__S(2840, __c88, 24));
+      return S.Array(__S(2808, __c87, 24));
     case 26:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(2841, __c88, 25)),
+          entries: S.optional(__S(2809, __c87, 25)),
         }),
       ).annotate({ identifier: "NfsExportList" });
     case 27:
@@ -6954,11 +6951,11 @@ function __c88(j: number): any {
         }),
       ).annotate({ identifier: "FstabEntry" });
     case 28:
-      return S.Array(__S(2843, __c88, 27));
+      return S.Array(__S(2811, __c87, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(2844, __c88, 28)),
+          entries: S.optional(__S(2812, __c87, 28)),
         }),
       ).annotate({ identifier: "FstabEntryList" });
     case 30:
@@ -6969,34 +6966,34 @@ function __c88(j: number): any {
         }),
       ).annotate({ identifier: "HostsEntry" });
     case 31:
-      return S.Array(__S(2846, __c88, 30));
+      return S.Array(__S(2814, __c87, 30));
   }
 }
-function __c89(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(2847, __c88, 31)),
+          entries: S.optional(__S(2815, __c87, 31)),
         }),
       ).annotate({ identifier: "HostsEntryList" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nfsExports: S.optional(__S(2842, __c88, 26)),
+          nfsExports: S.optional(__S(2810, __c87, 26)),
           selinuxMode: S.optional(S.String),
-          fstab: S.optional(__S(2845, __c88, 29)),
+          fstab: S.optional(__S(2813, __c87, 29)),
           issue: S.optional(S.String),
-          hosts: S.optional(__S(2848, __c89, 0)),
+          hosts: S.optional(__S(2816, __c88, 0)),
         }),
       ).annotate({ identifier: "GuestConfigDetails" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          runtime: S.optional(__S(2839, __c88, 23)),
+          runtime: S.optional(__S(2807, __c87, 23)),
           osName: S.optional(S.String),
           family: S.optional(S.String),
-          config: S.optional(__S(2849, __c89, 1)),
+          config: S.optional(__S(2817, __c88, 1)),
           version: S.optional(S.String),
         }),
       ).annotate({ identifier: "GuestOsDetails" });
@@ -7012,9 +7009,9 @@ function __c89(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          capacityBytes: S.optional(S.String),
-          subPartitions: S.optional(S.suspend(() => __S(2854, __c89, 6))),
-          freeBytes: S.optional(S.String),
+          capacityBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          subPartitions: S.optional(S.suspend(() => __S(2822, __c88, 6))),
+          freeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
           mountPoint: S.optional(S.String),
           uuid: S.optional(S.String),
@@ -7022,48 +7019,48 @@ function __c89(j: number): any {
         }),
       ).annotate({ identifier: "DiskPartition" });
     case 5:
-      return S.Array(__S(2852, __c89, 4));
+      return S.Array(__S(2820, __c88, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(2853, __c89, 5)),
+          entries: S.optional(__S(2821, __c88, 5)),
         }),
       ).annotate({ identifier: "DiskPartitionList" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          vmware: S.optional(__S(2851, __c89, 3)),
-          freeBytes: S.optional(S.String),
+          vmware: S.optional(__S(2819, __c88, 3)),
+          freeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           diskLabelType: S.optional(S.String),
           diskLabel: S.optional(S.String),
-          partitions: S.optional(__S(2854, __c89, 6)),
-          capacityBytes: S.optional(S.String),
+          partitions: S.optional(__S(2822, __c88, 6)),
+          capacityBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           interfaceType: S.optional(S.String),
           hwAddress: S.optional(S.String),
         }),
       ).annotate({ identifier: "DiskEntry" });
     case 8:
-      return S.Array(__S(2855, __c89, 7));
+      return S.Array(__S(2823, __c88, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(2856, __c89, 8)),
+          entries: S.optional(__S(2824, __c88, 8)),
         }),
       ).annotate({ identifier: "DiskEntryList" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          totalFreeBytes: S.optional(S.String),
-          totalCapacityBytes: S.optional(S.String),
-          disks: S.optional(__S(2857, __c89, 9)),
+          totalFreeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalCapacityBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          disks: S.optional(__S(2825, __c88, 9)),
         }),
       ).annotate({ identifier: "MachineDiskDetails" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          partitions: S.optional(__S(2854, __c89, 6)),
-          totalCapacityBytes: S.optional(S.String),
-          freeSpaceBytes: S.optional(S.String),
+          partitions: S.optional(__S(2822, __c88, 6)),
+          totalCapacityBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          freeSpaceBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DiskPartitionDetails" });
     case 12:
@@ -7112,11 +7109,11 @@ function __c89(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          awsEc2Details: S.optional(__S(2860, __c89, 12)),
-          genericDetails: S.optional(__S(2861, __c89, 13)),
-          vmwareDetails: S.optional(__S(2862, __c89, 14)),
-          azureVmDetails: S.optional(__S(2863, __c89, 15)),
-          physicalDetails: S.optional(__S(2864, __c89, 16)),
+          awsEc2Details: S.optional(__S(2828, __c88, 12)),
+          genericDetails: S.optional(__S(2829, __c88, 13)),
+          vmwareDetails: S.optional(__S(2830, __c88, 14)),
+          azureVmDetails: S.optional(__S(2831, __c88, 15)),
+          physicalDetails: S.optional(__S(2832, __c88, 16)),
         }),
       ).annotate({ identifier: "PlatformDetails" });
     case 18:
@@ -7130,27 +7127,27 @@ function __c89(j: number): any {
         }),
       ).annotate({ identifier: "NetworkAddress" });
     case 19:
-      return S.Array(__S(2866, __c89, 18));
+      return S.Array(__S(2834, __c88, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(2867, __c89, 19)),
+          entries: S.optional(__S(2835, __c88, 19)),
         }),
       ).annotate({ identifier: "NetworkAddressList" });
     case 21:
       return S.suspend(() =>
         S.Struct({
           macAddress: S.optional(S.String),
-          addresses: S.optional(__S(2868, __c89, 20)),
+          addresses: S.optional(__S(2836, __c88, 20)),
           adapterType: S.optional(S.String),
         }),
       ).annotate({ identifier: "NetworkAdapterDetails" });
     case 22:
-      return S.Array(__S(2869, __c89, 21));
+      return S.Array(__S(2837, __c88, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(2870, __c89, 22)),
+          entries: S.optional(__S(2838, __c88, 22)),
         }),
       ).annotate({ identifier: "NetworkAdapterList" });
     case 24:
@@ -7160,7 +7157,7 @@ function __c89(j: number): any {
           primaryIpAddress: S.optional(S.String),
           defaultGateway: S.optional(S.String),
           publicIpAddress: S.optional(S.String),
-          adapters: S.optional(__S(2871, __c89, 23)),
+          adapters: S.optional(__S(2839, __c88, 23)),
         }),
       ).annotate({ identifier: "MachineNetworkDetails" });
     case 25:
@@ -7168,7 +7165,7 @@ function __c89(j: number): any {
         S.Struct({
           biosName: S.optional(S.String),
           version: S.optional(S.String),
-          releaseDate: S.optional(__S(2784, __c87, 0)),
+          releaseDate: S.optional(__S(2752, __c86, 0)),
           id: S.optional(S.String),
           manufacturer: S.optional(S.String),
           smbiosUuid: S.optional(S.String),
@@ -7179,7 +7176,7 @@ function __c89(j: number): any {
         S.Struct({
           cpuThreadCount: S.optional(S.Number),
           cpuName: S.optional(S.String),
-          bios: S.optional(__S(2873, __c89, 25)),
+          bios: S.optional(__S(2841, __c88, 25)),
           cpuArchitecture: S.optional(S.String),
           hyperthreading: S.optional(S.String),
           firmwareType: S.optional(S.String),
@@ -7191,23 +7188,23 @@ function __c89(j: number): any {
     case 27:
       return S.suspend(() =>
         S.Struct({
-          guestOs: S.optional(__S(2850, __c89, 2)),
+          guestOs: S.optional(__S(2818, __c88, 2)),
           memoryMb: S.optional(S.Number),
           machineName: S.optional(S.String),
           powerState: S.optional(S.String),
           createTime: S.optional(S.String),
-          disks: S.optional(__S(2858, __c89, 10)),
-          diskPartitions: S.optional(__S(2859, __c89, 11)),
+          disks: S.optional(__S(2826, __c88, 10)),
+          diskPartitions: S.optional(__S(2827, __c88, 11)),
           coreCount: S.optional(S.Number),
           uuid: S.optional(S.String),
-          platform: S.optional(__S(2865, __c89, 17)),
-          network: S.optional(__S(2872, __c89, 24)),
-          architecture: S.optional(__S(2874, __c89, 26)),
+          platform: S.optional(__S(2833, __c88, 17)),
+          network: S.optional(__S(2840, __c88, 24)),
+          architecture: S.optional(__S(2842, __c88, 26)),
         }),
       ).annotate({ identifier: "MachineDetails" });
   }
 }
-function __c90(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7221,40 +7218,40 @@ function __c90(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ingressBps: S.optional(__S(2880, __c90, 0)),
-          egressBps: S.optional(__S(2880, __c90, 0)),
+          ingressBps: S.optional(__S(2848, __c89, 0)),
+          egressBps: S.optional(__S(2848, __c89, 0)),
         }),
       ).annotate({ identifier: "DailyResourceUsageAggregationNetwork" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          utilizationPercentage: S.optional(__S(2880, __c90, 0)),
+          utilizationPercentage: S.optional(__S(2848, __c89, 0)),
         }),
       ).annotate({ identifier: "DailyResourceUsageAggregationMemory" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          iops: S.optional(__S(2880, __c90, 0)),
-          readIops: S.optional(__S(2880, __c90, 0)),
-          writeIops: S.optional(__S(2880, __c90, 0)),
+          iops: S.optional(__S(2848, __c89, 0)),
+          readIops: S.optional(__S(2848, __c89, 0)),
+          writeIops: S.optional(__S(2848, __c89, 0)),
         }),
       ).annotate({ identifier: "DailyResourceUsageAggregationDisk" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          network: S.optional(__S(2881, __c90, 1)),
-          date: S.optional(__S(2784, __c87, 0)),
-          memory: S.optional(__S(2882, __c90, 2)),
-          disk: S.optional(__S(2883, __c90, 3)),
-          cpu: S.optional(__S(2882, __c90, 2)),
+          network: S.optional(__S(2849, __c89, 1)),
+          date: S.optional(__S(2752, __c86, 0)),
+          memory: S.optional(__S(2850, __c89, 2)),
+          disk: S.optional(__S(2851, __c89, 3)),
+          cpu: S.optional(__S(2850, __c89, 2)),
         }),
       ).annotate({ identifier: "DailyResourceUsageAggregation" });
     case 5:
-      return S.Array(__S(2884, __c90, 4));
+      return S.Array(__S(2852, __c89, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          dailyResourceUsageAggregations: S.optional(__S(2885, __c90, 5)),
+          dailyResourceUsageAggregations: S.optional(__S(2853, __c89, 5)),
         }),
       ).annotate({ identifier: "AssetPerformanceData" });
     case 7:
@@ -7265,11 +7262,11 @@ function __c90(j: number): any {
         }),
       ).annotate({ identifier: "ComputeStorageDescriptor" });
     case 8:
-      return S.Array(__S(2887, __c90, 7));
+      return S.Array(__S(2855, __c89, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          storage: S.optional(__S(2888, __c90, 8)),
+          storage: S.optional(__S(2856, __c89, 8)),
           machineType: S.optional(S.String),
           memoryMb: S.optional(S.Number),
           physicalCoreCount: S.optional(S.Number),
@@ -7280,7 +7277,7 @@ function __c90(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          shape: S.optional(__S(2889, __c90, 9)),
+          shape: S.optional(__S(2857, __c89, 9)),
         }),
       ).annotate({ identifier: "ComputeEngineMigrationTarget" });
     case 11:
@@ -7292,8 +7289,8 @@ function __c90(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          computeEngineTarget: S.optional(__S(2890, __c90, 10)),
-          fit: S.optional(__S(2891, __c90, 11)),
+          computeEngineTarget: S.optional(__S(2858, __c89, 10)),
+          fit: S.optional(__S(2859, __c89, 11)),
         }),
       ).annotate({ identifier: "MigrationInsight" });
     case 13:
@@ -7301,52 +7298,58 @@ function __c90(j: number): any {
         S.Struct({
           defaultMessage: S.optional(S.String),
           additionalInformation: S.optional(__S(1376, __c43, 0)),
-          messageId: S.optional(S.String),
+          messageId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GenericInsight" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          migrationInsight: S.optional(__S(2892, __c90, 12)),
-          genericInsight: S.optional(__S(2893, __c90, 13)),
+          migrationInsight: S.optional(__S(2860, __c89, 12)),
+          genericInsight: S.optional(__S(2861, __c89, 13)),
         }),
       ).annotate({ identifier: "Insight" });
     case 15:
-      return S.Array(__S(2894, __c90, 14));
+      return S.Array(__S(2862, __c89, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          insights: S.optional(__S(2895, __c90, 15)),
+          insights: S.optional(__S(2863, __c89, 15)),
           updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "InsightList" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(2016, __c63, 0)),
-          performanceData: S.optional(__S(2886, __c90, 6)),
+          labels: S.optional(__S(2912, __c91, 0)),
+          performanceData: S.optional(__S(2854, __c89, 6)),
           name: S.optional(S.String),
           title: S.optional(S.String),
-          databaseDetails: S.optional(__S(2797, __c87, 13)),
+          databaseDetails: S.optional(__S(2765, __c86, 13)),
           createTime: S.optional(S.String),
           hideTime: S.optional(S.String),
-          attributes: S.optional(__S(2016, __c63, 0)),
+          attributes: S.optional(__S(2912, __c91, 0)),
           hideReason: S.optional(S.String),
           hidden: S.optional(S.Boolean),
           assignedGroups: S.optional(__S(1376, __c43, 0)),
           sources: S.optional(__S(1376, __c43, 0)),
           updateTime: S.optional(S.String),
-          insightList: S.optional(__S(2896, __c90, 16)),
-          databaseDeploymentDetails: S.optional(__S(2822, __c88, 6)),
-          machineDetails: S.optional(__S(2875, __c89, 27)),
+          insightList: S.optional(__S(2864, __c89, 16)),
+          databaseDeploymentDetails: S.optional(__S(2790, __c87, 6)),
+          machineDetails: S.optional(__S(2843, __c88, 27)),
         }),
       ).annotate({ identifier: "Asset" });
+  }
+}
+function __c90(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(2865, __c89, 17));
   }
 }
 function __c91(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2897, __c90, 17));
+      return S.Record(S.String, S.String);
   }
 }
 function __c92(j: number): any {
@@ -7354,7 +7357,7 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2624, __c82, 0),
+          __S(2592, __c81, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -7444,7 +7447,7 @@ function __c95(j: number): any {
       return S.suspend(() =>
         S.Struct({
           xlsxOutputFile: S.optional(__S(3043, __c95, 3)),
-          fileSizeBytes: S.optional(S.String),
+          fileSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           csvOutputFile: S.optional(__S(3044, __c95, 4)),
         }),
       ).annotate({ identifier: "OutputFile" });
@@ -7507,7 +7510,7 @@ function __c95(j: number): any {
           updateTime: S.optional(S.String),
           condition: S.optional(__S(3052, __c95, 12)),
           signedUriDestination: S.optional(__S(3053, __c95, 13)),
-          labels: S.optional(__S(2016, __c63, 0)),
+          labels: S.optional(__S(2912, __c91, 0)),
           createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "AssetsExportJob" });

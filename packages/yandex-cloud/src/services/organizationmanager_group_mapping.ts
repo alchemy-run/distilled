@@ -108,7 +108,7 @@ export interface ListItemsRequest {
   /** ID of the federation. */
   federationId: string;
   /** Maximum number of items to return. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token from the previous list response. */
   pageToken?: string | undefined;
   /** Filter by `external_group_id` or `internal_group_id`. */
@@ -409,7 +409,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           federationId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(

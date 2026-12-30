@@ -296,7 +296,7 @@ export type CompositeMediaReferenceTypeEnum =
 /** # gdata.* are outside protos with mising documentation */
 export interface Blobstore2Info {
   /** # gdata.* are outside protos with mising documentation */
-  blobGeneration?: string | undefined;
+  blobGeneration?: bigint | undefined;
   /** # gdata.* are outside protos with mising documentation */
   blobId?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
@@ -313,7 +313,7 @@ export interface Blobstore2Info {
 /** # gdata.* are outside protos with mising documentation */
 export interface ObjectId {
   /** # gdata.* are outside protos with mising documentation */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** # gdata.* are outside protos with mising documentation */
   bucketName?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
@@ -332,7 +332,7 @@ export interface CompositeMedia {
   /** # gdata.* are outside protos with mising documentation */
   inline?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
-  length?: string | undefined;
+  length?: bigint | undefined;
   /** # gdata.* are outside protos with mising documentation */
   blobRef?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
@@ -348,9 +348,9 @@ export type CompositeMediaList = Array<CompositeMedia>;
 /** # gdata.* are outside protos with mising documentation */
 export interface DiffChecksumsResponse {
   /** # gdata.* are outside protos with mising documentation */
-  chunkSizeBytes?: string | undefined;
+  chunkSizeBytes?: bigint | undefined;
   /** # gdata.* are outside protos with mising documentation */
-  objectSizeBytes?: string | undefined;
+  objectSizeBytes?: bigint | undefined;
   /** # gdata.* are outside protos with mising documentation */
   objectLocation?: CompositeMedia | undefined;
   /** # gdata.* are outside protos with mising documentation */
@@ -396,7 +396,7 @@ export interface DiffVersionResponse {
   /** # gdata.* are outside protos with mising documentation */
   objectVersion?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
-  objectSizeBytes?: string | undefined;
+  objectSizeBytes?: bigint | undefined;
 }
 /** # gdata.* are outside protos with mising documentation */
 export interface DiffUploadRequest {
@@ -428,7 +428,7 @@ export interface Media {
   /** # gdata.* are outside protos with mising documentation */
   inline?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
-  length?: string | undefined;
+  length?: bigint | undefined;
   /** # gdata.* are outside protos with mising documentation */
   mediaId?: string | undefined;
   /** # gdata.* are outside protos with mising documentation */
@@ -448,7 +448,7 @@ export interface Media {
   /** # gdata.* are outside protos with mising documentation */
   blobstore2Info?: Blobstore2Info | undefined;
   /** # gdata.* are outside protos with mising documentation */
-  timestamp?: string | undefined;
+  timestamp?: bigint | undefined;
   /** # gdata.* are outside protos with mising documentation */
   referenceType?: MediaReferenceTypeEnum | undefined;
   /** # gdata.* are outside protos with mising documentation */
@@ -524,7 +524,7 @@ export interface Attachment {
   /** The filename of the attachment (e.g. `"graph.jpg"`). */
   filename?: string | undefined;
   /** Output only. The size of the attachment in bytes. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** Output only. Identifier. The resource name of the attachment. */
   name?: string | undefined;
   /** Output only. The MIME type of the attachment (e.g. text/plain). */
@@ -1317,7 +1317,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filename: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           mimeType: S.optional(S.String),
           creator: S.optional(__S(384, __c24, 0)),
@@ -1903,7 +1903,7 @@ function __c31(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          blobGeneration: S.optional(S.String),
+          blobGeneration: S.optional(S.BigInt.pipe(T.BigIntString())),
           blobId: S.optional(S.String),
           uploadMetadataContainer: S.optional(S.String),
           readToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -1915,7 +1915,7 @@ function __c31(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           bucketName: S.optional(S.String),
           objectName: S.optional(S.String),
         }),
@@ -1928,7 +1928,7 @@ function __c31(j: number): any {
           objectId: S.optional(__S(499, __c31, 3)),
           md5Hash: S.optional(S.String),
           inline: S.optional(S.String),
-          length: S.optional(S.String),
+          length: S.optional(S.BigInt.pipe(T.BigIntString())),
           blobRef: S.optional(S.String),
           cosmoBinaryReference: S.optional(S.String),
           sha1Hash: S.optional(S.String),
@@ -1941,8 +1941,8 @@ function __c31(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          chunkSizeBytes: S.optional(S.String),
-          objectSizeBytes: S.optional(S.String),
+          chunkSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          objectSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           objectLocation: S.optional(__S(500, __c31, 4)),
           objectVersion: S.optional(S.String),
           checksumsLocation: S.optional(__S(500, __c31, 4)),
@@ -1972,7 +1972,7 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           objectVersion: S.optional(S.String),
-          objectSizeBytes: S.optional(S.String),
+          objectSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DiffVersionResponse" });
     case 11:
@@ -1995,7 +1995,7 @@ function __c31(j: number): any {
           algorithm: S.optional(S.String),
           sha512Hash: S.optional(S.String),
           inline: S.optional(S.String),
-          length: S.optional(S.String),
+          length: S.optional(S.BigInt.pipe(T.BigIntString())),
           mediaId: S.optional(S.String),
           diffChecksumsResponse: S.optional(__S(502, __c31, 6)),
           sha1Hash: S.optional(S.String),
@@ -2005,7 +2005,7 @@ function __c31(j: number): any {
           contentType: S.optional(S.String),
           hashVerified: S.optional(S.Boolean),
           blobstore2Info: S.optional(__S(498, __c31, 2)),
-          timestamp: S.optional(S.String),
+          timestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
           referenceType: S.optional(S.String),
           cosmoBinaryReference: S.optional(S.String),
           sha256Hash: S.optional(S.String),

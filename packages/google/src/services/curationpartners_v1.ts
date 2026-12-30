@@ -132,7 +132,7 @@ export type CuratedPackageCurationFeeVisibilityEnum =
 /** Represents an amount of money with its currency type. */
 export interface Money {
   /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
+  units?: bigint | undefined;
   /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
   nanos?: number | undefined;
   /** The three-letter currency code defined in ISO 4217. */
@@ -200,14 +200,14 @@ export type PackageVideoTargetingIncludedMaximumAdDurationTargetingEnum =
 /** Represents the size of the video player that can be targeted. Both width and height are required to be set to non-zero values. */
 export interface VideoPlayerSizeTargeting {
   /** Required. The minimum width of the video player in pixels. */
-  minimumWidth?: string | undefined;
+  minimumWidth?: bigint | undefined;
   /** Required. The minimum height of the video player in pixels. */
-  minimumHeight?: string | undefined;
+  minimumHeight?: bigint | undefined;
 }
 /** Video specific targeting criteria. */
 export interface PackageVideoTargeting {
   /** Optional. The targeted minimum predicted completion rate percentage. This value must be a multiple of 10 between 10 and 90 (inclusive). For example, 10 is valid, but 0, 15, and 100 are not. A value of 10 means that the configuration will only match adslots for which we predict at least 10% completion rate. An unset value indicates inventory will be targeted regardless of predicted completion rate. */
-  minimumPredictedCompletionRatePercentage?: string | undefined;
+  minimumPredictedCompletionRatePercentage?: bigint | undefined;
   /** Optional. The targeted video ad position types. If empty, inventory will be targeted regardless of video ad position type. */
   includedPositionTypes?: PackageVideoTargetingIncludedPositionTypesItemEnumList | undefined;
   /** Optional. The list of targeted video playback methods. If empty, inventory will be targeted regardless of video playback method. */
@@ -252,19 +252,20 @@ export interface AdSize {
   /** The type of the ad slot size. */
   type?: AdSizeTypeEnum | (string & {}) | undefined;
   /** The width of the ad slot in pixels. This field will be present only when size type is `PIXEL`. */
-  width?: string | undefined;
+  width?: bigint | undefined;
   /** The height of the ad slot in pixels. This field will be present only when size type is `PIXEL`. */
-  height?: string | undefined;
+  height?: bigint | undefined;
 }
 export type AdSizeList = Array<AdSize>;
 export type PackageTargetingIncludedEnvironmentEnum =
   | "ENVIRONMENT_UNSPECIFIED"
   | "ENVIRONMENT_SITE"
   | "ENVIRONMENT_APP";
+export type LongList = Array<bigint>;
 /** Represents targeting about where the ads can appear, for example, certain sites or mobile applications. Different placement targeting types will be logically OR'ed. */
 export interface PackagePlacementTargeting {
   /** Optional. The list of targeted mobile app categories. */
-  includedMobileAppCategoryTargeting?: StringList_ | undefined;
+  includedMobileAppCategoryTargeting?: LongList | undefined;
   /** Optional. The list of targeted or excluded URLs. The domains should have the http/https stripped (for example, google.com), and can contain a max of 5 paths per url. */
   uriTargeting?: StringTargetingDimension | undefined;
   /** Optional. The list of targeted or excluded mobile application IDs that publishers own. Currently, only Android and Apple apps are supported. Android App ID, for example, com.google.android.apps.maps, can be found in Google Play Store URL. iOS App ID (which is a number) can be found at the end of iTunes store URL. First party mobile applications is either included or excluded. */
@@ -325,9 +326,9 @@ export type PackageTargetingIncludedAuthorizedSellerStatusesItemEnumList = Array
 /** Generic targeting used for targeting dimensions that contains a list of included and excluded numeric IDs. This cannot be filtered using list filter syntax. */
 export interface CriteriaTargeting {
   /** A list of numeric IDs to be excluded. */
-  excludedCriteriaIds?: StringList_ | undefined;
+  excludedCriteriaIds?: LongList | undefined;
   /** A list of numeric IDs to be included. */
-  targetedCriteriaIds?: StringList_ | undefined;
+  targetedCriteriaIds?: LongList | undefined;
 }
 export type PackageTargetingIncludedDeviceTypesItemEnum =
   | "DEVICE_TYPE_UNSPECIFIED"
@@ -347,7 +348,7 @@ export interface PackageTargeting {
   /** Optional. The creative format to target. If unset, all creative markup types are targeted. */
   includedCreativeFormat?: PackageTargetingIncludedCreativeFormatEnum | (string & {}) | undefined;
   /** Optional. The targeted minimum predicted click through rate, ranging in values [10, 10000] (0.01% - 10%). A value of 50 means that the configuration will only match adslots for which we predict at least 0.05% click through rate. An unset value indicates inventory will be targeted regardless of predicted click through rate. */
-  minimumPredictedClickThroughRatePercentageMillis?: string | undefined;
+  minimumPredictedClickThroughRatePercentageMillis?: bigint | undefined;
   /** Optional. The list of ad sizes to target. If unset, inventory will be targeted regardless of ad size. Curated packages supports `PIXEL` and `INTERSTITIAL` ad sizes. */
   includedAdSizes?: AdSizeList | undefined;
   /** Optional. The environment to target. If unspecified, all environments are targeted. */
@@ -384,7 +385,7 @@ export interface PackageTargeting {
     | PackageTargetingIncludedAuthorizedSellerStatusesItemEnumList
     | undefined;
   /** Optional. The targeted minimum predicted viewability percentage. This value must be a multiple of 10 between 10 and 90 (inclusive). For example, 10 is valid, but 0, 15, and 100 are not. A value of 10 means that the configuration will only match adslots for which we predict at least 10% viewability. An unset value indicates inventory will be targeted regardless of predicted viewability. */
-  minimumPredictedViewabilityPercentage?: string | undefined;
+  minimumPredictedViewabilityPercentage?: bigint | undefined;
   /** Optional. The geo criteria IDs to be included or excluded as defined in https://storage.googleapis.com/adx-rtb-dictionaries/geo-table.csv. If unset, inventory will be targeted regardless of geo. */
   geoTargeting?: CriteriaTargeting | undefined;
   /** Optional. The list of included device types to target. If empty, all device types are targeted. */
@@ -417,7 +418,7 @@ export interface CuratedPackage {
   /** Required. Settings for controlling access to the curated package. Access to this curated package is limited to the allowlisted media planners and the creator. Buyers and bidders can not be allowlisted for or have direct access to this resource. */
   accessSettings?: AccessControlSettings | undefined;
   /** Optional. The fee will be charged as a percentage of the impression cost, represented in millipercent. For example, 1% is represented as 1000. */
-  millipercentOfMediaFee?: string | undefined;
+  millipercentOfMediaFee?: bigint | undefined;
   /** Output only. The timestamp when the curated package was last updated. Can be used to filter the response of the curatedPackages.list method. */
   updateTime?: string | undefined;
   /** Output only. The state of the curated package. Can be used to filter the response of the curatedPackages.list method. */
@@ -445,7 +446,7 @@ export interface DataSegment {
   /** Output only. The state of the data segment. */
   state?: DataSegmentStateEnum | (string & {}) | undefined;
   /** Optional. The fee will be charged as a percentage of the impression cost, represented in millipercent. For example, 1% is represented as 1000. */
-  millipercentOfMediaFee?: string | undefined;
+  millipercentOfMediaFee?: bigint | undefined;
   /** Output only. Time the data segment was created. */
   createTime?: string | undefined;
   /** Optional. A fixed fee charged per thousand impressions. Once set, the currency code cannot be changed. */
@@ -601,7 +602,10 @@ export interface StringList {
   values?: StringList_ | undefined;
 }
 /** A list of integer values. */
-export type IntList = StringList;
+export interface IntList {
+  /** The values */
+  values?: LongList | undefined;
+}
 /** Represents a single value in a report. */
 export interface ReportValue {
   /** For lists of double values. */
@@ -615,9 +619,9 @@ export interface ReportValue {
   /** For lists of string values. */
   stringListValue?: StringList | undefined;
   /** For lists of integer values. */
-  intListValue?: StringList | undefined;
+  intListValue?: IntList | undefined;
   /** For integer values. */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** For bytes values. */
   bytesValue?: string | undefined;
 }
@@ -729,7 +733,7 @@ export interface Report {
   /** Output only. The instant this report was last modified. */
   updateTime?: string | undefined;
   /** Output only. Report ID. */
-  reportId?: string | undefined;
+  reportId?: bigint | undefined;
   /** Identifier. The resource name of the report. Report resource name have the form: `curators/{account_id}/reports/{report_id}` */
   name?: string | undefined;
   /** Optional. Display name for the report. */
@@ -1015,7 +1019,7 @@ export const activateCuratorsCuratedPackages: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c18, 0) as any as S.Schema<ActivateCuratorsCuratedPackagesRequest>,
-  output: __S(380, __c23, 12) as any as S.Schema<CuratedPackage>,
+  output: __S(396, __c24, 12) as any as S.Schema<CuratedPackage>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1037,8 +1041,8 @@ export const activateCuratorsDataSegments: API.OperationMethod<
   ActivateCuratorsDataSegmentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<ActivateCuratorsDataSegmentsRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DataSegment>,
+  input: __S(400, __c25, 0) as any as S.Schema<ActivateCuratorsDataSegmentsRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DataSegment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1060,8 +1064,8 @@ export const createCuratorsCuratedPackages: API.OperationMethod<
   CreateCuratorsCuratedPackagesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<CreateCuratorsCuratedPackagesRequest>,
-  output: __S(380, __c23, 12) as any as S.Schema<CuratedPackage>,
+  input: __S(432, __c27, 0) as any as S.Schema<CreateCuratorsCuratedPackagesRequest>,
+  output: __S(396, __c24, 12) as any as S.Schema<CuratedPackage>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1083,8 +1087,8 @@ export const createCuratorsDataSegments: API.OperationMethod<
   CreateCuratorsDataSegmentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<CreateCuratorsDataSegmentsRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DataSegment>,
+  input: __S(448, __c28, 0) as any as S.Schema<CreateCuratorsDataSegmentsRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DataSegment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1101,8 +1105,8 @@ export const createCuratorsReports: API.OperationMethod<
   CreateCuratorsReportsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<CreateCuratorsReportsRequest>,
-  output: __S(489, __c30, 9) as any as S.Schema<Report>,
+  input: __S(464, __c29, 0) as any as S.Schema<CreateCuratorsReportsRequest>,
+  output: __S(505, __c31, 9) as any as S.Schema<Report>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1124,8 +1128,8 @@ export const deactivateCuratorsCuratedPackages: API.OperationMethod<
   DeactivateCuratorsCuratedPackagesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<DeactivateCuratorsCuratedPackagesRequest>,
-  output: __S(380, __c23, 12) as any as S.Schema<CuratedPackage>,
+  input: __S(512, __c32, 0) as any as S.Schema<DeactivateCuratorsCuratedPackagesRequest>,
+  output: __S(396, __c24, 12) as any as S.Schema<CuratedPackage>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1148,7 +1152,7 @@ export const deactivateCuratorsDataSegments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeactivateCuratorsDataSegmentsRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DataSegment>,
+  output: __S(416, __c26, 0) as any as S.Schema<DataSegment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1204,7 +1208,7 @@ export const getCuratorsCuratedPackages: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<GetCuratorsCuratedPackagesRequest>,
-  output: __S(380, __c23, 12) as any as S.Schema<CuratedPackage>,
+  output: __S(396, __c24, 12) as any as S.Schema<CuratedPackage>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1222,7 +1226,7 @@ export const getCuratorsDataSegments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<GetCuratorsDataSegmentsRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DataSegment>,
+  output: __S(416, __c26, 0) as any as S.Schema<DataSegment>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1240,7 +1244,7 @@ export const getCuratorsReports: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<GetCuratorsReportsRequest>,
-  output: __S(489, __c30, 9) as any as S.Schema<Report>,
+  output: __S(505, __c31, 9) as any as S.Schema<Report>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1361,7 +1365,7 @@ export const patchCuratorsCuratedPackages: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c13, 0) as any as S.Schema<PatchCuratorsCuratedPackagesRequest>,
-  output: __S(380, __c23, 12) as any as S.Schema<CuratedPackage>,
+  output: __S(396, __c24, 12) as any as S.Schema<CuratedPackage>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1384,7 +1388,7 @@ export const patchCuratorsDataSegments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c14, 0) as any as S.Schema<PatchCuratorsDataSegmentsRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DataSegment>,
+  output: __S(416, __c26, 0) as any as S.Schema<DataSegment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1402,7 +1406,7 @@ export const patchCuratorsReports: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(240, __c15, 0) as any as S.Schema<PatchCuratorsReportsRequest>,
-  output: __S(489, __c30, 9) as any as S.Schema<Report>,
+  output: __S(505, __c31, 9) as any as S.Schema<Report>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1505,7 +1509,7 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          primaryValues: S.optional(__S(468, __c29, 4)),
+          primaryValues: S.optional(__S(485, __c30, 5)),
         }),
       ).annotate({ identifier: "MetricValueGroup" });
     case 2:
@@ -1513,14 +1517,14 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          dimensionValues: S.optional(__S(468, __c29, 4)),
+          dimensionValues: S.optional(__S(485, __c30, 5)),
           metricValueGroups: S.optional(__S(34, __c2, 2)),
         }),
       ).annotate({ identifier: "Row" });
     case 4:
       return S.Array(__S(35, __c2, 3));
     case 5:
-      return S.Array(__S(470, __c29, 6));
+      return S.Array(__S(487, __c30, 7));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -1646,7 +1650,7 @@ function __c8(j: number): any {
         ),
       ).annotate({ identifier: "ListCuratorsCuratedPackagesRequest" });
     case 1:
-      return S.Array(__S(380, __c23, 12));
+      return S.Array(__S(396, __c24, 12));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1674,7 +1678,7 @@ function __c9(j: number): any {
         ),
       ).annotate({ identifier: "ListCuratorsDataSegmentsRequest" });
     case 1:
-      return S.Array(__S(400, __c25, 0));
+      return S.Array(__S(416, __c26, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1705,7 +1709,7 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "ListCuratorsReportsRequest" });
     case 1:
-      return S.Array(__S(489, __c30, 9));
+      return S.Array(__S(505, __c31, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1762,7 +1766,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(380, __c23, 12),
+          __S(396, __c24, 12),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -1783,7 +1787,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(400, __c25, 0),
+          __S(416, __c26, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -1804,7 +1808,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(489, __c30, 9),
+          __S(505, __c31, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -1887,7 +1891,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          units: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
           nanos: S.optional(S.Number),
           currencyCode: S.optional(S.String),
         }),
@@ -1911,36 +1915,42 @@ function __c21(j: number): any {
 function __c22(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
   }
 }
 function __c23(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           selectionType: S.optional(S.String),
-          videoPlcmtTypes: S.optional(__S(352, __c22, 0)),
+          videoPlcmtTypes: S.optional(__S(368, __c23, 0)),
         }),
       ).annotate({ identifier: "VideoPlcmtTargeting" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          minimumWidth: S.optional(S.String),
-          minimumHeight: S.optional(S.String),
+          minimumWidth: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minimumHeight: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "VideoPlayerSizeTargeting" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          minimumPredictedCompletionRatePercentage: S.optional(S.String),
-          includedPositionTypes: S.optional(__S(352, __c22, 0)),
-          includedPlaybackMethods: S.optional(__S(352, __c22, 0)),
+          minimumPredictedCompletionRatePercentage: S.optional(S.BigInt.pipe(T.BigIntString())),
+          includedPositionTypes: S.optional(__S(368, __c23, 0)),
+          includedPlaybackMethods: S.optional(__S(368, __c23, 0)),
           includedContentDeliveryMethod: S.optional(S.String),
-          plcmtTargeting: S.optional(__S(368, __c23, 0)),
-          includedMimeTypes: S.optional(__S(352, __c22, 0)),
+          plcmtTargeting: S.optional(__S(384, __c24, 0)),
+          includedMimeTypes: S.optional(__S(368, __c23, 0)),
           includedMaximumAdDurationTargeting: S.optional(S.String),
-          includedPlayerSizeTargeting: S.optional(__S(369, __c23, 1)),
+          includedPlayerSizeTargeting: S.optional(__S(385, __c24, 1)),
         }),
       ).annotate({ identifier: "PackageVideoTargeting" });
     case 3:
@@ -1954,18 +1964,18 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          width: S.optional(S.String),
-          height: S.optional(S.String),
+          width: S.optional(S.BigInt.pipe(T.BigIntString())),
+          height: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AdSize" });
     case 5:
-      return S.Array(__S(372, __c23, 4));
+      return S.Array(__S(388, __c24, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          includedMobileAppCategoryTargeting: S.optional(__S(336, __c21, 0)),
-          uriTargeting: S.optional(__S(371, __c23, 3)),
-          mobileAppTargeting: S.optional(__S(371, __c23, 3)),
+          includedMobileAppCategoryTargeting: S.optional(__S(352, __c22, 0)),
+          uriTargeting: S.optional(__S(387, __c24, 3)),
+          mobileAppTargeting: S.optional(__S(387, __c24, 3)),
         }),
       ).annotate({ identifier: "PackagePlacementTargeting" });
     case 7:
@@ -1978,41 +1988,43 @@ function __c23(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          audienceTargeting: S.optional(__S(375, __c23, 7)),
-          contentTargeting: S.optional(__S(375, __c23, 7)),
-          videoAndAudioSignalsTargeting: S.optional(__S(371, __c23, 3)),
+          audienceTargeting: S.optional(__S(391, __c24, 7)),
+          contentTargeting: S.optional(__S(391, __c24, 7)),
+          videoAndAudioSignalsTargeting: S.optional(__S(387, __c24, 3)),
         }),
       ).annotate({ identifier: "PackagePublisherProvidedSignalsTargeting" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          excludedCriteriaIds: S.optional(__S(336, __c21, 0)),
-          targetedCriteriaIds: S.optional(__S(336, __c21, 0)),
+          excludedCriteriaIds: S.optional(__S(352, __c22, 0)),
+          targetedCriteriaIds: S.optional(__S(352, __c22, 0)),
         }),
       ).annotate({ identifier: "CriteriaTargeting" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          videoTargeting: S.optional(__S(370, __c23, 2)),
-          languageTargeting: S.optional(__S(371, __c23, 3)),
+          videoTargeting: S.optional(__S(386, __c24, 2)),
+          languageTargeting: S.optional(__S(387, __c24, 3)),
           includedCreativeFormat: S.optional(S.String),
-          minimumPredictedClickThroughRatePercentageMillis: S.optional(S.String),
-          includedAdSizes: S.optional(__S(373, __c23, 5)),
+          minimumPredictedClickThroughRatePercentageMillis: S.optional(
+            S.BigInt.pipe(T.BigIntString()),
+          ),
+          includedAdSizes: S.optional(__S(389, __c24, 5)),
           includedEnvironment: S.optional(S.String),
-          placementTargeting: S.optional(__S(374, __c23, 6)),
+          placementTargeting: S.optional(__S(390, __c24, 6)),
           includedRewardedType: S.optional(S.String),
-          includedRestrictedCategories: S.optional(__S(352, __c22, 0)),
+          includedRestrictedCategories: S.optional(__S(368, __c23, 0)),
           includedAcceleratedMobilePageType: S.optional(S.String),
           includedDataSegments: S.optional(__S(336, __c21, 0)),
-          includedOpenMeasurementTypes: S.optional(__S(352, __c22, 0)),
-          publisherTargeting: S.optional(__S(371, __c23, 3)),
-          includedNativeInventoryTypes: S.optional(__S(352, __c22, 0)),
-          publisherProvidedSignalsTargeting: S.optional(__S(376, __c23, 8)),
-          includedAuthorizedSellerStatuses: S.optional(__S(352, __c22, 0)),
-          minimumPredictedViewabilityPercentage: S.optional(S.String),
-          geoTargeting: S.optional(__S(377, __c23, 9)),
-          includedDeviceTypes: S.optional(__S(352, __c22, 0)),
-          verticalTargeting: S.optional(__S(377, __c23, 9)),
+          includedOpenMeasurementTypes: S.optional(__S(368, __c23, 0)),
+          publisherTargeting: S.optional(__S(387, __c24, 3)),
+          includedNativeInventoryTypes: S.optional(__S(368, __c23, 0)),
+          publisherProvidedSignalsTargeting: S.optional(__S(392, __c24, 8)),
+          includedAuthorizedSellerStatuses: S.optional(__S(368, __c23, 0)),
+          minimumPredictedViewabilityPercentage: S.optional(S.BigInt.pipe(T.BigIntString())),
+          geoTargeting: S.optional(__S(393, __c24, 9)),
+          includedDeviceTypes: S.optional(__S(368, __c23, 0)),
+          verticalTargeting: S.optional(__S(393, __c24, 9)),
         }),
       ).annotate({ identifier: "PackageTargeting" });
     case 11:
@@ -2027,12 +2039,12 @@ function __c23(j: number): any {
           createTime: S.optional(S.String),
           curationFeeVisibility: S.optional(S.String),
           feeCpm: S.optional(__S(304, __c19, 0)),
-          targeting: S.optional(__S(378, __c23, 10)),
+          targeting: S.optional(__S(394, __c24, 10)),
           name: S.optional(S.String),
           displayName: S.optional(S.String),
           description: S.optional(S.String),
-          accessSettings: S.optional(__S(379, __c23, 11)),
-          millipercentOfMediaFee: S.optional(S.String),
+          accessSettings: S.optional(__S(395, __c24, 11)),
+          millipercentOfMediaFee: S.optional(S.BigInt.pipe(T.BigIntString())),
           updateTime: S.optional(S.String),
           state: S.optional(S.String),
           floorPriceCpm: S.optional(__S(304, __c19, 0)),
@@ -2040,7 +2052,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "CuratedPackage" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2058,7 +2070,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "ActivateCuratorsDataSegmentsRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2066,7 +2078,7 @@ function __c25(j: number): any {
           updateTime: S.optional(S.String),
           userListId: S.optional(S.String),
           state: S.optional(S.String),
-          millipercentOfMediaFee: S.optional(S.String),
+          millipercentOfMediaFee: S.optional(S.BigInt.pipe(T.BigIntString())),
           createTime: S.optional(S.String),
           cpmFee: S.optional(__S(304, __c19, 0)),
           name: S.optional(S.String),
@@ -2074,12 +2086,12 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DataSegment" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(380, __c23, 12),
+          __S(396, __c24, 12),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -2094,12 +2106,12 @@ function __c26(j: number): any {
       ).annotate({ identifier: "CreateCuratorsCuratedPackagesRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(400, __c25, 0),
+          __S(416, __c26, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -2114,12 +2126,12 @@ function __c27(j: number): any {
       ).annotate({ identifier: "CreateCuratorsDataSegmentsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(489, __c30, 9),
+          __S(505, __c31, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -2134,14 +2146,14 @@ function __c28(j: number): any {
       ).annotate({ identifier: "CreateCuratorsReportsRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(464, __c29, 0)),
+          values: S.optional(__S(480, __c30, 0)),
         }),
       ).annotate({ identifier: "DoubleList" });
     case 2:
@@ -2153,19 +2165,25 @@ function __c29(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          doubleListValue: S.optional(__S(465, __c29, 1)),
+          values: S.optional(__S(352, __c22, 0)),
+        }),
+      ).annotate({ identifier: "IntList" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          doubleListValue: S.optional(__S(481, __c30, 1)),
           stringValue: S.optional(S.String),
           doubleValue: S.optional(S.Number),
           boolValue: S.optional(S.Boolean),
-          stringListValue: S.optional(__S(466, __c29, 2)),
-          intListValue: S.optional(__S(466, __c29, 2)),
-          intValue: S.optional(S.String),
+          stringListValue: S.optional(__S(482, __c30, 2)),
+          intListValue: S.optional(__S(483, __c30, 3)),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           bytesValue: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportValue" });
-    case 4:
-      return S.Array(__S(467, __c29, 3));
     case 5:
+      return S.Array(__S(484, __c30, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           year: S.optional(S.Number),
@@ -2173,16 +2191,16 @@ function __c29(j: number): any {
           day: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Curationpartners_Date" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          startDate: S.optional(__S(469, __c29, 5)),
-          endDate: S.optional(__S(469, __c29, 5)),
+          startDate: S.optional(__S(486, __c30, 6)),
+          endDate: S.optional(__S(486, __c30, 6)),
         }),
       ).annotate({ identifier: "FixedDateRange" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2194,64 +2212,64 @@ function __c30(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          field: S.optional(__S(480, __c30, 0)),
+          field: S.optional(__S(496, __c31, 0)),
           descending: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Sort" });
     case 2:
-      return S.Array(__S(481, __c30, 1));
+      return S.Array(__S(497, __c31, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          filters: S.optional(S.suspend(() => __S(486, __c30, 6))),
+          filters: S.optional(S.suspend(() => __S(502, __c31, 6))),
         }),
       ).annotate({ identifier: "FilterList" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           operation: S.optional(S.String),
-          field: S.optional(__S(480, __c30, 0)),
-          values: S.optional(__S(468, __c29, 4)),
+          field: S.optional(__S(496, __c31, 0)),
+          values: S.optional(__S(485, __c30, 5)),
         }),
       ).annotate({ identifier: "FieldFilter" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          andFilter: S.optional(__S(483, __c30, 3)),
-          orFilter: S.optional(__S(483, __c30, 3)),
-          notFilter: S.optional(__S(485, __c30, 5)),
-          fieldFilter: S.optional(__S(484, __c30, 4)),
+          andFilter: S.optional(__S(499, __c31, 3)),
+          orFilter: S.optional(__S(499, __c31, 3)),
+          notFilter: S.optional(__S(501, __c31, 5)),
+          fieldFilter: S.optional(__S(500, __c31, 4)),
         }),
       ).annotate({ identifier: "Filter" });
     case 6:
-      return S.Array(__S(485, __c30, 5));
+      return S.Array(__S(501, __c31, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           relative: S.optional(S.String),
-          fixed: S.optional(__S(470, __c29, 6)),
+          fixed: S.optional(__S(487, __c30, 7)),
         }),
       ).annotate({ identifier: "DateRange" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          dimensions: S.optional(__S(352, __c22, 0)),
-          sorts: S.optional(__S(482, __c30, 2)),
-          metrics: S.optional(__S(352, __c22, 0)),
+          dimensions: S.optional(__S(368, __c23, 0)),
+          sorts: S.optional(__S(498, __c31, 2)),
+          metrics: S.optional(__S(368, __c23, 0)),
           timeZone: S.optional(S.String),
-          filters: S.optional(__S(486, __c30, 6)),
+          filters: S.optional(__S(502, __c31, 6)),
           currencyCode: S.optional(S.String),
           timeZoneSource: S.optional(S.String),
-          dateRange: S.optional(__S(487, __c30, 7)),
+          dateRange: S.optional(__S(503, __c31, 7)),
         }),
       ).annotate({ identifier: "ReportDefinition" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          reportDefinition: S.optional(__S(488, __c30, 8)),
+          reportDefinition: S.optional(__S(504, __c31, 8)),
           locale: S.optional(S.String),
           updateTime: S.optional(S.String),
-          reportId: S.optional(S.String),
+          reportId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           displayName: S.optional(S.String),
           createTime: S.optional(S.String),
@@ -2259,7 +2277,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "Report" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

@@ -350,7 +350,7 @@ export type GoogleCloudAssuredworkloadsV1WorkloadResourceInfoResourceTypeEnum =
 /** Represent the resources that are children of this Workload. */
 export interface GoogleCloudAssuredworkloadsV1WorkloadResourceInfo {
   /** Output only. Resource identifier. For a project this represents project_number. */
-  resourceId?: string | undefined;
+  resourceId?: bigint | undefined;
   /** Indicates the type of resource. */
   resourceType?:
     | GoogleCloudAssuredworkloadsV1WorkloadResourceInfoResourceTypeEnum
@@ -1899,7 +1899,7 @@ function __c20(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          resourceId: S.optional(S.String),
+          resourceId: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1WorkloadResourceInfo" });

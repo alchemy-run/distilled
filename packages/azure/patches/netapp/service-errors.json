@@ -1,0 +1,54 @@
+{
+  "description": "Microsoft.NetApp answers a subscription that may not create NetApp accounts in the region (e.g. free-trial subscriptions, or regions closed to new Azure NetApp Files customers) with HTTP 409 `ResourceRestriction` (\"Creation of 'netAppAccounts' has been restricted in this region\"). Type it on this service only: `ResourceRestriction` is a generic code other resource providers return too, so it cannot stay in the client-level `AZURE_ERROR_CODE_MAP`. Evidence: the wire response recorded on the class in #687 and the collision table in #2986.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.netapp#NetAppCreationRestricted",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The service's error message."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "Microsoft.NetApp: the subscription may not create NetApp accounts in the region (e.g. free-trial subscriptions, or regions closed to new Azure NetApp Files customers); HTTP 409 `ResourceRestriction` (\"Creation of 'netAppAccounts' has been restricted in this region\").",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "body": {
+                "/error/code": "ResourceRestriction"
+              }
+            },
+            {
+              "status": 409,
+              "body": {
+                "/code": "ResourceRestriction"
+              }
+            },
+            {
+              "status": 409,
+              "body": {
+                "/error/details/0/code": "ResourceRestriction"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.netapp#Netapp/errors",
+      "value": [
+        {
+          "target": "com.azure.netapp#NetAppCreationRestricted"
+        }
+      ]
+    }
+  ]
+}

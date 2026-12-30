@@ -169,7 +169,7 @@ export interface ServerCredential {
 /** A consumer project or network that is permitted to connect to the server via PSC. */
 export interface AllowedConsumer {
   /** Required. The connection limit for the consumer. Value must be greater than 0. */
-  connectionLimit?: string | undefined;
+  connectionLimit?: bigint | undefined;
   /** The project ID or number of the consumer project. Must be in the format: `projects/{project}`. */
   project?: string | undefined;
 }
@@ -1277,7 +1277,7 @@ function __c17(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          connectionLimit: S.optional(S.String),
+          connectionLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           project: S.optional(S.String),
         }),
       ).annotate({ identifier: "AllowedConsumer" });

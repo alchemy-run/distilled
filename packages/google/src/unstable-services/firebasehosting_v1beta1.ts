@@ -288,7 +288,7 @@ export interface ServingConfig {
 /** A `Version` is a configuration and a collection of static files which determine how a site is displayed. */
 export interface Version {
   /** Output only. The total number of files associated with the version. This value is calculated after a version is `FINALIZED`. */
-  fileCount?: string | undefined;
+  fileCount?: bigint | undefined;
   /** Output only. The time at which the version was `FINALIZED`. */
   finalizeTime?: string | undefined;
   /** Output only. Identifies the user who `FINALIZED` the version. */
@@ -304,7 +304,7 @@ export interface Version {
   /** Output only. The time at which the version was created. */
   createTime?: string | undefined;
   /** Output only. The total stored bytesize of the version. This value is calculated after a version is `FINALIZED`. */
-  versionBytes?: string | undefined;
+  versionBytes?: bigint | undefined;
   /** Output only. The time at which the version was `DELETED`. */
   deleteTime?: string | undefined;
   /** The fully-qualified resource name for the version, in the format: sites/ SITE_ID/versions/VERSION_ID This name is provided in the response body when you call [`CreateVersion`](sites.versions/create). */
@@ -612,7 +612,7 @@ export interface CreateProjectsSitesVersionsRequest extends Version {
   /** Required. The site in which to create the version, in the format: sites/ SITE_ID */
   parent: string;
   /** The self-reported size of the version. This value is used for a pre-emptive quota check for legacy version uploads. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
 }
 export interface CreateSitesChannelsRequest extends Channel {
   /** Selector specifying which fields to include in a partial response. */
@@ -648,7 +648,7 @@ export interface CreateSitesVersionsRequest extends Version {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The self-reported size of the version. This value is used for a pre-emptive quota check for legacy version uploads. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** Required. The site in which to create the version, in the format: sites/ SITE_ID */
   parent: string;
   /** A unique id for the new version. This is was only specified for legacy version creations, and should be blank. */
@@ -721,7 +721,7 @@ export interface SiteConfig {
   /** Whether or not web requests made by site visitors are logged via Cloud Logging. */
   cloudLoggingEnabled?: boolean | undefined;
   /** The number of FINALIZED versions that will be held for a site before automatic deletion. When a new version is deployed, content for versions in storage in excess of this number will be deleted, and will no longer be billed for storage usage. Oldest versions will be deleted first; sites are created with an unlimited number of max_versions by default. */
-  maxVersions?: string | undefined;
+  maxVersions?: bigint | undefined;
 }
 export interface GetConfigSitesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2584,7 +2584,7 @@ function __c3(j: number): any {
             fields: S.optional(S.String.pipe(T.Query())),
             versionId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            sizeBytes: S.optional(S.String.pipe(T.Query())),
+            sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2687,7 +2687,7 @@ function __c8(j: number): any {
           __S(1290, __c80, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            sizeBytes: S.optional(S.String.pipe(T.Query())),
+            sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             versionId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2869,7 +2869,7 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cloudLoggingEnabled: S.optional(S.Boolean),
-          maxVersions: S.optional(S.String),
+          maxVersions: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SiteConfig" });
   }
@@ -4065,7 +4065,7 @@ function __c80(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          fileCount: S.optional(S.String),
+          fileCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           finalizeTime: S.optional(S.String),
           finalizeUser: S.optional(__S(1280, __c80, 0)),
           status: S.optional(S.String),
@@ -4073,7 +4073,7 @@ function __c80(j: number): any {
           createUser: S.optional(__S(1280, __c80, 0)),
           deleteUser: S.optional(__S(1280, __c80, 0)),
           createTime: S.optional(S.String),
-          versionBytes: S.optional(S.String),
+          versionBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           deleteTime: S.optional(S.String),
           name: S.optional(S.String),
           labels: S.optional(__S(1056, __c66, 0)),

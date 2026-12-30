@@ -2081,7 +2081,7 @@ export interface GatewayRouteView {
   /** Output only. Type of the route: HttpRoute,GrpcRoute,TcpRoute, or TlsRoute */
   routeType?: string | undefined;
   /** Output only. Project number where the route exists. */
-  routeProjectNumber?: string | undefined;
+  routeProjectNumber?: bigint | undefined;
   /** Output only. Identifier. Full path name of the GatewayRouteView resource. Format: projects/{project_number}/locations/{location}/gateways/{gateway}/routeViews/{route_view} */
   name?: string | undefined;
   /** Output only. Location where the route exists. */
@@ -2140,7 +2140,7 @@ export interface MeshRouteView {
   /** Output only. Location where the route exists. */
   routeLocation?: string | undefined;
   /** Output only. Project number where the route exists. */
-  routeProjectNumber?: string | undefined;
+  routeProjectNumber?: bigint | undefined;
 }
 export interface GetProjectsLocationsMulticastConsumerAssociationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -8988,7 +8988,7 @@ function __c126(j: number): any {
         S.Struct({
           routeId: S.optional(S.String),
           routeType: S.optional(S.String),
-          routeProjectNumber: S.optional(S.String),
+          routeProjectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           routeLocation: S.optional(S.String),
         }),
@@ -9168,7 +9168,7 @@ function __c136(j: number): any {
           routeType: S.optional(S.String),
           name: S.optional(S.String),
           routeLocation: S.optional(S.String),
-          routeProjectNumber: S.optional(S.String),
+          routeProjectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MeshRouteView" });
   }

@@ -968,14 +968,14 @@ export interface Vulnerability {
   securityBulletin?: SecurityBulletin | undefined;
   fixedPackage?: Package | undefined;
   cwes?: CweList | undefined;
-  providerRiskScore?: string | undefined;
+  providerRiskScore?: bigint | undefined;
   offendingPackage?: Package | undefined;
   cve?: Cve | undefined;
   reachable?: boolean | undefined;
   runtimeInfo?: RuntimeInfo | undefined;
 }
 export interface AffectedResources {
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export interface SecurityMarks {
   marks?: StringMap | undefined;
@@ -991,10 +991,10 @@ export interface Dataproc {
   clusters?: GoogleCloudSecuritycenterV1DataprocClusterList | undefined;
 }
 export interface PolicyViolationSummary {
-  outOfScopeResourcesCount?: string | undefined;
-  policyViolationsCount?: string | undefined;
-  evaluationErrorsCount?: string | undefined;
-  conformantResourcesCount?: string | undefined;
+  outOfScopeResourcesCount?: bigint | undefined;
+  policyViolationsCount?: bigint | undefined;
+  evaluationErrorsCount?: bigint | undefined;
+  conformantResourcesCount?: bigint | undefined;
 }
 export interface Notebook {
   lastAuthor?: string | undefined;
@@ -1096,9 +1096,9 @@ export type FileFileLoadStateEnum =
   | "NOT_LOADED_BY_PROCESS";
 export interface File {
   sha256?: string | undefined;
-  size?: string | undefined;
+  size?: bigint | undefined;
   contents?: string | undefined;
-  hashedSize?: string | undefined;
+  hashedSize?: bigint | undefined;
   operations?: FileOperationList | undefined;
   diskPath?: DiskPath | undefined;
   partiallyHashed?: boolean | undefined;
@@ -1112,15 +1112,15 @@ export interface EnvironmentVariable {
 }
 export type EnvironmentVariableList = Array<EnvironmentVariable>;
 export interface Process {
-  pid?: string | undefined;
+  pid?: bigint | undefined;
   args?: StringList | undefined;
   binary?: File | undefined;
   name?: string | undefined;
   envVariables?: EnvironmentVariableList | undefined;
-  parentPid?: string | undefined;
+  parentPid?: bigint | undefined;
   script?: File | undefined;
   libraries?: FileList | undefined;
-  userId?: string | undefined;
+  userId?: bigint | undefined;
   argumentsTruncated?: boolean | undefined;
   envVariablesTruncated?: boolean | undefined;
 }
@@ -1133,7 +1133,7 @@ export type ExfilResourceList = Array<ExfilResource>;
 export interface Exfiltration {
   sources?: ExfilResourceList | undefined;
   targets?: ExfilResourceList | undefined;
-  totalExfiltratedBytes?: string | undefined;
+  totalExfiltratedBytes?: bigint | undefined;
 }
 export type Disk = GoogleCloudSecuritycenterV1DataprocCluster;
 export interface SecretEnvironmentVariable {
@@ -1527,7 +1527,7 @@ export type GoogleCloudSecuritycenterV1ExternalSystemMap = {
 };
 export interface CloudDlpInspection {
   inspectJob?: string | undefined;
-  infoTypeCount?: string | undefined;
+  infoTypeCount?: bigint | undefined;
   fullScan?: boolean | undefined;
   infoType?: string | undefined;
 }
@@ -1548,8 +1548,8 @@ export interface SecurityPolicy {
 export interface Attack {
   volumePps?: number | undefined;
   classification?: string | undefined;
-  volumeBpsLong?: string | undefined;
-  volumePpsLong?: string | undefined;
+  volumeBpsLong?: bigint | undefined;
+  volumePpsLong?: bigint | undefined;
   volumeBps?: number | undefined;
 }
 export interface CloudArmor {
@@ -1602,7 +1602,7 @@ export type DataRetentionDeletionEventEventTypeEnum =
   | "EVENT_TYPE_MIN_TTL_FROM_CREATION";
 export interface DataRetentionDeletionEvent {
   maxRetentionAllowed?: string | undefined;
-  dataObjectCount?: string | undefined;
+  dataObjectCount?: bigint | undefined;
   eventDetectionTime?: string | undefined;
   minRetentionAllowed?: string | undefined;
   eventType?: DataRetentionDeletionEventEventTypeEnum | (string & {}) | undefined;
@@ -1610,8 +1610,8 @@ export interface DataRetentionDeletionEvent {
 export type DataRetentionDeletionEventList = Array<DataRetentionDeletionEvent>;
 export type IpRulesDirectionEnum = "DIRECTION_UNSPECIFIED" | "INGRESS" | "EGRESS";
 export interface PortRange {
-  max?: string | undefined;
-  min?: string | undefined;
+  max?: bigint | undefined;
+  min?: bigint | undefined;
 }
 export type PortRangeList = Array<PortRange>;
 export interface IpRule {
@@ -2134,7 +2134,7 @@ export interface GroupFoldersAssetsRequest extends GroupAssetsRequest {
 }
 export interface GroupResult {
   properties?: DocumentMap | undefined;
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type GroupResultList = Array<GroupResult>;
 export interface GroupAssetsResponse {
@@ -11009,7 +11009,7 @@ function __c108(j: number): any {
           securityBulletin: S.optional(__S(3472, __c108, 16)),
           fixedPackage: S.optional(__S(3473, __c108, 17)),
           cwes: S.optional(__S(3477, __c108, 21)),
-          providerRiskScore: S.optional(S.String),
+          providerRiskScore: S.optional(S.BigInt.pipe(T.BigIntString())),
           offendingPackage: S.optional(__S(3473, __c108, 17)),
           cve: S.optional(__S(3479, __c108, 23)),
           reachable: S.optional(S.Boolean),
@@ -11019,7 +11019,7 @@ function __c108(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AffectedResources" });
     case 27:
@@ -11031,10 +11031,10 @@ function __c108(j: number): any {
     case 28:
       return S.suspend(() =>
         S.Struct({
-          outOfScopeResourcesCount: S.optional(S.String),
-          policyViolationsCount: S.optional(S.String),
-          evaluationErrorsCount: S.optional(S.String),
-          conformantResourcesCount: S.optional(S.String),
+          outOfScopeResourcesCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          policyViolationsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          evaluationErrorsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          conformantResourcesCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PolicyViolationSummary" });
     case 29:
@@ -11130,9 +11130,9 @@ function __c109(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sha256: S.optional(S.String),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           contents: S.optional(S.String),
-          hashedSize: S.optional(S.String),
+          hashedSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           operations: S.optional(__S(3497, __c109, 9)),
           diskPath: S.optional(__S(3498, __c109, 10)),
           partiallyHashed: S.optional(S.Boolean),
@@ -11154,15 +11154,15 @@ function __c109(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          pid: S.optional(S.String),
+          pid: S.optional(S.BigInt.pipe(T.BigIntString())),
           args: S.optional(__S(5056, __c158, 0)),
           binary: S.optional(__S(3499, __c109, 11)),
           name: S.optional(S.String),
           envVariables: S.optional(__S(3502, __c109, 14)),
-          parentPid: S.optional(S.String),
+          parentPid: S.optional(S.BigInt.pipe(T.BigIntString())),
           script: S.optional(__S(3499, __c109, 11)),
           libraries: S.optional(__S(3500, __c109, 12)),
-          userId: S.optional(S.String),
+          userId: S.optional(S.BigInt.pipe(T.BigIntString())),
           argumentsTruncated: S.optional(S.Boolean),
           envVariablesTruncated: S.optional(S.Boolean),
         }),
@@ -11183,7 +11183,7 @@ function __c109(j: number): any {
         S.Struct({
           sources: S.optional(__S(3506, __c109, 18)),
           targets: S.optional(__S(3506, __c109, 18)),
-          totalExfiltratedBytes: S.optional(S.String),
+          totalExfiltratedBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Exfiltration" });
     case 20:
@@ -11691,7 +11691,7 @@ function __c111(j: number): any {
       return S.suspend(() =>
         S.Struct({
           inspectJob: S.optional(S.String),
-          infoTypeCount: S.optional(S.String),
+          infoTypeCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           fullScan: S.optional(S.Boolean),
           infoType: S.optional(S.String),
         }),
@@ -11728,8 +11728,8 @@ function __c112(j: number): any {
         S.Struct({
           volumePps: S.optional(S.Number),
           classification: S.optional(S.String),
-          volumeBpsLong: S.optional(S.String),
-          volumePpsLong: S.optional(S.String),
+          volumeBpsLong: S.optional(S.BigInt.pipe(T.BigIntString())),
+          volumePpsLong: S.optional(S.BigInt.pipe(T.BigIntString())),
           volumeBps: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Attack" });
@@ -11783,7 +11783,7 @@ function __c112(j: number): any {
       return S.suspend(() =>
         S.Struct({
           maxRetentionAllowed: S.optional(S.String),
-          dataObjectCount: S.optional(S.String),
+          dataObjectCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           eventDetectionTime: S.optional(S.String),
           minRetentionAllowed: S.optional(S.String),
           eventType: S.optional(S.String),
@@ -11794,8 +11794,8 @@ function __c112(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          max: S.optional(S.String),
-          min: S.optional(S.String),
+          max: S.optional(S.BigInt.pipe(T.BigIntString())),
+          min: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PortRange" });
     case 12:
@@ -13253,7 +13253,7 @@ function __c187(j: number): any {
       return S.suspend(() =>
         S.Struct({
           properties: S.optional(__S(5568, __c174, 0)),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GroupResult" });
     case 1:

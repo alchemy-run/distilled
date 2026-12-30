@@ -330,7 +330,7 @@ export interface VolumeRequest {
   /** A logical identifier for volume reuse across instances. For CACHE volumes, the platform attempts to mount a recently used volume with the same tag. For PERSISTENT volumes, the tag maps to a named durable volume. */
   tag?: string | undefined;
   /** The requested size of the volume in megabytes. */
-  sizeMb?: string | undefined;
+  sizeMb?: bigint | undefined;
   /** The persistency kind of the volume. */
   persistencyKind?: VolumeRequestPersistencyKind | undefined;
   /** If set, initializes the volume from the specified snapshot. Only supported for PERSISTENT volumes. If set on a CACHE volume, the request will fail. For persistent volumes, a new snapshot is created starting from the specified snapshot ID. */
@@ -481,7 +481,7 @@ export interface CreateInstanceRequestExperimentalFeaturesContainerCache {
   /** Which cache volume to use to store container images. */
   cacheVolumeTag?: string | undefined;
   /** If this is a separate volume, the size of the volume is required. Must not be set if this is an existing tag. */
-  sizeMb?: string | undefined;
+  sizeMb?: bigint | undefined;
   /** If this is an existing volume (i.e. for which a volume request exists), the relative path within that volume to use. Optional. */
   relativePath?: string | undefined;
 }
@@ -552,7 +552,7 @@ export interface ContainerCache {
   /** Which cache volume to use to store container images. */
   cacheVolumeTag?: string | undefined;
   /** If this is a separate volume, the size of the volume is required. Must not be set if this is an existing tag. */
-  sizeMb?: string | undefined;
+  sizeMb?: bigint | undefined;
   /** If this is an existing volume (i.e. for which a volume request exists), the relative path within that volume to use. Optional. */
   relativePath?: string | undefined;
 }
@@ -990,21 +990,24 @@ export interface GetInstanceMetricsRequest {
   /** Specifies which metrics should be returned. */
   metricResource?: GetInstanceMetricsRequestMetricResourceList | undefined;
 }
+export type LongList = Array<bigint>;
 export type DoubleList = Array<number>;
 export interface TimeSeriesDoubles {
   values: DoubleList;
 }
 export type TimeSeriesDoublesMap = { [key: string]: TimeSeriesDoubles | undefined };
 export interface TimeSeriesIntegers {
-  values: StringList;
+  values: LongList;
 }
 export type TimeSeriesIntegersMap = { [key: string]: TimeSeriesIntegers | undefined };
-export type TimeSeriesStrings = TimeSeriesIntegers;
-export type TimeSeriesStringsMap = { [key: string]: TimeSeriesIntegers | undefined };
+export interface TimeSeriesStrings {
+  values: StringList;
+}
+export type TimeSeriesStringsMap = { [key: string]: TimeSeriesStrings | undefined };
 /** Represents a time series of data, associating multiple string-keyed data points to each timestamp. Each data point N has a timestamp stored in timestamps[N]. Data associated with that timestamp is then stored in: - doubles[key].values[N] if the data is represented as a double - integers[key].values[N] if the data is represented as a int64 - strings[key].values[N] if the data is represented as a string The API that returns a TimeSeries describes which keys will be present. */
 export interface TimeSeries {
   /** timestamps are represented as the number of nanoseconds elapsed since January 1, 1970 UTC. */
-  timestamps: StringList;
+  timestamps: LongList;
   doubles: TimeSeriesDoublesMap;
   integers: TimeSeriesIntegersMap;
   strings: TimeSeriesStringsMap;
@@ -1111,7 +1114,7 @@ export interface ListInstanceNotificationsRequest {
   /** Optional filter to match instance IDs. If not set, returns events for all instances. */
   instanceIds?: StringMatcher | undefined;
   /** The maximum number of events to return. The list of events returned is always capped to an internal number. */
-  limit?: string | undefined;
+  limit?: bigint | undefined;
   /** If set to true, only pending events that have not yet been delivered are returned. */
   onlyPendingEvents?: boolean | undefined;
 }
@@ -1143,7 +1146,7 @@ export interface ListInstancesRequest {
   /** If a previous response returned a `pagination_cursor`, it can be specified to continue reading results with the same arguments as the original call. */
   paginationCursor?: string | undefined;
   /** The maximum number of entries to return as part of this ListInstances request. A maximum number of entries may also be specified when `pagination_cursor` is set. We won't return more than `max_entries`, but may return fewer. */
-  maxEntries?: string | undefined;
+  maxEntries?: bigint | undefined;
   /** If not set, only returns instances in the PENDING, CREATING or RUNNING states. If set, also includes instances in the DESTROYED and ERROR states. */
   includeCompleteRuns?: boolean | undefined;
   /** Don't return instances that were created before the specified timestamp (in UTC). Note: In JSON format, the Timestamp type is encoded as a string in the [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. */
@@ -1438,7 +1441,7 @@ export const getInstanceMetrics: API.OperationMethod<
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<GetInstanceMetricsRequest>,
-  output: __S(104, __c3, 8) as any as S.Schema<GetInstanceMetricsResponse>,
+  output: __S(107, __c3, 11) as any as S.Schema<GetInstanceMetricsResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -1950,38 +1953,48 @@ function __c3(j: number): any {
         ),
       ).annotate({ identifier: "GetInstanceMetricsRequest" });
     case 1:
-      return S.Array(S.Number);
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
     case 2:
+      return S.Array(S.Number);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          values: __S(98, __c3, 2).pipe(S.withDecodingDefaultKey([])),
+        }),
+      ).annotate({ identifier: "TimeSeriesDoubles" });
+    case 4:
+      return S.Record(S.String, __S(99, __c3, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           values: __S(97, __c3, 1).pipe(S.withDecodingDefaultKey([])),
         }),
-      ).annotate({ identifier: "TimeSeriesDoubles" });
-    case 3:
-      return S.Record(S.String, __S(98, __c3, 2));
-    case 4:
+      ).annotate({ identifier: "TimeSeriesIntegers" });
+    case 6:
+      return S.Record(S.String, __S(101, __c3, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           values: __S(672, __c21, 0).pipe(S.withDecodingDefaultKey([])),
         }),
-      ).annotate({ identifier: "TimeSeriesIntegers" });
-    case 5:
-      return S.Record(S.String, __S(100, __c3, 4));
-    case 6:
+      ).annotate({ identifier: "TimeSeriesStrings" });
+    case 8:
+      return S.Record(S.String, __S(103, __c3, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          timestamps: __S(672, __c21, 0).pipe(S.withDecodingDefaultKey([])),
-          doubles: __S(99, __c3, 3).pipe(S.withDecodingDefaultKey({})),
-          integers: __S(101, __c3, 5).pipe(S.withDecodingDefaultKey({})),
-          strings: __S(101, __c3, 5).pipe(S.withDecodingDefaultKey({})),
+          timestamps: __S(97, __c3, 1).pipe(S.withDecodingDefaultKey([])),
+          doubles: __S(100, __c3, 4).pipe(S.withDecodingDefaultKey({})),
+          integers: __S(102, __c3, 6).pipe(S.withDecodingDefaultKey({})),
+          strings: __S(104, __c3, 8).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "TimeSeries" });
-    case 7:
-      return S.Array(__S(102, __c3, 6));
-    case 8:
+    case 10:
+      return S.Array(__S(105, __c3, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          timeSeries: __S(103, __c3, 7).pipe(S.withDecodingDefaultKey([])),
+          timeSeries: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetInstanceMetricsResponse" });
   }
@@ -2143,7 +2156,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           instanceIds: S.optional(__S(384, __c12, 0)),
-          limit: S.optional(S.String),
+          limit: S.optional(S.BigInt.pipe(T.BigIntString())),
           onlyPendingEvents: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -2190,7 +2203,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paginationCursor: S.optional(S.String),
-          maxEntries: S.optional(S.String),
+          maxEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
           includeCompleteRuns: S.optional(S.Boolean),
           notOlderThan: S.optional(S.String),
           labelFilter: S.optional(__S(449, __c14, 1)),
@@ -2522,7 +2535,7 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cacheVolumeTag: S.optional(S.String),
-          sizeMb: S.optional(S.String),
+          sizeMb: S.optional(S.BigInt.pipe(T.BigIntString())),
           relativePath: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateInstanceRequestExperimentalFeaturesContainerCache" });
@@ -2748,7 +2761,7 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cacheVolumeTag: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          sizeMb: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          sizeMb: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           relativePath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ContainerCache" });
@@ -3045,7 +3058,7 @@ function __c31(j: number): any {
         S.Struct({
           mountPoint: S.optional(S.String),
           tag: S.optional(S.String),
-          sizeMb: S.optional(S.String),
+          sizeMb: S.optional(S.BigInt.pipe(T.BigIntString())),
           persistencyKind: S.optional(S.String),
           fromSnapshotId: S.optional(S.String),
           filesystem: S.optional(S.String),

@@ -241,7 +241,7 @@ export interface PostReplies {
   /** The URL of the comments on this post. */
   selfLink?: string | undefined;
   /** The count of comments on this post. */
-  totalItems?: string | undefined;
+  totalItems?: bigint | undefined;
 }
 export interface PostBlog {
   /** The identifier of the Blog that contains this Post. */
@@ -467,7 +467,7 @@ export interface PageviewsCountsItem {
   /** Time range the given count applies to. */
   timeRange?: PageviewsCountsItemTimeRangeEnum | undefined;
   /** Count of page views for the given time range. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type PageviewsCountsItemList = Array<PageviewsCountsItem>;
 export interface Pageviews {
@@ -1523,7 +1523,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timeRange: S.optional(S.String),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PageviewsCountsItem" });
     case 2:
@@ -2314,7 +2314,7 @@ function __c41(j: number): any {
         S.Struct({
           items: S.optional(__S(320, __c40, 0)),
           selfLink: S.optional(S.String),
-          totalItems: S.optional(S.String),
+          totalItems: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PostReplies" });
     case 5:

@@ -257,10 +257,11 @@ export interface GoogleCloudIntegrationsV1alphaBooleanParameterArray {
   /** Boolean array. */
   booleanValues?: BooleanList | undefined;
 }
+export type LongList = Array<bigint>;
 /** This message only contains a field of integer array. */
 export interface GoogleCloudIntegrationsV1alphaIntParameterArray {
   /** Integer array. */
-  intValues?: StringList | undefined;
+  intValues?: LongList | undefined;
 }
 /** The type of the parameter. */
 export interface GoogleCloudIntegrationsV1alphaValueType {
@@ -277,7 +278,7 @@ export interface GoogleCloudIntegrationsV1alphaValueType {
   /** Boolean Array. */
   booleanArray?: GoogleCloudIntegrationsV1alphaBooleanParameterArray | undefined;
   /** Integer. */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** Boolean. */
   booleanValue?: boolean | undefined;
   /** Integer Array. */
@@ -650,7 +651,9 @@ export interface EnterpriseCrmEventbusProtoDoubleArray {
 export interface EnterpriseCrmEventbusProtoStringArray {
   values?: StringList | undefined;
 }
-export type EnterpriseCrmEventbusProtoIntArray = EnterpriseCrmEventbusProtoStringArray;
+export interface EnterpriseCrmEventbusProtoIntArray {
+  values?: LongList | undefined;
+}
 export type DocumentMap = { [key: string]: unknown | undefined };
 /** Used for define type for values. Currently supported value types include int, string, double, array, and any proto message. */
 export interface EnterpriseCrmEventbusProtoValueType {
@@ -659,9 +662,9 @@ export interface EnterpriseCrmEventbusProtoValueType {
   stringArray?: EnterpriseCrmEventbusProtoStringArray | undefined;
   doubleValue?: number | undefined;
   booleanValue?: boolean | undefined;
-  intArray?: EnterpriseCrmEventbusProtoStringArray | undefined;
+  intArray?: EnterpriseCrmEventbusProtoIntArray | undefined;
   protoValue?: DocumentMap | undefined;
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
 }
 /** Condition that uses `operator` to evaluate the key against the value. */
 export interface EnterpriseCrmEventbusProtoCondition {
@@ -703,7 +706,7 @@ export interface EnterpriseCrmEventbusProtoStringParameterArray {
   stringValues?: StringList | undefined;
 }
 export interface EnterpriseCrmEventbusProtoIntParameterArray {
-  intValues?: StringList | undefined;
+  intValues?: LongList | undefined;
 }
 export type DocumentMapList = Array<DocumentMap>;
 export interface EnterpriseCrmEventbusProtoProtoParameterArray {
@@ -724,7 +727,7 @@ export interface EnterpriseCrmEventbusProtoParameterValueType {
   doubleValue?: number | undefined;
   protoArray?: EnterpriseCrmEventbusProtoProtoParameterArray | undefined;
   doubleArray?: EnterpriseCrmEventbusProtoDoubleParameterArray | undefined;
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   serializedObjectValue?: EnterpriseCrmEventbusProtoSerializedObjectParameter | undefined;
   booleanValue?: boolean | undefined;
   protoValue?: DocumentMap | undefined;
@@ -779,7 +782,7 @@ export type EnterpriseCrmEventbusProtoWorkflowAlertConfigMetricTypeEnum =
 /** The threshold value of the metric, above or below which the alert should be triggered. See EventAlertConfig or TaskAlertConfig for the different alert metric types in each case. For the *RATE metrics, one or both of these fields may be set. Zero is the default value and can be left at that. For *PERCENTILE_DURATION metrics, one or both of these fields may be set, and also, the duration threshold value should be specified in the threshold_duration_ms member below. For *AVERAGE_DURATION metrics, these fields should not be set at all. A different member, threshold_duration_ms, must be set in the EventAlertConfig or the TaskAlertConfig. */
 export interface EnterpriseCrmEventbusProtoBaseAlertConfigThresholdValue {
   percentage?: number | undefined;
-  absolute?: string | undefined;
+  absolute?: bigint | undefined;
 }
 export type EnterpriseCrmEventbusProtoWorkflowAlertConfigThresholdTypeEnum =
   | "UNSPECIFIED_THRESHOLD_TYPE"
@@ -797,7 +800,7 @@ export interface EnterpriseCrmEventbusProtoWorkflowAlertConfig {
     | (string & {})
     | undefined;
   /** Should be specified only for *AVERAGE_DURATION and *PERCENTILE_DURATION metrics. This member should be used to specify what duration value the metrics should exceed for the alert to trigger. */
-  durationThresholdMs?: string | undefined;
+  durationThresholdMs?: bigint | undefined;
   /** The metric value, above or below which the alert should be triggered. */
   thresholdValue?: EnterpriseCrmEventbusProtoBaseAlertConfigThresholdValue | undefined;
   /** A name to identify this alert. This will be displayed in the alert subject. If set, this name should be unique within the scope of the workflow. */
@@ -942,7 +945,7 @@ export interface EnterpriseCrmEventbusProtoTaskAlertConfig {
   /** Link to a playbook for resolving the issue that triggered this alert. */
   playbookUrl?: string | undefined;
   /** Should be specified only for TASK_AVERAGE_DURATION and TASK_PERCENTILE_DURATION metrics. This member should be used to specify what duration value the metrics should exceed for the alert to trigger. */
-  durationThresholdMs?: string | undefined;
+  durationThresholdMs?: bigint | undefined;
   /** A name to identify this alert. This will be displayed in the alert subject. If set, this name should be unique in within the scope of the containing workflow. */
   alertName?: string | undefined;
   warningEnumList?: EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumList | undefined;
@@ -963,9 +966,9 @@ export interface EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleStringReg
 /** Range used to validate longs and ints. */
 export interface EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleIntRange {
   /** The inclusive maximum of the acceptable range. */
-  max?: string | undefined;
+  max?: bigint | undefined;
   /** The inclusive minimum of the acceptable range. */
-  min?: string | undefined;
+  min?: bigint | undefined;
 }
 /** Range used to validate doubles and floats. */
 export interface EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleDoubleRange {
@@ -1029,7 +1032,7 @@ export interface EnterpriseCrmFrontendsEventbusProtoParameterValueType {
   serializedObjectValue?: EnterpriseCrmEventbusProtoSerializedObjectParameter | undefined;
   booleanArray?: EnterpriseCrmEventbusProtoBooleanParameterArray | undefined;
   protoArray?: EnterpriseCrmEventbusProtoProtoParameterArray | undefined;
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
 }
 export type EnterpriseCrmEventbusProtoParamSpecEntryConfigInputDisplayOptionEnum =
   | "DEFAULT"
@@ -1368,7 +1371,7 @@ export type EnterpriseCrmEventbusProtoFailurePolicyRetryStrategyEnum =
 /** Policy that defines the task retry logic and failure type. If no FailurePolicy is defined for a task, all its dependent tasks will not be executed (i.e, a `retry_strategy` of NONE will be applied). */
 export interface EnterpriseCrmEventbusProtoFailurePolicy {
   /** Required if retry_strategy is FIXED_INTERVAL or LINEAR/EXPONENTIAL_BACKOFF/RESTART_WORKFLOW_WITH_BACKOFF. Defines the initial interval for backoff. */
-  intervalInSeconds?: string | undefined;
+  intervalInSeconds?: bigint | undefined;
   /** Required if retry_strategy is FIXED_INTERVAL or LINEAR/EXPONENTIAL_BACKOFF/RESTART_WORKFLOW_WITH_BACKOFF. Defines the number of times the task will be retried if failed. */
   maxNumRetries?: number | undefined;
   /** Defines what happens to the task upon failure. */
@@ -1933,7 +1936,7 @@ export type GoogleCloudIntegrationsV1alphaTriggerConfigNextTasksExecutionPolicyE
 /** The threshold value of the metric, above or below which the alert should be triggered. See EventAlertConfig or TaskAlertConfig for the different alert metric types in each case. For the *RATE metrics, one or both of these fields may be set. Zero is the default value and can be left at that. For *PERCENTILE_DURATION metrics, one or both of these fields may be set, and also, the duration threshold value should be specified in the threshold_duration_ms member below. For *AVERAGE_DURATION metrics, these fields should not be set at all. A different member, threshold_duration_ms, must be set in the EventAlertConfig or the TaskAlertConfig. */
 export interface GoogleCloudIntegrationsV1alphaIntegrationAlertConfigThresholdValue {
   /** Absolute value threshold. */
-  absolute?: string | undefined;
+  absolute?: bigint | undefined;
   /** Percentage threshold. */
   percentage?: number | undefined;
 }
@@ -2080,7 +2083,7 @@ export interface GoogleCloudIntegrationsV1alphaIntegrationVersion {
   /** Optional. Task configuration for the integration. It's optional, but the integration doesn't do anything without task_configs. */
   taskConfigs?: GoogleCloudIntegrationsV1alphaTaskConfigList | undefined;
   /** Output only. An increasing sequence that is set when a new snapshot is created. The last created snapshot can be identified by [workflow_name, org_id latest(snapshot_number)]. However, last created snapshot need not be same as the HEAD. So users should always use "HEAD" tag to identify the head. */
-  snapshotNumber?: string | undefined;
+  snapshotNumber?: bigint | undefined;
   /** Optional. Contains a graph of tasks that will be executed before putting the event in a terminal state (SUCCEEDED/FAILED/FATAL), regardless of success or failure, similar to "finally" in code. */
   teardown?: EnterpriseCrmEventbusProtoTeardown | undefined;
   /** Optional. Config Parameters that are expected to be passed to the integration when an integration is published. This consists of all the parameters that are expected to provide configuration in the integration execution. This gives the user the ability to provide default values, value, add information like connection url, project based configuration value and also provide data types of each parameter. */
@@ -2126,7 +2129,7 @@ export type GoogleCloudIntegrationsV1alphaEventParameterList =
 /** The configuration for mocking of a task during test execution Next available id: 4 */
 export interface GoogleCloudIntegrationsV1alphaMockConfig {
   /** Optional. Number of times the given task should fail for failure mock strategy */
-  failedExecutions?: string | undefined;
+  failedExecutions?: bigint | undefined;
   /** Mockstrategy defines how the particular task should be mocked during test execution */
   mockStrategy?:
     | GoogleCloudIntegrationsV1alphaMockConfigMockStrategyEnum
@@ -2404,7 +2407,7 @@ export interface GoogleCloudIntegrationsV1alphaTemplate {
   /** Required. Bundle which is part of the templates. The template entities in the bundle would be converted to an actual entity. */
   templateBundle?: GoogleCloudIntegrationsV1alphaTemplateBundle | undefined;
   /** Optional. Number of template usages. */
-  usageCount?: string | undefined;
+  usageCount?: bigint | undefined;
   /** Optional. Time the template was last used. */
   lastUsedTime?: string | undefined;
   /** Identifier. Resource name of the template. */
@@ -3069,7 +3072,7 @@ export interface GoogleCloudIntegrationsV1alphaExecutionDetails {
   /** List of snapshots taken during the execution. */
   executionSnapshots?: GoogleCloudIntegrationsV1alphaExecutionSnapshotList | undefined;
   /** Total size of all event_execution_snapshots for an execution */
-  eventExecutionSnapshotsSize?: string | undefined;
+  eventExecutionSnapshotsSize?: bigint | undefined;
 }
 export type GoogleCloudIntegrationsV1alphaExecutionExecutionMethodEnum =
   | "EXECUTION_METHOD_UNSPECIFIED"
@@ -3107,9 +3110,9 @@ export interface EnterpriseCrmEventbusProtoEventExecutionSnapshotEventExecutionS
 }
 export interface EnterpriseCrmEventbusProtoTaskExecutionDetailsTaskAttemptStats {
   /** The end time of the task execution for current attempt. */
-  endTime?: string | undefined;
+  endTime?: bigint | undefined;
   /** The start time of the task execution for current attempt. This could be in the future if it's been scheduled. */
-  startTime?: string | undefined;
+  startTime?: bigint | undefined;
 }
 export type EnterpriseCrmEventbusProtoTaskExecutionDetailsTaskAttemptStatsList =
   Array<EnterpriseCrmEventbusProtoTaskExecutionDetailsTaskAttemptStats>;
@@ -3152,7 +3155,7 @@ export interface EnterpriseCrmEventbusProtoEventExecutionSnapshot {
   /** Indicates "right after which checkpoint task's execution" this snapshot is taken. */
   checkpointTaskNumber?: string | undefined;
   /** Indicates when this snapshot is taken. */
-  snapshotTime?: string | undefined;
+  snapshotTime?: bigint | undefined;
   /** Client that the execution snapshot is associated to. */
   clientId?: string | undefined;
   /** The parameters in Event object that differs from last snapshot. */
@@ -3183,9 +3186,9 @@ export type EnterpriseCrmEventbusProtoEventExecutionDetailsEventExecutionStateEn
   | "SUSPENDED";
 export interface EnterpriseCrmEventbusProtoEventExecutionDetailsEventAttemptStats {
   /** The end time of the event execution for current attempt. */
-  endTime?: string | undefined;
+  endTime?: bigint | undefined;
   /** The start time of the event execution for current attempt. This could be in the future if it's been scheduled. */
-  startTime?: string | undefined;
+  startTime?: bigint | undefined;
 }
 export type EnterpriseCrmEventbusProtoEventExecutionDetailsEventAttemptStatsList =
   Array<EnterpriseCrmEventbusProtoEventExecutionDetailsEventAttemptStats>;
@@ -3197,9 +3200,9 @@ export interface EnterpriseCrmEventbusProtoEventExecutionDetails {
   eventRetriesFromBeginningCount?: number | undefined;
   eventExecutionSnapshot?: EnterpriseCrmEventbusProtoEventExecutionSnapshotList | undefined;
   /** Total size of all event_execution_snapshots for an execution */
-  eventExecutionSnapshotsSize?: string | undefined;
+  eventExecutionSnapshotsSize?: bigint | undefined;
   /** Next scheduled execution time in case the execution status was RETRY_ON_HOLD. */
-  nextExecutionTime?: string | undefined;
+  nextExecutionTime?: bigint | undefined;
   /** If the execution is manually canceled, this field will contain the reason for cancellation. */
   cancelReason?: string | undefined;
   /** The network address (aka. bns address) that indicates where the event executor is running. */
@@ -3238,7 +3241,7 @@ export interface GoogleCloudIntegrationsV1alphaExecution {
     | undefined;
   responseParams?: EnterpriseCrmFrontendsEventbusProtoParameterEntryList | undefined;
   /** Output only. An increasing sequence that is set when a new snapshot is created */
-  snapshotNumber?: string | undefined;
+  snapshotNumber?: bigint | undefined;
   /** Detailed info of this execution. */
   executionDetails?: GoogleCloudIntegrationsV1alphaExecutionDetails | undefined;
   /** Cloud Logging details for the integration version */
@@ -3558,7 +3561,7 @@ export interface GoogleCloudConnectorsV1ConfigVariable {
   /** Optional. Value is a string. */
   stringValue?: string | undefined;
   /** Optional. Value is an integer */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** Optional. Value is a Encryption Key. */
   encryptionKeyValue?: GoogleCloudConnectorsV1EncryptionKey | undefined;
   /** Optional. Value is a secret. */
@@ -3605,7 +3608,7 @@ export interface GoogleCloudConnectorsV1TrafficShapingConfig {
   /** Required. Specifies the duration over which the API call quota limits are calculated. This duration is used to define the time window for evaluating if the number of API calls made by a user is within the allowed quota limits. For example: - To define a quota sampled over 16 seconds, set `seconds` to 16 - To define a quota sampled over 5 minutes, set `seconds` to 300 (5 * 60) - To define a quota sampled over 1 day, set `seconds` to 86400 (24 * 60 * 60) and so on. It is important to note that this duration is not the time the quota is valid for, but rather the time window over which the quota is evaluated. For example, if the quota is 100 calls per 10 seconds, then this duration field would be set to 10 seconds. */
   duration?: string | undefined;
   /** Required. Maximum number of api calls allowed. */
-  quotaLimit?: string | undefined;
+  quotaLimit?: bigint | undefined;
 }
 export type GoogleCloudConnectorsV1TrafficShapingConfigList =
   Array<GoogleCloudConnectorsV1TrafficShapingConfig>;
@@ -3616,9 +3619,9 @@ export type GoogleCloudConnectorsV1ConnectorVersionInfraConfigTlsMigrationStateE
 /** Autoscaling config for connector deployment system metrics. */
 export interface GoogleCloudConnectorsV1HPAConfig {
   /** Output only. Percent CPU utilization where HPA triggers autoscaling. */
-  cpuUtilizationThreshold?: string | undefined;
+  cpuUtilizationThreshold?: bigint | undefined;
   /** Output only. Percent Memory utilization where HPA triggers autoscaling. */
-  memoryUtilizationThreshold?: string | undefined;
+  memoryUtilizationThreshold?: bigint | undefined;
 }
 /** Resource requests defined for connection pods of a given connector type. */
 export interface GoogleCloudConnectorsV1ResourceRequests {
@@ -3653,9 +3656,9 @@ export interface GoogleCloudConnectorsV1ConnectorVersionInfraConfig {
   /** Output only. HPA autoscaling config. */
   hpaConfig?: GoogleCloudConnectorsV1HPAConfig | undefined;
   /** Output only. The window used for ratelimiting runtime requests to connections. */
-  connectionRatelimitWindowSeconds?: string | undefined;
+  connectionRatelimitWindowSeconds?: bigint | undefined;
   /** Output only. Max QPS supported by the connector version before throttling of requests. */
-  ratelimitThreshold?: string | undefined;
+  ratelimitThreshold?: bigint | undefined;
   /** Output only. System resource requests. */
   resourceRequests?: GoogleCloudConnectorsV1ResourceRequests | undefined;
   /** Output only. The name of shared connector deployment. */
@@ -3669,7 +3672,7 @@ export interface GoogleCloudConnectorsV1ConnectorVersionInfraConfig {
     | GoogleCloudConnectorsV1ConnectorVersionInfraConfigDeploymentModelMigrationStateEnum
     | undefined;
   /** Output only. Max QPS supported for internal requests originating from Connd. */
-  internalclientRatelimitThreshold?: string | undefined;
+  internalclientRatelimitThreshold?: bigint | undefined;
   /** Output only. Indicates whether connector is deployed on GKE/CloudRun */
   deploymentModel?:
     | GoogleCloudConnectorsV1ConnectorVersionInfraConfigDeploymentModelEnum
@@ -3740,7 +3743,7 @@ export interface GoogleCloudConnectorsV1AdminFilters {
   /** Optional. A single string value. */
   stringValue?: string | undefined;
   /** Optional. A single integer value. */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** Optional. List of string values. */
   stringListValues?: GoogleCloudConnectorsV1AdminFiltersStringListValues | undefined;
   /** Required. Type of the filter. */
@@ -3956,7 +3959,7 @@ export interface GoogleCloudConnectorsV1Connection {
   /** Identifier. Resource name of the Connection. Format: projects/{project}/locations/{location}/connections/{connection} */
   name?: string | undefined;
   /** Output only. Connection revision. This field is only updated when the connection is created or updated by User. */
-  connectionRevision?: string | undefined;
+  connectionRevision?: bigint | undefined;
   /** Output only. Is trusted tester program enabled for the project. */
   isTrustedTester?: boolean | undefined;
   /** Output only. Current status of the connection. */
@@ -4096,9 +4099,9 @@ export interface ListProjectsLocationsIntegrationsExecutionsRequest {
   /** Optional. View mask for the response data. If set, only the field specified will be returned as part of the result. If not set, all fields in Execution will be filled and returned. Supported fields: trigger_id execution_method create_time update_time execution_details execution_details.state execution_details.execution_snapshots execution_details.attempt_stats execution_details.event_execution_snapshots_size request_parameters cloud_logging_details snapshot_number replay_info */
   readMask?: string | undefined;
   /** Start timestamp. */
-  "filterParams.startTime"?: string | undefined;
+  "filterParams.startTime"?: bigint | undefined;
   /** End timestamp. */
-  "filterParams.endTime"?: string | undefined;
+  "filterParams.endTime"?: bigint | undefined;
   /** Optional. If true, the service will provide execution info with snapshot metadata only i.e. without event parameters. */
   snapshotMetadataWithoutParams?: boolean | undefined;
   /** Workflow name. */
@@ -4299,7 +4302,7 @@ export interface EnterpriseCrmFrontendsEventbusProtoEventExecutionSnapshot {
     | EnterpriseCrmEventbusProtoEventExecutionSnapshotEventExecutionSnapshotMetadata
     | undefined;
   /** Indicates when this snapshot is taken. */
-  snapshotTime?: string | undefined;
+  snapshotTime?: bigint | undefined;
   /** All of the computed conditions that been calculated. */
   conditionResults?: EnterpriseCrmEventbusProtoConditionResultList | undefined;
   /** Auto-generated. Used as primary key for EventExecutionSnapshots table. */
@@ -4310,9 +4313,9 @@ export type EnterpriseCrmFrontendsEventbusProtoEventExecutionSnapshotList =
 /** Contains the details of the execution info of this event: this includes the tasks execution details plus the event execution statistics. Next available id: 12 */
 export interface EnterpriseCrmFrontendsEventbusProtoEventExecutionDetails {
   /** Next scheduled execution time in case the execution status was RETRY_ON_HOLD. */
-  nextExecutionTime?: string | undefined;
+  nextExecutionTime?: bigint | undefined;
   /** Total size of all event_execution_snapshots for an execution */
-  eventExecutionSnapshotsSize?: string | undefined;
+  eventExecutionSnapshotsSize?: bigint | undefined;
   /** Used internally and shouldn't be exposed to users. A counter for the cron job to record how many times this event is in in_process state but don't have a lock consecutively/ */
   ryeLockUnheldCount?: number | undefined;
   /** If the execution is manually canceled, this field will contain the reason for cancellation. */
@@ -4338,13 +4341,13 @@ export interface EnterpriseCrmFrontendsEventbusProtoEventExecutionDetails {
 /** Contains all the execution details for a workflow instance. Next available id: 27 */
 export interface EnterpriseCrmFrontendsEventbusProtoEventExecutionInfo {
   /** Auto-generated. */
-  createTime?: string | undefined;
+  createTime?: bigint | undefined;
   /** Time interval in seconds to schedule retry of workflow in manifold when workflow is already running */
-  workflowRetryBackoffIntervalSeconds?: string | undefined;
+  workflowRetryBackoffIntervalSeconds?: bigint | undefined;
   /** Optional. This is used to de-dup incoming request. */
   requestId?: string | undefined;
   /** Auto-generated. */
-  lastModifiedTime?: string | undefined;
+  lastModifiedTime?: bigint | undefined;
   /** Cloud Logging details for execution info */
   cloudLoggingDetails?: EnterpriseCrmEventbusProtoCloudLoggingDetails | undefined;
   /** The trigger id of the workflow trigger config. If both trigger_id and client_id is present, the workflow is executed from the start tasks provided by the matching trigger config otherwise it is executed from the default start tasks. */
@@ -4360,7 +4363,7 @@ export interface EnterpriseCrmFrontendsEventbusProtoEventExecutionInfo {
   /** Event parameters come out as part of the response. */
   responseParams?: EnterpriseCrmFrontendsEventbusProtoEventParameters | undefined;
   /** Workflow snapshot number. */
-  snapshotNumber?: string | undefined;
+  snapshotNumber?: bigint | undefined;
   /** Required. Pointer to the workflow it is executing. */
   workflowId?: string | undefined;
   /** Which Google product the execution_info belongs to. If not set, the execution_info belongs to Integration Platform by default. */
@@ -4431,7 +4434,7 @@ export interface GoogleCloudIntegrationsV1alphaSuspensionApprovalConfig {
   customMessage?: string | undefined;
 }
 export interface EnterpriseCrmEventbusProtoSuspensionAuthPermissionsGaiaIdentity {
-  gaiaId?: string | undefined;
+  gaiaId?: bigint | undefined;
   emailAddress?: string | undefined;
 }
 /** LINT.IfChange */
@@ -4448,9 +4451,9 @@ export interface EnterpriseCrmEventbusProtoBuganizerNotification {
   /** Title of the issue to be created. Required. */
   title?: string | undefined;
   /** ID of the buganizer component within which to create a new issue. Required. */
-  componentId?: string | undefined;
+  componentId?: bigint | undefined;
   /** ID of the buganizer template to use. Optional. */
-  templateId?: string | undefined;
+  templateId?: bigint | undefined;
   /** Whom to assign the new bug. Optional. */
   assigneeEmailAddress?: string | undefined;
 }
@@ -4483,7 +4486,7 @@ export interface GoogleInternalCloudCrmEventbusV3PostToQueueWithTriggerIdRequest
   /** This field is only required when using Admin Access. The resource name of target, or the parent resource name. For example: "projects/*\/locations/*\/integrations/*" */
   resourceName?: string | undefined;
   /** Optional. Time in milliseconds since epoch when the given event would be scheduled. */
-  scheduledTime?: string | undefined;
+  scheduledTime?: bigint | undefined;
   /** Optional. If provided, the workflow_name is used to filter all the matched workflows having same trigger_id+client_id. A combination of trigger_id, client_id and workflow_name identifies a unique workflow. */
   workflowName?: string | undefined;
   /** Matched against all {@link TriggerConfig}s across all workflows. i.e. TriggerConfig.trigger_id.equals(trigger_id) Required. */
@@ -4692,7 +4695,7 @@ export interface ListProjectsLocationsProductsIntegrationsExecutionsRequest {
   /** Required. The parent resource name of the integration execution. */
   parent: string;
   /** End timestamp. */
-  "filterParams.endTime"?: string | undefined;
+  "filterParams.endTime"?: bigint | undefined;
   /** Workflow name. */
   "filterParams.workflowName"?: string | undefined;
   /** Param value. DEPRECATED. Use parameter_pair_value instead. */
@@ -4700,7 +4703,7 @@ export interface ListProjectsLocationsProductsIntegrationsExecutionsRequest {
   /** Optional. If true, the service will truncate the params to only keep the first 1000 characters of string params and empty the executions in order to make response smaller. Only works for UI and when the params fields are not filtered out. */
   truncateParams?: boolean | undefined;
   /** Start timestamp. */
-  "filterParams.startTime"?: string | undefined;
+  "filterParams.startTime"?: bigint | undefined;
   /** Param key in the key value pair filter. */
   "filterParams.parameterPairKey"?: string | undefined;
   /** Optional. Standard filter field, we support filtering on following fields: workflow_name: the name of the integration. CreateTimestamp: the execution created time. event_execution_state: the state of the executions. execution_id: the id of the execution. trigger_id: the id of the trigger. parameter_type: the type of the parameters involved in the execution. All fields support for EQUALS, in additional: CreateTimestamp support for LESS_THAN, GREATER_THAN ParameterType support for HAS For example: "parameter_type" HAS \"string\" Also supports operators like AND, OR, NOT For example, trigger_id=\"id1\" AND workflow_name=\"testWorkflow\" */
@@ -5548,13 +5551,13 @@ export const cancelProjectsLocationsIntegrationsExecutions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2881,
-    __c90,
+    2913,
+    __c91,
     1,
   ) as any as S.Schema<CancelProjectsLocationsIntegrationsExecutionsRequest>,
   output: __S(
-    2882,
-    __c90,
+    2914,
+    __c91,
     2,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaCancelExecutionResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -5578,10 +5581,10 @@ export const changeConfigProjectsLocationsClients: API.OperationMethod<
   ChangeConfigProjectsLocationsClientsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3329, __c104, 1) as any as S.Schema<ChangeConfigProjectsLocationsClientsRequest>,
+  input: __S(3361, __c105, 1) as any as S.Schema<ChangeConfigProjectsLocationsClientsRequest>,
   output: __S(
-    3330,
-    __c104,
+    3362,
+    __c105,
     2,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaChangeCustomerConfigResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -5605,10 +5608,10 @@ export const createProjectsLocationsAppsScriptProjects: API.OperationMethod<
   CreateProjectsLocationsAppsScriptProjectsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3777, __c118, 1) as any as S.Schema<CreateProjectsLocationsAppsScriptProjectsRequest>,
+  input: __S(3809, __c119, 1) as any as S.Schema<CreateProjectsLocationsAppsScriptProjectsRequest>,
   output: __S(
-    3778,
-    __c118,
+    3810,
+    __c119,
     2,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaCreateAppsScriptProjectResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -5632,8 +5635,8 @@ export const createProjectsLocationsAuthConfigs: API.OperationMethod<
   CreateProjectsLocationsAuthConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<CreateProjectsLocationsAuthConfigsRequest>,
-  output: __S(4366, __c136, 14) as any as S.Schema<GoogleCloudIntegrationsV1alphaAuthConfig>,
+  input: __S(4256, __c133, 0) as any as S.Schema<CreateProjectsLocationsAuthConfigsRequest>,
+  output: __S(4398, __c137, 14) as any as S.Schema<GoogleCloudIntegrationsV1alphaAuthConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5655,8 +5658,8 @@ export const createProjectsLocationsCertificates: API.OperationMethod<
   CreateProjectsLocationsCertificatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<CreateProjectsLocationsCertificatesRequest>,
-  output: __S(4993, __c156, 1) as any as S.Schema<GoogleCloudIntegrationsV1alphaCertificate>,
+  input: __S(4992, __c156, 0) as any as S.Schema<CreateProjectsLocationsCertificatesRequest>,
+  output: __S(5025, __c157, 1) as any as S.Schema<GoogleCloudIntegrationsV1alphaCertificate>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5678,10 +5681,10 @@ export const createProjectsLocationsCloudFunctions: API.OperationMethod<
   CreateProjectsLocationsCloudFunctionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<CreateProjectsLocationsCloudFunctionsRequest>,
+  input: __S(5440, __c170, 0) as any as S.Schema<CreateProjectsLocationsCloudFunctionsRequest>,
   output: __S(
-    5441,
-    __c170,
+    5473,
+    __c171,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaCreateCloudFunctionResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -5706,7 +5709,7 @@ export const createProjectsLocationsIntegrationsVersions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateProjectsLocationsIntegrationsVersionsRequest>,
-  output: __S(383, __c11, 31) as any as S.Schema<GoogleCloudIntegrationsV1alphaIntegrationVersion>,
+  output: __S(384, __c12, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaIntegrationVersion>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5729,11 +5732,11 @@ export const createProjectsLocationsIntegrationsVersionsTestCases: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    736,
-    __c23,
+    768,
+    __c24,
     0,
   ) as any as S.Schema<CreateProjectsLocationsIntegrationsVersionsTestCasesRequest>,
-  output: __S(805, __c25, 5) as any as S.Schema<GoogleCloudIntegrationsV1alphaTestCase>,
+  output: __S(837, __c26, 5) as any as S.Schema<GoogleCloudIntegrationsV1alphaTestCase>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5755,8 +5758,8 @@ export const createProjectsLocationsProductsAuthConfigs: API.OperationMethod<
   CreateProjectsLocationsProductsAuthConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<CreateProjectsLocationsProductsAuthConfigsRequest>,
-  output: __S(4366, __c136, 14) as any as S.Schema<GoogleCloudIntegrationsV1alphaAuthConfig>,
+  input: __S(1280, __c40, 0) as any as S.Schema<CreateProjectsLocationsProductsAuthConfigsRequest>,
+  output: __S(4398, __c137, 14) as any as S.Schema<GoogleCloudIntegrationsV1alphaAuthConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5778,8 +5781,8 @@ export const createProjectsLocationsProductsCertificates: API.OperationMethod<
   CreateProjectsLocationsProductsCertificatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<CreateProjectsLocationsProductsCertificatesRequest>,
-  output: __S(4993, __c156, 1) as any as S.Schema<GoogleCloudIntegrationsV1alphaCertificate>,
+  input: __S(1728, __c54, 0) as any as S.Schema<CreateProjectsLocationsProductsCertificatesRequest>,
+  output: __S(5025, __c157, 1) as any as S.Schema<GoogleCloudIntegrationsV1alphaCertificate>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5802,13 +5805,13 @@ export const createProjectsLocationsProductsCloudFunctions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1824,
-    __c57,
+    1856,
+    __c58,
     0,
   ) as any as S.Schema<CreateProjectsLocationsProductsCloudFunctionsRequest>,
   output: __S(
-    5441,
-    __c170,
+    5473,
+    __c171,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaCreateCloudFunctionResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -5833,11 +5836,11 @@ export const createProjectsLocationsProductsIntegrationsVersions: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1856,
-    __c58,
+    1888,
+    __c59,
     0,
   ) as any as S.Schema<CreateProjectsLocationsProductsIntegrationsVersionsRequest>,
-  output: __S(383, __c11, 31) as any as S.Schema<GoogleCloudIntegrationsV1alphaIntegrationVersion>,
+  output: __S(384, __c12, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaIntegrationVersion>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5860,11 +5863,11 @@ export const createProjectsLocationsProductsSfdcInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1888,
-    __c59,
+    1920,
+    __c60,
     0,
   ) as any as S.Schema<CreateProjectsLocationsProductsSfdcInstancesRequest>,
-  output: __S(1920, __c60, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcInstance>,
+  output: __S(1952, __c61, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcInstance>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5887,11 +5890,11 @@ export const createProjectsLocationsProductsSfdcInstancesSfdcChannels: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1952,
-    __c61,
+    1984,
+    __c62,
     0,
   ) as any as S.Schema<CreateProjectsLocationsProductsSfdcInstancesSfdcChannelsRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcChannel>,
+  output: __S(2016, __c63, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcChannel>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5913,8 +5916,8 @@ export const createProjectsLocationsSfdcInstances: API.OperationMethod<
   CreateProjectsLocationsSfdcInstancesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<CreateProjectsLocationsSfdcInstancesRequest>,
-  output: __S(1920, __c60, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcInstance>,
+  input: __S(2048, __c64, 0) as any as S.Schema<CreateProjectsLocationsSfdcInstancesRequest>,
+  output: __S(1952, __c61, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcInstance>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5937,11 +5940,11 @@ export const createProjectsLocationsSfdcInstancesSfdcChannels: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2048,
-    __c64,
+    2080,
+    __c65,
     0,
   ) as any as S.Schema<CreateProjectsLocationsSfdcInstancesSfdcChannelsRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcChannel>,
+  output: __S(2016, __c63, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcChannel>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5963,8 +5966,8 @@ export const createProjectsLocationsTemplates: API.OperationMethod<
   CreateProjectsLocationsTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<CreateProjectsLocationsTemplatesRequest>,
-  output: __S(2149, __c67, 5) as any as S.Schema<GoogleCloudIntegrationsV1alphaTemplate>,
+  input: __S(2112, __c66, 0) as any as S.Schema<CreateProjectsLocationsTemplatesRequest>,
+  output: __S(2181, __c68, 5) as any as S.Schema<GoogleCloudIntegrationsV1alphaTemplate>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5986,8 +5989,8 @@ export const deleteProjectsLocationsAuthConfigs: API.OperationMethod<
   DeleteProjectsLocationsAuthConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<DeleteProjectsLocationsAuthConfigsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(2208, __c69, 0) as any as S.Schema<DeleteProjectsLocationsAuthConfigsRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6009,8 +6012,8 @@ export const deleteProjectsLocationsCertificates: API.OperationMethod<
   DeleteProjectsLocationsCertificatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<DeleteProjectsLocationsCertificatesRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(2272, __c71, 0) as any as S.Schema<DeleteProjectsLocationsCertificatesRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6032,8 +6035,8 @@ export const deleteProjectsLocationsIntegrations: API.OperationMethod<
   DeleteProjectsLocationsIntegrationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<DeleteProjectsLocationsIntegrationsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(2304, __c72, 0) as any as S.Schema<DeleteProjectsLocationsIntegrationsRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6055,8 +6058,8 @@ export const deleteProjectsLocationsIntegrationsVersions: API.OperationMethod<
   DeleteProjectsLocationsIntegrationsVersionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<DeleteProjectsLocationsIntegrationsVersionsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(2336, __c73, 0) as any as S.Schema<DeleteProjectsLocationsIntegrationsVersionsRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6079,11 +6082,11 @@ export const deleteProjectsLocationsIntegrationsVersionsTestCases: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2336,
-    __c73,
+    2368,
+    __c74,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsIntegrationsVersionsTestCasesRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6105,8 +6108,8 @@ export const deleteProjectsLocationsProductsAuthConfigs: API.OperationMethod<
   DeleteProjectsLocationsProductsAuthConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<DeleteProjectsLocationsProductsAuthConfigsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(2400, __c75, 0) as any as S.Schema<DeleteProjectsLocationsProductsAuthConfigsRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6128,8 +6131,8 @@ export const deleteProjectsLocationsProductsCertificates: API.OperationMethod<
   DeleteProjectsLocationsProductsCertificatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<DeleteProjectsLocationsProductsCertificatesRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(2432, __c76, 0) as any as S.Schema<DeleteProjectsLocationsProductsCertificatesRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6152,11 +6155,11 @@ export const deleteProjectsLocationsProductsIntegrationsVersions: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2432,
-    __c76,
+    2464,
+    __c77,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsProductsIntegrationsVersionsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6179,11 +6182,11 @@ export const deleteProjectsLocationsProductsSfdcInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2464,
-    __c77,
+    2496,
+    __c78,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsProductsSfdcInstancesRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6206,11 +6209,11 @@ export const deleteProjectsLocationsProductsSfdcInstancesSfdcChannels: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2496,
-    __c78,
+    2528,
+    __c79,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsProductsSfdcInstancesSfdcChannelsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6232,8 +6235,8 @@ export const deleteProjectsLocationsSfdcInstances: API.OperationMethod<
   DeleteProjectsLocationsSfdcInstancesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<DeleteProjectsLocationsSfdcInstancesRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(2560, __c80, 0) as any as S.Schema<DeleteProjectsLocationsSfdcInstancesRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6256,11 +6259,11 @@ export const deleteProjectsLocationsSfdcInstancesSfdcChannels: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2560,
-    __c80,
+    2592,
+    __c81,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsSfdcInstancesSfdcChannelsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6282,8 +6285,8 @@ export const deleteProjectsLocationsTemplates: API.OperationMethod<
   DeleteProjectsLocationsTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<DeleteProjectsLocationsTemplatesRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(2624, __c82, 0) as any as S.Schema<DeleteProjectsLocationsTemplatesRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6305,8 +6308,8 @@ export const deprovisionProjectsLocationsClients: API.OperationMethod<
   DeprovisionProjectsLocationsClientsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<DeprovisionProjectsLocationsClientsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(2656, __c83, 0) as any as S.Schema<DeprovisionProjectsLocationsClientsRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6327,13 +6330,13 @@ export const downloadJsonPackageProjectsLocationsIntegrationsVersions: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2656,
-    __c83,
+    2688,
+    __c84,
     0,
   ) as any as S.Schema<DownloadJsonPackageProjectsLocationsIntegrationsVersionsRequest>,
   output: __S(
-    2659,
-    __c83,
+    2691,
+    __c84,
     3,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaDownloadJsonPackageResponse>,
   errors: [NotFound, Forbidden],
@@ -6356,13 +6359,13 @@ export const downloadProjectsLocationsIntegrationsExecutions: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2688,
-    __c84,
+    2720,
+    __c85,
     0,
   ) as any as S.Schema<DownloadProjectsLocationsIntegrationsExecutionsRequest>,
   output: __S(
-    2720,
-    __c85,
+    2752,
+    __c86,
     0,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaDownloadExecutionResponse>,
   errors: [NotFound, Forbidden],
@@ -6382,13 +6385,13 @@ export const downloadProjectsLocationsIntegrationsVersions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<DownloadProjectsLocationsIntegrationsVersionsRequest>,
   output: __S(
-    2786,
-    __c87,
+    2818,
+    __c88,
     2,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaDownloadIntegrationVersionResponse>,
   errors: [NotFound, Forbidden],
@@ -6411,13 +6414,13 @@ export const downloadProjectsLocationsIntegrationsVersionsTestCases: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2816,
-    __c88,
+    2848,
+    __c89,
     0,
   ) as any as S.Schema<DownloadProjectsLocationsIntegrationsVersionsTestCasesRequest>,
   output: __S(
-    2720,
-    __c85,
+    2752,
+    __c86,
     0,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaDownloadTestCaseResponse>,
   errors: [NotFound, Forbidden],
@@ -6440,13 +6443,13 @@ export const downloadProjectsLocationsProductsIntegrationsExecutions: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2848,
-    __c89,
+    2880,
+    __c90,
     0,
   ) as any as S.Schema<DownloadProjectsLocationsProductsIntegrationsExecutionsRequest>,
   output: __S(
-    2720,
-    __c85,
+    2752,
+    __c86,
     0,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaDownloadExecutionResponse>,
   errors: [NotFound, Forbidden],
@@ -6469,13 +6472,13 @@ export const downloadProjectsLocationsProductsIntegrationsVersions: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2912,
-    __c91,
+    2944,
+    __c92,
     0,
   ) as any as S.Schema<DownloadProjectsLocationsProductsIntegrationsVersionsRequest>,
   output: __S(
-    2786,
-    __c87,
+    2818,
+    __c88,
     2,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaDownloadIntegrationVersionResponse>,
   errors: [NotFound, Forbidden],
@@ -6494,10 +6497,10 @@ export const downloadProjectsLocationsTemplates: API.OperationMethod<
   DownloadProjectsLocationsTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<DownloadProjectsLocationsTemplatesRequest>,
+  input: __S(2976, __c93, 0) as any as S.Schema<DownloadProjectsLocationsTemplatesRequest>,
   output: __S(
-    2720,
-    __c85,
+    2752,
+    __c86,
     0,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaDownloadTemplateResponse>,
   errors: [NotFound, Forbidden],
@@ -6516,10 +6519,10 @@ export const enumerateConnectorPlatformRegions: API.OperationMethod<
   EnumerateConnectorPlatformRegionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<EnumerateConnectorPlatformRegionsRequest>,
+  input: __S(3008, __c94, 0) as any as S.Schema<EnumerateConnectorPlatformRegionsRequest>,
   output: __S(
-    2977,
-    __c93,
+    3009,
+    __c94,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaEnumerateConnectorPlatformRegionsResponse>,
   errors: [NotFound, Forbidden],
@@ -6543,10 +6546,10 @@ export const executeEventProjectsLocationsIntegrations: API.OperationMethod<
   ExecuteEventProjectsLocationsIntegrationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<ExecuteEventProjectsLocationsIntegrationsRequest>,
+  input: __S(3040, __c95, 0) as any as S.Schema<ExecuteEventProjectsLocationsIntegrationsRequest>,
   output: __S(
-    3009,
-    __c94,
+    3041,
+    __c95,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaExecuteEventResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -6570,10 +6573,10 @@ export const executeProjectsLocationsIntegrations: API.OperationMethod<
   ExecuteProjectsLocationsIntegrationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<ExecuteProjectsLocationsIntegrationsRequest>,
+  input: __S(3072, __c96, 0) as any as S.Schema<ExecuteProjectsLocationsIntegrationsRequest>,
   output: __S(
-    3073,
-    __c96,
+    3105,
+    __c97,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaExecuteIntegrationsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -6598,13 +6601,13 @@ export const executeProjectsLocationsIntegrationsVersionsTestCases: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3136,
-    __c98,
+    3168,
+    __c99,
     0,
   ) as any as S.Schema<ExecuteProjectsLocationsIntegrationsVersionsTestCasesRequest>,
   output: __S(
-    3138,
-    __c98,
+    3170,
+    __c99,
     2,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaExecuteTestCasesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -6629,13 +6632,13 @@ export const executeProjectsLocationsProductsIntegrations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3200,
-    __c100,
+    3232,
+    __c101,
     0,
   ) as any as S.Schema<ExecuteProjectsLocationsProductsIntegrationsRequest>,
   output: __S(
-    3073,
-    __c96,
+    3105,
+    __c97,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaExecuteIntegrationsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -6660,13 +6663,13 @@ export const executeTestProjectsLocationsIntegrationsVersionsTestCases: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3233,
-    __c101,
+    3265,
+    __c102,
     1,
   ) as any as S.Schema<ExecuteTestProjectsLocationsIntegrationsVersionsTestCasesRequest>,
   output: __S(
-    3170,
-    __c99,
+    3202,
+    __c100,
     2,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaExecuteTestCaseResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -6690,10 +6693,10 @@ export const generateOpenApiSpecProjectsLocations: API.OperationMethod<
   GenerateOpenApiSpecProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3267, __c102, 3) as any as S.Schema<GenerateOpenApiSpecProjectsLocationsRequest>,
+  input: __S(3299, __c103, 3) as any as S.Schema<GenerateOpenApiSpecProjectsLocationsRequest>,
   output: __S(
-    3268,
-    __c102,
+    3300,
+    __c103,
     4,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaGenerateOpenApiSpecResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -6712,10 +6715,10 @@ export const generateTokenCallback: API.OperationMethod<
   GenerateTokenCallbackError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<GenerateTokenCallbackRequest>,
+  input: __S(3328, __c104, 0) as any as S.Schema<GenerateTokenCallbackRequest>,
   output: __S(
-    3297,
-    __c103,
+    3329,
+    __c104,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaGenerateTokenResponse>,
   errors: [NotFound, Forbidden],
@@ -6734,10 +6737,10 @@ export const getClientmetadataProjects: API.OperationMethod<
   GetClientmetadataProjectsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<GetClientmetadataProjectsRequest>,
+  input: __S(3456, __c108, 0) as any as S.Schema<GetClientmetadataProjectsRequest>,
   output: __S(
-    3426,
-    __c107,
+    3458,
+    __c108,
     2,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaGetClientMetadataResponse>,
   errors: [NotFound, Forbidden],
@@ -6756,8 +6759,8 @@ export const getClientsProjectsLocations: API.OperationMethod<
   GetClientsProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<GetClientsProjectsLocationsRequest>,
-  output: __S(3458, __c108, 2) as any as S.Schema<GoogleCloudIntegrationsV1alphaGetClientResponse>,
+  input: __S(3488, __c109, 0) as any as S.Schema<GetClientsProjectsLocationsRequest>,
+  output: __S(3490, __c109, 2) as any as S.Schema<GoogleCloudIntegrationsV1alphaGetClientResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6778,13 +6781,13 @@ export const getConnectionSchemaMetadataProjectsLocationsConnections: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3488,
-    __c109,
+    3520,
+    __c110,
     0,
   ) as any as S.Schema<GetConnectionSchemaMetadataProjectsLocationsConnectionsRequest>,
   output: __S(
-    3489,
-    __c109,
+    3521,
+    __c110,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaConnectionSchemaMetadata>,
   errors: [NotFound, Forbidden],
@@ -6803,8 +6806,8 @@ export const getProjectsLocationsAuthConfigs: API.OperationMethod<
   GetProjectsLocationsAuthConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<GetProjectsLocationsAuthConfigsRequest>,
-  output: __S(4366, __c136, 14) as any as S.Schema<GoogleCloudIntegrationsV1alphaAuthConfig>,
+  input: __S(3552, __c111, 0) as any as S.Schema<GetProjectsLocationsAuthConfigsRequest>,
+  output: __S(4398, __c137, 14) as any as S.Schema<GoogleCloudIntegrationsV1alphaAuthConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6821,8 +6824,8 @@ export const getProjectsLocationsCertificates: API.OperationMethod<
   GetProjectsLocationsCertificatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<GetProjectsLocationsCertificatesRequest>,
-  output: __S(4993, __c156, 1) as any as S.Schema<GoogleCloudIntegrationsV1alphaCertificate>,
+  input: __S(3584, __c112, 0) as any as S.Schema<GetProjectsLocationsCertificatesRequest>,
+  output: __S(5025, __c157, 1) as any as S.Schema<GoogleCloudIntegrationsV1alphaCertificate>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6839,8 +6842,8 @@ export const getProjectsLocationsIntegrationsExecutions: API.OperationMethod<
   GetProjectsLocationsIntegrationsExecutionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<GetProjectsLocationsIntegrationsExecutionsRequest>,
-  output: __S(3634, __c113, 18) as any as S.Schema<GoogleCloudIntegrationsV1alphaExecution>,
+  input: __S(3616, __c113, 0) as any as S.Schema<GetProjectsLocationsIntegrationsExecutionsRequest>,
+  output: __S(3668, __c114, 20) as any as S.Schema<GoogleCloudIntegrationsV1alphaExecution>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6857,8 +6860,8 @@ export const getProjectsLocationsIntegrationsVersions: API.OperationMethod<
   GetProjectsLocationsIntegrationsVersionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<GetProjectsLocationsIntegrationsVersionsRequest>,
-  output: __S(383, __c11, 31) as any as S.Schema<GoogleCloudIntegrationsV1alphaIntegrationVersion>,
+  input: __S(3680, __c115, 0) as any as S.Schema<GetProjectsLocationsIntegrationsVersionsRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaIntegrationVersion>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6879,11 +6882,11 @@ export const getProjectsLocationsIntegrationsVersionsTestCases: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3680,
-    __c115,
+    3712,
+    __c116,
     0,
   ) as any as S.Schema<GetProjectsLocationsIntegrationsVersionsTestCasesRequest>,
-  output: __S(805, __c25, 5) as any as S.Schema<GoogleCloudIntegrationsV1alphaTestCase>,
+  output: __S(837, __c26, 5) as any as S.Schema<GoogleCloudIntegrationsV1alphaTestCase>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6900,8 +6903,8 @@ export const getProjectsLocationsProductsAuthConfigs: API.OperationMethod<
   GetProjectsLocationsProductsAuthConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<GetProjectsLocationsProductsAuthConfigsRequest>,
-  output: __S(4366, __c136, 14) as any as S.Schema<GoogleCloudIntegrationsV1alphaAuthConfig>,
+  input: __S(3744, __c117, 0) as any as S.Schema<GetProjectsLocationsProductsAuthConfigsRequest>,
+  output: __S(4398, __c137, 14) as any as S.Schema<GoogleCloudIntegrationsV1alphaAuthConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6918,8 +6921,8 @@ export const getProjectsLocationsProductsCertificates: API.OperationMethod<
   GetProjectsLocationsProductsCertificatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<GetProjectsLocationsProductsCertificatesRequest>,
-  output: __S(4993, __c156, 1) as any as S.Schema<GoogleCloudIntegrationsV1alphaCertificate>,
+  input: __S(3776, __c118, 0) as any as S.Schema<GetProjectsLocationsProductsCertificatesRequest>,
+  output: __S(5025, __c157, 1) as any as S.Schema<GoogleCloudIntegrationsV1alphaCertificate>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6940,11 +6943,11 @@ export const getProjectsLocationsProductsIntegrationsExecutions: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3808,
-    __c119,
+    3840,
+    __c120,
     0,
   ) as any as S.Schema<GetProjectsLocationsProductsIntegrationsExecutionsRequest>,
-  output: __S(3634, __c113, 18) as any as S.Schema<GoogleCloudIntegrationsV1alphaExecution>,
+  output: __S(3668, __c114, 20) as any as S.Schema<GoogleCloudIntegrationsV1alphaExecution>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6965,11 +6968,11 @@ export const getProjectsLocationsProductsIntegrationsVersions: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3840,
-    __c120,
+    3872,
+    __c121,
     0,
   ) as any as S.Schema<GetProjectsLocationsProductsIntegrationsVersionsRequest>,
-  output: __S(383, __c11, 31) as any as S.Schema<GoogleCloudIntegrationsV1alphaIntegrationVersion>,
+  output: __S(384, __c12, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaIntegrationVersion>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6986,8 +6989,8 @@ export const getProjectsLocationsProductsSfdcInstances: API.OperationMethod<
   GetProjectsLocationsProductsSfdcInstancesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<GetProjectsLocationsProductsSfdcInstancesRequest>,
-  output: __S(1920, __c60, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcInstance>,
+  input: __S(3904, __c122, 0) as any as S.Schema<GetProjectsLocationsProductsSfdcInstancesRequest>,
+  output: __S(1952, __c61, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcInstance>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7008,11 +7011,11 @@ export const getProjectsLocationsProductsSfdcInstancesSfdcChannels: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3904,
-    __c122,
+    3936,
+    __c123,
     0,
   ) as any as S.Schema<GetProjectsLocationsProductsSfdcInstancesSfdcChannelsRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcChannel>,
+  output: __S(2016, __c63, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcChannel>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7029,8 +7032,8 @@ export const getProjectsLocationsSfdcInstances: API.OperationMethod<
   GetProjectsLocationsSfdcInstancesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<GetProjectsLocationsSfdcInstancesRequest>,
-  output: __S(1920, __c60, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcInstance>,
+  input: __S(3968, __c124, 0) as any as S.Schema<GetProjectsLocationsSfdcInstancesRequest>,
+  output: __S(1952, __c61, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcInstance>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7048,11 +7051,11 @@ export const getProjectsLocationsSfdcInstancesSfdcChannels: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3968,
-    __c124,
+    4000,
+    __c125,
     0,
   ) as any as S.Schema<GetProjectsLocationsSfdcInstancesSfdcChannelsRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcChannel>,
+  output: __S(2016, __c63, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcChannel>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7069,8 +7072,8 @@ export const getProjectsLocationsTemplates: API.OperationMethod<
   GetProjectsLocationsTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<GetProjectsLocationsTemplatesRequest>,
-  output: __S(2149, __c67, 5) as any as S.Schema<GoogleCloudIntegrationsV1alphaTemplate>,
+  input: __S(4032, __c126, 0) as any as S.Schema<GetProjectsLocationsTemplatesRequest>,
+  output: __S(2181, __c68, 5) as any as S.Schema<GoogleCloudIntegrationsV1alphaTemplate>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7092,10 +7095,10 @@ export const importProjectsLocationsTemplates: API.OperationMethod<
   ImportProjectsLocationsTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4033, __c126, 1) as any as S.Schema<ImportProjectsLocationsTemplatesRequest>,
+  input: __S(4065, __c127, 1) as any as S.Schema<ImportProjectsLocationsTemplatesRequest>,
   output: __S(
-    4066,
-    __c127,
+    4098,
+    __c128,
     2,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaImportTemplateResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -7120,13 +7123,13 @@ export const liftProjectsLocationsIntegrationsExecutionsSuspensions: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4128,
-    __c129,
+    4160,
+    __c130,
     0,
   ) as any as S.Schema<LiftProjectsLocationsIntegrationsExecutionsSuspensionsRequest>,
   output: __S(
-    4161,
-    __c130,
+    4193,
+    __c131,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaLiftSuspensionResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -7151,13 +7154,13 @@ export const liftProjectsLocationsProductsIntegrationsExecutionsSuspensions: API
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4192,
-    __c131,
+    4224,
+    __c132,
     0,
   ) as any as S.Schema<LiftProjectsLocationsProductsIntegrationsExecutionsSuspensionsRequest>,
   output: __S(
-    4161,
-    __c130,
+    4193,
+    __c131,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaLiftSuspensionResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -7181,10 +7184,10 @@ export const linkProjectsLocationsAppsScriptProjects: API.OperationMethod<
   LinkProjectsLocationsAppsScriptProjectsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4385, __c137, 1) as any as S.Schema<LinkProjectsLocationsAppsScriptProjectsRequest>,
+  input: __S(4417, __c138, 1) as any as S.Schema<LinkProjectsLocationsAppsScriptProjectsRequest>,
   output: __S(
-    4384,
-    __c137,
+    4416,
+    __c138,
     0,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaLinkAppsScriptProjectResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -7204,10 +7207,10 @@ export const listProjectsLocationsAuthConfigs: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudIntegrationsV1alphaListAuthConfigsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<ListProjectsLocationsAuthConfigsRequest>,
+  input: __S(4448, __c139, 0) as any as S.Schema<ListProjectsLocationsAuthConfigsRequest>,
   output: __S(
-    4449,
-    __c139,
+    4481,
+    __c140,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListAuthConfigsResponse>,
   errors: [NotFound, Forbidden],
@@ -7228,10 +7231,10 @@ export const listProjectsLocationsCertificates: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudIntegrationsV1alphaListCertificatesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<ListProjectsLocationsCertificatesRequest>,
+  input: __S(4512, __c141, 0) as any as S.Schema<ListProjectsLocationsCertificatesRequest>,
   output: __S(
-    4513,
-    __c141,
+    4545,
+    __c142,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListCertificatesResponse>,
   errors: [NotFound, Forbidden],
@@ -7252,10 +7255,10 @@ export const listProjectsLocationsConnections: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudIntegrationsV1alphaListConnectionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4544, __c142, 0) as any as S.Schema<ListProjectsLocationsConnectionsRequest>,
+  input: __S(4576, __c143, 0) as any as S.Schema<ListProjectsLocationsConnectionsRequest>,
   output: __S(
-    4586,
-    __c143,
+    4618,
+    __c144,
     10,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListConnectionsResponse>,
   errors: [NotFound, Forbidden],
@@ -7280,13 +7283,13 @@ export const listProjectsLocationsConnectionsRuntimeActionSchemas: API.Paginated
   GoogleCloudIntegrationsV1alphaListRuntimeActionSchemasResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    4608,
-    __c144,
+    4640,
+    __c145,
     0,
   ) as any as S.Schema<ListProjectsLocationsConnectionsRuntimeActionSchemasRequest>,
   output: __S(
-    4611,
-    __c144,
+    4643,
+    __c145,
     3,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListRuntimeActionSchemasResponse>,
   errors: [NotFound, Forbidden],
@@ -7311,13 +7314,13 @@ export const listProjectsLocationsConnectionsRuntimeEntitySchemas: API.Paginated
   GoogleCloudIntegrationsV1alphaListRuntimeEntitySchemasResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    4640,
-    __c145,
+    4672,
+    __c146,
     0,
   ) as any as S.Schema<ListProjectsLocationsConnectionsRuntimeEntitySchemasRequest>,
   output: __S(
-    4643,
-    __c145,
+    4675,
+    __c146,
     3,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListRuntimeEntitySchemasResponse>,
   errors: [NotFound, Forbidden],
@@ -7338,10 +7341,10 @@ export const listProjectsLocationsIntegrations: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudIntegrationsV1alphaListIntegrationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<ListProjectsLocationsIntegrationsRequest>,
+  input: __S(4704, __c147, 0) as any as S.Schema<ListProjectsLocationsIntegrationsRequest>,
   output: __S(
-    4706,
-    __c147,
+    4738,
+    __c148,
     2,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListIntegrationsResponse>,
   errors: [NotFound, Forbidden],
@@ -7363,13 +7366,13 @@ export const listProjectsLocationsIntegrationsExecutions: API.PaginatedOperation
   GoogleCloudIntegrationsV1alphaListExecutionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    4736,
-    __c148,
+    4768,
+    __c149,
     0,
   ) as any as S.Schema<ListProjectsLocationsIntegrationsExecutionsRequest>,
   output: __S(
-    4778,
-    __c149,
+    4810,
+    __c150,
     10,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListExecutionsResponse>,
   errors: [NotFound, Forbidden],
@@ -7394,13 +7397,13 @@ export const listProjectsLocationsIntegrationsExecutionsSuspensions: API.Paginat
   GoogleCloudIntegrationsV1alphaListSuspensionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    4800,
-    __c150,
+    4832,
+    __c151,
     0,
   ) as any as S.Schema<ListProjectsLocationsIntegrationsExecutionsSuspensionsRequest>,
   output: __S(
-    4833,
-    __c151,
+    4865,
+    __c152,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListSuspensionsResponse>,
   errors: [NotFound, Forbidden],
@@ -7421,10 +7424,10 @@ export const listProjectsLocationsIntegrationsVersions: API.PaginatedOperationMe
   GcpOpContext,
   GoogleCloudIntegrationsV1alphaListIntegrationVersionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<ListProjectsLocationsIntegrationsVersionsRequest>,
+  input: __S(4928, __c154, 0) as any as S.Schema<ListProjectsLocationsIntegrationsVersionsRequest>,
   output: __S(
-    4928,
-    __c154,
+    4960,
+    __c155,
     0,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListIntegrationVersionsResponse>,
   errors: [NotFound, Forbidden],
@@ -7449,13 +7452,13 @@ export const listProjectsLocationsIntegrationsVersionsTestCases: API.PaginatedOp
   GoogleCloudIntegrationsV1alphaListTestCasesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    5024,
-    __c157,
+    5056,
+    __c158,
     0,
   ) as any as S.Schema<ListProjectsLocationsIntegrationsVersionsTestCasesRequest>,
   output: __S(
-    5026,
-    __c157,
+    5058,
+    __c158,
     2,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListTestCasesResponse>,
   errors: [NotFound, Forbidden],
@@ -7476,10 +7479,10 @@ export const listProjectsLocationsProductsAuthConfigs: API.PaginatedOperationMet
   GcpOpContext,
   GoogleCloudIntegrationsV1alphaListAuthConfigsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<ListProjectsLocationsProductsAuthConfigsRequest>,
+  input: __S(5088, __c159, 0) as any as S.Schema<ListProjectsLocationsProductsAuthConfigsRequest>,
   output: __S(
-    4449,
-    __c139,
+    4481,
+    __c140,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListAuthConfigsResponse>,
   errors: [NotFound, Forbidden],
@@ -7500,10 +7503,10 @@ export const listProjectsLocationsProductsCertificates: API.PaginatedOperationMe
   GcpOpContext,
   GoogleCloudIntegrationsV1alphaListCertificatesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<ListProjectsLocationsProductsCertificatesRequest>,
+  input: __S(5120, __c160, 0) as any as S.Schema<ListProjectsLocationsProductsCertificatesRequest>,
   output: __S(
-    4513,
-    __c141,
+    4545,
+    __c142,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListCertificatesResponse>,
   errors: [NotFound, Forbidden],
@@ -7524,10 +7527,10 @@ export const listProjectsLocationsProductsIntegrations: API.PaginatedOperationMe
   GcpOpContext,
   GoogleCloudIntegrationsV1alphaListIntegrationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<ListProjectsLocationsProductsIntegrationsRequest>,
+  input: __S(5152, __c161, 0) as any as S.Schema<ListProjectsLocationsProductsIntegrationsRequest>,
   output: __S(
-    4706,
-    __c147,
+    4738,
+    __c148,
     2,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListIntegrationsResponse>,
   errors: [NotFound, Forbidden],
@@ -7552,13 +7555,13 @@ export const listProjectsLocationsProductsIntegrationsExecutions: API.PaginatedO
   GoogleCloudIntegrationsV1alphaListExecutionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    5152,
-    __c161,
+    5184,
+    __c162,
     0,
   ) as any as S.Schema<ListProjectsLocationsProductsIntegrationsExecutionsRequest>,
   output: __S(
-    4778,
-    __c149,
+    4810,
+    __c150,
     10,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListExecutionsResponse>,
   errors: [NotFound, Forbidden],
@@ -7583,13 +7586,13 @@ export const listProjectsLocationsProductsIntegrationsExecutionsSuspensions: API
   GoogleCloudIntegrationsV1alphaListSuspensionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    5184,
-    __c162,
+    5216,
+    __c163,
     0,
   ) as any as S.Schema<ListProjectsLocationsProductsIntegrationsExecutionsSuspensionsRequest>,
   output: __S(
-    4833,
-    __c151,
+    4865,
+    __c152,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListSuspensionsResponse>,
   errors: [NotFound, Forbidden],
@@ -7614,13 +7617,13 @@ export const listProjectsLocationsProductsIntegrationsVersions: API.PaginatedOpe
   GoogleCloudIntegrationsV1alphaListIntegrationVersionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    5216,
-    __c163,
+    5248,
+    __c164,
     0,
   ) as any as S.Schema<ListProjectsLocationsProductsIntegrationsVersionsRequest>,
   output: __S(
-    4928,
-    __c154,
+    4960,
+    __c155,
     0,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListIntegrationVersionsResponse>,
   errors: [NotFound, Forbidden],
@@ -7641,10 +7644,10 @@ export const listProjectsLocationsProductsSfdcInstances: API.PaginatedOperationM
   GcpOpContext,
   GoogleCloudIntegrationsV1alphaListSfdcInstancesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<ListProjectsLocationsProductsSfdcInstancesRequest>,
+  input: __S(5280, __c165, 0) as any as S.Schema<ListProjectsLocationsProductsSfdcInstancesRequest>,
   output: __S(
-    5281,
-    __c165,
+    5313,
+    __c166,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListSfdcInstancesResponse>,
   errors: [NotFound, Forbidden],
@@ -7669,13 +7672,13 @@ export const listProjectsLocationsProductsSfdcInstancesSfdcChannels: API.Paginat
   GoogleCloudIntegrationsV1alphaListSfdcChannelsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    5312,
-    __c166,
+    5344,
+    __c167,
     0,
   ) as any as S.Schema<ListProjectsLocationsProductsSfdcInstancesSfdcChannelsRequest>,
   output: __S(
-    5345,
-    __c167,
+    5377,
+    __c168,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListSfdcChannelsResponse>,
   errors: [NotFound, Forbidden],
@@ -7696,10 +7699,10 @@ export const listProjectsLocationsSfdcInstances: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudIntegrationsV1alphaListSfdcInstancesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<ListProjectsLocationsSfdcInstancesRequest>,
+  input: __S(5408, __c169, 0) as any as S.Schema<ListProjectsLocationsSfdcInstancesRequest>,
   output: __S(
-    5281,
-    __c165,
+    5313,
+    __c166,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListSfdcInstancesResponse>,
   errors: [NotFound, Forbidden],
@@ -7721,13 +7724,13 @@ export const listProjectsLocationsSfdcInstancesSfdcChannels: API.PaginatedOperat
   GoogleCloudIntegrationsV1alphaListSfdcChannelsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    5472,
-    __c171,
+    5504,
+    __c172,
     0,
   ) as any as S.Schema<ListProjectsLocationsSfdcInstancesSfdcChannelsRequest>,
   output: __S(
-    5345,
-    __c167,
+    5377,
+    __c168,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListSfdcChannelsResponse>,
   errors: [NotFound, Forbidden],
@@ -7748,10 +7751,10 @@ export const listProjectsLocationsTemplates: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudIntegrationsV1alphaListTemplatesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<ListProjectsLocationsTemplatesRequest>,
+  input: __S(5536, __c173, 0) as any as S.Schema<ListProjectsLocationsTemplatesRequest>,
   output: __S(
-    5537,
-    __c173,
+    5569,
+    __c174,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaListTemplatesResponse>,
   errors: [NotFound, Forbidden],
@@ -7776,8 +7779,8 @@ export const patchProjectsLocationsAuthConfigs: API.OperationMethod<
   PatchProjectsLocationsAuthConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5568, __c174, 0) as any as S.Schema<PatchProjectsLocationsAuthConfigsRequest>,
-  output: __S(4366, __c136, 14) as any as S.Schema<GoogleCloudIntegrationsV1alphaAuthConfig>,
+  input: __S(5600, __c175, 0) as any as S.Schema<PatchProjectsLocationsAuthConfigsRequest>,
+  output: __S(4398, __c137, 14) as any as S.Schema<GoogleCloudIntegrationsV1alphaAuthConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7799,8 +7802,8 @@ export const patchProjectsLocationsCertificates: API.OperationMethod<
   PatchProjectsLocationsCertificatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<PatchProjectsLocationsCertificatesRequest>,
-  output: __S(4993, __c156, 1) as any as S.Schema<GoogleCloudIntegrationsV1alphaCertificate>,
+  input: __S(5632, __c176, 0) as any as S.Schema<PatchProjectsLocationsCertificatesRequest>,
+  output: __S(5025, __c157, 1) as any as S.Schema<GoogleCloudIntegrationsV1alphaCertificate>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7822,8 +7825,8 @@ export const patchProjectsLocationsIntegrationsVersions: API.OperationMethod<
   PatchProjectsLocationsIntegrationsVersionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<PatchProjectsLocationsIntegrationsVersionsRequest>,
-  output: __S(383, __c11, 31) as any as S.Schema<GoogleCloudIntegrationsV1alphaIntegrationVersion>,
+  input: __S(5664, __c177, 0) as any as S.Schema<PatchProjectsLocationsIntegrationsVersionsRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaIntegrationVersion>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7846,11 +7849,11 @@ export const patchProjectsLocationsIntegrationsVersionsTestCases: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5664,
-    __c177,
+    5696,
+    __c178,
     0,
   ) as any as S.Schema<PatchProjectsLocationsIntegrationsVersionsTestCasesRequest>,
-  output: __S(805, __c25, 5) as any as S.Schema<GoogleCloudIntegrationsV1alphaTestCase>,
+  output: __S(837, __c26, 5) as any as S.Schema<GoogleCloudIntegrationsV1alphaTestCase>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7872,8 +7875,8 @@ export const patchProjectsLocationsProductsAuthConfigs: API.OperationMethod<
   PatchProjectsLocationsProductsAuthConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<PatchProjectsLocationsProductsAuthConfigsRequest>,
-  output: __S(4366, __c136, 14) as any as S.Schema<GoogleCloudIntegrationsV1alphaAuthConfig>,
+  input: __S(5728, __c179, 0) as any as S.Schema<PatchProjectsLocationsProductsAuthConfigsRequest>,
+  output: __S(4398, __c137, 14) as any as S.Schema<GoogleCloudIntegrationsV1alphaAuthConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7895,8 +7898,8 @@ export const patchProjectsLocationsProductsCertificates: API.OperationMethod<
   PatchProjectsLocationsProductsCertificatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<PatchProjectsLocationsProductsCertificatesRequest>,
-  output: __S(4993, __c156, 1) as any as S.Schema<GoogleCloudIntegrationsV1alphaCertificate>,
+  input: __S(5760, __c180, 0) as any as S.Schema<PatchProjectsLocationsProductsCertificatesRequest>,
+  output: __S(5025, __c157, 1) as any as S.Schema<GoogleCloudIntegrationsV1alphaCertificate>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7919,11 +7922,11 @@ export const patchProjectsLocationsProductsIntegrationsVersions: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5760,
-    __c180,
+    5792,
+    __c181,
     0,
   ) as any as S.Schema<PatchProjectsLocationsProductsIntegrationsVersionsRequest>,
-  output: __S(383, __c11, 31) as any as S.Schema<GoogleCloudIntegrationsV1alphaIntegrationVersion>,
+  output: __S(384, __c12, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaIntegrationVersion>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7946,11 +7949,11 @@ export const patchProjectsLocationsProductsSfdcInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5792,
-    __c181,
+    5824,
+    __c182,
     0,
   ) as any as S.Schema<PatchProjectsLocationsProductsSfdcInstancesRequest>,
-  output: __S(1920, __c60, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcInstance>,
+  output: __S(1952, __c61, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcInstance>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7973,11 +7976,11 @@ export const patchProjectsLocationsProductsSfdcInstancesSfdcChannels: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    384,
-    __c12,
+    416,
+    __c13,
     0,
   ) as any as S.Schema<PatchProjectsLocationsProductsSfdcInstancesSfdcChannelsRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcChannel>,
+  output: __S(2016, __c63, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcChannel>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7999,8 +8002,8 @@ export const patchProjectsLocationsSfdcInstances: API.OperationMethod<
   PatchProjectsLocationsSfdcInstancesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<PatchProjectsLocationsSfdcInstancesRequest>,
-  output: __S(1920, __c60, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcInstance>,
+  input: __S(448, __c14, 0) as any as S.Schema<PatchProjectsLocationsSfdcInstancesRequest>,
+  output: __S(1952, __c61, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcInstance>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8023,11 +8026,11 @@ export const patchProjectsLocationsSfdcInstancesSfdcChannels: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    448,
-    __c14,
+    480,
+    __c15,
     0,
   ) as any as S.Schema<PatchProjectsLocationsSfdcInstancesSfdcChannelsRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcChannel>,
+  output: __S(2016, __c63, 0) as any as S.Schema<GoogleCloudIntegrationsV1alphaSfdcChannel>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8049,8 +8052,8 @@ export const patchProjectsLocationsTemplates: API.OperationMethod<
   PatchProjectsLocationsTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<PatchProjectsLocationsTemplatesRequest>,
-  output: __S(2149, __c67, 5) as any as S.Schema<GoogleCloudIntegrationsV1alphaTemplate>,
+  input: __S(512, __c16, 0) as any as S.Schema<PatchProjectsLocationsTemplatesRequest>,
+  output: __S(2181, __c68, 5) as any as S.Schema<GoogleCloudIntegrationsV1alphaTemplate>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8073,13 +8076,13 @@ export const provisionClientPostProcessorProjectsLocationsClients: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    513,
-    __c16,
+    545,
+    __c17,
     1,
   ) as any as S.Schema<ProvisionClientPostProcessorProjectsLocationsClientsRequest>,
   output: __S(
-    2208,
-    __c69,
+    2240,
+    __c70,
     0,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaProvisionClientPostProcessorResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -8103,8 +8106,8 @@ export const provisionProjectsLocationsClients: API.OperationMethod<
   ProvisionProjectsLocationsClientsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(545, __c17, 1) as any as S.Schema<ProvisionProjectsLocationsClientsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(577, __c18, 1) as any as S.Schema<ProvisionProjectsLocationsClientsRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8126,10 +8129,10 @@ export const publishProjectsLocationsIntegrationsVersions: API.OperationMethod<
   PublishProjectsLocationsIntegrationsVersionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<PublishProjectsLocationsIntegrationsVersionsRequest>,
+  input: __S(608, __c19, 0) as any as S.Schema<PublishProjectsLocationsIntegrationsVersionsRequest>,
   output: __S(
-    2208,
-    __c69,
+    2240,
+    __c70,
     0,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaPublishIntegrationVersionResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -8154,13 +8157,13 @@ export const publishProjectsLocationsProductsIntegrationsVersions: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    640,
-    __c20,
+    672,
+    __c21,
     0,
   ) as any as S.Schema<PublishProjectsLocationsProductsIntegrationsVersionsRequest>,
   output: __S(
-    2208,
-    __c69,
+    2240,
+    __c70,
     0,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaPublishIntegrationVersionResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -8184,8 +8187,8 @@ export const replaceProjectsLocationsClients: API.OperationMethod<
   ReplaceProjectsLocationsClientsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(673, __c21, 1) as any as S.Schema<ReplaceProjectsLocationsClientsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(705, __c22, 1) as any as S.Schema<ReplaceProjectsLocationsClientsRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8208,13 +8211,13 @@ export const replayProjectsLocationsIntegrationsExecutions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    705,
-    __c22,
+    737,
+    __c23,
     1,
   ) as any as S.Schema<ReplayProjectsLocationsIntegrationsExecutionsRequest>,
   output: __S(
-    706,
-    __c22,
+    738,
+    __c23,
     2,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaReplayExecutionResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -8239,13 +8242,13 @@ export const resolveProjectsLocationsIntegrationsExecutionsSuspensions: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    832,
-    __c26,
+    864,
+    __c27,
     0,
   ) as any as S.Schema<ResolveProjectsLocationsIntegrationsExecutionsSuspensionsRequest>,
   output: __S(
-    2208,
-    __c69,
+    2240,
+    __c70,
     0,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaResolveSuspensionResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -8270,13 +8273,13 @@ export const resolveProjectsLocationsProductsIntegrationsExecutionsSuspensions: 
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    896,
-    __c28,
+    928,
+    __c29,
     0,
   ) as any as S.Schema<ResolveProjectsLocationsProductsIntegrationsExecutionsSuspensionsRequest>,
   output: __S(
-    2208,
-    __c69,
+    2240,
+    __c70,
     0,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaResolveSuspensionResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -8300,10 +8303,10 @@ export const scheduleProjectsLocationsIntegrations: API.OperationMethod<
   ScheduleProjectsLocationsIntegrationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<ScheduleProjectsLocationsIntegrationsRequest>,
+  input: __S(960, __c30, 0) as any as S.Schema<ScheduleProjectsLocationsIntegrationsRequest>,
   output: __S(
-    961,
-    __c30,
+    993,
+    __c31,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaScheduleIntegrationsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -8328,13 +8331,13 @@ export const scheduleProjectsLocationsProductsIntegrations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    992,
-    __c31,
+    1024,
+    __c32,
     0,
   ) as any as S.Schema<ScheduleProjectsLocationsProductsIntegrationsRequest>,
   output: __S(
-    961,
-    __c30,
+    993,
+    __c31,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaScheduleIntegrationsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -8354,10 +8357,10 @@ export const searchProjectsLocationsIntegrations: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudIntegrationsV1alphaSearchIntegrationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<SearchProjectsLocationsIntegrationsRequest>,
+  input: __S(1056, __c33, 0) as any as S.Schema<SearchProjectsLocationsIntegrationsRequest>,
   output: __S(
-    1027,
-    __c32,
+    1059,
+    __c33,
     3,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaSearchIntegrationsResponse>,
   errors: [NotFound, Forbidden],
@@ -8378,10 +8381,10 @@ export const searchProjectsLocationsTemplates: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudIntegrationsV1alphaSearchTemplatesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<SearchProjectsLocationsTemplatesRequest>,
+  input: __S(1088, __c34, 0) as any as S.Schema<SearchProjectsLocationsTemplatesRequest>,
   output: __S(
-    5537,
-    __c173,
+    5569,
+    __c174,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaSearchTemplatesResponse>,
   errors: [NotFound, Forbidden],
@@ -8406,8 +8409,8 @@ export const shareProjectsLocationsTemplates: API.OperationMethod<
   ShareProjectsLocationsTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<ShareProjectsLocationsTemplatesRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(1120, __c35, 0) as any as S.Schema<ShareProjectsLocationsTemplatesRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8429,8 +8432,8 @@ export const switchProjectsLocationsClients: API.OperationMethod<
   SwitchProjectsLocationsClientsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1153, __c36, 1) as any as S.Schema<SwitchProjectsLocationsClientsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(1185, __c37, 1) as any as S.Schema<SwitchProjectsLocationsClientsRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8453,11 +8456,11 @@ export const switchVariableMaskingProjectsLocationsClients: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1185,
-    __c37,
+    1217,
+    __c38,
     1,
   ) as any as S.Schema<SwitchVariableMaskingProjectsLocationsClientsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8480,11 +8483,11 @@ export const takeoverEditLockProjectsLocationsIntegrationsVersionsTestCases: API
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1216,
-    __c38,
+    1248,
+    __c39,
     0,
   ) as any as S.Schema<TakeoverEditLockProjectsLocationsIntegrationsVersionsTestCasesRequest>,
-  output: __S(805, __c25, 5) as any as S.Schema<GoogleCloudIntegrationsV1alphaTestCase>,
+  output: __S(837, __c26, 5) as any as S.Schema<GoogleCloudIntegrationsV1alphaTestCase>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8507,13 +8510,13 @@ export const takeoverEditLockProjectsLocationsProductsIntegrationsVersions: API.
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1280,
-    __c40,
+    1312,
+    __c41,
     0,
   ) as any as S.Schema<TakeoverEditLockProjectsLocationsProductsIntegrationsVersionsRequest>,
   output: __S(
-    1312,
-    __c41,
+    1344,
+    __c42,
     0,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaTakeoverEditLockResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -8537,10 +8540,10 @@ export const testProjectsLocationsIntegrations: API.OperationMethod<
   TestProjectsLocationsIntegrationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<TestProjectsLocationsIntegrationsRequest>,
+  input: __S(1376, __c43, 0) as any as S.Schema<TestProjectsLocationsIntegrationsRequest>,
   output: __S(
-    1377,
-    __c43,
+    1409,
+    __c44,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaTestIntegrationsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -8564,10 +8567,10 @@ export const testProjectsLocationsIntegrationsVersions: API.OperationMethod<
   TestProjectsLocationsIntegrationsVersionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<TestProjectsLocationsIntegrationsVersionsRequest>,
+  input: __S(1440, __c45, 0) as any as S.Schema<TestProjectsLocationsIntegrationsVersionsRequest>,
   output: __S(
-    1377,
-    __c43,
+    1409,
+    __c44,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaTestIntegrationsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -8591,10 +8594,10 @@ export const testProjectsLocationsProductsIntegrations: API.OperationMethod<
   TestProjectsLocationsProductsIntegrationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<TestProjectsLocationsProductsIntegrationsRequest>,
+  input: __S(1472, __c46, 0) as any as S.Schema<TestProjectsLocationsProductsIntegrationsRequest>,
   output: __S(
-    1377,
-    __c43,
+    1409,
+    __c44,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaTestIntegrationsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -8618,8 +8621,8 @@ export const toggleHttpProjectsLocationsClients: API.OperationMethod<
   ToggleHttpProjectsLocationsClientsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1473, __c46, 1) as any as S.Schema<ToggleHttpProjectsLocationsClientsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(1505, __c47, 1) as any as S.Schema<ToggleHttpProjectsLocationsClientsRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8642,11 +8645,11 @@ export const unpublishProjectsLocationsIntegrationsVersions: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1504,
-    __c47,
+    1536,
+    __c48,
     0,
   ) as any as S.Schema<UnpublishProjectsLocationsIntegrationsVersionsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8669,11 +8672,11 @@ export const unpublishProjectsLocationsProductsIntegrationsVersions: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1536,
-    __c48,
+    1568,
+    __c49,
     0,
   ) as any as S.Schema<UnpublishProjectsLocationsProductsIntegrationsVersionsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8695,8 +8698,8 @@ export const unshareProjectsLocationsTemplates: API.OperationMethod<
   UnshareProjectsLocationsTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<UnshareProjectsLocationsTemplatesRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(1600, __c50, 0) as any as S.Schema<UnshareProjectsLocationsTemplatesRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8718,10 +8721,10 @@ export const uploadProjectsLocationsIntegrationsVersions: API.OperationMethod<
   UploadProjectsLocationsIntegrationsVersionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<UploadProjectsLocationsIntegrationsVersionsRequest>,
+  input: __S(1632, __c51, 0) as any as S.Schema<UploadProjectsLocationsIntegrationsVersionsRequest>,
   output: __S(
-    1312,
-    __c41,
+    1344,
+    __c42,
     0,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaUploadIntegrationVersionResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -8746,13 +8749,13 @@ export const uploadProjectsLocationsIntegrationsVersionsTestCases: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1664,
-    __c52,
+    1696,
+    __c53,
     0,
   ) as any as S.Schema<UploadProjectsLocationsIntegrationsVersionsTestCasesRequest>,
   output: __S(
-    1665,
-    __c52,
+    1697,
+    __c53,
     1,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaUploadTestCaseResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -8777,13 +8780,13 @@ export const uploadProjectsLocationsProductsIntegrationsVersions: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1728,
-    __c54,
+    1760,
+    __c55,
     0,
   ) as any as S.Schema<UploadProjectsLocationsProductsIntegrationsVersionsRequest>,
   output: __S(
-    1312,
-    __c41,
+    1344,
+    __c42,
     0,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaUploadIntegrationVersionResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -8807,10 +8810,10 @@ export const uploadProjectsLocationsTemplates: API.OperationMethod<
   UploadProjectsLocationsTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1761, __c55, 1) as any as S.Schema<UploadProjectsLocationsTemplatesRequest>,
+  input: __S(1793, __c56, 1) as any as S.Schema<UploadProjectsLocationsTemplatesRequest>,
   output: __S(
-    1762,
-    __c55,
+    1794,
+    __c56,
     2,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaUploadTemplateResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -8834,10 +8837,10 @@ export const useProjectsLocationsTemplates: API.OperationMethod<
   UseProjectsLocationsTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1793, __c56, 1) as any as S.Schema<UseProjectsLocationsTemplatesRequest>,
+  input: __S(1825, __c57, 1) as any as S.Schema<UseProjectsLocationsTemplatesRequest>,
   output: __S(
-    4066,
-    __c127,
+    4098,
+    __c128,
     2,
   ) as any as S.Schema<GoogleCloudIntegrationsV1alphaUseTemplateResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -8854,7 +8857,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(383, __c11, 31),
+          __S(384, __c12, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             newIntegration: S.optional(S.Boolean.pipe(T.Query())),
@@ -8878,7 +8881,7 @@ function __c1(j: number): any {
         S.Struct({
           key: S.optional(S.String),
           masked: S.optional(S.Boolean),
-          value: S.optional(__S(4320, __c135, 0)),
+          value: S.optional(__S(4352, __c136, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaEventParameter" });
   }
@@ -8901,7 +8904,7 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          names: S.optional(__S(4256, __c133, 0)),
+          names: S.optional(__S(4288, __c134, 0)),
         }),
       ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoTriggerConfigVariables" });
     case 2:
@@ -8970,7 +8973,7 @@ function __c3(j: number): any {
           masked: S.optional(S.Boolean),
           inputOutputType: S.optional(S.String),
           displayName: S.optional(S.String),
-          defaultValue: S.optional(__S(4320, __c135, 0)),
+          defaultValue: S.optional(__S(4352, __c136, 0)),
           containsLargeData: S.optional(S.Boolean),
           dataType: S.optional(S.String),
           key: S.optional(S.String),
@@ -8995,7 +8998,7 @@ function __c3(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          absolute: S.optional(S.String),
+          absolute: S.optional(S.BigInt.pipe(T.BigIntString())),
           percentage: S.optional(S.Number),
         }),
       ).annotate({
@@ -9068,18 +9071,18 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          doubleArray: S.optional(__S(4290, __c134, 2)),
+          doubleArray: S.optional(__S(4322, __c135, 2)),
           stringValue: S.optional(S.String),
-          stringArray: S.optional(__S(4288, __c134, 0)),
-          intArray: S.optional(__S(4293, __c134, 5)),
+          stringArray: S.optional(__S(4320, __c135, 0)),
+          intArray: S.optional(__S(4326, __c135, 6)),
           booleanValue: S.optional(S.Boolean),
           doubleValue: S.optional(S.Number),
           protoValue: S.optional(__S(128, __c4, 0)),
           jsonValue: S.optional(S.String),
           serializedObjectValue: S.optional(__S(162, __c5, 2)),
-          booleanArray: S.optional(__S(4292, __c134, 4)),
+          booleanArray: S.optional(__S(4324, __c135, 4)),
           protoArray: S.optional(__S(161, __c5, 1)),
-          intValue: S.optional(S.String),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoParameterValueType" });
     case 1:
@@ -9111,13 +9114,13 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           stringValue: S.optional(S.String),
-          booleanArray: S.optional(__S(4292, __c134, 4)),
-          stringArray: S.optional(__S(4288, __c134, 0)),
-          intArray: S.optional(__S(4293, __c134, 5)),
+          booleanArray: S.optional(__S(4324, __c135, 4)),
+          stringArray: S.optional(__S(4320, __c135, 0)),
+          intArray: S.optional(__S(4326, __c135, 6)),
           doubleValue: S.optional(S.Number),
           protoArray: S.optional(__S(161, __c5, 1)),
-          doubleArray: S.optional(__S(4290, __c134, 2)),
-          intValue: S.optional(S.String),
+          doubleArray: S.optional(__S(4322, __c135, 2)),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           serializedObjectValue: S.optional(__S(162, __c5, 2)),
           booleanValue: S.optional(S.Boolean),
           protoValue: S.optional(__S(128, __c4, 0)),
@@ -9157,16 +9160,22 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(4289, __c134, 1)),
+          values: S.optional(__S(4321, __c135, 1)),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoDoubleArray" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(4256, __c133, 0)),
+          values: S.optional(__S(4288, __c134, 0)),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoStringArray" });
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(4325, __c135, 5)),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoIntArray" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           doubleArray: S.optional(__S(320, __c10, 0)),
@@ -9174,43 +9183,43 @@ function __c10(j: number): any {
           stringArray: S.optional(__S(321, __c10, 1)),
           doubleValue: S.optional(S.Number),
           booleanValue: S.optional(S.Boolean),
-          intArray: S.optional(__S(321, __c10, 1)),
+          intArray: S.optional(__S(322, __c10, 2)),
           protoValue: S.optional(__S(128, __c4, 0)),
-          intValue: S.optional(S.String),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoValueType" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           eventPropertyKey: S.optional(S.String),
           operator: S.optional(S.String),
-          value: S.optional(__S(322, __c10, 2)),
+          value: S.optional(__S(323, __c10, 3)),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoCondition" });
-    case 4:
-      return S.Array(__S(323, __c10, 3));
     case 5:
+      return S.Array(__S(324, __c10, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          conditions: S.optional(__S(324, __c10, 4)),
+          conditions: S.optional(__S(325, __c10, 5)),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoCombinedCondition" });
-    case 6:
-      return S.Array(__S(325, __c10, 5));
     case 7:
+      return S.Array(__S(326, __c10, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           taskNumber: S.optional(S.String),
-          combinedConditions: S.optional(__S(326, __c10, 6)),
+          combinedConditions: S.optional(__S(327, __c10, 7)),
           taskConfigId: S.optional(S.String),
           label: S.optional(S.String),
           condition: S.optional(S.String),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoNextTask" });
-    case 8:
-      return S.Array(__S(327, __c10, 7));
     case 9:
+      return S.Array(__S(328, __c10, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           condition: S.optional(S.String),
@@ -9218,31 +9227,31 @@ function __c10(j: number): any {
           triggerCriteriaTaskImplementationClassName: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoTriggerCriteria" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          enumStrings: S.optional(__S(4256, __c133, 0)),
-          filterType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumList" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          percentage: S.optional(S.Number),
-          absolute: S.optional(S.String),
+          enumStrings: S.optional(__S(4288, __c134, 0)),
+          filterType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoBaseAlertConfigThresholdValue" });
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumList" });
     case 12:
       return S.suspend(() =>
         S.Struct({
+          percentage: S.optional(S.Number),
+          absolute: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoBaseAlertConfigThresholdValue" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
           onlyFinalAttempt: S.optional(S.Boolean),
-          warningEnumList: S.optional(__S(330, __c10, 10)),
+          warningEnumList: S.optional(__S(331, __c10, 11)),
           aggregationPeriod: S.optional(S.String),
           metricType: S.optional(S.String),
-          durationThresholdMs: S.optional(S.String),
-          thresholdValue: S.optional(__S(331, __c10, 11)),
+          durationThresholdMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          thresholdValue: S.optional(__S(332, __c10, 12)),
           alertName: S.optional(S.String),
-          errorEnumList: S.optional(__S(330, __c10, 10)),
+          errorEnumList: S.optional(__S(331, __c10, 11)),
           alertDisabled: S.optional(S.Boolean),
           playbookUrl: S.optional(S.String),
           numAggregationPeriods: S.optional(S.Number),
@@ -9250,9 +9259,9 @@ function __c10(j: number): any {
           clientId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoWorkflowAlertConfig" });
-    case 13:
-      return S.Array(__S(332, __c10, 12));
     case 14:
+      return S.Array(__S(333, __c10, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           errorMessage: S.optional(S.String),
@@ -9261,52 +9270,52 @@ function __c10(j: number): any {
           cronTab: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoCloudSchedulerConfig" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          startTasks: S.optional(__S(328, __c10, 8)),
-          triggerCriteria: S.optional(__S(329, __c10, 9)),
+          startTasks: S.optional(__S(329, __c10, 9)),
+          triggerCriteria: S.optional(__S(330, __c10, 10)),
           description: S.optional(S.String),
           label: S.optional(S.String),
           pauseWorkflowExecutions: S.optional(S.Boolean),
-          alertConfig: S.optional(__S(333, __c10, 13)),
+          alertConfig: S.optional(__S(334, __c10, 14)),
           triggerName: S.optional(S.String),
           triggerNumber: S.optional(S.String),
           position: S.optional(__S(96, __c3, 0)),
           errorCatcherId: S.optional(S.String),
           outputVariables: S.optional(__S(97, __c3, 1)),
-          cloudSchedulerConfig: S.optional(__S(334, __c10, 14)),
+          cloudSchedulerConfig: S.optional(__S(335, __c10, 15)),
           inputVariables: S.optional(__S(97, __c3, 1)),
           triggerType: S.optional(S.String),
           properties: S.optional(__S(64, __c2, 0)),
           nextTasksExecutionPolicy: S.optional(S.String),
-          enabledClients: S.optional(__S(4256, __c133, 0)),
+          enabledClients: S.optional(__S(4288, __c134, 0)),
           triggerId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoTriggerConfig" });
-    case 16:
-      return S.Array(__S(335, __c10, 15));
     case 17:
+      return S.Array(__S(336, __c10, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({
           onlyFinalAttempt: S.optional(S.Boolean),
           aggregationPeriod: S.optional(S.String),
           metricType: S.optional(S.String),
           thresholdType: S.optional(S.String),
-          errorEnumList: S.optional(__S(330, __c10, 10)),
+          errorEnumList: S.optional(__S(331, __c10, 11)),
           alertDisabled: S.optional(S.Boolean),
           clientId: S.optional(S.String),
           playbookUrl: S.optional(S.String),
-          durationThresholdMs: S.optional(S.String),
+          durationThresholdMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           alertName: S.optional(S.String),
-          warningEnumList: S.optional(__S(330, __c10, 10)),
-          thresholdValue: S.optional(__S(331, __c10, 11)),
+          warningEnumList: S.optional(__S(331, __c10, 11)),
+          thresholdValue: S.optional(__S(332, __c10, 12)),
           numAggregationPeriods: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskAlertConfig" });
-    case 18:
-      return S.Array(__S(337, __c10, 17));
     case 19:
+      return S.Array(__S(338, __c10, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
           regex: S.optional(S.String),
@@ -9315,14 +9324,14 @@ function __c10(j: number): any {
       ).annotate({
         identifier: "EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleStringRegex",
       });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
-          max: S.optional(S.String),
-          min: S.optional(S.String),
+          max: S.optional(S.BigInt.pipe(T.BigIntString())),
+          min: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleIntRange" });
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           max: S.optional(S.Number),
@@ -9331,22 +9340,22 @@ function __c10(j: number): any {
       ).annotate({
         identifier: "EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleDoubleRange",
       });
-    case 22:
+    case 23:
       return S.suspend(() =>
         S.Struct({
-          stringRegex: S.optional(__S(339, __c10, 19)),
-          intRange: S.optional(__S(340, __c10, 20)),
-          doubleRange: S.optional(__S(341, __c10, 21)),
+          stringRegex: S.optional(__S(340, __c10, 20)),
+          intRange: S.optional(__S(341, __c10, 21)),
+          doubleRange: S.optional(__S(342, __c10, 22)),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoParamSpecEntryValidationRule" });
-    case 23:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           fullName: S.optional(S.String),
           path: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoParamSpecEntryProtoDefinition" });
-    case 24:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           helpText: S.optional(S.String),
@@ -9360,32 +9369,32 @@ function __c10(j: number): any {
           label: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoParamSpecEntryConfig" });
-    case 25:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           key: S.optional(S.String),
           isDeprecated: S.optional(S.Boolean),
           isOutput: S.optional(S.Boolean),
           collectionElementClassName: S.optional(S.String),
-          validationRule: S.optional(__S(342, __c10, 22)),
-          protoDef: S.optional(__S(343, __c10, 23)),
+          validationRule: S.optional(__S(343, __c10, 23)),
+          protoDef: S.optional(__S(344, __c10, 24)),
           dataType: S.optional(S.String),
           required: S.optional(S.Boolean),
           defaultValue: S.optional(__S(192, __c6, 0)),
           jsonSchema: S.optional(S.String),
           className: S.optional(S.String),
-          config: S.optional(__S(344, __c10, 24)),
+          config: S.optional(__S(345, __c10, 25)),
         }),
       ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoParamSpecEntry" });
-    case 26:
-      return S.Array(__S(345, __c10, 25));
     case 27:
+      return S.Array(__S(346, __c10, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
-          parameters: S.optional(__S(346, __c10, 26)),
+          parameters: S.optional(__S(347, __c10, 27)),
         }),
       ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoParamSpecsMessage" });
-    case 28:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           workflowId: S.optional(S.String),
@@ -9400,55 +9409,55 @@ function __c10(j: number): any {
           clientId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusStatsDimensions" });
-    case 29:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           qps: S.optional(S.Number),
-          dimensions: S.optional(__S(348, __c10, 28)),
+          dimensions: S.optional(__S(349, __c10, 29)),
           errorRate: S.optional(S.Number),
           warningRate: S.optional(S.Number),
           durationInSeconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusStats" });
-    case 30:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           moduleId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskUiModuleConfig" });
-    case 31:
-      return S.Array(__S(350, __c10, 30));
   }
 }
 function __c11(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(351, __c10, 31));
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          taskUiModuleConfigs: S.optional(__S(351, __c10, 31)),
+          taskUiModuleConfigs: S.optional(__S(352, __c11, 0)),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskUiConfig" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           googleGroupEmail: S.optional(S.String),
           userEmail: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskMetadataAdmin" });
-    case 2:
-      return S.Array(__S(353, __c11, 1));
     case 3:
+      return S.Array(__S(354, __c11, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           g3DocLink: S.optional(S.String),
           system: S.optional(S.String),
           status: S.optional(S.String),
-          tags: S.optional(__S(4256, __c133, 0)),
+          tags: S.optional(__S(4288, __c134, 0)),
           defaultSpec: S.optional(S.String),
           iconLink: S.optional(S.String),
           docMarkdown: S.optional(S.String),
           defaultJsonValidationOption: S.optional(S.String),
-          admins: S.optional(__S(354, __c11, 2)),
+          admins: S.optional(__S(355, __c11, 3)),
           externalDocMarkdown: S.optional(S.String),
           descriptiveName: S.optional(S.String),
           codeSearchLink: S.optional(S.String),
@@ -9464,46 +9473,46 @@ function __c11(j: number): any {
           externalCategorySequence: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskMetadata" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          disabledForVpcSc: S.optional(S.Boolean),
-          paramSpecs: S.optional(__S(347, __c10, 27)),
-          taskType: S.optional(S.String),
-          stats: S.optional(__S(349, __c10, 29)),
-          uiConfig: S.optional(__S(352, __c11, 0)),
-          metadata: S.optional(__S(355, __c11, 3)),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoTaskEntity" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          rollbackTaskImplementationClassName: S.optional(S.String),
-          taskNumbersToRollback: S.optional(__S(4256, __c133, 0)),
-          parameters: S.optional(__S(224, __c7, 0)),
+          disabledForVpcSc: S.optional(S.Boolean),
+          paramSpecs: S.optional(__S(348, __c10, 28)),
+          taskType: S.optional(S.String),
+          stats: S.optional(__S(350, __c10, 30)),
+          uiConfig: S.optional(__S(353, __c11, 1)),
+          metadata: S.optional(__S(356, __c11, 4)),
         }),
-      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoRollbackStrategy" });
+      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoTaskEntity" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          intervalInSeconds: S.optional(S.String),
+          rollbackTaskImplementationClassName: S.optional(S.String),
+          taskNumbersToRollback: S.optional(__S(4288, __c134, 0)),
+          parameters: S.optional(__S(224, __c7, 0)),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoRollbackStrategy" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          intervalInSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           maxNumRetries: S.optional(S.Number),
           retryStrategy: S.optional(S.String),
           retryCondition: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoFailurePolicy" });
-    case 7:
-      return S.Array(__S(358, __c11, 6));
     case 8:
+      return S.Array(__S(359, __c11, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          defaultFailurePolicy: S.optional(__S(358, __c11, 6)),
-          failurePolicies: S.optional(__S(359, __c11, 7)),
+          defaultFailurePolicy: S.optional(__S(359, __c11, 7)),
+          failurePolicies: S.optional(__S(360, __c11, 8)),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoConditionalFailurePolicies" });
-    case 9:
-      return S.Record(S.String, __S(193, __c6, 1));
     case 10:
+      return S.Record(S.String, __S(193, __c6, 1));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           incomingEdgeCount: S.optional(S.Number),
@@ -9512,34 +9521,34 @@ function __c11(j: number): any {
           errorCatcherId: S.optional(S.String),
           taskSpec: S.optional(S.String),
           createTime: S.optional(S.String),
-          alertConfigs: S.optional(__S(338, __c10, 18)),
-          taskEntity: S.optional(__S(356, __c11, 4)),
-          nextTasks: S.optional(__S(328, __c10, 8)),
+          alertConfigs: S.optional(__S(339, __c10, 19)),
+          taskEntity: S.optional(__S(357, __c11, 5)),
+          nextTasks: S.optional(__S(329, __c10, 9)),
           successPolicy: S.optional(__S(98, __c3, 2)),
-          rollbackStrategy: S.optional(__S(357, __c11, 5)),
+          rollbackStrategy: S.optional(__S(358, __c11, 6)),
           taskNumber: S.optional(S.String),
           preconditionLabel: S.optional(S.String),
           externalTaskType: S.optional(S.String),
           disableStrictTypeValidation: S.optional(S.Boolean),
           taskTemplateName: S.optional(S.String),
           position: S.optional(__S(96, __c3, 0)),
-          conditionalFailurePolicies: S.optional(__S(360, __c11, 8)),
+          conditionalFailurePolicies: S.optional(__S(361, __c11, 9)),
           creatorEmail: S.optional(S.String),
           taskType: S.optional(S.String),
           description: S.optional(S.String),
           jsonValidationOption: S.optional(S.String),
-          synchronousCallFailurePolicy: S.optional(__S(358, __c11, 6)),
+          synchronousCallFailurePolicy: S.optional(__S(359, __c11, 7)),
           taskName: S.optional(S.String),
-          failurePolicy: S.optional(__S(358, __c11, 6)),
-          parameters: S.optional(__S(361, __c11, 9)),
+          failurePolicy: S.optional(__S(359, __c11, 7)),
+          parameters: S.optional(__S(362, __c11, 10)),
           nextTasksExecutionPolicy: S.optional(S.String),
           lastModifiedTime: S.optional(S.String),
           precondition: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoTaskConfig" });
-    case 11:
-      return S.Array(__S(362, __c11, 10));
     case 12:
+      return S.Array(__S(363, __c11, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           label: S.optional(S.String),
@@ -9550,9 +9559,9 @@ function __c11(j: number): any {
           position: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaErrorCatcherConfig" });
-    case 13:
-      return S.Array(__S(364, __c11, 12));
     case 14:
+      return S.Array(__S(365, __c11, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           seedScope: S.optional(S.String),
@@ -9560,37 +9569,37 @@ function __c11(j: number): any {
           logFieldName: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoLogSettings" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           isRequired: S.optional(S.Boolean),
-          defaultValue: S.optional(__S(322, __c10, 2)),
+          defaultValue: S.optional(__S(323, __c10, 3)),
           searchable: S.optional(S.String),
           readOnly: S.optional(S.Boolean),
           dataType: S.optional(S.String),
-          logSettings: S.optional(__S(366, __c11, 14)),
-          taskVisibility: S.optional(__S(4256, __c133, 0)),
+          logSettings: S.optional(__S(367, __c11, 15)),
+          taskVisibility: S.optional(__S(4288, __c134, 0)),
           isSearchable: S.optional(S.Boolean),
           masked: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoAttributes" });
-    case 16:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           elementType: S.optional(S.String),
           elementIdentifier: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoNodeIdentifier" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          children: S.optional(S.suspend(() => __S(370, __c11, 18))),
+          children: S.optional(S.suspend(() => __S(371, __c11, 19))),
           inOutType: S.optional(S.String),
           jsonSchema: S.optional(S.String),
-          attributes: S.optional(__S(367, __c11, 15)),
+          attributes: S.optional(__S(368, __c11, 16)),
           containsLargeData: S.optional(S.Boolean),
           protoDefPath: S.optional(S.String),
-          producedBy: S.optional(__S(368, __c11, 16)),
+          producedBy: S.optional(__S(369, __c11, 17)),
           producer: S.optional(S.String),
           isTransient: S.optional(S.Boolean),
           description: S.optional(S.String),
@@ -9602,79 +9611,83 @@ function __c11(j: number): any {
           protoDefName: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntry" });
-    case 18:
-      return S.Array(__S(369, __c11, 17));
     case 19:
+      return S.Array(__S(370, __c11, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
-          parameters: S.optional(__S(370, __c11, 18)),
+          parameters: S.optional(__S(371, __c11, 19)),
         }),
       ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoWorkflowParameters" });
-    case 20:
-      return S.Array(__S(105, __c3, 9));
     case 21:
+      return S.Array(__S(105, __c3, 9));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoNextTeardownTask" });
-    case 22:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           key: S.optional(S.String),
-          value: S.optional(__S(322, __c10, 2)),
+          value: S.optional(__S(323, __c10, 3)),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoPropertyEntry" });
-    case 23:
-      return S.Array(__S(374, __c11, 22));
     case 24:
-      return S.suspend(() =>
-        S.Struct({
-          properties: S.optional(__S(375, __c11, 23)),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoEventBusProperties" });
+      return S.Array(__S(375, __c11, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
-          nextTeardownTask: S.optional(__S(373, __c11, 21)),
+          properties: S.optional(__S(376, __c11, 24)),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoEventBusProperties" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          nextTeardownTask: S.optional(__S(374, __c11, 22)),
           name: S.optional(S.String),
           parameters: S.optional(__S(259, __c8, 3)),
           creatorEmail: S.optional(S.String),
           teardownTaskImplementationClassName: S.optional(S.String),
-          properties: S.optional(__S(376, __c11, 24)),
+          properties: S.optional(__S(377, __c11, 25)),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoTeardownTaskConfig" });
-    case 26:
-      return S.Array(__S(377, __c11, 25));
     case 27:
-      return S.suspend(() =>
-        S.Struct({
-          teardownTaskConfigs: S.optional(__S(378, __c11, 26)),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTeardown" });
+      return S.Array(__S(378, __c11, 26));
     case 28:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(4320, __c135, 0)),
+          teardownTaskConfigs: S.optional(__S(379, __c11, 27)),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTeardown" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(__S(4352, __c136, 0)),
           parameter: S.optional(__S(106, __c3, 10)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaIntegrationConfigParameter" });
-    case 29:
-      return S.Array(__S(380, __c11, 28));
     case 30:
-      return S.Array(__S(112, __c3, 16));
+      return S.Array(__S(381, __c11, 29));
     case 31:
+      return S.Array(__S(112, __c3, 16));
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          triggerConfigsInternal: S.optional(__S(336, __c10, 16)),
-          taskConfigsInternal: S.optional(__S(363, __c11, 11)),
+          triggerConfigsInternal: S.optional(__S(337, __c10, 17)),
+          taskConfigsInternal: S.optional(__S(364, __c11, 12)),
           databasePersistencePolicy: S.optional(S.String),
           lockHolder: S.optional(S.String),
-          errorCatcherConfigs: S.optional(__S(365, __c11, 13)),
+          errorCatcherConfigs: S.optional(__S(366, __c11, 14)),
           origin: S.optional(S.String),
           updateTime: S.optional(S.String),
           parentTemplateId: S.optional(S.String),
-          integrationParametersInternal: S.optional(__S(371, __c11, 19)),
+          integrationParametersInternal: S.optional(__S(372, __c11, 20)),
           cloudKmsKey: S.optional(S.String),
           lastModifierEmail: S.optional(S.String),
           state: S.optional(S.String),
@@ -9683,27 +9696,27 @@ function __c11(j: number): any {
           userLabel: S.optional(S.String),
           enableVariableMasking: S.optional(S.Boolean),
           status: S.optional(S.String),
-          taskConfigs: S.optional(__S(372, __c11, 20)),
-          snapshotNumber: S.optional(S.String),
-          teardown: S.optional(__S(379, __c11, 27)),
-          integrationConfigParameters: S.optional(__S(381, __c11, 29)),
+          taskConfigs: S.optional(__S(373, __c11, 21)),
+          snapshotNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
+          teardown: S.optional(__S(380, __c11, 28)),
+          integrationConfigParameters: S.optional(__S(382, __c11, 30)),
           name: S.optional(S.String),
           eucHardeningDisposition: S.optional(S.String),
           createTime: S.optional(S.String),
           integrationParameters: S.optional(__S(107, __c3, 11)),
           description: S.optional(S.String),
-          triggerConfigs: S.optional(__S(382, __c11, 30)),
+          triggerConfigs: S.optional(__S(383, __c11, 31)),
           cloudLoggingDetails: S.optional(__S(288, __c9, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaIntegrationVersion" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1984, __c62, 0),
+          __S(2016, __c63, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -9719,12 +9732,12 @@ function __c12(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsProductsSfdcInstancesSfdcChannelsRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1920, __c60, 0),
+          __S(1952, __c61, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -9740,12 +9753,12 @@ function __c13(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsSfdcInstancesRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1984, __c62, 0),
+          __S(2016, __c63, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -9761,12 +9774,12 @@ function __c14(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsSfdcInstancesSfdcChannelsRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2149, __c67, 5),
+          __S(2181, __c68, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -9782,12 +9795,12 @@ function __c15(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsTemplatesRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          workflows: S.optional(__S(2112, __c66, 0)),
+          workflows: S.optional(__S(2144, __c67, 0)),
         }),
       ).annotate({
         identifier: "GoogleCloudIntegrationsV1alphaProvisionClientPostProcessorRequest",
@@ -9795,7 +9808,7 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(512, __c16, 0),
+          __S(544, __c17, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -9810,7 +9823,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "ProvisionClientPostProcessorProjectsLocationsClientsRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9818,7 +9831,7 @@ function __c17(j: number): any {
           runAsServiceAccount: S.optional(S.String),
           provisionGmek: S.optional(S.Boolean),
           createSampleWorkflows: S.optional(S.Boolean),
-          cloudKmsConfig: S.optional(__S(3392, __c106, 0)),
+          cloudKmsConfig: S.optional(__S(3424, __c107, 0)),
           enableHttpCall: S.optional(S.Boolean),
           skipCpProvision: S.optional(S.Boolean),
           enableManagedAiFeatures: S.optional(S.Boolean),
@@ -9827,7 +9840,7 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(544, __c17, 0),
+          __S(576, __c18, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -9842,12 +9855,12 @@ function __c17(j: number): any {
       ).annotate({ identifier: "ProvisionProjectsLocationsClientsRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(608, __c19, 0),
+          __S(640, __c20, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -9862,7 +9875,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "PublishProjectsLocationsIntegrationsVersionsRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9873,12 +9886,12 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaPublishIntegrationVersionRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(608, __c19, 0),
+          __S(640, __c20, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -9893,7 +9906,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "PublishProjectsLocationsProductsIntegrationsVersionsRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9904,7 +9917,7 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(672, __c21, 0),
+          __S(704, __c22, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -9919,12 +9932,12 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ReplaceProjectsLocationsClientsRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          modifiedParameters: S.optional(__S(3104, __c97, 0)),
+          modifiedParameters: S.optional(__S(3136, __c98, 0)),
           updateMask: S.optional(S.String),
           replayMode: S.optional(S.String),
           replayReason: S.optional(S.String),
@@ -9933,7 +9946,7 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(704, __c22, 0),
+          __S(736, __c23, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -9956,12 +9969,12 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaReplayExecutionResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(805, __c25, 5),
+          __S(837, __c26, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -9977,7 +9990,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsIntegrationsVersionsTestCasesRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9990,38 +10003,38 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaAssertion" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(32, __c1, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          failedExecutions: S.optional(S.String),
+          failedExecutions: S.optional(S.BigInt.pipe(T.BigIntString())),
           mockStrategy: S.optional(S.String),
-          parameters: S.optional(__S(800, __c25, 0)),
+          parameters: S.optional(__S(832, __c26, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaMockConfig" });
     case 2:
-      return S.Array(__S(768, __c24, 0));
+      return S.Array(__S(800, __c25, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
           task: S.optional(S.String),
           taskConfig: S.optional(__S(105, __c3, 9)),
           taskNumber: S.optional(S.String),
-          mockConfig: S.optional(__S(801, __c25, 1)),
-          assertions: S.optional(__S(802, __c25, 2)),
+          mockConfig: S.optional(__S(833, __c26, 1)),
+          assertions: S.optional(__S(834, __c26, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTestTaskConfig" });
     case 4:
-      return S.Array(__S(803, __c25, 3));
+      return S.Array(__S(835, __c26, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           triggerConfig: S.optional(__S(112, __c3, 16)),
           displayName: S.optional(S.String),
-          testTaskConfigs: S.optional(__S(804, __c25, 4)),
+          testTaskConfigs: S.optional(__S(836, __c26, 4)),
           triggerId: S.optional(S.String),
           updateTime: S.optional(S.String),
           createTime: S.optional(S.String),
@@ -10036,12 +10049,12 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTestCase" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(864, __c27, 0),
+          __S(896, __c28, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -10058,22 +10071,22 @@ function __c26(j: number): any {
       });
   }
 }
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          suspension: S.optional(__S(4880, __c152, 16)),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaResolveSuspensionRequest" });
-  }
-}
 function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          suspension: S.optional(__S(4912, __c153, 16)),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaResolveSuspensionRequest" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(864, __c27, 0),
+          __S(896, __c28, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -10090,12 +10103,12 @@ function __c28(j: number): any {
       });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(960, __c30, 0),
+          __S(992, __c31, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -10110,12 +10123,12 @@ function __c29(j: number): any {
       ).annotate({ identifier: "ScheduleProjectsLocationsIntegrationsRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          inputParameters: S.optional(__S(3104, __c97, 0)),
+          inputParameters: S.optional(__S(3136, __c98, 0)),
           parameterEntries: S.optional(__S(194, __c6, 2)),
           scheduleTime: S.optional(S.String),
           parameters: S.optional(__S(259, __c8, 3)),
@@ -10127,17 +10140,17 @@ function __c30(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          executionInfoIds: S.optional(__S(4256, __c133, 0)),
+          executionInfoIds: S.optional(__S(4288, __c134, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaScheduleIntegrationsResponse" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(960, __c30, 0),
+          __S(992, __c31, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -10152,7 +10165,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ScheduleProjectsLocationsProductsIntegrationsRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10189,17 +10202,17 @@ function __c32(j: number): any {
           "GoogleCloudIntegrationsV1alphaSearchIntegrationsResponseIntegrationSearchResult",
       });
     case 2:
-      return S.Array(__S(1025, __c32, 1));
+      return S.Array(__S(1057, __c33, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          integrations: S.optional(__S(1026, __c32, 2)),
+          integrations: S.optional(__S(1058, __c33, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaSearchIntegrationsResponse" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10223,12 +10236,12 @@ function __c33(j: number): any {
       ).annotate({ identifier: "SearchProjectsLocationsTemplatesRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1120, __c35, 0),
+          __S(1152, __c36, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -10243,28 +10256,28 @@ function __c34(j: number): any {
       ).annotate({ identifier: "ShareProjectsLocationsTemplatesRequest" });
   }
 }
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          resourceNames: S.optional(__S(4256, __c133, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaShareTemplateRequest" });
-  }
-}
 function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cloudKmsConfig: S.optional(__S(3392, __c106, 0)),
+          resourceNames: S.optional(__S(4288, __c134, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaShareTemplateRequest" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cloudKmsConfig: S.optional(__S(3424, __c107, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaSwitchEncryptionRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1152, __c36, 0),
+          __S(1184, __c37, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10279,7 +10292,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "SwitchProjectsLocationsClientsRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10290,7 +10303,7 @@ function __c37(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1184, __c37, 0),
+          __S(1216, __c38, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10305,14 +10318,14 @@ function __c37(j: number): any {
       ).annotate({ identifier: "SwitchVariableMaskingProjectsLocationsClientsRequest" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(2208, __c69, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2240, __c70, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -10325,12 +10338,12 @@ function __c38(j: number): any {
       });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4366, __c136, 14),
+          __S(4398, __c137, 14),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             "clientCertificate.passphrase": S.optional(
@@ -10352,14 +10365,14 @@ function __c39(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsProductsAuthConfigsRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           integrationVersion: S.String.pipe(T.Label()),
-          body: S.optional(__S(2208, __c69, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2240, __c70, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -10372,22 +10385,22 @@ function __c40(j: number): any {
       });
   }
 }
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          integrationVersion: S.optional(__S(383, __c11, 31)),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTakeoverEditLockResponse" });
-  }
-}
 function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          integrationVersion: S.optional(__S(384, __c12, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTakeoverEditLockResponse" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(1376, __c43, 0),
+          __S(1408, __c44, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -10402,7 +10415,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "TestProjectsLocationsIntegrationsRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10411,11 +10424,11 @@ function __c43(j: number): any {
           triggerId: S.optional(S.String),
           testMode: S.optional(S.Boolean),
           credentialMode: S.optional(S.String),
-          inputParameters: S.optional(__S(3104, __c97, 0)),
+          inputParameters: S.optional(__S(3136, __c98, 0)),
           deadlineSecondsTime: S.optional(S.String),
           parameters: S.optional(__S(224, __c7, 0)),
           asyncExecution: S.optional(S.Boolean),
-          integrationVersion: S.optional(__S(383, __c11, 31)),
+          integrationVersion: S.optional(__S(384, __c12, 0)),
           clientId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTestIntegrationsRequest" });
@@ -10428,18 +10441,18 @@ function __c43(j: number): any {
           eventParameters: S.optional(__S(224, __c7, 0)),
           parameterEntries: S.optional(__S(194, __c6, 2)),
           credentialMode: S.optional(S.String),
-          parameters: S.optional(__S(3104, __c97, 0)),
-          hardenedPaths: S.optional(__S(2112, __c66, 0)),
+          parameters: S.optional(__S(3136, __c98, 0)),
+          hardenedPaths: S.optional(__S(2144, __c67, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTestIntegrationsResponse" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1376, __c43, 0),
+          __S(1408, __c44, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -10454,12 +10467,12 @@ function __c44(j: number): any {
       ).annotate({ identifier: "TestProjectsLocationsIntegrationsVersionsRequest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1376, __c43, 0),
+          __S(1408, __c44, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -10474,7 +10487,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "TestProjectsLocationsProductsIntegrationsRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10485,7 +10498,7 @@ function __c46(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1472, __c46, 0),
+          __S(1504, __c47, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10500,14 +10513,14 @@ function __c46(j: number): any {
       ).annotate({ identifier: "ToggleHttpProjectsLocationsClientsRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(2208, __c69, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2240, __c70, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -10518,14 +10531,14 @@ function __c47(j: number): any {
       ).annotate({ identifier: "UnpublishProjectsLocationsIntegrationsVersionsRequest" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(2208, __c69, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2240, __c70, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -10536,12 +10549,12 @@ function __c48(j: number): any {
       ).annotate({ identifier: "UnpublishProjectsLocationsProductsIntegrationsVersionsRequest" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1120, __c35, 0),
+          __S(1152, __c36, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -10556,12 +10569,12 @@ function __c49(j: number): any {
       ).annotate({ identifier: "UnshareProjectsLocationsTemplatesRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1632, __c51, 0),
+          __S(1664, __c52, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10576,7 +10589,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "UploadProjectsLocationsIntegrationsVersionsRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10587,12 +10600,12 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaUploadIntegrationVersionRequest" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1632, __c51, 0),
+          __S(1664, __c52, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10608,17 +10621,17 @@ function __c52(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          testCase: S.optional(__S(805, __c25, 5)),
+          testCase: S.optional(__S(837, __c26, 5)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaUploadTestCaseResponse" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4993, __c156, 1),
+          __S(5025, __c157, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10633,12 +10646,12 @@ function __c53(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsProductsCertificatesRequest" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1632, __c51, 0),
+          __S(1664, __c52, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10653,7 +10666,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "UploadProjectsLocationsProductsIntegrationsVersionsRequest" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10665,7 +10678,7 @@ function __c55(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1760, __c55, 0),
+          __S(1792, __c56, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10681,25 +10694,25 @@ function __c55(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          template: S.optional(__S(2149, __c67, 5)),
+          template: S.optional(__S(2181, __c68, 5)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaUploadTemplateResponse" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subIntegrations: S.optional(__S(4065, __c127, 1)),
-          integrationDetails: S.optional(__S(4064, __c127, 0)),
+          subIntegrations: S.optional(__S(4097, __c128, 1)),
+          integrationDetails: S.optional(__S(4096, __c128, 0)),
           integrationRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaUseTemplateRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1792, __c56, 0),
+          __S(1824, __c57, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -10714,12 +10727,12 @@ function __c56(j: number): any {
       ).annotate({ identifier: "UseProjectsLocationsTemplatesRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5440, __c170, 0),
+          __S(5472, __c171, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10734,12 +10747,12 @@ function __c57(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsProductsCloudFunctionsRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(383, __c11, 31),
+          __S(384, __c12, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             createSampleIntegrations: S.optional(S.Boolean.pipe(T.Query())),
@@ -10756,12 +10769,12 @@ function __c58(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsProductsIntegrationsVersionsRequest" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1920, __c60, 0),
+          __S(1952, __c61, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10776,7 +10789,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsProductsSfdcInstancesRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10786,7 +10799,7 @@ function __c60(j: number): any {
           displayName: S.optional(S.String),
           serviceAuthority: S.optional(S.String),
           deleteTime: S.optional(S.String),
-          authConfigId: S.optional(__S(4256, __c133, 0)),
+          authConfigId: S.optional(__S(4288, __c134, 0)),
           sfdcOrgId: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.String),
@@ -10794,12 +10807,12 @@ function __c60(j: number): any {
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaSfdcInstance" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1984, __c62, 0),
+          __S(2016, __c63, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10814,7 +10827,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsProductsSfdcInstancesSfdcChannelsRequest" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10832,12 +10845,12 @@ function __c62(j: number): any {
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaSfdcChannel" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1920, __c60, 0),
+          __S(1952, __c61, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10852,12 +10865,12 @@ function __c63(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsSfdcInstancesRequest" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1984, __c62, 0),
+          __S(2016, __c63, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10872,12 +10885,12 @@ function __c64(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsSfdcInstancesSfdcChannelsRequest" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2149, __c67, 5),
+          __S(2181, __c68, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10892,13 +10905,13 @@ function __c65(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsTemplatesRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10908,39 +10921,39 @@ function __c67(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTemplateComponent" });
     case 1:
-      return S.Array(__S(2144, __c67, 0));
+      return S.Array(__S(2176, __c68, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          integrationVersion: S.optional(__S(383, __c11, 31)),
+          integrationVersion: S.optional(__S(384, __c12, 0)),
           key: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaIntegrationVersionTemplate" });
     case 3:
-      return S.Array(__S(2146, __c67, 2));
+      return S.Array(__S(2178, __c68, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          subIntegrationVersionTemplates: S.optional(__S(2147, __c67, 3)),
-          integrationVersionTemplate: S.optional(__S(2146, __c67, 2)),
+          subIntegrationVersionTemplates: S.optional(__S(2179, __c68, 3)),
+          integrationVersionTemplate: S.optional(__S(2178, __c68, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTemplateBundle" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           updateTime: S.optional(S.String),
-          sharedWith: S.optional(__S(4256, __c133, 0)),
-          components: S.optional(__S(2145, __c67, 1)),
+          sharedWith: S.optional(__S(4288, __c134, 0)),
+          components: S.optional(__S(2177, __c68, 1)),
           createTime: S.optional(S.String),
           author: S.optional(S.String),
-          tags: S.optional(__S(4256, __c133, 0)),
+          tags: S.optional(__S(4288, __c134, 0)),
           displayName: S.optional(S.String),
           usageInfo: S.optional(S.String),
           visibility: S.optional(S.String),
           description: S.optional(S.String),
-          categories: S.optional(__S(2112, __c66, 0)),
-          templateBundle: S.optional(__S(2148, __c67, 4)),
-          usageCount: S.optional(S.String),
+          categories: S.optional(__S(2144, __c67, 0)),
+          templateBundle: S.optional(__S(2180, __c68, 4)),
+          usageCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           lastUsedTime: S.optional(S.String),
           name: S.optional(S.String),
           docLink: S.optional(S.String),
@@ -10948,7 +10961,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTemplate" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10965,27 +10978,10 @@ function __c68(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAuthConfigsRequest" });
   }
 }
-function __c69(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "GoogleProtobufEmpty" });
-  }
-}
 function __c70(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "v1/{+name}",
-            baseUrl: "https://integrations.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteProjectsLocationsCertificatesRequest" });
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "GoogleProtobufEmpty" });
   }
 }
 function __c71(j: number): any {
@@ -11002,7 +10998,7 @@ function __c71(j: number): any {
             baseUrl: "https://integrations.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsIntegrationsRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsCertificatesRequest" });
   }
 }
 function __c72(j: number): any {
@@ -11019,7 +11015,7 @@ function __c72(j: number): any {
             baseUrl: "https://integrations.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsIntegrationsVersionsRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsIntegrationsRequest" });
   }
 }
 function __c73(j: number): any {
@@ -11036,7 +11032,7 @@ function __c73(j: number): any {
             baseUrl: "https://integrations.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsIntegrationsVersionsTestCasesRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsIntegrationsVersionsRequest" });
   }
 }
 function __c74(j: number): any {
@@ -11053,7 +11049,7 @@ function __c74(j: number): any {
             baseUrl: "https://integrations.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsProductsAuthConfigsRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsIntegrationsVersionsTestCasesRequest" });
   }
 }
 function __c75(j: number): any {
@@ -11070,7 +11066,7 @@ function __c75(j: number): any {
             baseUrl: "https://integrations.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsProductsCertificatesRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsProductsAuthConfigsRequest" });
   }
 }
 function __c76(j: number): any {
@@ -11087,7 +11083,7 @@ function __c76(j: number): any {
             baseUrl: "https://integrations.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsProductsIntegrationsVersionsRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsProductsCertificatesRequest" });
   }
 }
 function __c77(j: number): any {
@@ -11104,7 +11100,7 @@ function __c77(j: number): any {
             baseUrl: "https://integrations.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsProductsSfdcInstancesRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsProductsIntegrationsVersionsRequest" });
   }
 }
 function __c78(j: number): any {
@@ -11121,7 +11117,7 @@ function __c78(j: number): any {
             baseUrl: "https://integrations.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsProductsSfdcInstancesSfdcChannelsRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsProductsSfdcInstancesRequest" });
   }
 }
 function __c79(j: number): any {
@@ -11138,7 +11134,7 @@ function __c79(j: number): any {
             baseUrl: "https://integrations.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsSfdcInstancesRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsProductsSfdcInstancesSfdcChannelsRequest" });
   }
 }
 function __c80(j: number): any {
@@ -11155,7 +11151,7 @@ function __c80(j: number): any {
             baseUrl: "https://integrations.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsSfdcInstancesSfdcChannelsRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsSfdcInstancesRequest" });
   }
 }
 function __c81(j: number): any {
@@ -11172,7 +11168,7 @@ function __c81(j: number): any {
             baseUrl: "https://integrations.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsTemplatesRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsSfdcInstancesSfdcChannelsRequest" });
   }
 }
 function __c82(j: number): any {
@@ -11181,8 +11177,25 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "v1/{+name}",
+            baseUrl: "https://integrations.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteProjectsLocationsTemplatesRequest" });
+  }
+}
+function __c83(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          body: S.optional(__S(2208, __c69, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2240, __c70, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11193,13 +11206,13 @@ function __c82(j: number): any {
       ).annotate({ identifier: "DeprovisionProjectsLocationsClientsRequest" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          files: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
+          files: S.optional(__S(2144, __c67, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11213,21 +11226,21 @@ function __c83(j: number): any {
       return S.suspend(() =>
         S.Struct({
           integrationConfig: S.optional(__S(128, __c4, 0)),
-          integrationVersion: S.optional(__S(383, __c11, 31)),
+          integrationVersion: S.optional(__S(384, __c12, 0)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaFile" });
     case 2:
-      return S.Array(__S(2657, __c83, 1));
+      return S.Array(__S(2689, __c84, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          files: S.optional(__S(2658, __c83, 2)),
+          files: S.optional(__S(2690, __c84, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaDownloadJsonPackageResponse" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11244,7 +11257,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "DownloadProjectsLocationsIntegrationsExecutionsRequest" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11254,13 +11267,13 @@ function __c85(j: number): any {
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaDownloadExecutionResponse" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          files: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
+          files: S.optional(__S(2144, __c67, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           fileFormat: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -11273,7 +11286,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "DownloadProjectsLocationsIntegrationsVersionsRequest" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11283,19 +11296,19 @@ function __c87(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaSerializedFile" });
     case 1:
-      return S.Array(__S(2784, __c87, 0));
+      return S.Array(__S(2816, __c88, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           content: S.optional(S.String),
-          files: S.optional(__S(2785, __c87, 1)),
+          files: S.optional(__S(2817, __c88, 1)),
         }),
       ).annotate({
         identifier: "GoogleCloudIntegrationsV1alphaDownloadIntegrationVersionResponse",
       });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11313,7 +11326,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "DownloadProjectsLocationsIntegrationsVersionsTestCasesRequest" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11330,7 +11343,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "DownloadProjectsLocationsProductsIntegrationsExecutionsRequest" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11341,7 +11354,7 @@ function __c90(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2880, __c90, 0),
+          __S(2912, __c91, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -11362,7 +11375,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaCancelExecutionResponse" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11370,7 +11383,7 @@ function __c91(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           fileFormat: S.optional(S.String.pipe(T.Query())),
-          files: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
+          files: S.optional(__S(2144, __c67, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11381,7 +11394,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "DownloadProjectsLocationsProductsIntegrationsVersionsRequest" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11399,7 +11412,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "DownloadProjectsLocationsTemplatesRequest" });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11416,14 +11429,14 @@ function __c93(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          regions: S.optional(__S(4256, __c133, 0)),
+          regions: S.optional(__S(4288, __c134, 0)),
         }),
       ).annotate({
         identifier: "GoogleCloudIntegrationsV1alphaEnumerateConnectorPlatformRegionsResponse",
       });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11447,12 +11460,12 @@ function __c94(j: number): any {
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecuteEventResponse" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3072, __c96, 0),
+          __S(3104, __c97, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -11467,13 +11480,13 @@ function __c95(j: number): any {
       ).annotate({ identifier: "ExecuteProjectsLocationsIntegrationsRequest" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           requestId: S.optional(S.String),
-          inputParameters: S.optional(__S(3104, __c97, 0)),
+          inputParameters: S.optional(__S(3136, __c98, 0)),
           parameterEntries: S.optional(__S(194, __c6, 2)),
           doNotPropagateError: S.optional(S.Boolean),
           triggerId: S.optional(S.String),
@@ -11485,7 +11498,7 @@ function __c96(j: number): any {
       return S.suspend(() =>
         S.Struct({
           eventParameters: S.optional(__S(224, __c7, 0)),
-          parameters: S.optional(__S(3104, __c97, 0)),
+          parameters: S.optional(__S(3136, __c98, 0)),
           executionFailed: S.optional(S.Boolean),
           parameterEntries: S.optional(__S(194, __c6, 2)),
           outputParameters: S.optional(__S(128, __c4, 0)),
@@ -11494,20 +11507,20 @@ function __c96(j: number): any {
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecuteIntegrationsResponse" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(4320, __c135, 0));
+      return S.Record(S.String, __S(4352, __c136, 0));
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          body: S.optional(__S(2208, __c69, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2240, __c70, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11517,46 +11530,46 @@ function __c98(j: number): any {
         ),
       ).annotate({ identifier: "ExecuteProjectsLocationsIntegrationsVersionsTestCasesRequest" });
     case 1:
-      return S.Array(__S(3170, __c99, 2));
+      return S.Array(__S(3202, __c100, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          executeTestCaseResponses: S.optional(__S(3137, __c98, 1)),
+          executeTestCaseResponses: S.optional(__S(3169, __c99, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecuteTestCasesResponse" });
-  }
-}
-function __c99(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          taskNumber: S.optional(S.String),
-          status: S.optional(S.String),
-          assertion: S.optional(__S(768, __c24, 0)),
-          taskName: S.optional(S.String),
-          failureMessage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaAssertionResult" });
-    case 1:
-      return S.Array(__S(3168, __c99, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          testExecutionState: S.optional(S.String),
-          executionId: S.optional(S.String),
-          outputParameters: S.optional(__S(128, __c4, 0)),
-          assertionResults: S.optional(__S(3169, __c99, 1)),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecuteTestCaseResponse" });
   }
 }
 function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          taskNumber: S.optional(S.String),
+          status: S.optional(S.String),
+          assertion: S.optional(__S(800, __c25, 0)),
+          taskName: S.optional(S.String),
+          failureMessage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaAssertionResult" });
+    case 1:
+      return S.Array(__S(3200, __c100, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          testExecutionState: S.optional(S.String),
+          executionId: S.optional(S.String),
+          outputParameters: S.optional(__S(128, __c4, 0)),
+          assertionResults: S.optional(__S(3201, __c100, 1)),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecuteTestCaseResponse" });
+  }
+}
+function __c101(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(3072, __c96, 0),
+          __S(3104, __c97, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -11571,18 +11584,18 @@ function __c100(j: number): any {
       ).annotate({ identifier: "ExecuteProjectsLocationsProductsIntegrationsRequest" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          inputParameters: S.optional(__S(3104, __c97, 0)),
+          inputParameters: S.optional(__S(3136, __c98, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecuteTestCaseRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3232, __c101, 0),
+          __S(3264, __c102, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             testCaseName: S.String.pipe(T.Label()),
@@ -11599,28 +11612,28 @@ function __c101(j: number): any {
       });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          triggerId: S.optional(__S(4256, __c133, 0)),
+          triggerId: S.optional(__S(4288, __c134, 0)),
           integrationResource: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaApiTriggerResource" });
     case 1:
-      return S.Array(__S(3264, __c102, 0));
+      return S.Array(__S(3296, __c103, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           fileFormat: S.optional(S.String),
-          apiTriggerResources: S.optional(__S(3265, __c102, 1)),
+          apiTriggerResources: S.optional(__S(3297, __c103, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaGenerateOpenApiSpecRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(3266, __c102, 2),
+          __S(3298, __c103, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -11641,7 +11654,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaGenerateOpenApiSpecResponse" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11668,19 +11681,19 @@ function __c103(j: number): any {
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaGenerateTokenResponse" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customerConfig: S.optional(__S(3360, __c105, 0)),
+          customerConfig: S.optional(__S(3392, __c106, 0)),
           updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaChangeCustomerConfigRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3328, __c104, 0),
+          __S(3360, __c105, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -11696,12 +11709,12 @@ function __c104(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          customerConfig: S.optional(__S(3360, __c105, 0)),
+          customerConfig: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaChangeCustomerConfigResponse" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11710,13 +11723,13 @@ function __c105(j: number): any {
           runAsServiceAccount: S.optional(S.String),
           enableVariableMasking: S.optional(S.Boolean),
           enableHttpCall: S.optional(S.Boolean),
-          cloudKmsConfig: S.optional(__S(3392, __c106, 0)),
+          cloudKmsConfig: S.optional(__S(3424, __c107, 0)),
           enableEucHardenedFlow: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaCustomerConfig" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11730,7 +11743,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaCloudKmsConfig" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11748,7 +11761,7 @@ function __c107(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          provisionedRegions: S.optional(__S(4256, __c133, 0)),
+          provisionedRegions: S.optional(__S(4288, __c134, 0)),
           ipEnablementState: S.optional(S.String),
           billingType: S.optional(S.String),
         }),
@@ -11756,12 +11769,12 @@ function __c107(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(3425, __c107, 1)),
+          properties: S.optional(__S(3457, __c108, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaGetClientMetadataResponse" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11790,22 +11803,22 @@ function __c108(j: number): any {
           enableHttpCall: S.optional(S.Boolean),
           id: S.optional(S.String),
           enableManagedAiFeatures: S.optional(S.Boolean),
-          customerConfig: S.optional(__S(3360, __c105, 0)),
+          customerConfig: S.optional(__S(3392, __c106, 0)),
           runAsServiceAccount: S.optional(S.String),
           description: S.optional(S.String),
-          cloudKmsConfig: S.optional(__S(3392, __c106, 0)),
+          cloudKmsConfig: S.optional(__S(3424, __c107, 0)),
           clientState: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaClientConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          client: S.optional(__S(3457, __c108, 1)),
+          client: S.optional(__S(3489, __c109, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaGetClientResponse" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11823,27 +11836,10 @@ function __c109(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          entities: S.optional(__S(4256, __c133, 0)),
-          actions: S.optional(__S(4256, __c133, 0)),
+          entities: S.optional(__S(4288, __c134, 0)),
+          actions: S.optional(__S(4288, __c134, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaConnectionSchemaMetadata" });
-  }
-}
-function __c110(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+name}",
-            baseUrl: "https://integrations.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetProjectsLocationsAuthConfigsRequest" });
   }
 }
 function __c111(j: number): any {
@@ -11860,7 +11856,7 @@ function __c111(j: number): any {
             baseUrl: "https://integrations.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsCertificatesRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsAuthConfigsRequest" });
   }
 }
 function __c112(j: number): any {
@@ -11877,173 +11873,10 @@ function __c112(j: number): any {
             baseUrl: "https://integrations.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsIntegrationsExecutionsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsCertificatesRequest" });
   }
 }
 function __c113(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          endTime: S.optional(S.String),
-          startTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaAttemptStats" });
-    case 1:
-      return S.Array(__S(3616, __c113, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          taskNumber: S.optional(S.String),
-          taskExecutionState: S.optional(S.String),
-          taskAttemptStats: S.optional(__S(3617, __c113, 1)),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTaskExecutionDetails" });
-    case 3:
-      return S.Array(__S(3618, __c113, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          taskLabel: S.optional(S.String),
-          taskNumber: S.optional(S.String),
-          integrationName: S.optional(S.String),
-          task: S.optional(S.String),
-          ancestorIterationNumbers: S.optional(__S(4256, __c133, 0)),
-          executionAttempt: S.optional(S.Number),
-          ancestorTaskNumbers: S.optional(__S(4256, __c133, 0)),
-          taskAttempt: S.optional(S.Number),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudIntegrationsV1alphaExecutionSnapshotExecutionSnapshotMetadata",
-      });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          taskExecutionDetails: S.optional(__S(3619, __c113, 3)),
-          checkpointTaskNumber: S.optional(S.String),
-          params: S.optional(__S(3104, __c97, 0)),
-          executionSnapshotMetadata: S.optional(__S(3620, __c113, 4)),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecutionSnapshot" });
-    case 6:
-      return S.Array(__S(3621, __c113, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          attemptStats: S.optional(__S(3617, __c113, 1)),
-          state: S.optional(S.String),
-          executionSnapshots: S.optional(__S(3622, __c113, 6)),
-          eventExecutionSnapshotsSize: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecutionDetails" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          currentTaskNumber: S.optional(S.String),
-          result: S.optional(S.Boolean),
-          nextTaskNumber: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoConditionResult" });
-    case 9:
-      return S.Array(__S(3624, __c113, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          taskAttemptNum: S.optional(S.Number),
-          taskNumber: S.optional(S.String),
-          ancestorTaskNumbers: S.optional(__S(4256, __c133, 0)),
-          taskLabel: S.optional(S.String),
-          ancestorIterationNumbers: S.optional(__S(4256, __c133, 0)),
-          integrationName: S.optional(S.String),
-          taskName: S.optional(S.String),
-          eventAttemptNum: S.optional(S.Number),
-        }),
-      ).annotate({
-        identifier:
-          "EnterpriseCrmEventbusProtoEventExecutionSnapshotEventExecutionSnapshotMetadata",
-      });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          taskAttemptStats: S.optional(__S(3617, __c113, 1)),
-          skippedOnFailure: S.optional(S.Boolean),
-          taskNumber: S.optional(S.String),
-          taskExecutionState: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskExecutionDetails" });
-    case 12:
-      return S.Array(__S(3627, __c113, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          conditionResults: S.optional(__S(3625, __c113, 9)),
-          eventExecutionSnapshotMetadata: S.optional(__S(3626, __c113, 10)),
-          taskName: S.optional(S.String),
-          checkpointTaskNumber: S.optional(S.String),
-          snapshotTime: S.optional(S.String),
-          clientId: S.optional(S.String),
-          diffParams: S.optional(__S(259, __c8, 3)),
-          eventParams: S.optional(__S(259, __c8, 3)),
-          exceedMaxSize: S.optional(S.Boolean),
-          eventExecutionInfoId: S.optional(S.String),
-          taskExecutionDetails: S.optional(__S(3628, __c113, 12)),
-          eventExecutionSnapshotId: S.optional(S.String),
-          workflowName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoEventExecutionSnapshot" });
-    case 14:
-      return S.Array(__S(3629, __c113, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          ryeLockUnheldCount: S.optional(S.Number),
-          eventRetriesFromBeginningCount: S.optional(S.Number),
-          eventExecutionSnapshot: S.optional(__S(3630, __c113, 14)),
-          eventExecutionSnapshotsSize: S.optional(S.String),
-          nextExecutionTime: S.optional(S.String),
-          cancelReason: S.optional(S.String),
-          networkAddress: S.optional(S.String),
-          eventExecutionState: S.optional(S.String),
-          logFilePath: S.optional(S.String),
-          eventAttemptStats: S.optional(__S(3617, __c113, 1)),
-        }),
-      ).annotate({ identifier: "EnterpriseCrmEventbusProtoEventExecutionDetails" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          replayMode: S.optional(S.String),
-          replayedExecutionInfoIds: S.optional(__S(4256, __c133, 0)),
-          replayReason: S.optional(S.String),
-          originalExecutionInfoId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecutionReplayInfo" });
-    case 17:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(3634, __c113, 18)));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          integrationVersionState: S.optional(S.String),
-          responseParams: S.optional(__S(194, __c6, 2)),
-          snapshotNumber: S.optional(S.String),
-          executionDetails: S.optional(__S(3623, __c113, 7)),
-          cloudLoggingDetails: S.optional(__S(288, __c9, 0)),
-          triggerId: S.optional(S.String),
-          executionMethod: S.optional(S.String),
-          eventExecutionDetails: S.optional(__S(3631, __c113, 15)),
-          replayInfo: S.optional(__S(3632, __c113, 16)),
-          requestParameters: S.optional(__S(3104, __c97, 0)),
-          directSubExecutions: S.optional(__S(3633, __c113, 17)),
-          updateTime: S.optional(S.String),
-          responseParameters: S.optional(__S(3104, __c97, 0)),
-          name: S.optional(S.String),
-          requestParams: S.optional(__S(194, __c6, 2)),
-          createTime: S.optional(S.String),
-          cloudKmsKey: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecution" });
-  }
-}
-function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12057,7 +11890,179 @@ function __c114(j: number): any {
             baseUrl: "https://integrations.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsIntegrationsVersionsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsIntegrationsExecutionsRequest" });
+  }
+}
+function __c114(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaAttemptStats" });
+    case 1:
+      return S.Array(__S(3648, __c114, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          taskNumber: S.optional(S.String),
+          taskExecutionState: S.optional(S.String),
+          taskAttemptStats: S.optional(__S(3649, __c114, 1)),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaTaskExecutionDetails" });
+    case 3:
+      return S.Array(__S(3650, __c114, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          taskLabel: S.optional(S.String),
+          taskNumber: S.optional(S.String),
+          integrationName: S.optional(S.String),
+          task: S.optional(S.String),
+          ancestorIterationNumbers: S.optional(__S(4288, __c134, 0)),
+          executionAttempt: S.optional(S.Number),
+          ancestorTaskNumbers: S.optional(__S(4288, __c134, 0)),
+          taskAttempt: S.optional(S.Number),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudIntegrationsV1alphaExecutionSnapshotExecutionSnapshotMetadata",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          taskExecutionDetails: S.optional(__S(3651, __c114, 3)),
+          checkpointTaskNumber: S.optional(S.String),
+          params: S.optional(__S(3136, __c98, 0)),
+          executionSnapshotMetadata: S.optional(__S(3652, __c114, 4)),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecutionSnapshot" });
+    case 6:
+      return S.Array(__S(3653, __c114, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          attemptStats: S.optional(__S(3649, __c114, 1)),
+          state: S.optional(S.String),
+          executionSnapshots: S.optional(__S(3654, __c114, 6)),
+          eventExecutionSnapshotsSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecutionDetails" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          currentTaskNumber: S.optional(S.String),
+          result: S.optional(S.Boolean),
+          nextTaskNumber: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoConditionResult" });
+    case 9:
+      return S.Array(__S(3656, __c114, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          taskAttemptNum: S.optional(S.Number),
+          taskNumber: S.optional(S.String),
+          ancestorTaskNumbers: S.optional(__S(4288, __c134, 0)),
+          taskLabel: S.optional(S.String),
+          ancestorIterationNumbers: S.optional(__S(4288, __c134, 0)),
+          integrationName: S.optional(S.String),
+          taskName: S.optional(S.String),
+          eventAttemptNum: S.optional(S.Number),
+        }),
+      ).annotate({
+        identifier:
+          "EnterpriseCrmEventbusProtoEventExecutionSnapshotEventExecutionSnapshotMetadata",
+      });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          endTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          startTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskExecutionDetailsTaskAttemptStats" });
+    case 12:
+      return S.Array(__S(3659, __c114, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          taskAttemptStats: S.optional(__S(3660, __c114, 12)),
+          skippedOnFailure: S.optional(S.Boolean),
+          taskNumber: S.optional(S.String),
+          taskExecutionState: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoTaskExecutionDetails" });
+    case 14:
+      return S.Array(__S(3661, __c114, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          conditionResults: S.optional(__S(3657, __c114, 9)),
+          eventExecutionSnapshotMetadata: S.optional(__S(3658, __c114, 10)),
+          taskName: S.optional(S.String),
+          checkpointTaskNumber: S.optional(S.String),
+          snapshotTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          clientId: S.optional(S.String),
+          diffParams: S.optional(__S(259, __c8, 3)),
+          eventParams: S.optional(__S(259, __c8, 3)),
+          exceedMaxSize: S.optional(S.Boolean),
+          eventExecutionInfoId: S.optional(S.String),
+          taskExecutionDetails: S.optional(__S(3662, __c114, 14)),
+          eventExecutionSnapshotId: S.optional(S.String),
+          workflowName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoEventExecutionSnapshot" });
+    case 16:
+      return S.Array(__S(3663, __c114, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          ryeLockUnheldCount: S.optional(S.Number),
+          eventRetriesFromBeginningCount: S.optional(S.Number),
+          eventExecutionSnapshot: S.optional(__S(3664, __c114, 16)),
+          eventExecutionSnapshotsSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          nextExecutionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cancelReason: S.optional(S.String),
+          networkAddress: S.optional(S.String),
+          eventExecutionState: S.optional(S.String),
+          logFilePath: S.optional(S.String),
+          eventAttemptStats: S.optional(__S(3660, __c114, 12)),
+        }),
+      ).annotate({ identifier: "EnterpriseCrmEventbusProtoEventExecutionDetails" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          replayMode: S.optional(S.String),
+          replayedExecutionInfoIds: S.optional(__S(4288, __c134, 0)),
+          replayReason: S.optional(S.String),
+          originalExecutionInfoId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecutionReplayInfo" });
+    case 19:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(3668, __c114, 20)));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          integrationVersionState: S.optional(S.String),
+          responseParams: S.optional(__S(194, __c6, 2)),
+          snapshotNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
+          executionDetails: S.optional(__S(3655, __c114, 7)),
+          cloudLoggingDetails: S.optional(__S(288, __c9, 0)),
+          triggerId: S.optional(S.String),
+          executionMethod: S.optional(S.String),
+          eventExecutionDetails: S.optional(__S(3665, __c114, 17)),
+          replayInfo: S.optional(__S(3666, __c114, 18)),
+          requestParameters: S.optional(__S(3136, __c98, 0)),
+          directSubExecutions: S.optional(__S(3667, __c114, 19)),
+          updateTime: S.optional(S.String),
+          responseParameters: S.optional(__S(3136, __c98, 0)),
+          name: S.optional(S.String),
+          requestParams: S.optional(__S(194, __c6, 2)),
+          createTime: S.optional(S.String),
+          cloudKmsKey: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaExecution" });
   }
 }
 function __c115(j: number): any {
@@ -12074,7 +12079,7 @@ function __c115(j: number): any {
             baseUrl: "https://integrations.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsIntegrationsVersionsTestCasesRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsIntegrationsVersionsRequest" });
   }
 }
 function __c116(j: number): any {
@@ -12091,7 +12096,7 @@ function __c116(j: number): any {
             baseUrl: "https://integrations.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsProductsAuthConfigsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsIntegrationsVersionsTestCasesRequest" });
   }
 }
 function __c117(j: number): any {
@@ -12108,10 +12113,27 @@ function __c117(j: number): any {
             baseUrl: "https://integrations.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsProductsCertificatesRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsProductsAuthConfigsRequest" });
   }
 }
 function __c118(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+name}",
+            baseUrl: "https://integrations.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetProjectsLocationsProductsCertificatesRequest" });
+  }
+}
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12123,7 +12145,7 @@ function __c118(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3776, __c118, 0),
+          __S(3808, __c119, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -12144,7 +12166,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaCreateAppsScriptProjectResponse" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12161,7 +12183,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsProductsIntegrationsExecutionsRequest" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12178,7 +12200,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsProductsIntegrationsVersionsRequest" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12195,7 +12217,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsProductsSfdcInstancesRequest" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12212,7 +12234,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsProductsSfdcInstancesSfdcChannelsRequest" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12229,7 +12251,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsSfdcInstancesRequest" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12246,7 +12268,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsSfdcInstancesSfdcChannelsRequest" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12263,19 +12285,19 @@ function __c125(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsTemplatesRequest" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subIntegrations: S.optional(__S(4065, __c127, 1)),
+          subIntegrations: S.optional(__S(4097, __c128, 1)),
           integration: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaImportTemplateRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4032, __c126, 0),
+          __S(4064, __c127, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -12290,7 +12312,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "ImportProjectsLocationsTemplatesRequest" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12302,28 +12324,28 @@ function __c127(j: number): any {
         identifier: "GoogleCloudIntegrationsV1alphaUseTemplateRequestIntegrationDetails",
       });
     case 1:
-      return S.Record(S.String, __S(4064, __c127, 0));
+      return S.Record(S.String, __S(4096, __c128, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          subIntegrationVersions: S.optional(__S(4096, __c128, 0)),
-          integrationVersion: S.optional(__S(383, __c11, 31)),
+          subIntegrationVersions: S.optional(__S(4128, __c129, 0)),
+          integrationVersion: S.optional(__S(384, __c12, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaImportTemplateResponse" });
-  }
-}
-function __c128(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(383, __c11, 31));
   }
 }
 function __c129(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(384, __c12, 0));
+  }
+}
+function __c130(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4160, __c130, 0),
+          __S(4192, __c131, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -12338,7 +12360,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "LiftProjectsLocationsIntegrationsExecutionsSuspensionsRequest" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12354,12 +12376,12 @@ function __c130(j: number): any {
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaLiftSuspensionResponse" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4160, __c130, 0),
+          __S(4192, __c131, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -12376,12 +12398,12 @@ function __c131(j: number): any {
       });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4366, __c136, 14),
+          __S(4398, __c137, 14),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             "clientCertificate.sslCertificate": S.optional(S.String.pipe(T.Query())),
@@ -12403,42 +12425,10 @@ function __c132(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAuthConfigsRequest" });
   }
 }
-function __c133(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
 function __c134(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          stringValues: S.optional(__S(4256, __c133, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaStringParameterArray" });
-    case 1:
-      return S.Array(S.Number);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          doubleValues: S.optional(__S(4289, __c134, 1)),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaDoubleParameterArray" });
-    case 3:
-      return S.Array(S.Boolean);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          booleanValues: S.optional(__S(4291, __c134, 3)),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaBooleanParameterArray" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          intValues: S.optional(__S(4256, __c133, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaIntParameterArray" });
+      return S.Array(S.String);
   }
 }
 function __c135(j: number): any {
@@ -12446,20 +12436,54 @@ function __c135(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          stringValues: S.optional(__S(4288, __c134, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaStringParameterArray" });
+    case 1:
+      return S.Array(S.Number);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          doubleValues: S.optional(__S(4321, __c135, 1)),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaDoubleParameterArray" });
+    case 3:
+      return S.Array(S.Boolean);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          booleanValues: S.optional(__S(4323, __c135, 3)),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaBooleanParameterArray" });
+    case 5:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          intValues: S.optional(__S(4325, __c135, 5)),
+        }),
+      ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaIntParameterArray" });
+  }
+}
+function __c136(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           doubleValue: S.optional(S.Number),
           stringValue: S.optional(S.String),
-          stringArray: S.optional(__S(4288, __c134, 0)),
+          stringArray: S.optional(__S(4320, __c135, 0)),
           jsonValue: S.optional(S.String),
-          doubleArray: S.optional(__S(4290, __c134, 2)),
-          booleanArray: S.optional(__S(4292, __c134, 4)),
-          intValue: S.optional(S.String),
+          doubleArray: S.optional(__S(4322, __c135, 2)),
+          booleanArray: S.optional(__S(4324, __c135, 4)),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           booleanValue: S.optional(S.Boolean),
-          intArray: S.optional(__S(4293, __c134, 5)),
+          intArray: S.optional(__S(4326, __c135, 6)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaValueType" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12475,22 +12499,22 @@ function __c136(j: number): any {
       return S.suspend(() =>
         S.Struct({
           referenceKey: S.optional(S.String),
-          literalValue: S.optional(__S(4320, __c135, 0)),
+          literalValue: S.optional(__S(4352, __c136, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaParameterMapField" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(__S(4353, __c136, 1)),
-          value: S.optional(__S(4353, __c136, 1)),
+          key: S.optional(__S(4385, __c137, 1)),
+          value: S.optional(__S(4385, __c137, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaParameterMapEntry" });
     case 3:
-      return S.Array(__S(4354, __c136, 2));
+      return S.Array(__S(4386, __c137, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(4355, __c136, 3)),
+          entries: S.optional(__S(4387, __c137, 3)),
           keyType: S.optional(S.String),
           valueType: S.optional(S.String),
         }),
@@ -12498,12 +12522,12 @@ function __c136(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          accessToken: S.optional(__S(4352, __c136, 0)),
+          accessToken: S.optional(__S(4384, __c137, 0)),
           clientId: S.optional(S.String),
           requestType: S.optional(S.String),
           username: S.optional(S.String),
           clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          tokenParams: S.optional(__S(4356, __c136, 4)),
+          tokenParams: S.optional(__S(4388, __c137, 4)),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           tokenEndpoint: S.optional(S.String),
           scope: S.optional(S.String),
@@ -12515,10 +12539,10 @@ function __c136(j: number): any {
           tokenEndpoint: S.optional(S.String),
           clientId: S.optional(S.String),
           scope: S.optional(S.String),
-          tokenParams: S.optional(__S(4356, __c136, 4)),
+          tokenParams: S.optional(__S(4388, __c137, 4)),
           clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           requestType: S.optional(S.String),
-          accessToken: S.optional(__S(4352, __c136, 0)),
+          accessToken: S.optional(__S(4384, __c137, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaOAuth2ClientCredentials" });
     case 7:
@@ -12526,13 +12550,13 @@ function __c136(j: number): any {
         S.Struct({
           scope: S.optional(S.String),
           authCode: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          tokenParams: S.optional(__S(4356, __c136, 4)),
+          tokenParams: S.optional(__S(4388, __c137, 4)),
           tokenEndpoint: S.optional(S.String),
-          authParams: S.optional(__S(4356, __c136, 4)),
+          authParams: S.optional(__S(4388, __c137, 4)),
           applyReauthPolicy: S.optional(S.Boolean),
           clientId: S.optional(S.String),
           clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          accessToken: S.optional(__S(4352, __c136, 0)),
+          accessToken: S.optional(__S(4384, __c137, 0)),
           requestType: S.optional(S.String),
           authEndpoint: S.optional(S.String),
         }),
@@ -12579,14 +12603,14 @@ function __c136(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          oauth2ResourceOwnerCredentials: S.optional(__S(4357, __c136, 5)),
-          oauth2ClientCredentials: S.optional(__S(4358, __c136, 6)),
-          oauth2AuthorizationCode: S.optional(__S(4359, __c136, 7)),
-          usernameAndPassword: S.optional(__S(4360, __c136, 8)),
-          oidcToken: S.optional(__S(4361, __c136, 9)),
-          jwt: S.optional(__S(4362, __c136, 10)),
-          authToken: S.optional(__S(4363, __c136, 11)),
-          serviceAccountCredentials: S.optional(__S(4364, __c136, 12)),
+          oauth2ResourceOwnerCredentials: S.optional(__S(4389, __c137, 5)),
+          oauth2ClientCredentials: S.optional(__S(4390, __c137, 6)),
+          oauth2AuthorizationCode: S.optional(__S(4391, __c137, 7)),
+          usernameAndPassword: S.optional(__S(4392, __c137, 8)),
+          oidcToken: S.optional(__S(4393, __c137, 9)),
+          jwt: S.optional(__S(4394, __c137, 10)),
+          authToken: S.optional(__S(4395, __c137, 11)),
+          serviceAccountCredentials: S.optional(__S(4396, __c137, 12)),
           credentialType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaCredential" });
@@ -12598,7 +12622,7 @@ function __c136(j: number): any {
           validTime: S.optional(S.String),
           createTime: S.optional(S.String),
           creatorEmail: S.optional(S.String),
-          expiryNotificationDuration: S.optional(__S(4256, __c133, 0)),
+          expiryNotificationDuration: S.optional(__S(4288, __c134, 0)),
           updateTime: S.optional(S.String),
           encryptedCredential: S.optional(S.String.pipe(T.SensitiveValue({}))),
           state: S.optional(S.String),
@@ -12608,13 +12632,13 @@ function __c136(j: number): any {
           certificateId: S.optional(S.String),
           overrideValidTime: S.optional(S.String),
           description: S.optional(S.String),
-          decryptedCredential: S.optional(__S(4365, __c136, 13)),
+          decryptedCredential: S.optional(__S(4397, __c137, 13)),
           reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaAuthConfig" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12625,7 +12649,7 @@ function __c137(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4384, __c137, 0),
+          __S(4416, __c138, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -12640,7 +12664,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "LinkProjectsLocationsAppsScriptProjectsRequest" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12661,20 +12685,20 @@ function __c138(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsAuthConfigsRequest" });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4366, __c136, 14));
+      return S.Array(__S(4398, __c137, 14));
     case 1:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          authConfigs: S.optional(__S(4448, __c139, 0)),
+          authConfigs: S.optional(__S(4480, __c140, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaListAuthConfigsResponse" });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12695,20 +12719,20 @@ function __c140(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsCertificatesRequest" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4993, __c156, 1));
+      return S.Array(__S(5025, __c157, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          certificates: S.optional(__S(4512, __c141, 0)),
+          certificates: S.optional(__S(4544, __c142, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaListCertificatesResponse" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12737,13 +12761,13 @@ function __c142(j: number): any {
       return S.suspend(() =>
         S.Struct({
           username: S.optional(S.String),
-          password: S.optional(__S(4545, __c142, 1)),
+          password: S.optional(__S(4577, __c143, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1AuthConfigUserPassword" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          clientSecret: S.optional(__S(4545, __c142, 1)),
+          clientSecret: S.optional(__S(4577, __c143, 1)),
           clientId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1AuthConfigOauth2ClientCredentials" });
@@ -12754,9 +12778,9 @@ function __c142(j: number): any {
           authCode: S.optional(S.String.pipe(T.SensitiveValue({}))),
           authUri: S.optional(S.String),
           redirectUri: S.optional(S.String),
-          clientSecret: S.optional(__S(4545, __c142, 1)),
+          clientSecret: S.optional(__S(4577, __c143, 1)),
           pkceVerifier: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          scopes: S.optional(__S(4256, __c133, 0)),
+          scopes: S.optional(__S(4288, __c134, 0)),
           clientId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1AuthConfigOauth2AuthCodeFlow" });
@@ -12771,8 +12795,8 @@ function __c142(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          clientKey: S.optional(__S(4545, __c142, 1)),
-          jwtClaims: S.optional(__S(4549, __c142, 5)),
+          clientKey: S.optional(__S(4577, __c143, 1)),
+          jwtClaims: S.optional(__S(4581, __c143, 5)),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1AuthConfigOauth2JwtBearer" });
     case 7:
@@ -12780,8 +12804,8 @@ function __c142(j: number): any {
         S.Struct({
           username: S.optional(S.String),
           certType: S.optional(S.String),
-          sshClientCertPass: S.optional(__S(4545, __c142, 1)),
-          sshClientCert: S.optional(__S(4545, __c142, 1)),
+          sshClientCertPass: S.optional(__S(4577, __c143, 1)),
+          sshClientCert: S.optional(__S(4577, __c143, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1AuthConfigSshPublicKey" });
     case 8:
@@ -12796,19 +12820,19 @@ function __c142(j: number): any {
         S.Struct({
           key: S.optional(S.String),
           stringValue: S.optional(S.String),
-          intValue: S.optional(S.String),
-          encryptionKeyValue: S.optional(__S(4552, __c142, 8)),
-          secretValue: S.optional(__S(4545, __c142, 1)),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
+          encryptionKeyValue: S.optional(__S(4584, __c143, 8)),
+          secretValue: S.optional(__S(4577, __c143, 1)),
           boolValue: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1ConfigVariable" });
     case 10:
-      return S.Array(__S(4553, __c142, 9));
+      return S.Array(__S(4585, __c143, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           authCode: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          scopes: S.optional(__S(4256, __c133, 0)),
+          scopes: S.optional(__S(4288, __c134, 0)),
           redirectUri: S.optional(S.String),
         }),
       ).annotate({
@@ -12818,13 +12842,13 @@ function __c142(j: number): any {
       return S.suspend(() =>
         S.Struct({
           authType: S.optional(S.String),
-          userPassword: S.optional(__S(4546, __c142, 2)),
-          oauth2ClientCredentials: S.optional(__S(4547, __c142, 3)),
-          oauth2AuthCodeFlow: S.optional(__S(4548, __c142, 4)),
-          oauth2JwtBearer: S.optional(__S(4550, __c142, 6)),
-          sshPublicKey: S.optional(__S(4551, __c142, 7)),
-          additionalVariables: S.optional(__S(4554, __c142, 10)),
-          oauth2AuthCodeFlowGoogleManaged: S.optional(__S(4555, __c142, 11)),
+          userPassword: S.optional(__S(4578, __c143, 2)),
+          oauth2ClientCredentials: S.optional(__S(4579, __c143, 3)),
+          oauth2AuthCodeFlow: S.optional(__S(4580, __c143, 4)),
+          oauth2JwtBearer: S.optional(__S(4582, __c143, 6)),
+          sshPublicKey: S.optional(__S(4583, __c143, 7)),
+          additionalVariables: S.optional(__S(4586, __c143, 10)),
+          oauth2AuthCodeFlowGoogleManaged: S.optional(__S(4587, __c143, 11)),
           authKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1AuthConfig" });
@@ -12832,16 +12856,16 @@ function __c142(j: number): any {
       return S.suspend(() =>
         S.Struct({
           duration: S.optional(S.String),
-          quotaLimit: S.optional(S.String),
+          quotaLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1TrafficShapingConfig" });
     case 14:
-      return S.Array(__S(4557, __c142, 13));
+      return S.Array(__S(4589, __c143, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          cpuUtilizationThreshold: S.optional(S.String),
-          memoryUtilizationThreshold: S.optional(S.String),
+          cpuUtilizationThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryUtilizationThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1HPAConfig" });
     case 16:
@@ -12862,15 +12886,15 @@ function __c142(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tlsMigrationState: S.optional(S.String),
-          hpaConfig: S.optional(__S(4559, __c142, 15)),
-          connectionRatelimitWindowSeconds: S.optional(S.String),
-          ratelimitThreshold: S.optional(S.String),
-          resourceRequests: S.optional(__S(4560, __c142, 16)),
+          hpaConfig: S.optional(__S(4591, __c143, 15)),
+          connectionRatelimitWindowSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
+          ratelimitThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
+          resourceRequests: S.optional(__S(4592, __c143, 16)),
           sharedDeployment: S.optional(S.String),
           maxInstanceRequestConcurrency: S.optional(S.Number),
-          resourceLimits: S.optional(__S(4561, __c142, 17)),
+          resourceLimits: S.optional(__S(4593, __c143, 17)),
           deploymentModelMigrationState: S.optional(S.String),
-          internalclientRatelimitThreshold: S.optional(S.String),
+          internalclientRatelimitThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
           deploymentModel: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1ConnectorVersionInfraConfig" });
@@ -12885,51 +12909,51 @@ function __c142(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createTime: S.optional(S.String),
-          eventTypes: S.optional(__S(4256, __c133, 0)),
+          eventTypes: S.optional(__S(4288, __c134, 0)),
           id: S.optional(S.String),
-          additionalVariables: S.optional(__S(4554, __c142, 10)),
+          additionalVariables: S.optional(__S(4586, __c143, 10)),
           nextRefreshTime: S.optional(S.String),
-          eventSubscriptions: S.optional(__S(4256, __c133, 0)),
+          eventSubscriptions: S.optional(__S(4288, __c134, 0)),
           updateTime: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1EventingRuntimeDataWebhookData" });
     case 21:
-      return S.Array(__S(4564, __c142, 20));
+      return S.Array(__S(4596, __c143, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          webhookData: S.optional(__S(4565, __c142, 21)),
+          webhookData: S.optional(__S(4597, __c143, 21)),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1EventingRuntimeDataWebhookSubscriptions" });
     case 23:
       return S.suspend(() =>
         S.Struct({
           eventsListenerPscSa: S.optional(S.String),
-          status: S.optional(__S(4563, __c142, 19)),
+          status: S.optional(__S(4595, __c143, 19)),
           eventsListenerEndpoint: S.optional(S.String),
-          webhookData: S.optional(__S(4564, __c142, 20)),
-          webhookSubscriptions: S.optional(__S(4566, __c142, 22)),
+          webhookData: S.optional(__S(4596, __c143, 20)),
+          webhookSubscriptions: S.optional(__S(4598, __c143, 22)),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1EventingRuntimeData" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          listValues: S.optional(__S(4256, __c133, 0)),
+          listValues: S.optional(__S(4288, __c134, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1AdminFiltersStringListValues" });
     case 25:
       return S.suspend(() =>
         S.Struct({
           stringValue: S.optional(S.String),
-          intValue: S.optional(S.String),
-          stringListValues: S.optional(__S(4568, __c142, 24)),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
+          stringListValues: S.optional(__S(4600, __c143, 24)),
           filterType: S.optional(S.String),
           filterKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1AdminFilters" });
     case 26:
-      return S.Array(__S(4569, __c142, 25));
+      return S.Array(__S(4601, __c143, 25));
     case 27:
       return S.suspend(() =>
         S.Struct({
@@ -12940,15 +12964,15 @@ function __c142(j: number): any {
     case 28:
       return S.suspend(() =>
         S.Struct({
-          clientPrivateKey: S.optional(__S(4545, __c142, 1)),
+          clientPrivateKey: S.optional(__S(4577, __c143, 1)),
           useSsl: S.optional(S.Boolean),
           clientCertType: S.optional(S.String),
           type: S.optional(S.String),
-          clientPrivateKeyPass: S.optional(__S(4545, __c142, 1)),
-          clientCertificate: S.optional(__S(4545, __c142, 1)),
-          privateServerCertificate: S.optional(__S(4545, __c142, 1)),
+          clientPrivateKeyPass: S.optional(__S(4577, __c143, 1)),
+          clientCertificate: S.optional(__S(4577, __c143, 1)),
+          privateServerCertificate: S.optional(__S(4577, __c143, 1)),
           trustModel: S.optional(S.String),
-          additionalVariables: S.optional(__S(4554, __c142, 10)),
+          additionalVariables: S.optional(__S(4586, __c143, 10)),
           serverCertType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1SslConfig" });
@@ -12961,17 +12985,17 @@ function __c142(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1Destination" });
     case 30:
-      return S.Array(__S(4573, __c142, 29));
+      return S.Array(__S(4605, __c143, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          destinations: S.optional(__S(4574, __c142, 30)),
+          destinations: S.optional(__S(4606, __c143, 30)),
           key: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1DestinationConfig" });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12990,18 +13014,18 @@ function __c143(j: number): any {
       return S.suspend(() =>
         S.Struct({
           eventsListenerIngressEndpoint: S.optional(S.String),
-          allowedEventTypes: S.optional(__S(4256, __c133, 0)),
-          privateConnectivityAllowlistedProjects: S.optional(__S(4256, __c133, 0)),
-          additionalVariables: S.optional(__S(4554, __c142, 10)),
-          proxyDestinationConfig: S.optional(__S(4575, __c142, 31)),
-          deadLetterConfig: S.optional(__S(4576, __c143, 0)),
+          allowedEventTypes: S.optional(__S(4288, __c134, 0)),
+          privateConnectivityAllowlistedProjects: S.optional(__S(4288, __c134, 0)),
+          additionalVariables: S.optional(__S(4586, __c143, 10)),
+          proxyDestinationConfig: S.optional(__S(4607, __c143, 31)),
+          deadLetterConfig: S.optional(__S(4608, __c144, 0)),
           privateConnectivityEnabled: S.optional(S.Boolean),
           enrichmentEnabled: S.optional(S.Boolean),
-          enrichmentConfig: S.optional(__S(4577, __c143, 1)),
-          listenerAuthConfig: S.optional(__S(4556, __c142, 12)),
-          sslConfig: S.optional(__S(4572, __c142, 28)),
-          registrationDestinationConfig: S.optional(__S(4575, __c142, 31)),
-          authConfig: S.optional(__S(4556, __c142, 12)),
+          enrichmentConfig: S.optional(__S(4609, __c144, 1)),
+          listenerAuthConfig: S.optional(__S(4588, __c143, 12)),
+          sslConfig: S.optional(__S(4604, __c143, 28)),
+          registrationDestinationConfig: S.optional(__S(4607, __c143, 31)),
+          authConfig: S.optional(__S(4588, __c143, 12)),
           globalEventFilter: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1EventingConfig" });
@@ -13034,60 +13058,60 @@ function __c143(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1NodeConfig" });
     case 7:
-      return S.Array(__S(4575, __c142, 31));
+      return S.Array(__S(4607, __c143, 31));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          authConfig: S.optional(__S(4556, __c142, 12)),
-          trafficShapingConfigs: S.optional(__S(4558, __c142, 14)),
-          configVariables: S.optional(__S(4554, __c142, 10)),
-          connectorVersionInfraConfig: S.optional(__S(4562, __c142, 18)),
-          euaOauthAuthConfig: S.optional(__S(4556, __c142, 12)),
-          eventingRuntimeData: S.optional(__S(4567, __c142, 23)),
+          authConfig: S.optional(__S(4588, __c143, 12)),
+          trafficShapingConfigs: S.optional(__S(4590, __c143, 14)),
+          configVariables: S.optional(__S(4586, __c143, 10)),
+          connectorVersionInfraConfig: S.optional(__S(4594, __c143, 18)),
+          euaOauthAuthConfig: S.optional(__S(4588, __c143, 12)),
+          eventingRuntimeData: S.optional(__S(4599, __c143, 23)),
           createTime: S.optional(S.String),
           serviceAccount: S.optional(S.String),
-          adminFilters: S.optional(__S(4570, __c142, 26)),
+          adminFilters: S.optional(__S(4602, __c143, 26)),
           tlsServiceDirectory: S.optional(S.String),
-          logConfig: S.optional(__S(4571, __c142, 27)),
+          logConfig: S.optional(__S(4603, __c143, 27)),
           asyncOperationsEnabled: S.optional(S.Boolean),
           authOverrideEnabled: S.optional(S.Boolean),
           eventingEnablementType: S.optional(S.String),
-          sslConfig: S.optional(__S(4572, __c142, 28)),
-          eventingConfig: S.optional(__S(4578, __c143, 2)),
+          sslConfig: S.optional(__S(4604, __c143, 28)),
+          eventingConfig: S.optional(__S(4610, __c144, 2)),
           host: S.optional(S.String),
           connectorVersionLaunchStage: S.optional(S.String),
-          billingConfig: S.optional(__S(4579, __c143, 3)),
+          billingConfig: S.optional(__S(4611, __c144, 3)),
           fallbackOnAdminCredentials: S.optional(S.Boolean),
           subscriptionType: S.optional(S.String),
           envoyImageLocation: S.optional(S.String),
           name: S.optional(S.String),
-          connectionRevision: S.optional(S.String),
+          connectionRevision: S.optional(S.BigInt.pipe(T.BigIntString())),
           isTrustedTester: S.optional(S.Boolean),
-          status: S.optional(__S(4580, __c143, 4)),
+          status: S.optional(__S(4612, __c144, 4)),
           connectorVersion: S.optional(S.String),
-          lockConfig: S.optional(__S(4581, __c143, 5)),
+          lockConfig: S.optional(__S(4613, __c144, 5)),
           serviceDirectory: S.optional(S.String),
           updateTime: S.optional(S.String),
           labels: S.optional(__S(64, __c2, 0)),
           imageLocation: S.optional(S.String),
           suspended: S.optional(S.Boolean),
-          nodeConfig: S.optional(__S(4582, __c143, 6)),
-          destinationConfigs: S.optional(__S(4583, __c143, 7)),
+          nodeConfig: S.optional(__S(4614, __c144, 6)),
+          destinationConfigs: S.optional(__S(4615, __c144, 7)),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudConnectorsV1Connection" });
     case 9:
-      return S.Array(__S(4584, __c143, 8));
+      return S.Array(__S(4616, __c144, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          connections: S.optional(__S(4585, __c143, 9)),
+          connections: S.optional(__S(4617, __c144, 9)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaListConnectionsResponse" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13114,17 +13138,17 @@ function __c144(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaRuntimeActionSchema" });
     case 2:
-      return S.Array(__S(4609, __c144, 1));
+      return S.Array(__S(4641, __c145, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          runtimeActionSchemas: S.optional(__S(4610, __c144, 2)),
+          runtimeActionSchemas: S.optional(__S(4642, __c145, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaListRuntimeActionSchemasResponse" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13151,17 +13175,17 @@ function __c145(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaRuntimeEntitySchema" });
     case 2:
-      return S.Array(__S(4641, __c145, 1));
+      return S.Array(__S(4673, __c146, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          runtimeEntitySchemas: S.optional(__S(4642, __c145, 2)),
+          runtimeEntitySchemas: S.optional(__S(4674, __c146, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaListRuntimeEntitySchemasResponse" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13182,7 +13206,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsIntegrationsRequest" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13197,36 +13221,36 @@ function __c147(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaIntegration" });
     case 1:
-      return S.Array(__S(4704, __c147, 0));
+      return S.Array(__S(4736, __c148, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          integrations: S.optional(__S(4705, __c147, 1)),
+          integrations: S.optional(__S(4737, __c148, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaListIntegrationsResponse" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           readMask: S.optional(S.String.pipe(T.Query())),
-          "filterParams.startTime": S.optional(S.String.pipe(T.Query())),
-          "filterParams.endTime": S.optional(S.String.pipe(T.Query())),
+          "filterParams.startTime": S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          "filterParams.endTime": S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           snapshotMetadataWithoutParams: S.optional(S.Boolean.pipe(T.Query())),
           "filterParams.workflowName": S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           "filterParams.parameterKey": S.optional(S.String.pipe(T.Query())),
           truncateParams: S.optional(S.Boolean.pipe(T.Query())),
-          "filterParams.taskStatuses": S.optional(__S(4256, __c133, 0).pipe(T.Query())),
+          "filterParams.taskStatuses": S.optional(__S(4288, __c134, 0).pipe(T.Query())),
           "filterParams.parameterPairValue": S.optional(S.String.pipe(T.Query())),
           "filterParams.parameterPairKey": S.optional(S.String.pipe(T.Query())),
           "filterParams.executionId": S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          "filterParams.eventStatuses": S.optional(__S(4256, __c133, 0).pipe(T.Query())),
+          "filterParams.eventStatuses": S.optional(__S(4288, __c134, 0).pipe(T.Query())),
           "filterParams.customFilter": S.optional(S.String.pipe(T.Query())),
           refreshAcl: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -13244,14 +13268,14 @@ function __c148(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsIntegrationsExecutionsRequest" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           originalExecutionInfoId: S.optional(S.String),
           replayMode: S.optional(S.String),
-          replayedExecutionInfoIds: S.optional(__S(4256, __c133, 0)),
+          replayedExecutionInfoIds: S.optional(__S(4288, __c134, 0)),
           replayReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoEventExecutionInfoReplayInfo" });
@@ -13265,13 +13289,13 @@ function __c149(j: number): any {
       return S.suspend(() =>
         S.Struct({
           errorMessage: S.optional(S.String),
-          errorCode: S.optional(__S(4769, __c149, 1)),
+          errorCode: S.optional(__S(4801, __c150, 1)),
           severity: S.optional(S.String),
           taskNumber: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoErrorDetail" });
     case 3:
-      return S.Array(__S(4770, __c149, 2));
+      return S.Array(__S(4802, __c150, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -13282,75 +13306,75 @@ function __c149(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          taskExecutionDetails: S.optional(__S(3628, __c113, 12)),
+          taskExecutionDetails: S.optional(__S(3662, __c114, 14)),
           eventParams: S.optional(__S(224, __c7, 0)),
           diffParams: S.optional(__S(224, __c7, 0)),
           eventExecutionInfoId: S.optional(S.String),
           checkpointTaskNumber: S.optional(S.String),
           taskName: S.optional(S.String),
-          eventExecutionSnapshotMetadata: S.optional(__S(3626, __c113, 10)),
-          snapshotTime: S.optional(S.String),
-          conditionResults: S.optional(__S(3625, __c113, 9)),
+          eventExecutionSnapshotMetadata: S.optional(__S(3658, __c114, 10)),
+          snapshotTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          conditionResults: S.optional(__S(3657, __c114, 9)),
           eventExecutionSnapshotId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoEventExecutionSnapshot" });
     case 6:
-      return S.Array(__S(4773, __c149, 5));
+      return S.Array(__S(4805, __c150, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          nextExecutionTime: S.optional(S.String),
-          eventExecutionSnapshotsSize: S.optional(S.String),
+          nextExecutionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          eventExecutionSnapshotsSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           ryeLockUnheldCount: S.optional(S.Number),
           cancelReason: S.optional(S.String),
           logFilePath: S.optional(S.String),
           networkAddress: S.optional(S.String),
           eventRetriesFromBeginningCount: S.optional(S.Number),
-          eventAttemptStats: S.optional(__S(3617, __c113, 1)),
+          eventAttemptStats: S.optional(__S(3660, __c114, 12)),
           eventExecutionState: S.optional(S.String),
-          eventExecutionSnapshot: S.optional(__S(4774, __c149, 6)),
+          eventExecutionSnapshot: S.optional(__S(4806, __c150, 6)),
         }),
       ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoEventExecutionDetails" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          workflowRetryBackoffIntervalSeconds: S.optional(S.String),
+          createTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          workflowRetryBackoffIntervalSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           requestId: S.optional(S.String),
-          lastModifiedTime: S.optional(S.String),
+          lastModifiedTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           cloudLoggingDetails: S.optional(__S(288, __c9, 0)),
           triggerId: S.optional(S.String),
           eventExecutionInfoId: S.optional(S.String),
           integrationVersionUserLabel: S.optional(S.String),
           postMethod: S.optional(S.String),
-          replayInfo: S.optional(__S(4768, __c149, 0)),
+          replayInfo: S.optional(__S(4800, __c150, 0)),
           responseParams: S.optional(__S(224, __c7, 0)),
-          snapshotNumber: S.optional(S.String),
+          snapshotNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           workflowId: S.optional(S.String),
           product: S.optional(S.String),
           clientId: S.optional(S.String),
           requestParams: S.optional(__S(224, __c7, 0)),
-          errorCode: S.optional(__S(4769, __c149, 1)),
-          errors: S.optional(__S(4771, __c149, 3)),
-          executionTraceInfo: S.optional(__S(4772, __c149, 4)),
+          errorCode: S.optional(__S(4801, __c150, 1)),
+          errors: S.optional(__S(4803, __c150, 3)),
+          executionTraceInfo: S.optional(__S(4804, __c150, 4)),
           tenant: S.optional(S.String),
           workflowName: S.optional(S.String),
-          eventExecutionDetails: S.optional(__S(4775, __c149, 7)),
+          eventExecutionDetails: S.optional(__S(4807, __c150, 7)),
         }),
       ).annotate({ identifier: "EnterpriseCrmFrontendsEventbusProtoEventExecutionInfo" });
     case 9:
-      return S.Array(__S(4776, __c149, 8));
+      return S.Array(__S(4808, __c150, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          executions: S.optional(__S(3633, __c113, 17)),
+          executions: S.optional(__S(3667, __c114, 19)),
           nextPageToken: S.optional(S.String),
-          executionInfos: S.optional(__S(4777, __c149, 9)),
+          executionInfos: S.optional(__S(4809, __c150, 9)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaListExecutionsResponse" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13371,20 +13395,20 @@ function __c150(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsIntegrationsExecutionsSuspensionsRequest" });
   }
 }
-function __c151(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4880, __c152, 16));
+      return S.Array(__S(4912, __c153, 16));
     case 1:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          suspensions: S.optional(__S(4832, __c151, 0)),
+          suspensions: S.optional(__S(4864, __c152, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaListSuspensionsResponse" });
   }
 }
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13397,15 +13421,15 @@ function __c152(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          emailAddresses: S.optional(__S(4256, __c133, 0)),
-          expiration: S.optional(__S(4864, __c152, 0)),
+          emailAddresses: S.optional(__S(4288, __c134, 0)),
+          expiration: S.optional(__S(4896, __c153, 0)),
           customMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaSuspensionApprovalConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          gaiaId: S.optional(S.String),
+          gaiaId: S.optional(S.BigInt.pipe(T.BigIntString())),
           emailAddress: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoSuspensionAuthPermissionsGaiaIdentity" });
@@ -13413,19 +13437,19 @@ function __c152(j: number): any {
       return S.suspend(() =>
         S.Struct({
           loasRole: S.optional(S.String),
-          gaiaIdentity: S.optional(__S(4866, __c152, 2)),
+          gaiaIdentity: S.optional(__S(4898, __c153, 2)),
           mdbGroup: S.optional(S.String),
-          googleGroup: S.optional(__S(4866, __c152, 2)),
+          googleGroup: S.optional(__S(4898, __c153, 2)),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoSuspensionAuthPermissions" });
     case 4:
-      return S.Array(__S(4867, __c152, 3));
+      return S.Array(__S(4899, __c153, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           title: S.optional(S.String),
-          componentId: S.optional(S.String),
-          templateId: S.optional(S.String),
+          componentId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          templateId: S.optional(S.BigInt.pipe(T.BigIntString())),
           assigneeEmailAddress: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoBuganizerNotification" });
@@ -13437,12 +13461,12 @@ function __c152(j: number): any {
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoToken" });
     case 7:
-      return S.Array(__S(4870, __c152, 6));
+      return S.Array(__S(4902, __c153, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          tokens: S.optional(__S(4871, __c152, 7)),
+          tokens: S.optional(__S(4903, __c153, 7)),
           email: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoAddress" });
@@ -13453,7 +13477,7 @@ function __c152(j: number): any {
           testMode: S.optional(S.Boolean),
           ignoreErrorIfNoActiveWorkflow: S.optional(S.Boolean),
           resourceName: S.optional(S.String),
-          scheduledTime: S.optional(S.String),
+          scheduledTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           workflowName: S.optional(S.String),
           triggerId: S.optional(S.String),
           workflowId: S.optional(S.String),
@@ -13467,22 +13491,22 @@ function __c152(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          postToQueueWithTriggerIdRequest: S.optional(__S(4873, __c152, 9)),
+          postToQueueWithTriggerIdRequest: S.optional(__S(4905, __c153, 9)),
           suspensionInfoEventParameterKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoCustomSuspensionRequest" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          buganizerNotification: S.optional(__S(4869, __c152, 5)),
-          emailAddress: S.optional(__S(4872, __c152, 8)),
+          buganizerNotification: S.optional(__S(4901, __c153, 5)),
+          emailAddress: S.optional(__S(4904, __c153, 8)),
           pubsubTopic: S.optional(S.String),
-          request: S.optional(__S(4874, __c152, 10)),
+          request: S.optional(__S(4906, __c153, 10)),
           escalatorQueue: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoNotification" });
     case 12:
-      return S.Array(__S(4875, __c152, 11));
+      return S.Array(__S(4907, __c153, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -13494,10 +13518,10 @@ function __c152(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          whoMayResolve: S.optional(__S(4868, __c152, 4)),
-          notifications: S.optional(__S(4876, __c152, 12)),
+          whoMayResolve: S.optional(__S(4900, __c153, 4)),
+          notifications: S.optional(__S(4908, __c153, 12)),
           customMessage: S.optional(S.String),
-          suspensionExpiration: S.optional(__S(4877, __c152, 13)),
+          suspensionExpiration: S.optional(__S(4909, __c153, 13)),
         }),
       ).annotate({ identifier: "EnterpriseCrmEventbusProtoSuspensionConfig" });
     case 15:
@@ -13511,20 +13535,20 @@ function __c152(j: number): any {
       return S.suspend(() =>
         S.Struct({
           state: S.optional(S.String),
-          approvalConfig: S.optional(__S(4865, __c152, 1)),
+          approvalConfig: S.optional(__S(4897, __c153, 1)),
           taskId: S.optional(S.String),
           eventExecutionInfoId: S.optional(S.String),
-          suspensionConfig: S.optional(__S(4878, __c152, 14)),
+          suspensionConfig: S.optional(__S(4910, __c153, 14)),
           createTime: S.optional(S.String),
           lastModifyTime: S.optional(S.String),
           integration: S.optional(S.String),
           name: S.optional(S.String),
-          audit: S.optional(__S(4879, __c152, 15)),
+          audit: S.optional(__S(4911, __c153, 15)),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaSuspension" });
   }
 }
-function __c153(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13546,24 +13570,24 @@ function __c153(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsIntegrationsVersionsRequest" });
   }
 }
-function __c154(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          integrationVersions: S.optional(__S(4096, __c128, 0)),
+          integrationVersions: S.optional(__S(4128, __c129, 0)),
           noPermission: S.optional(S.Boolean),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaListIntegrationVersionsResponse" });
   }
 }
-function __c155(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4993, __c156, 1),
+          __S(5025, __c157, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -13578,7 +13602,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsCertificatesRequest" });
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13594,7 +13618,7 @@ function __c156(j: number): any {
           credentialId: S.optional(S.String),
           validStartTime: S.optional(S.String),
           name: S.optional(S.String),
-          rawCertificate: S.optional(__S(4992, __c156, 0)),
+          rawCertificate: S.optional(__S(5024, __c157, 0)),
           displayName: S.optional(S.String),
           requestorId: S.optional(S.String),
           validEndTime: S.optional(S.String),
@@ -13604,7 +13628,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaCertificate" });
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13625,17 +13649,17 @@ function __c157(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsIntegrationsVersionsTestCasesRequest" });
     case 1:
-      return S.Array(__S(805, __c25, 5));
+      return S.Array(__S(837, __c26, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          testCases: S.optional(__S(5025, __c157, 1)),
+          testCases: S.optional(__S(5057, __c158, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaListTestCasesResponse" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13656,7 +13680,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsProductsAuthConfigsRequest" });
   }
 }
-function __c159(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13677,7 +13701,7 @@ function __c159(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsProductsCertificatesRequest" });
   }
 }
-function __c160(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13698,7 +13722,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsProductsIntegrationsRequest" });
   }
 }
-function __c161(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13706,25 +13730,25 @@ function __c161(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           refreshAcl: S.optional(S.Boolean.pipe(T.Query())),
           "filterParams.customFilter": S.optional(S.String.pipe(T.Query())),
-          "filterParams.eventStatuses": S.optional(__S(4256, __c133, 0).pipe(T.Query())),
+          "filterParams.eventStatuses": S.optional(__S(4288, __c134, 0).pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           snapshotMetadataWithoutParams: S.optional(S.Boolean.pipe(T.Query())),
           "filterParams.parameterType": S.optional(S.String.pipe(T.Query())),
           "filterParams.executionId": S.optional(S.String.pipe(T.Query())),
           readMask: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          "filterParams.endTime": S.optional(S.String.pipe(T.Query())),
+          "filterParams.endTime": S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           "filterParams.workflowName": S.optional(S.String.pipe(T.Query())),
           "filterParams.parameterValue": S.optional(S.String.pipe(T.Query())),
           truncateParams: S.optional(S.Boolean.pipe(T.Query())),
-          "filterParams.startTime": S.optional(S.String.pipe(T.Query())),
+          "filterParams.startTime": S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           "filterParams.parameterPairKey": S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           "filterParams.parameterKey": S.optional(S.String.pipe(T.Query())),
           "filterParams.parameterPairValue": S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          "filterParams.taskStatuses": S.optional(__S(4256, __c133, 0).pipe(T.Query())),
+          "filterParams.taskStatuses": S.optional(__S(4288, __c134, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13735,7 +13759,7 @@ function __c161(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsProductsIntegrationsExecutionsRequest" });
   }
 }
-function __c162(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13758,7 +13782,7 @@ function __c162(j: number): any {
       });
   }
 }
-function __c163(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13780,7 +13804,7 @@ function __c163(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsProductsIntegrationsVersionsRequest" });
   }
 }
-function __c164(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13801,20 +13825,20 @@ function __c164(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsProductsSfdcInstancesRequest" });
   }
 }
-function __c165(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1920, __c60, 0));
+      return S.Array(__S(1952, __c61, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sfdcInstances: S.optional(__S(5280, __c165, 0)),
+          sfdcInstances: S.optional(__S(5312, __c166, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaListSfdcInstancesResponse" });
   }
 }
-function __c166(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13835,20 +13859,20 @@ function __c166(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsProductsSfdcInstancesSfdcChannelsRequest" });
   }
 }
-function __c167(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1984, __c62, 0));
+      return S.Array(__S(2016, __c63, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sfdcChannels: S.optional(__S(5344, __c167, 0)),
+          sfdcChannels: S.optional(__S(5376, __c168, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaListSfdcChannelsResponse" });
   }
 }
-function __c168(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13869,12 +13893,12 @@ function __c168(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsSfdcInstancesRequest" });
   }
 }
-function __c169(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5440, __c170, 0),
+          __S(5472, __c171, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -13889,7 +13913,7 @@ function __c169(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsCloudFunctionsRequest" });
   }
 }
-function __c170(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13908,7 +13932,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaCreateCloudFunctionResponse" });
   }
 }
-function __c171(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13929,7 +13953,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsSfdcInstancesSfdcChannelsRequest" });
   }
 }
-function __c172(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13951,25 +13975,25 @@ function __c172(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsTemplatesRequest" });
   }
 }
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2149, __c67, 5));
+      return S.Array(__S(2181, __c68, 5));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          templates: S.optional(__S(5536, __c173, 0)),
+          templates: S.optional(__S(5568, __c174, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudIntegrationsV1alphaListTemplatesResponse" });
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4366, __c136, 14),
+          __S(4398, __c137, 14),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             "clientCertificate.sslCertificate": S.optional(S.String.pipe(T.Query())),
@@ -13992,12 +14016,12 @@ function __c174(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsAuthConfigsRequest" });
   }
 }
-function __c175(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4993, __c156, 1),
+          __S(5025, __c157, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -14013,12 +14037,12 @@ function __c175(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsCertificatesRequest" });
   }
 }
-function __c176(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(383, __c11, 31),
+          __S(384, __c12, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -14034,12 +14058,12 @@ function __c176(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsIntegrationsVersionsRequest" });
   }
 }
-function __c177(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(805, __c25, 5),
+          __S(837, __c26, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -14055,12 +14079,12 @@ function __c177(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsIntegrationsVersionsTestCasesRequest" });
   }
 }
-function __c178(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4366, __c136, 14),
+          __S(4398, __c137, 14),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             "clientCertificate.passphrase": S.optional(
@@ -14083,12 +14107,12 @@ function __c178(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsProductsAuthConfigsRequest" });
   }
 }
-function __c179(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4993, __c156, 1),
+          __S(5025, __c157, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -14104,12 +14128,12 @@ function __c179(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsProductsCertificatesRequest" });
   }
 }
-function __c180(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(383, __c11, 31),
+          __S(384, __c12, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -14125,12 +14149,12 @@ function __c180(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsProductsIntegrationsVersionsRequest" });
   }
 }
-function __c181(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1920, __c60, 0),
+          __S(1952, __c61, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
