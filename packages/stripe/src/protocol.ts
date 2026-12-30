@@ -23,7 +23,7 @@
  *             `{ error: { type, code, message, ... } }` envelope and dispatch
  *             by matcher classes first (`matchTypedError`, e.g.
  *             ProductHasPrices, IdempotencyKeyInUse), then HTTP 429 ->
- *             TooManyRequests whatever its type, then `error.type`
+ *             TooManyRequests whatever its body, then `error.type`
  *             (card_error -> CardError, idempotency_error ->
  *             IdempotencyError, invalid_request_error ->
  *             InvalidRequestError, api_error -> ApiError), then the
@@ -205,7 +205,7 @@ const stripeErrorMessage = (errorBody: unknown): string | undefined => {
  *
  * Stripe dispatches errors by:
  * 1. Matcher classes (`matchTypedError`) -- see decode
- * 2. HTTP 429, whatever its `error.type`
+ * 2. HTTP 429, whatever its body
  * 3. The `error.type` field (card_error, idempotency_error,
  *    invalid_request_error, api_error)
  * 4. HTTP status code (402/424 Stripe-specific, then core's class for the
@@ -221,6 +221,16 @@ const matchStripeError = (
   headers: Record<string, string | undefined>,
 ): DeclaredError | InternalServerError | UnknownStripeError => {
   const err = stripeErrorEnvelope(errorBody);
+  if (status === 429) {
+    const throttled = declaredError(errors, TooManyRequests, {
+      message: str(err?.message) ?? `HTTP ${status}`,
+      body: errorBody,
+      headers: headers as Record<string, string>,
+      retryAfter: parseRetryAfterForStatus(status, headers),
+    });
+    if (throttled !== undefined) return throttled;
+  }
+
   // v0 parity: an unparseable envelope (no `error.type` string) is an
   // UnknownStripeError carrying the raw body.
   if (!err || typeof err.type !== "string") {
@@ -241,18 +251,6 @@ const matchStripeError = (
     doc_url: str(err.doc_url),
     request_log_url: str(err.request_log_url),
   };
-
-  // Throttling goes by the status, as in Stripe's own clients: a 429 is worth
-  // a retry whatever its type. The body tells a rate limit from a lock timeout.
-  if (status === 429) {
-    const throttled = declaredError(errors, TooManyRequests, {
-      message: common.message ?? "",
-      body: errorBody,
-      headers,
-      retryAfter: parseRetryAfterForStatus(status, headers),
-    });
-    if (throttled !== undefined) return throttled;
-  }
 
   // Match by Stripe error type first for richer error info.
   const byType = ((): DeclaredError | undefined => {

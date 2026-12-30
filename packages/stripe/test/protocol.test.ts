@@ -436,6 +436,16 @@ describe("Error envelope decoding", () => {
     expect(error).toMatchObject({ message: "m", body });
   });
 
+  test.each([
+    ["no error.type", JSON.stringify(envelope({ code: "rate_limit", message: "m" })), "m"],
+    ["an HTML body", "<html>slow down</html>", "HTTP 429"],
+    ["an empty body", "", "HTTP 429"],
+  ])("a 429 with %s is TooManyRequests", async (_, body, message) => {
+    const error = await runError(call(), () => new Response(body, { status: 429 }));
+    expect(error).toBeInstanceOf(TooManyRequests);
+    expect(error).toMatchObject({ message });
+  });
+
   test("an unmapped 5xx is InternalServerError", async () => {
     const error = await runError(call(), () =>
       json(envelope({ type: "other_error", message: "proxy" }), 520),
