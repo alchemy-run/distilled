@@ -429,6 +429,13 @@ describe("Error envelope decoding", () => {
     expect(notFound).toBeInstanceOf(NotFound);
   });
 
+  test("a 429 is TooManyRequests even when its type is invalid_request_error", async () => {
+    const body = envelope({ type: "invalid_request_error", code: "lock_timeout", message: "m" });
+    const error = await runError(call(), () => json(body, 429));
+    expect(error).toBeInstanceOf(TooManyRequests);
+    expect(error).toMatchObject({ message: "m", body });
+  });
+
   test("an unmapped 5xx is InternalServerError", async () => {
     const error = await runError(call(), () =>
       json(envelope({ type: "other_error", message: "proxy" }), 520),

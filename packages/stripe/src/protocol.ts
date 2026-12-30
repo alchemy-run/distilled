@@ -21,9 +21,11 @@
  *   response: 2xx JSON is the payload (no envelope) -> wire->TS key mapping ->
  *             Redacted wrapping of sensitive members; failures parse the
  *             `{ error: { type, code, message, ... } }` envelope and dispatch
- *             by per-op matcher classes first (`matchTypedError`, e.g.
- *             ProductHasPrices), then `error.type` (card_error -> CardError,
- *             idempotency_error -> IdempotencyError, invalid_request_error ->
+ *             by matcher classes first (`matchTypedError`, e.g.
+ *             ProductHasPrices, IdempotencyKeyInUse), then HTTP 429 ->
+ *             TooManyRequests whatever its type, then `error.type`
+ *             (card_error -> CardError, idempotency_error ->
+ *             IdempotencyError, invalid_request_error ->
  *             InvalidRequestError, api_error -> ApiError), then the
  *             Stripe-specific status map (402 -> PaymentError, 424 ->
  *             ExternalDependencyFailed), then core's HTTP status map (with
@@ -79,6 +81,7 @@ import {
   STRIPE_HTTP_STATUS_MAP,
   StripeParseError,
   type StripeServiceError,
+  TooManyRequests,
   UnknownStripeError,
 } from "./errors.ts";
 
@@ -201,13 +204,14 @@ const stripeErrorMessage = (errorBody: unknown): string | undefined => {
  * Match a Stripe API error response to the appropriate error class.
  *
  * Stripe dispatches errors by:
- * 1. Per-operation matcher classes (`matchTypedError`) -- see decode
- * 2. The `error.type` field (card_error, idempotency_error,
+ * 1. Matcher classes (`matchTypedError`) -- see decode
+ * 2. HTTP 429, whatever its `error.type`
+ * 3. The `error.type` field (card_error, idempotency_error,
  *    invalid_request_error, api_error)
- * 3. HTTP status code (402/424 Stripe-specific, then core's class for the
+ * 4. HTTP status code (402/424 Stripe-specific, then core's class for the
  *    status)
  *
- * Steps 2 and 3 build a class of the service's errors, taken from `errors`
+ * Steps 2 to 4 build a class of the service's errors, taken from `errors`
  * (the classes the operation lists).
  */
 const matchStripeError = (
@@ -237,6 +241,18 @@ const matchStripeError = (
     doc_url: str(err.doc_url),
     request_log_url: str(err.request_log_url),
   };
+
+  // Throttling goes by the status, as in Stripe's own clients: a 429 is worth
+  // a retry whatever its type. The body tells a rate limit from a lock timeout.
+  if (status === 429) {
+    const throttled = declaredError(errors, TooManyRequests, {
+      message: common.message ?? "",
+      body: errorBody,
+      headers,
+      retryAfter: parseRetryAfterForStatus(status, headers),
+    });
+    if (throttled !== undefined) return throttled;
+  }
 
   // Match by Stripe error type first for richer error info.
   const byType = ((): DeclaredError | undefined => {
