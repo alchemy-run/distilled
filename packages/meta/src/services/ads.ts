@@ -3969,6 +3969,7 @@ export interface AdCreative {
   category_media_source?: string | undefined;
   collaborative_ads_lsb_image_bank_id?: string | undefined;
   contextual_multi_ads?: AdCreativeContextualMultiAds | undefined;
+  creative_id?: string | undefined;
   creative_sourcing_spec?: AdCreativeSourcingSpec | undefined;
   degrees_of_freedom_spec?: AdCreativeDegreesOfFreedomSpec | undefined;
   destination_set_id?: string | undefined;
@@ -69151,6 +69152,7 @@ function __c176(j: number): any {
           category_media_source: S.optional(S.String),
           collaborative_ads_lsb_image_bank_id: S.optional(S.String),
           contextual_multi_ads: S.optional(__S(5623, __c175, 23)),
+          creative_id: S.optional(S.String),
           creative_sourcing_spec: S.optional(__S(5628, __c175, 28)),
           degrees_of_freedom_spec: S.optional(__S(5632, __c176, 0)),
           destination_set_id: S.optional(S.String),
