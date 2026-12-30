@@ -19,11 +19,19 @@
  * ends the call with the gRPC status the reset's code maps to
  * (`resetTrailers`). `node:http2` is found on first use (no static import),
  * so the module loads in any runtime and only a call needs Node.
+ *
+ * The client is full duplex (`fullDuplex`): a `Stream` request body (a call
+ * whose request streams) is written as it is produced, from the moment the
+ * HTTP/2 stream opens and while the response is read, waiting for `drain`
+ * when the stream's buffer is full. Its end half-closes the stream; its
+ * failure resets it (CANCEL), so the server never mistakes a broken body for
+ * a complete one.
  */
 
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientError from "effect/http/HttpClientError";
 import type * as HttpClientRequest from "effect/http/HttpClientRequest";
@@ -34,7 +42,9 @@ import * as Stream from "effect/Stream";
 import {
   isResponseStatus,
   hasNoBody,
+  fullDuplex,
   layer as transportLayer,
+  metadataOf,
   resetReply,
   resetTrailers,
   respond,
@@ -44,6 +54,7 @@ import {
 type Http2 = typeof import("node:http2");
 type Net = typeof import("node:net");
 type Session = import("node:http2").ClientHttp2Session;
+type ClientStream = import("node:http2").ClientHttp2Stream;
 type IncomingHeaders = import("node:http2").IncomingHttpHeaders;
 
 const builtin = <A>(id: string): A | undefined =>
@@ -119,6 +130,24 @@ const transportError = (request: HttpClientRequest.HttpClientRequest, cause: unk
 const bodyOf = (request: HttpClientRequest.HttpClientRequest): Uint8Array | undefined =>
   request.body._tag === "Uint8Array" ? request.body.body : undefined;
 
+/** Write `chunk`, waiting for `drain` while the stream's buffer is full. */
+const write = (stream: ClientStream, chunk: Uint8Array) =>
+  Effect.callback<void>((resume) => {
+    if (stream.write(new Uint8Array(chunk))) return resume(Effect.void);
+    const onDrain = () => resume(Effect.void);
+    stream.once("drain", onDrain);
+    return Effect.sync(() => stream.off("drain", onDrain));
+  });
+
+/** Write `body` as it is produced, then half-close the stream. */
+const writeAll = (stream: ClientStream, body: Stream.Stream<Uint8Array, unknown>) =>
+  Effect.andThen(
+    Stream.runForEach(body, (chunk) => write(stream, chunk)),
+    Effect.sync(() => {
+      if (!stream.destroyed) stream.end();
+    }),
+  );
+
 /**
  * Body bytes received and not yet taken by the reader, past which the HTTP/2
  * stream stops reading (so flow control holds the server back), and at or
@@ -136,11 +165,22 @@ const LOW_WATER = HIGH_WATER / 4;
 const make = (socketPath: string | undefined): HttpClient.HttpClient =>
   HttpClient.make((request, url, signal) =>
     Effect.gen(function* () {
+      // A streaming body is written by a fiber of its own, forked here (so it
+      // keeps the caller's context) and started once the HTTP/2 stream opens.
+      // The stream's `close` interrupts it; so does a call that fails before.
+      const opened = yield* Deferred.make<ClientStream>();
+      const body = request.body;
+      const writer =
+        body._tag === "Stream"
+          ? yield* Effect.forkDetach(
+              Effect.flatMap(Deferred.await(opened), (stream) => writeAll(stream, body.stream)),
+            )
+          : undefined;
       // Fed by the HTTP/2 stream's events from the moment it opens, and read
       // as the response's body in the caller's fiber.
       const chunks = yield* Queue.unbounded<Uint8Array, unknown>();
       const trailers = yield* Deferred.make<Trailers, unknown>();
-      return yield* Effect.callback<
+      const response = Effect.callback<
         HttpClientResponse.HttpClientResponse,
         HttpClientError.HttpClientError
       >((resume) => {
@@ -153,8 +193,19 @@ const make = (socketPath: string | undefined): HttpClient.HttpClient =>
           );
           return;
         }
+        const headers: Record<string, string | Array<string>> = Object.create(null);
         let entry: { session: Session; active: number };
         try {
+          for (const [key, value] of Object.entries(request.headers)) {
+            if (!CONNECTION_HEADERS.has(key)) headers[key] = value;
+          }
+          // Metadata the request carries apart: an array value goes out as one
+          // header field per entry.
+          for (const [key, value] of metadataOf(request.body) ?? []) {
+            const before = headers[key];
+            if (before === undefined) headers[key] = [value];
+            else headers[key] = typeof before === "string" ? [before, value] : [...before, value];
+          }
           entry = sessionFor(
             http2,
             socketPath === undefined ? { origin: url.origin } : { socketPath },
@@ -170,20 +221,37 @@ const make = (socketPath: string | undefined): HttpClient.HttpClient =>
           settled = true;
           if (--entry.active === 0 && !entry.session.destroyed) entry.session.unref();
         };
-        const headers: Record<string, string> = {};
-        for (const [key, value] of Object.entries(request.headers)) {
-          if (!CONNECTION_HEADERS.has(key)) headers[key] = value;
+        // `close` with the writable side open sends END_STREAM before the
+        // reset (node:http2), which a server reads as the end of a streaming
+        // body. A streaming body is reset through the request's own signal
+        // instead, which sends RST_STREAM(CANCEL) alone.
+        const reset = request.body._tag === "Stream" ? new AbortController() : undefined;
+        let stream: ClientStream;
+        try {
+          stream = entry.session.request(
+            {
+              ":method": request.method,
+              ":path": `${url.pathname}${url.search}`,
+              ...headers,
+            },
+            reset && { signal: reset.signal },
+          );
+        } catch (cause) {
+          settle();
+          resume(Effect.fail(transportError(request, cause)));
+          return;
         }
-        const stream = entry.session.request({
-          ":method": request.method,
-          ":path": `${url.pathname}${url.search}`,
-          ...headers,
-        });
+        const cancel = () => {
+          if (reset !== undefined && !stream.writableEnded) reset.abort();
+          else stream.close(http2.constants.NGHTTP2_CANCEL);
+        };
         // The response is dropped unread, its scope closed, or the call interrupted.
-        const onAbort = () => stream.close(http2.constants.NGHTTP2_CANCEL);
+        const onAbort = cancel;
         if (signal.aborted) onAbort();
         else signal.addEventListener("abort", onAbort, { once: true });
 
+        /** Stops the writer of a streaming body; set once it runs. */
+        let stopWriter = () => {};
         let received: Trailers = {};
         let ended = false;
         let started = false;
@@ -209,10 +277,18 @@ const make = (socketPath: string | undefined): HttpClient.HttpClient =>
           ended = true;
           Queue.endUnsafe(chunks);
           Deferred.doneUnsafe(trailers, Effect.succeed(received));
+          // The server answered in full: the call is over, whatever is left to write.
+          // node:http2 may still send END_STREAM after the server's trailers rather
+          // than a reset; the server has given its status, so it reads nothing into it.
+          if (!stream.writableEnded) {
+            stopWriter();
+            stream.close(http2.constants.NGHTTP2_NO_ERROR);
+          }
         });
         // Every stream ends here, a reset included, which emits no `error` for
         // NO_ERROR or CANCEL. As in grpc-js, the reset code decides the call.
         stream.on("close", () => {
+          stopWriter();
           settle();
           signal.removeEventListener("abort", onAbort);
           if (failed) return;
@@ -242,12 +318,15 @@ const make = (socketPath: string | undefined): HttpClient.HttpClient =>
           started = true;
           const status = Number(incoming[":status"] ?? 0);
           if (!isResponseStatus(status)) {
-            stream.close(http2.constants.NGHTTP2_CANCEL);
+            cancel();
             resume(
               Effect.fail(transportError(request, new Error(`invalid HTTP status ${status}`))),
             );
             return;
           }
+          const release = Effect.sync(() => {
+            if (!ended) cancel();
+          });
           const body = Stream.fromQueue(chunks).pipe(
             Stream.tap((chunk) =>
               Effect.sync(() => {
@@ -257,12 +336,10 @@ const make = (socketPath: string | undefined): HttpClient.HttpClient =>
             ),
             // A reader that stops early lets the stream go.
             Stream.ensuring(
-              Effect.sync(() => {
-                if (!ended) stream.close(http2.constants.NGHTTP2_CANCEL);
-              }),
+              writer === undefined ? release : Effect.andThen(release, Fiber.interrupt(writer)),
             ),
           );
-          if (hasNoBody(status)) stream.close(http2.constants.NGHTTP2_CANCEL);
+          if (hasNoBody(status)) cancel();
           resume(
             respond(request, {
               status,
@@ -271,25 +348,44 @@ const make = (socketPath: string | undefined): HttpClient.HttpClient =>
               trailers: Deferred.await(trailers),
             }).pipe(
               Effect.mapError((cause) => transportError(request, cause)),
-              Effect.tapError(() =>
-                Effect.sync(() => stream.close(http2.constants.NGHTTP2_CANCEL)),
-              ),
+              Effect.tapError(() => Effect.sync(cancel)),
             ),
           );
         });
         stream.on("error", (error: Error & { code?: string }) => {
           // The server's RST_STREAM: `close` follows with its code.
           if (error.code === "ERR_HTTP2_STREAM_ERROR") return;
+          // Our own reset of a streaming body: `close` follows with CANCEL.
+          if (error.name === "AbortError" && reset?.signal.aborted) return;
           fail(error);
         });
-        const body = bodyOf(request);
-        stream.end(body === undefined ? undefined : body);
+        if (request.body._tag !== "Stream") {
+          const body = bodyOf(request);
+          stream.end(body === undefined ? undefined : body);
+          return;
+        }
+        // Written from now on, while the response is read: the server may
+        // wait for a message before it answers, and answer before the body
+        // ends. The writer lives as long as the HTTP/2 stream, whose `close`
+        // (end, reset, abort, a reader that stops) interrupts it.
+        Deferred.doneUnsafe(opened, Effect.succeed(stream));
+        stopWriter = () => writer!.interruptUnsafe();
+        writer!.addObserver((exit) => {
+          if (exit._tag === "Success" || Cause.hasInterruptsOnly(exit.cause)) return;
+          // The body failed: the call fails with its error, and the server
+          // sees a reset, never a half-close.
+          if (!failed) fail(Cause.squash(exit.cause));
+          cancel();
+        });
       });
+      return yield* writer === undefined
+        ? response
+        : Effect.onError(response, () => Fiber.interrupt(writer));
     }),
   );
 
 /** An `HttpClient` that sends each request as an HTTP/2 stream. */
-export const client: HttpClient.HttpClient = /*@__PURE__*/ make(undefined);
+export const client: HttpClient.HttpClient = /*@__PURE__*/ fullDuplex(make(undefined));
 
 /**
  * An `HttpClient` that sends each request as an HTTP/2 stream over the Unix
@@ -300,7 +396,7 @@ export const client: HttpClient.HttpClient = /*@__PURE__*/ make(undefined);
  * program.pipe(Effect.provide(NodeHttp2.unixLayer("/run/modal.sock")));
  * ```
  */
-export const unixSocket = (path: string): HttpClient.HttpClient => make(path);
+export const unixSocket = (path: string): HttpClient.HttpClient => fullDuplex(make(path));
 
 /** Send gRPC calls over HTTP/2 in this scope. */
 export const layer: Layer.Layer<never> = /*@__PURE__*/ transportLayer(client);

@@ -496,6 +496,7 @@ export const datafyOperations = (
     paginated: boolean;
     streaming?: boolean;
     callsStream?: boolean;
+    bidi?: boolean;
     config: Node;
     strategy?: Node;
     error?: { exported: boolean };
@@ -557,7 +558,8 @@ export const datafyOperations = (
         (init.callee.property.name === "make" ||
           init.callee.property.name === "makePaginated" ||
           init.callee.property.name === "makeStreaming" ||
-          init.callee.property.name === "makeStreamable")
+          init.callee.property.name === "makeStreamable" ||
+          init.callee.property.name === "makeBidiStreaming")
       ) {
         const [fn, strategy] = init.arguments as Node[];
         if (
@@ -574,6 +576,7 @@ export const datafyOperations = (
             init.callee.property.name === "makeStreaming" ||
             init.callee.property.name === "makeStreamable",
           callsStream: init.callee.property.name === "makeStreaming",
+          bidi: init.callee.property.name === "makeBidiStreaming",
           config: strip(fn.body),
           strategy,
         });
@@ -852,16 +855,19 @@ export const datafyOperations = (
     }
     const fn = o.paginated
       ? "API.opPaginated"
-      : o.callsStream
-        ? "API.opStreaming"
-        : o.streaming
-          ? "API.opStreamable"
-          : "API.op";
+      : o.bidi
+        ? "API.opBidiStreaming"
+        : o.callsStream
+          ? "API.opStreaming"
+          : o.streaming
+            ? "API.opStreamable"
+            : "API.op";
+    const call = o.bidi ? "callBidiStreaming" : o.callsStream ? "callStreaming" : "call";
     const marked = /\/\*[@#]__PURE__\*\/\s*$/.test(code.slice(o.init.start - 20, o.init.start));
     edits.push([
       o.init.start,
       o.init.end,
-      `${marked ? "" : "/*@__PURE__*/ "}${fn}((i${any})${any} => i === API.D ? ${literal(opHolders[i]!)} : API.${o.callsStream ? "callStreaming" : "call"}(${o.name}, i))`,
+      `${marked ? "" : "/*@__PURE__*/ "}${fn}((i${any})${any} => i === API.D ? ${literal(opHolders[i]!)} : API.${call}(${o.name}, i))`,
     ]);
   });
   // Module-level code that names a schema at import (error classes).

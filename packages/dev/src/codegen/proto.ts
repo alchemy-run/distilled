@@ -23,6 +23,7 @@
  */
 
 import {
+  CLIENT_STREAMING_TRAIT,
   DEFAULT_TRAIT,
   OPEN_ENUM_TRAIT,
   PROTO3_JSON_METADATA,
@@ -190,10 +191,20 @@ export interface ProtoConvertOptions {
    * Keep server-streaming RPCs (a unary request, a stream of responses) as
    * streaming operations: output `{ items: [response, ...] }`, one item per
    * message, and a call that returns the stream.
-   * Client- and bidi-streaming RPCs are still skipped. Pairs with a protocol
+   * Client- and bidi-streaming RPCs are skipped unless `collectClientStreams`
+   * keeps them. Pairs with a protocol
    * that reads every frame (`@distilled.cloud/core/protocol-grpc`).
    */
   readonly collectServerStreams?: boolean;
+  /**
+   * Keep client-streaming and bidirectional RPCs (a stream of requests) as
+   * operations marked `CLIENT_STREAMING_TRAIT`: the input is one request
+   * message, sent once per element of the call's stream. A bidirectional
+   * RPC's output is `{ items }` like a server stream's, with
+   * `SERVER_STREAMING_TRAIT` too. Pairs with `protoDescriptors`'s option of
+   * the same name and a protocol that streams requests.
+   */
+  readonly collectClientStreams?: boolean;
   /**
    * Route each RPC by its `google.api.http` rule (gRPC-JSON transcoding):
    * the rule's method and path, path variables as labels, the `body` field
@@ -1281,9 +1292,11 @@ export const convertProtoToSmithy = (options: ProtoConvertOptions): ProtoConvert
 
   for (const rpc of service.rpcs) {
     if (options.rpcNames && !options.rpcNames.has(rpc.name)) continue;
+    const collectRequests = options.collectClientStreams === true && rpc.requestStream;
     const collect =
-      options.collectServerStreams === true && rpc.responseStream && !rpc.requestStream;
-    if ((rpc.requestStream || rpc.responseStream) && !collect) {
+      rpc.responseStream &&
+      (collectRequests || (options.collectServerStreams === true && !rpc.requestStream));
+    if ((rpc.requestStream || rpc.responseStream) && !collect && !collectRequests) {
       if (skipStreaming) {
         skippedStreaming++;
         continue;
@@ -1326,6 +1339,7 @@ export const convertProtoToSmithy = (options: ProtoConvertOptions): ProtoConvert
     if (doc) traits["smithy.api#documentation"] = doc;
     if (rpc.deprecated) traits["smithy.api#deprecated"] = {};
     if (collect) traits[SERVER_STREAMING_TRAIT] = {};
+    if (collectRequests) traits[CLIENT_STREAMING_TRAIT] = {};
 
     const opId = addExact(bag, opName, {
       type: "operation",
@@ -1455,7 +1469,7 @@ type DescriptorField = [
 export interface ProtoDescriptorTable {
   messages: Record<string, DescriptorField[]>;
   enums: Record<string, Record<string, number>>;
-  methods: Record<string, [string, string, 1?]>;
+  methods: Record<string, [string, string, (0 | 1)?, 1?]>;
 }
 
 /**
@@ -1466,7 +1480,11 @@ export interface ProtoDescriptorTable {
  */
 export const protoDescriptors = (
   files: readonly ProtoFile[],
-  options: { readonly collectServerStreams?: boolean; readonly skipDeprecated?: boolean } = {},
+  options: {
+    readonly collectServerStreams?: boolean;
+    readonly collectClientStreams?: boolean;
+    readonly skipDeprecated?: boolean;
+  } = {},
 ): ProtoDescriptorTable => {
   const index = indexFiles(files);
   const table: ProtoDescriptorTable = { messages: {}, enums: {}, methods: {} };
@@ -1510,33 +1528,56 @@ export const protoDescriptors = (
     const pkg = service.fullName.split(".").slice(0, -1).join(".");
     for (const rpc of service.rpcs) {
       if (rpc.deprecated && (options.skipDeprecated ?? true)) continue;
-      const serverStream = rpc.responseStream && !rpc.requestStream;
-      if (rpc.requestStream || (rpc.responseStream && !options.collectServerStreams)) continue;
+      const clientStream = options.collectClientStreams === true && rpc.requestStream;
+      const serverStream = rpc.responseStream && (clientStream || !rpc.requestStream);
+      if (rpc.requestStream ? !clientStream : rpc.responseStream && !options.collectServerStreams) {
+        continue;
+      }
       const req = resolveName(rpc.requestType, pkg, undefined, index);
       const res = resolveName(rpc.responseType, pkg, undefined, index);
-      table.methods[`/${service.fullName}/${rpc.name}`] = serverStream ? [req, res, 1] : [req, res];
+      table.methods[`/${service.fullName}/${rpc.name}`] = clientStream
+        ? [req, res, serverStream ? 1 : 0, 1]
+        : serverStream
+          ? [req, res, 1]
+          : [req, res];
     }
   }
   return table;
 };
 
 /**
- * Throws when an operation of `models` has no method in `table`: the gRPC
- * protocol finds an operation's message types by its path, so a call to
- * one without a method could never be encoded.
+ * Throws when an operation of `models` has no matching method or cardinality
+ * in `table`: its descriptor must encode the same kind of gRPC call.
  */
 export const assertDescriptorsCover = (
   models: ReadonlyArray<ProtoConvertResult["model"]>,
   table: ProtoDescriptorTable,
 ): void => {
   const missing: string[] = [];
+  const mismatched: string[] = [];
   for (const model of models) {
     for (const [id, shape] of Object.entries(model.shapes)) {
-      const uri = shape?.type === "operation" ? shape.traits?.["smithy.api#http"]?.uri : undefined;
-      if (typeof uri === "string" && !(uri in table.methods)) missing.push(`${id} (${uri})`);
+      if (shape?.type !== "operation") continue;
+      const uri = shape.traits?.["smithy.api#http"]?.uri;
+      if (typeof uri !== "string") continue;
+      const method = table.methods[uri];
+      if (method === undefined) {
+        missing.push(`${id} (${uri})`);
+        continue;
+      }
+      const traits = shape.traits ?? {};
+      if (
+        SERVER_STREAMING_TRAIT in traits !== (method[2] === 1) ||
+        CLIENT_STREAMING_TRAIT in traits !== (method[3] === 1)
+      ) {
+        mismatched.push(`${id} (${uri})`);
+      }
     }
   }
   if (missing.length > 0) {
     throw new Error(`no gRPC descriptor method for: ${missing.join(", ")}`);
+  }
+  if (mismatched.length > 0) {
+    throw new Error(`gRPC descriptor cardinality mismatch for: ${mismatched.join(", ")}`);
   }
 };

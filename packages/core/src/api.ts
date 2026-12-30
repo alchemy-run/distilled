@@ -1191,6 +1191,90 @@ export function makeStreamable<
 
 //#endregion
 
+//#region MakeBidiStreaming
+
+/**
+ * The callable half of a bidirectional streaming operation: the call takes
+ * the stream of request messages and is the stream of response messages.
+ * The request goes out when the output stream runs; each input message is
+ * sent as it is produced while responses are read, and the end of the input
+ * ends the request. The input's failure fails the output with that same
+ * failure; stopping the output cancels the call and the input.
+ */
+export interface BidiStreamingCall<I, E, R, Item> {
+  <EI = never, RI = never>(input: Stream.Stream<I, EI, RI>): Stream.Stream<Item, E | EI, R | RI>;
+}
+
+/**
+ * A bidirectional streaming operation (gRPC client and server streaming):
+ * usable both ways an {@link OperationMethod} is, its call taking a
+ * `Stream` of inputs and returning the stream of responses. It is never
+ * retried: its request body can be read only once.
+ */
+export type BidiStreamingOperationMethod<I, O, E, R, Item = StreamedItem<O>> = Effect.Effect<
+  BidiStreamingCall<I, E, never, Item>,
+  never,
+  R
+> &
+  BidiStreamingCall<I, E, R, Item> &
+  OperationSchemas<I, O>;
+
+/** The call of an operation its protocol can't stream requests for: fails with {@link SdkError}. */
+const cannotDuplex = (
+  operation: Pick<PreparedOperation, "config">,
+): Stream.Stream<never, SdkError> =>
+  Stream.fail(
+    new SdkError({
+      message: `${operation.config.operationName ?? "this operation"}: its protocol can't stream requests`,
+    }),
+  );
+
+/** The call of an operation {@link makeBidiStreaming} makes: `Protocol.duplex`, never retried. */
+const duplexCall = (state: OperationState, input: unknown): Stream.Stream<any, any, any> =>
+  Stream.catchCause(
+    Stream.unwrap(
+      Effect.suspend(() => {
+        const prepared = prepareOr(state);
+        if (prepared instanceof SdkError) return Effect.succeed(Stream.fail(prepared));
+        const run = (service: Protocol<any, any>) =>
+          service.duplex === undefined
+            ? cannotDuplex(prepared)
+            : service.duplex(prepared, input as Stream.Stream<unknown, unknown, unknown>);
+        return prepared.service !== undefined
+          ? Effect.succeed(run(prepared.service))
+          : Effect.map(protocolOf(prepared), run);
+      }),
+    ),
+    (cause) => Stream.fromEffect(failed(state, cause)),
+  );
+
+/**
+ * Like {@link makeStreaming}, for a bidirectional streaming operation whose
+ * output is `{ items }`: calling it with a `Stream` of inputs returns the
+ * stream of responses (see {@link Protocol.duplex}). It ignores `retry` and
+ * call options, and fails with {@link SdkError} when its protocol has no
+ * `duplex`.
+ */
+export function makeBidiStreaming<
+  I extends S.Top,
+  O extends S.Top,
+  PE,
+  PR,
+  const E extends readonly ApiErrorClass[] = readonly [],
+  const SE extends readonly ApiErrorClass[] = readonly [],
+>(
+  configFn: () => OperationConfig<I, O, PE, PR, E, SE>,
+): BidiStreamingOperationMethod<
+  S.Schema.Type<I>,
+  S.Schema.Type<O>,
+  MadeError<E, SE, PE>,
+  PR | HttpClient.HttpClient
+> {
+  return makeOperation({ configFn }, StreamingOperationProto, duplexCall);
+}
+
+//#endregion
+
 //#region Data operations
 
 /**
@@ -1345,9 +1429,9 @@ let dataStreamableProto: object | undefined;
 /**
  * While a lazy service loads its full module (see {@link lazyService}), the module's
  * definitions go to it instead (kind 0 operation, 1 paginated, 2 error class,
- * 3 streaming, 4 streamable).
+ * 3 streaming, 4 streamable, 5 bidirectional streaming).
  */
-let definer: ((fn: DataFn, kind: 0 | 1 | 2 | 3 | 4) => unknown) | undefined;
+let definer: ((fn: DataFn, kind: 0 | 1 | 2 | 3 | 4 | 5) => unknown) | undefined;
 
 /** Runs `f` with `d` receiving the definitions it evaluates. */
 const defining = (d: typeof definer, f: () => void): void => {
@@ -1413,6 +1497,13 @@ export const opStreaming = (fn: DataFn): any => (definer ? definer(fn, 3) : asOp
 /** An operation that streams only when its input asks, described by data (see {@link makeStreamable}). */
 export const opStreamable = (fn: DataFn): any => (definer ? definer(fn, 4) : asOpStreamable(fn));
 
+/**
+ * A bidirectional streaming operation described by data. Like
+ * {@link makeBidiStreaming}, it shares the server-streaming prototype; only
+ * its call path ({@link callBidiStreaming}) differs.
+ */
+export const opBidiStreaming = (fn: DataFn): any => (definer ? definer(fn, 5) : asOpStreaming(fn));
+
 /** The call path of a data operation. */
 export const call = (op: unknown, input: unknown): Effect.Effect<any, any, any> =>
   callOperation(stateOf(op), input, op as Function);
@@ -1420,6 +1511,10 @@ export const call = (op: unknown, input: unknown): Effect.Effect<any, any, any> 
 /** The call path of a server-streaming data operation (see {@link makeStreaming}). */
 export const callStreaming = (op: unknown, input: unknown): Stream.Stream<any, any, any> =>
   streamCall(stateOf(op), input);
+
+/** The call path of a bidirectional streaming data operation (see {@link makeBidiStreaming}). */
+export const callBidiStreaming = (op: unknown, input: unknown): Stream.Stream<any, any, any> =>
+  duplexCall(stateOf(op), input);
 
 /**
  * Generated error classes described by data:
@@ -1498,7 +1593,8 @@ export const newError = (props: unknown, newTarget: Function | undefined, data: 
  *
  * `kinds` has one letter per operation definition of the full module: `o`
  * plain, `p` paginated, `s` server-streaming, `t` streams when its input
- * asks. While the stub's load evaluates the full module,
+ * asks, `b` bidirectional streaming. While the stub's load evaluates the
+ * full module,
  * `op` / `opPaginated` / `error` hand back the stub's placeholders in
  * definition order instead of new values, and each placeholder takes the
  * data function it stands for: the full module's operations, error lists
@@ -1531,9 +1627,9 @@ interface LazyService {
 }
 
 /** The stub letter of each operation kind (see {@link lazyService}). */
-const KIND_LETTERS = ["o", "p", "", "s", "t"] as const;
+const KIND_LETTERS = ["o", "p", "", "s", "t", "b"] as const;
 
-const defineOrThrow = (svc: LazyService, fn: DataFn, kind: 0 | 1 | 2 | 3 | 4): any => {
+const defineOrThrow = (svc: LazyService, fn: DataFn, kind: 0 | 1 | 2 | 3 | 4 | 5): any => {
   if (kind === 2) {
     const i = svc.ei++;
     if (i >= svc.e.length) throw new Error(`distilled: ${svc.spec}: error ${i} has no stub`);
@@ -1880,12 +1976,16 @@ export const lazyService = (
       const f: DataFn = function op(x) {
         // oxlint-disable-next-line distilled/or-throw -- the stub exports this placeholder, so it keeps its name; a load that fails on the operation's first call is caught in `prepareOr`
         if (x === D) return dataOfOrThrow(svc, 0, svc.o.indexOf(op))(D);
-        return kind === "s" ? callStreaming(op, x) : call(op, x);
+        return kind === "s"
+          ? callStreaming(op, x)
+          : kind === "b"
+            ? callBidiStreaming(op, x)
+            : call(op, x);
       };
       svc.o.push(
         kind === "p"
           ? asOpPaginated(f)
-          : kind === "s"
+          : kind === "s" || kind === "b"
             ? asOpStreaming(f)
             : kind === "t"
               ? asOpStreamable(f)

@@ -62,6 +62,57 @@ export const GrpcTransport = /*@__PURE__*/ Context.Reference<HttpClient.HttpClie
 export const layer = (client: HttpClient.HttpClient): Layer.Layer<never> =>
   Layer.succeed(GrpcTransport, client);
 
+// Clients that write a `Stream` request body while they read the response.
+const fullDuplexClients = /*@__PURE__*/ new WeakSet<HttpClient.HttpClient>();
+
+/**
+ * Mark `client` as full duplex: it writes a `Stream` request body as the
+ * stream produces it, while the response is read, and resets the call when
+ * the body fails. A call whose request streams (client streaming,
+ * bidirectional) goes only through such a client; `fetch` (half duplex at
+ * best, or buffering the whole body) and the `cloudflare:sockets` transports
+ * are not.
+ */
+export const fullDuplex = <C extends HttpClient.HttpClient>(client: C): C => {
+  fullDuplexClients.add(client);
+  return client;
+};
+
+/**
+ * Header fields a request carries besides its `Headers`, one field per
+ * entry, so a repeated name stays repeated: gRPC metadata with several
+ * values (`Headers` keeps one string per name, and a server such as grpc-go
+ * does not split it at commas). Names lowercase.
+ */
+export type Metadata = ReadonlyArray<readonly [name: string, value: string]>;
+
+// Keyed by the request body, which every request built from it shares
+// (tracing and redirects rebuild the request, not its body).
+const metadataByBody = /*@__PURE__*/ new WeakMap<object, Metadata>();
+
+/**
+ * `body`, carrying `metadata` to a transport that reads {@link metadataOf}.
+ * `protocol-grpc` calls it with the call's `CallMetadata`; a transport that
+ * does not read it sends the request's `Headers` alone. Empty `metadata`
+ * leaves `body` unmarked.
+ */
+export const withMetadata = <B extends object>(body: B, metadata: Metadata): B => {
+  if (metadata.length > 0) metadataByBody.set(body, metadata);
+  return body;
+};
+
+/**
+ * The {@link Metadata} {@link withMetadata} put on `body`, if any. A transport
+ * that can send a repeated header field (as `grpc-transport-node-http2`
+ * does) sends each entry as its own field, after any value the request's
+ * `Headers` give the same name.
+ */
+export const metadataOf = (body: object): Metadata | undefined => metadataByBody.get(body);
+
+/** Whether `client` was marked with {@link fullDuplex}. */
+export const isFullDuplex = (client: HttpClient.HttpClient | undefined): boolean =>
+  client !== undefined && fullDuplexClients.has(client);
+
 /** Header and trailer names are lowercase; values as received. */
 export type Trailers = Readonly<Record<string, string>>;
 

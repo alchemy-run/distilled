@@ -36,14 +36,26 @@
  * the operation (see `API.makeStreaming`) returns a stream that emits each
  * message as it arrives, and stopping the stream cancels the call.
  *
+ * A method whose request streams (client streaming or bidirectional, marked
+ * in its descriptor) takes a `Stream` of input messages: each is encoded as a
+ * unary request is and written as its own frame while the reply is read,
+ * through a transport marked `fullDuplex` (`grpc-transport-node-http2`); any
+ * other transport, and gRPC-Web, fail the call with an `SdkError` before
+ * anything is sent. The input's failure fails the call with that same
+ * failure, and the transport resets the stream. Such a call is never
+ * retried: its body can be read only once.
+ *
  * {@link Deadline} bounds calls in its scope: it is sent as `grpc-timeout`
  * and enforced here, and a call that runs past it fails with
  * `DEADLINE_EXCEEDED` (code 4).
  */
 
+import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
+import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as HttpBody from "effect/http/HttpBody";
 import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
@@ -51,7 +63,14 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Stream from "effect/Stream";
 import { fromBase64Url } from "./base64.ts";
 import { GRPC_HTTP_STATUS, GRPC_STATUS_NAMES } from "./grpc-status.ts";
-import { GrpcTransport, hasTrailers, trailersOf } from "./grpc-transport.ts";
+import {
+  GrpcTransport,
+  hasTrailers,
+  isFullDuplex,
+  type Metadata,
+  trailersOf,
+  withMetadata,
+} from "./grpc-transport.ts";
 import * as MaxMessageBytes from "./max-message-bytes.ts";
 import {
   decodeMessageOrThrow,
@@ -61,11 +80,12 @@ import {
   FrameTooLargeError,
   type ProtoDescriptors,
 } from "./protobuf.ts";
-import { InvalidInput, matchTypedError } from "./protocol-http.ts";
+import { InvalidInput, matchTypedError, streamBodyBindings } from "./protocol-http.ts";
 import {
   restProtocolMethods,
   type RestParseErrorInfo,
   type RestProtocolError,
+  type RestProtocolMethods,
   type RestProtocolOptions,
 } from "./protocol-rest.ts";
 import type {
@@ -92,6 +112,30 @@ export const Deadline = /*@__PURE__*/ Context.Reference<Duration.Input | undefin
   "@distilled.cloud/core/protocol-grpc/Deadline",
   { defaultValue: () => undefined },
 );
+
+/**
+ * Metadata sent when a call whose request streams opens, one header field
+ * per entry, so a name can repeat (`[["x-a", "1"], ["x-a", "2"]]` sends two
+ * `x-a` fields, which `Headers` would join into one). Names lowercase.
+ * Custom gRPC metadata only: printable ASCII values, no reserved or configured headers.
+ * Unary and server-streaming calls ignore it. Default none.
+ *
+ * ```ts
+ * session(input).pipe(Stream.provideService(CallMetadata, [["x-a", "1"], ["x-a", "2"]]));
+ * ```
+ */
+export const CallMetadata = /*@__PURE__*/ Context.Reference<Metadata>(
+  "@distilled.cloud/core/protocol-grpc/CallMetadata",
+  { defaultValue: () => [] },
+);
+
+/** Custom gRPC metadata: lowercase names and printable ASCII values; exclude transport-owned fields. */
+const isField = ([name, value]: readonly [string, string]): boolean =>
+  /^[0-9a-z_.-]+$/.test(name) &&
+  /^[\x20-\x7e]*$/.test(value) &&
+  !/^(?:grpc-|(?:connection|content-length|content-type|host|keep-alive|proxy-connection|te|transfer-encoding|upgrade|user-agent)$)/.test(
+    name,
+  );
 
 /**
  * What this module's own code fails with, whatever the options: the errors
@@ -286,7 +330,7 @@ interface GrpcOptions<ParseError, StatusError> {
  * documentation for the wire behavior.
  */
 const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
-  rest: Protocol<RestError, Requirements>,
+  rest: RestProtocolMethods<RestError, Requirements>,
   options: GrpcOptions<ParseError, StatusError>,
 ): Protocol<RestError | ParseError | StatusError | GrpcProtocolError, Requirements> => {
   /** What building the request fails with. */
@@ -304,6 +348,34 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
   const d = options.descriptors;
   const methodOf = (url: string) => d.methods[methodPath(url)];
 
+  /** Transcode the shared request builder's JSON body to one gRPC frame. */
+  const encodeFrame = (
+    request: HttpClientRequest.HttpClientRequest,
+    requestType: string,
+  ): Uint8Array | InvalidInput | SdkError => {
+    const body = request.body;
+    if (body._tag !== "Empty" && body._tag !== "Uint8Array" && body._tag !== "Raw") {
+      return new SdkError({ message: `gRPC requests need a JSON body, got ${body._tag}` });
+    }
+    try {
+      // The JSON the REST request carries; an empty body is `{}`.
+      let json: unknown;
+      if (body._tag === "Uint8Array") {
+        const text = textDecoder.decode(body.body);
+        json = text ? JSON.parse(text) : undefined;
+      } else if (body._tag === "Raw") {
+        json = typeof body.body === "string" && body.body ? JSON.parse(body.body) : body.body;
+      }
+      // oxlint-disable-next-line distilled/or-throw -- per-message path, so no Effect.try step: the catch returns InvalidInput
+      return frame(encodeMessageOrThrow(d, requestType, json ?? {}));
+    } catch (cause) {
+      return new InvalidInput({
+        member: requestType,
+        message: cause instanceof Error ? cause.message : String(cause),
+      });
+    }
+  };
+
   /** The REST request as one gRPC frame of protobuf. */
   const encode = (
     args: EncodeArgs,
@@ -313,43 +385,25 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
       (request): Effect.Effect<HttpClientRequest.HttpClientRequest, InvalidInput | SdkError> => {
         const method = methodOf(request.url);
         if (!method) return sdkFailure(`no gRPC descriptor for ${request.url}`);
-        const body = request.body;
-        if (body._tag !== "Empty" && body._tag !== "Uint8Array" && body._tag !== "Raw") {
-          return sdkFailure(`gRPC requests need a JSON body, got ${body._tag}`);
-        }
-        let payload: Uint8Array;
-        try {
-          // The JSON the REST request carries; an empty body is `{}`.
-          let json: unknown;
-          if (body._tag === "Uint8Array") {
-            const text = textDecoder.decode(body.body);
-            json = text ? JSON.parse(text) : undefined;
-          } else if (body._tag === "Raw") {
-            json = typeof body.body === "string" && body.body ? JSON.parse(body.body) : body.body;
-          }
-          // oxlint-disable-next-line distilled/or-throw -- per-call path, so no Effect.try step: the catch below fails with InvalidInput
-          payload = encodeMessageOrThrow(d, method[0], json ?? {});
-        } catch (cause) {
-          return Effect.fail(
-            new InvalidInput({
-              member: method[0],
-              message: cause instanceof Error ? cause.message : String(cause),
-            }),
-          );
-        }
+        const encoded = encodeFrame(request, method[0]);
+        if (!(encoded instanceof Uint8Array)) return Effect.fail(encoded);
         return Effect.succeed(
           options.web
             ? request.pipe(
-                HttpClientRequest.bodyUint8Array(frame(payload), "application/grpc-web+proto"),
+                HttpClientRequest.bodyUint8Array(encoded, "application/grpc-web+proto"),
                 HttpClientRequest.setHeader("x-grpc-web", "1"),
               )
             : request.pipe(
-                HttpClientRequest.bodyUint8Array(frame(payload), "application/grpc"),
+                HttpClientRequest.bodyUint8Array(encoded, "application/grpc"),
                 HttpClientRequest.setHeader("te", "trailers"),
               ),
         );
       },
     );
+
+  /** An unread response can still own a transport (and its request writer). Close its body without pulling. */
+  const releaseUnread = (response: HttpClientResponse.HttpClientResponse) =>
+    Effect.scoped(Stream.toPull(response.stream)).pipe(Effect.asVoid);
 
   /** A gRPC status as the operation's typed error. */
   const failWith = (
@@ -481,7 +535,7 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
         headers,
         HTTP_GRPC_STATUS[response.status] ?? 2,
         `HTTP ${response.status}`,
-      );
+      ).pipe(Effect.ensuring(releaseUnread(response)));
     }
     return failWith(
       args,
@@ -489,7 +543,7 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
       headers,
       2,
       `unexpected content-type ${JSON.stringify(String(headers["content-type"] ?? ""))}`,
-    );
+    ).pipe(Effect.ensuring(releaseUnread(response)));
   };
 
   /** A reply value decoded by the operation's output schema. */
@@ -521,7 +575,18 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
   ) =>
     Effect.flatMap(
       encode({ input, inputAst: operation.inputAst, config: operation.config }),
-      (encoded) => {
+      (
+        encoded,
+      ): Effect.Effect<
+        HttpClientResponse.HttpClientResponse,
+        HttpClientError.HttpClientError | SdkError
+      > => {
+        // A method whose request streams goes through `duplex` only.
+        if (methodOf(encoded.url)![3] === 1) {
+          return sdkFailure(
+            `${methodPath(encoded.url)} takes a stream of requests, not one request`,
+          );
+        }
         const request =
           ms === undefined
             ? encoded
@@ -625,6 +690,114 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
   const deadlineExceeded = (args: DecodeArgs, url: string) =>
     failWith(args, HttpClientRequest.post(url), {}, 4, "Deadline Exceeded");
 
+  /**
+   * A call whose request streams: resolve one route and header block, then
+   * build each input's message body with the same prepared request encoder.
+   * The daemon may respond before a single input message. A failure of
+   * `input` fails the reply with that same failure.
+   */
+  const duplex = (
+    context: Context.Context<any>,
+    args: DecodeArgs,
+    operation: Operation,
+    input: Stream.Stream<unknown, unknown, unknown>,
+    ms: number | undefined,
+  ): Effect.Effect<Stream.Stream<unknown, Failure, Requirements>, EncodeError, Requirements> => {
+    const invalid = streamBodyBindings(operation.inputAst);
+    if (invalid !== undefined) return Effect.fail(invalid);
+    return Effect.flatMap(
+      rest.prepareEncoder({ inputAst: operation.inputAst, config: operation.config }),
+      (prepare) =>
+        Effect.flatMap(
+          prepare({}),
+          (opening): Effect.Effect<Stream.Stream<unknown, Failure, Requirements>, SdkError> => {
+            const path = methodPath(opening.url);
+            const method = methodOf(opening.url);
+            if (method === undefined) return sdkFailure(`no gRPC descriptor for ${opening.url}`);
+            if (method[3] !== 1) return sdkFailure(`${path} doesn't stream its request`);
+            // A client stream answers once; only a bidirectional call is read as a stream.
+            if (method[2] !== 1) {
+              return sdkFailure(`${path}: client streaming with one response is not supported`);
+            }
+            if (options.web) return sdkFailure(`${path} streams its request, which gRPC-Web can't`);
+            const client =
+              Context.get(context, GrpcTransport) ?? Context.get(context, HttpClient.HttpClient);
+            if (!isFullDuplex(client)) {
+              return sdkFailure(
+                `${path} streams its request: it needs a full-duplex gRPC transport (grpc-transport-node-http2)`,
+              );
+            }
+            const metadata = Context.get(context, CallMetadata);
+            const refused = metadata.find(
+              (field) => !isField(field) || opening.headers[field[0]] !== undefined,
+            );
+            if (refused !== undefined) {
+              return sdkFailure(
+                `${path}: ${JSON.stringify(String(refused[0]))} is no valid metadata field`,
+              );
+            }
+            const failed = Deferred.makeUnsafe<never, unknown>();
+            const frames = input.pipe(
+              Stream.mapEffect((message) =>
+                Effect.flatMap(prepare(message), (request) => {
+                  const encoded = encodeFrame(request, method[0]);
+                  return encoded instanceof Uint8Array
+                    ? Effect.succeed(encoded)
+                    : Effect.fail(encoded);
+                }),
+              ),
+              // The input's own failure, which the reply then fails with; an
+              // interruption is the call ending.
+              Stream.catchCause((cause) =>
+                Cause.hasInterruptsOnly(cause)
+                  ? Stream.failCause(cause)
+                  : Stream.fromEffect(
+                      Effect.andThen(Deferred.failCause(failed, cause), Effect.failCause(cause)),
+                    ),
+              ),
+              Stream.provideContext(context),
+            );
+            const body = HttpClientRequest.setBody(
+              HttpClientRequest.setHeader(opening, "te", "trailers"),
+              withMetadata(HttpBody.stream(frames, "application/grpc"), metadata),
+            );
+            const request =
+              ms === undefined
+                ? body
+                : HttpClientRequest.setHeader(body, "grpc-timeout", grpcTimeout(ms));
+            // A streaming call must not follow a redirect or treat a non-gRPC 2xx as a value.
+            // A rejected response still owns the writer: acquire and close its body without reading it.
+            const checked = HttpClient.transformResponse(
+              client,
+              Effect.flatMap((response) =>
+                HttpClientResponse.filterStatus(
+                  response,
+                  (status) => status === 200 || status >= 400,
+                ).pipe(Effect.onError(() => releaseUnread(response))),
+              ),
+            );
+            return Effect.succeed(
+              Stream.unwrap(
+                Effect.flatMap(limitOf(context, undefined), (limit) =>
+                  Effect.map(Send.send(context, checked, request), (response) =>
+                    streamReply(args, response, limit),
+                  ),
+                ),
+              ).pipe(
+                Stream.interruptWhen(Deferred.await(failed)),
+                // The transport fails too when the input does; the input's failure wins.
+                Stream.catchCause((cause) =>
+                  Deferred.isDoneUnsafe(failed)
+                    ? Stream.fromEffect(Deferred.await(failed))
+                    : Stream.failCause(cause),
+                ),
+              ) as Stream.Stream<unknown, Failure, Requirements>,
+            );
+          },
+        ),
+    );
+  };
+
   return {
     encode,
     decode,
@@ -665,6 +838,27 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
             ),
           );
           const stream = Stream.unwrap(messages);
+          return Effect.succeed(
+            ms === undefined
+              ? stream
+              : Stream.interruptWhen(
+                  stream,
+                  Effect.flatMap(Effect.sleep(ms), () => deadlineExceeded(args, "")),
+                ),
+          );
+        }),
+      ),
+    duplex: (operation, input) =>
+      Stream.unwrap(
+        Effect.withFiber((fiber) => {
+          const context = fiber.context as Context.Context<any>;
+          const args: DecodeArgs = {
+            outputAst: operation.outputAst,
+            errors: operation.errors,
+            config: operation.config,
+          };
+          const ms = deadlineMillis(context);
+          const stream = Stream.unwrap(duplex(context, args, operation, input, ms));
           return Effect.succeed(
             ms === undefined
               ? stream
@@ -769,4 +963,8 @@ export const grpcProtocol = <
   | StatusError
   | GrpcProtocolError,
   CredentialsRequirements
-> => grpcMethods(restProtocolMethods(options, { defaultAccept: false }), options);
+> =>
+  grpcMethods(
+    restProtocolMethods(options, { defaultAccept: false, prepareEncoder: true }),
+    options,
+  );

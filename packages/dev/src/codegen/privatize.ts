@@ -72,7 +72,7 @@ export const valueRefs = (
 };
 
 const isOperation = (init: Node, code: string) =>
-  /\b(?:API\.make(?:Paginated|Streaming|Streamable)?|Duplex\.(?:request|notify|events|messages))\(/.test(
+  /\b(?:API\.make(?:Paginated|Streaming|Streamable|BidiStreaming)?|Duplex\.(?:request|notify|events|messages))\(/.test(
     code.slice(init.start, init.end),
   );
 

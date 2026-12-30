@@ -57,6 +57,16 @@ export const SERVER_STREAMING_TRAIT = "com.distilled.grpc#serverStreaming";
  */
 export const STREAM_WHEN_TRAIT = "com.distilled.openapi#streamWhen";
 
+/**
+ * A gRPC operation whose request is a stream of messages: client streaming,
+ * or bidirectional with {@link SERVER_STREAMING_TRAIT} too. Its input is
+ * one request message. The proto converter sets it to `{}` under
+ * `collectClientStreams`. A bidirectional one is generated as
+ * `API.makeBidiStreaming`, whose call takes a stream of inputs; the
+ * generator refuses a client-streaming one with a single response.
+ */
+export const CLIENT_STREAMING_TRAIT = "com.distilled.grpc#clientStreaming";
+
 const streamTraitOf = (
   traits: Record<string, unknown> | undefined,
 ): { readonly mediaType?: unknown; readonly envelope?: unknown } | undefined =>
@@ -79,6 +89,10 @@ export const streamMediaTypeOf = (
   const mediaType = streamTraitOf(traits)?.mediaType;
   return typeof mediaType === "string" ? mediaType : undefined;
 };
+
+/** The operation's request is a stream of messages (gRPC client or bidirectional streaming). */
+export const streamsInput = (traits: Record<string, unknown> | undefined): boolean =>
+  traits !== undefined && CLIENT_STREAMING_TRAIT in traits;
 
 /** The operation streams: server streaming, or streaming when its input asks. */
 export const streamsOutput = (traits: Record<string, unknown> | undefined): boolean =>

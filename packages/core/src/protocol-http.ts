@@ -823,6 +823,18 @@ const planFor = (inputAst: AST.AST): RequestPlan | SdkError => {
   return plan;
 };
 
+/** A streaming RPC has one route and one header block, not bindings supplied by each message. */
+export const streamBodyBindings = (inputAst: AST.AST): SdkError | undefined => {
+  const plan = planFor(inputAst);
+  if (plan instanceof SdkError) return plan;
+  const member = plan.members.find((m) => m.bind !== "body" && m.bind !== "httpBody");
+  return member === undefined
+    ? undefined
+    : new SdkError({
+        message: `streaming input member ${member.key} cannot bind to ${member.bind}`,
+      });
+};
+
 const emptyRequest = /*@__PURE__*/ HttpClientRequest.get("");
 
 /**

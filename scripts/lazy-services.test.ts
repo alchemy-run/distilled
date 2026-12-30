@@ -91,7 +91,7 @@ symlinkSync(pkg, join(dir, "node_modules", "@fixture", "pkg"), "dir");
 const coreFile = join(dir, "core.mjs");
 writeFileSync(
   coreFile,
-  `export { op as api$op, opPaginated as api$opPaginated, error as api$error, newError as api$newError, D as api$D, call as api$call, lazyService as api$lazyService } from ${JSON.stringify(api)};\n`,
+  `export { op as api$op, opPaginated as api$opPaginated, opBidiStreaming as api$opBidiStreaming, error as api$error, newError as api$newError, D as api$D, call as api$call, callBidiStreaming as api$callBidiStreaming, lazyService as api$lazyService } from ${JSON.stringify(api)};\n`,
 );
 const point = (file: string) =>
   writeFileSync(
@@ -337,6 +337,79 @@ describe("lazy service modules", () => {
       has: true,
       spread: ["Oops", "Other", "dataOp", "delete", "fetchThing", "getThing", "listThings"],
       name: "GetThing",
+    });
+  });
+});
+
+// A service with a bidirectional streaming operation (`API.opBidiStreaming`):
+// its stub letter is `b`, and its placeholder takes the duplex call path.
+describe("lazy service modules: bidirectional streaming operations", () => {
+  const bidiPkg = join(dir, "bidi");
+  mkdirSync(join(bidiPkg, "lib", "_bundle"), { recursive: true });
+  mkdirSync(join(bidiPkg, "lib", "services"), { recursive: true });
+  writeFileSync(
+    join(bidiPkg, "package.json"),
+    JSON.stringify({
+      name: "@fixture/bidi",
+      type: "module",
+      exports: { "./*": { default: "./lib/services/*.js" } },
+    }),
+  );
+  writeFileSync(
+    join(bidiPkg, "lib", "_bundle", "sdk.js"),
+    `import{api$opBidiStreaming as a,api$D as e,api$callBidiStreaming as f}from"${CORE}";export{a as B,e as Dd,f as Cb};`,
+  );
+  // Its protocol has no `duplex`: the call fails before sending, naming the call path it took.
+  writeFileSync(
+    join(bidiPkg, "lib", "services", "chat.js"),
+    `import{B as b,Dd as y,Cb as s}from"../_bundle/sdk.js";const chat=/*@__PURE__*/b(t=>t===y?['{input:$1,output:$1,operationName:"Chat",protocol:$2}',[null,{ast:1},{}]]:s(chat,t));export{chat};\n`,
+  );
+  const bidiResult = lazyServices(bidiPkg, ["services"], 0);
+  point(join(bidiPkg, "lib", "_bundle", "sdk.js"));
+  point(join(bidiPkg, "lib", "_bundle", "lazy.js"));
+  const bidiStub = join(bidiPkg, "lib", "services.lazy", "chat.js");
+  // Without a slice index: the whole module loads and hands its definition to the stub.
+  writeFileSync(
+    join(bidiPkg, "lib", "services", "whole.js"),
+    readFileSync(join(bidiPkg, "lib", "services", "chat.js"), "utf8"),
+  );
+  writeFileSync(
+    join(bidiPkg, "lib", "services.lazy", "whole.js"),
+    readFileSync(bidiStub, "utf8")
+      .replace("../services/chat.js", "../services/whole.js")
+      .replace(/,\d+,\d+\)/, ")"),
+  );
+  const callStub = (file: string) =>
+    run(`
+      const s = await import(${JSON.stringify(pathToFileURL(file).href)});
+      const { createRequire } = await import("node:module");
+      const req = createRequire(${JSON.stringify(api)});
+      const Effect = await import(req.resolve("effect/Effect"));
+      const Stream = await import(req.resolve("effect/Stream"));
+      const exit = await Effect.runPromiseExit(Stream.runCollect(s.chat(Stream.make({}))));
+      const reason = exit.cause?.reasons?.[0];
+      console.log(JSON.stringify({
+        name: s.chat.operationName,
+        streaming: typeof s.chat.asEffect === "function" && !("pages" in s.chat) && !("stream" in s.chat),
+        failure: String(reason?.error?.message ?? reason?.defect ?? exit._tag),
+      }));
+    `);
+
+  it("a stub with the letter b, whose placeholder makes the duplex call", () => {
+    expect(bidiResult.stubs).toBe(1);
+    expect(readFileSync(bidiStub, "utf8")).toMatch(/\$L\("\.\.\/services\/chat\.js","b",\d+,\d+\)/);
+    expect(callStub(bidiStub)).toEqual({
+      name: "Chat",
+      streaming: true,
+      failure: "Chat: its protocol can't stream requests",
+    });
+  });
+
+  it("without a slice index the whole module defines the bidirectional operation", () => {
+    expect(callStub(join(bidiPkg, "lib", "services.lazy", "whole.js"))).toEqual({
+      name: "Chat",
+      streaming: true,
+      failure: "Chat: its protocol can't stream requests",
     });
   });
 });

@@ -69,11 +69,15 @@ export interface ProtoDescriptors {
   readonly enums: Readonly<Record<string, Readonly<Record<string, number>>>>;
   /**
    * gRPC method path (`/<package>.<Service>/<Method>`) ->
-   * `[requestMessage, responseMessage, serverStream?]`. A server-streaming
-   * method's JSON output is `{ items: [response, ...] }`.
+   * `[requestMessage, responseMessage, serverStream?, clientStream?]`. A
+   * server-streaming method's JSON output is `{ items: [response, ...] }`;
+   * a client-streaming one takes a `Stream` of request messages.
    */
   readonly methods: Readonly<
-    Record<string, readonly [request: string, response: string, serverStream?: 0 | 1]>
+    Record<
+      string,
+      readonly [request: string, response: string, serverStream?: 0 | 1, clientStream?: 0 | 1]
+    >
   >;
 }
 

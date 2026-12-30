@@ -38,6 +38,7 @@ import {
   smithyWireName,
   STREAM_WHEN_TRAIT,
   streamMediaTypeOf,
+  streamsInput,
   streamsSseEvents,
   streamsOutput,
 } from "./members.ts";
@@ -728,6 +729,15 @@ export interface SdkSpec {
   readonly streams?: boolean;
 
   /**
+   * The operations' protocol implements `duplex` (a stream of requests), so
+   * bidirectional gRPC operations (`CLIENT_STREAMING_TRAIT` and
+   * `SERVER_STREAMING_TRAIT`) may be emitted as `API.makeBidiStreaming`.
+   * Without it, generation fails on one; it always fails on a
+   * client-streaming operation with one response, which core can't call yet.
+   */
+  readonly clientStreams?: boolean;
+
+  /**
    * Service-wide fallback key dictionary stamped on op I/O roots (emitted
    * as a `KEY_DICTIONARY` header const + `T.KeyDictionary(KEY_DICTIONARY)`
    * root pipe). `doc` is the const's doc comment. An entry may list several
@@ -939,6 +949,7 @@ const OPERATION_TYPE = {
   paginated: "PaginatedOperationMethod",
   stream: "StreamingOperationMethod",
   streamable: "StreamableOperationMethod",
+  bidiStream: "BidiStreamingOperationMethod",
 } as const;
 
 /** The core function that makes each kind of generated operation. */
@@ -947,6 +958,7 @@ const OPERATION_FACTORY = {
   paginated: "API.makePaginated",
   stream: "API.makeStreaming",
   streamable: "API.makeStreamable",
+  bidiStream: "API.makeBidiStreaming",
 } as const;
 
 /** Compile one Smithy model into a service module. */
@@ -1851,13 +1863,30 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       // `stream`: every response is a stream, so the call returns it.
       // `streamable`: a normal call; `.stream()` sends the input that asks
       // for a stream (`streamWhen`).
-      const kind: "plain" | "paginated" | "stream" | "streamable" = paginated
+      // `bidiStream`: the call takes a stream of inputs and returns the
+      // stream of responses.
+      const streamsRequests = streamsInput(ctx.op.def.traits);
+      if (streamsRequests && !spec.clientStreams) {
+        throw new Error(
+          `${ctx.op.id}: a client-streaming operation needs a protocol that streams requests; ` +
+            "set `clientStreams: true` on the SdkSpec only if its protocol implements `duplex`",
+        );
+      }
+      if (streamsRequests && !streamsOutput(ctx.op.def.traits)) {
+        throw new Error(
+          `${ctx.op.id}: client streaming with one response is not supported yet; ` +
+            "only bidirectional streaming operations can be generated",
+        );
+      }
+      const kind: keyof typeof OPERATION_TYPE = paginated
         ? "paginated"
-        : streamWhen !== undefined
-          ? "streamable"
-          : streamsOutput(ctx.op.def.traits)
-            ? "stream"
-            : "plain";
+        : streamsRequests
+          ? "bidiStream"
+          : streamWhen !== undefined
+            ? "streamable"
+            : streamsOutput(ctx.op.def.traits)
+              ? "stream"
+              : "plain";
       if ((kind === "stream" || kind === "streamable") && !spec.streams) {
         throw new Error(
           `${ctx.op.id}: a server-streaming operation needs a protocol that streams; ` +
@@ -1909,7 +1938,9 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         : streamWhen !== undefined
           ? tsRef(streamWhen.items)
           : undefined;
+      // A streamed request has no single input to carry call options on.
       const callInput =
+        !streamsRequests &&
         decl.callInput !== undefined &&
         !memberInfos(shapes[ctx.op.def.__input] ?? {}).some(
           (m) => m.tsName === decl.callInput!.member,
@@ -1932,6 +1963,9 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       const protocol =
         (paginated && opProfile.get(ctx.op.id)?.protocol) || overrides?.protocol || decl.protocol;
       usedProtocols.add(protocol);
+      // A streamed request is sent once and never retried (`makeBidiStreaming`
+      // ignores it), so it gets no retry config either, as it gets no callInput.
+      const retries = !streamsRequests;
       const config =
         `{\n` +
         `  input: ${ctx.inputName},\n` +
@@ -1939,11 +1973,11 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         `  errors: [${errList.join(", ")}],\n` +
         (decl.serviceErrors ? `  serviceErrors: ${decl.serviceErrors},\n` : "") +
         `  protocol: ${protocol},\n` +
-        (decl.retry ? `  retry: ${decl.retry},\n` : "") +
+        (retries && decl.retry ? `  retry: ${decl.retry},\n` : "") +
         extraConfig.map((l) => `  ${l},\n`).join("") +
         streamLines.map((l) => `  ${l},\n`).join("") +
         ctx.telemetry.map((l) => `  ${l},\n`).join("") +
-        (ctx.retryPolicy !== undefined ? `  ${ctx.retryPolicy},\n` : "") +
+        (retries && ctx.retryPolicy !== undefined ? `  ${ctx.retryPolicy},\n` : "") +
         (paginated ? `  pagination: ${JSON.stringify(ctx.pagination)} as const,\n` : "") +
         `}`;
       return [

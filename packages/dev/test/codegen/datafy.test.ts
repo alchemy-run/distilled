@@ -242,3 +242,35 @@ describe("server-streaming operations", () => {
     expect(getThing.operationName).toBeUndefined();
   });
 });
+
+describe("bidirectional streaming operations", () => {
+  const bidi = tabled.replace(
+    "export const getThing: API.OperationMethod<any, any, any, any> = /*@__PURE__*/ API.make(() => ({",
+    "export const getThing: API.BidiStreamingOperationMethod<any, any, any, any> = /*@__PURE__*/ API.makeBidiStreaming(() => ({",
+  );
+  const { code, operations, errors } = datafyOperations(bidi);
+
+  test("become data operations whose call is the duplex call", () => {
+    expect(operations).toBe(2);
+    expect(errors).toBe(2);
+    expect(code).toContain(`API.opBidiStreaming((i: any): any => i === API.D ? ['`);
+    expect(code).toContain(`API.callBidiStreaming(getThing, i)`);
+    expect(code).toContain(`API.opPaginated(`);
+    expect(code).not.toMatch(/makeBidiStreaming\(|function __c0|function __S|const __s/);
+  });
+
+  test("build the same schemas and errors as the code form, as a streaming operation", () => {
+    const before = run(bidi);
+    const after = run(code);
+    expect(plain(after.getThing.input.ast)).toEqual(plain(before.getThing.input.ast));
+    expect(plain(after.getThing.output.ast)).toEqual(plain(before.getThing.output.ast));
+    expect(after.getThing.errors.map((e: any) => e.identifier)).toEqual(
+      before.getThing.errors.map((e: any) => e.identifier),
+    );
+    // Over the prototype `makeBidiStreaming` gives (no `.pages`, no `.stream`).
+    const proto = Object.getPrototypeOf(before.getThing);
+    expect(Object.getPrototypeOf(Object.getPrototypeOf(after.getThing)) === proto).toBe(true);
+    expect("pages" in after.getThing || "stream" in after.getThing).toBe(false);
+    expect(typeof after.listThings.pages).toBe("function");
+  });
+});

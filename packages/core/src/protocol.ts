@@ -108,6 +108,18 @@ export interface Protocol<ProtocolError, Requirements = never> {
     operation: Operation,
     input: unknown,
   ) => Stream.Stream<unknown, DeclaredError | ProtocolError, Requirements>;
+  /**
+   * A call whose request streams (client streaming, bidirectional): `input`'s
+   * messages are sent as they are produced while the response is read, and
+   * the end of `input` ends the request. Each response message as it
+   * arrives. `input`'s failure fails the stream with that failure; ending
+   * the stream early cancels the call. Never retried. A protocol that can't
+   * leaves it out.
+   */
+  readonly duplex?: (
+    operation: Operation,
+    input: Stream.Stream<unknown, unknown, unknown>,
+  ) => Stream.Stream<unknown, DeclaredError | ProtocolError, Requirements>;
 }
 
 /** What the methods of `P` return: its effects and its stream. */
