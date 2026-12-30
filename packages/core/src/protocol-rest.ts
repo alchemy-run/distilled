@@ -37,20 +37,13 @@ import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientError from "effect/http/HttpClientError";
 import type * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";
-import * as Result from "effect/Result";
 import type * as Schema from "effect/Schema";
 import type * as AST from "effect/SchemaAST";
 import * as Stream from "effect/Stream";
-import { rawResponseRootSymbol, resolveNode } from "./annotations.ts";
+import { holdsExactInteger, rawResponseRootSymbol, resolveNode } from "./annotations.ts";
 import * as API from "./api.ts";
 import { HTTP_STATUS_MAP, InternalServerError, isRetryableServerStatus } from "./errors.ts";
-import {
-  holdsExactInteger,
-  parseExact,
-  supportsExactParse,
-  type ExactIntegerFailure,
-  type ExactProjection,
-} from "./exact-integer.ts";
+import type { ExactIntegerCodec } from "./exact-integer.ts";
 import { recordPageHeaders } from "./pagination.ts";
 import { isEffectStream, unwrapRedactedDeep } from "./plain-values.ts";
 import {
@@ -59,13 +52,11 @@ import {
   getAnn,
   getProps,
   hasPropAnn,
-  mapExactKeys,
   mapKeys,
   mapsVerbatim,
   matchTypedError,
   responseErrorFields,
   responseHeaderMembers,
-  supportsExactSchema,
   withResponseHeaders,
   type InvalidInput,
   type ResponseHeaderMember,
@@ -85,7 +76,7 @@ import * as Lite from "./schema-lite-impl.ts";
 import { SdkError } from "./sdk-error.ts";
 import * as Send from "./send.ts";
 import { holdsSensitive, sensitiveValueSymbol, wrapSensitive } from "./sensitive.ts";
-import { headerSymbol, httpSymbol, makeAnnotation, type HttpTrait } from "./trait.ts";
+import { httpSymbol, makeAnnotation, type HttpTrait } from "./trait.ts";
 import type { UnknownErrorProps } from "./unknown-error.ts";
 
 // =============================================================================
@@ -480,9 +471,9 @@ export const validateSuccess = <E>(
   });
 
 /** Per-operation decode facts, read from the output schema once. */
-interface DecodePlan {
+export interface DecodePlan {
   readonly exact: boolean;
-  readonly unsupportedExact: boolean;
+  readonly exactAst?: AST.AST;
   /** The whole output is the body's bytes. */
   readonly binary: boolean;
   /** The structure member that gets the body's bytes, next to its header members. */
@@ -509,16 +500,7 @@ const decodePlanFor = (outputAst: AST.AST): DecodePlan => {
     const exact = holdsExactInteger(outputAst);
     plan = {
       exact,
-      unsupportedExact:
-        exact &&
-        (!supportsExactSchema(outputAst) ||
-          getAnn(outputAst, binaryResponseSymbol) !== undefined ||
-          (bodyMember !== undefined && hasPropAnn(bodyMember, binaryResponseSymbol)) ||
-          props.some(
-            (prop) =>
-              holdsExactInteger(prop.type) &&
-              (hasPropAnn(prop, headerSymbol) || (bodyMember !== undefined && prop !== bodyMember)),
-          )),
+      exactAst: exact ? outputAst : undefined,
       binary: getAnn(outputAst, binaryResponseSymbol) !== undefined,
       binaryMember:
         bodyMember !== undefined && hasPropAnn(bodyMember, binaryResponseSymbol)
@@ -651,6 +633,7 @@ export const restProtocolMethods = <
     input: unknown,
     inputAst: AST.AST,
     accept: string,
+    codec?: ExactIntegerCodec,
   ): Effect.Effect<HttpClientRequest.HttpClientRequest, RequestError> => {
     const http = getAnn(inputAst, httpSymbol) as HttpTrait | undefined;
     const baseUrl = options.baseUrl(creds, {
@@ -666,7 +649,7 @@ export const restProtocolMethods = <
       // Run by the builder, which refuses an input that contains itself.
       unwrap: unwrapRedactedDeep,
       inputAst,
-      exactIntegers: true,
+      exactIntegers: codec,
       baseUrl,
       headers: options.headers(creds),
       mapMemberHeader: options.mapMemberHeader,
@@ -676,25 +659,10 @@ export const restProtocolMethods = <
     });
   };
 
-  /** Refuse unsupported exact output schemas/runtime before the request. */
-  const exactOutputError = (plan: DecodePlan): SdkError | undefined => {
-    if (!plan.exact) return undefined;
-    if (options.transformResponse || plan.unsupportedExact) {
-      return new SdkError({ message: "Exact integer UnsupportedSchema" });
-    }
-    if (!supportsExactParse()) return new SdkError({ message: "Exact integer UnsupportedRuntime" });
-  };
-
-  const exactDecodeError = (reason: ExactIntegerFailure): Decoded<ParseError | SdkError> =>
-    reason === "UnsupportedSchema" || reason === "UnsupportedRuntime"
-      ? { ok: false, error: new SdkError({ message: "Exact integer " + reason }) }
-      : {
-          ok: false,
-          error: options.parseError({
-            body: "[REDACTED]",
-            cause: "Invalid exact integer response",
-          }),
-        };
+  const exactOutputError = (plan: DecodePlan, codec?: ExactIntegerCodec): SdkError | undefined =>
+    codec === undefined
+      ? new SdkError({ message: "Exact integer requires the REST codec" })
+      : codec.checkOutput(plan, options.transformResponse !== undefined);
 
   /** Map a read response body to the call's outcome. */
   const decodeText = (
@@ -705,20 +673,17 @@ export const restProtocolMethods = <
     outputAst: AST.AST,
     errorClasses: ReadonlyArray<DeclaredErrorClass>,
     plan: DecodePlan,
+    codec?: ExactIntegerCodec,
   ): Decoded<Failure> => {
     if (status < 400 && plan.exact) {
-      const parsed = parseExact(text);
-      if (Result.isFailure(parsed)) return exactDecodeError(parsed.failure);
-      return decodeSuccess(
-        context,
-        headers,
-        text,
-        parsed.success.value,
-        false,
-        outputAst,
-        plan,
-        parsed.success.projection,
-      );
+      if (codec === undefined)
+        return {
+          ok: false,
+          error: new SdkError({ message: "Exact integer requires the REST codec" }),
+        };
+      const decoded = codec.decodeExact(text, plan, options.parseError);
+      if (!decoded.ok) return decoded;
+      return decodeSuccess(context, headers, text, decoded.value, false, outputAst, plan, decoded);
     }
     // Read as text and parse tolerantly -- error pages are often non-JSON.
     let json: unknown;
@@ -828,18 +793,13 @@ export const restProtocolMethods = <
     nonJson: boolean,
     outputAst: AST.AST,
     plan = decodePlanFor(outputAst),
-    projection?: ExactProjection,
+    projection?: { mapped: unknown },
   ): Decoded<ParseError | SdkError> => {
     let body: unknown = nonJson ? text : json === undefined ? (plan.text ? "" : {}) : json;
     if (options.transformResponse) body = options.transformResponse(body);
     let mapped: unknown;
     if (projection !== undefined) {
-      const selected = mapExactKeys(plan.bodyMember?.type ?? outputAst, body, "decode", projection);
-      if (Result.isFailure(selected)) return exactDecodeError(selected.failure);
-      mapped =
-        plan.bodyMember === undefined
-          ? selected.success
-          : { [plan.bodyMember.name]: selected.success };
+      mapped = projection.mapped;
     } else {
       mapped =
         plan.bodyMember !== undefined
@@ -862,6 +822,7 @@ export const restProtocolMethods = <
     outputAst: AST.AST,
     errorClasses: ReadonlyArray<DeclaredErrorClass>,
     plan = decodePlanFor(outputAst),
+    codec?: ExactIntegerCodec,
   ): Effect.Effect<unknown, Failure> =>
     // A body read that fails (reset or abort mid-body) fails the call with
     // its `HttpClientError`, a protocol error.
@@ -878,6 +839,7 @@ export const restProtocolMethods = <
         outputAst,
         errorClasses,
         plan,
+        codec,
       );
       return decoded.ok
         ? Effect.succeed(decoded.value)
@@ -902,15 +864,17 @@ export const restProtocolMethods = <
     Effect.withFiber((fiber) => {
       const context = fiber.context as Context.Context<any>;
       if (exactOutput !== undefined) {
-        const error = exactOutputError(exactOutput);
+        const error = exactOutputError(exactOutput, op.config.exactIntegers);
         if (error !== undefined) return Effect.fail(error);
       }
       return withCredentials(context, (creds) => {
         const client = Context.get(context, HttpClient.HttpClient);
-        return Effect.flatMap(requestFor(creds, input, op.inputAst, accept), (request) =>
-          Effect.flatMap(Send.send(context, client, request), (response) =>
-            receive(context, response),
-          ),
+        return Effect.flatMap(
+          requestFor(creds, input, op.inputAst, accept, op.config.exactIntegers),
+          (request) =>
+            Effect.flatMap(Send.send(context, client, request), (response) =>
+              receive(context, response),
+            ),
         );
       });
     });
@@ -919,7 +883,7 @@ export const restProtocolMethods = <
   const decodeCall =
     (op: Operation, plan: DecodePlan) =>
     (context: Context.Context<any>, response: HttpClientResponse.HttpClientResponse) =>
-      decodeResponse(context, response, op.outputAst, op.errors, plan);
+      decodeResponse(context, response, op.outputAst, op.errors, plan, op.config.exactIntegers);
 
   /**
    * A streaming call's response: its body and a frame decoder. A failed
@@ -988,7 +952,7 @@ export const restProtocolMethods = <
     encode: ({ input, inputAst, config }: EncodeArgs) =>
       Effect.withFiber((fiber) => {
         const plan = config.output === undefined ? undefined : decodePlanFor(config.output.ast);
-        const error = plan?.exact ? exactOutputError(plan) : undefined;
+        const error = plan?.exact ? exactOutputError(plan, config.exactIntegers) : undefined;
         if (error !== undefined) return Effect.fail(error);
         return withCredentials(fiber.context as Context.Context<any>, (creds) =>
           requestFor(
@@ -996,15 +960,23 @@ export const restProtocolMethods = <
             input,
             inputAst,
             plan === undefined ? "application/json" : acceptFor(plan),
+            config.exactIntegers,
           ),
         );
       }),
-    decode: ({ response, outputAst, errors }: DecodeArgs) =>
+    decode: ({ response, outputAst, errors, config }: DecodeArgs) =>
       Effect.withFiber((fiber) => {
         const plan = decodePlanFor(outputAst);
-        const error = plan.exact ? exactOutputError(plan) : undefined;
+        const error = plan.exact ? exactOutputError(plan, config.exactIntegers) : undefined;
         return error === undefined
-          ? decodeResponse(fiber.context as Context.Context<any>, response, outputAst, errors, plan)
+          ? decodeResponse(
+              fiber.context as Context.Context<any>,
+              response,
+              outputAst,
+              errors,
+              plan,
+              config.exactIntegers,
+            )
           : Effect.fail(error);
       }),
     call: (op, input) => {

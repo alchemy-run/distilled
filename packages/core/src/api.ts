@@ -16,6 +16,7 @@ import * as Stream from "effect/Stream";
 import { SingleShotGen } from "effect/Utils";
 import { getAnn, getProps, rawResponseRootSymbol } from "./annotations.ts";
 import { isThrottling } from "./category.ts";
+import type { ExactIntegerCodec } from "./exact-integer.ts";
 import * as Pagination from "./pagination.ts";
 import type { Operation, Protocol } from "./protocol.ts";
 import { withResponseStatus } from "./response-status.ts";
@@ -68,6 +69,8 @@ export interface ProtocolOperationConfig {
    * programs that call none never bundle the framing.
    */
   readonly framing?: unknown;
+  /** Exact numeric JSON projection, set only on operations with ExactInteger members. */
+  readonly exactIntegers?: ExactIntegerCodec;
   /**
    * One frame of `.stream()`, for an operation whose plain call has its own
    * output and streams only when its input asks (see
@@ -221,6 +224,8 @@ export interface OperationConfig<
   span?: Telemetry.SpanConfig | string;
   /** The body framing of a server-streaming operation (see {@link ProtocolOperationConfig.framing}). */
   framing?: unknown;
+  /** The opt-in numeric projection (see {@link ProtocolOperationConfig.exactIntegers}). */
+  exactIntegers?: ExactIntegerCodec;
   /** One frame of `.stream()` (see {@link ProtocolOperationConfig.items}). */
   items?: S.Top;
   /**

@@ -9,6 +9,7 @@ import * as SchemaTransformation from "effect/SchemaTransformation";
 import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 import * as API from "../src/api.ts";
+import { exactIntegerCodec } from "../src/exact-integer.ts";
 import { ndjson } from "../src/ndjson.ts";
 import {
   BinaryResponse,
@@ -64,6 +65,7 @@ const operation = API.make(() => ({
   errors: [],
   serviceErrors: [],
   protocol,
+  exactIntegers: exactIntegerCodec,
 }));
 const output = <A extends Schema.Top>(schema: A) =>
   API.make(() => ({
@@ -72,6 +74,7 @@ const output = <A extends Schema.Top>(schema: A) =>
     errors: [],
     serviceErrors: [],
     protocol,
+    exactIntegers: exactIntegerCodec,
   }));
 const wire =
   '{"wire_id":18446744073709551615,"nested":{"id":-9223372036854775808,"ordinary":1.25},' +
@@ -211,6 +214,13 @@ describe("opt-in exact REST integers", () => {
       output(S.Struct({ id: Unsigned.pipe(T.Body("wire_id")) }))({}),
     );
     expect(override).toMatchObject({ _tag: "Failure", failure: { _tag: "ExactParseError" } });
+    const nested = output(S.Struct({ object: S.Struct({ id: Signed }), list: S.Array(Unsigned) }));
+    for (const malformed of ['{"object":[],"list":[1]}', '{"object":{"id":1},"list":{}}']) {
+      expect(await fake(malformed).run(nested({}), Validation.lenient)).toMatchObject({
+        _tag: "Failure",
+        failure: { _tag: "ExactParseError", info: { body: "[REDACTED]" } },
+      });
+    }
   });
 
   test("no unknown alias or custom serializer can replace a marked wire value", async () => {
@@ -223,6 +233,7 @@ describe("opt-in exact REST integers", () => {
       errors: [],
       serviceErrors: [],
       protocol,
+      exactIntegers: exactIntegerCodec,
     }));
     const fixture = fake("{}");
     const id = "18446744073709551615";
@@ -266,6 +277,7 @@ describe("opt-in exact REST integers", () => {
       errors: [],
       serviceErrors: [],
       protocol,
+      exactIntegers: exactIntegerCodec,
     }));
     const fixture = fake('{"secret":9007199254740993,"ordinary":1}');
     const result = await fixture.run(
@@ -295,6 +307,7 @@ describe("opt-in exact REST integers", () => {
       errors: [],
       serviceErrors: [],
       protocol,
+      exactIntegers: exactIntegerCodec,
     }));
     const transformed = API.make(() => ({
       input: S.Struct({}).pipe(T.Http({ method: "GET", uri: "/fixture" })),
@@ -302,6 +315,7 @@ describe("opt-in exact REST integers", () => {
       errors: [],
       serviceErrors: [],
       protocol: restProtocol({ ...options, transformResponse: (body) => body }),
+      exactIntegers: exactIntegerCodec,
     }));
     const header = API.make(() => ({
       input: S.Struct({ value: Unsigned.pipe(T.Header("x-id")) }).pipe(
@@ -311,6 +325,7 @@ describe("opt-in exact REST integers", () => {
       errors: [],
       serviceErrors: [],
       protocol,
+      exactIntegers: exactIntegerCodec,
     }));
     const inputOperation = <I extends Schema.Top>(input: I) =>
       API.make(() => ({
@@ -319,6 +334,7 @@ describe("opt-in exact REST integers", () => {
         errors: [],
         serviceErrors: [],
         protocol,
+        exactIntegers: exactIntegerCodec,
       }));
     const markedTransform = Schema.NumberFromString.pipe(T.ExactInteger("unsigned"));
     const declaration = Schema.Redacted(Schema.String.pipe(T.ExactInteger("unsigned")));
@@ -424,6 +440,76 @@ describe("opt-in exact REST integers", () => {
     });
   });
 
+  test("requires an explicit per-operation codec without sharing it through cached plans", async () => {
+    const request = S.Struct({
+      value: Unsigned,
+      normal: S.optional(S.String.pipe(T.Query("normal"))),
+      other: S.optional(S.String),
+    }).pipe(T.Http({ method: "POST", uri: "/fixture" }));
+    const response = S.Struct({ value: S.Number });
+    const define = (enabled: boolean) =>
+      API.make(() => ({
+        input: request,
+        output: response,
+        errors: [],
+        serviceErrors: [],
+        protocol,
+        exactIntegers: enabled ? exactIntegerCodec : undefined,
+      }));
+    const exact = define(true);
+    const missing = define(false);
+    const input = { value: "18446744073709551615" };
+    const fixture = fake('{"value":9007199254740993}');
+    const encoded = Result.getOrThrow(await fixture.run(API.encodeRequest(exact, input)));
+    expect(encoded.body._tag).toBe("Uint8Array");
+    if (encoded.body._tag === "Uint8Array") {
+      expect(new TextDecoder().decode(encoded.body.body)).toBe('{"value":18446744073709551615}');
+    }
+    expect(await fixture.run(exact(input), Validation.strict)).toMatchObject({
+      _tag: "Success",
+      success: { value: 9007199254740992 },
+    });
+    class Input {
+      readonly value = "18446744073709551615";
+      readonly extension = "extra-kept";
+      get normal() {
+        return "query-kept";
+      }
+      get other() {
+        return "body-kept";
+      }
+    }
+    expect(await fixture.run(exact(new Input()), Validation.strict)).toMatchObject({
+      _tag: "Success",
+      success: { value: 9007199254740992 },
+    });
+    expect(new URL(fixture.requests[1]!.url).searchParams.get("normal")).toBe("query-kept");
+    expect(fixture.requests[1]!.body).toBe(
+      '{"value":18446744073709551615,"other":"body-kept","extension":"extra-kept"}',
+    );
+    expect(await fixture.run(missing(input))).toMatchObject({
+      _tag: "Failure",
+      failure: { _tag: "SdkError" },
+    });
+    expect(await fixture.run(API.encodeRequest(missing, input))).toMatchObject({
+      _tag: "Failure",
+      failure: { _tag: "SdkError" },
+    });
+    // Output-only marks also fail closed; an ordinary input must not reach the wire.
+    const outputMissing = API.make(() => ({
+      input: S.Struct({}).pipe(T.Http({ method: "GET", uri: "/fixture" })),
+      output: S.Struct({ value: Unsigned }),
+      errors: [],
+      serviceErrors: [],
+      protocol,
+    }));
+    expect(await fixture.run(outputMissing({}))).toMatchObject({
+      _tag: "Failure",
+      failure: { _tag: "SdkError" },
+    });
+    expect(fixture.requests).toHaveLength(2);
+  });
+
   test("text-only parameters need neither rawJSON nor exact response parsing; binary is untouched", async () => {
     const query = API.make(() => ({
       input: S.Struct({ since: Unsigned.pipe(T.Query("since")) }).pipe(
@@ -433,6 +519,7 @@ describe("opt-in exact REST integers", () => {
       errors: [],
       serviceErrors: [],
       protocol,
+      exactIntegers: exactIntegerCodec,
     }));
     const descriptor = Object.getOwnPropertyDescriptor(JSON, "rawJSON")!;
     try {

@@ -5,7 +5,9 @@
  * derives span facts from the same annotations.
  */
 
+import { memoize } from "effect/Function";
 import type * as AST from "effect/SchemaAST";
+import { exactIntegerSymbol } from "./trait.ts";
 
 /**
  * Marks a response schema whose entire value is the response body (see
@@ -22,8 +24,10 @@ export const getProps = (ast: AST.AST): readonly AST.PropertySignature[] => {
   return [];
 };
 
+const getDirectAnn = (ast: AST.AST, symbol: symbol): unknown =>
+  (ast.annotations as Record<symbol, unknown> | undefined)?.[symbol];
 export const getAnn = (ast: AST.AST, symbol: symbol): unknown => {
-  const direct = (ast.annotations as Record<symbol, unknown> | undefined)?.[symbol];
+  const direct = getDirectAnn(ast, symbol);
   if (direct !== undefined) return direct;
   if (ast._tag === "Suspend") return getAnn(ast.thunk(), symbol);
   if (ast.encoding && ast.encoding.length > 0) return getAnn(ast.encoding[0]!.to, symbol);
@@ -58,10 +62,7 @@ export const resolveNode = (ast: AST.AST): AST.AST => {
  * A value can reach members, map values, list elements or union arms.
  */
 export const holdsAnnotation = (isMarked: (ast: AST.AST) => boolean, inspectWrappers = false) => {
-  const holds = new WeakMap<AST.AST, boolean>();
-  return (ast: AST.AST): boolean => {
-    const cached = holds.get(ast);
-    if (cached !== undefined) return cached;
+  return memoize((ast: AST.AST): boolean => {
     const seen = new Set<AST.AST>();
     const visit = (n: AST.AST): boolean => {
       if (isMarked(n)) return true;
@@ -89,8 +90,11 @@ export const holdsAnnotation = (isMarked: (ast: AST.AST) => boolean, inspectWrap
           return false;
       }
     };
-    const result = visit(ast);
-    holds.set(ast, result);
-    return result;
-  };
+    return visit(ast);
+  });
 };
+
+export const holdsExactInteger = /*@__PURE__*/ holdsAnnotation(
+  (ast) => getDirectAnn(ast, exactIntegerSymbol) !== undefined,
+  true,
+);
