@@ -378,12 +378,6 @@
       "path": "./packages/grafana/tsconfig.scripts.json"
     },
     {
-      "path": "./packages/grafana-cloud/tsconfig.json"
-    },
-    {
-      "path": "./packages/grafana-cloud/tsconfig.scripts.json"
-    },
-    {
       "path": "./packages/okta/tsconfig.json"
     },
     {

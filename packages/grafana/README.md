@@ -2,6 +2,16 @@
 
 Effect-native SDK for [grafana](https://www.npmjs.com/package/@distilled.cloud/grafana).
 
+The package covers three APIs:
+
+| Import | API |
+| --- | --- |
+| `@distilled.cloud/grafana/legacy` | A Grafana server's legacy `/api` routes: data sources, service accounts, users, annotations |
+| `@distilled.cloud/grafana/folder`, `/dashboard_v2`, … | A Grafana server's versioned `/apis` groups, one module per group: folders, dashboards, playlists, preferences |
+| `@distilled.cloud/grafana/cloud` | Your grafana.com account: stacks, access policies, tokens, org members, billed usage |
+
+The first two talk to one Grafana server, self-hosted or a Grafana Cloud stack, and share the credentials in `@distilled.cloud/grafana`. The grafana.com API has its own address and token.
+
 ## Installation
 
 ```bash
@@ -83,11 +93,13 @@ Grafana marks an `/apis` group version alpha (`v0alpha1`) or beta (`v1beta1`) wh
 
 The search and trash operations of the stable groups are under `unstable/` too, because they take and return the alpha `search.grafana.app/v0alpha1` types. For example, `@distilled.cloud/grafana/unstable/folder` has `searchFolders`. A search needs `apiVersion: "search.grafana.app/v0alpha1"` and `kind: "SearchQuery"`.
 
-## Auth
+## Auth for a Grafana server
+
+The legacy and `/apis` modules use the same `Credentials`.
 
 `CredentialsFromEnv` reads `GRAFANA_TOKEN`, a service account token sent as `Authorization: Bearer`. Without one (a blank token counts as unset) it reads `GRAFANA_USER` and `GRAFANA_PASSWORD`, sent as HTTP Basic. Optional: `GRAFANA_URL` (default `http://localhost:3000`) and `GRAFANA_ORG_ID`, a positive whole number. The layer checks them when it is built, and fails with `ConfigError` for a malformed value.
 
-Grafana Cloud takes service account tokens only. User names and passwords are for self-hosted Grafana.
+A Grafana Cloud stack takes service account tokens only. User names and passwords are for self-hosted Grafana.
 
 A new self-hosted Grafana has no service account yet. Create the first one as the admin user:
 
@@ -95,16 +107,71 @@ A new self-hosted Grafana has no service account yet. Create the first one as th
 import { Effect, Layer, Redacted } from "effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Grafana from "@distilled.cloud/grafana";
+import * as Legacy from "@distilled.cloud/grafana/legacy";
 
 const Admin = Grafana.fromBasicAuth({
   username: "admin",
   password: Redacted.make("admin"),
 });
 
-Grafana.createServiceAccount({ name: "deploy", role: "Admin" }).pipe(
+Legacy.createServiceAccount({ name: "deploy", role: "Admin" }).pipe(
   Effect.provide(Layer.mergeAll(FetchHttpClient.layer, Admin)),
   Effect.runPromise,
 );
 ```
 
 For a `Credentials` layer of your own, `configFromApiKey` and `configFromBasicAuth` return a checked `Config`, and `check` checks one you build yourself. Run them first and provide the result, `Effect.provideService(Grafana.Credentials, Effect.succeed(config))`: providing the effect itself would fail every call with `ConfigError`.
+
+## Grafana Cloud
+
+`@distilled.cloud/grafana/cloud` is the grafana.com API, which manages your account and its stacks. It is generated from https://grafana.com/api/openapi.json. It has its own credentials, errors and retry policy.
+
+```ts
+import { Effect, Layer } from "effect";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as GrafanaCloud from "@distilled.cloud/grafana/cloud";
+
+const program = Effect.gen(function* () {
+  const page = yield* GrafanaCloud.listStacks({ org: "my-org", page: 1, pageSize: 10 });
+  const first = page.items?.[0];
+  if (!first) return null;
+  return yield* GrafanaCloud.getStack({ idOrSlug: first.slug });
+});
+
+const Live = Layer.mergeAll(FetchHttpClient.layer, GrafanaCloud.CredentialsFromEnv);
+
+program.pipe(Effect.provide(Live), Effect.runPromise);
+```
+
+### Grafana Cloud auth
+
+- `GRAFANA_CLOUD_ACCESS_POLICY_TOKEN` (required) — a Grafana Cloud access policy token, sent as `Authorization: Bearer`. Give its access policy the scopes your calls need (for example `stacks:read`).
+- `GRAFANA_CLOUD_API_URL` (optional) — the grafana.com origin, default `https://grafana.com`. The SDK adds `/api`.
+
+These are the names Grafana's Terraform provider reads, so one environment serves both.
+
+Both are read and checked when the layer is built; a missing token fails the layer with `ConfigError`. To pass the token yourself:
+
+```ts
+import { Redacted } from "effect";
+import * as GrafanaCloud from "@distilled.cloud/grafana/cloud";
+
+const Creds = GrafanaCloud.credentials({ token: Redacted.make(process.env.MY_TOKEN ?? "") });
+```
+
+### Grafana Cloud pagination
+
+`listStacks` and `listInstances` page by number; `listAccessPolicies` and `listTokens` follow `metadata.pagination.pageCursor`. Each has `.pages(...)` and `.items(...)`:
+
+```ts
+import { Effect, Layer, Stream } from "effect";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as GrafanaCloud from "@distilled.cloud/grafana/cloud";
+
+const policies = GrafanaCloud.listAccessPolicies
+  .items({ region: "us" })
+  .pipe(
+    Stream.runCollect,
+    Effect.provide(Layer.mergeAll(FetchHttpClient.layer, GrafanaCloud.CredentialsFromEnv)),
+  );
+```

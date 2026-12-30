@@ -116,7 +116,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "gitlab" },
   { package: "google", mirror: "gcp" },
   { package: "grafana" },
-  { package: "grafana-cloud" },
+  // grafana.com, the account API, is a separate description.
+  { package: "grafana", mirror: "grafana-cloud", source: "grafana-cloud" },
   { package: "growthbook" },
   { package: "gusto" },
   { package: "hashnode" },
