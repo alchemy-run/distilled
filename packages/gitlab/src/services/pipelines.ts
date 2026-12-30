@@ -201,7 +201,8 @@ export type GetPipelinesRequestSource =
   | "container_registry_push"
   | "duo_workflow"
   | "pipeline_execution_policy_schedule"
-  | "dependency_management_security_update";
+  | "dependency_management_security_update"
+  | "environment_service";
 export type GetPipelinesRequestOrderBy = "created_at";
 export type GetPipelinesRequestSort = "desc";
 export interface GetPipelinesRequest {
@@ -625,7 +626,8 @@ export type GetProjectPipelinesRequestSource =
   | "container_registry_push"
   | "duo_workflow"
   | "pipeline_execution_policy_schedule"
-  | "dependency_management_security_update";
+  | "dependency_management_security_update"
+  | "environment_service";
 export type GetProjectPipelinesRequestIidsList = Array<number>;
 export type GetProjectPipelinesRequestIdsList = Array<number>;
 export interface GetProjectPipelinesRequest {

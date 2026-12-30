@@ -123,6 +123,7 @@ export interface APIEntitiesNote {
   noteable_type?: string | undefined;
   /** ID of the project the note belongs to. */
   project_id?: number | undefined;
+  /** SHA of the single commit the diff thread was started on, or the commit SHA the thread was imported with. A reply has the same value as the first note in its thread. Null if the thread was started on the full merge request diff. Returned only for diff notes on merge requests. */
   commit_id?: string | undefined;
   /** Position of the note in the diff. Returned only for diff notes. */
   position?: unknown | undefined;
@@ -136,11 +137,17 @@ export interface APIEntitiesNote {
   resolved_at?: string | undefined;
   /** Suggestions in the note. Returned only for diff notes on merge requests. */
   suggestions?: APIEntitiesNoteSuggestionsList | undefined;
+  /** Earlier name of `internal`, with the same value. Use `internal` instead. */
   confidential?: boolean | undefined;
+  /** Internal notes are returned only to users who can view internal notes, which needs the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role, or administrator access. When Admin Mode is enabled, an administrator token also needs the `admin_mode` scope. Set when the note is created, and cannot be changed. A reply has the same value as the first note in its thread. Can be `true` only for notes on issues, work items, merge requests, epics (Premium and Ultimate only), and wiki pages, and never for diff notes. */
   internal?: boolean | undefined;
+  /** Whether the note has a recorded import source, such as GitHub or a project export. For the source, see `imported_from`. False for some imported notes with no recorded source, such as FogBugz notes, Bitbucket Server inline comments, and imported approval system notes. */
   imported?: boolean | undefined;
+  /** Import source recorded for the note: `gitlab_migration` (direct transfer), `gitlab_project` (project export or custom project template), `gitlab_group`, `github`, `bitbucket`, `bitbucket_server`, `gitea`, or `offline_transfer`. Set to `none` if the note was not imported, or if no source was recorded for it, such as for FogBugz notes, Bitbucket Server inline comments, and imported approval system notes. */
   imported_from?: string | undefined;
+  /** Internal ID of the issue, work item, or merge request the note belongs to. Null for notes on other objects, such as snippets, commits, designs, and wiki pages. */
   noteable_iid?: number | undefined;
+  /** Changes made by quick actions in the note, keyed by the attribute they change, such as `label_ids` or `spend_time`. Empty except in the response to creating or editing the note. */
   commands_changes?: unknown | undefined;
 }
 export interface APIEntitiesWikiPageBasic {

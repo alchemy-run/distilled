@@ -187,6 +187,7 @@ export interface DeleteSnippetRequest {
   /** ID of the snippet. */
   id: number;
 }
+export interface DeleteSnippetResponse {}
 export interface GetProjectSnippetRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
@@ -455,12 +456,12 @@ export type DeleteSnippetError = GitLabOpError;
 /** Delete snippet Deletes a specified snippet. */
 export const deleteSnippet: API.OperationMethod<
   DeleteSnippetRequest,
-  APIEntitiesPersonalSnippet,
+  DeleteSnippetResponse,
   DeleteSnippetError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(120, __c15, 0) as any as S.Schema<DeleteSnippetRequest>,
-  output: __S(20, __c2, 4) as any as S.Schema<APIEntitiesPersonalSnippet>,
+  output: __S(112, __c14, 0) as any as S.Schema<DeleteSnippetResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,

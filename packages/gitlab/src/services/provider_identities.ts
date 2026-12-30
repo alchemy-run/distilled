@@ -30,6 +30,20 @@ export interface DeleteGroupSamlRequest {
   /** External UID of the user. */
   uid: string;
 }
+export interface DeleteGroupSamlResponse {}
+export interface DeleteGroupScimRequest {
+  /** ID or URL-encoded path of the group. */
+  id: string;
+  /** External UID of the user. */
+  uid: string;
+}
+export interface DeleteGroupScimResponse {}
+export interface GetGroupSamlRequest {
+  /** ID or URL-encoded path of the group. */
+  id: string;
+  /** External UID of the user. */
+  uid: string;
+}
 export interface APIEntitiesIdentityDetail {
   /** External UID for the user. */
   extern_uid?: string | undefined;
@@ -37,18 +51,6 @@ export interface APIEntitiesIdentityDetail {
   user_id?: number | undefined;
   /** If `true`, the identity is active. Returned only for SCIM identities. */
   active?: boolean | undefined;
-}
-export interface DeleteGroupScimRequest {
-  /** ID or URL-encoded path of the group. */
-  id: string;
-  /** External UID of the user. */
-  uid: string;
-}
-export interface GetGroupSamlRequest {
-  /** ID or URL-encoded path of the group. */
-  id: string;
-  /** External UID of the user. */
-  uid: string;
 }
 export interface GetGroupSamlIdentitiesRequest {
   /** ID or URL-encoded path of the group. */
@@ -88,12 +90,12 @@ export type DeleteGroupSamlError = GitLabOpError;
 /** Delete a SAML identity Deletes a specified SAML identity. */
 export const deleteGroupSaml: API.OperationMethod<
   DeleteGroupSamlRequest,
-  APIEntitiesIdentityDetail,
+  DeleteGroupSamlResponse,
   DeleteGroupSamlError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteGroupSamlRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<APIEntitiesIdentityDetail>,
+  output: __S(2, __c1, 0) as any as S.Schema<DeleteGroupSamlResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -106,12 +108,12 @@ export type DeleteGroupScimError = GitLabOpError;
 /** Delete a SCIM identity Deletes a specified SCIM identity. */
 export const deleteGroupScim: API.OperationMethod<
   DeleteGroupScimRequest,
-  APIEntitiesIdentityDetail,
+  DeleteGroupScimResponse,
   DeleteGroupScimError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c2, 0) as any as S.Schema<DeleteGroupScimRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<APIEntitiesIdentityDetail>,
+  output: __S(2, __c1, 0) as any as S.Schema<DeleteGroupScimResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -129,7 +131,7 @@ export const getGroupSaml: API.OperationMethod<
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6, __c3, 0) as any as S.Schema<GetGroupSamlRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<APIEntitiesIdentityDetail>,
+  output: __S(8, __c4, 0) as any as S.Schema<APIEntitiesIdentityDetail>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -146,8 +148,8 @@ export const getGroupSamlIdentities: API.OperationMethod<
   GetGroupSamlIdentitiesError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c4, 0) as any as S.Schema<GetGroupSamlIdentitiesRequest>,
-  output: __S(11, __c5, 1) as any as S.Schema<GetGroupSamlIdentitiesResponse>,
+  input: __S(10, __c5, 0) as any as S.Schema<GetGroupSamlIdentitiesRequest>,
+  output: __S(13, __c6, 1) as any as S.Schema<GetGroupSamlIdentitiesResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -164,8 +166,8 @@ export const getGroupScim: API.OperationMethod<
   GetGroupScimError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c6, 0) as any as S.Schema<GetGroupScimRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<APIEntitiesIdentityDetail>,
+  input: __S(14, __c7, 0) as any as S.Schema<GetGroupScimRequest>,
+  output: __S(8, __c4, 0) as any as S.Schema<APIEntitiesIdentityDetail>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -182,8 +184,8 @@ export const getGroupScimIdentities: API.OperationMethod<
   GetGroupScimIdentitiesError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14, __c7, 0) as any as S.Schema<GetGroupScimIdentitiesRequest>,
-  output: __S(11, __c5, 1) as any as S.Schema<GetGroupScimIdentitiesResponse>,
+  input: __S(16, __c8, 0) as any as S.Schema<GetGroupScimIdentitiesRequest>,
+  output: __S(13, __c6, 1) as any as S.Schema<GetGroupScimIdentitiesResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -200,8 +202,8 @@ export const updateGroupSaml: API.OperationMethod<
   UpdateGroupSamlError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c8, 0) as any as S.Schema<UpdateGroupSamlRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<APIEntitiesIdentityDetail>,
+  input: __S(18, __c9, 0) as any as S.Schema<UpdateGroupSamlRequest>,
+  output: __S(8, __c4, 0) as any as S.Schema<APIEntitiesIdentityDetail>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -218,8 +220,8 @@ export const updateGroupScim: API.OperationMethod<
   UpdateGroupScimError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18, __c9, 0) as any as S.Schema<UpdateGroupScimRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<APIEntitiesIdentityDetail>,
+  input: __S(20, __c10, 0) as any as S.Schema<UpdateGroupScimRequest>,
+  output: __S(8, __c4, 0) as any as S.Schema<APIEntitiesIdentityDetail>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -243,13 +245,7 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          extern_uid: S.optional(S.String),
-          user_id: S.optional(S.Number),
-          active: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "APIEntitiesIdentityDetail" });
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteGroupSamlResponse" });
   }
 }
 function __c2(j: number): any {
@@ -279,22 +275,34 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/api/v4/groups/{id}/saml/identities", code: 200 })),
-      ).annotate({ identifier: "GetGroupSamlIdentitiesRequest" });
+          extern_uid: S.optional(S.String),
+          user_id: S.optional(S.Number),
+          active: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "APIEntitiesIdentityDetail" });
   }
 }
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2, __c1, 0));
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v4/groups/{id}/saml/identities", code: 200 })),
+      ).annotate({ identifier: "GetGroupSamlIdentitiesRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(8, __c4, 0));
     case 1:
-      return S.suspend(() => __S(10, __c5, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(12, __c6, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetGroupSamlIdentitiesResponse",
       });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -305,7 +313,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetGroupScimRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -315,7 +323,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetGroupScimIdentitiesRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -327,7 +335,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "UpdateGroupSamlRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

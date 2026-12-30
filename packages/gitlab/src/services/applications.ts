@@ -183,6 +183,41 @@ export interface GetUserApplicationsRequest {}
 export type GetUserApplicationsResponseBodyList = Array<APIEntitiesApplication>;
 export type GetUserApplicationsResponse = GetUserApplicationsResponseBodyList;
 /** Access to configure for the granular scope. */
+export type PutApplicationRequestGranularScopesItemAccess =
+  | "user"
+  | "instance"
+  | "all_memberships"
+  | "selected_memberships";
+/** List of permissions for the granular scope. */
+export type PutApplicationRequestGranularScopesItemPermissionsList = Array<string>;
+/** IDs of projects to associate with the granular scope, when access is `selected_memberships`. */
+export type PutApplicationRequestGranularScopesItemProjectIdsList = Array<number>;
+/** IDs of groups to associate with the granular scope, when access is `selected_memberships`. */
+export type PutApplicationRequestGranularScopesItemGroupIdsList = Array<number>;
+export interface PutApplicationRequestGranularScopesItem {
+  /** Access to configure for the granular scope. */
+  access: PutApplicationRequestGranularScopesItemAccess | (string & {});
+  /** List of permissions for the granular scope. */
+  permissions: PutApplicationRequestGranularScopesItemPermissionsList | null;
+  /** IDs of projects to associate with the granular scope, when access is `selected_memberships`. */
+  project_ids?: PutApplicationRequestGranularScopesItemProjectIdsList | null | undefined;
+  /** IDs of groups to associate with the granular scope, when access is `selected_memberships`. */
+  group_ids?: PutApplicationRequestGranularScopesItemGroupIdsList | null | undefined;
+}
+/** List of granular scopes to assign, one object for each scope. Each scope pairs an access level with a list of permissions. */
+export type PutApplicationRequestGranularScopesList =
+  Array<PutApplicationRequestGranularScopesItem>;
+export interface PutApplicationRequest {
+  /** ID of the application. Not the `application_id`, which is the OAuth client ID. */
+  id: number;
+  /** Name of the application. */
+  name?: string | null | undefined;
+  /** Scopes available to the application. Separate multiple scopes with a space. */
+  scopes?: string | undefined;
+  /** List of granular scopes to assign, one object for each scope. Each scope pairs an access level with a list of permissions. */
+  granular_scopes?: PutApplicationRequestGranularScopesList | null | undefined;
+}
+/** Access to configure for the granular scope. */
 export type PutUserApplicationRequestGranularScopesItemAccess =
   | "all_memberships"
   | "selected_memberships"
@@ -361,6 +396,24 @@ export const getUserApplications: API.OperationMethod<
   span: "GetUserApplications",
 }));
 
+export type PutApplicationError = GitLabOpError;
+/** Update an application Updates an instance application. You cannot update the `redirect_uri` and `confidential` attributes of an existing application. To change them, delete the application and create it again. `granular_scopes` replaces the declared set of access levels and permissions, and an empty array clears it. When an application that already declared a set gets a different one, GitLab revokes the consent that users gave to the application, together with their access tokens and authorization codes. The `granular_scopes` parameter requires the `granular_oauth_tokens` feature flag. */
+export const putApplication: API.OperationMethod<
+  PutApplicationRequest,
+  APIEntitiesApplication,
+  PutApplicationError,
+  GitLabOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(56, __c14, 0) as any as S.Schema<PutApplicationRequest>,
+  output: __S(40, __c10, 0) as any as S.Schema<APIEntitiesApplication>,
+  errors: [],
+  serviceErrors: GitLabServiceErrors,
+  protocol: GitLabProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PutApplication",
+}));
+
 export type PutUserApplicationError = GitLabOpError;
 /** Update an application Updates an existing application owned by the authenticated user. Declaring granular scopes replaces the fine-grained permissions of the application, and an empty array removes them. GitLab updates the application and stores this set in one step. If GitLab rejects the set, it does not update the application. When an application that already declared a set gets a different one, GitLab revokes the consent that users gave to the application, together with their access tokens and authorization codes. The revocation runs in the background after GitLab responds to the request. The `granular_scopes` parameter requires the `granular_oauth_tokens` feature flag. */
 export const putUserApplication: API.OperationMethod<
@@ -369,7 +422,7 @@ export const putUserApplication: API.OperationMethod<
   PutUserApplicationError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<PutUserApplicationRequest>,
+  input: __S(60, __c15, 0) as any as S.Schema<PutUserApplicationRequest>,
   output: __S(40, __c10, 0) as any as S.Schema<APIEntitiesApplication>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -554,6 +607,19 @@ function __c13(j: number): any {
   }
 }
 function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number.pipe(T.Label()),
+          name: S.optional(S.NullOr(S.String)),
+          scopes: S.optional(S.String),
+          granular_scopes: S.optional(S.NullOr(__S(14, __c3, 2))),
+        }).pipe(T.Http({ method: "PUT", uri: "/api/v4/applications/{id}", code: 200 })),
+      ).annotate({ identifier: "PutApplicationRequest" });
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
