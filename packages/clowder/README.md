@@ -2,7 +2,7 @@
 
 Effect-native [Clowder](https://clowder.run) SDK, generated from the OpenAPI
 document of Clowder's versioned API (`/api/v1`),
-[`apps/docs/openapi-v1.json`](https://github.com/clowder-run/clowder/blob/master/apps/docs/openapi-v1.json).
+[`apps/site/openapi-v1.json`](https://github.com/clowder-run/clowder/blob/master/apps/site/openapi-v1.json).
 
 ## Installation
 
