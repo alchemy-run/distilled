@@ -104,10 +104,16 @@ export interface MetastoreConnectionSpec {
   warehouse?: string | undefined;
 }
 export type ExternalIcebergS3StorageSpec = ExternalS3StorageSpec;
+export interface YandexObjectStorageIcebergStorageSpec {
+  bucket?: string | undefined;
+  serviceAccountId?: string | undefined;
+}
 /** Specification for IcebergS3Connection - settings of connection to AWS-compatible S3 storage, that are target of Kafka Iceberg-connectors. YC Object Storage is AWS-compatible. */
 export interface IcebergS3ConnectionSpec {
   /** Configuration for connection to S3 storage. */
   externalS3?: ExternalS3StorageSpec | undefined;
+  /** Configuration for connection to YC Object Storage. */
+  yandexObjectStorage?: YandexObjectStorageIcebergStorageSpec | undefined;
 }
 export interface StaticTablesSpec {
   /** List of tables, separated by ','. */
@@ -336,10 +342,18 @@ export interface MetastoreConnection {
   warehouse: string;
 }
 export type ExternalIcebergS3Storage = ExternalS3Storage;
+export interface YandexObjectStorageIcebergStorage {
+  /** Name of the Object Storage bucket. */
+  bucket: string;
+  /** ID of the service account used for access to Object Storage. */
+  serviceAccountId: string;
+}
 /** Resource for IcebergS3Connection - settings of connection to AWS-compatible S3 storage, that are target of Kafka Iceberg-connectors. YC Object Storage is AWS-compatible. */
 export interface IcebergS3Connection {
   /** Configuration for connection to S3 storage. */
   externalS3?: ExternalS3Storage | undefined;
+  /** Configuration for connection to Yandex Object Storage. */
+  yandexObjectStorage?: YandexObjectStorageIcebergStorage | undefined;
 }
 export interface StaticTables {
   /** List of tables, separated by ','. */
@@ -644,7 +658,7 @@ export const getConnector: API.OperationMethod<
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<GetConnectorRequest>,
-  output: __S(126, __c7, 14) as any as S.Schema<GetConnectorResponse>,
+  output: __S(127, __c7, 15) as any as S.Schema<GetConnectorResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -766,11 +780,11 @@ function __c0(j: number): any {
           topicsRegex: S.optional(S.String),
           controlTopic: S.optional(S.String),
           metastoreConnection: S.optional(__S(69, __c4, 5)),
-          s3Connection: S.optional(__S(70, __c4, 6)),
+          s3Connection: S.optional(__S(71, __c4, 7)),
           staticTables: S.optional(__S(1, __c0, 1)),
           dynamicTables: S.optional(__S(2, __c0, 2)),
-          tablesConfig: S.optional(__S(71, __c4, 7)),
-          controlConfig: S.optional(__S(72, __c4, 8)),
+          tablesConfig: S.optional(__S(72, __c4, 8)),
+          controlConfig: S.optional(__S(73, __c4, 9)),
         }),
       ).annotate({ identifier: "ConnectorConfigIcebergSinkSpec" });
     case 4:
@@ -915,10 +929,18 @@ function __c4(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          bucket: S.optional(S.String),
+          serviceAccountId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "YandexObjectStorageIcebergStorageSpec" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           externalS3: S.optional(__S(67, __c4, 3)),
+          yandexObjectStorage: S.optional(__S(70, __c4, 6)),
         }),
       ).annotate({ identifier: "IcebergS3ConnectionSpec" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           defaultCommitBranch: S.optional(S.String),
@@ -929,7 +951,7 @@ function __c4(j: number): any {
           schemaCaseInsensitive: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IcebergTablesConfigSpec" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           groupIdPrefix: S.optional(S.String),
@@ -1039,22 +1061,30 @@ function __c7(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
+          bucket: S.String.pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
+        }),
+      ).annotate({ identifier: "YandexObjectStorageIcebergStorage" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
           externalS3: S.optional(__S(115, __c7, 3)),
+          yandexObjectStorage: S.optional(__S(119, __c7, 7)),
         }),
       ).annotate({ identifier: "IcebergS3Connection" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           tables: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StaticTables" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           routeField: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "DynamicTables" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           defaultCommitBranch: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -1065,7 +1095,7 @@ function __c7(j: number): any {
           schemaCaseInsensitive: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "IcebergTablesConfig" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           groupIdPrefix: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -1075,21 +1105,21 @@ function __c7(j: number): any {
           transactionalPrefix: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "IcebergControl" });
-    case 12:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           topics: S.optional(S.String),
           topicsRegex: S.optional(S.String),
           controlTopic: S.String.pipe(S.withDecodingDefaultKey("")),
           metastoreConnection: S.optional(__S(118, __c7, 6)),
-          s3Connection: S.optional(__S(119, __c7, 7)),
-          staticTables: S.optional(__S(120, __c7, 8)),
-          dynamicTables: S.optional(__S(121, __c7, 9)),
-          tablesConfig: S.optional(__S(122, __c7, 10)),
-          controlConfig: S.optional(__S(123, __c7, 11)),
+          s3Connection: S.optional(__S(120, __c7, 8)),
+          staticTables: S.optional(__S(121, __c7, 9)),
+          dynamicTables: S.optional(__S(122, __c7, 10)),
+          tablesConfig: S.optional(__S(123, __c7, 11)),
+          controlConfig: S.optional(__S(124, __c7, 12)),
         }),
       ).annotate({ identifier: "ConnectorConfigIcebergSink" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           sourceConnectorName: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -1102,7 +1132,7 @@ function __c7(j: number): any {
           ),
         }),
       ).annotate({ identifier: "ConnectorConfigMirrorCheckpoint" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -1114,8 +1144,8 @@ function __c7(j: number): any {
           placement: S.optional(__S(32, __c2, 0)),
           connectorConfigMirrormaker: S.optional(__S(114, __c7, 2)),
           connectorConfigS3Sink: S.optional(__S(117, __c7, 5)),
-          connectorConfigIcebergSink: S.optional(__S(124, __c7, 12)),
-          connectorConfigMirrorCheckpoint: S.optional(__S(125, __c7, 13)),
+          connectorConfigIcebergSink: S.optional(__S(125, __c7, 13)),
+          connectorConfigMirrorCheckpoint: S.optional(__S(126, __c7, 14)),
         }),
       ).annotate({ identifier: "GetConnectorResponse" });
   }
@@ -1138,7 +1168,7 @@ function __c8(j: number): any {
         ),
       ).annotate({ identifier: "ListConnectorsRequest" });
     case 1:
-      return S.Array(__S(126, __c7, 14));
+      return S.Array(__S(127, __c7, 15));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1201,9 +1231,9 @@ function __c11(j: number): any {
           topicsRegex: S.optional(S.String),
           controlTopic: S.optional(S.String),
           metastoreConnection: S.optional(__S(69, __c4, 5)),
-          s3Connection: S.optional(__S(70, __c4, 6)),
-          tablesConfig: S.optional(__S(71, __c4, 7)),
-          controlConfig: S.optional(__S(72, __c4, 8)),
+          s3Connection: S.optional(__S(71, __c4, 7)),
+          tablesConfig: S.optional(__S(72, __c4, 8)),
+          controlConfig: S.optional(__S(73, __c4, 9)),
         }),
       ).annotate({ identifier: "UpdateConnectorConfigIcebergSinkSpec" });
     case 2:

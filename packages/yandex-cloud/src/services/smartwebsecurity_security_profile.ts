@@ -277,9 +277,9 @@ export interface SecurityRuleRuleCondition {
 export type SecurityRuleSmartProtectionMode = "MODE_UNSPECIFIED" | "FULL" | "API" | (string & {});
 /** SmartProtection object. */
 export interface SecurityRuleSmartProtection {
-  /** Mode of protection. */
+  /** Mode of protection. Supported values: `FULL` (ML and behavioral analysis with SmartCaptcha or other browser checks for suspicious requests) and `API` (the same analysis without SmartCaptcha or JS Challenge). Blocking policies still apply in `API` mode, but requests that would be challenged in `FULL` mode may be allowed. */
   mode?: SecurityRuleSmartProtectionMode | undefined;
-  /** The condition for matching the rule. */
+  /** Conditions for selecting requests for Smart Protection analysis. If omitted or empty, all requests match. All configured conditions must match (AND); IP ranges in one `ip_ranges_match` check are alternatives (OR). A match does not by itself block requests or send them to SmartCaptcha. */
   condition?: Condition | undefined;
 }
 /** Mode of protection. */

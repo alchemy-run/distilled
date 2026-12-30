@@ -330,6 +330,10 @@ export type PublicConnectionCloudServiceType =
   | "CLOUD_SERVICE_YMQ"
   | "CLOUD_SERVICE_SPEECH_SENSE"
   | "CLOUD_SERVICE_AI_ASSISTANT"
+  | "CLOUD_SERVICE_BAREMETAL"
+  | "CLOUD_SERVICE_CDN"
+  | "CLOUD_SERVICE_SWS"
+  | "CLOUD_SERVICE_CLOUD_GAMING"
   | (string & {});
 export type PublicConnectionCloudServiceTypeList = Array<PublicConnectionCloudServiceType>;
 export type PublicConnectionStatus =

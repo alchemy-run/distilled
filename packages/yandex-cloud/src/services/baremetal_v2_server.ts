@@ -119,6 +119,7 @@ export interface OsSettings {
   /** List of storages. If not specified, the default value based on the selected configuration will be used as the field value. */
   storages?: StorageList | undefined;
 }
+export type StringList = Array<string>;
 export interface VLANSubinterface {
   /** ID of the private subnet which is used as tagged subnet for interface. */
   taggedSubnetId?: string | undefined;
@@ -178,6 +179,8 @@ export interface NetworkInterface {
   networkInterfaceId?: string | undefined;
   /** MAC address that is assigned to the network interface. */
   macAddress?: string | undefined;
+  /** MAC addresses of the physical ports in the link aggregation group (LAG). */
+  lagMacAddresses?: StringList | undefined;
   /** Private interface. */
   privateInterface?: PrivateNetworkInterface | undefined;
   /** Public interface. */
@@ -285,6 +288,8 @@ export interface UserConfiguration {
   deviceId?: string | undefined;
   /** Type of server determined by the selected configuration. Ignored on input. */
   serverType?: ServerType | undefined;
+  /** ID of the product selected for the server order. Use the key of a configuration label of type `server_product`. Leave empty to order a general-purpose server. */
+  serverProductId?: string | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
 /** A Server resource. */
@@ -1170,6 +1175,8 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           taggedSubnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
@@ -1177,24 +1184,24 @@ function __c2(j: number): any {
           macLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "VLANSubinterface" });
-    case 1:
-      return S.Array(__S(64, __c2, 0));
     case 2:
+      return S.Array(__S(65, __c2, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           nativeSubnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           ipAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           macLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          vlanSubinterfaces: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
+          vlanSubinterfaces: S.optional(__S(66, __c2, 2)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PrivateNetworkInterface" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           subnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PublicNetworkInterfaceNativeSubnet" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           addressingType: S.optional(S.String).pipe(
@@ -1202,7 +1209,7 @@ function __c2(j: number): any {
           ),
         }),
       ).annotate({ identifier: "PublicNetworkInterfaceNewNativeSubnet" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           ipAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
@@ -1211,23 +1218,24 @@ function __c2(j: number): any {
           internetTrafficPlan: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("INTERNET_TRAFFIC_PLAN_UNSPECIFIED"),
           ),
-          nativeSubnet: S.optional(__S(67, __c2, 3)),
-          newNativeSubnet: S.optional(__S(68, __c2, 4)),
+          nativeSubnet: S.optional(__S(68, __c2, 4)),
+          newNativeSubnet: S.optional(__S(69, __c2, 5)),
         }),
       ).annotate({ identifier: "PublicNetworkInterface" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           networkInterfaceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           macAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          privateInterface: S.optional(__S(66, __c2, 2)),
-          publicInterface: S.optional(__S(69, __c2, 5)),
+          lagMacAddresses: S.optional(__S(64, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
+          privateInterface: S.optional(__S(67, __c2, 3)),
+          publicInterface: S.optional(__S(70, __c2, 6)),
           configurationNetworkInterfaceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "NetworkInterface" });
-    case 7:
-      return S.Array(__S(70, __c2, 6));
     case 8:
+      return S.Array(__S(71, __c2, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
@@ -1239,7 +1247,7 @@ function __c2(j: number): any {
           threads: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "UserCPU" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String).pipe(S.withDecodingDefaultKey("DISK_DRIVE_TYPE_UNSPECIFIED")),
@@ -1247,48 +1255,48 @@ function __c2(j: number): any {
           sizeBytes: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "DiskDriveConfiguration" });
-    case 10:
-      return S.Array(__S(73, __c2, 9));
     case 11:
+      return S.Array(__S(74, __c2, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           sizeBytes: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "UserRAM" });
-    case 12:
-      return S.Array(S.String);
     case 13:
+      return S.Array(S.String);
+    case 14:
       return S.suspend(() =>
         S.Struct({
           interfaceCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ConfigurationNetworkInterfaceMCLagAggregationOptions" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           configurationId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           linkSpeedGbps: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          availableModes: S.optional(__S(76, __c2, 12)).pipe(S.withDecodingDefaultKey([])),
-          mcLagOptions: S.optional(__S(77, __c2, 13)),
+          availableModes: S.optional(__S(77, __c2, 13)).pipe(S.withDecodingDefaultKey([])),
+          mcLagOptions: S.optional(__S(78, __c2, 14)),
           mainMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("INTERFACE_MODE_UNSPECIFIED"),
           ),
         }),
       ).annotate({ identifier: "ConfigurationNetworkInterface" });
-    case 15:
-      return S.Array(__S(78, __c2, 14));
     case 16:
+      return S.Array(__S(79, __c2, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           configurationId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          cpu: S.optional(__S(72, __c2, 8)),
-          diskDrives: S.optional(__S(74, __c2, 10)).pipe(S.withDecodingDefaultKey([])),
-          ram: S.optional(__S(75, __c2, 11)),
-          networkInterfaces: S.optional(__S(79, __c2, 15)).pipe(S.withDecodingDefaultKey([])),
+          cpu: S.optional(__S(73, __c2, 9)),
+          diskDrives: S.optional(__S(75, __c2, 11)).pipe(S.withDecodingDefaultKey([])),
+          ram: S.optional(__S(76, __c2, 12)),
+          networkInterfaces: S.optional(__S(80, __c2, 16)).pipe(S.withDecodingDefaultKey([])),
           mountingAvailability: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("MOUNTING_AVAILABILITY_UNSPECIFIED"),
           ),
@@ -1296,9 +1304,10 @@ function __c2(j: number): any {
           serverType: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("SERVER_TYPE_UNSPECIFIED"),
           ),
+          serverProductId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "UserConfiguration" });
-    case 17:
+    case 18:
       return S.Record(S.String, S.String);
   }
 }
@@ -1382,16 +1391,16 @@ function __c4(j: number): any {
           rentalPeriodId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           nextRentalPeriodId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rentalPeriodEndTime: S.optional(S.String),
-          networkInterfaces: S.optional(__S(71, __c2, 7)).pipe(S.withDecodingDefaultKey([])),
+          networkInterfaces: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey([])),
           prolongationState: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("PROLONGATION_STATE_UNSPECIFIED"),
           ),
           disks: S.optional(__S(100, __c3, 4)).pipe(S.withDecodingDefaultKey([])),
-          customConfiguration: S.optional(__S(80, __c2, 16)),
+          customConfiguration: S.optional(__S(81, __c2, 17)),
           stockConfigurationId: S.optional(S.String),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          annotations: S.optional(__S(81, __c2, 17)).pipe(S.withDecodingDefaultKey({})),
+          annotations: S.optional(__S(82, __c2, 18)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "Server" });
   }
@@ -1568,16 +1577,16 @@ function __c12(j: number): any {
           rentalPeriodId: S.String.pipe(S.withDecodingDefaultKey("")),
           nextRentalPeriodId: S.String.pipe(S.withDecodingDefaultKey("")),
           rentalPeriodEndTime: S.optional(S.String),
-          networkInterfaces: __S(71, __c2, 7).pipe(S.withDecodingDefaultKey([])),
+          networkInterfaces: __S(72, __c2, 8).pipe(S.withDecodingDefaultKey([])),
           prolongationState: S.String.pipe(
             S.withDecodingDefaultKey("PROLONGATION_STATE_UNSPECIFIED"),
           ),
           disks: __S(100, __c3, 4).pipe(S.withDecodingDefaultKey([])),
-          customConfiguration: S.optional(__S(80, __c2, 16)),
+          customConfiguration: S.optional(__S(81, __c2, 17)),
           stockConfigurationId: S.optional(S.String),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          annotations: __S(81, __c2, 17).pipe(S.withDecodingDefaultKey({})),
+          annotations: __S(82, __c2, 18).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "GetServerResponse" });
   }
