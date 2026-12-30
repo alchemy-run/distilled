@@ -57,8 +57,10 @@ export class Conflict
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(25, __c3, 1)),
           /*@__PURE__*/ S.suspend(() => __S(17, __c2, 1)),
           /*@__PURE__*/ S.suspend(() => __S(17, __c2, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(25, __c3, 1)),
           /*@__PURE__*/ S.suspend(() => __S(17, __c2, 1)),
           S.String,
         ]),
@@ -70,7 +72,14 @@ export class Conflict
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: Error404Body | Error409Body3 | Error409Body4 | Error409Body5 | string;
+  declare readonly body?:
+    | Error404Body
+    | Error409Body3
+    | Error409Body5
+    | Error409Body6
+    | Error409Body4
+    | Error409Body7
+    | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -118,7 +127,11 @@ export class UnprocessableEntity
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+        /*@__PURE__*/ S.Union([
+          /*@__PURE__*/ S.suspend(() => __S(17, __c2, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)),
+          S.String,
+        ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
@@ -127,7 +140,7 @@ export class UnprocessableEntity
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: Error404Body | string;
+  declare readonly body?: Error422Body2 | Error404Body | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -188,9 +201,35 @@ export interface CreateBucketKeyResponseData {
 export interface CreateBucketKeyResponse {
   data: CreateBucketKeyResponseData;
 }
+/** The endpoint whose connection string the variable holds. Only with `serviceId`. Defaults to `direct`. */
+export type CreateConnectionRequestVariableEndpoint = "direct" | "pooled";
+export type CreateConnectionRequestVariablesItemEndpoint = "direct" | "pooled";
+export interface CreateConnectionRequestVariablesItem {
+  key: string;
+  endpoint: CreateConnectionRequestVariablesItemEndpoint | (string & {});
+}
+/** The service variables that hold a connection string, each with its endpoint. Only with `serviceId`, and instead of `variableKey` and `variableEndpoint`. */
+export type CreateConnectionRequestVariablesList = Array<CreateConnectionRequestVariablesItem>;
+/** Connections of this service whose variables this request may replace. A connection that loses its variables keeps its key, so a running deployment can still use it. Delete it once the new deployment is live. */
+export type CreateConnectionRequestReplaceConnectionIdsList = Array<string>;
 export interface CreateConnectionRequest {
   databaseId: string;
-  name: string;
+  /** Required without `serviceId`. With `serviceId`, defaults to the name of the service. */
+  name?: string | undefined;
+  /** Connects this service to the database: saves the connection string as a service variable and, unless `redeploy` is `false`, redeploys the service. The service and the database must be in the same project, and the database must be on the service's Branch or on no Branch. */
+  serviceId?: string | undefined;
+  /** The service variable that holds the connection string. Only with `serviceId`. Defaults to `DATABASE_URL`. */
+  variableKey?: string | undefined;
+  /** The endpoint whose connection string the variable holds. Only with `serviceId`. Defaults to `direct`. */
+  variableEndpoint?: CreateConnectionRequestVariableEndpoint | (string & {}) | undefined;
+  /** The service variables that hold a connection string, each with its endpoint. Only with `serviceId`, and instead of `variableKey` and `variableEndpoint`. */
+  variables?: CreateConnectionRequestVariablesList | undefined;
+  /** Replaces variables of the service that have one of these keys, instead of answering `variable-key-taken`. A variable that another connection fills is only replaced when `replaceConnectionIds` names that connection. Only with `serviceId`. Defaults to `false`. */
+  replaceVariables?: boolean | undefined;
+  /** Connections of this service whose variables this request may replace. A connection that loses its variables keeps its key, so a running deployment can still use it. Delete it once the new deployment is live. */
+  replaceConnectionIds?: CreateConnectionRequestReplaceConnectionIdsList | undefined;
+  /** Set to `false` to save the variables without redeploying the service. Its next deployment gets them. Only with `serviceId`. Defaults to `true`. */
+  redeploy?: boolean | undefined;
 }
 export type CreateConnectionResponseDataKind = "postgres" | "accelerate";
 export interface CreateConnectionResponseDataEndpointsDirect {
@@ -214,6 +253,18 @@ export interface CreateConnectionResponseDataDirectConnection {
   user: string;
 }
 export type CreateConnectionResponseDataDatabase = CreateBucketResponseDataProject;
+/** The service that uses this connection. Null for a connection without a service. */
+export type CreateConnectionResponseDataService = CreateBucketResponseDataProject;
+/** The endpoint whose connection string the variable holds. */
+export type CreateConnectionResponseDataVariablesItemEndpoint = "direct" | "pooled";
+export interface CreateConnectionResponseDataVariablesItem {
+  key: string;
+  /** The endpoint whose connection string the variable holds. */
+  endpoint: CreateConnectionResponseDataVariablesItemEndpoint;
+}
+/** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+export type CreateConnectionResponseDataVariablesList =
+  Array<CreateConnectionResponseDataVariablesItem>;
 export interface CreateConnectionResponseData {
   id: string;
   type: string;
@@ -227,6 +278,10 @@ export interface CreateConnectionResponseData {
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
   database: CreateBucketResponseDataProject;
+  /** The service that uses this connection. Null for a connection without a service. */
+  service: CreateBucketResponseDataProject | null;
+  /** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+  variables: CreateConnectionResponseDataVariablesList;
   /** Deprecated: use `endpoints.direct` instead. */
   host: string | null;
   /** Deprecated: use `endpoints.direct.connectionString` or `endpoints.pooled.connectionString` instead. */
@@ -252,6 +307,18 @@ export type CreateConnectionRotateResponseDataEndpoints = CreateConnectionRespon
 export type CreateConnectionRotateResponseDataDirectConnection =
   CreateConnectionResponseDataDirectConnection;
 export type CreateConnectionRotateResponseDataDatabase = CreateBucketResponseDataProject;
+/** The service that uses this connection. Null for a connection without a service. */
+export type CreateConnectionRotateResponseDataService = CreateBucketResponseDataProject;
+/** The endpoint whose connection string the variable holds. */
+export type CreateConnectionRotateResponseDataVariablesItemEndpoint = "direct" | "pooled";
+export interface CreateConnectionRotateResponseDataVariablesItem {
+  key: string;
+  /** The endpoint whose connection string the variable holds. */
+  endpoint: CreateConnectionRotateResponseDataVariablesItemEndpoint;
+}
+/** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+export type CreateConnectionRotateResponseDataVariablesList =
+  Array<CreateConnectionRotateResponseDataVariablesItem>;
 export interface CreateConnectionRotateResponseData {
   id: string;
   type: string;
@@ -265,6 +332,10 @@ export interface CreateConnectionRotateResponseData {
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
   database: CreateBucketResponseDataProject;
+  /** The service that uses this connection. Null for a connection without a service. */
+  service: CreateBucketResponseDataProject | null;
+  /** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+  variables: CreateConnectionRotateResponseDataVariablesList;
   /** Deprecated: use `endpoints.direct` instead. */
   host: string | null;
   /** Deprecated: use `endpoints.direct.connectionString` or `endpoints.pooled.connectionString` instead. */
@@ -350,6 +421,18 @@ export interface CreateDatabaseResponseDataConnectionsItemEndpoints {
 export type CreateDatabaseResponseDataConnectionsItemDirectConnection =
   CreateConnectionResponseDataDirectConnection;
 export type CreateDatabaseResponseDataConnectionsItemDatabase = CreateBucketResponseDataProject;
+/** The service that uses this connection. Null for a connection without a service. */
+export type CreateDatabaseResponseDataConnectionsItemService = CreateBucketResponseDataProject;
+/** The endpoint whose connection string the variable holds. */
+export type CreateDatabaseResponseDataConnectionsItemVariablesItemEndpoint = "direct" | "pooled";
+export interface CreateDatabaseResponseDataConnectionsItemVariablesItem {
+  key: string;
+  /** The endpoint whose connection string the variable holds. */
+  endpoint: CreateDatabaseResponseDataConnectionsItemVariablesItemEndpoint;
+}
+/** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+export type CreateDatabaseResponseDataConnectionsItemVariablesList =
+  Array<CreateDatabaseResponseDataConnectionsItemVariablesItem>;
 export interface CreateDatabaseResponseDataConnectionsItem {
   id: string;
   type: string;
@@ -361,6 +444,10 @@ export interface CreateDatabaseResponseDataConnectionsItem {
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
   database: CreateBucketResponseDataProject;
+  /** The service that uses this connection. Null for a connection without a service. */
+  service: CreateBucketResponseDataProject | null;
+  /** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+  variables: CreateDatabaseResponseDataConnectionsItemVariablesList;
 }
 export type CreateDatabaseResponseDataConnectionsList =
   Array<CreateDatabaseResponseDataConnectionsItem>;
@@ -427,6 +514,18 @@ export type CreateDatabaseConnectionResponseDataEndpoints = CreateConnectionResp
 export type CreateDatabaseConnectionResponseDataDirectConnection =
   CreateConnectionResponseDataDirectConnection;
 export type CreateDatabaseConnectionResponseDataDatabase = CreateBucketResponseDataProject;
+/** The service that uses this connection. Null for a connection without a service. */
+export type CreateDatabaseConnectionResponseDataService = CreateBucketResponseDataProject;
+/** The endpoint whose connection string the variable holds. */
+export type CreateDatabaseConnectionResponseDataVariablesItemEndpoint = "direct" | "pooled";
+export interface CreateDatabaseConnectionResponseDataVariablesItem {
+  key: string;
+  /** The endpoint whose connection string the variable holds. */
+  endpoint: CreateDatabaseConnectionResponseDataVariablesItemEndpoint;
+}
+/** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+export type CreateDatabaseConnectionResponseDataVariablesList =
+  Array<CreateDatabaseConnectionResponseDataVariablesItem>;
 export interface CreateDatabaseConnectionResponseData {
   id: string;
   type: string;
@@ -440,6 +539,10 @@ export interface CreateDatabaseConnectionResponseData {
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
   database: CreateBucketResponseDataProject;
+  /** The service that uses this connection. Null for a connection without a service. */
+  service: CreateBucketResponseDataProject | null;
+  /** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+  variables: CreateDatabaseConnectionResponseDataVariablesList;
   /** Deprecated: use `endpoints.direct` instead. */
   host: string | null;
   /** Deprecated: use `endpoints.direct.connectionString` or `endpoints.pooled.connectionString` instead. */
@@ -479,6 +582,21 @@ export type CreateDatabaseRestoreResponseDataConnectionsItemDirectConnection =
   CreateConnectionResponseDataDirectConnection;
 export type CreateDatabaseRestoreResponseDataConnectionsItemDatabase =
   CreateBucketResponseDataProject;
+/** The service that uses this connection. Null for a connection without a service. */
+export type CreateDatabaseRestoreResponseDataConnectionsItemService =
+  CreateBucketResponseDataProject;
+/** The endpoint whose connection string the variable holds. */
+export type CreateDatabaseRestoreResponseDataConnectionsItemVariablesItemEndpoint =
+  | "direct"
+  | "pooled";
+export interface CreateDatabaseRestoreResponseDataConnectionsItemVariablesItem {
+  key: string;
+  /** The endpoint whose connection string the variable holds. */
+  endpoint: CreateDatabaseRestoreResponseDataConnectionsItemVariablesItemEndpoint;
+}
+/** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+export type CreateDatabaseRestoreResponseDataConnectionsItemVariablesList =
+  Array<CreateDatabaseRestoreResponseDataConnectionsItemVariablesItem>;
 export interface CreateDatabaseRestoreResponseDataConnectionsItem {
   id: string;
   type: string;
@@ -490,6 +608,10 @@ export interface CreateDatabaseRestoreResponseDataConnectionsItem {
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
   database: CreateBucketResponseDataProject;
+  /** The service that uses this connection. Null for a connection without a service. */
+  service: CreateBucketResponseDataProject | null;
+  /** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+  variables: CreateDatabaseRestoreResponseDataConnectionsItemVariablesList;
 }
 export type CreateDatabaseRestoreResponseDataConnectionsList =
   Array<CreateDatabaseRestoreResponseDataConnectionsItem>;
@@ -549,6 +671,21 @@ export type CreateProjectResponseDataDatabaseConnectionsItemDirectConnection =
   CreateConnectionResponseDataDirectConnection;
 export type CreateProjectResponseDataDatabaseConnectionsItemDatabase =
   CreateBucketResponseDataProject;
+/** The service that uses this connection. Null for a connection without a service. */
+export type CreateProjectResponseDataDatabaseConnectionsItemService =
+  CreateBucketResponseDataProject;
+/** The endpoint whose connection string the variable holds. */
+export type CreateProjectResponseDataDatabaseConnectionsItemVariablesItemEndpoint =
+  | "direct"
+  | "pooled";
+export interface CreateProjectResponseDataDatabaseConnectionsItemVariablesItem {
+  key: string;
+  /** The endpoint whose connection string the variable holds. */
+  endpoint: CreateProjectResponseDataDatabaseConnectionsItemVariablesItemEndpoint;
+}
+/** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+export type CreateProjectResponseDataDatabaseConnectionsItemVariablesList =
+  Array<CreateProjectResponseDataDatabaseConnectionsItemVariablesItem>;
 export interface CreateProjectResponseDataDatabaseConnectionsItem {
   id: string;
   type: string;
@@ -560,6 +697,10 @@ export interface CreateProjectResponseDataDatabaseConnectionsItem {
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
   database: CreateBucketResponseDataProject;
+  /** The service that uses this connection. Null for a connection without a service. */
+  service: CreateBucketResponseDataProject | null;
+  /** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+  variables: CreateProjectResponseDataDatabaseConnectionsItemVariablesList;
 }
 export type CreateProjectResponseDataDatabaseConnectionsList =
   Array<CreateProjectResponseDataDatabaseConnectionsItem>;
@@ -687,6 +828,21 @@ export type CreateProjectDatabaseResponseDataConnectionsItemDirectConnection =
   CreateConnectionResponseDataDirectConnection;
 export type CreateProjectDatabaseResponseDataConnectionsItemDatabase =
   CreateBucketResponseDataProject;
+/** The service that uses this connection. Null for a connection without a service. */
+export type CreateProjectDatabaseResponseDataConnectionsItemService =
+  CreateBucketResponseDataProject;
+/** The endpoint whose connection string the variable holds. */
+export type CreateProjectDatabaseResponseDataConnectionsItemVariablesItemEndpoint =
+  | "direct"
+  | "pooled";
+export interface CreateProjectDatabaseResponseDataConnectionsItemVariablesItem {
+  key: string;
+  /** The endpoint whose connection string the variable holds. */
+  endpoint: CreateProjectDatabaseResponseDataConnectionsItemVariablesItemEndpoint;
+}
+/** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+export type CreateProjectDatabaseResponseDataConnectionsItemVariablesList =
+  Array<CreateProjectDatabaseResponseDataConnectionsItemVariablesItem>;
 export interface CreateProjectDatabaseResponseDataConnectionsItem {
   id: string;
   type: string;
@@ -698,6 +854,10 @@ export interface CreateProjectDatabaseResponseDataConnectionsItem {
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
   database: CreateBucketResponseDataProject;
+  /** The service that uses this connection. Null for a connection without a service. */
+  service: CreateBucketResponseDataProject | null;
+  /** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+  variables: CreateProjectDatabaseResponseDataConnectionsItemVariablesList;
 }
 export type CreateProjectDatabaseResponseDataConnectionsList =
   Array<CreateProjectDatabaseResponseDataConnectionsItem>;
@@ -810,11 +970,15 @@ export interface CreateServiceDeploymentRequestPortMapping {
 export type CreateServiceDeploymentRequestVariablesMap = {
   [key: string]: string | null | undefined;
 };
+/** Connections of this service whose variables this request may replace. A connection that loses its variables keeps its key, so a running deployment can still use it. Delete it once the new deployment is live. */
+export type CreateServiceDeploymentRequestReplaceConnectionIdsList = Array<string>;
 export interface CreateServiceDeploymentRequest {
   serviceId: string;
   portMapping?: CreateServiceDeploymentRequestPortMapping | undefined;
   skipCodeUpload?: boolean | undefined;
   variables?: CreateServiceDeploymentRequestVariablesMap | undefined;
+  /** Connections of this service whose variables this request may replace. A connection that loses its variables keeps its key, so a running deployment can still use it. Delete it once the new deployment is live. */
+  replaceConnectionIds?: CreateServiceDeploymentRequestReplaceConnectionIdsList | undefined;
 }
 export interface CreateServiceDeploymentResponseData {
   id: string;
@@ -861,6 +1025,8 @@ export interface DeleteBucketKeyRequest {
 export interface DeleteBucketKeyResponse {}
 export interface DeleteConnectionRequest {
   id: string;
+  /** Set to `false` to delete the connection without redeploying the service that uses it. Do this only when the live deployment no longer uses the connection: its connection string stops working. Defaults to `true`. */
+  redeploy?: boolean | undefined;
 }
 export interface DeleteConnectionResponse {}
 export interface DeleteDatabaseRequest {
@@ -1016,6 +1182,17 @@ export type GetConnectionResponseDataEndpoints =
 export type GetConnectionResponseDataDirectConnection =
   CreateConnectionResponseDataDirectConnection;
 export type GetConnectionResponseDataDatabase = CreateBucketResponseDataProject;
+/** The service that uses this connection. Null for a connection without a service. */
+export type GetConnectionResponseDataService = CreateBucketResponseDataProject;
+/** The endpoint whose connection string the variable holds. */
+export type GetConnectionResponseDataVariablesItemEndpoint = "direct" | "pooled";
+export interface GetConnectionResponseDataVariablesItem {
+  key: string;
+  /** The endpoint whose connection string the variable holds. */
+  endpoint: GetConnectionResponseDataVariablesItemEndpoint;
+}
+/** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+export type GetConnectionResponseDataVariablesList = Array<GetConnectionResponseDataVariablesItem>;
 export interface GetConnectionResponseData {
   id: string;
   type: string;
@@ -1027,6 +1204,10 @@ export interface GetConnectionResponseData {
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
   database: CreateBucketResponseDataProject;
+  /** The service that uses this connection. Null for a connection without a service. */
+  service: CreateBucketResponseDataProject | null;
+  /** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+  variables: GetConnectionResponseDataVariablesList;
 }
 export interface GetConnectionResponse {
   data: GetConnectionResponseData;
@@ -1037,6 +1218,8 @@ export interface GetConnectionsRequest {
   /** Page size, from 1 to 1000. The default is 100. */
   limit?: number | undefined;
   databaseId?: string | undefined;
+  /** Return only the connections that this service uses. */
+  serviceId?: string | undefined;
 }
 export type GetConnectionsResponseDataItemKind = "postgres" | "accelerate";
 export type GetConnectionsResponseDataItemEndpointsDirect =
@@ -1051,6 +1234,18 @@ export type GetConnectionsResponseDataItemEndpoints =
 export type GetConnectionsResponseDataItemDirectConnection =
   CreateConnectionResponseDataDirectConnection;
 export type GetConnectionsResponseDataItemDatabase = CreateBucketResponseDataProject;
+/** The service that uses this connection. Null for a connection without a service. */
+export type GetConnectionsResponseDataItemService = CreateBucketResponseDataProject;
+/** The endpoint whose connection string the variable holds. */
+export type GetConnectionsResponseDataItemVariablesItemEndpoint = "direct" | "pooled";
+export interface GetConnectionsResponseDataItemVariablesItem {
+  key: string;
+  /** The endpoint whose connection string the variable holds. */
+  endpoint: GetConnectionsResponseDataItemVariablesItemEndpoint;
+}
+/** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+export type GetConnectionsResponseDataItemVariablesList =
+  Array<GetConnectionsResponseDataItemVariablesItem>;
 export interface GetConnectionsResponseDataItem {
   id: string;
   type: string;
@@ -1062,6 +1257,10 @@ export interface GetConnectionsResponseDataItem {
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
   database: CreateBucketResponseDataProject;
+  /** The service that uses this connection. Null for a connection without a service. */
+  service: CreateBucketResponseDataProject | null;
+  /** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+  variables: GetConnectionsResponseDataItemVariablesList;
 }
 export type GetConnectionsResponseDataList = Array<GetConnectionsResponseDataItem>;
 export type GetConnectionsResponsePagination = GetBranchVariablesResponsePagination;
@@ -1086,6 +1285,18 @@ export type GetDatabaseResponseDataConnectionsItemEndpoints =
 export type GetDatabaseResponseDataConnectionsItemDirectConnection =
   CreateConnectionResponseDataDirectConnection;
 export type GetDatabaseResponseDataConnectionsItemDatabase = CreateBucketResponseDataProject;
+/** The service that uses this connection. Null for a connection without a service. */
+export type GetDatabaseResponseDataConnectionsItemService = CreateBucketResponseDataProject;
+/** The endpoint whose connection string the variable holds. */
+export type GetDatabaseResponseDataConnectionsItemVariablesItemEndpoint = "direct" | "pooled";
+export interface GetDatabaseResponseDataConnectionsItemVariablesItem {
+  key: string;
+  /** The endpoint whose connection string the variable holds. */
+  endpoint: GetDatabaseResponseDataConnectionsItemVariablesItemEndpoint;
+}
+/** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+export type GetDatabaseResponseDataConnectionsItemVariablesList =
+  Array<GetDatabaseResponseDataConnectionsItemVariablesItem>;
 export interface GetDatabaseResponseDataConnectionsItem {
   id: string;
   type: string;
@@ -1097,6 +1308,10 @@ export interface GetDatabaseResponseDataConnectionsItem {
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
   database: CreateBucketResponseDataProject;
+  /** The service that uses this connection. Null for a connection without a service. */
+  service: CreateBucketResponseDataProject | null;
+  /** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+  variables: GetDatabaseResponseDataConnectionsItemVariablesList;
 }
 export type GetDatabaseResponseDataConnectionsList = Array<GetDatabaseResponseDataConnectionsItem>;
 export type GetDatabaseResponseDataProject = CreateBucketResponseDataProject;
@@ -1203,6 +1418,18 @@ export type GetDatabaseConnectionsResponseDataItemEndpoints =
 export type GetDatabaseConnectionsResponseDataItemDirectConnection =
   CreateConnectionResponseDataDirectConnection;
 export type GetDatabaseConnectionsResponseDataItemDatabase = CreateBucketResponseDataProject;
+/** The service that uses this connection. Null for a connection without a service. */
+export type GetDatabaseConnectionsResponseDataItemService = CreateBucketResponseDataProject;
+/** The endpoint whose connection string the variable holds. */
+export type GetDatabaseConnectionsResponseDataItemVariablesItemEndpoint = "direct" | "pooled";
+export interface GetDatabaseConnectionsResponseDataItemVariablesItem {
+  key: string;
+  /** The endpoint whose connection string the variable holds. */
+  endpoint: GetDatabaseConnectionsResponseDataItemVariablesItemEndpoint;
+}
+/** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+export type GetDatabaseConnectionsResponseDataItemVariablesList =
+  Array<GetDatabaseConnectionsResponseDataItemVariablesItem>;
 export interface GetDatabaseConnectionsResponseDataItem {
   id: string;
   type: string;
@@ -1214,6 +1441,10 @@ export interface GetDatabaseConnectionsResponseDataItem {
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
   database: CreateBucketResponseDataProject;
+  /** The service that uses this connection. Null for a connection without a service. */
+  service: CreateBucketResponseDataProject | null;
+  /** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+  variables: GetDatabaseConnectionsResponseDataItemVariablesList;
 }
 export type GetDatabaseConnectionsResponseDataList = Array<GetDatabaseConnectionsResponseDataItem>;
 export type GetDatabaseConnectionsResponsePagination = GetBranchVariablesResponsePagination;
@@ -1252,6 +1483,18 @@ export type GetDatabasesResponseDataItemConnectionsItemEndpoints =
 export type GetDatabasesResponseDataItemConnectionsItemDirectConnection =
   CreateConnectionResponseDataDirectConnection;
 export type GetDatabasesResponseDataItemConnectionsItemDatabase = CreateBucketResponseDataProject;
+/** The service that uses this connection. Null for a connection without a service. */
+export type GetDatabasesResponseDataItemConnectionsItemService = CreateBucketResponseDataProject;
+/** The endpoint whose connection string the variable holds. */
+export type GetDatabasesResponseDataItemConnectionsItemVariablesItemEndpoint = "direct" | "pooled";
+export interface GetDatabasesResponseDataItemConnectionsItemVariablesItem {
+  key: string;
+  /** The endpoint whose connection string the variable holds. */
+  endpoint: GetDatabasesResponseDataItemConnectionsItemVariablesItemEndpoint;
+}
+/** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+export type GetDatabasesResponseDataItemConnectionsItemVariablesList =
+  Array<GetDatabasesResponseDataItemConnectionsItemVariablesItem>;
 export interface GetDatabasesResponseDataItemConnectionsItem {
   id: string;
   type: string;
@@ -1263,6 +1506,10 @@ export interface GetDatabasesResponseDataItemConnectionsItem {
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
   database: CreateBucketResponseDataProject;
+  /** The service that uses this connection. Null for a connection without a service. */
+  service: CreateBucketResponseDataProject | null;
+  /** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+  variables: GetDatabasesResponseDataItemConnectionsItemVariablesList;
 }
 export type GetDatabasesResponseDataItemConnectionsList =
   Array<GetDatabasesResponseDataItemConnectionsItem>;
@@ -1484,6 +1731,21 @@ export type GetProjectDatabasesResponseDataItemConnectionsItemDirectConnection =
   CreateConnectionResponseDataDirectConnection;
 export type GetProjectDatabasesResponseDataItemConnectionsItemDatabase =
   CreateBucketResponseDataProject;
+/** The service that uses this connection. Null for a connection without a service. */
+export type GetProjectDatabasesResponseDataItemConnectionsItemService =
+  CreateBucketResponseDataProject;
+/** The endpoint whose connection string the variable holds. */
+export type GetProjectDatabasesResponseDataItemConnectionsItemVariablesItemEndpoint =
+  | "direct"
+  | "pooled";
+export interface GetProjectDatabasesResponseDataItemConnectionsItemVariablesItem {
+  key: string;
+  /** The endpoint whose connection string the variable holds. */
+  endpoint: GetProjectDatabasesResponseDataItemConnectionsItemVariablesItemEndpoint;
+}
+/** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+export type GetProjectDatabasesResponseDataItemConnectionsItemVariablesList =
+  Array<GetProjectDatabasesResponseDataItemConnectionsItemVariablesItem>;
 export interface GetProjectDatabasesResponseDataItemConnectionsItem {
   id: string;
   type: string;
@@ -1495,6 +1757,10 @@ export interface GetProjectDatabasesResponseDataItemConnectionsItem {
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
   database: CreateBucketResponseDataProject;
+  /** The service that uses this connection. Null for a connection without a service. */
+  service: CreateBucketResponseDataProject | null;
+  /** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+  variables: GetProjectDatabasesResponseDataItemConnectionsItemVariablesList;
 }
 export type GetProjectDatabasesResponseDataItemConnectionsList =
   Array<GetProjectDatabasesResponseDataItemConnectionsItem>;
@@ -1842,6 +2108,18 @@ export type UpdateDatabaseResponseDataConnectionsItemEndpoints =
 export type UpdateDatabaseResponseDataConnectionsItemDirectConnection =
   CreateConnectionResponseDataDirectConnection;
 export type UpdateDatabaseResponseDataConnectionsItemDatabase = CreateBucketResponseDataProject;
+/** The service that uses this connection. Null for a connection without a service. */
+export type UpdateDatabaseResponseDataConnectionsItemService = CreateBucketResponseDataProject;
+/** The endpoint whose connection string the variable holds. */
+export type UpdateDatabaseResponseDataConnectionsItemVariablesItemEndpoint = "direct" | "pooled";
+export interface UpdateDatabaseResponseDataConnectionsItemVariablesItem {
+  key: string;
+  /** The endpoint whose connection string the variable holds. */
+  endpoint: UpdateDatabaseResponseDataConnectionsItemVariablesItemEndpoint;
+}
+/** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+export type UpdateDatabaseResponseDataConnectionsItemVariablesList =
+  Array<UpdateDatabaseResponseDataConnectionsItemVariablesItem>;
 export interface UpdateDatabaseResponseDataConnectionsItem {
   id: string;
   type: string;
@@ -1853,6 +2131,10 @@ export interface UpdateDatabaseResponseDataConnectionsItem {
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
   database: CreateBucketResponseDataProject;
+  /** The service that uses this connection. Null for a connection without a service. */
+  service: CreateBucketResponseDataProject | null;
+  /** The variables of the service that hold a connection string of this connection. Empty for a connection without a service. */
+  variables: UpdateDatabaseResponseDataConnectionsItemVariablesList;
 }
 export type UpdateDatabaseResponseDataConnectionsList =
   Array<UpdateDatabaseResponseDataConnectionsItem>;
@@ -1956,7 +2238,7 @@ export interface Error400Body {
   error: Error400BodyErrorList;
   data: unknown;
 }
-export type Error409BodyErrorCode2 = "quota-exceeded" | "client-error";
+export type Error409BodyErrorCode2 = "variable-key-taken" | "quota-exceeded" | "deployment-failed";
 /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
 export type Error409BodyErrorVerification2 = Error404BodyErrorVerification;
 export interface Error409BodyError3 {
@@ -1965,28 +2247,15 @@ export interface Error409BodyError3 {
   hint?: string | undefined;
   /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
   verification?: Error404BodyErrorVerification | undefined;
+  /** Present on `deployment-failed` errors. */
+  connectionId?: string | undefined;
+  /** The deployment that did not go live. Present on `deployment-failed` errors, null when none was created. */
+  deploymentId?: string | null | undefined;
 }
 export interface Error409Body3 {
   error: Error409BodyError3;
 }
-export type Error409BodyErrorCode3 =
-  | "name-taken"
-  | "rule-taken"
-  | "quota-exceeded"
-  | "client-error";
-/** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
-export type Error409BodyErrorVerification3 = Error404BodyErrorVerification;
-export interface Error409BodyError4 {
-  code: Error409BodyErrorCode3;
-  message: string;
-  hint?: string | undefined;
-  /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
-  verification?: Error404BodyErrorVerification | undefined;
-}
-export interface Error409Body4 {
-  error: Error409BodyError4;
-}
-export type Error409BodyErrorCode4 = "name-taken" | "rule-taken" | "client-error";
+export type Error409BodyErrorCode4 = "quota-exceeded" | "client-error";
 /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
 export type Error409BodyErrorVerification4 = Error404BodyErrorVerification;
 export interface Error409BodyError5 {
@@ -1998,6 +2267,66 @@ export interface Error409BodyError5 {
 }
 export interface Error409Body5 {
   error: Error409BodyError5;
+}
+export type Error409BodyErrorCode5 =
+  | "name-taken"
+  | "rule-taken"
+  | "quota-exceeded"
+  | "client-error";
+/** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
+export type Error409BodyErrorVerification5 = Error404BodyErrorVerification;
+export interface Error409BodyError6 {
+  code: Error409BodyErrorCode5;
+  message: string;
+  hint?: string | undefined;
+  /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
+  verification?: Error404BodyErrorVerification | undefined;
+}
+export interface Error409Body6 {
+  error: Error409BodyError6;
+}
+export type Error409BodyErrorCode3 = "deployment-failed";
+/** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
+export type Error409BodyErrorVerification3 = Error404BodyErrorVerification;
+export interface Error409BodyError4 {
+  code: Error409BodyErrorCode3;
+  message: string;
+  hint?: string | undefined;
+  /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
+  verification?: Error404BodyErrorVerification | undefined;
+  /** Present on `deployment-failed` errors. */
+  connectionId?: string | undefined;
+  /** The deployment that did not go live. Present on `deployment-failed` errors, null when none was created. */
+  deploymentId?: string | null | undefined;
+}
+export interface Error409Body4 {
+  error: Error409BodyError4;
+}
+export type Error409BodyErrorCode6 = "name-taken" | "rule-taken" | "client-error";
+/** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
+export type Error409BodyErrorVerification6 = Error404BodyErrorVerification;
+export interface Error409BodyError7 {
+  code: Error409BodyErrorCode6;
+  message: string;
+  hint?: string | undefined;
+  /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
+  verification?: Error404BodyErrorVerification | undefined;
+}
+export interface Error409Body7 {
+  error: Error409BodyError7;
+}
+export type Error422BodyErrorCode2 = "validation-error" | "database-on-another-branch";
+/** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
+export type Error422BodyErrorVerification2 = Error404BodyErrorVerification;
+export interface Error422BodyError2 {
+  code: Error422BodyErrorCode2;
+  message: string;
+  hint?: string | undefined;
+  /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
+  verification?: Error404BodyErrorVerification | undefined;
+}
+export interface Error422Body2 {
+  error: Error422BodyError2;
 }
 export type CreateBucketError = BadRequest | Forbidden | NotFound | Conflict | PrismaOpError;
 /** Create bucket Creates a new object-store bucket in the specified project. */
@@ -2037,11 +2366,11 @@ export const createBucketKey: API.OperationMethod<
 
 export type CreateConnectionError =
   | BadRequest
-  | Conflict
   | NotFound
+  | Conflict
   | UnprocessableEntity
   | PrismaOpError;
-/** Create connection Creates a new connection for the specified database. */
+/** Create connection Creates a new connection for the specified database. With `serviceId`, also connects the service to the database: the connection string is saved as a service variable, and the service is redeployed with it. `variables` saves more than one variable, all of them or none. A service that was never deployed is not redeployed; its first deployment gets the variables. To connect a service as part of a deploy, set `redeploy` to `false` and create the deployment afterwards. The response is the only one that contains the connection strings. */
 export const createConnection: API.OperationMethod<
   CreateConnectionRequest,
   CreateConnectionResponse,
@@ -2049,8 +2378,8 @@ export const createConnection: API.OperationMethod<
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(656, __c82, 0) as any as S.Schema<CreateConnectionRequest>,
-  output: __S(667, __c83, 3) as any as S.Schema<CreateConnectionResponse>,
-  errors: [BadRequest, Conflict, NotFound, UnprocessableEntity],
+  output: __S(675, __c84, 3) as any as S.Schema<CreateConnectionResponse>,
+  errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
   retry: Retry.Retry,
@@ -2058,17 +2387,22 @@ export const createConnection: API.OperationMethod<
   span: "CreateConnection",
 }));
 
-export type CreateConnectionRotateError = BadRequest | NotFound | PrismaOpError;
-/** Rotate connection credentials Generates new credentials for the connection with the given ID. Revocation of the previous credentials is best-effort. */
+export type CreateConnectionRotateError =
+  | BadRequest
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | PrismaOpError;
+/** Rotate connection credentials Generates new credentials for the connection with the given ID. Revocation of the previous credentials is best-effort. A connection that a service uses can't be rotated, because the running service would lose access. */
 export const createConnectionRotate: API.OperationMethod<
   CreateConnectionRotateRequest,
   CreateConnectionRotateResponse,
   CreateConnectionRotateError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(680, __c85, 0) as any as S.Schema<CreateConnectionRotateRequest>,
-  output: __S(667, __c83, 3) as any as S.Schema<CreateConnectionRotateResponse>,
-  errors: [BadRequest, NotFound],
+  input: __S(688, __c86, 0) as any as S.Schema<CreateConnectionRotateRequest>,
+  output: __S(675, __c84, 3) as any as S.Schema<CreateConnectionRotateResponse>,
+  errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
   retry: Retry.Retry,
@@ -2090,8 +2424,8 @@ export const createDatabase: API.OperationMethod<
   CreateDatabaseError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(689, __c86, 1) as any as S.Schema<CreateDatabaseRequest>,
-  output: __S(692, __c86, 4) as any as S.Schema<CreateDatabaseResponse>,
+  input: __S(697, __c87, 1) as any as S.Schema<CreateDatabaseRequest>,
+  output: __S(700, __c87, 4) as any as S.Schema<CreateDatabaseResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2112,8 +2446,8 @@ export const createDatabaseConnection: API.OperationMethod<
   CreateDatabaseConnectionError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<CreateDatabaseConnectionRequest>,
-  output: __S(667, __c83, 3) as any as S.Schema<CreateDatabaseConnectionResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<CreateDatabaseConnectionRequest>,
+  output: __S(675, __c84, 3) as any as S.Schema<CreateDatabaseConnectionResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2135,8 +2469,8 @@ export const createDatabaseRestore: API.OperationMethod<
   CreateDatabaseRestoreError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<CreateDatabaseRestoreRequest>,
-  output: __S(34, __c4, 2) as any as S.Schema<CreateDatabaseRestoreResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<CreateDatabaseRestoreRequest>,
+  output: __S(42, __c5, 2) as any as S.Schema<CreateDatabaseRestoreResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2153,8 +2487,8 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(68, __c8, 4) as any as S.Schema<CreateProjectResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<CreateProjectRequest>,
+  output: __S(76, __c9, 4) as any as S.Schema<CreateProjectResponse>,
   errors: [BadRequest, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2177,8 +2511,8 @@ export const createProjectDatabase: API.OperationMethod<
   CreateProjectDatabaseError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(82, __c10, 2) as any as S.Schema<CreateProjectDatabaseRequest>,
-  output: __S(85, __c10, 5) as any as S.Schema<CreateProjectDatabaseResponse>,
+  input: __S(90, __c11, 2) as any as S.Schema<CreateProjectDatabaseRequest>,
+  output: __S(93, __c11, 5) as any as S.Schema<CreateProjectDatabaseResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2200,8 +2534,8 @@ export const createProjectTransfer: API.OperationMethod<
   CreateProjectTransferError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<CreateProjectTransferRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<CreateProjectTransferResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<CreateProjectTransferRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<CreateProjectTransferResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2223,7 +2557,7 @@ export const createProjectVariableGroup: API.OperationMethod<
   CreateProjectVariableGroupError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<CreateProjectVariableGroupRequest>,
+  input: __S(112, __c14, 0) as any as S.Schema<CreateProjectVariableGroupRequest>,
   output: __S(128, __c16, 0) as any as S.Schema<CreateProjectVariableGroupResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
@@ -2240,7 +2574,7 @@ export type CreateServiceDeploymentError =
   | Conflict
   | UnprocessableEntity
   | PrismaOpError;
-/** Create deployment Creates a new deployment under the specified service. Returns a pre-signed upload URL for the artifact unless `skipCodeUpload` is set (which forks the active promoted deployment's artifact). Environment variables are resolved automatically from the service's attached Branch (production-class templates for the production Branch; preview-class templates for preview Branches). An optional `variables` object sets service variables for this deploy: `KEY: "value"` sets a service variable, `KEY: null` deletes one (a no-op when the key is not stored), and keys not sent keep their value. At most 50 service variables per service. */
+/** Create deployment Creates a new deployment under the specified service. Returns a pre-signed upload URL for the artifact unless `skipCodeUpload` is set (which forks the active promoted deployment's artifact). Environment variables are resolved automatically from the service's attached Branch (production-class templates for the production Branch; preview-class templates for preview Branches). An optional `variables` object sets service variables for this deploy: `KEY: "value"` sets a service variable, `KEY: null` deletes one (a no-op when the key is not stored), and keys not sent keep their value. At most 50 service variables per service. A variable that a Connection fills can only be set or deleted when `replaceConnectionIds` names that Connection. On a preview Branch, the service first gets a new, empty database for each database without a `logicalId` that the production service with the same `logicalId` is connected to, under the same variable name. */
 export const createServiceDeployment: API.OperationMethod<
   CreateServiceDeploymentRequest,
   CreateServiceDeploymentResponse,
@@ -2288,7 +2622,7 @@ export const deleteBucket: API.OperationMethod<
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(152, __c19, 0) as any as S.Schema<DeleteBucketRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<DeleteBucketResponse>,
+  output: __S(104, __c13, 0) as any as S.Schema<DeleteBucketResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2306,7 +2640,7 @@ export const deleteBucketKey: API.OperationMethod<
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c20, 0) as any as S.Schema<DeleteBucketKeyRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<DeleteBucketKeyResponse>,
+  output: __S(104, __c13, 0) as any as S.Schema<DeleteBucketKeyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2315,8 +2649,13 @@ export const deleteBucketKey: API.OperationMethod<
   span: "DeleteBucketKey",
 }));
 
-export type DeleteConnectionError = BadRequest | NotFound | UnprocessableEntity | PrismaOpError;
-/** Delete connection Deletes the connection with the given ID. */
+export type DeleteConnectionError =
+  | BadRequest
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | PrismaOpError;
+/** Delete connection Deletes the connection with the given ID. When a service uses the connection, also deletes the service variables that hold its connection string and, unless `redeploy` is `false`, redeploys the service without them. */
 export const deleteConnection: API.OperationMethod<
   DeleteConnectionRequest,
   DeleteConnectionResponse,
@@ -2324,8 +2663,8 @@ export const deleteConnection: API.OperationMethod<
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(168, __c21, 0) as any as S.Schema<DeleteConnectionRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<DeleteConnectionResponse>,
-  errors: [BadRequest, NotFound, UnprocessableEntity],
+  output: __S(104, __c13, 0) as any as S.Schema<DeleteConnectionResponse>,
+  errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
   retry: Retry.Retry,
@@ -2348,7 +2687,7 @@ export const deleteDatabase: API.OperationMethod<
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c22, 0) as any as S.Schema<DeleteDatabaseRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<DeleteDatabaseResponse>,
+  output: __S(104, __c13, 0) as any as S.Schema<DeleteDatabaseResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2366,7 +2705,7 @@ export const deleteIntegration: API.OperationMethod<
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(184, __c23, 0) as any as S.Schema<DeleteIntegrationRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<DeleteIntegrationResponse>,
+  output: __S(104, __c13, 0) as any as S.Schema<DeleteIntegrationResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2389,7 +2728,7 @@ export const deleteProject: API.OperationMethod<
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c24, 0) as any as S.Schema<DeleteProjectRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<DeleteProjectResponse>,
+  output: __S(104, __c13, 0) as any as S.Schema<DeleteProjectResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2411,7 +2750,7 @@ export const deleteProjectVariableGroup: API.OperationMethod<
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(200, __c25, 0) as any as S.Schema<DeleteProjectVariableGroupRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<DeleteProjectVariableGroupResponse>,
+  output: __S(104, __c13, 0) as any as S.Schema<DeleteProjectVariableGroupResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2433,7 +2772,7 @@ export const deleteProjectVariableGroupVariable: API.OperationMethod<
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c26, 0) as any as S.Schema<DeleteProjectVariableGroupVariableRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<DeleteProjectVariableGroupVariableResponse>,
+  output: __S(104, __c13, 0) as any as S.Schema<DeleteProjectVariableGroupVariableResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2455,7 +2794,7 @@ export const deleteWorkspaceIntegration: API.OperationMethod<
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(216, __c27, 0) as any as S.Schema<DeleteWorkspaceIntegrationRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<DeleteWorkspaceIntegrationResponse>,
+  output: __S(104, __c13, 0) as any as S.Schema<DeleteWorkspaceIntegrationResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2473,7 +2812,7 @@ export const deleteWorkspaceServiceToken: API.OperationMethod<
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c28, 0) as any as S.Schema<DeleteWorkspaceServiceTokenRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<DeleteWorkspaceServiceTokenResponse>,
+  output: __S(104, __c13, 0) as any as S.Schema<DeleteWorkspaceServiceTokenResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2573,7 +2912,7 @@ export const getBuckets: API.OperationMethod<
 }));
 
 export type GetConnectionError = BadRequest | NotFound | UnprocessableEntity | PrismaOpError;
-/** Get connection Returns the connection with the given ID. */
+/** Get connection Returns the connection with the given ID. `service` names the service that uses it, and `variables` names the service variables that hold its connection string. */
 export const getConnection: API.OperationMethod<
   GetConnectionRequest,
   GetConnectionResponse,
@@ -2591,7 +2930,7 @@ export const getConnection: API.OperationMethod<
 }));
 
 export type GetConnectionsError = BadRequest | UnprocessableEntity | PrismaOpError;
-/** List connections Returns all connections the actor has access to, with optional database filter. */
+/** List connections Returns all connections the actor has access to, with optional database and service filters. `service` names the service that uses a connection, and `variables` names the service variables that hold its connection string. */
 export const getConnections: API.OperationMethod<
   GetConnectionsRequest,
   GetConnectionsResponse,
@@ -3270,16 +3609,37 @@ function __c2(j: number): any {
           hint: S.optional(S.String),
           verification: S.optional(__S(0, __c0, 0)),
         }),
-      ).annotate({ identifier: "Error409BodyError3" });
+      ).annotate({ identifier: "Error409BodyError5" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           error: __S(16, __c2, 0),
         }),
-      ).annotate({ identifier: "Error409Body3" });
+      ).annotate({ identifier: "Error409Body5" });
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          message: S.String,
+          hint: S.optional(S.String),
+          verification: S.optional(__S(0, __c0, 0)),
+          connectionId: S.optional(S.String),
+          deploymentId: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "Error409BodyError3" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          error: __S(24, __c3, 0),
+        }),
+      ).annotate({ identifier: "Error409Body3" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3292,13 +3652,13 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CreateDatabaseConnectionRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           targetDatabaseId: S.String.pipe(T.Label()),
-          source: __S(704, __c88, 0),
+          source: __S(712, __c89, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/databases/{targetDatabaseId}/restore", code: 200 }),
         ),
@@ -3314,10 +3674,10 @@ function __c4(j: number): any {
           createdAt: S.String,
           isDefault: S.Boolean,
           defaultConnectionId: S.NullOr(S.String),
-          connections: __S(56, __c7, 0),
+          connections: __S(64, __c8, 0),
           project: __S(488, __c61, 0),
-          region: S.NullOr(__S(696, __c87, 0)),
-          source: __S(704, __c88, 0),
+          region: S.NullOr(__S(704, __c88, 0)),
+          source: __S(712, __c89, 0),
           branchId: S.NullOr(S.String),
           logicalId: S.NullOr(S.String),
         }),
@@ -3325,12 +3685,12 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(33, __c4, 1),
+          data: __S(41, __c5, 1),
         }),
       ).annotate({ identifier: "CreateDatabaseRestoreResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3342,14 +3702,14 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          direct: S.optional(__S(40, __c5, 0)),
-          pooled: S.optional(__S(40, __c5, 0)),
-          accelerate: S.optional(__S(40, __c5, 0)),
+          direct: S.optional(__S(48, __c6, 0)),
+          pooled: S.optional(__S(48, __c6, 0)),
+          accelerate: S.optional(__S(48, __c6, 0)),
         }),
       ).annotate({ identifier: "CreateDatabaseRestoreResponseDataConnectionsItemEndpoints" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3360,20 +3720,22 @@ function __c6(j: number): any {
           name: S.String,
           createdAt: S.String,
           kind: S.String,
-          endpoints: __S(41, __c5, 1),
-          directConnection: S.optional(S.NullOr(__S(672, __c84, 0))),
+          endpoints: __S(49, __c6, 1),
+          directConnection: S.optional(S.NullOr(__S(682, __c85, 2))),
           database: __S(488, __c61, 0),
+          service: S.NullOr(__S(488, __c61, 0)),
+          variables: __S(681, __c85, 1),
         }),
       ).annotate({ identifier: "CreateDatabaseRestoreResponseDataConnectionsItem" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(48, __c6, 0));
+      return S.Array(__S(56, __c7, 0));
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3387,7 +3749,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateProjectRequest" });
     case 1:
       return S.suspend(() =>
-        S.Union([__S(720, __c90, 0), __S(704, __c88, 0), __S(728, __c91, 0), __S(729, __c91, 1)]),
+        S.Union([__S(728, __c91, 0), __S(712, __c89, 0), __S(736, __c92, 0), __S(737, __c92, 1)]),
       );
     case 2:
       return S.suspend(() =>
@@ -3400,14 +3762,14 @@ function __c8(j: number): any {
           createdAt: S.String,
           isDefault: S.Boolean,
           defaultConnectionId: S.NullOr(S.String),
-          connections: __S(715, __c89, 3),
-          region: __S(696, __c87, 0),
-          source: S.NullOr(__S(65, __c8, 1)),
+          connections: __S(723, __c90, 3),
+          region: __S(704, __c88, 0),
+          source: S.NullOr(__S(73, __c9, 1)),
           branchId: S.NullOr(S.String),
           logicalId: S.NullOr(S.String),
-          apiKeys: __S(73, __c9, 1),
+          apiKeys: __S(81, __c10, 1),
           connectionString: S.NullOr(S.String).pipe(T.SensitiveValue({})),
-          directConnection: S.NullOr(__S(672, __c84, 0)),
+          directConnection: S.NullOr(__S(682, __c85, 2)),
         }),
       ).annotate({ identifier: "CreateProjectResponseDataDatabase" });
     case 3:
@@ -3421,18 +3783,18 @@ function __c8(j: number): any {
           createdAt: S.String,
           defaultRegion: S.NullOr(S.String),
           workspace: __S(488, __c61, 0),
-          database: S.NullOr(__S(66, __c8, 2)),
+          database: S.NullOr(__S(74, __c9, 2)),
         }),
       ).annotate({ identifier: "CreateProjectResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(67, __c8, 3),
+          data: __S(75, __c9, 3),
         }),
       ).annotate({ identifier: "CreateProjectResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3443,16 +3805,16 @@ function __c9(j: number): any {
           name: S.String,
           createdAt: S.String,
           kind: S.String,
-          endpoints: __S(41, __c5, 1),
+          endpoints: __S(49, __c6, 1),
           connectionString: S.String.pipe(T.SensitiveValue({})),
-          directConnection: S.optional(S.NullOr(__S(672, __c84, 0))),
+          directConnection: S.optional(S.NullOr(__S(682, __c85, 2))),
         }),
       ).annotate({ identifier: "CreateProjectResponseDataDatabaseApiKeysItem" });
     case 1:
-      return S.Array(__S(72, __c9, 0));
+      return S.Array(__S(80, __c10, 0));
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3463,7 +3825,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateProjectDatabaseRequestFromDatabase" });
     case 1:
       return S.suspend(() =>
-        S.Union([__S(720, __c90, 0), __S(704, __c88, 0), __S(728, __c91, 0), __S(729, __c91, 1)]),
+        S.Union([__S(728, __c91, 0), __S(712, __c89, 0), __S(736, __c92, 0), __S(737, __c92, 1)]),
       );
     case 2:
       return S.suspend(() =>
@@ -3472,13 +3834,13 @@ function __c10(j: number): any {
           region: S.optional(S.String),
           name: S.optional(S.String),
           isDefault: S.optional(S.Boolean),
-          fromDatabase: S.optional(__S(80, __c10, 0)),
-          source: S.optional(__S(81, __c10, 1)),
+          fromDatabase: S.optional(__S(88, __c11, 0)),
+          source: S.optional(__S(89, __c11, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/projects/{projectId}/databases", code: 200 })),
       ).annotate({ identifier: "CreateProjectDatabaseRequest" });
     case 3:
       return S.suspend(() =>
-        S.Union([__S(720, __c90, 0), __S(704, __c88, 0), __S(728, __c91, 0), __S(729, __c91, 1)]),
+        S.Union([__S(728, __c91, 0), __S(712, __c89, 0), __S(736, __c92, 0), __S(737, __c92, 1)]),
       );
     case 4:
       return S.suspend(() =>
@@ -3491,26 +3853,26 @@ function __c10(j: number): any {
           createdAt: S.String,
           isDefault: S.Boolean,
           defaultConnectionId: S.NullOr(S.String),
-          connections: __S(715, __c89, 3),
+          connections: __S(723, __c90, 3),
           project: __S(488, __c61, 0),
-          region: __S(696, __c87, 0),
-          source: S.NullOr(__S(83, __c10, 3)),
+          region: __S(704, __c88, 0),
+          source: S.NullOr(__S(91, __c11, 3)),
           branchId: S.NullOr(S.String),
           logicalId: S.NullOr(S.String),
-          apiKeys: __S(73, __c9, 1),
+          apiKeys: __S(81, __c10, 1),
           connectionString: S.NullOr(S.String).pipe(T.SensitiveValue({})),
-          directConnection: S.NullOr(__S(672, __c84, 0)),
+          directConnection: S.NullOr(__S(682, __c85, 2)),
         }),
       ).annotate({ identifier: "CreateProjectDatabaseResponseData" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(84, __c10, 4),
+          data: __S(92, __c11, 4),
         }),
       ).annotate({ identifier: "CreateProjectDatabaseResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3521,7 +3883,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateProjectTransferRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -3529,7 +3891,7 @@ function __c12(j: number): any {
       });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3541,12 +3903,6 @@ function __c13(j: number): any {
           T.Http({ method: "POST", uri: "/v1/projects/{projectId}/variable-groups", code: 200 }),
         ),
       ).annotate({ identifier: "CreateProjectVariableGroupRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c15(j: number): any {
@@ -3568,7 +3924,7 @@ function __c15(j: number): any {
           name: S.String,
           builtIn: S.Boolean,
           rule: S.NullOr(__S(120, __c15, 0)),
-          matchedBranchIds: __S(112, __c14, 0),
+          matchedBranchIds: __S(664, __c83, 0),
           createdAt: S.NullOr(S.String),
           updatedAt: S.NullOr(S.String),
         }),
@@ -3602,6 +3958,7 @@ function __c17(j: number): any {
           portMapping: S.optional(__S(136, __c17, 0)),
           skipCodeUpload: S.optional(S.Boolean),
           variables: S.optional(__S(137, __c17, 1)),
+          replaceConnectionIds: S.optional(__S(664, __c83, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/services/{serviceId}/deployments", code: 200 })),
       ).annotate({ identifier: "CreateServiceDeploymentRequest" });
     case 3:
@@ -3686,6 +4043,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          redeploy: S.optional(S.Boolean.pipe(T.Query(), T.StringEncoded())),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/connections/{id}", code: 200 })),
       ).annotate({ identifier: "DeleteConnectionRequest" });
   }
@@ -3819,7 +4177,7 @@ function __c30(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/branches/{branchId}/variables", code: 200 })),
       ).annotate({ identifier: "GetBranchVariablesRequest" });
     case 1:
-      return S.suspend(() => S.Union([__S(256, __c32, 0), __S(720, __c90, 0), __S(257, __c32, 1)]));
+      return S.suspend(() => S.Union([__S(256, __c32, 0), __S(728, __c91, 0), __S(257, __c32, 1)]));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3946,7 +4304,7 @@ function __c36(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(48, __c6, 0),
+          data: __S(56, __c7, 0),
         }),
       ).annotate({ identifier: "GetConnectionResponse" });
   }
@@ -3959,6 +4317,7 @@ function __c37(j: number): any {
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           databaseId: S.optional(S.String.pipe(T.Query())),
+          serviceId: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/connections", code: 200 })),
       ).annotate({ identifier: "GetConnectionsRequest" });
   }
@@ -3968,7 +4327,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(56, __c7, 0),
+          data: __S(64, __c8, 0),
           pagination: __S(248, __c31, 0),
         }),
       ).annotate({ identifier: "GetConnectionsResponse" });
@@ -3984,7 +4343,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetDatabaseRequest" });
     case 1:
       return S.suspend(() =>
-        S.Union([__S(720, __c90, 0), __S(704, __c88, 0), __S(728, __c91, 0), __S(729, __c91, 1)]),
+        S.Union([__S(728, __c91, 0), __S(712, __c89, 0), __S(736, __c92, 0), __S(737, __c92, 1)]),
       );
     case 2:
       return S.suspend(() =>
@@ -3997,9 +4356,9 @@ function __c39(j: number): any {
           createdAt: S.String,
           isDefault: S.Boolean,
           defaultConnectionId: S.NullOr(S.String),
-          connections: __S(56, __c7, 0),
+          connections: __S(64, __c8, 0),
           project: __S(488, __c61, 0),
-          region: S.NullOr(__S(696, __c87, 0)),
+          region: S.NullOr(__S(704, __c88, 0)),
           source: S.NullOr(__S(313, __c39, 1)),
           branchId: S.NullOr(S.String),
           logicalId: S.NullOr(S.String),
@@ -4126,7 +4485,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "GetDatabasesRequest" });
     case 1:
       return S.suspend(() =>
-        S.Union([__S(720, __c90, 0), __S(704, __c88, 0), __S(728, __c91, 0), __S(729, __c91, 1)]),
+        S.Union([__S(728, __c91, 0), __S(712, __c89, 0), __S(736, __c92, 0), __S(737, __c92, 1)]),
       );
     case 2:
       return S.suspend(() =>
@@ -4139,9 +4498,9 @@ function __c43(j: number): any {
           createdAt: S.String,
           isDefault: S.Boolean,
           defaultConnectionId: S.NullOr(S.String),
-          connections: __S(56, __c7, 0),
+          connections: __S(64, __c8, 0),
           project: __S(488, __c61, 0),
-          region: S.NullOr(__S(696, __c87, 0)),
+          region: S.NullOr(__S(704, __c88, 0)),
           source: S.NullOr(__S(345, __c43, 1)),
           branchId: S.NullOr(S.String),
           logicalId: S.NullOr(S.String),
@@ -4239,7 +4598,7 @@ function __c46(j: number): any {
           id: S.String,
           url: S.String,
           createdAt: S.String,
-          scopes: __S(112, __c14, 0),
+          scopes: __S(664, __c83, 0),
           client: __S(368, __c46, 0),
           createdByUser: __S(369, __c46, 1),
         }),
@@ -4297,7 +4656,7 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           user: S.NullOr(__S(393, __c49, 1)),
-          workspace: S.NullOr(__S(696, __c87, 0)),
+          workspace: S.NullOr(__S(704, __c88, 0)),
           credential: __S(394, __c49, 2),
         }),
       ).annotate({ identifier: "GetMeResponseData" });
@@ -4404,7 +4763,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetProjectDatabasesRequest" });
     case 1:
       return S.suspend(() =>
-        S.Union([__S(720, __c90, 0), __S(704, __c88, 0), __S(728, __c91, 0), __S(729, __c91, 1)]),
+        S.Union([__S(728, __c91, 0), __S(712, __c89, 0), __S(736, __c92, 0), __S(737, __c92, 1)]),
       );
     case 2:
       return S.suspend(() =>
@@ -4417,9 +4776,9 @@ function __c54(j: number): any {
           createdAt: S.String,
           isDefault: S.Boolean,
           defaultConnectionId: S.NullOr(S.String),
-          connections: __S(56, __c7, 0),
+          connections: __S(64, __c8, 0),
           project: __S(488, __c61, 0),
-          region: S.NullOr(__S(696, __c87, 0)),
+          region: S.NullOr(__S(704, __c88, 0)),
           source: S.NullOr(__S(433, __c54, 1)),
           branchId: S.NullOr(S.String),
           logicalId: S.NullOr(S.String),
@@ -4709,7 +5068,7 @@ function __c69(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/services/{serviceId}/variables", code: 200 })),
       ).annotate({ identifier: "GetServiceVariablesRequest" });
     case 1:
-      return S.suspend(() => S.Union([__S(256, __c32, 0), __S(720, __c90, 0), __S(257, __c32, 1)]));
+      return S.suspend(() => S.Union([__S(256, __c32, 0), __S(728, __c91, 0), __S(257, __c32, 1)]));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4934,7 +5293,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "UpdateDatabaseRequest" });
     case 1:
       return S.suspend(() =>
-        S.Union([__S(720, __c90, 0), __S(704, __c88, 0), __S(728, __c91, 0), __S(729, __c91, 1)]),
+        S.Union([__S(728, __c91, 0), __S(712, __c89, 0), __S(736, __c92, 0), __S(737, __c92, 1)]),
       );
     case 2:
       return S.suspend(() =>
@@ -4947,9 +5306,9 @@ function __c79(j: number): any {
           createdAt: S.String,
           isDefault: S.Boolean,
           defaultConnectionId: S.NullOr(S.String),
-          connections: __S(56, __c7, 0),
+          connections: __S(64, __c8, 0),
           project: __S(488, __c61, 0),
-          region: S.NullOr(__S(696, __c87, 0)),
+          region: S.NullOr(__S(704, __c88, 0)),
           source: S.NullOr(__S(633, __c79, 1)),
           branchId: S.NullOr(S.String),
           logicalId: S.NullOr(S.String),
@@ -5002,12 +5361,25 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           databaseId: S.String,
-          name: S.String,
+          name: S.optional(S.String),
+          serviceId: S.optional(S.String),
+          variableKey: S.optional(S.String),
+          variableEndpoint: S.optional(S.String),
+          variables: S.optional(__S(681, __c85, 1)),
+          replaceVariables: S.optional(S.Boolean),
+          replaceConnectionIds: S.optional(__S(664, __c83, 0)),
+          redeploy: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/v1/connections", code: 200 })),
       ).annotate({ identifier: "CreateConnectionRequest" });
   }
 }
 function __c83(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5020,9 +5392,9 @@ function __c83(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          direct: S.optional(__S(664, __c83, 0)),
-          pooled: S.optional(__S(664, __c83, 0)),
-          accelerate: S.optional(__S(664, __c83, 0)),
+          direct: S.optional(__S(672, __c84, 0)),
+          pooled: S.optional(__S(672, __c84, 0)),
+          accelerate: S.optional(__S(672, __c84, 0)),
         }),
       ).annotate({ identifier: "CreateConnectionResponseDataEndpoints" });
     case 2:
@@ -5034,10 +5406,12 @@ function __c83(j: number): any {
           name: S.String,
           createdAt: S.String,
           kind: S.String,
-          endpoints: __S(665, __c83, 1),
+          endpoints: __S(673, __c84, 1),
           connectionString: S.String.pipe(T.SensitiveValue({})),
-          directConnection: S.optional(S.NullOr(__S(672, __c84, 0))),
+          directConnection: S.optional(S.NullOr(__S(682, __c85, 2))),
           database: __S(488, __c61, 0),
+          service: S.NullOr(__S(488, __c61, 0)),
+          variables: __S(681, __c85, 1),
           host: S.NullOr(S.String),
           pass: S.NullOr(S.String),
           user: S.NullOr(S.String),
@@ -5046,14 +5420,23 @@ function __c83(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(666, __c83, 2),
+          data: __S(674, __c84, 2),
         }),
       ).annotate({ identifier: "CreateConnectionResponse" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          endpoint: S.String,
+        }),
+      ).annotate({ identifier: "CreateConnectionRequestVariablesItem" });
+    case 1:
+      return S.Array(__S(680, __c85, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           host: S.String,
@@ -5063,7 +5446,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "CreateConnectionResponseDataDirectConnection" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5073,11 +5456,11 @@ function __c85(j: number): any {
       ).annotate({ identifier: "CreateConnectionRotateRequest" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Union([__S(720, __c90, 0), __S(704, __c88, 0), __S(728, __c91, 0), __S(729, __c91, 1)]),
+        S.Union([__S(728, __c91, 0), __S(712, __c89, 0), __S(736, __c92, 0), __S(737, __c92, 1)]),
       );
     case 1:
       return S.suspend(() =>
@@ -5086,7 +5469,7 @@ function __c86(j: number): any {
           region: S.optional(S.String),
           name: S.optional(S.String),
           isDefault: S.optional(S.Boolean),
-          source: S.optional(__S(688, __c86, 0)),
+          source: S.optional(__S(696, __c87, 0)),
           branchId: S.optional(S.NullOr(S.String)),
           branchGitName: S.optional(S.NullOr(S.String)),
           logicalId: S.optional(S.String),
@@ -5094,7 +5477,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "CreateDatabaseRequest" });
     case 2:
       return S.suspend(() =>
-        S.Union([__S(720, __c90, 0), __S(704, __c88, 0), __S(728, __c91, 0), __S(729, __c91, 1)]),
+        S.Union([__S(728, __c91, 0), __S(712, __c89, 0), __S(736, __c92, 0), __S(737, __c92, 1)]),
       );
     case 3:
       return S.suspend(() =>
@@ -5107,10 +5490,10 @@ function __c86(j: number): any {
           createdAt: S.String,
           isDefault: S.Boolean,
           defaultConnectionId: S.NullOr(S.String),
-          connections: __S(715, __c89, 3),
+          connections: __S(723, __c90, 3),
           project: __S(488, __c61, 0),
-          region: S.NullOr(__S(696, __c87, 0)),
-          source: S.NullOr(__S(690, __c86, 2)),
+          region: S.NullOr(__S(704, __c88, 0)),
+          source: S.NullOr(__S(698, __c87, 2)),
           branchId: S.NullOr(S.String),
           logicalId: S.NullOr(S.String),
         }),
@@ -5118,12 +5501,12 @@ function __c86(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(691, __c86, 3),
+          data: __S(699, __c87, 3),
         }),
       ).annotate({ identifier: "CreateDatabaseResponse" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5134,7 +5517,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "CreateDatabaseResponseDataRegion" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5146,7 +5529,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "CreateDatabaseRequestSourceCase1" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5159,9 +5542,9 @@ function __c89(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          direct: S.optional(__S(712, __c89, 0)),
-          pooled: S.optional(__S(712, __c89, 0)),
-          accelerate: S.optional(__S(712, __c89, 0)),
+          direct: S.optional(__S(720, __c90, 0)),
+          pooled: S.optional(__S(720, __c90, 0)),
+          accelerate: S.optional(__S(720, __c90, 0)),
         }),
       ).annotate({ identifier: "CreateDatabaseResponseDataConnectionsItemEndpoints" });
     case 2:
@@ -5173,16 +5556,18 @@ function __c89(j: number): any {
           name: S.String,
           createdAt: S.String,
           kind: S.String,
-          endpoints: __S(713, __c89, 1),
-          directConnection: S.optional(S.NullOr(__S(672, __c84, 0))),
+          endpoints: __S(721, __c90, 1),
+          directConnection: S.optional(S.NullOr(__S(682, __c85, 2))),
           database: __S(488, __c61, 0),
+          service: S.NullOr(__S(488, __c61, 0)),
+          variables: __S(681, __c85, 1),
         }),
       ).annotate({ identifier: "CreateDatabaseResponseDataConnectionsItem" });
     case 3:
-      return S.Array(__S(714, __c89, 2));
+      return S.Array(__S(722, __c90, 2));
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5192,7 +5577,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "CreateDatabaseRequestSourceCase0" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
